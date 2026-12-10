@@ -30,7 +30,7 @@
 //   GROUND_V2.uniforms()                    the uV2* uniforms (splat_ground make() merges them into its own: one
 //                                           uniforms object for every ground program, G1531)
 //   GROUND_V2.fill(U, R, LIB, gradedMean, SETS, BANK, BANK_SLOT)  the colour table from the splat's recipe (push())
-//   GROUND_V2.glslCommon(stage)             the helpers, spliced where the splat's glslCommon goes
+//   GROUND_V2.glslCommon(stage, G)          the helpers, spliced where the splat's glslCommon goes (G: GROUND_FIELDS, stage 1's noise)
 //   GROUND_V2.glslMap(stage)                the call, spliced where the splat's glslMap goes (under the apron skip)
 //   GROUND_V2.stageOf(search)               ?ground=v2s<N> -> N, else -1 (the strip 'v2s<N>' does the same live)
 // THE HOOK (render_world islandGroundHookFor) splices this text in place of the splat's when the splat's api.v2() >= 0,
@@ -40,7 +40,17 @@
 'use strict';
 const GROUND_V2 = (() => {
   const NCODE = 17;   // = splat_ground's NCODE: the per-code uniform arrays' width (17 the bank rides slot 1)
-  const STAGES = [0];
+  // 0 = S0.1 (TERRAIN STEP 1, 'quick'); 1 = S0.2 (TERRAIN STEP 2's first piece, 'quick+': the user 9 Dec, "the plain green is
+  // still looking odd ... the little patches breaking the full uniformity") - the splat's own breakup on the plain colours:
+  // each code's sets mixed per pixel by the fields' mask (28b mixK, today's period / bias / sharpness) and its hue /
+  // brightness vary (28b shade, today's uSVary), both noise in registers - no fetch more than S0.1
+  // 2 = S0.3 ('textured', the user 9 Dec: "what's the best we can do with textures? ... we need to have a level doing that"):
+  // stage 1 with the dominant set's texture worn in COLOUR, not its luminance alone - the same 3 fetches at the 256 px level,
+  // the texel over its set's mean rgb (uV2Set.w packs the mean's chroma), so the plain colour stays the area's mean and the
+  // texture's own colours (the moss in the gravel, the needles on the floor) show near
+  const STAGES = [0, 1, 2];
+  // the set mean's chroma (rgb over its luminance; g follows from the luminance) packed in one float: r8 x 256 + b8, 4 / 255 a step
+  const chromaPack = c => { const l = Math.max(1e-4, lumOf(c)), q = v => Math.max(0, Math.min(255, Math.round(v / l * 63.75))); return q(c[0]) * 256 + q(c[2]); };
   const lumOf = c => 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];   // = the hook's gLuma: the texel over this mean is 1 on average
 
   // the uniforms: x the code's plain colour (linear rgb) + w its set's layer (-1: none) | its set's tile (m), its set's
@@ -49,26 +59,59 @@ const GROUND_V2 = (() => {
     const V4 = (x, y, z, w) => new THREE.Vector4(x, y, z, w);
     return {
       uV2Col: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, -1)) },
+      // S0.1 (the user 8 Dec: "S0 turns a lot of the green into brown"): the code's FAR colour - its far sets as the splat's
+      // far tier draws them (rgb; w unused), crossed from uV2Col over the splat's detail band (uSDist.x .. y)
+      uV2Far: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, 0)) },
       uV2Set: { value: Array.from({ length: NCODE }, () => V4(1, 0.2, 0, 0)) },
       // x the mip bias over the splat's (1 = the 256 px level), y the grain's strength, z / w the tile's span in pixels
       // where the grain fades in (none under z, whole from w), so a tile of a few pixels costs no fetch
       uV2K: { value: V4(1, 1, 4, 10) },
       uV2On: { value: 0 },   // the splat's R.on: off = the stack alone (F8's splat switch)
+      // S0.2: each code's sets as the splat resolves them (near: uSMatA under uSNearN; far: uSMatF, an absent far set its
+      // near one, under uSFarN) - rgb the set's graded mean, w 1 when the set is drawn (A's always, -1 for no code)
+      uV2NA: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, -1)) },
+      uV2NB: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, 0)) },
+      uV2NC: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, 0)) },
+      uV2FA: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, -1)) },
+      uV2FB: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, 0)) },
+      uV2FC: { value: Array.from({ length: NCODE }, () => V4(0.2, 0.2, 0.2, 0)) },
     };
   };
 
   // THE COLOUR TABLE: the splat's recipe through its own grading (gradedMean - the same numbers meanAt hands the grass
   // field), one row per shader slot (the bank's row 17 in slot 1, as splat_ground push() does)
-  const fill = (U, R, LIB, gradedMean, SETS, BANK, BANK_SLOT) => {
+  // S0.1: a code's colour is no longer its FIRST set alone. The splat draws the A | B pair by the fields' mask (28b mixK)
+  // when its near blend has more than one set (uSNearN; the 'lean' ground row has one), and its far tier draws the FAR
+  // sets (uSFarN the same) - the moor's (7) mud is green grassRock in the far, the lush (15), the scrub's (14) and the
+  // forest edge's (16) the same. shareOf(m, far) is the B set's mean share under the mask (splat_ground: mixK averaged
+  // over a grid, cached per mix row), so the table is the pair's area mean.
+  const fill = (U, R, LIB, gradedMean, SETS, BANK, BANK_SLOT, shareOf) => {
     if (!U.uV2Col) return;
     const meanOf = k => (SETS.find(s => s.key === k) || {}).mean || [0.2, 0.2, 0.2];
+    const nearN = U.uSNearN ? U.uSNearN.value : 3, farN = U.uSFarN ? U.uSFarN.value : 3;
+    const pair = (a, b, n, m, far) => { const ca = gradedMean(a); if (!b || n < 1.5 || !shareOf) return ca;
+      const cb = gradedMean(b), s = shareOf(m, far); return [ca[0] + (cb[0] - ca[0]) * s, ca[1] + (cb[1] - ca[1]) * s, ca[2] + (cb[2] - ca[2]) * s]; };
     for (let i = 0; i < NCODE; i++) {
-      const m = R.codes[i === BANK_SLOT ? BANK : i], C = U.uV2Col.value[i], S = U.uV2Set.value[i];
+      const m = R.codes[i === BANK_SLOT ? BANK : i], C = U.uV2Col.value[i], S = U.uV2Set.value[i], FC = U.uV2Far ? U.uV2Far.value[i] : null;
       const k = m && m.tex && m.tex[0];
-      if (!k) { C.set(0.2, 0.2, 0.2, -1); S.set(1, 0.2, 0, 0); continue; }
-      const c = gradedMean(k);
+      if (!k) { C.set(0.2, 0.2, 0.2, -1); S.set(1, 0.2, 0, 0); if (FC) FC.set(0.2, 0.2, 0.2, 0); continue; }
+      const c = pair(k, m.tex[1], nearN, m, false);
       C.set(c[0], c[1], c[2], LIB.indexOf(k));
-      S.set(Math.max(0.01, (m.scale && m.scale[0]) || 1), Math.max(1e-3, lumOf(meanOf(k))), m.orient === 'sea' ? 1 : 0, 0);
+      if (FC) { const f = m.far && m.far[0] ? pair(m.far[0], m.far[1], farN, m, true) : c; FC.set(f[0], f[1], f[2], 0); }
+      S.set(Math.max(0.01, (m.scale && m.scale[0]) || 1), Math.max(1e-3, lumOf(meanOf(k))), m.orient === 'sea' ? 1 : 0, chromaPack(meanOf(k)));
+    }
+    // S0.2: the sets per code, read back from the splat's own rows (push() filled uSMatA / uSMatF before this), resolved as
+    // its sMat does: the near B / C out under uSNearN 1, an absent far set takes the near one, the far B / C out under uSFarN 1
+    if (U.uV2NA && U.uSMatA && U.uSMatF) {
+      const col = (V, j, on) => { if (j >= 0 && LIB[j]) { const c = gradedMean(LIB[j]); V.set(c[0], c[1], c[2], on); } else V.set(0.2, 0.2, 0.2, on < 0 ? -1 : 0); };
+      for (let i = 0; i < NCODE; i++) {
+        const A = U.uSMatA.value[i], F = U.uSMatF.value[i];
+        const ax = A.x | 0, ay = nearN < 1.5 ? -1 : A.y | 0, az = nearN < 1.5 ? -1 : A.z | 0;
+        let fx = F.x < 0 ? ax : F.x | 0, fy = F.y < 0 ? ay : F.y | 0, fz = F.z < 0 ? az : F.z | 0;
+        if (farN < 1.5) { fy = -1; fz = -1; }
+        col(U.uV2NA.value[i], ax, ax >= 0 ? 1 : -1); col(U.uV2NB.value[i], ay, ay >= 0 ? 1 : 0); col(U.uV2NC.value[i], ay >= 0 ? az : -1, ay >= 0 && az >= 0 ? 1 : 0);
+        col(U.uV2FA.value[i], fx, fx >= 0 ? 1 : -1); col(U.uV2FB.value[i], fy, fy >= 0 ? 1 : 0); col(U.uV2FC.value[i], fy >= 0 ? fz : -1, fy >= 0 && fz >= 0 ? 1 : 0);
+      }
     }
     U.uV2On.value = R.on ? 1 : 0;
   };
@@ -77,13 +120,48 @@ const GROUND_V2 = (() => {
   // inputs the hook already has at map_fragment: vWPi, gA, can, lsd, gN (the facet), vNormal, uGPackB, uGGrid, uGCell,
   // gVnoise, gLuma, cameraPosition; the splat's knobs it shares (uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSFilt,
   // uSCon, uSBank, uSBank2, uSSeam) - declared here, the splat's text is not in a v2 program
-  const glslCommon = stage => `
+  // S0.2's mask noise: 28b's gfMixK before its bias and sharpness (the same constants, so the same blotches as the splat's)
+  const mixN = C => `
+  float v2MixN(vec2 xz, float period){
+    float u = xz.x / period, w = xz.y / period;
+    float u2 = (${C.mix.rot[0].toFixed(4)} * u + ${C.mix.rot[1].toFixed(4)} * w) * ${C.mix.scale2.toFixed(4)} + ${C.mix.off2[0].toFixed(4)};
+    float w2 = (${C.mix.rot[2].toFixed(4)} * u + ${C.mix.rot[3].toFixed(4)} * w) * ${C.mix.scale2.toFixed(4)} + ${C.mix.off2[1].toFixed(4)};
+    return ${C.mix.w1.toFixed(4)} * gfMixNoise(u, w) + ${C.mix.w2.toFixed(4)} * gfMixNoise(u2, w2);
+  }`;
+  // G: GROUND_FIELDS (its GLSL and constants) - stage 1 needs it; without it stage 1 compiles as stage 0
+  const glslCommon = (stage, G) => {
+    const patch = stage >= 1 && G && G.glsl && G.C && G.C.mix;
+    return `${stage >= 2 ? '\n#define V2_TEX' : ''}
   uniform highp sampler2DArray uSplat;
   uniform float uSplatOn, uV2On;
   uniform vec4 uSSplit, uSSplit2, uSDist, uSDist2, uSHex, uSFilt, uSCon, uSBank, uSBank2;
   uniform vec2 uSSeam;
-  uniform vec4 uV2Col[${NCODE}], uV2Set[${NCODE}];
+  uniform vec4 uV2Col[${NCODE}], uV2Set[${NCODE}], uV2Far[${NCODE}];
   uniform vec4 uV2K;
+  float gV2fb = 0.0;   // S0.1: the near -> far crossing at this pixel (the splat's detail band, uSDist.x .. y)
+${patch ? `#define V2_PATCH
+  uniform vec4 uSMatM[${NCODE}], uSVary[${NCODE}];
+  uniform vec4 uV2NA[${NCODE}], uV2NB[${NCODE}], uV2NC[${NCODE}], uV2FA[${NCODE}], uV2FB[${NCODE}], uV2FC[${NCODE}];
+  ${G.glsl}
+  ${mixN(G.C)}
+  // the pixel's two mask noises and its vary (h, v), once, at the DOMINANT code's period and cell (v2Ground, before the sum)
+  float gV2n1 = 0.5, gV2n2 = 0.5; vec2 gV2sh = vec2(0.0);
+  vec3 v2Tri(vec4 a, vec4 b, vec4 c, float m1, float m2){
+    if (b.w < 0.5) return a.rgb;
+    if (c.w < 0.5) return mix(a.rgb, b.rgb, m1);
+    return a.rgb * ((1.0 - m1) * (1.0 - m2)) + b.rgb * (m1 * (1.0 - m2)) + c.rgb * m2;
+  }
+  // a code's colour here: its sets by the mask (the splat's sMat: bias 0.52 - M.z | M.w, sharpness 2 M.y), near -> far, then
+  // its hue turn and brightness (the splat's uSVary: x the turn, y the brightness)
+  vec3 v2C(int i){
+    vec4 M = uSMatM[i]; float sh = M.y * 2.0;
+    float m1 = clamp((gV2n1 - (0.52 - M.z)) * sh + 0.5, 0.0, 1.0), m2 = clamp((gV2n2 - (0.52 - M.w)) * sh + 0.5, 0.0, 1.0);
+    vec3 c = mix(v2Tri(uV2NA[i], uV2NB[i], uV2NC[i], m1, m2), v2Tri(uV2FA[i], uV2FB[i], uV2FC[i], m1, m2), gV2fb);
+    vec4 V = uSVary[i];
+    if (V.y > 0.0 || V.x > 0.0) c = gfHueTurn(c, gV2sh.x * V.x) * (1.0 + gV2sh.y * V.y);
+    return c;
+  }` : `
+  vec3 v2C(int i){ return mix(uV2Col[i].rgb, uV2Far[i].rgb, gV2fb); }`}
   // (the splat's outputs the hook's normal / roughness splices would read: a v2 program has none of those splices)
   // THE FOUR SLOTS of the 2 x 2 kernel (code, weight), in registers: no array written at a computed index
   int gV2k0 = -1, gV2k1 = -1, gV2k2 = -1, gV2k3 = -1;
@@ -99,9 +177,9 @@ const GROUND_V2 = (() => {
   // a slot's colour: the derived codes (6 -> 12 cliff by slope, 8 -> 13 old forest and 7 -> 14 dense scrub by canopy)
   // blended by their splits, the bank's share (non-mineral codes only: scree and rock keep theirs) given to slot 1's row
   vec3 v2ColOf(int c, float sC, float sO, float sD, float bank){
-    vec3 a = uV2Col[c].rgb;
-    if (c == 6) a = mix(a, uV2Col[12].rgb, sC); else if (c == 8) a = mix(a, uV2Col[13].rgb, sO); else if (c == 7) a = mix(a, uV2Col[14].rgb, sD);
-    if (c != 5 && c != 6) a = mix(a, uV2Col[1].rgb, bank);
+    vec3 a = v2C(c);
+    if (c == 6) a = mix(a, v2C(12), sC); else if (c == 8) a = mix(a, v2C(13), sO); else if (c == 7) a = mix(a, v2C(14), sD);
+    if (c != 5 && c != 6) a = mix(a, v2C(1), bank);
     return a;
   }
   int v2DomOf(int c, float sC, float sO, float sD, float bank){
@@ -111,8 +189,8 @@ const GROUND_V2 = (() => {
   }
   vec2 sHash2v(vec2 p){ return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
   // THE GRAIN: one set, hex-tiled (3 taps, the splat's lattice - each fetch keeps its corner across a triangle edge,
-  // GROUND-LOOK G2610), height-blended; its luminance (linear) out
-  float v2Grain(float layer, vec2 st, bool hex){
+  // GROUND-LOOK G2610), height-blended; its colour (linear) out - stages 0 / 1 take its luminance, stage 2 the colour
+  vec3 v2Grain(float layer, vec2 st, bool hex){
     // (one exit: an early return made fxc warn X4000 on the probe; the first corner's fetch is the plain tile's too - 3 sites)
     float bias = uSFilt.x + uV2K.x;
     vec2 sk = mat2(1.0, 0.0, -0.57735027, 1.15470054) * (st * uSHex.z);
@@ -139,7 +217,7 @@ const GROUND_V2 = (() => {
       vec3 hb = max(hl - (max(max(hl.x, hl.y), hl.z) - uSHex.x), 0.0); hb /= max(hb.x + hb.y + hb.z, 1e-5);
       rgb = c1.rgb * hb.x + c2.rgb * hb.y + c3.rgb * hb.z;
     }
-    return gLuma(sRGBTransferEOTF(vec4(rgb, 1.0)).rgb);
+    return sRGBTransferEOTF(vec4(rgb, 1.0)).rgb;
   }
   vec3 v2Ground(vec3 macro, vec3 nGeo, vec3 nTri, float canopy, float sd, float lsd){
     if (uV2On < 0.5) return macro;
@@ -182,7 +260,19 @@ const GROUND_V2 = (() => {
       bank = bankZ * smoothstep(uSBank.y - uSBank2.x, uSBank.z + uSBank2.x, sj);
       bankM = bankZ * smoothstep(uSBank.y - 4.0 - uSBank2.x, uSBank.y + 4.0, sj);
     }
-    // THE PLAIN COLOUR: the slots' table colours by their weights; THE DOMINANT slot's set wears the grain
+    // THE PLAIN COLOUR: the slots' table colours by their weights (near -> far across the detail band); THE DOMINANT slot's set wears the grain
+    float d = distance(vWPi, cameraPosition);
+    gV2fb = smoothstep(uSDist.x, max(uSDist.y, uSDist.x + 1.0), d);
+#ifdef V2_PATCH
+    { int dk = gV2k0; float dw = gV2w0;
+      if (gV2k1 >= 0 && gV2w1 > dw) { dk = gV2k1; dw = gV2w1; }
+      if (gV2k2 >= 0 && gV2w2 > dw) { dk = gV2k2; dw = gV2w2; }
+      if (gV2k3 >= 0 && gV2w3 > dw) { dk = gV2k3; dw = gV2w3; }
+      int dc = dk >= 0 ? v2DomOf(dk, sC, sO, sD, bank) : 0;
+      float per = max(uSMatM[dc].x, 0.5) * 6.0;   // (the splat's period: 2x of the recipe's, sMat)
+      gV2n1 = v2MixN(xz, per); gV2n2 = v2MixN(xz + vec2(101.0, -77.0), per * 1.61);
+      gV2sh = gfShade(xz, uSVary[dc].z); }
+#endif
     vec3 col = vec3(0.0); float wt = 0.0, wd = -1.0; int dom = -1;
     if (gV2k0 >= 0) { col += v2ColOf(gV2k0, sC, sO, sD, bank) * gV2w0; wt += gV2w0; if (gV2w0 > wd) { wd = gV2w0; dom = gV2k0; } }
     if (gV2k1 >= 0) { col += v2ColOf(gV2k1, sC, sO, sD, bank) * gV2w1; wt += gV2w1; if (gV2w1 > wd) { wd = gV2w1; dom = gV2k1; } }
@@ -190,8 +280,10 @@ const GROUND_V2 = (() => {
     if (gV2k3 >= 0) { col += v2ColOf(gV2k3, sC, sO, sD, bank) * gV2w3; wt += gV2w3; if (gV2w3 > wd) { wd = gV2w3; dom = gV2k3; } }
     if (wt < 1e-4) return macro;
     col /= wt; wd /= wt;
-    float d = distance(vWPi, cameraPosition);
     float rel = 1.0;
+#ifdef V2_TEX
+    vec3 relC = vec3(1.0);
+#endif
     if (dom >= 0 && uSplatOn > 0.5) {
       int dc = v2DomOf(dom, sC, sO, sD, bank);
       vec4 L = uV2Col[dc], S = uV2Set[dc];
@@ -201,12 +293,23 @@ const GROUND_V2 = (() => {
         // ONE PROJECTION: the facet's dominant plane (flat ground: the top)
         vec3 an = abs(nTri);
         vec2 st = an.y >= max(an.x, an.z) * 1.2 ? vWPi.xz : (an.x > an.z ? vWPi.zy : vWPi.xy);
-        float r = v2Grain(L.w, st / S.x, S.z < 0.5 && uSHex.y > 0.5) / S.y;
+        vec3 tx = v2Grain(L.w, st / S.x, S.z < 0.5 && uSHex.y > 0.5);
+        float r = gLuma(tx) / S.y;
         float ck = mix(uSCon.x, uSCon.y, smoothstep(uSCon.z, max(uSCon.w, uSCon.z + 1.0), d));
         rel = mix(1.0, pow(max(r, 1e-3), ck), k);
+#ifdef V2_TEX
+        // S0.3: the texel over its set's mean rgb (the chroma unpacked: r8 x 256 + b8, 4 / 255 a step; g from the luminance)
+        { float cr = floor(S.w / 256.0), cb = S.w - 256.0 * cr; cr /= 63.75; cb /= 63.75;
+          vec3 mc = max(vec3(cr, (1.0 - 0.299 * cr - 0.114 * cb) / 0.587, cb) * S.y, vec3(1e-3));
+          relC = mix(vec3(1.0), pow(max(tx / mc, vec3(1e-3)), vec3(ck)), k); rel = gLuma(relC); }
+#endif
       }
     }
+#ifdef V2_TEX
+    col *= relC;
+#else
     col *= rel;
+#endif
     // THE MACRO (the splat's: the imagery's colour and brightness wearing the grain, less on a face and on the bank's rock),
     // then the far tier dissolving into it
     vec3 mac = macro * uSSeam.y;
@@ -215,7 +318,7 @@ const GROUND_V2 = (() => {
     float mw = uSDist2.x * smoothstep(uSDist.z, uSDist.w, d);
     return mix(col, mac, mw);
   }
-`;
+`; };
   // in the map_fragment block, right after the stack's t (the hook wraps it in the apron skip)
   const glslMap = stage => `
   { vec3 gNs = inverseTransformDirection(normalize(vNormal), viewMatrix); gNs *= gNs.y < 0.0 ? -1.0 : 1.0;

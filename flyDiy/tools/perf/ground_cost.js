@@ -12,6 +12,8 @@
 //   --variants "base=;vote4=vote4;nohex=nohex;hexoff=|hexOn:0;plain=||ground:plain"
 // A program re-key is a cold compile (ANGLE/D3D: 15-60 s a ground program): --udd keeps a profile whose shader cache a
 // shake-down run filled (--warm), so the timed run pays no compile.
+// Views: stand, taxi, air300, field1-3, low, grass (orbits round the stand) and eye_field, eye_muskeg, eye_forest, eye_shore
+// (a free eye 1.8 m over the nearest open point of that class, found in the page: off the paved ways).
 // Usage: node tools/perf/ground_cost.js --out tools/perf/gcost/run1 [--preset retro] [--views stand,taxi,air300] [--day noon]
 //          [--variants "..."] [--frames 90] [--size 1920x1080] [--sport 8591] [--dport 9491] [--udd C:/gcost] [--warm] [--q ''] [--page dev.html]
 //          [--noshots] [--repeat 1]
@@ -148,33 +150,98 @@ const INSTRUMENT = `(() => {
     low: { cam: [cam0.azT + Math.PI, 0.30, 140] },   // ~40 m up, the near field and the forest's edge
     grass: { cam: [cam0.azT + Math.PI + 0.35, 0.035, 260] },   // ~9 m up, 260 m out past the apron: the grass at taxi height
   };
-  const place = async v => { await ev(pause); const c = VIEW[v].cam; await ev('FLIGHT_PROBE.camSet(' + c.join(',') + ')'); };
+  // THE EYES ON THE GROUND (the user 8 Dec: "stills on the ground OFF the paved ways"; an orbit round the stand sees the apron):
+  // eye_field / eye_muskeg / eye_forest / eye_shore - the nearest open point of that class round the stand (the core world's treeGround,
+  // SURFACE: grass 0 / 13, mud 11 / 12, forest floor 3; the shore: dry land with water within 25 m), the same class 15 m round,
+  // no pavement (coverAt kill), no water; a free eye 1.8 m over it looking down 0.22 rad along the class's longest run
+  if (VIEWS.some(v => /^eye_/.test(v))) {
+    const eyes = await ev(`(() => { const W = FLIGHT_PROBE.world(), cg = FLIGHT_PROBE.sim().cgPos(), H = (x, z) => W.terrainH(x, z);
+      const wet = (x, z) => W.waterH ? W.waterH(x, z) > H(x, z) - 0.05 : false;
+      const paved = (x, z) => { const c = W.coverAt ? W.coverAt(x, z, 1) : null; return !!(c && c.kill > 0.2); };
+      const cls = (x, z) => W.treeGround(x, z), dry = (x, z) => !wet(x, z) && !paved(x, z);
+      // (9 Dec: the muskeg is a terrain TYPE - the island ttype 3 muskeg, 7 scrub - not a surface class; a field is grass off it)
+      const tt = (x, z) => { const I = W.island, k = I && I.cellAt && I.ttype ? I.cellAt(x, z) : -1; return k < 0 ? -1 : I.ttype[k]; }, mk = (x, z) => { const t = tt(x, z); return t === 3 || t === 7; };
+      const K = { field: (x, z) => { const c = cls(x, z); return (c === 0 || c === 13) && !mk(x, z) && dry(x, z); },
+                  muskeg: (x, z) => mk(x, z) && cls(x, z) !== 3 && dry(x, z),
+                  forest: (x, z) => cls(x, z) === 3 && dry(x, z),
+                  shore: (x, z) => dry(x, z) && [[25, 0], [-25, 0], [0, 25], [0, -25]].some(([p, q]) => wet(x + p, z + q)) };
+      const round = (x, z, f, r) => [[r, 0], [-r, 0], [0, r], [0, -r], [r * 0.7, r * 0.7], [-r * 0.7, -r * 0.7]].every(([a, b]) => f(x + a, z + b));
+      const out = {};
+      for (let r = 40; r <= 900 && Object.keys(out).length < 4; r += 20) for (let a = 0; a < 6.283; a += 20 / r) {
+        const x = cg[0] + r * Math.cos(a), z = cg[2] + r * Math.sin(a);
+        for (const k in K) if (!out[k] && K[k](x, z) && (k === 'shore' || round(x, z, K[k], 15))) {
+          let by = 0, best = -1;   // the look: the shore toward its water, the others along their longest run
+          for (let i = 0; i < 8; i++) { const ya = i * Math.PI / 4, dx = Math.sin(ya), dz = -Math.cos(ya); let n = 0;
+            for (let d = 6; d <= 42; d += 6) n += k === 'shore' ? (wet(x + dx * d, z + dz * d) ? 1 : 0) + (d < 20 && dry(x + dx * d, z + dz * d) ? 1 : 0) : (K[k](x + dx * d, z + dz * d) ? 1 : 0);
+            if (n > best) { best = n; by = ya; } }
+          out[k] = [+x.toFixed(1), +(H(x, z) + 1.8).toFixed(2), +z.toFixed(1), +by.toFixed(3), -0.22, Math.round(r)]; } }
+      return out; })()`);
+    console.log('  eyes ' + JSON.stringify(eyes));
+    for (const k of ['field', 'muskeg', 'forest', 'shore']) if (eyes && eyes[k]) VIEW['eye_' + k] = { free: eyes[k].slice(0, 5) };
+  }
+  // FAR EYES (9 Dec): eye_bush - the blueberry (alp_vaccinium) stand 200 m down the Hiking Strip (w8; bench1201 mtn_census_after: 116 in
+  // one 20 m bin), 9 m off at 1.6 m, the bush shading's still (WS-127 / WS-222); w15_taxi / w15_appr - the Plateau Wild Strip (w15,
+  // 831 m of grass; A0 9 Dec: "a steady 30 at gamer on the 3080" with the heavy cover): its axis the flattest line through its centre
+  // (36 headings, +-300 m), the taxi eye 350 m before the centre at 2.5 m looking down the strip, the approach 1.5 km out on a 3 deg path
+  if (VIEWS.some(v => v === 'eye_bush' || /^w15_/.test(v))) {
+    const far = await ev(`(() => { const W = FLIGHT_PROBE.world(), H = (x, z) => W.terrainH(x, z), out = {};
+      const look = (ex, ey, ez, tx, ty, tz) => [+ex.toFixed(1), +ey.toFixed(2), +ez.toFixed(1), +Math.atan2(tx - ex, -(tz - ez)).toFixed(3), +Math.atan2(ty - ey, Math.hypot(tx - ex, tz - ez)).toFixed(3)];
+      { const T = [4235.0, -16406.9], E = [T[0] - 6.4, T[1] + 6.4]; out.bush = look(E[0], H(E[0], E[1]) + 1.6, E[1], T[0], H(T[0], T[1]) + 0.3, T[1]); }
+      { const c = [740, -8994], h0 = H(c[0], c[1]); let best = 1e9, hd = 0;
+        for (let i = 0; i < 36; i++) { const a = i * Math.PI / 36, dx = Math.cos(a), dz = Math.sin(a); let s = 0;
+          for (let d = -300; d <= 300; d += 25) { const h = H(c[0] + dx * d, c[1] + dz * d), lin = h0 + (H(c[0] + dx * 300, c[1] + dz * 300) - H(c[0] - dx * 300, c[1] - dz * 300)) * d / 600; s += Math.abs(h - lin); }
+          if (s < best) { best = s; hd = a; } }
+        const dx = Math.cos(hd), dz = Math.sin(hd), tx = c[0] - dx * 415, tz = c[1] - dz * 415, th = H(tx, tz);
+        const ex = c[0] - dx * 350, ez = c[1] - dz * 350; out.w15_taxi = look(ex, H(ex, ez) + 2.5, ez, c[0] + dx * 400, H(c[0] + dx * 400, c[1] + dz * 400) + 2.5, c[1] + dz * 400);
+        const ax = tx - dx * 1500, az = tz - dz * 1500; out.w15_appr = look(ax, th + 1500 * Math.tan(3 * Math.PI / 180), az, tx, th, tz); out.w15_hdg = +hd.toFixed(3); out.w15_dev = +(best / 25).toFixed(2); }
+      return out; })()`);
+    console.log('  far eyes ' + JSON.stringify(far));
+    if (far && far.bush) VIEW.eye_bush = { free: far.bush };
+    if (far && far.w15_taxi) { VIEW.w15_taxi = { free: far.w15_taxi }; VIEW.w15_appr = { free: far.w15_appr }; }
+  }
+  const place = async v => { await ev(pause); if (!VIEW[v]) throw new Error('no such view (not found round the stand?): ' + v);
+    if (VIEW[v].free) { await ev('FLIGHT_PROBE.devFree(' + VIEW[v].free.join(',') + ')'); return; }
+    await ev("(()=>{const FP=FLIGHT_PROBE; if (FP.camModeNow && FP.camModeNow()!=='orbit') FP.camMode('orbit'); return 1;})()");
+    const c = VIEW[v].cam; await ev('FLIGHT_PROBE.camSet(' + c.join(',') + ')'); };
   const apply = async V => {
     const st = JSON.stringify(V.strip.slice().sort());
     // the graphics rows: the preset's own back first, then the variant's (a settle per change, as the menu does)
     const gr = await ev(`(()=>{ window.__GC.g0 = window.__GC.g0 || GFX.get(); const want = Object.assign({}, ${JSON.stringify(V.gfx)}); let n = 0;
       for (const k of Object.keys(window.__GC.g0)) { const v = k in want ? want[k] : window.__GC.g0[k]; if (GFX.get()[k] !== v && GFX.OPTIONS.some(o => o.k === k && !o.reload)) { GFX.set(k, v); if (typeof FLYDIY_SETTLE === 'function') FLYDIY_SETTLE(k); n++; } }
       return n; })()`);
-    const r = await ev(`(()=>{const sp=WORLD.ground.splat(); if(!sp) return 'no splat'; if (!sp.strip) { if (${JSON.stringify(V.strip)}.length) return 'NO STRIPS IN THIS TREE'; } const was=sp.strip ? JSON.stringify(sp.strip()) : '[]'; const k0=sp.knobs();
+    const r = await ev(`(()=>{const sp=WORLD.ground.splat(); if(!sp) return 'no splat'; if (!sp.strip) { if (${JSON.stringify(V.strip)}.length) return 'NO STRIPS IN THIS TREE'; } const was=sp.strip ? JSON.stringify(sp.strip()) : '[]'; const k0=sp.knobs(); const tgt=JSON.stringify(${st}.concat(sp.strip ? sp.strip().filter(x => /^v2s\\d+$/.test(x)) : []).sort());   /* (9 Dec: the ground row's own v2 strip - TERRAIN STEPS 1-2 - is kept: a bare '||ground:v2' variant wiped it and measured lean) */
       window.__GC.k0 = window.__GC.k0 || k0; sp.set(Object.assign({}, window.__GC.k0, ${JSON.stringify(V.knobs)}));
-      if (was !== '${st}') sp.strip(${st}); return was === '${st}' ? 'same' : 'rekeyed';})()`);
+      if (was !== tgt) sp.strip(JSON.parse(tgt)); return was === tgt ? 'same' : 'rekeyed';})()`);
     const ms = await ev('__GC.flowing()');
     return r + (gr ? ' +' + gr + ' gfx' : '') + ' (' + ms + ' ms to flow)';
   };
   const rows = [];
   for (let rep = 0; rep < REPEAT; rep++) for (const v of VIEWS) {
-    await place(v); await sleep(2500);
+    if (!VIEW[v]) { console.log('  ' + v + ': not found round the stand - skipped'); continue; }
+    await place(v); await sleep(VIEW[v].free ? (v === 'eye_bush' || /^w15_/.test(v) ? 25000 : 10000) : 2500);   // (the far eyes: kilometres from the stand - the cover, the rock map and the ground stream in)
     for (const V of VARIANTS) {
       const how = await apply(V);
-      await ev(pause); await place(v); await sleep(2000); await ev('FLIGHT_PROBE.camSet(' + VIEW[v].cam.join(',') + ')');
+      await ev(pause); await place(v); await sleep(2000); if (VIEW[v].cam) await ev('FLIGHT_PROBE.camSet(' + VIEW[v].cam.join(',') + ')');   // (a free eye has no orbit cam: place() set it)
       const fr = await ev('__GC.frame(2000)');
       const gr = await ev('__GC.ground(' + FRAMES + ')');
       const sst = await ev("(()=>{const sp=WORLD.ground.splat(); return sp ? (sp.ready() ? 'R' : 'r') + (sp.plain() ? 'P' : '') + (sp.on() ? '' : 'off') + ' ' + (sp.strip ? sp.strip().join('+') : '(before G2075)') + (sp.lean && sp.lean() ? ' lean' : '') : 'none';})()");
-      const row = Object.assign({ rep, view: v, variant: V.name, strip: V.strip, knobs: V.knobs, how, splat: sst }, fr, gr);
+      // the cover ring's planting so far (cover_ring STAT: cells built, their mean / worst plant ms, the live instance tally)
+      const cov = await ev("(()=>{const c=window.TREE_FILL&&TREE_FILL.cover&&TREE_FILL.cover(), s=c&&c.stat&&c.stat(); if(!s) return null; let n=0; for (const k in s.by) n+=s.by[k]; const g=TREE_FILL.grass&&TREE_FILL.grass(), gs=g&&g.stat&&g.stat(); let gn=0; if (gs&&gs.by) for (const k in gs.by) gn+=gs.by[k]; return { cells: s.built, plantMs: s.built ? Math.round((s.sumMs||0)/s.built*100)/100 : null, plantMaxMs: Math.round((s.maxMs||0)*100)/100, live: s.live, inst: n, by: s.by, rockMap: (()=>{ const m=window.WORLD&&WORLD.ground&&WORLD.ground.rockMap&&WORLD.ground.rockMap(), t=m&&m.stat&&m.stat(); return t ? { sprites: t.sprites, rocks: t.rocks, planned: t.planned } : null; })(), fieldInst: gn, fieldCells: gs ? gs.built : null, fieldPlantMs: gs && gs.built ? Math.round((gs.sumMs||0)/gs.built*100)/100 : null };})()");
+      // THE DRAW CENSUS (the vegetation-integration study, 8 Dec): one frame's draws (shadow passes in) by the scene's top-level
+      // owner and the cover ring's kind - what each system costs in draws (--census)
+      const census = flag('census') ? await ev(`(async () => { const R = FLIGHT_PROBE.renderer(), rbd = R.renderBufferDirect, n = {};
+        const top = o => { let p = o; while (p.parent && p.parent.type !== 'Scene') p = p.parent; return (p.name || p.type) + (o.userData && o.userData.coverKind ? ':' + o.userData.coverKind : ''); };
+        R.renderBufferDirect = function (c, sc, g, m, o) { const k = o ? top(o) : '?'; n[k] = (n[k] || 0) + 1; return rbd.apply(this, arguments); };
+        let fr = 0, go = true; const tick = () => { if (!go) return; fr++; requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+        await new Promise(r => setTimeout(r, 1000)); go = false; R.renderBufferDirect = rbd;   // a second's draws over its frames: the mean frame
+        const out = { frames: fr }; for (const [k, v] of Object.entries(n).sort((x, y) => y[1] - x[1])) out[k] = Math.round(v / Math.max(fr, 1));
+        return out; })()`) : null;
+      const row = Object.assign({ rep, view: v, variant: V.name, strip: V.strip, knobs: V.knobs, how, splat: sst, cover: cov, census }, fr, gr);
       for (const k of ['frameGpuMs', 'fps', 'groundMs', 'mtris']) if (row[k] != null) row[k] = Math.round(row[k] * 100) / 100;
       rows.push(row);
       console.log('  ' + el() + '  ' + v.padEnd(7) + V.name.padEnd(16) + 'ground ' + String(row.groundMs).padStart(6) + ' ms  frame ' + String(row.frameGpuMs).padStart(6) + ' ms  ' +
-        (row.fps ? row.fps.toFixed(0) : '-') + ' fps  ' + row.gdraws + ' gdraws  [' + sst + ']  ' + how);
+        (row.fps ? row.fps.toFixed(0) : '-') + ' fps  ' + row.gdraws + ' gdraws  [' + sst + ']  ' + how +
+        (cov ? '  cover ' + cov.inst + ' inst, ' + cov.cells + ' cells, plant ' + cov.plantMs + ' ms (worst ' + cov.plantMaxMs + '), field ' + cov.fieldInst + ' tufts, plant ' + cov.fieldPlantMs + ' ms' : ''));
       // the variant's ground programs as the driver got them (cold_links_bench.js --progs format), once per variant
       if (rep === 0 && v === VIEWS[0] && flag('progs')) { const src = await ev(`(()=>{ const R = FLIGHT_PROBE.renderer(), gl = R.getContext(), out = [], seen = new Set();
           WORLD.scene.traverse(o => { const m = o.material; if (!m || !m.groundFamily) return; const pr = R.properties.get(m), cp = pr && pr.currentProgram; if (!cp || seen.has(cp)) return; seen.add(cp);

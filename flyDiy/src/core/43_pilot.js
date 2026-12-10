@@ -6103,7 +6103,7 @@ function makePilot(sim, def, world, opts) {
             // (...AND NEVER ON A GROUND LOOP: the nose more than slopeLoopDeg (20) off the roll's line, the push is dropped and the
             // aeroplane parked on the brakes. The doctored Cub onto Skyline (GATE ALTIPORT row 3) looped 30 deg at 12 m/s, the push
             // drove it on off the strip into the trees and it broke up; master closed the throttle there and stopped)
-            const nh = Math.hypot(nose[0], nose[1]) || 1, loop = (nose[0] * flatRoll.ux + nose[1] * flatRoll.uz) / nh < Math.cos((A.slopeLoopDeg ?? 20) * Math.PI / 180);
+            const nh = Math.hypot(nose[0], nose[1]) || 1, loop = (nose[0] * flatRoll.ux + nose[1] * flatRoll.uz) / nh < CORE_MATH.cos((A.slopeLoopDeg ?? 20) * Math.PI / 180);
             const back = vAl < -0.2, stuck = flatRoll.capT > 2;
             if ((back || stuck || loop) && dRem >= 3) {
               ap.slopePark = true; ap.report.slopeRoll = { end: loop ? 'parked-loop' : back ? 'parked-back' : 'parked-stuck', short: Math.round(dRem) };

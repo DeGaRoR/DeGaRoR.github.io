@@ -648,7 +648,9 @@ const AERO_HARD = {
   hinge: { metal: 'steelTube', fair: 'trim' },
   // ---- the undercarriage (_gear_gen.js MAT) -------------------------------
   gear: {
-    tyre: 'rubber', hub: 'castAlu', brake: 'castAlu', brakefix: 'castAlu',
+    // WS-241: the ROTOR is machined steel (the turned disc; a drum is cast in the wheel half, so it rides `hub`), the
+    // caliper, torque plate and backing plate sand cast
+    tyre: 'rubber', hub: 'castAlu', brake: 'steelTube', brakefix: 'castAlu',
     steel: 'steelTube',        // legs, blades, leaf springs
     alloy: 'bareAlu',          // machined fittings, the oleo cylinder
     chrome: 'chrome',          // the polished piston, and only that
@@ -5087,10 +5089,15 @@ const AEROGLASS_HOOK = function (shader) {
   // lightens rather than darkens on the airframe.
   // RAIN ON THE GLASS (step 2 prototype): no refraction copy - a bead is a darker rim (it bends the darker world below into view) and a
   // touch of pale water, its gloss (roughness, above) catching the sky and the sun
+  // (* Garage · phone UI, 8 Dec) only where the weather prelude declared them (aeroweather.js AERO_WX_PARS_FS, which
+  // #defines AEROWX_NL): the phone's lite tier (aeroLite(), W null) has no prelude, and the glass program failed to
+  // compile there ("'aeroRainD' : undeclared identifier") - no glass drawn on a phone. GATE PHONETAP (shaders)
+#ifdef AEROWX_NL
   if (aeroRainD > 0.0) {
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.35, aeroRainR * 0.8);
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.72, 0.78, 0.84), aeroRainD * 0.15);
   }
+#endif
   if (aeroGDirt > 0.0)
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.60, 0.56),
                            aeroGDirt * 0.55);

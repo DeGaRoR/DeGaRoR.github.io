@@ -240,6 +240,11 @@
   //                  keyed their materials too: 22 skin programs of ~206 KB linked for the cube, 2 ever drawn
   //                  (PERF-TRACE, 22 Nov). With the flag a compile for the cube leaves the probe's hidden subjects out
   //                  (not while the "craft in probe" light test is on, which draws them there).
+  //   ?garagewarm=1  FREEZE A (PERF-LEAD's GPU trace, 8 Dec: the first garage frame, 2.27 s, was ONE D3DCompile of 2285 ms - a
+  //                  pixel shader's draw-time variant, built by ANGLE at the program's first draw into the frame's target;
+  //                  "ready" covers the link, not that). With the flag the boot's compile step ends, under its screen, with a
+  //                  warm draw of the room (warmDrawSliced: one primitive per material / kind / layout into aa.target(), then
+  //                  its shadow pass) so the variants are built before the reveal. FLYDIY_GARAGE_WARM = { drawn, shadow, ms }.
   //   ?latelinks=1   A MEASURE, not a behaviour to keep: the load WITHOUT the two sets of programs it links for views
   //                  the player may never open - the damage look's awake programs (scuffPrelink: every exterior skin
   //                  again with the scuff block, ~30 programs of 225 KB) and the see-through view's twins
@@ -9458,13 +9463,14 @@
       for (let a = 0; a < 3; a++) { L[a] = Math.min(L[a], d[a]); L[a + 3] = Math.max(L[a + 3], d[a + 3]); }
     }
     GROUND_DEPOSIT.smooth(G, d[3] >= d[0] ? d : null);
-    const k0 = Math.max(0, (d[3] >= d[0] ? d[2] : 0) - 4), k1 = Math.min(G.nz - 1, (d[3] >= d[0] ? d[5] : G.nz - 1) + 4), S = G.nx * G.ny;
+    const k0 = Math.max(0, (d[3] >= d[0] ? d[2] : 0) - 4), k1 = Math.min(G.nz - 1, (d[3] >= d[0] ? d[5] : G.nz - 1) + 4);
     const C = G.cov, C2 = G.cov2, bm = GDX.bMud, bf = GDX.bFw;
-    for (let c = k0 * S, e = (k1 + 1) * S; c < e; c++) {
+    // (PERF-LEAD, 10 Dec: the runs of cells the cover can reach - the others' bytes are 0 from the start)
+    GROUND_DEPOSIT.eachRun(G, 0, 0, k0, G.nx - 1, G.ny - 1, k1, (c0, c1) => { for (let c = c0; c <= c1; c++) {
       const q = c * 4;
       bm[q] = 255 * C[q] + 0.5; bm[q + 1] = 255 * C[q + 1] + 0.5; bm[q + 2] = 255 * C[q + 2] + 0.5; bm[q + 3] = 255 * C[q + 3] + 0.5;
       bf[c * 2] = 255 * C2[c * 2] + 0.5; bf[c * 2 + 1] = 255 * C2[c * 2 + 1] + 0.5;
-    }
+    } });
     GDX.tMud.needsUpdate = true; GDX.tFw.needsUpdate = true;
     d[0] = G.nx; d[1] = G.ny; d[2] = G.nz; d[3] = d[4] = d[5] = -1;
     GDX.ver = G.ver; GDX.msUp = performance.now() - t0;
@@ -10647,6 +10653,13 @@
   // G1868: the crash watched (its sim time at the solver's 'over', then at the debris' rest); the card waits for it
   let crashWatch = null;
   const WATCH_REST = 6, WATCH_HOLD = 3;          // s of sim time: the debris' longest wait, then the wreck held still
+  // WS-174 THE WRECK SINKS (the user, 6 Dec: "It's fun to watch the plane sink"): a wreck going down in the water (30_solver
+  // DMG.sinking) is watched until it is out of sight (DMG.sunk: its highest node half a metre under), WATCH_SINK at most;
+  // sunk, the aeroplane is hidden (the debris' own rule, wreck_debris.js) and the sim stops with the flight - no cost left
+  const WATCH_SINK = 90;
+  // (a var and a declaration: enterGarage may run at boot, before this line - no temporal dead zone)
+  var wreckSunkHid = null;                     // WS-174: the group hidden at the sinking; shown again by the next flight
+  function wreckSunkShow() { if (wreckSunkHid) { wreckSunkHid.visible = true; wreckSunkHid = null; } }
   const WATCH_PIECES = 12, WATCH_FALL = 40;     // DMG-FALL: s of sim time after the over, the solver's pieces' longest wait - and
                                                 // a piece's still falling from a break-up in the air (400 m: ~20 s)
   // DMG-FALL: the HUD's word for the crash - a break-up's reason is already 'broke up: ...' (30_solver.js compEvent),
@@ -11296,7 +11309,8 @@
   // ONE MOVE: { kind: 'floor' | 'inside' | 'outside' | 'long', hangar?, slot? } -> { ok, why, where, swapped }. The floor IS
   // "Work on": the slot onto the stand through the garage's own load (the fleet rack's door, a resident's swap in the
   // career), which moves it there (storeFloorFollows); an unsaved build on the stand is the caller's to confirm.
-  function storeMove(name, to) {
+  // WS-255 (9 Dec, walk 5): `late` (optional) hears how a deferred floor load ended - { ok, why, where, swapped }
+  function storeMove(name, to, late) {
     const out = r => ({ ok: !!r.ok, why: r.why || '', where: r.where || null, swapped: r.swapped || null });
     try {
       if (to && to.kind === 'floor' && name !== slotOnStand() && window.GARAGE_SPEC && window.GARAGE_SPEC.open) {
@@ -11305,8 +11319,22 @@
         if (CAREER_DEV && RES.plan.some(p => p.name === name)) residentSwap(name, { force: true });
         else window.GARAGE_SPEC.open(name);
         if (inGarage) applyEnv();
-        const W = playerStoreWhere(playerLoad(), name);
-        return { ok: W.kind === 'floor', why: W.kind === 'floor' ? '' : 'the load did not reach the stand', where: W, swapped: pre.swapped };
+        // WS-255 (9 Dec, walk 5): THE FLOOR IS READ WHEN THE LOAD LANDS. Since LOAD-WAIT the garage's load is deferred
+        // (garage.js waitOn: two frames and a timeout), and the floor follows only once it has landed (api.loaded ->
+        // storeFloorFollows). Read at once, as it was, every career "work on" said "the load did not reach the stand"
+        // and Storage kept the words. Now: the move is answered as the core planned it (pre), and the floor is looked
+        // at until it holds the aeroplane - `late` hears the end (10 s: the load did not reach the stand, said then)
+        const W0 = playerStoreWhere(playerLoad(), name);
+        if (W0.kind === 'floor') return { ok: true, why: '', where: W0, swapped: pre.swapped };
+        const t0 = Date.now();
+        const look = () => {
+          let W = null; try { W = playerStoreWhere(playerLoad(), name); } catch (e) {}
+          if (W && W.kind === 'floor') { if (late) try { late({ ok: true, why: '', where: W, swapped: pre.swapped }); } catch (e) {} return; }
+          if (Date.now() - t0 > 10000) { if (late) try { late({ ok: false, why: 'the load did not reach the stand', where: W, swapped: null }); } catch (e) {} return; }
+          setTimeout(look, 250);
+        };
+        setTimeout(look, 250);
+        return { ok: true, why: '', pending: true, where: playerStoreWhere(pre.doc, name), swapped: pre.swapped };
       }
       const r = playerMove(playerLoad(), name, to, { foots: storeFoots(name) });
       if (r.ok && r.doc !== playerLoad()) {
@@ -11378,8 +11406,8 @@
   window.FLYDIY_STORE = {
     view: () => { storeFloorStand(); return typeof playerStoreView === 'function' ? playerStoreView(playerLoad(), roomId()) : null; },
     where: n => (typeof playerStoreWhere === 'function' ? playerStoreWhere(playerLoad(), n) : null),
-    move: (n, to) => storeMove(n, to),
-    workOn: n => storeMove(n, { kind: 'floor' }),
+    move: (n, to, late) => storeMove(n, to, late),     // (WS-255: late hears a deferred floor load's end)
+    workOn: (n, late) => storeMove(n, { kind: 'floor' }, late),
     flyStart: n => (typeof playerFlyStart === 'function' ? playerFlyStart(playerLoad(), n) : null),
     // WEAR-PRICE: broken and grounded (the WEAR tab, the rack): what broke and its price (0 in the sandbox), the repair
     broken: n => brokenOf(n), repair: n => brokenRepair(n),
@@ -12775,7 +12803,7 @@
   // phase; the allowed control is lit (a style written per step, so a panel that redraws keeps its light). A `free` step
   // locks nothing (the taxi). No lock under the opening, nor on the phone (its own panels; the band still steps). The
   // tutor's place is kept per career in this browser (a reload resumes the step it stood on).
-  let stTut = null, stTutSnap = null, stTutDoneBeat = null, stTutLockV = null, stTutCssEl = null;
+  let stTut = null, stTutSnap = null, stTutDoneBeat = null, stTutLockV = null, stTutCssEl = null, stTutSeen = null;
   var STORY_TUTOR_OFF = typeof location !== 'undefined' && /[?&]tutor=0(&|$)/.test(location.search || '');
   const stTutKey = () => 'flydiy.story.tut.' + (typeof CAREER_ID !== 'undefined' ? CAREER_ID : 'main');
   const stTutCard = n => '#hsStore .hsCard[data-name="' + String(n || '').replace(/["\\]/g, '\\$&') + '"]';
@@ -12885,6 +12913,25 @@
     if (document.body.classList.contains('stTutFree') !== !!(on && L.free)) document.body.classList.toggle('stTutFree', !!(on && L.free));
     if (!stTutCssEl && css) { stTutCssEl = document.createElement('style'); stTutCssEl.id = 'stTutCss'; (document.head || document.body).appendChild(stTutCssEl); }
     if (stTutCssEl && stTutCssEl.textContent !== css) stTutCssEl.textContent = css;
+    // WS-255 (8 Dec): THE LIT CONTROL IN SIGHT - once per step, each scrolling list that holds a lit control is scrolled to
+    // its first one. T0's registration box sits under the livery blocks of the rows list, off-screen at 1600x900: a new
+    // player was told to type into a box they could not see. Once only, so the player's own scrolling is never undone.
+    if (!on || !lit) { stTutSeen = null; return; }
+    if (stTutSeen === lit) return;
+    try {
+      const done = new Set(); let any = false;
+      for (const e of document.querySelectorAll(lit)) {
+        const r = e.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0)) continue;
+        any = true;
+        let sc = e.parentElement;
+        while (sc && sc !== document.body) { const cs = getComputedStyle(sc); if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight) break; sc = sc.parentElement; }
+        if (!sc || sc === document.body || done.has(sc)) continue;
+        done.add(sc);
+        const b = sc.getBoundingClientRect();
+        if (r.top < b.top || r.bottom > b.bottom) e.scrollIntoView({ block: 'center', inline: 'nearest' });
+      }
+      if (any) stTutSeen = lit;     // (none drawn yet - the rows come once the plane's top is picked: tried again next pass)
+    } catch (e) {}
   }
   // THE GUARD (the window, capture phase): an event outside the step's control is held
   function storyTutorGuard(ev) {
@@ -12895,6 +12942,7 @@
     // GAME MENU is the player's way out - its pill and its panel (resume, the options, "Skip the tutorial", the main menu) are
     // never held; before this the menu's skip row could only be reached by FLYDIY_MENU.act, never by a click
     if (t.closest('#gmMenu, #gmPanel')) return;
+    if (t.closest('#welcome')) return;   // GL-LOSS (10 Dec): the lost graphics card's message is never held - its button is the only way on
     // (the shared card drag, card_drag.js FLYDIY_DRAG - the user's rule of 25 Oct: every in-game card draggable: a press
     // or a double-click on a card's handle moves the card, never a control in it; its clicks stay held)
     if ((ev.type === 'pointerdown' || ev.type === 'dblclick') && t.closest('.cdHandle') && !t.closest('button, a, input, select, textarea, label, [data-nodrag]')) return;
@@ -13024,6 +13072,8 @@
     // (the skip hands the aeroplane to the autopilot, as every flight starts: the hand is one toggle away)
     try { if (manual && typeof setManual === 'function') setManual(false, 'skip'); } catch (e) {}
     try { destId = H.id; } catch (e) {}
+    // WS-255 (9 Dec, walk 4): the ladder opens on the approach card (79_story storyLadderStep's jump), not the take-off's
+    try { if (stLad) { storyLadderReset(); stLad.jump = true; } } catch (e) {}
     // (the pilot flies its own plan from its own final; no flip, A0 27 Oct)
     stSkipLast = { way, by: wayBy, again: wayAgain };
     return { ok: true, why: '', final: H.id, pose: P, way };
@@ -13062,7 +13112,12 @@
   // the pill at the bottom edge (the garage's look, never centred): T1 only, in the shed, on the stand and in flight
   function storySkipSync() {
     if (!STORY_PAGE || typeof document === 'undefined' || !document.body) return;
-    const s = stLive(), on = !!(s && !s.open && s.beat === 'T1' && !stIntroWas);
+    // WS-255 (9 Dec, walk 4): the pill stood on in the air after the skip had put the aeroplane on its final - a second
+    // press cut it back to the final. Off once the flight is on its way in (the ladder's approach and landing phases): a
+    // skip has nothing left to skip there, the skipped flight and a flown one alike. A Restart (fullReset) brings it back
+    let late = false;
+    try { late = !inGarage && !!ap && STORY_LADDER.some(c => (c.id === 'approach' || c.id === 'landing') && c.at.includes(ap.phase)); } catch (e) {}
+    const s = stLive(), on = !!(s && !s.open && s.beat === 'T1' && !stIntroWas && !late);
     if (!stSkipEl && !on) return;
     if (!stSkipEl) {
       stSkipEl = document.createElement('button');
@@ -14112,6 +14167,227 @@
   function crowdThen(fn) { if (CRW.on && (CRW.pending || (CRW.M && CRW.M.busy()))) CRW.after = fn; else fn(); }
   if (typeof window !== 'undefined') window.FLYDIY_CROWD = () => ({ on: CRW.on, pending: CRW.pending, waiting: !!CRW.after,
     seats: [...CRW.seats.keys()], stats: CRW.M ? Object.assign({}, CRW.M.stats) : null, fadeMs: CRW.fadeMs, warmMs: CRW.warmMs });
+  // ---- WS-258 (the Steam art, the user 7 Dec: "loading at a dock, passengers boarding, cargo being loaded ... We can try
+  // on land as well"): A SAVED SCENE THE USER LOADS AND RE-SHOOTS LIVE. ?scene=dock: the flight's aeroplane (a floating
+  // build: floats or a hull) MOORED along Cedar Harbour's seaplane float (mk_mf_air, beside mk_sea), engine off, its door
+  // side to the float; cargo on the float's deck (crates on a pallet, a handtruck and its man, bags, the luggage by the
+  // door); its passengers walking the deck to the door, the crowd's own board (crowd.js) on a path laid on the deck.
+  // ?scene=apron: the same at the stand on land (the crowd's own route from the hangar door; the cargo by the door).
+  // &freeze=N holds the walkers N seconds into the walk (the same moment, every load). Nothing else changes: no scene,
+  // no code path taken. THE FLOAT'S FRAME is the fixture's site row (tools/fixtures/island_jolene.json mk_mf_air, the
+  // 'seaplane float' preset with the site's P) - GATE SCENES re-reads it, so a moved float turns it red, not the picture.
+  const SCN = { kind: null, phase: 0, t0: 0, walkT: 0, freeze: null, moor: null, props: [], deck: null, waitN: 0 };
+  try {
+    const m = /[?&]scene=(dock|apron)(&|$)/.exec(window.location.search || '');
+    SCN.kind = m ? m[1] : null;
+    const f = GFN('freeze', null); SCN.freeze = f == null ? null : +f;
+  } catch (e) {}
+  // the float: its site (world x, z, yaw), its deck (the item's own frame, x along it, +z the flank with the pile guides,
+  // drawn turned half round - scYaw below), the fingers (-5 on +z, 11 on -z, +- 0.8), the deck 0.42 over the water
+  const SCENE_DOCK = { site: { x: -3351, z: -9114, yaw: -2.3213 }, L: 26, W: 3.2, freeboard: 0.42,
+    fingers: [{ x: -5, z0: 1.6, z1: 14.6, w: 1.6 }, { x: 11, z0: -14.6, z1: -1.6, w: 1.6 }],
+    // THE BERTH (9 Dec, the float as it is drawn): the +z finger's +x side, out in open water. The seaplane base's trestle
+    // (mk_mp_air, its deck 2.5-3.5 m up) crosses the main float on the diagonal, over the -z finger's root and the main
+    // float's flanks (8 Dec: a high wing moored under it capsized); the +z finger is clear of it beyond z 4. A deck edge in
+    // the float's frame: o its point at s 0, u along it, n outward (to the water), `at` the station the CG stands abreast,
+    // s the edge's run; the walk comes along the main float clear of the trestle (via, float-local points) and up the
+    // berth's lane (laneD: the lane's d, inboard < 0) - on the finger's far half: a guide pile stands on its near half at
+    // the root (x -5.0 .. -4.2, z 1.2 .. 3.0 in the collider), and the main float's flank piles reach z 1.0
+    berth: { o: [-4.2, 1.6], u: [0, 1], n: [1, 0], at: 9, s: [0, 13], laneD: -1.2, via: [[2.5, 0.6], [-5.4, 0.6]] },
+    clear: 0.60,             // its hull / floats this far off the DRAWN edge: the float's collider (1 m cells on the item's
+                             // lattice) runs 0.4 m past it - at 0.30 the floats sat in it and were shoved up the side (8 Dec)
+    // the cargo, deck-local (x along, z across: +-1.6 the flanks), on the main float's +x reach out from under the trestle
+    // and off the walkers' lane
+    cargo: [['pallets_stack', 6.4, 0.7, 0.2], ['crate_wood_a', 7.9, 0.8, 1.4], ['crate_wood_b', 7.7, -0.1, 0.6],
+            ['bags_stack', 5.2, -0.6, 0.0], ['handtruck', 9.8, -0.9, 2.2], ['crate_wood_a', 9.4, 0.2, 0.3],
+            ['person_john', 10.4, -0.3, -1.9], ['drum_steel', 4.8, 1.1, 0.0], ['box_cardboard', 8.6, 1.2, 0.9]],
+    luggage: [['load_suitcase', 0.9, 0.0], ['load_fishbox', 1.5, 0.5], ['load_tote', 1.2, -0.6]] };   // by the door: along, across
+  // (9 Dec, the GPU still: the luggage stood on the water, the finger on the aeroplane's far side) THE FLOAT IS DRAWN TURNED HALF
+  // ROUND: placeSite (src/core/27_premises.js) stands a site's item at at.yaw + PI + item.yaw - the scene's frame is the
+  // drawn float's (scYaw), `site` the record's (GATE SCENES reads the turn off placeSite's source)
+  const scDock = SCENE_DOCK, scYaw = scDock.site.yaw + Math.PI, scC = Math.cos(scYaw), scS = Math.sin(scYaw);
+  // _pier_fixture.js's convention: world = (x + lx c + lz s, z - lx s + lz c); local = (dx c - dz s, dx s + dz c)
+  const scToW = (lx, lz) => [scDock.site.x + lx * scC + lz * scS, scDock.site.z - lx * scS + lz * scC];
+  const scToL = (x, z) => { const dx = x - scDock.site.x, dz = z - scDock.site.z; return [dx * scC - dz * scS, dx * scS + dz * scC]; };
+  // the berth's own frame (s along its edge, d out from it to the water): float-local, world, a direction to world, back
+  const scB = scDock.berth;
+  const scBL = (s, d) => [scB.o[0] + scB.u[0] * s + scB.n[0] * d, scB.o[1] + scB.u[1] * s + scB.n[1] * d];
+  const scBW = (s, d) => scToW(...scBL(s, d));
+  const scDirW = v => [v[0] * scC + v[1] * scS, -v[0] * scS + v[1] * scC];
+  const scToB = (x, z) => { const l = scToL(x, z), a = l[0] - scB.o[0], b = l[1] - scB.o[1]; return [a * scB.u[0] + b * scB.u[1], a * scB.n[0] + b * scB.n[1]]; };
+  window.FLYDIY_SCENE_BERTH = { W: scBW, B: scToB };   // (the rig's eyes, in the berth's frame: to the world, back)
+  const scWater = (x, z) => { try { const h = world && typeof world.waterH === 'function' ? world.waterH(x, z) : null; return Number.isFinite(h) ? h : 0; } catch (e) { return 0; } };
+  // the deck's height where a walker stands on it (null off it): the main float and its fingers
+  function sceneDeckY(x, z) {
+    if (SCN.kind !== 'dock') return null;
+    const [lx, lz] = scToL(x, z), D = scDock;
+    const on = (Math.abs(lx) <= D.L / 2 && Math.abs(lz) <= D.W / 2) ||
+               D.fingers.some(f => Math.abs(lx - f.x) <= f.w / 2 && lz >= f.z0 && lz <= f.z1);
+    return on ? scWater(x, z) + D.freeboard : null;
+  }
+  window.FLYDIY_SCENE_DECK = sceneDeckY;   // (the crowd's ground below; the rig's read)
+  function scenePlace(o) { return (SIMW && SIMW.place(o)) || Promise.resolve(SIM_HOST.place(sim, o)); }
+  // (8 Dec, drafts 3-4) the page's copy of a worker sim is no reading of a placement (draft 3 read the old pose at once,
+  // draft 4 three frames on still 2.44 m off): the CG and the nodes come back WITH the placement. Inline, the sim itself
+  const got0 = r => (r && r.cg) ? r.cg : (r || sim.cgPos());
+  function sceneEngineOff() { if (sim && sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' }); if (sim && sim.ctl) sim.ctl.thr = 0; }
+  // the cabin door's foot and its outward side, the crowd's own reading (crowdRoute: -x in the crew's frame, 1.3 m out)
+  function sceneDoor() {
+    const M = model;
+    if (!M || !M.grp || !M.data || !M.data.cageM) return null;
+    M.grp.updateMatrixWorld(true);
+    const Wm = new THREE.Matrix4().multiplyMatrices(M.grp.matrixWorld, new THREE.Matrix4().set(...M.data.cageM));
+    const r = M.data.people && M.data.people[0], t = r && r.figM ? [r.figM[12], r.figM[13], r.figM[14]] : [0, 0, 0];
+    const W = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(Wm);
+    const c = W(0, t[1], t[2] - 0.6), d = W(-1.3, t[1], t[2] - 0.6), nz = W(0, t[1], t[2] + 0.4);
+    const ol = Math.hypot(d.x - c.x, d.z - c.z) || 1, fl = Math.hypot(nz.x - c.x, nz.z - c.z) || 1;
+    return { c: [c.x, c.z], d: [d.x, d.z], out: [(d.x - c.x) / ol, (d.z - c.z) / ol], fwd: [(nz.x - c.x) / fl, (nz.z - c.z) / fl] };
+  }
+  // the props: placed as the premises place theirs (props.js propPlace), on the deck or the ground; a key the page's
+  // registry lacks is skipped (said once)
+  function sceneProp(key, x, z, ry, y) {
+    if (typeof propPlace !== 'function' || typeof PROP_REG === 'undefined' || !PROP_REG.props[key]) { console.warn('flyDiy (scene): no prop ' + key); return; }
+    const g = propPlace(THREE, key, x, z, ry || 0, y);
+    g.name = 'scene:' + key;
+    scene.add(g); SCN.props.push(g);
+  }
+  function sceneClear() { for (const g of SCN.props) if (g.parent) g.parent.remove(g); SCN.props = []; SCN.phase = 0; SCN.moor = null; SCN.moorLog = null; }
+  // the roll-out (crowdStart's turn): the scene takes the crowd's place
+  function sceneStart() {
+    sceneClear(); crowdStop(false);
+    if (!SCN.kind || !model || !model.grp) return false;
+    if (SCN.kind === 'dock' && !(sim && sim.hydro)) { console.warn('flyDiy (scene): ?scene=dock wants a floating build - the apron instead'); SCN.kind = 'apron'; }
+    SCN.phase = 1; SCN.waitN = 0; SCN.walkT = 0;
+    crowdPrep().catch(() => {});
+    return true;
+  }
+  // the scene's frame (after the screen lifts, the aeroplane drawn where the solver has it): 1 moor, 2 dress + walk, 3 hold
+  function sceneTick(dt) {
+    if (!SCN.phase || inGarage || rollHold) return;
+    if (SCN.phase === 1) {
+      if (!crowdPlaced()) return;
+      SCN.phase = 1.5;
+      (SCN.kind === 'dock' ? sceneMoor() : Promise.resolve()).then(() => { SCN.phase = 2; SCN.waitN = 0; },
+        e => { console.warn('flyDiy (scene): could not moor -', e && e.message); SCN.phase = 0; });
+      return;
+    }
+    if (SCN.phase === 2) {
+      // a few frames for the drawn group to follow the placement, then the door is read where it is drawn. The mooring is
+      // held HERE only (put back, positions, no velocity, past 10 cm), before anyone walks: a put-back once the aeroplane
+      // rests against the float teleported it into the contact it was resting on (the 8 Dec draft: the floatplane broke up)
+      // (draft 4: the page's mirrored CG is no measure of whether to - the put-back is made every time, and the sim that
+      // owns the aeroplane moves it by its own CG: nothing when it is there)
+      if (++SCN.waitN === 6 && SCN.moor && sim) {
+        const m = SCN.moor;
+        scenePlace({ at: [m.at[0], null, m.at[2]], zeroV: true }).then(r => { if (SCN.moorLog) { const c = got0(r); SCN.moorLog.cg2 = [c[0], c[2]]; } });
+      }
+      if (SCN.waitN < 12) return;
+      SCN.phase = 3;
+      sceneDress();
+      return;
+    }
+    if (SCN.phase === 3) SCN.walkT += dt;
+  }
+  // MOOR: engine off, along the berth (the door side to the deck), abreast its station with its hull or floats `clear`
+  // off the deck's edge (the placed nodes' reach toward it)
+  function sceneMoor() {
+    const D = scDock, B = scB;
+    sceneEngineOff();
+    const u = scDirW(B.u);                                   // along the berth, world
+    const n = scDirW(B.n);                                   // its edge's outward normal (to the water), world
+    const dr = sceneDoor();
+    // which way along: the door must face the deck (out = -n). The door's side about the nose (the sign of fwd x out) is
+    // the airframe's own, so the heading is u when u x (-n) has that sign, else -u
+    let want = u;
+    if (dr) {
+      const sDoor = dr.fwd[0] * dr.out[1] - dr.fwd[1] * dr.out[0], sU = u[0] * (-n[1]) - u[1] * (-n[0]);
+      if (sDoor * sU < 0) want = [-u[0], -u[1]];
+    }
+    // (8 Dec) A FRESH AEROPLANE AT THE MOORING'S HEADING, not the settled one turned: a whole-airframe rotation of a live,
+    // settled sim broke the floatplane up (the first two drafts; headless, the Twin busher turned 2.6 rad: 560 members
+    // broken in 2 s). The game's own start pose (placeAtAerodrome: a strip's heading, the nose along (cos hdg, sin hdg)) on
+    // a reset sim at the water there, placed twice: once to read how far its floats reach toward the float, once 'clear'
+    // off the flank by that reach
+    const hdg = Math.atan2(want[1], want[0]);
+    const w0 = scBW(B.at, 3), P0 = { hdg, x: w0[0], z: w0[1], y: scWater(w0[0], w0[1]) };
+    // (8 Dec, draft 4) the nodes and the CG come back WITH the placement (withP): the page's mirror of a worker sim, read
+    // three frames on, still stood 2.44 m off - the mooring is measured on the sim that was placed, never on its copy
+    const got = r => (r && r.cg && r.p) ? r : { cg: r || sim.cgPos(), p: sim.p };
+    return scenePlace({ pose: P0, withP: true }).then(r => {
+      sceneEngineOff();
+      // the CG against the spawn (a pose places the design origin, the CG stands off it) and the reach toward the float of
+      // every node under the deck's height + 1 m (the floats, the hull, a low wing's tip)
+      const G = got(r), p = G.p, N = sim.n, c = G.cg, off = [c[0] - P0.x, c[2] - P0.z];
+      // reach: the least d (the berth's frame) of those nodes - the nearest the deck's edge any of them comes
+      let reach = Infinity;
+      for (let i = 0; i < N; i++) { if (p[i * 3 + 1] > P0.y + D.freeboard + 1.0) continue;
+        reach = Math.min(reach, scToB(p[i * 3], p[i * 3 + 2])[1]); }
+      const cb = scToB(c[0], c[2]), dz = Number.isFinite(reach) ? D.clear - reach : 0;
+      const at1 = scBW(B.at, cb[1] + dz);
+      SCN.moor = { at: [at1[0], 0, at1[1]] };
+      SCN.moorLog = { hdg, P0: [P0.x, P0.z], cg0: [c[0], c[2]], off, reach, dz, at: [at1[0], at1[1]] };
+      return scenePlace({ pose: { hdg, x: at1[0] - off[0], z: at1[1] - off[1], y: P0.y } }).then(r2 => {
+        sceneEngineOff();
+        const c2 = got(r2).cg; SCN.moorLog.cg1 = [c2[0], c2[2]];
+      });
+    });
+  }
+  // DRESS: the cargo, the luggage by the door, then the walk
+  function sceneDress() {
+    const D = scDock, dr = sceneDoor();
+    if (SCN.kind === 'dock') {
+      const yD = scWater(scDock.site.x, scDock.site.z) + D.freeboard;
+      for (const [k, lx, lz, ry] of D.cargo) { const w = scToW(lx, lz); sceneProp(k, w[0], w[1], scYaw + ry, yD); }
+      if (dr) {
+        const B = scB, db = scToB(dr.d[0], dr.d[1]), yB = scYaw - Math.atan2(B.u[1], B.u[0]);
+        for (const [k, a, b] of D.luggage) { const w = scBW(db[0] + a, -(0.5 + b * 0.5)); sceneProp(k, w[0], w[1], yB + 0.3 * b, yD); }
+        // the path: along the main float from its +x end (via), down the berth's lane abreast the door, then across to the
+        // edge at the door; at the door they face the aeroplane (the edge's outward normal: crowd.js's face = atan2 of it)
+        const sd = Math.max(B.s[0] + 0.5, Math.min(B.s[1] - 0.5, db[0])), nW = scDirW(B.n);
+        const path = B.via.map(v => scToW(v[0], v[1])).concat([scBW(sd, B.laneD), scBW(sd, -0.25)]);
+        sceneWalk(path, Math.atan2(nW[0], nW[1]));
+      }
+    } else if (dr) {
+      // the apron: the cargo 3-6 m aft of the door and out, on the ground; the walk is the crowd's own route
+      const g = (x, z) => (world && typeof world.terrainH === 'function' ? world.terrainH(x, z) : 0);
+      const P = (a, b) => [dr.d[0] + dr.out[0] * a + dr.fwd[0] * b, dr.d[1] + dr.out[1] * a + dr.fwd[1] * b];
+      const yaw = Math.atan2(dr.fwd[0], dr.fwd[1]);
+      const ap = [['pallets_stack', 2.6, -4.2, 0.2], ['crate_wood_a', 2.4, -3.0, 1.1], ['handtruck', 1.6, -2.0, 2.0],
+                  ['person_john', 2.2, -1.4, -1.9], ['load_suitcase', 0.6, 0.8, 0.0], ['load_fishbox', 0.9, 1.4, 0.4]];
+      for (const [k, a, b, ry] of ap) { const w = P(a, b); sceneProp(k, w[0], w[1], yaw + ry, g(w[0], w[1])); }
+      const R = crowdRoute(3);
+      sceneWalk(R.path, R.face);
+    }
+  }
+  // THE WALK: the crowd's board, on the scene's path, with seats nobody sits in (the figures fade at the door); the
+  // ground under them is the deck where there is one. Three of the cast (crowdPax: the passenger pool, seeded 'scene')
+  function sceneWalk(path, face) {
+    crowdPrep().then(() => {
+      if (!window.CROWD || inGarage) return null;
+      if (!CRW.M) CRW.M = window.CROWD.make(THREE, {
+        scene,
+        ground: (x, z) => { const d = sceneDeckY(x, z); return d != null ? d : (world && typeof world.terrainH === 'function' ? world.terrainH(x, z) : 0); },
+        eye: () => camera.position,
+        seatFade: () => {},
+        compile: gs => Promise.all(gs.map(g => (typeof renderer.compileAsync === 'function' ? renderer.compileAsync(g, camera, scene) : null))),
+      });
+      const keys = crowdPax(3, null, 'scene') || [];
+      const seats = [0, 1, 2].map(i => ({ seat: 'scene:' + i, key: keys[i] || null }));
+      return CRW.M.board({ path, face, seats, line: {}, seed: 'scene' });
+    }).catch(e => console.warn('flyDiy (scene): the passengers could not walk -', e && e.message));
+  }
+  // the walkers' clock: held at &freeze=N seconds into the walk
+  const sceneCrowdDt = dt => (SCN.phase === 3 && SCN.freeze != null && SCN.walkT >= SCN.freeze) ? 0 : dt;
+  // (the rig's read: `drift` is the CG's horizontal distance from the mooring now, `up` the aeroplane's up axis - upright 1,
+  // `fwd` its nose in plan and `along` the berth's run in the world: moored, |fwd . along| ~ 1)
+  window.FLYDIY_SCENE = () => ({ kind: SCN.kind, phase: SCN.phase, walkT: SCN.walkT, freeze: SCN.freeze, moor: SCN.moor,
+    moorLog: SCN.moorLog || null,
+    drift: (() => { try { const c = sim.cgPos(), m = SCN.moor; return m ? Math.hypot(c[0] - m.at[0], c[2] - m.at[2]) : null; } catch (e) { return null; } })(),
+    up: (() => { try { return sim.axes()[1][1]; } catch (e) { return null; } })(),
+    fwd: (() => { try { const x = sim.axes()[0], L = Math.hypot(x[0], x[2]) || 1; return [-x[0] / L, -x[2] / L]; } catch (e) { return null; } })(),
+    along: scDirW(scB.u),
+    props: SCN.props.map(g => g.name), door: (() => { try { return sceneDoor(); } catch (e) { return null; } })(),
+    dock: { site: scDock.site, toW: (lx, lz) => scToW(lx, lz) } });
   // G2404 (SEATS-OUT) -> G2715 (CREW-SEATS): the chairs the accepted load took out are the crew layer's to leave out
   // (fsCrewWant's `out`): built off the layer, absent on the stand and from the join's snapshot, so from the flown mesh.
   // THE DRAWING'S SYNC (the 700 ms entry tick, an accept, a roll-out, a stop): build the group when the load changes,
@@ -16238,7 +16514,9 @@
     for (const k of ['rpm', 'rpmEng', 'thrustPer']) { const a = o[k]; if (a && a.length) for (let i = 0; i < a.length; i++) a[i] = 0; }
   }
   function enterGarage() {
+    wreckSunkShow();                   // WS-174: a sunk wreck's aeroplane stands again in the shed
     crowdStop(false);                  // G2970: the stand's passengers seated, the start that waited on them dropped
+    sceneClear();                      // WS-258: the scene's cargo stays outside
     if (CAREER_DEV) missionLiveEnd();  // MISSIONS-LIVE: nothing tracked, nothing drawn in the shed
     parkedFlush();
     // G1490 (HYBRID-TRIPS): the flown model back AT REST on its bake - the hybrid's t is the flight's, and a model left in
@@ -16595,7 +16873,7 @@
     if (typeof placeIndicators === 'function') placeIndicators();   // AIDS-GARAGE: the shed's marks stay in the shed
     playerFlightStart();               // PREM-S2: the airframe this flight flies, measured as it rolls out
     fsFlightStart();                   // G2400 (FREIGHT-STRAP): the accepted load aboard (the masses before the reset below)
-    crowdStart();                      // G2970 (CHARACTERS): whoever is aboard walks out to the door first
+    if (!sceneStart()) crowdStart();   // G2970 (CHARACTERS): whoever is aboard walks out to the door first (WS-258: a ?scene= walks its own)
     certKick();                        // G1831: stamped now if the roll-out's request has landed (or the build was flown before)
     envAway = true;                    // C0c: the room's probe waits for the way back (bakeHangarEnv)
     if (hangar && hangar.polishHide) hangar.polishHide();   // G3534c: the next entry's passes draw no outside polish
@@ -16653,6 +16931,11 @@
     // moving): 3.67 MB a frame on the Cub in GATE FRAMECOST once B9's roll-out stopped holding a screen over the stand
     // (the transient ran out under the old screen) and B10's shot left the shed's pose in the linkage (flap 0.67)
     if (model && model.link && typeof model.link.snap === 'function') model.link.snap(sim.ctl);
+    // G1119's rule AT THE CUT ITSELF (world-bench-3, 9 Dec): the reveal places the eye, but the trip's world steps run between this
+    // cut and the reveal, and the first frame in that gap updated the world from the SHED's camera (-9, 4, -7; the stand ~640 m off).
+    // When the forest's every-12th-update queue pass fell on it, 16 chunks at the ring's edge were built and kept (R_DROP is 700 m
+    // past R_ACT): +5 impostor draws at the stand. The eye goes round the aeroplane now, as this frame's own camera pass would put it
+    { const c = cgFinite(sim.cgPos()); target.set(c[0], c[1], c[2]); placeCamera(); }
   }
   let frameWait = null, holdRender = false, worldPrelink = null;
   // NEW-PLANE (3 Nov): AN OPAQUE PANEL OVER THE SHED HOLDS ITS FRAMES. The full-screen new-aeroplane chooser covers the
@@ -18078,6 +18361,7 @@
     rollInScreen();
   };
   function fullReset() {
+    wreckSunkShow();                     // WS-174: the sunk wreck's aeroplane stands again
     { const DM = driveOn(); if (DM) { DM.restart(); return; } }   // TOW-LAUNCH: Restart puts the car back where it started
     { const T = towOn(); if (T) T.towStop(); TOWS.busy = false; TOWS.failed = null; }   // (a tow is laid out again once the flight starts)
     if (inGarage) return enterGarage();   // Reset in the garage means back to the stand
@@ -23397,7 +23681,10 @@
         // too (DMG.rest: every node at rest, 30_solver.js dmgOver) - it waited for the debris bodies only, so a part
         // flung off or the halves of a break-up in the air froze where they were 3 s after the over
         const tw = sim.t - crashWatch.t, still = !D || D.rest != null || (tw > WATCH_PIECES && !D.fall) || tw > WATCH_FALL;
-        if (crashWatch.rest == null && ((settled || tw > WATCH_REST) && still)) crashWatch.rest = sim.t;
+        // WS-174: a sinking wreck holds the watch until it is out of sight; sunk, it is hidden and the watch closes at once
+        const sunk = !!(D && D.sunk != null), sinking = !!(D && D.sinking) && tw < WATCH_SINK;
+        if (sunk && !wreckSunkHid && model && model.grp && model.grp.visible) { model.grp.visible = false; wreckSunkHid = model.grp; }
+        if (crashWatch.rest == null && (sunk || ((settled || tw > WATCH_REST) && still && !sinking))) crashWatch.rest = sim.t;
         if (crashWatch.rest != null && sim.t - crashWatch.rest >= WATCH_HOLD) {
           endFlight(up ? 'broke-up' : 'crashed');
           $('phName').textContent = crashWord(D, up) + ' — RESET';
@@ -23440,7 +23727,8 @@
       if (hangar.polishFollow) hangar.polishFollow(camera, renderer, hangarScene, aa && aa.target ? aa.target() : null);   // G3534b: the polish's outside, only from outside (W6d: compiled for the room's target)
     }
     if (FR) FR.lap(FR.S.world);        // G620: the world's update (its premises, cover ring and fill pushed apart)
-    if (CRW.M && !inGarage) crowdTick(rollHold || (typeof window !== 'undefined' && window.FLYDIY_HELD) ? 0 : fdt);   // G2970: the passengers
+    if (SCN.phase && !inGarage) sceneTick(fdt);   // WS-258: a ?scene= moors, dresses and walks
+    if (CRW.M && !inGarage) crowdTick(rollHold || (typeof window !== 'undefined' && window.FLYDIY_HELD) ? 0 : sceneCrowdDt(fdt));   // G2970: the passengers
     // G1100 (POSE-SMOOTH): FROM HERE TO THE RENDER THE SIM'S POSITIONS ARE THE DRAWN ONES - between the last two steps,
     // at the frame clock's alpha (POSE_LERP above; restored below the render). In the world only, the page's own flight
     // (the worker's view interpolates itself), and a pause holds the alpha it had
@@ -24495,6 +24783,16 @@
       .then(() => compileDepthVariants(hangarScene, true, dress))
       .catch(e => console.warn('garage lights prep:', e && e.message));
   };
+  // FREEZE A (?garagewarm=1, off by default - LAB's note): the room's programs drawn once into the frame's own target (and
+  // the shadow pass's), so ANGLE builds their draw-time variants under the screen, not in the reveal's frame
+  const GARAGE_WARM = LABQ('garagewarm=1');
+  function garageWarmDraw() {
+    const tgt = aa && aa.target ? aa.target() : null, t0 = performance.now();
+    return warmDrawSliced(hangarScene, tgt, null, null, null)   // (no label: a label drives BOOT.phase('frames'), the world's step)
+      .then(k => warmDrawSliced(hangarScene, tgt, null, null, null, { shadow: true })
+        .then(s => { window.FLYDIY_GARAGE_WARM = { drawn: k, shadow: s, ms: Math.round(performance.now() - t0) }; }))
+      .catch(e => console.warn('garage warm draw:', e && e.message));
+  }
   bootStep('compile', 'compiling the shaders', 14, () => {
     shedCompileStarted = true;   // G1999b: from here a new light set preps (GARAGE_LIGHTS_PREP)
     const done = () => { envDeferred = false; if (envDirty || !envPM) { envDirty = false; bakeHangarEnv(); } if (hangar && hangar.bakeGroundShadow) hangar.bakeGroundShadow(renderer, hangarScene); };
@@ -24522,6 +24820,7 @@
       .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
       .then(() => compileDepthVariants(hangarScene, true)), 'garage'))   // G680: its shadow pass and the full-screen passes too
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
+      .then(() => GARAGE_WARM ? garageWarmDraw() : null)   // FREEZE A (?garagewarm=1): the first draws, under this screen
       .then(() => { tripKeys.shedCompile = gfxKey(); })   // B9: the graphics the shed was compiled for (the Fly press re-checks)
       .catch(e => { console.warn('boot compile:', e && e.message); done(); });
   });

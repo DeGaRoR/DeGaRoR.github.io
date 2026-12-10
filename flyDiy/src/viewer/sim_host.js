@@ -831,7 +831,7 @@ function makeSimHost(CORE, init, keptWorld) {
       out: simHostPlain(sim.out, 3, ['hydro']),
       eng: simHostPlain(sim.eng, 3),
       // G1470: the crash's verdict for the page's card (why), once it is one
-      dmg: sim.damage && sim.damage().crashed ? (d => ({ crashed: d.crashed, over: d.over, reason: d.reason, at: d.at, rest: d.rest, fall: d.fall, brokeUp: d.brokeUp || null, propStrike: d.propStrike, members: d.members, breaks: d.breaks })) (sim.damage()) : null,
+      dmg: sim.damage && sim.damage().crashed ? (d => ({ crashed: d.crashed, over: d.over, reason: d.reason, at: d.at, rest: d.rest, fall: d.fall, sinking: !!d.sinking, sunk: d.sunk == null ? null : d.sunk, brokeUp: d.brokeUp || null, propStrike: d.propStrike, members: d.members, breaks: d.breaks })) (sim.damage()) : null,
       fuel: simHostPlain(sim.fuel, 3),
       // G1180 (LOC-SWITCH): a float's tables of vectors (W, dq, per) do not survive the plain copy at depth 2 - they
       // came over as arrays of undefined and the page's spray threw on every frame under the worker (the water taxi
@@ -876,8 +876,28 @@ function simHostDefSig(def) {
 // (C3b, 2026-09-30: every view of a hold at the stand, the aeroplane still rolling). The same writes, made on the sim
 // that flies - the page's own inline, the worker's at once between two of its steps: every node shifted so the CG
 // stands at `at` (a null axis kept) or by `by`, the velocities zeroed (`zeroV`) and / or kicked by `dv`. -> the CG
-function simHostPlace(sim, o) {
+// WS-258 (a saved scene, the user 7 Dec): `turn` (radians) first turns the whole aeroplane about the vertical through its
+// CG - positions and velocities, the same sense as a heading's - so a scene can moor it along a float, not only move it
+function simHostPlace(sim, o, CORE) {
+  // WS-258: A POSE - a fresh aeroplane, the game's own start (placeAtAerodrome: heading hdg, the design origin at x, z, y
+  // over 0), never the live one turned (a whole-airframe rotation of a settled sim broke a floatplane up, 8 Dec). The
+  // worker passes its CORE; the page has the function itself
+  if (o.pose) {
+    const PA = (CORE && CORE.placeAtAerodrome) || (typeof placeAtAerodrome === 'function' ? placeAtAerodrome : null);
+    if (!PA) return null;
+    sim.reset(0); PA(sim, { hdg: +o.pose.hdg || 0, spawn: [+o.pose.x || 0, +o.pose.z || 0], elev: +o.pose.y || 0 });
+    return sim.cgPos();
+  }
   const p = sim.p, v = sim.v, n = sim.n;
+  if (o.turn) {
+    const c0 = sim.cgPos(), ct = Math.cos(o.turn), sn = Math.sin(o.turn);
+    for (let i = 0; i < n; i++) {
+      const x = p[i * 3] - c0[0], z = p[i * 3 + 2] - c0[2];
+      p[i * 3] = c0[0] + x * ct + z * sn; p[i * 3 + 2] = c0[2] - x * sn + z * ct;
+      const vx = v[i * 3], vz = v[i * 3 + 2];
+      v[i * 3] = vx * ct + vz * sn; v[i * 3 + 2] = -vx * sn + vz * ct;
+    }
+  }
   let d = o.by || null;
   if (o.at) { const c = sim.cgPos(); d = [0, 1, 2].map(j => (o.at[j] == null ? 0 : o.at[j] - c[j])); }
   if (d) for (let i = 0; i < n; i++) { p[i * 3] += d[0]; p[i * 3 + 1] += d[1]; p[i * 3 + 2] += d[2]; }
@@ -1031,7 +1051,7 @@ function simHostBody(CORE, SH, port) {
         case 'pause': stopClock(); if (H) publish(0, 0); return;
         // G1096: a rig's placement - at once, at this step boundary (lockstep: after every step the page posted; real
         // time: between two turns), the snapshot published, then the word the page's promise waits for
-        case 'place': { const cg = H ? SH.simHostPlace(H.sim, m) : null; if (H) publish(0, 0); post({ kind: 'placed', id: m.id, cg }); return; }
+        case 'place': { const cg = H ? SH.simHostPlace(H.sim, m, CORE) : null; if (H) publish(0, 0); post({ kind: 'placed', id: m.id, cg, p: m.withP && H ? Array.from(H.sim.p) : undefined }); return; }   // WS-258: withP - the nodes as placed, not the page's mirror a frame or two late
         case 'rate': rate = m.x > 0 ? m.x : 1; if (running) anchor(); return;
         case 'steps': {
           // LOCKSTEP: exactly n steps now, a snapshot after each (`every`) or after the last. `dayBatch` (G815, the

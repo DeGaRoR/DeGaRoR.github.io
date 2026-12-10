@@ -93,6 +93,11 @@ function fromSpec(sy) {
               sw: s.look && LOOK_SW.some(q => q[0] === s.look.sw) ? s.look.sw : 'toggle' };   // G371
   // GEAR-LEVER: the selector's place - in the spec only off its default ('throttle'), so every build keeps its bytes
   if (s.look && LOOK_GEAR.some(q => q[0] === s.look.gear) && s.look.gear !== 'throttle') SY.look.gear = s.look.gear;
+  // WS-252: the battery placed by hand - in the spec only once a row is set (each key its row's), so every build keeps
+  // its bytes
+  { const bp = s.battPlace, o = {};
+    if (bp && typeof bp === 'object') for (const k of BATT_KEYS) if (typeof bp[k] === 'number' && isFinite(bp[k])) o[k] = bp[k];
+    if (Object.keys(o).length) SY.battPlace = o; else delete SY.battPlace; }
   seeded = true;
   if (panelBody) renderPanel();
 }
@@ -127,7 +132,16 @@ function resolve(Pl, billed) {
   // G2802: the lights the build has FITTED, so the breaker panel carries theirs (the cockpit binds the same list)
   const P = Pl || (window.CAGE_UI && window.CAGE_UI.P) || null;
   const lights = P && +P.lightOn ? EXT_LIGHTS.concat(INT_LIGHTS).filter(k => litFitted(P, k)) : [];
-  return C.resolve(S, { lights });
+  // WS-252: a battery placed by hand reads its ring off the built aeroplane (the game's resolved spec): the garage's
+  // spec is not resolved, and without rings nothing is placed (the bench: the bay, as before)
+  const rings = sy.battPlace ? ringSpec() : null;
+  return C.resolve(S, rings ? { lights, rings } : { lights });
+}
+// the built aeroplane's resolved spec (the garage's, GARAGE_SPEC.resolved), the rings a hand-placed battery snaps to
+// (null on the bench, which has no garage)
+function ringSpec() {
+  try { const G = window.GARAGE_SPEC, RS = G && G.resolved ? G.resolved() : null; return RS && RS.cab ? RS : null; }
+  catch (e) { return null; }
 }
 
 // ---- THE ELECTRICS AS TILES (ELEC-SYSTEMS) -------------------------------------------------------------------------
@@ -138,6 +152,63 @@ const ELEC_BLURB = {
   starter: 'the key cranks the engine off the battery; none and the prop is swung by hand',
   vac: 'what spins the vacuum gyros (attitude, heading): a venturi needs airspeed, a pump only the engine',
 };
+// ---- WS-252: THE BATTERY PLACED BY HAND -------------------------------------------------------------------------------
+// Three rows under the battery's tiles (the user via A0, 7 Dec: "garage controls to place the battery by hand ... it must
+// stay on structure the frame can bill, never floating"): spec.systems.battPlace {st, y, x}, each key only once its row
+// is set. The station snaps to a frame ring (genBattPlace, the core's: the rings are known there), the frame bills the
+// battery on that ring's four nodes, the starter cable runs from it, and the box is drawn where it is billed (the
+// engine layer). Absent: the firewall's lower pair, centred - the line it always was. A row's × takes its key off.
+const BATT_KEYS = ['st', 'y', 'x'];
+const BATT_ROWS = [
+  ['st', 'battery station', 'where along the fuselage: the engine bay (the firewall) back to the aft fuselage - it snaps to ' +
+   'the nearest frame ring, where the frame can carry it; the starter cable runs from there to the engine', 0, 0.85, 0.01],
+  ['y', 'battery height', 'on that ring, from its floor (the lower longerons) up to its deck', 0, 1, 0.05],
+  ['x', 'battery side', 'across that ring: the left side, the middle or the right side', -1, 1, 0.05],
+];
+function range(parent, label, title, lo, hi, step, value, fmt, oninput, onchange) {
+  const d = row(parent, label, title);
+  const i = document.createElement('input');
+  i.type = 'range'; i.min = lo; i.max = hi; i.step = step; i.value = value;
+  const v = el('span', 'v', fmt(+value));
+  i.oninput = () => { v.textContent = fmt(+i.value); oninput(+i.value); };
+  i.onchange = () => { onchange(+i.value); };
+  d.appendChild(i); d.appendChild(v);
+  return { d, i, v };
+}
+function battSet(k, v) {
+  if (!SY.battPlace || typeof SY.battPlace !== 'object') SY.battPlace = {};
+  SY.battPlace[k] = v;
+  // a row cleared writes null (garage.js's merge is deep: a key left out would keep its old value); all cleared, the
+  // whole key null - the spec's normaliser takes nulls off, so the built aeroplane is the unplaced one again
+  if (BATT_KEYS.every(q => SY.battPlace[q] == null)) SY.battPlace = null;
+}
+function renderBattPlace(host, R) {
+  const bp = (SY.battPlace && typeof SY.battPlace === 'object') ? SY.battPlace : {};
+  const RS = ringSpec(), BPf = typeof genBattPlace === 'function' ? genBattPlace : null;
+  const ringOf = st => (RS && BPf) ? BPf({ systems: { battPlace: { st } } }, RS) : null;
+  const part = (R.parts || []).find(q => q.key === 'battery'), pl = part && part.place;
+  const fmt = {
+    st: v => { const q = ringOf(v); return q ? 'ring ' + q.i + ' · ' + q.role + ' (' + q.ring.x.toFixed(2) + ' m aft)' : Math.round(v * 100) + ' % aft'; },
+    y: v => v <= 0.001 ? 'on the floor' : v >= 0.999 ? 'at the deck' : Math.round(v * 100) + ' % up',
+    x: v => Math.abs(v) < 0.001 ? 'in the middle' : (v < 0 ? 'left ' : 'right ') + Math.round(Math.abs(v) * 100) + ' %',
+  };
+  const h = el('div', 'r note', pl ? 'placed by hand: ring ' + pl.ring + ', ' + pl.role
+    : bp.st != null || bp.y != null || bp.x != null ? 'placed by hand (the rings are read off the built aeroplane)'
+    : 'as built: low on the firewall, in the engine bay');
+  host.appendChild(h);
+  for (const [k, label, title, lo, hi, step] of BATT_ROWS) {
+    const set = typeof bp[k] === 'number';
+    const val = set ? bp[k] : 0;                  // (as built: the firewall, the floor, the middle)
+    const r = range(host, label, title, lo, hi, step, val, fmt[k], () => {}, v => { battSet(k, v); renderPanel(); commit(); });
+    if (!set) r.v.textContent = 'as built · ' + fmt[k](val);
+    if (set) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = '×'; b.title = 'back to as built (the row\'s key off)';
+      b.onclick = () => { battSet(k, null); renderPanel(); commit(); };
+      r.d.appendChild(b);
+    }
+  }
+}
 // the engine the build carries (the game's spec; the bench has none)
 function elecEngine() {
   try {
@@ -219,6 +290,7 @@ function renderElecTiles(host, C, R, RB) {
                mark: want && want[k] === q ? 'for this engine' : null };
     });
     tileRow(host, ELEC_LABEL[k] || k, ELEC_BLURB[k] || '', opts, R.elec[k], v => { makeCustom(); SY.elec[k] = v; renderPanel(); commit(); });
+    if (k === 'battery' && R.elec.battery !== 'none') renderBattPlace(host, R);
   }
   // THE REFUSALS, here where the electrics are set: dials and radios dead for want of a battery, parts billed that can
   // never work, lights with no power (the top bar's triangle says the last one too)
@@ -446,12 +518,13 @@ function renderPanel() {
   const lay = LAST && LAST.layout;
   if (R.parts && R.parts.length) {
     const AT = { firewallLow: 'on the firewall, low (the engine bay)', engine: 'on the engine\'s accessory case',
-                 panel: 'behind the dash' };
+                 panel: 'behind the dash', ring: 'placed by hand' };
     const inst = row(elec, 'installed', 'each part where the aeroplane carries it, and what it weighs there');
     inst.appendChild(el('span', 'v', R.parts.length + ' parts'));
     for (const q of R.parts) {
-      const d = row(elec, '   ' + q.name, AT[q.at] || q.at);
-      d.appendChild(el('span', 'v', fmtKg(q.kg) + ' · ' + (AT[q.at] || q.at)));
+      const at = q.place ? 'placed by hand: ring ' + q.place.ring + ', ' + q.place.role : (AT[q.at] || q.at);   // WS-252
+      const d = row(elec, '   ' + q.name, at);
+      d.appendChild(el('span', 'v', fmtKg(q.kg) + ' · ' + at));
     }
   }
   if (R.breakers && R.breakers.length) {

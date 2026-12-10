@@ -699,6 +699,11 @@ function statTail(def) {
   if (P.HTL == null || P.HTR == null) return null;
   const free = new Set();
   def.nodes.forEach((n, i) => { if (/^(BM|HT|HF|HR|HB|FIN|VF|VR|VX|TP|F$)/.test(n.tag)) free.add(i); });
+  // G3800 TAILWHEELS (3 Nov): a twin boom's tailwheel hangs from EACH BOOM's tail station (five gear members to the
+  // boom's last two frames). Pinned with the trestles, it clamped both boom tips, and the truss negative below read
+  // the tube's own numbers (rise 0.09 % / roll 0.14 deg against 0.05 / 0.09; the probe at 9 cores: the break is L31c's
+  // TAILWHEELS merge, 8 Dec, * Planes · fleet fixes). It is the tail's own hardware, so it hangs free with the tail
+  if (S.tail.type === 'twinBoom') def.nodes.forEach((n, i) => { if (n.tag === 'TW') free.add(i); });
   const pin = [];
   const reset = () => {
     pin.length = 0;

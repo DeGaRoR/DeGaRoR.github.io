@@ -2256,9 +2256,20 @@ if (!EXT) {
     const sockG = SKIT.fabricGeometry(THREE), sockSt = SKIT.sockState([wc.x, Y_FIELD + SKIT.SOCK2.mastH, wc.z], Math.PI);
     sockSt.V = 10 * 0.514444; SKIT.sockRing(sockSt);
     SKIT.fabricWrite(sockSt, 0, sockG.attributes.position.array, sockG.attributes.normal.array, 0);
-    sockG.computeBoundingSphere();
+    sockG.computeBoundingSphere(); if (sockG.boundingSphere) sockG.boundingSphere.radius += 0.8;   // (room for the flap)
     const sock = new THREE.Mesh(sockG, sockM);
     sock.castShadow = true;
+    // IT FLAPS (LOOK-1, the user 2 Dec: "the windsock has no flapping movement with the wind, feels very artificial"): it was
+    // written once at t 0. Now each drawn frame writes it at the wall clock (the world's sock law, rwy_kit sockShape: the
+    // ripple, the tail's snap, the hunt) in a ~10 kt breeze that breathes - only while the garage draws it, once a frame
+    // (the shadow pass's call is the same frame's), a fabric of ~300 vertices
+    sock.onBeforeRender = () => {
+      const now = performance.now() * 0.001; if (Math.abs(now - (sockSt.tf || -1)) < 0.004) return; sockSt.tf = now;
+      const k = 1 + 0.12 * Math.sin(0.23 * now + 1.1) + 0.08 * Math.sin(0.61 * now);
+      sockSt.V = 10 * 0.514444 * k; sockSt.gust = Math.min(1, Math.max(0, (k - 0.95) * 3));
+      SKIT.fabricWrite(sockSt, now, sockG.attributes.position.array, sockG.attributes.normal.array, 0);
+      sockG.attributes.position.needsUpdate = true; sockG.attributes.normal.needsUpdate = true;
+    };
     put(sock);
     // the boundary, in runs, with the taxiway's gate left open
     const postGeo = new THREE.CylinderGeometry(0.07, 0.07, SITE.fence.h);

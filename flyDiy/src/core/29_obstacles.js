@@ -24,7 +24,8 @@
 // stands and takes down the objects (render_premises.js), move for the
 // traffic. `penetration(rec, px, py, pz, out)` answers a point: null, or the
 // world displacement that takes it out - the smaller of straight up and
-// sideways along the distance field's gradient - which the solver turns into
+// sideways along the distance field's gradient, up only for a node that came
+// from above (WS-193, its sixth argument) - which the solver turns into
 // a spring force per node (the trees' KTn / CTn).
 //
 // Pure: no THREE, browser and node.
@@ -199,7 +200,9 @@ const OBSTACLES = (() => {
     }
     return { x0, z0, g, nx, nz, cells };
   }
-  function penPieces(S, lx, y, lz) {
+  // y0 (WS-193, optional): the node's previous height in the object's frame - an up-facing face (ny > 0.5) is a way out
+  // only for a node that came from above that piece's box, a down-facing one only for a node that came from under it
+  function penPieces(S, lx, y, lz, y0) {
     const L = S.pieces, G = S.grid;
     let C = null;
     if (G) {
@@ -219,10 +222,12 @@ const OBSTACLES = (() => {
       if (!inBox(pc.bb, lx, y, lz) || sdist(pc, lx, y, lz) > 0) continue;
       any = true;
       const P = pc.planes, grounded = pc.bb[1] < 0.25;
+      const noUp = y0 !== undefined && y0 < pc.bb[4], noDown = y0 !== undefined && y0 > pc.bb[1];
       for (let m = 0; m < P.length; m += 4) {
         const depth = P[m + 3] - (P[m] * lx + P[m + 1] * y + P[m + 2] * lz);
         if (depth >= best) continue;
         if (grounded && P[m + 1] < -0.5) continue;              // a thing on the ground never pushes a node into it
+        if ((noUp && P[m + 1] > 0.5) || (noDown && P[m + 1] < -0.5)) continue;   // WS-193: the way out is the way in
         const e = depth + 0.01, qx = lx + P[m] * e, qy = y + P[m + 1] * e, qz = lz + P[m + 2] * e;
         let inner = false;
         for (let j = 0; j < L.length && !inner; j++) if (j !== i && inBox(L[j].bb, qx, qy, qz) && sdist(L[j], qx, qy, qz) < 0) inner = true;
@@ -464,15 +469,25 @@ const OBSTACLES = (() => {
 
   // ---- a point against a placed shape --------------------------------------------------------
   // rec: { x, z, yaw, y0, c, s, shape }. out: [dx, dy, dz] world displacement to be out of it, or null.
+  // WS-193 (the user 6 Dec, the Petrel at a seaplane float: "it just gets on top of the pier, like it tries to hump it,
+  // like it was a soapy slope ... and it ends up capsizing"): THE WAY OUT IS THE WAY IN. `py0` (optional) is where the
+  // node came from: its height on the previous substep (the solver passes +Infinity for a node it pushed UP last
+  // substep - riding a top - and -Infinity for one it pushed DOWN). A node goes UP only if it came from above the top it
+  // is in (a column's hi, a piece's box top), DOWN only if it came from below the bottom (a raised deck's lo, a piece's
+  // box bottom); a node that came in through the side goes out SIDEWAYS. A float's deck stands 0.42 m over the water
+  // and its column was 1 m wide: a hull node 0.2 m into its flank was nearer the deck than the side (0.47 m up, 0.55 m
+  // out) and the hull was pushed up the flank, a slope with no friction, until it rolled over. Without `py0` (the
+  // tools' census, GATE HITBOX's probes) the answer is the old shortest way.
   const MARGIN = 0.05;
-  function penetration(rec, px, py, pz, out) {
+  function penetration(rec, px, py, pz, out, py0) {
     const S = rec.shape;
     const dx = px - rec.x, dz = pz - rec.z;
     if (dx * dx + dz * dz > S.xr * S.xr) return null;
     const lx = dx * rec.c - dz * rec.s, lz = dx * rec.s + dz * rec.c;
+    const ly0 = py0 === undefined ? undefined : py0 - rec.y0;
     if (S.pieces) {
       if (py - rec.y0 > S.top) return null;
-      const q = penPieces(S, lx, py - rec.y0, lz); if (!q) return null;
+      const q = penPieces(S, lx, py - rec.y0, lz, ly0); if (!q) return null;
       const o = out || [0, 0, 0], e = q[3] + MARGIN;
       o[0] = (q[0] * rec.c + q[2] * rec.s) * e; o[1] = q[1] * e; o[2] = (-q[0] * rec.s + q[2] * rec.c) * e;
       return o;
@@ -491,10 +506,13 @@ const OBSTACLES = (() => {
     if (gl < 1e-6) { gx = lx - (S.ox + S.nx * S.cell / 2); gz = lz - (S.oz + S.nz * S.cell / 2); const g2 = Math.hypot(gx, gz) || 1; gx /= g2; gz /= g2; } else { gx /= gl; gz /= gl; }
     const side = -S.d[k] + S.cell * 0.5 + MARGIN;
     const o = out || [0, 0, 0];
+    // WS-193: up only for a node that came from above this column's top, down only for one that came from under its
+    // bottom; one that came in through the side goes out sideways (no py0: either, the shorter)
+    const fromUp = ly0 === undefined || ly0 >= S.hi[k], fromDown = ly0 === undefined || ly0 <= S.lo[k];
     // down only from under something that stands clear of the ground (a deck on posts, a wing): a
     // box on the ground never pushes a node into the ground
-    if (S.lo[k] > 0.25 && down < up && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; return o; }
-    if (up <= side) { o[0] = 0; o[1] = up; o[2] = 0; return o; }
+    if (fromDown && S.lo[k] > 0.25 && (!fromUp || down < up) && down < side) { o[0] = 0; o[1] = -down; o[2] = 0; return o; }
+    if (fromUp && up <= side) { o[0] = 0; o[1] = up; o[2] = 0; return o; }
     // local (gx, gz) -> world through the yaw (world = R(yaw) local: wx = lx c + lz s, wz = -lx s + lz c)
     o[0] = (gx * rec.c + gz * rec.s) * side; o[1] = 0; o[2] = (-gx * rec.s + gz * rec.c) * side;
     return o;
@@ -705,7 +723,7 @@ const TREE_HITS = (() => {
     const t = Array.isArray(tilt) ? Math.max(Math.abs(+tilt[0] || 0), Math.abs(+tilt[1] || 0)) : 0;
     if (!(t > 0) || !bb || !out.length) return out;
     s = s || 1;
-    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * Math.sin(Math.min(t, Math.PI / 2));
+    const lift = 0.5 * Math.max((bb[3] - bb[0]) * s, (bb[5] - bb[2]) * s) * CORE_MATH.sin(Math.min(t, Math.PI / 2));
     for (const q of out) q[4] += lift;
     return out;
   }

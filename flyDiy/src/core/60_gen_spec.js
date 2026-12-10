@@ -323,7 +323,17 @@ const GEN_MATERIALS = {
   //           (MIL-HDBK-17-2 / CMH-17 Vol 2 woven E-glass/epoxy; Hexcel 7781 / Gurit SE 84 datasheets) against a
   //           carbon QI's 45-55 - the UD 135 GPa of the carbon row is a FIBRE-DIRECTION number, kept for GATE FLEX;
   //           rho 1900 (glass 2540 at Vf 0.45 in epoxy 1150-1200); sigY the governing allowable IN COMPRESSION,
-  //           as the row defines it: 0.6 x the laminate's tension (GEN_CRASH.glass), 180 MPa.
+  //           as the row defines it: 300 MPa (GEN_CRASH.glass cy). It was 0.6 x the woven laminate's tension, 180 MPa
+  //           - a QI skin's figure. HULL-B50 (x0.75 on lin, below) then thinned the members ON THE REASONING THAT A
+  //           GLASS STRUCTURE'S BENDING MEMBERS ARE UD SPAR CAPS, and kept the skin's allowable: GATE LOAD's glass
+  //           cantilever broke at 5.7 g, its worst member at 148 % of 180 (8 Dec, * Planes · fleet fixes). A glass
+  //           wing's members are its caps (UD E-glass rovings: the glass glider's spar) and its webs: UD E-glass/epoxy
+  //           compression F1c 620 MPa (FOUND 8 Dec by a web search's summary, the paper itself not read: the control E-glass/epoxy laminate of the NSF-funded SAMPE 2019
+  //           nanofibre study, https://par.nsf.gov/servlets/purl/10096112 - "620 MPa", the unmodified laminate; Daniel &
+  //           Ishai's E-glass/epoxy table, ~600 as recalled, NOT opened here; a generic table, AZoM's
+  //           E-glass/epoxy https://www.azom.com/article.aspx?ArticleID=2453, gives 300 MPa longitudinal: the low end),
+  //           x0.8 for the B-basis and hot-wet knockdown and x0.6 for the caps' share of a member's section
+  //           = 298 -> 300 MPa, the row's own tension figure. Glass stays under carbon (cy 360) and brittle (ecu 0).
   //   lin     x1.3 the carbon row's: a glass structure of the same stiffness needs more laminate (a glass glider
   //           against its carbon successor ~ +20-30 % in wing structure: ASW 19 / ASW 24, LS4 / LS8 class
   //           figures as recalled) - the gauge then follows the design gross as every row's does.
@@ -337,7 +347,7 @@ const GEN_MATERIALS = {
   //   price   below carbon's: the cloth is a tenth the price per kilo, the moulds and the hours are the same.
   glass: {
     name: 'glass + epoxy',
-    phys: { E: 20e9, rho: 1900, sigY: 180e6 },
+    phys: { E: 20e9, rho: 1900, sigY: 300e6 },   // (8 Dec: the spar cap's allowable, above - was 180e6)
     lin:   { fus: 0.38, wing: 0.43, gear: 0.83 },   // (HULL-B50: x0.75 - glassfibre's members ~25 % under alloy's, carbon's ~50 % under glass)
     cover: 3.00,
     k:     { fus: 6.05e5, wing: 1.80e6, gear: 1.55e5 },
@@ -559,7 +569,7 @@ const GEN_CRASH = {
   aluTube:    { ty: 276e6, tu: 276e6 * 42 / 35, etu: 0.06, cy: 276e6, ecu: 0.03, thf: 0.8 },
   carbon:     { ty: 600e6, tu: 600e6,           etu: 0,    cy: 360e6, ecu: 0,    thf: 0,
                 scat: 0.10, fitE: 0.5, tauC: 0.9e6, cC: 0.0095, tS: 0.0006 },
-  glass:      { ty: 300e6, tu: 300e6,           etu: 0,    cy: 180e6, ecu: 0,    thf: 0,
+  glass:      { ty: 300e6, tu: 300e6,           etu: 0,    cy: 300e6, ecu: 0,    thf: 0,   // (8 Dec: cy 180e6 -> 300e6, GEN_MATERIALS.glass)
                 scat: 0.10, fitE: 0.5, tauC: 0.9e6, cC: 0.0095, tS: 0.0008 },
   // (WEIGHT STUDY L4: the soft shell's 7075-T6 poles, MMPDS as recalled - 503 / 572 MPa, 11 % elongation; a pole FOLDS
   //  a long way before it tears: thf 1.0)
@@ -2634,24 +2644,139 @@ const GEN_SYSTEMS_SIDES = ['pilot', 'centre'];
 // breakers are 30 g each and left out, so the number does not depend on the lights the caller names) plus the wire.
 // Lengths from the spec: the engine's station (the firewall is x = 0; a pusher's engine aft of it), the widest wing's
 // span, the tail arm.
-function genHarnessKg(S, elec, nPowered) {
+// WS-252: `battX` - the station of the ring a battery placed by hand is billed on (genBattPlace); the STARTER cable then
+// runs from it to the engine. The alternator's lead keeps the firewall feed (it charges through the bus). Absent (null /
+// undefined), every number is the one it was.
+function genHarnessKg(S, elec, nPowered, battX) {
   const H = GEN_ELEC.harness.runs, PT = GEN_ELEC_PARTS.bus;
   const eng = S && S.engines && S.engines[0];
   // (lengths to the centimetre: a wire run is an estimate, and the join measures the engine's station to a few 1e-9 m
   // differently from node - GATE JOINPARITY - which an unrounded length carried into every node of the build)
   const cm = x => Math.round(x * 100) / 100;
   const feed = Math.max(H.minFeedM, cm(Math.abs((eng && +eng.x) || 0) + 0.2));
+  const feedSt = (typeof battX === 'number' && isFinite(battX))
+    ? Math.max(H.minFeedM, cm(Math.abs(battX - ((eng && +eng.x) || 0)) + 0.2)) : feed;
   let span = 0;
   for (const w of (S && S.wings) || []) if (w && +w.span > span) span = cm(+w.span);
   const arm = cm((S && S.fuselage && +S.fuselage.tailArm) || 0);
   const st = GEN_ELEC.starter[elec.starter], al = GEN_ELEC.alternator[elec.alternator];
   let w = 0;
-  if (st && st.cableKgM) w += 2 * feed * st.cableKgM;
+  if (st && st.cableKgM) w += 2 * feedSt * st.cableKgM;
   if (al && al.cableKgM) w += (feed + 0.4) * al.cableKgM;
   w += nPowered * 2 * H.loadRunM * H.loadKgM;
   w += 2 * (span / 2) * 2 * H.navKgM + (arm + 0.5) * 2 * H.navKgM + 2 * (span / 6 + 1) * 2 * H.landKgM;
   const bus = PT.kg + PT.perBreaker * (nPowered + (al && al.A > 0 ? 1 : 0));
   return +(bus + H.install * w).toFixed(3);
+}
+// THE FUSELAGE'S RINGS (WS-252), one home: the frame builds its stations from these (61_gen_frame genLattice, section
+// 1) and the systems resolve reads the ring a hand-placed battery is billed on. On a RESOLVED spec (cab.len,
+// fuse.boxRear, fuse.tailArm filled). Rings 0..2 are firewall / cabin front / cabin rear; a cabin longer than
+// GEN_RULES.cabBayMax gets evenly spaced rings between its front and rear (G3504); then the box end (boxRear) when a
+// cargo bay lengthens the box, and the tail bays evenly to the tail arm.
+// (the cabin's sub-rings: how many full-section rings stand between its front and rear)
+function genRingCabSub(S) {
+  const R = GEN_RULES, cab = S.cab || S.cabin;
+  return (R.cabBayMax > 0 && cab.len > R.cabBayMax + 1e-6) ? Math.ceil(cab.len / R.cabBayMax - 1e-9) - 1 : 0;
+}
+function genRingXs(S) {
+  const cab = S.cab || S.cabin, fu = S.fuse || S.fuselage;
+  const cabRear = cab.noseGap + cab.len;
+  const boxRear = fu.boxRear;                 // cabin + cargo bay: full section
+  const xs = [0, cab.noseGap, cabRear];
+  const nCabSub = genRingCabSub(S);
+  for (let k = nCabSub; k >= 1; k--) xs.splice(2, 0, cab.noseGap + cab.len * k / (nCabSub + 1));
+  if (boxRear > cabRear + 1e-6) xs.push(boxRear);
+  for (let i = 1; i <= fu.tailBays; i++)
+    xs.push(boxRear + (fu.tailArm - boxRear) * i / fu.tailBays);
+  return xs;
+}
+// ...and each ring's section {x, w (half width), yb (floor), yt (deck)}, the frame's own (moved here unchanged, WS-252)
+function genRingST(S, xs) {
+  const cab = S.cab || S.cabin, fu = S.fuse || S.fuselage;
+  const SHP = GEN_SHAPES[fu.shape] || GEN_SHAPES.straight;
+  const boxRear = fu.boxRear;
+  // G54.1: when the join measured the boom PROFILE, the aft stations take
+  // their section from it, row-interpolated by the same normalised t — the
+  // built boom's own heights, section by section, instead of the family
+  // exponent. The user's prescription verbatim: mains fixed, tailwheel
+  // measured, "adjust the height of every section of the boom".
+  const PROF = Array.isArray(fu.profile) && fu.profile.length >= 2
+             ? fu.profile : null;
+  const profAt = t0 => {
+    let a = PROF[0], b = PROF[PROF.length - 1];
+    if (t0 <= a.t) b = PROF[1];
+    else if (t0 >= b.t) a = PROF[PROF.length - 2];
+    else for (let i = 1; i < PROF.length; i++)
+      if (PROF[i].t >= t0) { b = PROF[i]; a = PROF[i - 1]; break; }
+    const u = Math.max(0, Math.min(1,
+      (t0 - a.t) / Math.max(1e-6, b.t - a.t)));
+    return { w: a.w + (b.w - a.w) * u, yb: a.yb + (b.yb - a.yb) * u,
+             yt: a.yt + (b.yt - a.yt) * u };
+  };
+  return xs.map(x => {
+    if (x <= boxRear) {
+      // G54.3: the ring AT the box end takes the measured profile's first
+      // row when there is one — the built belly can already be sweeping up
+      // at the passenger pillar, and the full-box default dipped below it
+      // (user: "still one fitting issue around the passenger pillar").
+      if (PROF && x >= boxRear - 1e-6) {
+        const p = profAt(0);
+        return { x, w: p.w, yb: p.yb, yt: p.yt };
+      }
+      // firewall is slightly narrower and lower than the cabin (cowl line)
+      const u = x / Math.max(1e-6, cab.noseGap);
+      const f = x < cab.noseGap ? u : 1;
+      // ring 0 is the firewall: its top is the COWL DECK, well below the cabin
+      // roof, and the step between them is the windscreen (see 63_gen_skin.js)
+      const deck = fu.cowlDeck;
+      return { x, w: cab.halfW * (0.92 + 0.08 * f), yb: -0.02 * f,
+               yt: cab.h * (deck + (1 - deck) * f) };
+    }
+    const t0 = (x - boxRear) / Math.max(1e-6, fu.tailArm - boxRear);
+    if (PROF) { const p = profAt(t0); return { x, w: p.w, yb: p.yb, yt: p.yt }; }
+    // the SHAPE FAMILY is the profile of the aft taper: an exponent on the
+    // station fraction, so width, floor and deck all narrow together but on a
+    // straight, late (waisted) or early (pod-and-boom) curve. See GEN_SHAPES.
+    const t = SHP.taper === 1 ? t0 : CORE_MATH.pow(t0, SHP.taper);
+    return { x, w: cab.halfW + (fu.tailW - cab.halfW) * t,
+             yb: -0.02 + (fu.tailBot + 0.02) * t,
+             yt: cab.h + (fu.tailTop - cab.h) * t };
+  });
+}
+// THE BATTERY PLACED BY HAND (WS-252; the user via A0, 7 Dec: "garage controls to place the battery by hand ... it must
+// stay on structure the frame can bill, never floating"). spec.systems.battPlace = { st, y, x }, each key only when its
+// row is set (absent: the firewall's lower pair, centred - the line it always was):
+//   st  0..0.85  the station, a fraction of the fuselage from the firewall (0) to its last ring; it SNAPS to the
+//                nearest ring 0..n-2 (never the last, the tailpost's), here where the rings are known
+//   y   0..1     from the ring's floor (0, its lower pair) to its deck (1): billed bilinearly on the two pairs
+//   x   -1..1    across: the R pair takes 0.5 + 0.5 x of it (R is the frame's +z side), the L pair the rest
+// `Sr`: the spec the rings are read from when `S` is not resolved (the column hands the garage's resolved spec); with
+// no rings to read (an unresolved spec and none handed) the answer is null and nothing moves. Returns
+//   { i, n, role, st, y, x, ring: {x, w, yb, yt}, wB, wT, wL, wR, at: [x, y, z] }   (at: the billed centre, frame m)
+const GEN_BATT_PLACE = { st: [0, 0.85], y: [0, 1], x: [-1, 1] };
+function genBattPlace(S, Sr) {
+  const bp = S && S.systems && S.systems.battPlace;
+  if (!bp || typeof bp !== 'object') return null;
+  const num = v => typeof v === 'number' && isFinite(v);
+  if (!num(bp.st) && !num(bp.y) && !num(bp.x)) return null;
+  const R0 = (Sr && typeof Sr === 'object') ? Sr : S;
+  const cab = R0 && (R0.cab || R0.cabin), fu = R0 && (R0.fuse || R0.fuselage);
+  if (!cab || !fu || !num(cab.noseGap) || !num(cab.len) || !num(cab.halfW) || !num(cab.h) ||
+      !num(fu.boxRear) || !num(fu.tailArm)) return null;
+  const xs = genRingXs(R0);
+  if (xs.length < 2) return null;
+  const ST = genRingST(R0, xs);
+  const cl = (v, k) => Math.min(GEN_BATT_PLACE[k][1], Math.max(GEN_BATT_PLACE[k][0], v));
+  const st = num(bp.st) ? cl(bp.st, 'st') : 0, y = num(bp.y) ? cl(bp.y, 'y') : 0, x = num(bp.x) ? cl(bp.x, 'x') : 0;
+  const xT = st * xs[xs.length - 1];
+  let i = 0;
+  for (let k = 1; k <= xs.length - 2; k++) if (Math.abs(xs[k] - xT) < Math.abs(xs[i] - xT) - 1e-9) i = k;
+  const s = ST[i], cabRear = cab.noseGap + cab.len;
+  const role = i === 0 ? 'engine bay' : s.x < cabRear - 1e-6 ? 'cabin floor'
+    : s.x <= fu.boxRear + 1e-6 ? 'behind the seats' : 'aft fuselage';
+  return { i, n: xs.length, role, st, y, x, ring: { x: s.x, w: s.w, yb: s.yb, yt: s.yt },
+           wB: 1 - y, wT: y, wL: 0.5 - 0.5 * x, wR: 0.5 + 0.5 * x,
+           at: [s.x, s.yb + (s.yt - s.yb) * y, x * s.w] };
 }
 function genSystemsResolve(S, opts) {
   const sy = (S && S.systems) || {};
@@ -2738,10 +2863,13 @@ function genSystemsResolve(S, opts) {
     const r = GEN_AVIONICS.elt.fitted;
     rows.push({ key: 'elt:fitted', group: 'avionics', name: r.name, kg: r.kg, price: r.price, amps: 0, at: 'tailcone' });
   }
+  // WS-252: a battery placed by hand (genBattPlace; opts.rings: the resolved spec to read the rings from, when `S` is
+  // not resolved) - its starter cable runs from its ring. No battery fitted: nothing is placed
+  const BP = elec.battery !== 'none' ? genBattPlace(S, opts && opts.rings) : null;
   if (hasBus) {
     const H = GEN_ELEC.harness;
     rows.push({ key: 'harness', group: 'elec', name: 'master, breakers and harness',
-                kg: genHarnessKg(S, elec, nPowered), price: H.price, amps: 0 });
+                kg: BP ? genHarnessKg(S, elec, nPowered, BP.ring.x) : genHarnessKg(S, elec, nPowered), price: H.price, amps: 0 });
   }
   // THE BREAKERS (G2801): a load is fed through its own, the radios' through theirs on the avionics bus
   const breakers = [];
@@ -2775,7 +2903,10 @@ function genSystemsResolve(S, opts) {
       parts.push(Object.assign({ key: k, kind: v, name: r.name, kg: r.kg, at }, g ? cleanPart(g) : {}));
     };
     const cleanPart = g => { const o = {}; for (const q of ['dims', 'len', 'dia']) if (g[q] != null) o[q] = g[q]; return o; };
-    put('battery', 'firewallLow');
+    put('battery', BP ? 'ring' : 'firewallLow');
+    // WS-252: where the hand put it - the ring (its index and role), the rows as normalised, the billed centre (frame m)
+    if (BP) { const b = parts.find(q => q.key === 'battery');
+      if (b) b.place = { ring: BP.i, n: BP.n, role: BP.role, st: BP.st, y: BP.y, x: BP.x, ringX: BP.ring.x, sec: Object.assign({}, BP.ring), at: BP.at.slice() }; }
     put('alternator', 'engine');
     { const a = parts.find(q => q.key === 'alternator'); if (a && GEN_ELEC.alternator[elec.alternator].internal) a.internal = true; }
     put('starter', 'engine');
@@ -6214,6 +6345,15 @@ function clampSpec(spec) {
       if (sy.avionics[k] != null && !GEN_AVIONICS[k][sy.avionics[k]]) sy.avionics[k] = null;
     if (sy.gpsSide != null && !GEN_GPS_SIDES.includes(sy.gpsSide)) delete sy.gpsSide;   // G2815 (written only when picked)
     if ('elt' in sy.avionics && sy.avionics.elt !== 'fitted') delete sy.avionics.elt;  // ready 2: only when fitted
+    // WS-252: the battery placed by hand - each row clamped, a non-number dropped (the column writes null to clear one),
+    // the key gone when nothing is left (absent: the firewall's lower pair, as always)
+    if ('battPlace' in sy) {
+      const b = sy.battPlace, o = {};
+      if (b && typeof b === 'object')
+        for (const k of ['st', 'y', 'x'])
+          if (typeof b[k] === 'number' && isFinite(b[k])) o[k] = Math.min(GEN_BATT_PLACE[k][1], Math.max(GEN_BATT_PLACE[k][0], b[k]));
+      if (Object.keys(o).length) sy.battPlace = o; else delete sy.battPlace;
+    }
   }
   const ct = S.controls;
   clampControls(ct);

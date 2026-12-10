@@ -34,7 +34,10 @@ const SLOTS = ROSTER ? 10 : FULL ? 8 : null;
 // the footprints the packer parks them by (as a save measures them: GATE HANGAR's envelopes)
 const FOOT = { cub: { half: 5.4, fwd: 1.8, aft: 6.9, h: 2.1 }, jodel: { half: 4.4, fwd: 1.8, aft: 5.9 }, cessna: { half: 5.5, fwd: 1.6, aft: 6.6, h: 2.7 } };
 // the roster's: measured off each build in node (buildGen -> playerFootOfDef), as the garage's save measures them
-const footMeasured = n => { try { const sp = JSON.parse(JSON.stringify(SHELF[n].spec)); return CORE.playerFootOfDef(CORE.buildGen(CORE.genMigrateSpec(sp))); } catch (e) { return null; } };
+// (JOINPARITY section 5, 9 Dec: through the load door - the join's spec, what the game builds and its save measures; the raw
+// migrated spec gave the same feet but for the Jodel's tail, 4.5 m against the game's 4.4)
+const LB = require('./_load_build.js');
+const footMeasured = n => { try { return CORE.playerFootOfDef(CORE.buildGen(LB.gameSpec(JSON.parse(JSON.stringify(SHELF[n]))))); } catch (e) { return null; } };
 const footOf = n => (ROSTER && footMeasured(n)) || (/Cub/.test(n) ? FOOT.cub : /Jodel/.test(n) ? FOOT.jodel : FOOT.cessna);
 // THE CAREER DOCUMENT, made here (careerNew, as the page makes the dev career) and seeded before the page's first load: the
 // main hangar the large hangar, the shelf the career's own airframes stored inside it in slot order (one boot, not two)

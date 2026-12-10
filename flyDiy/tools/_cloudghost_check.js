@@ -37,20 +37,12 @@ yes(/if \(main\) rpN = 0; if \(main\) hN = 0; return;/.test(dr), 'a paused pass 
 yes(/rpOk = !!S\.depthRP && rpN > 0 && rpW === target\.width && rpH === target\.height/.test(dr), 'only the same target size reprojects');
 yes(/get\('cldrp'\) === '0'\) S\.depthRP = 0/.test(cj), '?cldrp=0: as it was');
 
-console.log('2. the measure (the box)');
-const RF = path.join(__dirname, 'evidence', 'ws149_ghost.json');
-let R = null; try { R = JSON.parse(fs.readFileSync(RF, 'utf8')); } catch (e) {}
-yes(!!R, 'the record ' + path.relative(path.join(__dirname, '..'), RF));
-if (R) {
-  for (const cs of ['dusk', 'drizzle']) {
-    const C = R.cases && R.cases[cs];
-    yes(!!C, cs + ': measured');
-    if (!C) continue;
-    yes(C.mistLive === 1, cs + ': the forest mist was live (the case the march stops in)');
-    yes(C.fastDeg >= 3, cs + ': a fast turn (' + C.fastDeg + ' deg a frame)');
-    yes(C.fix != null && C.fix <= 1, cs + ': with the fix the lag beside the silhouettes is ' + C.fix + ' px (<= 1; turn ' + C.fixTurn + ' - hold ' + C.fixHold + ')');
-    yes(C.asis != null && C.asis > C.fix, cs + ': the fix off it was ' + C.asis + ' px (turn ' + C.asisTurn + ' - hold ' + C.asisHold + '; the defect the record cures)');
-  }
-}
-console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS') + ' (' + (checks - fails) + '/' + checks + ')');
+// 2. THE MEASURE - RETIRED 8 Dec 2026 (REDS, reds-16; the user 8 Dec 18:40 "retire the stale pins", A0: rows, not files): the stored box record (tools/evidence/ws149_ghost.json, dusk + drizzle, the
+//    lag <= 1 px with the fix) is a machine number from one GPU run; drizzle read 4.894 px since 3 Dec and nobody re-measured it.
+//    * Perf Lead (8 Dec 19:00): the source rows of section 1 are the real guard. The rows are in tools/retired/README.md; the
+//    record stays where it is, so they can come back with a fresh box measure.
+console.log('2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)');
+// (REDS 8 Dec: the verdict line is bare - run_gates reads it whole, so 'PASS (12/12)' scored FAIL since the gate was born, fee037db5)
+console.log((checks - fails) + '/' + checks + ' checks');
+console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

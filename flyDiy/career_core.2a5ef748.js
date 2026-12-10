@@ -8500,7 +8500,10 @@ const STORY_LADDER = [
 // hold: s of sim time each card stands before the next (one card at a time, never skipped); cruiseS / half: the build
 // card's call (the cruise's time, or the share of the way to HOME still to fly)
 const STORY_LADDER_RULE = { hold: 10, cruiseS: 25, half: 0.5 };
-const storyLadderNew = () => ({ i: -1, at: 0, cruise: null, d0: null, off: false });
+// WS-255 (9 Dec, walk 4): a flight that STARTS part-way - the skip to the final - opens on its own phase's card (L.jump:
+// the first card is the one the phase calls, the approach), not the take-off and the four after it; from there one card
+// at a time as ever
+const storyLadderNew = () => ({ i: -1, at: 0, cruise: null, d0: null, off: false, jump: false });
 // one tick of the ladder (pure): L its state, o { phase (ap.phase), t (s of sim time), dHome (m to HOME, or null), manual }
 // -> { L, card } (card: STORY_LADDER[L.i], or null - none yet, or off). MANUAL ENDS IT: once the player takes the
 // controls, off for the rest of the flight (a hand-back does not bring it back)
@@ -8514,6 +8517,7 @@ function storyLadderStep(L, o) {
     if (L.d0 == null && typeof o.dHome === 'number' && isFinite(o.dHome)) L.d0 = o.dHome;
     if (t - L.cruise >= R.cruiseS || (L.d0 > 0 && typeof o.dHome === 'number' && o.dHome <= R.half * L.d0)) want = ids.indexOf('build');
   }
+  if (L.jump && want >= 0) { L.jump = false; if (want > L.i) { L.i = want; L.at = t; } }
   if (want > L.i && (L.i < 0 || t - L.at >= R.hold)) { L.i++; L.at = t; }
   return { L, card: L.i >= 0 ? STORY_LADDER[L.i] : null };
 }

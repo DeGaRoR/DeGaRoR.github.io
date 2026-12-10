@@ -526,6 +526,7 @@ function makeSim(def, world) {
   const nb = beams.length;
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
+                sinking: false, sunk: null, wreckAt: null, deep: null, deepCg: null, deepAt: null,   // WS-174 (dmgOver)
                 gPeak: 0, setMax: 0, orphans: [], members: 0, dents: 0, primary: 0, firstPrimary: null, holed: 0, wires: 0,
                 // DMG-D1a: the groups broken (in order, G1815), the kink floors (G1813), the spruce cracks and their log
                 // [member, stage, t] (G1814), the frames armed (the census GATE DMGMEMBERS reads parked)
@@ -1451,6 +1452,7 @@ function makeSim(def, world) {
     DMG.yields = 0; DMG.breaks = 0; DMG.work = 0; DMG.broken.length = 0; DMG.firstBreak = null; DMG.firstYield = null;
     DMG.crashed = false; DMG.over = false; DMG.reason = null; DMG.at = null; DMG.dented = false; DMG.propStrike = false; DMG.propAt = null; DMG.noseAt = null;
     DMG.rest = null; DMG.restFrom = null; DMG.fall = false;
+    DMG.sinking = false; DMG.sunk = null; DMG.wreckAt = null; DMG.deep = null; DMG.deepCg = null; DMG.deepAt = null;   // WS-174
     DMG.gPeak = 0; DMG.setMax = 0; DMG.orphans.length = 0; DMG.members = 0; DMG.dents = 0; DMG.primary = 0; DMG.firstPrimary = null; DMG.holed = 0; DMG.wires = 0; gF = 0; cIx = cIy = cIz = 0;
     for (const b of beams) b.yielded = false;
     DMG.wB.fill(0);   // G1802
@@ -1923,6 +1925,7 @@ function makeSim(def, world) {
   // Under all three a set is a DENT (DMG.dented): the aeroplane taxies on, bent. A prop strike stops its engine and is
   // not a crash on its own (a nose-over on the ground is a crash only if it breaks something).
   const CRASH_G = 9, CRASH_J = 1500;
+  const DMG_SUNK = 0.5;   // m: WS-174, the wreck's highest node this far under the surface is out of sight (wreck_debris.js SUNK)
   // G3505 (DC3-BUILD, 2026-10-23): ...AND ON A HEAVY AEROPLANE THE WORK IS IN PROPORTION. 1.5 kJ is a light aeroplane's
   // crushed nose (11 t at 0.5 m/s carries 1.4 kJ): above CRASH_J_KG of mass the threshold grows with it. Every aeroplane
   // at or under 3 t (the whole fleet): 1500, the same comparison. Set once the mass is summed (below)
@@ -1973,8 +1976,38 @@ function makeSim(def, world) {
     DMG.fall = vd > 3;
     if (v2 > 0.09) { DMG.restFrom = null; DMG.rest = null; }
     else { if (DMG.restFrom === null) DMG.restFrom = simT; if (DMG.rest === null && simT - DMG.restFrom >= 0.5) DMG.rest = simT; }
+    // WS-174 THE WRECK SINKS (the user, 6 Dec: a crashed aeroplane in the water sinks until it is out of sight): the crash
+    // over, the wet body lets its air go (32_hydro.js WB_WRECK_TAU). DMG.sinking while it goes down; DMG.sunk the time its
+    // highest node is DMG_SUNK under the surface - out of sight, the debris' own rule (wreck_debris.js SUNK): the page
+    // hides it there and its watch ends the flight. It is SINKING while it still goes down: its depth (the highest node
+    // under the surface) has made a new mark, 2 cm past the last, within four flooding times - a slow wreck sinking at a few
+    // cm/s is still sinking; one on the bed short of out of sight (a shallow lake), or held at the surface, no longer is
+    // four flooding times after its last mark: it lies there. A wreck on land, or a flight with no crash,
+    // never reaches this: the base's bits.
+    if (DMG.over && WB && world && typeof world.waterH === 'function') {
+      if (!WB.wreck) { WB.wreck = true; DMG.wreckAt = simT; DMG.deepAt = simT; }
+      if (DMG.sunk === null) {
+        let top = -Infinity, cx = 0, cy = 0, cz = 0;
+        for (let i = 0; i < n; i++) { if (p[i*3+1] > top) top = p[i*3+1]; cx += p[i*3] * m[i]; cy += p[i*3+1] * m[i]; cz += p[i*3+2] * m[i]; }
+        const hw = world.waterH(cx / totalM, cz / totalM, simT);
+        if (hw > -1e8) {
+          const d = hw - top;
+          if (DMG.deep === null) DMG.deep = d;
+          else if (d > DMG.deep + 0.02) { DMG.deep = d; DMG.deepAt = simT; }
+          // ...AND ITS MASS'S: a wreck goes down one end first - the user's Cub held its tail up at 2.9 m for 22 s while its
+          // CG went down a metre (8 Dec, the WATERDAMP trace) - so a new mark of the CG's depth is going down too
+          const dc = hw - cy / totalM;
+          if (DMG.deepCg === null) DMG.deepCg = dc;
+          else if (dc > DMG.deepCg + 0.02) { DMG.deepCg = dc; DMG.deepAt = simT; }
+          if (d > DMG_SUNK) DMG.sunk = simT;
+        }
+      }
+      DMG.sinking = DMG.sunk === null && !!WB.wet && simT - DMG.deepAt <= 4 * HYDRO.WB_WRECK_TAU;
+    }
   }
   const _treeScratch = [], _obstScratch = [], _obstRecs = [], _pen = [0, 0, 0];
+  // WS-193: the way each node was last pushed out of an obstacle (0 free, 1 up, 2 down, 3 sideways)
+  let _obWay = new Uint8Array(0), _obLive = false;
   // the obstacles this frame can touch (G433): the registry's bins round the CG, kept to the shapes
   // whose reach covers the aeroplane's own (a node is never 15 m from the CG) - read once a FRAME,
   // not a substep, and only when low enough for the tallest of them
@@ -3025,6 +3058,7 @@ function makeSim(def, world) {
     PFO.netF = 0; PFO.mErr = 0;
     if (TWL) twReset();                              // G3800: the tail contact steered (or pinned) again, centred
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
+    if (_obLive) { _obWay.fill(0); _obLive = false; }   // WS-193: a fresh aeroplane touches nothing
     dmgReset();                    // G1470: every member whole, every set undone (before G610's k restore below)
     // (G610) a reset is the aeroplane as it FLIES: a rig's trueBox() (the load test on the garage's own sim)
     // lasts until the next one, so the roll-out after a sandbag test flies the flight box again
@@ -4122,7 +4156,7 @@ function makeSim(def, world) {
         if (fwd && V > TW_SCOTT.vSlide) b = Math.min(b, S.Mf / Math.max(1e-6, cN * S.N * S.trail));
         const g = S.ang[q], e = g < a - b ? a - b - g : g > a + b ? a + b - g : 0;
         if (e !== 0) {
-          const r = V * dt / S.trail * Math.sin(Math.min(Math.abs(e), Math.PI / 2));
+          const r = V * dt / S.trail * CORE_MATH.sin(Math.min(Math.abs(e), Math.PI / 2));
           S.ang[q] = Math.abs(e) <= r ? g + e : g + (e > 0 ? r : -r);
         }
       }
@@ -4983,22 +5017,34 @@ function makeSim(def, world) {
     // cars, the parked aeroplanes, the settlements' boxes, the traffic), a column grid each; a node
     // inside one is pushed out along the shortest way (up, or sideways along the footprint's distance
     // field) by the trees' own spring and damper. Only when low enough to reach the tallest of them.
+    // WS-193 (the Petrel climbed a seaplane float's flank and capsized): THE WAY OUT IS THE WAY IN. Each node keeps the
+    // way it was last pushed (_obWay: 0 free, 1 up - riding a top, 2 down, 3 sideways); a node riding a top asks as one
+    // from above (+Infinity), one pushed down as one from below, any other with its height on the previous substep
+    // (p - v dt, the integrator's own step back): it goes up only if it came from above (29_obstacles penetration).
+    // (No contact friction: a Coulomb 0.3 here was tried and cut, 8 Dec - the float rows pass without it, and GATE
+    // OBSTACLE's wall row rebounded harder with it, 6.8 against master's 5.5 m/s: the way out alone is the fix)
     out.obst = 0;
     if (_obstRecs.length) {
+      if (_obWay.length < n) _obWay = new Uint8Array(n);
       for (let i = 0; i < n; i++) {
-        const i3 = i*3;
+        const i3 = i*3, w = _obWay[i];
+        const y0 = w === 1 ? Infinity : w === 2 ? -Infinity : p[i3+1] - v[i3+1] * dt;
+        let way = 0;
         for (const r of _obstRecs) {
-          if (!OBSTACLES.penetration(r, p[i3], p[i3+1], p[i3+2], _pen)) continue;
+          if (!OBSTACLES.penetration(r, p[i3], p[i3+1], p[i3+2], _pen, y0)) continue;
           const px = _pen[0], py = _pen[1], pz = _pen[2], L = hyp3(px, py, pz) || 1e-6;
           const nx = px / L, ny = py / L, nz = pz / L;
           const vn = v[i3]*nx + v[i3+1]*ny + v[i3+2]*nz;               // the velocity into the thing, damped; the rest kept
           const fk = KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
           f[i3] += fk*nx; f[i3+1] += fk*ny; f[i3+2] += fk*nz;
           cIx += fk * nx * dt; cIy += fk * ny * dt; cIz += fk * nz * dt;
+          if (ny > 0.5) way = 1; else if (ny < -0.5) { if (way !== 1) way = 2; } else if (!way) way = 3;
           out.obst++;
         }
+        _obWay[i] = way;
       }
-    }
+      _obLive = true;
+    } else if (_obLive) { _obWay.fill(0); _obLive = false; }
     if (out.trq) out.trqTotal = trqOf();
     // integrate; damp only deformation (G1885: the velocity relative to the RIGID-BODY field, not to the mean)
     // G348: a fresh reset's clusters take their rest from THIS pose (placed)

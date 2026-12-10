@@ -22,6 +22,8 @@
 //   5. THE CENSUS: every tool that names a validated build file loads it through tools/_load_build.js, or is declared
 //      below with the door it uses (the real page, a spec-level reader, a join under test). A new loader that reads a
 //      validated file and flies it raw fails here.
+//   6. A BATTERY PLACED BY HAND (WS-252, spec.systems.battPlace) RIDES THE CHAIN: on the Super Petrel (unplaced node =
+//      page) the placed build is node = page outright, to TOL; the metal Cessna's placed line is a report (see check 6).
 //
 //   node tools/_joinparity_check.js [--selftest] [--show]
 // NEGATIVE-VERIFIED: --selftest feeds check 1 the file as written (must FAIL), plants a raw loader in the census (must
@@ -210,9 +212,19 @@ const DOORS = {
     // (PLANE-RENDERS 10 Nov: LISTS-SHOT pictures every plane list; its three validated files are seeded into the real page's
     // storage shelf (localStorage flydiy.build.<name>), as storage_shot's - the page's own load chain; never flown)
     'lists_shot',
+    // (BETA, 3 Dec: GATE BETA hands the Cub's file to plane_shot.js - the real page's still, its own load chain; never flown)
+    '_beta_check',
     // (COWL-RES G3713/G3716: the eye variants' stills and the entry/exit probe hand the file to the real page's
     // GARAGE_SPEC.set - the page's own load chain - and judge what it draws)
     'cowl_res_stills', 'cowl_res_probe',
+    // (HOME-DERELICT, REDS 9 Dec: the large hangar's room shot fetches the Cub's file in the real page and hands it to
+    // GARAGE_SPEC.set - the page's own load chain - and only pictures it; never flown in node; its store twin seeds the
+    // Cub and the Jodel into the page's shelf (localStorage flydiy.build.<name>) and stands them through GARAGE_SPEC.set)
+    'large_hangar_shot', 'large_hangar_store_shot',
+    // (GARAGE-PHONE-4, REDS 9 Dec: GATE PHONETAP taps the phone garage in the real page (page_rig.js) with the metal
+    // Cessna's file seeded as its autosave (flydiy.wip) - the page's own load chain; node only hands the bytes over, never
+    // flies or builds them)
+    '_phonetap_check',
     // (DMG-OCCUPANT G2373-G2377: GATE DMGOCCUPANT's crash-card row boots the page under node (_page_node.js) with the
     // Cub's file as its autosave (flydiy.wip) - the page's own chain; its node rows fly through _treecrash_lib.js defOf)
     '_dmg_occupant_check',
@@ -227,7 +239,11 @@ const DOORS = {
     'dmg_glass_stills', 'dmg_scuff_evidence', 'terrain_still', 'livery5_shot', '_floatdup_check',
     // (ONE-CESSNA 15 Nov: list:50 joins the load door's validated set; the frames stills plant the file as the page's
     // autosave (flydiy.wip) - the page's own load chain)
-    'frames_shot'],
+    'frames_shot',
+    // (* Garage, 9 Dec, for REDS: GATE GARAGETAPS (WS-239) and GATE PRECISE (EDITOR-WINS 1b) give plane_shot.js only the
+    // Cub's PATH; plane_shot boots the real garage and brings the file in through the fleet's Import button (#gFile ->
+    // garage.js readFile -> loadSpec), the player's own door - no GARAGE_SPEC.set, no storage seeding, nothing built in node)
+    '_garagetaps_check', '_precise_check'],
   // through a loader that is itself on the chain: pilot_trace.js specOf (a .json key; pilot_matrix.js flies its cells
   // through it), _treecrash_lib.js defOf
   // WS-109 (ws109-final, L40U tie): tools/final_probe.js spawns pilot_trace.js on each cell's build file - its door is pilot_trace's
@@ -243,8 +259,9 @@ const DOORS = {
     // (G2818: ENGINE-TORQUE's gate flies L.BUILDS = LB.VALIDATED through L.defOf, its twinFloatsLand row too)
     '_engtorque_check'],
   // THROUGH tools/_tour_lib.js's defOf (G2818, the census of 8 Nov: = LB.gameSpec, the load door): PILOT-CANFLY's gate calls
-  // TR.defOf; APSMOOTH hands the file to ap_smooth_probe / ap_lineup_probe, which call it
-  viaTourLib: ['_canfly_check', '_apsmooth_check'],
+  // TR.defOf; APSMOOTH hands the file to ap_smooth_probe / ap_lineup_probe, which call it; PILOT-UNIFY flies its Cub, metal
+  // Cessna and Archaeopteryx through TR.defOf (tour(), the C172's and the glider's rows) - REDS 9 Dec, JOINPARITY 5
+  viaTourLib: ['_canfly_check', '_apsmooth_check', '_unify_check'],
   // never flies it: the stock designs' source (_cage_page5 rows were imported from these files), a comment, a paint
   // round trip at the spec level
   spec: ['_cage_page5', '_cage_stab', '_livery_check',
@@ -315,6 +332,53 @@ for (const n of DOORS.incoming) { const p2 = path.join(T, n + '.js'); const raw 
 ok(!rogue.length, 'no tool flies a validated build raw' + (rogue.length ? ': ' + rogue.join(', ') : ' (' + Object.values(DOORS).flat().length + ' declared doors)'));
 for (const via of ['pilot_trace.js', '_treecrash_lib.js', '_tour_lib.js'])
   ok(/_load_build/.test(fs.readFileSync(path.join(T, via), 'utf8')), via + ' loads saved builds through tools/_load_build.js');
+
+// ---- 6. a battery placed by hand rides the chain (WS-252) ---------------------------------------------------------------
+// spec.systems.battPlace (the Instruments column's rows): node's load path carries it through the panel's toSpec and the
+// join's merge, and NODE = PAGE OUTRIGHT with the battery placed by hand - node's path on the saved file with the rows
+// set against the page's own spec with the same rows, every node and member field, the refs and the total mass, to this
+// gate's TOL (1e-9, relative past 1); the frame bills the battery on the same ring on both paths, and not where the
+// unplaced build bills it.
+// JUDGED ON THE SUPER PETREL: a validated build with a battery (lead, a starter) whose UNPLACED node = page holds exactly
+// (check 1's own line). WHY NOT THE METAL CESSNA: its unplaced build is not node = page today (check 1's line, node 0
+// (S0BL).m 8.48475 vs 8.47722, the total 1069.48 / 1061.80 kg: a gap master carries, owned and reported by check 1), and
+// the placement redistributes the battery over masses that already differ, so neither the placed builds outright nor
+// their hand-minus-base delta can be equal at TOL (the delta's first node moved -3.4955131 vs -3.4954859 kg: the base
+// gap, not the placement). Its placed line is PRINTED as a report, not judged; loosening TOL to swallow it would hide a
+// real chain error on every other build.
+console.log('== 6. a battery placed by hand rides the load chain (WS-252) ==');
+const BPX = { st: 0.45, y: 0.5, x: 0.4 };
+const placedPair = k => {
+  const B = LB.VALIDATED[k];
+  let env = JSON.parse(fs.readFileSync(path.join(FLY, B.build), 'utf8'));
+  if (B.patch) env = B.patch(env);
+  const sp = env.spec || env;
+  sp.systems = Object.assign({}, sp.systems, { battPlace: BPX });
+  const sN = LB.gameSpec(env);
+  const sP = clone(PAGE.builds[k].spec);
+  sP.systems = Object.assign({}, sP.systems, { battPlace: BPX });
+  const dN = C.buildGen(clone(sN)), dP = C.buildGen(sP), dP0 = C.buildGen(clone(PAGE.builds[k].spec));
+  return { sN, dN, dP, d: defDiff(dN, dP), moved: !same(defDiff(dP, dP0)), bN: dN.parts.battAt, bP: dP.parts.battAt,
+           carried: JSON.stringify((sN.systems || {}).battPlace) === JSON.stringify(BPX) };
+};
+const ringOf = b => b ? b.ring + ' (' + b.role + ')' : 'NONE';
+if (PAGE && PAGE.builds.petrel) {
+  const r = placedPair('petrel');
+  ok(r.carried, 'Super Petrel, battery placed by hand ' + JSON.stringify(BPX) + ': the rows ride node\'s load chain (carried ' +
+    JSON.stringify((r.sN.systems || {}).battPlace) + ')');
+  ok(!!r.bN && !!r.bP && r.bN.ring === r.bP.ring && r.bN.role === r.bP.role && r.moved,
+    'Super Petrel, battery placed by hand: billed on the same ring on both paths, node ' + ringOf(r.bN) + ' / page ' + ringOf(r.bP) +
+    (r.moved ? ', moved from the unplaced build' : ' - NOT MOVED from the unplaced build'));
+  ok(same(r.d), 'Super Petrel, battery placed by hand: node = page: ' + fmtD(r.d));
+}
+if (PAGE && PAGE.builds.metal) {
+  let line;
+  try { const r = placedPair('metal');
+    line = 'node vs page ' + fmtD(r.d) + ', carried ' + JSON.stringify((r.sN.systems || {}).battPlace) + ', billed on ring ' + ringOf(r.bN) + ' / page ' + ringOf(r.bP); }
+  catch (e) { line = 'ERR ' + e.message; }
+  console.log('     (REPORT, not judged - the unplaced build\'s own gap is check 1\'s) metal Cessna, battery placed by hand ' +
+    JSON.stringify(BPX) + ': ' + line);
+}
 
 if (SHOW && PAGE) for (const k of KEYS) {
   const s = PAGE.builds[k] && PAGE.builds[k].spec;

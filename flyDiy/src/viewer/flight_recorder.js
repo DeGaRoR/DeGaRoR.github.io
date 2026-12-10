@@ -742,6 +742,7 @@
     }
 
     // ---- the log: rows and events out --------------------------------------------------------------------------
+    const STORE_EST = { at: -1e9, when: 0, usage: 0, quota: 0 };   // BENCH-LOG-1: the storage estimate's last answer
     function header() {
       const H = {
         // G3322: v2 = the flight's columns (hdg ... wdir, `units`), the 'flight' and 'wind' events, the header's flight and
@@ -768,6 +769,7 @@
         // PERF-TRACE: the GPU data of the whole run - the frames (and gaps) that made or updated any, and the totals
         gpuData: { frames: UPT[0], texCalls: UPT[1], texMs: Math.round(UPT[2]), megapixels: Math.round(UPT[3]), compressedMB: Math.round(UPT[4] / 1048576), bufferCalls: UPT[5], bufferMs: Math.round(UPT[6]),
           bufferMB: Math.round(UPT[7] / 1048576), updateCalls: UPT[8], updateMB: Math.round(UPT[9] / 1048576) },
+        glLoss: typeof GLL !== 'undefined' && (GLL.lost.length || GLL.restored.length || GLL.before) ? { lost: GLL.lost.slice(), restored: GLL.restored.slice(), before: GLL.before } : null,   // GL-LOSS
         seen: typeof VIS !== 'undefined' ? { start: VIS.start, now: seenNow(), hidden: VIS.hidden, blurs: VIS.blur } : null,   // PERF-TRACE: the page's visibility and focus
         workers: typeof WK !== 'undefined' && WK.on ? wkRows(false) : null,   // PERF-TRACE: every Worker made, by name, with its traffic's totals (the buckets are the log's `workers`)
       };
@@ -779,6 +781,10 @@
       try { if (W.FLYDIY_AA && W.FLYDIY_AA.tier) H.aa = W.FLYDIY_AA.tier(); } catch (e) {}
       try { if (W.POST_FX && W.POST_FX.catcher) H.catcher = W.POST_FX.catcher.summary(); } catch (e) {}   // G1357: the frame catcher's count and its own cost
       try { if (rec.info) H.aircraft = rec.info(); } catch (e) {}
+      // BENCH-LOG-1 (A0 9 Dec, the Steam specs: the disk a player needs): the origin's storage as the browser estimates it - the
+      // last answer (asked at most every 30 s, never awaited: header() stays synchronous)
+      try { const N = W.navigator; if (N && N.storage && N.storage.estimate && !(STORE_EST.at > now() - 30000)) { STORE_EST.at = now(); N.storage.estimate().then(v => { STORE_EST.usage = v.usage; STORE_EST.quota = v.quota; STORE_EST.when = now(); }, () => {}); }
+            if (STORE_EST.when) H.storage = { usage: STORE_EST.usage, quota: STORE_EST.quota, at: Math.round(STORE_EST.when) }; } catch (e) {}
       // G3322: THE FLIGHT (the last one begun, as it began; else the page's state now) and how many this session flew -
       // the route, the pilot, the day and its wind, damage, the build's identity (tools/log_replay.js reads it) - and the
       // BUILD'S SPEC as flown, so a user's log is a test case even for an aeroplane that lives only in their browser
@@ -818,7 +824,10 @@
       // ... and THE NETWORK, as the browser timed it (resource timing: [name, start ms, end ms, KB, kind]) - the loading
       // timeline's lane (tools/load_timeline.js), on this log's own clock. Read here, at the save; nothing during the frames
       let resrc = null; try { resrc = perf.getEntriesByType ? perf.getEntriesByType('resource').map(r => [String(r.name).replace(/^https?:\/\/[^/]+\//, '').replace(/\?.*$/, '').slice(-90),
-        Math.round(r.startTime), Math.round(r.responseEnd), Math.round((r.transferSize || r.encodedBodySize || 0) / 1024), r.initiatorType || '']) : null; } catch (e) {}
+        Math.round(r.startTime), Math.round(r.responseEnd), Math.round((r.transferSize || r.encodedBodySize || 0) / 1024), r.initiatorType || '',
+        // BENCH-LOG-1 (PERF-LEAD 9 Dec, A0: the 1060's failing SSD - a disk stall must read as a slow CACHE read, not the game): the bytes
+        // over the wire (0 = a cache served it) and 'sw' where the service worker answered
+        Math.round(r.transferSize || 0), r.workerStart > 0 ? 'sw' : '']) : null; } catch (e) {}
       let wks = null; try { wks = typeof WK !== 'undefined' && WK.on ? wkRows(true) : null; } catch (e) {}   // PERF-TRACE: the workers' traffic in 250 ms buckets
       parts.push('},"events":' + JSON.stringify(events) + ',"programs":' + JSON.stringify(progs) + ',"resources":' + JSON.stringify(resrc) + ',"premises":' + JSON.stringify(prem) + ',"uploads":' + JSON.stringify(upl) +
         ',"workers":' + JSON.stringify(wks) + ',"laps":' + JSON.stringify(lapsTable()) + (PASS ? ',"gpuPasses":' + JSON.stringify(passTable()) : '') + '}');
@@ -886,6 +895,9 @@
   // it was hidden and lost the focus in between ('vis' and 'focus' events say when).
   const seenNow = () => { try { const d = W.document; return d ? { state: d.visibilityState || null, focus: typeof d.hasFocus === 'function' ? !!d.hasFocus() : null } : null; } catch (e) { return null; } };
   const VIS = { start: seenNow(), hidden: 0, blur: 0 };
+  // GL-LOSS (10 Dec): the graphics card lost and given back, in the header (read without the events). `before`: a loss in the
+  // session BEFORE this one - the player reloads after a loss, so the log they then save is the next session's
+  const GLL = { lost: [], restored: [], before: null }, GLKEY = 'flydiy.gl.lost';
 
   // PERF-TRACE (22 Nov): THE WORKERS. A loading step that waits on a worker (the houses, the rocks, the flown ground's
   // bake, the flight's physics) left nothing in the log, and the timeline read "not proven" for 20 s of a cold load.
@@ -989,8 +1001,20 @@
   const ev = (k, t, ms, d) => REC.event(k, t, ms, d);
   // Friendly Welcome (A0, 2026-10-02): a lost / restored WebGL context, logged (the GTX 660 drew 0 frames and the log could
   // not say why); capture on the window catches the canvas's non-bubbling events
-  try { W.addEventListener('webglcontextlost', e => ev('contextlost', performance.now(), null, (e.target && e.target.id) || null), true);
-        W.addEventListener('webglcontextrestored', e => ev('contextrestored', performance.now(), null, (e.target && e.target.id) || null), true); } catch (e) {}
+  // GL-LOSS (10 Dec, A0: the user tests a GTX 1060): where it happened, on which preset and the browser's own reason beside the
+  // canvas; in the header too; written to the store AT ONCE (a dying tab may not live the store's 5 s), and kept for the next
+  // session's header (GLL.before)
+  try { const b = JSON.parse((W.localStorage && W.localStorage.getItem(GLKEY)) || 'null'); if (b && b.sid && b.sid !== REC.rec.sid) { GLL.before = b; W.localStorage.removeItem(GLKEY); } } catch (e) {}
+  const glWhere = () => { try { if (W.BOOT && W.BOOT.state !== 'gone') return 'loading'; const H = W.FLYDIY_HOLDS && W.FLYDIY_HOLDS(); return !H ? 'before the game' : H.inGarage ? 'garage' : 'flight'; } catch (e) { return '?'; } };
+  const glEvent = (kind, e) => {
+    const t = perf.now(), id = (e.target && e.target.id) || null; let preset = null; try { preset = W.GFX.get().preset; } catch (e2) {}
+    const r = { t: Math.round(t), at: new Date().toISOString(), canvas: id, where: glWhere(), preset, why: String(e.statusMessage || '').slice(0, 200) || null };
+    ev(kind, t, null, [id || 'a canvas', r.where, preset, r.why].filter(Boolean).join(', '));
+    const L = kind === 'contextlost' ? GLL.lost : GLL.restored; if (L.length < 20) L.push(r);
+    if (kind === 'contextlost') { try { W.localStorage.setItem(GLKEY, JSON.stringify(Object.assign({ sid: REC.rec.sid, n: GLL.lost.length }, r))); } catch (e2) {} }
+    try { if (STORE) STORE.flush(true); } catch (e2) {}
+  };
+  try { if (!OFF) { W.addEventListener('webglcontextlost', e => glEvent('contextlost', e), true); W.addEventListener('webglcontextrestored', e => glEvent('contextrestored', e), true); } } catch (e) {}
   try {
     if (typeof PerformanceObserver !== 'undefined') {
       const types = PerformanceObserver.supportedEntryTypes || [];

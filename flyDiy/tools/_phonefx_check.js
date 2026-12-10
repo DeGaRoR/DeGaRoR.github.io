@@ -6,11 +6,16 @@
 //   1. THE PHONE (?profile=phone): the studio bakes the panes their own reflections (a grey dome, STUDIO.GLASS_DOME) and
 //      every pane mirrors it (material.envMap - aeroskin.js aeroSetGlassRoom), the metals keep the room's; a lost and
 //      restored context re-bakes it (WS-051's path) and the panes take the new one; PROFILE fx 'few' and the dust made on
-//      its few tier (dust.js TIERS.few); the render scale the preset's (0.5) while profile.js 'scale' is null.
+//      its few tier (dust.js TIERS.few); the render scale the preset's (0.5: the user's 10 Dec) while profile.js 'scale' is null.
 //   2. THE SWITCHES on the phone: ?studioglass=0&fx=full&pscale=0.67 - no glass bake (the look before), the dust on the
 //      preset's tier (laptop = phone), the render scale 0.67.
 //   3. THE DESKTOP, untouched (?profile=desktop): fx 'full', no glass bake, no studio.
 // Usage: node --max-old-space-size=8192 tools/_phonefx_check.js     (about 2 min; exit 1 on a failure)
+// RE-PINNED 8 Dec (REDS; A0's PHONEFX row in h97-98): the user's 4f176f1f8 (4 Dec, "full render scale" - gfx_settings.js
+// PRESETS: every preset scale 1, the laptop's 0.5 included) moved the phone's render scale: the phone profile reads the laptop
+// preset and its 'scale' row is null, so the phone renders at the preset's 1 now. Row 1's meaning kept (null = the preset's,
+// the preset named), its value 0.5 -> 1; ?pscale=0.67 still moves it. Nothing loosened.
+// RESTATED 10 Dec (the user: "keep 50% resolution on the phone setting, and only for this one please"): the preset's 0.5 again, the phone with it.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -60,7 +65,7 @@ const near = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
   ok(W.PROFILE.get('fx') === 'few', 'PROFILE fx is few on the phone');
   let D = W.DUST_FX && W.DUST_FX.make();
   ok(!!(D && D.sys && D.sys.tierName === 'few' && D.sys.tier.puffs === W.DUST.TIERS.few.puffs), 'the dust is made on its few tier (' + (D && D.sys && D.sys.tierName) + ', ' + (D && D.sys && D.sys.tier.puffs) + ' puffs)');
-  ok(W.GFX.get().scale === 0.5 && W.PROFILE.get('scale') == null, 'the render scale is the preset\'s (' + W.GFX.get().scale + ') while profile.js scale is null');
+  ok(W.GFX.get().preset === 'laptop' && W.GFX.get().scale === 0.5 && W.PROFILE.get('scale') == null, 'the render scale is the laptop preset\'s (' + W.GFX.get().preset + ' ' + W.GFX.get().scale + '; the user\'s 10 Dec) while profile.js scale is null');
   try { P.close(); } catch (e) {}
   // 2. the switches on the phone
   P = await load('profile=phone&world=none&fleet=0&studioglass=0&fx=full&pscale=0.67');

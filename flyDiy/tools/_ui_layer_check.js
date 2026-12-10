@@ -141,7 +141,10 @@ const play = fnBody('rollAnimPlay');
 check(play.includes('rollShotUi(true)') && play.indexOf('rollShotUi(true)') < play.indexOf('ROLLANIM.play('), 'U5 rollAnimPlay hides the verbs BEFORE the shot\'s first frame');
 check(/function flRevealStart\(\) \{\s*\n\s*rollShotUi\(false\);/.test(APP), 'U5 flRevealStart gives them back first thing (the reveal hands over)');
 check(fnBody('rollAnimSolo').includes('rollShotUi(false)'), 'U5 a solo shot (back to the shed) gives them back');
-check(/function enterGarage\(\) \{[\s\S]{0,600}rollShotUi\(false\)/.test(APP), 'U5 enterGarage gives them back (a roll-in over the trip)');
+// (9 Dec, REDS: read by ORDER - a call of its own in enterGarage's body, before its first branch on inGarage. Was "within 600
+// characters of its head": WS-174's wreckSunkShow line made it 655, WS-258's sceneClear 737, the call itself untouched)
+const garage = fnBody('enterGarage'), gCall = garage.search(/^ {4}rollShotUi\(false\);/m), gIn = garage.indexOf('if (!inGarage)');
+check(gCall > 0 && gIn > gCall, 'U5 enterGarage gives them back (a roll-in over the trip)');
 const decl = /\n  (function rollShotUi\(on\) \{[^\n]*\})/.exec(APP);
 check(!!decl, 'U5 rollShotUi is a hoisted declaration (enterGarage, above it, runs at boot)');
 if (decl) {

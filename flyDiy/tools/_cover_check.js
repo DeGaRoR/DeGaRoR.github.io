@@ -28,7 +28,7 @@ let fails = 0;
 const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
 
 // ---- a world the ring can plant: a pack, a mix, flat ground ---------------------------------------------
-function ring(batch) {
+function ring(batch, split, extra) {   // (extra: more of the ring's ctx - 18d's forest edge)
   const B = boot();
   const { THREE, renderer: R, ctx } = B;
   B.load(path.join('src', 'viewer', 'trees.js'));
@@ -46,7 +46,7 @@ function ring(batch) {
     ['rock1', cols[0], 1.2, 'rockA'], ['rock2', cols[0], 0.9, 'rockA'], ['rock3', cols[0], 1.6, 'rockB'], ['pebble', cols[0], 0.3, 'rockB'],
     ['log', cols[1], 0.7, 'log'], ['twig', cols[1], 0.2, 'stick'],
     ['bush1', cols[2], 1.0, 'leaf'], ['sap1', cols[3], 0.8, 'leaf'], ['tuft1', cols[4], 0.4, 'grass'],
-  ];
+  ].concat(extra && extra._models ? extra._models(cols) : []);   // (_models, _first: row 20's own shapes and the rung the page begins on)
   const built = new Map(), fileMats = {};
   const geoOf = h => { const g = new THREE.BoxGeometry(1, h, 1); g.translate(0, h / 2, 0); return g; };
   const treeList = () => models.map(([key, col, h]) => ({ key, col, sub: { bb: [-0.5, 0, -0.5, 0.5, h, 0.5], h } }));
@@ -66,12 +66,15 @@ function ring(batch) {
   const scene = new THREE.Scene();
   const sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.position.set(100, 200, 50);
   sun.shadow.camera.left = sun.shadow.camera.bottom = -150; sun.shadow.camera.right = sun.shadow.camera.top = 150; sun.shadow.camera.far = 600; scene.add(sun); scene.add(sun.target);
-  B.load(path.join('src', 'viewer', 'cover_ring.js'));
+  if (extra && extra.srcEdit) require('vm').runInContext(extra.srcEdit(require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), 'utf8')).replace(/^'use strict';/m, ''), ctx);   // (a row's deliberate break)
+  else B.load(path.join('src', 'viewer', 'cover_ring.js'));
   const CR = ctx.COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null,
-    biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true });
-  CR.set({ batch, budgetMs: 1e9, blockBudget: 1e9, grow: 0 });   // the picture as planted (G670: the batched grow is on the CPU; GATE FADES holds it ends here)
+    biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, ...(extra || {}) });
+  CR.set(Object.assign({ batch, budgetMs: split ? 0.05 : 1e9, blockBudget: 1e9, grow: 0 }, extra && extra._first));   // the picture as planted (G670: the batched grow is on the CPU; GATE FADES holds it ends here)
+  // 19 (cover-split-1): `split` plants on a 0.05 ms budget - a cell over many updates, a step or two each - until none is in the making
+  if (split) { let k = 0; do { CR.update(); k++; } while ((CR.stat().pending || CR.stat().queued) && k < 200000); CR.splitUpdates = k; }
   for (let i = 0; i < 4; i++) CR.update();
-  return { B, THREE, R, CR, scene, camera, ctx };
+  return { B, THREE, R, CR, scene, camera, ctx, mix };   // (mix: 18b switches its rock map on for rockPlan alone)
 }
 // every rock / debris instance as a record: geometry height, matrix, colour, threshold
 const REC = (h, m, c, r) => [h.toFixed(3)].concat(Array.from(m).map(v => v.toFixed(4)), c.map(v => v.toFixed(4)), [r.toFixed(6)]).join(',');
@@ -116,12 +119,15 @@ ok(ia.all.length > 100 && JSON.stringify(ia.all) === JSON.stringify(ib.all) && r
 { const kinds = new Set(); Bt.CR.root.traverse(o => { if (o.isBatchedMesh) kinds.add(o.userData.coverKind); });
   const inst = new Set(); Bt.CR.root.traverse(o => { if (o.isInstancedMesh) inst.add(o.userData.coverKind); });
   ok(kinds.has('rock') && kinds.has('debris') && kinds.has('shrub') && !kinds.has('cover') && !inst.has('shrub') && inst.has('cover'), '1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block'); }
+// COVER-BLOCKS (10 Dec): a block takes a cell at the rim only once the fade could show it, so a block no longer HOLDS every live cell. The two
+// comparisons of whole blocks (2, 19) ask for them whole (the ring's `wait` 0); what the waiting ring SHOWS is GATE COVERBLOCKS's
+const whole = W => { W.CR.set({ wait: 0 }); for (let i = 0; i < 2000; i++) { W.CR.update(); const s = W.CR.stat(); if (!s.waiting && !s.dirty && !s.queued && !s.pending) break; } return W; };
 // 2 - the eye steps 150 m: the cells behind it are kept (to reach + 2 cells) but their blocks pass the fade's reach
-{ for (const W of [A, Bt]) { W.camera.position.set(150, 3, 60); W.camera.updateMatrixWorld(); for (let i = 0; i < 4; i++) W.CR.update(); }
+{ for (const W of [A, Bt]) { whole(W); W.camera.position.set(150, 3, 60); W.camera.updateMatrixWorld(); for (let i = 0; i < 4; i++) W.CR.update(); }
   const sa = instanced(A), sb = batchedRecs(Bt);
   ok(sa.shown.length > 0 && sa.shown.length < sa.all.length && JSON.stringify(sa.all) === JSON.stringify(sb.all) && JSON.stringify(sa.shown) === JSON.stringify(sb.shown),
      '2 the eye moves: the same instances kept, the same within reach (a block past the fade\'s reach draws nothing, batched or not)', sa.shown.length + ' of ' + sa.all.length);
-  for (const W of [A, Bt]) { W.camera.position.set(0, 3, 0); W.camera.updateMatrixWorld(); for (let i = 0; i < 4; i++) W.CR.update(); } }
+  for (const W of [A, Bt]) { W.CR.set({ wait: 1 }); W.camera.position.set(0, 3, 0); W.camera.updateMatrixWorld(); for (let i = 0; i < 4; i++) W.CR.update(); } }
 // 3
 { const da = draws(A), db = draws(Bt);
   const k = (d, s) => (d[s] || 0) + (d[s + ':shadow'] || 0);
@@ -162,9 +168,27 @@ ok(ia.all.length > 100 && JSON.stringify(ia.all) === JSON.stringify(ib.all) && r
   const good = s => { const a = s.indexOf('attribute float aRand;'), d = s.indexOf('#define aRand _bRand'), c = s.indexOf('_bRand = vColor.a; vColor.a = 1.0;'); return a >= 0 && d > a && c > d; };
   ok(batchedVs.length > 0 && batchedVs.every(good), '6 the batched fade takes its threshold from the colour\'s alpha, after the attribute it stands in for', batchedVs.length + ' programs');
   ok(instVs.length > 0, '6 the instanced fade programs still read aRand (the batch path is compiled out there)', instVs.length + ' programs');
-  const leafB = vs.filter(s => /#define USE_BATCHING/.test(s) && /LEAF_SWAY_PH/.test(s)), leafI = vs.filter(s => /#define USE_INSTANCING\b/.test(s) && /LEAF_SWAY_PH/.test(s));
-  ok(leafB.length > 0 && leafI.length > 0 && leafB.concat(leafI).every(s => /#define LEAF_SWAY_PH \(getIndirectIndex\(gl_DrawID\) \* 1\.7\)/.test(s) && /#define LEAF_SWAY_PH \(float\(gl_InstanceID\) \* 1\.7\)/.test(s)),
-     '6 a batched leaf sways on its own instance (the draw\'s indirect index), an instanced one on gl_InstanceID as before', leafB.length + ' + ' + leafI.length + ' programs'); }
+  // RESTATED 2 Dec (LOOK-1, THE USER: "the sway movement of the trees jumps"): this row pinned the leaf's phase to the DRAW'S
+  // order (the batch's indirect index, gl_InstanceID) - the defect itself, since a rebuilt block and the partition re-deal the
+  // instances. It now holds every batched AND every instanced leaf program to the one law (trees.js SWAY_DECL): the phase the
+  // tree's foot in the world, read through its own placement (the batch's matrix, the instance's), no draw index anywhere.
+  const leafB = vs.filter(s => /#define USE_BATCHING/.test(s) && /vAoV/.test(s)), leafI = vs.filter(s => /#define USE_INSTANCING\b/.test(s) && /vAoV/.test(s));
+  const oneLaw = s => /vec2 treeSway\(vec2 footW, float hW\)/.test(s) && /_swM = _swM \* batchingMatrix;/.test(s) && /_swM = _swM \* instanceMatrix;/.test(s) &&
+    /treeSway\(_swM\[3\]\.xz, _swH\)/.test(s) && !/LEAF_SWAY_PH|gl_InstanceID \* 1\.7|getIndirectIndex\(gl_DrawID\) \* 1\.7/.test(s);
+  ok(leafB.length > 0 && leafI.length > 0 && leafB.concat(leafI).every(oneLaw),
+     '6 a batched leaf and an instanced one sway by the one law, on the tree\'s foot in the world (its batch\'s / instance\'s matrix), never on a draw index', leafB.length + ' + ' + leafI.length + ' programs'); }
+// 6s A RIGID THING DOES NOT SWAY (10 Dec 2026, the user on the sway live: the rocks moved in the wind too): the wind blows (TREE_WIND's
+// gain 1), a frame is drawn, and the wind each drawn material really reads (three's own uniforms for it) is taken - 0 on every rock and
+// debris, batched or instanced, the climate's on every shrub and tuft. The break: the ring without its `still` line must be caught
+{ const winds = W => { const P = W.R.properties, TW = W.ctx.TREE_WIND.value; TW.set(9, 4, 1, 1); W.R.render(W.scene, W.camera); const n = { still: 0, sway: 0, badRigid: 0, badPlant: 0, none: 0 };
+    W.CR.root.traverse(o => { if (!(o.isInstancedMesh || o.isBatchedMesh) || !o.material) return; const u = P.get(o.material).uniforms, w = u && u.uWind; if (!w) { n.none++; return; }
+      if (/rock|debris/.test(o.userData.coverKind)) { if (w.value !== TW && w.value.w === 0) n.still++; else n.badRigid++; } else if (w.value === TW) n.sway++; else n.badPlant++; });
+    TW.set(0, 0, 0, 0); return n; };
+  const wi = winds(A), wb = winds(Bt), good = n => n.still > 0 && n.sway > 0 && n.badRigid === 0 && n.badPlant === 0;
+  ok(good(wi) && good(wb), '6s in a wind the rocks and the debris stand still and the shrubs and the tufts sway, instanced and batched', 'instanced ' + JSON.stringify(wi) + ', batched ' + JSON.stringify(wb));
+  const LINE = 'mat.userData.still = true;'; let cut = 0;
+  const X = ring(true, false, { srcEdit: s => { cut = s.split(LINE).length - 1; return s.replace(LINE, ''); } }), wx = winds(X);
+  ok(cut === 1 && wx.badRigid > 0, "6s' (the detector: a ring that does not say its rocks are rigid is caught)", wx.badRigid + ' swaying rock / debris draws'); }
 
 // 7 THE COUNT TRUNCATION (GRASS-DENSE G2561): a block's tufts are ordered by their fade threshold and only the prefix its nearest
 // point can show is submitted - every instance left out is one the vertex shader collapses (its _fg <= 0 from where the eye is),
@@ -764,5 +788,138 @@ function exclRing() {
     ok(r.F === 0.05 && near(r.dead, 0.03) && near(r.green, 0.05) && near(r.over, 0.1) && near(r.none, 0.2) && near(r.deadOld, 0.006),
       '17 WS-064 THE ROOT\'S FLOOR: the root darkens a tuft down to the floor (' + r.F + ' albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before',
       'dead 0.03 at root 0.2 -> ' + r.dead.toFixed(4) + ' (floor 0: ' + r.deadOld.toFixed(4) + '), green 0.2 at 0.1 -> ' + r.green.toFixed(4) + ', at 0.5 -> ' + r.over.toFixed(4) + ', no root -> ' + r.none.toFixed(4)); } }
+// ---- 19 (cover-split-1, 8 Dec; A0's freeze D: the cover's buildCell 17 + 8 ms in one frame) A CELL BUILT OVER FRAMES IS THE SAME CELL.
+// The cover's cell is a generator (cover_ring.js cellGen) resumed on each frame's budget: planted on a 0.05 ms budget (a step or two
+// an update) it must give the very instances the whole build gives - every rock, stick, shrub and card, matrix, colour and fade
+// threshold - in the instanced path and in the batches, and it must have taken many updates (else the budget never split a cell).
+{ let s = null, sb = null, wa = null, wb = null;   // (wa / wb: the whole build planted fresh beside it - A and Bt carry checks 2 and 5's eye moves, A the cells kept behind a 150 m step)
+  try { s = ring(false, true); sb = ring(true, true); wa = ring(false); wb = ring(true); for (const W of [s, sb, wa, wb]) whole(W); } catch (e) { ok(false, '19 the ring plants on a tiny budget', (e && e.message || String(e)).slice(0, 200)); }
+  if (s && sb && wa && wb) {
+    const a1 = instanced(wa).all, a2 = instanced(s).all, b1 = batchedRecs(wb).all, b2 = batchedRecs(sb).all, c1 = instanced(wb).all, c2 = instanced(sb).all;
+    const cells = wa.CR.stat().built, up = s.CR.splitUpdates, same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
+    ok(same(a1, a2) && same(b1, b2) && same(c1, c2) && a1.length > 0 && b1.length > 0 && up > 2 * cells,
+      '19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced ' + a2.length + '/' + a1.length + ', batched ' + b2.length + '/' + b1.length + ')',
+      cells + ' cells over ' + up + ' updates');
+    const st = s.CR.stat(); ok(!st.pending && st.live === wa.CR.stat().live, '19b nothing is left in the making and the same cells live', 'live ' + st.live + ' / ' + wa.CR.stat().live);
+  }
+}
+// 18. DENSITY-1 (WS-220 / WS-221, 7 Dec): ONE table per 'ground cover' rung (cover_ring.js DENSITY, gfx_settings apply reads it - no
+// inline copy), the cuts under 1, and the debris's cut planted: a third-ish of the sticks, the SAME rocks (the user: "sticks yes,
+// rocks no"), the tufts untouched (not a grass_ / flower_ row)
+{ try {
+    const D = A.ctx.COVER_RING.DENSITY, CUT = A.ctx.COVER_RING.CUT;
+    const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
+    ok(D && D.full && D.lean && D.off && D.full.ring && D.full.field && D.lean.ring && D.lean.field && D.off.ring.on === false && D.off.field.off === true
+       && ['debris', 'grass', 'flowers'].every(k => CUT[k] > 0 && CUT[k] < 1 && D.full.ring[k] === CUT[k] && D.lean.ring[k] === CUT[k])
+       && /COVER_RING\.KINDS\(S\.cover, KF\)/.test(gf) && /cov\.set\(KS\.ring\)/.test(gf) && /fld\.set\(KS\.field\)/.test(gf) && !/tufts: 70 \}/.test(gf),
+       '18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)',
+       'cut ' + JSON.stringify(CUT) + ', field tufts ' + D.full.field.tufts + ' / ' + D.lean.field.tufts);
+    // (STAT.by is the LIVE tally - a replant drops the old cells before it plants - so the counts are read after each planting)
+    const plant = o => { A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return Object.assign({}, A.CR.stat().by); };
+    const a1 = plant({ debris: 1 }), b1 = plant({ debris: CUT.debris });
+    const s1 = a1.sticks || 0, s2 = b1.sticks || 0, r1 = a1.rocksA || 0, r2 = b1.rocksA || 0;
+    ok(s1 > 50 && Math.abs(s2 / s1 - CUT.debris) < 0.12 && r1 > 0 && r1 === r2,
+       '18 density-1: the debris cut plants ~' + CUT.debris + ' x the sticks (the rock stream\'s own count) and the same rocks',
+       'sticks ' + s1 + ' -> ' + s2 + ' (x' + (s1 ? (s2 / s1).toFixed(2) : '?') + '), rocks ' + r1 + ' -> ' + r2);
+    A.CR.set({ debris: CUT.debris });
+  } catch (e) { ok(false, '18 density-1 runs', (e && e.message || String(e)).slice(0, 200)); } }
+// 18b. COVER-SLIDERS (the user 9 Dec: "sliders per type"): KINDS(rung, factors) at x1 IS the rung's table (ring and field, every key), a
+// factor scales its own kind and no other - rocks x0.5 plants ~half the rocks, the same sticks and bushes, and the rock map's plan (rockPlan)
+// follows the planting; bushes x0 plants no shrub, the same rocks; tufts x0 turns the field off - and gfx_settings has one row per kind
+{ try {
+    const CRm = A.ctx.COVER_RING, D = CRm.DENSITY, one = CRm.KINDS('full', {}), half = CRm.KINDS('lean', { grass: 0.5, sticks: 2, flowers: 0, tufts: 0.5, reach: 0.5 });
+    const same = (a, b) => Object.keys(a).every(k => a[k] === b[k]);
+    ok(same(D.full.ring, one.ring) && one.ring.bushes === 1 && one.ring.rocksK === 1 && same(D.full.field, one.field) && one.rocks.rocksK === 1
+       && half.ring.grass === D.lean.ring.grass * 0.5 && half.ring.debris === D.lean.ring.debris * 2 && half.ring.flowers === 0 && half.ring.reach === Math.round(D.lean.ring.reach * 0.5)
+       && half.field.tufts === Math.round(D.lean.field.tufts * 0.5) && CRm.KINDS('full', { tufts: 0 }).field.off === true && CRm.KINDS('off', { grass: 2 }).ring.on === false,
+       '18b sliders: KINDS at x1 is the rung\'s own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off');
+    const plant = o => { A.CR.set(o); for (let i = 0; i < 4; i++) A.CR.update(); return Object.assign({}, A.CR.stat().by); };
+    const planOf = () => { A.mix.forest.rockMap = true; let n = 0; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) { const r = A.CR.rockPlan(cx, cz, true); n += r ? r.filter(q => q.p && q.p.kind === 'rock').length : 0; } } finally { delete A.mix.forest.rockMap; } return n; };
+    const a = plant({ rocksK: 1, bushes: 1 }), pa = planOf(), b = plant({ rocksK: 0.5 }), pb = planOf(), c = plant({ rocksK: 1, bushes: 0 });
+    const R = o => o.rocksA || 0, Sx = o => o.sticks || 0, B = o => (o.bush || 0) + (o.sapling || 0);
+    ok(R(a) > 20 && Math.abs(R(b) / R(a) - 0.5) < 0.15 && Sx(b) === Sx(a) && B(b) === B(a) && pa > 0 && Math.abs(pb / pa - 0.5) < 0.15,
+       '18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes',
+       'rocks ' + R(a) + ' -> ' + R(b) + ', plan ' + pa + ' -> ' + pb + ', sticks ' + Sx(a) + ' -> ' + Sx(b) + ', bushes ' + B(a) + ' -> ' + B(b));
+    ok(B(a) > 0 && B(c) === 0 && R(c) === R(a) && Sx(c) === Sx(a), '18b sliders: bushes x0 plants no shrub, the same rocks and sticks', 'bushes ' + B(a) + ' -> ' + B(c) + ', rocks ' + R(a) + ' -> ' + R(c));
+    // ROCKS-NEW (rocks-1): the clusters keep ~0.4 of the rocks (0.2 .. 0.7 here), the same sticks; the map's plan follows; every new rock
+    // half as bright (its colour at most 0.6 a channel - the classic's is 1 or the ground's chroma)
+    const n1 = plant({ rocksK: 1, bushes: 1, rockNew: 1 }), pn = planOf();
+    let darkOk = true; A.mix.forest.rockMap = true; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) for (const q of (A.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'rock' && !(q.col && Math.max(q.col[0], q.col[1], q.col[2]) <= 0.6)) darkOk = false; } finally { delete A.mix.forest.rockMap; }
+    ok(R(n1) / R(a) > 0.2 && R(n1) / R(a) < 0.7 && Sx(n1) === Sx(a) && Math.abs(pn / pa - R(n1) / R(a)) < 0.15 && darkOk,
+       '18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map\'s plan the same share, every rock half as bright',
+       'rocks ' + R(a) + ' -> ' + R(n1) + ' (x' + (R(n1) / R(a)).toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
+    plant({ rocksK: 1, bushes: 1, rockNew: 0 });
+    const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
+    ok(!gf.includes('covGrass') && ['covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
+       '18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks\' ring and the rock map follow the rocks\' row');
+  } catch (e) { ok(false, '18b sliders run', (e && e.message || String(e)).slice(0, 200)); } }
+// 18d. DEBRIS-NEW (debris-1): the fallen wood by the trees - a forest east of x = 60 m (ctx.edgeD, + inside): the forest keeps every piece,
+// the open ground 45 m and more outside keeps ~0.1 of them and smaller; the rock map's plan reads the same rule; without the edge field it is inert
+{ try {
+    const E = ring(true, false, { edgeD: (x, z) => x > 60 ? 5 : x - 60 });
+    const planD = () => { E.mix.forest.rockMap = true; const o = []; try { for (let cz = -3; cz <= 3; cz++) for (let cx = -3; cx <= 6; cx++) for (const q of (E.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'debris') o.push(q); } finally { E.mix.forest.rockMap = undefined; } return o; };
+    const c0 = planD(); E.CR.set({ debrisNew: 1 }); const c1 = planD(); E.CR.set({ debrisNew: 0 }); const c2 = planD();
+    const inF = a => a.filter(q => q.x > 61), open = a => a.filter(q => q.x < 15), mS = a => a.reduce((t, q) => t + q.s, 0) / Math.max(1, a.length);
+    const kF = inF(c1).length / Math.max(1, inF(c0).length), kO = open(c1).length / Math.max(1, open(c0).length);
+    ok(inF(c0).length > 30 && open(c0).length > 30 && kF === 1 && kO > 0.03 && kO < 0.2 && mS(open(c1)) < mS(open(c0)) && c2.length === c0.length,
+       '18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly',
+       'forest ' + inF(c0).length + ' -> ' + inF(c1).length + ', open ' + open(c0).length + ' -> ' + open(c1).length + ' (x' + kO.toFixed(2) + '), size ' + mS(open(c0)).toFixed(2) + ' -> ' + mS(open(c1)).toFixed(2));
+    const N = ring(true, false); N.CR.set({ debrisNew: 1 }); for (let i = 0; i < 4; i++) N.CR.update();
+    ok((N.CR.stat().by.sticks || 0) === (A.CR.stat().by.sticks || 0), '18d new fallen wood is inert without the forest edge field (the same sticks)', (N.CR.stat().by.sticks || 0) + ' / ' + (A.CR.stat().by.sticks || 0));
+  } catch (e) { ok(false, '18d new fallen wood runs', (e && e.message || String(e)).slice(0, 200)); } }
+// 20. COVER-BLACK (10 Dec): the ground cover's rung moved IN FLIGHT. A batch holds the shapes castOf gave it when it was made; lean and full
+// have other shadow limits, so after the change a plant asked an old batch for a shape it never had, three read an undefined range on every
+// frame and the whole world stayed black until a reload. Held: after any change the ring is the one that BEGAN on that rung - every instance
+// with its own shape, the same instances, the same casters - and it draws; the old batches are freed; and the guard alone (the batches kept)
+// draws, but is counted and seen here.
+{ try {
+    const D = A.ctx.COVER_RING.DENSITY, CASTS = ['castMinH', 'castMinDebris', 'castMinShrub'];
+    const fs20 = require('fs'), src20 = fs20.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), 'utf8');
+    const EX = { _models: cols => [['pebbleA', cols[0], 0.3, 'rockA'], ['bush2', cols[2], 1.3, 'leaf'], ['bush3', cols[2], 0.7, 'leaf']] };   // (a shape that casts on both rungs, on full alone, on neither: one picture)
+    const FAST = { budgetMs: 1e9, blockBudget: 1e9, grow: 0 };
+    const at = (first, more) => ring(true, false, Object.assign({}, EX, { _first: Object.assign({}, D[first].ring, FAST) }, more));
+    const go = (X, rung, o) => { X.CR.set(Object.assign({}, D[rung].ring, FAST, o)); for (let i = 0; i < 4; i++) X.CR.update(); };
+    const sig = X => { let none = 0; const out = [], m = new X.THREE.Matrix4(); X.CR.root.traverse(o => { if (!o.isBatchedMesh) return; const by = new Map([...o.userData.geoIds].map(([g, id]) => [id, g]));
+      for (let i = 0; i < o._instanceInfo.length; i++) { const q = o._instanceInfo[i]; if (!q.active) continue; const g = by.get(q.geometryIndex); if (!g) none++;
+        o.getMatrixAt(i, m); out.push([o.userData.coverKind, o.castShadow ? 1 : 0, q.visible ? 1 : 0, g ? heightOf(g).toFixed(3) : 'NONE'].concat(Array.from(m.elements, v => v.toFixed(3))).join(',')); } });
+      return { none, n: out.length, s: out.sort().join('\n') }; };
+    const draws = X => { try { X.R.render(X.scene, X.camera); return ''; } catch (e) { return 'the frame throws: ' + e.message; } };
+    const BORN = {}; for (const k of ['full', 'lean']) { const X = at(k); BORN[k] = sig(X); BORN[k].batches = X.CR.stat().batches; BORN[k].err = draws(X); }
+    const same = (X, rung) => { const e = draws(X), q = sig(X); return e || (q.none ? q.none + ' of ' + q.n + ' without a shape' : '') || (X.CR.stat().noShape ? X.CR.stat().noShape + ' left out by the guard' : '')
+      || (q.s !== BORN[rung].s ? 'not the ring that began on ' + rung + ' (' + q.n + ' / ' + BORN[rung].n + ')' : ''); };
+    ok(BORN.full.n > 100 && BORN.lean.n > 50 && !BORN.full.err && !BORN.lean.err && CASTS.some(k => D.full.ring[k] !== D.lean.ring[k]), '20 cover-black: the two rungs move a shadow limit, and each draws when the page begins on it',
+       BORN.full.n + ' / ' + BORN.lean.n + ' instances, ' + BORN.full.batches + ' / ' + BORN.lean.batches + ' batches; moved: ' + CASTS.filter(k => D.full.ring[k] !== D.lean.ring[k]).join(', '));
+    const walk = (list, more) => { const X = at(list[0], more); for (const k of list.slice(1)) go(X, k); return X; };
+    for (const L of [['lean', 'full'], ['full', 'lean'], ['off', 'full'], ['lean', 'off', 'full'], ['full', 'off', 'lean'], ['lean', 'full', 'lean', 'off', 'full', 'lean', 'full']]) {
+      const e = same(walk(L), L[L.length - 1]); ok(!e, '20a cover ' + L.join(' -> ') + ': the ring that began there, and it draws', e || 'the same'); }
+    // a change while a cell is in the making (Perf Lead): a small budget, stopped with one half planted
+    for (const [a, b] of [['lean', 'full'], ['full', 'lean']]) { const X = at(a); X.CR.set({ budgetMs: 0.02, density: D[a].ring.density * 1.01 });
+      let k = 0; do X.CR.update(); while (!X.CR.stat().pending && ++k < 5000);
+      const half = X.CR.stat().pending; go(X, b); const e = same(X, b); ok(half && !e, '20b cover ' + a + ' -> ' + b + ' with a cell half planted', e || 'cell ' + half); }
+    // a crash scar between two changes, and taken back
+    { const X = at('lean'); X.B.load(path.join('src', 'core', '00_registry.js')); X.B.load(path.join('src', 'core', '34_scar.js'));
+      const cut = X.CR.scar([{ k: 'c', x: 20, z: 8, r: 14 }]); X.CR.update(); go(X, 'full'); const e1 = draws(X), q = sig(X); go(X, 'lean'); go(X, 'full'); const e2 = draws(X), q2 = sig(X);
+      X.CR.scar(null); for (let i = 0; i < 4; i++) X.CR.update(); const e3 = same(X, 'full');
+      ok(!e1 && !e2 && !e3 && q.none + q2.none === 0 && q.n < BORN.full.n && q2.s === q.s, '20c a crash scar, then lean -> full -> lean -> full, then the scar taken back', e1 || e2 || e3 || 'under the scar ' + (BORN.full.n - q.n) + ' fewer; cut ' + JSON.stringify(cut).slice(0, 60)); }
+    // ten changes: every batch that was let go is disposed, and the graphics memory is the first visit's
+    { const X = at('lean'), gone = new Set(), P = X.THREE.BatchedMesh.prototype, d0 = P.dispose, live = () => { let n = 0; X.CR.root.traverse(o => { if (o.isBatchedMesh) n++; }); return n; }, seen = new Set();
+      P.dispose = function () { gone.add(this); return d0.apply(this, arguments); };
+      const look = () => X.CR.root.traverse(o => { if (o.isBatchedMesh) seen.add(o); });
+      const mem = () => X.R.info.memory.geometries + ' geometries, ' + X.R.info.memory.textures + ' textures';
+      let e = '', m1 = ''; try { look(); draws(X); for (let i = 1; i <= 10; i++) { go(X, i % 2 ? 'full' : 'lean'); look(); e = e || draws(X); if (i === 2) m1 = mem(); } } finally { P.dispose = d0; }
+      ok(!e && live() === BORN.lean.batches && gone.size === seen.size - live() && gone.size > 0 && mem() === m1, '20d ten changes leak nothing: the old batches freed, the memory of the second change', e || seen.size + ' made, ' + gone.size + ' freed, ' + live() + ' live; ' + m1 + ' -> ' + mem()); }
+    // the presets: which changes move a limit (each is one of 20a's walks)
+    { const gf = fs20.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), C = {};
+      for (const p of ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra']) { const m = new RegExp('^ +' + p + ': +Object\\.assign.*?cover: \'([a-z]+)\'', 'm').exec(gf); C[p] = m && m[1]; }
+      const N = Object.keys(C), mv = []; for (const a of N) for (const b of N) if (a !== b && C[a] !== C[b] && C[a] !== 'off' && C[b] !== 'off') mv.push(a + ' -> ' + b);
+      ok(N.every(p => D[C[p]]), '20e every preset\'s cover is a rung held above', N.map(p => p + ' ' + C[p]).join(', ') + '; a limit moves at once: ' + (mv.join(', ') || 'none')); }
+    // only the three limits: castOf reads no other dial (a fourth would need its place in CAST_KEYS)
+    { const c = /const castOf = p =>[\s\S]*?;\n/.exec(src20), r = c ? [...new Set(c[0].match(/\bS\.\w+/g))].map(x => x.slice(2)).sort() : [], K = /const CAST_KEYS = \[([^\]]*)\]/.exec(src20), k = K ? K[1].match(/\w+/g).sort() : [];
+      ok(r.length > 0 && r.join() === k.join(), '20f the dials castOf reads are the ones that remake the batches', r.join(', ') + ' / ' + k.join(', ')); }
+    // the guard alone: the batches kept (the fault put back) - the frame draws, the plants are counted, and the row above would say so
+    { const cutOut = s => { const a = 'if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();'; if (s.split(a).length !== 2) throw new Error('20g: the line to break is not there'); return s.replace(a, ''); };
+      for (const [a, b] of [['lean', 'full'], ['full', 'lean']]) { const X = walk([a, b], { srcEdit: cutOut }), e = draws(X), n = X.CR.stat().noShape || 0;
+        ok(!e && n > 0 && sig(X).none === 0 && !!same(X, b), '20g the fault put back, ' + a + ' -> ' + b + ': the guard keeps the picture, and this row sees it', e || n + ' left out; ' + same(X, b)); } }
+  } catch (e) { ok(false, '20 cover-black runs', (e && e.stack || String(e)).slice(0, 300)); } }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

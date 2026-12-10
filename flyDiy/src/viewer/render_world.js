@@ -150,7 +150,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const KIT = (typeof RWY_KIT !== 'undefined') ? RWY_KIT : null;
   const v3a = v => [v.x, v.y, v.z];   // (the headless world test's stubs carry no toArray)
   const socks = [];                   // every windsock: { key, foot: [x, y, z], ring: [x, y, z], st (its state), far, stripId }
-  const KSOCK = { n: 0, far: 0, near: 0, flips: 0, margin: 40, half: 0, wind: [0, 0, 0], t: 0,
+  const KSOCK = { n: 0, far: 0, near: 0, flips: 0, margin: 40, half: 0, wind: [0, 0, 0], t: 0, nearR: 400,   // nearR: written every frame within it (m)
     on: !(typeof window !== 'undefined' && (window.FLYDIY_KITSOCK === false || /[?&]kitsock=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || ''))) };
   let sockKit = null;                 // { mastNear, mastFar, fabNear, fabFar, fabMat, mastMat } made with the first sock
   function sockKitMake() {
@@ -4516,9 +4516,53 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.readRenderTargetPixels(rt, 0, 0, N, N, px);
       return sheetStat(px, N);
     }
+    // FREEZE C (Perf Lead 8 Dec, the V8 profile of a live first visit, ~147 s): the async read of the WHOLE N x N sheet spent
+    // 349 ms in getBufferSubData and 45 ms in sheetStat, in one frame. The sheet is now REDUCED ON THE GPU first: a pass over
+    // a SHEET_RED x SHEET_RED float target, each texel the exact count of its K x K block's drawn texels (alpha byte >= 128)
+    // and the exact sum of their r + g + b bytes (an sRGB sheet re-encoded to its stored bytes). The sums are whole numbers a
+    // float holds exactly, so { cover, mean } are sheetStat's own to the texel - the same EMPTY / BLACK verdict (GATE
+    // IMPHOLD's floors), read back as 64 KB instead of 4 MB. No float colour buffer (or an N the grid does not divide): the
+    // whole sheet as before
+    const SHEET_RED = 64;
+    let SHEET_RT = null, SHEET_Q = null;
+    const sheetRedOk = N => N % SHEET_RED === 0 && N / SHEET_RED <= 32 && !!(renderer.extensions && renderer.extensions.has && renderer.extensions.has('EXT_color_buffer_float'));
     function sheetCheckAsync(rt, N) {
-      const px = new Uint8Array(N * N * 4);
-      return Promise.resolve(renderer.readRenderTargetPixelsAsync(rt, 0, 0, N, N, px)).then(() => sheetStat(px, N));
+      if (!sheetRedOk(N)) {
+        const px = new Uint8Array(N * N * 4);
+        return Promise.resolve(renderer.readRenderTargetPixelsAsync(rt, 0, 0, N, N, px)).then(() => sheetStat(px, N));
+      }
+      const R = SHEET_RED;
+      if (!SHEET_RT) {
+        SHEET_RT = new THREE.WebGLRenderTarget(R, R, { type: THREE.FloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+                                                      depthBuffer: false, generateMipmaps: false });
+        const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), MATLIB.make(THREE, 'shader', { uniforms: { uSrc: { value: null }, uK: { value: 1 }, uSrgb: { value: 1 } },
+          vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
+          fragmentShader: ['precision highp float;', 'uniform highp sampler2D uSrc;', 'uniform int uK;', 'uniform float uSrgb;',
+            'vec3 encS(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)); }',
+            'void main() {', '  ivec2 o = ivec2(gl_FragCoord.xy) * uK; float n = 0.0, s = 0.0;',
+            '  for (int j = 0; j < 32; j++) { if (j >= uK) break; for (int i = 0; i < 32; i++) { if (i >= uK) break;',
+            '    vec4 c = texelFetch(uSrc, o + ivec2(i, j), 0);',
+            '    if (floor(c.a * 255.0 + 0.5) < 128.0) continue;',
+            '    vec3 b = floor(clamp(uSrgb > 0.5 ? encS(c.rgb) : c.rgb, 0.0, 1.0) * 255.0 + 0.5);',
+            '    n += 1.0; s += b.r + b.g + b.b; } }',
+            '  gl_FragColor = vec4(n, s, 0.0, 1.0);', '}'].join('\n'),
+          depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.NoBlending }, 'forest / impostor bake / sheet statistics (reduce)'));
+        q.frustumCulled = false; const sc = new THREE.Scene(); sc.add(q);
+        SHEET_Q = { q, sc, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
+      }
+      const U = SHEET_Q.q.material.uniforms;
+      U.uSrc.value = rt.texture; U.uK.value = N / R; U.uSrgb.value = rt.texture.colorSpace === THREE.SRGBColorSpace ? 1 : 0;
+      const pRT = renderer.getRenderTarget(), pVP = renderer.getViewport(new THREE.Vector4()), pST = renderer.getScissorTest();
+      renderer.setRenderTarget(SHEET_RT); renderer.setScissorTest(false); renderer.setViewport(0, 0, R, R);
+      renderer.render(SHEET_Q.sc, SHEET_Q.cam);
+      renderer.setRenderTarget(pRT); renderer.setViewport(pVP); renderer.setScissorTest(pST);
+      const px = new Float32Array(R * R * 4);   // queued here, in the command stream: the next sheet into the shared target is not read
+      return Promise.resolve(renderer.readRenderTargetPixelsAsync(SHEET_RT, 0, 0, R, R, px)).then(() => sheetRedStat(px, R, N));
+    }
+    function sheetRedStat(px, R, N) {
+      let n = 0, sum = 0;
+      for (let i = 0; i < R * R; i++) { n += px[i * 4]; sum += px[i * 4 + 1]; }
+      return { cover: n / (N * N), mean: n ? sum / n / 3 : 0 };
     }
     function sheetStat(px, N) {
       let n = 0, sum = 0;
@@ -4631,9 +4675,21 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // WS-171 (the user 3 Dec: 'never those polygonal trees, ever'): A LAYER IS HELD HIDDEN until its read-back says the sheet is
     // good (imp_hold.js) - the merged meshes through the table's diameter (0: the quad collapses), the one-layer materials through
     // one shared uLayer a layer (-1: the shaders' own collapse). No program changes: hold and release are uniform / table writes
+    IMPA.RQ = []; IMPA.rqOn = false;   // the due retries, one re-bake a frame (below: later)
+    IMPA.rqNext = () => {
+      if (IMPA.rqOn || !IMPA.RQ.length) return; IMPA.rqOn = true;
+      (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : f => setTimeout(f, 16))(() => {
+        IMPA.rqOn = false; const fn = IMPA.RQ.shift();
+        try { if (fn) fn(); } catch (e) { console.warn('impostor bake retry:', e && e.message); }
+        IMPA.rqNext(); });
+    };
     IMPA.H = (typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD).make({
       apply: (l, shown, diam) => { if (!IMPA.tbl || diam === null) return; IMPA.tbl.image.data[l * 4 + 1] = shown ? diam : 0; IMPA.tbl.needsUpdate = true; },
-      later: (fn, ms) => setTimeout(fn, ms),
+      // THE RETRIES ONE A FRAME (PERF-LEAD 9 Dec, hotfix 131's SHEDSHADOW red): sheets baked together that read back bad
+      // together retry together - each timer at its own 2 / 4 / 8 / 16 s, but all of them in one task: 5344 ortho renders in
+      // one frame of the shed (the stack: drawAll < bakeImpostorAtlasNow < imp_hold's retry). A due retry now joins a queue
+      // drained ONE re-bake a frame (~90 renders), so a batch of bad sheets is spread over as many frames, never one freeze.
+      later: (fn, ms) => setTimeout(() => { IMPA.RQ.push(fn); IMPA.rqNext(); }, ms),
       log: (kind, text) => { console.warn('impostor bake: ' + text);
         try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event(kind, null, text); } catch (e) {} },
       retryOn: () => !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false) });
@@ -4718,7 +4774,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (d[o3] !== lb || d[o3 + 1] !== lk) { d[o3] = lb; d[o3 + 1] = lk; ch = true; } }
       if (ch) IMPA.tbl.needsUpdate = true;
     };
+    // THE BAKE IN THE FLIGHT LOG (Perf Lead / A0 8 Dec: a good bake left no trace, so a first visit could not tell its bake
+    // time or how many sheets were judged): a 'tree' event on EVERY verdict, good ones included (layer, species, series, the
+    // verdict, cover, mean, the bake's ms and the read-back's ms, the try), and one 'impostor atlas settled' event each time the
+    // verdicts in flight drain to none (the layers, the sheets judged, the bake ms summed, retries, held, given up)
+    const BAKE_EV = { inFlight: 0, judged: 0, bakeMs: 0, seq: 0 };
+    const bakeEvent = text => { try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('tree', null, text); } catch (e) {} };
+    const bakeNow = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
     function bakeImpostorAtlasNow(src, tag, intoLayer, tries) {
+      const tBake0 = bakeNow();
       const parts = Array.isArray(src) ? src : null;
       const srcGeo = parts ? parts[0].geo : src;
       const bs = srcGeo.userData.shape;     // stashed by chunkBounds, see above
@@ -4856,10 +4920,24 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         atlas.check = c; verdict = c || null; if (c && IMPA.H.bad(c))
         console.error('impostor bake: ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' sheet ' +
           (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') + ' (drawn ' + (c.cover * 100).toFixed(2) + ' %, mean byte ' + c.mean.toFixed(1) + ')' + (tries ? ' - retry ' + tries : ''));
-        if (atlas.layer >= 0) judge(atlas.layer); };
+        if (atlas.layer >= 0) judge(atlas.layer);
+        if (verdictDue) logVerdict(c); };
+      let tRead0 = 0;
+      const logVerdict = c => {
+        const v = !c ? 'UNJUDGED' : IMPA.H.bad(c) ? (IMPA.H.empty(c) ? 'EMPTY' : 'BLACK') : 'GOOD';
+        BAKE_EV.judged++;
+        bakeEvent('impostor sheet L' + atlas.layer + ' ' + (tag ? tag.key + ' ' + tag.series : 'cone') + ' ' + v +
+          (c ? ' cover ' + (c.cover * 100).toFixed(3) + ' % mean ' + c.mean.toFixed(1) : '') +
+          ' bake ' + (atlas.bakeMs != null ? atlas.bakeMs.toFixed(1) : '?') + ' ms read ' + (bakeNow() - tRead0).toFixed(1) + ' ms try ' + (tries || 0));
+        if (--BAKE_EV.inFlight <= 0) {
+          BAKE_EV.inFlight = 0; const st = IMPA.H.stat();
+          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.used + ' layers, ' + BAKE_EV.judged + ' sheets judged, bake ' +
+            BAKE_EV.bakeMs.toFixed(0) + ' ms in all, ' + st.retries + ' retries, ' + st.held + ' held, ' + st.gaveUp + ' given up');
+        }
+      };
       atlas.check = null;
       if (typeof renderer.readRenderTargetPixelsAsync === 'function' && renderer.capabilities && renderer.capabilities.isWebGL2 !== false) {
-        verdictDue = true;
+        verdictDue = true; BAKE_EV.inFlight++; tRead0 = bakeNow();
         sheetCheckAsync(rt, N).then(shout, e => { console.warn('impostor bake: read-back failed (' + (e && e.message) + '), the sheet shown unjudged'); shout(null); });
       } else if (typeof renderer.readRenderTargetPixels === 'function') shout(sheetCheck(rt, N));   // the headless stub (GATE WORLDRENDER) has no readback
       // the layer known (below): held till the verdict lands, judged now if it already has (the sync read-back), shown if none is due
@@ -4888,6 +4966,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       renderer.copyTextureToTexture(rtN.texture, IMPA.nrm, null, at0);
       IMPA.dirtyMips = true;
       atlas.layer = layer; atlas.tex = IMPA.col; atlas.nrm = IMPA.nrm;
+      atlas.bakeMs = bakeNow() - tBake0; BAKE_EV.bakeMs += atlas.bakeMs;   // the flight log's bake time (the verdict's event)
       holdOrJudge(layer);   // WS-171: hidden till its read-back says good
       // readable by the inspector and the audit: the layer copied back into the shared
       // target and read (readRenderTargetPixels needs a framebuffer; the array has none)
@@ -5160,6 +5239,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (inst ? !IMPA.col : !atlas.tex) { if (!inst && atlas.refused) m.visible = false; return m; }   // headless: no GL, no atlas, no shader; a refused bake draws nothing
       m.customProgramCacheKey = () => 'imp:' + (inst ? 'inst' : 'one') + (rdy ? ':rdy' : '');   // three texts, three programs (three keys the cache on the hook's source)
       const LEAF = (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.uniforms) ? TREE_LEAF : null;
+      // the one sway law (trees.js SWAY_DECL: uWind, treeSwayPh, treeSway); without trees.js a card does not lean
+      const SWAY_GLSL = (LEAF && LEAF.swayGlsl) || 'uniform vec4 uWind;\nvec2 treeSway(vec2 footW, float hW) { return vec2(0.0); }';
       m.onBeforeCompile = sh => {
         sh.uniforms.uCam = uCam;
         if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
@@ -5240,7 +5321,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uSSSP = LEAF ? LEAF.uniforms.uSSSP : { value: 3 };
         sh.vertexShader = sh.vertexShader
           .replace('#include <common>', '#include <common>\n' +
-            'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\nuniform vec4 uWind;\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
+            'uniform vec3 uCam;\nuniform float uNearB, uFarB, uFadeB, uFadeW;\nuniform vec2 uThin;\n' + SWAY_GLSL + '\nuniform vec3 uKeyD;\nvarying vec3 vFarP;\n' +
             'varying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\n' +
             (rdy ? 'uniform highp sampler2D uRdy;\nuniform vec4 uRdyG;\n' : '') +
             (inst ? 'attribute float aLayer;\nuniform highp sampler2D uImpTbl;\nflat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uCy, uDiam;\n' : 'uniform float uCy, uDiam, uLayer;\n'))
@@ -5276,16 +5357,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             'float hT = fract(sin(dot(floor((iPos.xz + modelMatrix[3].xz) * 4.0), vec2(12.9898, 78.233))) * 43758.5453);',
             'fade *= clamp((keep * 1.05 - hT) * 20.0, 0.0, 1.0);',
             'vec3 off = (rgt * position.x + upv * position.y) * (uDiam * fade);',
-            // THE CARD LEANS (CLIMATE K4). A SHEAR, never a rotation - the baked
-            // view direction has to stay valid. It goes in AFTER `off` has taken
-            // its (uDiam * fade) scaling and before the sX/sY one below, which is
-            // what makes it shrink with the card as the fade closes; the collapse
-            // test stays last, so a sheared card cannot un-collapse at the near
-            // edge. The uDiam divisor is why a 47 m stand card leans about a
-            // seventh of a 6 m tree card instead of waving like wheat.
-            'float swayPh = uWind.z + hT * 6.2831;',
-            'off.xz += uWind.xy * (uWind.w * 0.010 * max(0.0, off.y + uDiam * 0.5) / max(1.0, uDiam * 0.08)) * (0.8 + 0.2 * sin(swayPh));',
             'vec3 wp = ctr + vec3(off.x * sX, off.y * sY, off.z * sX);',
+            // THE CARD LEANS (CLIMATE K4) BY THE MESH'S OWN LAW (LOOK-1, the user 2 Dec: "it should synchronize with the
+            // impostor swaying, so no jump when LOD changes"): trees.js's treeSway, with the same foot (the instance's, in the
+            // world) and the same height (the card point's metres above it), so at the LOD edge the card moves as the tree
+            // did. A SHEAR, never a rotation - the baked view direction has to stay valid; times the fade, so it closes with
+            // the card; the collapse test stays last, so a sheared card cannot un-collapse at the near edge. A STAND card
+            // alone is divided by its size (a 47 m card for a 32 m stand would otherwise wave like wheat).
+            '{ vec2 _swD = treeSway(iPos.xz + modelMatrix[3].xz, wp.y - iPos.y) * fade' + (rdy ? ' / max(1.0, uDiam * 0.08)' : '') + '; wp.xz += _swD; }',
             'vec4 mvPosition = modelViewMatrix * vec4(wp, 1.0);',
             // LOOK-1 D2: the point read against the far cascade: the card's, moved toward the key by the crown's radius, or every crown would shadow itself
             'vFarP = (modelMatrix * vec4(wp, 1.0)).xyz + uKeyD * (uDiam * 0.35 * sX);',
@@ -6547,6 +6626,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         SHAPE.real = !!real;
         biomePools.clear();
         if (real) {
+          // FREEZE C (Perf Lead 8 Dec): the layers this pool will take, ONE grow up front - not a grow (a copy of every layer so
+          // far, 30 ms in the first visit's freeze) every few sheets while the world loads
+          if (canBake) { let want = IMPA.used; for (const H of real) want += H.series.length; IMPA.grow(want); }
           for (const H of real) {
             H.series.forEach((S, si) => {
               for (const R of S.ladder) for (const q of R.parts) { chunkBounds(q.geo, CH); SHAPE.kit.push(q.mat, q.depth); }
@@ -8102,7 +8184,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         rgeo.setAttribute('uv', new THREE.Float32BufferAttribute([
           0, 0, 6, 0, 0, 6, 6, 6, 0, 6, 6, 6], 2));
         rgeo.computeVertexNormals();
-        const plainOf = m => { if (!m || !(m.userData && m.userData.houseShaded)) return m; const q = m.clone(); q.onBeforeCompile = () => {}; q.userData = { progOwner: 'town / hangar shell / coarse roof (plain)' }; return q; };   // G3532
+        const plainOf = m => { if (!m || !(m.userData && m.userData.houseShaded)) return m; const ud = m.userData; m.userData = {}; let q; try { q = m.clone(); } finally { m.userData = ud; } q.onBeforeCompile = () => {}; q.userData = { progOwner: 'town / hangar shell / coarse roof (plain)' }; return q; };   // G3532 (FREEZE C: the clone skips three's JSON copy of a userData it replaces - bandOf's trap)
         const roof = new THREE.Mesh(rgeo, plainOf(MT.roofOut || CC[1] || CC[0]));
         coarse.add(body, roof);
         coarse.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
@@ -8578,6 +8660,49 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // actually is. It says so now.
     console.warn('premises: the record is here and RENDER_PREMISES is not loaded - nothing of the place will draw');
   }
+  // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec: the w15 bench - 'pavement / runways and aprons' 5.4 M triangles in 9 draws, 10-16 ms
+  // of a 36-42 ms frame at the taxi). A strip's ribbon is refined for its bumps (rows to STRIP_MICRO.REFINE_MIN along,
+  // REFINE_MIN_V across) and drawn so at any distance - three.js culls by the frustum only. Graphics > terrain > 'far strips'
+  // (gfx_settings 'pavlod', a FREE row, default 'full' = today, nothing swapped and nothing built): 'coarse' draws a strip
+  // whose box is past STRIPLOD.far metres from the eye on the COARSE form (the same builder, its refinement off - NEAR FIRST's
+  // coarse strip: 47 k vertices for all of Jolene against 2.1 M), built once when first wanted, swapped back inside
+  // far - hyst. The near strip and the wheels never change (the wheels read world.terrainH, never a mesh). A coarse form whose
+  // attributes are not the refined one's is refused (counted, the strip stays refined). Live: window.FLYDIY_STRIPLOD.
+  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full' };
+  if (typeof window !== 'undefined') window.FLYDIY_STRIPLOD = STRIPLOD;
+  const stripLodAdd = (pm, a, sd) => { pm.userData.stripLod = { a, sd, near: pm.geometry, far: null, no: false }; STRIPLOD.meshes.add(pm); };
+  const stripLodCoarse = L => {
+    const g = PAV.stripGeometry(THREE, Object.assign({}, L.sd, { refine: false, refineMin: 0, refineMinV: 0 })), N = L.near;
+    if (N.attributes.aPavId) {   // the table (G925): the near geometry's row on every vertex, aPavK and uv dropped as make() drops them
+      const row = N.attributes.aPavId.getX(0);
+      g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(row), 1));
+      if (g.attributes.aPavK) g.deleteAttribute('aPavK'); if (g.attributes.uv) g.deleteAttribute('uv');
+    }
+    const ka = Object.keys(N.attributes).sort().join(), kb = Object.keys(g.attributes).sort().join();
+    if (ka !== kb || !!N.index !== !!g.index) { g.dispose(); STRIPLOD.refused++; return null; }
+    if (N.userData.pavRow) g.userData.pavRow = N.userData.pavRow;   // whichever form stands when the strip is taken away frees the row
+    STRIPLOD.built++; return g;
+  };
+  function stripLodApply(eye) {   // a declaration (hoisted) over a var: dayApply may run before the strips' stage stands
+    if (!STRIPLOD) return;
+    const G = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get() : null;
+    const on = !!(G && G.pavlod === 'coarse'); STRIPLOD.mode = on ? 'coarse' : 'full';
+    if (!on && !STRIPLOD.coarse) { for (const pm of STRIPLOD.meshes) if (!pm.parent) STRIPLOD.meshes.delete(pm); return; }   // today: nothing swapped
+    const now = performance.now(); if (now - STRIPLOD.t < STRIPLOD.every) return; STRIPLOD.t = now;
+    let n = 0;
+    for (const pm of STRIPLOD.meshes) {
+      const L = pm.userData.stripLod;
+      if (!pm.parent) {   // the strip was taken away (a repaint, a landing, the world's end): the form not standing is ours to free
+        const other = pm.geometry === L.far ? L.near : L.far; if (other) other.dispose(); STRIPLOD.meshes.delete(pm); continue;
+      }
+      const d = on ? stripBoxDist(L.a, eye.x, eye.z) : 0, isFar = pm.geometry === L.far && !!L.far;
+      const want = on && (isFar ? d > STRIPLOD.far - STRIPLOD.hyst : d > STRIPLOD.far);
+      if (want && !isFar && !L.no) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
+      else if (!want && isFar) { pm.geometry = L.near; STRIPLOD.swaps++; }
+      if (pm.geometry === L.far && L.far) n++;
+    }
+    STRIPLOD.coarse = n;
+  };
   yield 'strips';
   { // stage-4 aerodromes: strip decals + windsocks at every field/strip
     const mkTex = kind => {
@@ -8743,6 +8868,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           micro: typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.glslRow ? STRIP_MICRO.glslRow(a.id) : null });   // DIRT-STRIP: a bumpy strip's puddles
         const pm = new THREE.Mesh(pgeo, pmat); pm.renderOrder = 1.99 + Math.min(19, rank) * 0.0005; pm.receiveShadow = true; pm.name = 'pavement:' + a.id; pm.userData.pavMat = true;
         scene.add(keep(pm));
+        if (!coarse) stripLodAdd(pm, a, sd);   // PAV-FAR-LOD: the far form on demand (gfx 'pavlod')
         // (SNOW-MUD LADDER) a weather strip's rung drawn: its colour, its film and (bumpy) its worn relief follow the soil - wxGroundFrame
         if (LKp.wx) wxGroundAdd({ id: a.id, code: +LKp.surface, cls: RS.cls, part: (pgeo.userData && pgeo.userData.pavRow) || pmat, geo: pgeo });
         geo.dispose();
@@ -8945,13 +9071,18 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const _sw = [0, 0, 0];
   function sockFrame() {
     const W = typeof world !== 'undefined' ? world : null;
-    if (!W || !W.climate || (sockN++ % 3)) return;
+    // THE CADENCE (LOOK-1, the user 2 Dec: "no flapping movement"): a sock within KSOCK.nearR of the eye is written EVERY
+    // frame - its flap runs at 1-3 Hz, and a write every third frame (7-10 a second at 20-30 fps) stuttered it; the rest every
+    // third frame as before, past 1.5 km a tenth as often (WS-138). A paused clock writes nothing (aimSock's moved test).
+    if (!W || !W.climate) return;
+    const third = (sockN++ % 3) === 0;
     const t = (typeof FLIGHT_PROBE !== 'undefined' && FLIGHT_PROBE.sim) ? FLIGHT_PROBE.sim().t : 0;
     KSOCK.t = t;
-    const cp = camera.position, slow = (sockN / 3 | 0) % 10;
+    const cp = camera.position, slow = (sockN / 3 | 0) % 10, nr2 = KSOCK.nearR * KSOCK.nearR;
     for (let i = 0; i < socks.length; i++) {
-      const s = socks[i];
-      if (Math.hypot(s.foot[0] - cp.x, s.foot[2] - cp.z) > 1500 && (i % 10) !== slow) continue;   // (WS-138: a sock past 1.5 km of the eye, a tenth as often)
+      const s = socks[i], dx = s.foot[0] - cp.x, dz = s.foot[2] - cp.z, d2 = dx * dx + dz * dz;
+      if (d2 > nr2 && !third) continue;
+      if (d2 > 1500 * 1500 && (i % 10) !== slow) continue;   // (WS-138: a sock past 1.5 km of the eye, a tenth as often)
       W.climate.sample(s.pole[0], s.pole[1] + 1.0, s.pole[2], t, _sw);
       aimSock(s, _sw[0], _sw[2]);
     }
@@ -9407,6 +9538,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (ATMO_ON && typeof FMIST !== 'undefined' && FMIST.ON) FMIST.update(day, camera.position, world, typeof SOIL_WET !== 'undefined' ? SOIL_WET.at(day) : null);   // FOREST-MIST (?fmist only)
     // THE CLOUDS every frame (C1/C4): the drift, the eye (the probe's and the in-cloud slab's), the shadow's scalars - not gated on the sun's move below
     if (ATMO_ON && typeof CLOUDS !== 'undefined' && CLOUDS.ready) { CLOUDS.S.inShed = false; CLOUDS.update(day, camera, world); }
+    try { stripLodApply(camera.position); } catch (e) { if (STRIPLOD) { STRIPLOD.err = String(e && e.message || e); STRIPLOD.meshes.forEach(pm => { const L = pm.userData.stripLod; if (L && pm.geometry !== L.near) pm.geometry = L.near; L.no = true; }); } }   // PAV-FAR-LOD: the far strips' form (gfx 'pavlod'; 'full' touches nothing)
     if (rigCur.manual) return;                                                          // the hand-placed sun: the LIGHT stops following the almanac; the weather does not
     // A clock cut (Codex, NIGHTVISIBILITY) or a P switch (G2620, the pre-exposure) must not fade yesterday's cube under
     // today's units: both cut the probes at once (the mirror re-captures itself on a P switch: water.js)

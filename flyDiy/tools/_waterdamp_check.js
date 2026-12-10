@@ -10,10 +10,17 @@
 //
 //   node tools/_waterdamp_check.js [--show]   -> "GATE WATERDAMP: PASS|FAIL"
 //
-//   1 THE DECAY      the user's Cub and the metal Cessna ditched (GEAR-WATER's entry: 0.3 m over the SEA lane, 22 m/s,
-//                    sinking 1 m/s, throttle closed), 30 s at the page's 1/60 (the worker's SIM_HOST_DT too): the heave's
-//                    oscillation (each 1 s window, its straight line out) under 1 cm p-p from at most 10 s, and every
-//                    window after it under 1 cm to 30 s - no limit cycle.
+//   1 THE WRECK SINKS (WS-174, the user 6 Dec: "when the plane is crashed, it's over ... It's fun to watch the plane
+//                    sink"; the ruling replaces the 12 s settle bound): the user's Cub and the metal Cessna CRASHED into
+//                    the sea (damage on, 28 m/s sinking 3 m/s, throttle closed), 90 s: the crash is over, the wreck is
+//                    SINKING from the over, and goes below the surface and OUT OF VIEW (DMG.sunk: its highest node 0.5 m
+//                    under) within 45 s of it (measured 29.5 / 19.8 s) - no NaN, and no runaway cost (the solver's median
+//                    frame while it sinks within 2 x the same aeroplane's floating ditch, measured 1.15-1.2 x; once sunk
+//                    the page ends the flight, row 6). A DITCHING THAT IS NO CRASH STILL FLOATS (TANKS-FLOAT): damage on,
+//                    22 m/s sinking 1 m/s, no crash, never sinking, afloat at 90 s. THE DECAY of the floating ditch
+//                    (damage off, 30 s at the page's 1/60 - the worker's SIM_HOST_DT too) is printed: the heave's
+//                    oscillation per 1 s window, its line out, and when it stays under 1 cm p-p (information since the
+//                    ruling: it was bounded at 12 s).
 //   2 THE CONTROL    the same Cub on the old law (32_hydro.js WB_OPT all 0 - master's bits): never under 1 cm by 30 s (the
 //                    instrument sees the bug).
 //   3 THE HELD RATE  the radiation off, the Cub's held compute (hydroEvery from HYDRO_HZ: 13 substeps) against the force
@@ -25,7 +32,9 @@
 //                    engine runs and `out` never carries propWet.
 //   5 THE FLOATS     a float build carries no wet body and, settled on the water at a quarter throttle, never wets its
 //                    disc (the floats' bits are master's: GATE FLOATS / SEAPLANE's logs, compared byte for byte).
-//   6 THE ENDING     sim_host.js's step closes the throttle once the crash is over; app.js's script() carries the same.
+//   6 THE ENDING     sim_host.js's step closes the throttle once the crash is over; app.js's script() carries the same;
+//                    the worker's verdict carries the wreck's sinking and sunk (WS-174) and app.js's crash watch holds a
+//                    sinking wreck until it is out of sight (WATCH_SINK at most), then hides it and ends the flight there.
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os');
 const { execFile } = require('child_process');
@@ -68,8 +77,37 @@ const win = (S, a, b) => { const w = S.W.find(x => x.t0 === a); return w ? w.hea
   verdict(Math.abs(require('../src/viewer/sim_host.js').SIM_HOST_DT - 1 / 60) < 1e-15, `the worker steps 1/60 (SIM_HOST_DT) - the page's step; the runs below are both paths'`);
   for (const [name, S] of [['the user\'s Cub', cub], ['the metal Cessna', metal]]) {
     const tU = firstUnder(S, 0.01);
-    console.log(`   ${name}: per second ${S.osc1s.slice(0, 12).map(x => (1000 * x).toFixed(0)).join(' ')} ... mm; 10-30 s at most ${mm(maxOver(S, 10, 30))}`);
-    verdict(S.finite && tU != null && tU <= 12, `${name} settles under 1 cm p-p from ${tU == null ? 'never' : tU + ' s'} (bound 12 s: re-derived by name on train 41's honest damper, DMG-DAMP G1885 - the Cub settles in 11 s, not master's 7) and stays under to 30 s (the most after 10 s ${mm(maxOver(S, 10, 30))})`);
+    console.log(`   ${name}, the floating ditch (damage off): per second ${S.osc1s.slice(0, 12).map(x => (1000 * x).toFixed(0)).join(' ')} ... mm; under 1 cm p-p from ${tU == null ? 'never' : tU + ' s'}; 10-30 s at most ${mm(maxOver(S, 10, 30))} (information, WS-174)`);
+    verdict(S.finite, `${name}'s floating ditch stays finite over 30 s`);
+  }
+  // WS-174 THE WRECK SINKS: in this process, one after the other (the cost is timed)
+  const { performance } = require('perf_hooks');
+  const med = a => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[b.length >> 1] : NaN; };
+  const wreck = (b, o) => {
+    let over = null, sinking = null, sunk = null, sinkBreak = false, t0 = null;
+    const msFloat = [], msSink = [];
+    const r = O.run(b, Object.assign({ gap: 0.3, thr: 0, damage: 1, secs: 90, each: (sim, t) => {
+      const now = performance.now(), D = sim.damage();
+      if (t0 !== null) (D.over && D.sunk == null ? msSink : !D.crashed ? msFloat : []).push(now - t0);
+      if (over == null && D.over) over = t;
+      if (sinking == null && D.sinking) sinking = t;
+      if (sinking != null && sunk == null && D.sunk == null && !D.sinking) sinkBreak = true;
+      if (sunk == null && D.sunk != null) sunk = D.sunk;
+      t0 = performance.now();
+    } }, o));
+    const D = r.sim.damage(), c = r.sim.cgPos(), wh = C.makeWorld().waterH(c[0], c[2], r.sim.t);
+    return { r, D, over, sinking, sunk, sinkBreak, msFloat: med(msFloat), msSink: med(msSink), above: c[1] - wh };
+  };
+  for (const [name, b] of [['the user\'s Cub', 'cub'], ['the metal Cessna', 'metal']]) {
+    const fl = wreck(b, { V: 22, sink: 1 }), W = wreck(b, { V: 28, sink: 3 });
+    console.log(`   ${name}: crashed ${W.D.crashed} (${W.D.reason || '-'}), over at ${f(W.over, 2)} s, sinking from ${f(W.sinking, 2)} s, out of sight at ${f(W.sunk, 2)} s; ` +
+      `the solver's median frame ${f(W.msSink, 2)} ms sinking against ${f(fl.msFloat, 2)} ms floating; the ditch that is no crash: crashed ${fl.D.crashed}, its CG ${f(fl.above, 2)} m over the water at 90 s`);
+    verdict(W.r.finite && W.D.crashed && W.over != null && W.sinking != null && Math.abs(W.sinking - W.over) < 0.05 && !W.sinkBreak,
+      `${name} crashed into the sea: the crash over, the wreck SINKING from the over to out of sight, no NaN`);
+    verdict(W.sunk != null && W.sunk - W.over <= 45, `${name}'s wreck goes below the surface and out of view ${W.sunk == null ? 'never' : f(W.sunk - W.over, 1) + ' s'} after the over (bound 45 s; the user 6 Dec, WS-174)`);
+    verdict(W.msSink <= 2 * fl.msFloat, `${name}: no runaway cost - the median frame sinking ${f(W.msSink, 2)} ms within 2 x the floating ditch's ${f(fl.msFloat, 2)} ms`);
+    verdict(fl.r.finite && !fl.D.crashed && fl.sinking == null && fl.D.sunk == null && fl.above > -1.5,
+      `${name}'s ditching that is no crash (damage on, 22 m/s, 1 m/s) still floats: no crash, never sinking, afloat at 90 s (CG ${f(fl.above, 2)} m)`);
   }
 
   // ---- 2 THE CONTROL --------------------------------------------------------------------------------------------------
@@ -135,6 +173,12 @@ const win = (S, a, b) => { const w = S.W.find(x => x.t0 === a); return w ? w.hea
     const i0 = app.indexOf('  function script(dt) {'), i1 = app.indexOf('  function scriptView(dt) {');
     const body = i0 >= 0 && i1 > i0 ? app.slice(i0, i1) : '';
     verdict(/if \(sim\.damage && sim\.damage\(\)\.over\) sim\.ctl\.thr = 0;/.test(body), `app.js script() (the inline path) closes the throttle on the same condition`);
+    // WS-174: the worker's verdict carries the sinking; the watch holds it and hides the sunk wreck
+    const host = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'sim_host.js'), 'utf8');
+    verdict(/sinking: !!d\.sinking, sunk: d\.sunk == null \? null : d\.sunk/.test(host), `sim_host.js's crash verdict carries the wreck's sinking and sunk (the worker's page sees them)`);
+    verdict(/const sunk = !!\(D && D\.sunk != null\), sinking = !!\(D && D\.sinking\) && tw < WATCH_SINK;/.test(app) &&
+      /model\.grp\.visible = false; wreckSunkHid = model\.grp;/.test(app) && /\(sunk \|\| \(\(settled \|\| tw > WATCH_REST\) && still && !sinking\)\)/.test(app),
+      `app.js's crash watch holds a sinking wreck until it is out of sight (WATCH_SINK at most), hides it sunk and ends the flight`);
   }
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log(`\n(wall ${((Date.now() - t0) / 1000).toFixed(0)} s)`);

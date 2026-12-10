@@ -54,16 +54,23 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   const L = KIT.fabricLayout(), nv = L.nvF + L.nvS, pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3);
   const tailOf = () => { const N = S.rings, M = S.sides; let x = 0, y = 0, z = 0; for (let j = 0; j < M; j++) { const k = (N * (M + 1) + j) * 3; x += pos[k] / M; y += pos[k + 1] / M; z += pos[k + 2] / M; } return [x, y, z]; };
   const throatOf = () => { const M = S.sides; let x = 0, y = 0, z = 0; for (let j = 0; j < M; j++) { x += pos[j * 3] / M; y += pos[j * 3 + 1] / M; z += pos[j * 3 + 2] / M; } return [x, y, z]; };
-  let worstDir = 0, n = 0;
+  let worstDir = 0, worstInst = 0, n = 0;
   for (const V of [8, 10, 14]) for (let k = 0; k < 12; k++) {
     const th = k / 12 * 2 * Math.PI, wx = V * Math.cos(th), wz = V * Math.sin(th), st = KIT.sockState([100, 50, -200], th + 1.2);
     for (let t = 0; t <= 12; t += 1 / 20) KIT.sockStep(st, wx, wz, t);
-    KIT.fabricWrite(st, 12, pos, nor, 0);
-    const a = throatOf(), b = tailOf(), dirT = Math.atan2(b[2] - a[2], b[0] - a[0]);
-    let e = Math.abs(dirT - th) % (2 * Math.PI); if (e > Math.PI) e = 2 * Math.PI - e;
-    worstDir = Math.max(worstDir, e / D); n++;
+    // RESTATED 3 Dec (LOOK-1, THE USER 2 Dec: "the windsock has no flapping movement with the wind, feels very artificial"): the
+    // fabric now FLAPS (the ripple, the tail's snap, the hunt), so its tail is off the wind at any one instant by design; the
+    // row holds what it always meant - the STREAM, the tail's mean bearing over 4 s, within 2 deg of downwind - and bounds the
+    // flap itself (no instant past 10 deg)
+    let sx = 0, sz = 0, inst = 0;
+    for (let t = 12; t <= 16; t += 1 / 20) { KIT.sockStep(st, wx, wz, t); KIT.fabricWrite(st, t, pos, nor, 0);
+      const a = throatOf(), b = tailOf(), l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1; sx += (b[0] - a[0]) / l; sz += (b[2] - a[2]) / l;
+      let ei = Math.abs(Math.atan2(b[2] - a[2], b[0] - a[0]) - th) % (2 * Math.PI); if (ei > Math.PI) ei = 2 * Math.PI - ei; inst = Math.max(inst, ei / D); }
+    let e = Math.abs(Math.atan2(sz, sx) - th) % (2 * Math.PI); if (e > Math.PI) e = 2 * Math.PI - e;
+    worstDir = Math.max(worstDir, e / D); worstInst = Math.max(worstInst, inst); n++;
   }
-  ok(worstDir < 2, 'SOCK in a steady 8-14 m/s the fabric streams downwind (' + n + ' winds; the tail\'s bearing from the throat)', 'worst ' + worstDir.toFixed(2) + ' deg');
+  ok(worstDir < 2 && worstInst < 10, 'SOCK in a steady 8-14 m/s the fabric streams downwind (' + n + ' winds; the tail\'s mean bearing from the throat over 4 s), and flaps no instant past 10 deg',
+     'worst ' + worstDir.toFixed(2) + ' deg, the flap ' + worstInst.toFixed(1) + ' deg');
   // the swing: a 45 deg shift settles without a wild overshoot
   { const st = KIT.sockState([0, 6, 0], 0); KIT.sockStep(st, 8, 0, 0); let over = 0, at4 = null;
     for (let t = 0; t <= 8.0001; t += 1 / 20) { KIT.sockStep(st, 8 * Math.cos(45 * D), 8 * Math.sin(45 * D), t + 0.05); const dev = (st.yaw - 45 * D) / D; over = Math.max(over, dev); if (Math.abs(t - 4) < 1e-6) at4 = dev; }

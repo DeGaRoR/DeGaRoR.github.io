@@ -268,7 +268,7 @@ const f2 = x => (x == null || !Number.isFinite(x)) ? String(x) : x.toFixed(2);
     let so = '', se = ''; ch.stdout.on('data', d => { so += d; }); ch.stderr.on('data', d => { se += d; });
     ch.on('close', () => { const l = so.split('\n').reverse().find(x => x.indexOf('RESULT ') === 0); res(l ? JSON.parse(l.slice(7)) : { key: k, err: se.slice(-1500) }); });
   });
-  const R = {}, q = BUILDS.slice();
+  const R = {}, q = BUILDS.slice(), trunkDrawn = [];
   await Promise.all([0, 1, 2].map(async () => { while (q.length) { const k = q.shift(); R[k] = await run(k); } }));
   console.log('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + BUILDS.length + ' builds; CRUSH ' + WD.CRUSH * 100 + ' cm, E_BEND ' + WD.E_BEND / 1000 + ' kJ, E_BREAK ' + WD.E_BREAK / 1000 + ' kJ, the eye clear ' + WD.EYE_CLEAR * 100 + ' cm)');
   for (const k of BUILDS) {
@@ -306,7 +306,19 @@ const f2 = x => (x == null || !Number.isFinite(x)) ? String(x) : x.toFixed(2);
         yes((S.strikes.length > 0) === graded && S.rel.every(x => x.kind !== 'blade' || S.strikes.some(s => s.breaks)),
           'the taxi draws a strike only as DMG-DRIVE grades one (' + (S.strikes.length ? S.strikes.map(s => s.drive || 'seized').join(', ') : 'none graded: the prop drawn whole') + ')');
       }
-      if (c.id === 'trunk-0') yes(S.strikes.some(s => s.info.what === 'trunk'), 'a trunk at 30 m/s strikes the prop on the trunk, drawn');
+      // (8 Dec 2026, * Deform, REDS sweep: the 172 (ONE-CESSNA's metal Cessna, 1043 kg) set 4 m up at 30 m/s, throttle shut,
+      // sinks those 4 m in the 1.2 s the 40 m take - its nose leg and disc meet the GROUND first (a brush at 1.23 s, a
+      // stoppage at 1.27 s), the nose then crushes on the trunk (43.6 cm). A prop already stopped is struck no second time,
+      // so no trunk strike exists to draw: the row asks the trunk strike, or the ground's drawn FIRST with the nose then on
+      // the trunk - and below, that at least one build draws the trunk strike, so the trunk's drawing keeps its witness)
+      if (c.id === 'trunk-0') {
+        const onTrunk = S.strikes.some(s => s.info.what === 'trunk');
+        const first = S.strikes.slice().sort((a, b) => a.t - b.t)[0];
+        const groundFirst = !onTrunk && !!first && first.info.what === 'ground' && S.drive.some(d => d.on === 'trunk' && d.crush > 0);
+        if (onTrunk) trunkDrawn.push(k);
+        yes(onTrunk || groundFirst, onTrunk ? 'a trunk at 30 m/s strikes the prop on the trunk, drawn'
+          : 'a trunk at 30 m/s: the prop struck the GROUND first (t ' + (first ? f2(first.t) : '-') + ' s, drawn), the nose then crushed on the trunk - no second strike on a stopped prop');
+      }
       // G1860.1: dented sheet stays on its fasteners - a cowl panel or a spinner leaves crushed only past TORN
       // (train 55: the summary's crush is rounded to the mm (toFixed(3)) - a cowl the layer released at 25.02 cm (> TORN) read 0.250
       // here and failed the row; the bound less half the rounding step reads the layer's own decision)
@@ -358,6 +370,7 @@ const f2 = x => (x == null || !Number.isFinite(x)) ? String(x) : x.toFixed(2);
       && !/const vel = sim\.v &&/.test(A) && /const E0 = wreckEng\(\), se0 = E0 && E0\[ei\]/.test(A),
       'under the physics worker the wreck reads the worker\'s node velocities (vView) and engines (engView): released parts fly off, a seized prop stops');
   }
+  yes(trunkDrawn.length > 0, 'a trunk at 30 m/s strikes a prop ON THE TRUNK and it is drawn on at least one build (' + (trunkDrawn.join(', ') || 'none') + ')');
   // app.js: the wreck path behind the damage state
   {
     const src = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');

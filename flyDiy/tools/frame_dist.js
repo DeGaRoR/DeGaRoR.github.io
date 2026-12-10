@@ -2,7 +2,7 @@
 // "uneven %"). One reading for every rig that has frame intervals: tools/analyze_log.js (the flight recorder's log),
 // tools/rollout_perf.js and tools/rollout_ratchet.js, tools/master_bench.js, tools/perf/train_gate.js.
 //
-//   dist(dts, caps) -> { n, buckets, p50, p90, p99, p999, over15, over3x, over100, over1s, worst }
+//   dist(dts, caps) -> { n, buckets, p50, p90, p95, p99, p999, over15, over3x, over100, over1s, worst }
 //     dts   - the frame intervals (ms); a non-finite or non-positive one is not a frame and is left out
 //     caps  - the frame cap in fps: one number for every frame, or an array beside dts (the frame's own cap, e.g. the
 //             recorder's `cap` column, rollout_perf's r[6]). 0 / null / 'auto' unknown = the display's 60 Hz refresh
@@ -45,7 +45,7 @@ function dist(dts, caps) {
   return {
     n,
     buckets: KEYS.map((k, i) => ({ k, lo: i ? EDGES[i - 1] : 0, hi: i < EDGES.length ? EDGES[i] : null, n: counts[i], share: sh(counts[i]) })),
-    p50: q(0.5), p90: q(0.9), p99: q(0.99), p999: q(0.999), worst: n ? +s[n - 1].toFixed(1) : null,
+    p50: q(0.5), p90: q(0.9), p95: q(0.95), p99: q(0.99), p999: q(0.999), worst: n ? +s[n - 1].toFixed(1) : null,
     over15: { n: o15, share: sh(o15) }, over3x: { n: o3, share: sh(o3) }, over100: o100, over1s: o1s,
   };
 }

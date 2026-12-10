@@ -7,7 +7,10 @@
 //      nothing (the structure's, DMG-D1b's to fire); the load test's 'BROKE UP' only on the damage layer's breaks (G1832). The load test with a NaN thrown into it says SIM DIVERGED and the
 //      bench card names the numbers, not a member.
 //   2. G1801 THE VELOCITY GUARD: a lattice past its integrator's limit (k x 5) rings at ~1 km/s and stays FINITE - the old
-//      NaN watchdog never sees it - and trips the guard as 'speed' the first frame; a 1e300 kick trips it the first frame;
+//      NaN watchdog never sees it - and trips the guard as 'speed' ON THE FRAME its fastest node off the CG first passes
+//      150 m/s, within 3 frames of the k x 5 (the integrator's own pace: frame 1 on 8 Dec 2026; the row asked frame 0,
+//      which read the integrator, not the guard - the guard runs once a frame, after the substeps; * Deform, REDS sweep);
+//      a 1e300 kick trips it the first frame;
 //      the whole aeroplane at 200 m/s true (20 km up) does not (relative to the CG);
 //      stats().bad and the worker host's diverged() read it; reset() clears it. THE CENSUS: the fastest node off the CG
 //      in what the validated builds fly (a flown 3.8 g pull and a 10 ft/s drop on all five, the Cub's circuit, the 30 m/s
@@ -89,10 +92,10 @@ console.log('2. G1801: the velocity guard (150 m/s off the CG)');
     const { sim } = air(); sim.step(1 / 60);
     const g0 = sim.guard().vMax;
     for (const b of sim.beams) b.k *= 5;
-    let fr = null, nan = null;
-    for (let f = 0; f < 600; f++) { sim.step(1 / 60); if (fr === null && sim.fault()) fr = { f, F: sim.fault(), fin: finiteAll(sim), bad: sim.stats().bad }; if (!finiteAll(sim)) { nan = f; break; } }
+    let fr = null, nan = null, over = null;
+    for (let f = 0; f < 600; f++) { sim.step(1 / 60); if (over === null && sim.guard().vMax > 150) over = f; if (fr === null && sim.fault()) fr = { f, F: sim.fault(), fin: finiteAll(sim), bad: sim.stats().bad }; if (!finiteAll(sim)) { nan = f; break; } }
     const F = fr && fr.F;
-    yes(!!F && F.why === 'speed' && F.v > 150 && fr.f === 0 && fr.fin && fr.bad, 'every k x 5 in flight (past the integrator\'s limit): tripped at frame ' + (fr && fr.f) + ' as \'' + (F && F.why) + '\' (node ' + (F && F.node) + ' at ' + f2(F && F.v) + ' m/s off the CG), every number finite, stats().bad; '
+    yes(!!F && F.why === 'speed' && F.v > 150 && over !== null && fr.f === over && fr.f <= 3 && fr.fin && fr.bad, 'every k x 5 in flight (past the integrator\'s limit): first past 150 m/s at frame ' + over + ', tripped at frame ' + (fr && fr.f) + ' (the same, within 3) as \'' + (F && F.why) + '\' (node ' + (F && F.node) + ' at ' + f2(F && F.v) + ' m/s off the CG), every number finite, stats().bad; '
       + (nan === null ? 'it never went NaN in 600 frames - the old watchdog would have flown it on' : 'NaN at frame ' + nan) + ' (at rest the fastest node read ' + f2(g0) + ' m/s)');
     sim.reset(0);
     yes(sim.fault() === null && sim.guard().peak === 0 && !sim.stats().bad, 'reset() clears it');
@@ -127,8 +130,9 @@ console.log('2. G1801: the velocity guard (150 m/s off the CG)');
     sim.reset(0); C.placeAtAerodrome(sim, Object.assign({}, L.flatWorld(0).strip, { elev: 0, spawnElev: 300 }));
     sim.step(1 / 60); const d0 = H.diverged();
     for (const b of sim.beams) b.k *= 5;
-    sim.step(1 / 60);
-    yes(!d0 && H.diverged() && Number.isFinite(sim.p[1]), 'the worker host\'s diverged() (its snapshot\'s F_DIVERGED, the page\'s sw.diverged): false, then true on the blown lattice with p still finite');
+    let fT = -1, same = true;
+    for (let f = 0; f <= 3 && fT < 0; f++) { sim.step(1 / 60); const tr = !!sim.fault(); if (tr !== H.diverged()) same = false; if (tr) fT = f; }
+    yes(!d0 && fT >= 0 && same && H.diverged() && Number.isFinite(sim.p[1]), 'the worker host\'s diverged() (its snapshot\'s F_DIVERGED, the page\'s sw.diverged): false, then true on the frame the guard trips (frame ' + fT + ', within 3) on the blown lattice with p still finite');
   }
   // THE CENSUS, on what the validated builds fly
   const rows = [];

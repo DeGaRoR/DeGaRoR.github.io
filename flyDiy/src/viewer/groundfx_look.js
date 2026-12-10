@@ -65,6 +65,8 @@
       ['dust:LOOK.fanOpacity', 'rooster tail: density', 0, 1, 0.01],
       ['dust:LOOK.fanRise', 'rooster tail: rise', 0, 1.2, 0.01, ' rad'],
       ['dust:LOOK.splatDirt', 'wet dirt clods leave splats', 0, 2, 0.05, 'x'],
+      ['dust:LOOK.cullPx', 'specks under (pixels across): not drawn', 0, 3, 0.05, ' px'],
+      ['dust:LOOK.fanPx', 'rooster tail fades under (pixels)', 0, 60, 1, ' px'],
     ] },
     { k: 'sizes', title: 'the sizes', sub: 'drawn sizes (the throw and the mud on the aeroplane keep theirs)', open: false, rows: [
       ['dust:LOOK.gritSize', 'grit and drift', 0.25, 4, 0.05, 'x'],

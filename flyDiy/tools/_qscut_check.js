@@ -13,12 +13,15 @@
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const T = __dirname, ROOT = path.resolve(T, '..');
-const PLANE = path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json');
+// JOINPARITY section 5 (REDS 9 Dec): the Cub named through the load door's VALIDATED table, and drawn --door (the join's spec,
+// its clamps: what the game builds), not the file's raw spec
+const LB = require(path.join(T, '_load_build.js'));
+const PLANE = path.join(ROOT, LB.VALIDATED.cub.build);
 let fails = 0;
 const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fails++; };
 console.log('GATE QSCUT - quickshot --cut side draws the Cub\'s pilot, seats, controls and dash whole');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qscut_'));
-const p = cp.spawn(process.execPath, ['--max-old-space-size=2048', path.join(T, 'quickshot.js'), PLANE, path.join(tmp, 'cub'), '--cut', 'side', '--w', '320'],
+const p = cp.spawn(process.execPath, ['--max-old-space-size=2048', path.join(T, 'quickshot.js'), PLANE, path.join(tmp, 'cub'), '--cut', 'side', '--w', '320', '--door'],
   { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
 let log = ''; p.stdout.on('data', d => { log += d; }); p.stderr.on('data', d => { log += d; });
 const kill = setTimeout(() => p.kill(), 120000);

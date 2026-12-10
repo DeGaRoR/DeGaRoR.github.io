@@ -116,6 +116,13 @@ const wipeScript = seed => 'try{if(!sessionStorage.getItem("page_rig_wiped")){fo
   'sessionStorage.setItem("page_rig_wiped","1")}}catch(e){}';
 
 // ---- the page's half: the grab hook on FLYDIY_AA.render (RIG-PROCEDURE 3: never Page.captureScreenshot) -------------------
+// GL-LOSS (10 Dec, map reds): a run whose graphics context was lost draws a world with holes and reports nothing. The events are
+// listened for from the page's first script; once one is seen the rig is LOST for good (a restore does not bring the world back):
+// every later grab throws, close() says it and the CLI exits 4. o.allowLoss: a probe that loses it on purpose.
+const LOSS_HOOK = `(() => { const L = window.__prLoss = []; for (const k of ['webglcontextlost', 'webglcontextrestored']) window.addEventListener(k, e => {
+  const R = window.FLYDIY_RENDERER, t = e.target; if (R ? R.domElement !== t : t.id !== 'c') return;
+  L.push({ k, t: Math.round(performance.now()), why: e.statusMessage || null }); console.error('PAGE_RIG ' + k + ' at ' + Math.round(performance.now()) + ' ms ' + (e.statusMessage || '')); }, true); })()`;
+const LOSS_READ = "(() => { const R = window.FLYDIY_RENDERER, L = window.__prLoss || []; let now = false; try { now = !!(R && R.getContext().isContextLost()); } catch (e) {} return now || L.some(x => x.k === 'webglcontextlost') ? { now, events: L } : null; })()";
 const PAGE_HOOK = `(() => {
   if (window.PAGE_RIG) return 'PAGE_RIG ok (again)';
   const AA = window.FLYDIY_AA, R = window.FLYDIY_RENDERER; if (!AA || !R) throw new Error('no FLYDIY_AA / FLYDIY_RENDERER: the game has not booted');
@@ -241,6 +248,7 @@ async function start(o) {
     rig.gpu = await rig.ev("(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return null; const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); })()");
     log('gpu ' + rig.gpu);
     if (o.needGpu !== false && !o.soft && !REAL_GPU(rig.gpu)) throw new Error('page_rig: not on a real GPU: ' + rig.gpu);
+    await cmd('Page.addScriptToEvaluateOnNewDocument', { source: LOSS_HOOK });
     await cmd('Page.addScriptToEvaluateOnNewDocument', { source: wipeScript(o.seed) });
     if (o.init) { await cmd('Page.addScriptToEvaluateOnNewDocument', { source: String(o.init) }); log('INIT script before the load: ' + String(o.init).slice(0, 120)); }
     if (o.seed) log('SEEDED localStorage before the load: ' + Object.keys(o.seed).join(', ') + ' (a failure must be retried without the seed)');
@@ -401,9 +409,16 @@ async function start(o) {
     await rig.frames(2); return m;
   };
   // grab: wait `settle` frames (rAF), then the next drawn frame read back. On a miss: WHY, logged once, then a throw.
+  // GL-LOSS: read before and after the frame is read back, so no picture of a broken world is ever handed over
+  rig.lossCheck = async () => {
+    if (!rig.lost) { const l = await rig.J(LOSS_READ); if (l) { rig.lost = l; log('THE GRAPHICS CONTEXT WAS LOST ' + JSON.stringify(l)); } }
+    if (rig.lost && !o.allowLoss) { const e = new Error('page_rig: the graphics context was lost: the world has holes, this run gives no more pictures - start it again'); e.stop = true; e.lost = rig.lost; throw e; }
+    return rig.lost || null;
+  };
   rig.grab = async (go) => {
     go = go || {}; await rig.ev(PAGE_HOOK);   // again after any reload of the page (a GFX row's reload drops the hook): a no-op otherwise
     if (rig.misses >= rig.maxMiss) throw new Error('page_rig: ' + rig.misses + ' misses already: stopped (RIG-PROCEDURE 4)');
+    await rig.lossCheck();
     if (go.settle !== 0) await rig.frames(go.settle || 4);
     // (page-rig-2) a plane-relative view (eyeNear, a CLI `near`, or craft: true) checks the aircraft's CG is in the frame first
     if (go.craft === true || (go.craft !== false && rig.lastNear)) {
@@ -421,10 +436,14 @@ async function start(o) {
       if (!r || r.miss) await miss(r && r.miss || 'no grab');
       r.info.retried = true;
     }
+    await rig.lossCheck();
     const b = Buffer.from(r.data, 'base64'); b.info = r.info; return b;
   };
   rig.close = async () => {
     if (rig.closed) return; rig.closed = true; clearTimeout(capT);
+    // a loss after the last grab, or in a run that grabs nothing: said, and the process's exit code is never 0 (the caller's own non-zero code stands)
+    if (!rig.lost && cmd) { try { const l = await Promise.race([rig.J(LOSS_READ), sleep(3000).then(() => null)]); if (l) rig.lost = l; } catch (e) {} }
+    if (rig.lost && !o.allowLoss) { log('FAILED: THE GRAPHICS CONTEXT WAS LOST in this run ' + JSON.stringify(rig.lost)); process.on('exit', c => { if (!c) process.exitCode = 4; }); }
     try { await Promise.race([cmd('Browser.close'), sleep(3000)]); } catch (e) {}
     try { ws.close(); } catch (e) {}
     kill(); process.removeListener('exit', onExit); process.removeListener('SIGINT', onInt); process.removeListener('SIGTERM', onInt);
@@ -482,9 +501,10 @@ async function cli(argv) {
       save();
     }
   } finally { R.errors = rig.errors.slice(0, 40); save(); await rig.close(); }
+  if (rig.lost) { R.lost = rig.lost; save(); console.log('page_rig: FAILED, the graphics context was lost: use none of these pictures -> ' + out); return 4; }
   console.log('page_rig: ' + Object.keys(R.views).length + ' views, ' + bad + ' bad -> ' + out);
   return bad ? 1 : 0;
 }
 
-module.exports = { start, parseViews, cli, REAL_GPU, SIMT, COVER, flyStep, LAUNCH_ANSWER, UI_HOLDS, ESCAPE, AA_RATE, BOOT_HEALTH, PAGE_HOOK, WHY, RAFRATE, SETTLE_RAF, pickAnchor, frameVerdict, ANCHOR, INFRAME, ORIGIN_R, STALE_M };
+module.exports = { start, parseViews, cli, REAL_GPU, SIMT, COVER, flyStep, LAUNCH_ANSWER, UI_HOLDS, ESCAPE, AA_RATE, BOOT_HEALTH, PAGE_HOOK, WHY, RAFRATE, SETTLE_RAF, pickAnchor, frameVerdict, ANCHOR, INFRAME, ORIGIN_R, STALE_M, LOSS_HOOK, LOSS_READ };
 if (require.main === module) cli(process.argv.slice(2)).then(c => process.exit(c), e => { console.error('page_rig: ' + (e && e.stack || e)); process.exit(1); });

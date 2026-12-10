@@ -215,7 +215,13 @@
     // "Work on" over an unsaved build on the stand replaces it: asked first (garage.js's own honesty)
     if (to.kind === 'floor' && A.onStand && !A.onStand() && typeof confirm === 'function' && W.GARAGE_SPEC && W.GARAGE_SPEC.name && !W.GARAGE_SPEC.name()
         && !confirm('The build on the stand has not been saved, and loading “' + name + '” replaces it. Work on it anyway?')) return null;
-    const r = A.move(name, to);
+    // WS-255 (9 Dec): a "work on" loads in the next frames (LOAD-WAIT) - the panel hears its end: a refusal then is said,
+    // a landing just redrawn (the floor has followed); only while this move is still the panel's last
+    const r = A.move(name, to, r2 => {
+      if (!ST.last || ST.last.name !== name || ST.last.to !== to) return;
+      if (!r2 || !r2.ok) ST.msg = (r2 && r2.why) || 'that move was refused';
+      render();
+    });
     ST.sel = null;
     if (!r || !r.ok) ST.msg = (r && r.why) || 'that move was refused';
     else if (r.why === 'already there') ST.msg = name + ' is there already';

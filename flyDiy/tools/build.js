@@ -707,6 +707,7 @@ const MANIFEST = {
               'edit_history.js',   // EDITOR-WINS 1a (the user 6 Dec): the garage's undo / redo / History (window.EDIT_HISTORY) - after editor.js
               'hangar_switch.js',   // HANGAR-SWITCH (the user 22 Nov): the top bar's hangar icon and its compact list
               'phone.js',   // G2101 (MOBILE-GARAGE 1): the phone garage's touch layer - returns at once on the desktop profile
+              'phone_bench.js',   // GARAGE-PHONE-2 (A0 8 Dec): ?phonebench=1 flies scales 1 / .75 / .5 / 1 and offers the log - nothing without the flag
               // THE COCKPIT IN FLIGHT (the panel arc, session 4): readings,
               // switches, the bus, the lamps — app.js calls in; RENDER slot
               'cockpit.js',

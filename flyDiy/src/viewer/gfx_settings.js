@@ -115,12 +115,24 @@
     // rock, mud to moss), each hex-tiled, colour + normal - the dearest pixels of the frame. Past the detail fade
     // (~900 m) a blotch is a few pixels: 'lean far' draws one set there (8 ms of 44 at 300 m on the wide screen)
     { k: 'ground', label: 'ground blend', steps: [
-        { v: 'full', label: 'full', why: 'every terrain type blends its 2-3 texture sets at every distance' },
-        { v: 'far1', label: 'lean far', why: 'one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
-        { v: 'lean', label: 'lean', why: 'one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
+        // (the user's ladder, A0 9 Dec: TERRAIN STEP 0 = plain, 1 = quick, 2 = quick+, 3 = today's look - full / lean far / lean by preset)
+        { v: 'full', label: 'full', why: 'TERRAIN STEP 3, today\'s look: every terrain type blends its 2-3 texture sets at every distance' },
+        { v: 'far1', label: 'lean far', why: 'TERRAIN STEP 3, today\'s look: one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
+        { v: 'lean', label: 'lean', why: 'TERRAIN STEP 3, today\'s look as "current" draws it: one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
         // G1521 (POTATO-DEEP, the user on the GTX 660: "detailed ground textures were still present" - 'lean' is the same
         // splat program with one set a type: the 5 x 5 code vote, hex-tiled colour + normal fetches, the IBL'd roughness)
-        { v: 'plain', label: 'plain', why: 'no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
+        // TERRAIN STEP 1 (the user 8 Dec, 20:35: S0.1 'ok for the performance and should be kept in the ladder'): the ground v2 program
+        // (ground_v2.js, the strip 'v2s0') - each type's plain colour near and far, one texture's grain near; 1-2 ms where lean is 4-9
+        // TERRAIN STEP 2, its first piece (the user 9 Dec: "the little patches breaking the full uniformity"): v2 stage 1 (the
+        // strip 'v2s1') - S0.1 plus the splat's own breakup on the plain colours: each type's sets mixed by the fields' mask, its
+        // hue / brightness vary; noise in registers, no fetch more (every set near and far: the blend's depth costs nothing here)
+        // TERRAIN STEP 2, textured (the user 9 Dec: "what's the best we can do with textures? ... we need to have a level doing that"):
+        // v2 stage 2 (the strip 'v2s2') - quick+ with the dominant type's texture in its own colours near (the same 3 fetches at
+        // the 256 px level, no normal map, no 5 x 5 vote, no second set's texture): the textures back at quick+'s cost
+        { v: 'v2c', label: 'textured', why: 'TERRAIN STEP 2, textured: quick+ with each terrain type\'s own texture in its colours near you (one texture, low resolution, no relief) - the look of lean at a fraction of its cost' },
+        { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece): each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
+        { v: 'v2', label: 'quick', why: 'TERRAIN STEP 1: each terrain type its own colour near and far with a light grain - most of the detail gone, a fifth of the cost of lean' },
+        { v: 'plain', label: 'plain', why: 'TERRAIN STEP 0: no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
     { k: 'terrain', label: 'terrain detail', steps: [
         { v: 1, label: 'exact', why: 'every ridge and bank to a pixel (the whole ring, the far terrain at 1 px)' },
         { v: 2, label: 'fine', why: 'the terrain within 2 px of its true shape - a far ridge may shift by a pixel as you fly' },
@@ -186,15 +198,49 @@
     // A FREE ROW (the desktop presets stay as train 31 shipped them - GATE GFX 10, the user's rule): 'auto' picks the rung by the
     // preset (LAWN_OF), a player's own pick is kept
     { k: 'lawn', label: 'mown grass', free: true, def: 'auto', steps: [
-        { v: 'auto',  label: 'auto', why: 'by the graphics preset: dense on gamer and ultra, lawn on current and retro, off on potato and laptop (the phones)' },
-        { v: 'D',     label: 'dense', why: 'cards 10 cm tall, 300 a square metre, to 20 m: the lawn at its best (gamer, ultra)' },
-        { v: 'B',     label: 'lawn', why: 'cards 8 cm tall, 150 a square metre, to 40 m: a little lighter, farther (current, retro)' },
-        { v: 'phone', label: 'near', why: 'the dense lawn to 12 m only: the phone\u2019s and the laptop\u2019s' },
+        { v: 'auto',  label: 'auto', why: 'by the graphics preset: dense on ultra, off on every other and on a custom mix - pick dense, lawn or near here' },
+        { v: 'D',     label: 'dense', why: 'cards 10 cm tall, 300 a square metre, to 20 m: the lawn at its best (ultra)' },
+        { v: 'B',     label: 'lawn', why: 'cards 8 cm tall, 150 a square metre, to 40 m: a little lighter, farther' },
+        { v: 'phone', label: 'near', why: 'the dense lawn to 12 m only: the lightest of the three' },
         { v: 'off',   label: 'off', why: 'no cards: the short grass tufts of the ground cover row, or bare ground where that row is off' } ] },
+    // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec, the w15 bench: the strips' ribbons 5.4 M triangles at the taxi). A FREE row, no preset
+    // sets it, 'full' (today) by default; 'coarse' draws a strip past ~900 m on its unrefined rows (render_world STRIPLOD),
+    // live - nothing reloads. The strip you stand on and the wheels never change.
+    { k: 'pavlod', label: 'far strips', free: true, def: 'full', steps: [
+        { v: 'full',   label: 'full', why: 'every strip’s surface at its full relief at any distance (today)' },
+        { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m drawn on its coarse rows (its bumps and ruts flattened, its colours and marks the same): fewer triangles far off' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
         { v: 'off',  label: 'off', why: 'no ground cover (the ground and the forest as they are)' } ] },
+    // COVER-SLIDERS (the user 9 Dec, via A0: "give me ample options for finding the best settings, maybe even SLIDERS PER TYPE, so I can
+    // adjust until it looks right and feels right"): one factor per kind over the 'ground cover' rung (x1 = the rung as it is; the
+    // presets leave them at x1 - free rows, a move is the player's and stays). cover_ring.js KINDS applies them; a move replants live.
+    // (x1 is density-1's planting: the 6 Dec planting was sticks x3, grass x1.5 (1.43), flowers x2)
+    // (world-bench-3, 9 Dec, the browser check: NO ROW FOR THE RING'S GRASS CARDS - every mix's grass is the reed, the grass field holds it
+    // (cover_ring ctx.owned), at 'off' too, so a move of the old 'grass' row planted the same to the plant. The field's row IS the grass)
+    ...[['covTufts', 'grass', 'the grass round you (the meadow’s carpet of tufts)'],
+        ['covBushes', 'bushes & ferns', 'the shrubs, the low bushes (blueberry, crowberry ...), the ferns and reeds'],
+        ['covSticks', 'sticks & logs', 'the fallen wood: sticks, logs, stumps'],
+        ['covRocks', 'rock amount', 'the rocks on the ground near and far (and their marks on the far ground)'],
+        ['covFlowers', 'flowers', 'the flowers and the forest edge’s weeds']].map(([k, label, what]) => ({ k, label, free: true, def: 1, steps: [
+        { v: 0, label: 'off', why: 'none of ' + what }, { v: 0.25, label: '×0.25', why: 'a quarter of ' + what },
+        { v: 0.5, label: '×0.5', why: 'half of ' + what }, { v: 0.75, label: '×0.75', why: 'three quarters of ' + what },
+        { v: 1, label: '×1', why: what + ' as the ground cover row plants them' }, { v: 1.5, label: '×1.5', why: 'half as many again of ' + what },
+        { v: 2, label: '×2', why: 'twice ' + what }].concat(k === 'covSticks' ? [{ v: 3, label: '×3', why: 'three times ' + what + ' (the 6 Dec planting)' }] : []) })),
+    // ROCKS-NEW (rocks-1; the user 9 Dec via A0: "the new rocks ... as graphics options (old / new), so the user can swap and measure")
+    { k: 'rockLook', label: 'rock style', free: true, def: 'classic', steps: [
+        { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },
+        { v: 'new', label: 'new', why: 'about 0.4 as many, in clusters that fade out at their edges (big rocks in the middle, small at the rim), half as bright - near and on the far ground' } ] },
+    // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
+    { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
+        { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
+        { v: 'new', label: 'new', why: 'where the trees are: all of it in the forest, fading out 12 m past its edge, most of it among scattered trees, a few small pieces in the open and the muskeg' } ] },
+    { k: 'covReach', label: 'cover distance', free: true, def: 1, steps: [
+        { v: 0.5, label: '×0.5', why: 'the ground cover and the grass field to half their distance (a quarter of the cells)' },
+        { v: 0.75, label: '×0.75', why: 'to three quarters of their distance (about half the cells)' },
+        { v: 1, label: '×1', why: 'as far as the ground cover row says (220 m full, 120 m lean)' },
+        { v: 1.25, label: '×1.25', why: 'a quarter farther (about 1.5 times the cells)' } ] },
     { k: 'scenery', label: 'town detail', steps: [
         { v: 'full', label: 'full', why: 'a house whole to 150 m (the far town past it), its trims to ~270 m' },
         { v: 'lean', label: 'lean', why: 'the far town from 60 m, the trims to ~110 m' },
@@ -299,15 +345,30 @@
   // the soft bloom from 'current' up (2026-09-23: measured 0.25 ms on 5120 x 1440 - the sun and the highlights glow a little;
   // the other five post rows stay off, the user's G448 ruling that the game runs whole without them)
   const POST_BLOOM = Object.assign({}, POST_OFF, { bloom: 'soft' });
+  const POST_RAYS = Object.assign({}, POST_BLOOM, { rays: 'on' });   // THE LADDER 0-5 (the user 9 Dec): the sun's shafts from retro up
   const COLOUR = { lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed' };
   const PRESETS = {
     // USER 4 Dec: full render scale, plain terrain below current, and clouds on every preset except laptop.
-    laptop:  Object.assign({ ground: 'plain', scale: 1,  cover: 'off',  scenery: 'low',  drawDist: 'vis', terrain: 6, aa: 'msaa',  density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'off',  water: 'simple', mirror: 'off' }, COLOUR, POST_OFF),
-    potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis', terrain: 6, aa: 'msaa',  density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half',  water: 'simple', mirror: 'off' }, COLOUR, POST_OFF),
-    retro:   Object.assign({ ground: 'plain', scale: 1, cover: 'off', scenery: 'lean', drawDist: 'vis', terrain: 2, aa: 'msaa',   density: 100, bands: 'mid', shadows: 'near',  canopy: 'off', rails: 'on', poles: 'off', glare: 'on',  sway: 'off', mist: 'on',    clouds: 'half',  water: 'simple', mirror: 'off' }, COLOUR, POST_OFF),
-    current: Object.assign({ ground: 'lean', scale: 1,    cover: 'full', scenery: 'full', drawDist: 'vis', terrain: 2, aa: 'full',   density: 128, bands: 'mid', shadows: 'full',  canopy: 'on',  rails: 'on', poles: 'on', glare: 'on',  sway: 'on',  mist: 'on',    clouds: 'half', water: 'simple',   mirror: 'auto' }, COLOUR, POST_BLOOM),
-    gamer:   Object.assign({ ground: 'far1', scale: 1,    cover: 'full', scenery: 'full', drawDist: 'vis', terrain: 1, aa: 'full', density: 128, bands: 'mid', shadows: 'full',  canopy: 'on',  rails: 'on', poles: 'on', glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple',   mirror: 'auto' }, COLOUR, POST_BLOOM),
-    ultra:   Object.assign({ ground: 'full', scale: 1,    cover: 'full', scenery: 'full', drawDist: 'vis', terrain: 1, aa: 'full', density: 200, bands: 'mid', shadows: 'ultra', canopy: 'on',  rails: 'on', poles: 'on', glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_BLOOM),
+    // USER 10 Dec: "keep 50% resolution on the phone setting, and only for this one please": laptop (0 Phone) flies at 0.5, 1 to 5 stay at 1;
+    // the garage is drawn at 1 on every preset (app.js GARAGE_FULL)
+    // THE LADDER 0-5 (the user 9 Dec, on PERF-LEAD's ladder page https://claude.ai/artifact/V4rZVUh6eHE8iRe8JETtmQ: "this should
+    // be implemented right now", with the user's own changes): the rungs are numbered - laptop = 0 Phone, potato = 1 Laptop (the ids
+    // stay: a saved choice keeps its rung), retro 2, current 3, gamer 4, ultra 5 ("on ultra we put everything to the max").
+    //  - AA: off on 0 (the canvas's own 4x), soft (4x) on 1-2, smooth (8x) on 3-4, smoothest on 5 (the 1.25x supersample was +56 %
+    //    pixels at 5K: Bernard 6 Dec, the approach at 30 fps 63 -> 28 %)
+    //  - forest: dense on gamer, very dense + real trees on ultra; shadows near on current (the middle), full on gamer
+    //  - ground cover lean on current (the CPU lever: -4.3 ms at the taxi vs full); more rungs come with World's cover plan
+    //  - ground mist more generous (no cost measured): flat on 0-1, on the land on 2-3, patchy on 4-5
+    //  - bloom soft from 1 up ("whoever can afford it"); sun rays on from 2 up ("they look really good"); vignette, the look and
+    //    auto exposure stay off
+    //  - water: simple on 0-2, auto (the reflection over the water, faded with height) on 3-4, full on 5 (the 'water' screen row)
+    //  - ultra draws to full distance; the mown lawn is ultra's alone (LAWN_OF)
+    laptop:  Object.assign({ ground: 'plain', scale: 0.5, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'off',   density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'off',  water: 'simple', mirror: 'off' },  COLOUR, POST_OFF),
+    potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'msaa4', density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_BLOOM),
+    retro:   Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
+    current: Object.assign({ ground: 'lean',  scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    gamer:   Object.assign({ ground: 'far1',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'msaa',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
   // the rule "no regression" against master on the low flight over the forest (60 m AGL, the headline), the Cub's and the
@@ -367,21 +428,21 @@
     ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
   };
   const DEFAULT = 'gamer';
-  const PRESET_LABEL = { laptop: 'laptop', potato: 'potato', retro: '5 years ago', current: 'current', gamer: 'gamer', ultra: 'ultra' };
+  const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
   const PRESET_WHY = {
-    laptop:  'integrated graphics (Intel HD / UHD, AMD Radeon Graphics): plain terrain, smooth AA and a shorter town and forest reach',
-    potato:  'an integrated or very old GPU: plain terrain, scattered clouds, no ground cover, sparse forest',
-    retro:   'GTX 1060 / RX 580 class: plain terrain, scattered clouds, near trees and near shadows',
-    current: 'RTX 3060 class: lean ground shading, smoothest AA and automatic water reflections',
-    gamer:   'RTX 3080 class: detailed ground shading out to the visible distance, smoothest AA and automatic reflections',
-    ultra:   'the dearest picture: supersampled, the densest forest, 4096 shadows, live reflections - for screenshots and the cards above a 3080',
+    laptop:  '0 Phone - phones, Intel HD / UHD, AMD integrated: half resolution in flight, plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
+    potato:  '1 Laptop - Iris Xe, GTX 600-900, GT / MX: plain ground, scattered clouds, soft AA and the bloom',
+    retro:   '2 Retro - GTX 1060 / RX 580 class: plain ground, near trees and near shadows, the mist on the land, bloom and sun rays',
+    current: '3 Current - RTX 3060 class: lean ground textures and ground cover, near shadows, smooth AA, water reflections',
+    gamer:   '4 Gamer - RTX 3080 class: detailed ground out to the visible distance, the full ground cover, a dense forest, full shadows, smooth AA',
+    ultra:   '5 Ultra - everything at its maximum: real trees, the densest forest, 4096 shadows, the mown lawn, full water, full draw distance, smoothest AA',
   };
 
   // ---- the state ----------------------------------------------------------
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 11, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 13, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -429,6 +490,18 @@
         if (Object.hasOwn(PRESETS, v.preset)) Object.assign(v, PRESETS[v.preset]);
         v.pv = 11;
       }
+      // pv 11 -> 12 (THE LADDER 0-5, the user 9 Dec): the six presets' rows moved - a player ON a named preset takes it as it is now;
+      // free rows and custom mixes keep their saved values
+      if (v && !(v.pv >= 12)) {
+        if (Object.hasOwn(PRESETS, v.preset)) Object.assign(v, PRESETS[v.preset]);
+        v.pv = 12;
+      }
+      // pv 12 -> 13 (the user 10 Dec: "get rid of the dense mown grass, we said none of it apart from ultra"): a saved mown grass pick
+      // goes back to 'auto' once, on every preset and mix (the row is free, so the ladder's change never reached it); nothing else
+      // moves. One picked from now on (pv 13) is the player's own and stays
+      // and (the user 10 Dec: "keep 50% resolution on the phone setting, and only for this one please") a player ON 0 Phone takes its 50 %;
+      // a custom mix keeps its own scale
+      if (v && !(v.pv >= 13)) { if ('lawn' in v) v.lawn = 'auto'; if (v.preset === 'laptop') v.scale = PRESETS.laptop.scale; v.pv = 13; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back
@@ -475,10 +548,13 @@
     B:     { off: false, dens: 150, cutH: 0.08, reach: 40, near: 10, cell: 8, block: 4, lean: 1 },
     phone: { off: false, dens: 300, cutH: 0.10, reach: 12, near: 4, cell: 4, block: 8, lean: 1 },
     off:   { off: true } };
-  // 'auto': the rung by the preset (the user 17 Nov: "D -> B -> phone"; a custom mix takes its build preset's)
+  // 'auto': the rung by the preset (the user 17 Nov: "D -> B -> phone"); a custom mix has none, one built on ultra too (the user 10 Dec: "none of it apart from ultra")
   // (potato / laptop - the phones - 'off': the 12:40 slot 17 Nov - on their PLAIN ground the cards take the textured ground's colour,
   //  pale and pixelated against the olive, with a hard line at 12 m; owed to perf week: the cards in the plain ground's colour)
-  const LAWN_OF = { ultra: 'D', gamer: 'D', current: 'B', retro: 'B', potato: 'off', laptop: 'off' };
+  // LADDER-1 (the user 8 Dec: "mown grass = advanced option, not a default rung"; 9 Dec: "turn it on for the ultra"): 'auto' is
+  // dense on ultra alone, off on every other preset; the dense / lawn /
+  // near steps stay in the row for a player who picks them (the 7 Dec matrix, gamer: off -2.4 ms at the taxi, -6.0 on the 360)
+  const LAWN_OF = { ultra: 'D', gamer: 'off', current: 'off', retro: 'off', potato: 'off', laptop: 'off' };
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
@@ -488,25 +564,33 @@
       if (g && g.isMeshPhysicalMaterial && !SOFT) { const tr = budget().shedGlass === false ? 0 : 0.90; if (g.transmission !== tr) g.transmission = tr; } }
     // the cover ring and the premises (G570): both exist only in the flight world, so they apply when it has them
     const cov = W.TREE_FILL && W.TREE_FILL.cover ? W.TREE_FILL.cover() : null;
-    if (cov && cov.set && applied.cover !== S.cover) {
-      // (DEBRIS-SHADOW 26 Oct: castMinDebris - the debris's own shadow floor, the user's "no shadows on small ones")
-      const C = { full: { on: true, reach: 220, density: 2, castMinH: 0.35, castMinDebris: 1.0, castMinShrub: 1.0 }, lean: { on: true, reach: 120, density: 1, castMinH: 1, castMinDebris: 1.0, castMinShrub: 1.2 }, off: { on: false } }[S.cover];   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
-      if (C) { cov.set(C); applied.cover = S.cover; }
+    // (DEBRIS-SHADOW 26 Oct: castMinDebris - the debris's own shadow floor, the user's "no shadows on small ones")
+    // (density-1, 7 Dec: the rungs live in ONE table, cover_ring.js DENSITY - the ring's and the field's - with WS-220 / WS-221's cuts)
+    // (COVER-SLIDERS, the user 9 Dec: one factor per kind over the rung - COVER_RING.KINDS(rung, factors) makes the rings' settings
+    // from that one table; a factor's move replants the cells live, the rock map re-plans when the rocks' factor moves)
+    const KF = { bushes: S.covBushes, sticks: S.covSticks, rocks: S.covRocks, flowers: S.covFlowers, tufts: S.covTufts, reach: S.covReach, rockNew: S.rockLook === 'new', debrisNew: S.debrisLook === 'new' };
+    const covKey = S.cover + '|' + Object.keys(KF).map(k => KF[k]).join(',');
+    const KS = W.COVER_RING && W.COVER_RING.KINDS && W.COVER_RING.DENSITY && W.COVER_RING.DENSITY[S.cover] ? W.COVER_RING.KINDS(S.cover, KF) : null;   // (castMinShrub, FOREST-SHADOW 24 Nov: the undergrowth casts no shadow)
+    if (cov && cov.set && KS && applied.cover !== covKey) {
+      cov.set(KS.ring); applied.cover = covKey;
+      const rk = JSON.stringify(KS.rocks);
+      if (W.TREE_FILL.rockLayerSet && applied.rocksK !== rk) {
+        W.TREE_FILL.rockLayerSet(KS.rocks);
+        const rm = W.WORLD && W.WORLD.ground && W.WORLD.ground.rockMap ? W.WORLD.ground.rockMap() : null;
+        if (rm && rm.replan && applied.rocksK !== undefined) rm.replan();   // (the first apply: the map plans with it from the start)
+        applied.rocksK = rk; }
     }
     // THE GRASS FIELD's column (GRASS-DENSE G2563/G2564/G2567, GRASS-STUDY §4.7): full = the gamer row (near 15 m, gone at 90, the AGL
     // term 27 -> 90 m, 70 tufts a m2 at the meadow = ~8x today's cards), lean = retro's (8 / 50, 15 -> 50, 42 tufts), off = none.
     // (70 / 42: the timed cost on the box 11 Oct - every view under train 43's grass ms, cost3/)
     // The field keeps its own on/off (?grassfield=0, TREE_FILL.field) inside a row that has grass at all
     const fld = W.TREE_FILL && W.TREE_FILL.grass ? W.TREE_FILL.grass() : null;
-    if (fld && fld.set && applied.field !== S.cover) {
-      const F = { full: { off: false, near: 15, reach: 90, aglFull: 27, aglOff: 90, aglPre: 150, tufts: 70 }, lean: { off: false, near: 8, reach: 50, aglFull: 15, aglOff: 50, aglPre: 110, tufts: 42 }, off: { off: true } }[S.cover];
-      if (F) { fld.set(F); applied.field = S.cover; }
-    }
+    if (fld && fld.set && KS && applied.field !== covKey) { fld.set(KS.field); applied.field = covKey; }   // (density-1: cover_ring.js DENSITY, through KINDS)
     // THE LAWN (GRASS-CARDS, G4180): the mown grass row's ladder (the user 17 Nov: D -> B -> the phone's). D: 10 cm, 300 cards / m2 to
     // 20 m on 4 m cells (a cell's build stays small at that density); B: 8 cm, 150 / m2 to 40 m on 8 m cells; phone: D's look to 12 m;
     // off: none (the field then keeps the cut ground's tufts). The field replants with it (it leaves the cut ground to the lawn)
     const lwn = W.TREE_FILL && W.TREE_FILL.lawn ? W.TREE_FILL.lawn() : null;
-    const rung = S.lawn === 'auto' || !S.lawn ? (LAWN_OF[S.preset] || LAWN_OF[S.build] || 'B') : S.lawn;
+    const rung = S.lawn === 'auto' || !S.lawn ? (LAWN_OF[S.preset] || 'off') : S.lawn;
     if (lwn && lwn.set && applied.lawn !== rung) {
       const L = LAWN_LADDER[rung], on = () => !!(lwn.get().on && !lwn.get().off), was = on();
       // (the field replants only when the lawn turns on or off - it leaves the cut ground to it; a replant at every apply was the
@@ -559,11 +643,16 @@
     if (W.SKY_GLARE && applied.glare !== S.glare) { W.SKY_GLARE.S.on = S.glare !== 'off'; if (W.ATMO && W.ATMO.U && W.ATMO.U.glare) W.ATMO.U.glare.value = S.glare !== 'off' ? (W.ATMO.glareDial != null ? W.ATMO.glareDial : 1) : 0; applied.glare = S.glare; }
     if (W.WORLD && W.WORLD.vis && applied.drawDist !== S.drawDist) { W.WORLD.vis.on = S.drawDist !== 'full'; applied.drawDist = S.drawDist; }
     { const sp = W.WORLD && W.WORLD.ground && W.WORLD.ground.splat && W.WORLD.ground.splat();
-      if (sp && sp.blend && applied.ground !== S.ground) { sp.blend(S.ground === 'lean' || S.ground === 'plain' ? 1 : 3, S.ground === 'full' ? 3 : 1, S.ground === 'full' ? 0 : 100, S.ground === 'full' ? 0 : 400);
+      if (sp && sp.blend && applied.ground !== S.ground) { sp.blend(S.ground === 'lean' || S.ground === 'plain' || S.ground === 'v2' ? 1 : 3, S.ground === 'full' || S.ground === 'v2b' || S.ground === 'v2c' ? 3 : 1, S.ground === 'full' ? 0 : 100, S.ground === 'full' ? 0 : 400);
         // G1521: the plain ground re-keys the ground's programs (and fetches the sets the first time a step wants them) - live
         // both ways (G1531: leaving plain once drew no ground - three's cached program met a plain compile's uniforms; the
         // ground hook now hands every state the same uniforms, render_world; GATE SPLAT holds it)
         if (sp.plain) sp.plain(S.ground === 'plain');
+        // TERRAIN STEP 1: the v2 program is the splat's strip 'v2s0' - in on 'v2', out on every other step (the strips the rest set are kept)
+        // (TERRAIN STEP 2: 'v2s1' on 'v2b', 'v2s2' on 'v2c' the same way - one v2 strip at most)
+        if (sp.strip) { const was = sp.strip(), want = S.ground === 'v2' ? 'v2s0' : S.ground === 'v2b' ? 'v2s1' : S.ground === 'v2c' ? 'v2s2' : null;
+          const next = was.filter(x => !/^v2s\d+$/.test(x)).concat(want ? [want] : []);
+          if (next.slice().sort().join() !== was.slice().sort().join()) sp.strip(next); }
         applied.ground = S.ground; } }
     if (W.WORLD && W.WORLD.ground && applied.terrain !== S.terrain) {
       const g = W.WORLD.ground, far = g.farLod && g.farLod(), ring = g.ringLod && g.ringLod();
@@ -628,11 +717,8 @@
       apply();
     }
   };
-  const set = (k, v) => {
-    if (k === 'preset') { if (!PRESETS[v]) return S; Object.assign(S, PRESETS[v]); S.preset = v; S.build = v; if (!S.fpsOwn) S.fps = FPS_OF(v); }   // G1295: the preset's frame rate, unless the player picked one
-    else { S[k] = v; S.preset = presetOf(); if (k === 'fps') S.fpsOwn = true; }
-    if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('gfx', null, k + ' = ' + v);   // G620: the flight log's settings events
-    save(); apply();
+  // the rows decided when the page is built: reload when what is saved and what runs differ (set() for one row, the screen's Apply for several)
+  const reloadCheck = ks => {
     // colour management is decided at construction: store the choice for the
     // page's loader (flydiy.cm) and reload when it differs from what runs
     if (W.THREE && W.THREE.ColorManagement) {
@@ -640,12 +726,19 @@
       if (want !== is) { try { W.localStorage.setItem('flydiy.cm', want ? '1' : '0'); } catch (e) {} W.location.reload(); }
     }
     // the forest mist's code is compiled at the start: turning it on reloads when it is not in (never under a ?fmist= rig)
-    if (k === 'fmist' && S.fmist === 'on' && W.FMIST && !W.FMIST.ON && W.location && !/[?&]fmist=/.test(W.location.search || '')) W.location.reload();
+    if (ks.includes('fmist') && S.fmist === 'on' && W.FMIST && !W.FMIST.ON && W.location && !/[?&]fmist=/.test(W.location.search || '')) W.location.reload();
     // Crossing cloudless/cloud-pass presets changes the compiled mist method.
     // Save happened above: reload into the matching method, retaining mist.
-    if ((k === 'clouds' || k === 'preset') && W.FMIST && W.FMIST.ON && W.FMIST.automatic && W.FMIST.methodForClouds(S.clouds) !== (W.FMIST.A ? 'a' : 'c')) W.location.reload();
+    if ((ks.includes('clouds') || ks.includes('preset')) && W.FMIST && W.FMIST.ON && W.FMIST.automatic && W.FMIST.methodForClouds(S.clouds) !== (W.FMIST.A ? 'a' : 'c')) W.location.reload();
     // the town switch (G590) is decided when the world is composed (app.js TOWN): reload when the row and the world differ
-    if (k === 'town' && W.FLYDIY_TOWN && townAll() !== !!W.FLYDIY_TOWN.all && W.location && !/[?&]town=/.test(W.location.search || '')) W.location.reload();   // G1526: the budget's cap counted (potato never reloads into Metlakatla)
+    if (ks.includes('town') && W.FLYDIY_TOWN && townAll() !== !!W.FLYDIY_TOWN.all && W.location && !/[?&]town=/.test(W.location.search || '')) W.location.reload();   // G1526: the budget's cap counted (potato never reloads into Metlakatla)
+  };
+  const set = (k, v) => {
+    if (k === 'preset') { if (!PRESETS[v]) return S; Object.assign(S, PRESETS[v]); S.preset = v; S.build = v; if (!S.fpsOwn) S.fps = FPS_OF(v); }   // G1295: the preset's frame rate, unless the player picked one
+    else { S[k] = v; S.preset = presetOf(); if (k === 'fps') S.fpsOwn = true; }
+    if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('gfx', null, k + ' = ' + v);   // G620: the flight log's settings events
+    save(); apply();
+    reloadCheck([k]);
     return Object.assign({}, S);
   };
 
@@ -684,7 +777,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'lighting', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'lawn'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'debrisLook', 'lawn', 'pavlod'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -726,6 +819,10 @@
     // counted under the overlay, never a frozen frame); the frame rate row is not a picture's
     const pick = pickFor(H);
     const grouped = typeof H.section === 'function';
+    // THE GRAPHICS SCREEN (the user 9 Dec): its door, first in both rails' menus - the long list below stays until the user rules on the screen
+    if (W.document) { H.row(body, 'graphics screen');
+      H.pills(body, [{ label: 'open the graphics settings', value: 'screen', title: 'the rungs 0-5, every option by category, Apply when ready' }],
+        () => false, () => SCR.open({ noReload: !!H.noReload, after: H.refresh })); }
     if (!grouped) mountWorld(body, H);
     // the performance group carries the preset, the options, the frame's readout and the storage line
     const perf = grouped ? H.section(body, 'gfx.perf', GROUPS[0].label, GROUPS[0].sub) : body;
@@ -944,6 +1041,213 @@
       state: () => ({ on: st.on, why: st.why, kind: st.kind, stepped: st.stepped.slice(), last: st.last, reading: st.reading, ticks: st.ticks, explicit: explicit() }),
     };
   })();
+  // ---- THE GRAPHICS SCREEN (the user 9 Dec: "a new better UI for those options. Let's have only the option names and choices,
+  // typical video game graphic settings menu. The current menu is confusing and too long and too narrow ... designed as a screen?
+  // And also an apply button, so changes can be made without waiting on every drop box or slider? With the presets selectable at
+  // the top, changing the options below. And the options requiring a restart clearly identified. The whole thing well categorised,
+  // the water options unified (simple, auto and full, no need for 2 rows)") --------------------------------------------------------
+  // One overlay over whatever page shows (garage or flight): the six rungs across the top, the categories down the left, each option
+  // as its name and its choices. A pick only changes the PENDING set (nothing recompiles, nothing re-streams); Apply commits them all
+  // at once (setMany: one save, one apply, one settle screen, one reload check). The rows that need a restart wear a badge, and Apply
+  // says "apply and restart" when one of them changed. The rails' long menu (mount) is unchanged under it.
+  const RUNG = { laptop: ['0', 'Phone', 'phones, Intel HD / UHD, AMD integrated'], potato: ['1', 'Laptop', 'Iris Xe, GTX 600-900, GT / MX'],
+                 retro: ['2', 'Retro', 'GTX 1060, RX 580 class'], current: ['3', 'Current', 'RTX 3060 class'],
+                 gamer: ['4', 'Gamer', 'RTX 3080 class'], ultra: ['5', 'Ultra', 'everything at its maximum'] };
+  // the water and its mirror as ONE choice (the user 9 Dec): simple / auto / full - a saved mix the three do not name ('on', the live
+  // mirror everywhere) reads as 'custom' and stays until a choice is picked
+  const WATER = [
+    { v: 'simple', label: 'simple', why: 'the swell’s shading and the sun’s glitter; the water reflects the sky and its clouds, never the shore', set: { water: 'simple', mirror: 'off' } },
+    { v: 'auto',   label: 'auto', why: 'simple water, and the shore, the trees and the aeroplane reflected in it from a low eye - switched off over land and faded out from 500 to 900 m up', set: { water: 'simple', mirror: 'auto' } },
+    { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
+  const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
+  const SCREEN = [
+    { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist'] },
+    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'canopy', 'sway'] },
+    { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare', 'lighting'] },
+    { k: 'water',   label: 'Water', rows: ['water'] },
+    { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
+    { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
+    { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },
+    { k: 'ui',      label: 'Interface', rows: ['ctlstrip'] } ];
+  // an option the pages above do not name (a new row, e.g. World's cover sliders) goes on the page of its menu group, never nowhere
+  const GROUP_PAGE = { perf: 'display', light: 'sky', terrain: 'ground', water: 'water', sky: 'sky', post: 'effects', town: 'town', ui: 'ui' };
+  const pages = () => { const named = new Set([].concat(...SCREEN.map(c => c.rows)).concat(['mirror'])), out = SCREEN.map(c => ({ k: c.k, label: c.label, rows: c.rows.slice() }));
+    for (const g of GROUPS) for (const k of g.rows) if (!named.has(k)) { const pg = out.find(c => c.k === (GROUP_PAGE[g.k] || 'display')); pg.rows.push(k); named.add(k); }
+    return out; };
+  const SCREEN_LABEL = { aa: 'anti-aliasing', ground: 'ground textures', bands: 'forest detail', fps: 'frame rate', eye: 'auto exposure' };
+  // the restart a row needs: 'always' (the page is rebuilt), 'on' (only turning it on), or none
+  const restartOf = k => (k === 'fmist' ? 'on' : OPT[k] && OPT[k].reload ? 'always' : null);
+  const needsRestart = (k, v) => { const r = restartOf(k); if (!r) return false;
+    if (k === 'fmist') return v === 'on' && !!(W.FMIST && !W.FMIST.ON);
+    if (k === 'colour') return W.THREE && W.THREE.ColorManagement ? (v === 'managed') !== !!W.THREE.ColorManagement.enabled : true;
+    if (k === 'town') return !W.FLYDIY_TOWN || (v === 'all') !== !!W.FLYDIY_TOWN.all;
+    return true; };
+  // several rows at once: one save, one apply, one reload check (and the caller's one settle screen)
+  const setMany = vals => {
+    const ks = Object.keys(vals).filter(k => k === 'preset' || OPT[k]);
+    if (!ks.length) return Object.assign({}, S);
+    for (const k of ks) if (k !== 'preset') S[k] = vals[k];
+    if (vals.preset && PRESETS[vals.preset]) { S.build = vals.preset; }
+    if ('fps' in vals) S.fpsOwn = true;
+    S.preset = presetOf(); if (PRESETS[S.preset]) S.build = S.preset;
+    if (!S.fpsOwn) S.fps = FPS_OF(S.preset);
+    S.own = true;   // G1995: a pick on the screen is the player's own, the step-down never fights it
+    if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('gfx', null, 'screen: ' + ks.map(k => k + ' = ' + vals[k]).join(', '));
+    save(); apply(); reloadCheck(ks);
+    return Object.assign({}, S);
+  };
+  const pendingPreset = P => { for (const p in PRESETS) if (OPTIONS.every(o => o.free || PRESETS[p][o.k] === P[o.k])) return p; return 'custom'; };
+  const suggested = () => { try { const v = JSON.parse(W.localStorage.getItem('flydiy.welcome') || 'null'); return v && PRESETS[v.suggested] ? v.suggested : null; } catch (e) { return null; } };
+  const CSS = `
+#gfxScreen{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(10,9,8,.62);backdrop-filter:blur(6px);
+  font-family:'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;color:var(--ed-ink,#f4efe6);--g-acc:var(--ed-acc,#e6dbc9);--g-acc-ink:var(--ed-acc-ink,#221f1b);
+  --g-hair:var(--ed-hair,rgba(255,248,236,.09));--g-bd:var(--ed-border,rgba(255,248,236,.14));--g-dim:var(--ed-dim,#c0b8ac);--g-faint:var(--ed-faint,#97907f);--g-warn:var(--ed-warn,#d8a07a)}
+#gfxScreen *{box-sizing:border-box}
+#gfxScreen .gsPanel{width:min(1120px,96vw);height:min(780px,94vh);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--ed-panel,#201d1a);
+  border:1px solid var(--g-bd);border-radius:10px;box-shadow:0 24px 80px rgba(0,0,0,.55);overflow:hidden}
+#gfxScreen .gsHead{display:flex;align-items:center;gap:14px;padding:16px 22px 10px}
+#gfxScreen .gsHead h2{margin:0;font:600 20px/1.1 'IBM Plex Sans',sans-serif;letter-spacing:.02em;flex:1}
+#gfxScreen button{font:inherit;color:inherit;cursor:pointer}
+#gfxScreen .gsX{background:none;border:1px solid var(--g-bd);border-radius:6px;width:34px;height:34px;font-size:18px;line-height:1}
+#gfxScreen .gsRungs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:8px;padding:4px 22px 16px;border-bottom:1px solid var(--g-hair)}
+#gfxScreen .gsRung{position:relative;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--g-bd);border-radius:8px;padding:9px 11px 10px;min-height:74px}
+#gfxScreen .gsRung:hover{border-color:rgba(255,255,255,.32)}
+#gfxScreen .gsRung b{display:block;font:600 22px/1 'IBM Plex Sans',sans-serif;opacity:.55}
+#gfxScreen .gsRung span{display:block;font-weight:600;font-size:14px;margin-top:5px}
+#gfxScreen .gsRung small{display:block;font-size:11px;color:var(--g-faint);margin-top:2px;line-height:1.25}
+#gfxScreen .gsRung.on{background:var(--g-acc);color:var(--g-acc-ink);border-color:var(--g-acc)}
+#gfxScreen .gsRung.on b{opacity:.8}#gfxScreen .gsRung.on small{color:rgba(34,31,27,.72)}
+#gfxScreen .gsRung i{position:absolute;top:8px;right:9px;font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--g-warn)}
+#gfxScreen .gsRung.on i{color:#7a4a20}
+#gfxScreen .gsCustom{align-self:stretch;display:flex;align-items:center;padding:0 12px;border:1px dashed var(--g-bd);border-radius:8px;font-size:13px;color:var(--g-faint)}
+#gfxScreen .gsCustom.on{border-style:solid;border-color:var(--g-acc);color:var(--ed-ink,#f4efe6)}
+#gfxScreen .gsBody{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:0}
+#gfxScreen .gsNav{border-right:1px solid var(--g-hair);padding:12px 10px;overflow:auto}
+#gfxScreen .gsNav button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:9px 12px;font-size:14px;color:var(--g-dim)}
+#gfxScreen .gsNav button:hover{background:rgba(255,255,255,.05);color:var(--ed-ink,#f4efe6)}
+#gfxScreen .gsNav button.on{background:var(--ed-acc-soft,rgba(230,219,201,.14));color:var(--ed-ink,#f4efe6);font-weight:600}
+#gfxScreen .gsNav em{font-style:normal;font-size:11px;color:var(--g-warn)}
+#gfxScreen .gsRows{overflow:auto;padding:8px 22px 16px}
+#gfxScreen .gsRow{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--g-hair)}
+#gfxScreen .gsName{font-size:14px;font-weight:500}
+#gfxScreen .gsName.ch::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g-warn);margin-left:8px;vertical-align:middle}
+#gfxScreen .gsBadge{display:inline-block;margin-left:8px;font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;border:1px solid var(--g-warn);color:var(--g-warn);vertical-align:1px}
+#gfxScreen .gsSeg{display:flex;flex-wrap:wrap;gap:4px}
+#gfxScreen .gsSeg button{background:var(--ed-btn-bg,rgba(255,255,255,.06));border:1px solid var(--ed-btn-bd,rgba(255,255,255,.18));border-radius:6px;padding:6px 12px;font-size:13px;min-width:62px}
+#gfxScreen .gsSeg button:hover{border-color:rgba(255,255,255,.34)}
+#gfxScreen .gsSeg button.on{background:var(--g-acc);color:var(--g-acc-ink);border-color:var(--g-acc);font-weight:600}
+#gfxScreen .gsSeg button[disabled]{opacity:.4;cursor:default}
+#gfxScreen .gsFoot{display:flex;align-items:center;gap:10px;padding:12px 22px;border-top:1px solid var(--g-hair);background:rgba(0,0,0,.12)}
+#gfxScreen .gsHelp{flex:1;font-size:12.5px;color:var(--g-dim);line-height:1.35;min-height:2.7em;display:flex;align-items:center}
+#gfxScreen .gsBtn{background:var(--ed-btn-bg,rgba(255,255,255,.06));border:1px solid var(--ed-btn-bd,rgba(255,255,255,.18));border-radius:6px;padding:9px 16px;font-size:14px}
+#gfxScreen .gsBtn.pri{background:var(--g-acc);color:var(--g-acc-ink);border-color:var(--g-acc);font-weight:600;min-width:130px}
+#gfxScreen .gsBtn[disabled]{opacity:.4;cursor:default}
+@media (max-width:760px){#gfxScreen .gsRungs{grid-template-columns:repeat(3,minmax(0,1fr))}#gfxScreen .gsCustom{grid-column:1/-1;justify-content:center;padding:6px}
+  #gfxScreen .gsBody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#gfxScreen .gsNav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--g-hair);padding:6px}
+  #gfxScreen .gsNav button{width:auto;white-space:nowrap}#gfxScreen .gsRow{grid-template-columns:1fr;gap:6px}#gfxScreen .gsRung small{display:none}}`;
+  const SCR = (() => {
+    let root = null, P = null, cat = 'display', opts = {};
+    const D = () => W.document;
+    const el = (tag, cls, txt) => { const e = D().createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const keys = () => OPTIONS.map(o => o.k);
+    const changed = () => keys().filter(k => P[k] !== S[k]);
+    const help = t => { const h = root && root.querySelector('.gsHelp'); if (h) h.textContent = t || ''; };
+    const close = () => { if (!root) return; root.remove(); root = null; D().removeEventListener('keydown', onKey, true); };
+    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+    const pickPreset = p => { const f = P.fps; Object.assign(P, PRESETS[p]); if (!S.fpsOwn) P.fps = FPS_OF(p); else P.fps = f; draw(); };
+    const rowFor = (host, k) => {
+      if (k === 'water') {
+        const cur = waterOf(P), was = waterOf(S);
+        const r = el('div', 'gsRow'), n = el('div', 'gsName' + (cur !== was ? ' ch' : ''), 'water');
+        const seg = el('div', 'gsSeg');
+        for (const w of WATER) { const b = el('button', cur === w.v ? 'on' : '', w.label); b.type = 'button';
+          b.onmouseenter = b.onfocus = () => help('Water · ' + w.label + ': ' + w.why);
+          b.onclick = () => { Object.assign(P, w.set); draw(); }; seg.appendChild(b); }
+        if (cur === 'custom') { const b = el('button', 'on', 'custom'); b.disabled = true; b.title = 'your own mix (the mirror on everywhere): pick one of the three to replace it'; seg.appendChild(b); }
+        r.appendChild(n); r.appendChild(seg); host.appendChild(r); return;
+      }
+      const o = OPT[k]; if (!o) return;
+      const r = el('div', 'gsRow'), n = el('div', 'gsName' + (P[k] !== S[k] ? ' ch' : ''), SCREEN_LABEL[k] || o.label);
+      const rs = restartOf(k);
+      if (rs) { const b = el('span', 'gsBadge', rs === 'on' ? 'restart to turn on' : 'restart'); b.title = 'the page reloads to apply this one'; n.appendChild(b); }
+      const seg = el('div', 'gsSeg');
+      for (const st of o.steps) {
+        const b = el('button', P[k] === st.v ? 'on' : '', st.label); b.type = 'button';
+        const locked = opts.noReload && rs && needsRestart(k, st.v) && st.v !== S[k];
+        if (locked) { b.disabled = true; b.title = 'needs a restart: change it from the garage or the flight menu'; }
+        b.onmouseenter = b.onfocus = () => help((SCREEN_LABEL[k] || o.label) + ' · ' + st.label + ': ' + st.why);
+        b.onclick = () => { P[k] = st.v; draw(); };
+        seg.appendChild(b);
+      }
+      seg.onmouseleave = () => help('');
+      r.appendChild(n); r.appendChild(seg); host.appendChild(r);
+    };
+    const draw = () => {
+      if (!root) return;
+      const pp = pendingPreset(P), sug = suggested();
+      const rungs = root.querySelector('.gsRungs'); rungs.textContent = '';
+      for (const p of Object.keys(PRESETS)) {
+        const R = RUNG[p] || ['', PRESET_LABEL[p] || p, ''];
+        const b = el('button', 'gsRung' + (pp === p ? ' on' : '')); b.type = 'button';
+        b.appendChild(el('b', null, R[0])); b.appendChild(el('span', null, R[1])); b.appendChild(el('small', null, R[2]));
+        if (sug === p) b.appendChild(el('i', null, 'suggested'));
+        b.title = PRESET_WHY[p] || ''; b.onmouseenter = () => help(PRESET_WHY[p] || (R[0] + ' ' + R[1]));
+        b.onclick = () => pickPreset(p); rungs.appendChild(b);
+      }
+      rungs.appendChild(el('div', 'gsCustom' + (pp === 'custom' ? ' on' : ''), pp === 'custom' ? 'custom mix' : 'custom'));
+      const nav = root.querySelector('.gsNav'); nav.textContent = '';
+      const ch = changed();
+      for (const c of pages()) {
+        const n = c.rows.reduce((a, k) => a + (k === 'water' ? (waterOf(P) !== waterOf(S) ? 1 : 0) : (ch.includes(k) ? 1 : 0)), 0);
+        const b = el('button', cat === c.k ? 'on' : '', c.label); b.type = 'button';
+        if (n) b.appendChild(el('em', null, n + ' changed'));
+        b.onclick = () => { cat = c.k; draw(); }; nav.appendChild(b);
+      }
+      const rows = root.querySelector('.gsRows'); const top = rows.scrollTop; rows.textContent = '';
+      for (const k of pages().find(c => c.k === cat).rows) rowFor(rows, k);
+      rows.scrollTop = top;
+      const ap = root.querySelector('.gsBtn.pri'), rs = root.querySelector('.gsReset');
+      const restart = ch.some(k => needsRestart(k, P[k]));
+      ap.disabled = !ch.length; rs.disabled = !ch.length;
+      ap.textContent = !ch.length ? 'Apply' : restart ? 'Apply and restart' : 'Apply (' + ch.length + ')';
+    };
+    const applyNow = () => {
+      const ch = changed(); if (!ch.length) return;
+      const vals = {}; for (const k of ch) vals[k] = P[k];
+      const pp = pendingPreset(P); if (PRESETS[pp]) vals.preset = pp;
+      if ('fps' in vals && !S.fpsOwn && vals.fps === FPS_OF(pp)) delete vals.fps;   // the rung's own frame rate, not a pick (G1295)
+      close();
+      setMany(vals);   // a restart row reloads the page in here
+      if (typeof W.FLYDIY_SETTLE === 'function' && !ch.every(k => k === 'fps')) W.FLYDIY_SETTLE(ch.length === 1 ? ch[0] : 'screen');
+      if (opts.after) try { opts.after(); } catch (e) {}
+    };
+    const open = o => {
+      opts = o || {};
+      if (root) close();
+      if (!D().getElementById('gfxScreenCss')) { const st = el('style'); st.id = 'gfxScreenCss'; st.textContent = CSS; D().head.appendChild(st); }
+      P = {}; for (const k of keys()) P[k] = S[k];
+      root = el('div'); root.id = 'gfxScreen';
+      root.onclick = e => { if (e.target === root) close(); };
+      const pan = el('div', 'gsPanel');
+      const head = el('div', 'gsHead'); head.appendChild(el('h2', null, 'Graphics'));
+      if (W.WELCOME && W.WELCOME.recheck && !opts.noReload) { const b = el('button', 'gsBtn', 'Detect my computer'); b.type = 'button';
+        b.title = 'read the graphics card and the memory again and pick the suggested rung'; b.onclick = () => W.WELCOME.recheck().then(p => { if (p && PRESETS[p] && root) pickPreset(p); }); head.appendChild(b); }
+      const x = el('button', 'gsX', '×'); x.type = 'button'; x.title = 'close without applying (Esc)'; x.onclick = close; head.appendChild(x);
+      pan.appendChild(head); pan.appendChild(el('div', 'gsRungs'));
+      const body = el('div', 'gsBody'); body.appendChild(el('nav', 'gsNav')); body.appendChild(el('div', 'gsRows')); pan.appendChild(body);
+      const foot = el('div', 'gsFoot'); foot.appendChild(el('div', 'gsHelp'));
+      const rs = el('button', 'gsBtn gsReset', 'Undo changes'); rs.type = 'button'; rs.onclick = () => { for (const k of keys()) P[k] = S[k]; draw(); };
+      const cl = el('button', 'gsBtn', 'Close'); cl.type = 'button'; cl.onclick = close;
+      const ap = el('button', 'gsBtn pri', 'Apply'); ap.type = 'button'; ap.onclick = applyNow;
+      foot.appendChild(rs); foot.appendChild(cl); foot.appendChild(ap); pan.appendChild(foot);
+      root.appendChild(pan); D().body.appendChild(root);
+      D().addEventListener('keydown', onKey, true);
+      draw(); help('Pick a rung at the top or change any option; nothing changes until Apply.');
+      return root;
+    };
+    return { open, close, isOpen: () => !!root, pending: () => (P ? Object.assign({}, P) : null), changed: () => (root ? changed() : []), SCREEN, pages, WATER, waterOf, restartOf };
+  })();
+
   load();
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
@@ -953,6 +1257,7 @@
     get: () => Object.assign({}, S),
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
+    setMany, screen: SCR,   // THE GRAPHICS SCREEN (the user 9 Dec): GFX.screen.open({ noReload, after }) - the rungs, the categories, Apply
     hw: HW,   // G1995: the runtime step-down (hw.state(), hw.decide(), hw.reveal(), hw.measure())
     setExposure, setEye, eye: () => eyeK, exposureBase: () => expBase,
     // G1460: the software rung - null on a graphics card; else what the rung is and why
