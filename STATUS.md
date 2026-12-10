@@ -1,14 +1,15 @@
-# WORKER-1 status, 2026-12-10T12:43:04Z
+# WORKER-1 status, 2026-12-10T12:45:48Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b2 since 11:24:08Z
-- last progress: [run_gates] 0/9 jobs done · running ARCHETYPES/0 1261 s, ARCHETYPES/1 1261 s
+- last progress: [run_gates] 2/9 jobs done · running ARCHETYPES/2 112 s, ARCHETYPES/3 8 s
 - gate lines so far: 11
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- pilot-t11-td  ref=origin/claude/pilot-taxi4-t11
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -56,6 +57,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - tail-env (Planes seaplanes, 10 Dec, no hurry): 72fb68f7b; queued after petrel-variants; reds re-run on master 4a4392984.
 
 - petrel-book (Planes seaplanes, 10 Dec): 1d7869b38, no build; queued after petrel-variants, before tail-env.
+
+- pilot-t11-td (Pilot, 10 Dec): 276b2d919, no build, 11 TDLINE runs 3 at a time, no time limit; queued NEXT after archaeo-a-b2 (running), ahead of float-rows and the rest.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
