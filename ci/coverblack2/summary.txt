@@ -7,8 +7,10 @@ FADES PASS
 GFX PASS
 STAND PASS
 == cover.master.log
+COVER: FAIL (11)
 
 == cover.ref.log
+COVER: PASS
 
 == framecost.master.log
 FRAMECOST FAIL  FAIL cub: the page booted, rolled out and rendered its views  (exit null: )
