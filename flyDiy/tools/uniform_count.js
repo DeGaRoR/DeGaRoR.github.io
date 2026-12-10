@@ -54,13 +54,20 @@ function stage(src, defsText) {
   const q = [arg('gfx') ? 'gfx=' + arg('gfx') : '', 'town=0', arg('query', '')].filter(Boolean).join('&');
   const P = await openPage({ quiet: true, storage, query: q }), W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
-  const nG = P.glLinks.length;
+  const nG = P.glLinks.length, eG = P.errors.length; let trip = null;
   if (!process.argv.includes('--no-roll')) {
-    W.document.getElementById('bGo').click();
+    // (the phone's Test reloads its page: --query 'profile=phone&phtrip=1&boot=garagefirst&phbehind=0' keeps it in this one, as GATE PHONETRIP)
+    const phone = !!(W.PROFILE && W.PROFILE.is && W.PROFILE.is('trip', 'page')); await P.until(() => !!W.CAGE_UI, 60000); await P.until(() => false, 3000);
+    phone ? W.PHONE_FLY_UX.ask() : W.document.getElementById('bGo').click();
     await P.until(() => { const T = W.FLYDIY_TRIPS, t = T && T[T.length - 1]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); }, 900000);
     await P.frames(30);
+    { const T = W.FLYDIY_TRIPS, t = T && T[T.length - 1]; trip = { trips: T ? T.length : 0, kind: t && t.kind, done: !!(t && t.done), boot: W.BOOT.state, body: W.document.body.className }; }
   }
-  const out = { query: q, links: P.glLinks.length, garageLinks: nG, errors: P.errors.length, programs: [] };
+  const out = { query: q, links: P.glLinks.length, garageLinks: nG, errors: P.errors.length, errorsGarage: eG, trip, programs: [] };
+  // (the flown model's programs are linked under the garage's loading screen: a roll-out that adds none is the normal case)
+  if (trip && !(trip.kind === 'rollout' && trip.done)) console.log('  NO ROLL-OUT: the flight is not in these figures'), process.exitCode = 1;
+  if (trip) console.log('  the roll-out:', JSON.stringify(trip));
+  { const c = {}; for (const e of P.errors) { const k = String(e).replace(/[0-9]+/g, '#').slice(0, 200); c[k] = (c[k] || 0) + 1; } for (const [k, n] of Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 6)) console.log('  error x' + n + ': ' + k); }
   P.glLinks.forEach((L, i) => { if (!/\buDecA\b/.test(L.fs)) return; const f = stage(L.fs), v = stage(L.vs);
     if (!f.main || !v.main) throw new Error('no main() read in link ' + i);
     out.programs.push({ i, where: i < nG ? 'garage' : 'flight', surf: (/#define AEROSKIN_SURF (\d)/.exec(L.fs) || [])[1], frag: f.rows, fragPacked: f.packed, fragSamplers: f.samplers, vert: v.rows, vertPacked: v.packed, top: f.list.slice(0, 14), topV: v.list.slice(0, 6) }); });
@@ -72,5 +79,5 @@ function stage(src, defsText) {
   if (arg('src')) { const seen = new Set(), L = []; P.glLinks.forEach((l, i) => { if (!/\buDecA\b/.test(l.fs)) return; const k = l.vs + l.fs; if (seen.has(k)) return; seen.add(k); L.push({ name: (i < nG ? 'garage' : 'flight') + '-' + i, vs: l.vs, fs: l.fs }); });
     fs.writeFileSync(arg('src'), JSON.stringify(L)); console.log('  ' + L.length + ' sources -> ' + arg('src')); }
   if (arg('out')) fs.writeFileSync(arg('out'), JSON.stringify(out));
-  process.exit(0);
+  process.exit(process.exitCode || 0);
 })().catch(e => { console.error(e); process.exit(1); });
