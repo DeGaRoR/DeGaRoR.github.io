@@ -1,9 +1,11 @@
 // SCRATCH, never for master. WHAT A SAVED AEROPLANE HOLDS, and what an old save does once the fuel fix is in. The real page, headless.
-//   MASTER page: press the card's tile and Generate -> save 'OLD' -> reload (the autosave) -> open 'OLD'
+//   MASTER page: press the card's tile and Generate -> NO save: reload on the autosave ('AUTO', unnamed) -> save 'OLD' -> open 'OLD'
+//                every state the autosave passes through is recorded; 'EARLY' = one with litres and no tank list, if there is one (a tab
+//                closed in the middle of a load would leave it): booted on both pages
 //                the bare card set and saved in one go ('QUICK': no time for a late write-back)
 //                'LITRES' = OLD with its tank list taken out and the card's declared litres: a save that holds only the litres
 //   FIX page:    the same storage, _cage_ui.js served with the one argument changed (a second server over this tree, no file changed):
-//                boot on the autosave, open OLD, QUICK and LITRES, and generate the card again
+//                boot on AUTO, boot on EARLY, open OLD, QUICK and LITRES, and generate the card again
 //   node tools/_scratch_page_save.js [--only caravan,rv] [--out <json>]
 'use strict';
 const { spawn } = require('child_process');
@@ -46,7 +48,7 @@ async function page(side, store, n) {
     if (!d || d.exceptionDetails) throw new Error('page: ' + JSON.stringify(d && d.exceptionDetails).slice(0, 300)); return d.result.value; };
   await cmd('Page.enable'); await cmd('Runtime.enable');
   // the storage is seeded ONCE (a reload keeps what the page itself wrote)
-  await cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'try{if(!sessionStorage.getItem("_seeded")){localStorage.clear();const s=' + JSON.stringify(store || {}) + ';for(const k in s)localStorage.setItem(k,s[k]);sessionStorage.setItem("_seeded","1");}}catch(e){}' });
+  await cmd('Page.addScriptToEvaluateOnNewDocument', { source: 'try{if(!sessionStorage.getItem("_seeded")){localStorage.clear();const s=' + JSON.stringify(store || {}) + ';for(const k in s)localStorage.setItem(k,s[k]);sessionStorage.setItem("_seeded","1");}}catch(e){}window.__wip=[];(()=>{const P=Storage.prototype.setItem;let last=null;Storage.prototype.setItem=function(k,v){if(k==="flydiy.wip"){try{const s=JSON.parse(v).spec,t=JSON.stringify([s.fuel,(s.energy||{}).vessels||null]);if(t!==last){last=t;window.__wip.push(v);}}catch(e){}}return P.call(this,k,v);};})();' });
   const settle = async () => {
     let last = null, same = 0;
     for (let i = 0; i < 600; i++) {
@@ -88,21 +90,28 @@ const held = env => ({ fuel: env.spec.fuel, vessels: (env.spec.energy || {}).ves
       A = await page('master', null, n++); await A.go();
       const decl = await A.ev('(() => { const a = CAGE_DESIGN.ARCHETYPES.find(x => x.key === "' + key + '"), s = CAGE_DESIGN.designBake(a.sel, a.over); return { fuel: s.fuel, vessels: (s.energy || {}).vessels || null }; })()');
       say('card declares', decl);
+      await A.ev('(window.__wip.length = 0, 1)');
       say('master: generated', await A.generate(key));
+      const trail = (await A.ev('window.__wip')).map(t => JSON.parse(t)), auto = await A.ev('localStorage.getItem("flydiy.wip")');
+      trail.forEach((e, i) => say('master: autosave state ' + (i + 1) + ' of ' + trail.length, held(e)));
+      if (JSON.parse(auto).name) throw new Error('the autosave has a name: ' + JSON.parse(auto).name);
+      say('master: in the autosave AUTO, never saved', held(JSON.parse(auto)));
+      const bare = trail.find(e => !((e.spec.energy || {}).vessels || []).length && e.spec.fuel && e.spec.fuel.litres === decl.fuel.litres), early = bare ? JSON.stringify(bare) : null;
+      console.log('SAVE ' + key + ' | EARLY (litres, no list) was written: ' + (early ? 'yes' : 'no'));
+      await A.ev('location.reload()'); await sleep(4000); await A.settle(); say('master: AUTO after a reload, never saved', await A.ev(SNAP));
       await A.ev('(GARAGE_SPEC.save("OLD"), 1)'); say('master: in the file OLD', held(await A.slot('OLD')));
-      await A.ev('location.reload()'); await sleep(4000); await A.settle(); say('master: after a reload', await A.ev(SNAP));
       say('master: OLD opened', await A.open('OLD'));
       await A.ev('(() => { const a = CAGE_DESIGN.ARCHETYPES.find(x => x.key === "' + key + '"); GARAGE_SPEC.set(CAGE_DESIGN.designBake(a.sel, a.over)); GARAGE_SPEC.save("QUICK"); return 1; })()');
       say('master: in the file QUICK', held(await A.slot('QUICK'))); await A.settle();
       const lit = await A.slot('OLD'); lit.name = 'LITRES'; lit.spec.fuel = decl.fuel; delete lit.spec.energy.vessels;
       await A.ev('(localStorage.setItem("flydiy.build.LITRES", ' + JSON.stringify(JSON.stringify(lit)) + '), 1)');
       say('master: LITRES opened', await A.open('LITRES'));
-      await A.open('OLD');   // the autosave the fix page boots on is OLD's
       const store = await A.ev('(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; })()');
-      store['flydiy.build.LITRES'] = JSON.stringify(lit);
+      store['flydiy.build.LITRES'] = JSON.stringify(lit); store['flydiy.wip'] = auto;
       A.end(); A = null;
+      if (early) for (const side of ['master', 'fix']) { A = await page(side, { 'flydiy.wip': early }, n++); await A.go(); say(side + ': boot on EARLY', await A.ev(SNAP)); A.end(); A = null; }
       B = await page('fix', store, n++); await B.go();
-      say('fix: boot on the autosave', await B.ev(SNAP));
+      say('fix: boot on AUTO, never saved', await B.ev(SNAP));
       say('fix: OLD opened', await B.open('OLD'));
       say('fix: QUICK opened', await B.open('QUICK'));
       say('fix: LITRES opened', await B.open('LITRES'));
