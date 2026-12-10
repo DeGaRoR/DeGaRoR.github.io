@@ -132,7 +132,9 @@ console.log('4. the solver stops at a wall');
     for (let f = 0; f < 120; f++) sim.step(1 / 60);
     const c0 = sim.cgPos();
     sim.ctl.thr = 1;
-    let fx = 0, fz = 0, stood = false, maxNose = -Infinity, maxObst = 0, bad = false, along = 0, vmax = 0;
+    let fx = 0, fz = 0, stood = false, maxNose = -Infinity, maxObst = 0, bad = false, along = 0, vmax = 0, vIn = null, back = 0, uP = 0, M = 0;
+    for (let i = 0; i < sim.n; i++) M += sim.m[i];
+    const cgV = () => { let u = 0; for (let i = 0; i < sim.n; i++) u += sim.m[i] * (sim.v[i * 3] * fx + sim.v[i * 3 + 2] * fz); return u / M; };   // the whole aeroplane's speed INTO the wall
     const noseOf = () => { let m = -Infinity; for (let i = 0; i < sim.n; i++) { const a = (sim.p[i * 3] - c0[0]) * fx + (sim.p[i * 3 + 2] - c0[2]) * fz; if (a > m) m = a; } return m; };
     for (let f = 0; f < 14 * 60; f++) {
       sim.step(1 / 60);
@@ -143,11 +145,13 @@ console.log('4. the solver stops at a wall');
         if (wall) reg.add({ x: c0[0] + fx * (D + 4), z: c0[2] + fz * (D + 4), yaw: Math.atan2(fx, fz), y0: strip.elev, shape: OB.box(8, 30, 5, 1.0), tag: 'wall' });
         sim.ctl.thr = 0.35;   // enough to keep rolling on the ground, not to fly
       }
-      if (stood) { maxNose = Math.max(maxNose, noseOf()); maxObst = Math.max(maxObst, sim.out.obst || 0); along = dx * fx + dz * fz; vmax = Math.max(vmax, sim.out.V || 0); }
+      if (stood) { maxNose = Math.max(maxNose, noseOf()); maxObst = Math.max(maxObst, sim.out.obst || 0); along = dx * fx + dz * fz; vmax = Math.max(vmax, sim.out.V || 0);
+        const u = cgV(); if (vIn === null && sim.out.obst > 0) vIn = uP; if (vIn !== null) back = Math.max(back, -u); uP = u; }
       if (stood && sim.wheelsOnGround && sim.wheelsOnGround() === 0 && !wall) { sim.ctl.thr = 0; }
     }
     // (T41b: the speed split against the wall - INTO / away from it along the run's line, and ALONG its face)
-    return { bad, stood, maxNose, maxObst, along, speed: Math.hypot(sim.v[0], sim.v[2]), vN: Math.abs(sim.v[0] * fx + sim.v[2] * fz), vT: Math.abs(-sim.v[0] * fz + sim.v[2] * fx), vmax };
+    const nose = ((sim.damage ? sim.damage().drive : null) || [])[0] || {};
+    return { vIn, back, crush: nose.crush || 0, crushOn: nose.crushOn || null, bad, stood, maxNose, maxObst, along, speed: Math.hypot(sim.v[0], sim.v[2]), vN: Math.abs(sim.v[0] * fx + sim.v[2] * fz), vT: Math.abs(-sim.v[0] * fz + sim.v[2] * fx), vmax };
   };
   const hit = run(true), free = run(false);
   yes(!hit.bad && !free.bad && hit.stood && free.stood, 'both runs finite and rolling (' + free.vmax.toFixed(1) + ' m/s at the most)');
@@ -159,6 +163,13 @@ console.log('4. the solver stops at a wall');
   // the wall (master: 7.25 m/s back - a near-elastic rebound, the old rigid nose); it stays against it and, under its
   // third of throttle, rolls along the face. The row holds what the wall is for: no rebound and no push-through
   yes(hit.vN < 1.5, 'against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (' + hit.vN.toFixed(2) + ' m/s into / off the wall; along its face ' + hit.vT.toFixed(2) + ' m/s, reported)');
+  // WS-189 (* Deform, 10 Dec): THE WORST SPEED BACK, not the last frame's - an aeroplane thrown back at 5.7 m/s had stopped again by then. The
+  // same 1.5 m/s. What a real one does, INFERRED (no test of this case was found): cars into a fixed barrier at 4.3-15.2 m/s
+  // come back at 0.33 of their speed from light hits, about 0.15 once the crush passes 0.2 m (SAE 2010-01-0069, its abstract
+  // only) - 1.2 to 2.6 m/s of this 7.9. And the nose folds: full-scale steel-tube two-seaters met 26-33 g at the cabin floor at
+  // any speed from 42 to 60 mph (NACA TN 2991; a sloped EARTH bank, not a wall), which stops 7.9 m/s in no less than 0.10-0.12 m
+  yes(hit.vIn !== null && hit.back < 1.5, 'the wall does not throw it back: in at ' + (hit.vIn === null ? '-' : hit.vIn.toFixed(2)) + ' m/s, the worst speed back ' + hit.back.toFixed(2) + ' m/s (< 1.5)');
+  console.log('  (read, no limit) the nose crushed ' + (hit.crush * 100).toFixed(1) + ' cm on ' + hit.crushOn);
 }
 
 console.log('5. the world');
