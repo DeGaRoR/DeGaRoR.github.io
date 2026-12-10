@@ -1,0 +1,13 @@
+base side at e0427c1d8
+=== FLOWNBAKE ===
+FLOWNBAKE: 83 checks
+  FAIL 8 G1490 the way back (enterGarage) puts the flown model at rest: the folds on their own baked material, the live meshes parked, t 0 (?fbake=norest the A/B); the band 1.0-1.25 (G1325) — {"inBand":true,"keptNoRest":true,"atRest":true,"hyA":1,"hyB":1.25}
+GATE FLOWNBAKE: FAIL
+(exit code 1)
+
+──────── summary ────────
+FLOWNBAKE FAIL     0.2 s
+total              0.2 s
+wall               0.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
