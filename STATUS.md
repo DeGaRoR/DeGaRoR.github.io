@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-10T07:02:19Z
+# WORKER-1 status, 2026-12-10T07:11:13Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - afb39-r3 since 04:29:02Z
-- last progress: [run_gates] 3/4 jobs done · running RWYTREES/3 125 s
+- last progress: [run_gates] 0/3 jobs done · running PARKED 510 s, TERRAINMATCH 510 s
 - gate lines so far: 50
 - STATUS.md is refreshed at every job start and end
 
@@ -17,7 +17,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - reds-d56-1  ref=78778e52834e1ac1a29f2fb2e268f69081bfe8ce
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
-- reds-21  ref=1cdb76c1566c300be90a691ca74c8e5cd64710a5
+- reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
@@ -26,6 +26,9 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, archaeo-a-b, archaeo-a-m, boxfold-1, chin
 
 ## Dropped / moved
 - reds-walk-engconfig/-stolbuilds/-pod/-skis/-dmgfabric (REDS 22:40), reds-walk-boothard (REDS), mapreds-parked-b1 (-> r2), pod-datum-1 (-> pod-datum-2), pilot-ws175-b2 (WORKER-3 has it), ew30-instant (A0: superseded, re-gated on the box), ws240-gates-r2 (served by ws240-gates, mirrored to its r2 branch), fleet-arch-ab (-> fleet-chinook-cmp), deform-dmgdamp-1/-dmginst-1/-dmgwreck-1 (Deform: on the box), deform-metal-rows-1/-settle-diag-2/-fin-diag-1 (Deform: WORKER-3 -r2 copies; skipped as unsure), freight-base (fleet fixes: FREIGHT proven on the box), chinook-preset-1/-base (-> chinook-preset-ws109; passed on the box), deform-dmgdamp2-slice (Deform: covered by a0-h130 on WORKER-3), allowables-1-w1 (fleet fixes: WORKER-2 delivers it), allowables-2-base (fleet fixes: answered by the old master base; cut mid-run, partial pushes stand), pilot-thu-e-m (Pilot: replaced by pilot-thu2-a-x/-m; stopped at 41 min of TOUR shard 0, nothing pushed), a0-h139c (A0 Assist: out of date; stopped in its first batch, nothing pushed), a0-h140b (A0 Assist: out of date; never started), ws170-gates (World: landed on master d56dcfafc, gates ran elsewhere; never started), afb39-r2 (map reds: replaced by afb39-r3; never started), garage-phone-4-base (Garage: withdrawn; never started), deform-settle-up-1 (REDS for Deform: replaced by deform-settle-up-2; never started), afb39-m1 (map reds: no longer needed; never started), deform-twist3-1 (REDS for Deform: answered on the box; never started)
+
+## Changes to queued jobs
+- reds-21 (A0 REDS, 10 Dec): ref changed from 1cdb76c15 to 6c1bd077b (adds tools/_flown_bake_check.js), no build. cmd1 now runs SCENERYLIGHTS, CLOUDGHOST, FLOWNBAKE and COMMITHYGIENE. The mutants and the DERIVED shard 5/10 are unchanged. It keeps its place and its out branch; cmd1 to cmd3 still run nested inside reds-d56-1, now on the new ref.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
