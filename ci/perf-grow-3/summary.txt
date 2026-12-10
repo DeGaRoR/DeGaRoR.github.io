@@ -14,3 +14,12 @@ ROCKMAP FAIL  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cel
 ROCKS PASS
 ROUNDTRIP FAIL  FAIL cub: the page booted and made its five trips  (exit null: )
 STAND PASS
+
+== the reds side by side: the branch 1c9a63682 (built, uncommitted) | 312bc25e0
+DMGSCAR
+  branch: GATE DMGSCAR: FAIL (2 of 111)
+    branch   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    branch   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  312bc25e0: 
+    312bc25e0   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    312bc25e0   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
