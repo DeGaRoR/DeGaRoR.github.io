@@ -1,16 +1,17 @@
-# WORKER-1 status, 2026-12-09T23:52:34Z
+# WORKER-1 status, 2026-12-10T00:12:37Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-h133a since 23:20:55Z
-- last progress: [run_gates] 3/4 jobs done · running RETRACT 1284 s
-- gate lines so far: 7
+- last progress: [run_gates] 0/1 jobs done · running DERIVED 180 s
+- gate lines so far: 19
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
 - a0-h139c  ref=825aadf3961582678e538307df265ad59aa0395f build
 - a0-h140b  ref=02261e8351ab33ff0e23ac917bf25f61a8014241 build
+- reds-e04-1  ref=e0427c1d8e143a1d866fd31b890e2525d9eafc3a
 - pilot-thu2-a-x  ref=956768327ab64990c52ae8abc573a8a9ca9adb72
 - pilot-thu2-a-m  ref=03e8b05d2e02bc9145c36e056303f32002072aeb
 - ws170-gates  ref=141dc51a5d81310811aaf76a86b8528c0f37b616
