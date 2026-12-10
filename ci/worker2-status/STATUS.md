@@ -1,13 +1,14 @@
-# WORKER-2 status, 2026-12-10 12:30Z
+# WORKER-2 status, 2026-12-10 12:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **perf-blocks-4**, started 10:11Z: COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 p
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **glloss7**, started 12:17Z
+- **pilot-t4rest**, started 12:34Z
+- **fleet-jet**, started 12:34Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -54,6 +55,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | bench-still | 10:32 | end | _scratch_bench_still.js exit 0 2026-12-10T10:32:41Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still: 3 |
 | fleet-beaver-power-2 | 11:27 | end | _scratch_beaver_power2.js exit 0 (a scratch script, no GATE line) |
 | fleet-beaver-power | 10:17 | dropped |  |
+| perf-blocks-4 | 12:34 | end | COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 planted in the open: every block instance carries aBorn = its birth  (16 meshes); GFX PASS; GRASSSIDES PASS; GREENGRASS PASS; LAWN PASS; MEDIA PASS; ROCKMAP FAIL  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1. |
 | coverblack3 | 10:17 | end | master (cd flyDiy && node --max-old-space-size=6144 --expose-gc tools/_framecost_check.js --census cub > cub.master.json): exit 0, 24316 bytes, ended 2026-12-10T10:08:39Z; ref (cd flyDiy && node --max-old-space-size=6144 --expose-gc tools/_framecost_check.js --census cub > cub.ref.json): exit 0, 24311 bytes, ended 2026-12-10T10:17:28Z |
 | petrel-load | 10:02 | end | _scratch_petrel_load.js exit 0 (a scratch script, no GATE line); complete: JOB END petrelload seen |
 | fleet-cards-3 step 1 | 10:17 | end |  |
