@@ -733,7 +733,7 @@ function makePilot(sim, def, world, opts) {
     // still in ROLLOUT at t=685 s' 210 m short of its stand - departFrom's route budget had been spent on the ground): the
     // take-off roll gives the route its whole budget again, from now
     if (ph === 'ROLL' && ap.phase !== 'ROLL' && ap.route && ap.budget) ap.budget = Math.max(ap.budget, ap.t + routeBudget(ap.route.from, ap.route.to));
-    ap.phase = ph; phaseT = 0;
+    ap.phase = ph; phaseT = 0; lineI = 0;
     if (wrHold) { sim.ctl.wr = null; wrHold = false; }
     if (ph === 'ROLLOUT') wrLanded = false;
     piv = null; bsT = 0; bsN = 0;                // G1938: a pivot belongs to the phase that began it (G3480: and its count)
@@ -1011,6 +1011,7 @@ function makePilot(sim, def, world, opts) {
     const zs = M.map(i => N[i].p[2]), tr = Math.max(...zs) - Math.min(...zs);
     return tr > 0.3 ? Math.max(1, (I / m / tr) / (A.yawRRef ?? 2.25)) : 1;
   } catch (e) { return 1; } })();
+  let lineI = 0;   // LINE-TRIM: a full swivel's standing toe brake in the line-up (below)
   let piv = null, pivSaid = false, pivN = 0;
   // G3480 (DC-3 TAXI): the time the wheels have not held the route's turn, the turns on the spot it took, said once
   let bsT = 0, bsN = 0, bsSaid = false;
@@ -2245,6 +2246,15 @@ function makePilot(sim, def, world, opts) {
     // the short strip's: on the spot where it stands, or on along the centreline to the end; over 300 m the run it needs
     // (not 3/4 of the strip) is the test and the roll on is only for a run ahead short of it. Under 300 m, to the bit
     const tightS = (from.len || 1100) < 300, roughS = stripRoughOf(from);
+    // NEED-THERE (the user's Beaver leaving Plateau east, 10 Dec): THE RUN IT NEEDS IS HOLD'S, WHERE HOLD WILL READ IT. runNeeded's stop is on
+    // the grade under the aeroplane, along its nose: 500 m where it had landed, 564 m where it had turned and lined up (1.6 m, 4 deg,
+    // first time) - HOLD found 509 m ahead too few, and it turned round twice more for 85 m. The grade is read at s along the
+    // take-off way, +-40 m, as the update reads it (the surface stays the one under the wheels)
+    const needAt = s => {
+      const g0 = gGrade, x = from.x + t[0] * s, z = from.z + t[1] * s;
+      if (world && typeof world.terrainH === 'function') gGrade = (groundH(x + t[0] * 40, z + t[1] * 40) - groundH(x - t[0] * 40, z - t[1] * 40)) / 80;
+      const n = Math.min(runNeeded(), 0.7 * (from.len || 1100)); gGrade = g0; return n;
+    };
     if (onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 &&
         (tightS ? (runAhead >= 0.75 * (from.len || 1100) || facingEnd) : (!trike && (runAhead >= need || facingEnd)))) {
       ap.path = null; ap.stopAfterLineup = true;
@@ -2270,7 +2280,10 @@ function makePilot(sim, def, world, opts) {
     // (STRIP-LANE 2: ...and on a rough strip; over 300 m it turns where the run it needs + 30 m is ahead, not at the end:
     // w7's 1020 m at a rough strip's walking pace would outlast the taxi's own clock)
     if (!trike && onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 && (nose[0] * t[0] + nose[1] * t[1]) > 0.2) {
-      const spot = pivRoom(), sEnd = tightS ? -(from.len / 2) + spot : Math.max(-(from.len / 2) + spot, from.len / 2 - need - 30);
+      const spot = pivRoom(), sLo = -(from.len / 2) + spot;
+      // (over 300 m: the first point back along the strip whose run, 30 m on - the turn and the merge - is HOLD's there)
+      let sEnd = sLo;
+      if (!tightS) for (let q = Math.min(sPos, from.len / 2 - 30); q > sLo; q -= 5) if (from.len / 2 - (q + 30) >= Math.max(needAt(q), needAt(q + 30))) { sEnd = q; break; }
       if (sPos - sEnd > spot + 3) {
         ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true;
         ap.taxiTgt = [from.x + t[0] * sEnd, from.z + t[1] * sEnd];
@@ -3076,7 +3089,12 @@ function makePilot(sim, def, world, opts) {
               // damped the swing threefold, 22-27 m round against 9, and its merge timed out at 120 s)
               const yr = piv || ap.phase === 'LINEUP' ? 1 : YAW_R;
               c.brakeD = Math.max(-SERVO_GAINS.brakeCastMax, Math.min(SERVO_GAINS.brakeCastMax,
-                SERVO_GAINS.brakeCastK / yr * (SEL.dr - SERVO_GAINS.brakeCastD * yr ** 1.6 * SV.eR) / 0.85));
+                SERVO_GAINS.brakeCastK / yr * (SEL.dr - SERVO_GAINS.brakeCastD * yr ** 1.6 * SV.eR) / 0.85 - lineI));
+              // LINE-TRIM (10 Dec, the DC-3 at HOME, 8 kt across): A FULL SWIVEL HOLDS ITS LINE AGAINST THE WIND ON A BRAKE THAT STAYS ON. It
+              // weathercocks, its tail wheel holds nothing: 0.10-0.13 of toe brake just to run straight, which the proportional law
+              // gives only for 5-8 deg of heading error - it ran parallel to the centreline 3-8 m off until the timeout. The
+              // line-up's heading error is integrated (lineTrimK /s, 0.3 of brake at most)
+              if (SWIV && ap.phase === 'LINEUP' && !piv && Math.abs(SV.e) < 0.35 && Vg > 1) lineI = Math.max(-0.3, Math.min(0.3, lineI + (A.lineTrimK ?? 0.1) * SV.e * dt));
             } }
           break;
         case 'NONE': c.dr = 0; c.da = 0; break;
@@ -3886,10 +3904,13 @@ function makePilot(sim, def, world, opts) {
       // (scratch bvr/piv.js). Only once the aeroplane has rolled linked for pivLinkS, never with the tail already light (noseDown)
       const twst = sim.out && sim.out.twState;
       if (TWK === 1 && twst && twst[0] === 0 && (Vg > 0.3 || (piv.stuckT || 0) > 2)) piv.linkT = (piv.linkT || 0) + dt; else if (twst && twst[0] === 1) piv.linkT = 0;
-      const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 0.5);
-      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : ease ? (A.pivDeFwd ?? -0.3) : 0, thr });
-      c.brakeD = slow ? -sg * k : 0;
-      c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
+      const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 0.1);
+      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : ease ? (A.pivDeFwd ?? -0.6) : 0, thr });
+      // (...and the inside brake stays on while the wheel is linked: over 1.2 m/s both brakes came on, on and off, and the Beaver drove
+      //  its circle for 10 s before the wheel let go - 11.8 m at Fishing Village to the left, 5.9 on the inside brake alone)
+      const linked = TWK === 1 && !near && twst && twst[0] === 0;
+      c.brakeD = slow || linked ? -sg * k : 0;
+      c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : linked ? 0 : 0.6;
       c.da = groundAil(0, 0.25);
       return false;
     };
@@ -4378,7 +4399,9 @@ function makePilot(sim, def, world, opts) {
                                         gsp: Math.abs(e) > 0.6 ? 2.5 : taxiV });
         const lastLeg = !(ap.taxiPath && ap.taxiPath.length);
         setStatus('taxiing to the next point', [cond('to the point', Math.round(dist), lastLeg ? 22 : 10, false, 'm')]);
-        if (dist < (lastLeg ? 22 : 10) || phaseT > 120) {
+        // (the backtrack's clock grows with its leg, 2 m/s: Plateau's 522 m at the rough strip's 3.7 m/s ran out of 120 s half way, and
+        //  the line-up crept the rest)
+        if (dist < (lastLeg ? 22 : 10) || phaseT > 120 + (ap.pivSpot ? 0.5 * (ap.pivSpot.from || 0) : 0)) {
           if (lastLeg) go('LINEUP');
           else { ap.taxiTgt = ap.taxiPath.shift(); phaseT = 0; }
         }
