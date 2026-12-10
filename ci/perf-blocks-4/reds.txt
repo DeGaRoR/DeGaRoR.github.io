@@ -1,0 +1,4 @@
+== COVERBLOCKS, side by side: branch cf9810f1d | parent c1f012ff0
+   branch: GATE COVERBLOCKS: FAIL (1)
+       FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without)
+   parent: no GATE line
