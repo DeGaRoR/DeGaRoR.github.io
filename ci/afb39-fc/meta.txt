@@ -1,0 +1,10 @@
+job: afb39-fc (inside afb39-r5, after w9land, before its gates)
+base: d56dcfafcf42e709241b632a65d136eeb8316d73
+new: 47158fe1da085ee7d328d04ff1ca7b0ae0a070a8
+sha: 47158fe1da085ee7d328d04ff1ca7b0ae0a070a8
+start: 2026-12-10T12:48:11Z
+nproc: 4
+node: v22.23.5
+base: cd /workspace/wt-fcb && node --max-old-space-size=6000 flyDiy/tools/build.js; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/afb39-fc/fc_base.json > ci/afb39-fc/framecost_base.txt 2>&1
+out: claude/ci-results-afb39-fc (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+new: cd /workspace/wt-fcn && node --max-old-space-size=6000 flyDiy/tools/build.js; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/afb39-fc/fc_new.json > ci/afb39-fc/framecost_new.txt 2>&1
