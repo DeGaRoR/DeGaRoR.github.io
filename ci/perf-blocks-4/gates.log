@@ -1,0 +1,472 @@
+[run_gates] 0/17 jobs done · running COVERBOOT 30 s
+[run_gates] 0/17 jobs done · running COVERBOOT 60 s
+[run_gates] 0/17 jobs done · running COVERBOOT 90 s
+[run_gates] 0/17 jobs done · running COVERBOOT 120 s
+[run_gates] 0/17 jobs done · running COVERBOOT 150 s
+[run_gates] 0/17 jobs done · running COVERBOOT 180 s
+[run_gates] 0/17 jobs done · running COVERBOOT 210 s
+[run_gates] 0/17 jobs done · running COVERBOOT 240 s
+[run_gates] 0/17 jobs done · running COVERBOOT 270 s
+[run_gates] 0/17 jobs done · running COVERBOOT 300 s
+[run_gates] 0/17 jobs done · running COVERBOOT 330 s
+[run_gates] 0/17 jobs done · running COVERBOOT 360 s
+[run_gates] 0/17 jobs done · running COVERBOOT 390 s
+[run_gates] 0/17 jobs done · running COVERBOOT 420 s
+[run_gates] 0/17 jobs done · running COVERBOOT 450 s
+[run_gates] 0/17 jobs done · running COVERBOOT 481 s
+[run_gates] 1/17 jobs done · running ROCKMAP 21 s
+[run_gates] 1/17 jobs done · running ROCKMAP 51 s
+[run_gates] 1/17 jobs done · running ROCKMAP 81 s
+[run_gates] 1/17 jobs done · running ROCKMAP 111 s
+[run_gates] 1/17 jobs done · running ROCKMAP 141 s
+[run_gates] 1/17 jobs done · running ROCKMAP 171 s
+[run_gates] 1/17 jobs done · running ROCKMAP 201 s
+[run_gates] 1/17 jobs done · running ROCKMAP 231 s
+[run_gates] 1/17 jobs done · running ROCKMAP 261 s
+[run_gates] 1/17 jobs done · running ROCKMAP 291 s
+[run_gates] 1/17 jobs done · running ROCKMAP 321 s
+[run_gates] 1/17 jobs done · running ROCKMAP 351 s
+[run_gates] 1/17 jobs done · running ROCKMAP 381 s
+[run_gates] 1/17 jobs done · running ROCKMAP 411 s
+[run_gates] 1/17 jobs done · running ROCKMAP 441 s
+[run_gates] 2/17 jobs done · running DMGSCAR 24 s
+[run_gates] 2/17 jobs done · running DMGSCAR 54 s
+[run_gates] 2/17 jobs done · running DMGSCAR 84 s
+[run_gates] 2/17 jobs done · running DMGSCAR 114 s
+[run_gates] 2/17 jobs done · running DMGSCAR 144 s
+[run_gates] 2/17 jobs done · running DMGSCAR 174 s
+[run_gates] 2/17 jobs done · running DMGSCAR 204 s
+[run_gates] 2/17 jobs done · running DMGSCAR 234 s
+[run_gates] 2/17 jobs done · running DMGSCAR 264 s
+[run_gates] 2/17 jobs done · running DMGSCAR 294 s
+[run_gates] 2/17 jobs done · running DMGSCAR 325 s
+[run_gates] 2/17 jobs done · running DMGSCAR 355 s
+[run_gates] 2/17 jobs done · running DMGSCAR 385 s
+[run_gates] 2/17 jobs done · running DMGSCAR 415 s
+[run_gates] 2/17 jobs done · running DMGSCAR 445 s
+[run_gates] 2/17 jobs done · running DMGSCAR 475 s
+[run_gates] 2/17 jobs done · running DMGSCAR 505 s
+[run_gates] 2/17 jobs done · running DMGSCAR 535 s
+[run_gates] 2/17 jobs done · running DMGSCAR 565 s
+[run_gates] 2/17 jobs done · running DMGSCAR 595 s
+[run_gates] 2/17 jobs done · running DMGSCAR 625 s
+[run_gates] 2/17 jobs done · running DMGSCAR 655 s
+[run_gates] 2/17 jobs done · running DMGSCAR 685 s
+[run_gates] 2/17 jobs done · running DMGSCAR 715 s
+[run_gates] 2/17 jobs done · running DMGSCAR 745 s
+[run_gates] 2/17 jobs done · running DMGSCAR 775 s
+[run_gates] 2/17 jobs done · running DMGSCAR 805 s
+[run_gates] 2/17 jobs done · running DMGSCAR 835 s
+[run_gates] 2/17 jobs done · running DMGSCAR 865 s
+[run_gates] 2/17 jobs done · running DMGSCAR 895 s
+[run_gates] 2/17 jobs done · running DMGSCAR 925 s
+[run_gates] 2/17 jobs done · running DMGSCAR 955 s
+[run_gates] 2/17 jobs done · running DMGSCAR 985 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1015 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1045 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1075 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1105 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1135 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1165 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1195 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1225 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1255 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1286 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1316 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1346 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1376 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1406 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1436 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1466 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1496 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1526 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1556 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1586 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1616 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1646 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1676 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1706 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1736 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1766 s
+[run_gates] 2/17 jobs done · running DMGSCAR 1796 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== DMGSCAR ===
+GATE DMGSCAR (1628 s, 3 builds, the certificate stamped)
+the user's Cub:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    2 a severe drop onto the wheels at 6 m/s: a crash (a gear member broke) - it scars (0 craters, 1 gouges incl. the prop's slot)
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (fd720d2827f8)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (2bf032ffada8)
+  ok    2 30 m/s into a trunk, the centreline: a scar (3 craters, 3 gouges, 0 sweep; 39.3 m2 torn, 39.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 20 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (f3eace860e30)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 13 gouges, 1 sweep; 69.5 m2 torn, 199.1 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 18 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (ec157895a494)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (ef3ae83c71c2)
+  ok    2 a severe drop onto the wheels at 6 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (35bc28532039)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 11 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (ad67014974f5)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 6255 B of scar in 92 damage payloads (107926 B in all)
+  ok    4L the live trail: strokes on the page from 2.4333333333331795 s, the seal at 4.483333333333353 s (the first contact 2.4166666666665035 s); 116 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v2, 5 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 59.70 m2 (113.63 with the sweep), 401 B; 100 % of 4235 contact samples in it; record 288388 contacts, 715 frames, 2 seal(s), 8.463 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 20 primitives (3 craters, 3 gouges, 0 sweep), 39.32 m2 (39.32 with the sweep), 1335 B; 100 % of 15150 contact samples in it; record 1120538 contacts, 592 frames, 3 seal(s), 4.474 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 18 primitives (0 craters, 13 gouges incl. 1 prop slot, 1 sweep), 69.52 m2 (199.10 with the sweep), 2175 B; 100 % of 7261 contact samples in it; record 507211 contacts, 576 frames, 3 seal(s), 11.603 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v2, 5 primitives (0 craters, 1 gouges incl. 1 prop slot, 0 sweep), 55.21 m2 (55.21 with the sweep), 289 B; 100 % of 1324 contact samples in it; record 88412 contacts, 475 frames, 2 seal(s), 0.633 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 11 primitives (0 craters, 7 gouges, 1 sweep), 59.22 m2 (153.73 with the sweep), 865 B; 100 % of 2097 contact samples in it; record 145399 contacts, 638 frames, 2 seal(s), 6.22 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 28.329 / 26.038 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 37.2 m2 of hull) inside the grass's cull (59.7 m2, its 1 hull(s) with it) - 3760 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (14 piece(s), 11.1 m2 of hull) inside the grass's cull (39.3 m2, its 14 hull(s) with it) - 1191 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 15.3 m2 of hull) inside the grass's cull (69.5 m2, its 4 hull(s) with it) - 1583 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 8 skipping run(s) the reader saw (3, 4, 4, 5, 6, 3, 5, 3 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 86 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (4 piece(s), 34.1 m2 of hull) inside the grass's cull (55.2 m2, its 4 hull(s) with it) - 3486 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 17.6 m2 of hull) inside the grass's cull (59.2 m2, its 3 hull(s) with it) - 1831 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 32 slides in 19 chains (24 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 37.2 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 61 slides in 43 chains (30 joined), 6 blows over eBlow (5 stopped: craters; 1 on the way: the furrow's), 3 gouges, 14 hulls (the last seal); the wreck 14 piece(s), 11.1 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 40 slides in 16 chains (30 joined), 2 blows over eBlow (0 stopped: craters; 2 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 15.3 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 38 slides in 33 chains (10 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 34.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 19 slides in 15 chains (6 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 17.6 m2 of hull
+the Jodel:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (a65735313c3f)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (7 primitives)
+  ok    2 a nose-over at 4 m/s: 7 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (ae3b8ba33e56)
+  ok    2 30 m/s into a trunk, the centreline: a scar (2 craters, 6 gouges, 1 sweep; 42.6 m2 torn, 129.9 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 17 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (56b97bb19f7a)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 9 gouges, 1 sweep; 192.3 m2 torn, 951.9 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 14 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (01d9b8deb371)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (409ac586352a)
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (c623ae9659f2)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 12 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (15cffaa1b22e)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 6208 B of scar in 181 damage payloads (120427 B in all)
+  ok    4L the live trail: strokes on the page from 1.716666666666888 s, the seal at 4.766666666664913 s (the first contact 1.5166666666668567 s); 609 strokes, at most 9 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v3, 7 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 47.01 m2 (74.71 with the sweep), 487 B; 100 % of 7985 contact samples in it; record 457580 contacts, 715 frames, 3 seal(s), 9.555 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v2, 17 primitives (2 craters, 6 gouges, 1 sweep), 42.64 m2 (129.89 with the sweep), 1695 B; 100 % of 14737 contact samples in it; record 1457067 contacts, 631 frames, 2 seal(s), 6.831 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 14 primitives (0 craters, 9 gouges incl. 1 prop slot, 1 sweep), 192.35 m2 (951.93 with the sweep), 2067 B; 100 % of 13008 contact samples in it; record 948598 contacts, 630 frames, 3 seal(s), 12.965 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v3, 12 primitives (0 craters, 7 gouges, 1 sweep), 53.06 m2 (121.65 with the sweep), 862 B; 100 % of 9438 contact samples in it; record 586437 contacts, 656 frames, 3 seal(s), 9.636 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 35.144 / 36.858 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (3 piece(s), 29.1 m2 of hull) inside the grass's cull (47.0 m2, its 3 hull(s) with it) - 3013 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (8 piece(s), 12.6 m2 of hull) inside the grass's cull (42.6 m2, its 8 hull(s) with it) - 1366 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 24.2 m2 of hull) inside the grass's cull (192.3 m2, its 4 hull(s) with it) - 2521 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 13 skipping run(s) the reader saw (4, 3, 3, 6, 4, 6, 9, 4, 3, 3, 7, 10, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (4 piece(s), 29.1 m2 of hull) inside the grass's cull (53.1 m2, its 4 hull(s) with it) - 3000 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 10 skipping run(s) the reader saw (5, 5, 7, 7, 5, 5, 7, 5, 5, 7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 62 slides in 32 chains (44 joined), 1 blows over eBlow (1 stopped: craters; 0 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 29.1 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 84 slides in 47 chains (49 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 5 gouges, 8 hulls (the last seal); the wreck 8 piece(s), 12.6 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 38 slides in 16 chains (30 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 5 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 24.2 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 38 slides in 15 chains (34 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 29.1 m2 of hull
+the metal Cessna:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (a28d6ea7ef09)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (7a87332936a9)
+  ok    2 30 m/s into a trunk, the centreline: a scar (3 craters, 14 gouges, 1 sweep; 71.1 m2 torn, 318.4 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 30 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (6e53ff798fd1)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 8 gouges, 1 sweep; 177.7 m2 torn, 472.7 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 14 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (e38b705fb6c6)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (222b27b6d633)
+  ok    2 a severe drop onto the wheels at 6 m/s: 1 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (1b8543ac3033)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (abbba0606138)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 5009 B of scar in 157 damage payloads (123290 B in all)
+  ok    4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 4.383333333331243 s (the first contact 1.3666666666665157 s); 298 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing; prop stoppage
+  REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 421 B; 100 % of 1350 contact samples in it; record 182151 contacts, 716 frames, 1 seal(s), 1.852 ms sealing; prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 30 primitives (3 craters, 14 gouges incl. 1 prop slot, 1 sweep), 71.06 m2 (318.43 with the sweep), 2546 B; 100 % of 21429 contact samples in it; record 2305408 contacts, 645 frames, 3 seal(s), 22.493 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 14 primitives (0 craters, 8 gouges incl. 1 prop slot, 1 sweep), 177.69 m2 (472.67 with the sweep), 1670 B; 100 % of 7219 contact samples in it; record 595054 contacts, 645 frames, 3 seal(s), 15.73 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; 0 % of 4 contact samples in it; record 501 contacts, 65 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.38 m2 (29.38 with the sweep), 152 B; 100 % of 27 contact samples in it; record 3080 contacts, 166 frames, 1 seal(s), 1.279 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.73 m2 (373.67 with the sweep), 440 B; 100 % of 2553 contact samples in it; record 251953 contacts, 661 frames, 2 seal(s), 8.152 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 19.994 / 20.563 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 4.8 m2 of hull) inside the grass's cull (13.3 m2, its 1 hull(s) with it) - 497 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (12 piece(s), 19.4 m2 of hull) inside the grass's cull (71.1 m2, its 12 hull(s) with it) - 2059 points, none out
+  ok    2J 30 m/s into a trunk, the centreline: 1 skipping run(s) the reader saw (4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (5 piece(s), 30.3 m2 of hull) inside the grass's cull (177.7 m2, its 5 hull(s) with it) - 3110 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 11 skipping run(s) the reader saw (6, 4, 4, 4, 9, 5, 7, 3, 8, 4, 4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (1 piece(s), 15.1 m2 of hull) inside the grass's cull (29.4 m2, its 1 hull(s) with it) - 1568 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 27.8 m2 of hull) inside the grass's cull (49.7 m2, its 3 hull(s) with it) - 2852 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 1 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (2.14)
+  ok    2W the Cessna on floats nosed into the water at 35 m/s (crashed: an impact of 10 g, 4 breaks): 0 primitives - no decal, no cull
+  REPORT  a nose-over at 4 m/s: the join - 6 slides in 3 chains (6 joined), 3 blows over eBlow (3 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 4.8 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 80 slides in 59 chains (31 joined), 2 blows over eBlow (1 stopped: craters; 1 on the way: the furrow's), 8 gouges, 12 hulls (the last seal); the wreck 12 piece(s), 19.4 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 30 slides in 16 chains (20 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 30.3 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 3 slides in 2 chains (2 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 32 slides in 26 chains (12 joined), 1 blows over eBlow (0 stopped: craters; 1 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 27.8 m2 of hull
+the page (the cover ring and the decal on the real three, a fake WebGL2):
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 6/17 jobs done · running ROCKS 26 s, COVER 26 s, COVERGROW 23 s
+[run_gates] 6/17 jobs done · running ROCKS 56 s, COVER 56 s, COVERGROW 53 s
+[run_gates] 7/17 jobs done · running COVER 86 s, COVERGROW 83 s, COVERBLOCKS 6 s
+[run_gates] 7/17 jobs done · running COVER 116 s, COVERGROW 113 s, COVERBLOCKS 36 s
+=== COVER ===
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+[run_gates] 8/17 jobs done · running COVERGROW 143 s, COVERBLOCKS 66 s, GRASSSIDES 15 s
+[run_gates] 8/17 jobs done · running COVERGROW 173 s, COVERBLOCKS 96 s, GRASSSIDES 45 s
+[run_gates] 9/17 jobs done · running COVERGROW 203 s, COVERBLOCKS 126 s, GREENGRASS 24 s
+[run_gates] 9/17 jobs done · running COVERGROW 233 s, COVERBLOCKS 156 s, GREENGRASS 54 s
+[run_gates] 9/17 jobs done · running COVERGROW 263 s, COVERBLOCKS 186 s, GREENGRASS 84 s
+[run_gates] 10/17 jobs done · running COVERGROW 293 s, COVERBLOCKS 216 s, LAWN 23 s
+[run_gates] 10/17 jobs done · running COVERGROW 323 s, COVERBLOCKS 246 s, LAWN 53 s
+[run_gates] 10/17 jobs done · running COVERGROW 353 s, COVERBLOCKS 276 s, LAWN 83 s
+=== COVERGROW ===
+  ok   25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (2 shrank)
+GATE COVERGROW: PASS
+[run_gates] 16/17 jobs done · running COVERBLOCKS 306 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 336 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 366 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 396 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 426 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 456 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 486 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 516 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 546 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 576 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 606 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 636 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 666 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 696 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 726 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 756 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 787 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 817 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 847 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 877 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 907 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 937 s
+[run_gates] 16/17 jobs done · running COVERBLOCKS 967 s
+=== COVERBLOCKS ===
+GATE COVERBLOCKS
+  ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 305876, missing 0.00, extra 0)
+  ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 2392326, missing 0.00, extra 0)
+  ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 3412109, missing 0.00, extra 0)
+  ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 305856, missing 0.00, extra 0)
+  ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 2359401, missing 0.00, extra 0)
+  ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 3410470, missing 0.00, extra 0)
+  ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 305194, missing 0.00, extra 0)
+  ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 2354746, missing 0.00, extra 0)
+  ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 3345483, missing 0.00, extra 0)
+  ok   2 the memory is steady over 480 m  (105.9..128.8 MB)
+  ok   2 no block left behind  (0)
+  ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 210756, missing 0.00, extra 0)
+  ok   1 descent, grass: what is drawn is what a fresh planting shows  (shown 891612, missing 0.00, extra 0)
+  ok   1 descent, lawn: what is drawn is what a fresh planting shows  (shown 926788, missing 0.00, extra 0)
+  ok   2 the memory is steady on the budgets of the game at 40 m/s  (84 MB at first, at most 68)
+  ok   2 frames where cells only leave write no instance  (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)
+  ok   3 a standing eye settles: nothing queued or dirty, no rebuild  (0/0/0 0/0/4 0/0/2)
+  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without)
+  ok   5 a block let go frees its own buffers alone  (1035 wrappers, 0 with the prototype's)
+  ok   6 a shed's floor: no block keeps a far cell's grass under it  (0)
+  ok   6 ...and back there, cover is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, grass is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, lawn is a fresh planting's  (missing 0.00, extra 0)
+  ok   7 25 m/s: the field's planting does run late here  (114919 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+GATE COVERBLOCKS: FAIL (1)
+(exit code 1)
+=== GRASSSIDES ===
+  ok   7e look only: past the edge the surface is never the strip's (the wheels read the ground)
+  ok   8 town plots: the lawn by default (townLawn 1); townLawn 0 none on 92 %), the street verge keeps its cut grass (1866 points), townLawn 1 the lawn back (99 %)  (22707 points on 120 plots)
+GATE GRASSSIDES: PASS
+=== GREENGRASS ===
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+GATE GREENGRASS: PASS
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== STAND ===
+GATE STAND
+  ok   1 mergeShell found in render_world.js (SHELL .. shedNode)
+  ok   1 the shell merged
+  ok   1 every visible triangle, the same three positions, in the group's frame  (50 of 50)
+  ok   1 every merged triangle wound to its normals (the mirrored piece re-wound)  (50 / 50)
+  ok   1 one mesh per (material, casts): the trim merged apart, casting nothing  (A+ B+ B-)
+  ok   1 the transparent pane carried across, where it stood
+  ok   1 the instanced mesh carried across, where it stood
+  ok   1 the hidden piece dropped
+  ok   1b the coarse rung (G1398): the walls and the door, not the trim, sharing the near rung's geometry  (A+ B+)
+  ok   1b3 ... the openings (the pane) as ONE opaque vertex-coloured mesh where the pane stood, casting nothing: no hole
+  ok   1b2 ... and only the materials named cast (the outer wall and roof in the game)
+  ok   1 castMin 0: every piece casts, as built
+  ok   1 standShed merges before the LOD takes the group
+  ok   1c standShed: the coarse rung from the merged shell (the box only when it did not merge), its switch by projected size (G1398)
+  ok   2 the near registry found in render_world.js
+  ok   2 the first pass: everything on the far layer, the craft left to shadow_near
+  ok   2 the near layer: the big caster within reach only (not the small, the far, the non-caster, the craft)
+  ok   2 a mesh added later is on the far layer at once (no walk)
+  ok   2 ...and on the near layer at the next pass
+  ok   2 a removed mesh leaves the registry
+  ok   2 a craft piece added later takes the craft's layers, never the registry
+  ok   2 a caster that moves (not frozen) is re-posed at each pass
+  ok   2 a frozen caster is read by its cached sphere (render_premises freezes what never moves)
+  ok   2 no scene walk after the first pass  (0 walks)
+  ok   2 a passenger's pieces are near casters by the whole person's sphere (a crate their size is not)
+  ok   2 ...and leave the near layer when the person walks out of reach
+  ok   3 the exterior build swaps M.glass for a non-transmissive pane, before the band uses it
+  ok   3 the room's own glass is untouched (on a card; G1460: plain panes on the software rung; G1520: and when the potato budget turns the shed glass off)
+  ok   4 update() makes no string key and splits none
+  ok   4 every cell lookup is by cellKey
+  FAIL 4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: FAIL (1)
+(exit code 1)
+=== FADES ===
+GATE FADES
+  ok   1 2-blade: analysed
+  ok   1 2-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 2-blade: the blade count off the silhouette  (2)
+  ok   1 2-blade: the swept coverage at 30 % = N chord / circumference  (0.1367 vs 0.1338)
+  ok   1 2-blade: the swept coverage at 70 % = N chord / circumference  (0.0547 vs 0.0573)
+  ok   1 2-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 2-blade: the blade's colour inboard  (149,118,80)
+  ok   1 2-blade: the ghost varies round the circle at 30 %  (46..183)
+  ok   1 2-blade: the ghost varies round the circle at 50 %  (28..127)
+  ok   1 2-blade: the ghost varies round the circle at 70 %  (19..87)
+  ok   1 2-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.081)
+  ok   1 3-blade: analysed
+  ok   1 3-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 3-blade: the blade count off the silhouette  (3)
+  ok   1 3-blade: the swept coverage at 30 % = N chord / circumference  (0.2070 vs 0.2006)
+  ok   1 3-blade: the swept coverage at 70 % = N chord / circumference  (0.0840 vs 0.0860)
+  ok   1 3-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 3-blade: the blade's colour inboard  (149,118,80)
+  ok   1 3-blade: the ghost varies round the circle at 30 %  (69..208)
+  ok   1 3-blade: the ghost varies round the circle at 50 %  (43..144)
+  ok   1 3-blade: the ghost varies round the circle at 70 %  (29..99)
+  ok   1 3-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.083)
+  ok   2 the blades are the meshes that reach out; the spinner is not one  (2)
+  ok   2 the disc is a child of the spinning part (it rides its pose)
+  ok   2 stopped: no disc, the blades  (false 0 true true)
+  ok   2 under rpmLo (a slow windmill): the blades alone  (false 0 true true)
+  ok   2 half-way: the disc half-grown, the blades still drawn  (true 0.5 true true)
+  ok   2 at 2 400 rpm: the disc whole, the blades hidden, the spinner turning  (true 1 false true)
+  ok   2 the texture counter-turns the part's own angle (the ghosts do not strobe with it)  (0.250000)
+  ok   2 ...and drifts `drift` turns a second the engine's way  (0.1100)
+  ok   2 wound down: the blades come back  (false 0 true true)
+  ok   2 app.js makes a disc for every prop part (the cage build)  (291756 / 290364)
+  ok   2 ...and updates it in the spin loop at the shaft's rpm
+  ok   2 ...and links its program at the build, not on the first frame that shows it
+  ok   2 ...and sorts in the craft's see-through band (renderOrder AERO_CLEAR = 2e6), after every pavement (renderOrder <= 3)
+  ok   2 build.js ships prop_disc.js
+  ok   3 FADE_VS found in trees.js
+  ok   3 no instance switches on its threshold any more
+  ok   3 the band, then the birth, then the shrink of `transformed`  (845 968 1056)
+  ok   3 the shrink BEFORE <project_vertex>, the throw-away after it
+  ok   3 aBorn is declared for instanced programs only (a batch has none)
+  ok   3 the band: whole at _fk 1, gone at 0, monotone between
+  FAIL 4 planted in the open: every block instance carries aBorn = its birth  (16 meshes)
+  ok   4 the batched rocks are the same instances with and without the grow  (7872 / 7872)
+  ok   4 a near cell's batched rocks start small (grown on the CPU)  (2460 of 7872)
+  ok   4 ...and end exactly where the ring with no grow puts them  (max |d| 0)
+  ok   4 between aglOff and aglPre the ring plants while hidden  (agl 205, live 192)
+  ok   4 ...born hidden: nothing grows when the fade lets it show  (16)
+  ok   4 over aglPre the ring is dropped, as before  (0)
+  ok   4 the lead: what the eye flies toward is planted first  (lead 132 m: mean dx 85 m (no lead 8 m))
+  ok   5 the RISE block found in render_premises.js (RISE .. STREAM)
+  ok   5 a streamed item is hooked, every mesh of it
+  ok   5 the draw is scaled in y about the foot, x and z untouched  (y 11.7344 k 0.5781)
+  ok   5 ...and the matrix is back, bit for bit, after the draw (nothing else sees the rise)
+  ok   5 the rise over: the hooks are gone
+  ok   5 the bench (o.game false) hooks nothing
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: FAIL (1)
+(exit code 1)
+=== MEDIA ===
+  4667 references from 111 manifests, 4667 files in media/ · index.html 20.29 MiB, 6.83 MiB gzipped (budget 7), +10.6 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21274809 B (20776.2 KB, 6995.5 KB gzipped) · the career core career_core.2a5ef748.js 684.8 KB (217.5 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+=== COMMITHYGIENE ===
+note: 5 commit(s) since origin/master (merge-base d1120a3b8)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== ROCKS ===
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25189 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1331 live cells, 18286 map rocks of 137413 ring rocks, K seen 8/1 (subalpine 8, scree 1), stray 0, size off 0; thinned cells keep 17632 of 136749 (1.03 x 1/8)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.52 ms (max 11.9), total 2472 ms, instances 55485]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 5551, rocks 5, renders 2, sprites 45, last plan 1.53 ms]
+GATE ROCKMAP: FAIL
+(exit code 1)
+
+──────── summary ────────
+COVERIDLE PASS     0.1 s
+SWAY      PASS     0.5 s
+DMGSCAR   FAIL  1800.0 s
+GFX       PASS     2.9 s
+COVER     PASS   130.5 s
+COVERGROW PASS   366.3 s
+COVERBLOCKS FAIL   989.0 s
+GRASSSIDES PASS    51.2 s
+GREENGRASS PASS    90.7 s
+LAWN      PASS   100.7 s
+STAND     FAIL     0.2 s
+FADES     FAIL     3.0 s
+MEDIA     PASS     5.8 s
+COMMITHYGIENE PASS     3.0 s
+ROCKS     PASS    80.3 s
+COVERBOOT PASS   489.5 s
+ROCKMAP   FAIL   447.3 s
+total           4561.0 s
+wall            3806.1 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.

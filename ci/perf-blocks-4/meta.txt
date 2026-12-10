@@ -1,0 +1,6 @@
+job: perf-blocks-4 (Perf Lead; replaces the rest of perf-grow-3) - side worktrees /workspace/wt-b2 (branch), /workspace/wt-m5 (parent)
+ref: cf9810f1d8ad34632f8019cb543a2433d1cd35e0 (claude/perf-lead-blocks-4; git parent 332c23629), built here, the build left uncommitted
+parent side: c1f012ff0 (claude/cover-black's source) run as its built commit cfb9c1f46c7eec79d7ae7ec15ada172d15231e3d (= c1f012ff0 + only its built files; the tip of claude/ci-results-coverblack2-built), so both sides carry their own build
+CHROME=/opt/pw-browsers/chromium (headless, software GL, no GPU); 4 cores, step 1 --jobs=3
+start: 2026-12-10T10:11:32Z
+build exit 0; changed: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json 

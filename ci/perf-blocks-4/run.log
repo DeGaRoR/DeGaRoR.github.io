@@ -1,0 +1,4 @@
+===== build 2026-12-10T10:11:32Z
+tools/flight_core.js (5186.5 KB), index.html (20758.4 KB), dev.html (151.2 KB), career_core.2a5ef748.js (684.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c45d68bc47f9 (490 named inputs), 5532 ms
+build exit 0; changed: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json 
+===== step 1 2026-12-10T10:11:39Z node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COVER,COVERGROW,COVERBLOCKS,COVERIDLE,COVERBOOT,GRASSSIDES,LAWN,GREENGRASS,ROCKS,ROCKMAP,FADES,SWAY,GFX,STAND,MEDIA,DMGSCAR,COMMITHYGIENE

@@ -1,0 +1,19 @@
+COMMITHYGIENE PASS
+COVER PASS
+COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without)
+COVERBOOT PASS
+COVERGROW PASS
+COVERIDLE PASS
+DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+FADES FAIL  FAIL 4 planted in the open: every block instance carries aBorn = its birth  (16 meshes)
+GFX PASS
+GRASSSIDES PASS
+GREENGRASS PASS
+LAWN PASS
+MEDIA PASS
+ROCKMAP FAIL  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.52 ms (max 11.9), total 2472 ms, instances 55485]
+ROCKS PASS
+STAND FAIL  FAIL 4 a block's InstancedMesh is made empty and handed its buffer
+SWAY PASS
+== COVERBLOCKS's failing lines, whole:
+  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without)
