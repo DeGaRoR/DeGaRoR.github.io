@@ -83,7 +83,10 @@ function places(name, W) {
     // (SCENERY-SHIP-30: the user's AFB (30) Sand Bar w18, 151 x 5 m of sand - 14 of its 20 stood, all flush, AS MEASURED)
     // (REDS 6 Dec: SKYLINE-RESORT 2ccdb8007, 13 Nov, lays the foot-launch pad tw_m_launch (concrete) and its path tw_p_launch (dirt) at
     //  tw_ski's top end: the law leaves out the 7 lights that would stand on them and flushes 3 - tw_ski keeps 17 of 24, AS MEASURED on df0d6c5e9)
-    const KEEP = { 'jolene w4': 16, 'jolene w5': 15, 'jolene w14': 37, 'jolene w18': 14, 'jolene tw_ski': 17 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
+    // (AFB39, 10 Dec, the user's AFB (39) save, AS MEASURED on 3c7f1b93d: their gravel road r62 and the areas a68 / a69 run along the Glider Field's
+    //  edge, 6 of w23's 26 lights left out - 20 stand (the strip is unlit, its kit 'auto' on grass; the law is held all the same). And two
+    //  declarations GO, the 80 % holds again: tw_ski's (the save removes the launch pad and its path: 20 of 24), w14's (68 of 68, all flush))
+    const KEEP = { 'jolene w4': 16, 'jolene w5': 15, 'jolene w18': 14, 'jolene w23': 20 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
     check(pts.length >= keepMin, name + ' ' + a.id + ': the strip keeps its lights (' + pts.length + ' of ' + was + ', ' + L.inset.length + ' flush' + (KEEP[name + ' ' + a.id] != null ? '; declared ' + keepMin + ', the shipped scenery' : '') + ')', pts.length + ' of ' + was);
     if (VERBOSE) console.log('         ' + name + ' ' + a.id + ': ' + (pts.length - L.inset.length) + ' elevated, ' + L.inset.length + ' flush' + (L.inset.length ? ' (' + per[a.id].insetWhys.join('; ') + ')' : '') +
       ', ' + L.cut.length + ' left out' + (L.cut.length ? ' (' + per[a.id].whys.join('; ') + ')' : ''));

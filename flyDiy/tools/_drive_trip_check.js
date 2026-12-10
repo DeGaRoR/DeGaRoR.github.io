@@ -85,9 +85,11 @@ const tGraph = Date.now() - t0;
 // of jd49; its lane's bed lifted the taxiway's paving up to 33 cm - the junction's hold now keeps the paving flush.) The T rule
 // is still held, on the record with r39 cut back to its pre-P1 end (52.02, 680.25): there it is again exactly ONE T, r39 onto
 // r_taxi_e at 10.9 m.
+// AFB39 (10 Dec, the user's AFB (39) save): Pacific Airfield's gravel service road r58 ends on the pavement of its taxiway r59, 4.2 m off
+// the centreline - a real T, joined at its foot as the rule means. So that one, by name and distance, is on the record, and nothing else.
 {
   const farT = R => R.joins.filter(j => j.kind === 'tee' && j.d > 2.5 && !/^rwy:/.test(j.a) && !/^rwy:/.test(j.b));
-  const far = farT(I.report);
+  const far = farT(I.report), pac = L => L.filter(j => j.a === 'r58' && j.b === 'r59' && Math.abs(j.d - 4.22) < 0.2), rest = L => L.filter(j => !pac(L).includes(j));
   const xs = I.report.joins.filter(j => j.kind === 'crossing' && ((j.a === 'r39' && j.b === 'r_taxi_e') || (j.a === 'r_taxi_e' && j.b === 'r39')));
   const JD = [49.18, 669.76], endAt = id => I.spec.roads.some(r => r.road === id && [r.pts[0], r.pts[r.pts.length - 1]].some(q => Math.hypot(q[0] - JD[0], q[1] - JD[1]) < 0.5));
   const atJ = xs.length === 0 && endAt('r39') && endAt('r_taxi_e');
@@ -99,11 +101,11 @@ const tGraph = Date.now() - t0;
     for (const key of ['tan', 'nodes']) if (Array.isArray(r39[key])) r39[key] = r39[key].slice(0, k).concat([null]);
     const W0 = IN.islandWorld('jolene', { premises: JSON.stringify(rec0) }), I0c = VI.vehIslandFromWorld(W0, H);
     far0 = farT(I0c.report);
-    one = far0.length === 1 && far0[0].a === 'r39' && far0[0].b === 'r_taxi_e' && Math.abs(far0[0].d - 10.9) < 0.2;
+    const q = rest(far0); one = pac(far0).length === 1 && q.length === 1 && q[0].a === 'r39' && q[0].b === 'r_taxi_e' && Math.abs(q[0].d - 10.9) < 0.2;
   }
-  row('TEE', far.length === 0 && atJ && one, "road ends on another road's pavement, joined at the foot: on the record " + (far.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') +
+  row('TEE', pac(far).length === 1 && rest(far).length === 0 && atJ && one, "road ends on another road's pavement, joined at the foot: on the record " + (far.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') +
     ', r39 x r_taxi_e ' + (atJ ? 'joined at jd49 (both pass through it)' : 'NOT joined at jd49 (r39 ends there: ' + endAt('r39') + ', r_taxi_e: ' + endAt('r_taxi_e') + ', drawn crossings: ' + xs.length + ')') + ' (P1); r39 cut back to its pre-P1 end: ' +
-    (k > 0 ? (far0.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') : 'r39 has no point at its crossing') + ' (exactly r39 onto r_taxi_e at 10.9 m)');
+    (k > 0 ? (far0.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') : 'r39 has no point at its crossing') + ' (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)');
 }
 // ---- PLAIN: the trip as the page sets it off - the car stood facing its route (vehFaceToward): no U-turn at all ----
 {

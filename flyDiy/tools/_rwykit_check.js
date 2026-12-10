@@ -207,12 +207,19 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   const world = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(IN.islandBoot('jolene')), premises: rd(path.join(T, 'fixtures', 'island_jolene.json')) });
   const land = world.aerodromes.filter(f => f.len && f.wid && f.kind !== 'meadow' && f.kind !== 'water');
   // A0 30 Nov: no night job moves - every strip stood before the kit (its record never says) stays lit, its lights where they were
-  const unlit = land.filter(f => !runwayKitOf(f).lights);
-  ok(!unlit.length && land.length >= 13, 'CLASS every Jolene strip (' + land.length + ', records that never say) keeps its lights - no night job moves', unlit.map(f => f.id).join(' '));
+  const says = f => !!(f.kit && f.kit.lights !== undefined), quiet = land.filter(f => !says(f)), unlit = quiet.filter(f => !runwayKitOf(f).lights);
+  ok(!unlit.length && quiet.length >= 13, 'CLASS every Jolene strip whose record never says (' + quiet.length + ' of ' + land.length + ') keeps its lights - no night job moves', unlit.map(f => f.id).join(' '));
+  // (AFB39, 10 Dec: the user's AFB (39) save is the first to SAY - lights off on 02/20, East Point, Plateau Wild Strip and Pacific's gravel,
+  //  auto on the Glider Field's grass, which is unlit. Those five by name, and no other; GATE CONTRACTS holds that no night job goes there)
+  const dark = land.filter(f => says(f) && !runwayKitOf(f).lights).map(f => f.id).sort().join(' ');
+  ok(dark === 'nv_strip w15 w2 w21 w23', 'CLASS the strips the user switched to unlit are unlit, those five alone', dark);
   const F = id => world.aerodromes.find(f => f.id === id);
-  const KH = runwayKitOf(F('HOME')), K2 = runwayKitOf(F('w2')), K3 = runwayKitOf(F('w3'));
+  // (AFB39: w2 is read by its class, its kit set aside - the user's record switches its lights off; as it ships, the row after)
+  const KH = runwayKitOf(F('HOME')), K2 = runwayKitOf(Object.assign({}, F('w2'), { kit: undefined })), K2s = runwayKitOf(F('w2')), K20 = runwayKitOf(F('w20')), K3 = runwayKitOf(F('w3'));
   ok(KH.cls === 'paved' && KH.signs && KH.approach && KH.beacon && KH.sock === 2 && K2.cls === 'paved' && K2.approach && !K2.beacon && K2.sock === 2 && K3.cls === 'gravel' && K3.sock === 1 && !K3.signs && !K3.approach,
     'CLASS the AFB (HOME 2325 m concrete): signs, approach bars, the beacon, two socks; w2 (1758 m): bars, two socks, no beacon; w3 (gravel): one sock, none of them');
+  ok(!K2s.lights && K2s.edge === 'tyres' && !K2s.approach && !K2s.signs && K2s.sock === 2 && K20.cls === 'paved' && K20.lights && K20.approach && K20.signs && K20.beacon && K20.sock === 2,
+    'CLASS as the user set them (AFB (39)): w2 unlit, tyres at its edge, no bars, its two socks; Pacific Airfield (w20) lit, with bars, signs, the beacon and two socks', JSON.stringify([K2s, K20]));
   // 'auto' takes its class
   const mk = (o) => Object.assign({ id: 'X', x: 0, z: 0, hdg: 0.3, wid: 18, elev: 0, kit: { lights: 'auto' }, papi: ['auto', 'auto'] }, o);
   const cases = [
