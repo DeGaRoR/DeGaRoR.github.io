@@ -3,12 +3,16 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **perf-grow-2**, started 07:42Z: COVER PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar; FADES PASS; GRASSSIDES PASS; GREENGRASS PASS; LAWN PASS; MEDIA PASS; ROUNDTRIP NO VERDICT  no GATE line (0 of 1 shard verdicts); ST
 - **pilot-t4p9**, started 09:28Z: STEP 1, the short strips (no verdict of their own; one line per take-off, as printed):; STEP 2, TDLINE per plane (from its own GATE line):
 - **perf-blocks-4**, started 10:11Z: COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 p
 - **fleet-beaver-power-2**, started 10:17Z
 - **bench-still-2**, started 10:35Z
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
+
+## Waiting beside the queue (side worktrees)
+- **fleet-fin-today, fleet-fin-pre141, fleet-fin-with141, fleet-fin-dec2** (Planes · fleet fixes): in that order, after fleet-beaver-power-2, in /workspace/wt-m139.
+- **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
+- **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after perf-blocks-4, with no new queue job beside.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -32,7 +36,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| perf-grow-2 (cleanup line: it was stopped at 08:15Z at Perf Lead's word) | 08:15 | stopped |  |
 | glloss5 | 10:56 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
 | fleet-cards-3 step 2 | 10:24 | dropped |  |
 | bench-still | 10:32 | end | _scratch_bench_still.js exit 0 2026-12-10T10:32:41Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still: 3 |
@@ -47,12 +50,13 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | plaintufts3 | 09:15 | end | BUILT PASS; COMMITHYGIENE PASS; GFX PASS; GREENGRASS PASS; FRAMECOST, both sides (full logs: framecost.ref.log, framecost.master.log):; ref (a1bfef9ff):; master (39d727578): |
 | rigloss | 08:40 | end | PAGERIG PASS; COMMITHYGIENE PASS; BUILT PASS |
 | glloss3 | 09:20 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; PAGERIG PASS; GFX PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; CARDS FAIL; BETA FAIL; UISMOKE PASS; STORAGE PASS |
-| float-switch-1 (sender: run on the box) | 08:29 | dropped |  |
+| float-switch-1 | 08:29 | dropped |  |
 | glloss1 | 08:36 | end | BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; FLIGHTREC PASS; CTXRESTORE PASS; UISMOKE PASS; STORAGE PASS |
 | perf-grow-3 | 10:10 | stopped | STOPPED 2026-12-10T10:10:37Z at Perf Lead's word (perf-blocks-4 replaces the rest, the 11:00 repeats included); what was running then is cut, with no verdict |
 | perf-mem-3 | 08:19 | end | mem3.sh exit 0 (180 s; a reader, no GATE line); mem3.txt: 9 lines, last line: MEM3_DONE |
 | fleet-cards-1 | 09:28 | end |  |
 | pilot-taxi4-b-x after batch 1 | 07:55 | stopped |  |
+| perf-grow-2 | 08:15 | stopped | COVER PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar; FADES PASS; GRASSSIDES PASS; GREENGRASS PASS; LAWN PASS; MEDIA PASS; ROUNDTRIP NO VERDICT  no GATE line (0 of 1 shard verdicts); STAND PASS; NOTE: STOPPED at 08:15:37Z by Perf Lead (branch replaced by perf-lead-grow-3): step 4 was cut while running; steps 5-6 not run. Gates without a GATE line above were cut, not red. |
 | ws181b-1 | 07:41 | end | BUILT PASS; COMMITHYGIENE PASS; DRYHULL PASS; HULL PASS; PROGRAMS PASS; WATER PASS; WORLDRENDER PASS |
 | perf-pond-1 | 07:42 | end |  |
 | pilot-taxi4-b-x | 07:55 | end |  |
