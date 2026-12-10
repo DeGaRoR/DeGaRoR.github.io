@@ -9,3 +9,4 @@ cmd: cd flyDiy && { node tools/build.js && node tools/premises_cook.js --island 
 out: claude/ci-results-afb39-r5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 step 1 exit: 0 11:20:42
 cmd: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/.cookfail ] && { echo 'skipped: a cook failed in step 1'; exit 9; }; bash /tmp/claude-0/s/289104190658/scratchpad/r5_fly.sh
+step 2 exit: 0 12:01:00
