@@ -17,8 +17,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - ORDER (A0 Integration, ~14:40Z; credits until Sat 18:00Z): run ONLY (1) Assist + Perf Lead landing jobs (2) Pilot's taxi-4 set on 276b2d919 (3) Garage, rocks & ground, Planes' Archaeopteryx tow fix for Friday. Everything else PAUSED (kept, not started).
 - PAUSED (runners kept in the scratchpad, restartable): bench-sweep, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
 - garage-instant-sit-4, garage-open-order-red: CANCELLED by Garage before they started (instant-sit-4 was held, nothing run)
-- pilot-t11-b (Pilot, taxi-4 set, final; needed Fri 08:00Z): side job in wt-b2, starts when perf-blocks-9 and garage-cert-reload end; 3 batches, push after each
+- pilot-t11-b (Pilot, taxi-4 set, final; needed Fri 08:00Z): side job in wt-b2, starts when perf-blocks-9, garage-cert-reload and a0-163 end; 3 batches, push after each
 - fleet-page-1, fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started (fleet-page-1's 11:48Z START was only the runner line; it stayed held)
+- a0-163 (A0 Assist, tonight's landing, by 16:30Z): side job in wt-m5; built -> claude/ci-results-a0-163-built; 13 gates one at a time (ROUNDTRIP, DMGSCAR left out: running in perf-blocks-9); FRAMECOST vs a0-162-fc's mine; reds re-run on 848483c98 in wt-b2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
