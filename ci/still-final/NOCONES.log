@@ -1,0 +1,45 @@
+=== NOCONES ===
+ok   1 the fill's settle hook is always registered, replants only while the fill has no real trees, logs a 'tree' event
+  ok   2 the fill's walk refuses the cones in the browser (HOSTB && !SHAPE.real: nothing walked, counted)
+  ok   3 the woodland's cone side is refused in the browser (null, counted)
+  ok   4 the only `if (!treesSettled())` hook left is the woodland's, straight after its plantWoodland() (1 found)
+  ok   5 TREE_FILL.coneStat() reports real, fillSkips, woodSkips and drawn (the visible meshes on the cone materials)
+  ok   5b the settle before / inside / after the build's fill yield: the fill ends on real trees in all three ({"before":true,"inside":true,"after":true}); the old line, the control, fails inside only ({"before":true,"inside":false,"after":true})
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    INIT script before the load: (() => { const R = window.__NC_REC = { held: 0, samples: 0, worst: -1, first: null, last: null, released: null }; let t0
+  .    load http://localhost:34319/flyDiy/index.html?gfx=potato
+  .    boot gone after 216 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (info: the rig runs the battery's own headless Chrome)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground: the lakes"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: far terrain: the measure"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: strip w17"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"building the field 48 / 57"}
+  .    the cover is up (128 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 7 to build"}
+  .    the cover is up (144 s): {"up":true,"state":"loading","busy":true,"current":"first light 290 / 290"}
+  .    the cover is up (160 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 172 s so far
+  .    fly check after press 2: sim t 0.09999999999999952 -> 0.13333333333333316, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.21]; in the chase frame true {"x":0,"y":0,"z":0.026,"front":true,"dist":19.23}
+  ok   7 the hold took: the fill section stood with no real trees while the maps were held ({"held":1,"samples":8,"worst":0,"first":{"real":false,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0},"last":{"real":false,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0},"released":"the fill stood 3 s at 3604 ms","calls":1})
+  ok   8 while the maps were held: no cone drawn (the most at any of 8 samples: 0)
+  ok   9 the maps let go inside the build: the fill took its real trees (1 frame calls after the release), no cone drawn ({"real":true,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0})
+  info the sheets by layer (58): 0 cone/ 17.25%,255; 1 cone/ 43.87%,255; 2 cone/ 15.92%,255; 3 cone/ 46.21%,255; 4 cedar_tree.glb|Cedar_LOD0/rungs 22.82%,60.1; 5 cedar_tree.glb|Cedar_LOD0/stand 12.81%,61.6; 6 cedar_tree.glb|Cedar_LOD0/snag 4.95%,67.3; 7 fir_tree_georgeous.glb|Fir01_LOD0/rungs 18.91%,90.6; 8 fir_tree_georgeous.glb|Fir01_LOD0/stand 23.05%,91.6; 9 fir_tree_georgeous.glb|Fir01_LOD0/snag 4.53%,63.5; 10 larch_tree.glb|Larch_LOD0/rungs 14.98%,82.6; 11 larch_tree.glb|Larch_LOD0/stand 7.34%,88.1; 12 larch_tree.glb|Larch_LOD0/snag 2.99%,104.2; 13 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree/rungs 18.37%,55.7; 14 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree/stand 16.61%,52.7; 15 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree/snag 3.65%,25.7; 16 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2/rungs 15.82%,56.1; 17 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2/stand 14.35%,53.2; 18 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2/snag 2.89%,25.1; 19 spruce_tree.glb|Spruce_LOD0/rungs 14.11%,83.7; 20 spruce_tree.glb|Spruce_LOD0/stand 5%,77.3; 21 spruce_tree.glb|Spruce_LOD0/snag 2.79%,71; 22 pine_georgeous.glb|Pine01_LOD0/rungs 2.38%,74.9; 23 pine_georgeous.glb|Pine01_LOD0/stand 2.36%,75.1; 24 pine_georgeous.glb|Pine01_LOD0/snag 1.56%,86.8; 25 pine_evolveduk.glb|Tree_0/rungs 3.63%,90.2; 26 pine_evolveduk.glb|Tree_0/stand 3.05%,89.2; 27 pine_evolveduk.glb|Tree_0/snag 2.38%,86.9; 28 birch|Birch1_20/rungs 17.09%,48.2; 29 birch|Birch1_20/stand 14.13%,49.4; 30 birch|Birch1_20/snag 1.37%,55.5; 31 birch|Birch2_21/rungs 16.47%,47.6; 32 birch|Birch2_21/stand 16.68%,48.8; 33 birch|Birch2_21/snag 1.06%,58.5; 34 birch|Birch3_26/rungs 16.03%,47.5; 35 birch|Birch3_26/stand 17.14%,47.4; 36 birch|Birch3_26/snag 1.67%,20.6; 37 oak|Oak_25/rungs 22.6%,57.1; 38 oak|Oak_25/stand 20.24%,55.2; 39 oak|Oak_25/snag 6.79%,28.3; 40 ash|AshTree_1/rungs 20.4%,76.4; 41 ash|AshTree_1/stand 18.83%,76.9; 42 ash|AshTree_1/snag 2.06%,73.7; 43 dead_conifer|Coniferous Dead Tree_13/rungs 2.42%,45.5; 44 dead_conifer|Coniferous Dead Tree_13/stand 2.42%,45.5; 45 dead_conifer|Coniferous Dead Tree_13/snag 2.42%,45.5; 46 dead_conifer|Coniferous Dead Tree 2_14/rungs 3.51%,50.8; 47 dead_conifer|Coniferous Dead Tree 2_14/stand 3.51%,50.8; 48 dead_conifer|Coniferous Dead Tree 2_14/snag 3.51%,50.8; 49 dead_deciduous|DeciduousDead1_29/rungs 6.55%,41.7; 50 dead_deciduous|DeciduousDead1_29/stand 6.55%,41.7; 51 dead_deciduous|DeciduousDead1_29/snag 6.55%,41.7; 52 dead_deciduous|DeciduousDead2_28/rungs 0.99%,25.3; 53 dead_deciduous|DeciduousDead2_28/stand 0.99%,25.3; 54 dead_deciduous|DeciduousDead2_28/snag 0.99%,25.3; 55 pine_lampi.glb|bark04_0/rungs 7.15%,87.3; 56 pine_lampi.glb|bark04_0/stand 5.08%,87; 57 pine_lampi.glb|bark04_0/snag 1.03%,82.2
+  info bad sheets here: none
+  ok   10 the boot and fly(): flying, the fill on its real trees, no cone drawn ({"real":true,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0})
+  ok   11 no page exception from the load through the frames (0)
+  .    1007 s
+GATE NOCONES: PASS
+
+──────── summary ────────
+NOCONES   PASS  1007.1 s
+total           1007.1 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T03:07:09Z
