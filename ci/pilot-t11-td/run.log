@@ -9,3 +9,4 @@ jodel: EXIT 0, GATE TDLINE: PASS
 m_beaverF: EXIT 1, GATE TDLINE: FAIL (6)
 beaver: EXIT 1, GATE TDLINE: FAIL (2)
 m_beaver: EXIT 1, GATE TDLINE: FAIL (9)
+p9_beaver: EXIT 1, GATE TDLINE: FAIL (3)
