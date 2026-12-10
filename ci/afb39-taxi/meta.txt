@@ -1,0 +1,12 @@
+note: claude/afb39-land-wip pinned at 0c01f81df (the cooked files committed); build.js only (run2's build line below), NO cook. From flyDiy/, 3 flights at a time (xargs -P 3), each node tools/pilot_trace.js <args> --max 1200 --csv flights/<name>.csv, full output flights/<name>.log, exit codes flights/exits.txt. Step 1 = the six Pacific flights (pushed), step 2 = the other ten. summary.txt: per flight its line 2, its 'taxi in:' line, every '  ! ' line and its outcome line.
+job: afb39-taxi
+ref: 0c01f81df31c2e38b3b670c0688c29554bcb3a6d
+sha: 0c01f81df31c2e38b3b670c0688c29554bcb3a6d
+start: 2026-12-10T02:35:24Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh afb39-taxi /tmp/claude-0/s/289104190658/scratchpad/steps_afb39-taxi.txt
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/taxi_fly.sh /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt; mkdir -p ci/afb39-taxi && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi/flights /tmp/claude-0/s/289104190658/scratchpad/taxi_list1.txt > ci/afb39-taxi/summary.txt; cat ci/afb39-taxi/summary.txt
+out: claude/ci-results-afb39-taxi (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
