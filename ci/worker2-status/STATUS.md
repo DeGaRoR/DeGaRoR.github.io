@@ -11,25 +11,26 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after perf-blocks-4, with no new queue job beside.
-- **fleet-hand** (Planes · fleet fixes): in /workspace/wt-m139 right after perf-blocks-4's alone runs (by 12:45Z at the latest), needed by 13:30Z; the queue stays held for it and then for plaintufts4's counts.
+- **fleet-jet** (Planes · fleet fixes; replaces fleet-hand): in /workspace/wt-m139 right after perf-blocks-4's alone runs (by 12:45Z at the latest), needed by 13:30Z; the queue stays held for it and then for plaintufts4's counts.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | fleet-stand-2 | ecf7a210a |
-| 2 | fleet-save-2 | 4e19983d5 |
-| 3 | fleet-cards-4 | 6ad7e6c71 |
-| 4 | fleet-glass-roles | d46fbea42 |
-| 5 | reds-bootlift | 6b41abfec |
-| 6 | reds-jp-cap | d56dcfafc |
-| 7 | reds-d56-2 | d56dcfafc |
-| 8 | reds-page-2 | 39d727578 |
-| 9 | reds-21-derived | 1cdb76c15 |
-| 10 | garage-instant-sit-4 | ea27cd0d2 |
-| 11 | float-listed | 18e69c091 |
-| 12 | refusals | 889575606 |
-| 13 | petrel-load-7 | 9c809a485 |
-| 14 | petrel-nominal | 2962a726d |
+| 1 | fleet-page-1b | 51e23fa36 |
+| 2 | fleet-stand-2 | ecf7a210a |
+| 3 | fleet-save-2 | 4e19983d5 |
+| 4 | fleet-cards-4 | 6ad7e6c71 |
+| 5 | fleet-glass-roles | d46fbea42 |
+| 6 | reds-bootlift | 6b41abfec |
+| 7 | reds-jp-cap | d56dcfafc |
+| 8 | reds-d56-2 | d56dcfafc |
+| 9 | reds-page-2 | 39d727578 |
+| 10 | reds-21-derived | 1cdb76c15 |
+| 11 | garage-instant-sit-4 | ea27cd0d2 |
+| 12 | float-listed | 18e69c091 |
+| 13 | refusals | 889575606 |
+| 14 | petrel-load-7 | 9c809a485 |
+| 15 | petrel-nominal | 2962a726d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
