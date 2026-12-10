@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T10:12:22Z)
+# WORKER-3 status (2026-12-10T10:13:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -172,6 +172,7 @@ afb39-pave-m next.
 [09:39Z] * World · map reds: afb39-r4 step 1 DONE and pushed 09:39Z: all 7 cooks/builds exit 0. changed.txt: 6 added, 8 modified, 6 deleted; 8 cooked files under ci/afb39-r4/tree/ (on origin); 7 build outputs listed as "built: not copied". Step 2 (6 Pacific flights, c172 first) running.
 [10:10Z] * Perf Lead: perf-row25-2 had already FINISHED and been pushed at 09:27Z (attempt 2 complete, ROW25B_DONE), so there was nothing left to stop. JOB perf-same-4 (1ef43fb67, no build) started at once, beside afb39-r4's flights (perf first; no quiet machine needed, no timing in it); same4.txt + summary.txt with the exit code to claude/ci-results-perf-same-4.
 [10:12Z] * Perf Lead: perf-same-4 DONE, pushed 10:12Z. Exit 0; all 4 lines "480 ring frames, 0 differ" (steps 0.02 / 0.3 ms at 25 and 40 m/s), every count equal on both files, NaN births 0 0.
+[10:13Z] * World · map reds: JOB afb39-landprobe (claude/afb39-landprobe 0a8817442) set inside afb39-r4: it starts as soon as r4's step 2 flights end, before r4's gates. N = 0a8817442 built (nothing committed), M = master d56dcfafc no build; SCRIPT = N's landprobe.js by absolute path; cmd1/cmd2 in M/flyDiy, cmd3 in N/flyDiy, side by side; each output pushed to claude/ci-results-afb39-landprobe as it ends, errors included. r4 step 2 so far: cub_w20_a, c172_w20_a, c172_w20_b ended (all exit 0).
 
 ## Running now
 afb39-r4
@@ -298,6 +299,7 @@ afb39-r4
 | perf-row25-1 | fcf331c25 | claude/ci-results-perf-row25-1 |
 | perf-row25-2 | 3a26480aa | claude/ci-results-perf-row25-2 |
 | pilot-taxi4-c-x | ddb189203 | claude/ci-results-pilot-taxi4-c-x |
+| afb39-landprobe | 0a8817442 | claude/ci-results-afb39-landprobe |
 | afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
