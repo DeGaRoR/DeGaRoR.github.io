@@ -1,0 +1,2 @@
+mem3.sh exit 0 (180 s; a reader, no GATE line)
+mem3.txt: 9 lines, last line: MEM3_DONE

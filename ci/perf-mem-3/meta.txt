@@ -1,0 +1,4 @@
+job: perf-mem-3 (Perf Lead) - side worktree /workspace/wt-b2
+sha: 06d57dc03e6651f5baca2fae92bafe323a68a610 (claude/perf-lead-scratch-4)
+cmd (from the repository root, in the background): bash flyDiy/tools/_pl/mem3.sh mem3.txt; its stdout/stderr in mem3.stdout
+end: 2026-12-10T08:19:00Z
