@@ -105,7 +105,7 @@ console.log('5. the GRAPHICS row');
   global.location = { search: '' }; global.localStorage = { getItem: k => (k === 'flydiy.fmist' ? '1' : null) };
   const F2 = fresh(path.join(SRC, 'forest_mist.js'));
   // THE DEFAULT METHOD (the user 21 Nov approved Codex's cloud-pass mist): with the clouds on, the pockets ride the cloud
-  // march alone (A); a cloudless preset (laptop / potato / retro, or clouds stored off) keeps the surface veil alone (C)
+  // march alone (A); a cloudless preset (laptop, or clouds stored off) keeps the surface veil alone (C)
   yes(F2.ON && F2.A && !F2.B && !F2.C, 'the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)');
   global.localStorage = { getItem: () => null };
   { const F3 = fresh(path.join(SRC, 'forest_mist.js')); yes(F3.ON && F3.A && !F3.B && !F3.C, 'nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)'); }
@@ -113,6 +113,20 @@ console.log('5. the GRAPHICS row');
   { const F4 = fresh(path.join(SRC, 'forest_mist.js')); yes(F4.ON && F4.C && !F4.A && !F4.B, 'a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)'); }
   global.localStorage = { getItem: k => (k === 'flydiy.gfx' ? JSON.stringify({ preset: 'gamer', clouds: 'off' }) : null) };
   { const F5 = fresh(path.join(SRC, 'forest_mist.js')); yes(F5.ON && F5.C && !F5.A, 'the clouds stored off: the veil alone'); }
+  // THE FIRST VISIT, PRESET BY PRESET (9 Dec): nothing stored, the preset from ?gfx= or the welcome's pick - the method must be
+  // the one the preset's own clouds row asks for, the one every later visit takes from the saved choice
+  const rows = [...G.matchAll(/^    (\w+): +Object\.assign\(\{ ground: .*?clouds: '(\w+)'/gm)].map(m => [m[1], m[2]]);
+  yes(rows.map(r => r[0]).join() === 'laptop,potato,retro,current,gamer,ultra', 'the six presets and their clouds rows read (' + rows.map(r => r.join(' ')).join(', ') + ')');
+  global.localStorage = { getItem: () => null };
+  const hadW = 'window' in global, oldW = global.window;
+  for (const [p, clouds] of rows) {
+    const want = clouds === 'off' ? 'c' : 'a', got = F => (F.A ? 'a' : '') + (F.B ? 'b' : '') + (F.C ? 'c' : '');
+    global.window = {}; global.location = { search: '?gfx=' + p }; const viaUrl = got(fresh(path.join(SRC, 'forest_mist.js')));
+    global.window = { WELCOME: { pick: p } }; global.location = { search: '' }; const viaPick = got(fresh(path.join(SRC, 'forest_mist.js')));
+    yes(viaUrl === want && viaPick === want, 'a first visit on ' + p + ' (clouds ' + clouds + ') takes method ' + want + ' (?gfx= ' + viaUrl + ', the welcome ' + viaPick + ')');
+  }
+  if (hadW) global.window = oldW; else delete global.window;
+  global.location = { search: '' };
   global.localStorage = { getItem: k => (k === 'flydiy.fmist' ? '0' : null) };
   yes(!fresh(path.join(SRC, 'forest_mist.js')).ON, 'the row stored off: off');
   delete global.localStorage;
