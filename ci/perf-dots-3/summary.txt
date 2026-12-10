@@ -1,0 +1,4 @@
+perf-dots-3 (1fb43d3e4, no build): node flyDiy/tools/_mirrown_check.js -> mirrown.txt (exit 0); node flyDiy/tools/_water_check.js -> water.txt (exit 1). Whole outputs, every line.
+GATE MIRROWN: PASS
+GATE WATER: FAIL (1)
+Ran out of band at once (perf first), beside WORKER-3's other probes; see meta.txt.
