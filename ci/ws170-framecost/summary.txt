@@ -1,4 +1,30 @@
-## step 1/3: git worktree add --detach ../wt-m e0427c1d8e143a1d866fd31b890e2525d9eafc3a && cd ../wt-m && node flyDiy/tools/build.js > /tmp/claude-0/s/289104190658/scratchpad/ci/ws170-framecost/build_master.out 2>&1 && echo "A built (uncommitted)" && node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST > /tmp/claude-0/s/289104190658/scratchpad/ci/ws170-framecost/master.log 2>&1; rc=$?; tail -3 /tmp/claude-0/s/289104190658/scratchpad/ci/ws170-framecost/master.log; mkdir -p ci/ws170-framecost; exit $rc   [exit 1]
-  NO VERDICT FRAMECOST (no GATE line in log)
-## step 2/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST > /tmp/claude-0/s/289104190658/scratchpad/ci/ws170-framecost/branch.log 2>&1; rc=$?; tail -3 /tmp/claude-0/s/289104190658/scratchpad/ci/ws170-framecost/branch.log; exit $rc   [exit 1]
-  NO VERDICT FRAMECOST (no GATE line in log)
+A = master e0427c1d8 (master.log): GATE FRAMECOST: FAIL (20)
+B = claude/tree-sway-4 141dc51a5 (branch.log): GATE FRAMECOST: FAIL (20)
+
+## FAIL rows, side by side
+-- in both (20):
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+    FAIL cessna stand/tris.main rose 22822489 -> 23793067 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna taxi/tris.main rose 22040785 -> 26578955 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub taxi/tris.main rose 21913010 -> 26453763 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+-- A only (0):
+-- B only (0):
+
+## every counter whose "now" differs between A and B (0 of 190 counters)
+   plane counter                                                    baseline        A now        B now
