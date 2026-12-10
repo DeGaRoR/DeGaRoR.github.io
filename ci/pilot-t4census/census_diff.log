@@ -1,0 +1,10 @@
+m vs p9 3450 cases, 179 differ
+  179 same phase, turn point moved
+       cub|calm|w2|-0.45|-1 -527>-460
+       cub|calm|w3|0|1 -72>-141
+       cub|calm|w3|0.25|1 -77>-140
+       cub|calm|w3|0.45|1 -83>-140
+       cub|calm|w7|-0.45|-1 -144>-74
+       cub|calm|w7|-0.25|-1 -144>-74
+       cub|calm|w8|-0.45|-1 169>189
+       cub|calm|w8|-0.25|-1 171>189

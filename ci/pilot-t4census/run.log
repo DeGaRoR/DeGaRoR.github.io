@@ -14,3 +14,21 @@ p9 pc6 2070
 p9 stearman 2760
 p9 dc3 3450
 EXIT 0
+remote: 
+remote: Create a pull request for 'claude/ci-results-pilot-t4census' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-pilot-t4census        
+remote: 
+=== CMD exit=0 2026-12-10T10:16:30Z
+=== CMD 2026-12-10T10:16:30Z: export FLYDIY_STALE_OK=1; node flyDiy/tools/_scratch_censusdiff.js m p9 > ci/pilot-t4census/census_diff.log 2>&1; e=$?; echo "censusdiff exit $e"; cat ci/pilot-t4census/census_diff.log; exit $e
+censusdiff exit 0
+m vs p9 3450 cases, 179 differ
+  179 same phase, turn point moved
+       cub|calm|w2|-0.45|-1 -527>-460
+       cub|calm|w3|0|1 -72>-141
+       cub|calm|w3|0.25|1 -77>-140
+       cub|calm|w3|0.45|1 -83>-140
+       cub|calm|w7|-0.45|-1 -144>-74
+       cub|calm|w7|-0.25|-1 -144>-74
+       cub|calm|w8|-0.45|-1 169>189
+       cub|calm|w8|-0.25|-1 171>189
+=== CMD exit=0 2026-12-10T10:16:30Z
