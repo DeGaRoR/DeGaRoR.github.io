@@ -19,7 +19,7 @@
 // B. THE 180: stopped on the centreline facing away, 5 to each side (the nose 1-5 deg off decides the way round), on HOME, w3 and w15:
 //    all 10 round, the CG never further from where it stood than 0.6 x the circle the wheels steer (6 m at least).
 // C. END TO END, the Beaver: w3 (the way the game took) and w15 (leaving west) from where the user's landing stopped: the take-off
-//    roll begins within 2.5 m and 6 deg, no line-up over 60 s, no replan.
+//    roll begins within 2.5 m and 6 deg, no line-up over 60 s, no replan, and it ends in a take-off.
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname;
@@ -51,7 +51,8 @@ const specOf = (k, f) => {
   if (!f.startsWith('card:')) return J.loadBuild(f).spec;
   require(path.join(T, 'pilot_trace.js')).loadPanel();   // (the garage panel's globals: designBake needs CAGE2)
   const G = require(path.join(T, '_cage_design.js')), a = G.ARCHETYPES.find(q => q.key === f.slice(5));
-  return G.designBake(a.sel, a.over);
+  const s = G.designBake(a.sel, a.over);
+  return J.gameSpecFull({ v: s.v, birth: 1, spec: s }).spec;   // (joined, as the game births the card: the bare bake is an aeroplane no player has)
 };
 const defOf = (k, f) => { if (!defs[k]) { const d = C.buildGen(specOf(k, f)); defs[k] = Object.assign({}, d, { params: Object.assign({}, d.params, { damage: true }) }); } return defs[k]; };
 const strip = (id, way) => Object.assign({}, world().aerodromes.find(a => a.id === id), way == null ? {} : { takeoffHdg: way });
@@ -114,9 +115,12 @@ function caseC(name, id, to, x, z, hdg, way) {
     if (ap.phase === 'LINEUP') { lu++; luMax = Math.max(luMax, lu); } else lu = 0;
     if (ap.phase !== last) { if (ap.phase === 'DEPART' && last) re++; last = ap.phase; }
     if (ap.phase === 'ROLL' || crashed(sim) || ap.phase === 'STOPPED') break;
+    trace(sim, a, t, 'C ' + name + ' ' + ap.phase);
   }
-  const c = sim.cgPos(), tk = a.takeoffHdg, cr = -(c[0] - a.x) * Math.sin(a.hdg) + (c[2] - a.z) * Math.cos(a.hdg);
-  return { name, t: t / 60, ph: ap.phase, cr, e: wrap(nose(sim) - tk) * D, lu: luMax / 60, re: codes(ap).filter(q => q === 'replan' || q === 'lineup-timeout').length, bad: dmg(sim) };
+  const c = sim.cgPos(), tk = a.takeoffHdg, cr = -(c[0] - a.x) * Math.sin(a.hdg) + (c[2] - a.z) * Math.cos(a.hdg), ph = ap.phase, e = wrap(nose(sim) - tk) * D;
+  // ...and the roll is flown until the wheels leave: lined up with the strip's other end still behind it, the user's Beaver rejected both take-offs at 7 s
+  for (let i = 0; i < 60 * 60 && ap.phase === 'ROLL' && !crashed(sim); i++) { ap.update(1 / 60); sim.step(1 / 60); }
+  return { name, t: t / 60, ph, off: ap.phase, cr, e, lu: luMax / 60, re: codes(ap).filter(q => q === 'replan' || q === 'lineup-timeout').length, bad: dmg(sim) };
 }
 
 for (const [k, f] of PLANES) {
@@ -141,6 +145,7 @@ for (const [k, f] of PLANES) {
 if (!ONLY.length || ONLY.includes('beaver')) for (const c of [['w3 the way the game took', 'w3', 'w15', -972.42, -2353.75, 2.884, 1], ['w15 leaving west', 'w15', 'w3', 1142.14, -9067.43, -0.1826, -1], ['w15 leaving east', 'w15', 'w3', 1142.14, -9067.43, -0.1826, 1]])
   if (SH.take()) {
     const r = caseC(...c);
+    check(r.off === 'LIFTOFF' && !r.bad, 'C beaver ' + r.name + ': it takes off, whole', r.off + (r.bad ? ', ' + r.bad : ''));
     check(r.ph === 'ROLL' && Math.abs(r.cr) < 2.5 && Math.abs(r.e) < 6 && r.lu < 60 && !r.re, 'C beaver ' + r.name + ': the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan',
       r.ph + ' at ' + r.t.toFixed(0) + ' s, ' + r.cr.toFixed(2) + ' m, ' + r.e.toFixed(1) + ' deg, the longest line-up ' + r.lu.toFixed(0) + ' s, ' + r.re + ' timeouts/replans' + (r.bad ? ', ' + r.bad : ''));
   }
