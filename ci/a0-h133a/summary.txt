@@ -9,6 +9,18 @@ GATE MONOWHEEL: PASS
 GATE BATTPLACE: PASS
 GATE SKINMAT: PASS
 GATE RETRACT: PASS
+=== CMD 2026-12-09T23:57:12Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=POD,CONTRACTS,ENGCONFIG,BENCH ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
+GATE BENCH: PASS
+GATE POD: PASS
+GATE CONTRACTS: PASS
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
 
 # parsed table (ID STATUS | first failing line)
 LIVERYREACH PASS
@@ -19,6 +31,12 @@ MONOWHEEL PASS
 BATTPLACE PASS
 SKINMAT PASS
 RETRACT PASS
+BENCH PASS
+POD PASS
+CONTRACTS PASS
+ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
 BATTERY: PASS
 === CMD exit=0 2026-12-09T23:21:40Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-09T23:57:12Z
+BATTERY: FAIL — never deliver red.
