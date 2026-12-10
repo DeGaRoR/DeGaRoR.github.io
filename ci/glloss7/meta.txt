@@ -1,0 +1,6 @@
+job: glloss7 (World; replaces glloss6; the built commit urgent for 13:15Z; on master 99a97bb1b; GLLOSS ran first before the build: see glloss.prebuild.log) - side worktree /workspace/wt-freight
+ref: a13c8574863296a12abb63ecb4704c6d3fe5016b (claude/gl-loss-5)
+built commit: 1ad2c6e5d5cd9af1ccf974755068cdf33af7a6b9 (parent a13c8574863296a12abb63ecb4704c6d3fe5016b), the tip of claude/ci-results-glloss7-built
+origin/master: 99a97bb1be8134d12355da5dd168d708c3c15c42; merge-base: 99a97bb1be8134d12355da5dd168d708c3c15c42
+gates one at a time (--verbose --jobs=1, 8192), a push after each; a FAIL re-run on 99a97bb1be8134d12355da5dd168d708c3c15c42 in /workspace/wt-m
+start: 2026-12-10T12:34:18Z
