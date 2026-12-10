@@ -1,0 +1,10 @@
+job: pilot-t4s1
+ref: 7d9c1ab28b4f749203a8f51d4ac7c22c00c77631
+sha: 7d9c1ab28b4f749203a8f51d4ac7c22c00c77631
+start: 2026-12-10T06:09:49Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  printf '%s\n' dc3 stearman beaver beaverF cub | xargs -P2 -I{} /tmp/claude-0/s/227682572163/scratchpad/t4_plane.sh pilot-t4s1 {}; cat /workspace/wt/ci/pilot-t4s1/summary.txt
+From Pilot (A0: Pilot's jobs first). Built with build.js (nothing committed). TDLINE is not in run_gates.js on this tree: tools/_tdline_check.js --show --trace --only=<plane> run directly, two planes at a time, each with a 1800 s limit, each to <plane>.log, a push after each. summary.txt: one line per plane from its own 'GATE TDLINE:' line (with its FAIL rows), NO VERDICT for a crash or a cut.
