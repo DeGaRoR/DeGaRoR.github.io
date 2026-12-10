@@ -1,0 +1,31 @@
+deleted flyDiy/career_core.2a5ef748.js   (built: not copied)
+modified flyDiy/dev.html   (built: not copied)
+modified flyDiy/index.html   (built: not copied)
+deleted flyDiy/media/map/jolene_map.4adfdbe0.png
+deleted flyDiy/media/map/jolene_proj.d77e1204.json
+deleted flyDiy/media/world/jolene/premises/r_m32_m73.69b69e4b.bin
+deleted flyDiy/media/world/jolene/premises/r_m32_m74.24084f81.bin
+deleted flyDiy/media/world/jolene/premises/r_m33_m74.da5d179c.bin
+deleted flyDiy/media/world/jolene/premises/r_m33_m75.1529b46f.bin
+deleted flyDiy/media/world/jolene/premises/r_m33_m76.4b428b04.bin
+deleted flyDiy/media/world/jolene/premises/r_m34_m75.ffce4fde.bin
+deleted flyDiy/media/world/jolene/premises/r_m34_m76.d0dcb4ea.bin
+deleted flyDiy/media/world/jolene/premises/r_m34_m77.47303ba9.bin
+modified flyDiy/src/core/city_packs.json
+modified flyDiy/src/core/premises_packs.json
+modified flyDiy/src/viewer/fleet_spots_pack.js
+modified flyDiy/src/viewer/map_pack.js
+modified flyDiy/sw.js   (built: not copied)
+modified flyDiy/tools/flight_core.js   (built: not copied)
+modified flyDiy/version.json   (built: not copied)
+added flyDiy/career_core.73bd27b8.js   (built: not copied)
+added flyDiy/media/map/jolene_map.bf910cae.png
+added flyDiy/media/map/jolene_proj.9e9ead42.json
+added flyDiy/media/world/jolene/premises/r_m32_m73.20442205.bin
+added flyDiy/media/world/jolene/premises/r_m32_m74.955a9961.bin
+added flyDiy/media/world/jolene/premises/r_m33_m74.9b4ea4b8.bin
+added flyDiy/media/world/jolene/premises/r_m33_m75.008a5368.bin
+added flyDiy/media/world/jolene/premises/r_m33_m76.278fc696.bin
+added flyDiy/media/world/jolene/premises/r_m34_m75.793f06e7.bin
+added flyDiy/media/world/jolene/premises/r_m34_m76.c3914033.bin
+added flyDiy/media/world/jolene/premises/r_m34_m77.f6a56189.bin
