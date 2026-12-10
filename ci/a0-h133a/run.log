@@ -460,3 +460,113 @@ PAGERIG   PASS     5.1 s
 total            190.7 s
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-10T00:47:48Z
+=== CMD 2026-12-10T00:47:48Z: echo "##### MASTER CONTROL 5802d55cc (built): CONTRACTS,ENGCONFIG,BENCH"; M=/workspace/wt-m-a0-h133a; { [ -d $M/flyDiy ] || { git -C /workspace/DeGaRoR.github.io worktree prune; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $M 5802d55cc067691ab543b9521081d228eaad715d; }; } && cd $M/flyDiy && sed 's/^/[master] /' < <(node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CONTRACTS,ENGCONFIG,BENCH 2>&1) ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
+##### MASTER CONTROL 5802d55cc (built): CONTRACTS,ENGCONFIG,BENCH
+[master] [run_gates] 0/3 jobs done · running ENGCONFIG 30 s, BENCH 30 s
+[master] [run_gates] 0/3 jobs done · running ENGCONFIG 60 s, BENCH 60 s
+[master] [run_gates] 0/3 jobs done · running ENGCONFIG 90 s, BENCH 90 s
+[master] === BENCH ===
+[master] 
+[master] 166/166 checks
+[master] GATE BENCH: PASS
+[master] [run_gates] 1/3 jobs done · running ENGCONFIG 120 s, CONTRACTS 18 s
+[master] [run_gates] 1/3 jobs done · running ENGCONFIG 150 s, CONTRACTS 48 s
+[master] === CONTRACTS ===
+[master] 2656 checks
+[master] GATE CONTRACTS: PASS
+[master] [run_gates] 2/3 jobs done · running ENGCONFIG 180 s
+[master] [run_gates] 2/3 jobs done · running ENGCONFIG 210 s
+[master] [run_gates] 2/3 jobs done · running ENGCONFIG 240 s
+[master] [run_gates] 2/3 jobs done · running ENGCONFIG 270 s
+[master] === ENGCONFIG ===
+[master] 1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+[master]   1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+[master] 2 CLAMP - the exact lists keep their engines; every other list clamps as before
+[master]   ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+[master]   ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+[master]   ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+[master]   ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+[master]   ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+[master] 3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+[master]   ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+[master]   ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+[master]   ok    skymaster: the extra engines weigh what they weigh (+207 kg for 1 x 138 kg dry)
+[master]   ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+[master]   ok    skymaster: static margin 0.234, flyable circuit true (mass 790 kg, Vs 22.9 m/s)
+[master]   ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.95 m ahead of the stab
+[master]   ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+[master]   ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+[master]   ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+[master]   ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+[master]   ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+[master]   ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+[master]   ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+[master]   ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+[master]   ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+[master]   ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+[master]   ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+[master] 5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+[master]   ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 39.5 m/s
+[master]   ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+[master]   FAIL  quad level: never wings-level on the downwind
+[master]   ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+[master]   ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -7.4 m, rudder 0.004, thrust [-251 1350] N - centreline: small yaw
+[master]   ok    skymaster cut  1: beta 0.05 deg, r 0.15 deg/s, roll 0.5, hdg 0.07 deg, alt -6.7 m, rudder 0.003, thrust [1360 -249] N - centreline: small yaw
+[master]   ok    REFERENCE single    cut  0: beta 8.62 deg, r 14.80 deg/s, roll 23.5, hdg -47.73 deg, alt -29.3 m, rudder 0.118, thrust [-100] N - a single's own power cut (its torque, P-factor and swirl go)
+[master]   ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (8.62 deg)
+[master]   ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+[master]   FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+[master]   FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+[master] 6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+[master]   ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (23090 ms)
+[master]   ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (17550 ms)
+[master]   ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (18386 ms)
+[master] 7 EDITOR - the join and the design tiles
+[master]   ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+[master]   ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+[master]   ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+[master]   ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+[master]   ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+[master]   ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+[master]   ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+[master]   ok    tile Four: engMount 6, the outer pair outboard of the inner
+[master]   ok    tile Single: a layout goes back to the nose
+[master]   ok    the Engines row's Three / Four / Push-pull tiles are live
+[master]   ok    the Engines row reads the layout back
+[master]   ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+[master] 8 PHYSICS - the propeller's moments, the wakes, the break groups
+[master]   ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+[master]   ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+[master]   ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+[master]   ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+[master]   ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+[master]   ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+[master]   ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+[master]   ok    WAKES skymaster in the solver: the series wake 49.0 m/s over one disc's 33.8; the nose off: the pusher's own 36.4
+[master]   ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+[master]   ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+[master]   ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+[master] 9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+[master]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+[master]   FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+[master]   FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+[master]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[master]   ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.07 deg, alt -6.5 m, rudder 0.003, thrust [1346 -254] N - flies the circuit, one engine cut
+[master]   ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+[master]   ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.4, hdg -0.09 deg, alt -5.9 m, rudder 0.034, thrust [-270 576 576] N - flies the circuit, one engine cut
+[master]   ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+[master]   ok    four      cut  2: beta 6.14 deg, r 7.16 deg/s, roll 9.5, hdg 1.61 deg, alt -3.1 m, rudder 0.225, thrust [473 473 -307 473] N - flies the circuit, one engine cut
+[master]   ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+[master] FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[master] GATE ENGCONFIG: FAIL
+[master] (exit code 1)
+[master] 
+[master] ──────── summary ────────
+[master] BENCH     PASS   102.2 s
+[master] CONTRACTS PASS    56.8 s
+[master] ENGCONFIG FAIL   292.1 s
+[master] total            451.1 s
+[master] wall             292.1 s  (jobs 2)
+[master] 
+[master] BATTERY: FAIL — never deliver red.

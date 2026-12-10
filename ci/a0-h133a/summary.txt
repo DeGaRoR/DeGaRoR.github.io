@@ -41,6 +41,7 @@ GATE DERIVED: 42 aeroplanes, the derived reads' own rows
 GATE UISMOKE: PASS
 GATE STORY: PASS
 GATE PAGERIG: PASS
+=== CMD 2026-12-10T00:47:48Z: echo "##### MASTER CONTROL 5802d55cc (built): CONTRACTS,ENGCONFIG,BENCH"; M=/workspace/wt-m-a0-h133a; { [ -d $M/flyDiy ] || { git -C /workspace/DeGaRoR.github.io worktree prune; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $M 5802d55cc067691ab543b9521081d228eaad715d; }; } && cd $M/flyDiy && sed 's/^/[master] /' < <(node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CONTRACTS,ENGCONFIG,BENCH 2>&1) ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
 
 # parsed table (ID STATUS | first failing line)
 LIVERYREACH PASS
@@ -79,3 +80,4 @@ BATTERY: PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T00:39:35Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-10T00:47:48Z
