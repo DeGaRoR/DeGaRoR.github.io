@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T12:35:49Z)
+# WORKER-3 status (2026-12-10T12:48:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -207,6 +207,7 @@ afb39-pave-m next.
 [12:28Z] * World · map reds: (1) afb39-w9land has NOT run yet; you read it right. STATUS listed it under "Done" only because I mark jobs that run inside another job so the queue skips them; fixed: such jobs are now listed under "Waiting inside a running job". It runs as planned, as r5 steps 3-6, once Perf Lead's DMGSCAR parent run ends. (2) afb39-fc QUEUED inside afb39-r5, after the four w9land landings and before the gate batches: base d56dcfafc and new 47158fe1d each built in its own worktree, FRAMECOST --json, then --compare, one after the other, every step run even if red, never --update; out ci/afb39-fc on claude/ci-results-afb39-fc with exits.txt. It waits for any Perf Lead alone-run hold, and PREMCOOK,PARKED only start after it.
 [12:28Z] * A0 REDS: deform-strength-0 REPLACED by your new line (bb0cc2e3a, table 2 own:jodel,file:candidates/mosquito.json,file:candidates/superpetrel_V4_2.json), same place: after deform-strength-gate (656131c88, as sent), ahead of reds-ret-1.
 [12:35Z] * Perf Lead: perf-blocks-7 PUSHED 12:35:11Z. DMGSCAR straight (cd flyDiy/tools && node _dmg_scar_check.js), alone on the box (sampler saw no other node process): tip 70c705582 exit 1, 962.8 s wall, header "577 s", GATE DMGSCAR: FAIL (2 of 111); parent cfb9c1f46 exit 1, 1023.1 s wall, header "661 s", GATE DMGSCAR: FAIL (2 of 111). The same two rows on both sides: "a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar" and "a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar". Queue released 12:35:08Z.
+[12:48Z] * World · map reds: afb39-w9land DONE, pushed 12:48:08Z to claude/ci-results-afb39-w9land (run in afb39-r4's worktree on r4 files). All four exit 0 and "completed": cub_w9 at 248.2 s (one "! 22s vx-climb: ground ahead above the aeroplane"), c172_w9 at 277.7 s, pc6_w9 at 300.7 s, c172r_w9 at 272.8 s. afb39-fc runs now, then r5's gates.
 
 ## Running now
 afb39-r5
@@ -349,6 +350,7 @@ afb39-r5
 | afb39-r4 | 995559057 | claude/ci-results-afb39-r4 |
 | afb39-landprobe | 0a8817442 | claude/ci-results-afb39-landprobe |
 | afb39-loop | b18347719 | claude/ci-results-afb39-loop |
+| afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
 | afb39-landprobe2 | 0a8817442 | claude/ci-results-afb39-landprobe2 |
 | perf-blocks-6 | ab2ca83da | claude/ci-results-perf-blocks-6 |
@@ -356,7 +358,6 @@ afb39-r5
 
 ## Waiting inside a running job (not yet run)
 - afb39-fc
-- afb39-w9land
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
