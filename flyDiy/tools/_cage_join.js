@@ -183,6 +183,26 @@ function cageWingStationCut(xLE, ENV) {
          `wing (the fore / aft row)`;
 }
 
+// THE TAIL'S CUTS SPEAK (P1; pure since TAIL-ENV, for GATE JOIN): one line for each measured value the flown envelope
+// cuts, by the core's own limits for THIS tail (CORE.genTailEnv, what clampSpec cuts by). CORE null: nothing is said.
+// (G3503: a wing drawn past the wing envelope's span is a big aeroplane's, and its tail the big envelope's - by the span
+// ASKED; the core's genBig reads the span FLOWN)
+function cageTailCuts(P, M, CORE) {
+  const out = [], ENV = CORE ? CORE.genTailEnv(+P.wgSpan > CORE.GEN_WING_ENVELOPE.span[1], +P.tailDrawn) : null;
+  if (ENV) for (const [key, unit] of [['hSpan', 'm'], ['hChord', 'm'], ['vHeight', 'm'], ['vChord', 'm'],
+      ['elevChord', ''], ['rudChord', ''], ['hTaper', ''], ['vTaper', '']]) {
+    const v = M[key], r = ENV[key];
+    if (!(v > 0) || !r) continue;
+    // (G3801: a V from the booms flies its own panels - ivS on the reach the booms or ivReach give - and the
+    // tip-to-tip hSpan is a reading, not what the frame builds: an outward one's runs past the stab envelope)
+    if (key === 'hSpan' && typeof M.ivAngle === 'number' && M.ivAngle >= 20) continue;
+    if (v < r[0] - 1e-9 || v > r[1] + 1e-9)
+      out.push(`tail: the drawn ${key} ${v.toFixed(3)}${unit} is outside the flown envelope ` +
+               `${r[0]}–${r[1]}${unit} and flies clamped — the drawn tail is not the flown tail`);
+  }
+  return out;
+}
+
 // G185: the SECOND plane, from its own rows — the fields of the first plus
 // its position band, cabane height, stagger, nudge and its own controls
 function cageJoinPlane2(P, T) {
@@ -1365,7 +1385,7 @@ function cageSurfHinge(pts, surf, opts) {
 }
 
 if (typeof module !== 'undefined' && module.exports)
-  module.exports = { cageJoinSpec, cageWingCuts, cageWingStationCut, CAGE_JOIN_ENGINES, CAGE_JOIN_PROP_MATS, CAGE_JOIN_FIXED,
+  module.exports = { cageJoinSpec, cageWingCuts, cageWingStationCut, cageTailCuts, CAGE_JOIN_ENGINES, CAGE_JOIN_PROP_MATS, CAGE_JOIN_FIXED,
                      VIEW_STATE, VIEW_KEEP, cageSurfHinge, cageSurfLine, cageSurfPlane, cagePartMatch };
 // the pure hinge trio for a page that loads the layer without a mount (the
 // headless poser reads them off the window in the browser bench)
@@ -2238,26 +2258,8 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
           if (M.Sv > 0 && M.vHeight > 0) M.vChord = (TBj ? M.Sv / 2 : M.Sv) / M.vHeight;
           // THE CLAMPS SPEAK (P1, the G206.3 lesson): a measured value the
           // flown envelope cuts is said, never cut in silence. The envelope
-          // is the spec's own (GEN_TAIL_ENVELOPE, one home, clampSpec reads
-          // the same numbers).
-          // (G3503: a wing drawn past the wing envelope's span is a big aeroplane's, and its tail the big envelope's -
-          // the core's genBig rule)
-          const ENV0 = (typeof GEN_TAIL_ENVELOPE !== 'undefined') ? GEN_TAIL_ENVELOPE : null;
-          const ENV = ENV0 && ENV0.big && typeof GEN_WING_ENVELOPE !== 'undefined' && +P.wgSpan > GEN_WING_ENVELOPE.span[1]
-            ? Object.assign({}, ENV0, ENV0.big) : ENV0;
-          if (ENV) for (const [k, key, unit] of [['hSpan', 'hSpan', 'm'], ['hChord', 'hChord', 'm'],
-              ['vHeight', 'vHeight', 'm'], ['vChord', 'vChord', 'm'],
-              ['elevChord', 'elevChord', ''], ['rudChord', 'rudChord', ''],
-              ['hTaper', 'hTaper', ''], ['vTaper', 'vTaper', '']]) {
-            const v = M[k], r = ENV[key];
-            if (!(v > 0) || !r) continue;
-            // (G3801: a V from the booms flies its own panels - ivS on the reach the booms or ivReach give - and the
-            // tip-to-tip hSpan is a reading, not what the frame builds: an outward one's runs past the stab envelope)
-            if (k === 'hSpan' && typeof M.ivAngle === 'number' && M.ivAngle >= 20) continue;
-            if (v < r[0] - 1e-9 || v > r[1] + 1e-9)
-              ERRS.push(`tail: the drawn ${key} ${v.toFixed(3)}${unit} is outside the flown envelope ` +
-                        `${r[0]}–${r[1]}${unit} and flies clamped — the drawn tail is not the flown tail`);
-          }
+          // is the spec's own (genTailEnv, one home: clampSpec cuts by it).
+          ERRS.push(...cageTailCuts(P, M, typeof genTailEnv === 'function' ? { genTailEnv, GEN_WING_ENVELOPE } : null));
         }
       }
     }

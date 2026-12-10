@@ -321838,6 +321838,16 @@ TRAP: a new dial read by `castOf` must go into `CAST_KEYS` and into the planting
 THE GUARD: a shape a batch does not hold is left out, counted in `stat().noShape` and said once in the console; it should stay 0.
 GATE COVER row 20: every change of rung against a ring that began there, a half-planted cell, a crash scar, ten changes without a leak, and the fault put back. No count in FRAMECOST moved.
 
+## THE GARAGE CUTS A DRAWN TAIL BY THE CORE'S OWN LIMITS (tail-env-1, * Planes · seaplanes, 10 Dec 2026)
+The bench refused the stock Super Petrel (row 41) before any test: "CANNOT MEASURE THIS BUILD, the drawn vTaper 0.235 is outside the
+flown envelope 0.35-1 and flies clamped". Not true: the core flies a tail marked "as drawn" (tail.drawn) down to a taper of 0.15
+(GEN_TAIL_ENVELOPE.drawnTaperLo), the join's list read the plain 0.35. ONE HOME NOW: genTailEnv(big, drawn) in 60_gen_spec.js gives a
+tail's limits, clampSpec cuts the tapers by it and the join's cageTailCuts (pure, _cage_join.js) says the cuts by it. Nothing flown
+moves; a 0.235 fin NOT marked "as drawn" is still refused. GATE JOIN's TAIL-ENV rows: 8 limits x small / big x drawn / not, 272
+probes, the garage's word against the core's cut (with the old rule 16 disagree). NOT IN IT: how "big" is decided (the garage by the
+span asked, the core by the span flown). The Petrel is now MEASURED, not certified: its wing breaks before 5.7 g and its three tanks
+do not fit (both seen in the game behind the refusal).
+
 ## THE PROPELLER HINTS SAID COARSER WHERE FINER HELPS (prop-advice-1, * Planes · seaplanes, 10 Dec 2026)
 Four hints told a player short of climb or stuck at the hump to fit "a coarser propeller", which makes both worse: the bench's
 water take-off (benchHydroVerdict), its "Cannot fly a circuit" issue and fix, and the plaque's climb row. They now say "a finer
