@@ -44,6 +44,11 @@ GATE OPENORDER: FAIL (3)
 GATE OPENORDER [shard 2/4]: 36 rows
   FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
 GATE OPENORDER: FAIL (1)
+=== CMD 2026-12-10T18:52:56Z: cd flyDiy && s=$(date +%s); node --max-old-space-size=8192 tools/_openorder_check.js --verbose --shard=3/4 > ../ci/garage-open-order-2/shard3.log 2>&1; e=$?; echo "EXIT $e after $(( $(date +%s) - s )) s" >> ../ci/garage-open-order-2/shard3.log; tail -40 ../ci/garage-open-order-2/shard3.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+GATE OPENORDER [shard 3/4]: 36 rows
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+GATE OPENORDER: FAIL (2)
 
 # parsed table (ID STATUS | first failing line)
 BUILD FAIL (1) | FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
@@ -62,8 +67,10 @@ OPENORDER FAIL (direct) 3 rows (the engine layer's clearing taken out)
 OPENORDER FAIL (direct) (3) | FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
 OPENORDER FAIL (direct) (3) | FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
 OPENORDER FAIL (direct) (1) | FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+OPENORDER FAIL (direct) (2) | FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T17:37:05Z
 === CMD exit=0 2026-12-10T17:48:52Z
 === CMD exit=0 2026-12-10T18:10:28Z
 === CMD exit=0 2026-12-10T18:30:51Z
+=== CMD exit=0 2026-12-10T18:52:56Z

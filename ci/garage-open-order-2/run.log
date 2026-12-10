@@ -1114,3 +1114,37 @@ GATE OPENORDER [shard 2/4]: 36 rows
 GATE OPENORDER: FAIL (1)
 SHARD 2/4: 1 of 4 heavy jobs
 EXIT 1 after 1322 s
+=== CMD exit=0 2026-12-10T18:52:56Z
+=== CMD 2026-12-10T18:52:56Z: cd flyDiy && s=$(date +%s); node --max-old-space-size=8192 tools/_openorder_check.js --verbose --shard=3/4 > ../ci/garage-open-order-2/shard3.log 2>&1; e=$?; echo "EXIT $e after $(( $(date +%s) - s )) s" >> ../ci/garage-open-order-2/shard3.log; tail -40 ../ci/garage-open-order-2/shard3.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+GATE OPENORDER [shard 3/4]: 36 rows
+  the page up, 219 s
+    103 Christen Eagle after the page's own: 40 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 50 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 33 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 72 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 54 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 56 s, 0 errors, 12 layers drawn
+    109 PA-28 Cherokee after Garage Touring Prototype: 60 s, 0 errors, 12 layers drawn
+    110 Pipistrel Starter after PA-28 Cherokee: 45 s, 0 errors, 12 layers drawn
+    111 Risen after Pipistrel Starter: 57 s, 0 errors, 11 layers drawn
+  PASS 111 Risen: the same after Pipistrel Starter and after Risen
+  PASS 110 Pipistrel Starter: the same after PA-28 Cherokee and after Risen
+  PASS 109 PA-28 Cherokee: the same after Garage Touring Prototype and after Pipistrel Starter
+  PASS 108 Garage Touring Prototype: the same after Chinook STOL and after PA-28 Cherokee
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+         errors.0: absent | "prop: through the body (3 points), through the rod boom (59 mm of blade past it)"
+         drawn.eng.lo.1: 0.1605 | 0.0825
+         drawn.eng.hi.1: 1.3581 | 1.2801
+         spec.engines.0.y: 1.1148844903082218 | 1.0368844903082217
+  PASS 106 Spitfire (WIP): the same after Mini-Max and after Chinook STOL
+  PASS 105 Mini-Max: the same after Lazair and after Spitfire (WIP)
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: 0.1353 | 0.0493
+         drawn.eng.hi.1: 1.1887 | 1.1027
+         spec.engines.0.y: 1.2532839796185022 | 1.1672839796185022
+         spec.engines.1.y: 1.2532839796185022 | 1.1672839796185022
+  PASS 103 Christen Eagle: the same after the page's own and after Lazair
+  1131 s
+GATE OPENORDER: FAIL (2)
+SHARD 3/4: 1 of 4 heavy jobs
+EXIT 1 after 1131 s
