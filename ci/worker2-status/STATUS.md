@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:46Z
+# WORKER-2 status, 2026-12-10 13:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -24,6 +24,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-certkeys-fri (A0 REDS, before Friday's landing): beside the queue in /workspace/ck (flyDiy-only sparse clone at 0bbf58d32), starts right after a0-162-fc; push every 10 min + end
 - reds-certkeys-7dec (A0 REDS): the same way, after reds-d56-2 is done (and after certkeys-fri)
 - ORDER until Fri 10:00 (A0 Integration): 1 Assist landings + Perf Lead ROUNDTRIP/DMGSCAR (cover fix) 2 reds-certkeys-fri 3 Pilot's taxi-4 set (~17:00Z, next after the running job) 4 the rest as queued; bench-sweep and the baseline after taxi-4
+- garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
