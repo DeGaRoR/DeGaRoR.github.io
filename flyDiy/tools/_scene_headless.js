@@ -16,7 +16,9 @@
 //     opts   { over, level (2), step ('crease'), garage (window.GARAGE_SPEC
 //              value, e.g. an IFR wing-tank spec), layers (exclusion set),
 //              resolved (() => the built spec, the game's GARAGE_SPEC.resolved),
-//              inGame (CAGE_IN_GAME for the build: the layers read the game's spec) }
+//              inGame (CAGE_IN_GAME for the build: the layers read the game's spec),
+//              sit ({ y, pitch }: the scene stands on a lifted, pitched parent, as the game's edSit holds it in the room;
+//              absent, it is its own root as before) }
 //
 // The context is built ONCE per process and reused: the layers keep their
 // own module state (group disposal, caches keyed on the airframe object)
@@ -232,6 +234,7 @@ function sceneBuild(spec, opts) {
                                    level: opts.level == null ? 2 : opts.level });
   const FS = (CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
   const scene = new C.THREE.Scene();
+  if (opts.sit) { const sit = new C.THREE.Group(); sit.position.y = +opts.sit.y || 0; sit.rotation.x = +opts.sit.pitch || 0; sit.add(scene); sit.updateMatrixWorld(true); }   // WS-260b
   const errors = C.errors.slice();
   const stat = { textContent: '' };
   // CABIN-CRAFT (opt-in, opts.ms): THE SHEET THE PAGE'S LAYERS READ. The editor's build publishes its subdivided sheet
