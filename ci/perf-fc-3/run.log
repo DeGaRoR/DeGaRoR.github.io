@@ -10,3 +10,20 @@ build base exit 0 (in the working tree, not committed)
   HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
 GATE FRAMECOST: FAIL (20)
 framecost base exit 1
+remote: 
+remote: Create a pull request for 'claude/ci-results-perf-fc-3' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-perf-fc-3        
+remote: 
+=== CMD exit=0 2026-12-10T10:22:20Z
+=== CMD 2026-12-10T10:22:20Z: P=$PWD; O=$P/ci/perf-fc-3; W=/workspace/wt-fc3-own; [ -d $W ] || git worktree add -f --detach $W 49eeeb9374fb3dad4a80196ca490969b3571ccf2 >/dev/null 2>&1; git -C $W checkout -q -f --detach 49eeeb9374fb3dad4a80196ca490969b3571ccf2; echo "own tree $(git -C $W rev-parse HEAD)"; cd $W && node --max-old-space-size=6000 flyDiy/tools/build.js > $O/build_own.txt 2>&1; echo "build own exit $? (in the working tree, not committed)"; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $O/fc_own.json > $O/framecost_own.txt 2>&1; e=$?; tail -8 $O/framecost_own.txt; echo "framecost own exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-3
+own tree 49eeeb9374fb3dad4a80196ca490969b3571ccf2
+build own exit 0 (in the working tree, not committed)
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  census -> /workspace/wt-job-perf-fc-3/ci/perf-fc-3/fc_own.json
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  ratchet down: 77 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+  ALLOWED: 93 rises admitted by the ALLOW list
+  wall 314.4 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (20)
+framecost own exit 1
