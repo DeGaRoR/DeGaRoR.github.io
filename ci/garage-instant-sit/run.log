@@ -127,3 +127,6 @@ GATE INSTANT: FAIL (4 row(s) differ)
   4 row(s) differ
 GATE INSTANT: FAIL (4 row(s) differ)
 ===== EXIT 1 2026-12-10T04:40:39Z
+===== CMD 3/4 2026-12-10T04:40:41Z: set -o pipefail; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=1 --only=INSTANT 2>&1 | tee /workspace/wt/ci/garage-instant-sit/3-INSTANT.log
+Terminated
+===== EXIT 143 2026-12-10T04:44:10Z

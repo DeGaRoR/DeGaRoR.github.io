@@ -1,5 +1,2 @@
 
-== 1-control-0dc930368.log
-
-== 2-check-dd65633d9.log
-
+NOTE: steps 3 (INSTANT, cut while running: its partial log has no verdict) and 4 (INSTANTREL, not run) were dropped by Garage; see STOPPED.txt

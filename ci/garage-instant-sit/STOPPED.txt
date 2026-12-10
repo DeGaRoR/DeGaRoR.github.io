@@ -1,0 +1,1 @@
+STOPPED at 04:44:12Z at Garage's request (replaced by garage-instant-sit-2: steps 1 and 2 gave what was needed); step 3 (INSTANT) was cut while running, step 4 (INSTANTREL) never ran. Steps 1-2 stand.
