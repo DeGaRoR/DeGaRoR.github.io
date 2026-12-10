@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T11:07:01Z)
+# WORKER-3 status (2026-12-10T11:10:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -188,22 +188,24 @@ afb39-pave-m next.
 [11:02Z] * Perf Lead: perf-dots-3's WATER had already run (10:51Z, FAIL (1), pushed) before this came. JOB perf-blocks-5 (claude/perf-lead-blocks-5 c88819b98, built uncommitted) started 11:02Z out of band (perf first), beside afb39-r4's gate batch (2 jobs) because stopping that batch mid-gate would time it out. COVER,COVERGROW,COVERBLOCKS with --jobs=nproc-1 (3) -> tip.log; pushed as soon as the verdicts are in, every failing line whole. Any red -> the same gate on cfb9c1f46 (built, own worktree) -> parent_<GATE>.log side by side (COVERGROW/COVERBLOCKS are not registered on cfb9c1f46, so only COVER can be compared there).
 [11:04Z] * World · map reds: JOB afb39-loop (claude/afb39-landprobe b18347719) set inside afb39-r4 after its gate batch a (PREMRASTER, the last of the 8, running) and before batch b. New worktree N at b18347719, built (nothing committed); cmd1 (c172r w20 -2,-3.4 -> flights/c172r_w20_b.csv) and cmd2 (c172r w20 2,3.4 -> c172r_w20_a.csv) side by side in N/flyDiy; each full output + csv pushed to claude/ci-results-afb39-loop as it ends. afb39-w9land gets a 4th landing after the three: c172r on w9 (flights/c172r_w9.csv).
 [11:07Z] * World · map reds: afb39-r4 gate batch a pushed: PASS STRIPSURF, MAPBAKE, PREMISES, CONTRACTS. FAIL SCENERYED (1): "20b ...Metlakatla put back under 2500 ms (3379 ms ...)". FAIL PREMRASTER: "the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.98 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)". NO VERDICT PREMCOOK and PARKED: both ETIMEDOUT (30 min) - the box was loaded by your landprobes and three Perf Lead jobs run beside, my doing. Both rerun at the end of r4 (after the w9 landings), on their own.
+[11:10Z] * World · map reds: afb39-r5 STARTED 11:10:08Z on 0db174073. No r4 gate batch was running when your job came (r4 was in its loop probe, before batch b), so: afb39-loop DROPPED (both C172R flights killed ~1.5 min in; cut logs pushed to claude/ci-results-afb39-loop); afb39-r4 DROPPED after step 3 (batch a, already reported, is its last result; final push 11:10:31Z). r5 order: step 1 cooks+tree, step 2 your four loopprobe flights (two at a time; perf-blocks-5 of Perf Lead still runs beside, it went first), then afb39-w9land (cub, c172, pc6, c172r) in r4's worktree on r4's files, then the gates with --jobs=1 --verbose: PREMCOOK,PARKED alone (it waits until no other gate run or flight is on the box), then PREMISES..MAPBAKE, then TAKEOFF..DESTTO, then CONTACT,TERRAINMATCH,STAGES. reds-d56-3 follows r5.
 
 ## Running now
-afb39-r4
+perf-blocks-5
 
 ## Queue, in run order
-1. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-2. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
-3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-4. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-5. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-6. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-7. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-8. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
-9. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
-10. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
-11. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. afb39-r5 - claude/afb39-r5-probe (0db174073)
+2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+3. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
+4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+6. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+7. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+8. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+9. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
+10. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
+11. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
+12. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -318,6 +320,7 @@ afb39-r4
 | perf-row25-1 | fcf331c25 | claude/ci-results-perf-row25-1 |
 | perf-row25-2 | 3a26480aa | claude/ci-results-perf-row25-2 |
 | pilot-taxi4-c-x | ddb189203 | claude/ci-results-pilot-taxi4-c-x |
+| afb39-r4 | 995559057 | claude/ci-results-afb39-r4 |
 | afb39-landprobe | 0a8817442 | claude/ci-results-afb39-landprobe |
 | afb39-loop | b18347719 | claude/ci-results-afb39-loop |
 | afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
