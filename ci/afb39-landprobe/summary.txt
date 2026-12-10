@@ -1,0 +1,18 @@
+== cmd1
+cmd1: cd /workspace/wt-lpM/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_master c172 HOME 3,2.6 0
+cmd1 exit: 0 10:42:00
+t 0.00 ROLL thr 0.00 brake 0.00 V 0.00 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+PROPELLER STRUCK {"eng":0,"what":"ground","t":24.6833333332917} noseAt {"t":24.48333333329235,"what":"prop","surf":"soft","bite":0.0015689066927815887,"tier":4} | t 14.67 ROLL thr 1.00 brake 0.00 V 23.77 wheels 2 engines [{"run":false,"seized":true,"key":"both"}] at -5.2,31.4,528.9
+t 15.43 ABORT thr 1.00 brake 0.00 V 22.95 wheels 2 engines [{"run":false,"seized":true,"key":"both"}]
+t 43.98 STOPPED thr 0.00 brake 0.00 V 0.39 wheels 3 engines [{"run":false,"seized":true,"key":"both"}]
+flight ended rejected-takeoff at 44 struck 14.666666666666666
+
+== cmd2
+cmd2: cd /workspace/wt-lpM/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_master builds/cessna172r_2026-11-08.json HOME 3,2.6 0
+t 0.00 ROLL thr 0.00 brake 0.00 V 0.00 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 13.38 ABORT thr 1.00 brake 0.00 V 17.37 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+
+== cmd3
+cmd3: cd /workspace/wt-lpN/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_new c172 w20 -2,-3.4 1
+t 0.00 TAXI thr 0.00 brake 0.00 V 0.00 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+

@@ -1,0 +1,14 @@
+job: afb39-landprobe
+ref: claude/afb39-landprobe
+sha: 0a8817442539da82c9ec8a619d129bdacd97cda2
+master (worktree M): d56dcfafcf42e709241b632a65d136eeb8316d73, no build
+nproc: 4
+node: v22.23.5
+place: inside afb39-r4, after its step 2 flights, before its gates (map reds' own time)
+start: 2026-12-10T10:40:00Z
+N build (cd flyDiy && node tools/build.js) exit 0
+cmd1: cd /workspace/wt-lpM/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_master c172 HOME 3,2.6 0
+cmd3: cd /workspace/wt-lpN/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_new c172 w20 -2,-3.4 1
+cmd2: cd /workspace/wt-lpM/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_master builds/cessna172r_2026-11-08.json HOME 3,2.6 0
+cmd1 exit: 0 10:42:00
+out: claude/ci-results-afb39-landprobe (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
