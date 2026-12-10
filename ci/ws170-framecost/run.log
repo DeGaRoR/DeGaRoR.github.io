@@ -8,3 +8,7 @@ total            386.9 s
 BATTERY: FAIL — never deliver red.
 ##### step 1 exit: 1
 ##### step 2/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=FRAMECOST > /tmp/claude-0/s/289104190658/scratchpad/ci/ws170-framecost/branch.log 2>&1; rc=$?; tail -3 /tmp/claude-0/s/289104190658/scratchpad/ci/ws170-framecost/branch.log; exit $rc
+total            369.5 s
+
+BATTERY: FAIL — never deliver red.
+##### step 2 exit: 1
