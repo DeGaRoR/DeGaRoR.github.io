@@ -862,3 +862,14 @@ total            283.7 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T12:41:59Z
+===== 12/13 2026-12-10T12:42:03Z STORAGE on the built commit
+=== STORAGE ===
+95 checks
+GATE STORAGE: PASS
+
+──────── summary ────────
+STORAGE   PASS     3.4 s
+total              3.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T12:42:06Z
