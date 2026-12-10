@@ -419,3 +419,5 @@ wall             959.2 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ##### step 2 exit: 1
+##### step 3/3: bash /tmp/claude-0/s/289104190658/scratchpad/pl_hold2.sh; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ARCHETYPES
+##### HELD 08:16:27: perf-row25-2 (Perf Lead, A0: nothing else running) runs here, between batch 2 and batch 3 of this job
