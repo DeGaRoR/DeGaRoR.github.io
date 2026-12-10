@@ -1,0 +1,4 @@
+job: fleet-dry-2 (Planes · fleet fixes; GPU-slot try-out; replaces the fleet-dry retry, whose first try at 5d608b74a ended BAD at 13:32Z) - side worktree /workspace/wt-gis; no build; output folder /workspace/fleet-dry-2
+ref: 5148143d0c002f992b5220ac17588e2be3e5bc2e (parent 99a97bb1be8134d12355da5dd168d708c3c15c42)
+browser: CHROME=/opt/pw-browsers/chromium (the job's glob /opt/pw-browsers/chromium-*/chrome-linux/chrome matches nothing here; this is playwright's headless Chromium, software GL); my limit: until 15:13Z (5262 s), the deadline 15:15Z
+start: 2026-12-10T13:45:18Z; load 6.85 6.95 6.65

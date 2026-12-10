@@ -1,0 +1,99 @@
+{
+ "when": "2026-12-10T13:45:18.578Z",
+ "repo": "/workspace/wt-gis",
+ "list": "102",
+ "soft": true,
+ "short": true,
+ "runs": [
+  {
+   "mode": "steer",
+   "start": {
+    "x": 494.44570390443585,
+    "y": 28.893480978348933,
+    "z": 912.4919218804804,
+    "hdg": -2.4259922199031507,
+    "wind": [
+     -0.3770310312251396,
+     0,
+     -0.14988644066444212
+    ],
+    "why": null,
+    "kg": 1267.8176379091615,
+    "members": 465,
+    "worker": true,
+    "brokenAtStart": 0,
+    "setAtStart": 0,
+    "engines": [
+     true
+    ],
+    "build": "56dc2ce6a7f8",
+    "core": "87c5ce51c6b0"
+   },
+   "brokenFirst": [],
+   "brokenEnd": [],
+   "end": {
+    "t": 1.017,
+    "thr": 0.328,
+    "dr": 0,
+    "de": 0.313,
+    "V": 0.188,
+    "turned": -0.047,
+    "yaw": -0.045,
+    "finSlip": 0.661,
+    "finSide": 0.006,
+    "m": 0.063,
+    "up": 0.007,
+    "on": 3,
+    "rpm": [
+     1344
+    ],
+    "broken": 0,
+    "set": 0,
+    "why": null,
+    "cert": true
+   },
+   "rows": 62,
+   "maxTurned": 0.047,
+   "shown": {
+    "card": null,
+    "structural": {
+     "damaged": false,
+     "broken": 0,
+     "separated": [],
+     "why": null
+    },
+    "damage": null,
+    "over": false,
+    "manual": true
+   }
+  }
+ ],
+ "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "bootS": 195,
+ "tile": "#102BeaverF-PGAROriginalLoadFiche",
+ "meta": {
+  "newPlane": {
+   "class": "n23",
+   "mission": "cargo",
+   "engArch": "nose",
+   "engType": "radial",
+   "body": "box",
+   "booms": "lofted",
+   "wing": "high",
+   "planform": "rect",
+   "bracing": "struts",
+   "gear": "tail",
+   "tail": "conv",
+   "fin": "straight",
+   "seats": "side",
+   "top": "cabin",
+   "bays": 2,
+   "canopy": "screen",
+   "material": 3,
+   "colour": 16052970
+  },
+  "name": "Beaver",
+  "reg": "F-PGAR"
+ },
+ "pressed": "edRoll: Fly"
+}
