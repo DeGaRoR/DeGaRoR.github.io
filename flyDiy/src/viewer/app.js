@@ -16599,6 +16599,7 @@
     // the cage build comes back up if the editor has ever booted (G65), and
     // the roll-out button re-reads the certificate
     showCage = !!window.CAGE_UI && curKey === 'gen';
+    sitOnFloor();       // WS-260b: the editor's aeroplane on the floor just placed (before applyStand's republish)
     // G2750 (the user: "Overlay persists in the garage. I don't think it should."): the frame/overlay is a FLIGHT view;
     // the shed starts covered (the roll-out shot and the bench's live test show the model with showCage off)
     skinMode = 0;
@@ -18573,6 +18574,20 @@
     const bb = new THREE.Box3().setFromObject(edSitP);
     if (isFinite(bb.min.x) && isFinite(bb.max.x))
       bb.getCenter(edTarget);
+  }
+  // WS-260b: THE EDITOR'S AEROPLANE FOLLOWS THE FLOOR. A spec commit (the nose tank's capacity written back, a weight) puts
+  // the flown model back on the stand and the floor under ITS wheels (enterGarage: groundY), and only an editor build
+  // placed the cage: it stood where the commit before had the floor until the next build (the Cub: 0.06-0.19 mm, GATE
+  // INSTANT's halfW, roofY, noseDroop, dashBack). A lift only: the pitch is the gear layer's, which no commit moves; the
+  // orbit's centre goes with it, and the craft frame is measured again from the mount (CAGE_UI.sitMoved)
+  function sitOnFloor() {
+    const G = window.CAGE_GEAR;
+    if (!showCage || !G) return;
+    const y = groundY - (+G.gy || 0), dy = y - edSit.position.y;
+    if (!dy || !Number.isFinite(dy)) return;
+    edSit.position.y = y; edTarget.y += dy;
+    edSit.updateMatrixWorld(true);
+    if (window.CAGE_UI && window.CAGE_UI.sitMoved) window.CAGE_UI.sitMoved();
   }
   // Every editor rebuild re-places the build AND invalidates its certificate:
   // the numbers on the plaque were measured off an aeroplane that no longer

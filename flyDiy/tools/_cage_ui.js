@@ -5091,6 +5091,18 @@ function republishCrew(holes = true) {
     if (holes && A.aeroSetHoles) A.aeroSetHoles(THREE, crew ? (C.holes || null) : null);
   } catch (e) { console.error('republish: crew', e); }
 }
+// WS-260b: the room lifted the mount outside a build (app.js sitOnFloor): the craft frame from where it stands now, as a
+// build measures it (else every world-read of the skin's craft space is off by the lift, and the next repaint is a build)
+function sitMoved() {
+  if (CRAFT_KEY == null || craftKey() === CRAFT_KEY) return;
+  const A = AK();
+  if (!A || !A.aeroSetCraft) return;
+  const mnt = (window.CAGE_JOIN && window.CAGE_JOIN.mount && window.CAGE_JOIN.mount()) || window.CAGE_UI_SCENE;
+  if (!mnt) return;
+  mnt.updateWorldMatrix(true, false);
+  A.aeroSetCraft(THREE, mnt.matrixWorld, { lateral: 'x', along: 'z', up: 'y', aft: true });
+  CRAFT_KEY = craftKey();
+}
 function republish() {
   republishCrew();
   try { applyWeather(); } catch (e) { console.error('republish: weather', e); }
@@ -6842,7 +6854,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, build, buildCg, releaseFlush: releaseFlushAll, sliceFlush, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)
