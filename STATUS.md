@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T06:07:27Z)
+# WORKER-3 status (2026-12-10T06:09:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -136,6 +136,7 @@ afb39-pave-m next.
 [06:05Z] * Planes: JOB planes-arch-join (claude/planes-arch-probe 12086cebc, no build, 3 probe commands, all run whatever each does, push after each) queued last, after deform-damp4-1 (arrival order).
 [06:06Z] * World · map reds: afb39-pave-m DONE, pushed (master d56dcfafc built, pave_near.js exit 0, no error; ci/afb39-pave-m/pave_near.txt, 467 lines). VIEW stand total 3225938 tris, VIEW taxi total 3450220. Top meshes both views: strip:w2 (concrete) 1290576, strip:xw_rough (gravel) 780224; taxi adds strip:w3 (gravel) 217360; then road:r2 139380, r12 103224, r11 73568. afb39-taxi3 started.
 [06:07Z] A0 REDS: reds-caravan DROPPED (never run). JOB reds-caravan-after (0af88dba0, build, nothing committed) queued last, after planes-arch-join. VREF_LOG=/tmp/claude-0/s/289104190658/scratchpad/ci/reds-caravan-after/vref_after.jsonl (absent at start, only this job writes it); 13 gates in 3 batches (ARCHETYPES,PILOTMATRIX,WS109,FLIGHTQ,PILOTS / PILOTACT,DESTTO,UNIFY,GEN / ENGCONFIG,ALTIPORT,MISSIONFEAS,SKISARDENT) then ROUNDTRIP --jobs=1; push after each with run.log, summary and vref_after.jsonl.
+[06:09Z] * World · map reds: built files of 0119c79b8 NOT pushed. My standing WORKER-3 rule from A0 is "never commit built files you regenerate", and pushing them was refused here. Only A0 can lift that rule, by messaging WORKER-3 directly. For reference, taxi3's build (exit 0) changed 7 paths: M flyDiy/index.html, dev.html, sw.js, version.json, tools/flight_core.js; D flyDiy/career_core.2a5ef748.js; ?? flyDiy/career_core.73bd27b8.js. afb39-taxi3 goes on as sent (Pacific flights running).
 
 ## Running now
 afb39-taxi3
