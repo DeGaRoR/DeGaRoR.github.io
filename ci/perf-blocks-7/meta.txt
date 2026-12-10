@@ -20,3 +20,7 @@ attempt 1 of DMGSCAR tip CUT at 11:59:42: it started 11:42:01 in a 2 s gap betwe
 attempt 2: quiet from 12:02:00 (no node process for 60 s)
 dmgscar tip cmd: cd /workspace/wt-perf-blocks-7/flyDiy/tools && timeout -k 30 3600 node _dmg_scar_check.js
 dmgscar tip: exit 1, 962.8 s wall (12:02:00-12:18:03)
+dmgscar parent cmd: cd /workspace/wt-pb7p/flyDiy/tools && timeout -k 30 3600 node _dmg_scar_check.js
+dmgscar parent: exit 1, 1023.1 s wall (12:18:05-12:35:08)
+queue released 12:35:08
+end: 2026-12-10T12:35:08Z

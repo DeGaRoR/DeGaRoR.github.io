@@ -16,4 +16,10 @@ GATE DMGSCAR (577 s, 3 builds, the certificate stamped)
   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 GATE DMGSCAR: FAIL (2 of 111)
 
+== step 2: DMGSCAR on parent: dmgscar parent: exit 1, 1023.1 s wall (12:18:05-12:35:08)
+GATE DMGSCAR (661 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+
 attempt 2: no other node process seen (sampled every 30 s)
