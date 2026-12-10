@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 5cf2705fe5f9892a
+// body-sha256: 03e77353275d835b
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -31600,7 +31600,12 @@ function makePilot(sim, def, world, opts) {
     const needAt = s => {
       const g0 = gGrade, x = from.x + t[0] * s, z = from.z + t[1] * s;
       if (world && typeof world.terrainH === 'function') gGrade = (groundH(x + t[0] * 40, z + t[1] * 40) - groundH(x - t[0] * 40, z - t[1] * 40)) / 80;
-      const n = Math.min(runNeeded(), 0.7 * (from.len || 1100)); gGrade = g0; return n;
+      // ...AND THE ROLL'S. ROLL judges at 7 s what is left of the run and the stop from Vr OVER THE GROUND, HOLD's need is at the air speed:
+      // with 8 kt behind it the Beaver lined up at Plateau and Fishing Village and rejected both take-offs ('will not reach Vr', 148 m
+      // more of 589 left), 187 and 115 m of strip unused behind it. (1.15: the 2 s acceleration filter still short at 7 s.) Not capped:
+      // a strip too short for it is left from its end
+      const vr = A.VRot || 18, gs = Math.max(0, vr + ((sim.out && sim.out.windX) || 0) * t[0] + ((sim.out && sim.out.windZ) || 0) * t[1]), needRoll = 1.15 * 0.85 * (A.TORun ?? 500) * (gs / vr) ** 2 + stopDist(gs) + reserveOf();
+      const n = Math.max(Math.min(runNeeded(), 0.7 * (from.len || 1100)), needRoll); gGrade = g0; return n;
     };
     if (onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 &&
         (tightS ? (runAhead >= 0.75 * (from.len || 1100) || facingEnd) : (!trike && (runAhead >= need || facingEnd)))) {
@@ -32326,6 +32331,14 @@ function makePilot(sim, def, world, opts) {
     const taxi = (Vtgt) => {
       const brk0 = c.brake || 0;
       SV.taxi(Vtgt, taxiFF(), taxiCap());
+      // TAIL-DOWN TAXI (10 Dec, the new-aeroplane Beaver out of HOME): STOP's TAIL-DOWN BRAKING, IN THE TAXI. The governor braked it at 0.6
+      // from 8.2 m/s with the stick at 0.30: the pitch went +8.5 > 0 > -11 deg in 2 s, the propeller into the taxiway. A taildragger whose
+      // tail is coming up under the brakes (its attitude over the GROUND it stands on, led 0.35 s by its rate: at 0 deg it was already
+      // going over) eases them to 0.15 with the stick back until it is down again. Over the ground: a strip taxied downhill keeps its brakes
+      if (!trike && !sim.hydro && c.brake > 0.15) {
+        const gp = Math.atan2(world.terrainH(cg[0] + 2 * nose[0], cg[2] + 2 * nose[1]) - world.terrainH(cg[0] - 2 * nose[0], cg[2] - 2 * nose[1]), 4);
+        if (SV.th - gp + 0.35 * Math.min(0, SV.q) < (A.tailUpTh ?? 0.03)) { c.brake = 0.15; c.de = A.deBack ?? 0.8; }
+      }
       if (sim.hydro || !(Vtgt > 0.5) || brk0 > 0.01 || (c.brake || 0) > 0.01 || SV.Vg >= Vtgt) { ap.breakAwayT = 0; ap.breakAwayThr = 0; return; }
       if (SV.Vg < 0.2) ap.breakAwayT = (ap.breakAwayT || 0) + dt;
       else if (SV.Vg > 0.5) ap.breakAwayT = 0;
@@ -33223,7 +33236,11 @@ function makePilot(sim, def, world, opts) {
       // below): its wheel castors after the pivot and re-locks only on a straight track, so the 11 deg/s it was let go at
       // carried the 8-bay DC-3 on round past the take-off heading at HOME's hold and circled it 37 m off the centreline.
       // (Not the taxi's pivots: held there, the swing's end moved HOME's 49 deg corner exit and the tail met a billboard)
-      if (Math.abs(err) < 0.15 && r < (SWIV && ap.phase === 'LINEUP' ? 0.05 : 0.20) && Vg < (trike ? 1.8 : 1.0)) { c.brakeD = 0; return true; }
+      // TURN-STRAIGHT (10 Dec): A STEERED TAIL WHEEL'S TURN BEFORE THE HOLD ENDS INSIDE THE LINE-UP'S 4 DEG, THE SWING STOPPED. Let go at
+      // 9 deg with the wheel still broken out at 80 deg, the line-up swung 30 deg past and drove back: 62 m of Plateau (the user's
+      // Beaver), 60 s and a replan on Sand Bar's 151 m (the Cub), a broken tail at Plateau (the garage card's Beaver)
+      const fin = TWK === 1 && !trike && ap.phase === 'LINEUP' && ap.stopAfterLineup, eDone = fin ? 0.06 : 0.15;
+      if (Math.abs(err) < eDone && r < (fin || (SWIV && ap.phase === 'LINEUP') ? 0.05 : 0.20) && Vg < (trike ? 1.8 : 1.0)) { c.brakeD = 0; return true; }
       const slow = Vg < (A.pivotVg ?? 1.2);
       const near = Math.abs(err) < 0.45;                           // ~25 deg: the power off, the turn coasts in
       // the throttle walks up until the nose turns at ~20 deg/s, back down if the aeroplane starts to roll away
@@ -33239,7 +33256,7 @@ function makePilot(sim, def, world, opts) {
       const noseDown = thRest != null && th < thRest - 0.10;      // the tail coming up: no power
       // G1949: ON THE HEADING (within the 9 deg the end asks) the power stays off and the brakes stop it - a burst
       // there kept the Cub creeping at 1.2 m/s, never 'done', 6 m along a teardrop's diagonal (ISLAND-TOUR, Jumbo Mine)
-      if (Math.abs(err) < 0.15) { engage('TAXI', 'DE', 'SET', { dr: 0, de: trike ? (A.taxiDe ?? 0.30) : 0, thr: 0 }); c.brakeD = 0; c.brake = 0.6; c.da = groundAil(0, 0.25); return false; }
+      if (Math.abs(err) < (fin && r < 0.08 && Vg < 0.5 ? eDone : 0.15)) { engage('TAXI', 'DE', 'SET', { dr: 0, de: trike ? (A.taxiDe ?? 0.30) : 0, thr: 0 }); c.brakeD = 0; c.brake = 0.6; c.da = groundAil(0, 0.25); return false; }
       // near the heading the power comes off while the nose still swings, and back on (60 %) if it has stopped short
       const thr = (!slow || noseDown || (near && r > rT)) ? 0 : piv.thr;
       // the last 25 deg proportional (bang-bang there hunted +-4 deg about the heading for 60 s)
@@ -33249,8 +33266,8 @@ function makePilot(sim, def, world, opts) {
       // PIVOT-BREAKOUT (the user, 10 Dec, the Beaver's 180s at Plateau and Fishing Village, 24 m across): A STEERED TAIL WHEEL THAT
       // HAS NOT BROKEN OUT DRIVES A CIRCLE, IT DOES NOT PIVOT. Linked at ~30 deg (30_solver twLine: the pawl lets go past TW_SCOTT.arc,
       // 35) the Beaver went round on 12 m at full power; broken out the same turn takes 4 m. To the left the prop wash breaks
-      // it out in 0.4 s, to the right it took 10 s or never did. The stick eased forward takes the weight off the tail: 1.3 s, 4.1 m
-      // (scratch bvr/piv.js). Only once the aeroplane has rolled linked for pivLinkS, never with the tail already light (noseDown)
+      // it out in 0.4 s, to the right it took 10 s or never did. The stick eased forward takes the weight off the tail (GATE TDLINE
+      // B holds the turn's size). Only once the aeroplane has rolled linked for pivLinkS, never with the tail already light (noseDown)
       const twst = sim.out && sim.out.twState;
       if (TWK === 1 && twst && twst[0] === 0 && (Vg > 0.3 || (piv.stuckT || 0) > 2)) piv.linkT = (piv.linkT || 0) + dt; else if (twst && twst[0] === 1) piv.linkT = 0;
       const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 0.1);
@@ -33677,7 +33694,10 @@ function makePilot(sim, def, world, opts) {
           const drMaxG = 0.85 - 0.40 * clamp((Vg - 6) / 4, 0, 1);
           // a long straight (a backtrack) is taxied faster; the bend ahead
           // and the stop still govern through pathSpeed
-          const vMax = !(stripRough > 0) && L.sRem > 150 && Math.abs(L.ey) < 2 ? Math.min(A.taxiVFast ?? 8, 1.6 * taxiV) : taxiV;   // (STRIP-LANE: not on a rough strip)
+          // (TAIL-DOWN TAXI: ...and a taildragger's LONG straight is one with no bend in its next 90 m. Between HOME's two bends, 30 m apart,
+          //  the Beaver opened up to 8.2 m/s and braked at 0.6 for the second one)
+          const vFast = Math.min(A.taxiVFast ?? 8, 1.6 * taxiV), bendIn = d => { const P = ap.path.pts; for (let k = L.i; k < P.length && P[k].s - P[L.i].s < d; k++) if (Math.abs(P[k].kap) * vFast * vFast > 1) return true; return false; };
+          const vMax = !(stripRough > 0) && L.sRem > 150 && Math.abs(L.ey) < 2 && (trike || !bendIn(90)) ? vFast : taxiV;   // (STRIP-LANE: not on a rough strip)
           // G630: groundSteer's gain schedule (speed, mass), and NO rate
           // term: at taxi speed the wheel steers the heading kinematically on
           // either gear, and the rate term only differentiated the contact's
@@ -33831,7 +33851,7 @@ function makePilot(sim, def, world, opts) {
             if (!pivSaid) { pivSaid = true; say('pivot', 'lined up the wrong way on a strip narrower than the turn — turning on the spot'); }
           }
           setStatus('turning on the spot (the inside brake, full rudder)', [cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), 9, false, 'deg')]);
-          if (pivotFly(piv.hdg) || ap.t - piv.t0 > 40) { piv = null; SV.relatch(); }
+          if (pivotFly(piv.hdg) || ap.t - piv.t0 > 40) { piv = null; SV.relatch(); ap.luPivT = ap.t; }
           break;
         }
         const trikeMerge = trikePiv && ap.stopAfterLineup;   // G1949: (below)
@@ -33845,8 +33865,9 @@ function makePilot(sim, def, world, opts) {
                                         gsp: alig > 0.5 && !trikeMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
         const holdEnd = !trike && !sim.hydro && ap.stopAfterLineup;   // (below)
+        const offEnd = ap.luPivT != null && ap.t - ap.luPivT < 10 ? 2.4 : 2;   // (just turned on the spot: HOLD takes 2.5 m, and 0.3 m less cost 15 m of Cannery's 310)
         setStatus('lining up on the centreline', [
-          cond('off centre', Math.abs(sCr), holdEnd ? 2 : 8, Math.abs(sCr) < (holdEnd ? 2 : 8), 'm'),
+          cond('off centre', Math.abs(sCr), holdEnd ? offEnd : 8, Math.abs(sCr) < (holdEnd ? offEnd : 8), 'm'),
           cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), holdEnd ? 4 : 9, alig > (holdEnd ? 0.99756 : 0.988), 'deg')]);
         // G1949: A TRICYCLE THAT TURNED ON A SHORT STRIP walks on along it back to the centreline (2.4 m/s, a 20 m look)
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
@@ -33856,7 +33877,7 @@ function makePilot(sim, def, world, opts) {
         // twice (LINEUP>STOP>HOLD x2, DESTTO store:cub), and rolled on holdN 2's 18 deg - the taxi's roll 7.9 deg off the skip's (GATE LINEUP C)
         // (Not on the water: the float Cessna held to it re-planned twice and water-taxied 2309 m before its roll, 81 m without - DESTTO ltd:floats)
         if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
-            : holdEnd ? (alig > 0.99756 && Math.abs(sCr) < 2 && Math.abs(eR) < 0.15)   // (4 deg, 2 m, 10 Dec: INSIDE HOLD's `lined`, the stop still to come)
+            : holdEnd ? (alig > 0.99756 && Math.abs(sCr) < offEnd && Math.abs(eR) < 0.15)   // (4 deg, 2 m, 10 Dec: INSIDE HOLD's `lined`, the stop still to come)
                        : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;

@@ -5218,7 +5218,7 @@ html.phone #phFlyOk:active { filter:brightness(.82); }
     </div>
   </aside>
 </div>
-<script>window.FLYDIY_BUILD='56dc2ce6a7f8';window.FLYDIY_BUILD_DATE='2026-12-10T09:18:32.100Z';</script>
+<script>window.FLYDIY_BUILD='4c76a272b19b';window.FLYDIY_BUILD_DATE='2026-12-10T12:44:08.599Z';</script>
 <script>
 // ===========================================================================
 // THE NAMES (G3240 NAMES, 2026-10-22; GAME-PLAN-2026-10-15 §R and §13). The user, 15 Oct: "Everything should have a
@@ -33960,6 +33960,8 @@ function makeSim(def, world) {
   //  2 LOCKABLE (the DC-3's, the warbirds'): ctl.twLock 1 (the reset's) pins it straight, rigid; 0 lets it castor
   //    free (the kingpin's friction only) - steered by brake and power; locking again engages when the castoring fork
   //    passes within E of centre (the pin drops in). The autopilot sets it (43_pilot), the hand has its key (input.js)
+  //  5 STEERABLE WITH A LOCK (WS-175, the P-51's): linked to the pedals while ctl.twLock is 1 (no breakout: a pin), a free
+  //    castor at 0; it re-locks when the fork is within E of the ARM (the pedals' angle)
   //  3 FIXED: straight, rigid, always
   //  4 SKID: no wheel - a steel shoe sliding on the ground, Coulomb in every direction at TW_SKID_MU of its surface
   //    (and the brake: its drag is the only one the tail has); steered by the rudder in the wash alone
@@ -34121,6 +34123,24 @@ function makeSim(def, world) {
         // (WS-076: the fork broke out at the arm, so the pawl catches it only once it has been out of E and comes back)
         if (S.ox[q] === 0 && Math.abs(S.ang[q] - s) >= S.E) S.ox[q] = 1;
         if (S.ox[q] !== 0 && Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; line = S.ang[q]; S.rl[q] = 1; }
+      }
+    } else if (S.m === 5) {
+      // WS-175 (the user, 6 Dec: "we need the ability to lock the steerable tailwheel too, and more predictable ways to get
+      // in and out of castor mode"): THE STEERABLE WHEEL WITH A LOCK (the P-51's, the T-6's). ctl.twLock 1 (the reset's)
+      // LINKS it to the pedals through the springs - the Scott wheel's fork, but a PIN, not a pawl: no breakout; 0 lets it
+      // castor free (the kingpin's friction only). The pin drops in when the castoring fork comes within E of WHERE THE
+      // PEDALS POINT (the arm, not the centre): the pilot catches it by putting the pedals where the wheel is
+      const lock = ctl.twLock == null ? 1 : ctl.twLock;
+      if (st === 0 && !lock) { st = 1; S.ang[q] = S.df[q]; S.rl[q] = 0; }
+      if (st === 0) {
+        let d = s;
+        if (a !== null) { const sl = a - s, g = S.trail * Math.abs(S.F[q]) / S.k; d = s + (Math.abs(sl) > g ? Math.sign(sl) * g : sl); }
+        const rl = S.rl[q] !== 0;
+        if (rl) d = relax(d);
+        S.df[q] = d; line = rl ? d : s;
+      } else {
+        line = castor();
+        if (lock && Math.abs(S.ang[q] - s) < S.E) { st = 0; S.df[q] = S.ang[q]; S.rl[q] = 1; line = S.ang[q]; }
       }
     } else if (S.m === 2) {
       const lock = ctl.twLock == null ? 1 : ctl.twLock;
@@ -40915,6 +40935,10 @@ const SERVO_GAINS = {
   // and keeps G2080's 0.25 s: without it the user's twin's rod boom twisted 2.64-3.04 deg against the mains on the taxi (GATE
   // TAKEOFF's 2.5; 2.13-2.42 with it); the stock build 16.1 a minute with it
   taxiRudTau: 0.25, taxiRudTauTrike: 0,
+  taxiRudTd: 1.2, // WS-175: the taxi rudder's rate term (s x the P gain, on the filtered heading rate S.eR); 0 = none (G630).
+                  // only where 43 asks (opts.taxiTd: a taildragger past 0.40 T/W) - on every aeroplane PILOTACT read 40-112 reversals
+                  // a minute (20). 1.2 s damps the Spitfire's weave (+-30-60 deg, never at the hold in 420 s -> lifts off at 256-270 s
+                  // from HOME's SW end); 0.6 was not enough; the Cub and the Jodel unchanged (lift-off 252 / 255 s)
   taxiBrakeDb: 0.8, taxiBrakeK: 0.3, taxiBrakeMax: 0.6, taxiHdgForgetS: 0.5,
   // G3077 (TORQUE-RETUNE-66): a tricycle's look-ahead heading filtered 0.8 s (taxiHdgTauTrike) - the target STEPS as the
   // look-ahead passes each sample of a bend, and with the swirl's standing boot every step was a pedal reversal (with taxiCap:
@@ -40924,6 +40948,8 @@ const SERVO_GAINS = {
   // the crosswind decrab
   decrabAgl: 3.5, decrabK: 2.2, decrabD: 0.6, decrabI: 1.0, decrabIMax: 0.2, decrabMax: 0.35,
   decrabBank: 0.12, xwArm: 0.5,
+  // WS-175 FLARE-ALIGN's grade limit (alignArmed below): no calm-air alignment onto an altiport steeper than this at the aim
+  alignGradeMax: 0.15,
   // G1937: THE STEP-ATTITUDE HOLD (servoStepHold): de = stepDe0 + stepK (stepTrim - trim) - stepD trim-rate, trim in
   // deg, from stepV (m/s) on the step - DAMP's GATE FLOATS script law, owned here as a technique the gates call
   stepDe0: 0.2, stepK: 0.04, stepD: 0.01, stepTrim: 6, stepV: 9,
@@ -40942,6 +40968,11 @@ const SERVO_GAINS = {
   // yawOscAmp or more between two reversals at most yawOscHalf s apart scores one; at yawOscN the yaw-rate terms step down by
   // oscStep (oscKMin at least); yawOscQuiet s with no score gives them back at yawOscBack /s
   yawOscAmp: 0.015, yawOscHalf: 0.15, yawOscWin: 1.0, yawOscN: 6, yawOscQuiet: 10, yawOscBack: 0.05,
+  // WS-151 (the user 1 Dec: "the expert should really catch itself doing that ... a global 'stop hunting'"): THE SLOW HUNT, on
+  // the scale the hands are judged at (PILOTACT / GATE ROUTE: a reversal is a swing of huntAmp, 0.03, turned back). Its rate
+  // (reversals a minute, a huntWin s memory) over huntMax winds the yaw-rate terms down at huntDown /s (huntKMin at least);
+  // under huntBack it gives them back at huntUp /s. A rudder that does not hunt is never touched (yawHuntK stays exactly 1)
+  huntAmp: 0.03, huntWin: 30, huntMax: 10, huntBack: 6, huntDown: 0.1, huntUp: 0.005, huntKMin: 0.25,
 };
 
 // ONE TABLE PER PILOT (A0, 2026-10-04: the Deform Coordinator's DMG-DAMP fixes the
@@ -40981,6 +41012,7 @@ function makeServos(sim, def, opts) {
   const FT = opts.features || {};
   const now = opts.now || (() => S.t);
   const trike = !!opts.trike, rotateTD = !!opts.rotateTD;
+  const taxiTdOn = !!opts.taxiTd;   // WS-175: the taxi rudder's rate term, for this aeroplane (43: a taildragger past 0.40 T/W)
   const TW = opts.TW || { Lwb: 4.0, steer: 0.5 };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const db = (x, w) => x - clamp(x, -w, w);
@@ -40993,12 +41025,12 @@ function makeServos(sim, def, opts) {
     beta: 0, V: 0, Vg: 0, vy: 0, onG: 0, accF: 0, vsSlow: 0, out: null,
     // the servos' memory a phase may set
     thCA: 0, phCA: 0, vsF: 0, thcI: 0.06, Ith: 0, It: 0, thrC: 0.6,
-    IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0,
+    IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0, yawHuntK: 1, yawHuntR: 0,
     eTrim: 0, phBias: 0, drTrim: 0, betaIK: 1, gI: 0, gIT: -1e9, bdOn: false, aDe: 0, aDa: 0, aDr: 0, tailUp: false, thrCap: 1,
     dcI: 0, dcT: -1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
   };
   let init = false, thF = 0, phF = 0, thP = 0, phP = 0, eP = 0, eAP = 0;
-  let yawPrev = null, yawDir = 0, yawExt = 0, yawT = -1e9, yawScoreT = -1e9;   // RUDDER-CHATTER: the rudder's, the same way
+  let yawPrev = null, yawDir = 0, yawExt = 0, yawT = -1e9, yawScoreT = -1e9, huntX = null, huntD = 0;   // (WS-151: the slow hunt's last extreme, its direction)   // RUDDER-CHATTER: the rudder's, the same way
   let oscPrev = null, oscDir = 0, oscExt = 0, oscT = -1e9;   // G1949: the elevator's last value, its direction, its last extremum and when
   let tgtHP = null, tgtMovedT = -1e9, vPrev = null, pend = false;
   let holdActive = false, holdWas = false;
@@ -41163,7 +41195,7 @@ function makeServos(sim, def, opts) {
     // No pilot's foot moves at 15 Hz. The swings are counted as the elevator's
     // (G1949); scored, the two yaw-rate terms step down; the beta term, the trim and the aileron's share are not touched.
     // An aeroplane whose rudder does not chatter never scores and flies the old rudder to the bit (yawOscK stays exactly 1)
-    const kY = S.yawOscK;
+    const kY = S.yawOscK * S.yawHuntK;   // (WS-151: x the slow hunt's)
     c.dr = clamp(S.drTrim - g('betaK') * S.beta - kY * g('yawDampK') * (S.eAR - S.eARslow) - kY * g('yawRateK') * (S.eR - S.eRslow)
                  - g('ariK') * c.da, -G.drAirMax, G.drAirMax);
     if (S.onG === 0) {
@@ -41179,7 +41211,16 @@ function makeServos(sim, def, opts) {
       S.yawOscScore -= S.yawOscScore * S.dt / G.yawOscWin;
       if (S.yawOscScore >= G.yawOscN) { S.yawOscK = Math.max(G.oscKMin, S.yawOscK * G.oscStep); S.yawOscScore = 0; yawScoreT = S.t; }
       else if (S.yawOscK < 1 && S.t - yawScoreT > G.yawOscQuiet) S.yawOscK = Math.min(1, S.yawOscK + G.yawOscBack * S.dt);
-    } else { yawPrev = null; yawDir = 0; S.yawOscScore = 0; }
+      // WS-151: the slow hunt (huntAmp hysteresis, as the judges count it)
+      if (huntX === null) huntX = c.dr;
+      else { const dv = c.dr - huntX;
+        if (huntD === 0) { if (Math.abs(dv) > G.huntAmp) { huntD = Math.sign(dv); huntX = c.dr; } }
+        else if (huntD * dv > 0) huntX = c.dr;
+        else if (-huntD * dv > G.huntAmp) { S.yawHuntR += 60 / G.huntWin; huntD = -huntD; huntX = c.dr; } }
+      S.yawHuntR -= S.yawHuntR * S.dt / G.huntWin;
+      if (S.yawHuntR > G.huntMax && S.huntOK) S.yawHuntK = Math.max(G.huntKMin, S.yawHuntK - G.huntDown * S.dt);   // (S.huntOK: 43_pilot's en-route phases)
+      else if ((S.yawHuntR < G.huntBack || !S.huntOK) && S.yawHuntK < 1) S.yawHuntK = Math.min(1, S.yawHuntK + (S.huntOK ? G.huntUp : 10 * G.huntUp) * S.dt);   // (off the route: back at 0.05 /s)
+    } else { yawPrev = null; yawDir = 0; S.yawOscScore = 0; huntX = null; huntD = 0; }
   };
   // course over ground: the standing course trim (a slipping aeroplane needs a
   // standing bank), integrated only while the error is small. The classic
@@ -41229,6 +41270,20 @@ function makeServos(sim, def, opts) {
   // B4: armed on the STRIP-FRAME cross component
   S.crossWind = (F) => servoCrossWind(S.out || sim.out, F);
   S.decrabArmed = (agl, F) => agl < g('decrabAgl') && Math.abs(S.crossWind(F)) > G.xwArm;
+  // WS-175 FLARE-ALIGN (UNIFY STRIP, 8 Dec: Megan's Cub into tw_ski, 1 kt): A TAILDRAGGER TOUCHES DOWN WITH ITS NOSE ON THE
+  // RUNWAY'S AXIS, WIND OR NO WIND. The upslope flare is flown on power (0.33 -> 0.74, 780 N at 14 m/s): its torque and
+  // slipstream put 6.9 deg of sideslip on, the nose 5.9 deg off the axis with the track still straight, and the air law's
+  // beta loop answered with 0.09 of rudder. Touched down slipping, the wheels took the slip out at once, the runway law kicked
+  // 0.75 of rudder (the linked tail wheel 21 deg at 12.7 m/s) and the nose swung through to +24 deg: 4.8 m across a 6 m
+  // strip. FAA-H-8083-3 (as recalled): the longitudinal axis aligned with the runway at touchdown, held with the rudder, the
+  // drift with the aileron - the decrab's own law. Below decrabAgl, a taildragger flies it in calm air too; a tricycle and
+  // the water keep the crosswind arming bit for bit.
+  // ...NOT ONTO A STEEP ALTIPORT (GATE WS109 row 4, 8 Dec: the Expert Jodel onto Mountainside, 22-33 % at the aim). There the
+  // round-out is a pull-up onto the hill at full power (30 deg of pitch), and the flare's `agl` (over the aim's altitude) is
+  // under decrabAgl for only the ~2 s around the touch: the lateral flipped LOC -> DECRAB -> LOC in the pull-up, the Jodel
+  // touched 7 deg off, bounced, swung to 36 deg and parked 79 m short of the top (alignment off: the top, 2 m short, as
+  // master). Over alignGradeMax (0.15) at the aim the flare keeps master's law; Skyline's ~8-10 % (Megan) keeps the alignment
+  S.alignArmed = (agl, grade) => !trike && agl < g('decrabAgl') && !((grade || 0) > g('alignGradeMax'));
 
   // ---- throttle -----------------------------------------------------------------
   S.speedThrottle = (Vtgt) => {
@@ -41414,7 +41469,14 @@ function makeServos(sim, def, opts) {
     // a few degrees, full power at 0.6 m/s: the guard took the toe brake's 0.19 that held the start of the roll, the tail
     // wheel broke out at 1.5 s and the Cub looped 30 deg at 6.3 m/s). Within brakeCatchE of the line the roll keeps G3077
     const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp') && Math.abs(e) > g('brakeCatchE');
-    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
+    // WS-175 ROLL-TOE (UNIFY STRIP, 8 Dec: the user's Cub, the bush pilot, onto Skyline's 6 m strip): ...AND ON A TAILDRAGGER'S
+    // LANDING ROLL, TAIL DOWN, AT ANY POWER (S.rollToe: 43 sets it in ROLLOUT). Touched 5.8 deg off the line at 13.8 m/s,
+    // the rudder went -0.75 and back, the nose swung through to +24 deg with the rudder on its stop (0.82, shrinking with
+    // the speed) and no toe brake - the throttle closed - while both brakes ramped 0.2 -> 0.5; it slid 5 m across and off
+    // the strip. FAA-H-8083-3: a swerve the rudder cannot hold is caught on the toe brake. The line is the runway's (no
+    // turn to pivot through): the same past-the-stop share, the tail-up roll (a wheel landing) left to the rudder alone
+    const rollToe = !!S.rollToe && !trike && !tailUp;
+    if (FT.groundP1D && !onWater && onG > 0 && (((c.thr || 0) > 0.5 && !pivot) || rollToe)) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
       else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
@@ -41499,7 +41561,8 @@ function makeServos(sim, def, opts) {
   // NO rate term (at taxi speed the wheel steers the heading kinematically)
   let taxiDrF = null, taxiDrT = -1e9;
   S.taxiRudder = (ff, lim) => {
-    const u = clamp(ff ? -S.steerK(false)[0] * S.e + ff : -S.steerK(false)[0] * S.e, -lim, lim);
+    const kP = S.steerK(false)[0], Td = taxiTdOn ? (g('taxiRudTd') || 0) : 0;
+    const u = clamp((ff ? -kP * S.e + ff : -kP * S.e) - (Td > 0 ? kP * Td * S.eR : 0), -lim, lim);
     const tau = trike ? g('taxiRudTauTrike') : g('taxiRudTau'), t = now();
     if (!(tau > 0)) return u;
     if (taxiDrF == null || t - taxiDrT > 0.1) taxiDrF = u;
@@ -42381,6 +42444,11 @@ function makePilot(sim, def, world, opts) {
     for (const nd of def.nodes) M += nd.m;
     return PR && M > 0 ? PR.Tstatic * (def.params.nEngines || 1) / (M * 9.81) : 0;
   })();
+  // WS-175 (the Spitfire, static T/W 0.60): THE TAXI POWER IS THE THRUST, NOT THE LEVER. The governor's 0.85 and the turn's
+  // 0.5 are a light aeroplane's levers (the Cub 0.26 W): on the Spitfire the turn's 0.5 is 0.30 W of thrust in the wash of a
+  // rudder on its stop - each burst swung it 40-60 deg past its way. Past taxiTWref of static T/W the levers scale by
+  // taxiTWref / T/W (the same thrust); under it 1, every aeroplane the bytes it was
+  const TAXI_KTW = STATIC_TW > (A.taxiTWref ?? 0.40) ? (A.taxiTWref ?? 0.40) / STATIC_TW : 1;
   const TW = (() => {
     const N = def.nodes, R = def.refs;
     let Lwb = 4.0;
@@ -42418,7 +42486,12 @@ function makePilot(sim, def, world, opts) {
   let humpBack = true, humpThPk = null, humpEase = 0;   // G3444: the back stick through the hump (ROLL, on the water), the nose's peak, the ease to neutral
   // WS-135: a tailwheel rod boom on a box (61_gen_frame's attAft rule: not a hung pod) eases its taxi curvature feed-forward (TAXI)
   const rodBoom = !trike && !!(def.spec && def.spec.fuselage && def.spec.fuselage.boom === 'rod' && !def.spec.fuselage.hang);
-  const SV = makeServos(sim, def, { pilot: 'pilot', now: () => ap.t, trike, rotateTD, TW, features: {
+  // WS-175: the taxi rudder's rate term only where the weave is - a taildragger past taxiTWref (0.40) of static thrust
+  // over its weight (the Spitfire 0.60); on the C172 / the stock build it read 108 / 40 reversals a minute (PILOTACT, 20).
+  // Not on a rod boom (the ultralight ul1, 0.58): its rudder's rate twists the boom - the stab rolled 2.70 deg against
+  // the mains in TAKEOFF's 2 m/s cross (P6, 2.5; WS-135 eased its taxi feed-forward for the same twist)
+  const TAXI_HI = !trike && STATIC_TW > (A.taxiTWref ?? 0.40) && !rodBoom;
+  const SV = makeServos(sim, def, { pilot: 'pilot', now: () => ap.t, trike, rotateTD, TW, taxiTd: TAXI_HI, features: {
     trimCalm: true, groundP1D: true, xwBank: true, water: true, porpoise: true,
     // G396.2 / G970: on the step the stick comes all the way back, through LIFTOFF
     deTop: (onG) => (sim.hydro && (onG > 0 || ap.phase === 'LIFTOFF')) ? (A.deWater ?? 0.70) : (rotPull && ap.phase === 'ROLL') ? (A.deRotateFull ?? 0.70)
@@ -42586,7 +42659,7 @@ function makePilot(sim, def, world, opts) {
     // still in ROLLOUT at t=685 s' 210 m short of its stand - departFrom's route budget had been spent on the ground): the
     // take-off roll gives the route its whole budget again, from now
     if (ph === 'ROLL' && ap.phase !== 'ROLL' && ap.route && ap.budget) ap.budget = Math.max(ap.budget, ap.t + routeBudget(ap.route.from, ap.route.to));
-    ap.phase = ph; phaseT = 0;
+    ap.phase = ph; phaseT = 0; lineI = 0;
     if (wrHold) { sim.ctl.wr = null; wrHold = false; }
     if (ph === 'ROLLOUT') wrLanded = false;
     piv = null; bsT = 0; bsN = 0;                // G1938: a pivot belongs to the phase that began it (G3480: and its count)
@@ -42660,6 +42733,7 @@ function makePilot(sim, def, world, opts) {
     const site = (siteOrTaxiOut && !Array.isArray(siteOrTaxiOut)) ? siteOrTaxiOut : null;
     ap.site = site;
     ap.atHold = (opts && opts.atHold) || null;
+    ap.windRepicked = false;   // HOLD-WINDSOCK: a new departure reads the windsock again
     ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
     ap.taxiOut = Array.isArray(siteOrTaxiOut) && siteOrTaxiOut.length ? siteOrTaxiOut
                : (site && site.taxiOut) || null;
@@ -42699,6 +42773,7 @@ function makePilot(sim, def, world, opts) {
   //   'same'    the To it already has; 'none' nothing to go to
   ap.nextTo = null;
   let replanReq = false, replanning = false;
+  const TW_CATCH_PH = new Set(['DEPART', 'TAXI', 'LINEUP', 'STOP', 'HOLD']);   // WS-175: where the catch works (twCatch)
   const DEST_KEPT = ['DEPART', 'TAXI', 'LINEUP', 'STOP', 'HOLD', 'ROLL', 'ABORT', 'LIFTOFF', 'PUTDOWN', 'CLIMB', 'GOAROUND', 'BOX'];
   const DEST_REPLAN = ['CROSSWIND', 'DOWNWIND', 'BASE', 'ENROUTE', 'INBOUND', 'FINAL', 'ROUTE', 'LOITER'];   // G2120: off the drawn route too
   ap.setDest = (to) => {
@@ -42842,7 +42917,27 @@ function makePilot(sim, def, world, opts) {
   // G3800 (TAILWHEELS): the LOCKABLE tailwheel (params.twMode 2, the DC-3's - G3575's full swivel, which it replaced) is
   // that aeroplane now: unlocked to taxi (a free castor, steered by the brakes - 39b groundSteer), locked for the runway
   const SWIV = !!(def && def.params && def.params.twMode === 2) && !trike;
-  const TWLK = SWIV;
+  // WS-175: the tail wheel's kind (30_solver twLine; 0 none or a trike's) - 5 the steerable wheel with a lock (the P-51's)
+  const TWK = (def && def.params && !trike && def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0) ? (def.params.twMode || 1) : 0;
+  const TW5 = TWK === 5;
+  const TWLK = SWIV || TW5;
+  // WS-151 (the user's DC-3, 1 Dec: "The DC-3 taxies like crap. The autopilot overcorrects ... misses the line by metres,
+  // overcorrects again"): THE CASTORING TAXI'S BRAKE IS SCALED BY HOW SLOWLY THE AEROPLANE TURNS. Steered on the toe brakes
+  // (below, TAXI), the yaw answers as the yaw inertia over the brakes' moment: (m kz^2) / (m g mu track/2), so the time is
+  // kz^2 / track (the brakes' grip goes with the weight). The fixed gains (brakeCastK 1, brakeCastD 3) were sized where that
+  // is at most the Cub's 2.25 m; the DC-3's is 4.54 (kz 5.06 m on a 5.64 m track): the heading swung +-25-55 deg at a 13 s
+  // period, the brake slamming +-0.8, and the taxi never got to the runway in 200 s. YAW_R = (kz^2 / track) / 2.25, never under 1
+  // (the Cub, the Chinook, the Jodel fly 1: their taxi to the bit); the gain / YAW_R, the rate term x YAW_R^1.6 (measured on the
+  // DC-3: K 0.5 / D 9 held it within 5 deg on the straights)
+  const YAW_R = (() => { try {
+    const N = def.nodes, M = (def.refs && def.refs.mains) || [];
+    if (!N || M.length < 2) return 1;
+    let m = 0, cx = 0, cz = 0; for (const q of N) { m += q.m; cx += q.m * q.p[0]; cz += q.m * q.p[2]; }
+    cx /= m; cz /= m; let I = 0; for (const q of N) I += q.m * ((q.p[0] - cx) ** 2 + (q.p[2] - cz) ** 2);
+    const zs = M.map(i => N[i].p[2]), tr = Math.max(...zs) - Math.min(...zs);
+    return tr > 0.3 ? Math.max(1, (I / m / tr) / (A.yawRRef ?? 2.25)) : 1;
+  } catch (e) { return 1; } })();
+  let lineI = 0;   // LINE-TRIM: a full swivel's standing toe brake in the line-up (below)
   let piv = null, pivSaid = false, pivN = 0;
   // G3480 (DC-3 TAXI): the time the wheels have not held the route's turn, the turns on the spot it took, said once
   let bsT = 0, bsN = 0, bsSaid = false;
@@ -44077,6 +44172,20 @@ function makePilot(sim, def, world, opts) {
     // the short strip's: on the spot where it stands, or on along the centreline to the end; over 300 m the run it needs
     // (not 3/4 of the strip) is the test and the roll on is only for a run ahead short of it. Under 300 m, to the bit
     const tightS = (from.len || 1100) < 300, roughS = stripRoughOf(from);
+    // NEED-THERE (the user's Beaver leaving Plateau east, 10 Dec): THE RUN IT NEEDS IS HOLD'S, WHERE HOLD WILL READ IT. runNeeded's stop is on
+    // the grade under the aeroplane, along its nose: 500 m where it had landed, 564 m where it had turned and lined up (1.6 m, 4 deg,
+    // first time) - HOLD found 509 m ahead too few, and it turned round twice more for 85 m. The grade is read at s along the
+    // take-off way, +-40 m, as the update reads it (the surface stays the one under the wheels)
+    const needAt = s => {
+      const g0 = gGrade, x = from.x + t[0] * s, z = from.z + t[1] * s;
+      if (world && typeof world.terrainH === 'function') gGrade = (groundH(x + t[0] * 40, z + t[1] * 40) - groundH(x - t[0] * 40, z - t[1] * 40)) / 80;
+      // ...AND THE ROLL'S. ROLL judges at 7 s what is left of the run and the stop from Vr OVER THE GROUND, HOLD's need is at the air speed:
+      // with 8 kt behind it the Beaver lined up at Plateau and Fishing Village and rejected both take-offs ('will not reach Vr', 148 m
+      // more of 589 left), 187 and 115 m of strip unused behind it. (1.15: the 2 s acceleration filter still short at 7 s.) Not capped:
+      // a strip too short for it is left from its end
+      const vr = A.VRot || 18, gs = Math.max(0, vr + ((sim.out && sim.out.windX) || 0) * t[0] + ((sim.out && sim.out.windZ) || 0) * t[1]), needRoll = 1.15 * 0.85 * (A.TORun ?? 500) * (gs / vr) ** 2 + stopDist(gs) + reserveOf();
+      const n = Math.max(Math.min(runNeeded(), 0.7 * (from.len || 1100)), needRoll); gGrade = g0; return n;
+    };
     if (onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 &&
         (tightS ? (runAhead >= 0.75 * (from.len || 1100) || facingEnd) : (!trike && (runAhead >= need || facingEnd)))) {
       ap.path = null; ap.stopAfterLineup = true;
@@ -44102,7 +44211,12 @@ function makePilot(sim, def, world, opts) {
     // (STRIP-LANE 2: ...and on a rough strip; over 300 m it turns where the run it needs + 30 m is ahead, not at the end:
     // w7's 1020 m at a rough strip's walking pace would outlast the taxi's own clock)
     if (!trike && onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 && (nose[0] * t[0] + nose[1] * t[1]) > 0.2) {
-      const spot = pivRoom(), sEnd = tightS ? -(from.len / 2) + spot : Math.max(-(from.len / 2) + spot, from.len / 2 - need - 30);
+      const spot = pivRoom(), sLo = -(from.len / 2) + spot;
+      // (over 300 m: the first point back along the strip from which the run is still HOLD's once the turn and the merge are behind it:
+      //  30 m + 1.8 of the line-up's look, 94 m for the Beaver - at Fishing Village its turn swung 7.7 m off and the merge took 65 m)
+      const mrg = 30 + 1.8 * (A.lineupLookK ?? 1.2) * RgMin * 0.85 / 0.45;
+      let sEnd = sLo;
+      if (!tightS) for (let q = Math.min(sPos, from.len / 2 - mrg); q > sLo; q -= 5) if (from.len / 2 - (q + mrg) >= Math.max(needAt(q + 0.5 * mrg), needAt(q + mrg))) { sEnd = q; break; }
       if (sPos - sEnd > spot + 3) {
         ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true;
         ap.taxiTgt = [from.x + t[0] * sEnd, from.z + t[1] * sEnd];
@@ -44199,10 +44313,15 @@ function makePilot(sim, def, world, opts) {
       const onC = (x, z) => { const s = (x - from.x) * ux + (z - from.z) * uz; return [from.x + ux * s, from.z + uz * s]; };
       // ALTI-LINEUP: where HOLD's backtrack takes a taildragger on an altiport under 300 m - the turn's spot at the upper end (8 m or more
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
+      // ...AND HOLD'S PILOT-UNIFY BACKTRACK on any strip under 300 m (LINEUP-B, 9 Dec: the Cub skipped onto w18 Sand Bar's
+      // hold, 151 m, 117 m ahead for a run of 155, and HOLD sent it 27 m back to the end - HOLD>TAXI): the same law as
+      // HOLD's (the run ahead = runwayLeft's, the take-off 0.85 of the sheet + the reserve, 20 m or more to gain)
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
+        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD && isFinite(RgMin)) {
           const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
-          if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+          const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
+          if (from.altiport ? behind - spot >= 8 : (fitTO > from.len - behind && behind - spot >= 20))
+            return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
       };
@@ -44313,7 +44432,13 @@ function makePilot(sim, def, world, opts) {
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
               : (ap.phase === 'LINEUP' && trike && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
+              // LINEUP-LOOK (the user, 10 Dec, the Beaver at Plateau: "it fails lining up correctly on most strip after arrival"): ...AND SO
+              // DOES EVERY TAILDRAGGER'S. lookC is the CRUISE's, 8 x VCruise (62_gen_aero): 489 m on the Beaver, so 23.5 m off the
+              // centreline it asked for 2.7 deg, drove beside it with the rudder at rest and timed out at 120 s still 22 m off. The
+              // look is the wheels': lineupLookK x the circle they steer at the line-up's 0.45 of rudder (RgMin is at 0.85)
+              : (ap.phase === 'LINEUP' && !trike && !sim.hydro && isFinite(RgMin)) ? Math.min(lookC, (A.lineupLookK ?? 1.2) * RgMin * 0.85 / 0.45)
               : lookC;
+      if (ap.phase === 'LINEUP') ap.lineupLook = L;   // (read by GATE TDLINE: the intercept it asks)
       const fx = ap.dirX * L, fz = -sCr;
       tx = fx * F.ux - fz * F.uz; tz = fx * F.uz + fz * F.ux;
       const l = Math.hypot(tx, tz); tx /= l; tz /= l;
@@ -44355,6 +44480,10 @@ function makePilot(sim, def, world, opts) {
     // THE SENSING (39b_servos.js): the attitude and rate filters, the bumpless
     // target, the wrapped rates, the slow roll / climb / acceleration filters
     SV.sense(dt, e, eA, tgtH, thRaw, phRaw, beta, V, Vg, vcg[1], onG);
+    // WS-151: THE SLOW HUNT IS WOUND DOWN ONLY ON THE DRAWN ROUTE AND ITS HOLD (39b S.huntOK) - where the hands were judged hunting
+    // (GATE ROUTE). Not in a circuit's climb / enroute / final: there the yaw-rate terms set the downwind and the touchdown's line
+    // (wound down from the climb on, the Chinook Student touched 107-109 m past 02/20's aim against 80); off the route they come back
+    SV.huntOK = ap.phase === 'ROUTE' || ap.phase === 'LOITER';
     const th = SV.th, ph = SV.ph, q = SV.q, p = SV.p, eR = SV.eR, accF = SV.accF, vsSlow = SV.vsSlow;
     const waterPull = (thTgt) => (A.deWater ?? 0.70) * clamp((thTgt - (th + q * WATER_LEAD)) / WATER_BAND, 0, 1);
 
@@ -44769,7 +44898,7 @@ function makePilot(sim, def, world, opts) {
     // m/s - the plough - and ENGINE-TORQUE's reaction torque heeled it 4.6 -> 17 -> 44 -> 130 deg: capsized, the propeller in the
     // water (GATE TOUR mk_sea > SEA, t 672.6; G3072 saw it at 680). Held to 0.5 it taxis at 3.5 m/s and flies the leg (lift-off
     // 174 m, the touch at SEA 0.63 m/s). The water's 0.5 is flat (the land's rolling share is not a hull's)
-    const taxiCap = () => Math.min(A.taxiThrMax ?? 0.85, GP.cap, sim.hydro ? 0.5 : Math.abs(SV.e) > 0.10 ? Math.max(0.5, taxiFF() + 0.15) : 1);
+    const taxiCap = () => Math.min(TAXI_KTW * (A.taxiThrMax ?? 0.85), GP.cap, sim.hydro ? 0.5 : Math.abs(SV.e) > 0.10 ? Math.max(TAXI_KTW * 0.5, taxiFF() + 0.15) : 1);
     // PILOT-UNIFY (TOW-LAUNCH's slope reaction, 13 Nov): BREAK-AWAY POWER. With the slope at the wheels the Cub on East Point's
     // stand (14.5-15.5 % up on forest floor, Crr 0.10: ~0.25 W to climb) sat at 0.00 m/s under the governor's 0.85 (0.22 W),
     // re-planned three times and gave up ('taxi-lost'); measured from rest, 1.0 moves it 8 m in 10 s. A pilot asked to taxi who
@@ -44781,6 +44910,14 @@ function makePilot(sim, def, world, opts) {
     const taxi = (Vtgt) => {
       const brk0 = c.brake || 0;
       SV.taxi(Vtgt, taxiFF(), taxiCap());
+      // TAIL-DOWN TAXI (10 Dec, the new-aeroplane Beaver out of HOME): STOP's TAIL-DOWN BRAKING, IN THE TAXI. The governor braked it at 0.6
+      // from 8.2 m/s with the stick at 0.30: the pitch went +8.5 > 0 > -11 deg in 2 s, the propeller into the taxiway. A taildragger whose
+      // tail is coming up under the brakes (its attitude over the GROUND it stands on, led 0.35 s by its rate: at 0 deg it was already
+      // going over) eases them to 0.15 with the stick back until it is down again. Over the ground: a strip taxied downhill keeps its brakes
+      if (!trike && !sim.hydro && c.brake > 0.15) {
+        const gp = Math.atan2(world.terrainH(cg[0] + 2 * nose[0], cg[2] + 2 * nose[1]) - world.terrainH(cg[0] - 2 * nose[0], cg[2] - 2 * nose[1]), 4);
+        if (SV.th - gp + 0.35 * Math.min(0, SV.q) < (A.tailUpTh ?? 0.03)) { c.brake = 0.15; c.de = A.deBack ?? 0.8; }
+      }
       if (sim.hydro || !(Vtgt > 0.5) || brk0 > 0.01 || (c.brake || 0) > 0.01 || SV.Vg >= Vtgt) { ap.breakAwayT = 0; ap.breakAwayThr = 0; return; }
       if (SV.Vg < 0.2) ap.breakAwayT = (ap.breakAwayT || 0) + dt;
       else if (SV.Vg > 0.5) ap.breakAwayT = 0;
@@ -44888,8 +45025,18 @@ function makePilot(sim, def, world, opts) {
           { const tws = sim.out && sim.out.twState;
             // (GEAR-TAXI a7: and a LIGHT lockable's locked wheel too - the pin in, the corners are the brakes')
             if (tws && (tws[0] === 1 || tws[1] === 1 || (TWLK && (tws[0] === 2 || tws[1] === 2) && (sim.totalM || 0) <= (A.twLockHeavyM ?? 3000))) && !BX.on)
+            {
+              // (WS-151: YAW_R above - THE TAXIWAY'S ONLY, 10 Dec: in the line-up's turn it halved the DC-3's inside brake and
+              // damped the swing threefold, 22-27 m round against 9, and its merge timed out at 120 s)
+              const yr = piv || ap.phase === 'LINEUP' ? 1 : YAW_R;
               c.brakeD = Math.max(-SERVO_GAINS.brakeCastMax, Math.min(SERVO_GAINS.brakeCastMax,
-                SERVO_GAINS.brakeCastK * (SEL.dr - SERVO_GAINS.brakeCastD * SV.eR) / 0.85)); }
+                SERVO_GAINS.brakeCastK / yr * (SEL.dr - SERVO_GAINS.brakeCastD * yr ** 1.6 * SV.eR) / 0.85 - lineI));
+              // LINE-TRIM (10 Dec, the DC-3 at HOME, 8 kt across): A FULL SWIVEL HOLDS ITS LINE AGAINST THE WIND ON A BRAKE THAT STAYS ON. It
+              // weathercocks, its tail wheel holds nothing: 0.10-0.13 of toe brake just to run straight, which the proportional law
+              // gives only for 5-8 deg of heading error - it ran parallel to the centreline 3-8 m off until the timeout. The
+              // line-up's heading error is integrated (lineTrimK /s, 0.3 of brake at most)
+              if (SWIV && ap.phase === 'LINEUP' && !piv && Math.abs(SV.e) < 0.35 && Vg > 1) lineI = Math.max(-0.3, Math.min(0.3, lineI + (A.lineTrimK ?? 0.1) * SV.e * dt));
+            } }
           break;
         case 'NONE': c.dr = 0; c.da = 0; break;
         default: break;
@@ -45598,6 +45745,7 @@ function makePilot(sim, def, world, opts) {
     const legsRun = ap.legs;                    // G2120: ...and the legs (the step that ends a drawn route plans the arrival's)
     if (ap.phase !== 'FINAL') { slipK = 0; p3Closed = false; p3FlapOut = false; dragFlap = false; dragSaid = false; }   // G1936: the slip is the short final's only
     if (!BX.on && c.brakeD) c.brakeD = 0;    // G1938: the differential brake is the pivot's only
+    SV.rollToe = ap.phase === 'ROLLOUT';     // WS-175 ROLL-TOE: the landing roll's toe brake (39b groundSteer)
     // G3800 (TAILWHEELS): THE TAILWHEEL LOCK (a lockable wheel's; FAA-H-8083-3 and the DC-3's own checklist: unlocked to
     // taxi, locked for the take-off and the landing). In for the runway and the air, out on the taxiways, the stand and
     // the line-up's turn; the pin drops in once the castoring wheel trails straight (30_solver twLine)
@@ -45612,7 +45760,7 @@ function makePilot(sim, def, world, opts) {
       const taxiPh = ap.phase === 'DEPART' || ap.phase === 'TAXI' || ap.phase === 'LINEUP' || ap.phase === 'STOP'
                      || ap.phase === 'HOLD' || ap.phase === 'STOPPED';
       if (!taxiPh) { c.twLock = 1; ap.twUnl = false; ap.twOkT = 0; }
-      else if ((sim.totalM || 0) > (A.twLockHeavyM ?? 3000)) c.twLock = 0;
+      else if (!TW5 && (sim.totalM || 0) > (A.twLockHeavyM ?? 3000)) c.twLock = 0;   // (WS-175: a steerable + lock stays linked)
       else {
         const dem = Math.abs((AF.sel && AF.sel.dr) || 0);
         if (BX.on) { ap.twUnl = true; ap.twOkT = 0; }
@@ -45620,6 +45768,26 @@ function makePilot(sim, def, world, opts) {
         c.twLock = ap.twUnl ? 0 : 1;
       }
     }
+    // WS-175 (the user, 6 Dec, the Spitfire: "the autopilot can't get out of rotating mode ... re-engaging the castor wheel
+    // is too difficult"): THE CATCH. A steerable wheel castoring when the pilot wants it steering (the Scott wheel broken
+    // out; the steerable + lock unlocked, the pin asked back in) re-engages only when its fork comes within the pawl's
+    // 7 deg of WHERE THE PEDALS POINT (30_solver twLine). The follower's rudder points them at the heading it wants, so
+    // the fork, trailing the track, never met them: the Spitfire castored for minutes. A pilot puts the feet where the
+    // wheel is, feels it drop in, and steers from there: while it castors within the pedals' reach the rudder follows
+    // the fork (the toe brakes keep the follower's demand, the TAXI law's castoring brake); once caught the follower's
+    // rudder takes it back through its own lag. Not in a pivot (BX: it castors on purpose), not a lockable unlocked
+    const twCatch = () => {
+      // (the Scott wheel's catch only where the weave is, TAXI_HI: a light taildragger's wheel re-engages by itself, and
+      //  a rudder held to its wobbling fork chattered - the stock build 34 taxi rudder reversals a minute, PILOTACT 20)
+      if (!((TWK === 1 && TAXI_HI) || TW5) || onG <= 0 || BX.on || c.twLock === 0) return;
+      // (only taxiing - the take-off and landing rolls keep the rudder the follower's: there the rudder is the yaw's
+      //  lever, the wheel's 7 deg of play a detail, and a rudder held to a castoring fork swung the Cub's roll-out)
+      if (!TW_CATCH_PH.has(ap.phase) || Vg > (A.twCatchV ?? 6)) return;
+      const tws = sim.out && sim.out.twState, twa = sim.out && sim.out.twAng, ts = def.params.twSteer;
+      if (!tws || !twa || tws[0] !== 1 || !(Math.abs(twa[0]) <= ts)) return;
+      c.dr = Math.max(-1, Math.min(1, twa[0] / ts));
+      ap.twCatchT = (ap.twCatchT || 0) + dt;
+    };
     // G1938 (PILOT-ONE, the user: "No autopilot manages to turn sharp for a 180 degrees. Most planes should allow
     // for almost static turn, which is required for small landing strips ... turning at the end of a 1 way strip").
     // THE PIVOT: what a taildragger pilot does where the wheels cannot steer the turn - stopped, full rudder toward
@@ -45647,7 +45815,11 @@ function makePilot(sim, def, world, opts) {
       // below): its wheel castors after the pivot and re-locks only on a straight track, so the 11 deg/s it was let go at
       // carried the 8-bay DC-3 on round past the take-off heading at HOME's hold and circled it 37 m off the centreline.
       // (Not the taxi's pivots: held there, the swing's end moved HOME's 49 deg corner exit and the tail met a billboard)
-      if (Math.abs(err) < 0.15 && r < (SWIV && ap.phase === 'LINEUP' ? 0.05 : 0.20) && Vg < (trike ? 1.8 : 1.0)) { c.brakeD = 0; return true; }
+      // TURN-STRAIGHT (10 Dec): A STEERED TAIL WHEEL'S TURN BEFORE THE HOLD ENDS INSIDE THE LINE-UP'S 4 DEG, THE SWING STOPPED. Let go at
+      // 9 deg with the wheel still broken out at 80 deg, the line-up swung 30 deg past and drove back: 62 m of Plateau (the user's
+      // Beaver), 60 s and a replan on Sand Bar's 151 m (the Cub), a broken tail at Plateau (the garage card's Beaver)
+      const fin = TWK === 1 && !trike && ap.phase === 'LINEUP' && ap.stopAfterLineup, eDone = fin ? 0.06 : 0.15;
+      if (Math.abs(err) < eDone && r < (fin || (SWIV && ap.phase === 'LINEUP') ? 0.05 : 0.20) && Vg < (trike ? 1.8 : 1.0)) { c.brakeD = 0; return true; }
       const slow = Vg < (A.pivotVg ?? 1.2);
       const near = Math.abs(err) < 0.45;                           // ~25 deg: the power off, the turn coasts in
       // the throttle walks up until the nose turns at ~20 deg/s, back down if the aeroplane starts to roll away
@@ -45655,20 +45827,35 @@ function makePilot(sim, def, world, opts) {
       const rT = near ? 0.12 : 0.35;
       // (a tricycle's at 0.6 at most: at 0.75 the C172 swung 5.4 m, at 0.6 4.3 m - scratch trk)
       // (G3480: an airframe whose wheels steer past 13 m - the 8.5 t DC-3 turned 36 deg in 30 s on 0.75 - to full power)
-      if (slow) piv.thr = clamp(piv.thr + (r < rT ? 0.15 : -0.30) * dt, 0.15, A.pivotThrMax ?? (trike ? 0.60 : RgMin > (A.taxiBsRg ?? 13) ? 1.0 : 0.75));
+      // PIVOT-STUCK (10 Dec, the Stearman's left turns at HOME and Plateau: 60 s on 0.75 and the inside brake, 0.0 m): a taildragger that
+      // has stood 2 s at its power limit without turning gets the rest of the power (and the stick forward, below)
+      const thrMx = A.pivotThrMax ?? (trike ? 0.60 : RgMin > (A.taxiBsRg ?? 13) || (piv.stuckT || 0) > 2 ? 1.0 : 0.75);
+      if (!trike && !near && slow && r < 0.03 && Vg < 0.3 && piv.thr >= 0.74) piv.stuckT = (piv.stuckT || 0) + dt;
+      if (slow) piv.thr = clamp(piv.thr + (r < rT ? 0.15 : -0.30) * dt, 0.15, thrMx);
       const noseDown = thRest != null && th < thRest - 0.10;      // the tail coming up: no power
       // G1949: ON THE HEADING (within the 9 deg the end asks) the power stays off and the brakes stop it - a burst
       // there kept the Cub creeping at 1.2 m/s, never 'done', 6 m along a teardrop's diagonal (ISLAND-TOUR, Jumbo Mine)
-      if (Math.abs(err) < 0.15) { engage('TAXI', 'DE', 'SET', { dr: 0, de: trike ? (A.taxiDe ?? 0.30) : 0, thr: 0 }); c.brakeD = 0; c.brake = 0.6; c.da = groundAil(0, 0.25); return false; }
+      if (Math.abs(err) < (fin && r < 0.08 && Vg < 0.5 ? eDone : 0.15)) { engage('TAXI', 'DE', 'SET', { dr: 0, de: trike ? (A.taxiDe ?? 0.30) : 0, thr: 0 }); c.brakeD = 0; c.brake = 0.6; c.da = groundAil(0, 0.25); return false; }
       // near the heading the power comes off while the nose still swings, and back on (60 %) if it has stopped short
       const thr = (!slow || noseDown || (near && r > rT)) ? 0 : piv.thr;
       // the last 25 deg proportional (bang-bang there hunted +-4 deg about the heading for 60 s)
       const k = near ? clamp(Math.abs(err) / 0.45, 0.25, 1) : 1;
       // the SIGN: e > 0 (the target at a larger atan2(z, x) angle) is turned by NEGATIVE rudder - groundSteer's
       // own -kP x e - and the differential brake turns the aeroplane the way the rudder of its sign does (G1938)
-      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : 0, thr });
-      c.brakeD = slow ? -sg * k : 0;
-      c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
+      // PIVOT-BREAKOUT (the user, 10 Dec, the Beaver's 180s at Plateau and Fishing Village, 24 m across): A STEERED TAIL WHEEL THAT
+      // HAS NOT BROKEN OUT DRIVES A CIRCLE, IT DOES NOT PIVOT. Linked at ~30 deg (30_solver twLine: the pawl lets go past TW_SCOTT.arc,
+      // 35) the Beaver went round on 12 m at full power; broken out the same turn takes 4 m. To the left the prop wash breaks
+      // it out in 0.4 s, to the right it took 10 s or never did. The stick eased forward takes the weight off the tail (GATE TDLINE
+      // B holds the turn's size). Only once the aeroplane has rolled linked for pivLinkS, never with the tail already light (noseDown)
+      const twst = sim.out && sim.out.twState;
+      if (TWK === 1 && twst && twst[0] === 0 && (Vg > 0.3 || (piv.stuckT || 0) > 2)) piv.linkT = (piv.linkT || 0) + dt; else if (twst && twst[0] === 1) piv.linkT = 0;
+      const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 0.1);
+      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : ease ? (A.pivDeFwd ?? -0.6) : 0, thr });
+      // (...and the inside brake stays on while the wheel is linked: over 1.2 m/s both brakes came on, on and off, and the Beaver drove
+      //  its circle for 10 s before the wheel let go - 11.8 m at Fishing Village to the left, 5.9 on the inside brake alone)
+      const linked = TWK === 1 && !near && twst && twst[0] === 0;
+      c.brakeD = slow || linked ? -sg * k : 0;
+      c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : linked ? 0 : 0.6;
       c.da = groundAil(0, 0.25);
       return false;
     };
@@ -46086,7 +46273,10 @@ function makePilot(sim, def, world, opts) {
           const drMaxG = 0.85 - 0.40 * clamp((Vg - 6) / 4, 0, 1);
           // a long straight (a backtrack) is taxied faster; the bend ahead
           // and the stop still govern through pathSpeed
-          const vMax = !(stripRough > 0) && L.sRem > 150 && Math.abs(L.ey) < 2 ? Math.min(A.taxiVFast ?? 8, 1.6 * taxiV) : taxiV;   // (STRIP-LANE: not on a rough strip)
+          // (TAIL-DOWN TAXI: ...and a taildragger's LONG straight is one with no bend in its next 90 m. Between HOME's two bends, 30 m apart,
+          //  the Beaver opened up to 8.2 m/s and braked at 0.6 for the second one)
+          const vFast = Math.min(A.taxiVFast ?? 8, 1.6 * taxiV), bendIn = d => { const P = ap.path.pts; for (let k = L.i; k < P.length && P[k].s - P[L.i].s < d; k++) if (Math.abs(P[k].kap) * vFast * vFast > 1) return true; return false; };
+          const vMax = !(stripRough > 0) && L.sRem > 150 && Math.abs(L.ey) < 2 && (trike || !bendIn(90)) ? vFast : taxiV;   // (STRIP-LANE: not on a rough strip)
           // G630: groundSteer's gain schedule (speed, mass), and NO rate
           // term: at taxi speed the wheel steers the heading kinematically on
           // either gear, and the rate term only differentiated the contact's
@@ -46157,7 +46347,9 @@ function makePilot(sim, def, world, opts) {
                                         gsp: Math.abs(e) > 0.6 ? 2.5 : taxiV });
         const lastLeg = !(ap.taxiPath && ap.taxiPath.length);
         setStatus('taxiing to the next point', [cond('to the point', Math.round(dist), lastLeg ? 22 : 10, false, 'm')]);
-        if (dist < (lastLeg ? 22 : 10) || phaseT > 120) {
+        // (the backtrack's clock grows with its leg, 2 m/s: Plateau's 522 m at the rough strip's 3.7 m/s ran out of 120 s half way, and
+        //  the line-up crept the rest)
+        if (dist < (lastLeg ? 22 : 10) || phaseT > 120 + (ap.pivSpot ? 0.5 * (ap.pivSpot.from || 0) : 0)) {
           if (lastLeg) go('LINEUP');
           else { ap.taxiTgt = ap.taxiPath.shift(); phaseT = 0; }
         }
@@ -46198,7 +46390,14 @@ function makePilot(sim, def, world, opts) {
               ' m off the centreline - turning on the spot onto a ' + Math.round(a * 57.3) + ' deg intercept (the tailwheel swivels)');
         }
         // (STRIP-LANE 2: a taildragger on a rough strip pivots facing away whatever the strip's width - the band is 3 m)
-        if ((!trike || trikePiv) && isFinite(RgMin) && (piv || (alig < -0.2 && Vg < 3 && (trikePiv || (!trike && stripRoughOf(ap.route.from)) || RgMin > 0.5 * (ap.route.from.wid || 30) - Math.abs(sCr))))) {
+        // HOME-LINEUP (the user, 6 Dec: at HOME's far end "it stops in place rather than doing a proper 180 ... turns roughly, then
+        // it is not aligned, and it takes 200 m to try and align"): A TAILDRAGGER'S 180 ROLLED ON THE STRIP NEEDS TWICE ITS RADIUS
+        // ACROSS, AT THE LINE-UP'S OWN RUDDER. RgMin is the radius at 0.85 of rudder; the line-up turns on 0.45 (lineupDrCap), ~1.9x
+        // wider, and a U-turn sweeps 2 R sideways: the Cub (RgMin 11.3 m) on HOME's 45 m rolled a turn that needed ~42 m against
+        // 22.5, drifted 14 m off the centreline before the room ran out, pivoted there, and spent 90 m (25 s) intercepting the
+        // line - the roll began ~200 m from the end. A taildragger that cannot roll its 180 in the room it has turns ON THE SPOT
+        // where it stands (the centreline it was delivered on)
+        if ((!trike || trikePiv) && isFinite(RgMin) && (piv || (alig < -0.2 && Vg < 3 && (trikePiv || (!trike && stripRoughOf(ap.route.from)) || (!trike ? 2 * RgMin * 0.85 / (A.lineupDrCap ?? 0.45) : RgMin) > 0.5 * (ap.route.from.wid || 30) - Math.abs(sCr))))) {
           // G1949: A TRICYCLE SETS ITS TURN UP FIRST. Its turn swings the CG ~6.5 m to the inside (above), so turned on the
           // centreline it ends at the strip's edge and walks 30 m of the strip back to the middle (East Point: then 98 m
           // ahead, too few for the hold). A pilot uses the width: eases over to the far side near the closed end (4 m
@@ -46231,7 +46430,7 @@ function makePilot(sim, def, world, opts) {
             if (!pivSaid) { pivSaid = true; say('pivot', 'lined up the wrong way on a strip narrower than the turn — turning on the spot'); }
           }
           setStatus('turning on the spot (the inside brake, full rudder)', [cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), 9, false, 'deg')]);
-          if (pivotFly(piv.hdg) || ap.t - piv.t0 > 40) { piv = null; SV.relatch(); }
+          if (pivotFly(piv.hdg) || ap.t - piv.t0 > 40) { piv = null; SV.relatch(); ap.luPivT = ap.t; }
           break;
         }
         const trikeMerge = trikePiv && ap.stopAfterLineup;   // G1949: (below)
@@ -46244,13 +46443,20 @@ function makePilot(sim, def, world, opts) {
         engage('TAXI', 'DE', 'TAXI', { dr: SV.taxiRudder(0, 0.45), de: A.taxiDe ?? 0.30,
                                         gsp: alig > 0.5 && !trikeMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
+        const holdEnd = !trike && !sim.hydro && ap.stopAfterLineup;   // (below)
+        const offEnd = ap.luPivT != null && ap.t - ap.luPivT < 10 ? 2.4 : 2;   // (just turned on the spot: HOLD takes 2.5 m, and 0.3 m less cost 15 m of Cannery's 310)
         setStatus('lining up on the centreline', [
-          cond('off centre', Math.abs(sCr), 8, Math.abs(sCr) < 8, 'm'),
-          cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), 9, alig > 0.988, 'deg')]);
+          cond('off centre', Math.abs(sCr), holdEnd ? offEnd : 8, Math.abs(sCr) < (holdEnd ? offEnd : 8), 'm'),
+          cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), holdEnd ? 4 : 9, alig > (holdEnd ? 0.99756 : 0.988), 'deg')]);
         // G1949: A TRICYCLE THAT TURNED ON A SHORT STRIP walks on along it back to the centreline (2.4 m/s, a 20 m look)
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
+        // ...AND A TAILDRAGGER THAT STOPS AT THE HOLD ends where HOLD calls it lined (6 deg, 2.5 m - HOLD's `lined`), 9 Dec: ended
+        // at LINEUP's 9 deg / 8 m (the Cub at HOME's hold after its 180: 8 deg), HOLD sent it back to a LINEUP already content,
+        // twice (LINEUP>STOP>HOLD x2, DESTTO store:cub), and rolled on holdN 2's 18 deg - the taxi's roll 7.9 deg off the skip's (GATE LINEUP C)
+        // (Not on the water: the float Cessna held to it re-planned twice and water-taxied 2309 m before its roll, 81 m without - DESTTO ltd:floats)
         if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
+            : holdEnd ? (alig > 0.99756 && Math.abs(sCr) < offEnd && Math.abs(eR) < 0.15)   // (4 deg, 2 m, 10 Dec: INSIDE HOLD's `lined`, the stop still to come)
                        : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
@@ -46297,6 +46503,28 @@ function makePilot(sim, def, world, opts) {
         if (phaseT >= (A.holdS ?? 2.0)) {
           const half = (ap.route.from.wid || 30) / 2;
           const onStrip = Math.abs(sCr) <= half - 1;
+          // HOLD-WINDSOCK (A0 3 Dec, GATE PILOTPAGE's Cub at HOME: the end was chosen at the stand with 0.7 m/s along it, mostly
+          // across; the day's wind turned in the 3-minute taxi and the roll went with 1.9 m/s behind): THE WINDSOCK IS READ AT THE
+          // HOLD. Once a departure, with the wind behind the planned run by more than holdRepickTail (1.5 m/s), the end is scored
+          // again as the stand scored it (dirAt: the wind now, the slope, the climb-out, each way's taxi from here); if the other
+          // end wins, it is said and the departure re-planned from here (planDeparture: the taxi there, the line-up). An altiport
+          // (left downhill), the water, and an end the score still prefers (a one-way strip, a climb-out) are left as they were
+          { const fr = ap.route.from, tD0 = ap.takeoffDir;
+            if (!ap.windRepicked && tD0 && !sim.hydro && fr.surface !== 4 && !fr.altiport) {
+              const hw0 = -((o_.windX || 0) * tD0[0] + (o_.windZ || 0) * tD0[1]);
+              if (hw0 < -(A.holdRepickTail ?? 1.5)) {
+                ap.windRepicked = true;
+                const tNew = dirAt(fr, nose[0], nose[1], 'takeoff');
+                if (tNew && tNew[0] * tD0[0] + tNew[1] * tD0[1] < 0) {
+                  say('windsock', 'the wind has turned behind the run (' + (-hw0).toFixed(1) + ' m/s) - taking the other end' + (ap.dirWhy ? ' (' + ap.dirWhy + ')' : ''));
+                  ap.toWaitT = null;
+                  const next = planDeparture(cg, nose);
+                  go(next === 'STOP' ? (Vg < 0.3 ? 'HOLD' : 'STOP') : next === 'LINEUP' ? 'LINEUP' : 'TAXI');
+                  break;
+                }
+              }
+            }
+          }
           // G2450 EAST-POINT-DEPART: THE GO / NO-GO AT THE HOLD. The sheet's take-off distance (genTORunAt: measured, to
           // 2.5 m, in calm air) put on the wind along the run as a pilot's chart puts it - the ground speed at the rotation
           // squared, ((Vr - headwind) / Vr)^2 - against the strip ahead. Not fitting WITH A TAILWIND, the aeroplane waits at the hold for the
@@ -46440,7 +46668,7 @@ function makePilot(sim, def, world, opts) {
           // (and only a tail wheel that STEERS - the Scott steerable or a lockable: the motor gliders' monowheel on its skid,
           // a fixed wheel, cannot make a taxi-speed turn - the Archaeopteryx and the LS4 stood and rejected (GATE ARCHETYPES))
           const hiTW = STATIC_TW > (A.lineupTW ?? 0.30);
-          const twSteers = def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0 && (def.params.twMode || 1) <= 2;
+          const twSteers = def.refs && def.refs.tw >= 0 && (def.params.twSteer || 0) > 0 && ((def.params.twMode || 1) <= 2 || def.params.twMode === 5);   // (WS-175: 5 steers too)
           if (!trike && !sim.hydro && V < (A.VTailUp ?? 0)) {
             if (!lineHold && Math.abs(e) > 0.26 && (hiTW || (twSteers && Vg < (A.lineArmV ?? 3)))) { lineHold = true; lineOkT = 0; lineThr = null; }
             if (lineHold) {
@@ -47751,7 +47979,7 @@ function makePilot(sim, def, world, opts) {
           goAround('flown off the flare: ' + Math.round(aglG) + ' m up with ' + Math.round(left) + ' m of strip left'); break; }
         // B4: armed on the STRIP-FRAME crosswind (|windZ| + |windX| armed it on
         // a headwind straight down the strip too) — 39b_servos.js decrabArmed
-        const decrab = SV.decrabArmed(agl, F);
+        const decrab = SV.decrabArmed(agl, F) || (!sim.hydro && SV.alignArmed(agl, altG));   // WS-175 FLARE-ALIGN (39b alignArmed; altG: not onto a steep altiport)
         // G2385 (DMG-RECAL2; ported 2 Nov): ON THE WATER THE DRIFT IS KILLED BEFORE THE TOUCH - the upwind wing low (the
         // sideslip), FAA-H-8083-23's crosswind landing (as recalled): a float that meets the water sliding sideways trips the
         // aeroplane onto its downwind float. The decrab's bank is a track law; the Cessna on floats met the water drifting
@@ -48222,7 +48450,7 @@ function makePilot(sim, def, world, opts) {
         if (onG > 0) go('ROLLOUT'); else go('CLIMB');
         break;
     }
-    if (!BX.on) { apply(); flapsTo(flapTgt); if (PRA) humanise(dt, onG, aglG); }   // G1943: a profile's hands (the expert's are the servos')
+    if (!BX.on) { apply(); twCatch(); flapsTo(flapTgt); if (PRA) humanise(dt, onG, aglG); }   // G1943: a profile's hands (the expert's are the servos')
     // G1880 (DMG-FLOATTO): THE PORPOISE DAMPED BY BOTH HANDS on a high thrust line's water take-off (39b S.porpoise):
     // the run and the lift-off on floats, until CLIMB; the power's ceiling and the stick's damping over what the laws
     // above set (nothing anywhere else: the base's controls to the bit)
@@ -56746,7 +56974,7 @@ function clampSpec(spec) {
   // DC-3's only) is the lockable wheel now: a saved one loads as 'lock', and the old key goes
   if (S.gear.twSwivel === true && S.gear.twMode == null) S.gear.twMode = 'lock';
   delete S.gear.twSwivel;
-  if (!['lock', 'fixed', 'skid'].includes(S.gear.twMode)) delete S.gear.twMode;
+  if (!['lock', 'fixed', 'skid', 'steerlock'].includes(S.gear.twMode)) delete S.gear.twMode;   // (WS-175: 'steerlock' the P-51's)
   // WS-237: THE TAIL SPRING'S LEAF PACK (61_gen_frame LEAF) - 2 to 4 leaves; 1 (or no key) is the single leaf every build
   // flew, so no key: a saved build without it flies as it did; a taildragger's leaf spring only (a tricycle's nose leg, floats, the PC-6 oleo strut: no key)
   if (S.gear.twLeaves != null) { const n = Math.round(+S.gear.twLeaves); if (n >= 2 && S.gear.type === 'taildragger' && !S.gear.twOleo) S.gear.twLeaves = Math.min(4, n); else delete S.gear.twLeaves; }
@@ -66664,7 +66892,7 @@ function genParams(S, fr, strips) {
     ...(genBrakeOf(S) ? { brakeN: genBrakeOf(S).perWheelN } : {}),
     // G3800 (TAILWHEELS): a taildragger's tail contact, 30_solver twLine's law: 2 lockable, 3 fixed, 4 skid - the key
     // only when chosen (absent: 1, the steerable Scott-type wheel, every taildragger's default)
-    ...(S.gear.type !== 'tricycle' && S.gear.twMode ? { twMode: { lock: 2, fixed: 3, skid: 4 }[S.gear.twMode] } : {}),
+    ...(S.gear.type !== 'tricycle' && S.gear.twMode ? { twMode: { lock: 2, fixed: 3, skid: 4, steerlock: 5 }[S.gear.twMode] } : {}),
     // MONOWHEEL: a NOSE SKID (a tricycle's third unit on the skid row, 4) slides on the tail skid's law - the key on a
     // tricycle only then (its nose wheel stays the rudder's, no key, as before)
     ...(S.gear.type === 'tricycle' && S.gear.twMode === 'skid' ? { twMode: 4 } : {}),
@@ -77198,7 +77426,7 @@ if (typeof module !== 'undefined' && typeof require === 'function' && typeof __f
 })();
 </script>
 <script type="text/x-flydiy">window.BOOT&&BOOT.phase('core','reading the model')</script>
-<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='87c5ce51c6b0';window.FLYDIY_BUILD='56dc2ce6a7f8';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
+<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='03e77353275d';window.FLYDIY_BUILD='4c76a272b19b';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
 <script type="text/x-flydiy" src="src/models/pa18_model.js?v=d854feec"></script>
 <script type="text/x-flydiy" src="src/models/c172_model.js?v=52c3ced6"></script>
 <script type="text/x-flydiy" src="src/models/d112_model.js?v=3678040d"></script>
@@ -81537,6 +81765,10 @@ function iconSteer(mode) {
   if (mode === 3) return { vb: '0 0 64 40', paths: [
     { d: 'M32 6 a2.4 2.4 0 1 0 0.1 0', w: 1 }, { d: 'M32 8.4 L32 16', w: 1.6 },
     { d: box(32, 24, 0) }, { d: 'M24 8.4 L40 8.4', w: 2.2 }] };
+  // WS-175: the steerable wheel with a lock - the steerable's spring and arm, a pin across its pivot
+  if (mode === 5) return { vb: '0 0 64 40', paths: [
+    { d: box(24, 20, 0.45) }, { d: 'M27 20 L52 20', w: 1 },
+    { d: 'M52 14 L56 14 L56 26 L52 26 Z', w: 1 }, { d: 'M16 9 L32 9', w: 2.2 }] };
   if (mode === 4) return { vb: '0 0 64 40', paths: [
     { d: 'M14 10 Q34 12 46 30', w: 2.6 }, { d: 'M40 31 L54 31 L54 34 L40 34 Z' }, { d: 'M8 36 L58 36', w: 1 }] };
   return { vb: '0 0 64 40', paths: [
@@ -82696,6 +82928,10 @@ const DESIGN_ROWS = [
       { value: 1, label: 'Steerable', icon: iconSteer(1),
         note: 'sprung to the rudder; swivels free past its arc in a tight turn, re-locks near centre (Scott type)',
         writes: { cage: { s2Steer: 1 } } },
+      // WS-175 (the user, 6 Dec): the steerable wheel with a lock (the P-51's, the T-6's) - 30_solver twLine's law 5
+      { value: 5, label: 'Steerable + lock', icon: iconSteer(5),
+        note: 'sprung to the rudder and locked to it (no breakout); unlocked it castors free, re-locks where the pedals point',
+        writes: { cage: { s2Steer: 5 } } },
       { value: 2, label: 'Lockable', icon: iconSteer(3),
         note: 'locked straight for the runway, a free castor to taxi (brake and power steer it)',
         writes: { cage: { s2Steer: 2 } } },
@@ -121644,7 +121880,7 @@ const STEERS = ['fixed', 'linked', 'full swivel'];   // (the MAINS' row - pictur
 // Scott-type wheel (the Cub's, the default), 2 the lockable wheel (the DC-3's: locked straight for the runway, a free
 // castor to taxi), 3 fixed straight, 4 the tail skid. Every index keeps its number: 0 (an old 'fixed' that flew linked)
 // is shown as 1 and flies 1; G3575's 2 ('full swivel', the DC-3's) is the lockable wheel
-const TW_STEERS = ['steerable', 'steerable', 'lockable', 'fixed', 'skid'];
+const TW_STEERS = ['steerable', 'steerable', 'lockable', 'fixed', 'skid', 'steerable + lock'];   // (WS-175: 5 the P-51's)
 
 // THE WHEEL ROWS, shared (G33 — the cage panel had lost this group
 // entirely; the port-the-full-surface rule again). Lifted verbatim from
@@ -141486,8 +141722,8 @@ const station = (i, name) => [name, [
   // (G3575, the user 26 Oct: "remove fixed" - on the THIRD wheel: it flew as 'linked' anyway; the mains keep their 'fixed',
   // their own and only value. A saved third wheel at 0 still flies linked, as it always did)
   // G3800: the third wheel's own four kinds (GP.TW_STEERS; 0 an old save's, shown and flown as 1)
-  ['s' + i + 'Steer', i === 2 ? 'tail contact' : 'steering', i === 2 ? 1 : 0, i === 2 ? 4 : 2, 1, i === 2 ? GP.TW_STEERS : GP.STEERS,
-   i === 2 ? Object.assign(sOn(i), { optOrder: () => [1, 2, 3, 4] }) : sOn(i)],
+  ['s' + i + 'Steer', i === 2 ? 'tail contact' : 'steering', i === 2 ? 1 : 0, i === 2 ? 5 : 2, 1, i === 2 ? GP.TW_STEERS : GP.STEERS,
+   i === 2 ? Object.assign(sOn(i), { optOrder: () => [1, 5, 2, 3, 4] }) : sOn(i)],
   // G133: the castor exclusion is GONE — legTailwheel draws its own shell
   // now, so the switch that was two lies (G121.2) is two truths everywhere
   ['s' + i + 'Fair',  'fairing',      0, 2, 1, ['none', 'spat', 'trousers'],
@@ -162684,7 +162920,7 @@ function cageJoinSpec(P, M, T) {
     // save's 'fixed' that always flew linked) no key; 2 lockable (G3575's 'full swivel', the DC-3's) 'lock'; 3 fixed;
     // 4 the skid. A tricycle's nose wheel stays the rudder's (62_gen_aero reads the key on a taildragger only)
     { const sv = Math.round(+P.s2Steer || 0);
-      const mode = sv === 2 ? 'lock' : sv === 3 ? 'fixed' : sv === 4 ? 'skid' : null;
+      const mode = sv === 2 ? 'lock' : sv === 3 ? 'fixed' : sv === 4 ? 'skid' : sv === 5 ? 'steerlock' : null;   // (WS-175: 5 steerable + lock)
       if (mode) spec.gear.twMode = mode; else delete spec.gear.twMode;
       delete spec.gear.twSwivel; }
     // WS-237 (the user, 6 Dec: "the number of leaves ... working in physics too for the Tailwheel"): THE LEAF PACK - the
@@ -282824,7 +283060,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     if (typeof window !== 'undefined') window.FLYDIY_SIM = sim;   // H1: the headless rig reads it
     ap = mkPilot(key);
     // G200: the flap notches and the engine count are the aeroplane's
-    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
+    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 || def.params.twMode === 5 });   // DC3-HAND: the lock's hint
     applyRoute();
     nb = sim.beams.length;
     if (lines) { craft.remove(lines); lines.geometry.dispose(); }
@@ -298240,14 +298476,16 @@ window.FLYDIY_WORLD_COMPOSE = function () {
   // hand, on the wheels, the notice plate says which and names the player's own keys; the tow's words keep the plate first
   function twHud() {
     const n = $('flNotice'); if (!n || n.dataset.tow) return;
-    const st = INP && manual && started && !inGarage && def && def.params.twMode === 2 && sim.wheelsOnGround && sim.wheelsOnGround() > 0 ? INP.state() : null;
+    const st = INP && manual && started && !inGarage && def && (def.params.twMode === 2 || def.params.twMode === 5) && sim.wheelsOnGround && sim.wheelsOnGround() > 0 ? INP.state() : null;
     if (st) {
       const key = id => { const b = (INP.bound(id) || []).find(x => x && x.type === 'keys' && x.key); return b ? INP.keyLabel(b.key) : 'unbound'; };
       n.hidden = false; n.dataset.tw = '1';
       $('flNoticeK').textContent = st.twLock ? 'tail wheel locked' : 'tail wheel unlocked';
-      $('flNoticeV').textContent = st.twLock
+      const tw5 = def.params.twMode === 5;   // WS-175: the steerable + lock - locked it steers with the pedals
+      $('flNoticeV').textContent = st.twLock && tw5 ? 'locked to the pedals: it steers with the rudder - unlock (' + key('twLock') + ') to castor for a tight turn'
+        : st.twLock
         ? 'pinned straight: the pedals do not turn it - unlock (' + key('twLock') + ') to turn, lock it again for the take-off'
-        : 'it castors: steer with the toe brakes (' + key('brakeL') + ' / ' + key('brakeR') + ') and the engines; lock it (' + key('twLock') + ') to roll straight';
+        : 'it castors: steer with the toe brakes (' + key('brakeL') + ' / ' + key('brakeR') + ') and the engines; lock it (' + key('twLock') + ') to roll straight' + (tw5 ? ' (it locks where the pedals point)' : '');
     } else if (n.dataset.tw) { delete n.dataset.tw; $('flNoticeK').textContent = 'not certified'; n.hidden = true; flRender(); }
   }
   function towHud() {
