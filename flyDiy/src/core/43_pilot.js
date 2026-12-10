@@ -2281,9 +2281,11 @@ function makePilot(sim, def, world, opts) {
     // w7's 1020 m at a rough strip's walking pace would outlast the taxi's own clock)
     if (!trike && onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 && (nose[0] * t[0] + nose[1] * t[1]) > 0.2) {
       const spot = pivRoom(), sLo = -(from.len / 2) + spot;
-      // (over 300 m: the first point back along the strip whose run, 30 m on - the turn and the merge - is HOLD's there)
+      // (over 300 m: the first point back along the strip from which the run is still HOLD's once the turn and the merge are behind it:
+      //  30 m + 1.8 of the line-up's look, 94 m for the Beaver - at Fishing Village its turn swung 7.7 m off and the merge took 65 m)
+      const mrg = 30 + 1.8 * (A.lineupLookK ?? 1.2) * RgMin * 0.85 / 0.45;
       let sEnd = sLo;
-      if (!tightS) for (let q = Math.min(sPos, from.len / 2 - 30); q > sLo; q -= 5) if (from.len / 2 - (q + 30) >= Math.max(needAt(q), needAt(q + 30))) { sEnd = q; break; }
+      if (!tightS) for (let q = Math.min(sPos, from.len / 2 - mrg); q > sLo; q -= 5) if (from.len / 2 - (q + mrg) >= Math.max(needAt(q + 0.5 * mrg), needAt(q + mrg))) { sEnd = q; break; }
       if (sPos - sEnd > spot + 3) {
         ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true;
         ap.taxiTgt = [from.x + t[0] * sEnd, from.z + t[1] * sEnd];

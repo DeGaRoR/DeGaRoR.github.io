@@ -215,6 +215,11 @@ const GATES = [
   // onto the hold, at every land aerodrome of both worlds; the take-off roll completes (the Cub default and
   // the user's aluminium C172 at Jolene HOME); the skip's roll begins where the taxi's did (~4.5 min)
   { id: 'LINEUP', file: '_lineup_check.js', tier: 'core', wall: 270 },
+  // pilot-taxi-4 (the user, 10 Dec 2026: the large taildraggers "fail lining up correctly on most strip after arrival"): eight
+  // taildraggers parallel to HOME's centreline 5 / 12 / 23 m off line up within 2.5 m and 5 deg inside 60 s; ten 180s on the
+  // spot each, both ways round, at HOME, w3 and w15; the Beaver's departures from w3 and w15, where the user's landings stopped
+  // (3 shards: 4 would deal every plane's turns to the same one)
+  { id: 'TDLINE', file: '_tdline_check.js', tier: 'core', shards: 3, timeout: 3600_000, wall: 1200 },
   // TOW-LAUNCH SLOPE: the ground pushes along its normal - the motorglider at Skyline Altiport (tw_ski, ~9 % grass),
   // engine off: it rolls downhill at g (sin - Crr cos), pushed uphill it slows at g (sin + Crr cos) and rolls back,
   // parked under Crr (3 %) it holds, braked on 9 % it holds, across 9 % its side grip holds (~1 min)

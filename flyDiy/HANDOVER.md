@@ -321828,3 +321828,20 @@ Hotfix 37's tree-sway (LOOK-1, c5e66d2e6; see its entry above) was reverted on m
 WS-170 FIRST VISITS (10 Dec 01:00, RTX 3080, gamer, sway on, fresh Chrome profile, headed; cc33bfd77 against ace6565cf = e0427c1d8's game; in the order run: sway 1 / master 1 / master 2 / sway 2): garage up 49.5 / 46.0 / 46.1 / 45.5 s; Go to flying 107.4 / 103.2 / 103.8 / 101.6 s; worst freeze 3272 / 3083 / 3054 / 3027 ms; worst at the Cub's roll-out (105 s on 3 Dec) 714 / 601 / 601 / 568 ms; programs 544 / 543 / 544 / 544; wait on programs 4756 / 4790 / 4914 / 4709 ms. 61 sheets a run, none bad, held or retried; no cones, no exceptions.
 SWAY 1 was slower by about 3.5 s to the garage and 4 s to the world; sway 2 matches master. A0 accepted it as a one-time cost (10 Dec). CAVEAT: a fresh profile does not empty the NVIDIA driver's own shader cache, and this box ran the same sway code around 3 Dec, so a player's cold compile after the update may be longer than sway 1.
 The film (30 kt, a tree 60 m off, the near band swept across it): one smooth wave, no step at the mesh / impostor change. FRAMECOST: 190 counters, none different from master (both fail the same 20 rows). The windsock at 10 kt barely moves in 1.6 s of game time; at 25 kt its tail ripples and snaps.
+
+## READY claude/ready/pilot-taxi-4 (PILOT, 10 Dec 2026) - THE TAILDRAGGERS LINE UP AND TURN ROUND; GATE TDLINE
+The user (9-10 Dec, a Beaver round Jolene): "It still fails following elegantly a simple line with large taildraggers, it fails lining up correctly on most strip
+after arrival". Replayed from the log's own poses. It carries the pilot-taxi-1 / -2 work (never landed alone: with its 2.5 m / 6 deg end of the line-up and master's
+look-ahead the same Beaver never left Plateau to the west). All in src/core/43_pilot.js:
+- LINEUP-LOOK. LINEUP steered on lookC, the CRUISE's look-ahead (62_gen_aero: 8 x VCruise, 489 m on that Beaver): 23 m off the centreline it asked for 2.7 deg and
+  drove beside it until the 120 s timeout. A taildragger's is now 1.2 x the circle its wheels steer at the line-up's rudder (36 m). Tricycles, floats, the swivel's 60 m: as they were.
+- The line-up that stops at the hold ends at 2 m / 4 deg (inside HOLD's own 2.5 m / 6 deg).
+- PIVOT-BREAKOUT. A steered tail wheel still linked drives a 12 m circle, broken out it turns in 3-6 m. While it is linked: the stick forward, and the INSIDE brake
+  alone (both brakes at 1.2 m/s kept it linked). PIVOT-STUCK: full power after 2 s at the limit without turning (the Stearman to the left stood 60 s on 0.75).
+- WS-151's YAW_R brake gains are the TAXIWAY's only: in the turn and the line-up they took the DC-3 from 9 m to 22-27 m round.
+- LINE-TRIM. A full swivel needs 0.10-0.13 of toe brake just to run straight in 8 kt across: the line-up's heading error is integrated (the DC-3 ran parallel, 3-8 m off).
+- NEED-THERE. The planner's turn-round on a rough strip over 300 m reads the run it needs where HOLD will read it (runNeeded's stop is on the grade under the
+  aeroplane): the Beaver lined up at Plateau first time, found 509 m ahead for 564 and turned round twice more.
+GATE TDLINE (tools/_tdline_check.js, 3 shards): line-ups from 5 / 12 / 23 m, ten 180s each, the Beaver's departures from w3 and w15. --trace prints the controls, --spec=FILE flies a bare spec.
+TRAP: the planner's and the hold's number must come from the same place on the strip. TRAP: a brake law added for TAXI also runs in every phase that engages 'TAXI' (LINEUP, the pivots).
+OWED: HOME's taxi out (the user's Beaver weaves for its first 170 m, up to 9 m off; the last bend is drawn at 12 m radius, its wheels need 15.7).
