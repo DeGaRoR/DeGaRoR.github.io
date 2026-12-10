@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T00:10:55Z)
+# WORKER-3 status (2026-12-10T00:12:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -90,14 +90,15 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World · map reds (00:0xZ): afb39-r1 had not started: now 3c7f1b93d (same steps incl. STORAGE + --selftest; 2nd in line, after ws170-framecost which started 23:57Z). meta.txt's sha: line names the SHA run.
 - Pilot (00:1xZ): pilot-thu2-b3-x (956768327) and pilot-thu2-b3-m (03e8b05d2) queued after afb39-r1, before the baseline. When each is reached: if claude/ci-results-pilot-thu2-b-x is on origin it is SKIPPED (said here); otherwise it runs both commands, no build, with a partial pushed at its start.
 - World (00:1xZ): ws170-framecost done, pushed. A master e0427c1d8 and B 141dc51a5 (each built, FRAMECOST --jobs=1): both GATE FRAMECOST: FAIL (20), the SAME 20 rows with the same numbers (garage boot firstFrame/landing counters, stand/taxi tris.main up to 26.5 M); 0 of 190 counters differ between A and B. Apart from timings and memory, master.log and branch.log are identical: on this measure the re-landed tree sway costs nothing and fixes none of the 20.
+- World (00:2xZ): ws170-final (cc33bfd77, built, NO build) received. Queued in arrival order: behind afb39-r1 (running since 00:10Z: cooks + Pacific runs + 5 gate batches, likely 2-3 h) and Pilot's fallback pair pilot-thu2-b3-x/-m (skipped at once if WORKER-2 has set b, else ~1 h). 'Ahead of everything' needs A0's word: ask A0 and I move it next. Ready to go: 9 gates on the clean checkout (refused ids are dropped and named), every FAIL rerun on master e0427c1d8 with both side by side in summary.txt.
 
 ## Running now
-ws170-framecost
+afb39-r1
 
 ## Queue, in run order
-1. afb39-r1 - 3c7f1b93de2c78b882b83e631022bf2daa81dd10 (3c7f1b93d)
-2. pilot-thu2-b3-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
-3. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
+1. pilot-thu2-b3-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
+2. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
+3. ws170-final - cc33bfd77f9118605d89bac505a90d926e1aaa7b (cc33bfd77)
 4. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
