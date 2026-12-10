@@ -1,0 +1,42 @@
+=== GLLOSS ===
+GATE GLLOSS
+  ok   1a no loss: the header says nothing of one
+  ok   1b the loss is an event with its time, the canvas, where, the preset and the browser's reason ([61234,"contextlost",null,"c, flight, retro, GPU reset"])
+  ok   1c the event and the header are in the store at once, not at its next 5 s
+  ok   1d the restore too; the header holds both, with the clock time
+  ok   1e after the reload the new session's header names the loss of the session before
+  ok   1f and the session after that one no longer does
+  ok   1g a loss in the garage says so; no reason given: none written
+  ok   1h the recorder off (?rec=0): no listener
+  ok   1i analyze_log.js on the saved log: the loss and the restore with their times, the session before, and 0 on a clean log
+  ok   2a no loss: no message
+  ok   2b a loss in flight: the message, the flight paused, the draw held (pause, draw held, focus Reload the game)
+  ok   2c the context given back: the message STAYS, still paused, still not drawn
+  ok   2d one button, "Reload the game": the work saved, then the reload (saved, reload)
+  ok   2e the lighter preset is one step down (retro -> 1 laptop), the address kept (saved, to http://localhost/flyDiy/index.html?world=jolene&gfx=potato)
+  ok   2f the player had paused: the pause is not pressed off
+  ok   2g a custom mix steps down from the preset it was built on
+  ok   2h the lightest preset: the one button alone
+  ok   2i the hangar: the aeroplane is kept, no flight spoken of; it stays too
+  ok   2j the phone's garage, made whole by studio.js: the message goes with the restore, as before
+  ok   2k the phone with a world built: it stays
+  ok   2l a rig: no message, nothing held (page_rig.js fails the run itself)
+  ok   2m the negative control: with the old restore line the message goes away over the broken world
+  ok   2n never given back: the button works from the loss alone
+  ok   2s the message stands over every layer of the game (Tim's band is 2147482500)
+  ok   2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once
+  ok   2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that
+  ok   2q again on the lightest: no lighter one promised
+  ok   2r a loss 16 minutes ago is not "again"
+  ok   2t "save the log" saves this session's log and reloads nothing; a refused save is said
+  ok   3a the tutorial's guard lets a click on the message through
+  ok   3b it still holds a click outside the step, and lets the step's own through
+  ok   3c the negative control: without the line the click is held
+GATE GLLOSS: PASS
+
+──────── summary ────────
+GLLOSS    PASS     0.4 s
+total              0.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T13:23:19Z
