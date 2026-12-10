@@ -101,3 +101,367 @@ cage float layer: gear modules not loaded
     nose on apron:concreten    163  mean    4.4  p5    2.2  p50    3.6  p95    8.5  min    0.6  max   11.1
     nose on road          n    308  mean    4.5  p5    0.0  p50    4.2  p95    9.8  min   -7.7  max   14.4
     nose on strip:concreten    429  mean    5.4  p5    3.1  p50    5.4  p95    8.9  min    1.3  max   11.4
+  w3 cub (54.9 s)
+    mainsL on patch       n     33  mean    2.6  p5   -1.0  p50    2.7  p95    3.9  min   -1.5  max   16.6
+    mainsL on road        n     97  mean    2.0  p5   -1.2  p50    1.6  p95   10.7  min   -2.6  max   11.4
+    mainsL on road rim    n      7  mean    4.5  p5   -1.5  p50    3.9  p95   10.8  min   -1.5  max   10.8
+    mainsL on strip:graveln    412  mean    3.5  p5   -4.0  p50    2.0  p95   13.9  min   -8.6  max   19.3
+    mainsR on patch       n     33  mean    2.1  p5   -1.8  p50    1.4  p95   13.9  min   -2.0  max   26.2
+    mainsR on road        n     88  mean    2.5  p5    0.3  p50    1.9  p95    9.3  min   -0.3  max   11.1
+    mainsR on road rim    n      9  mean    1.6  p5   -3.9  p50    1.1  p95   11.2  min   -3.9  max   11.2
+    mainsR on strip:graveln    419  mean    3.1  p5   -5.0  p50    1.8  p95   15.5  min   -7.9  max   22.0
+    tail on patch         n     44  mean   -2.3  p5   -5.1  p50   -2.3  p95   -0.8  min   -5.5  max   11.2
+    tail on road          n    100  mean   -1.3  p5   -3.3  p50   -1.8  p95   -0.5  min   -5.3  max   24.4
+    tail on road rim      n      8  mean   14.2  p5   -6.4  p50    1.1  p95   77.2  min   -6.4  max   77.2
+    tail on strip:gravel  n    397  mean   45.1  p5   -4.7  p50   -1.6  p95  411.9  min   -8.0  max  510.0
+  w3 jodel (56.6 s)
+    mainsL on patch       n     35  mean    1.7  p5   -1.3  p50    1.6  p95    3.4  min   -1.3  max    9.4
+    mainsL on road        n     94  mean    1.8  p5   -0.7  p50    1.8  p95    5.6  min   -3.7  max   10.6
+    mainsL on road rim    n      8  mean    2.7  p5   -1.4  p50    3.3  p95    6.2  min   -1.4  max    6.2
+    mainsL on strip:graveln    430  mean    2.9  p5   -1.7  p50    2.2  p95   10.6  min  -13.9  max   16.9
+    mainsR on patch       n     35  mean    2.3  p5   -0.9  p50    1.7  p95   10.7  min   -1.8  max   22.5
+    mainsR on road        n     83  mean    3.1  p5    0.6  p50    2.5  p95    9.2  min   -0.0  max   15.9
+    mainsR on road rim    n     10  mean    0.4  p5   -6.1  p50   -0.8  p95   11.9  min   -6.1  max   11.9
+    mainsR on strip:graveln    439  mean    3.4  p5   -4.8  p50    1.5  p95   18.0  min  -13.4  max   25.4
+    tail on patch         n     44  mean   -3.4  p5   -6.7  p50   -3.6  p95   -0.2  min   -7.4  max   17.5
+    tail on road          n     95  mean   -2.8  p5   -4.2  p50   -2.6  p95   -2.1  min   -6.2  max   -1.2
+    tail on road rim      n      9  mean   -3.6  p5   -5.9  p50   -3.2  p95   -1.1  min   -5.9  max   -1.1
+    tail on strip:gravel  n    419  mean    0.1  p5   -6.5  p50   -2.8  p95    8.7  min  -11.2  max  113.3
+  w3 cessna (90.0 s)
+    mainsL on patch       n    452  mean    5.8  p5   -2.7  p50    0.3  p95   25.9  min  -54.5  max   33.5
+    mainsL on road        n     90  mean   -1.0  p5   -4.8  p50   -0.9  p95    1.7  min   -6.7  max    3.8
+    mainsL on road rim    n      6  mean   -1.0  p5   -2.7  p50   -1.2  p95    1.5  min   -2.7  max    1.5
+    mainsL on strip:graveln    269  mean    0.8  p5   -4.4  p50    0.9  p95    6.1  min  -17.1  max    9.4
+    mainsL on strip:gravel rimn     83  mean  -27.2  p5  -53.3  p50  -26.6  p95   -2.3  min  -56.4  max   -0.2
+    mainsR on patch       n    622  mean    5.0  p5   -4.9  p50   -0.6  p95   22.7  min  -55.0  max   35.0
+    mainsR on road        n     76  mean   -0.0  p5   -2.1  p50   -0.2  p95    3.5  min   -2.8  max    4.1
+    mainsR on road rim    n     10  mean   -5.2  p5   -8.0  p50   -5.6  p95    0.2  min   -8.0  max    0.2
+    mainsR on strip:graveln    189  mean   -1.9  p5  -11.5  p50   -2.4  p95    5.5  min  -24.2  max   25.3
+    mainsR on strip:gravel rimn      3  mean  -30.8  p5  -45.9  p50  -30.5  p95  -16.1  min  -45.9  max  -16.1
+    nose on patch         n    526  mean   10.6  p5    3.4  p50    5.4  p95   31.1  min  -49.5  max   45.9
+    nose on road          n     83  mean    3.2  p5   -0.3  p50    3.0  p95    6.9  min   -1.7  max    9.3
+    nose on road rim      n      8  mean    0.8  p5   -1.7  p50    1.3  p95    3.0  min   -1.7  max    3.0
+    nose on strip:gravel  n    182  mean    2.5  p5   -7.2  p50    2.8  p95   13.1  min  -17.4  max   20.7
+    nose on strip:gravel rimn    101  mean  -35.8  p5  -48.8  p50  -39.0  p95  -17.4  min  -51.4  max   -5.8
+VIEW stand total 3225938
+stand	strip:w2	strip:concrete	1	1290576
+stand	strip:xw_rough	strip:gravel	1	780224
+stand	road:r2	road	1	139380
+stand	road:r12	road	1	103224
+stand	road:r11	road	1	73568
+stand	road:r4	road	1	61560
+stand	road:r16	road	1	59488
+stand	road:r39	road	1	58032
+stand	strip:HOME	strip:concrete	1	52948
+stand	road:r15	road	1	52624
+stand	pave:m_pad	apron:concrete	1	32640
+stand	road:r17	road	1	32120
+stand	road:r13	road	1	28424
+stand	pave:m_turn_ne	apron:concrete	1	27608
+stand	pave:m_turn_nw	apron:concrete	1	26910
+stand	road:r18	road	1	19448
+stand	pave:m_turn_se	apron:concrete	1	18630
+stand	road:r20	road	1	14784
+stand	road:r14	road	1	11880
+stand	pave:xw_a_crumble6~d	apron:dirt	1	4368
+stand	pave:xw_a_crumble7~d	apron:dirt	1	4368
+stand	pave:xw_a_crumble8~d	apron:dirt	1	4368
+stand	pave:xw_a_crumble13~d	apron:dirt	1	4368
+stand	pave:xw_a_crumble3~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble5~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble9~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble10~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble11~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble12~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble14~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble15~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble18~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble22~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble26~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble44~d	apron:dirt	1	4284
+stand	pave:xw_a_crumble2~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble4~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble16~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble17~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble19~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble20~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble25~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble33~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble34~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble36~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble37~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble39~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble40~d	apron:dirt	1	4200
+stand	pave:xw_a_crumble23~d	apron:dirt	1	4182
+stand	pave:xw_a_crumble30~d	apron:dirt	1	4182
+stand	pave:xw_a_crumble38~d	apron:dirt	1	4182
+stand	pave:xw_a_crumble43~d	apron:dirt	1	4182
+stand	pave:xw_a_crumble35~d	apron:dirt	1	4116
+stand	pave:xw_a_crumble1~d	apron:dirt	1	4100
+stand	pave:xw_a_crumble24~d	apron:dirt	1	4100
+stand	pave:xw_a_crumble27~d	apron:dirt	1	4100
+stand	pave:xw_a_crumble28~d	apron:dirt	1	4100
+stand	pave:xw_a_crumble29~d	apron:dirt	1	4100
+stand	pave:xw_a_crumble31~d	apron:dirt	1	4100
+stand	pave:xw_a_crumble32~d	apron:dirt	1	4100
+stand	pave:xw_a_crumble45~d	apron:dirt	1	4100
+stand	pave:xw_a_crumble46~d	apron:dirt	1	4100
+stand	pave:af_m_park	apron:concrete	1	4048
+stand	pave:xw_a_crumble47~d	apron:dirt	1	4032
+stand	pave:xw_a_crumble41~d	apron:dirt	1	4018
+stand	pave:xw_a_crumble21~d	apron:dirt	1	4000
+stand	pave:xw_a_crumble42~d	apron:dirt	1	3978
+stand	pave:xw_a_crumble0~d	apron:dirt	1	3840
+stand	pave:xw_a_core4~d	apron:concrete	1	2576
+stand	pave:xw_a_core5~d	apron:concrete	1	2576
+stand	pave:xw_a_core6~d	apron:concrete	1	2576
+stand	pave:xw_a_core12~d	apron:concrete	1	2576
+stand	pave:xw_a_core13~d	apron:concrete	1	2576
+stand	pave:xw_a_core19~d	apron:concrete	1	2576
+stand	pave:xw_a_core20~d	apron:concrete	1	2576
+stand	pave:xw_a_core25~d	apron:concrete	1	2576
+stand	pave:xw_a_core26~d	apron:concrete	1	2576
+stand	pave:xw_a_core27~d	apron:concrete	1	2576
+stand	pave:xw_a_core34~d	apron:concrete	1	2576
+stand	pave:xw_a_core41~d	apron:concrete	1	2576
+stand	pave:xw_a_core42~d	apron:concrete	1	2576
+stand	pave:xw_a_core28~d	apron:concrete	1	2520
+stand	pave:xw_a_core35~d	apron:concrete	1	2484
+stand	pave:xw_a_core11~d	apron:concrete	1	2392
+stand	pave:xw_a_core18~d	apron:concrete	1	2392
+stand	pave:xw_a_core32~d	apron:concrete	1	2392
+stand	pave:xw_a_core0~d	apron:concrete	1	2288
+stand	pave:xw_a_core1~d	apron:concrete	1	2288
+stand	pave:xw_a_core2~d	apron:concrete	1	2288
+stand	pave:xw_a_core3~d	apron:concrete	1	2288
+stand	pave:xw_a_core7~d	apron:concrete	1	2288
+stand	pave:xw_a_core10~d	apron:concrete	1	2288
+stand	pave:xw_a_core14~d	apron:concrete	1	2288
+stand	pave:xw_a_core15~d	apron:concrete	1	2288
+stand	pave:xw_a_core16~d	apron:concrete	1	2288
+stand	pave:xw_a_core17~d	apron:concrete	1	2288
+stand	pave:xw_a_core21~d	apron:concrete	1	2288
+stand	pave:xw_a_core22~d	apron:concrete	1	2288
+stand	pave:xw_a_core23~d	apron:concrete	1	2288
+stand	pave:xw_a_core24~d	apron:concrete	1	2288
+stand	pave:xw_a_core29~d	apron:concrete	1	2288
+stand	pave:xw_a_core30~d	apron:concrete	1	2288
+stand	pave:xw_a_core31~d	apron:concrete	1	2288
+stand	pave:xw_a_core33~d	apron:concrete	1	2288
+stand	pave:xw_a_core36~d	apron:concrete	1	2288
+stand	pave:xw_a_core37~d	apron:concrete	1	2288
+stand	pave:xw_a_core38~d	apron:concrete	1	2288
+stand	pave:xw_a_core39~d	apron:concrete	1	2288
+stand	pave:xw_a_core40~d	apron:concrete	1	2288
+stand	pave:xw_a_core43~d	apron:concrete	1	2288
+stand	pave:xw_a_core44~d	apron:concrete	1	2288
+stand	pave:xw_a_core45~d	apron:concrete	1	2288
+stand	pave:xw_a_core46~d	apron:concrete	1	2288
+stand	pave:xw_a_core47~d	apron:concrete	1	2288
+stand	road:r_taxi_ne	road	1	2268
+stand	pave:xw_a_core8~d	apron:concrete	1	2236
+stand	pave:xw_a_core9~d	apron:concrete	1	2236
+stand	road:r19	road	1	2200
+stand	road:r_taxi_e	road	1	2052
+stand	pave:xw_a_track0~d	apron:dirt	1	1540
+stand	pave:xw_a_track1~d	apron:dirt	1	1386
+stand	pave:m_turn_r39	apron:concrete	1	1344
+stand	pave:xw_a_clearing0~d	apron:dirt	1	800
+stand	pave:xw_a_clearing1~d	apron:dirt	1	612
+stand	pave:xw_a_remnant2~d	apron:concrete	1	392
+stand	pave:xw_a_slab0~d	apron:concrete	1	392
+stand	pave:xw_a_slab1~d	apron:concrete	1	392
+stand	pave:xw_a_slab2~d	apron:concrete	1	392
+stand	pave:xw_a_slab3~d	apron:concrete	1	392
+stand	pave:xw_a_remnant5~d	apron:concrete	1	364
+stand	pave:xw_a_remnant7~d	apron:concrete	1	364
+stand	pave:xw_a_slab4~d	apron:concrete	1	364
+stand	pave:xw_a_slab5~d	apron:concrete	1	364
+stand	pave:xw_a_slab7~d	apron:concrete	1	364
+stand	pave:xw_a_remnant6~d	apron:concrete	1	336
+stand	pave:xw_a_remnant14~d	apron:concrete	1	336
+stand	pave:xw_a_remnant17~d	apron:concrete	1	336
+stand	pave:xw_a_remnant20~d	apron:concrete	1	336
+stand	pave:xw_a_remnant1~d	apron:concrete	1	312
+stand	pave:xw_a_remnant11~d	apron:concrete	1	312
+stand	pave:xw_a_slab6~d	apron:concrete	1	312
+stand	pave:xw_a_remnant0~d	apron:concrete	1	288
+stand	pave:xw_a_remnant4~d	apron:concrete	1	288
+stand	pave:xw_a_remnant12~d	apron:concrete	1	288
+stand	pave:xw_a_remnant13~d	apron:concrete	1	288
+stand	pave:xw_a_remnant15~d	apron:concrete	1	288
+stand	pave:xw_a_remnant19~d	apron:concrete	1	288
+stand	pave:xw_a_remnant9~d	apron:concrete	1	264
+stand	pave:xw_a_remnant18~d	apron:concrete	1	264
+stand	pave:xw_a_remnant21~d	apron:concrete	1	264
+stand	pave:xw_a_remnant25~d	apron:concrete	1	264
+stand	pave:xw_a_remnant22~d	apron:concrete	1	240
+stand	pave:xw_a_remnant3~d	apron:concrete	1	220
+stand	pave:xw_a_remnant10~d	apron:concrete	1	220
+stand	pave:xw_a_remnant16~d	apron:concrete	1	220
+stand	pave:xw_a_remnant8~d	apron:concrete	1	200
+stand	pave:xw_a_remnant23~d	apron:concrete	1	200
+stand	pave:xw_a_remnant24~d	apron:concrete	1	180
+VIEW taxi total 3450220
+taxi	strip:w2	strip:concrete	1	1290576
+taxi	strip:xw_rough	strip:gravel	1	780224
+taxi	strip:w3	strip:gravel	1	217360
+taxi	road:r2	road	1	139380
+taxi	road:r12	road	1	103224
+taxi	road:r11	road	1	73568
+taxi	road:r4	road	1	61560
+taxi	road:r16	road	1	59488
+taxi	road:r39	road	1	58032
+taxi	strip:HOME	strip:concrete	1	52948
+taxi	road:r15	road	1	52624
+taxi	pave:m_pad	apron:concrete	1	32640
+taxi	road:r17	road	1	32120
+taxi	road:r13	road	1	28424
+taxi	pave:m_turn_ne	apron:concrete	1	27608
+taxi	pave:m_turn_nw	apron:concrete	1	26910
+taxi	road:r18	road	1	19448
+taxi	pave:m_turn_se	apron:concrete	1	18630
+taxi	road:r20	road	1	14784
+taxi	road:r14	road	1	11880
+taxi	pave:xw_a_crumble6~d	apron:dirt	1	4368
+taxi	pave:xw_a_crumble7~d	apron:dirt	1	4368
+taxi	pave:xw_a_crumble8~d	apron:dirt	1	4368
+taxi	pave:xw_a_crumble13~d	apron:dirt	1	4368
+taxi	pave:xw_a_crumble3~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble5~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble9~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble10~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble11~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble12~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble14~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble15~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble18~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble22~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble26~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble44~d	apron:dirt	1	4284
+taxi	pave:xw_a_crumble2~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble4~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble16~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble17~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble19~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble20~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble25~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble33~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble34~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble36~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble37~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble39~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble40~d	apron:dirt	1	4200
+taxi	pave:xw_a_crumble23~d	apron:dirt	1	4182
+taxi	pave:xw_a_crumble30~d	apron:dirt	1	4182
+taxi	pave:xw_a_crumble38~d	apron:dirt	1	4182
+taxi	pave:xw_a_crumble43~d	apron:dirt	1	4182
+taxi	pave:xw_a_crumble35~d	apron:dirt	1	4116
+taxi	pave:xw_a_crumble1~d	apron:dirt	1	4100
+taxi	pave:xw_a_crumble24~d	apron:dirt	1	4100
+taxi	pave:xw_a_crumble27~d	apron:dirt	1	4100
+taxi	pave:xw_a_crumble28~d	apron:dirt	1	4100
+taxi	pave:xw_a_crumble29~d	apron:dirt	1	4100
+taxi	pave:xw_a_crumble31~d	apron:dirt	1	4100
+taxi	pave:xw_a_crumble32~d	apron:dirt	1	4100
+taxi	pave:xw_a_crumble45~d	apron:dirt	1	4100
+taxi	pave:xw_a_crumble46~d	apron:dirt	1	4100
+taxi	pave:af_m_park	apron:concrete	1	4048
+taxi	pave:xw_a_crumble47~d	apron:dirt	1	4032
+taxi	pave:xw_a_crumble41~d	apron:dirt	1	4018
+taxi	pave:xw_a_crumble21~d	apron:dirt	1	4000
+taxi	pave:xw_a_crumble42~d	apron:dirt	1	3978
+taxi	pave:xw_a_crumble0~d	apron:dirt	1	3840
+taxi	pave:w3_toppad~d	apron:gravel	1	3042
+taxi	pave:xw_a_core4~d	apron:concrete	1	2576
+taxi	pave:xw_a_core5~d	apron:concrete	1	2576
+taxi	pave:xw_a_core6~d	apron:concrete	1	2576
+taxi	pave:xw_a_core12~d	apron:concrete	1	2576
+taxi	pave:xw_a_core13~d	apron:concrete	1	2576
+taxi	pave:xw_a_core19~d	apron:concrete	1	2576
+taxi	pave:xw_a_core20~d	apron:concrete	1	2576
+taxi	pave:xw_a_core25~d	apron:concrete	1	2576
+taxi	pave:xw_a_core26~d	apron:concrete	1	2576
+taxi	pave:xw_a_core27~d	apron:concrete	1	2576
+taxi	pave:xw_a_core34~d	apron:concrete	1	2576
+taxi	pave:xw_a_core41~d	apron:concrete	1	2576
+taxi	pave:xw_a_core42~d	apron:concrete	1	2576
+taxi	pave:xw_a_core28~d	apron:concrete	1	2520
+taxi	pave:xw_a_core35~d	apron:concrete	1	2484
+taxi	road:r40	road	1	2480
+taxi	pave:xw_a_core11~d	apron:concrete	1	2392
+taxi	pave:xw_a_core18~d	apron:concrete	1	2392
+taxi	pave:xw_a_core32~d	apron:concrete	1	2392
+taxi	pave:xw_a_core0~d	apron:concrete	1	2288
+taxi	pave:xw_a_core1~d	apron:concrete	1	2288
+taxi	pave:xw_a_core2~d	apron:concrete	1	2288
+taxi	pave:xw_a_core3~d	apron:concrete	1	2288
+taxi	pave:xw_a_core7~d	apron:concrete	1	2288
+taxi	pave:xw_a_core10~d	apron:concrete	1	2288
+taxi	pave:xw_a_core14~d	apron:concrete	1	2288
+taxi	pave:xw_a_core15~d	apron:concrete	1	2288
+taxi	pave:xw_a_core16~d	apron:concrete	1	2288
+taxi	pave:xw_a_core17~d	apron:concrete	1	2288
+taxi	pave:xw_a_core21~d	apron:concrete	1	2288
+taxi	pave:xw_a_core22~d	apron:concrete	1	2288
+taxi	pave:xw_a_core23~d	apron:concrete	1	2288
+taxi	pave:xw_a_core24~d	apron:concrete	1	2288
+taxi	pave:xw_a_core29~d	apron:concrete	1	2288
+taxi	pave:xw_a_core30~d	apron:concrete	1	2288
+taxi	pave:xw_a_core31~d	apron:concrete	1	2288
+taxi	pave:xw_a_core33~d	apron:concrete	1	2288
+taxi	pave:xw_a_core36~d	apron:concrete	1	2288
+taxi	pave:xw_a_core37~d	apron:concrete	1	2288
+taxi	pave:xw_a_core38~d	apron:concrete	1	2288
+taxi	pave:xw_a_core39~d	apron:concrete	1	2288
+taxi	pave:xw_a_core40~d	apron:concrete	1	2288
+taxi	pave:xw_a_core43~d	apron:concrete	1	2288
+taxi	pave:xw_a_core44~d	apron:concrete	1	2288
+taxi	pave:xw_a_core45~d	apron:concrete	1	2288
+taxi	pave:xw_a_core46~d	apron:concrete	1	2288
+taxi	pave:xw_a_core47~d	apron:concrete	1	2288
+taxi	road:r_taxi_ne	road	1	2268
+taxi	pave:xw_a_core8~d	apron:concrete	1	2236
+taxi	pave:xw_a_core9~d	apron:concrete	1	2236
+taxi	road:r19	road	1	2200
+taxi	road:r_taxi_e	road	1	2052
+taxi	pave:xw_a_track0~d	apron:dirt	1	1540
+taxi	road:r_strip_taxi	road	1	1400
+taxi	pave:xw_a_track1~d	apron:dirt	1	1386
+taxi	pave:m_turn_r39	apron:concrete	1	1344
+taxi	pave:xw_a_clearing0~d	apron:dirt	1	800
+taxi	pave:xw_a_clearing1~d	apron:dirt	1	612
+taxi	pave:xw_a_remnant2~d	apron:concrete	1	392
+taxi	pave:xw_a_slab0~d	apron:concrete	1	392
+taxi	pave:xw_a_slab1~d	apron:concrete	1	392
+taxi	pave:xw_a_slab2~d	apron:concrete	1	392
+taxi	pave:xw_a_slab3~d	apron:concrete	1	392
+taxi	pave:xw_a_remnant5~d	apron:concrete	1	364
+taxi	pave:xw_a_remnant7~d	apron:concrete	1	364
+taxi	pave:xw_a_slab4~d	apron:concrete	1	364
+taxi	pave:xw_a_slab5~d	apron:concrete	1	364
+taxi	pave:xw_a_slab7~d	apron:concrete	1	364
+taxi	pave:xw_a_remnant6~d	apron:concrete	1	336
+taxi	pave:xw_a_remnant14~d	apron:concrete	1	336
+taxi	pave:xw_a_remnant17~d	apron:concrete	1	336
+taxi	pave:xw_a_remnant20~d	apron:concrete	1	336
+taxi	pave:xw_a_remnant1~d	apron:concrete	1	312
+taxi	pave:xw_a_remnant11~d	apron:concrete	1	312
+taxi	pave:xw_a_slab6~d	apron:concrete	1	312
+taxi	pave:xw_a_remnant0~d	apron:concrete	1	288
+taxi	pave:xw_a_remnant4~d	apron:concrete	1	288
+taxi	pave:xw_a_remnant12~d	apron:concrete	1	288
+taxi	pave:xw_a_remnant13~d	apron:concrete	1	288
+taxi	pave:xw_a_remnant15~d	apron:concrete	1	288
+taxi	pave:xw_a_remnant19~d	apron:concrete	1	288
+taxi	pave:xw_a_remnant9~d	apron:concrete	1	264
+taxi	pave:xw_a_remnant18~d	apron:concrete	1	264
+taxi	pave:xw_a_remnant21~d	apron:concrete	1	264
+taxi	pave:xw_a_remnant25~d	apron:concrete	1	264
+taxi	pave:xw_a_remnant22~d	apron:concrete	1	240
+taxi	pave:xw_a_remnant3~d	apron:concrete	1	220
+taxi	pave:xw_a_remnant10~d	apron:concrete	1	220
+taxi	pave:xw_a_remnant16~d	apron:concrete	1	220
+taxi	pave:xw_a_remnant8~d	apron:concrete	1	200
+taxi	pave:xw_a_remnant23~d	apron:concrete	1	200
+taxi	pave:xw_a_remnant24~d	apron:concrete	1	180

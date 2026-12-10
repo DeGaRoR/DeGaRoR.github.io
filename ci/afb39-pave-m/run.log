@@ -1,1 +1,10 @@
 ##### step 1/1: mkdir -p ci/afb39-pave-m && cd flyDiy && node --max-old-space-size=4096 /tmp/claude-0/s/289104190658/scratchpad/pave_near.js > ../ci/afb39-pave-m/pave_near.txt 2>&1; rc=$?; echo "pave_near exit $rc"; grep '^VIEW' ../ci/afb39-pave-m/pave_near.txt; tail -5 ../ci/afb39-pave-m/pave_near.txt; exit $rc
+pave_near exit 0
+VIEW stand total 3225938
+VIEW taxi total 3450220
+taxi	pave:xw_a_remnant10~d	apron:concrete	1	220
+taxi	pave:xw_a_remnant16~d	apron:concrete	1	220
+taxi	pave:xw_a_remnant8~d	apron:concrete	1	200
+taxi	pave:xw_a_remnant23~d	apron:concrete	1	200
+taxi	pave:xw_a_remnant24~d	apron:concrete	1	180
+##### step 1 exit: 0
