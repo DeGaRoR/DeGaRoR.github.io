@@ -3897,7 +3897,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // program; the water's body term is lit by directLight.color, which carries the shadow, so the darkening is the
     // upwelled light's and scales with the body's own reflectance: faint on the clear sea, plain in a silty harbour)
     if (WSH && WSH.proto && WSH.proto.shadow) water.receiveShadow = true;
-    if (WSH) WSH.watch(water, renderer);   // the perf rig's GPU timer round its draw
+    if (WSH) WSH.watch(water, renderer, 'sea');   // the perf rig's GPU timer round its draw
     // G3790 (PHONE-TESTFLIGHT): the test field has no sea - its ground is AT the sea plane's level everywhere, so the plane
     // is not drawn there (the mesh stays: the frame's water code keeps its one object)
     if (world.flat) water.visible = false;
@@ -3921,7 +3921,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const seaNear = new THREE.Mesh(wtag(seaGeo, 0, true), waterMat);
     seaNear.frustumCulled = false; seaNear.visible = false;
     if (WSH && WSH.proto && WSH.proto.shadow) seaNear.receiveShadow = true;   // (G2832 prototype c)
-    if (WSH) WSH.watch(seaNear, renderer);
+    if (WSH) WSH.watch(seaNear, renderer, 'sea');
     scene.add(seaNear);
     // THE SEA LANE IS MARKED (G396.2; the user: "we need to visualize the
     // limits and the touchdown points"). Buoys on the water: orange every
@@ -4216,7 +4216,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           for (const k of names) mg.setAttribute(k, new THREE.BufferAttribute(out[k], lakeGeos[0].attributes[k].itemSize));
           mg.setIndex(new THREE.BufferAttribute(idx, 1)); mg.computeBoundingSphere();
           const m = new THREE.Mesh(mg, lakeMat); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'lakes'; scene.add(m);
-          if (typeof WATER !== 'undefined' && WATER.watch) WATER.watch(m, renderer);   // G2830: the mirror's WATER SEEN query (and the rig's timer) round the lakes' draws too
+          if (typeof WATER !== 'undefined' && WATER.watch) { WATER.watch(m, renderer, 'lakes'); if (WATER.setLakeMesh) WATER.setLakeMesh(m, lakeQuads); }   // G2830: the mirror's WATER SEEN query (and the rig's timer) round the lakes' draws too
         }
         console.log('island lakes: ' + n + ' surfaces, one quad each in one mesh, the field cuts the edge; ' + seaSkipped + ' on the coast left to the sea, ' + filled + ' filled by the premises');
       }

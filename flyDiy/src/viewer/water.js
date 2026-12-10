@@ -1223,6 +1223,9 @@ const WATER = (() => {
     //     water's shader's (perturb), at every frame. Low over the water one frame's move is over the limit: every frame, as today
     //   lean (?mirlean=1): a lake's / a bay's capture above leanAgl m leaves the cover ring and the grass out, as the sea ring's does
     pace: false, paceK: 0.005, paceMax: 4, paceN: 0, kept: 0, lean: false, leanAgl: 150, leaned: 0,
+    // own (?mirown=1, a SWITCH, off by default; PERF-LEAD, 10 Dec 2026): a capture only for the water that can read it - THE WATER
+    // THAT READS THE CAPTURE, below. ownS: the seconds its last capture outlives the water, and the seconds a new one takes to come in
+    own: false, ownS: 0.25, ownK: 1, ownSkip: 0, ownOff: false,
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
@@ -1234,7 +1237,7 @@ const WATER = (() => {
   { const S = typeof location !== 'undefined' ? (location.search || '') : '';
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
-    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); }
+    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.own = /[?&]mirown=1(?:&|$)/.test(S); }
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
   if (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.onPre) LIGHT_RIG.onPre(() => { MIR.last = null; });
   const mirrorTmp = {};
@@ -1259,7 +1262,7 @@ const WATER = (() => {
   // the stand with the sea behind a hangar) pays nothing; one where a sliver of water shows draws the last capture for
   // the frames its answer takes. A context with no queries (the node harness's recording GL) answers 'seen' - the
   // capture always runs there.
-  const seen = { frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, ok: null };   // (frames up to `base` were never asked: no answer yet)
+  const seen = { frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, ok: null, mask: 0 };   // (frames up to `base` were never asked: no answer yet)
   function seenOk() {
     if (seen.ok === null) { const gl = timer.gl; seen.ok = !!(gl && typeof gl.createQuery === 'function' && typeof gl.beginQuery === 'function' && gl.ANY_SAMPLES_PASSED_CONSERVATIVE); }
     return seen.ok;
@@ -1267,14 +1270,14 @@ const WATER = (() => {
   function seenPoll() {
     const gl = timer.gl, keep = [];
     for (const h of seen.pending) {
-      if (gl.getQueryParameter(h.q, gl.QUERY_RESULT_AVAILABLE)) { if (gl.getQueryParameter(h.q, gl.QUERY_RESULT)) seen.any[h.f] = true; gl.deleteQuery(h.q); seen.issued[h.f]--; }
+      if (gl.getQueryParameter(h.q, gl.QUERY_RESULT_AVAILABLE)) { if (gl.getQueryParameter(h.q, gl.QUERY_RESULT)) seen.any[h.f] |= h.k; gl.deleteQuery(h.q); seen.issued[h.f]--; }
       else keep.push(h);
     }
     seen.pending = keep;
     // a frame is answered when every query it issued has come back (a frame that drew no water issued none: answered, unseen)
     for (let f = seen.lastAnswered + 1; f < seen.frame; f++) {
       if (seen.issued[f] > 0) break;
-      seen.lastAnswered = f; if (seen.any[f]) seen.lastTrue = f;
+      seen.lastAnswered = f; seen.mask = seen.any[f] | 0; if (seen.any[f]) seen.lastTrue = f;
       delete seen.issued[f]; delete seen.any[f];
     }
   }
@@ -1283,8 +1286,51 @@ const WATER = (() => {
     if (!seenOk()) return true;
     seenPoll();
     seen.frame++;
-    if (seen.lastAnswered <= seen.base || seen.frame - seen.lastAnswered > 8) return true;   // no answer yet, or the answers stalled: capture
+    if (seenDoubt()) return true;   // no answer yet, or the answers stalled: capture
     return seen.lastTrue === seen.lastAnswered;
+  }
+  const seenDoubt = () => seen.lastAnswered <= seen.base || seen.frame - seen.lastAnswered > 8;
+  // THE WATER THAT READS THE CAPTURE (?mirown=1; PERF-LEAD, 10 Dec 2026). A water pixel reads the capture only if its still surface is within
+  // 3 m of the capture's plane (the shader's mPlane). THE WATER SEEN asks less: a pixel of ANY water - a far lake at another height, the
+  // sea behind a lake - and the whole scene was drawn again for water that could not show it; and while the plane slides from one body
+  // to the next (28 m at HOME's pond) the captures on the way are read by nobody. So the queries say WHICH water they saw:
+  // 1 the sea, 2 the lakes within reach of the plane's target, 4 the other lakes, 8 anything else (the rivers: always counted), and a
+  // capture is taken only for a body that was seen AND is within reach of the plane as it stands.
+  // IN DOUBT, A CAPTURE: no answer yet, answers stalled, the target changed, the eye jumped (a camera cut): as before.
+  // NO FLASH: past ownS without one the last capture is let go (it would show the place it was taken at), and the next comes in over
+  // ownS from the probe's sky - the pixels that have just come into view dissolve, they never jump. After a cut it is there at once
+  const OWN = { mesh: null, quads: null, idx: null, T: null, key: null, yT: [], yR: [], prev: null, back: -1e9 }, OWN_M = 3.05;
+  // setLakeMesh(mesh, quads): every lake in one mesh, quads[i] (y its level) the i-th 6 indices - render_world, once
+  function setLakeMesh(mesh, quads) { OWN.mesh = mesh; OWN.quads = quads; OWN.T = null; OWN.idx = mesh && mesh.geometry.index ? mesh.geometry.index.array.slice() : null; if (OWN.idx && OWN.idx.length !== quads.length * 6) OWN.mesh = null; }
+  // the lakes within reach of the target first in the index, a group each: three draws a group at a time and gives the hook the group
+  function ownGroups(T) {
+    if (OWN.T === T || !OWN.mesh) return;
+    const g = OWN.mesh.geometry, a = g.index.array, t = [], r = [], same = OWN.T; OWN.quads.forEach((q, i) => { (Math.abs(q.y - T) < OWN_M ? t : r).push(i); }); OWN.T = T;
+    const key = t.join(); if (same !== null && key === OWN.key) return; OWN.key = key;   // (the target moved, the same lakes within its reach)
+    OWN.yT = t.map(i => OWN.quads[i].y); OWN.yR = r.map(i => OWN.quads[i].y);
+    let o = 0; for (const i of t.concat(r)) { for (let k = 0; k < 6; k++) a[o++] = OWN.idx[i * 6 + k]; }
+    g.index.needsUpdate = true; g.clearGroups(); if (t.length) g.addGroup(0, t.length * 6, 0); if (r.length) g.addGroup(t.length * 6, r.length * 6, 1);
+    const m = Array.isArray(OWN.mesh.material) ? OWN.mesh.material[0] : OWN.mesh.material; OWN.mesh.material = [m, m];
+    seen.base = seen.frame;   // the answers on their way are the old groups'
+  }
+  function ownBit(kind, group) { return kind === 'sea' ? 1 : kind === 'lakes' ? (OWN.T === null || !group ? 6 : group.materialIndex === 0 ? 2 : 4) : 8; }
+  // ownNeed(mask, waterY): does the water of these answers hold a body within reach of the plane
+  function ownNeed(mask, waterY) {
+    const near = y => Math.abs(y - waterY) < OWN_M;
+    return !!(mask & 8) || (!!(mask & 1) && near(MIR.seaY)) || (!!(mask & 2) && (OWN.T === null || OWN.yT.some(near))) || (!!(mask & 4) && (OWN.T === null || OWN.yR.some(near)));
+  }
+  // ownFrame(pos, q, waterY): true = take a capture; false = none (the weight let go once the last one is ownS old)
+  function ownFrame(pos, q, waterY) {
+    ownGroups(MIR.planeT === null ? waterY : MIR.planeT);
+    const P = OWN.prev, cut = !P || Math.hypot(pos.x - P[0], pos.y - P[1], pos.z - P[2]) > MIR.jumpM || 2 * Math.acos(Math.min(1, Math.abs(q.x * P[3] + q.y * P[4] + q.z * P[5] + q.w * P[6]))) > MIR.jumpDeg * Math.PI / 180;
+    OWN.prev = [pos.x, pos.y, pos.z, q.x, q.y, q.z, q.w];
+    if (cut) { seen.base = seen.frame; MIR.ownOff = false; OWN.back = -1e9; }
+    const any = waterSeen();   // (the poll and the frame's count, as without the switch)
+    if ((!MIR.last && !MIR.ownOff) || (any && (!seenOk() || seenDoubt() || ownNeed(seen.mask, waterY)))) {   // (no last one: a new exposure, the mirror just on - at once, as without the switch)
+      if (MIR.ownOff) { MIR.ownOff = false; OWN.back = MIR.t; MIR.last = null; }
+      MIR.ownK = Math.max(0.02, Math.min(1, (MIR.t - OWN.back) / MIR.ownS)); return true; }
+    MIR.ownSkip++; if (MIR.t - MIR.lastT > MIR.ownS) MIR.ownOff = true;
+    return false;
   }
   // ringLandDist(eye, isLand): the eye's distance to the nearest land, out to MIR.ringD1 (Infinity past it) - 32 headings in 25 m
   // steps, cached until the eye has moved 40 m or 0.5 s went by (the weight it feeds is smooth over 300 m: a stale metre is nothing)
@@ -1415,14 +1461,15 @@ const WATER = (() => {
     if (!U || MIR.w <= 0.001) { if (MIR.on && U) { MIR.on = false; U.uWMirror4.value.x = 0; } return false; }
     if (RG && MIR.nth > 1 && MIR.last && (++MIR.frameN % MIR.nth) !== 0) { U.uWMirror4.value.x = MIR.w; return false; }   // (the guard: every nth frame - the weight still follows every frame)
     // (G2830) no water in the newest answered frame: no capture (the last one stays bound, its texture and its matrix together)
-    const vis = live ? waterSeen() : true;
-    if (live && MIR.last && !vis) { MIR.skipped++; return false; }
     const pos = camera.position, q = camera.quaternion;
+    if (live && MIR.own) { if (!ownFrame(pos, q, waterY)) { if (MIR.ownOff) U.uWMirror4.value.x = 0; return false; } }   // (?mirown=1)
+    else { MIR.ownK = 1; const vis = live ? waterSeen() : true; if (live && MIR.last && !vis) { MIR.skipped++; return false; } }
+    const wK = MIR.w * MIR.ownK;
     let due = live || !MIR.last;
     // (PERF-LEAD LAB, ?mirpace) the live capture KEPT while the eye has barely moved for its height: the weight still follows every frame
     if (live && MIR.pace && MIR.last && MIR.rt) {
       const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z), turned = 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
-      if (++MIR.paceN < MIR.paceMax && moved <= eyeAgl * MIR.paceK && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05) { U.uWMirror4.value.x = MIR.w; MIR.kept++; return false; }
+      if (++MIR.paceN < MIR.paceMax && moved <= eyeAgl * MIR.paceK && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05) { U.uWMirror4.value.x = wK; MIR.kept++; return false; }
     }
     if (!due && MIR.last) {
       const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z), turned = 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
@@ -1580,7 +1627,7 @@ const WATER = (() => {
     MIR.last = { x: pos.x, y: pos.y, z: pos.z, qx: q.x, qy: q.y, qz: q.z, qw: q.w, wy: waterY, margin }; MIR.lastT = MIR.t; MIR.on = true;
     U.uWMirror.value = MIR.rt.texture;
     U.uWMirrorVP.value.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse);
-    U.uWMirror4.value.set(MIR.w, MIR.perturb, MIR.lod, waterY);   // x: the mirror's WEIGHT (G522, the altitude fade); w: the mirror's plane, which the slope's walk needs (G460.11.9)
+    U.uWMirror4.value.set(wK, MIR.perturb, MIR.lod, waterY);   // x: the mirror's WEIGHT (G522, the altitude fade); w: the mirror's plane, which the slope's walk needs (G460.11.9)
     U.uWRes.value.set(size.x, size.y);
     return true;
   }
@@ -1613,7 +1660,7 @@ const WATER = (() => {
     if (v && v.enabled) { left += v.offsetX * w / v.fullWidth; top -= v.offsetY * h / v.fullHeight; w *= v.width / v.fullWidth; h *= v.height / v.fullHeight; }
     return [left, left + w, top, top - h];
   }
-  function mirrorOff() { MIR.on = false; MIR.last = null; MIR.plane = MIR.planeT = null; MIR.eyePrev = null; if (U) U.uWMirror4.value.x = 0; }
+  function mirrorOff() { MIR.on = false; MIR.last = null; MIR.plane = MIR.planeT = null; MIR.eyePrev = null; OWN.prev = null; MIR.ownOff = false; if (U) U.uWMirror4.value.x = 0; }
 
   // ---- THE AIRCRAFT'S OWN REFLECTION (G2831, prototype b - ?wrefl=b / bc) ---------------------------------------------
   // The user (13 Oct): "all coastal screenshots are at risk of looking wrong without it". A second, tiny planar capture: the
@@ -1716,17 +1763,17 @@ const WATER = (() => {
   // a draw is not free); the perf rig switches it on, the game never does.
   const timer = { on: false, gl: null, ext: null, pending: [], frame: 0, issued: {} };
   const stats = { gpuMs: 0, draws: 0 };
-  function watch(mesh, renderer) {
+  function watch(mesh, renderer, kind) {   // kind: 'sea', 'lakes', or anything else (ownBit)
     if (!timer.gl && renderer) { try { timer.gl = renderer.getContext(); timer.ext = timer.gl.getExtension('EXT_disjoint_timer_query_webgl2'); } catch (e) { timer.ext = null; } }
-    let q = null, oq = null;
+    let q = null, oq = null, ok = 8, ot = 0;
     // (G2830: the same hooks ask whether the draw left a pixel - THE WATER SEEN - while the mirror is live; one query of a
     // kind at a time, and the two kinds are different targets, so the timer and the occlusion nest freely)
-    mesh.onBeforeRender = () => {
-      if ((MIR.mode === 'live' || MIR.mode === 'auto') && seenOk()) { const gl = timer.gl; oq = gl.createQuery(); gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE, oq); }
+    mesh.onBeforeRender = (r3, s3, c3, g3, m3, group) => {
+      if ((MIR.mode === 'live' || MIR.mode === 'auto') && seenOk()) { const gl = timer.gl; oq = gl.createQuery(); ok = ownBit(kind, group); ot = MIR.own ? gl.ANY_SAMPLES_PASSED : gl.ANY_SAMPLES_PASSED_CONSERVATIVE; gl.beginQuery(ot, oq); }   // (?mirown: the exact answer)
       // (PERF-1 P1: the timer on the frames the flight recorder gives the subsystems - FLIGHT_REC.gpuMay)
       if (!timer.on || !timer.ext || !(typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) return; q = timer.gl.createQuery(); timer.gl.beginQuery(timer.ext.TIME_ELAPSED_EXT, q); };
     mesh.onAfterRender = () => {
-      if (oq) { const gl = timer.gl; gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE); seen.pending.push({ q: oq, f: seen.frame }); seen.issued[seen.frame] = (seen.issued[seen.frame] || 0) + 1; oq = null; }
+      if (oq) { const gl = timer.gl; gl.endQuery(ot); seen.pending.push({ q: oq, f: seen.frame, k: ok }); seen.issued[seen.frame] = (seen.issued[seen.frame] || 0) + 1; oq = null; }
       if (!q) return; timer.gl.endQuery(timer.ext.TIME_ELAPSED_EXT); timer.pending.push({ q, f: timer.frame }); timer.issued[timer.frame] = (timer.issued[timer.frame] || 0) + 1; q = null; };
     return mesh;
   }
@@ -2124,7 +2171,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;
