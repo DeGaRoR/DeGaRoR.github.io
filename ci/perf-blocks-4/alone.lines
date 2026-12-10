@@ -2,3 +2,4 @@ PAVEMENT branch #1: PASS | PASS and is no dearer a call (best of 5 interleaved: 
 PAVEMENT parent #1: PASS | PASS and is no dearer a call (best of 5 interleaved: 41 ms against 47, within 10 %) - the tree fill runs it on every lattice point | at start: load 1.00 1.22 3.01; beside: 
 PAVEMENT branch #2: PASS | PASS and is no dearer a call (best of 5 interleaved: 42 ms against 44, within 10 %) - the tree fill runs it on every lattice point | at start: load 1.26 1.27 2.96; beside: 
 PAVEMENT parent #2: PASS | PASS and is no dearer a call (best of 5 interleaved: 38 ms against 42, within 10 %) - the tree fill runs it on every lattice point | at start: load 1.22 1.25 2.89; beside: 
+PAVEMENT branch #3: PASS | PASS and is no dearer a call (best of 5 interleaved: 38 ms against 42, within 10 %) - the tree fill runs it on every lattice point | at start: load 1.39 1.30 2.85; beside: 
