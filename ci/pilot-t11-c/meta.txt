@@ -1,0 +1,9 @@
+job: pilot-t11-c
+ref: claude/pilot-taxi4-t11
+sha: 276b2d919859f97d6105413b5a2f234b347ca781
+start: 2026-12-10T14:41:22Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh pilot-t11-c /tmp/claude-0/s/289104190658/scratchpad/steps_pilot-t11-c.txt
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=TAILWHEEL,ALTIPORT,SKISARDENT
+out: claude/ci-results-pilot-t11-c (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

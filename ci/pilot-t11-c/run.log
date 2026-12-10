@@ -1,0 +1,20 @@
+##### step 1/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=TAILWHEEL,ALTIPORT,SKISARDENT
+[run_gates] 0/6 jobs done · running SKISARDENT 30 s, ALTIPORT/0 30 s, ALTIPORT/1 30 s
+[run_gates] 0/6 jobs done · running SKISARDENT 60 s, ALTIPORT/0 60 s, ALTIPORT/1 60 s
+[run_gates] 0/6 jobs done · running SKISARDENT 90 s, ALTIPORT/0 90 s, ALTIPORT/1 90 s
+[run_gates] 0/6 jobs done · running SKISARDENT 120 s, ALTIPORT/0 120 s, ALTIPORT/1 120 s
+[run_gates] 0/6 jobs done · running SKISARDENT 150 s, ALTIPORT/0 150 s, ALTIPORT/1 150 s
+[run_gates] 0/6 jobs done · running SKISARDENT 180 s, ALTIPORT/0 180 s, ALTIPORT/1 180 s
+[run_gates] 0/6 jobs done · running SKISARDENT 210 s, ALTIPORT/0 210 s, ALTIPORT/1 210 s
+[run_gates] 0/6 jobs done · running SKISARDENT 240 s, ALTIPORT/0 240 s, ALTIPORT/1 240 s
+[run_gates] 0/6 jobs done · running SKISARDENT 270 s, ALTIPORT/0 270 s, ALTIPORT/1 270 s
+[run_gates] 0/6 jobs done · running SKISARDENT 300 s, ALTIPORT/0 300 s, ALTIPORT/1 300 s
+[run_gates] 0/6 jobs done · running SKISARDENT 330 s, ALTIPORT/0 330 s, ALTIPORT/1 330 s
+[run_gates] 0/6 jobs done · running SKISARDENT 360 s, ALTIPORT/0 360 s, ALTIPORT/1 360 s
+[run_gates] 0/6 jobs done · running SKISARDENT 390 s, ALTIPORT/0 390 s, ALTIPORT/1 390 s
+[run_gates] 0/6 jobs done · running SKISARDENT 420 s, ALTIPORT/0 420 s, ALTIPORT/1 420 s
+[run_gates] 0/6 jobs done · running SKISARDENT 450 s, ALTIPORT/0 450 s, ALTIPORT/1 450 s
+[run_gates] 0/6 jobs done · running SKISARDENT 480 s, ALTIPORT/0 480 s, ALTIPORT/1 480 s
+[run_gates] 0/6 jobs done · running SKISARDENT 510 s, ALTIPORT/0 510 s, ALTIPORT/1 510 s
+[run_gates] 0/6 jobs done · running SKISARDENT 541 s, ALTIPORT/0 541 s, ALTIPORT/1 541 s
+[run_gates] 0/6 jobs done · running SKISARDENT 571 s, ALTIPORT/0 571 s, ALTIPORT/1 571 s
