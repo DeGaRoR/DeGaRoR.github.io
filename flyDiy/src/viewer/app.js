@@ -251,7 +251,8 @@
   //                    plain swap walks the visible objects BEFORE its render, so the levels the cube's camera picks drew
   //                    with their own materials: five programs the cube was never meant to have, 1.6 s, in its draw.
   //                  - A compile made before the room settled: what lands after the passes links on its first draw.
-  //                  With the flag: the cube's swap and the compile step's walks show every LOD level (PROG_WARM.lodShown).
+  //                  With the flag: the cube's swap meets every LOD level (PROG_WARM.walkDrawn) - the compile step's own
+  //                  passes are unchanged: they walk hidden levels already, and take the swap with probeCompileDress.
   //                  After the texture uploads, one more incremental pass compiles what changed since and draws the
   //                  frame's and the shadow pass's first primitives (garageSettleWarm). FLYDIY_SETTLE_WARM:
   //                  { made, ms, missed() } - missed() lists the programs made after it (the reveal's, if any).
@@ -24851,15 +24852,13 @@
     const settled = () => (typeof BOOT.settled !== 'function') || BOOT.settled(['props', 'crew', 'crewBuild']);
     const t0 = performance.now();
     const whenComplete = () => new Promise(res => { const poll = () => { if (settled() || performance.now() - t0 > 8000) res(); else setTimeout(poll, 50); }; poll(); });
-    // (?settlewarm=1: each walk with every LOD level shown - the cube's camera and the frame's pick their own: SETTLE_DRESS)
-    const cubeD = LAB.settleWarm ? SETTLE_DRESS.cube : probeCompileDress, frameD = LAB.settleWarm ? SETTLE_DRESS.frame : undefined;
     return whenComplete().then(() => shaderProgress(pmremWarmBake().then(() => { shedEnvKey(); })
-      .then(() => compileSliced(hangarScene, ensureEnvRT(), null, false, cubeD))
+      .then(() => compileSliced(hangarScene, ensureEnvRT(), null, false, probeCompileDress))
       // The cube bake renders shadow maps as well as room materials. Link their
       // depth/distance programs in the existing lit-scene state before that draw.
-      .then(() => compileDepthVariants(hangarScene, true, cubeD))
-      .then(() => { done(); return frameD ? compileSliced(hangarScene, aa && aa.target ? aa.target() : null, null, false, frameD) : pass(aa && aa.target ? aa.target() : null); })
-      .then(() => compileDepthVariants(hangarScene, true, frameD)), 'garage'))   // G680: its shadow pass and the full-screen passes too
+      .then(() => compileDepthVariants(hangarScene, true, probeCompileDress))
+      .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
+      .then(() => compileDepthVariants(hangarScene, true)), 'garage'))   // G680: its shadow pass and the full-screen passes too
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
       .then(() => LAB.settleWarm ? garageSettleWarm() : null)   // FREEZE A (?settlewarm=1): the settled keys, compiled and drawn once
       .then(() => GARAGE_WARM ? garageWarmDraw() : null)   // FREEZE A (?garagewarm=1): the first draws, under this screen
