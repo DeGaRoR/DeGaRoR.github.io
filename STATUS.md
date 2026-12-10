@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-10 15:11Z
+# WORKER-2 status, 2026-12-10 15:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
-- **a0-163-fc2**, started 15:10Z
+- **a0-163-rt**, started 15:15Z
 
 ## Waiting beside the queue (side worktrees)
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after pilot-t11-b; no new queue job beside.
@@ -28,6 +28,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-163-fc2 | 15:15 | end | FRAMECOST FAIL (20)  (EXIT 1) |
 | a0-163 | 15:10 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; FRAMECOST FAIL (3)  (EXIT 1); COVER PASS; COVERGROW PASS; COVERBLOCKS PASS; FADES PASS; STAND PASS; GREENGRASS PASS; PROGRAMS PASS; WORLDRENDER PASS; STOL PASS |
 | perf-blocks-4 steps 3-4 14:40:55 |  | stopped |  |
 | garage-instant-sit-4 14:40:40 |  | stopped |  |
