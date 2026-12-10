@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:43:44Z:; CW_m: exit 0; CW_nn: exit 0; CW_p9: exit 0; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; J16_m: exit 0; J16_p9: exit 0; NEED_joined: exit 0; NEED_tile: exit 0; TF_nn_dc3: RUNNING; TF_nn_stearman: RUNNING
 - **fleet-dry-2**, started 13:45Z
+- **reds-certkeys-fri**, started 13:45Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -20,6 +21,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-162-fc (A0 Assist, urgent): FRAMECOST on 848483c98 as ws181b-3's mine, compared with ws181b-3's master.json; right after a0-162
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
 - fleet-dry: first try (5d608b74a) ENDED BAD 13:32Z, pushed. Its retry DROPPED, replaced by fleet-dry-2 (5148143d0, was 82d4e2f80 before its start; 25-min page calls, 102_steer_live.jsonl) right after a0-162-fc; my limit 15:13Z (needed 15:15Z); push at 'RUN 102 steer', every 20 min, end
+- reds-certkeys-fri (A0 REDS, before Friday's landing): beside the queue in /workspace/ck (flyDiy-only sparse clone at 0bbf58d32), starts right after a0-162-fc; push every 10 min + end
+- reds-certkeys-7dec (A0 REDS): the same way, after reds-d56-2 is done (and after certkeys-fri)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
