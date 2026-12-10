@@ -1,0 +1,12 @@
+=== BUILT ===
+fresh build a72f017a704e (490 named inputs) in /tmp/flydiy-built-wgfFKr
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 826bc82101's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     4.9 s
+total              4.9 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T14:08:35Z
