@@ -321816,3 +321816,12 @@ The user on the tree sway live (hotfix 151): it "looks right now", but the rocks
 IT IS A UNIFORM, NOT A VARIANT: the same shader text and the same cache keys, so no program more to compile. TRAP: a variant here needs a key of its own (a leaf hook's default key is its function's text, the same for a rock and a bark), or the first one compiled is everybody's. GATE SWAY 5 and GATE COVER 6s hold it, each with a deliberate break.
 MOWN GRASS (the user: "get rid of the dense mown grass, we said none of it apart from ultra"): the pref's pv 13 puts a saved pick back to 'auto' once (the row is free, so the ladder's change never reached it). 'auto' is off everywhere but ON the ultra preset: a custom mix built on ultra had it through LAWN_OF[S.build]. The row stays in the menu, and a pick made from now on is kept.
 0 PHONE (the user: "keep 50% resolution on the phone setting, and only for this one please"): the laptop preset's scale 1 -> 0.5; a player ON it takes it at pv 13, a custom mix keeps its own, presets 1 to 5 stay at 100 %. The garage is still drawn at 1. Restated with the user's words: GFX, GARAGERES, PHONEFX, PHONETRIP.
+
+### 10 Dec - hotfix 156, deposit-cost-1 (* Perf Lead): the mud and dust on the aeroplane blurred only near the airframe
+
+ground_deposit.js smooth() walked the whole box the dust had touched, mostly air, every 0.25 s of a ground roll. It now walks
+the runs of cells within the kernel's reach (2 cells an axis) of an airframe cell (eachRun; G._runs, made once a grid). Same
+numbers to the bit: GATE DEPOSITCOST, and one muddy aeroplane in one page through both blurs, 0 of 3,607,344 numbers differ.
+In the game (RTX 3080, stock gamer, HOME's take-off, two boots a side): one update 13.9 and 14.8 ms before, 3.6 and 3.6 after.
+NOT A FRAME RATE FIX: the count of slow frames did not move (over 50 ms: 157 and 236 of 1,585 before, 208 and 189 after).
+TRAP: the runs come from G.occ once; a change that rewrites occ on a living grid must drop G._runs.
