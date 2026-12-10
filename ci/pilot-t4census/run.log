@@ -1,0 +1,16 @@
+=== CMD 2026-12-10T09:49:02Z: export FLYDIY_STALE_OK=1; git show 78778e52834e1ac1a29f2fb2e268f69081bfe8ce:flyDiy/tools/flight_core.js > /tmp/core_m.js && echo "core_m.js $(wc -c < /tmp/core_m.js) bytes"; ( CORE=/tmp/core_m.js node flyDiy/tools/_scratch_census.js m > ci/pilot-t4census/census_m.log 2>&1; echo "EXIT $?" >> ci/pilot-t4census/census_m.log ) & ( node flyDiy/tools/_scratch_census.js p9 > ci/pilot-t4census/census_p9.log 2>&1; echo "EXIT $?" >> ci/pilot-t4census/census_p9.log ) & wait; for r in m p9; do echo "=== census $r: $(tail -1 ci/pilot-t4census/census_$r.log)"; tail -15 ci/pilot-t4census/census_$r.log; cp C_$r.json ci/pilot-t4census/ 2>/dev/null || echo "C_$r.json NOT WRITTEN"; done; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t4census
+core_m.js 5315339 bytes
+=== census m: EXIT 0
+m cub 690
+m jodel 1380
+m pc6 2070
+m stearman 2760
+m dc3 3450
+EXIT 0
+=== census p9: EXIT 0
+p9 cub 690
+p9 jodel 1380
+p9 pc6 2070
+p9 stearman 2760
+p9 dc3 3450
+EXIT 0
