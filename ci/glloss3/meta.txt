@@ -4,3 +4,4 @@ built commit: 7f77fd581a7f098b98831a6d2d41bcbf59499a25 (parent 752e3f429cc4cd814
 origin/master: eb1367072140b0e53c6ed6a4a3b7cb39d2b971fd; merge-base: eb1367072140b0e53c6ed6a4a3b7cb39d2b971fd
 gates one at a time (--verbose --jobs=1, 8192), a push after each; a FAIL re-run on eb1367072140b0e53c6ed6a4a3b7cb39d2b971fd in /workspace/wt-m
 start: 2026-12-10T08:36:45Z
+end: 2026-12-10T09:20:19Z; tree after: 0 changed files
