@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-10T09:02:34Z
+# WORKER-1 status, 2026-12-10T09:05:40Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -16,7 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - deform-ens-d56  ref=ea7d9ce8482b52d0cb5a956e854403f1d10680bf build
-- reds-d56-1  ref=78778e52834e1ac1a29f2fb2e268f69081bfe8ce
+- reds-d56-1  ref=4a43929842ac09348ec73ac257f7c6b7a547ca5f
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build
@@ -38,6 +38,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - perf-fc-3 (Perf Lead, 10 Dec, needed by 11:00Z): FRAMECOST on base 312bc25e0, own 49eeeb937, grow3 1c9a63682, then base again, each built uncommitted, then the three compares. Queued right after deform-settle-up-2.
 
 - coverblack1 (World rocks & ground, 10 Dec): queued after perf-fc-3, on c1f012ff0 and master 4a4392984 (World changed the refs before it started; FRAMECOST on master was never run here, so it runs on 4a4392984). The built commit and claude/ci-results-coverblack1-built are NOT made (WORKER-1 never commits built files); the gates and both FRAMECOSTs run on the uncommitted build.
+
+- reds-d56-1 and reds-21 (A0 REDS, 10 Dec, places unchanged): reds-d56-1 is now ENGCONFIG only on master 4a4392984, no build; reds-21 is now only the DERIVED shard 5/10 on 6c1bd077b (the SCENERYLIGHTS, CLOUDGHOST, FLOWNBAKE and COMMITHYGIENE steps and their mutants are out: hotfix 157). reds-21 no longer runs nested inside reds-d56-1.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
