@@ -1597,8 +1597,8 @@ function engPlace(ctx, prev) {
   dispose(group); group = null;
   window.CAGE_ENG_LOST = null;
   battDispose(); BATT_REC = null;   // WS-252: the last build's battery, wherever it stood
-  // OPEN-ORDER (10 Dec): AND THE LAST BUILD'S ENGINE. A build with the engine off returned below with it still standing: the LS4
-  // opened after the Cub was refused for the Cub's propeller, and the join wrote the Cub's engine place into its spec (flown)
+  // OPEN-ORDER (10 Dec): AND THE LAST BUILD'S ENGINE. A build with the engine off returned below with it still standing: the LS4 was
+  // refused for the Super Petrel's propeller, and after the Cub it flew with the Cub's engine place in its spec (+2.2 kg, CG 12 mm forward)
   window.CAGE_ENG = null; window.CAGE_COOL_HEADS = null;
   if (!P.engOn) return null;
 
