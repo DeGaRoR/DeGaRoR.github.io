@@ -1,0 +1,12 @@
+=== BUILT ===
+fresh build d9d78f7d0126 (490 named inputs) in /tmp/flydiy-built-GsOlpG
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 912120b3f4's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     5.6 s
+total              5.6 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T12:35:18Z
