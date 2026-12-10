@@ -991,3 +991,26 @@ total           1253.3 s
 wall             688.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+remote: 
+remote: Create a pull request for 'claude/ci-results-garage-open-order-2' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-garage-open-order-2        
+remote: 
+=== CMD exit=0 2026-12-10T17:37:05Z
+=== CMD 2026-12-10T17:37:05Z: cd flyDiy && node --max-old-space-size=8192 tools/_openorder_check.js --rows 1,97,41 --mutant --verbose 2>&1 | tee ../ci/garage-open-order-2/mutant.log; echo "mutant exit ${PIPESTATUS[0]}"; grep -q 'MUTANT caught' ../ci/garage-open-order-2/mutant.log && echo 'MUTANT caught: yes' || echo 'MUTANT caught: NOT FOUND in the output'; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+GATE OPENORDER: 3 rows (the engine layer's clearing taken out)
+  the page up, 225 s
+      1 Piper Cub after the page's own: 45 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Piper Cub: 52 s, 1 errors, 10 layers drawn
+     41 Super Petrel LS after LS4-alike: 172 s, 0 errors, 16 layers drawn
+  PASS 41 Super Petrel LS: the same after LS4-alike and after Super Petrel LS
+  FAIL 97 LS4-alike: the same after Piper Cub and after Super Petrel LS - spec 2, errors 2, notes 0, drawn 0 differ
+         errors.0: "tail: the drawn hChord 0.355m is outside the flown envelope 0.4–1.6m and flies clamped... | "prop: through the body (3 points)"
+         errors.1: absent | "tail: the drawn hChord 0.355m is outside the flown envelope 0.4–1.6m and flies clamped...
+         spec.engines.0.x: -1.0862545699855195 | 1.9526823645238272
+         spec.engines.0.y: 0.4317996697450203 | 1.4436858405406738
+  FAIL 1 Piper Cub: the same after the page's own and after LS4-alike - spec 1, errors 0, notes 0, drawn 0 differ
+         spec.cage.wgChordTip: 1.75 | 1.7
+  704 s
+MUTANT caught (2 rows)
+mutant exit 0
+MUTANT caught: yes

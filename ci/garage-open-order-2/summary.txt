@@ -24,6 +24,10 @@ GATE DESIGN: PASS
   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 GATE ENGCONFIG: FAIL
 GATE BUILT: PASS
+=== CMD 2026-12-10T17:37:05Z: cd flyDiy && node --max-old-space-size=8192 tools/_openorder_check.js --rows 1,97,41 --mutant --verbose 2>&1 | tee ../ci/garage-open-order-2/mutant.log; echo "mutant exit ${PIPESTATUS[0]}"; grep -q 'MUTANT caught' ../ci/garage-open-order-2/mutant.log && echo 'MUTANT caught: yes' || echo 'MUTANT caught: NOT FOUND in the output'; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+GATE OPENORDER: 3 rows (the engine layer's clearing taken out)
+  FAIL 97 LS4-alike: the same after Piper Cub and after Super Petrel LS - spec 2, errors 2, notes 0, drawn 0 differ
+  FAIL 1 Piper Cub: the same after the page's own and after LS4-alike - spec 1, errors 0, notes 0, drawn 0 differ
 
 # parsed table (ID STATUS | first failing line)
 BUILD FAIL (1) | FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
@@ -38,4 +42,6 @@ COOL PASS
 DESIGN PASS
 ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
 BUILT PASS
+OPENORDER FAIL (direct) 3 rows (the engine layer's clearing taken out)
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T17:37:05Z
