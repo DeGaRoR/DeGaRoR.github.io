@@ -1,0 +1,4 @@
+job: fleet-power-node (Planes · fleet fixes) - side worktree /workspace/wt-m139, beside the queue; no build
+ref: ecf7a210af7c22d38128a4df92e598b13de1b0df (parent d56dcfafcf42e709241b632a65d136eeb8316d73)
+start: 2026-12-10T11:36:15Z
+end: 2026-12-10T11:44:48Z

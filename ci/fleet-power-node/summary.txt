@@ -1,0 +1,2 @@
+_scratch_page_power.js --node exit 0 (a scratch script, no GATE line)
+complete: 'done' seen
