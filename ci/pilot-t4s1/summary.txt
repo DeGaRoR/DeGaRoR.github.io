@@ -1,2 +1,7 @@
-dc3 RUNNING
-stearman PASS
+
+== beaver.log
+
+== dc3.log
+
+== stearman.log
+
