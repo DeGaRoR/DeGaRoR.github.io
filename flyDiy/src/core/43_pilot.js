@@ -710,7 +710,20 @@ function makePilot(sim, def, world, opts) {
   // measured, writing a double onto `ap` every update cost the pilot's update 4-8 % on the water
   Object.defineProperty(ap, 'thrCap', { get: () => SV.thrCap });   // (not enumerable: nothing that copies `ap` sees it)
   Object.defineProperty(ap, 'stolQual', { get: () => stolQual });   // STOL-PILOT: the pilot's STOL qualification (not enumerable, as thrCap)
+  // SCRATCH PROBE, never for master
+  const vlF = typeof process !== 'undefined' && process.env && process.env.VREF_LOG && process.getBuiltinModule ? process.getBuiltinModule('fs') : null;
+  const vlP = vlF ? process.getBuiltinModule('path') : null, vlN = vlF ? (globalThis.__vlN = (globalThis.__vlN || 0) + 1) : 0;
+  let vlOn = false;
+  const vl = (ev, x) => {
+    if (!vlF) return;
+    if (ev === 'vref-raised') vlOn = true;
+    if (!vlOn && ev !== 'TD' && ev !== 'LAND') return;
+    const to = (ap.route && ap.route.to) || {};
+    vlF.appendFileSync(process.env.VREF_LOG, JSON.stringify({ g: process.argv.slice(1).map(q => vlP.basename(String(q))).join(" "), n: vlN, plane: (def && (def.name || def.key)) || null,
+      VAppr: ap.VAppr, style: ap.report.style, to: to.id || to.name || null, len: to.len, vr: vlOn, ev, t: Math.round(ap.t * 10) / 10, ph: ap.phase, ga: ap.gaN || 0, x }) + String.fromCharCode(10));
+  };
   const say = (code, note) => {
+    vl(code, note);
     ap.report.verdicts.push({ t: Math.round(ap.t * 10) / 10, code, note });
   };
   let phaseT = 0;
@@ -6060,7 +6073,7 @@ function makePilot(sim, def, world, opts) {
           // G381: a three-point arrival (the attitude at or above the rest
           // attitude, less 3 deg) is pinned from the first frame
           tdThree = !trike && th > (thRest != null ? thRest : A.liftoffTh) - 0.05;
-          ap.tdInfo = { sink: -vcg[1], z: sCr, x: sAl, V, drift: -vcg[0] * F.uz + vcg[2] * F.ux, three: tdThree, th };
+          ap.tdInfo = { sink: -vcg[1], z: sCr, x: sAl, V, drift: -vcg[0] * F.uz + vcg[2] * F.ux, three: tdThree, th }; vl('TD', { pastAim: Math.round(sAl - ap.xAim), off: Math.round(sCr * 10) / 10, V: Math.round(V * 10) / 10, sink: Math.round(-vcg[1] * 100) / 100 });
         }
         break;
       }
@@ -6308,6 +6321,7 @@ function makePilot(sim, def, world, opts) {
             if (ap.report.landing) { ap.report.landing.onStrip = onS; ap.report.landing.tdIn = Math.round(ap.tdInfo.x - sThr0); ap.report.landing.stopLeft = Math.round(sEnd - sAl); }
             if (!onS) say('off-the-strip', 'touched ' + Math.round(ap.tdInfo.x - sThr0) + ' m in, stopped ' + Math.round(sAl - sEnd) + ' m past the end of ' + Math.round(to.len) + ' m (' + Math.round(Math.abs(sCr)) + ' m off the centreline)');
           }
+          vl('LAND', ap.report.landing);
         };
         // WS-112: ROLLING UP A HILL, THE POWER COMES IN AT THE TOUCH. Firmly on the wheels (no hop, the mains and a second
         // down) on a grade over 3 % with a top still ahead (topAhead): the landing is written and the roll goes on up to the
