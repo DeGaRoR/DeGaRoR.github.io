@@ -1,1 +1,14 @@
 row25 start: 2026-12-10T07:38:44Z
+row25 end: 2026-12-10T08:00:14Z rc 0
+perf-row25-1: bash flyDiy/tools/_pl/row25.sh row25.txt, exit 0; last line: ROW25_DONE
+OTHER PROCESSES SEEN meanwhile (44 samples, see others.txt):
+      4 %M)Z] A0 REDS for * Deform: deform-damp4-1 DROPPED (never started). JOB deform-ens-nov17 (9b4bf6382, build uncommitted, cd flyDiy && node tools/_
+      1 47:21 pid 20601 cwd /workspace/DeGaRoR.github.io: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796864403323-kurxpw.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:
+      1 47:26 pid 20601 cwd /workspace/DeGaRoR.github.io: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796864403323-kurxpw.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:
+      1 47:31 pid 20601 cwd /workspace/DeGaRoR.github.io: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796864403323-kurxpw.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:
+      1 47:36 pid 20601 cwd /tmp/claude-0/s/289104190658/scratchpad: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796864403323-kurxpw.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:
+      8 EOF
+      4 bash status.sh /tmp/claude-0/s/289104190658/scratchpad/notes.txt 2>&1 | tail -1' && pwd -P >| /tmp/claude-0a5f-cwd 
+      4 cat >> notes.txt <<EOF
+      4 for l in $(cut -d'"'"'|'"'"' -f1 jobs2.txt); do [ -f ci/$l/.pushed ] || printf "%s " $l; done; echo
+      4 i=[j for j,l in enumerate(L) if l.startswith('"'"'deform-damp4-1|'"'"')][0]; L.insert(i+1,new); open(p,'"'"'w'"'"').write('"'"'\n'"'"'.join(L)+'"'"'\n'"'"')
