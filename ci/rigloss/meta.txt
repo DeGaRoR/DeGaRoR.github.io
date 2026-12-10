@@ -3,3 +3,4 @@ ref: 28edc6d5f66bbb26dd35778e452b5e52d97302c5 (claude/page-rig-loss), parent eb1
 files: flyDiy/tools/_pagerig_check.js flyDiy/tools/page_rig.js 
 gates one at a time (--no-build --verbose --jobs=1, 8192); CHROME=/opt/pw-browsers/chromium
 start: 2026-12-10T08:40:10Z
+end: 2026-12-10T08:40:37Z
