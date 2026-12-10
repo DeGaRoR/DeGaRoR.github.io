@@ -15,15 +15,14 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after perf-blocks-4, with no new queue job beside.
 - **glloss6** (World; ready due 15:30Z): in /workspace/wt-freight right after perf-blocks-4's alone runs (by 13:30Z at the latest): GLLOSS first, then the build, then 12 gates.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
-- bench-sweep (Planes · seaplanes): side job in wt-m5, nice 19, waits for plaintufts4 part 4 AND Pilot's taxi-4 set (A0 Integration's order), then runs (hours); push every 40 min to claude/ci-results-bench-sweep
 - a0-162 (A0 Assist, urgent 14:30Z): side job in wt-freight; built commit 848483c98 -> claude/ci-results-a0-162-built; 13 gates one at a time
 - a0-162-fc (A0 Assist, urgent): FRAMECOST on 848483c98 as ws181b-3's mine, compared with ws181b-3's master.json; right after a0-162
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
-- reds-certkeys-7dec (A0 REDS): the same way, after reds-d56-2 is done (and after certkeys-fri)
-- ORDER until Fri 10:00 (A0 Integration): 1 Assist landings + Perf Lead ROUNDTRIP/DMGSCAR (cover fix) 2 reds-certkeys-fri 3 Pilot's taxi-4 set (~17:00Z, next after the running job) 4 the rest as queued; bench-sweep and the baseline after taxi-4
 - garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
-- a0-ventral (A0 Assist): CANCELLED by its sender before it started; nothing run, nothing pushed. Keeping a slot free for tonight's landing job (~16:00Z)
 - perf-blocks-9 (Perf Lead, cover fix; by 16:15Z): ROUNDTRIP + DMGSCAR (60 min) side by side in wt-gis on cb137a265; push after each
+- ORDER (A0 Integration, ~14:40Z; credits until Sat 18:00Z): run ONLY (1) Assist + Perf Lead landing jobs (2) Pilot's taxi-4 set on 276b2d919 (3) Garage, rocks & ground, Planes' Archaeopteryx tow fix for Friday. Everything else PAUSED (kept, not started).
+- PAUSED (runners kept in the scratchpad, restartable): bench-sweep, fleet-cards-4, fleet-glass-roles, fleet-page-1, fleet-page-1b, fleet-save-2, fleet-stand-2, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
+- still allowed: garage-instant-sit-4, garage-open-order-red (Garage; queued, start when the queue's hold lifts after plaintufts4 part 4), plaintufts4 part 4 (rocks & ground), garage-cert-reload, perf-blocks-9
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
