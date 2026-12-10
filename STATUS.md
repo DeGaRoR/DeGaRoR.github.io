@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T07:01:05Z)
+# WORKER-3 status (2026-12-10T07:01:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -156,6 +156,7 @@ afb39-pave-m next.
   - cub_w11_stand, cub_w14_stand, c172_w14_stand: exit 1 at once, "--taxi-in: w11/w14 has no stand".
   - cub_w22_floats AND the cub_SEA_floats control: both rejected-takeoff at 40 s, "stuck on the hump at V=0.0 ... cannot push the hull onto the step" - same at SEA, so not w22-specific.
   Step 3 (the two w11 flights on master d56dcfafc) running; cub_w11_stand_master will likely hit the same "no stand" error.
+[07:01Z] * World · map reds: afb39-taxi3 step 3 (master d56dcfafc built, exit 0): cub_w11_master and cub_w11_stand_master both exit 0, both rejected-takeoff at 11.2 s ("will not reach Vr: 0.77 m/s^2 needs 76 m more, 125 m left"). So the w11 red is on master too. On master the --stand --taxi-in w11 flight did NOT error with "no stand" (it got as far as the take-off), unlike 0119c79b8. Step 4 (5 gates) running.
 
 ## Running now
 afb39-taxi3
