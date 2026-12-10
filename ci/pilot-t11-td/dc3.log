@@ -5,3 +5,18 @@
   ok   A dc3 from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (-0.28 m, -4.0 deg, 44 s, STOP)
   ok   A dc3 from 23 m right: no damage
   ok   A dc3 from 23 m right: the intercept it asks is 15 deg at least  (look 60 m, 21.0 deg)
+       B dc3 HOME right: round in 15.3 s, 8.5 m
+       B dc3 w3 left: round in 14.2 s, 9.5 m
+       B dc3 w15 right: round in 15.4 s, 9.2 m
+       B dc3 HOME left: round in 15.6 s, 9.3 m
+       B dc3 w3 right: round in 14.7 s, 9.6 m
+       B dc3 w15 left: round in 15.0 s, 9.7 m
+       B dc3 HOME right: round in 15.2 s, 8.5 m
+       B dc3 w3 left: round in 13.3 s, 9.0 m
+       B dc3 w15 right: round in 15.5 s, 9.4 m
+       B dc3 HOME left: round in 15.4 s, 9.3 m
+  ok   B dc3: 10 of 10 turns on the spot, within 14.9 m of where it stood  (10 of 10; worst 9.7 m; left 5/5, right 5/5)
+  ok   B dc3: no damage in the turns
+  ok   B dc3: both ways round were flown
+GATE TDLINE: PASS
+EXIT 0 after 553 s (core: own)
