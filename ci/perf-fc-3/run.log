@@ -27,3 +27,16 @@ build own exit 0 (in the working tree, not committed)
   HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
 GATE FRAMECOST: FAIL (20)
 framecost own exit 1
+=== CMD exit=0 2026-12-10T10:27:52Z
+=== CMD 2026-12-10T10:27:52Z: P=$PWD; O=$P/ci/perf-fc-3; W=/workspace/wt-fc3-base; [ -d $W ] || git worktree add -f --detach $W 312bc25e0f970ba644dea1c2095aa7d327369cc7 >/dev/null 2>&1; git -C $W checkout -q -f --detach 312bc25e0f970ba644dea1c2095aa7d327369cc7; echo "base2 tree $(git -C $W rev-parse HEAD)"; cd $W && node --max-old-space-size=6000 flyDiy/tools/build.js > $O/build_base2.txt 2>&1; echo "build base2 exit $? (in the working tree, not committed)"; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $O/fc_base2.json > $O/framecost_base2.txt 2>&1; e=$?; tail -8 $O/framecost_base2.txt; echo "framecost base2 exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-3
+base2 tree 312bc25e0f970ba644dea1c2095aa7d327369cc7
+build base2 exit 0 (in the working tree, not committed)
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  census -> /workspace/wt-job-perf-fc-3/ci/perf-fc-3/fc_base2.json
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  ratchet down: 77 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+  ALLOWED: 93 rises admitted by the ALLOW list
+  wall 313.1 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (20)
+framecost base2 exit 1
