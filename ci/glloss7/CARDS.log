@@ -1,0 +1,13 @@
+=== CARDS ===
+FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+           src/viewer/gfx_settings.js:1102 #gfxScreen (a full-screen host (inset 0) centring its child)
+55 ok, 1 red
+GATE CARDS: FAIL
+(exit code 1)
+
+──────── summary ────────
+CARDS     FAIL     4.3 s
+total              4.3 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-10T12:42:14Z
