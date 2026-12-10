@@ -210,3 +210,27 @@ premises dress site:s54/i1 Cannot read properties of null (reading '0')
 premises dress site:s41/i1 Cannot read properties of null (reading '0')
 premises dress site:s36/i1 Cannot read properties of null (reading '0')
 (exit code 1)
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (9fdaea03de0a): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 323338 tris under the Cub, 323338 under the metal Cessna; geometry f2b028710f5cb143 / f2b028710f5cb143, atlas d2b0981b81811951 / d2b0981b81811951 (54 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas 0999cb77178e82e5 / 0999cb77178e82e5 (45 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10773 / 10773, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+
+──────── summary ────────
+PREMCOOK  FAIL   654.8 s
+PARKED    PASS   767.5 s
+total           1422.3 s
+
+BATTERY: FAIL — never deliver red.
+##### step 8 exit: 1
