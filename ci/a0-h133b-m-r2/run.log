@@ -1,0 +1,97 @@
+===== CMD 1/3 2026-12-10T01:03:42Z: set -o pipefail; ( [ -d ../wt-m133 ] && git -C ../wt-m133 checkout -q --detach 5802d55cc067691ab543b9521081d228eaad715d ) || git worktree add --detach ../wt-m133 5802d55cc067691ab543b9521081d228eaad715d; cd ../wt-m133/flyDiy && git log -1 --format='master side at %h' && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=UNIFY,DMGTYRE 2>&1 | tee /workspace/wt/ci/a0-h133b-m-r2/master-5802d55cc-2.log
+master side at 5802d55cc
+[run_gates] 0/5 jobs done · running DMGTYRE 30 s
+[run_gates] 0/5 jobs done · running DMGTYRE 60 s
+[run_gates] 0/5 jobs done · running DMGTYRE 90 s
+[run_gates] 0/5 jobs done · running DMGTYRE 120 s
+[run_gates] 0/5 jobs done · running DMGTYRE 150 s
+[run_gates] 0/5 jobs done · running DMGTYRE 180 s
+[run_gates] 0/5 jobs done · running DMGTYRE 210 s
+[run_gates] 1/5 jobs done · running UNIFY/0 17 s, UNIFY/1 17 s
+[run_gates] 1/5 jobs done · running UNIFY/0 47 s, UNIFY/1 47 s
+[run_gates] 1/5 jobs done · running UNIFY/0 77 s, UNIFY/1 77 s
+[run_gates] 1/5 jobs done · running UNIFY/0 107 s, UNIFY/1 107 s
+[run_gates] 1/5 jobs done · running UNIFY/0 137 s, UNIFY/1 137 s
+[run_gates] 1/5 jobs done · running UNIFY/0 167 s, UNIFY/1 167 s
+[run_gates] 1/5 jobs done · running UNIFY/0 197 s, UNIFY/1 197 s
+[run_gates] 1/5 jobs done · running UNIFY/0 227 s, UNIFY/1 227 s
+[run_gates] 1/5 jobs done · running UNIFY/0 257 s, UNIFY/1 257 s
+[run_gates] 1/5 jobs done · running UNIFY/0 287 s, UNIFY/1 287 s
+[run_gates] 1/5 jobs done · running UNIFY/0 317 s, UNIFY/1 317 s
+[run_gates] 1/5 jobs done · running UNIFY/0 347 s, UNIFY/1 347 s
+[run_gates] 1/5 jobs done · running UNIFY/0 377 s, UNIFY/1 377 s
+[run_gates] 1/5 jobs done · running UNIFY/0 407 s, UNIFY/1 407 s
+[run_gates] 1/5 jobs done · running UNIFY/0 437 s, UNIFY/1 437 s
+[run_gates] 1/5 jobs done · running UNIFY/0 467 s, UNIFY/1 467 s
+[run_gates] 1/5 jobs done · running UNIFY/0 497 s, UNIFY/1 497 s
+[run_gates] 1/5 jobs done · running UNIFY/0 527 s, UNIFY/1 527 s
+[run_gates] 1/5 jobs done · running UNIFY/0 557 s, UNIFY/1 557 s
+[run_gates] 2/5 jobs done · running UNIFY/0 587 s, UNIFY/2 16 s
+[run_gates] 2/5 jobs done · running UNIFY/0 617 s, UNIFY/2 46 s
+[run_gates] 2/5 jobs done · running UNIFY/0 647 s, UNIFY/2 76 s
+[run_gates] 2/5 jobs done · running UNIFY/0 677 s, UNIFY/2 106 s
+[run_gates] 2/5 jobs done · running UNIFY/0 707 s, UNIFY/2 136 s
+[run_gates] 2/5 jobs done · running UNIFY/0 737 s, UNIFY/2 166 s
+[run_gates] 2/5 jobs done · running UNIFY/0 767 s, UNIFY/2 196 s
+[run_gates] 2/5 jobs done · running UNIFY/0 797 s, UNIFY/2 226 s
+[run_gates] 2/5 jobs done · running UNIFY/0 827 s, UNIFY/2 256 s
+[run_gates] 3/5 jobs done · running UNIFY/0 857 s, UNIFY/3 30 s
+[run_gates] 3/5 jobs done · running UNIFY/0 887 s, UNIFY/3 60 s
+[run_gates] 4/5 jobs done · running UNIFY/3 90 s
+[run_gates] 4/5 jobs done · running UNIFY/3 120 s
+[run_gates] 4/5 jobs done · running UNIFY/3 150 s
+[run_gates] 4/5 jobs done · running UNIFY/3 180 s
+[run_gates] 4/5 jobs done · running UNIFY/3 210 s
+[run_gates] 4/5 jobs done · running UNIFY/3 240 s
+[run_gates] 4/5 jobs done · running UNIFY/3 270 s
+=== UNIFY ===
+--- shard 0/4 (896.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [short] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (571.4 s) ---
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.4 m off, sink 0.43, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: PASS
+--- shard 2/4 (256.2 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (280.7 s) ---
+ok   STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: PASS
+=== DMGTYRE ===
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+(exit code 1)
+
+──────── summary ────────
+UNIFY     FAIL   896.4 s  [4 shards]
+DMGTYRE   FAIL   223.6 s
+total           1120.0 s
+wall            1331.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-10T01:25:54Z
