@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-10T13:23:10Z
+# WORKER-1 status, 2026-12-10T13:32:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b2 since 11:24:08Z
-- last progress: [run_gates] 7/9 jobs done · running RODROW 277 s, NACELLE 2 s
-- gate lines so far: 12
+- last progress: [run_gates] 2/6 jobs done · running WINGFLEX 420 s, NEWPLANE 8 s
+- gate lines so far: 20
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -23,6 +23,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - petrel-variants  ref=4e84fe5f21acb14d753b201fc11ead40fb88a19c
 - petrel-book  ref=1d7869b38b2fc7d3dccd7e68fbe96dfb3581d60a
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8
+- garage-open-order-fix  ref=3afb003c6bfbbfee6700317800b8e5e94204e9bf
 - master-node-99a9-sk1of3  ref=99a97bb1be8134d12355da5dd168d708c3c15c42
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -62,6 +63,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - pilot-t11-td (Pilot, 10 Dec): 276b2d919, no build, 11 TDLINE runs 3 at a time, no time limit; queued NEXT after archaeo-a-b2 (running), ahead of float-rows and the rest.
 
 - master-node-99a9-sk1of3 (A0 REDS with A0 OK, 10 Dec): replaces master-node-e2795-sk1of3, last in the queue. The same 149 gates of third 1, all re-run on 99a97bb1b (pinned), quick first, the known reds last, 19 batches of 8 with a push after each. 14 gate ids new since e27956091 are in no third yet: BATTPLACE BENCHREPORT BRAKEDRAW BUGPILL CLOUDSOFT DEPOSITCOST GLLOSS LEAVES NOCONES PHONEBENCH PHONETAP SCENES SKISEL SWAY.
+
+- garage-open-order-fix (Garage, 10 Dec, for Friday): 3afb003c6, no build; the mutant then 4 shards then the rows, ONE AT A TIME (8 GB each, 15 GB here), no time limit; queued after tail-env, before the baseline.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
