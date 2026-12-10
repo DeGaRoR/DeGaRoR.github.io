@@ -1,14 +1,15 @@
-# WORKER-1 status, 2026-12-10T09:05:40Z
+# WORKER-1 status, 2026-12-10T09:11:24Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-settle-up-2 since 08:12:19Z
 - last progress: [run_gates] 6/7 jobs done · running GEN/3 639 s
-- gate lines so far: 9
+- gate lines so far: 11
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- pilot-t4census  ref=53c3649b74898067f968ea68b51233b93b329ca8
 - perf-fc-3  ref=49eeeb9374fb3dad4a80196ca490969b3571ccf2
 - coverblack1  ref=c1f012ff0a0912d272556d477056a29bd366cf97 build
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -40,6 +41,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - coverblack1 (World rocks & ground, 10 Dec): queued after perf-fc-3, on c1f012ff0 and master 4a4392984 (World changed the refs before it started; FRAMECOST on master was never run here, so it runs on 4a4392984). The built commit and claude/ci-results-coverblack1-built are NOT made (WORKER-1 never commits built files); the gates and both FRAMECOSTs run on the uncommitted build.
 
 - reds-d56-1 and reds-21 (A0 REDS, 10 Dec, places unchanged): reds-d56-1 is now ENGCONFIG only on master 4a4392984, no build; reds-21 is now only the DERIVED shard 5/10 on 6c1bd077b (the SCENERYLIGHTS, CLOUDGHOST, FLOWNBAKE and COMMITHYGIENE steps and their mutants are out: hotfix 157). reds-21 no longer runs nested inside reds-d56-1.
+
+- pilot-t4census (Pilot, 10 Dec): 53c3649b7, no build; queued NEXT after deform-settle-up-2, ahead of perf-fc-3 and coverblack1 (Pilot jobs go first).
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
