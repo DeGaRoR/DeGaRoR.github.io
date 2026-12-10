@@ -324,3 +324,1192 @@ jodel end0 exit 0
 jodel end1 exit 0
 cub w21 exit 0
 ##### step 2 exit: 0
+##### step 3/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=BUILT,MEDIA,PREMCOOK,CITYCOOK,MAPBAKE,TOWNKIT,NAMES,PREMISES,GARAGEVIEW
+[run_gates] 4/9 jobs done · running PREMCOOK 30 s, MAPBAKE 30 s, PREMISES 5 s, TOWNKIT 3 s
+=== MAPBAKE ===
+THE BYTES
+  ok   the picture re-bakes byte for byte (716593 B, media/map/jolene_map.cf967954.png)
+  ok   the projection re-bakes byte for byte (media/map/jolene_proj.c9b938c5.json)
+  ok   map_pack.js names the picture by its content hash (cf967954)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12090)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 391.7 x 12 m dirt, hdg 45.3 deg): 66 px for 32.6 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1400 x 150 m water, hdg 32.5 deg): 1588 px for 1458.3 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   the 32 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23)
+THE BUDGET
+  ok   the picture 700 KB <= 2048 KB
+  FAIL the projection 113.8 KB <= 110 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.cf967954.png, jolene_proj.c9b938c5.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 20 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (130 of 130, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (194 of 194, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  FAIL its budget: 85.3 KB raw <= 84 KB, 23.0 KB gzipped <= 23 KB (sha8 a05717b4)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(45.3 s)
+GATE MAPBAKE: FAIL
+(exit code 1)
+=== MEDIA ===
+the official planes: 42 rows with a file, each with its thumb, hero and fiche asked
+  the named chunks: 2 (index.html: career_core.73bd27b8.js, route_draw.551be74d.js · dev.html: none), each on disk and tracked by git
+  media/audio/music: 58 files, 127.19 MB
+  media/audio/sfx: 70 files, 10.76 MB
+  media/audio/voice: 353 files, 12.15 MB
+  media/blueprints/chinook2s.cec14f3e.png: 1 files, 0.20 MB
+  media/chars/adam.67a9f56a.json: 1 files, 0.01 MB
+  media/chars/david.3628450d.json: 1 files, 0.01 MB
+  media/chars/elizabeth.b98259f7.json: 1 files, 0.01 MB
+  media/chars/james.be11fc43.json: 1 files, 0.01 MB
+  media/chars/jody.626857c5.json: 1 files, 0.01 MB
+  media/chars/kate.ec3f11ad.json: 1 files, 0.01 MB
+  media/chars/leonard.5ae347bb.json: 1 files, 0.01 MB
+  media/chars/martha.82baf12d.json: 1 files, 0.01 MB
+  media/chars/pete.5c18bb9e.json: 1 files, 0.01 MB
+  media/city/jolene: 14 files, 0.70 MB
+  media/fiches/cand_B-ITES.json: 7 files, 0.15 MB
+  media/fiches/cand_Twin_busher_floats_4b.json: 7 files, 0.27 MB
+  media/fiches/cand_build_v8_pusher_2026-09-11.json: 7 files, 0.21 MB
+  media/fiches/cand_camel_2026-10.json: 7 files, 0.28 MB
+  media/fiches/cand_dc3_2026-10.json: 7 files, 0.24 MB
+  media/fiches/cand_flydiy-build_4_.json: 7 files, 0.16 MB
+  media/fiches/cand_ls4_2026-11.json: 7 files, 0.09 MB
+  media/fiches/cand_mosquito.json: 7 files, 0.18 MB
+  media/fiches/cand_pawnee_1_.json: 7 files, 0.18 MB
+  media/fiches/cand_pc6_drafting_2026-11-11.json: 7 files, 0.23 MB
+  media/fiches/cand_pc6_floats_2026-11-13.json: 7 files, 0.28 MB
+  media/fiches/cand_stearman_2026-10.json: 7 files, 0.32 MB
+  media/fiches/cand_stol_cub_showcase.json: 7 files, 0.20 MB
+  media/fiches/cand_tigermoth_2026-10.json: 7 files, 0.34 MB
+  media/fiches/cand_ugly_bi.json: 7 files, 0.27 MB
+  media/fiches/design_c172f: 7 files, 0.24 MB
+  media/fiches/design_cub: 7 files, 0.21 MB
+  media/fiches/design_jodel: 7 files, 0.22 MB
+  media/fiches/design_twinf: 7 files, 0.20 MB
+  media/fiches/index.json: 1 files, 0.21 MB
+  media/fiches/list_102: 7 files, 0.18 MB
+  media/fiches/list_103: 7 files, 0.33 MB
+  media/fiches/list_104: 7 files, 0.16 MB
+  media/fiches/list_105: 7 files, 0.21 MB
+  media/fiches/list_106: 7 files, 0.23 MB
+  media/fiches/list_107: 7 files, 0.20 MB
+  media/fiches/list_108: 7 files, 0.17 MB
+  media/fiches/list_109: 7 files, 0.24 MB
+  media/fiches/list_110: 7 files, 0.18 MB
+  media/fiches/list_111: 7 files, 0.18 MB
+  media/fiches/list_113: 7 files, 0.22 MB
+  media/fiches/list_25: 7 files, 0.26 MB
+  media/fiches/list_26: 6 files, 0.19 MB
+  media/fiches/list_38: 7 files, 0.17 MB
+  media/fiches/list_40: 7 files, 0.20 MB
+  media/fiches/list_41: 7 files, 0.24 MB
+  media/fiches/list_47: 7 files, 0.21 MB
+  media/fiches/list_50: 7 files, 0.20 MB
+  media/fiches/list_53: 7 files, 0.22 MB
+  media/fiches/list_54: 7 files, 0.24 MB
+  media/fiches/list_61: 7 files, 0.16 MB
+  media/fiches/list_7: 7 files, 0.20 MB
+  media/fiches/list_8: 7 files, 0.22 MB
+  media/fiches/list_85: 7 files, 0.12 MB
+  media/fiches/references.json: 1 files, 0.03 MB
+  media/fiches/stock_chinook: 7 files, 0.22 MB
+  media/fonts/OFL-alfaslabone.txt: 1 files, 0.00 MB
+  media/fonts/OFL-barlowcondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-greatvibes.txt: 1 files, 0.00 MB
+  media/fonts/OFL-jost.txt: 1 files, 0.00 MB
+  media/fonts/OFL-lobstertwo.txt: 1 files, 0.00 MB
+  media/fonts/OFL-sairacondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-stardosstencil.txt: 1 files, 0.00 MB
+  media/fonts/alfa-slab-one-400.25afe043.woff: 1 files, 0.04 MB
+  media/fonts/barlow-condensed-600-italic.c8d60bac.woff2: 1 files, 0.02 MB
+  media/fonts/barlow-condensed-600.85df76c1.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700-italic.fb39eb17.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700.67219bf2.woff2: 1 files, 0.01 MB
+  media/fonts/great-vibes-400.7644eb75.woff2: 1 files, 0.03 MB
+  media/fonts/jost-500-italic.50c88745.woff2: 1 files, 0.01 MB
+  media/fonts/jost-500.77d6fb38.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700-italic.e8c84b83.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700.ba69a796.woff2: 1 files, 0.01 MB
+  media/fonts/lobster-two-400-italic.6b95c5b6.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-400.1a128147.woff: 1 files, 0.09 MB
+  media/fonts/lobster-two-700-italic.356b1a2d.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-700.809cc3a9.woff: 1 files, 0.09 MB
+  media/fonts/saira-condensed-700.144b04aa.woff: 1 files, 0.04 MB
+  media/fonts/stardos-stencil-400.0aada258.woff: 1 files, 0.02 MB
+  media/fonts/stardos-stencil-700.fe037887.woff: 1 files, 0.02 MB
+  media/garage_view/jolene_cabin: 18 files, 23.50 MB
+  media/garage_view/jolene_home: 20 files, 25.38 MB
+  media/geo/airframe: 2 files, 0.65 MB
+  media/geo/animal_lod: 10 files, 0.12 MB
+  media/geo/animals: 12 files, 1.36 MB
+  media/geo/cabin: 1 files, 0.33 MB
+  media/geo/camp: 4 files, 0.10 MB
+  media/geo/camp_lod: 6 files, 0.07 MB
+  media/geo/cars: 8 files, 0.22 MB
+  media/geo/cars_lod: 5 files, 0.10 MB
+  media/geo/chars: 27 files, 18.41 MB
+  media/geo/infra: 15 files, 0.21 MB
+  media/geo/loads: 14 files, 1.01 MB
+  media/geo/loads_lod: 26 files, 0.40 MB
+  media/geo/models: 13 files, 9.74 MB
+  media/geo/panelhw: 9 files, 0.22 MB
+  media/geo/pier: 101 files, 10.07 MB
+  media/geo/pier_lod: 202 files, 4.55 MB
+  media/geo/props: 46 files, 6.74 MB
+  media/geo/props_lod: 76 files, 2.54 MB
+  media/geo/scenery: 17 files, 3.29 MB
+  media/geo/scenery_lod: 21 files, 1.21 MB
+  media/geo/totems: 18 files, 1.51 MB
+  media/geo/trees: 40 files, 7.69 MB
+  media/heroes/arch_c172.webp: 1 files, 0.01 MB
+  media/heroes/arch_camel.webp: 1 files, 0.01 MB
+  media/heroes/arch_chinook.webp: 1 files, 0.01 MB
+  media/heroes/arch_cub.webp: 1 files, 0.01 MB
+  media/heroes/arch_jodel.webp: 1 files, 0.01 MB
+  media/heroes/arch_pushPull.webp: 1 files, 0.01 MB
+  media/heroes/arch_skymaster.webp: 1 files, 0.01 MB
+  media/heroes/arch_spitfire.webp: 1 files, 0.01 MB
+  media/heroes/arch_stearman.webp: 1 files, 0.02 MB
+  media/heroes/arch_tigermoth.webp: 1 files, 0.02 MB
+  media/heroes/cand_B-ITES.webp: 1 files, 0.01 MB
+  media/heroes/cand_Twin_busher_floats_4b.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_camel_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_carbon_cub_ss.webp: 1 files, 0.01 MB
+  media/heroes/cand_cub_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_dc3_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_electric_trainer.webp: 1 files, 0.01 MB
+  media/heroes/cand_flydiy-build_4_.webp: 1 files, 0.01 MB
+  media/heroes/cand_ls4_2026-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_mosquito.webp: 1 files, 0.01 MB
+  media/heroes/cand_pa18_floats_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_pawnee_1_.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_floats_2026-11-13.webp: 1 files, 0.02 MB
+  media/heroes/cand_ruckus_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_ruckus_std_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_stearman_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_stol_cub_showcase.webp: 1 files, 0.01 MB
+  media/heroes/cand_superpetrel_V4_2.webp: 1 files, 0.01 MB
+  media/heroes/cand_tigermoth_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_ugly_bi.webp: 1 files, 0.02 MB
+  media/heroes/design_c172f.webp: 1 files, 0.01 MB
+  media/heroes/design_jodel.webp: 1 files, 0.01 MB
+  media/heroes/design_twinf.webp: 1 files, 0.01 MB
+  media/heroes/index.json: 1 files, 0.00 MB
+  media/heroes/list_1.webp: 1 files, 0.01 MB
+  media/heroes/list_102.webp: 1 files, 0.01 MB
+  media/heroes/list_103.webp: 1 files, 0.02 MB
+  media/heroes/list_104.webp: 1 files, 0.01 MB
+  media/heroes/list_105.webp: 1 files, 0.01 MB
+  media/heroes/list_106.webp: 1 files, 0.01 MB
+  media/heroes/list_107.webp: 1 files, 0.01 MB
+  media/heroes/list_108.webp: 1 files, 0.01 MB
+  media/heroes/list_109.webp: 1 files, 0.01 MB
+  media/heroes/list_110.webp: 1 files, 0.01 MB
+  media/heroes/list_111.webp: 1 files, 0.01 MB
+  media/heroes/list_113.webp: 1 files, 0.01 MB
+  media/heroes/list_25.webp: 1 files, 0.01 MB
+  media/heroes/list_26.webp: 1 files, 0.01 MB
+  media/heroes/list_38.webp: 1 files, 0.01 MB
+  media/heroes/list_39.webp: 1 files, 0.01 MB
+  media/heroes/list_41.webp: 1 files, 0.01 MB
+  media/heroes/list_47.webp: 1 files, 0.01 MB
+  media/heroes/list_48.webp: 1 files, 0.01 MB
+  media/heroes/list_49.webp: 1 files, 0.01 MB
+  media/heroes/list_5.webp: 1 files, 0.01 MB
+  media/heroes/list_50.webp: 1 files, 0.01 MB
+  media/heroes/list_53.webp: 1 files, 0.01 MB
+  media/heroes/list_54.webp: 1 files, 0.01 MB
+  media/heroes/list_61.webp: 1 files, 0.01 MB
+  media/heroes/list_7.webp: 1 files, 0.01 MB
+  media/heroes/list_8.webp: 1 files, 0.01 MB
+  media/heroes/list_85.webp: 1 files, 0.01 MB
+  media/heroes/list_90.webp: 1 files, 0.01 MB
+  media/heroes/stock_cessna-172.webp: 1 files, 0.01 MB
+  media/heroes/stock_chinook.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel-D112.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel.webp: 1 files, 0.01 MB
+  media/heroes/stock_piper-cub.webp: 1 files, 0.01 MB
+  media/heroes/stock_sailplane.webp: 1 files, 0.01 MB
+  media/map/jolene_art.1b6f317e.jpg: 1 files, 0.89 MB
+  media/map/jolene_map.cf967954.png: 1 files, 0.68 MB
+  media/map/jolene_proj.c9b938c5.json: 1 files, 0.11 MB
+  media/parked/arch_c172.eb65b78d.gz.bin: 1 files, 3.75 MB
+  media/parked/arch_cub.004962d8.gz.bin: 1 files, 3.79 MB
+  media/parked/arch_jodel.0ffd134c.gz.bin: 1 files, 3.44 MB
+  media/people/BG-Tim_512.2715a336.webp: 1 files, 0.07 MB
+  media/people/BG-local-man_512.d32bac64.webp: 1 files, 0.07 MB
+  media/people/BG-local-woman_512.8e1c9941.webp: 1 files, 0.07 MB
+  media/people/BG-pilot-amateur_512.a6f4f559.webp: 1 files, 0.05 MB
+  media/people/BG-pilot-bush_512.7f1cc5ef.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-normal_512.14d995f5.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-rookie_512.63a27c63.webp: 1 files, 0.07 MB
+  media/people/BG-tourist-indoorsy_512.a4858dc0.webp: 1 files, 0.06 MB
+  media/people/BG-tourist-normal_512.78f43099.webp: 1 files, 0.08 MB
+  media/people/BG-worker_512.d0bf287b.webp: 1 files, 0.07 MB
+  media/people/adam_128.584464c9.webp: 1 files, 0.01 MB
+  media/people/adam_256.d94f3b8a.webp: 1 files, 0.02 MB
+  media/people/adam_512.32e313af.webp: 1 files, 0.05 MB
+  media/people/brian_128.5922e5fb.webp: 1 files, 0.00 MB
+  media/people/brian_256.25309439.webp: 1 files, 0.01 MB
+  media/people/brian_512.49a7cce0.webp: 1 files, 0.03 MB
+  media/people/bryce_128.6930d44a.webp: 1 files, 0.01 MB
+  media/people/bryce_256.daa2314d.webp: 1 files, 0.02 MB
+  media/people/bryce_512.55b84aff.webp: 1 files, 0.05 MB
+  media/people/david_128.3c4b0f05.webp: 1 files, 0.00 MB
+  media/people/david_256.8714862f.webp: 1 files, 0.01 MB
+  media/people/david_512.39cf4231.webp: 1 files, 0.03 MB
+  media/people/elizabeth_128.5b66b5b5.webp: 1 files, 0.01 MB
+  media/people/elizabeth_256.31ff8a5b.webp: 1 files, 0.02 MB
+  media/people/elizabeth_512.544e510f.webp: 1 files, 0.06 MB
+  media/people/james_128.93923ec7.webp: 1 files, 0.01 MB
+  media/people/james_256.e5fa7d63.webp: 1 files, 0.01 MB
+  media/people/james_512.65e27d0d.webp: 1 files, 0.03 MB
+  media/people/jody_128.0d6d856a.webp: 1 files, 0.01 MB
+  media/people/jody_256.c36e4810.webp: 1 files, 0.02 MB
+  media/people/jody_512.4396816b.webp: 1 files, 0.04 MB
+  media/people/kate_128.a80874c0.webp: 1 files, 0.01 MB
+  media/people/kate_256.27937e85.webp: 1 files, 0.02 MB
+  media/people/kate_512.24d61fbe.webp: 1 files, 0.06 MB
+  media/people/leonard_128.7e898136.webp: 1 files, 0.00 MB
+  media/people/leonard_256.45b46aa2.webp: 1 files, 0.01 MB
+  media/people/leonard_512.4da17cfc.webp: 1 files, 0.03 MB
+  media/people/martha_128.ff0d5745.webp: 1 files, 0.01 MB
+  media/people/martha_256.577fa73b.webp: 1 files, 0.01 MB
+  media/people/martha_512.50ef2cdf.webp: 1 files, 0.04 MB
+  media/people/megan_128.604d5860.webp: 1 files, 0.01 MB
+  media/people/megan_256.6d0263b5.webp: 1 files, 0.01 MB
+  media/people/megan_512.2fe97fbf.webp: 1 files, 0.04 MB
+  media/people/pete_128.703b3256.webp: 1 files, 0.01 MB
+  media/people/pete_256.4727dee7.webp: 1 files, 0.02 MB
+  media/people/pete_512.e30178a4.webp: 1 files, 0.06 MB
+  media/people/remy_128.656b3883.webp: 1 files, 0.00 MB
+  media/people/remy_256.bc804d84.webp: 1 files, 0.01 MB
+  media/people/remy_512.029254fc.webp: 1 files, 0.05 MB
+  media/people/sophie_128.09bcddcd.webp: 1 files, 0.01 MB
+  media/people/sophie_256.205de36a.webp: 1 files, 0.02 MB
+  media/people/sophie_512.78520191.webp: 1 files, 0.06 MB
+  media/people/stig_128.1143636f.webp: 1 files, 0.01 MB
+  media/people/stig_256.67ae682d.webp: 1 files, 0.01 MB
+  media/people/stig_512.bbf70577.webp: 1 files, 0.04 MB
+  media/people/tim_128.e79b7778.webp: 1 files, 0.01 MB
+  media/people/tim_256.82f39c2e.webp: 1 files, 0.02 MB
+  media/people/tim_512.eab43459.webp: 1 files, 0.06 MB
+  media/scenery/jolene: 1 files, 0.00 MB
+  media/tex/animals: 20 files, 1.76 MB
+  media/tex/cabin: 2 files, 0.20 MB
+  media/tex/camp: 12 files, 2.77 MB
+  media/tex/cars: 13 files, 2.44 MB
+  media/tex/chars: 79 files, 45.13 MB
+  media/tex/crack: 2 files, 0.75 MB
+  media/tex/dust: 2 files, 0.16 MB
+  media/tex/floor: 3 files, 0.79 MB
+  media/tex/flowers: 21 files, 5.55 MB
+  media/tex/ground: 405 files, 150.88 MB
+  media/tex/house: 99 files, 10.67 MB
+  media/tex/ktx2: 636 files, 141.71 MB
+  media/tex/loads: 43 files, 2.47 MB
+  media/tex/models: 25 files, 2.58 MB
+  media/tex/panel: 1 files, 1.31 MB
+  media/tex/panelhw: 3 files, 0.08 MB
+  media/tex/pier: 317 files, 23.19 MB
+  media/tex/props: 204 files, 12.35 MB
+  media/tex/scenery: 35 files, 12.12 MB
+  media/tex/shots: 10 files, 2.25 MB
+  media/tex/signs: 17 files, 5.47 MB
+  media/tex/skin: 9 files, 0.87 MB
+  media/tex/sky: 2 files, 5.98 MB
+  media/tex/totems: 6 files, 1.91 MB
+  media/tex/trees: 159 files, 37.40 MB
+  media/tex/vessel: 9 files, 0.67 MB
+  media/tex/walls: 23 files, 6.28 MB
+  media/tex/wood: 4 files, 0.15 MB
+  media/thumbs/arch_c172.webp: 1 files, 0.00 MB
+  media/thumbs/arch_camel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/arch_cub.webp: 1 files, 0.00 MB
+  media/thumbs/arch_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_pushPull.webp: 1 files, 0.00 MB
+  media/thumbs/arch_skymaster.webp: 1 files, 0.00 MB
+  media/thumbs/arch_spitfire.webp: 1 files, 0.00 MB
+  media/thumbs/arch_stearman.webp: 1 files, 0.00 MB
+  media/thumbs/arch_tigermoth.webp: 1 files, 0.00 MB
+  media/thumbs/cand_B-ITES.webp: 1 files, 0.00 MB
+  media/thumbs/cand_Twin_busher_floats_4b.webp: 1 files, 0.00 MB
+  media/thumbs/cand_buggy_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_camel_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_carbon_cub_ss.webp: 1 files, 0.00 MB
+  media/thumbs/cand_cub_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_dc3_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_electric_trainer.webp: 1 files, 0.00 MB
+  media/thumbs/cand_flydiy-build_4_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ls4_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_mosquito.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pa18_floats_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pawnee_1_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_floats_2026-11-13.webp: 1 files, 0.00 MB
+  media/thumbs/cand_roadster_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_std_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stearman_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stol_cub_showcase.webp: 1 files, 0.00 MB
+  media/thumbs/cand_superpetrel_V4_2.webp: 1 files, 0.00 MB
+  media/thumbs/cand_tigermoth_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ugly_bi.webp: 1 files, 0.00 MB
+  media/thumbs/design_c172f.webp: 1 files, 0.00 MB
+  media/thumbs/design_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/design_twinf.webp: 1 files, 0.00 MB
+  media/thumbs/index.json: 1 files, 0.00 MB
+  media/thumbs/list_1.webp: 1 files, 0.00 MB
+  media/thumbs/list_102.webp: 1 files, 0.00 MB
+  media/thumbs/list_103.webp: 1 files, 0.00 MB
+  media/thumbs/list_104.webp: 1 files, 0.00 MB
+  media/thumbs/list_105.webp: 1 files, 0.00 MB
+  media/thumbs/list_106.webp: 1 files, 0.00 MB
+  media/thumbs/list_107.webp: 1 files, 0.00 MB
+  media/thumbs/list_108.webp: 1 files, 0.00 MB
+  media/thumbs/list_109.webp: 1 files, 0.00 MB
+  media/thumbs/list_110.webp: 1 files, 0.00 MB
+  media/thumbs/list_111.webp: 1 files, 0.00 MB
+  media/thumbs/list_113.webp: 1 files, 0.00 MB
+  media/thumbs/list_25.webp: 1 files, 0.00 MB
+  media/thumbs/list_26.webp: 1 files, 0.00 MB
+  media/thumbs/list_38.webp: 1 files, 0.00 MB
+  media/thumbs/list_39.webp: 1 files, 0.00 MB
+  media/thumbs/list_41.webp: 1 files, 0.00 MB
+  media/thumbs/list_47.webp: 1 files, 0.00 MB
+  media/thumbs/list_48.webp: 1 files, 0.00 MB
+  media/thumbs/list_49.webp: 1 files, 0.00 MB
+  media/thumbs/list_5.webp: 1 files, 0.00 MB
+  media/thumbs/list_50.webp: 1 files, 0.00 MB
+  media/thumbs/list_53.webp: 1 files, 0.00 MB
+  media/thumbs/list_54.webp: 1 files, 0.00 MB
+  media/thumbs/list_61.webp: 1 files, 0.00 MB
+  media/thumbs/list_7.webp: 1 files, 0.00 MB
+  media/thumbs/list_8.webp: 1 files, 0.00 MB
+  media/thumbs/list_85.webp: 1 files, 0.00 MB
+  media/thumbs/list_90.webp: 1 files, 0.00 MB
+  media/thumbs/stock_cessna-172.webp: 1 files, 0.00 MB
+  media/thumbs/stock_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel-D112.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/stock_piper-cub.webp: 1 files, 0.00 MB
+  media/thumbs/stock_sailplane.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_mountain_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_retro_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utv_2026-11.webp: 1 files, 0.00 MB
+  media/townkit/townkit_2e8c3968b3e6.bin: 1 files, 4.72 MB
+  media/townkit/townkit_jolene_7eb989fc6c07.bin: 1 files, 0.02 MB
+  media/world/jolene: 795 files, 142.23 MB
+  4722 references from 111 manifests, 4722 files in media/ · index.html 20.27 MiB, 6.82 MiB gzipped (budget 7), +0.3 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21253599 B (20755.5 KB, 6987.9 KB gzipped) · the career core career_core.73bd27b8.js 685.0 KB (217.5 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+  FAIL index.html names career_core.73bd27b8.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+GATE MEDIA: FAIL
+(exit code 1)
+=== GARAGEVIEW ===
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  PASS 1 jolene_cabin: its site file names the same world, field and sheds
+  PASS 2a jolene_cabin: every shed stands where the scene was cooked (w1)
+  PASS 2b jolene_cabin: cooked from today's record (rev 23)
+  PASS 3a jolene_cabin: every file the scene names is there (17)
+  PASS 3b jolene_cabin: every array lies inside scene.bin
+  PASS 3c jolene_cabin: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_cabin: under the budget - 109753 triangles (160000), scene.bin 5.69 MB (6), pictures 10.38 MB (24) and about 57 MB on the GPU (96), 7 meshes (10)
+  PASS 4a jolene_cabin: the scene's origin within 300 m of every shed (0 m)
+  INFO 4b jolene_cabin: the ground 2-12 m out of each door against its sill: w1 -0.00 m
+  PASS 4c jolene_cabin: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [w1 (22 x 18 m): cooked -0.01 m, stood -0.01 m (64 held under)]
+  PASS 1 jolene_home: its site file names the same world, field and sheds
+  PASS 2a jolene_home: every shed stands where the scene was cooked (HOME, HOME.2)
+  PASS 2b jolene_home: cooked from today's record (rev 23)
+  PASS 3a jolene_home: every file the scene names is there (19)
+  PASS 3b jolene_home: every array lies inside scene.bin
+  PASS 3c jolene_home: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_home: under the budget - 110885 triangles (160000), scene.bin 5.58 MB (6), pictures 12.63 MB (24) and about 58 MB on the GPU (96), 9 meshes (10)
+  PASS 4a jolene_home: the scene's origin within 300 m of every shed (35, 35 m)
+  INFO 4b jolene_home: the ground 2-12 m out of each door against its sill: HOME 0.00 m; HOME.2 -0.07 m
+  PASS 4c jolene_home: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [HOME (25 x 30 m): cooked -0.01 m, stood -0.01 m (104 held under); HOME.2 (60 x 50 m): cooked +0.20 m, stood -0.02 m (129 held under)]
+  PASS 5a the build manifest carries garage_view.js after hangar_view.js
+  PASS 5b the room stands a scene by its shed's place in the world (gviewFrom, SHED_W)
+  PASS 5c the hand-drawn outdoors stay down while a scene stands (outdoorsShow)
+  PASS 5d the scene is placed by the shed's TRUE yaw (no siteToLocal quarter turn)
+  PASS 5e the scene's materials carry the WORLD's light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most
+  PASS 5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)
+  PASS 5h the world hands its light for a day on stand-in lights, with no renderer (WORLD_RIG.lightFor: nothing of the world moves)
+  PASS 5i the room asks the world's light BEFORE its own applyDay, and only while a scene stands (the dome's scale and the night grade are written back for the room)
+  PASS 5j the clouds through the door are the game's own pass, from the room's eye stood in the world (the world's branch of the hook unchanged)
+  PASS 5k the room's probe is shot at the room's level and the frame's draw puts the day back; the game's composite material is never disposed with a room
+  PASS 5l the programs of a scene link OFF the frame (built held down, compileSliced, then shown), behind one entry point (GARAGE_VIEW.prelink, GARAGE_VIEW.ready)
+  PASS 5m the first scene of a session waits for the garage to have run (never inside a boot step); the boot list may ask earlier through prelink()
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+[run_gates] 6/9 jobs done · running PREMCOOK 60 s, PREMISES 35 s, TOWNKIT 33 s
+[run_gates] 7/9 jobs done · running PREMCOOK 90 s, PREMISES 65 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  ! 14q nothing left refers to a cut id — "mk_j26"
+  ! 21d its three ways out are named connection points on the grid (Cedar Harbour south (the shore road, the seaplane base), Cedar Harbour north (the old airport road))
+  ! 21d the junctions sow the same 397 plots as the town had without them (re-taken for the joins: TOW-LAUNCH 12 Nov) — 4496d3e7cc2ec736
+GATE PREMISES: FAIL (3)
+(exit code 1)
+[run_gates] 8/9 jobs done · running PREMCOOK 120 s
+[run_gates] 8/9 jobs done · running PREMCOOK 150 s
+[run_gates] 8/9 jobs done · running PREMCOOK 180 s
+[run_gates] 8/9 jobs done · running PREMCOOK 210 s
+[run_gates] 8/9 jobs done · running PREMCOOK 240 s
+[run_gates] 8/9 jobs done · running PREMCOOK 270 s
+##### (container restart: step 3 restarted)
+##### step 3/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=BUILT,MEDIA,PREMCOOK,CITYCOOK,MAPBAKE,TOWNKIT,NAMES,PREMISES,GARAGEVIEW
+[run_gates] 1/9 jobs done · running PREMCOOK 30 s, MAPBAKE 30 s, CITYCOOK 30 s, NAMES 10 s
+=== MAPBAKE ===
+THE BYTES
+  ok   the picture re-bakes byte for byte (716593 B, media/map/jolene_map.cf967954.png)
+  ok   the projection re-bakes byte for byte (media/map/jolene_proj.c9b938c5.json)
+  ok   map_pack.js names the picture by its content hash (cf967954)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12090)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 391.7 x 12 m dirt, hdg 45.3 deg): 66 px for 32.6 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1400 x 150 m water, hdg 32.5 deg): 1588 px for 1458.3 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   the 32 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23)
+THE BUDGET
+  ok   the picture 700 KB <= 2048 KB
+  FAIL the projection 113.8 KB <= 110 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.cf967954.png, jolene_proj.c9b938c5.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 20 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (130 of 130, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (194 of 194, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  FAIL its budget: 85.3 KB raw <= 84 KB, 23.0 KB gzipped <= 23 KB (sha8 a05717b4)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(45.9 s)
+GATE MAPBAKE: FAIL
+(exit code 1)
+=== MEDIA ===
+the official planes: 42 rows with a file, each with its thumb, hero and fiche asked
+  the named chunks: 2 (index.html: career_core.73bd27b8.js, route_draw.551be74d.js · dev.html: none), each on disk and tracked by git
+  media/audio/music: 58 files, 127.19 MB
+  media/audio/sfx: 70 files, 10.76 MB
+  media/audio/voice: 353 files, 12.15 MB
+  media/blueprints/chinook2s.cec14f3e.png: 1 files, 0.20 MB
+  media/chars/adam.67a9f56a.json: 1 files, 0.01 MB
+  media/chars/david.3628450d.json: 1 files, 0.01 MB
+  media/chars/elizabeth.b98259f7.json: 1 files, 0.01 MB
+  media/chars/james.be11fc43.json: 1 files, 0.01 MB
+  media/chars/jody.626857c5.json: 1 files, 0.01 MB
+  media/chars/kate.ec3f11ad.json: 1 files, 0.01 MB
+  media/chars/leonard.5ae347bb.json: 1 files, 0.01 MB
+  media/chars/martha.82baf12d.json: 1 files, 0.01 MB
+  media/chars/pete.5c18bb9e.json: 1 files, 0.01 MB
+  media/city/jolene: 14 files, 0.70 MB
+  media/fiches/cand_B-ITES.json: 7 files, 0.15 MB
+  media/fiches/cand_Twin_busher_floats_4b.json: 7 files, 0.27 MB
+  media/fiches/cand_build_v8_pusher_2026-09-11.json: 7 files, 0.21 MB
+  media/fiches/cand_camel_2026-10.json: 7 files, 0.28 MB
+  media/fiches/cand_dc3_2026-10.json: 7 files, 0.24 MB
+  media/fiches/cand_flydiy-build_4_.json: 7 files, 0.16 MB
+  media/fiches/cand_ls4_2026-11.json: 7 files, 0.09 MB
+  media/fiches/cand_mosquito.json: 7 files, 0.18 MB
+  media/fiches/cand_pawnee_1_.json: 7 files, 0.18 MB
+  media/fiches/cand_pc6_drafting_2026-11-11.json: 7 files, 0.23 MB
+  media/fiches/cand_pc6_floats_2026-11-13.json: 7 files, 0.28 MB
+  media/fiches/cand_stearman_2026-10.json: 7 files, 0.32 MB
+  media/fiches/cand_stol_cub_showcase.json: 7 files, 0.20 MB
+  media/fiches/cand_tigermoth_2026-10.json: 7 files, 0.34 MB
+  media/fiches/cand_ugly_bi.json: 7 files, 0.27 MB
+  media/fiches/design_c172f: 7 files, 0.24 MB
+  media/fiches/design_cub: 7 files, 0.21 MB
+  media/fiches/design_jodel: 7 files, 0.22 MB
+  media/fiches/design_twinf: 7 files, 0.20 MB
+  media/fiches/index.json: 1 files, 0.21 MB
+  media/fiches/list_102: 7 files, 0.18 MB
+  media/fiches/list_103: 7 files, 0.33 MB
+  media/fiches/list_104: 7 files, 0.16 MB
+  media/fiches/list_105: 7 files, 0.21 MB
+  media/fiches/list_106: 7 files, 0.23 MB
+  media/fiches/list_107: 7 files, 0.20 MB
+  media/fiches/list_108: 7 files, 0.17 MB
+  media/fiches/list_109: 7 files, 0.24 MB
+  media/fiches/list_110: 7 files, 0.18 MB
+  media/fiches/list_111: 7 files, 0.18 MB
+  media/fiches/list_113: 7 files, 0.22 MB
+  media/fiches/list_25: 7 files, 0.26 MB
+  media/fiches/list_26: 6 files, 0.19 MB
+  media/fiches/list_38: 7 files, 0.17 MB
+  media/fiches/list_40: 7 files, 0.20 MB
+  media/fiches/list_41: 7 files, 0.24 MB
+  media/fiches/list_47: 7 files, 0.21 MB
+  media/fiches/list_50: 7 files, 0.20 MB
+  media/fiches/list_53: 7 files, 0.22 MB
+  media/fiches/list_54: 7 files, 0.24 MB
+  media/fiches/list_61: 7 files, 0.16 MB
+  media/fiches/list_7: 7 files, 0.20 MB
+  media/fiches/list_8: 7 files, 0.22 MB
+  media/fiches/list_85: 7 files, 0.12 MB
+  media/fiches/references.json: 1 files, 0.03 MB
+  media/fiches/stock_chinook: 7 files, 0.22 MB
+  media/fonts/OFL-alfaslabone.txt: 1 files, 0.00 MB
+  media/fonts/OFL-barlowcondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-greatvibes.txt: 1 files, 0.00 MB
+  media/fonts/OFL-jost.txt: 1 files, 0.00 MB
+  media/fonts/OFL-lobstertwo.txt: 1 files, 0.00 MB
+  media/fonts/OFL-sairacondensed.txt: 1 files, 0.00 MB
+  media/fonts/OFL-stardosstencil.txt: 1 files, 0.00 MB
+  media/fonts/alfa-slab-one-400.25afe043.woff: 1 files, 0.04 MB
+  media/fonts/barlow-condensed-600-italic.c8d60bac.woff2: 1 files, 0.02 MB
+  media/fonts/barlow-condensed-600.85df76c1.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700-italic.fb39eb17.woff2: 1 files, 0.01 MB
+  media/fonts/barlow-condensed-700.67219bf2.woff2: 1 files, 0.01 MB
+  media/fonts/great-vibes-400.7644eb75.woff2: 1 files, 0.03 MB
+  media/fonts/jost-500-italic.50c88745.woff2: 1 files, 0.01 MB
+  media/fonts/jost-500.77d6fb38.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700-italic.e8c84b83.woff2: 1 files, 0.01 MB
+  media/fonts/jost-700.ba69a796.woff2: 1 files, 0.01 MB
+  media/fonts/lobster-two-400-italic.6b95c5b6.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-400.1a128147.woff: 1 files, 0.09 MB
+  media/fonts/lobster-two-700-italic.356b1a2d.woff: 1 files, 0.08 MB
+  media/fonts/lobster-two-700.809cc3a9.woff: 1 files, 0.09 MB
+  media/fonts/saira-condensed-700.144b04aa.woff: 1 files, 0.04 MB
+  media/fonts/stardos-stencil-400.0aada258.woff: 1 files, 0.02 MB
+  media/fonts/stardos-stencil-700.fe037887.woff: 1 files, 0.02 MB
+  media/garage_view/jolene_cabin: 18 files, 23.50 MB
+  media/garage_view/jolene_home: 20 files, 25.38 MB
+  media/geo/airframe: 2 files, 0.65 MB
+  media/geo/animal_lod: 10 files, 0.12 MB
+  media/geo/animals: 12 files, 1.36 MB
+  media/geo/cabin: 1 files, 0.33 MB
+  media/geo/camp: 4 files, 0.10 MB
+  media/geo/camp_lod: 6 files, 0.07 MB
+  media/geo/cars: 8 files, 0.22 MB
+  media/geo/cars_lod: 5 files, 0.10 MB
+  media/geo/chars: 27 files, 18.41 MB
+  media/geo/infra: 15 files, 0.21 MB
+  media/geo/loads: 14 files, 1.01 MB
+  media/geo/loads_lod: 26 files, 0.40 MB
+  media/geo/models: 13 files, 9.74 MB
+  media/geo/panelhw: 9 files, 0.22 MB
+  media/geo/pier: 101 files, 10.07 MB
+  media/geo/pier_lod: 202 files, 4.55 MB
+  media/geo/props: 46 files, 6.74 MB
+  media/geo/props_lod: 76 files, 2.54 MB
+  media/geo/scenery: 17 files, 3.29 MB
+  media/geo/scenery_lod: 21 files, 1.21 MB
+  media/geo/totems: 18 files, 1.51 MB
+  media/geo/trees: 40 files, 7.69 MB
+  media/heroes/arch_c172.webp: 1 files, 0.01 MB
+  media/heroes/arch_camel.webp: 1 files, 0.01 MB
+  media/heroes/arch_chinook.webp: 1 files, 0.01 MB
+  media/heroes/arch_cub.webp: 1 files, 0.01 MB
+  media/heroes/arch_jodel.webp: 1 files, 0.01 MB
+  media/heroes/arch_pushPull.webp: 1 files, 0.01 MB
+  media/heroes/arch_skymaster.webp: 1 files, 0.01 MB
+  media/heroes/arch_spitfire.webp: 1 files, 0.01 MB
+  media/heroes/arch_stearman.webp: 1 files, 0.02 MB
+  media/heroes/arch_tigermoth.webp: 1 files, 0.02 MB
+  media/heroes/cand_B-ITES.webp: 1 files, 0.01 MB
+  media/heroes/cand_Twin_busher_floats_4b.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.01 MB
+  media/heroes/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_camel_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_carbon_cub_ss.webp: 1 files, 0.01 MB
+  media/heroes/cand_cub_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_dc3_2026-10.webp: 1 files, 0.01 MB
+  media/heroes/cand_electric_trainer.webp: 1 files, 0.01 MB
+  media/heroes/cand_flydiy-build_4_.webp: 1 files, 0.01 MB
+  media/heroes/cand_ls4_2026-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_mosquito.webp: 1 files, 0.01 MB
+  media/heroes/cand_pa18_floats_chord160.webp: 1 files, 0.01 MB
+  media/heroes/cand_pawnee_1_.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.01 MB
+  media/heroes/cand_pc6_floats_2026-11-13.webp: 1 files, 0.02 MB
+  media/heroes/cand_ruckus_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_ruckus_std_2026-11-09.webp: 1 files, 0.01 MB
+  media/heroes/cand_stearman_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_stol_cub_showcase.webp: 1 files, 0.01 MB
+  media/heroes/cand_superpetrel_V4_2.webp: 1 files, 0.01 MB
+  media/heroes/cand_tigermoth_2026-10.webp: 1 files, 0.02 MB
+  media/heroes/cand_ugly_bi.webp: 1 files, 0.02 MB
+  media/heroes/design_c172f.webp: 1 files, 0.01 MB
+  media/heroes/design_jodel.webp: 1 files, 0.01 MB
+  media/heroes/design_twinf.webp: 1 files, 0.01 MB
+  media/heroes/index.json: 1 files, 0.00 MB
+  media/heroes/list_1.webp: 1 files, 0.01 MB
+  media/heroes/list_102.webp: 1 files, 0.01 MB
+  media/heroes/list_103.webp: 1 files, 0.02 MB
+  media/heroes/list_104.webp: 1 files, 0.01 MB
+  media/heroes/list_105.webp: 1 files, 0.01 MB
+  media/heroes/list_106.webp: 1 files, 0.01 MB
+  media/heroes/list_107.webp: 1 files, 0.01 MB
+  media/heroes/list_108.webp: 1 files, 0.01 MB
+  media/heroes/list_109.webp: 1 files, 0.01 MB
+  media/heroes/list_110.webp: 1 files, 0.01 MB
+  media/heroes/list_111.webp: 1 files, 0.01 MB
+  media/heroes/list_113.webp: 1 files, 0.01 MB
+  media/heroes/list_25.webp: 1 files, 0.01 MB
+  media/heroes/list_26.webp: 1 files, 0.01 MB
+  media/heroes/list_38.webp: 1 files, 0.01 MB
+  media/heroes/list_39.webp: 1 files, 0.01 MB
+  media/heroes/list_41.webp: 1 files, 0.01 MB
+  media/heroes/list_47.webp: 1 files, 0.01 MB
+  media/heroes/list_48.webp: 1 files, 0.01 MB
+  media/heroes/list_49.webp: 1 files, 0.01 MB
+  media/heroes/list_5.webp: 1 files, 0.01 MB
+  media/heroes/list_50.webp: 1 files, 0.01 MB
+  media/heroes/list_53.webp: 1 files, 0.01 MB
+  media/heroes/list_54.webp: 1 files, 0.01 MB
+  media/heroes/list_61.webp: 1 files, 0.01 MB
+  media/heroes/list_7.webp: 1 files, 0.01 MB
+  media/heroes/list_8.webp: 1 files, 0.01 MB
+  media/heroes/list_85.webp: 1 files, 0.01 MB
+  media/heroes/list_90.webp: 1 files, 0.01 MB
+  media/heroes/stock_cessna-172.webp: 1 files, 0.01 MB
+  media/heroes/stock_chinook.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel-D112.webp: 1 files, 0.01 MB
+  media/heroes/stock_jodel.webp: 1 files, 0.01 MB
+  media/heroes/stock_piper-cub.webp: 1 files, 0.01 MB
+  media/heroes/stock_sailplane.webp: 1 files, 0.01 MB
+  media/map/jolene_art.1b6f317e.jpg: 1 files, 0.89 MB
+  media/map/jolene_map.cf967954.png: 1 files, 0.68 MB
+  media/map/jolene_proj.c9b938c5.json: 1 files, 0.11 MB
+  media/parked/arch_c172.eb65b78d.gz.bin: 1 files, 3.75 MB
+  media/parked/arch_cub.004962d8.gz.bin: 1 files, 3.79 MB
+  media/parked/arch_jodel.0ffd134c.gz.bin: 1 files, 3.44 MB
+  media/people/BG-Tim_512.2715a336.webp: 1 files, 0.07 MB
+  media/people/BG-local-man_512.d32bac64.webp: 1 files, 0.07 MB
+  media/people/BG-local-woman_512.8e1c9941.webp: 1 files, 0.07 MB
+  media/people/BG-pilot-amateur_512.a6f4f559.webp: 1 files, 0.05 MB
+  media/people/BG-pilot-bush_512.7f1cc5ef.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-normal_512.14d995f5.webp: 1 files, 0.06 MB
+  media/people/BG-pilot-rookie_512.63a27c63.webp: 1 files, 0.07 MB
+  media/people/BG-tourist-indoorsy_512.a4858dc0.webp: 1 files, 0.06 MB
+  media/people/BG-tourist-normal_512.78f43099.webp: 1 files, 0.08 MB
+  media/people/BG-worker_512.d0bf287b.webp: 1 files, 0.07 MB
+  media/people/adam_128.584464c9.webp: 1 files, 0.01 MB
+  media/people/adam_256.d94f3b8a.webp: 1 files, 0.02 MB
+  media/people/adam_512.32e313af.webp: 1 files, 0.05 MB
+  media/people/brian_128.5922e5fb.webp: 1 files, 0.00 MB
+  media/people/brian_256.25309439.webp: 1 files, 0.01 MB
+  media/people/brian_512.49a7cce0.webp: 1 files, 0.03 MB
+  media/people/bryce_128.6930d44a.webp: 1 files, 0.01 MB
+  media/people/bryce_256.daa2314d.webp: 1 files, 0.02 MB
+  media/people/bryce_512.55b84aff.webp: 1 files, 0.05 MB
+  media/people/david_128.3c4b0f05.webp: 1 files, 0.00 MB
+  media/people/david_256.8714862f.webp: 1 files, 0.01 MB
+  media/people/david_512.39cf4231.webp: 1 files, 0.03 MB
+  media/people/elizabeth_128.5b66b5b5.webp: 1 files, 0.01 MB
+  media/people/elizabeth_256.31ff8a5b.webp: 1 files, 0.02 MB
+  media/people/elizabeth_512.544e510f.webp: 1 files, 0.06 MB
+  media/people/james_128.93923ec7.webp: 1 files, 0.01 MB
+  media/people/james_256.e5fa7d63.webp: 1 files, 0.01 MB
+  media/people/james_512.65e27d0d.webp: 1 files, 0.03 MB
+  media/people/jody_128.0d6d856a.webp: 1 files, 0.01 MB
+  media/people/jody_256.c36e4810.webp: 1 files, 0.02 MB
+  media/people/jody_512.4396816b.webp: 1 files, 0.04 MB
+  media/people/kate_128.a80874c0.webp: 1 files, 0.01 MB
+  media/people/kate_256.27937e85.webp: 1 files, 0.02 MB
+  media/people/kate_512.24d61fbe.webp: 1 files, 0.06 MB
+  media/people/leonard_128.7e898136.webp: 1 files, 0.00 MB
+  media/people/leonard_256.45b46aa2.webp: 1 files, 0.01 MB
+  media/people/leonard_512.4da17cfc.webp: 1 files, 0.03 MB
+  media/people/martha_128.ff0d5745.webp: 1 files, 0.01 MB
+  media/people/martha_256.577fa73b.webp: 1 files, 0.01 MB
+  media/people/martha_512.50ef2cdf.webp: 1 files, 0.04 MB
+  media/people/megan_128.604d5860.webp: 1 files, 0.01 MB
+  media/people/megan_256.6d0263b5.webp: 1 files, 0.01 MB
+  media/people/megan_512.2fe97fbf.webp: 1 files, 0.04 MB
+  media/people/pete_128.703b3256.webp: 1 files, 0.01 MB
+  media/people/pete_256.4727dee7.webp: 1 files, 0.02 MB
+  media/people/pete_512.e30178a4.webp: 1 files, 0.06 MB
+  media/people/remy_128.656b3883.webp: 1 files, 0.00 MB
+  media/people/remy_256.bc804d84.webp: 1 files, 0.01 MB
+  media/people/remy_512.029254fc.webp: 1 files, 0.05 MB
+  media/people/sophie_128.09bcddcd.webp: 1 files, 0.01 MB
+  media/people/sophie_256.205de36a.webp: 1 files, 0.02 MB
+  media/people/sophie_512.78520191.webp: 1 files, 0.06 MB
+  media/people/stig_128.1143636f.webp: 1 files, 0.01 MB
+  media/people/stig_256.67ae682d.webp: 1 files, 0.01 MB
+  media/people/stig_512.bbf70577.webp: 1 files, 0.04 MB
+  media/people/tim_128.e79b7778.webp: 1 files, 0.01 MB
+  media/people/tim_256.82f39c2e.webp: 1 files, 0.02 MB
+  media/people/tim_512.eab43459.webp: 1 files, 0.06 MB
+  media/scenery/jolene: 1 files, 0.00 MB
+  media/tex/animals: 20 files, 1.76 MB
+  media/tex/cabin: 2 files, 0.20 MB
+  media/tex/camp: 12 files, 2.77 MB
+  media/tex/cars: 13 files, 2.44 MB
+  media/tex/chars: 79 files, 45.13 MB
+  media/tex/crack: 2 files, 0.75 MB
+  media/tex/dust: 2 files, 0.16 MB
+  media/tex/floor: 3 files, 0.79 MB
+  media/tex/flowers: 21 files, 5.55 MB
+  media/tex/ground: 405 files, 150.88 MB
+  media/tex/house: 99 files, 10.67 MB
+  media/tex/ktx2: 636 files, 141.71 MB
+  media/tex/loads: 43 files, 2.47 MB
+  media/tex/models: 25 files, 2.58 MB
+  media/tex/panel: 1 files, 1.31 MB
+  media/tex/panelhw: 3 files, 0.08 MB
+  media/tex/pier: 317 files, 23.19 MB
+  media/tex/props: 204 files, 12.35 MB
+  media/tex/scenery: 35 files, 12.12 MB
+  media/tex/shots: 10 files, 2.25 MB
+  media/tex/signs: 17 files, 5.47 MB
+  media/tex/skin: 9 files, 0.87 MB
+  media/tex/sky: 2 files, 5.98 MB
+  media/tex/totems: 6 files, 1.91 MB
+  media/tex/trees: 159 files, 37.40 MB
+  media/tex/vessel: 9 files, 0.67 MB
+  media/tex/walls: 23 files, 6.28 MB
+  media/tex/wood: 4 files, 0.15 MB
+  media/thumbs/arch_c172.webp: 1 files, 0.00 MB
+  media/thumbs/arch_camel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/arch_cub.webp: 1 files, 0.00 MB
+  media/thumbs/arch_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/arch_pushPull.webp: 1 files, 0.00 MB
+  media/thumbs/arch_skymaster.webp: 1 files, 0.00 MB
+  media/thumbs/arch_spitfire.webp: 1 files, 0.00 MB
+  media/thumbs/arch_stearman.webp: 1 files, 0.00 MB
+  media/thumbs/arch_tigermoth.webp: 1 files, 0.00 MB
+  media/thumbs/cand_B-ITES.webp: 1 files, 0.00 MB
+  media/thumbs/cand_Twin_busher_floats_4b.webp: 1 files, 0.00 MB
+  media/thumbs/cand_buggy_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v7_ultralight_2026-09-05_floats.webp: 1 files, 0.00 MB
+  media/thumbs/cand_build_v8_pusher_2026-09-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_camel_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_carbon_cub_ss.webp: 1 files, 0.00 MB
+  media/thumbs/cand_cub_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_dc3_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_electric_trainer.webp: 1 files, 0.00 MB
+  media/thumbs/cand_flydiy-build_4_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ls4_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_mosquito.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pa18_floats_chord160.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pawnee_1_.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_drafting_2026-11-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_pc6_floats_2026-11-13.webp: 1 files, 0.00 MB
+  media/thumbs/cand_roadster_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ruckus_std_2026-11-09.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stearman_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_stol_cub_showcase.webp: 1 files, 0.00 MB
+  media/thumbs/cand_superpetrel_V4_2.webp: 1 files, 0.00 MB
+  media/thumbs/cand_tigermoth_2026-10.webp: 1 files, 0.00 MB
+  media/thumbs/cand_ugly_bi.webp: 1 files, 0.00 MB
+  media/thumbs/design_c172f.webp: 1 files, 0.00 MB
+  media/thumbs/design_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/design_twinf.webp: 1 files, 0.00 MB
+  media/thumbs/index.json: 1 files, 0.00 MB
+  media/thumbs/list_1.webp: 1 files, 0.00 MB
+  media/thumbs/list_102.webp: 1 files, 0.00 MB
+  media/thumbs/list_103.webp: 1 files, 0.00 MB
+  media/thumbs/list_104.webp: 1 files, 0.00 MB
+  media/thumbs/list_105.webp: 1 files, 0.00 MB
+  media/thumbs/list_106.webp: 1 files, 0.00 MB
+  media/thumbs/list_107.webp: 1 files, 0.00 MB
+  media/thumbs/list_108.webp: 1 files, 0.00 MB
+  media/thumbs/list_109.webp: 1 files, 0.00 MB
+  media/thumbs/list_110.webp: 1 files, 0.00 MB
+  media/thumbs/list_111.webp: 1 files, 0.00 MB
+  media/thumbs/list_113.webp: 1 files, 0.00 MB
+  media/thumbs/list_25.webp: 1 files, 0.00 MB
+  media/thumbs/list_26.webp: 1 files, 0.00 MB
+  media/thumbs/list_38.webp: 1 files, 0.00 MB
+  media/thumbs/list_39.webp: 1 files, 0.00 MB
+  media/thumbs/list_41.webp: 1 files, 0.00 MB
+  media/thumbs/list_47.webp: 1 files, 0.00 MB
+  media/thumbs/list_48.webp: 1 files, 0.00 MB
+  media/thumbs/list_49.webp: 1 files, 0.00 MB
+  media/thumbs/list_5.webp: 1 files, 0.00 MB
+  media/thumbs/list_50.webp: 1 files, 0.00 MB
+  media/thumbs/list_53.webp: 1 files, 0.00 MB
+  media/thumbs/list_54.webp: 1 files, 0.00 MB
+  media/thumbs/list_61.webp: 1 files, 0.00 MB
+  media/thumbs/list_7.webp: 1 files, 0.00 MB
+  media/thumbs/list_8.webp: 1 files, 0.00 MB
+  media/thumbs/list_85.webp: 1 files, 0.00 MB
+  media/thumbs/list_90.webp: 1 files, 0.00 MB
+  media/thumbs/stock_cessna-172.webp: 1 files, 0.00 MB
+  media/thumbs/stock_chinook.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel-D112.webp: 1 files, 0.00 MB
+  media/thumbs/stock_jodel.webp: 1 files, 0.00 MB
+  media/thumbs/stock_piper-cub.webp: 1 files, 0.00 MB
+  media/thumbs/stock_sailplane.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_mountain_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utility_retro_2026-11.webp: 1 files, 0.00 MB
+  media/thumbs/veh_utv_2026-11.webp: 1 files, 0.00 MB
+  media/townkit/townkit_2e8c3968b3e6.bin: 1 files, 4.72 MB
+  media/townkit/townkit_jolene_7eb989fc6c07.bin: 1 files, 0.02 MB
+  media/world/jolene: 795 files, 142.23 MB
+  4722 references from 111 manifests, 4722 files in media/ · index.html 20.27 MiB, 6.82 MiB gzipped (budget 7), +0.3 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21253599 B (20755.5 KB, 6987.9 KB gzipped) · the career core career_core.73bd27b8.js 685.0 KB (217.5 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+  FAIL index.html names career_core.73bd27b8.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+GATE MEDIA: FAIL
+(exit code 1)
+=== GARAGEVIEW ===
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  PASS 1 jolene_cabin: its site file names the same world, field and sheds
+  PASS 2a jolene_cabin: every shed stands where the scene was cooked (w1)
+  PASS 2b jolene_cabin: cooked from today's record (rev 23)
+  PASS 3a jolene_cabin: every file the scene names is there (17)
+  PASS 3b jolene_cabin: every array lies inside scene.bin
+  PASS 3c jolene_cabin: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_cabin: under the budget - 109753 triangles (160000), scene.bin 5.69 MB (6), pictures 10.38 MB (24) and about 57 MB on the GPU (96), 7 meshes (10)
+  PASS 4a jolene_cabin: the scene's origin within 300 m of every shed (0 m)
+  INFO 4b jolene_cabin: the ground 2-12 m out of each door against its sill: w1 -0.00 m
+  PASS 4c jolene_cabin: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [w1 (22 x 18 m): cooked -0.01 m, stood -0.01 m (64 held under)]
+  PASS 1 jolene_home: its site file names the same world, field and sheds
+  PASS 2a jolene_home: every shed stands where the scene was cooked (HOME, HOME.2)
+  PASS 2b jolene_home: cooked from today's record (rev 23)
+  PASS 3a jolene_home: every file the scene names is there (19)
+  PASS 3b jolene_home: every array lies inside scene.bin
+  PASS 3c jolene_home: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_home: under the budget - 110885 triangles (160000), scene.bin 5.58 MB (6), pictures 12.63 MB (24) and about 58 MB on the GPU (96), 9 meshes (10)
+  PASS 4a jolene_home: the scene's origin within 300 m of every shed (35, 35 m)
+  INFO 4b jolene_home: the ground 2-12 m out of each door against its sill: HOME 0.00 m; HOME.2 -0.07 m
+  PASS 4c jolene_home: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [HOME (25 x 30 m): cooked -0.01 m, stood -0.01 m (104 held under); HOME.2 (60 x 50 m): cooked +0.20 m, stood -0.02 m (129 held under)]
+  PASS 5a the build manifest carries garage_view.js after hangar_view.js
+  PASS 5b the room stands a scene by its shed's place in the world (gviewFrom, SHED_W)
+  PASS 5c the hand-drawn outdoors stay down while a scene stands (outdoorsShow)
+  PASS 5d the scene is placed by the shed's TRUE yaw (no siteToLocal quarter turn)
+  PASS 5e the scene's materials carry the WORLD's light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most
+  PASS 5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)
+  PASS 5h the world hands its light for a day on stand-in lights, with no renderer (WORLD_RIG.lightFor: nothing of the world moves)
+  PASS 5i the room asks the world's light BEFORE its own applyDay, and only while a scene stands (the dome's scale and the night grade are written back for the room)
+  PASS 5j the clouds through the door are the game's own pass, from the room's eye stood in the world (the world's branch of the hook unchanged)
+  PASS 5k the room's probe is shot at the room's level and the frame's draw puts the day back; the game's composite material is never disposed with a room
+  PASS 5l the programs of a scene link OFF the frame (built held down, compileSliced, then shown), behind one entry point (GARAGE_VIEW.prelink, GARAGE_VIEW.ready)
+  PASS 5m the first scene of a session waits for the garage to have run (never inside a boot step); the boot list may ask earlier through prelink()
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+[run_gates] 6/9 jobs done · running PREMCOOK 60 s, PREMISES 24 s, TOWNKIT 18 s
+[run_gates] 7/9 jobs done · running PREMCOOK 90 s, PREMISES 54 s
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  ! 14q nothing left refers to a cut id — "mk_j26"
+  ! 21d its three ways out are named connection points on the grid (Cedar Harbour south (the shore road, the seaplane base), Cedar Harbour north (the old airport road))
+  ! 21d the junctions sow the same 397 plots as the town had without them (re-taken for the joins: TOW-LAUNCH 12 Nov) — 4496d3e7cc2ec736
+GATE PREMISES: FAIL (3)
+(exit code 1)
+[run_gates] 8/9 jobs done · running PREMCOOK 120 s
+[run_gates] 8/9 jobs done · running PREMCOOK 150 s
+[run_gates] 8/9 jobs done · running PREMCOOK 180 s
+[run_gates] 8/9 jobs done · running PREMCOOK 210 s
+[run_gates] 8/9 jobs done · running PREMCOOK 240 s
+[run_gates] 8/9 jobs done · running PREMCOOK 270 s
+[run_gates] 8/9 jobs done · running PREMCOOK 300 s
+[run_gates] 8/9 jobs done · running PREMCOOK 330 s
+[run_gates] 8/9 jobs done · running PREMCOOK 360 s
+[run_gates] 8/9 jobs done · running PREMCOOK 390 s
+[run_gates] 8/9 jobs done · running PREMCOOK 420 s
+[run_gates] 8/9 jobs done · running PREMCOOK 450 s
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 561, town 1045 entries)
+  ok   1015 cell files named, all on disk
+     raster 832 cells 113.29 MB; places default 76 cells 296.0 KB, town 105 cells 1064.4 KB (total 117373 KB)
+2. the cook is fresh
+     re-cooked in memory in 286.5 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (b2696a3bae87a7ad / b2696a3bae87a7ad)
+  ok   default: the record is the one cooked (47c6edeafd583e6b / 47c6edeafd583e6b)
+  ok   default: the placements hash as cooked - 561 things, a41b1dba6a470843 / a41b1dba6a470843
+  ok   default: every place cell as cooked, byte for byte (76 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (561 entries, faf9af902e4dcee7)
+  ok   town: the record is the one cooked (12bfbc5216f9d72c / 12bfbc5216f9d72c)
+  ok   town: the placements hash as cooked - 1045 things, 9b3006a4bfc24aac / 9b3006a4bfc24aac
+  ok   town: every place cell as cooked, byte for byte (105 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1045 entries, a633240fd159cf47)
+  ok   every raster cell as cooked: its signature and its bytes (832 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3067 ms with the cook, 3058 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (635 taken, 113 refused; 635 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0376 mm on 762000 points
+     inside a bumpy strip: worst 123.8 mm at (3967.5, -20598.1) (<= 120 mm: the bumpiness's named cost)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+  ok   nothing baked under the cook, only decoded (43104 tiles decoded in 1671 ms, 0.039 ms a tile; 0 baked)
+     the lazy raster on the same points: 43104 tiles baked in 65676 ms (1.524 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 60200 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (628 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (561 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (561 things, hash a41b1dba6a470843 / a41b1dba6a470843, 0 cells differ; 19.0 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (561 ranks, 0 differ)
+GATE PREMCOOK: FAIL
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+(exit code 1)
+=== TOWNKIT ===
+sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (23.4 s)
+  NOTE the committed pack 2e8c3968b3e6 is older than the generator (53a3205c174c): re-bake with tools/town_kit.js --media when the kit is next shipped
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  28.4 s
+GATE TOWNKIT: PASS
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 26.2 s (with the compose) + 0.3 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash b225568ff391331a / b225568ff391331a)
+3. the pack is fresh
+  ok   the hash as committed (b225568ff391331a / b225568ff391331a)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture 447488f6, record 12bfbc52, places 9b3006a4, kitPack 2e8c3968, kitTable cb87d05b, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (561 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 76 files (a41b1dba6a470843)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== NAMES ===
+GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
+  HELD x2 "Tongass Marine Supply" (A0 / the user): a PAINTED sign (assets/billboards, the user's own picture; sign_tex.js is sign_prep.js's output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js
+  HELD x1 "After this rain, Tamgas Hill strip will be soft" (A0): a RECORDED voice line (wx.softStrip.1): the mp3 says the old name - re-voice it as "Ridgeback strip" (tools/audio/voice_render.py, local) or drop the line
+SELFTEST (each break must go red; the kept case must stay green)
+  caught a brief names the real hill (src/core/72_contract_data.js:580: Tamgas in "Show us the old field still flies: over to Tamgas Hill and back.")
+  caught the table names the real town (src/core/01_names.js:30: Metlakatla in "Metlakatla")
+  caught the record's site back to a real organisation (tools/fixtures/island_jolene.json:.layers.sites[19].name: Tongass in "Tongass Federal Credit Union")
+  caught a card names the real island (src/viewer/boot_cards.js:46: Annette in "'s hills, shores and forests come from real elevation and land-cover data; it is Annette Island. Its highest )
+  caught the built page carries a real name (index.html script 2:42: Tamgas in "Tamgas Hill Strip")
+  caught the map pack says the old dock (src/viewer/map_pack.js:3: Annette in "Annette Dock")
+  caught the override undone (a saved record shows its old name) (a saved record naming HOME "Jumbo HOME" shows "Jumbo HOME" / "Jolene AFB 13/31", not the table's "Jolene AFB 13/31")
+  caught a stale hold (the sign fixed, the hold left) (a stale hold (nothing shows "Tongass Marine Supply" any more): remove it from HOLDS)
+  caught 5 the logbook prints its ids again (WS-232) (5 src/viewer/garage.js: the logbook row prints its ids ("HOME → w14"))
+  caught 5 the storage header prints its ids again (WS-232) (5 src/viewer/storage_ui.js: the storage header prints its ids ("HOME.2 at HOME"))
+  green  a real name in a COMMENT (never shown)
+  selftest: 11 of 11 as they must be
+(22.1 s)
+GATE NAMES: PASS
+=== BUILT ===
+fresh build 5cc2ea525a5f (490 named inputs) in /tmp/flydiy-built-NP1NAi
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 3c7f1b93de's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, career_core.73bd27b8.js differ from the fresh build
+  the outputs were last committed in ace6565cf "world-bench-3 (built): index.html, dev.html, sw.js, version.json (the one grass row)"
+  build inputs moved since ace6565cf: 3 committed, 5 uncommitted (flyDiy/src/core/01_names.js, flyDiy/src/core/72_contract_data.js, flyDiy/tools/fixtures/island_jolene.json, flyDiy/src/core/city_packs.json, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+MAPBAKE   FAIL    46.7 s
+MEDIA     FAIL     4.1 s
+GARAGEVIEW PASS    19.8 s
+PREMISES  FAIL    69.7 s
+PREMCOOK  FAIL   475.8 s
+TOWNKIT   PASS    29.4 s
+CITYCOOK  PASS    31.5 s
+NAMES     PASS    22.2 s
+BUILT     PASS     4.3 s
+total            703.5 s
+wall             475.8 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+##### step 3 exit: 1

@@ -6,3 +6,38 @@
   jodel end0 exit 0
   jodel end1 exit 0
   cub w21 exit 0
+## step 3/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=BUILT,MEDIA,PREMCOOK,CITYCOOK,MAPBAKE,TOWNKIT,NAMES,PREMISES,GARAGEVIEW   [exit running]
+  NO VERDICT BUILT (still running)
+  NO VERDICT PREMCOOK (still running)
+  NO VERDICT CITYCOOK (still running)
+  NO VERDICT TOWNKIT (still running)
+  NO VERDICT NAMES (still running)
+    FAIL the projection 113.8 KB <= 110 KB
+    FAIL its budget: 85.3 KB raw <= 84 KB, 23.0 KB gzipped <= 23 KB (sha8 a05717b4)
+  GATE MAPBAKE: FAIL
+    FAIL index.html names career_core.73bd27b8.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  GATE MEDIA: FAIL
+  GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  GATE GARAGEVIEW: PASS
+    ! 14q nothing left refers to a cut id — "mk_j26"
+    ! 21d its three ways out are named connection points on the grid (Cedar Harbour south (the shore road, the seaplane base), Cedar Harbour north (the old airport road))
+    ! 21d the junctions sow the same 397 plots as the town had without them (re-taken for the joins: TOW-LAUNCH 12 Nov) — 4496d3e7cc2ec736
+  GATE PREMISES: FAIL (3)
+## step 3/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=BUILT,MEDIA,PREMCOOK,CITYCOOK,MAPBAKE,TOWNKIT,NAMES,PREMISES,GARAGEVIEW   [exit 1]
+    FAIL the projection 113.8 KB <= 110 KB
+    FAIL its budget: 85.3 KB raw <= 84 KB, 23.0 KB gzipped <= 23 KB (sha8 a05717b4)
+  GATE MAPBAKE: FAIL
+    FAIL index.html names career_core.73bd27b8.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+  GATE MEDIA: FAIL
+  GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  GATE GARAGEVIEW: PASS
+    ! 14q nothing left refers to a cut id — "mk_j26"
+    ! 21d its three ways out are named connection points on the grid (Cedar Harbour south (the shore road, the seaplane base), Cedar Harbour north (the old airport road))
+    ! 21d the junctions sow the same 397 plots as the town had without them (re-taken for the joins: TOW-LAUNCH 12 Nov) — 4496d3e7cc2ec736
+  GATE PREMISES: FAIL (3)
+    FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+  GATE PREMCOOK: FAIL
+  GATE TOWNKIT: PASS
+  GATE CITYCOOK: PASS
+  GATE NAMES: PASS
+  GATE BUILT: PASS
