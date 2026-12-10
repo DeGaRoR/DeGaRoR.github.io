@@ -1,0 +1,11 @@
+job: perf-blocks-5
+ref: c88819b9800a38cec079d61b383d3903b4aa3f58
+sha: c88819b9800a38cec079d61b383d3903b4aa3f58
+start: 2026-12-10T11:02:47Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pb5_wrap.sh # cleanup: worktree add --detach ../wt-pb5p
+beside: 2 other run_gates runs (afb39-r4's gate batch) at start 11:02:50
+out: claude/ci-results-perf-blocks-5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
