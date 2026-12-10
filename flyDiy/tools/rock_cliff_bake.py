@@ -64,10 +64,15 @@ lg=L(G)[...,None]; grey=np.median(G[L(G)>np.percentile(L(G),80)],0)
 DARK=0.72   # the rock part alone, the greenery as on the cliffs (the user, 10 Dec: "the rock part a little darker")
 sat=(G.max(-1)-G.min(-1))/np.maximum(G.max(-1),1e-4); G=G*(DARK+(1-DARK)*ss(.2,.6,sat))[...,None]   # the grey texels are the rock
 lr=L(raw)[...,None]; ROCK=DARK*grey*np.clip(lr/blur(lr,64),.45,1.6)          # the same photo with its greenery taken as rock
+# THE YELLOWISH SCANS KEEP THEIR OWN PICTURE (the user, 10 Dec: "by fully repainting you lose the baked lighting"): every one but the grey pack.
+# Their yellow partly out (KEEP: the saturation and the light left, a pale scan no lighter than `mean`), the cliffs' greenery painted over, shaded by the scan's own light
+KEEP=dict(sat=.5,light=.85,mean=.085); GREEN=ss(.2,.6,sat)[...,None]*np.ones(3)
 def bake(col,T):
+    own=col['name']!='rocks'
     t=load(glob.glob(TEX+(tx.get(col['name']) or col['name']+'_*base*'))[0]);H,Wd,_=t.shape
     out=np.zeros_like(t);got=np.zeros((H,Wd),bool);sz=col['place'].get('size',1)
     sl=L(t)[...,None];shade=np.clip(sl/np.maximum(blur(sl,32),1e-3),.5,1.7)
+    lit=np.clip(sl/sl.mean(),.25,1.15); base=(sl+(t-sl)*KEEP['sat'])*min(KEEP['light'],KEEP['mean']/sl.mean()); mask=np.zeros((H,Wd,1))
     for si in range(len(col['subjects'])):
         pos,nr,uv,idx=dec(col,si)
         for tr in idx:
@@ -83,9 +88,11 @@ def bake(col,T):
             B=np.stack([b0[ok],b1[ok],b2[ok]],1);p=B@pos[tr]*sz/T;n=B@nr[tr];n/=np.linalg.norm(n,axis=1)[:,None]
             w=np.abs(n)**6;w/=w.sum(1)[:,None];o=si*.31
             s3=lambda X:samp(X,p[:,[2,1]]*[1,-1]+o)*w[:,:1]+samp(X,p[:,[0,2]]+.37+o)*w[:,1:2]+samp(X,p[:,[0,1]]*[1,-1]+.71+o)*w[:,2:]
-            up=ss(.35,.9,n[:,1])[:,None];c=s3(ROCK)*(1-up)+s3(G)*up
-            iy=gy[ok].astype(int);ix=gx[ok].astype(int);out[iy,ix]=c;got[iy,ix]|=inn[ok]
-    filled=out.sum(-1)>0;out*=shade;out[~filled]=out[filled].mean(0)
+            up=ss(.35,.9,n[:,1])[:,None];c=s3(G) if own else s3(ROCK)*(1-up)+s3(G)*up
+            iy=gy[ok].astype(int);ix=gx[ok].astype(int);out[iy,ix]=c;mask[iy,ix]=s3(GREEN)[:,:1]*up;got[iy,ix]|=inn[ok]
+    filled=out.sum(-1)>0
+    if own: return t,np.clip(base*(1-mask)+out*lit*mask,0,1)
+    out*=shade;out[~filled]=out[filled].mean(0)
     return t,np.clip(out,0,1)
 tx={'rocks':'free_rock_assets_pack_rockscollection_base.*'}
 TILE={'coast_rocks_03':12}
