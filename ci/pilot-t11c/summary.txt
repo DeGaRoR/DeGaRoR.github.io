@@ -1,4 +1,4 @@
-pilot-t11c on b03b53ce6: OUT=/tmp/t11c bash flyDiy/tools/_scratch_t11c.sh  (running, 17:21:36)
+pilot-t11c on b03b53ce6: OUT=/tmp/t11c bash flyDiy/tools/_scratch_t11c.sh  (DONE, 17:31:09)
 "exit 0" = the run finished, not that it passed. CRASH = node killed by a signal or a fatal error (exit >= 128, FATAL ERROR, heap out of memory, Segmentation, Aborted); THROW = an uncaught exception (a stack trace and a non-zero exit).
 
 ST_m_cub_w12           exit 0
@@ -14,9 +14,10 @@ TT_m_cub_HOME          exit 0
 TT_m_cub_w14           exit 0
 TT_m_cub_w15           exit 0
 TT_m_dc3_HOME          exit 0
-TT_m_dc3_w14           (running)
+TT_m_dc3_w14           exit 0
 TT_m_dc3_w15           exit 0
 TT_m_tile_HOME         exit 0
+TT_m_tile_w14          exit 0
 TT_m_tile_w15          exit 0
 TT_t11_cub_HOME        exit 0
 TT_t11_cub_w14         exit 0
@@ -25,5 +26,5 @@ TT_t11_dc3_HOME        exit 0
 TT_t11_dc3_w14         exit 0
 TT_t11_dc3_w15         exit 0
 TT_t11_tile_HOME       exit 0
-TT_t11_tile_w14        (running)
-TT_t11_tile_w15        (running)
+TT_t11_tile_w14        exit 0
+TT_t11_tile_w15        exit 0

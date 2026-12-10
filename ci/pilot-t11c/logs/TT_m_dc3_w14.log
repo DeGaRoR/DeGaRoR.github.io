@@ -1,0 +1,2 @@
+m dc3 w14 | ROLL at 315.1 s, of it TAXI 305.4 s, 492 m, fastest 4.4   | timeouts none | 0 TAXI > 305 STOP > 306 HOLD > 308 LINEUP > 310 STOP > 311 HOLD > 313 LINEUP > 313 STOP > 313 HOLD > 315 ROLL
+exit 0

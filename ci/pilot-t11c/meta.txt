@@ -7,3 +7,6 @@ node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/t11c_wrap.sh
 cmd: OUT=/tmp/t11c bash flyDiy/tools/_scratch_t11c.sh  (started 16:21:51, /tmp/t11c emptied first)
 out: claude/ci-results-pilot-t11c (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+script exit: 0 17:31:09
+exit: 0
+end: 2026-12-10T17:31:23Z
