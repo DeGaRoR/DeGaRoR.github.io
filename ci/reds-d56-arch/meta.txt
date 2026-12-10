@@ -8,3 +8,5 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh reds-d56-arch /tmp/cl
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=archaeopteryx
 step 1 exit: 1 04:54:09
 out: claude/ci-results-reds-d56-arch (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=ls4
+step 2 exit: 1 04:55:05

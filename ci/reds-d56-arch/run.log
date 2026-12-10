@@ -13,3 +13,20 @@
   1 archetypes flown, 0 skipped with reasons (the backlog above)
 GATE ARCHETYPES: FAIL (1)
 ##### step 1 exit: 1
+##### step 2/5: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=ls4
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+  ok     LS4-alike: no NaN in flight
+  FAIL   LS4-alike: the circuit completes — capsized
+  ok     LS4-alike: full stop inside 900 s
+           84.6 s  wont-climb  airborne 60 s and still at -0.3 m with -1762 m of strip left — cannot climb out, putting it back down
+           84.7 s  capsized  on its back in PUTDOWN at 19.1 m/s (bank -137 deg)
+           86.5 s  out-of-energy  the engine drowned at t=87 s — engines stopped
+           98.6 s  in-the-water  under the water at t=99 s — the flight is over
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+##### step 2 exit: 1
