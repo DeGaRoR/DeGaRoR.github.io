@@ -1,0 +1,7 @@
+Cub-alike (rule tail) w11 calm · normal
+  ROLL@0 ABORT@11.1 STOPPED@17.2
+  departure: short · Vx 19.7 m/s · run needed 158 m of 235.2
+  control reversals /min (da dr de): takeoff 8 42 26 · landing 0 0 0
+  ! 11.2s rejected-takeoff: will not reach Vr: 0.77 m/s^2 needs 77 m more, 126 m left
+  rejected-takeoff at 17.2 s (30 s wall)
+{"key":"cub","name":"Cub-alike","from":"w11","to":"w11","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":17.2,"phases":["ROLL@0","ABORT@11.1","STOPPED@17.2"],"goArounds":0,"verdicts":["11.2s rejected-takeoff: will not reach Vr: 0.77 m/s^2 needs 77 m more, 126 m left"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":17,"da":8,"dr":42,"de":26},"landing":{"s":0,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":16.3,"VsLanding":14.6,"VAppr":19,"appr":null,"dep":{"technique":"short","Vx":19.7,"runNeed":158,"len":235.2,"surface":0},"circuit":null,"mass":478,"sheet":{"Vs":16.01,"Vs0":14.59,"Vref":18.97,"Vrot":16.2,"Vx":19.66,"Vy":22.6,"Vbg":22.65,"Vms":17.22,"Vcruise":31.3,"climbMax":2.95,"sinkMin":2.11,"LDbest":9.4,"TORun":158,"LDGrun":113.72,"mass":477.8},"tecs":true,"path":true,"wall":30,"csv":"/tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi/flights/cub_w11.csv"}

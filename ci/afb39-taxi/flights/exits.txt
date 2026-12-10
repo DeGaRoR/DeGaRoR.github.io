@@ -8,3 +8,9 @@ cub_tw_ski exit 0
 cub_w9 exit 0
 cub_w11 exit 0
 cub_HOME_a exit 0
+cub_w13 exit 0
+cub_w14 exit 0
+cub_w15 exit 0
+cub_HOME_b exit 0
+cub_w22_floats exit 0
+cub_w23 exit 0

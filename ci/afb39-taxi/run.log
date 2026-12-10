@@ -76,3 +76,142 @@ cub_tw_ski exit 0
 cub_w9 exit 0
 cub_w11 exit 0
 cub_HOME_a exit 0
+cub_w13 exit 0
+cub_w14 exit 0
+cub_w15 exit 0
+cub_HOME_b exit 0
+cub_w22_floats exit 0
+cub_w23 exit 0
+== cub_w20_a  (exit 0)
+  TAXI@0 STOP@189 HOLD@189.5 ROLL@191.5 LIFTOFF@202.5 CLIMB@211.4 CROSSWIND@269 DOWNWIND@301.7 BASE@386.2 FINAL@419.8 FLARE@516.5 ROLLOUT@521.2 TAXI@529.2 STOPPED@1026.1
+  taxi in: stopped 367.3 m from the stand
+  ! 211.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 529.2s taxi-in: taxiing in to the stand, 1356 m
+  ! 724.7s pivot: a 174 deg turn tighter than the wheels steer (11.3 m) — turning on the spot
+  ! 1026.1s taxi-timeout: the route took 497 s — stopping where it is
+  completed at 1026.1 s (1733 s wall)
+
+== c172_w20_a  (exit 0)
+  TAXI@0 STOP@323.4 HOLD@323.4 DEPART@325.5 TAXI@325.5 STOP@653.6 HOLD@653.6 DEPART@655.6 TAXI@655.6 STOP@983.7 HOLD@983.7 DEPART@985.7 TAXI@985.7
+  taxi in: NOT TAKEN, 27.9 m from the stand
+  ! 323.4s taxi-timeout: the route took 323 s — stopping where it is
+  ! 325.5s replan: not lined up with a run ahead (469 m, 37.0 m off) — planning the departure again
+  ! 600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky
+  ! 653.6s taxi-timeout: the route took 328 s — stopping where it is
+  ! 655.6s replan: not lined up with a run ahead (469 m, 37.0 m off) — planning the departure again
+  ! 983.7s taxi-timeout: the route took 328 s — stopping where it is
+  ! 985.7s replan: not lined up with a run ahead (469 m, 37.0 m off) — planning the departure again
+   (no outcome line found; last line:)
+  gave-up at 1200 s (4675 s wall)
+
+== jodel_w20_a  (exit 0)
+  TAXI@0 STOP@188.5 HOLD@189 ROLL@191 LIFTOFF@206.1 CLIMB@217.4 CROSSWIND@278.1 DOWNWIND@314.6 BASE@399.7 FINAL@439.4 FLARE@515 ROLLOUT@521.4 TAXI@528.4 STOPPED@1025.7
+  taxi in: stopped 367.4 m from the stand
+  ! 528.4s taxi-in: taxiing in to the stand, 1351 m
+  ! 723.2s pivot: a 174 deg turn tighter than the wheels steer (9.2 m) — turning on the spot
+  ! 1025.7s taxi-timeout: the route took 497 s — stopping where it is
+  completed at 1025.7 s (3142 s wall)
+
+== cub_w20_b  (exit 0)
+  TAXI@0 STOP@126.6 HOLD@126.7 ROLL@128.8 LIFTOFF@142.6 CLIMB@151.7 CROSSWIND@209.9 DOWNWIND@242.2 BASE@326.8 FINAL@360.5 FLARE@459.5 ROLLOUT@464.3 TAXI@472.1 STOPPED@1104.4
+  taxi in: stopped 770.3 m from the stand
+  ! 97.3s pivot: a 157 deg turn tighter than the wheels steer (11.3 m) — turning on the spot
+  ! 151.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 472.1s taxi-in: taxiing in to the stand, 1758 m
+  ! 1104.4s taxi-timeout: the route took 632 s — stopping where it is
+  completed at 1104.4 s (1710 s wall)
+
+== c172_w20_b  (exit 0)
+  TAXI@0 STOP@225 HOLD@225 DEPART@227 TAXI@227 STOP@457.1 HOLD@457.1 DEPART@459.2 TAXI@459.2 STOP@689.3 HOLD@689.3 DEPART@691.3 TAXI@691.3 STOP@921.4 HOLD@921.4 STOPPED@923.4
+  taxi in: NOT TAKEN, 28.7 m from the stand
+  ! 225s taxi-timeout: the route took 225 s — stopping where it is
+  ! 227s replan: not lined up with a run ahead (880 m, 36.5 m off) — planning the departure again
+  ! 457.1s taxi-timeout: the route took 230 s — stopping where it is
+  ! 459.2s replan: not lined up with a run ahead (880 m, 36.5 m off) — planning the departure again
+  ! 600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky
+  ! 689.3s taxi-timeout: the route took 230 s — stopping where it is
+  ! 691.3s replan: not lined up with a run ahead (880 m, 36.5 m off) — planning the departure again
+  ! 921.4s taxi-timeout: the route took 230 s — stopping where it is
+  ! 923.4s taxi-lost: could not reach a lined-up hold in 3 plans — giving up on the ground
+   (no outcome line found; last line:)
+  gave-up at 923.4 s (3578 s wall)
+
+== jodel_w20_b  (exit 0)
+  TAXI@0 STOP@123.6 HOLD@123.7 ROLL@125.8 LIFTOFF@144.7 CLIMB@155.8 CROSSWIND@217.4 DOWNWIND@253.6 BASE@339 FINAL@378.3 FLARE@455.4 ROLLOUT@461.8 TAXI@464.3 STOPPED@987.1
+  taxi in: stopped 367.6 m from the stand
+  ! 97s pivot: a 157 deg turn tighter than the wheels steer (9.2 m) — turning on the spot
+  ! 155.8s vx-climb: ground ahead above the aeroplane — climbing at Vx 24.6 m/s until clear
+  ! 461.4s wings-level: the rudder eased off: the aileron on its stop against 9 deg of bank (0 deg of sideslip)
+  ! 464.3s taxi-in: taxiing in to the stand, 632 m
+  ! 579.9s pivot: a turn of 93 deg that the wheels (9.2 m) cannot steer on the route - turning on the spot
+  ! 987.1s taxi-timeout: the route took 523 s — stopping where it is
+  completed at 987.1 s (2754 s wall)
+
+== cub_HOME_a  (exit 0)
+  TAXI@0 STOP@237.6 HOLD@238 ROLL@240 LIFTOFF@249.3 CLIMB@257.8 CROSSWIND@315.4 DOWNWIND@348.1 BASE@423.7 FINAL@457.2 FLARE@554 ROLLOUT@559.2 TAXI@571.5 STOPPED@708.2
+  taxi in: stopped 1.1 m from the stand
+  ! 2.4s pivot: a turn of 104 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  ! 257.8s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 571.5s taxi-in: taxiing in to the stand, 605 m
+  completed at 708.2 s (467 s wall)
+
+== cub_HOME_b  (exit 0)
+  TAXI@0 STOP@330.6 HOLD@331 LINEUP@333 STOP@346.4 HOLD@346.4 LINEUP@348.5 STOP@348.5 HOLD@348.5 ROLL@350.5 LIFTOFF@359.6 CLIMB@368.3 CROSSWIND@422.6 DOWNWIND@455.3 BASE@528.1 FINAL@561.4 FLARE@655 ROLLOUT@660.7 TAXI@674.9 STOPPED@907.4
+  taxi in: stopped 1.1 m from the stand
+  ! 333s pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  ! 674.9s taxi-in: taxiing in to the stand, 1059 m
+  completed at 907.4 s (633 s wall)
+
+== cub_tw_ski  (exit 0)
+  TAXI@0 STOP@37.5 HOLD@38 LINEUP@40 STOP@42.9 HOLD@43.2 LINEUP@45.2 STOP@45.3 HOLD@45.3 ROLL@47.3 LIFTOFF@58.6 CLIMB@68.2 CROSSWIND@138.2 DOWNWIND@161.5 BASE@178.8 FINAL@201.2 FLARE@276.6 ROLLOUT@284.5 TAXI@295.4 STOPPED@483.8
+  taxi in: stopped 1.7 m from the stand
+  ! 18.2s pivot: a turn of 79 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  ! 57.8s committed-takeoff: past the point of stopping at V=15.0 with 227 m left — Vr in 14 m, continuing
+  ! 284.5s slope: rolling up a 6.6 % grade - power on to the top, 120 m
+  ! 295.4s slope-top: at the top of the strip
+  ! 295.4s taxi-in: taxiing in to the stand, 126 m
+  completed at 483.8 s (309 s wall)
+
+== cub_w9  (exit 0)
+  ROLL@0 LIFTOFF@12 CLIMB@22.1 CROSSWIND@79.3 DOWNWIND@101.4 BASE@128.5 FINAL@151.7 FLARE@228.6 ROLLOUT@234 STOPPED@248.2
+  ! 22.1s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  completed at 248.2 s (100 s wall)
+
+== cub_w11  (exit 0)
+  ROLL@0 ABORT@11.1 STOPPED@17.2
+  ! 11.2s rejected-takeoff: will not reach Vr: 0.77 m/s^2 needs 77 m more, 126 m left
+   (no outcome line found; last line:)
+  rejected-takeoff at 17.2 s (30 s wall)
+
+== cub_w13  (exit 0)
+  ROLL@0 LIFTOFF@13 CLIMB@33.8 CROSSWIND@90.8 DOWNWIND@114.1 BASE@261.2 FINAL@287.4 FLARE@360.5 ROLLOUT@367 STOPPED@376.5
+  ! 13s committed-takeoff: past the point of stopping at V=16.7 with 193 m left — continuing
+  completed at 376.5 s (101 s wall)
+
+== cub_w14  (exit 0)
+  ROLL@0 LIFTOFF@11.3 CLIMB@21.6 CROSSWIND@79.9 DOWNWIND@131.9 BASE@245.5 FINAL@268.8 FLARE@339.1 ROLLOUT@343.6 STOPPED@358.9
+  ! 21.6s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  completed at 358.9 s (126 s wall)
+
+== cub_w15  (exit 0)
+  ROLL@0 LIFTOFF@12 CLIMB@22.9 CROSSWIND@27.8 DOWNWIND@63.3 BASE@154 FINAL@177.2 FLARE@263.1 ROLLOUT@268.5 STOPPED@282.2
+  ! 22.9s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 27.8s terrain-turn: the ground ahead climbs faster than the aeroplane — turning at 28 m
+  ! 127.3s terrain-react: the ground ahead stands within 40 m of the plan on DOWNWIND - climbing to 516 m
+  completed at 282.2 s (78 s wall)
+
+== cub_w23  (exit 0)
+  ROLL@0 LIFTOFF@17.1 CLIMB@26.7 CROSSWIND@27.9 DOWNWIND@55.5 BASE@155.6 FINAL@180.6 FLARE@276.7 ROLLOUT@279.4 STOPPED@293.8
+  ! 26.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 27.9s terrain-turn: the ground ahead climbs faster than the aeroplane — turning at 24 m
+  ! 284.5s slope: rolling up a 5.5 % grade - power on to the top, 60 m
+  ! 293.8s slope-top: at the top of the strip
+  completed at 293.8 s (101 s wall)
+
+== cub_w22_floats  (exit 0)
+  ROLL@0 ABORT@40 STOPPED@40
+  ! 40s rejected-takeoff: stuck on the hump at V=0.0 (-0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)
+   (no outcome line found; last line:)
+  rejected-takeoff at 40 s (32 s wall)
+
+##### step 2 exit: 0

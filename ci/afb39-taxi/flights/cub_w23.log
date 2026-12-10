@@ -1,0 +1,23 @@
+Cub-alike (rule tail) w23 calm · normal
+  ROLL@0 LIFTOFF@17.1 CLIMB@26.7 CROSSWIND@27.9 DOWNWIND@55.5 BASE@155.6 FINAL@180.6 FLARE@276.7 ROLLOUT@279.4 STOPPED@293.8
+  take-off: run 140 m, lift-off 17.2 m/s (1 lift-off, rotation 0.9 deg/s) · crosswind turn at 24 m
+  circuit tracking: cross-track rms 1.6 m on the straights · bounces 0
+  CROSSWIND overshoot    8 m  settle 11.1 s  roll reversals 1.5/min
+  DOWNWIND  overshoot    2 m  settle 8 s  roll reversals 0.2/min
+  BASE      overshoot    6 m  settle 8 s  roll reversals 0.8/min
+  final: captured at 185.6 s · above-slope rms 0.7 m · V-VAppr rms 0.26 (mean 0.05) · thr 0.2..0.37
+  arrival 1: downwind 22.7 m/s (1.3 Vref) · base turn 22.7 m/s, 49 m lost on the base · final - m / 96.1 s, rolled out - m above · line |err| p50 0 p95 3 (below 150 m: 0 / 3, signed p50 0) · flap at 7.3 s · -> FLARE
+  flare: from 3.38 m at -1.61 m/s, 2.7 s
+  departure: normal · Vx 19.7 m/s · run needed 158 m of 377.8
+  circuit: right-hand at 305 m, join straight
+  approach: short · Vref 17.5 m/s · aim 23 m in · flap 0.6 · run needed 114 m of 377.8
+  landing: sink 0.29 m/s · 16.3 m/s = 1.12 Vs · 5 m past the aim · 0.1 m off · run 58 m
+  control reversals /min (da dr de): takeoff 0 10 8 · climb 0 0 2 · legs 14 16 6 · downwind 1.8 1.8 2.4 · base 2 4 4 · final 1.2 17.5 2.5 · landing 0 10 6
+  rollout: max heading 1 deg, 0 reversals, rudder 0.11 · 0 m off at the stop
+  stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0 vHi 0.01 dev 0.02 sink 0.62 xt 0.01
+  ! 26.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 27.9s terrain-turn: the ground ahead climbs faster than the aeroplane — turning at 24 m
+  ! 284.5s slope: rolling up a 5.5 % grade - power on to the top, 60 m
+  ! 293.8s slope-top: at the top of the strip
+  completed at 293.8 s (101 s wall)
+{"key":"cub","name":"Cub-alike","from":"w23","to":"w23","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":293.8,"phases":["ROLL@0","LIFTOFF@17.1","CLIMB@26.7","CROSSWIND@27.9","DOWNWIND@55.5","BASE@155.6","FINAL@180.6","FLARE@276.7","ROLLOUT@279.4","STOPPED@293.8"],"goArounds":0,"verdicts":["26.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear","27.9s terrain-turn: the ground ahead climbs faster than the aeroplane — turning at 24 m","284.5s slope: rolling up a 5.5 % grade - power on to the top, 60 m","293.8s slope-top: at the top of the strip"],"slopeRoll":{"end":"top","short":2},"takeoff":{"run":140,"Vlo":17.2,"lifts":1,"qMax":0.9},"climb":{"hTurn":24,"vsMean":2.24},"legs":[{"name":"CROSSWIND","overshoot":8,"settleT":11.1,"rollRev":1.5},{"name":"DOWNWIND","overshoot":2,"settleT":8,"rollRev":0.2},{"name":"BASE","overshoot":6,"settleT":8,"rollRev":0.8}],"final":{"captureT":185.6,"aboveRms":0.7,"vRms":0.26,"vErrMean":0.05,"thrMin":0.2,"thrMax":0.37},"flare":{"entryAgl":3.38,"entryVs":-1.61,"t0":276.7,"dur":2.7},"arrivals":[{"dw":true,"dwV":22.7,"dwVoverVref":1.3,"Vbase":22.7,"baseLost":49,"rollOut":null,"finalLen":null,"finalT":96.1,"lineP50":0,"lineP95":3,"lowP50":0,"lowP95":3,"signedP50":0,"flapT":7.3,"end":"FLARE"}],"track":{"xtRms":1.6,"n":7086},"bounces":0,"pitchMax":9.4,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0,"vHi":0.01,"dev":0.02,"sink":0.62,"xt":0.01}},"landing":{"sink":0.29,"V":16.3,"VoverVs":1.12,"pastAim":5,"off":0.1,"run":58,"three":false,"drift":0.02},"activity":{"takeoff":{"s":27,"da":0,"dr":10,"de":8},"climb":{"s":1,"da":0,"dr":0,"de":2},"legs":{"s":28,"da":14,"dr":16,"de":6},"downwind":{"s":100,"da":1.8,"dr":1.8,"de":2.4},"base":{"s":25,"da":2,"dr":4,"de":4},"final":{"s":96,"da":1.2,"dr":17.5,"de":2.5},"landing":{"s":17,"da":0,"dr":10,"de":6}},"rollout":{"maxE":1,"zeroX":0,"maxDr":0.11,"xtEnd":0},"Vs":16.3,"VsLanding":14.6,"VAppr":17.5,"appr":{"technique":"short","Vref":17.5,"Vbase":17.5,"gust":0,"aimIn":23,"flap":0.6,"len":377.8,"surface":0,"runNeed":114,"gs":0.091,"reqGs":0,"gsWhy":"type","obst":null},"dep":{"technique":"normal","Vx":19.7,"runNeed":158,"len":377.8,"surface":0},"circuit":{"hand":"right","hC":305,"join":"straight","declared":null},"mass":477,"sheet":{"Vs":16.01,"Vs0":14.59,"Vref":18.97,"Vrot":16.2,"Vx":19.66,"Vy":22.6,"Vbg":22.65,"Vms":17.22,"Vcruise":31.3,"climbMax":2.95,"sinkMin":2.11,"LDbest":9.4,"TORun":158,"LDGrun":113.72,"mass":477.8},"tecs":true,"path":true,"wall":101,"csv":"/tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi/flights/cub_w23.csv"}
