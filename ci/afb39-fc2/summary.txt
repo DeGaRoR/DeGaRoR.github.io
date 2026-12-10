@@ -4,6 +4,7 @@ step 1 framecost new2 exit: 1 (412 s, 13:45:56)
 master 99a97bb1b build exit: 0
 step 2 framecost base2 exit: 1 (377 s, 13:52:22)
 step 3 compare exit: 0
+step 4 gates exit: 1
 
 == framecost_new2.txt
 GATE FRAMECOST
@@ -50,4 +51,45 @@ GATE FRAMECOST
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 GATE FRAMECOST: FAIL (20)
+
+== step 4: the ten gates on 969b4ead3 (--jobs=1 --verbose; full rows in gates_new.log)
+GATE ANIMALS: PASS
+GATE GFX
+GATE GFX: PASS
+GATE PAVEXACT - build c8b6df257402; old: polygon bound false, height reuse false | new: true, true
+GATE PAVEXACT: PASS
+GATE STRIPWORKER
+GATE STRIPWORKER: PASS
+GATE STRIPINC - build c8b6df257402; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+  FAIL a strip's length (w2): strip w3 differs from the full repaint (d93473d3869a6d9a / 6ab1d71a3c4df01e) - #0 aPav: 8400:a438b80ab7 / 479216:91303b2e9a | #0 aPavT: 6300:53f3c257a3 / 359412:675aaa9b76 | #0 normal: 6300:0c3069f4f7 / 359412:cb6d07b730 | #0 position: 6300:a957df7a3d / 359412:62534c2b71
+  FAIL a strip's length (w2): strip mn_strip differs from the full repaint (ae1c12355f80b3e7 / 9f3dc328284b3414) - #0 aPav: 3800:c16124df81 / 258020:d597b50f93 | #0 aPavT: 2850:032dcd0f66 / 193515:54871decb9 | #0 normal: 2850:a09d5dd998 / 193515:d37c3c7d04 | #0 position: 2850:0f7adefee4 / 193515:4b66255fef
+  FAIL a strip's length (w2): strip nv_strip differs from the full repaint (9ee801900082fd6b / 40dcc5996c5ee18b) - #0 aPav: 5544:81685c95b6 / 124500:7c33692e6c | #0 aPavT: 4158:40744bc6f1 / 93375:b4b1563c28 | #0 normal: 4158:23cf6153e7 / 93375:6ebb42764d | #0 position: 4158:10679a8858 / 93375:bb67f4d8a2
+  FAIL a strip's length (w2): strip tw_ski differs from the full repaint (b65e8adbbba314e0 / 9fddc4c279f14f13) - #0 aPav: 5092:b0bbf36808 / 221960:5882c8c01b | #0 aPavT: 3819:69a60de31c / 166470:fc6e6cc7d5 | #0 normal: 3819:fdfa956d63 / 166470:f71c279124 | #0 position: 3819:b5f123bbdf / 166470:8afbe4a017
+  FAIL a strip's length (w2): strip w5 differs from the full repaint (750ca21c9a7f907b / 422b0d0b4d3bcbc9) - #0 aPav: 5040:946a391ab7 / 342372:3c4da4760f | #0 aPavT: 3780:9927f3e3f2 / 256779:d7f431c0e5 | #0 normal: 3780:12f85b01ef / 256779:c92f4df250 | #0 position: 3780:bc98c39eb1 / 256779:0c2e829bef
+  FAIL a strip's length (w2): strip w6 differs from the full repaint (a71592d04155419b / 3f2fe3549d5d7ad6) - #0 aPav: 7192:394be69a1e / 550620:4d8f819e44 | #0 aPavT: 5394:cc13a09ddd / 412965:d25476596d | #0 normal: 5394:0c03bdbcd6 / 412965:3676dd4a44 | #0 position: 5394:93d8d162ff / 412965:7cd6d08c73
+  FAIL a strip's length (w2): strip w7 differs from the full repaint (6a6c160adcd4ad9c / 99be21d34cf58975) - #0 aPav: 31160:872f27ed2a / 982440:2dfe1eb894 | #0 aPavT: 23370:4bbb806e2a / 736830:cfff138008 | #0 normal: 23370:1c6129b1c7 / 736830:c237b10e50 | #0 position: 23370:f501a9a31e / 736830:2ad7c5a9c9
+  FAIL a strip's length (w2): strip w4 differs from the full repaint (31c1d599e4d4a621 / f32320a824938eaa) - #0 aPav: 5292:b7681d94bd / 228888:68cbfa98d4 | #0 aPavT: 3969:945d122c7e / 171666:659b398bad | #0 normal: 3969:fd822a22b3 / 171666:9f7c6d355c | #0 position: 3969:b97bcbfdbd / 171666:82ef498e08
+  FAIL a strip's length (w2): strip w8 differs from the full repaint (d7142f70def3db64 / e33123ce2d35a8bf) - #0 aPav: 5032:85aff6fc37 / 423200:52763ab09a | #0 aPavT: 3774:69b25a5b3a / 317400:71eaac5f61 | #0 normal: 3774:ae647ac926 / 317400:1669d24216 | #0 position: 3774:cd36f2db4d / 317400:3dd35afba7
+  FAIL a strip's length (w2): strip w1 differs from the full repaint (ff5af81919f004b1 / 52ba690aa82e505f) - #0 aPav: 6132:9c4775b68a / 466916:4c0286c854 | #0 aPavT: 4599:6fff6362bd / 350187:8c09cb9c87 | #0 normal: 4599:92cbe78884 / 350187:a39ee37dfe | #0 position: 4599:163b528312 / 350187:f30dd7fd22
+  FAIL a strip's length (w2): strip mt_strip differs from the full repaint (35b8a6a32ddb68c1 / 40c0c85eaa686ea8) - #0 aPav: 3780:19eaa75126 / 155992:7d073c19cc | #0 aPavT: 2835:df7d34f6b3 / 116994:180267f543 | #0 normal: 2835:e317a6ae89 / 116994:2612576908 | #0 position: 2835:6e8c4c9c55 / 116994:0b5ddce5c1
+  FAIL a strip's length (w2): strip w9 differs from the full repaint (205d399772c02607 / 04a0a175e45a6c21) - #0 aPav: 33852:f414f1a289 / 3923712:80657bcdfd | #0 aPavT: 25389:8233da6cd0 / 2942784:ba77d872fc | #0 normal: 25389:dd876d3ba3 / 2942784:dbeb697464 | #0 position: 25389:0cb4081f7f / 2942784:ecb5135b19
+  FAIL a strip's length (w2): strip w11 differs from the full repaint (c059896fcf958c03 / bc119c21e11d5494) - #0 aPav: 6696:9def318d7f / 255816:a3bf1bebff | #0 aPavT: 5022:101617bd4f / 191862:5ec8c5b490 | #0 normal: 5022:9ea85852e4 / 191862:20e1acf151 | #0 position: 5022:bf36910481 / 191862:49114cf238
+  FAIL a strip's length (w2): strip w12 differs from the full repaint (a181b70b4f68994c / ea0af7ea7a00d08e) - #0 aPav: 4712:3f58b08c2f / 362520:df69b1149f | #0 aPavT: 3534:81fa9144cb / 271890:b97aa262ec | #0 normal: 3534:88a1b3842d / 271890:6ea1a61bfe | #0 position: 3534:96c706eeff / 271890:3abc9dd511
+  FAIL a strip's length (w2): strip w13 differs from the full repaint (145e8d954aeb9320 / 341e23b20fff452d) - #0 aPav: 8004:345647d6b2 / 398304:f712642b38 | #0 aPavT: 6003:8b4acb62ed / 298728:2cccbbfa5c | #0 normal: 6003:1a1cc8a19c / 298728:f45dbd899d | #0 position: 6003:0772188b10 / 298728:4bdf1328f6
+  FAIL a strip's length (w2): strip w14 differs from the full repaint (7c11a6d2d8ef6000 / ddd9a8724858dee1) - #0 aPav: 28100:be78d3c573 / 1070368:758392644a | #0 aPavT: 21075:1b4d79982a / 802776:1728c50f1f | #0 normal: 21075:d49e866021 / 802776:4fc81c310e | #0 position: 21075:058d65be78 / 802776:caf83f2e70
+  FAIL a strip's length (w2): strip w15 differs from the full repaint (3b36e09392915e0b / 0570cad27ddc3b7f) - #0 aPav: 31900:c8d08af5a0 / 2726916:e6ad2dd9d5 | #0 aPavT: 23925:33b76eb72f / 2045187:694f025614 | #0 normal: 23925:b66eabcca3 / 2045187:3743a5dd3f | #0 position: 23925:ff210238b9 / 2045187:354f540e54
+  FAIL a strip's length (w2): strip w16 differs from the full repaint (1643e8770711b247 / 85e3a0819fedb520) - #0 aPav: 6440:7944ca4b91 / 164560:cbd3555d63 | #0 aPavT: 4830:107f868529 / 123420:5fbc632adf | #0 normal: 4830:6b6cd4d7af / 123420:6956cdaf50 | #0 position: 4830:7ff4224afb / 123420:8f6188ea18
+  FAIL a strip's length (w2): strip w17 differs from the full repaint (9929d6683b41f2fa / cd19499a2f9c2dfa) - #0 aPav: 3420:34f2cdf3cf / 198900:32197b11b8 | #0 aPavT: 2565:75be0545b9 / 149175:25292fb8dd | #0 normal: 2565:a73788b043 / 149175:1ab714d8c1 | #0 position: 2565:934cd81714 / 149175:7b6471af8b
+  FAIL a strip's length (w2): strip w18 differs from the full repaint (3ab3e44fbf174a99 / 9b2754e411332ed3) - #0 aPav: 2244:eb9c77479d / 113160:48ceaa6759 | #0 aPavT: 1683:3123404b2e / 84870:ae510b4b6e | #0 normal: 1683:998639bf20 / 84870:3e222fbafe | #0 position: 1683:5ebf0a7b98 / 84870:1f45ec6d7a
+  FAIL a strip's length (w2): strip w20 differs from the full repaint (e2be46892c1e8a4e / bd635c2248ad2cd0) - #0 aPav: 37284:2316a73dac / 278604:e73aa6881f | #0 aPavT: 27963:1118fcc969 / 208953:005832d3ca | #0 normal: 27963:96d2479d41 / 208953:fdb235e792 | #0 position: 27963:c7ab7dd9bb / 208953:e3e3c9befd
+  FAIL a strip's length (w2): strip w21 differs from the full repaint (3dffb9886547f987 / 35f4caf1aec027e7) - #0 aPav: 25060:88e8fc89d6 / 2272640:fa14926b60 | #0 aPavT: 18795:ca5a0f001e / 1704480:253e5886c4 | #0 normal: 18795:5df2d280de / 1704480:d962043ed9 | #0 position: 18795:5ad4cbd9f6 / 1704480:6c58143f97
+  FAIL a strip's length (w2): strip w23 differs from the full repaint (956733a99518d081 / 9ac5dc11cd7bb377) - #0 aPav: 9672:ca2eee820a / 251224:9305929835 | #0 aPavT: 7254:ae03053c10 / 188418:0431ffbf4d | #0 normal: 7254:6bd1eb77ec / 188418:544a71f0a6 | #0 position: 7254:572d5e90f3 / 188418:ac59a47c01
+GATE STRIPINC: FAIL
+GATE PATCHWORKER - build c8b6df257402; the worker child: {"on":true,"seq":2,"asked":4000,"used":4000,"here":0,"batches":125,"workerMs":12755.630198000043,"waitMs":44.38999999995963,"why":"asked","matmap":"worker","matMs":2267} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+GATE PAVEMENT: PASS
+  FAIL the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)
+GATE AFB0220: FAIL (1 of 40)
+GATE LIFE: PASS
+GATE WORLD: PASS
 

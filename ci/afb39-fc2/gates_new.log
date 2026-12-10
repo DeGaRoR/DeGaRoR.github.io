@@ -1,0 +1,638 @@
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 29 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin and uses smooth AA
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: gamer smooth, dense forest)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5: retro uses soft AA (4x), 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts
+  ok   one option changed under a preset makes it custom
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   a lighting row change re-asserts the shadow choice over the row’s own
+  ok   the saved choice is the choice at the next boot ({"preset":"custom","build":"ultra","pv":14,"fps":"auto","fpsOwn":false,"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"fmist":"on","rain":"auto","lawn":"auto","pavlod":"auto","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"rockLook":"classic","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (31 of 44)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, auto by default, full and coarse still there, set by no preset (PAV-FAR-LOD, AFB39)
+  ok   ...a 'full' saved at pv 13 was the old default and takes auto (auto), a saved coarse stays (coarse), a 'full' picked from pv 14 on stays (full)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   no row lost: 49 rows flat, 49 grouped (8 folds) + the map, the meter and the log placed by the hosts
+  ok   and no pill: 175 flat, 175 grouped
+  ok   a host with sections gets one per group, keyed gfx.<group>
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 36 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   the menu carries "re-check my computer" (not on the loading screen)
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:453, render_world.js:1476, hangar.js:866, app.js:288, aa_resolve.js:419)
+  ok   retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop, potato and retro draw plain ground
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa msaa); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   the rows: no Continue (no career saved), New career LIVE (G2740), Sandbox, Garage only disabled, Settings naming the preset
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmxhm9l90 named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmxhm9l93), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: the menu again, nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== PAVEXACT ===
+GATE PAVEXACT - build c8b6df257402; old: polygon bound false, height reuse false | new: true, true
+  family           meshes    vertices   triangles   digest old         digest new
+  far terrain          16      571428     1078272   ef161d34a2df4d04   ef161d34a2df4d04
+  pave                 16      688484     1336164   bd934413f95a8884   bd934413f95a8884
+  pavement             26     5256523    10432302   83c7991a0451e735   83c7991a0451e735
+  poles               219      413196      762520   c85d3bbd390ba96b   c85d3bbd390ba96b
+  premises:patch     1241     6402480    11689136   9076965b28fb97dd   9076965b28fb97dd
+  rail                 93     2347068      782356   bd8e15c05f87f911   bd8e15c05f87f911
+  road                 49     2363311     4571856   608b5ad566803a00   608b5ad566803a00
+  the world step by family, node ms (old -> new): strips 54300 -> 44845, patch 31294 -> 27479, roads 22108 -> 22755, paved 9171 -> 7532, other 24285 -> 22388
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506714,"enabled":false} / {"checks":17506657,"rejected":12628545,"exact":4878169,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 705 -> 749, during the strips 705 -> 749, typed arrays 2712 -> 2709
+GATE PAVEXACT: PASS
+=== STRIPWORKER ===
+GATE STRIPWORKER
+THE LOAD (?stripw=1) - the page booted in 337 s (build c8b6df257402)
+1. asked 26 (asked), stood from the worker 26, built on the page 0, missed 0; the worker 42908 ms; strips of the island 26
+2. compared 26 strips, 5256523 vertices: 26 equal byte for byte
+2b. the stand-in: aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0; the scene draws 44 meshes on its material: 44 x aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0
+2c. island-ring [island-ring:norock] text f01d9f8747af (109916 chars): normal,position,uv | receiveShadow true | morph 0; drawn 1: 1 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. island-fine [island-fine:norock] text 355f11829bb5 (110155 chars): normal,position,uv | receiveShadow true | morph 0; drawn 83: 83 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aCoarse,aCoarseN (the stand-in: aCoarse,aCoarseN)
+2c. island-outer [island-outer:norock] text e0874268b663 (91260 chars): normal,position,uv | receiveShadow true | morph 0; drawn 16: 16 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. premises-patch [premises-patch-materials-s2|island-twin:norock] text dba023aac61b (89315 chars): normal,position,uv | receiveShadow true | morph 0; drawn 291: 291 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aPav (the stand-in: -)
+2c. drawn ground-family meshes whose key no stand-in carries: none
+3. the ground held soft (scales {"20":1.3,"21":1,"22":0.9}): 26 strips asked again, 5 differ from the boot's rung
+3. the ground held dry (scales {"20":0.85,"21":1,"22":1}): 26 strips asked again, 0 differ from the boot's rung
+   equal 52 of 52; weather strips with a worn relief on the island: 7
+4. the worker: {"strips":78,"stripMs":128858,"moved":8675,"kept":0,"mb":1584.1}
+CHILD load: PASS
+NEAR FIRST (?nearfirst=1, held) - the page booted in 272 s (build c8b6df257402)
+5. asked 26 (asked), stood coarse at the load 26, refined at the load 0 (the strip the aeroplane stands on, if any); at the end of the loading 26 landed, 0 still coarse
+6. landed 26, lost 0, asked again 0; compared 26 strips, 5256523 vertices: 26 equal byte for byte
+7. the end state: 26 strip meshes, 0 merged, 26 on their refined vertices; 26 landings, 580 ms in all, the longest 61.7 ms (w9) on this machine
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+=== STRIPINC ===
+GATE STRIPINC - build c8b6df257402; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 26 strips stood in 11366 ms; the full repaint 48314 ms; 3 of 26 strips the same - DIFFER: w3, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, mt_strip, w9, w11, w12, w13, w14, w15, w16, w17, w18, w20, w21, w23
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 13647 ms; the full repaint 47488 ms; 26 of 26 strips the same
+  FAIL a strip's length (w2): strip w3 differs from the full repaint (d93473d3869a6d9a / 6ab1d71a3c4df01e) - #0 aPav: 8400:a438b80ab7 / 479216:91303b2e9a | #0 aPavT: 6300:53f3c257a3 / 359412:675aaa9b76 | #0 normal: 6300:0c3069f4f7 / 359412:cb6d07b730 | #0 position: 6300:a957df7a3d / 359412:62534c2b71
+  FAIL a strip's length (w2): strip mn_strip differs from the full repaint (ae1c12355f80b3e7 / 9f3dc328284b3414) - #0 aPav: 3800:c16124df81 / 258020:d597b50f93 | #0 aPavT: 2850:032dcd0f66 / 193515:54871decb9 | #0 normal: 2850:a09d5dd998 / 193515:d37c3c7d04 | #0 position: 2850:0f7adefee4 / 193515:4b66255fef
+  FAIL a strip's length (w2): strip nv_strip differs from the full repaint (9ee801900082fd6b / 40dcc5996c5ee18b) - #0 aPav: 5544:81685c95b6 / 124500:7c33692e6c | #0 aPavT: 4158:40744bc6f1 / 93375:b4b1563c28 | #0 normal: 4158:23cf6153e7 / 93375:6ebb42764d | #0 position: 4158:10679a8858 / 93375:bb67f4d8a2
+  FAIL a strip's length (w2): strip tw_ski differs from the full repaint (b65e8adbbba314e0 / 9fddc4c279f14f13) - #0 aPav: 5092:b0bbf36808 / 221960:5882c8c01b | #0 aPavT: 3819:69a60de31c / 166470:fc6e6cc7d5 | #0 normal: 3819:fdfa956d63 / 166470:f71c279124 | #0 position: 3819:b5f123bbdf / 166470:8afbe4a017
+  FAIL a strip's length (w2): strip w5 differs from the full repaint (750ca21c9a7f907b / 422b0d0b4d3bcbc9) - #0 aPav: 5040:946a391ab7 / 342372:3c4da4760f | #0 aPavT: 3780:9927f3e3f2 / 256779:d7f431c0e5 | #0 normal: 3780:12f85b01ef / 256779:c92f4df250 | #0 position: 3780:bc98c39eb1 / 256779:0c2e829bef
+  FAIL a strip's length (w2): strip w6 differs from the full repaint (a71592d04155419b / 3f2fe3549d5d7ad6) - #0 aPav: 7192:394be69a1e / 550620:4d8f819e44 | #0 aPavT: 5394:cc13a09ddd / 412965:d25476596d | #0 normal: 5394:0c03bdbcd6 / 412965:3676dd4a44 | #0 position: 5394:93d8d162ff / 412965:7cd6d08c73
+  FAIL a strip's length (w2): strip w7 differs from the full repaint (6a6c160adcd4ad9c / 99be21d34cf58975) - #0 aPav: 31160:872f27ed2a / 982440:2dfe1eb894 | #0 aPavT: 23370:4bbb806e2a / 736830:cfff138008 | #0 normal: 23370:1c6129b1c7 / 736830:c237b10e50 | #0 position: 23370:f501a9a31e / 736830:2ad7c5a9c9
+  FAIL a strip's length (w2): strip w4 differs from the full repaint (31c1d599e4d4a621 / f32320a824938eaa) - #0 aPav: 5292:b7681d94bd / 228888:68cbfa98d4 | #0 aPavT: 3969:945d122c7e / 171666:659b398bad | #0 normal: 3969:fd822a22b3 / 171666:9f7c6d355c | #0 position: 3969:b97bcbfdbd / 171666:82ef498e08
+  FAIL a strip's length (w2): strip w8 differs from the full repaint (d7142f70def3db64 / e33123ce2d35a8bf) - #0 aPav: 5032:85aff6fc37 / 423200:52763ab09a | #0 aPavT: 3774:69b25a5b3a / 317400:71eaac5f61 | #0 normal: 3774:ae647ac926 / 317400:1669d24216 | #0 position: 3774:cd36f2db4d / 317400:3dd35afba7
+  FAIL a strip's length (w2): strip w1 differs from the full repaint (ff5af81919f004b1 / 52ba690aa82e505f) - #0 aPav: 6132:9c4775b68a / 466916:4c0286c854 | #0 aPavT: 4599:6fff6362bd / 350187:8c09cb9c87 | #0 normal: 4599:92cbe78884 / 350187:a39ee37dfe | #0 position: 4599:163b528312 / 350187:f30dd7fd22
+  FAIL a strip's length (w2): strip mt_strip differs from the full repaint (35b8a6a32ddb68c1 / 40c0c85eaa686ea8) - #0 aPav: 3780:19eaa75126 / 155992:7d073c19cc | #0 aPavT: 2835:df7d34f6b3 / 116994:180267f543 | #0 normal: 2835:e317a6ae89 / 116994:2612576908 | #0 position: 2835:6e8c4c9c55 / 116994:0b5ddce5c1
+  FAIL a strip's length (w2): strip w9 differs from the full repaint (205d399772c02607 / 04a0a175e45a6c21) - #0 aPav: 33852:f414f1a289 / 3923712:80657bcdfd | #0 aPavT: 25389:8233da6cd0 / 2942784:ba77d872fc | #0 normal: 25389:dd876d3ba3 / 2942784:dbeb697464 | #0 position: 25389:0cb4081f7f / 2942784:ecb5135b19
+  FAIL a strip's length (w2): strip w11 differs from the full repaint (c059896fcf958c03 / bc119c21e11d5494) - #0 aPav: 6696:9def318d7f / 255816:a3bf1bebff | #0 aPavT: 5022:101617bd4f / 191862:5ec8c5b490 | #0 normal: 5022:9ea85852e4 / 191862:20e1acf151 | #0 position: 5022:bf36910481 / 191862:49114cf238
+  FAIL a strip's length (w2): strip w12 differs from the full repaint (a181b70b4f68994c / ea0af7ea7a00d08e) - #0 aPav: 4712:3f58b08c2f / 362520:df69b1149f | #0 aPavT: 3534:81fa9144cb / 271890:b97aa262ec | #0 normal: 3534:88a1b3842d / 271890:6ea1a61bfe | #0 position: 3534:96c706eeff / 271890:3abc9dd511
+  FAIL a strip's length (w2): strip w13 differs from the full repaint (145e8d954aeb9320 / 341e23b20fff452d) - #0 aPav: 8004:345647d6b2 / 398304:f712642b38 | #0 aPavT: 6003:8b4acb62ed / 298728:2cccbbfa5c | #0 normal: 6003:1a1cc8a19c / 298728:f45dbd899d | #0 position: 6003:0772188b10 / 298728:4bdf1328f6
+  FAIL a strip's length (w2): strip w14 differs from the full repaint (7c11a6d2d8ef6000 / ddd9a8724858dee1) - #0 aPav: 28100:be78d3c573 / 1070368:758392644a | #0 aPavT: 21075:1b4d79982a / 802776:1728c50f1f | #0 normal: 21075:d49e866021 / 802776:4fc81c310e | #0 position: 21075:058d65be78 / 802776:caf83f2e70
+  FAIL a strip's length (w2): strip w15 differs from the full repaint (3b36e09392915e0b / 0570cad27ddc3b7f) - #0 aPav: 31900:c8d08af5a0 / 2726916:e6ad2dd9d5 | #0 aPavT: 23925:33b76eb72f / 2045187:694f025614 | #0 normal: 23925:b66eabcca3 / 2045187:3743a5dd3f | #0 position: 23925:ff210238b9 / 2045187:354f540e54
+  FAIL a strip's length (w2): strip w16 differs from the full repaint (1643e8770711b247 / 85e3a0819fedb520) - #0 aPav: 6440:7944ca4b91 / 164560:cbd3555d63 | #0 aPavT: 4830:107f868529 / 123420:5fbc632adf | #0 normal: 4830:6b6cd4d7af / 123420:6956cdaf50 | #0 position: 4830:7ff4224afb / 123420:8f6188ea18
+  FAIL a strip's length (w2): strip w17 differs from the full repaint (9929d6683b41f2fa / cd19499a2f9c2dfa) - #0 aPav: 3420:34f2cdf3cf / 198900:32197b11b8 | #0 aPavT: 2565:75be0545b9 / 149175:25292fb8dd | #0 normal: 2565:a73788b043 / 149175:1ab714d8c1 | #0 position: 2565:934cd81714 / 149175:7b6471af8b
+  FAIL a strip's length (w2): strip w18 differs from the full repaint (3ab3e44fbf174a99 / 9b2754e411332ed3) - #0 aPav: 2244:eb9c77479d / 113160:48ceaa6759 | #0 aPavT: 1683:3123404b2e / 84870:ae510b4b6e | #0 normal: 1683:998639bf20 / 84870:3e222fbafe | #0 position: 1683:5ebf0a7b98 / 84870:1f45ec6d7a
+  FAIL a strip's length (w2): strip w20 differs from the full repaint (e2be46892c1e8a4e / bd635c2248ad2cd0) - #0 aPav: 37284:2316a73dac / 278604:e73aa6881f | #0 aPavT: 27963:1118fcc969 / 208953:005832d3ca | #0 normal: 27963:96d2479d41 / 208953:fdb235e792 | #0 position: 27963:c7ab7dd9bb / 208953:e3e3c9befd
+  FAIL a strip's length (w2): strip w21 differs from the full repaint (3dffb9886547f987 / 35f4caf1aec027e7) - #0 aPav: 25060:88e8fc89d6 / 2272640:fa14926b60 | #0 aPavT: 18795:ca5a0f001e / 1704480:253e5886c4 | #0 normal: 18795:5df2d280de / 1704480:d962043ed9 | #0 position: 18795:5ad4cbd9f6 / 1704480:6c58143f97
+  FAIL a strip's length (w2): strip w23 differs from the full repaint (956733a99518d081 / 9ac5dc11cd7bb377) - #0 aPav: 9672:ca2eee820a / 251224:9305929835 | #0 aPavT: 7254:ae03053c10 / 188418:0431ffbf4d | #0 normal: 7254:6bd1eb77ec / 188418:544a71f0a6 | #0 position: 7254:572d5e90f3 / 188418:ac59a47c01
+GATE STRIPINC: FAIL
+(exit code 1)
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+GATE PATCHWORKER - build c8b6df257402; the worker child: {"on":true,"seq":2,"asked":4000,"used":4000,"here":0,"batches":125,"workerMs":12755.630198000043,"waitMs":44.38999999995963,"why":"asked","matmap":"worker","matMs":2267} | the house worker {"kept":0}
+  the roads and the aprons (?roadw=1): {"on":true,"seq":261,"epoch":1,"asked":261,"used":261,"here":0,"missed":0,"workerMs":21541.294993000047,"waitMs":0,"why":"asked"} | the worker {}
+  the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 2267 ms in the worker)
+  family           meshes    vertices   triangles   digest inline      digest worker
+  far terrain          16      571428     1078272   ef161d34a2df4d04   ef161d34a2df4d04
+  pave                 16      688484     1336164   bd934413f95a8884   bd934413f95a8884
+  pavement             26     5256523    10432302   83c7991a0451e735   83c7991a0451e735
+  poles               219      413196      762520   c85d3bbd390ba96b   c85d3bbd390ba96b
+  premises:patch     1241     6402480    11689136   9076965b28fb97dd   9076965b28fb97dd
+  rail                 93     2347068      782356   bd8e15c05f87f911   bd8e15c05f87f911
+  road                 49     2363311     4571856   608b5ad566803a00   608b5ad566803a00
+  the world step by family, the page's thread, node ms (inline -> worker): patch 26375 -> 9060, strips 45652 -> 48693, roads 21803 -> 6210, paved 8379 -> 64, other 22984 -> 23216
+GATE PATCHWORKER: PASS
+=== PAVEMENT ===
+1. THE BUILDERS - a strip and a road, draped
+PASS strip: 3950 vertices, 0 with a NaN
+PASS strip: every vertex inside the box + shoulder (0 out)
+PASS strip: dEdge = the box SDF at every vertex (0 off by > 1e-4)
+PASS strip: the pavement's edge is a vertex row (304 vertices at |v| = wid/2, 0 with dEdge != 0)
+PASS strip: y = heightAt + lift at every vertex (0 off)
+PASS strip: field.at agrees with the attributes at every vertex (0 off)
+PASS strip: the tangent is the heading, the shoulder keep 1, the class row right (0 off)
+PASS strip: u monotone along (158 columns x 25 rows, 0 steps back)
+PASS strip: 22608 indices, all in range
+PASS strip: every triangle faces up (0 wound down)
+PASS road: 3190 vertices (290 x 11), 0 with a NaN
+PASS road: dEdge = w/2 - |v| at every vertex (0 off)
+PASS road: u = the polyRoad's arclength, 0..837.5, monotone (0 out, 0 back)
+PASS road: field.at on the centre row returns the row's own (u, 0) (0 off)
+PASS road: the tangent never folds (0 turns of more than 90 deg)
+PASS road: the shoulder keep rides in aPavT.y (0 off)
+PASS road: the two outer rows differ in length on the curve (836.0 vs 839.0 m)
+PASS road: 17340 indices, all in range
+PASS polygon: every triangle faces up (0 wound down)
+PASS polygon: dEdge's sign is inPoly's at every vertex (0 off)
+PASS polygon: a ray down onto the L's inner corner hits it
+PASS a long polygon across the axes: no hole within its shoulder (0 of 2662 points)
+PASS ...and nothing built past it: 0 triangles out of reach, 35735 m2 drawn (its reach 39184; its box 219000), no vertex unused
+PASS a far strip: its coarse form out of the refined one (350776 -> 2664 triangles) is the builder's, byte for byte (every attribute), 0 ground reads
+PASS ...and a strip that does not hold its stations gives null (the caller builds it)
+3. THE RECORDER - sitePaintStrip on the analytic HOME
+PASS every opaque fill recorded: 73 of 73 (7 translucent mowing stripes skipped)
+PASS the chevrons: 4 segments from 2 strokes
+PASS every rect inside the strip's box (13 rects/rules from 73 fills)
+PASS the centre dashes are ONE rule: period 29 m, 11 m dashes, 0.6 m wide
+PASS the threshold bars: a v-rule of period 4 m at each end (2)
+PASS the hold-short lines are yellow (kind 1): 4 rects/rules
+PASS every kind is 0 (white), 1 (yellow) or 2 (mown)
+PASS road marks: asphalt 6 m = 2 edge lines + a centre rule (3), 4 m = edge lines only (2), gravel none (0)
+4. THE HOOK RULES - one program for every pavement
+PASS ATMO.inject is the hook's first statement
+PASS no textureGrad / textureLod on the arrays (fxc)
+PASS the hex fetches keep their corner across an edge: 0 of 167 straddling pairs change a weighted corner (master's order: 167 of 167)
+PASS every loop's bound is a uniform or a small constant without a texture read (19 loops)
+PASS 2 samplers declared (the budget is 8 beside three's own)
+PASS every anchor the hook replaces is in r186's standard shaders
+PASS every GLSL uniform is in the material's table (53)
+PASS the program key is the hook's, the same for a concrete strip and a gravel road
+PASS the per-material rows: the marks, the lanes (concrete), the ruts (gravel)
+PASS the material is transparent (the fade) and does not write depth
+5. THE RECIPE - the classes name baked sets
+PASS every class slot names a set the prep baked (8 classes x 7 slots)
+PASS every set has a size in metres and is CC0 (35 sets)
+PASS the library's 167 files for the pavement's 35 sets (4 maps + the cooked layers each; 8 flat maps are constants) are on disk
+PASS a paved class turns its hex tiles by 10 deg at most, a loose one freely
+PASS export -> set -> export is bit-identical
+PASS every knob's default is a finite number (141 knobs)
+6. COVERAT - what the cover ring may plant
+PASS PAVE_BAND (the core) equals CLASS_DEF.band (the viewer) for every class
+PASS PAVE_FADE 6 = the recipe's fadeW 6
+PASS PAVE_SIDE 1.8 = the recipe's drawn side: sideW 1.2 + edgeChip 0.6 (sideFade 1)
+PASS PAV_KEYS (the core's validator) = ENTRY_KNOBS + marks (the viewer's): bareSide crackK laneW marks mossK paintAge patchK rubberK rutBand wet
+PASS pav.marks may say auto | none | edges | centre
+PASS four stands paint eight rects (a lead-in line and a nose stop each): 8
+PASS every mark sits at a POSITIVE u about the polygon's centre (min 46.000) - polyGeometry writes aPav.x = u + halfW, so a mark written about zero lands off the mesh
+PASS the row is pitched 10 m and centred on the polygon: v -15 -5.0 5.00 15.000
+PASS a stand is painted YELLOW (kind 1)
+PASS STAND_KEYS (the core's validator) = the knobs standMarks reads (the viewer's): bar lead n pitch u0 vOff
+PASS 13/31's centre: kill 1 on concrete
+PASS the band (1 m inside its edge): kill 1
+PASS the fade (3 m past the band): kill 0.500, boost 0.247
+PASS 20 m past the band: nothing (null)
+PASS the far field answers null
+PASS a residential plot's middle (townLawn 1, the default): {"kill":0,"boost":0,"kind":"lawn","cls":null,"grass":{"kind":"lawn","h":0.12,"density":1}}
+PASS townLawn 0 (the cost measure): no lawn: {"kill":0,"boost":0,"kind":"none","cls":null,"grass":{"kind":"none","town":true}}
+PASS the zone rule: industrial none, an override wins
+PASS the analytic road: {"kill":1,"boost":0,"kind":null,"cls":"gravel","grass":null}
+PASS the analytic HOME (a grass strip thins, never bare): {"kill":0.6,"boost":0,"kind":null,"cls":"grass","grass":null}
+PASS 100 000 coverAt calls in 58 ms
+PASS coverAt(x, z, `pave`) gives the same kill and never a plot
+PASS and is no dearer a call (best of 5 interleaved: 40 ms against 44, within 10 %) - the tree fill runs it on every lattice point
+PASS the 'sides' law: 13/31's centre kill 1, the band (1 m inside its edge) kill 0 cut 1, its pave half kill 1
+PASS the forest fill / stand cards / colour bake keeps the pavement law (src/viewer/render_world.js)
+PASS the open-ground fill keeps the pavement law (src/viewer/render_world.js)
+PASS `paved` itself keeps the pavement law (src/viewer/render_world.js)
+PASS the rocks and the debris (and the far rock map through it) keeps the pavement law (src/viewer/cover_ring.js)
+PASS r_taxi_ne refuses a tree out to 20.0 m from its centreline (its edge is at 12.0)
+7. THE GUARDRAIL - the rule, the runs, the beam
+PASS a flat straight road rails nothing
+PASS the shelf bend: 1 run, side 1 (the outside)
+PASS a 6.3 m fall takes one beam (the second wants 8 m)
+PASS a 18.5 m cliff gets the picture's second beam
+PASS no NaN in the beam
+PASS every vertex outside the pavement (r 123.39..123.99; the road's edge is 123.0, the post line 123.55)
+PASS the beam between -0.25 and 0.76 m over the ground
+PASS 28.5 triangles a metre (the beam and a post every 4 m)
+PASS an 18 m rule drops a single 8 m dip
+PASS keep() false forbids every run (a plot, a junction)
+PASS a road under 3.2 m wide carries no rail (a track)
+PASS the bare bed reads a 40 m fall and takes two beams
+PASS filled, the same bank falls 6.00 m to the WATER and takes one
+PASS and on the same side either way
+PASS GRAPHICS > guardrails off hides every rail, and one built while off
+PASS and on shows them again
+PASS a road's `rail: 'off'` builds nothing
+PASS `rail: 'on'` rails both sides whole
+8. THE POWER LINE - the poles, the side, the cable
+PASS a road under 70 m carries no line
+PASS nor one under 3.2 m wide (a track)
+PASS 18 poles, every 30.1-37.4 m (34 +- 4)
+PASS all on ONE side, 3.05 m off the centreline (the edge plus 0.55)
+PASS a street lamp on every 2 (9 of 18)
+PASS a keep that refuses the inland verge moves the line to the other (side -1 -> 1, 18 poles)
+PASS keep() false leaves the road bare
+PASS 4 wires a pole (3 conductors and the service cable)
+PASS every hook over 6 m and under the pole's top (8.28 m)
+PASS the conductors spread 0.84 m across the crossarm
+PASS 18 poles, 17 spans
+PASS the cable in 2 meshes (a chunk every 10 spans, so the frustum can drop one)
+PASS no NaN in the cable
+PASS the cable between 15.36 and 17.76 m (the pole's top is 18.28)
+PASS a chunk's bounding sphere is 164 m (the road is 600)
+PASS a 34 m span is drawn to hang 0.62 m
+PASS a road's `poles: 'off'` builds nothing
+PASS GRAPHICS > power lines hides every line, and shows them again
+PASS a 25 km road: 737 poles, the last 18 m from its end (the budget 40 a km, no total)
+PASS its 369 lamps come in the cable's 74 chunks (at most 6 a chunk)
+PASS its cable: 736 spans in 74 chunks, 279 k triangles in all
+PASS the eye at its middle draws 8 of 74 chunks (those within 1200 m)
+PASS ...and of its lamps 40 in 8 meshes (the rest culled with their chunks; one merged mesh drew all 369)
+PASS the eye at its start: the first chunk drawn (cable and lamps), the last not
+PASS the game bags a line's lamps by its chunks, marks them for the cull, and a culled chunk's lamps lend no light
+PASS a reach past the road draws it all
+9. THE LANES - how many by width, and what is painted between them
+PASS under 5.2 m a road is ONE lane (a single shared track)
+PASS a 6-7.5 m road is two lanes
+PASS 11 m -> 3, 14 m -> 4, 30 m -> 6 (the cap)
+PASS a soft road has lanes but no paint
+PASS two solid white edge lines, 35 cm in from the pavement edge
+PASS a single-lane road carries its edges and no centre line
+PASS two lanes: one DASHED YELLOW down the middle, 3 m on and 9 m off
+PASS four lanes: a DOUBLE SOLID yellow between the directions
+PASS and a white dashed divider between the lanes going the same way
+PASS lanesOf is the one lane rule (roadMarks and the uniform both call it)
+PASS the paint wears where the traffic runs (the marks' keep takes the polish)
+PASS a 2.2 m track's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 0.77 m <= 0.77
+PASS a 6 m road's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 2.10 m <= 2.10
+PASS a 24 m taxiway's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 8.40 m <= 8.40
+PASS a straight road is left alone: 3 points, 100.0 m
+PASS the two ends are never moved
+PASS a corner between SHORT legs is still rounded and stays between them: 7.5 deg
+PASS a repeated point does not produce NaN
+PASS no road on the island doubles back on itself (130 roads, and every corner of them rounded)
+12. THE TABLE - one material, a row a part; THE MERGE - per cell, in draw order
+PASS the table shader is the shipped text with every replacement anchored (none lost)
+PASS no per-mesh uniform array and no aPavK / vPavK left in the table text
+PASS the row id is a FLAT varying on both sides, rounded (never an interpolated input, G1046)
+PASS the row is loaded at the top of the chain; cls/seed/halfW/halfL from it, the seed still snapped
+PASS the table text: no textureGrad / textureLod (fxc)
+PASS every table loop bounded by a row count or a small constant (19 loops)
+PASS PAVTEST t1's anchor is in the table text too ("// ---- 7 the markings")
+PASS PAVTEST t1's anchor is in the table text too ("// ---- 8 the rubber")
+PASS PAVTEST t2's anchor is in the table text too ("diffuseColor.rgb = col; diffuseColor.a =")
+PASS PAVTEST t5's anchor is in the table text too ("gPavN = normalize(T * nTn.x + Bv * nTn.y")
+PASS PAVTEST t8's anchor is in the table text too ("float u = vPav.x, v = vPav.y, dE = vPav.")
+PASS a concrete strip, marks + segs + two keep boxes: the row is the old material's uniforms, texel for texel (159 texels)
+PASS a concrete strip, marks + segs + two keep boxes: aPavId = row 0 on all 3950 vertices; aPavK and uv dropped (the old path keeps them)
+PASS a gravel road, faded ends: the row is the old material's uniforms, texel for texel (159 texels)
+PASS a gravel road, faded ends: aPavId = row 1 on all 2665 vertices; aPavK and uv dropped (the old path keeps them)
+PASS an apron with stands, its own recipe: the row is the old material's uniforms, texel for texel (159 texels)
+PASS an apron with stands, its own recipe: aPavId = row 2 on all 1504 vertices; aPavK and uv dropped (the old path keeps them)
+PASS ONE material for all three (transparent, no depth write), its program key the table hook's
+PASS the table text declares 6 uniforms, all on the one material (uPavA uPavN uPavOn uPavDbg uPavWet uPavT)
+PASS setKeep re-packs the row (1 keep box)
+PASS whole parts, grouped by reach: the merge keeps every triangle once, with its row: 15408 of 15408 in 2 meshes (0 twice, 0 strange)
+PASS whole parts, grouped by reach: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)
+PASS whole parts, grouped by reach: every pair of overlapping triangles of the two crossing strips is in ONE mesh (6836 pairs, 0 split)
+PASS whole parts, grouped by reach: culled on their own - 2 meshes, the far strip in none of the others', the largest sphere 465 m
+PASS whole parts, grouped by reach: each part's row is owned by exactly one merged geometry (the sources hold none)
+PASS whole parts, grouped by reach: disposing the merged geometries gives the three rows back
+PASS split per 256 m cell: the merge keeps every triangle once, with its row: 15408 of 15408 in 8 meshes (0 twice, 0 strange)
+PASS split per 256 m cell: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)
+PASS split per 256 m cell: every pair of overlapping triangles of the two crossing strips is in ONE mesh (6836 pairs, 0 split)
+PASS split per 256 m cell: culled on their own - 8 meshes, the far strip in none of the others', the largest sphere 315 m
+PASS split per 256 m cell: each part's row is owned by exactly one merged geometry (the sources hold none)
+PASS split per 256 m cell: disposing the merged geometries gives the three rows back
+PASS every row and every own material given back (0 rows, 0 materials left)
+13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatever the surface; the look per surface type
+PASS every strip kind and road class draws its declared width: drawn - declared 0.02 .. 1.91 m over 16 kinds, the opaque core >= declared - 2 x opaqueDepth, the side within its reach (paved 1.8 m, soft / grass the old torn edge's 3.05 x its spread)
+PASS the grass strip draws what the dirt strip draws (19.91 vs 19.91 m of 18; its opaque core 17.00 m - it was 45 % over its whole width)
+PASS the CPU twin's laws are the shader's (5 of 5 lines found in GLSL.map)
+PASS the runway look: 59 knobs (pv, sf, gr, sn x 10), each a KNOBS row, its default in range
+PASS mud: a dirt strip's marks / relief / passes dry [12,3,0,0], a rung at mud 0 the same, at mud 1 [16,7,1,1], the rung off [12,3,0,0]; a fixed mud class's marks 1
+PASS the surface saturation: 1 by default for every type (1), 0 read (0)
+PASS the graded mean: x1 the same bits, x0 grey (0.3323 0.3323 0.3323)
+PASS the defaults: the multipliers 1, the paved side the edge zone's (1.2 m from 0.35), the soft and grass sides the old torn edge over edgeSoft 2.6 m (PAVE_SIDE_SOFT 7.9 = its reach, 3.05 x)
+PASS a tint keeps its mean (hue .33 x .5 -> 0.76, 1.50, 0.74, mean 1.000): brightness alone moves the light
+PASS a grass strip's part carries its look: surface x 1.461/1.648/0.791, side 3 m from 0.2, wear 0.5 on the wheel band and the ruts
+PASS the live overlay reaches a made part (surface r 1.461 -> 0.674), takes only look keys, and clearing it gives the premises' back
+PASS opaqueDepth: a soft edge and a grass strip's own lawn as deep as a paved chip (0.8 m), a grass road still never sunk
+PASS a grass strip is a trail through its own drawn tundra (grMatch 1): not sunk, its tufts the ground's colour, the tundra drawn round the worn lanes and faded into the ground over a ragged ~2 m, the tracks in it - two look keys, the law in GLSL.map
+PASS snow is its own surface type (sn): under the island's runway look (sfBright 0.76, sfTint 0.2) a snow strip's surface is snow's - linear 0.718 0.719 0.721 (luma 0.719 > 0.55, saturation 0.005 < 0.12), not the dirt look's olive
+PASS a snow strip reads the ground's snow: matched (snMatch 1), the ground under it not sunk (a strip, a platform), its row the wash 0.45 / edge 3.0 m / drifts 1.00 over 2.5 m, the cover off the world's snowline (in its row, re-applied when it moves); the law in GLSL.map
+PASS its edge blends: the wash at most 0.45 (<= snPackA 0.45 <= 0.6: the ground's snow shows through), at the declared edge 0.17 of it (no step), 10-90 % over 2.32 m (>= 1.5), its half line wandering 0.72 m along the strip (>= 0.4: no straight edge)
+PASS the soft classes' own lift: under the island's record (sfBright 0.76, sfGravelK 0.4474) gravel draws its old 0.34 look (0.349 0.394 0.277), dirt / sand / mud the 0.76 lift (dirt 0.779 0.881 0.620), grass its own (unmoved); without the factors (each 1) the soft type's brightness alone
+PASS no other surface changed: 21 class x kind rows equal to master's
+PASS the twin is the shader's: pvTile's lattice, weights, hash, turn and offset are in the GLSL as the twin reads them
+PASS the concrete's base is hex-tiled (hexOn 1, 2.0 cells a 2.00 m tile, turned up to 8.0 deg a cell)
+PASS the negative control: a plain tiling repeats at its tile (100.0 % of the samples the same 2.00 m on, 100.0 % at 6.00 m)
+PASS no repeat under 300 m: over 1200 lattice shifts (u, v, diagonal, every 1.00 m) at most 0.00 % of 600 samples land on the same fetches
+14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip's two rows; absent, every strip as it was
+PASS no shipped strip moves: no fixture carries rutBand / bareSide; all 32 Jolene runways (28 soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0
+PASS the band law: absent = today's (squeeze 1, dilation 0, half 1.948 m on a 20 m strip); the drawn rutLaw = the felt laneLaw over 6 cases; the shader's law in pavement.js (6 of 6 lines); both keys a strip's pav
+PASS the rows: a gravel strip with rutBand 8, bareSide 1.5 carries 8 / 2.5 (uTile2.w / uLayer2.w, the bare side + 1); the same pav on concrete and on a gravel road: 0 / 0, 0 / 0
+PASS the bare sides draw: a 20 m gravel strip 21.83 m drawn as today (a rut band alone moves no edge: 21.83); band 8 + bare 1.5 each side: 12.91 m (11 + today's tear 1.83); bare 0 over today's band: 5.85 m
+PASS the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits 6.6 cm lower 3.2-3.8 m out (the lanes spread there), 0.00 um apart 9 m out; no rutBand: the same field to the bit
+PASS the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip
+GATE PAVEMENT: PASS
+=== AFB0220 ===
+1. the splice
+  FAIL the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)
+2. the runways
+  ok   w2 is the central band: 15 m wide, band 1.5 m, falloff 8 m - the manifest's fieldPatch is the fixture's
+  ok   the rough lane runs beside it, parallel, 0.75 m between their boxes, on the east (v -17.25)
+  ok   the lane is 1000 m (u 330-1330), inside the band's length, its ends clear of 13/31 and the turnaround
+  ok   its bumps are on: micro chaos 0.55 (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look gravel, surface 6 GRAVEL, pav.wet 0 - the user 29 Nov: "plain bumpy gravel")
+  ok   the manifest's fieldPatch is the fixture's lane (look, surface, pav) - a re-ship of the user's save keeps the gravel
+  ok   the clean concrete core is 3.05-4.97 m across (3-5 m, the user's) at 340 stations, a paved polygon (its crisp chipped edge)
+  ok   the rest of the old band crumbles: 48 dirt segments 19.7-20.3 m across inside the 15 m band (its torn edge over the band's own)
+  ok   issues() names neither w2 nor any xw_ entry (0 issues on the record)
+  ok   the band is one straight strip 1757.8 m long (the spot landing, the drag race): no terraform of the part on it
+3. the clearances
+  ok   no object on the band or the lane (1 m margin): 79 objects
+  ok   nothing over 0.5 m tall within 18 m of the centreline (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare)
+  ok   10 objects past the strip's ends, every one a young tree on the turnaround 28 m+ off the extended centreline, 5.5 m at most (5.2 m the tallest)
+4. the assets
+  ok   39 props, every key a baked prop (12 keys)
+  ok   1 generated prop(s) in the record (gen:winch): every key one the page builds, its generator on disk
+  ok   every prop over 2 000 triangles has its LODs (the _l1.. rungs)
+  ok   40 tree-system pieces, every key the tree pack's and of its role's kind (21 ground pieces: fallen trees, stumps, the lodge, boulders)
+  ok   every species the vegetation areas plant is a tree-pack collection (4 areas)
+  ok   no tree is a prop: every tree, log and stump goes through the tree system
+  ok   2 poles, every one a trunk too (`trunk: true`, TREE_HITS.pole: the beams meet it - the nodes alone miss a 0.3 m pole)
+5. the ground (the island composed in node)
+  ok   the lane's centreline lies on the band's at its five profile points (-0 / 0 / 0 / -0 / 0 mm)
+  ok   the lane is dry along its centreline; the band is dry but 9 station(s) at its north end (LOOKS 2's declared pond: u 1525-1735)
+  ok   every prop stands on dry ground (39)
+  ok   the beaver lodge stands in the DEM's own pond, back beside the band now its grade stops 8 m out (u 1440)
+6. the props collide (their own triangles, 0.5 m columns, an OBSTACLES registry)
+  ok   39 props registered from 12 shapes: a point at mid-height inside each is pushed out
+  ok   a point 2 m clear of each prop's box touches nothing
+7. the ground pieces collide (TREE_HITS.lying, the game's own registration)
+  ok   21 ground pieces as 223 cylinders: each is hit at its middle
+  ok   a point 1 m past each piece's end, or 0.3 m over its top, is clear
+  ok   a fallen tree lies along its length: xw_t_blow5 14.3 m of chain in 32 cylinders (a trunk's upright cylinder would be a post at its middle)
+8. the solver meets them (the stock build, a flat world at 28 m)
+  ok   with nothing there the aeroplane rolls through the place (85.6 m)
+  ok   taxied at a fallen trunk lying across its track (TREE_HITS): 32472 contacts (beam-trunk + node-obstacle), stopped (the CG to 35.8 m of 40)
+  ok   taxied at the slide's boulder group (TREE_HITS): 644 contacts (beam-trunk + node-obstacle), stopped (the CG to 37.0 m of 40), 2 members broken, a crash (a fus member broke)
+  ok   taxied at the trailer camp's crashed car (OBSTACLES, its own 0.5 m columns): 22 contacts (beam-trunk + node-obstacle), stopped (the CG to 39.7 m of 40), 1 members broken, a crash (a fus member broke)
+     (the pole as a prop alone: 14 contacts, the CG to 47.9 m)
+  ok   taxied with its wing past the dead power line's pole, 3.5 m off the track: 3224 contacts, the aeroplane slews round it, the CG 3.6 m past its line - as a prop alone 14 contacts and 7.9 m past (free: 45.6)
+9. the cost (static: what the part draws; FRAMECOST measures the frame on a GPU)
+     props 39 (12 keys, 133738 triangles at full detail, 20 instanced batches); tree-system pieces 40 (60183 triangles; the ground pieces 9 cells, 18 batches)
+  ok   the part's full-detail triangles 193921 <= 260 000 (the record's budget 400 000; every heavy prop drops to its LODs past its band)
+  ok   its batches 38 <= 90, its prop keys 12 <= 20 (a few strong pieces, repeated: drums, tyres, fences, poles instanced)
+  ok   the planting: 20.3 ha of scrub and wood, ~2926 trees by density - the forest fill's own instanced rungs and impostors, not a draw each
+  ok   the island composes in 6.6 s in node with the part (the premises cook carries it in play)
+10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)
+  ok   the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED; the CG 0.34 m across, 52 m along from xw_rough's centre - ON xw_rough; none crashed, 0 members broken)
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 279 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 1 failed
+GATE AFB0220: FAIL (1 of 40)
+(exit code 1)
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+PASS 2 masts stood (a settlement and a field)
+PASS every mast 25 m off the apron
+PASS every mast out of the runway's funnel (150 m either side, 150 m past the ends)
+PASS the masts 700 m apart (300 m between a field mast and a settlement mast)
+PASS life off: nothing stands
+PASS people at 0: none of it
+PASS clutter at 0: none of it
+PASS rubbish at 0: none of it
+PASS antennas at 0: none of it
+PASS small at 0: none of it
+PASS more clutter asked, more stood (11 -> 32)
+PASS one stream a law: switching the clutter and the rubbish off moves no antenna
+PASS traffic on a road left without (0.80/km), none on a taxiway, the record's own where it gave one
+PASS life off: no traffic of its own
+PASS a zone with `life: false`: nothing stands in it (0)
+PASS a quiet zone (people only): only people in it (people)
+PASS switching the field's mast off moves no other mast
+PASS the field's mast: stood by default (1), none with the site's `antennas: 0` (0) or the runway's `life: false` (0, 0 in its box)
+PASS a road with `cars: 0, traffic: 0`: no car parked on it, no traffic
+PASS the overrides gone, the life is back
+PASS houses landing one at a time: 4 parts stood, no whole stand (0), the whole stand's items (54 vs 54)
+PASS a house taken down takes its part (54 -> 50), the rest the whole stand's without it
+PASS an eye in the street draws 25 items (2 draws)
+PASS in a handful of draws (2; the scans have no bytes here, the pieces are one or two)
+PASS nothing drawn past its last distance (25 drawn, 20 past their cut)
+PASS an eye 50 km off draws nothing (0)
+PASS a shorter draw distance draws less (25 -> 10)
+PASS dispose takes the life out of the scene
+PASS the premises renderer makes the life
+PASS its tick ticks it
+PASS each house keeps its generator's report (HOUSES[].built)
+PASS the traffic asks it for a road the record left without
+PASS a rebuild hands it the record's life block
+PASS a house landing stands its own life part (TOWN-200: LIFE.built, not a whole re-stand)
+PASS the world editor has the LIFE section: its tab, the palette drawer's dispatch to lifeRows, and its rows (on / off, draw distance, a slider a kind)
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 1008 ms (1.01 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+ANIMALS   PASS     3.2 s
+GFX       PASS     0.9 s
+PAVEXACT  PASS   573.7 s
+STRIPWORKER PASS   850.4 s
+STRIPINC  FAIL   430.1 s
+PATCHWORKER PASS   535.8 s
+PAVEMENT  PASS    22.4 s
+AFB0220   FAIL   462.4 s
+LIFE      PASS     0.2 s
+WORLD     PASS    20.1 s
+total           2899.2 s
+
+BATTERY: FAIL — never deliver red.
