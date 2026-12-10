@@ -4,3 +4,4 @@
   changed.txt: 6 added, 8 modified, 6 deleted, 7 built files listed only; tree/ holds 8 files
 ## step 2/8: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail ] && { echo 'skipped: a cook failed in step 1'; exit 9; }; bash /tmp/claude-0/s/289104190658/scratchpad/r4_fly.sh /tmp/claude-0/s/289104190658/scratchpad/r4_list.txt; mkdir -p ci/afb39-r4 && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi3_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/flights /tmp/claude-0/s/289104190658/scratchpad/r4_list.txt > ci/afb39-r4/summary.txt; bash /tmp/claude-0/s/289104190658/scratchpad/r4_tree.sh >/dev/null; cat ci/afb39-r4/summary.txt   [exit running]
   cub_w20_a exit 0
+  c172_w20_a exit 0
