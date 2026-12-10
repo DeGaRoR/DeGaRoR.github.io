@@ -1,0 +1,2 @@
+m tile w15 s0 0.25 facing 1 | ROLL 19 s   | past the end -99.0 off 1.1 fastest 0.6 lowest nose 5.4 | stops 0.2 m/s > 0.0 m, 0.0 m/s > 0.0 m, 0.0 m/s > 0.0 m | guard -
+m tile w15 s0 0.25 facing -1 | ROLL 2 s   | past the end -99.0 off 0.0 fastest 0.0 lowest nose 5.8 | stops  | guard -
