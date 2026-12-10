@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 14:22Z
+# WORKER-2 status, 2026-12-10 14:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
-- **reds-certkeys-fri**, started 13:45Z: PARTIAL at 2026-12-10T14:15:34Z (still running); KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -17,7 +16,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-162 (A0 Assist, urgent 14:30Z): side job in wt-freight; built commit 848483c98 -> claude/ci-results-a0-162-built; 13 gates one at a time
 - a0-162-fc (A0 Assist, urgent): FRAMECOST on 848483c98 as ws181b-3's mine, compared with ws181b-3's master.json; right after a0-162
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
-- reds-certkeys-fri (A0 REDS, before Friday's landing): beside the queue in /workspace/ck (flyDiy-only sparse clone at 0bbf58d32), starts right after a0-162-fc; push every 10 min + end
 - reds-certkeys-7dec (A0 REDS): the same way, after reds-d56-2 is done (and after certkeys-fri)
 - ORDER until Fri 10:00 (A0 Integration): 1 Assist landings + Perf Lead ROUNDTRIP/DMGSCAR (cover fix) 2 reds-certkeys-fri 3 Pilot's taxi-4 set (~17:00Z, next after the running job) 4 the rest as queued; bench-sweep and the baseline after taxi-4
 - garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
@@ -49,6 +47,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 |---|---|---|---|
 | a0-163a | 14:22 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; STOL PASS; _arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0 |
 | a0-ventral 13:53:03 |  | dropped |  |
+| reds-certkeys-fri | 14:28 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 3; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
 | fleet-dry-2 | 14:04 | end | _scratch_fly102.js exit 0 2026-12-10T14:04:37Z (a scratch script, no GATE line); complete: ENDED OK seen; files from ../../fleet-dry-2: 14 |
 | fleet-dry retry |  | dropped |  |
 | a0-162-fc | 13:45 | end | FRAMECOST mine (848483c98): GATE FRAMECOST: FAIL (20)  ===== EXIT 1 2026-12-10T13:45:10Z; FRAMECOST master (99a97bb1b, ws181b-3's run): GATE FRAMECOST: FAIL (20); FAIL rows: mine 20, master 20; --- FAIL rows diff (< master only, > mine only; numbers kept):; --- FAIL rows diff with numbers masked (< master only, > mine only):; --- every count that differs (framecost.compare.txt: table rows whose a and b differ, and every 'a -> b' line whose two sides differ):; --- full compare: framecost.compare.txt (49 lines) |
