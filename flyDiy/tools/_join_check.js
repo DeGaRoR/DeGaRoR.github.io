@@ -955,6 +955,8 @@ try {
 // TAIL-ENV (10 Dec): THE TAIL'S LINES ARE THE RESOLVER'S VERDICT, key by key, on a small and a big aeroplane, with the tail
 // stated as drawn and not. A line the resolver does not bear out makes the bench say CANNOT MEASURE THIS BUILD: the stock
 // Super Petrel's 0.235 fin was refused so from 13 Nov (the join read the taper's floor without the drawn tail's).
+// The keys are compared where both sides give the SAME answer on "big" (these two planes ask and fly the same side of 18 m).
+// HOW big is decided still differs and is not checked here: the join by the span asked, the core (genBig) by the span flown.
 try {
   const { cageTailCuts } = require('./_cage_join.js');
   const at = { hSpan: S => S.tail.hSpan, hChord: S => S.tail.hChord, vHeight: S => S.tail.vHeight, vChord: S => S.tail.vChord,
