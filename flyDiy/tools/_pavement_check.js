@@ -151,6 +151,18 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   verdict(far === 0 && built <= reach && used.every(k => k === 1), `...and nothing built past it: ${far} triangles out of reach, ${Math.round(built)} m2 drawn (its reach ${Math.round(reach)}; its box 219000), no vertex unused`);
 }
 
+{ // (AFB39, 10 Dec 2026) a far strip's coarse form is picked out of its refined one: the very bytes the builder gives, no ground read
+  let reads = 0; const bump = (x, z) => { reads++; return hAt(x, z) + 0.05 * Math.sin(x * 1.7) * Math.cos(z * 2.3); };
+  const o = { len: 400, wid: 18, hdg: 0.6, cx: 120, cz: -80, shoulderW: 9, cls: 'gravel', seed: 5, lift: 0.07, resU: 6, resV: 3, sinkD0: 1, refineMin: 0.3, refineMinV: 0.05, heightAt: bump };
+  const near = P.stripGeometry(THREE, o), want = P.stripGeometry(THREE, Object.assign({}, o, { refine: false, refineMin: 0, refineMinV: 0 })), r0 = reads, got = P.stripCoarse(THREE, o, near), read = reads - r0;
+  const same = (p, q) => p.length === q.length && p.constructor === q.constructor && p.every((v, k) => v === q[k]), names = Object.keys(want.attributes);
+  const bad = got ? names.filter(k => !got.attributes[k] || !same(got.attributes[k].array, want.attributes[k].array)) : ['null'];
+  verdict(bad.length === 0 && Object.keys(got.attributes).join() === names.join() && same(got.index.array, want.index.array) && got.boundingSphere.radius === want.boundingSphere.radius && read === 0,
+    `a far strip: its coarse form out of the refined one (${near.index.count / 3} -> ${got && got.index.count / 3} triangles) is the builder's, byte for byte (${bad.join() || 'every attribute'}), ${read} ground reads`);
+  const cut = P.stripGeometry(THREE, Object.assign({}, o, { refine: false, resU: 7 }));
+  verdict(P.stripCoarse(THREE, o, cut) === null, '...and a strip that does not hold its stations gives null (the caller builds it)');
+}
+
 // ---- 3. THE RECORDER ------------------------------------------------------------
 console.log('3. THE RECORDER - sitePaintStrip on the analytic HOME');
 {

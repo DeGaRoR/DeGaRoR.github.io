@@ -8668,11 +8668,22 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // coarse strip: 47 k vertices for all of Jolene against 2.1 M), built once when first wanted, swapped back inside
   // far - hyst. The near strip and the wheels never change (the wheels read world.terrainH, never a mesh). A coarse form whose
   // attributes are not the refined one's is refused (counted, the strip stays refined). Live: window.FLYDIY_STRIPLOD.
-  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full' };
+  // (AFB39, A0 10 Dec 2026: Jolene's 26 strips are 10.4 M triangles refined, 5.0 M of them new with map rev 39, nearly all kilometres off)
+  // 'auto', the DEFAULT: coarse only where it cannot be seen - past STRIPLOD.auto metres, and further in a view that shows more
+  // of it (a narrower field of view, a taller canvas: STRIPLOD.k, the pixels a metre gets against refPx's 1440 rows at 46 deg; never
+  // nearer). 'coarse' keeps its 900 m, 'full' draws every strip refined as before. The coarse form is picked out of the refined
+  // one as the strip is stood (PAVEMENT.stripCoarse: no ground read, nothing to build in flight), and a strip goes coarse only
+  // once its refined form is on the GPU: coming back to it sends nothing that 'full' would not have sent already
+  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, near: 900, auto: 2500, refPx: 1440 / (2 * Math.tan(46 * Math.PI / 360)), k: 1, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full' };
   if (typeof window !== 'undefined') window.FLYDIY_STRIPLOD = STRIPLOD;
-  const stripLodAdd = (pm, a, sd) => { pm.userData.stripLod = { a, sd, near: pm.geometry, far: null, no: false }; STRIPLOD.meshes.add(pm); };
+  const stripLodAdd = (pm, a, sd, raw) => {
+    const L = pm.userData.stripLod = { a, sd, near: pm.geometry, raw: raw || null, far: null, no: false, up: false }, p = L.near.attributes.position, cb = p.onUploadCallback;
+    p.onUploadCallback = function () { L.up = true; if (cb) cb.call(this); };
+    STRIPLOD.meshes.add(pm);
+  };
+  const stripLodUp = L => L.up || (L.up = L.near.attributes.position.array.length < L.near.attributes.position.count * 3);   // (its arrays given back after the upload: assets.js)
   const stripLodCoarse = L => {
-    const g = PAV.stripGeometry(THREE, Object.assign({}, L.sd, { refine: false, refineMin: 0, refineMinV: 0 })), N = L.near;
+    const g = L.raw || PAV.stripGeometry(THREE, Object.assign({}, L.sd, { refine: false, refineMin: 0, refineMinV: 0 })), N = L.near; L.raw = null;
     if (N.attributes.aPavId) {   // the table (G925): the near geometry's row on every vertex, aPavK and uv dropped as make() drops them
       const row = N.attributes.aPavId.getX(0);
       g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(row), 1));
@@ -8686,9 +8697,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   function stripLodApply(eye) {   // a declaration (hoisted) over a var: dayApply may run before the strips' stage stands
     if (!STRIPLOD) return;
     const G = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const on = !!(G && G.pavlod === 'coarse'); STRIPLOD.mode = on ? 'coarse' : 'full';
+    const mode = G && (G.pavlod === 'coarse' || G.pavlod === 'auto') ? G.pavlod : 'full', on = mode !== 'full'; STRIPLOD.mode = mode;
     if (!on && !STRIPLOD.coarse) { for (const pm of STRIPLOD.meshes) if (!pm.parent) STRIPLOD.meshes.delete(pm); return; }   // today: nothing swapped
     const now = performance.now(); if (now - STRIPLOD.t < STRIPLOD.every) return; STRIPLOD.t = now;
+    if (mode === 'auto') {
+      const H = (renderer && renderer.domElement && renderer.domElement.height) || 1080;
+      STRIPLOD.k = Math.max(1, H / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)) / STRIPLOD.refPx);
+      STRIPLOD.far = STRIPLOD.auto * STRIPLOD.k; STRIPLOD.hyst = STRIPLOD.far * 0.1;
+    } else { STRIPLOD.far = STRIPLOD.near; STRIPLOD.hyst = 80; }
     let n = 0;
     for (const pm of STRIPLOD.meshes) {
       const L = pm.userData.stripLod;
@@ -8697,7 +8713,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
       const d = on ? stripBoxDist(L.a, eye.x, eye.z) : 0, isFar = pm.geometry === L.far && !!L.far;
       const want = on && (isFar ? d > STRIPLOD.far - STRIPLOD.hyst : d > STRIPLOD.far);
-      if (want && !isFar && !L.no) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
+      if (want && !isFar && !L.no && stripLodUp(L)) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
       else if (!want && isFar) { pm.geometry = L.near; STRIPLOD.swaps++; }
       if (pm.geometry === L.far && L.far) n++;
     }
@@ -8855,6 +8871,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           liftAt: SP.lift ? PAV.liftOver(premisesR.pavedAt, a.id) : null });   // G2115: no lift over another pavement
         const pgeo = coarse ? PAV.stripGeometry(THREE, Object.assign({}, sd, { refine: false, refineMin: 0, refineMinV: 0 })) : stripGeoOf(a, SP, sd);
         if (coarse) STRIPW.coarse++;
+        const farRaw = coarse || !PAV.stripCoarse ? null : PAV.stripCoarse(THREE, sd, pgeo);   // (AFB39: before make() drops what the table does not carry)
         const lib = pavLib(PAV.keysFor([RS.cls]));
         const marks = RS.marks === 'none' ? { rects: [], segs: [] } : PAV.marksOf(siteRunway(a), sitePaintStrip);
         // G664: the side is cut per pixel over every other strip's surface (the game's strips never had the
@@ -8868,7 +8885,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           micro: typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.glslRow ? STRIP_MICRO.glslRow(a.id) : null });   // DIRT-STRIP: a bumpy strip's puddles
         const pm = new THREE.Mesh(pgeo, pmat); pm.renderOrder = 1.99 + Math.min(19, rank) * 0.0005; pm.receiveShadow = true; pm.name = 'pavement:' + a.id; pm.userData.pavMat = true;
         scene.add(keep(pm));
-        if (!coarse) stripLodAdd(pm, a, sd);   // PAV-FAR-LOD: the far form on demand (gfx 'pavlod')
+        if (!coarse) stripLodAdd(pm, a, sd, farRaw);   // PAV-FAR-LOD: the far form (gfx 'pavlod')
         // (SNOW-MUD LADDER) a weather strip's rung drawn: its colour, its film and (bumpy) its worn relief follow the soil - wxGroundFrame
         if (LKp.wx) wxGroundAdd({ id: a.id, code: +LKp.surface, cls: RS.cls, part: (pgeo.userData && pgeo.userData.pavRow) || pmat, geo: pgeo });
         geo.dispose();

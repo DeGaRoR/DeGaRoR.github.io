@@ -445,20 +445,46 @@ const PAVEMENT = (() => {
     return out;
   }
   const memo2 = f => { const M = new Map(); return (a, b) => { const k = a + ',' + b; let y = M.get(k); if (y === undefined) { y = f(a, b); M.set(k, y); } return y; }; };
-  function stripGeometry(THREE, o) {
-    const cls = CLASSES.indexOf(o.cls || 'concrete'), seed = o.seed || 0, shW = o.shoulderW !== undefined ? o.shoulderW : 12;
-    const lift = o.lift !== undefined ? o.lift : 0.07, resU = o.resU || 6, resV = o.resV || 3;
-    const band = o.band !== undefined ? o.band : CLASS_DEF[CLASSES[cls]].band, fadeW = o.fadeW !== undefined ? o.fadeW : R.fadeW;
-    const F = stripFrame(o), halfL = F.halfL, halfW = F.halfW, len = o.len;
-    let V = rowsAcross(halfW, shW, band, fadeW, resV, o.sinkD0 !== undefined && o.sinkD0 !== null ? SINK.liftIn : 0);
+  // a strip's own stations along (U) and across (V), before any is inserted: stripGeometry starts from them, stripCoarse returns to them
+  function stripStations(o) {
+    const cls = CLASSES.indexOf(o.cls || 'concrete'), shW = o.shoulderW !== undefined ? o.shoulderW : 12, resU = o.resU || 6, resV = o.resV || 3;
+    const band = o.band !== undefined ? o.band : CLASS_DEF[CLASSES[cls]].band, fadeW = o.fadeW !== undefined ? o.fadeW : R.fadeW, halfW = stripFrame(o).halfW, len = o.len;
+    const V = rowsAcross(halfW, shW, band, fadeW, resV, o.sinkD0 !== undefined && o.sinkD0 !== null ? SINK.liftIn : 0);
     const nu = Math.max(2, Math.ceil((len + 2 * shW) / resU));
-    let U = []; for (let i = 0; i <= nu; i++) U.push(-shW + (len + 2 * shW) * i / nu);
+    const U = []; for (let i = 0; i <= nu; i++) U.push(-shW + (len + 2 * shW) * i / nu);
     // the pavement's own ends pinned too (u = 0 and u = len rows) - and (G2115) where the lift ends inside each, as rowsAcross
     // pins it inside the sides (G1001's inPin): the ends' 7 cm fell to 0 over the first 6 m row, not SINK.liftIn (tw_ski: +52 mm
     // 1.5 m inside its start, +14 at 4 m)
     const pinU = [0, len].concat(o.sinkD0 !== undefined && o.sinkD0 !== null && SINK.liftIn < len / 2 ? [SINK.liftIn, len - SINK.liftIn] : []);
     for (const p of pinU) if (!U.some(x => Math.abs(x - p) < 1e-6)) U.push(p);
     U.sort((a, b) => a - b);
+    return { U, V };
+  }
+  // (AFB39, 10 Dec 2026) THE COARSE FORM OUT OF THE REFINED ONE: refineAxis only inserts stations, so a refined strip holds every
+  // vertex of its unrefined form. Picked out of its arrays (g as stripGeometry or stripUnpack made it), the result is what
+  // stripGeometry gives with the refinement off, byte for byte, and no ground is read: built from the ground on the page, one
+  // far strip cost up to seconds where its rasters were cold. null when a station is not there (the caller builds it)
+  function stripCoarse(THREE, o, g) {
+    const S = stripStations(o), nV = g.userData.pav.rows, nU = g.userData.pav.cols, pv = g.attributes.aPav.array;
+    const pick = (A, n, at) => { const r = []; let i = 0; for (const a of A) { const f = Math.fround(a); while (i < n && at(i) !== f) i++; if (i === n) return null; r.push(i++); } return r; };
+    const I = pick(S.U, nU, i => pv[i * nV * 4]), J = pick(S.V, nV, j => pv[j * 4 + 1]); if (!I || !J) return null;
+    const mU = I.length, mV = J.length, n = mU * mV, c = new THREE.BufferGeometry();
+    for (const [k, s] of STRIP_ATTR) {
+      const a = g.attributes[k].array, b = new Float32Array(n * s); let q = 0;
+      for (const i of I) for (const j of J) { const e = (i * nV + j) * s; for (let t = 0; t < s; t++) b[q++] = a[e + t]; }
+      c.setAttribute(k, new THREE.BufferAttribute(b, s));
+    }
+    const idx = new (n > 65535 ? Uint32Array : Uint16Array)((mU - 1) * (mV - 1) * 6); let q = 0;
+    for (let i = 0; i < mU - 1; i++) for (let j = 0; j < mV - 1; j++) { const a = i * mV + j, b = a + mV; idx[q++] = a; idx[q++] = b; idx[q++] = a + 1; idx[q++] = a + 1; idx[q++] = b; idx[q++] = b + 1; }
+    c.setIndex(new THREE.BufferAttribute(idx, 1)); c.computeVertexNormals(); c.computeBoundingSphere();
+    c.userData.pav = Object.assign({}, g.userData.pav, { rows: mV, cols: mU });
+    return c;
+  }
+  function stripGeometry(THREE, o) {
+    const cls = CLASSES.indexOf(o.cls || 'concrete'), seed = o.seed || 0, shW = o.shoulderW !== undefined ? o.shoulderW : 12;
+    const lift = o.lift !== undefined ? o.lift : 0.07;
+    const F = stripFrame(o), halfL = F.halfL, halfW = F.halfW, len = o.len;
+    let { U, V } = stripStations(o);
     let refinedHeight = null;
     if (o.heightAt && o.sinkD0 !== undefined && o.sinkD0 !== null && o.refine !== false) {   // G2115: the rows where the ground curves
       const H = memo2((u, v) => { const w = F.toWorld(u, v); return o.heightAt(w[0], w[1]); }), Hv = (v, u) => H(u, v);
@@ -2932,7 +2958,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    stripGeometry, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    stripGeometry, stripCoarse, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },

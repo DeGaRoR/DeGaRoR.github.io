@@ -204,10 +204,12 @@
         { v: 'phone', label: 'near', why: 'the dense lawn to 12 m only: the lightest of the three' },
         { v: 'off',   label: 'off', why: 'no cards: the short grass tufts of the ground cover row, or bare ground where that row is off' } ] },
     // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec, the w15 bench: the strips' ribbons 5.4 M triangles at the taxi). A FREE row, no preset
-    // sets it, 'full' (today) by default; 'coarse' draws a strip past ~900 m on its unrefined rows (render_world STRIPLOD),
-    // live - nothing reloads. The strip you stand on and the wheels never change.
-    { k: 'pavlod', label: 'far strips', free: true, def: 'full', steps: [
-        { v: 'full',   label: 'full', why: 'every strip’s surface at its full relief at any distance (today)' },
+    // sets it; 'coarse' draws a strip past ~900 m on its unrefined rows (render_world STRIPLOD), live - nothing reloads. The strip
+    // you stand on and the wheels never change. 'auto' by default (AFB39, A0 10 Dec): the same, only past the distance where it
+    // cannot be seen (2.5 km, further when the view is zoomed in)
+    { k: 'pavlod', label: 'far strips', free: true, def: 'auto', steps: [
+        { v: 'auto',   label: 'auto', why: 'full relief wherever you could see it; only strips kilometres away are drawn simpler' },
+        { v: 'full',   label: 'full', why: 'every strip’s surface at its full relief at any distance' },
         { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m drawn on its coarse rows (its bumps and ruts flattened, its colours and marks the same): fewer triangles far off' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
@@ -442,7 +444,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 13, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -502,6 +504,9 @@
       // and (the user 10 Dec: "keep 50% resolution on the phone setting, and only for this one please") a player ON 0 Phone takes its 50 %;
       // a custom mix keeps its own scale
       if (v && !(v.pv >= 13)) { if ('lawn' in v) v.lawn = 'auto'; if (v.preset === 'laptop') v.scale = PRESETS.laptop.scale; v.pv = 13; }
+      // pv 13 -> 14 (AFB39, A0 10 Dec): a saved far strips 'full' was the old default (every save writes the free rows), not a pick -
+      // it takes 'auto' once; a saved 'coarse' is the player's and stays, and so does a 'full' picked from now on
+      if (v && !(v.pv >= 14)) { if (v.pavlod === 'full') v.pavlod = 'auto'; v.pv = 14; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back

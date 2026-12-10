@@ -215,11 +215,16 @@ console.log('GATE GFX');
   ok(keys.includes('ctlstrip') && G.OPTIONS.find(o => o.k === 'ctlstrip').free && G.get().ctlstrip === 'on' &&
      Object.keys(G.PRESETS).every(p => !('ctlstrip' in G.PRESETS[p])),
      'the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)');
-  // PAV-FAR-LOD (A0 9 Dec): the far strips' row - free, 'full' (today) by default, set by no preset, in the terrain fold
-  ok(keys.includes('pavlod') && G.OPTIONS.find(o => o.k === 'pavlod').free && G.get().pavlod === 'full' &&
-     G.OPTIONS.find(o => o.k === 'pavlod').steps.map(x => x.v).join(',') === 'full,coarse' &&
+  // PAV-FAR-LOD (A0 9 Dec): the far strips' row - free, set by no preset, in the terrain fold. RE-STATED 10 Dec 2026 (AFB39, A0's
+  // ruling on map rev 39's 5 M strip triangles): 'auto' by default - coarse only past the distance where it cannot be seen
+  ok(keys.includes('pavlod') && G.OPTIONS.find(o => o.k === 'pavlod').free && G.get().pavlod === 'auto' &&
+     G.OPTIONS.find(o => o.k === 'pavlod').steps.map(x => x.v).join(',') === 'auto,full,coarse' &&
      Object.keys(G.PRESETS).every(p => !('pavlod' in G.PRESETS[p])),
-     'the far strips: a free row, full (today) by default, set by no preset (PAV-FAR-LOD)');
+     'the far strips: a free row, auto by default, full and coarse still there, set by no preset (PAV-FAR-LOD, AFB39)');
+  { const far = (pv, p) => boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, G.PRESETS.gamer, { preset: 'gamer', pv, pavlod: p })) }).GFX.get();
+    const a = far(13, 'full'), b = far(13, 'coarse'), c = far(14, 'full');
+    ok(a.pavlod === 'auto' && a.pv >= 14 && a.preset === 'gamer' && b.pavlod === 'coarse' && c.pavlod === 'full',
+       `...a 'full' saved at pv 13 was the old default and takes auto (${a.pavlod}), a saved coarse stays (${b.pavlod}), a 'full' picked from pv 14 on stays (${c.pavlod})`); }
   ok(G.GROUPS[0].rows.slice(0, 3).join() === 'fps,scale,aa', 'performance carries the frame rate, the scale and the smoothing (the preset heads it)');
   const collect = grouped => {
     const got = { rows: [], pills: [], secs: [] };
