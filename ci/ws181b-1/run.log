@@ -37,3 +37,16 @@ wall               1.0 s  (jobs 4)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T07:39:10Z
+===== 4/7 2026-12-10T07:39:13Z node flyDiy/tools/run_gates.js --no-build --only=WATER
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+
+──────── summary ────────
+WATER     PASS    15.3 s
+total             15.3 s
+wall              15.3 s  (jobs 4)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T07:39:28Z
