@@ -2486,7 +2486,13 @@ function makePilot(sim, def, world, opts) {
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
               : (ap.phase === 'LINEUP' && trike && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
+              // LINEUP-LOOK (the user, 10 Dec, the Beaver at Plateau: "it fails lining up correctly on most strip after arrival"): ...AND SO
+              // DOES EVERY TAILDRAGGER'S. lookC is the CRUISE's, 8 x VCruise (62_gen_aero): 489 m on the Beaver, so 23.5 m off the
+              // centreline it asked for 2.7 deg, drove beside it with the rudder at rest and timed out at 120 s still 22 m off. The
+              // look is the wheels': lineupLookK x the circle they steer at the line-up's 0.45 of rudder (RgMin is at 0.85)
+              : (ap.phase === 'LINEUP' && !trike && !sim.hydro && isFinite(RgMin)) ? Math.min(lookC, (A.lineupLookK ?? 1.2) * RgMin * 0.85 / 0.45)
               : lookC;
+      if (ap.phase === 'LINEUP') ap.lineupLook = L;   // (read by GATE TDLINE: the intercept it asks)
       const fx = ap.dirX * L, fz = -sCr;
       tx = fx * F.ux - fz * F.uz; tz = fx * F.uz + fz * F.ux;
       const l = Math.hypot(tx, tz); tx /= l; tz /= l;
@@ -3065,8 +3071,13 @@ function makePilot(sim, def, world, opts) {
           { const tws = sim.out && sim.out.twState;
             // (GEAR-TAXI a7: and a LIGHT lockable's locked wheel too - the pin in, the corners are the brakes')
             if (tws && (tws[0] === 1 || tws[1] === 1 || (TWLK && (tws[0] === 2 || tws[1] === 2) && (sim.totalM || 0) <= (A.twLockHeavyM ?? 3000))) && !BX.on)
+            {
+              // (WS-151: YAW_R above - THE TAXIWAY'S ONLY, 10 Dec: in the line-up's turn it halved the DC-3's inside brake and
+              // damped the swing threefold, 22-27 m round against 9, and its merge timed out at 120 s)
+              const yr = piv || ap.phase === 'LINEUP' ? 1 : YAW_R;
               c.brakeD = Math.max(-SERVO_GAINS.brakeCastMax, Math.min(SERVO_GAINS.brakeCastMax,
-                SERVO_GAINS.brakeCastK / YAW_R * (SEL.dr - SERVO_GAINS.brakeCastD * YAW_R ** 1.6 * SV.eR) / 0.85)); }   // (WS-151: YAW_R above)
+                SERVO_GAINS.brakeCastK / yr * (SEL.dr - SERVO_GAINS.brakeCastD * yr ** 1.6 * SV.eR) / 0.85));
+            } }
           break;
         case 'NONE': c.dr = 0; c.da = 0; break;
         default: break;
@@ -3853,7 +3864,11 @@ function makePilot(sim, def, world, opts) {
       const rT = near ? 0.12 : 0.35;
       // (a tricycle's at 0.6 at most: at 0.75 the C172 swung 5.4 m, at 0.6 4.3 m - scratch trk)
       // (G3480: an airframe whose wheels steer past 13 m - the 8.5 t DC-3 turned 36 deg in 30 s on 0.75 - to full power)
-      if (slow) piv.thr = clamp(piv.thr + (r < rT ? 0.15 : -0.30) * dt, 0.15, A.pivotThrMax ?? (trike ? 0.60 : RgMin > (A.taxiBsRg ?? 13) ? 1.0 : 0.75));
+      // PIVOT-STUCK (10 Dec, the Stearman's left turns at HOME and Plateau: 60 s on 0.75 and the inside brake, 0.0 m): a taildragger that
+      // has stood 2 s at its power limit without turning gets the rest of the power (and the stick forward, below)
+      const thrMx = A.pivotThrMax ?? (trike ? 0.60 : RgMin > (A.taxiBsRg ?? 13) || (piv.stuckT || 0) > 2 ? 1.0 : 0.75);
+      if (!trike && !near && slow && r < 0.03 && Vg < 0.3 && piv.thr >= 0.74) piv.stuckT = (piv.stuckT || 0) + dt;
+      if (slow) piv.thr = clamp(piv.thr + (r < rT ? 0.15 : -0.30) * dt, 0.15, thrMx);
       const noseDown = thRest != null && th < thRest - 0.10;      // the tail coming up: no power
       // G1949: ON THE HEADING (within the 9 deg the end asks) the power stays off and the brakes stop it - a burst
       // there kept the Cub creeping at 1.2 m/s, never 'done', 6 m along a teardrop's diagonal (ISLAND-TOUR, Jumbo Mine)
@@ -3864,7 +3879,15 @@ function makePilot(sim, def, world, opts) {
       const k = near ? clamp(Math.abs(err) / 0.45, 0.25, 1) : 1;
       // the SIGN: e > 0 (the target at a larger atan2(z, x) angle) is turned by NEGATIVE rudder - groundSteer's
       // own -kP x e - and the differential brake turns the aeroplane the way the rudder of its sign does (G1938)
-      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : 0, thr });
+      // PIVOT-BREAKOUT (the user, 10 Dec, the Beaver's 180s at Plateau and Fishing Village, 24 m across): A STEERED TAIL WHEEL THAT
+      // HAS NOT BROKEN OUT DRIVES A CIRCLE, IT DOES NOT PIVOT. Linked at ~30 deg (30_solver twLine: the pawl lets go past TW_SCOTT.arc,
+      // 35) the Beaver went round on 12 m at full power; broken out the same turn takes 4 m. To the left the prop wash breaks
+      // it out in 0.4 s, to the right it took 10 s or never did. The stick eased forward takes the weight off the tail: 1.3 s, 4.1 m
+      // (scratch bvr/piv.js). Only once the aeroplane has rolled linked for pivLinkS, never with the tail already light (noseDown)
+      const twst = sim.out && sim.out.twState;
+      if (TWK === 1 && twst && twst[0] === 0 && (Vg > 0.3 || (piv.stuckT || 0) > 2)) piv.linkT = (piv.linkT || 0) + dt; else if (twst && twst[0] === 1) piv.linkT = 0;
+      const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 0.5);
+      engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : ease ? (A.pivDeFwd ?? -0.3) : 0, thr });
       c.brakeD = slow ? -sg * k : 0;
       c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
       c.da = groundAil(0, 0.25);
@@ -4451,8 +4474,8 @@ function makePilot(sim, def, world, opts) {
         ap.trackHold = true;
         const holdEnd = !trike && !sim.hydro && ap.stopAfterLineup;   // (below)
         setStatus('lining up on the centreline', [
-          cond('off centre', Math.abs(sCr), holdEnd ? 2.5 : 8, Math.abs(sCr) < (holdEnd ? 2.5 : 8), 'm'),
-          cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), holdEnd ? 6 : 9, alig > (holdEnd ? 0.9945 : 0.988), 'deg')]);
+          cond('off centre', Math.abs(sCr), holdEnd ? 2 : 8, Math.abs(sCr) < (holdEnd ? 2 : 8), 'm'),
+          cond('aligned', Math.round(Math.acos(clamp(alig, -1, 1)) * 57.3), holdEnd ? 4 : 9, alig > (holdEnd ? 0.99756 : 0.988), 'deg')]);
         // G1949: A TRICYCLE THAT TURNED ON A SHORT STRIP walks on along it back to the centreline (2.4 m/s, a 20 m look)
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
@@ -4461,7 +4484,7 @@ function makePilot(sim, def, world, opts) {
         // twice (LINEUP>STOP>HOLD x2, DESTTO store:cub), and rolled on holdN 2's 18 deg - the taxi's roll 7.9 deg off the skip's (GATE LINEUP C)
         // (Not on the water: the float Cessna held to it re-planned twice and water-taxied 2309 m before its roll, 81 m without - DESTTO ltd:floats)
         if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
-            : holdEnd ? (alig > 0.9945 && Math.abs(sCr) < 2.5 && Math.abs(eR) < 0.15)
+            : holdEnd ? (alig > 0.99756 && Math.abs(sCr) < 2 && Math.abs(eR) < 0.15)   // (4 deg, 2 m, 10 Dec: INSIDE HOLD's `lined`, the stop still to come)
                        : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
