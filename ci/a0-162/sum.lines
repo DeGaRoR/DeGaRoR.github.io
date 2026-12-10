@@ -16,3 +16,4 @@ BUILD FAIL (1)
      master FAIL-line: BUILD     FAIL     4.5 s
      master FAIL-line: BATTERY: FAIL — never deliver red.
 UISMOKE PASS
+CTXRESTORE PASS
