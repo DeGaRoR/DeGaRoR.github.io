@@ -2926,9 +2926,9 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // and the parts' draw order stay; only the INDEX is composed: chunks of CH stations, the full triangles within `near`
   // metres of the eye, past it every second station on the rows that carry the shape (the sides, the edge, where the edge's
   // lift ends, the centre, and none further apart than GAP). Colours, marks and edges are per pixel off aPav (linear across),
-  // so they do not change. Composed again when the eye has moved `move` metres. The wheels read terrainH, never a mesh.
+  // so they do not change. Looked at again when the eye has moved `move` metres. The wheels read terrainH, never a mesh.
   // Graphics > terrain > 'far strips and roads' (pavlod): 'full' puts the full index back.
-  const ROADLOD = { near: 450, move: 40, every: 250, CH: 32, GAP: 1.6, set: new Set(), tris: 0, full: 0, composed: 0, ms: 0 };
+  const ROADLOD = { near: 450, move: 40, every: 250, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
   function roadLod(THREE, g) {
     const G = g.userData.pavGrids; if (!G || !g.index) return null;
     const I = g.index.array, P = g.attributes.position.array, A = g.attributes.aPav.array, ch = [], far = [];
@@ -2960,15 +2960,19 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const L of ROADLOD.set) {
       if (!on) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } continue; }
       if (L.on && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
-      const near = c => Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < ROADLOD.near;
-      let n = 0; for (const c of L.ch) { c.n = near(c); n += c.n ? c.e - c.s : c.f1 - c.f0; }
-      if (!L.attr || L.attr.array.length < n) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(Math.min(L.full.length, Math.ceil(n * 1.5))), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); }
-      const O = L.attr.array; let w = 0;
-      for (const c of L.ch) { const part = c.n ? L.full.subarray(c.s, c.e) : L.far.subarray(c.f0, c.f1); O.set(part, w); w += part.length; }
-      if (L.attr.clearUpdateRanges) { L.attr.clearUpdateRanges(); L.attr.addUpdateRange(0, w); }
-      L.attr.needsUpdate = true; if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, w);
-      L.on = true; L.x = eye.x; L.y = eye.y; L.z = eye.z;
-      ROADLOD.tris = w / 3; ROADLOD.full = L.full.length / 3; ROADLOD.composed++; ROADLOD.ms = Math.max(ROADLOD.ms, performance.now() - now);
+      // THE LAYOUT: every chunk's far triangles in their own place, the near chunks' full triangles after them. A chunk that comes near
+      // has its far place zeroed (no triangle), one that leaves has it back - so a move sends those places and the near part alone
+      // (the far roads, ~10 MB, stay on the card), and nothing at all when no chunk changed side
+      L.x = eye.x; L.y = eye.y; L.z = eye.z;
+      const flip = []; let n = 0;
+      for (const c of L.ch) { const v = Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < ROADLOD.near; if (v !== c.n) { c.n = v; flip.push(c); } if (v) n += c.e - c.s; }
+      const F = L.far.length, all = !L.attr || L.attr.array.length < F + n;
+      if (all) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(F + Math.max(ROADLOD.room, Math.ceil(n * 1.5))), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); L.attr.array.set(L.far); }
+      const O = L.attr.array, send = (at, k) => { if (!all && k && L.attr.addUpdateRange) L.attr.addUpdateRange(at, k); ROADLOD.sent += k; };
+      for (const c of all ? L.ch : flip) { if (c.n) O.fill(0, c.f0, c.f1); else if (!all) O.set(L.far.subarray(c.f0, c.f1), c.f0); if (!all) send(c.f0, c.f1 - c.f0); }
+      if (all || flip.length) { let w = F; for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } L.w = w; send(F, w - F); L.attr.needsUpdate = true; ROADLOD.composed++; }
+      if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
+      ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3; ROADLOD.ms = Math.max(ROADLOD.ms, performance.now() - now);
     }
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
