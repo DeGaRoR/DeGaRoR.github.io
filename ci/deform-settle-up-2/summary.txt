@@ -4,7 +4,22 @@
   FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.070 m/s)
   FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
 GATE DMGSETTLE: FAIL
+=== CMD 2026-12-10T08:16:34Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=STOL,SIMWORKER,GEN,LIVERYSET ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.23 km/h, Vs0 78.64, TO 407 m)
+GATE STOL: FAIL
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE LIVERYSET: PASS
+GATE SIMWORKER: PASS
 
 # parsed table (ID STATUS | first failing line)
+STOL FAIL | FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =,
+GEN PASS
+LIVERYSET PASS
+SIMWORKER PASS
 DMGSETTLE FAIL (direct)  | FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.070 m/s)
 === CMD exit=0 2026-12-10T08:14:47Z
+=== CMD exit=0 2026-12-10T08:16:34Z
+BATTERY: FAIL — never deliver red.
