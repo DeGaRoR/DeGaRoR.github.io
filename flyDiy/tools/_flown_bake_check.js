@@ -480,9 +480,23 @@ check(list.length === 7 && list.filter(e => e.at).length === 2 && list.some(e =>
   const atRest = o2.meshes[0].material === inMat && o2.meshes[0].visible && k1.parent === null && !k1.visible && k1.material === live && FB.FB_FADE.value === 0 && FB.FB.hyT === 0;
   // (train 52: G2970's crowdStop(false) now opens enterGarage - the rest is still early on the way back; what is held is
   // that it comes after parkedFlush, a few statements in, not that parkedFlush is the very first line)
-  check(inBand && keptNoRest && atRest && /function enterGarage\(\) \{[^}]{0,240}?parkedFlush\(\);[\s\S]{0,400}?FLOWN_BAKE\.rest\(\)/.test(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8')) && FB.FB.hyA === 1.0 && FB.FB.hyB === 1.25,
+  // (REDS 10 Dec: the ORDER is read, on the code without its comments, not a count of characters: WS-174's wreck and WS-258's
+  // scene each put a call with its comment ahead of parkedFlush and the old window of 240 was full. Held: parkedFlush, then
+  // the rest as a statement of its own, both before enterGarage's first setAircraft, no block opened and no return before them)
+  const restLine = '\n    if (window.FLOWN_BAKE && FLOWN_BAKE.rest) FLOWN_BAKE.rest();';
+  const wayBack = app => { const a = app.indexOf('\n  function enterGarage() {'), b = app.indexOf('\n  }', a + 1); if (a < 0 || b < 0) return false;
+    const q = app.slice(app.indexOf('{', a) + 1, b).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+    const p = q.indexOf('\n    parkedFlush();'), r = q.indexOf(restLine), set = q.indexOf('setAircraft(');
+    return p >= 0 && r > p && set > r && !/[{}]|\breturn\b/.test(q.slice(0, r)); };
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8').replace(/\r/g, ''), a0 = appSrc.indexOf('\n  function enterGarage() {');
+  const inWay = (x, y) => appSrc.slice(0, a0) + appSrc.slice(a0).replace(x, () => y), gone = inWay(restLine, '');
+  const inGone = (x, y) => gone.slice(0, a0) + gone.slice(a0).replace(x, () => y);
+  const wayOk = wayBack(appSrc), wayMut = [gone, inGone('\n    parkedFlush();', restLine + '\n    parkedFlush();'), inGone('\n    sandboxWideRoom();', restLine + '\n    sandboxWideRoom();'),
+    inWay(restLine, restLine.replace('if', '// if'))].map((m, i) => m !== appSrc && (i === 0 || i === 3 || m !== gone) && !wayBack(m));
+  check(wayMut.every(Boolean), '8 G1490 ...and the order is really read: the rest gone, ahead of parkedFlush, after setAircraft or commented out is seen', JSON.stringify(wayMut));
+  check(inBand && keptNoRest && atRest && wayOk && FB.FB.hyA === 1.0 && FB.FB.hyB === 1.25,
     '8 G1490 the way back (enterGarage) puts the flown model at rest: the folds on their own baked material, the live meshes parked, t 0 (?fbake=norest the A/B); the band 1.0-1.25 (G1325)',
-    JSON.stringify({ inBand, keptNoRest, atRest, hyA: FB.FB.hyA, hyB: FB.FB.hyB }));
+    JSON.stringify({ inBand, keptNoRest, atRest, wayOk, hyA: FB.FB.hyA, hyB: FB.FB.hyB }));
   // G1493: the live AEROSKIN / AEROGLASS programs on a SKINNED mesh (C4b's moving folds, the hybrid's views on them) take the
   // craft position after skinning - before, a control surface read its decals pivot-shifted (the cheat line on the flaps);
   // a plain program's text is untouched (no program cache miss)

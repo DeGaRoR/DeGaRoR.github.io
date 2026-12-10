@@ -198,10 +198,10 @@
     // A FREE ROW (the desktop presets stay as train 31 shipped them - GATE GFX 10, the user's rule): 'auto' picks the rung by the
     // preset (LAWN_OF), a player's own pick is kept
     { k: 'lawn', label: 'mown grass', free: true, def: 'auto', steps: [
-        { v: 'auto',  label: 'auto', why: 'by the graphics preset: dense on ultra, off on every other (the user 8-9 Dec: an advanced option) - pick dense, lawn or near here' },
-        { v: 'D',     label: 'dense', why: 'cards 10 cm tall, 300 a square metre, to 20 m: the lawn at its best (gamer, ultra)' },
-        { v: 'B',     label: 'lawn', why: 'cards 8 cm tall, 150 a square metre, to 40 m: a little lighter, farther (current, retro)' },
-        { v: 'phone', label: 'near', why: 'the dense lawn to 12 m only: the phone\u2019s and the laptop\u2019s' },
+        { v: 'auto',  label: 'auto', why: 'by the graphics preset: dense on ultra, off on every other and on a custom mix - pick dense, lawn or near here' },
+        { v: 'D',     label: 'dense', why: 'cards 10 cm tall, 300 a square metre, to 20 m: the lawn at its best (ultra)' },
+        { v: 'B',     label: 'lawn', why: 'cards 8 cm tall, 150 a square metre, to 40 m: a little lighter, farther' },
+        { v: 'phone', label: 'near', why: 'the dense lawn to 12 m only: the lightest of the three' },
         { v: 'off',   label: 'off', why: 'no cards: the short grass tufts of the ground cover row, or bare ground where that row is off' } ] },
     // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec, the w15 bench: the strips' ribbons 5.4 M triangles at the taxi). A FREE row, no preset
     // sets it, 'full' (today) by default; 'coarse' draws a strip past ~900 m on its unrefined rows (render_world STRIPLOD),
@@ -349,6 +349,8 @@
   const COLOUR = { lighting: 'sunset', tone: 'cineon', exposure: 1, colour: 'managed' };
   const PRESETS = {
     // USER 4 Dec: full render scale, plain terrain below current, and clouds on every preset except laptop.
+    // USER 10 Dec: "keep 50% resolution on the phone setting, and only for this one please": laptop (0 Phone) flies at 0.5, 1 to 5 stay at 1;
+    // the garage is drawn at 1 on every preset (app.js GARAGE_FULL)
     // THE LADDER 0-5 (the user 9 Dec, on PERF-LEAD's ladder page https://claude.ai/artifact/V4rZVUh6eHE8iRe8JETtmQ: "this should
     // be implemented right now", with the user's own changes): the rungs are numbered - laptop = 0 Phone, potato = 1 Laptop (the ids
     // stay: a saved choice keeps its rung), retro 2, current 3, gamer 4, ultra 5 ("on ultra we put everything to the max").
@@ -361,7 +363,7 @@
     //    auto exposure stay off
     //  - water: simple on 0-2, auto (the reflection over the water, faded with height) on 3-4, full on 5 (the 'water' screen row)
     //  - ultra draws to full distance; the mown lawn is ultra's alone (LAWN_OF)
-    laptop:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'off',   density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'off',  water: 'simple', mirror: 'off' },  COLOUR, POST_OFF),
+    laptop:  Object.assign({ ground: 'plain', scale: 0.5, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'off',   density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'off',  water: 'simple', mirror: 'off' },  COLOUR, POST_OFF),
     potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'msaa4', density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_BLOOM),
     retro:   Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
     current: Object.assign({ ground: 'lean',  scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
@@ -428,7 +430,7 @@
   const DEFAULT = 'gamer';
   const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
   const PRESET_WHY = {
-    laptop:  '0 Phone - phones, Intel HD / UHD, AMD integrated: plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
+    laptop:  '0 Phone - phones, Intel HD / UHD, AMD integrated: half resolution in flight, plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
     potato:  '1 Laptop - Iris Xe, GTX 600-900, GT / MX: plain ground, scattered clouds, soft AA and the bloom',
     retro:   '2 Retro - GTX 1060 / RX 580 class: plain ground, near trees and near shadows, the mist on the land, bloom and sun rays',
     current: '3 Current - RTX 3060 class: lean ground textures and ground cover, near shadows, smooth AA, water reflections',
@@ -440,7 +442,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 12, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 13, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -494,6 +496,12 @@
         if (Object.hasOwn(PRESETS, v.preset)) Object.assign(v, PRESETS[v.preset]);
         v.pv = 12;
       }
+      // pv 12 -> 13 (the user 10 Dec: "get rid of the dense mown grass, we said none of it apart from ultra"): a saved mown grass pick
+      // goes back to 'auto' once, on every preset and mix (the row is free, so the ladder's change never reached it); nothing else
+      // moves. One picked from now on (pv 13) is the player's own and stays
+      // and (the user 10 Dec: "keep 50% resolution on the phone setting, and only for this one please") a player ON 0 Phone takes its 50 %;
+      // a custom mix keeps its own scale
+      if (v && !(v.pv >= 13)) { if ('lawn' in v) v.lawn = 'auto'; if (v.preset === 'laptop') v.scale = PRESETS.laptop.scale; v.pv = 13; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back
@@ -540,7 +548,7 @@
     B:     { off: false, dens: 150, cutH: 0.08, reach: 40, near: 10, cell: 8, block: 4, lean: 1 },
     phone: { off: false, dens: 300, cutH: 0.10, reach: 12, near: 4, cell: 4, block: 8, lean: 1 },
     off:   { off: true } };
-  // 'auto': the rung by the preset (the user 17 Nov: "D -> B -> phone"; a custom mix takes its build preset's)
+  // 'auto': the rung by the preset (the user 17 Nov: "D -> B -> phone"); a custom mix has none, one built on ultra too (the user 10 Dec: "none of it apart from ultra")
   // (potato / laptop - the phones - 'off': the 12:40 slot 17 Nov - on their PLAIN ground the cards take the textured ground's colour,
   //  pale and pixelated against the olive, with a hard line at 12 m; owed to perf week: the cards in the plain ground's colour)
   // LADDER-1 (the user 8 Dec: "mown grass = advanced option, not a default rung"; 9 Dec: "turn it on for the ultra"): 'auto' is
@@ -582,7 +590,7 @@
     // 20 m on 4 m cells (a cell's build stays small at that density); B: 8 cm, 150 / m2 to 40 m on 8 m cells; phone: D's look to 12 m;
     // off: none (the field then keeps the cut ground's tufts). The field replants with it (it leaves the cut ground to the lawn)
     const lwn = W.TREE_FILL && W.TREE_FILL.lawn ? W.TREE_FILL.lawn() : null;
-    const rung = S.lawn === 'auto' || !S.lawn ? (LAWN_OF[S.preset] || LAWN_OF[S.build] || 'B') : S.lawn;
+    const rung = S.lawn === 'auto' || !S.lawn ? (LAWN_OF[S.preset] || 'off') : S.lawn;
     if (lwn && lwn.set && applied.lawn !== rung) {
       const L = LAWN_LADDER[rung], on = () => !!(lwn.get().on && !lwn.get().off), was = on();
       // (the field replants only when the lawn turns on or off - it leaves the cut ground to it; a replant at every apply was the

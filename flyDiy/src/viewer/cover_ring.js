@@ -623,6 +623,7 @@ var COVER_RING = (() => {
                   sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + String.fromCharCode(10) + 'varying float vRockY; uniform float uCut;')
                     .replace('#include <map_fragment>', 'if (vRockY < uCut) discard;' + String.fromCharCode(10) + '#include <map_fragment>'); };
               }
+              mat.userData.still = true;   // a rock or debris does not sway (trees.js windOf)
               LEAF.fadeHook(mat, ROCKS ? FSET : null); if (place.cut > 0) mat.customProgramCacheKey = () => 'fade-rockcut';   // (the rocks' ring: its own fade set)
               if (c.kind === 'rock') rockSkin(mat);
               if (ROCKS) mat.userData.progOwner = 'scenery / alpine rocks / scatter';   // (PERF-TRACE's program registry)   // (17 Nov: the rock ring's boulder skin, when it runs - below)
@@ -1036,9 +1037,17 @@ var COVER_RING = (() => {
       bm.setVisibleAt(id, v); bm.userData.nVis += v ? 1 : -1;
       const on = bm.userData.nVis > 0; if (bm.visible !== on) bm.visible = on;
     }
+    // COVER-BLACK (10 Dec): a batch holds the shapes castOf gave it WHEN IT WAS MADE. A shadow limit moved (cover lean <-> full, so Current
+    // <-> Gamer in flight) sends a plant to the other batch, which never had its shape: three then read an undefined range every frame and
+    // the whole world stayed black. So set() throws the emptied batches away when a limit moves (CAST_KEYS), and the next plant makes them
+    // anew. The guard: a shape a batch does not hold is left out (STAT.noShape, said once), never drawn - one plant, not the picture
+    const CAST_KEYS = ['castMinH', 'castMinDebris', 'castMinShrub'];   // the dials castOf reads
+    function dropBatches() { for (const bm of batches.values()) { root.remove(bm); bm.dispose(); } batches.clear(); }   // (after a replant: no cell holds an id)
     function batchAdd(bm, geo) {
+      const gid = bm.userData.geoIds.get(geo);
+      if (gid === undefined) { STAT.noShape = (STAT.noShape || 0) + 1; if (STAT.noShape === 1) console.warn('cover_ring: ' + bm.name + ' was asked for a shape it does not hold - the plant is left out'); return -1; }
       if (bm.instanceCount >= bm.maxInstanceCount) bm.setInstanceCount(bm.maxInstanceCount * 2);   // full (no id to reuse): twice the room
-      return bm.addInstance(bm.userData.geoIds.get(geo));
+      return bm.addInstance(gid);
     }
 
     // ---- THE FIELD'S CELL (G2563) ---------------------------------------------------------------------------------------
@@ -1630,7 +1639,7 @@ var COVER_RING = (() => {
           for (const part of it.p.parts) {
             const bm = batchFor(it.p.all, part, cast);
             for (let i = 0; i < n; i++) {
-              const id = batchAdd(bm, part.geo);
+              const id = batchAdd(bm, part.geo); if (id < 0) continue;
               T.fromArray(mats, i * 16); bm.setMatrixAt(id, T);
               V4.set(col ? col[i * 3] : 1, col ? col[i * 3 + 1] : 1, col ? col[i * 3 + 2] : 1, rand[i]); bm.setColorAt(id, V4);
               bm.setVisibleAt(id, false);
@@ -2011,7 +2020,9 @@ var COVER_RING = (() => {
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
                     : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'feather', 'cutFloor', 'texGrass', 'minAlb']
                             : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
-        if (PLANT.some(k => S[k] !== was[k])) api.replant(); return api.get(); },
+        if (PLANT.some(k => S[k] !== was[k])) api.replant();
+        if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();   // COVER-BLACK (the three are PLANT keys: replanted just above, every id let go)
+        return api.get(); },
       species: () => (LAWN ? LAWN_SPECIES.slice() : FIELD ? FIELD_SPECIES.slice() : []),   // what the field plants (the first ring leaves it to it: ctx.owned)
       layer: ROCKS ? 'rocks' : LAWN ? 'lawn' : FIELD ? 'grass' : 'cover',
       fadeSet: () => FSET,   // the field's own fade uniforms (null: the shared set) - GATE COVER reads them
@@ -2053,7 +2064,7 @@ var COVER_RING = (() => {
           cut: +G.cut[k].toFixed(3), green: G.green ? +G.green[k].toFixed(3) : null, col: [G.col[k * 3], G.col[k * 3 + 1], G.col[k * 3 + 2]].map(v => +v.toFixed(4)) }; },
       rockProtos: () => speciesOf().filter(c => rockish(c) || (S.farBush > 0 && shapedOf(c))).map(c => ({ c, P: protosOf(c) })),   // (+ the shaped shrub cards: the bushes' far tier, 17 Nov)   // the sprites' subjects (rocks and debris)
       stat: () => Object.assign({}, STAT, { by: Object.assign({}, STAT.by), growing: growing.length }),   // (growing: the cells still in their grow - FRAMECOST's steady views wait for 0)   // a copy of the tally too (a shallow copy shared it)
-      dispose: () => { api.replant(); for (const bm of batches.values()) { root.remove(bm); bm.dispose(); } batches.clear(); scene.remove(root); },
+      dispose: () => { api.replant(); dropBatches(); scene.remove(root); },
     };
     return api;
   }

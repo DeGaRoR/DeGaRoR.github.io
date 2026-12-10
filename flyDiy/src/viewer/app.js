@@ -9463,13 +9463,14 @@
       for (let a = 0; a < 3; a++) { L[a] = Math.min(L[a], d[a]); L[a + 3] = Math.max(L[a + 3], d[a + 3]); }
     }
     GROUND_DEPOSIT.smooth(G, d[3] >= d[0] ? d : null);
-    const k0 = Math.max(0, (d[3] >= d[0] ? d[2] : 0) - 4), k1 = Math.min(G.nz - 1, (d[3] >= d[0] ? d[5] : G.nz - 1) + 4), S = G.nx * G.ny;
+    const k0 = Math.max(0, (d[3] >= d[0] ? d[2] : 0) - 4), k1 = Math.min(G.nz - 1, (d[3] >= d[0] ? d[5] : G.nz - 1) + 4);
     const C = G.cov, C2 = G.cov2, bm = GDX.bMud, bf = GDX.bFw;
-    for (let c = k0 * S, e = (k1 + 1) * S; c < e; c++) {
+    // (PERF-LEAD, 10 Dec: the runs of cells the cover can reach - the others' bytes are 0 from the start)
+    GROUND_DEPOSIT.eachRun(G, 0, 0, k0, G.nx - 1, G.ny - 1, k1, (c0, c1) => { for (let c = c0; c <= c1; c++) {
       const q = c * 4;
       bm[q] = 255 * C[q] + 0.5; bm[q + 1] = 255 * C[q + 1] + 0.5; bm[q + 2] = 255 * C[q + 2] + 0.5; bm[q + 3] = 255 * C[q + 3] + 0.5;
       bf[c * 2] = 255 * C2[c * 2] + 0.5; bf[c * 2 + 1] = 255 * C2[c * 2 + 1] + 0.5;
-    }
+    } });
     GDX.tMud.needsUpdate = true; GDX.tFw.needsUpdate = true;
     d[0] = G.nx; d[1] = G.ny; d[2] = G.nz; d[3] = d[4] = d[5] = -1;
     GDX.ver = G.ver; GDX.msUp = performance.now() - t0;

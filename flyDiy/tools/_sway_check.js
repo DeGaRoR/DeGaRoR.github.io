@@ -20,6 +20,9 @@
 //      card's at the same height agree within 1 cm (float32 emulated where the GPU sums); the old pair did not (shown).
 //   4. THE WINDSOCK FLAPS (the user, the same evening): the world's sock law reads (>= 12 cm across at the tail in 10 kt, 25 cm
 //      in 25 kt), continuous, phased by its mast; the near socks written every frame; the garage's sock written each frame.
+//   5. A RIGID THING DOES NOT SWAY (the user 10 Dec: the rocks moved in the wind too): every rock, debris and cliff collection of
+//      the pack reads a wind that is always 0, through the loader's hook (the pieces a premises places) and through the cover
+//      ring's fade; every plant reads the climate's; and it is a uniform, so the two share their text and their cache keys.
 // The shader compiles on the page only: the clips at an LOD edge and of a sock, in wind, are the GPU half (headed, by slot).
 // Run: node tools/_sway_check.js   (contract: one final `GATE SWAY: ...`)
 'use strict';
@@ -172,6 +175,29 @@ ok(ow.dPh > 0.1, '2a\' (the detector: at the old 1e6 wrap the phase jumps - a wr
   const H = fs.readFileSync(path.join(SRC, 'hangar.js'), 'utf8');
   ok(/sock\.onBeforeRender = \(\) => \{/.test(H) && /SKIT\.fabricWrite\(sockSt, now, sockG\.attributes\.position\.array/.test(H) && /sockG\.attributes\.position\.needsUpdate = true/.test(H),
      '4e the garage\'s sock flaps too (written each drawn frame at the wall clock; it was written once at t 0)'); }
+
+// ---- 5. A RIGID THING DOES NOT SWAY (the user 10 Dec 2026, the sway seen live: "looks right now", but the rocks sway too) ------
+// the real hooks (trees.js in the real three), on every collection the game ships
+{ const vm = require('vm'), { boot } = require('./_fake_gl.js');
+  const COLS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'core', 'trees_pack.json'), 'utf8')).collections;
+  const RIGID = ['rock', 'debris', 'cliff'], NAMED = /rock|stick|stump|cliff|trunk|branches|^log/i;
+  const run = edit => { const B = boot(), THREE = B.THREE; vm.runInContext(edit(T).replace(/^'use strict';/m, ''), B.ctx);
+    const L = B.ctx.TREE_LEAF, TW = B.ctx.TREE_WIND; TW.value.set(9, 4, 1, 1);
+    const compile = m => { const sh = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader }; m.onBeforeCompile(sh); return { w: sh.uniforms.uWind, vs: sh.vertexShader, key: m.customProgramCacheKey() }; };
+    const std = () => new THREE.MeshStandardMaterial();
+    const out = COLS.map(c => { const k = c.kind || 'tree', a = compile(L.hookLeaf(std(), false, c.tint || {}, 0, k)), m = L.hookLeaf(std(), false, c.tint || {}, 0, k); L.fadeHook(m);
+      return { name: c.name, rigid: RIGID.includes(k), sways: [a, compile(m)].map(r => !r.w || r.w === TW || r.w.value.w !== 0), a }; });
+    const s = std(); s.userData.still = true; L.fadeHook(s); const p = std(); L.fadeHook(p);   // the ring's plain copy of a rock, and a flower's card
+    return { out, ring: compile(s), plant: compile(p), TW }; };
+  const R = run(s => s), wrong = R.out.filter(r => r.sways.some(v => v === r.rigid)).map(r => r.name), nR = R.out.filter(r => r.rigid).length;
+  ok(nR > 0 && nR < R.out.length && wrong.length === 0, '5a every rock, debris and cliff collection stands still and every plant sways, at the loader\'s hook (a placed piece) and under the fade', nR + ' rigid, ' + (R.out.length - nR) + ' plants' + (wrong.length ? '; wrong: ' + wrong.join(', ') : ''));
+  const loose = COLS.filter(c => NAMED.test(c.name) && !RIGID.includes(c.kind)).map(c => c.name);
+  ok(loose.length === 0, '5b nothing named a rock, stick, log, branch heap, trunk, stump or cliff is filed under a kind that sways', loose.join(', ') || undefined);
+  ok(R.ring.w !== R.TW && R.ring.w.value.w === 0 && R.plant.w === R.TW, '5c the cover ring\'s plain copy of a rock (userData.still) stands still, a flower\'s card sways');
+  const a = R.out.find(r => r.rigid).a, b = R.out.find(r => !r.rigid).a;
+  ok(R.ring.vs === R.plant.vs && R.ring.key === R.plant.key && a.vs === b.vs && a.key === b.key, '5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit');
+  const X = run(s => s.replace('mat.userData.still = RIGID_KINDS.includes(kind);', '')), bad = X.out.filter(r => r.rigid && r.sways[0]).length;
+  ok(bad === nR, '5a\' (the detector: a loader that does not mark the rigid kinds is caught)', bad + ' of ' + nR + ' sway'); }
 
 console.log('GATE SWAY: ' + (fails ? 'FAIL (' + fails + ' of ' + checks + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

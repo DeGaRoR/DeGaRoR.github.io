@@ -30,6 +30,10 @@ var FMIST = (function () {
   try { flag = new URLSearchParams(location.search).get('fmist') || ''; } catch (e) {}
   const automatic = !flag;
   const methodForClouds = mode => mode === 'off' ? 'c' : 'a';
+  // THE PRESETS WITHOUT CLOUDS. This file runs before gfx_settings.js, so it keeps their names: GATE FMIST holds them to
+  // PRESETS' own clouds rows. (potato and retro took clouds on 4 Dec and stayed listed here: a first visit on them
+  // compiled the veil into 130 garage programs, +15 s to the garage on the 3080, while every later visit rode the cloud pass)
+  const CLOUDLESS = ['laptop'];
   function preferredMethod() {
     try {
       const q = new URLSearchParams(location.search), gp = JSON.parse(localStorage.getItem('flydiy.gfx') || 'null');
@@ -37,7 +41,7 @@ var FMIST = (function () {
       const override = q.get('gfx') || (W.PROFILE && W.PROFILE.get && W.PROFILE.get('preset')) || (W.WELCOME && W.WELCOME.pick);
       const soft = q.get('soft') !== '0' && (q.get('soft') === '1' || !!(W.WELCOME && W.WELCOME.SOFT));
       const preset = override || (gp && (gp.build || gp.preset)) || (soft ? 'potato' : 'gamer');
-      const clouds = !override && gp && gp.clouds || (['laptop', 'potato', 'retro'].includes(preset) ? 'off' : 'half');
+      const clouds = !override && gp && gp.clouds || (CLOUDLESS.includes(preset) ? 'off' : 'half');
       return methodForClouds(clouds);
     } catch (e) { return 'a'; }
   }
@@ -516,6 +520,6 @@ ${compactLoop ? `      int surfN = int(ceil(clamp(uMist[10].x, 0.0, 8.0)));
       return od / (1.0 + od / ${S.odCap.toFixed(2)});
     }`;
   const driftNow = () => st.drift;   // (WS-056: the clouds' history reprojects the mist by its own drift; no copy, read every frame)
-  return { ON, A, B, C, automatic, methodForClouds, S, use, densCPU, rhoOf, level, bakeMap, bakeMapSteps, strengths, bake, bakeSteps, update, stats, driftNow, GLSL };
+  return { ON, A, B, C, automatic, methodForClouds, CLOUDLESS, S, use, densCPU, rhoOf, level, bakeMap, bakeMapSteps, strengths, bake, bakeSteps, update, stats, driftNow, GLSL };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = FMIST;

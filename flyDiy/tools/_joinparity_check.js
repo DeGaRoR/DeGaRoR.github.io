@@ -221,6 +221,10 @@ const DOORS = {
     // GARAGE_SPEC.set - the page's own load chain - and only pictures it; never flown in node; its store twin seeds the
     // Cub and the Jodel into the page's shelf (localStorage flydiy.build.<name>) and stands them through GARAGE_SPEC.set)
     'large_hangar_shot', 'large_hangar_store_shot',
+    // (GARAGE-PHONE-4, REDS 9 Dec: GATE PHONETAP taps the phone garage in the real page (page_rig.js) with the metal
+    // Cessna's file seeded as its autosave (flydiy.wip) - the page's own load chain; node only hands the bytes over, never
+    // flies or builds them)
+    '_phonetap_check',
     // (DMG-OCCUPANT G2373-G2377: GATE DMGOCCUPANT's crash-card row boots the page under node (_page_node.js) with the
     // Cub's file as its autosave (flydiy.wip) - the page's own chain; its node rows fly through _treecrash_lib.js defOf)
     '_dmg_occupant_check',
