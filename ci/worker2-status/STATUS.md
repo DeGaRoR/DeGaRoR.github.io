@@ -16,7 +16,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **glloss6** (World; ready due 15:30Z): in /workspace/wt-freight right after perf-blocks-4's alone runs (by 13:30Z at the latest): GLLOSS first, then the build, then 12 gates.
 - **fleet-dry** (Planes · fleet fixes; needed by 14:45Z): in /workspace/wt-gis right after fleet-jet (by 13:45Z at the latest, so before the 14:00Z drop line).
 - **pilot-t4rest** (Pilot): in /workspace/wt-b2 right after perf-blocks-4's last alone run (ROUNDTRIP on the parent, running now); built, no time limit; an early push when GH_HOME_p9 and GH_HOME_m end, then every 20 min.
-- **ws181b-3** (World · water; needed by 14:45Z): in /workspace/wt-m5 right after perf-blocks-4's last alone run: build, 7 gates, then FRAMECOST on the built commit and on master 99a97bb1b.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 
 ## The queue, in order (one job at a time in /workspace/wt)
