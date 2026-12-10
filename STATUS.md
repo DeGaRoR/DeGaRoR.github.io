@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-10 15:15Z
+# WORKER-2 status, 2026-12-10 15:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
-- **a0-163-rt**, started 15:15Z
+- **pilot-t11-b**, started 15:33Z
 
 ## Waiting beside the queue (side worktrees)
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after pilot-t11-b; no new queue job beside.
@@ -17,8 +17,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - pilot-t11-b (Pilot, taxi-4 set, final; needed Fri 08:00Z): side job in wt-b2, starts when perf-blocks-9, garage-cert-reload and a0-163 end; 3 batches, push after each
 - fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started.
 - CORRECTION fleet-page-1: it HAD started at 12:34Z (my 14:40Z note was wrong). It hung after 12:43Z ("offered:caravan press Generate: ok", no page_card.json); killed at 15:11Z and pushed as NO VERDICT
-- a0-163 (A0 Assist, tonight's landing, by 16:30Z): side job in wt-m5; built -> claude/ci-results-a0-163-built; 13 gates one at a time (ROUNDTRIP, DMGSCAR left out: running in perf-blocks-9); FRAMECOST vs a0-162-fc's mine; reds re-run on 848483c98 in wt-b2
-- a0-163-fc2 then a0-163-rt (A0 Assist, by 16:15Z / 16:30Z): each ALONE on 14d682511 in wt-m5, right after a0-163 (its STOL, 13/13, is running now); 848483c98 alone in wt-b2 only if a page is killed again. The first FRAMECOST's 'exit null' = the kernel OOM killer of the sandbox memory cgroup (limit 13.7 GiB, full), at ~14:49Z
 - pilot-t11-b: now after a0-163-fc2 and a0-163-rt
 
 ## The queue, in order (one job at a time in /workspace/wt)
@@ -28,6 +26,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-163-rt | 15:33 | end | ROUNDTRIP FAIL (4)  (EXIT 1); exit null lines: 0 |
 | a0-163-fc2 | 15:15 | end | FRAMECOST FAIL (20)  (EXIT 1) |
 | a0-163 | 15:10 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; FRAMECOST FAIL (3)  (EXIT 1); COVER PASS; COVERGROW PASS; COVERBLOCKS PASS; FADES PASS; STAND PASS; GREENGRASS PASS; PROGRAMS PASS; WORLDRENDER PASS; STOL PASS |
 | perf-blocks-4 steps 3-4 14:40:55 |  | stopped |  |
