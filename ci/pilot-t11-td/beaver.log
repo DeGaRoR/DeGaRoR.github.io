@@ -18,3 +18,7 @@
   ok   B beaver: 10 of 10 turns on the spot, within 7.9 m of where it stood  (10 of 10; worst 4.2 m; left 5/5, right 5/5)
   ok   B beaver: no damage in the turns
   ok   B beaver: both ways round were flown
+  ok   C beaver w3 the way the game took: it takes off, whole  (LIFTOFF)
+  FAIL C beaver w3 the way the game took: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 181 s, -1.94 m, 3.1 deg, the longest line-up 65 s, 0 timeouts/replans)
+  ok   C beaver w15 leaving west: it takes off, whole  (LIFTOFF)
+  ok   C beaver w15 leaving west: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 15 s, -0.59 m, 3.0 deg, the longest line-up 13 s, 0 timeouts/replans)

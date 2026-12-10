@@ -1,0 +1,22 @@
+  ok   A cub from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.69 m, -4.0 deg, 8 s, STOP)
+  ok   A cub from 5 m right: no damage
+  ok   A cub from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-1.39 m, 4.0 deg, 13 s, STOP)
+  ok   A cub from 12 m left: no damage
+  ok   A cub from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.67 m, -4.0 deg, 18 s, STOP)
+  ok   A cub from 23 m right: no damage
+  ok   A cub from 23 m right: the intercept it asks is 15 deg at least  (look 26 m, 41.9 deg)
+       B cub HOME right: round in 10.6 s, 1.5 m
+       B cub w3 left: round in 11.6 s, 2.2 m
+       B cub w15 right: round in 10.4 s, 1.7 m
+       B cub HOME left: round in 12.2 s, 3.0 m
+       B cub w3 right: round in 10.8 s, 1.6 m
+       B cub w15 left: round in 43.3 s, 2.7 m
+       B cub HOME right: round in 10.4 s, 1.5 m
+       B cub w3 left: round in 11.3 s, 2.2 m
+       B cub w15 right: round in 10.3 s, 1.7 m
+       B cub HOME left: round in 12.2 s, 2.9 m
+  ok   B cub: 10 of 10 turns on the spot, within 6.8 m of where it stood  (10 of 10; worst 3.0 m; left 5/5, right 5/5)
+  ok   B cub: no damage in the turns
+  ok   B cub: both ways round were flown
+GATE TDLINE: PASS
+EXIT 0 after 285 s (core: own)
