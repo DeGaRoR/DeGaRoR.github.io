@@ -5,3 +5,18 @@
   ok   A pc6 from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.98 m, -1.8 deg, 22 s, STOP)
   ok   A pc6 from 23 m right: no damage
   ok   A pc6 from 23 m right: the intercept it asks is 15 deg at least  (look 37 m, 31.8 deg)
+       B pc6 HOME right: round in 9.3 s, 3.9 m
+       B pc6 w3 left: round in 10.9 s, 4.5 m
+       B pc6 w15 right: round in 8.3 s, 3.6 m
+       B pc6 HOME left: round in 11.6 s, 5.1 m
+       B pc6 w3 right: round in 9.4 s, 4.1 m
+       B pc6 w15 left: round in 8.9 s, 4.7 m
+       B pc6 HOME right: round in 9.2 s, 3.9 m
+       B pc6 w3 left: round in 10.7 s, 4.4 m
+       B pc6 w15 right: round in 8.3 s, 3.5 m
+       B pc6 HOME left: round in 11.5 s, 5.1 m
+  ok   B pc6: 10 of 10 turns on the spot, within 9.8 m of where it stood  (10 of 10; worst 5.1 m; left 5/5, right 5/5)
+  ok   B pc6: no damage in the turns
+  ok   B pc6: both ways round were flown
+GATE TDLINE: PASS
+EXIT 0 after 386 s (core: own)
