@@ -6,3 +6,12 @@ SAVE PASS
 BENCH PASS
 BENCHREPORT PASS
 AIDS PASS
+BUILD FAIL (1)
+   master 99a97bb1b: GATE BUILD: FAIL (1)
+   rows, branch | master:
+     branch FAIL-line:   FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
+     branch FAIL-line: BUILD     FAIL     3.1 s
+     branch FAIL-line: BATTERY: FAIL — never deliver red.
+     master FAIL-line:   FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
+     master FAIL-line: BUILD     FAIL     4.5 s
+     master FAIL-line: BATTERY: FAIL — never deliver red.
