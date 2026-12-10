@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T02:36:05Z)
+# WORKER-3 status (2026-12-10T02:36:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -98,6 +98,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World · map reds (02:3xZ): afb39-r1 DONE, pushed (3c7f1b93d, after the 00:57Z restart batch a re-ran). Cooks OK (246 added / 10 modified / 191 deleted; tree/ + changed.txt). Pacific: all 10 runs exit 0 (superseded by afb39-taxi). a) BUILT, CITYCOOK, TOWNKIT, NAMES, GARAGEVIEW PASS; MAPBAKE, MEDIA, PREMCOOK FAIL, PREMISES FAIL (3). b) CONTRACTS FAIL (1 of 2672), STAGES, SITE, WORLD, STAND, FLEET, GAMEPREM PASS; SCENERYED FAIL (4), STORAGE FAIL (1 of 100: PREM_STORE.spots vs the cooked pack); --selftest 13 of 14 caught (MISSED: the spots table drifts from the cook). c) STRIPSURF, GRASSSIDES, STRIPINC, STRIPGROUND PASS; DRIVE-TRIP FAIL, RWYKIT FAIL (2 of 51), RWYLIGHTS FAIL (1 of 162); RWYTREES NO VERDICT (ETIMEDOUT). d) TAKEOFF FAIL, TAXICLEAR 2 of 4 shards FAIL, LINEUP FAIL (6), DESTTO 1 of 3 shards FAIL. e) CONTACT, TERRAINMATCH, PREMRASTER FAIL, PARKED FAIL (1). Every FAIL row is in run.log (these gates mark rows '!' / '-', not 'FAIL'). afb39-taxi started 02:33Z.
 
 [02:36Z] A0 REDS: JOB reds-d56-3 (d56dcfafc, 3 commands, partial push after each) queued after afb39-taxi and Pilot's b3-x/b3-m pair (arrival order; A0 can move it). A Pilot taxi job arriving meanwhile will be slotted between its commands as asked.
+[02:36Z] A0 REDS relays A0's call (10 Dec): any * Pilot job and any afb39 job from * World · map reds goes ahead of reds-d56-3; a running command finishes first, then theirs, then reds-d56-3 resumes at its next command. Applied: such jobs are inserted ahead of reds-d56-3 in my queue.
 
 ## Running now
 afb39-taxi
