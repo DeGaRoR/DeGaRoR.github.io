@@ -1,0 +1,6 @@
+  DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  FAIL TWSTEER: a run moves with the stand the aeroplane is on — twP stand 0.937 m: 549.784 mm
+  FAIL TWSTEER: a run moves with the stand the aeroplane is on — twS stand 0.937 m: 549.784 mm
+  FAIL TWSTEER: a run moves with the stand the aeroplane is on — twP stand 1.037 m: 549.784 mm
+  FAIL TWSTEER: a run moves with the stand the aeroplane is on — twS stand 1.037 m: 549.784 mm
+GATE HINGE: FAIL

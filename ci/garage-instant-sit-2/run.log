@@ -1,0 +1,9 @@
+===== CMD 1/6 2026-12-10T04:44:31Z: set -o pipefail; ( [ -d ../wt-gis ] && git -C ../wt-gis checkout -q --detach 287c28a91135fb00e19ec42979f4d4e3c48ef9f9 ) || git worktree add -q --detach ../wt-gis 287c28a91135fb00e19ec42979f4d4e3c48ef9f9; cd ../wt-gis/flyDiy && git log -1 --format='step 1 at %h (the parent)' && node tools/_hinge_check.js 2>&1 | tee /workspace/wt/ci/garage-instant-sit-2/1-hinge-287c28a91.log
+step 1 at 287c28a91 (the parent)
+  DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  FAIL TWSTEER: a run moves with the stand the aeroplane is on — twP stand 0.937 m: 549.784 mm
+  FAIL TWSTEER: a run moves with the stand the aeroplane is on — twS stand 0.937 m: 549.784 mm
+  FAIL TWSTEER: a run moves with the stand the aeroplane is on — twP stand 1.037 m: 549.784 mm
+  FAIL TWSTEER: a run moves with the stand the aeroplane is on — twS stand 1.037 m: 549.784 mm
+GATE HINGE: FAIL
+===== EXIT 1 2026-12-10T04:45:23Z
