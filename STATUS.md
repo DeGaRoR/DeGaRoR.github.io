@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 15:10Z
+# WORKER-2 status, 2026-12-10 15:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -15,7 +15,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - PAUSED (runners kept in the scratchpad, restartable): bench-sweep, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
 - garage-instant-sit-4, garage-open-order-red: CANCELLED by Garage before they started (instant-sit-4 was held, nothing run)
 - pilot-t11-b (Pilot, taxi-4 set, final; needed Fri 08:00Z): side job in wt-b2, starts when perf-blocks-9, garage-cert-reload and a0-163 end; 3 batches, push after each
-- fleet-page-1, fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started (fleet-page-1's 11:48Z START was only the runner line; it stayed held)
+- fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started.
+- CORRECTION fleet-page-1: it HAD started at 12:34Z (my 14:40Z note was wrong). It hung after 12:43Z ("offered:caravan press Generate: ok", no page_card.json); killed at 15:11Z and pushed as NO VERDICT
 - a0-163 (A0 Assist, tonight's landing, by 16:30Z): side job in wt-m5; built -> claude/ci-results-a0-163-built; 13 gates one at a time (ROUNDTRIP, DMGSCAR left out: running in perf-blocks-9); FRAMECOST vs a0-162-fc's mine; reds re-run on 848483c98 in wt-b2
 - a0-163-fc2 then a0-163-rt (A0 Assist, by 16:15Z / 16:30Z): each ALONE on 14d682511 in wt-m5, right after a0-163 (its STOL, 13/13, is running now); 848483c98 alone in wt-b2 only if a page is killed again. The first FRAMECOST's 'exit null' = the kernel OOM killer of the sandbox memory cgroup (limit 13.7 GiB, full), at ~14:49Z
 - pilot-t11-b: now after a0-163-fc2 and a0-163-rt
@@ -57,7 +58,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | glloss6 | 12:12 | dropped |  |
 | fleet-hand | 11:50 | dropped |  |
 | perf-blocks-4 steps 3-4 | 14:41 | stopped |  |
-| fleet-page-1 | 14:41 | stopped |  |
+| fleet-page-1 | 14:41 | stopped | fleet-page-1: NO VERDICT - HUNG after 'offered:caravan press Generate: ok' (12:43Z), killed at 15:11:01Z; no page_card.json |
 | fleet-power-1 | 11:47 | dropped |  |
 | fleet-stand-1 | 11:36 | dropped |  |
 | fleet-power-node | 11:44 | end | _scratch_page_power.js --node exit 0 (a scratch script, no GATE line); complete: 'done' seen |
@@ -74,7 +75,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | petrel-load | 10:02 | end | _scratch_petrel_load.js exit 0 (a scratch script, no GATE line); complete: JOB END petrelload seen |
 | fleet-cards-3 step 1 | 10:17 | end |  |
 | fleet-beaver-rest | 09:34 | end | _scratch_beaver_rest.js exit 0 (a scratch script, no GATE line) |
-| pilot-t4p9 | 11:36 | end | STEP 1, the short strips (no verdict of their own; one line per take-off, as printed):; STEP 2, TDLINE per plane (from its own GATE line): |
+| pilot-t4p9 | 11:36 | end |  |
 | ws181b-2 | 09:28 | end | build: a5107cf75 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST SKIPPED  (World · water: to be asked for on the final tree) |
 | glloss4 | 10:14 | end | GLLOSS FAIL (1); BUILT PASS; COMMITHYGIENE PASS; PAGERIG PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; CARDS FAIL; BETA FAIL; UISMOKE PASS; STORAGE PASS |
 | coverblack2 | 09:55 | end | BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; STAND PASS; COVER: FAIL (11); COVER: PASS; FRAMECOST FAIL  FAIL cub: the page booted, rolled out and rendered its views  (exit null: ); FRAMECOST FAIL  FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) |
