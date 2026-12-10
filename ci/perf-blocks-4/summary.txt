@@ -34,3 +34,5 @@ SWAY PASS
    branch: GATE STAND: FAIL (1)
        FAIL 4 a block's InstancedMesh is made empty and handed its buffer
    parent: GATE STAND: PASS
+== step 3-4, alone (--jobs=1, one at a time):
+PAVEMENT branch #1: PASS |  | at start: load 0.92 1.43 3.60; beside:  1 --only=[^, 1 tools/[^, 1 tools/_serve.js
