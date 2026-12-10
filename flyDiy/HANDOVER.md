@@ -321829,3 +321829,11 @@ TRAP: the runs come from G.occ once; a change that rewrites occ on a living grid
 ## A LOST GRAPHICS CARD IN THE FLIGHT LOG (GL-LOSS 1, * World, 10 Dec 2026)
 Map reds saw it and forced it: a WebGL context lost and given back in flight leaves a world with holes (no near ground, no clouds, buildings without walls), no error, no failed program. The log had the two events; it now says where the player was, the preset and the browser's reason, writes them to the store at once (a dying tab may not live its 5 s), carries them in the header (glLoss), and the NEXT session's header names the loss before it (glLoss.before, localStorage flydiy.gl.lost): a player reloads after a loss, then saves the log. tools/analyze_log.js prints THE GRAPHICS CARD LOST. GATE GLLOSS.
 WHY THE WORLD DOES NOT COME BACK: three uploads again what it still holds, and the world gave its copies back: GPU_ONLY_GEO (assets.js: the far terrain, the premises' ground, the town's merges), house_tarr.js's texture arrays, and every render target drawn once (the clouds' noise, the bakes). Only the island's textures (render_world.js gpuOnly) and the phone's studio (GATE CTXRESTORE) are made again.
+
+## THE PROPELLER HINTS SAID COARSER WHERE FINER HELPS (prop-advice-1, * Planes · seaplanes, 10 Dec 2026)
+Four hints told a player short of climb or stuck at the hump to fit "a coarser propeller", which makes both worse: the bench's
+water take-off (benchHydroVerdict), its "Cannot fly a circuit" issue and fix, and the plaque's climb row. They now say "a finer
+propeller pitch", the name of the row (propeller, pitch). Text only, no number or bar moved. CHECKED ON THE MODEL FIRST
+(genShakedown, cruise / standard / climb / seaplane pitch): Cub climb 2.43 / 2.95 / 3.38 / 3.99 m/s, take-off 197 / 158 / 134 / 107 m;
+C172R 3.00 / 3.64 / 4.14 / 4.86, 490 / 407 / 355 / 290; Jodel 2.50 / 3.06 / 3.48 / 4.07, 211 / 176 / 154 / 127. At the hump: the Cub
+on the clicked floats sticks at the standard pitch and is off the water in 28.5 s on the seaplane one (one run each).

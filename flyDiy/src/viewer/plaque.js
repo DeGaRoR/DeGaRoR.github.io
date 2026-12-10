@@ -66,7 +66,7 @@ const PLAQUE_WHY = {
   'cruise': { what: 'the speed the power curve settles at with the engine at '
       + 'about 65% of full throttle — what you would actually fly it at.' },
   'climb': { what: 'best rate of climb at sea level, at full power.',
-    fix: 'this is power against weight: a bigger engine, a coarser propeller, '
+    fix: 'this is power against weight: a bigger engine, a finer propeller pitch, '
       + 'less structure, or more wing area. Check the empty weight first - '
       + 'covering and fittings add up faster than they look.' },
   'landing flaps': { what: 'how much of its flap it can land on: the shakedown tried the full notch and could not trim it on the approach or flare it, so it lands on less, or on none at the clean stall.',
