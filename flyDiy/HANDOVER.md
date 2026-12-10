@@ -321829,6 +321829,19 @@ WS-170 FIRST VISITS (10 Dec 01:00, RTX 3080, gamer, sway on, fresh Chrome profil
 SWAY 1 was slower by about 3.5 s to the garage and 4 s to the world; sway 2 matches master. A0 accepted it as a one-time cost (10 Dec). CAVEAT: a fresh profile does not empty the NVIDIA driver's own shader cache, and this box ran the same sway code around 3 Dec, so a player's cold compile after the update may be longer than sway 1.
 The film (30 kt, a tree 60 m off, the near band swept across it): one smooth wave, no step at the mesh / impostor change. FRAMECOST: 190 counters, none different from master (both fail the same 20 rows). The windsock at 10 kt barely moves in 1.6 s of game time; at 25 kt its tail ripples and snaps.
 
+### 10 Dec - hotfix 152, perf-lead-mist-1 (* Perf Lead): the first visit on potato and retro takes the cloud-pass mist
+
+forest_mist.js picks its method before gfx_settings.js runs, from its own list of cloudless presets. Potato and retro took
+clouds on 4 Dec and stayed on that list, so a FIRST visit compiled the surface veil into 130 garage programs (9 Dec, RTX
+3080, cold, retro: garage up 62 s with the veil, 46.5 s with the cloud pass). The list (CLOUDLESS) is laptop alone now.
+TRAP: a preset whose clouds row changes must change CLOUDLESS too; GATE FMIST holds the two together, preset by preset.
+
+## ROCKS STAND STILL, THE MOWN GRASS IS ULTRA'S ALONE, 0 PHONE FLIES AT 50 % (* World, 10 Dec 2026, claude/still-rocks on d56dcfafc, then claude/still-rocks-2 on 172211c1c)
+The user on the tree sway live (hotfix 151): it "looks right now", but the rocks sway too. TWO paths gave a rigid thing the wind: the cover ring's rocks and debris (cover_ring.js protosOf -> trees.js fadeHook) and the rocks, logs and stumps a premises places (treeBuild -> hookLeaf). Both now read trees.js U_WIND_STILL, a wind that is always 0: hookLeaf by the collection's kind (RIGID_KINDS: rock, debris, cliff), the ring's plain copies by userData.still, set BEFORE fadeHook.
+IT IS A UNIFORM, NOT A VARIANT: the same shader text and the same cache keys, so no program more to compile. TRAP: a variant here needs a key of its own (a leaf hook's default key is its function's text, the same for a rock and a bark), or the first one compiled is everybody's. GATE SWAY 5 and GATE COVER 6s hold it, each with a deliberate break.
+MOWN GRASS (the user: "get rid of the dense mown grass, we said none of it apart from ultra"): the pref's pv 13 puts a saved pick back to 'auto' once (the row is free, so the ladder's change never reached it). 'auto' is off everywhere but ON the ultra preset: a custom mix built on ultra had it through LAWN_OF[S.build]. The row stays in the menu, and a pick made from now on is kept.
+0 PHONE (the user: "keep 50% resolution on the phone setting, and only for this one please"): the laptop preset's scale 1 -> 0.5; a player ON it takes it at pv 13, a custom mix keeps its own, presets 1 to 5 stay at 100 %. The garage is still drawn at 1. Restated with the user's words: GFX, GARAGERES, PHONEFX, PHONETRIP.
+
 ## READY claude/ready/pilot-taxi-4 (PILOT, 10 Dec 2026) - THE TAILDRAGGERS LINE UP AND TURN ROUND; GATE TDLINE
 The user (9-10 Dec, a Beaver round Jolene): "It still fails following elegantly a simple line with large taildraggers, it fails lining up correctly on most strip
 after arrival". Replayed from the log's own poses. It carries the pilot-taxi-1 / -2 work (never landed alone: with its 2.5 m / 6 deg end of the line-up and master's

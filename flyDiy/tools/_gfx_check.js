@@ -427,18 +427,19 @@ console.log('GATE GFX');
   ok(['retro', 'current', 'gamer', 'ultra'].every(k => JSON.stringify(G.BUDGETS[k]) === JSON.stringify(FROZEN_B[k])), '...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)');
   ok(G.PRESETS.potato.ground === 'plain' && G.PRESETS.laptop.ground === 'plain' && G.PRESETS.retro.ground === 'plain', 'USER 4 Dec: laptop, potato and retro draw plain ground');
   for (const [tier, row] of Object.entries(G.PRESETS)) {
-    ok(row.scale === 1 && row.clouds === (tier === 'laptop' ? 'off' : tier === 'ultra' ? 'full' : 'half') &&
+    // RESTATED 10 Dec (the user: "keep 50% resolution on the phone setting, and only for this one please"): laptop = 0 Phone at 0.5, every other preset still 1
+    ok(row.scale === (tier === 'laptop' ? 0.5 : 1) && row.clouds === (tier === 'laptop' ? 'off' : tier === 'ultra' ? 'full' : 'half') &&
        row.aa === ({ laptop: 'off', potato: 'msaa4', retro: 'msaa4', current: 'msaa', gamer: 'msaa', ultra: 'full' })[tier], 'USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on ' + tier);
-    const stored = { preset: tier, build: tier, pv: 10, clouds: 'off', scale: 0.5, town: 'nearby', fps: 60, fpsOwn: true };
+    const stored = { preset: tier, build: tier, pv: 10, clouds: 'off', scale: 0.67, town: 'nearby', fps: 60, fpsOwn: true };
     const migrated = boot({ 'flydiy.gfx': JSON.stringify(stored) }).GFX.get();
-    ok(migrated.preset === tier && migrated.clouds === row.clouds && migrated.aa === row.aa && migrated.scale === 1 &&
+    ok(migrated.preset === tier && migrated.clouds === row.clouds && migrated.aa === row.aa && migrated.scale === row.scale &&
        migrated.town === 'nearby' && migrated.fps === 60, 'USER 4 Dec: migrate ' + tier + ' while preserving free choices');
   }
   const BP = G.BUDGETS.potato, BL = G.BUDGETS.laptop;
   ok(BP.impTile === 64 && BP.aeroAtlas === 2048 && BP.flownBake === false && BP.shedLamps === false && BP.shedGlass === false && BP.msaa === undefined,
      "potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA");
-  ok(BL.msaa === undefined && BL.townReach < BP.townReach && BL.forestK < BP.forestK && G.PRESETS.laptop.scale === 1 && G.PRESETS.laptop.terrain >= G.PRESETS.potato.terrain && G.PRESETS.potato.terrain === 6,
-     'USER 4 Dec: laptop keeps full render scale and tier MSAA; smaller town and forest budgets, both on rough terrain');
+  ok(BL.msaa === undefined && BL.townReach < BP.townReach && BL.forestK < BP.forestK && G.PRESETS.laptop.scale === 0.5 && G.PRESETS.laptop.terrain >= G.PRESETS.potato.terrain && G.PRESETS.potato.terrain === 6,
+     'USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain');
   // the pref's pv 8: a player ON potato (saved before this session: the lean ground) reads potato as it is now, not custom
   const old = { preset: 'potato', pv: 7, fps: 30, ground: 'lean', scale: 0.67, cover: 'off', scenery: 'low', terrain: 3 };
   const wp = boot({ 'flydiy.gfx': JSON.stringify(old) });
@@ -448,6 +449,33 @@ console.log('GATE GFX');
     const c11 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, FROZEN.gamer, { preset: 'custom', pv: 11, fps: 30, density: 128 })) }).GFX.get();
     ok(g11.preset === 'gamer' && g11.density === 160 && g11.aa === 'msaa' && g11.pv >= 12 && c11.density === 128,
       `...a gamer saved at pv 11 takes the ladder's gamer (${g11.preset}, density ${g11.density}, aa ${g11.aa}); a custom mix keeps its density (${c11.density})`); }
+  // pv 13 (the user 10 Dec: "get rid of the dense mown grass, we said none of it apart from ultra"): a mown grass pick saved before goes
+  // back to auto once, nothing else in the pref moves; auto is dense ON the ultra preset alone - a mix built on ultra has none
+  { const lawnW = pref => { const w = makeWindow({ 'flydiy.gfx': JSON.stringify(pref) }), L = { on: true, off: null }, st = { o: L };
+      w.TREE_FILL.lawn = () => ({ get: () => L, set(o) { Object.assign(L, o); st.last = o; } });
+      vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w));
+      const S0 = JSON.parse(JSON.stringify(w.GFX.get())); w.GFX.apply(); return { S: S0, w, L, drawn: () => (L.off === false ? L.dens + '@' + L.reach : 'none') }; };
+    const P = (base, o) => Object.assign({}, FROZEN[base], { preset: base, build: base, fps: 30 }, o);
+    const sg = lawnW(P('gamer', { pv: 12, lawn: 'D' })), su = lawnW(P('ultra', { pv: 12, lawn: 'D' }));
+    const mix = { preset: 'custom', density: 128, town: 'nearby', covRocks: 0.5 }, sc = lawnW(P('gamer', Object.assign({ pv: 12, lawn: 'D' }, mix))), ref = lawnW(P('gamer', Object.assign({ pv: 12, lawn: 'auto' }, mix)));
+    const uc = lawnW(P('ultra', { pv: 12, lawn: 'D', preset: 'custom', density: 128 }));
+    ok(sg.S.lawn === 'auto' && sg.S.preset === 'gamer' && sg.drawn() === 'none' && su.S.lawn === 'auto' && su.S.preset === 'ultra' && su.drawn() === '300@20' && sc.S.lawn === 'auto' && sc.S.preset === 'custom' && sc.drawn() === 'none' && sg.S.pv >= 13,
+      `pv 13: a dense lawn saved before is auto again - gamer ${sg.drawn()}, ultra ${su.drawn()}, a custom mix ${sc.drawn()}`);
+    ok(JSON.stringify(sc.S) === JSON.stringify(ref.S) && sc.S.density === 128 && sc.S.town === 'nearby' && sc.S.covRocks === 0.5, '...and nothing else in the saved mix moves');
+    ok(uc.S.preset === 'custom' && uc.S.build === 'ultra' && uc.drawn() === 'none', `...a custom mix built on ultra has no lawn (${uc.S.preset} on ${uc.S.build}: ${uc.drawn()})`);
+    // the same pv (the user 10 Dec: "keep 50% resolution on the phone setting, and only for this one please"): a player ON 0 Phone takes its
+    // 50 %, a mix of that preset's keeps its own scale, 1 to 5 stay at 100 %; and the phone profile (profile.js scale null) reads the preset's
+    const at = (tier, o) => boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, G.PRESETS[tier], { preset: tier, build: tier, pv: 12, fps: 30, scale: 1 }, o)) }).GFX.get();
+    const p0 = at('laptop'), pm = at('laptop', { preset: 'custom', density: 128 }), up = ['potato', 'retro', 'current', 'gamer', 'ultra'].map(t => at(t));
+    ok(p0.preset === 'laptop' && p0.scale === 0.5 && pm.preset === 'custom' && pm.scale === 1 && up.every(g => g.scale === 1 && g.preset !== 'custom'),
+      `pv 13: a player on 0 Phone at 100 % takes its ${p0.scale} (${p0.preset}); a custom mix keeps ${pm.scale}; 1 to 5 stay at ${up.map(g => g.scale).join(' ')}`);
+    const phone = (scale, store) => { const w = makeWindow(store); w.PROFILE = { get: k => (k === 'preset' ? 'laptop' : k === 'scale' ? scale : null) };
+      vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w)); return w.GFX.get(); };
+    const ph = phone(null, {}), ph2 = phone(0.67, {}), ph3 = phone(null, { 'flydiy.gfx': JSON.stringify(P('gamer', { pv: 13 })) });
+    ok(ph.preset === 'laptop' && ph.scale === 0.5 && ph3.preset === 'laptop' && ph3.scale === 0.5 && ph2.scale === 0.67 && /phone: \{[\s\S]{0,600}?scale: null/.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'profile.js'), 'utf8')),
+      `the phone profile flies at its preset's ${ph.scale} (its own scale is null); a scale of the profile's own still wins (${ph2.scale})`);
+    const own = lawnW(P('gamer', { pv: 13, lawn: 'D' }));
+    ok(own.S.lawn === 'D' && own.drawn() === '300@20', `...one picked from now on is the player's own and stays (${own.drawn()})`); }
   const wg = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, FROZEN.gamer, { preset: 'gamer', pv: 7, fps: 30 })) });
   ok(wg.GFX.get().preset === 'gamer' && Object.keys(FROZEN.gamer).every(k => wg.GFX.get()[k] === FROZEN.gamer[k]), '...a gamer saved at pv 7 reads gamer, every row the same');
   const wc = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, FROZEN.gamer, { preset: 'custom', pv: 7, fps: 30, shadows: 'off' })) });

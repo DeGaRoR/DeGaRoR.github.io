@@ -495,6 +495,14 @@
   // sheared card's shading does not follow its lean (acceptable at the 30 m+
   // where impostors start).
   const U_WIND = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(0, 0, 0, 0) : { x: 0, y: 0, z: 0, w: 0 } };
+  // A RIGID THING DOES NOT SWAY (10 Dec 2026, the user on the sway live: "looks right now", but the rocks moved in the wind too). A rock,
+  // a boulder, a coast scan, a stick, a log, a branch heap, a stump, a cliff reads THIS wind - gain 0, never written - where a plant
+  // reads the climate's: the sway's branch (uWind.w > 0) is not taken. A uniform, not a variant: the same text, the same cache keys,
+  // the same programs (a first visit compiles nothing more). By the kind at the loader's hook (hookLeaf: the pieces a premises places);
+  // the cover ring's plain copies say it themselves (userData.still, before fadeHook). GATE SWAY 5, GATE COVER 6
+  const RIGID_KINDS = ['rock', 'debris', 'cliff'];
+  const U_WIND_STILL = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(0, 0, 0, 0) : { x: 0, y: 0, z: 0, w: 0 } };
+  const windOf = mat => (mat && mat.userData.still ? U_WIND_STILL : U_WIND);
   // ONE SWAY LAW, IN THE WORLD (LOOK-1, THE USER 2 Dec: "the sway movement of the trees jumps. It is discontinuous at
   // some point, and it should synchronize with the impostor swaying, so no jump when LOD changes"). Three things made the
   // jumps, and the law below is the one place every tier now asks:
@@ -598,7 +606,7 @@
     sh.uniforms.uFadeSize = F.size; sh.uniforms.uFadeHRef = F.href; sh.uniforms.uFadeSizeMax = F.smax;
     sh.uniforms.uFadeBand = U_FADE_BAND; sh.uniforms.uFadeNow = U_FADE_NOW; sh.uniforms.uFadeGrow = U_FADE_GROW;
     sh.uniforms.uUp = sh.uniforms.uUp || { value: 0 };
-    sh.uniforms.uWind = U_WIND;
+    sh.uniforms.uWind = windOf(mat);
     let vs = sh.vertexShader
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRoot = 1.0 - uRoot.x + uRoot.x * position.y / max(uRoot.z * uRoot.y, 1e-4);\n' + ROOT_KEY_VS)   // G2571: the model's height, before any bend (12 Nov: the field's key AFTER the law - three's color_vertex comes before begin_vertex, so placed at color_vertex the law overwrote it and the key changed nothing; vColor is set by then)
       .replace('#include <color_vertex>', '#include <color_vertex>\n' + BATCH_RAND_VS)
@@ -674,6 +682,7 @@
   // `tint` is the collection's row; `cut` the part's own cutoff (foliage only)
   function hookLeaf(mat, isLeaf, tint, cut, kind) {
     mat.userData.uLeaf = { value: isLeaf ? 1 : 0 };
+    mat.userData.still = RIGID_KINDS.includes(kind);
     mat.userData.kind = kind || 'tree';   // G1385: whose master (KIND_MASTER) it rides
     mat.userData.tint = tint || {};
     mat.userData.uHue = { value: 0 }; mat.userData.uSat = { value: 1 }; mat.userData.uLight = { value: 1 };
@@ -691,7 +700,7 @@
       sh.uniforms.uLight = mat.userData.uLight;
       sh.uniforms.uCut = mat.userData.uCut; sh.uniforms.uSharp = U_SHARP; sh.uniforms.uSoft = U_SOFT; sh.uniforms.uCrownN = U_CROWN;
       sh.uniforms.uFlat = mat.userData.uFlat; sh.uniforms.uFlatMean = mat.userData.uFlatMean;
-      sh.uniforms.uWind = U_WIND;
+      sh.uniforms.uWind = windOf(mat);
       { let vs = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAoV = aoV;');
         vs = swayOnce(vs);   // a tree sways on its foot's phase (the one law; it was gl_InstanceID's, which a rebuilt block re-sorts)
         vs = declOnce(vs, SWAY_DECL);
@@ -737,6 +746,7 @@
     uniforms: { uWrap: U_WRAP, uSSS: U_SSS, uSSSP: U_SSSP, uAoBake: U_AO },
     terms: LEAF_TERMS,
     tintGlsl: TINT_GLSL,
+    rigidKinds: RIGID_KINDS,   // the kinds that never sway (GATE SWAY 5)
     swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
     swayMark: SWAY_MARK,
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
