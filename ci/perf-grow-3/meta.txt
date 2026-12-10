@@ -1,0 +1,5 @@
+job: perf-grow-3 (Perf Lead; needed by 11:00Z) - side worktree /workspace/wt-b2
+sha: 1c9a636828c4dc17a122fb76c3c5799f437dce68 (claude/perf-lead-grow-3); its git parent is 84cc49a61; the reds are re-run on 312bc25e0 (origin/master) as asked, in /workspace/wt-m5
+build: build.js, its output left uncommitted (no built commit)
+jobs: 3; no FRAMECOST (WORKER-1 has it)
+start: 2026-12-10T08:19:07Z

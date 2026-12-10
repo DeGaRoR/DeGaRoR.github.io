@@ -1,0 +1,16 @@
+COMMITHYGIENE PASS
+COVER PASS
+COVERBOOT PASS
+COVERGROW PASS
+COVERIDLE PASS
+DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+FADES PASS
+GRASSSIDES PASS
+GREENGRASS PASS
+LAWN PASS
+MEDIA PASS
+PAVEMENT FAIL  FAIL and is no dearer a call (best of 5 interleaved: 50 ms against 44, within 10 %) - the tree fill runs it on every lattice point
+ROCKMAP FAIL  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 2.50 ms (max 11.5), total 4079 ms, instances 55485]
+ROCKS PASS
+ROUNDTRIP FAIL  FAIL cub: the page booted and made its five trips  (exit null: )
+STAND PASS
