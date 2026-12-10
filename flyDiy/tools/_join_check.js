@@ -952,6 +952,35 @@ try {
   ok(false, 'G1283 block threw: ' + e.message);
 }
 
+// TAIL-ENV (10 Dec): THE TAIL'S LINES ARE THE RESOLVER'S VERDICT, key by key, on a small and a big aeroplane, with the tail
+// stated as drawn and not. A line the resolver does not bear out makes the bench say CANNOT MEASURE THIS BUILD: the stock
+// Super Petrel's 0.235 fin was refused so from 13 Nov (the join read the taper's floor without the drawn tail's).
+try {
+  const { cageTailCuts } = require('./_cage_join.js');
+  const at = { hSpan: S => S.tail.hSpan, hChord: S => S.tail.hChord, vHeight: S => S.tail.vHeight, vChord: S => S.tail.vChord,
+               hTaper: S => S.tail.hTaper, vTaper: S => S.tail.vTaper,
+               elevChord: S => S.controls.elevator.chord, rudChord: S => S.controls.rudder.chord };
+  const small = C.GEN_TAIL_ENVELOPE, lims = k => [...small[k], ...(small.big[k] || []), ...(/Taper/.test(k) ? [small.drawnTaperLo] : [])];
+  let n = 0, agree = 0;
+  for (const big of [0, 1]) for (const drawn of [0, 1]) for (const k of Object.keys(at)) {
+    const Pk = Object.assign({}, P, big ? { wgSpan: 24, wgChord: 2.4, wgChordTip: 1.8 } : {}, drawn ? { tailDrawn: 1 } : {});
+    for (const v of [...new Set(lims(k).flatMap(x => [x - 0.01, x, x + 0.01]).concat(/Taper/.test(k) ? [0.235] : []))]) {
+      const Mk = Object.assign({}, M, { [k]: v });
+      const said = cageTailCuts(Pk, Mk, C).some(l => l.includes('the drawn ' + k + ' '));
+      const flown = at[k](resolveSpec(cageJoinSpec(Pk, Mk, T)).spec), cut = Math.abs(flown - v) > 1e-9;
+      n++; if (said === cut) agree++;
+      else console.log(`         ${big ? 'big' : 'small'}${drawn ? ', as drawn' : ''}: ${k} ${v}: said ${said}, the resolver flies ${flown}`);
+    }
+  }
+  ok(agree === n, `TAIL-ENV: the join says a tail value is cut exactly where the resolver cuts it (${agree}/${n} probes, 8 keys)`);
+  const fin = drawn => cageTailCuts(Object.assign({}, P, { tailDrawn: drawn }), Object.assign({}, M, { vTaper: 0.235 }), C);
+  ok(fin(1).length === 0, 'TAIL-ENV: a 0.235 fin stated as drawn (the Super Petrel) is measured, no line');
+  ok(fin(0).length === 1 && /vTaper 0.235/.test(fin(0)[0]), 'TAIL-ENV: the same fin on a tail not stated as drawn is still refused');
+  ok(cageTailCuts(P, Object.assign({}, M, { vTaper: 0.1 }), null).length === 0, 'TAIL-ENV: no core loaded, no claim');
+} catch (e) {
+  ok(false, 'TAIL-ENV block threw: ' + e.message);
+}
+
 // THE VERDICT CONTRACT (G67.1): this checker joins the battery, and the
 // runner requires BOTH signals — the line and the exit code.
 if (fails) console.log('\n  ' + fails + ' check(s) failed');
