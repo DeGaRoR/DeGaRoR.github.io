@@ -69,7 +69,7 @@ lr=L(raw)[...,None]; ROCK=DARK*grey*np.clip(lr/blur(lr,64),.45,1.6)          # t
 KEEP=dict(sat=.5,light=.85,mean=.085); GREEN=ss(.2,.6,sat)[...,None]*np.ones(3)
 # THE GROUND'S SHADE ON THE GREY ONES (the user, 10 Dec: "a dark gradient, dark to transparent on top, to emulate the AO of the ground, only on
 # the grey ones"): the light left at the foot, full again at `top` of the rock's height. The game buries them by 0.45 of it: the shade starts at that line (`foot`)
-AO=dict(light=.3,foot=.42,top=.9)
+AO=dict(light=.68,foot=.42,top=.75)   # softer (the user, 10 Dec evening: "the gradient should be more subtle, the end result now is too dark"; it was .3 to .9)
 def bake(col,T):
     own=col['name']!='rocks'
     t=load(glob.glob(TEX+(tx.get(col['name']) or col['name']+'_*base*'))[0]);H,Wd,_=t.shape

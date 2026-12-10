@@ -183,7 +183,7 @@
     coast_land_rocks_04: 'coast_land_rocks_04_cliff.778bfe5a.jpg',
     coast_rocks_03: 'coast_rocks_03_cliff.fd9f4910.jpg',
     coast_rocks_05: 'coast_rocks_05_cliff.a3ebb3d3.jpg',
-    rocks: 'rocks_cliff.8106fdd0.jpg',
+    rocks: 'rocks_cliff.0e12606d.jpg',
     sand_rocks_small_01: 'sand_rocks_small_01_cliff.8cf704e4.jpg',
   } : null;
   const rockCliff = col => { const u = ROCK_CLIFF && col.kind === 'rock' && ROCK_CLIFF[col.name];
