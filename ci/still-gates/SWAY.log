@@ -1,0 +1,34 @@
+=== SWAY ===
+ok    1a the one law (trees.js SWAY_DECL) is the text this gate transcribes: the phase a hash of the foot's 0.25 m cell, the lean 0.012 x gain x metres above the foot x (0.6 + 0.4 sin)
+  ok    1b the mesh asks the law in the WORLD (its foot = the model x instance (or batch) origin, its height the metres above it) and takes the lean back through the placement's columns
+  ok    1c and bends the POSITION only (G484: a cover tuft shades with the ground's normal)
+  ok    1d both mesh hooks (the leaf / bark and the fade) splice the ONE swayVS once and declare the ONE law once (G508)  (2 splices, 2 declarations)
+  ok    1e no sway reads a DRAW'S order (gl_InstanceID, the batch's indirect index, aRand): the cover ring re-sorts a rebuilt block (G2561)
+  ok    1f the impostor card calls the same law with the same foot (the instance's, in the world) and height (metres above it), times its fade; the stand card alone divides by its size
+  ok    1g and no law of the card's own is left (0.010 x card height / size, 0.8 + 0.2 sin: the LOD jump)
+  ok    1h trees.js hands the law to the card (TREE_LEAF.swayGlsl)
+  ok    2a0 the phase (climate_link.js) is integrated and wrapped at ONE period, 2 pi (it wrapped at 1e6, not a multiple)
+  ok    2a across the wrap (and 10 minutes of it) the phase steps exactly its integral, and the canopy at 20 m in a 25 m/s wind never moves more in a frame than the law's own rate  (phase residual 2.4e-7 rad, worst move 59.84 cm a frame, bound 63.00 cm)
+  ok    2a' (the detector: at the old 1e6 wrap the phase jumps - a wrap that is not a multiple of 2 pi, on a float32 phase)  (old residual 0.37 rad in one frame)
+  ok    2b a rebuilt block (its 400 instances re-sorted by aRand, as the ring does) leaves every tree where it was  (worst 0 m)
+  ok    2b' (the detector: the old instance-id phase jumps the re-sorted trees)  (old worst 1.41 m)
+  ok    3 at the LOD edge the mesh and its card move together: canopy 12-18 m, winds to 35 m/s, random yaw / scale / chunk origins, float32 sums  (300 trees, worst 0.000 mm)
+  ok    3' (the detector: the old mesh law (its own frame) against the old card law)  (old worst 8.56 m)
+  ok    4a the tail flaps where it can be read: across the wind, peak to peak over 3 s in a steady wind  (10 kt 50 cm, 25 kt 79 cm (the old law: ~5 cm))
+  ok    4b continuous: no 60 Hz step of the tail past the law's own rate  (worst 10.0 cm a frame, bound 22.1)
+  ok    4c the flap's phase is the mast's place in the world (the same mast at another heading: the same phase; another mast: its own)
+  ok    4d a sock within 400 m of the eye is written every frame (the flap runs at 1-3 Hz; every third frame stuttered it)
+  ok    4e the garage's sock flaps too (written each drawn frame at the wall clock; it was written once at t 0)
+  ok    5a every rock, debris and cliff collection stands still and every plant sways, at the loader's hook (a placed piece) and under the fade  (16 rigid, 32 plants)
+  ok    5b nothing named a rock, stick, log, branch heap, trunk, stump or cliff is filed under a kind that sways
+  ok    5c the cover ring's plain copy of a rock (userData.still) stands still, a flower's card sways
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+
+──────── summary ────────
+SWAY      PASS     0.2 s
+total              0.2 s
+wall               0.2 s  (jobs 3)
+
+BATTERY: PASS

@@ -1,3 +1,6 @@
 GFX PASS
+SWAY PASS
 == GFX.log
 GFX PASS
+== SWAY.log
+SWAY PASS
