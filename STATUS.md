@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T03:11:30Z)
+# WORKER-3 status (2026-12-10T03:16:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -105,6 +105,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 [02:52Z] A0 REDS: JOB reds-quad-pair (21d4bc80b, sesqui_pair.js, /tmp/pair_out copied whole to ci/reds-quad-pair/pair_out/) queued just before reds-d56-3, which has not started (so it runs sooner than "between commands"); Pilot and afb39 jobs still ahead. ERROR lines will be passed on as printed.
 [03:02Z] * Pilot: pilot-thu2-b3-x DROPPED (had not started; nothing run). pilot-thu2-b3-m stays as fallback: it is skipped if claude/ci-results-pilot-thu2-b-m exists on origin when reached (not there now). pilot-taxi4-c-x will go ahead of reds-d56-3/reds-quad-pair when it arrives (A0's call).
 [03:11Z] * Deform: JOB deform-damp4-1 (ce13b6e6d, build, the four checks run directly one after another whatever each says, partial push after each, full logs) queued last, after still-framecost (arrival order; only A0 can move it).
+[03:16Z] A0 REDS: JOB reds-d56-arch (d56dcfafc, 4 _arch_check runs + ARCHETYPES, partial push after each) queued after reds-quad-pair and before reds-d56-3 (which has not started, so it runs before all of d56-3's commands). Pilot/afb39 jobs still ahead.
 
 ## Running now
 afb39-taxi
@@ -112,11 +113,12 @@ afb39-taxi
 ## Queue, in run order
 1. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
 2. reds-quad-pair - 21d4bc80b28eb7b18fbfb634c8e4faf27e43b060 (21d4bc80b)
-3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-5. still-framecost - d7d59410e9fdf8fe9185834b30d205ff393ff30b (d7d59410e), build
-6. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-7. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+3. reds-d56-arch - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+4. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+6. still-framecost - d7d59410e9fdf8fe9185834b30d205ff393ff30b (d7d59410e), build
+7. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+8. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
