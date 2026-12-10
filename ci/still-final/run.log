@@ -504,3 +504,18 @@ total              0.2 s
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T02:46:24Z
 ===== 13/14 COVERBOOT (branch, built commit b66373e4b)
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25074 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+
+──────── summary ────────
+COVERBOOT PASS   539.2 s
+total            539.2 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T02:55:27Z
+===== 14/14 NOCONES (branch, built commit b66373e4b)
