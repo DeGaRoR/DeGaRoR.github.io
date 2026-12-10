@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-10T09:22:52Z
+# WORKER-1 status, 2026-12-10T09:23:15Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -21,6 +21,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build
+- float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
@@ -43,6 +44,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - pilot-t4census (Pilot, 10 Dec): 53c3649b7, no build; queued NEXT after deform-settle-up-2, ahead of perf-fc-3 and coverblack1 (Pilot jobs go first).
 
 - deform-taxi-0 (A0 REDS for Deform, 10 Dec): c18e44bfd (HEAD~2 = d56dcfafc checked), with a build, nothing committed; queued right before deform-ens-d56. It stops if /tmp/core_today.js and /tmp/core_fix.js are identical.
+
+- float-rows (Planes seaplanes, 10 Dec): 18e69c091, no build, read-only probes; queued at the end of the lane queue (before the master baseline), a partial push about every 20 min.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
