@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T06:54:46Z)
+# WORKER-3 status (2026-12-10T06:55:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -149,6 +149,7 @@ afb39-pave-m next.
   - jodel_w20_b: taxi-in 1597 m, reaches the stand: stopped 1.3 m from it (was 368 m).
   - c172_w20_b: still never departs ("not lined up with a run ahead (914 m, 34.6 m off)" x3, taxi-lost at 957 s, 51.2 m from the stand).
   Pacific tally on 0119c79b8: 2 at the stand (cub_b, jodel_b 1.3 m), cub_a 32.6 m, jodel_a 368.3 m (taxi-timeout), both c172 never take off. Step 2 (9 flights) running.
+[06:55Z] * World · map reds: afb39-taxi3 step 2: cub_w14_stand and c172_w14_stand both stop at once, exit 1, {"error":"--taxi-in: w14 has no stand"}. Kept as results (logs pushed); the rest of step 2 goes on.
 
 ## Running now
 afb39-taxi3
