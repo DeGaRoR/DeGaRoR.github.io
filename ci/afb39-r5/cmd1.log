@@ -1,0 +1,13 @@
+t 0.00 TAXI thr 0.00 brake 0.00 V 0.00 at -8438.0,-19266.0 least propeller clearance so far 0.285 m
+t 115.88 STOP thr 0.00 brake 0.08 V 1.05 at -8673.5,-19537.9 least propeller clearance so far 0.277 m
+t 116.13 HOLD thr 0.00 brake 0.70 V 0.25 at -8673.5,-19537.8 least propeller clearance so far 0.274 m
+t 118.15 ROLL thr 0.03 brake 0.50 V 0.05 at -8673.5,-19537.8 least propeller clearance so far 0.274 m
+t 136.80 LIFTOFF thr 1.00 brake 0.00 V 25.30 at -8549.8,-19327.9 least propeller clearance so far 0.274 m
+t 151.70 CLIMB thr 1.00 brake 0.00 V 30.77 at -8331.8,-18956.6 least propeller clearance so far 0.274 m
+t 199.60 CROSSWIND thr 1.00 brake 0.00 V 34.50 at -7524.8,-17586.5 least propeller clearance so far 0.274 m
+t 247.65 DOWNWIND thr 0.54 brake 0.00 V 38.69 at -8493.0,-16444.4 least propeller clearance so far 0.274 m
+t 334.70 BASE thr 0.17 brake 0.00 V 43.65 at -10652.2,-19350.8 least propeller clearance so far 0.274 m
+t 389.10 FINAL thr 0.30 brake 0.00 V 32.05 at -9579.6,-20547.7 least propeller clearance so far 0.274 m
+t 453.27 FLARE thr 0.48 brake 0.00 V 24.49 at -8643.6,-19486.5 least propeller clearance so far 0.274 m
+t 458.62 ROLLOUT thr 0.00 brake 0.00 V 20.21 at -8584.2,-19385.6 least propeller clearance so far 0.274 m
+t 476.37 TAXI thr 0.00 brake 0.00 V 0.39 at -8506.7,-19254.4 least propeller clearance so far 0.232 m
