@@ -45,3 +45,36 @@ ROUND 3 grow3 load 1.05
 rc 0
 ROUND 4 grow load 1.08
 == ring_grow.js (game plants)
+ 25 m/s 30 fps x1 | slot ms median 13.4 p95 20.7 | most MB 31 | cover: plant 4.53 blocks 0.88 ms, missing 0.00 %, most plants 137990; came 0, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 5.34 blocks 1.69 ms, missing 0.00 %, most plants 263823; came 26, late 2, FELL 1, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump -
+ 25 m/s 18 fps x2 | slot ms median 14.3 p95 22.8 | most MB 28 | cover: plant 5.17 blocks 1.03 ms, missing 0.04 %, most plants 128261; came 19, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 5.15 blocks 1.94 ms, missing 5.32 %, most plants 227007; came 65, late 21104, FELL 1, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump -
+rc 0
+ROUND 4 grow3 load 1.53
+== ring_grow3.js (game plants)
+ 25 m/s 30 fps x1 | slot ms median 13.8 p95 20.6 | most MB 31 | cover: plant 4.96 blocks 0.92 ms, missing 0.00 %, most plants 138558; came 0, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 5.12 blocks 1.67 ms, missing 0.00 %, most plants 262747; came 24, late 8, FELL 2, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump -
+ 25 m/s 18 fps x2 | slot ms median 14.8 p95 19.7 | most MB 28 | cover: plant 5.04 blocks 1.07 ms, missing 0.02 %, most plants 128261; came 13, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 5.01 blocks 1.97 ms, missing 8.05 %, most plants 228968; came 74, late 18353, FELL 2, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump -
+rc 0
+ROUND 4 m152 load 1.12
+== ring_m152.js (game plants)
+ 25 m/s 30 fps x1 | slot ms median 12.3 p95 19.7 | most MB 31 | cover: plant 4.65 blocks 0.88 ms, missing 0.00 %, most plants 137990; came 0, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 4.68 blocks 1.46 ms, missing 0.00 %, most plants 262543; came 531, late 3, FELL 1, POPPED 3 (3 added to a cell already there) in 0 of 240 frames, the most 1; at 41.4 / 48.7 m, age 2.0 / 12.9 / 12.9 s, jump 0.4
+ 25 m/s 18 fps x2 | slot ms median 13.5 p95 22.0 | most MB 28 | cover: plant 4.99 blocks 1.15 ms, missing 0.02 %, most plants 128107; came 14, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 4.50 blocks 1.77 ms, missing 11.21 %, most plants 228671; came 24422, late 17305, FELL 2, POPPED 13780 (13780 added to a cell already there) in 25 of 145 frames, the most 1338; at 23.1 / 30.2 m, age 1.9 / 3.1 / 20.6 s, jump 0.8
+rc 0
+ROUND 5 grow3 load 1.11
+== ring_grow3.js (game plants)
+ 25 m/s 30 fps x1 | slot ms median 13.2 p95 20.5 | most MB 31 | cover: plant 4.73 blocks 0.85 ms, missing 0.00 %, most plants 137990; came 0, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 5.06 blocks 1.64 ms, missing 0.00 %, most plants 263134; came 26, late 2, FELL 1, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump -
+ 25 m/s 18 fps x2 | slot ms median 12.4 p95 19.8 | most MB 28 | cover: plant 5.21 blocks 1.08 ms, missing 0.02 %, most plants 127533; came 13, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 3.77 blocks 1.48 ms, missing 22.67 %, most plants 227553; came 65, late 11072, FELL 2, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump -
+rc 0
+ROUND 5 m152 load 1.10
+== ring_m152.js (game plants)
+ 25 m/s 30 fps x1 | slot ms median 12.7 p95 18.9 | most MB 31 | cover: plant 4.44 blocks 0.88 ms, missing 0.00 %, most plants 138558; came 0, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 4.38 blocks 1.51 ms, missing 0.00 %, most plants 263142; came 256, late 0, FELL 1, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump -
+ 25 m/s 18 fps x2 | slot ms median 12.6 p95 20.1 | most MB 28 | cover: plant 5.05 blocks 1.01 ms, missing 0.04 %, most plants 127770; came 8, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 4.41 blocks 1.61 ms, missing 11.49 %, most plants 226999; came 24077, late 14045, FELL 2, POPPED 13801 (13801 added to a cell already there) in 22 of 145 frames, the most 1667; at 22.6 / 30.0 m, age 2.4 / 3.0 / 20.3 s, jump 0.8
+rc 0
+ROUND 5 grow load 0.96
+== ring_grow.js (game plants)
+ 25 m/s 30 fps x1 | slot ms median 12.9 p95 19.9 | most MB 31 | cover: plant 4.57 blocks 0.86 ms, missing 0.00 %, most plants 137990; came 0, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 4.91 blocks 1.58 ms, missing 0.00 %, most plants 263237; came 24, late 2, FELL 1, POPPED 0 (0 added to a cell already there) in 0 of 240 frames, the most 0; at - / - m, age - / - / - s, jump -
+ 25 m/s 18 fps x2 | slot ms median 13.5 p95 20.1 | most MB 28 | cover: plant 4.96 blocks 0.96 ms, missing 0.02 %, most plants 128049; came 5, late 0, FELL 0, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump - | grass: plant 4.36 blocks 1.81 ms, missing 15.98 %, most plants 232236; came 72, late 17956, FELL 1, POPPED 0 (0 added to a cell already there) in 0 of 145 frames, the most 0; at - / - m, age - / - / - s, jump -
+rc 0
+step 0.02 ms, 25 m/s: 480 ring frames, 0 differ | plants read 86020663 86020663 | NaN births 0 0 | different births seen 688 688 | upgrades waiting, summed 245 245 | cut by the scars 18463 18463
+step 0.02 ms, 40 m/s: 480 ring frames, 0 differ | plants read 86219714 86219714 | NaN births 0 0 | different births seen 920 920 | upgrades waiting, summed 404 404 | cut by the scars 18302 18302
+step 0.3 ms, 25 m/s: 480 ring frames, 0 differ | plants read 60906113 60906113 | NaN births 0 0 | different births seen 539 539 | upgrades waiting, summed 603 603 | cut by the scars 17523 17523
+step 0.3 ms, 40 m/s: 480 ring frames, 0 differ | plants read 53849549 53849549 | NaN births 0 0 | different births seen 606 606 | upgrades waiting, summed 5009 5009 | cut by the scars 17631 17631
+ROW25B_DONE

@@ -1,2 +1,6 @@
 row25b start: 2026-12-10T08:16:39Z
 row25b start: 2026-12-10T08:42:23Z
+row25b end: 2026-12-10T09:26:50Z rc 0
+perf-row25-2: bash flyDiy/tools/_pl/row25b.sh row25b.txt, exit 0; last line: ROW25B_DONE
+Nothing else ran meanwhile: no other node/python3 process was seen (sampled every 5 s); WORKER-3 ran no command of its own during the run (bookkeeping held); the paused job sat between two batches. The only other activity: ~1 s git commit+pushes of partial results (the 10-min ones and the after-round-3 one).
+rounds_clock.txt: the UTC time each ROUND line was first seen (to within 5 s).

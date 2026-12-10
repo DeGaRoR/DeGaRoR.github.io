@@ -18,3 +18,5 @@ start: 2026-12-10T08:42:23Z
 nproc: 4
 node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pl_wrap2.sh
+exit: 0
+end: 2026-12-10T09:27:03Z
