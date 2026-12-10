@@ -1,14 +1,15 @@
-# WORKER-1 status, 2026-12-10T06:42:17Z
+# WORKER-1 status, 2026-12-10T07:02:19Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - afb39-r3 since 04:29:02Z
-- last progress: [run_gates] 0/4 jobs done · running RWYTREES/0 1471 s
-- gate lines so far: 46
+- last progress: [run_gates] 3/4 jobs done · running RWYTREES/3 125 s
+- gate lines so far: 50
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- pilot-taxi4-a-x  ref=ddb1892035c3a30a8974a97f1bc774c41d19344a
 - deform-settle-up-2  ref=4fa4cdac5f57265e1e0dffd971b4b1d050cc65df build
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
