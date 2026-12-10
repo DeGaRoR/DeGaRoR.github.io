@@ -1,0 +1,33 @@
+===== 2026-12-10T09:29:03Z cd flyDiy && node --max-old-space-size=4096 tools/_scratch_beaver_rest.js
+## bake: fuselage.tailW ?, 1270 kg, 418 members
+  bake brake           yields at 2 s 0, at 6 s 0, breaks 0, moved 0.02 m
+  bake free            yields at 2 s 0, at 6 s 0, breaks 0, moved 0.02 m
+  bake rudder          yields at 2 s 0, at 6 s 0, breaks 0, moved 0.02 m
+  bake power           yields at 2 s 0, at 6 s 201, breaks 16, moved 12.21 m | first yield 332 VX-TPB tail | first break 328 VX-TPB tail tension | 2.08s:15 2.10s:160 2.12s:201
+## card: fuselage.tailW ?, 1201 kg, 380 members
+  card brake           yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  card free            yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  card rudder          yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  card power           yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+## card hw0.25: fuselage.tailW ?, 1204 kg, 380 members
+  card hw0.25 brake    yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  card hw0.25 free     yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  card hw0.25 rudder   yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  card hw0.25 power    yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+## file: fuselage.tailW ?, 1268 kg, 465 members
+  file brake           yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file free            yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file rudder          yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file power           yields at 2 s 0, at 6 s 0, breaks 16, moved 9.12 m | first break 366 VX-TPB tail tension
+## file hw0.12: fuselage.tailW ?, 1270 kg, 465 members
+  file hw0.12 brake    yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file hw0.12 free     yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file hw0.12 rudder   yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file hw0.12 power    yields at 2 s 0, at 6 s 0, breaks 16, moved 9.09 m | first break 366 VX-TPB tail tension
+## file hw0.25: fuselage.tailW ?, 1275 kg, 465 members
+  file hw0.25 brake    yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file hw0.25 free     yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file hw0.25 rudder   yields at 2 s 0, at 6 s 0, breaks 0, moved 0.00 m
+  file hw0.25 power    yields at 2 s 0, at 6 s 0, breaks 16, moved 9.02 m | first break 366 VX-TPB tail tension
+done
+===== EXIT 0 2026-12-10T09:34:38Z

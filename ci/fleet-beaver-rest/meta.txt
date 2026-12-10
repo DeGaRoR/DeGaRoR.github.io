@@ -1,0 +1,5 @@
+job: fleet-beaver-rest (Planes · fleet fixes) - after fleet-cards-1, in a side worktree (/workspace/wt-m139) beside fleet-page-1
+sha: 0b580ffb3225d339a8b0e953bbf8a8a057f0db26 (claude/scratch-planes-fleet-rest)
+no build; a scratch script with no GATE line: run.log is the result
+start: 2026-12-10T09:29:03Z
+end: 2026-12-10T09:34:38Z

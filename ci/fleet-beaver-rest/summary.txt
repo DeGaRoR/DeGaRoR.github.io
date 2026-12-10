@@ -1,0 +1,1 @@
+_scratch_beaver_rest.js exit 0 (a scratch script, no GATE line)
