@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:38Z
+# WORKER-2 status, 2026-12-10 13:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,8 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
-- **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:23:39Z:; CW_m: exit 0; CW_nn: exit 0; CW_p9: exit 0; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; J16_m: RUNNING; J16_p9: RUNNING; NEED_tile: RUNNING; TILE: RUNNING
-- **a0-162-fc**, started 13:34Z
+- **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:43:44Z:; CW_m: exit 0; CW_nn: exit 0; CW_p9: exit 0; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; J16_m: exit 0; J16_p9: exit 0; NEED_joined: exit 0; NEED_tile: exit 0; TF_nn_dc3: RUNNING; TF_nn_stearman: RUNNING
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -19,7 +18,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-162 (A0 Assist, urgent 14:30Z): side job in wt-freight; built commit 848483c98 -> claude/ci-results-a0-162-built; 13 gates one at a time
 - a0-162-fc (A0 Assist, urgent): FRAMECOST on 848483c98 as ws181b-3's mine, compared with ws181b-3's master.json; right after a0-162
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
-- fleet-dry: first try (5d608b74a) ENDED BAD 13:32Z, pushed. Its retry DROPPED, replaced by fleet-dry-2 (82d4e2f80, 25-min page calls) right after a0-162-fc; my limit 15:13Z (needed 15:15Z); push at 'RUN 102 steer', every 20 min, end
+- fleet-dry: first try (5d608b74a) ENDED BAD 13:32Z, pushed. Its retry DROPPED, replaced by fleet-dry-2 (5148143d0, was 82d4e2f80 before its start; 25-min page calls, 102_steer_live.jsonl) right after a0-162-fc; my limit 15:13Z (needed 15:15Z); push at 'RUN 102 steer', every 20 min, end
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -46,6 +45,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | job | ended | how | summary |
 |---|---|---|---|
 | fleet-dry retry |  | dropped |  |
+| a0-162-fc | 13:45 | end | FRAMECOST mine (848483c98): GATE FRAMECOST: FAIL (20)  ===== EXIT 1 2026-12-10T13:45:10Z; FRAMECOST master (99a97bb1b, ws181b-3's run): GATE FRAMECOST: FAIL (20); FAIL rows: mine 20, master 20; --- FAIL rows diff (< master only, > mine only; numbers kept):; --- FAIL rows diff with numbers masked (< master only, > mine only):; --- every count that differs (framecost.compare.txt: table rows whose a and b differ, and every 'a -> b' line whose two sides differ):; --- full compare: framecost.compare.txt (49 lines) |
 | a0-162 | 13:34 | end | BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; STORY PASS; SAVE PASS; BENCH PASS; BENCHREPORT PASS; AIDS PASS; BUILD FAIL (1); UISMOKE PASS; CTXRESTORE PASS; UPDATE PASS; BACKGUARD PASS |
 | fleet-dry | 13:32 | end | _scratch_fly102.js exit 1 2026-12-10T13:32:24Z (a scratch script, no GATE line); no 'ENDED OK' line (yet); files from ../../fleet-dry: 3 |
 | ws181b-3 | 13:01 | end | build: 912120b3f (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST built: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T12:50:49Z; FRAMECOST master: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T13:01:05Z; FRAMECOST compare: framecost.compare.txt (49 lines) |
