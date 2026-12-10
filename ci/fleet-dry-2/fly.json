@@ -66,6 +66,72 @@
     "over": false,
     "manual": true
    }
+  },
+  {
+   "mode": "quick",
+   "reset": {
+    "broken": 0,
+    "t": 0
+   },
+   "start": {
+    "x": 494.4452103372517,
+    "y": 28.891971860076097,
+    "z": 912.4915498358013,
+    "hdg": -2.4259983099828544,
+    "wind": [
+     -0.3769875219031818,
+     0,
+     -0.14986914379266267
+    ],
+    "why": null,
+    "kg": 1267.8175946829247,
+    "members": 465,
+    "worker": true,
+    "brokenAtStart": 0,
+    "setAtStart": 0,
+    "engines": [
+     true
+    ],
+    "build": "56dc2ce6a7f8",
+    "core": "87c5ce51c6b0"
+   },
+   "brokenFirst": [],
+   "brokenEnd": [],
+   "end": {
+    "t": 1.017,
+    "thr": 1,
+    "dr": 0,
+    "de": 0,
+    "V": 2.378,
+    "turned": -10.601,
+    "yaw": -28.777,
+    "finSlip": 52.101,
+    "finSide": 3.003,
+    "m": 0.943,
+    "up": 0.015,
+    "on": 3,
+    "rpm": [
+     2153
+    ],
+    "broken": 0,
+    "set": 0,
+    "why": null,
+    "cert": true
+   },
+   "rows": 62,
+   "maxTurned": 10.601,
+   "shown": {
+    "card": null,
+    "structural": {
+     "damaged": false,
+     "broken": 0,
+     "separated": [],
+     "why": null
+    },
+    "damage": null,
+    "over": false,
+    "manual": true
+   }
   }
  ],
  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -95,5 +161,7 @@
   "name": "Beaver",
   "reg": "F-PGAR"
  },
- "pressed": "edRoll: Fly"
+ "pressed": "edRoll: Fly",
+ "errors": [],
+ "secs": 1150
 }
