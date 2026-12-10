@@ -589,6 +589,10 @@ const ROWBACK = [
 // the cabane height rides the position: plane 0's parasol is stop 3, plane 1's stop 0
 const PARA_LIVE = [P => Math.round(P.wgPos) === 3, P => Math.round(P.w2Pos) === 0];
 let RB_KEY = null;
+// OPEN-ORDER (10 Dec): the key holds the tip rows AS ASKED too. wingGSpec already clamps the taper, so the Cub's saved 1.75 m tip on
+// its 1.70 m chord had the key of the 1.70 the last build was written back to: opened over itself the row stayed at 1.75,
+// opened after another aeroplane it was held at 1.70
+const rbKey = P => JSON.stringify([wingGSpec(P), +P.wgChordTip, +P.w2On ? +P.w2ChordTip : 0]);
 function wingRowsFlown(P) {
   // what the resolver makes of every live wing row: [[key, value], ...]
   const out = [];
@@ -617,10 +621,10 @@ function wingRowsFlown(P) {
     P[k] = v; ch = true;
   };
   // the planform and the controls: one resolve per change of the wing rows
-  const key = JSON.stringify(wingGSpec(P));
+  const key = rbKey(P);
   if (key !== RB_KEY) {
     for (const [k, v] of wingRowsFlown(P)) put(k, v);
-    RB_KEY = ch ? JSON.stringify(wingGSpec(P)) : key;
+    RB_KEY = ch ? rbKey(P) : key;
   }
   // (the fore / aft row is written back by the layer itself, off the cage
   // spec the build already made - wingDxWindow in PAGE.post; a cageSpec here
