@@ -1049,3 +1049,38 @@ GATE OPENORDER [shard 0/4]: 36 rows
 GATE OPENORDER: FAIL (3)
 SHARD 0/4: 1 of 4 heavy jobs
 EXIT 1 after 1294 s
+=== CMD exit=0 2026-12-10T18:10:28Z
+=== CMD 2026-12-10T18:10:28Z: cd flyDiy && s=$(date +%s); node --max-old-space-size=8192 tools/_openorder_check.js --verbose --shard=1/4 > ../ci/garage-open-order-2/shard1.log 2>&1; e=$?; echo "EXIT $e after $(( $(date +%s) - s )) s" >> ../ci/garage-open-order-2/shard1.log; tail -40 ../ci/garage-open-order-2/shard1.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+GATE OPENORDER [shard 1/4]: 36 rows
+  the page up, 224 s
+     50 Cessna 172 after the page's own: 51 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 43 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 33 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 53 s, 1 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 72 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 56 s, 1 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 96 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 41 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 84 s, 0 errors, 14 layers drawn
+  PASS 17 ugly bi: the same after STOL Cub and after ugly bi
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.596 | -0.508
+         drawn.eng.hi.1: 0.354 | 0.442
+         spec.engines.0.y: 0.3102214293918418 | 0.39822142939184174
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.5393 | -0.7433
+         drawn.eng.hi.1: 0.8281 | 0.6241
+         spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
+  FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.8369 | -1.0409
+         drawn.eng.hi.1: 0.7631 | 0.5591
+         spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
+  PASS 50 Cessna 172: the same after the page's own and after Ruckus Solo 103
+  1220 s
+GATE OPENORDER: FAIL (3)
+SHARD 1/4: 1 of 4 heavy jobs
+EXIT 1 after 1220 s
