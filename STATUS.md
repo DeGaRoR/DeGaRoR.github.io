@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T14:01:09Z)
+# WORKER-3 status (2026-12-10T14:05:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -222,6 +222,7 @@ afb39-pave-m next.
 [13:59Z] * A0 REDS: reds-23-rec early news: "== record" ended ok ("wrote metal into .../flyDiy/tools/fixtures/stol_baseline.json.gz", lap completed, hash ce46eef8e81c9351 -> a4b23a830985f56f, "the rest untouched: true"). "== joindiff" THREW: "Error: Cannot find module 'flyDiy/tools/flight_core.js'" (MODULE_NOT_FOUND, required at tools/_diag/stol_joindiff.js:4 as a bare path; cwd is the repo root). The script goes on: "== gate" (STOL alone) is running now; the fixture print follows.
 [14:00Z] * A0 REDS (for * Deform): deform-wall-1 QUEUED beside the queue, to start the moment reds-23-rec ends (7db76eb4a, the exact cmd; /workspace/_wall_base removed first if left over, and after). Whole log in run.log.
 [14:01Z] * A0 REDS (for * Deform): deform-tyre-0 then deform-tyre-1 QUEUED (ac45c3502) behind Pilot's pilot-t11c (and Pilot's taxi-4 set when it comes), Pacific's afb39-r5 and Perf Lead's, ahead of float-tow, with A0's condition built in: tyre-0 waits until 17:00Z if reached earlier. Same checkout: tyre-0 builds in /workspace/wt-deform-tyre-0 and locks it; tyre-1 runs tools/_diag/tyre_trace.js there. If tyre-0 does not end with exit 0, tyre-1 pushes "skipped" and runs nothing. reds-23-rec: the STOL gate still runs; the fixture block and final push follow at once.
+[14:05Z] * A0 REDS: reds-23-rec PUSHED 14:05:46Z (claude/ci-results-reds-23-rec, run.log whole and uncut, ends "S23-CLOUD-DONE"). GATE STOL: PASS. Fixture sha256 366c5132a6c3b21ad8588e845f1cbc1a36594170bd97e1120bf4db0d4d57ae8a; I decoded the FIXTURE-BEGIN..END block from the pushed log and it gives the same sha256. The joindiff step threw (MODULE_NOT_FOUND 'flyDiy/tools/flight_core.js'), as noted above. deform-wall-1 starts now.
 
 ## Running now
 afb39-r5
