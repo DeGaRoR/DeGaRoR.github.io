@@ -9,8 +9,10 @@
   ROLL@0 LIFTOFF@17.8 CLIMB@31.7 CROSSWIND@75.7 DOWNWIND@119.9 BASE@120 FINAL@195.8 FLARE@250.7 ROLLOUT@256.5 STOPPED@277.7
   completed at 277.7 s (188 s wall)
 
-== pc6_w9  (exit not run)
-   (no log)
+== pc6_w9  (exit 0)
+  cmd: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js builds/candidates/pc6_drafting_2026-11-11.json --world jolene --from w9 --to w9 --max 1200 --csv flights/pc6_w9.csv
+  ROLL@0 LIFTOFF@7.3 CLIMB@12.2 CROSSWIND@25.3 DOWNWIND@67.8 BASE@146.9 FINAL@193.5 FLARE@270 ROLLOUT@274.6 STOPPED@300.7
+  completed at 300.7 s (225 s wall)
 
 == c172r_w9  (exit not run)
    (no log)
