@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T05:01:40Z)
+# WORKER-3 status (2026-12-10T05:49:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -125,16 +125,22 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - Pilot (04:39Z): pilot-thu2-b3-m SKIPPED: claude/ci-results-pilot-thu2-b-m exists on origin (set b already done).
 [04:53Z] A0 REDS: reds-quad-pair DONE, pushed with all 13 files of /tmp/pair_out under ci/reds-quad-pair/pair_out/ (4 csv, 4 json, 4 log, sesqui_joined.json). Script exit 0, no ERROR line. (meta "exit: 1" is the steps wrapper's last test, not the script.) PLANE sesqui joined: bankLim 0.4 bankSlew 0.149 tau 5.369 l1T 4.230. calm expert: base and fix both completed (449.7 / 449.4 s, 0 go-arounds). wind expert: base and fix both rejected-takeoff at 25.6 s. reds-d56-arch started 04:53Z.
 [05:01Z] * World · map reds: JOB afb39-pave-m (d56dcfafc, build, pave_near.js saved in my scratchpad, output ci/afb39-pave-m/pave_near.txt, nothing committed) queued right after reds-d56-arch (running, not stopped) and ahead of reds-d56-3, per A0's rule for afb39 jobs.
+[05:49Z] A0 REDS: reds-d56-arch DONE, pushed (d56dcfafc, no build; full logs in run.log).
+  cmd1 archaeopteryx: GATE ARCHETYPES: FAIL (1) - circuit completes - rejected-takeoff (17.7 s nose will not come up at 14.1 m/s; 22.3 s -1.20 m/s^2 at V=10.3).
+  cmd2 ls4: GATE ARCHETYPES: FAIL (1) - circuit completes - capsized (84.6 s wont-climb, airborne 60 s at -0.3 m; 84.7 s capsized in PUTDOWN, bank -137).
+  cmd3 caravan: GATE ARCHETYPES: FAIL (2) - circuit completes (null) + full stop inside 700 s (FINAL at 700 s): vref raised, go-arounds 270.6 s and 516 s, 17 m off the centreline at 15-16 m.
+  cmd4 chinook: GATE ARCHETYPES: PASS.
+  cmd5 run_gates ARCHETYPES (4 shards): PASS, PASS, FAIL (3: the same caravan 2 + archaeopteryx rows), FAIL (1: the same ls4 row).
+afb39-pave-m next.
 
 ## Running now
-reds-d56-arch
+afb39-pave-m
 
 ## Queue, in run order
-1. afb39-pave-m - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc), build
-2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-4. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+2. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+3. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+4. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -237,6 +243,7 @@ reds-d56-arch
 | pilot-thu2-b3-m | 03e8b05d2 | claude/ci-results-pilot-thu2-b3-m |
 | ws170-final | cc33bfd77 | claude/ci-results-ws170-final |
 | reds-quad-pair | 21d4bc80b | claude/ci-results-reds-quad-pair |
+| reds-d56-arch | d56dcfafc | claude/ci-results-reds-d56-arch |
 | still-framecost | d7d59410e | claude/ci-results-still-framecost |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
