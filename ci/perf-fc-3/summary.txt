@@ -1,19 +1,9 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-10T10:16:53Z: P=$PWD; O=$P/ci/perf-fc-3; W=/workspace/wt-fc3-base; [ -d $W ] || git worktree add -f --detach $W 312bc25e0f970ba644dea1c2095aa7d327369cc7 >/dev/null 2>&1; git -C $W checkout -q -f --detach 312bc25e0f970ba644dea1c2095aa7d327369cc7; echo "base tree $(git -C $W rev-parse HEAD)"; cd $W && node --max-old-space-size=6000 flyDiy/tools/build.js > $O/build_base.txt 2>&1; echo "build base exit $? (in the working tree, not committed)"; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $O/fc_base.json > $O/framecost_base.txt 2>&1; e=$?; tail -8 $O/framecost_base.txt; echo "framecost base exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-3
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (20)
-=== CMD 2026-12-10T10:22:20Z: P=$PWD; O=$P/ci/perf-fc-3; W=/workspace/wt-fc3-own; [ -d $W ] || git worktree add -f --detach $W 49eeeb9374fb3dad4a80196ca490969b3571ccf2 >/dev/null 2>&1; git -C $W checkout -q -f --detach 49eeeb9374fb3dad4a80196ca490969b3571ccf2; echo "own tree $(git -C $W rev-parse HEAD)"; cd $W && node --max-old-space-size=6000 flyDiy/tools/build.js > $O/build_own.txt 2>&1; echo "build own exit $? (in the working tree, not committed)"; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $O/fc_own.json > $O/framecost_own.txt 2>&1; e=$?; tail -8 $O/framecost_own.txt; echo "framecost own exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-3
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (20)
-=== CMD 2026-12-10T10:27:52Z: P=$PWD; O=$P/ci/perf-fc-3; W=/workspace/wt-fc3-base; [ -d $W ] || git worktree add -f --detach $W 312bc25e0f970ba644dea1c2095aa7d327369cc7 >/dev/null 2>&1; git -C $W checkout -q -f --detach 312bc25e0f970ba644dea1c2095aa7d327369cc7; echo "base2 tree $(git -C $W rev-parse HEAD)"; cd $W && node --max-old-space-size=6000 flyDiy/tools/build.js > $O/build_base2.txt 2>&1; echo "build base2 exit $? (in the working tree, not committed)"; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $O/fc_base2.json > $O/framecost_base2.txt 2>&1; e=$?; tail -8 $O/framecost_base2.txt; echo "framecost base2 exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-3
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (20)
-=== CMD 2026-12-10T10:33:11Z: cd flyDiy && for o in own base2; do node tools/_framecost_check.js --compare ../ci/perf-fc-3/fc_base.json ../ci/perf-fc-3/fc_$o.json > ../ci/perf-fc-3/fc_compare_base_$o.txt 2>&1; echo "compare base $o exit $?"; tail -25 ../ci/perf-fc-3/fc_compare_base_$o.txt; done; for w in base own; do git worktree remove --force /workspace/wt-fc3-$w; done; git worktree prune; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-3
-
-# parsed table (ID STATUS | first failing line)
 FRAMECOST FAIL (direct) (20) | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 FRAMECOST FAIL (direct) (20) | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 FRAMECOST FAIL (direct) (20) | FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 === CMD exit=0 2026-12-10T10:22:20Z
 === CMD exit=0 2026-12-10T10:27:52Z
 === CMD exit=0 2026-12-10T10:33:11Z
+=== CMD exit=0 2026-12-10T10:33:24Z
+
+NOTE (WORKER-1): base and base2 are two runs of 312bc25e0 in one worktree, one after the other on this machine (4 cores); own (49eeeb937) ran between them (grow3 dropped at Perf Lead's word before it ran). Each tree was built in its working tree first, not committed (build_<name>.txt). The two comparisons are fc_compare_base_own.txt and fc_compare_base_base2.txt.
