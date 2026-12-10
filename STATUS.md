@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:35Z
+# WORKER-2 status, 2026-12-10 13:38Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -18,8 +18,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - bench-sweep (Planes · seaplanes): side job in wt-m5, nice 19, waits for plaintufts4 part 4 to end, then runs (hours); push every 40 min to claude/ci-results-bench-sweep
 - a0-162 (A0 Assist, urgent 14:30Z): side job in wt-freight; built commit 848483c98 -> claude/ci-results-a0-162-built; 13 gates one at a time
 - a0-162-fc (A0 Assist, urgent): FRAMECOST on 848483c98 as ws181b-3's mine, compared with ws181b-3's master.json; right after a0-162
-- fleet-dry: first try ENDED BAD 13:32Z (flight stuck "loading", a page call >150 s; pushed). RETRY queued right after a0-162-fc (the landing has the memory first); first try kept in first-try/
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
+- fleet-dry: first try (5d608b74a) ENDED BAD 13:32Z, pushed. Its retry DROPPED, replaced by fleet-dry-2 (82d4e2f80, 25-min page calls) right after a0-162-fc; my limit 15:13Z (needed 15:15Z); push at 'RUN 102 steer', every 20 min, end
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -45,6 +45,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| fleet-dry retry |  | dropped |  |
 | a0-162 | 13:34 | end | BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; STORY PASS; SAVE PASS; BENCH PASS; BENCHREPORT PASS; AIDS PASS; BUILD FAIL (1); UISMOKE PASS; CTXRESTORE PASS; UPDATE PASS; BACKGUARD PASS |
 | fleet-dry | 13:32 | end | _scratch_fly102.js exit 1 2026-12-10T13:32:24Z (a scratch script, no GATE line); no 'ENDED OK' line (yet); files from ../../fleet-dry: 3 |
 | ws181b-3 | 13:01 | end | build: 912120b3f (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST built: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T12:50:49Z; FRAMECOST master: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T13:01:05Z; FRAMECOST compare: framecost.compare.txt (49 lines) |
