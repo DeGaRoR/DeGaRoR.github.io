@@ -1,0 +1,7 @@
+job: still-land (World, ahead of everything; side worktree, beside the queue's pilot-thu2-b-m)
+ref: 4b5c57dd4ab376603fcfb8f24c69b16f19c50a5a (claude/still-rocks-2)
+built commit: 78778e52834e1ac1a29f2fb2e268f69081bfe8ce (parent 4b5c57dd4ab376603fcfb8f24c69b16f19c50a5a), pushed as the tip of claude/ci-results-still-built2
+origin/master: 172211c1cb4413816f86779a1aeb89b4db7fbe1b (the message's 172211c1cd: the full SHA from rev-parse is used); merge-base: 172211c1cb4413816f86779a1aeb89b4db7fbe1b
+start: 2026-12-10T04:04:12Z; nproc 4; node v22.23.5
+step 2: BUILT, COMMITHYGIENE, FMIST, GFX one at a time (--verbose --jobs=1, 8192), a push after each; a FAIL re-run on master in ../wt-m5
+step 3: FRAMECOST, A = master 172211c1cb4413816f86779a1aeb89b4db7fbe1b in ../wt-m5 (its committed built files, clean checkout), then B = the built commit in ../wt-b2; one after the other, not side by side
