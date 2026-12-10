@@ -156,8 +156,8 @@ const batchMats = CR => { const out = []; CR.root.traverse(o => { if (!o.isBatch
   // (a) planted in the open, near: the grow
   const A = ring(), Z = ring({ grow: 0 });
   A.CR.update(); Z.CR.update();
-  const born = blockMeshes(A.CR).map(m => m.geometry.getAttribute('aBorn'));
-  ok(born.length > 0 && born.every(a => a && a.array.every(v => Math.abs(v - A.now()) < 1e-3)), '4 planted in the open: every block instance carries aBorn = its birth', born.length + ' meshes');
+  const born = blockMeshes(A.CR).map(m => { const a = m.geometry.getAttribute('aBorn'); return a && { array: a.array.slice(0, m.userData.n) }; });   // (userData.n: the block's instances - its buffers are kept with room to spare, COVER-BLOCKS)
+  ok(born.length > 0 && born.every(a => a && a.array.length > 0 && a.array.every(v => Math.abs(v - A.now()) < 1e-3)), '4 planted in the open: every block instance carries aBorn = its birth', born.length + ' meshes');
   const mA = batchMats(A.CR), mZ = batchMats(Z.CR);
   const colN = e => Math.hypot(e[0], e[1], e[2]);
   ok(mA.length > 0 && mA.length === mZ.length, '4 the batched rocks are the same instances with and without the grow', mA.length + ' / ' + mZ.length);

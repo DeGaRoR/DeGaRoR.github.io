@@ -177,7 +177,9 @@ console.log('GATE STAND');
   const up = lift(C, '    function update() {', '    const api = {');
   ok(!!up && !/split\(|\+ ',' \+/.test(up), '4 update() makes no string key and splits none');
   ok(/const cellKey = \(cx, cz\) =>/.test(C) && !/cells\.(get|set|has)\([^)]*','/.test(C), '4 every cell lookup is by cellKey');
-  ok(/new THREE\.InstancedMesh\(part\.geo, part\.mat, 0\);\s*\n\s*m\.instanceMatrix = new THREE\.InstancedBufferAttribute\(new Float32Array\(n \* 16\), 16\); m\.count = n;/.test(C),
+  // (COVER-BLOCKS 10 Dec: the buffers are made by `ia`, with room to spare, and kept from one rebuild to the next)
+  ok(/ia = \(k, N\) => \{ const a = new THREE\.InstancedBufferAttribute\(new Float32Array\(cap \* k\), N\);/.test(C) && (C.match(/new THREE\.InstancedMesh\(part\.geo/g) || []).length === 1
+     && /new THREE\.InstancedMesh\(part\.geo, part\.mat, 0\);\s*\n\s*m\.instanceMatrix = ia\(16, 16\);/.test(C) && /\n\s*m\.count = n;/.test(C),
      '4 a block\'s InstancedMesh is made empty and handed its buffer');
 }
 

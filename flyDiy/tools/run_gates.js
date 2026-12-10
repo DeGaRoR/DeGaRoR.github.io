@@ -1297,6 +1297,7 @@ const GATES = [
   // one at a time) beside ROUNDTRIP's page and an ARCHETYPES shard took a 15 GB cloud box out of memory (measured)
   { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, wall: 1200 },
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
+  { id: 'COVERBLOCKS', file: '_coverblocks_check.js', tier: 'core' },   // COVER-BLOCKS (10 Dec): what the flown cover rings draw is a fresh planting's, at 5 / 20 / 40 m/s and on a descent; no rebuild for a cell that leaves
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
   { id: 'NOCONES', file: '_nocones_check.js', tier: 'core', wall: 1200 },   // WS-171 reopened (7 Dec): the game never draws the cone trees - the fill's settle hook always registered (before / inside / after the build's fill yield), a SwiftShader boot with the tree maps held: no cone drawn, the real trees take over
