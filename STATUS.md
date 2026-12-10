@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T06:39:31Z)
+# WORKER-3 status (2026-12-10T06:43:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -144,18 +144,20 @@ afb39-pave-m next.
   - jodel_w20_a: taxi-in 1342 m, 174 deg pivot, taxi-timeout 492 s, stopped 368.3 m (unchanged).
   - c172_w20_a: still never departs: taxi-timeout + "not lined up with a run ahead (480 m, 34.6 m off)" x3, gave-up at 1200 s, 34.4 m from the stand.
   c172_w20_b and jodel_w20_b running.
+[06:43Z] * Pilot: JOB pilot-taxi4-c-x (claude/pilot-taxi4-x ddb189203, no build; TAILWHEEL,ALTIPORT,SKISARDENT / ROUNDTRIP,MISSIONFEAS / ARCHETYPES, same runner line as pilot-thu2-c-m, push after each) queued NEXT, right after afb39-taxi3 (running; itself an afb39 job, its Pacific step about done, then 9 + 2 flights and 5 gates, est. 2-3 h). Cuts/crashes reported as NO VERDICT, named.
 
 ## Running now
 afb39-taxi3
 
 ## Queue, in run order
-1. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-2. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-4. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-5. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-6. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-7. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. pilot-taxi4-c-x - ddb1892035c3a30a8974a97f1bc774c41d19344a (ddb189203)
+2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+3. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+6. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+7. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+8. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
