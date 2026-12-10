@@ -1,15 +1,15 @@
-# WORKER-1 status, 2026-12-10T12:45:48Z
+# WORKER-1 status, 2026-12-10T12:56:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b2 since 11:24:08Z
-- last progress: [run_gates] 2/9 jobs done · running ARCHETYPES/2 112 s, ARCHETYPES/3 8 s
+- last progress: [run_gates] 2/9 jobs done · running ARCHETYPES/2 742 s, ARCHETYPES/3 638 s
 - gate lines so far: 11
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
-- pilot-t11-td  ref=origin/claude/pilot-taxi4-t11
+- pilot-t11-td  ref=276b2d919859f97d6105413b5a2f234b347ca781
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -23,7 +23,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - petrel-variants  ref=4e84fe5f21acb14d753b201fc11ead40fb88a19c
 - petrel-book  ref=1d7869b38b2fc7d3dccd7e68fbe96dfb3581d60a
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8
-- then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
+- master-node-99a9-sk1of3  ref=99a97bb1be8134d12355da5dd168d708c3c15c42
+- (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
 a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfold-1, chinook-dash-1, chinook-preset-ws109, chinook-still-after, chinook-still-before, cover-split-1, deform-dmg-a, deform-dmg-b, deform-dmg-c, deform-fabric-1, deform-settle-diag-1, deform-settle-up-2, ew28-derived, ew30h-instant, ew30h-instant-r1, fleet-chinook-cmp, fleet-probe-bisect, fleet-probe-boomload, fleet-probe-members, freezec-g1, freight-1, h72-75-b, mapreds-jd49x-r1b, mapreds-names-r3, mapreds-names-r4, mapreds-nv-1, mapreds-parked-m1, mapreds-parked-r2, perf-fc-3, perf-fc-4, perf-mirown-1, perf-mirown-2, phonefx-master-18489, piers-a-4, piers-base3, piers-fc-wip2, piers-premlake-1, pilot-flare-a, pilot-master-c, pilot-master-tour0, pilot-probes-1, pilot-probes-2, pilot-rolltoe-1, pilot-rolltoe-b, pilot-t4census, pilot-t4strips, pilot-taxi-a, pilot-taxi-b2, pilot-taxi2-a, pilot-thu-a-m, pilot-thu-a-x, pilot-thu-d-m, pilot-thu-d-x, pilot-thu-f-x, pilot-thu2-a-m, pilot-thu2-a-x, pl-b-a, pl-fc-r1a, pl-r2-a, pl-wt-a, pl-wt-d, pl-wt-e, pl-wt2-b, pod-datum-2, pod-datum-base, postomega-1, reds-16-b, reds-derived-9, reds-derived-9b-a, reds-e04-1, reds-engcfg-probe-b, reds-engcfg-probe2, reds-engcfg-probe2-r1, reds-quad-l1-w1, reds-recount-c1ca, reds-repin-1, reds-twski-ab, reds-walk-poddatum, reds-walk-takeoff, shell-omega-base-w1, softgpu-hdri, softgpu-master, tutreg-1b, world-density-1-1, world-ground-s0-3, wreck-sinks-2, wreck-sinks-2-base, ws193-master-c, ws193-pier-1, ws193-pier-1-c, ws240-gates, ws240-order, ws240-strike, ws246-base-g1, ws246-cheap-g1
@@ -59,6 +60,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - petrel-book (Planes seaplanes, 10 Dec): 1d7869b38, no build; queued after petrel-variants, before tail-env.
 
 - pilot-t11-td (Pilot, 10 Dec): 276b2d919, no build, 11 TDLINE runs 3 at a time, no time limit; queued NEXT after archaeo-a-b2 (running), ahead of float-rows and the rest.
+
+- master-node-99a9-sk1of3 (A0 REDS with A0 OK, 10 Dec): replaces master-node-e2795-sk1of3, last in the queue. The same 149 gates of third 1, all re-run on 99a97bb1b (pinned), quick first, the known reds last, 19 batches of 8 with a push after each. 14 gate ids new since e27956091 are in no third yet: BATTPLACE BENCHREPORT BRAKEDRAW BUGPILL CLOUDSOFT DEPOSITCOST GLLOSS LEAVES NOCONES PHONEBENCH PHONETAP SCENES SKISEL SWAY.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
