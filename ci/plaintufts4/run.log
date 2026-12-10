@@ -11,3 +11,96 @@ remote: Create a pull request for 'claude/ci-results-plaintufts4-built' on GitHu
 remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-plaintufts4-built        
 remote: 
 built commit: 25986c4b7c4c57cf5e48e53314e85d70e2661d53 (parent 247fb3e08ce9a55ff0ef28cd293a6c2c72eb1067), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; the tip of claude/ci-results-plaintufts4-built (25986c4b7)
+===== 3 2026-12-10T11:03:42Z cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=BUILT,COMMITHYGIENE,COVER,COVERBOOT,COVERIDLE,FADES,GFX,GREENGRASS,LAWN,SPLAT,STAND,SWAY,WORLDRENDER
+[run_gates] 0/13 jobs done · running COVERBOOT 30 s
+[run_gates] 0/13 jobs done · running COVERBOOT 60 s
+[run_gates] 0/13 jobs done · running COVERBOOT 90 s
+[run_gates] 0/13 jobs done · running COVERBOOT 120 s
+[run_gates] 0/13 jobs done · running COVERBOOT 150 s
+[run_gates] 0/13 jobs done · running COVERBOOT 180 s
+[run_gates] 0/13 jobs done · running COVERBOOT 210 s
+[run_gates] 0/13 jobs done · running COVERBOOT 240 s
+[run_gates] 0/13 jobs done · running COVERBOOT 270 s
+[run_gates] 0/13 jobs done · running COVERBOOT 300 s
+[run_gates] 0/13 jobs done · running COVERBOOT 330 s
+[run_gates] 0/13 jobs done · running COVERBOOT 360 s
+[run_gates] 0/13 jobs done · running COVERBOOT 390 s
+[run_gates] 0/13 jobs done · running COVERBOOT 420 s
+[run_gates] 0/13 jobs done · running COVERBOOT 450 s
+[run_gates] 0/13 jobs done · running COVERBOOT 481 s
+[run_gates] 0/13 jobs done · running COVERBOOT 511 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+[run_gates] 4/13 jobs done · running WORLDRENDER 24 s, COVER 22 s
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3340 m (dense band 2500 m), near parts' worst wait 17 frames / 249 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 5/13 jobs done · running COVER 52 s, GREENGRASS 28 s
+[run_gates] 5/13 jobs done · running COVER 82 s, GREENGRASS 58 s
+=== COVER ===
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+[run_gates] 6/13 jobs done · running GREENGRASS 88 s, LAWN 8 s
+[run_gates] 6/13 jobs done · running GREENGRASS 119 s, LAWN 38 s
+=== GREENGRASS ===
+  ok   12g cover lean on plain: the imagery is green, more tufts  (100144 tufts, green / red 1.85)
+  ok   12h off plain the two rungs read the same ground  (25053 tufts, green / red 0.83; green sets 100144 / 100144)
+GATE GREENGRASS: PASS
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== FADES ===
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== SPLAT ===
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== COMMITHYGIENE ===
+note: 9 commit(s) since origin/master (merge-base d1120a3b8)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25074 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 25986c4b7c's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.1 s
+SWAY      PASS     0.5 s
+WORLDRENDER PASS    25.9 s
+GFX       PASS     1.9 s
+COVER     PASS   103.6 s
+GREENGRASS PASS   118.7 s
+LAWN      PASS    64.3 s
+STAND     PASS     0.3 s
+FADES     PASS     2.3 s
+SPLAT     PASS    14.7 s
+COMMITHYGIENE PASS     1.8 s
+COVERBOOT PASS   516.1 s
+BUILT     PASS     9.3 s
+total            859.5 s
+wall             688.3 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T11:15:11Z
