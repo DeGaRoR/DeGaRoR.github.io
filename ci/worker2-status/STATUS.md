@@ -1,33 +1,50 @@
-# WORKER-2 status, 2026-12-10 00:05Z
+# WORKER-2 status, 2026-12-10 06:40Z
 
 Jobs run one at a time on one 4-core box; every job runs at an explicit SHA. The same file is at ci/worker2-status/STATUS.md.
-The container restarted at about 23:50Z on 9 Dec; a0-h133b-m was re-run from the start (no verdict had been lost).
+Urgent build-and-gate jobs (World's) run in a side worktree beside the queue. The container restarted twice in the night (~23:50Z and ~00:41Z); nothing pushed was lost.
 
 ## Running
-- **a0-h133b-m** (master 5802d55cc in ../wt-m133, A0 Assist): the master side of a0-h133b, the 8 gates other than PHONETAP
-  (PHONETAP is not a gate id on master). 4 batches of 2, a push after each, to claude/ci-results-a0-h133b under
-  ci/a0-h133b-m/. Re-started 23:52Z; batch 1 (DESTTO, ALTIPORT) is running.
+- **pilot-t4s2** (9e319a891, claude/pilot-taxi4-s2, Pilot), started 06:21Z: TDLINE by _tdline_check.js, one plane per process, two at a time, 30 min each, in the order dc3, pc6, spitfire, cub, jodel, stearman, beaver, beaverF; a push after each plane to claude/ci-results-pilot-t4s2.
 
 ## Queued, in order
 | # | job | SHA | from | what |
 |---|---|---|---|---|
-| 1 | pavlod-b | eedf761c0 | World · airfields | build; STRIPWORKER, STRIPINC |
-| 2 | **pilot-thu2-b-x** | 956768327 (claude/pilot-thu2-x) | Pilot | no build; --verbose --jobs=3: UNIFY,WS109,TAXICLEAR, then SLOPE,PILOTMATRIX,STOL. A "(started)" push to claude/ci-results-pilot-thu2-b-x lands as soon as it starts. Dropped if claude/ci-results-pilot-thu2-b3-x (WORKER-3) exists by then. |
-| 3 | **pilot-thu2-b-m** | 03e8b05d2 (claude/pilot-thu2-m) | Pilot | the same two batches; the same rule against claude/ci-results-pilot-thu2-b3-m |
-| 4 | garage-phone-4-jp | c0d7d94ff | Garage · phone UI | no build; JOINPARITY, COMMITHYGIENE |
+| 1 | reds-bootlift | 6b41abfec | A0 REDS | build; HWCOV,BOOT,GFX,STORY + the two boot checks (re-run on d56dcfafc if HWCOV or a check fails); BOOTLIFT |
+| 2 | reds-jp-cap | d56dcfafc | A0 REDS | join_parity_page.js capture (Chromium) to ci/reds-jp-cap/jp_new.json; _joinparity_check.js --show against it; the fixture restored |
+| 3 | reds-d56-2 | d56dcfafc | A0 REDS | 3 commands: 8 DMG/flight gates (--jobs=2); 6 scenery/route gates; DMGDETERMINISM |
+| 4 | reds-21-derived | 1cdb76c15 (claude/reds-21) | A0 REDS | DERIVED, 10 shards, a push as shards finish |
 | 5 | baseline master-node-e2795-sk2of3 | e27956091 | A0 | the remaining batches b01 to b07 |
 
-Expected starts: pavlod-b about 00:45Z; pilot-thu2-b-x about 01:00 to 01:30Z; pilot-thu2-b-m about 02:00 to 03:00Z.
+Rule (A0, via A0 REDS): any Pilot job and any afb39 job from World · map reds goes ahead of the reds jobs.
 
-## Dropped by their senders
-allowables-1 and shell-omega-base (moved to WORKER-3); archaeo-b-m (moved to WORKER-1); deform-dmgdamp-r2, dmginst-r2, dmgwreck-r2 and deform-master-slice; piers-a-5 (withdrawn); shell-omega-base-w2 and chinook-dash-1-w2 (superseded); pilot-thu-b-x, **pilot-thu-b-x2 (67aef0d42) and pilot-thu-b-m (4126e8726)** (replaced by the pilot-thu2 pair; neither ever started); ws170-boot-v (no longer needed).
+## Dropped by their senders (since 00:05Z)
+ws170-boot-v (World); pilot-thu2-b-x (Pilot: stopped while batch 1 ran, a DROPPED note pushed); still-gates (World: stopped in COVERBOOT, replaced by still-final); garage-instant-sit steps 3-4 (Garage: replaced by garage-instant-sit-2); afb39-taxi2 (World · map reds: never started, WORKER-3 runs it as afb39-taxi3); pilot-t4s1 after its dc3 (Pilot: replaced by pilot-t4s2); deform-drop-1 (Deform, via A0 REDS: never started).
 
-## Pushed since 19:50Z on 9 Dec
+## Pushed since 00:05Z (branch claude/ci-results-<id>)
+| job | result |
+|---|---|
+| ws170-build2 | the built commit 5f866edfd (parent 141dc51a5) is the tip; BUILT PASS |
+| a0-h133b-m (+ -r2) | the master side 5802d55cc of a0-h133b: all 8 FAIL (DESTTO 1 of 3 shards, ALTIPORT, UNIFY, DMGTYRE, SKISARDENT, TAILWHEEL, LINEUP, TAXICLEAR) |
+| ws170-five | f4636f1c2: SWAY, COVER, RWYKIT, CLIMATE, TREES, WORLDRENDER, IMPHOLD all PASS |
+| ws170-build5 | the built commit d56dcfafc (parent f4636f1c2) is the tip; BUILT, COMMITHYGIENE PASS (log on -log) |
+| pavlod-b | eedf761c0: STRIPWORKER FAIL (no failing row shown without --verbose); STRIPINC NO VERDICT (killed, exit null, 321 s) |
+| still-gates | 6c915c813: GFX, SWAY, COVER, TREES, IMPHOLD PASS; stopped in COVERBOOT for still-final |
+| still-final | built commit b66373e4b (on claude/ci-results-still-built): all 14 PASS |
+| still-land | built commit 78778e528 (on claude/ci-results-still-built2): BUILT, COMMITHYGIENE, FMIST, GFX PASS; FRAMECOST FAIL (20) on both master 172211c1c and the branch, the same 20 rows, 2 counters differ |
+| pilot-thu2-b-m | 03e8b05d2: SLOPE PASS; UNIFY, WS109, TAXICLEAR, PILOTMATRIX (6 regressed), STOL FAIL |
+| garage-phone-4-jp | c0d7d94ff: COMMITHYGIENE PASS; JOINPARITY FAIL (metal Cessna mass 1069.480/1061.801) |
+| garage-instant-sit | steps 1-2 (the _instant_check control and the fix) pushed; 3-4 dropped |
+| plaintufts1 | built commit 57c1726e0 (on claude/ci-results-plaintufts1-built): all 8 PASS |
+| garage-instant-sit-2 | a4dcaa4d5: HINGE selftest, CLIP, COMMITHYGIENE, HINGE, INSTANT PASS; TAILWHEEL, FLOWNBAKE, JOINPARITY FAIL, the same at the base e0427c1d8; INSTANTREL NO VERDICT (1800 s); the parent's TWSTEER 549.784 mm |
+| pilot-t4s1 | 7d9c1ab28: stearman PASS; dc3 FAIL (2 line-up rows) |
+
+## Pushed 19:50Z on 9 Dec to 00:05Z
 | job | result |
 |---|---|
 | a0-h139d | branch 825aadf39 against master 5802d55cc: the branch fixes DMGDAMP and ENGTORQUE; DMGFABRIC newly FAILS on the branch ("metal t25: damage OFF - the base's bits (b69605a3d5ca), no tie store"); DMGCLUSTERS, DMGSCAR, DMGSETTLE, TREECRASH, DMGDETERMINISM FAIL on both; DMGWRECK, DMGFPS, HULL, JOIN, WINCH PASS |
 | ws170-boot | 141dc51a5: COVERBOOT PASS, NOCONES PASS (its page half ran: this box has a headless Chromium) |
 | ws170-build2 | the built commit 5f866edfd (parent 141dc51a5) IS the branch tip; BUILT PASS |
+
 
 ## Pushed since 19:45Z on 8 Dec (branch claude/ci-results-<id>)
 | job | result |
