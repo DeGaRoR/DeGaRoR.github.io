@@ -16,3 +16,4 @@ queue held from 11:28:12 (afb39-r5 waits before its next step)
 parent cfb9c1f46 build exit 0
 quiet from 11:42:01: no other node process
 dmgscar tip cmd: cd /workspace/wt-perf-blocks-7/flyDiy/tools && timeout -k 30 3600 node _dmg_scar_check.js
+attempt 1 of DMGSCAR tip CUT at 11:59:42: it started 11:42:01 in a 2 s gap between afb39-r5 flight pairs (cmd3/cmd4 began 11:42:03 beside it); killed by WORKER-3, not a result. Attempt 2 = pb7b.sh.

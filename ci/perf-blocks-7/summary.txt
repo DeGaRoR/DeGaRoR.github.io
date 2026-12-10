@@ -7,3 +7,7 @@ GATE FADES: PASS
 == step 1: node flyDiy/tools/_stand_check.js (exit 0; whole in stand.txt)
 GATE STAND
 GATE STAND: PASS
+
+== step 2 attempt 1 (tip) was CUT: it started 11:42:01 in a 2 s gap between afb39-r5 flight pairs, two flights then ran beside it; killed, kept as dmgscar_tip_cut1.txt, others_cut1.txt. Not a result.
+
+attempt 2: no other node process seen (sampled every 30 s)
