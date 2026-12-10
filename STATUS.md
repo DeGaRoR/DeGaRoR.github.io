@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T09:39:08Z)
+# WORKER-3 status (2026-12-10T10:10:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -170,6 +170,7 @@ afb39-pave-m next.
 [09:28Z] * World · map reds: A0's order applied. afb39-r4 started 09:28Z (step 1 cooks+build, then tree/ + changed.txt pushed before step 2; built files listed as "built: not copied"). JOB afb39-w9land runs as r4's steps 6-8 in r4's own worktree (its cooked + built files): cub_w9, c172_w9, pc6_w9 (PC-6 drafting file as given), each pushed to claude/ci-results-afb39-w9land with its log and csv as it ends.
 [09:28Z] * Planes · seaplanes: float-tow (d205ed2c4) then float-chooser (18e69c091) queued at the end, tow first as asked; whole logs pushed.
 [09:39Z] * World · map reds: afb39-r4 step 1 DONE and pushed 09:39Z: all 7 cooks/builds exit 0. changed.txt: 6 added, 8 modified, 6 deleted; 8 cooked files under ci/afb39-r4/tree/ (on origin); 7 build outputs listed as "built: not copied". Step 2 (6 Pacific flights, c172 first) running.
+[10:10Z] * Perf Lead: perf-row25-2 had already FINISHED and been pushed at 09:27Z (attempt 2 complete, ROW25B_DONE), so there was nothing left to stop. JOB perf-same-4 (1ef43fb67, no build) started at once, beside afb39-r4's flights (perf first; no quiet machine needed, no timing in it); same4.txt + summary.txt with the exit code to claude/ci-results-perf-same-4.
 
 ## Running now
 afb39-r4
@@ -190,6 +191,7 @@ afb39-r4
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
+| perf-same-4 | 1ef43fb67 | claude/ci-results-perf-same-4 |
 | h72-75-a | 35a3dd23d | claude/ci-results-h72-75-a |
 | pilot-ws175-a | c84e49fef | claude/ci-results-pilot-ws175-a |
 | mapreds-flat-r2 | 327894398 | claude/ci-results-mapreds-flat-r2 |
