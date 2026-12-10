@@ -331,6 +331,8 @@ const GATES = [
   // the studio's reflections (they came back black: every metal panel and pane of glass), and an edit still waiting out
   // the autosave's 400 ms is written when the page goes (pagehide / hidden), with a negative control (_ctxrestore_check.js)
   { id: 'CTXRESTORE', file: '_ctxrestore_check.js', tier: 'core', wall: 240 },
+  // GL-LOSS (* World, 10 Dec): a lost graphics card is never hidden - the flight log names it (_glloss_check.js)
+  { id: 'GLLOSS', file: '_glloss_check.js', tier: 'core', wall: 5 },
   // MOBILE-LOOP 2 (WS-052 + WS-091): the phone's studio raises the panes' reflection alone, its particles are few (the dust's
   // few tier, no rain streaks, the spray halved), its render scale the preset's until the S20 times a step; the switches
   // (?studioglass ?fx ?pscale) and the desktop untouched. Three pages in node
@@ -1260,6 +1262,7 @@ const GATES = [
   // clods marched against it on a 20 s soft-mud run (tools/mud_roll.js): the stock Cub's legs, belly and tail-wheel fork and the
   // C172's legs and fairings hold mud, the wing tops, windscreen, cowl and fuselage tops none, a leg's lee under a third of its
   // front; rain and water wash it; seeded (~12 s; --selftest, --show)
+  { id: 'DEPOSITCOST', file: '_depositcost_check.js', tier: 'core', wall: 10 },   // PERF-LEAD 10 Dec: the mud and dust blurred only where there can be any (22 ms every 0.25 s of a roll) - the old function's numbers to the bit
   { id: 'MUDDEPOSIT', file: '_muddeposit_check.js', tier: 'core', wall: 45 },
   { id: 'GFXLOOK', file: '_gfxlook_check.js', tier: 'core', wall: 10 },   // GROUND-FX: the dust and the mud in the world editor (16 Nov)
   // SNOW-MUD FINISH (15 Nov): THE CUB, THE C172 (list:50) AND THE PC-6 FLOWN ON MUD - the pilot's circuits from HOME on

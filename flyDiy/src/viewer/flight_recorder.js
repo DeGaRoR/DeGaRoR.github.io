@@ -769,6 +769,7 @@
         // PERF-TRACE: the GPU data of the whole run - the frames (and gaps) that made or updated any, and the totals
         gpuData: { frames: UPT[0], texCalls: UPT[1], texMs: Math.round(UPT[2]), megapixels: Math.round(UPT[3]), compressedMB: Math.round(UPT[4] / 1048576), bufferCalls: UPT[5], bufferMs: Math.round(UPT[6]),
           bufferMB: Math.round(UPT[7] / 1048576), updateCalls: UPT[8], updateMB: Math.round(UPT[9] / 1048576) },
+        glLoss: typeof GLL !== 'undefined' && (GLL.lost.length || GLL.restored.length || GLL.before) ? { lost: GLL.lost.slice(), restored: GLL.restored.slice(), before: GLL.before } : null,   // GL-LOSS
         seen: typeof VIS !== 'undefined' ? { start: VIS.start, now: seenNow(), hidden: VIS.hidden, blurs: VIS.blur } : null,   // PERF-TRACE: the page's visibility and focus
         workers: typeof WK !== 'undefined' && WK.on ? wkRows(false) : null,   // PERF-TRACE: every Worker made, by name, with its traffic's totals (the buckets are the log's `workers`)
       };
@@ -894,6 +895,9 @@
   // it was hidden and lost the focus in between ('vis' and 'focus' events say when).
   const seenNow = () => { try { const d = W.document; return d ? { state: d.visibilityState || null, focus: typeof d.hasFocus === 'function' ? !!d.hasFocus() : null } : null; } catch (e) { return null; } };
   const VIS = { start: seenNow(), hidden: 0, blur: 0 };
+  // GL-LOSS (10 Dec): the graphics card lost and given back, in the header (read without the events). `before`: a loss in the
+  // session BEFORE this one - the player reloads after a loss, so the log they then save is the next session's
+  const GLL = { lost: [], restored: [], before: null }, GLKEY = 'flydiy.gl.lost';
 
   // PERF-TRACE (22 Nov): THE WORKERS. A loading step that waits on a worker (the houses, the rocks, the flown ground's
   // bake, the flight's physics) left nothing in the log, and the timeline read "not proven" for 20 s of a cold load.
@@ -997,8 +1001,20 @@
   const ev = (k, t, ms, d) => REC.event(k, t, ms, d);
   // Friendly Welcome (A0, 2026-10-02): a lost / restored WebGL context, logged (the GTX 660 drew 0 frames and the log could
   // not say why); capture on the window catches the canvas's non-bubbling events
-  try { W.addEventListener('webglcontextlost', e => ev('contextlost', performance.now(), null, (e.target && e.target.id) || null), true);
-        W.addEventListener('webglcontextrestored', e => ev('contextrestored', performance.now(), null, (e.target && e.target.id) || null), true); } catch (e) {}
+  // GL-LOSS (10 Dec, A0: the user tests a GTX 1060): where it happened, on which preset and the browser's own reason beside the
+  // canvas; in the header too; written to the store AT ONCE (a dying tab may not live the store's 5 s), and kept for the next
+  // session's header (GLL.before)
+  try { const b = JSON.parse((W.localStorage && W.localStorage.getItem(GLKEY)) || 'null'); if (b && b.sid && b.sid !== REC.rec.sid) { GLL.before = b; W.localStorage.removeItem(GLKEY); } } catch (e) {}
+  const glWhere = () => { try { if (W.BOOT && W.BOOT.state !== 'gone') return 'loading'; const H = W.FLYDIY_HOLDS && W.FLYDIY_HOLDS(); return !H ? 'before the game' : H.inGarage ? 'garage' : 'flight'; } catch (e) { return '?'; } };
+  const glEvent = (kind, e) => {
+    const t = perf.now(), id = (e.target && e.target.id) || null; let preset = null; try { preset = W.GFX.get().preset; } catch (e2) {}
+    const r = { t: Math.round(t), at: new Date().toISOString(), canvas: id, where: glWhere(), preset, why: String(e.statusMessage || '').slice(0, 200) || null };
+    ev(kind, t, null, [id || 'a canvas', r.where, preset, r.why].filter(Boolean).join(', '));
+    const L = kind === 'contextlost' ? GLL.lost : GLL.restored; if (L.length < 20) L.push(r);
+    if (kind === 'contextlost') { try { W.localStorage.setItem(GLKEY, JSON.stringify(Object.assign({ sid: REC.rec.sid, n: GLL.lost.length }, r))); } catch (e2) {} }
+    try { if (STORE) STORE.flush(true); } catch (e2) {}
+  };
+  try { if (!OFF) { W.addEventListener('webglcontextlost', e => glEvent('contextlost', e), true); W.addEventListener('webglcontextrestored', e => glEvent('contextrestored', e), true); } } catch (e) {}
   try {
     if (typeof PerformanceObserver !== 'undefined') {
       const types = PerformanceObserver.supportedEntryTypes || [];
