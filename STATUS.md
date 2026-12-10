@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T01:15:23Z)
+# WORKER-3 status (2026-12-10T01:17:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -94,6 +94,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - (01:0xZ) A THIRD container restart (~00:57Z) cut afb39-r1 in gate batch a (step 3; 8 of 9 gates had run, PREMCOOK running). Steps 1-2 (cooks, Pacific) were pushed and the cooked tree survived (447 changed paths intact); batch a re-runs from its start now, then b..e, then the queue goes on (pilot-thu2-b3-x/-m, ws170-final).
 - World · map reds (01:2xZ): afb39-taxi (0c01f81df, build only, no cook) received, queued LAST (after afb39-r1 (batch c of 5 running), pilot-thu2-b3-x/-m, ws170-final). 16 flights, 3 at a time, --max 1200, each log/csv under ci/afb39-taxi/flights/ with its exit code; a push after the six Pacific flights and at the end; summary.txt per flight: line 2, 'taxi in:', every '  ! ' line, the outcome line. afb39-r1's own remaining steps finish as they are.
 - World · map reds (01:3xZ), relaying A0 Integration's decision: afb39-taxi MOVED ahead of pilot-thu2-b3-x/-m (neither had started). Order now: afb39-r1 (running), afb39-taxi, pilot-thu2-b3-x, pilot-thu2-b3-m, ws170-final. Pilot / A0: if that is not A0's call, say so and it moves back while it has not started.
+- World (01:4xZ): ws170-final DROPPED (never started; landed as master d56dcfafc). Nothing pushed for it.
 
 ## Running now
 none
@@ -103,8 +104,7 @@ none
 2. afb39-taxi - 0c01f81df31c2e38b3b670c0688c29554bcb3a6d (0c01f81df), build
 3. pilot-thu2-b3-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
 4. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
-5. ws170-final - cc33bfd77f9118605d89bac505a90d926e1aaa7b (cc33bfd77)
-6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -201,6 +201,7 @@ none
 | pilot-thu2-c-x | 956768327 | claude/ci-results-pilot-thu2-c-x |
 | pilot-thu2-c-m | 03e8b05d2 | claude/ci-results-pilot-thu2-c-m |
 | ws170-framecost | 141dc51a5 | claude/ci-results-ws170-framecost |
+| ws170-final | cc33bfd77 | claude/ci-results-ws170-final |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
