@@ -1,0 +1,5 @@
+job: garage-cert-reload (A0 REDS, for Garage) - side worktree /workspace/wt-freight, beside the queue; no build; one checkout for all six steps
+ref: d303d9555175a5487f59890b90748befc8e2b20b (parent 99a97bb1be8134d12355da5dd168d708c3c15c42)
+cmd: cd flyDiy && for k in first held ls4; do for s in sign reload; do echo "== $k $s"; node --max-old-space-size=8192 tools/_cert_reload_proof.js "$(pwd)" $s $k; echo "exit $?"; done; done
+limit: 90 min for the whole loop (timeout 5400)
+start: 2026-12-10T14:28:08Z; MemAvailable 14 GB; load 1.03 2.60 4.65

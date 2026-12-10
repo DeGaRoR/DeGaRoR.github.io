@@ -1,0 +1,4 @@
+PARTIAL at 2026-12-10T14:36:28Z: 'first reload' is done
+== first sign exit 0
+== first reload exit 0
+== held sign

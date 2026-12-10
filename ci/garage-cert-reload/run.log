@@ -1,0 +1,15 @@
+$ cd flyDiy && for k in first held ls4; do for s in sign reload; ... (2026-12-10T14:28:08Z)
+== first sign
+the first load stood {"n":1,"file":"builds/cub_2026-09-20_corrected.json"}
+first before | engine place [[null,-0.8919589349855195,0.5956767555921711]] | passed false | row 1.75 | fp now cc7ff738 | signed undefined | ok undefined stale false | why - | verdict  | plane Piper Cub
+   bench text: engineering benchUNTESTEDrun the testsno certificate yetBench checkrunnot runTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.Test flightfly 
+asked true
+done true
+first signed | engine place [[null,-0.8919589349855195,0.5956767555921711]] | passed false | row 1.75 | fp now cc7ff738 | signed cc7ff738 | ok true stale false | why - | verdict FLIES A CIRCUIT | plane Piper Cub
+   bench text: engineering benchNOT PASSEDrun the tests1 of 2 certificatescommercial ✓ with 2 notesBench checkrun againFLIES A CIRCUITcertified 2026-09-27Trim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on flo
+exit 0
+== first reload
+first after the reload | engine place [[null,-0.8919589349855195,0.5956767555921711]] | passed false | row 1.7 | fp now c019d7d0 | signed cc7ff738 | ok true stale true | why the wing or the structure changed | verdict FLIES A CIRCUIT | plane Piper Cub
+   bench text: engineering benchCHANGEDrun the teststhe wing or the structure changed · run the testsBench checkrunFLIES A CIRCUIToutdated — the wing or the structure changed — run the bench checkTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; 
+exit 0
+== held sign
