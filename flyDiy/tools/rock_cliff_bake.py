@@ -61,7 +61,9 @@ def samp(t,uv):
     return (f(x0,y0)*(1-fx)+f(x0+1,y0)*fx)*(1-fy)+(f(x0,y0+1)*(1-fx)+f(x0+1,y0+1)*fx)*fy
 def blur(a,r): return np.stack([np.asarray(Image.fromarray(a[...,k].astype('f4'),'F').resize((max(1,a.shape[1]//r),max(1,a.shape[0]//r)),Image.BOX).resize((a.shape[1],a.shape[0]),Image.BICUBIC)) for k in range(a.shape[2])],-1)
 lg=L(G)[...,None]; grey=np.median(G[L(G)>np.percentile(L(G),80)],0)
-lr=L(raw)[...,None]; ROCK=grey*np.clip(lr/blur(lr,64),.45,1.6)          # the same photo with its greenery taken as rock
+DARK=0.72   # the rock part alone, the greenery as on the cliffs (the user, 10 Dec: "the rock part a little darker")
+sat=(G.max(-1)-G.min(-1))/np.maximum(G.max(-1),1e-4); G=G*(DARK+(1-DARK)*ss(.2,.6,sat))[...,None]   # the grey texels are the rock
+lr=L(raw)[...,None]; ROCK=DARK*grey*np.clip(lr/blur(lr,64),.45,1.6)          # the same photo with its greenery taken as rock
 def bake(col,T):
     t=load(glob.glob(TEX+(tx.get(col['name']) or col['name']+'_*base*'))[0]);H,Wd,_=t.shape
     out=np.zeros_like(t);got=np.zeros((H,Wd),bool);sz=col['place'].get('size',1)
