@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:19Z
+# WORKER-2 status, 2026-12-10 13:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,6 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:03:34Z:; CW_m: RUNNING; CW_nn: RUNNING; CW_p9: RUNNING; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; TILE: RUNNING
 - **fleet-dry**, started 13:18Z
+- **a0-162**, started 13:22Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -16,6 +17,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-t4rest** (Pilot): in /workspace/wt-b2 right after perf-blocks-4's last alone run (ROUNDTRIP on the parent, running now); built, no time limit; an early push when GH_HOME_p9 and GH_HOME_m end, then every 20 min.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 - bench-sweep (Planes · seaplanes): side job in wt-m5, nice 19, waits for plaintufts4 part 4 to end, then runs (hours); push every 40 min to claude/ci-results-bench-sweep
+- a0-162 (A0 Assist, urgent 14:30Z): side job in wt-freight; built commit -> claude/ci-results-a0-162-built; 13 gates one at a time
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
