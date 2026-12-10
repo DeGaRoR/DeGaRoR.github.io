@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:51Z
+# WORKER-2 status, 2026-12-10 13:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -25,6 +25,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-certkeys-7dec (A0 REDS): the same way, after reds-d56-2 is done (and after certkeys-fri)
 - ORDER until Fri 10:00 (A0 Integration): 1 Assist landings + Perf Lead ROUNDTRIP/DMGSCAR (cover fix) 2 reds-certkeys-fri 3 Pilot's taxi-4 set (~17:00Z, next after the running job) 4 the rest as queued; bench-sweep and the baseline after taxi-4
 - garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
+- a0-ventral (A0 Assist): CANCELLED by its sender before it started; nothing run, nothing pushed. Keeping a slot free for tonight's landing job (~16:00Z)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -50,6 +51,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-ventral 13:53:03 |  | dropped |  |
 | fleet-dry retry |  | dropped |  |
 | a0-162-fc | 13:45 | end | FRAMECOST mine (848483c98): GATE FRAMECOST: FAIL (20)  ===== EXIT 1 2026-12-10T13:45:10Z; FRAMECOST master (99a97bb1b, ws181b-3's run): GATE FRAMECOST: FAIL (20); FAIL rows: mine 20, master 20; --- FAIL rows diff (< master only, > mine only; numbers kept):; --- FAIL rows diff with numbers masked (< master only, > mine only):; --- every count that differs (framecost.compare.txt: table rows whose a and b differ, and every 'a -> b' line whose two sides differ):; --- full compare: framecost.compare.txt (49 lines) |
 | a0-162 | 13:34 | end | BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; STORY PASS; SAVE PASS; BENCH PASS; BENCHREPORT PASS; AIDS PASS; BUILD FAIL (1); UISMOKE PASS; CTXRESTORE PASS; UPDATE PASS; BACKGUARD PASS |
