@@ -1,0 +1,2 @@
+_scratch_petrel_load.js exit 0 (a scratch script, no GATE line)
+complete: JOB END petrelload seen

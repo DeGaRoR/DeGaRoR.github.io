@@ -1,0 +1,77 @@
+$ cd flyDiy && node --max-old-space-size=4096 tools/_scratch_petrel_load.js   (2026-12-10T09:52:25Z)
+
+== petrel Super Petrel [tools/fixtures/test_copies/superpetrel_V4_1.json] wing {"span":9.16}
+-- cert: BROKE UP, damage().breaks 6, members 6; broken 6, set and not broken 0; worst under the probe at limit 0.73, at ultimate 1.07
+   breaks: t 5.77 s, ramp g 5.34: breaks 6; first {"beam":280,"cls":"wing","t":5.76041666667239,"seam":null,"grp":-1,"how":"kink"}
+   #121 BROKEN wing fitting carbon A 129 mm2 L 0.89 WF(1.43,1.52,0.12)-S2TL(1.48,1.00,-0.60) | peak/limit t 0.00 c 0.83 | limit t 44516 c 18367 N, material alone t 44516 c 46452 N, ecu 0
+   #129 BROKEN wing fitting carbon A 129 mm2 L 1.09 WR(1.93,1.49,0.12)-S3TL(2.28,0.72,-0.57) | peak/limit t 0.00 c 0.53 | limit t 44516 c 20675 N, material alone t 44516 c 46452 N, ecu 0
+   #207 BROKEN wing fitting carbon A 129 mm2 L 0.89 WF(1.43,1.52,-0.12)-S2TR(1.48,1.00,0.60) | peak/limit t 0.00 c 0.83 | limit t 44516 c 18367 N, material alone t 44516 c 46452 N, ecu 0
+   #216 BROKEN wing fitting carbon A 129 mm2 L 1.09 WR(1.93,1.49,-0.12)-S3TR(2.28,0.72,0.57) | peak/limit t 0.00 c 0.53 | limit t 44516 c 20675 N, material alone t 44516 c 46452 N, ecu 0
+   #280 BROKEN wing - carbon A 129 mm2 L 0.24 WF(1.43,1.52,-0.12)-WF(1.43,1.52,0.12) | peak/limit t 0.00 c 1.07 | limit t 45879 c 42753 N, material alone t 71254 c 42753 N, ecu 0
+   #281 BROKEN wing - carbon A 129 mm2 L 0.24 WR(1.93,1.49,-0.12)-WR(1.93,1.49,0.12) | peak/limit t 0.00 c 0.96 | limit t 48061 c 45211 N, material alone t 75352 c 45211 N, ecu 0
+   #438 wing bond carbon A 129 mm2 L 0.97 WF(1.35,0.42,-0.60)-WB(1.35,0.42,-1.56) | peak/limit t 0.00 c 0.83 | limit t 61418 c 23196 N, material alone t 61418 c 46452 N, ecu 0
+   #348 wing bond carbon A 129 mm2 L 0.97 WF(1.35,0.42,0.60)-WB(1.35,0.42,1.56) | peak/limit t 0.00 c 0.83 | limit t 55378 c 23196 N, material alone t 55378 c 46452 N, ecu 0
+   #134 wing - carbon A 129 mm2 L 1.57 WR(1.93,1.49,0.12)-WF(1.43,1.52,1.61) | peak/limit t 0.00 c 0.82 | limit t 79229 c 27010 N, material alone t 79229 c 47537 N, ecu 0
+   #221 wing - carbon A 129 mm2 L 1.57 WR(1.93,1.49,-0.12)-WF(1.43,1.52,-1.61) | peak/limit t 0.00 c 0.82 | limit t 79809 c 27010 N, material alone t 79809 c 47885 N, ecu 0
+   #321 wing bond carbon A 129 mm2 L 0.40 WB(1.35,0.31,0.60)-WB(1.75,0.30,0.60) | peak/limit t 0.00 c 0.82 | limit t 26774 c 15521 N, material alone t 56427 c 46452 N, ecu 0
+   #411 wing bond carbon A 129 mm2 L 0.40 WB(1.35,0.31,-0.60)-WB(1.75,0.30,-0.60) | peak/limit t 0.00 c 0.82 | limit t 26774 c 15521 N, material alone t 59275 c 46452 N, ecu 0
+   #388 wing fitting carbon A 129 mm2 L 1.36 WR(1.75,0.41,-0.60)-S2TR(1.48,1.00,0.60) | peak/limit t 0.00 c 0.82 | limit t 44516 c 12882 N, material alone t 44516 c 46452 N, ecu 0
+   #298 wing fitting carbon A 129 mm2 L 1.36 WR(1.75,0.41,0.60)-S2TL(1.48,1.00,-0.60) | peak/limit t 0.00 c 0.82 | limit t 44516 c 12882 N, material alone t 44516 c 46452 N, ecu 0
+   #294 wing fitting carbon A 129 mm2 L 1.34 WF(1.35,0.42,0.60)-S2TL(1.48,1.00,-0.60) | peak/limit t 0.00 c 0.81 | limit t 44516 c 13874 N, material alone t 44516 c 46452 N, ecu 0
+   #384 wing fitting carbon A 129 mm2 L 1.34 WF(1.35,0.42,-0.60)-S2TR(1.48,1.00,0.60) | peak/limit t 0.00 c 0.81 | limit t 44516 c 13874 N, material alone t 44516 c 46452 N, ecu 0
+-- physics: BROKE UP, damage().breaks 2, members 2; broken 2, set and not broken 0; worst under the probe at limit 0.73, at ultimate 1.07
+   breaks: t 5.77 s, ramp g 5.34: breaks 2; first {"beam":280,"cls":"wing","t":5.76041666667239,"seam":null,"grp":-1,"how":"kink"}
+   #280 BROKEN wing - carbon A 129 mm2 L 0.24 WF(1.43,1.52,-0.12)-WF(1.43,1.52,0.12) | peak/limit t 0.00 c 1.07 | limit t 71254 c 42753 N, material alone t 71254 c 42753 N, ecu 0
+   #281 BROKEN wing - carbon A 129 mm2 L 0.24 WR(1.93,1.49,-0.12)-WR(1.93,1.49,0.12) | peak/limit t 0.00 c 0.96 | limit t 75352 c 45211 N, material alone t 75352 c 45211 N, ecu 0
+   #470 wing - carbon A 129 mm2 L 1.19 WF(1.35,0.42,-0.60)-WF(1.35,0.42,0.60) | peak/limit t 0.00 c 0.76 | limit t 70305 c 42183 N, material alone t 70305 c 42183 N, ecu 0
+   #285 wing - carbon A 129 mm2 L 0.24 WB(1.93,1.36,-0.12)-WB(1.93,1.36,0.12) | peak/limit t 0.70 c 0.00 | limit t 81637 c 48982 N, material alone t 81637 c 48982 N, ecu 0
+   #299 wing - carbon A 129 mm2 L 0.97 WF(1.35,0.42,0.60)-WF(1.35,0.52,1.56) | peak/limit t 0.00 c 0.68 | limit t 69689 c 41814 N, material alone t 69689 c 41814 N, ecu 0
+   #284 wing - carbon A 129 mm2 L 0.24 WB(1.43,1.39,-0.12)-WB(1.43,1.39,0.12) | peak/limit t 0.66 c 0.00 | limit t 81786 c 49072 N, material alone t 81786 c 49072 N, ecu 0
+   #300 wing - carbon A 129 mm2 L 0.97 WR(1.75,0.41,0.60)-WR(1.75,0.51,1.56) | peak/limit t 0.00 c 0.58 | limit t 75192 c 45115 N, material alone t 75192 c 45115 N, ecu 0
+   #471 wing - carbon A 129 mm2 L 1.19 WR(1.75,0.41,-0.60)-WR(1.75,0.41,0.60) | peak/limit t 0.00 c 0.57 | limit t 78404 c 47042 N, material alone t 78404 c 47042 N, ecu 0
+   #389 wing - carbon A 129 mm2 L 0.97 WF(1.35,0.42,-0.60)-WF(1.35,0.52,-1.56) | peak/limit t 0.00 c 0.57 | limit t 84290 c 50574 N, material alone t 84290 c 50574 N, ecu 0
+   #390 wing - carbon A 129 mm2 L 0.97 WR(1.75,0.41,-0.60)-WR(1.75,0.51,-1.56) | peak/limit t 0.00 c 0.56 | limit t 77174 c 46304 N, material alone t 77174 c 46304 N, ecu 0
+   #473 wing - carbon A 129 mm2 L 1.26 WF(1.35,0.42,0.60)-WR(1.75,0.41,-0.60) | peak/limit t 0.00 c 0.55 | limit t 70417 c 42250 N, material alone t 70417 c 42250 N, ecu 0
+   #130 wing - carbon A 129 mm2 L 1.49 WF(1.43,1.52,0.12)-WF(1.43,1.52,1.61) | peak/limit t 0.00 c 0.55 | limit t 76956 c 46173 N, material alone t 76956 c 46173 N, ecu 0
+   #217 wing - carbon A 129 mm2 L 1.49 WF(1.43,1.52,-0.12)-WF(1.43,1.52,-1.61) | peak/limit t 0.00 c 0.53 | limit t 79582 c 47749 N, material alone t 79582 c 47749 N, ecu 0
+   #347 wing bond carbon A 129 mm2 L 1.05 WB(1.75,0.30,0.60)-WB(1.35,0.42,1.56) | peak/limit t 0.51 c 0.00 | limit t 47032 c 46452 N, material alone t 47032 c 46452 N, ecu 0
+-- garage bench check (genLoadStatic, damage default undefined): BROKE UP | a wing member kinks past its own travel by 5.7 g | limit yield 20 % ult 29 % tip 7.78 % {"at":5.7,"bi":280,"cls":"wing","how":"compression","seam":null}
+-- the same with damage ON: BROKE UP | a wing member kinks past its own travel by 5.7 g {"at":5.7,"bi":280,"cls":"wing","how":"compression","seam":null}
+
+== petrel42 the player's Super Petrel (V4.2, list 41) [builds/candidates/superpetrel_V4_2.json] wing {"material":"aluFabric","span":8.88}
+-- cert: BROKE UP, damage().breaks 2, members 4; broken 2, set and not broken 2; worst under the probe at limit 0.71, at ultimate 1.03
+   breaks: t 5.98 s, ramp g 5.65: breaks 2; first {"beam":438,"cls":"wing","t":5.972833333339317,"seam":"bond","grp":-1,"how":"kink"}
+   #348 BROKEN wing bond carbon A 129 mm2 L 1.04 WF(1.48,0.56,0.59)-WB(1.48,0.50,1.62) | peak/limit t 0.00 c 1.02 | limit t 59470 c 46452 N, material alone t 59470 c 46452 N, ecu 0
+   #438 BROKEN wing bond carbon A 129 mm2 L 1.04 WF(1.48,0.56,-0.59)-WB(1.48,0.50,-1.62) | peak/limit t 0.00 c 1.02 | limit t 61597 c 46452 N, material alone t 61597 c 46452 N, ecu 0
+   #284 set wing - aluTube A 165 mm2 L 0.24 WB(1.13,1.48,-0.12)-WB(1.13,1.48,0.12) | peak/limit t 1.01 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #285 set wing - aluTube A 165 mm2 L 0.24 WB(1.63,1.46,-0.12)-WB(1.63,1.46,0.12) | peak/limit t 1.03 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #475 wing - aluTube A 165 mm2 L 1.17 WB(1.88,0.45,-0.59)-WB(1.88,0.45,0.59) | peak/limit t 0.88 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #280 wing - aluTube A 165 mm2 L 0.24 WF(1.13,1.61,-0.12)-WF(1.13,1.61,0.12) | peak/limit t 0.00 c 0.83 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #169 wing bond carbon A 129 mm2 L 1.44 WF(1.13,1.61,0.12)-WB(1.13,1.51,1.56) | peak/limit t 0.00 c 0.83 | limit t 57230 c 46452 N, material alone t 57230 c 46452 N, ecu 0
+   #256 wing bond carbon A 129 mm2 L 1.44 WF(1.13,1.61,-0.12)-WB(1.13,1.51,-1.56) | peak/limit t 0.00 c 0.83 | limit t 47677 c 46452 N, material alone t 47677 c 46452 N, ecu 0
+   #350 wing bond carbon A 129 mm2 L 1.04 WR(1.88,0.55,0.59)-WB(1.88,0.49,1.62) | peak/limit t 0.00 c 0.77 | limit t 57969 c 46452 N, material alone t 57969 c 46452 N, ecu 0
+   #440 wing bond carbon A 129 mm2 L 1.04 WR(1.88,0.55,-0.59)-WB(1.88,0.49,-1.62) | peak/limit t 0.00 c 0.77 | limit t 48757 c 46452 N, material alone t 48757 c 46452 N, ecu 0
+   #281 wing - aluTube A 165 mm2 L 0.24 WR(1.63,1.59,-0.12)-WR(1.63,1.59,0.12) | peak/limit t 0.00 c 0.76 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #470 wing - aluTube A 165 mm2 L 1.17 WF(1.48,0.56,-0.59)-WF(1.48,0.56,0.59) | peak/limit t 0.00 c 0.74 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #476 wing - aluTube A 165 mm2 L 1.24 WB(1.48,0.46,-0.59)-WB(1.88,0.45,0.59) | peak/limit t 0.71 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #477 wing - aluTube A 165 mm2 L 1.24 WB(1.48,0.46,0.59)-WB(1.88,0.45,-0.59) | peak/limit t 0.71 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+-- physics: BROKE UP, damage().breaks 2, members 4; broken 2, set and not broken 2; worst under the probe at limit 0.71, at ultimate 1.03
+   breaks: t 5.98 s, ramp g 5.65: breaks 2; first {"beam":438,"cls":"wing","t":5.97266666667265,"seam":"bond","grp":-1,"how":"kink"}
+   #348 BROKEN wing bond carbon A 129 mm2 L 1.04 WF(1.48,0.56,0.59)-WB(1.48,0.50,1.62) | peak/limit t 0.00 c 1.02 | limit t 59470 c 46452 N, material alone t 59470 c 46452 N, ecu 0
+   #438 BROKEN wing bond carbon A 129 mm2 L 1.04 WF(1.48,0.56,-0.59)-WB(1.48,0.50,-1.62) | peak/limit t 0.00 c 1.02 | limit t 61597 c 46452 N, material alone t 61597 c 46452 N, ecu 0
+   #284 set wing - aluTube A 165 mm2 L 0.24 WB(1.13,1.48,-0.12)-WB(1.13,1.48,0.12) | peak/limit t 1.01 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #285 set wing - aluTube A 165 mm2 L 0.24 WB(1.63,1.46,-0.12)-WB(1.63,1.46,0.12) | peak/limit t 1.03 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #475 wing - aluTube A 165 mm2 L 1.17 WB(1.88,0.45,-0.59)-WB(1.88,0.45,0.59) | peak/limit t 0.88 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #280 wing - aluTube A 165 mm2 L 0.24 WF(1.13,1.61,-0.12)-WF(1.13,1.61,0.12) | peak/limit t 0.00 c 0.83 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #169 wing bond carbon A 129 mm2 L 1.44 WF(1.13,1.61,0.12)-WB(1.13,1.51,1.56) | peak/limit t 0.00 c 0.83 | limit t 57230 c 46452 N, material alone t 57230 c 46452 N, ecu 0
+   #256 wing bond carbon A 129 mm2 L 1.44 WF(1.13,1.61,-0.12)-WB(1.13,1.51,-1.56) | peak/limit t 0.00 c 0.83 | limit t 47677 c 46452 N, material alone t 47677 c 46452 N, ecu 0
+   #350 wing bond carbon A 129 mm2 L 1.04 WR(1.88,0.55,0.59)-WB(1.88,0.49,1.62) | peak/limit t 0.00 c 0.77 | limit t 57969 c 46452 N, material alone t 57969 c 46452 N, ecu 0
+   #440 wing bond carbon A 129 mm2 L 1.04 WR(1.88,0.55,-0.59)-WB(1.88,0.49,-1.62) | peak/limit t 0.00 c 0.77 | limit t 48757 c 46452 N, material alone t 48757 c 46452 N, ecu 0
+   #281 wing - aluTube A 165 mm2 L 0.24 WR(1.63,1.59,-0.12)-WR(1.63,1.59,0.12) | peak/limit t 0.00 c 0.76 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #470 wing - aluTube A 165 mm2 L 1.17 WF(1.48,0.56,-0.59)-WF(1.48,0.56,0.59) | peak/limit t 0.00 c 0.74 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #476 wing - aluTube A 165 mm2 L 1.24 WB(1.48,0.46,-0.59)-WB(1.88,0.45,0.59) | peak/limit t 0.71 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+   #477 wing - aluTube A 165 mm2 L 1.24 WB(1.48,0.46,0.59)-WB(1.88,0.45,-0.59) | peak/limit t 0.71 c 0.00 | limit t 45668 c 45668 N, material alone t 45668 c 45668 N, ecu 0.03
+-- garage bench check (genLoadStatic, damage default undefined): BROKE UP | the wing gives way (no equilibrium) by 5.7 g | limit yield 79 % ult 115 % tip 25.06 % {"at":5.7,"bi":-1,"cls":"wing","how":"collapse","seam":null}
+-- the same with damage ON: BROKE UP | the wing gives way (no equilibrium) by 5.7 g {"at":5.7,"bi":-1,"cls":"wing","how":"collapse","seam":null}
+JOB END petrelload
+===== EXIT 0 2026-12-10T10:02:38Z
