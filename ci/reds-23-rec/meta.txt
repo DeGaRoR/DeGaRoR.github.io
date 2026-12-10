@@ -6,3 +6,5 @@ nproc: 4
 node: v22.23.5
 cmd: bash flyDiy/tools/_diag/stol23_cloud.sh
 out: claude/ci-results-reds-23-rec (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 0
+end: 2026-12-10T14:05:43Z
