@@ -1,12 +1,11 @@
-# WORKER-2 status, 2026-12-10 14:43Z
+# WORKER-2 status, 2026-12-10 14:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **garage-cert-reload**, started 14:28Z: PARTIAL at 2026-12-10T14:36:28Z: 'first reload' is done
-- **perf-blocks-9**, started 14:31Z
-- **a0-163**, started 14:43Z
+- **a0-163**, started 14:43Z: BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; FRAMECOST FAIL (3)  (EXIT 1); COVER PASS; COVERGROW PASS
 
 ## Waiting beside the queue (side worktrees)
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after pilot-t11-b; no new queue job beside.
@@ -40,6 +39,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | garage-open-order-red 14:40:23 |  | dropped |  |
 | garage-instant-sit-4 14:40:23 |  | dropped |  |
 | garage-instant-sit-4 | 14:41 | stopped |  |
+| perf-blocks-9 | 14:55 | end | ROUNDTRIP: GATE ROUNDTRIP: FAIL (3)  ===== EXIT 1 2026-12-10T14:53:38Z; DMGSCAR: GATE DMGSCAR: FAIL (2 of 111)  ===== EXIT 1 2026-12-10T14:55:26Z |
 | a0-163a | 14:22 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; STOL PASS; _arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0 |
 | a0-ventral 13:53:03 |  | dropped |  |
 | reds-certkeys-fri | 14:28 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 3; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
