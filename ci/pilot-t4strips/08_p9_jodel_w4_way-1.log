@@ -1,0 +1,3 @@
+p9 jodel TORun 211 accepts w16 176, mt_strip 210, w4 216 | refuses nv_strip:strip-too-short w18:strip-too-short
+p9 jodel w4 216 m landed - | ROLL 40.3 s off -1.89 m -2.8 deg, ahead 209.7 m, used 1 m | LIFT 87.3 m, left 122.4 m | over the end 36.1 m above the ground, dir 1 at 22.5 m/s | end CLIMB 55   | backtrack,pivot,committed-takeoff | 0 LINEUP > 38 STOP > 38 HOLD > 40 ROLL > 49 LIFTOFF > 55 CLIMB
+EXIT 0 after 146 s
