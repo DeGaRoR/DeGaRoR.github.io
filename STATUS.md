@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T06:03:06Z)
+# WORKER-3 status (2026-12-10T06:05:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -133,6 +133,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
   cmd5 run_gates ARCHETYPES (4 shards): PASS, PASS, FAIL (3: the same caravan 2 + archaeopteryx rows), FAIL (1: the same ls4 row).
 afb39-pave-m next.
 [06:03Z] * World · map reds: JOB afb39-taxi3 (0119c79b8 = claude/afb39-land-wip head, build only, no cook, FLYDIY_GROUND_RASTER=1 on every flight, nothing committed) queued right after afb39-pave-m, ahead of reds-d56-3. Step 1 the 6 Pacific flights (a partial push after EACH flight ends); step 2 cub/c172 w14 stand, tw_ski, HOME_a/b, cub_w11 plain + stand, w22 floats + SEA floats control; step 3 the two w11 flights on master d56dcfafc (built in its own worktree), _master; step 4 PREMISES,PREMCOOK,STRIPSURF,SCENERYED,CONTRACTS. Each flight's full command line in summary.txt.
+[06:05Z] * Planes: JOB planes-arch-join (claude/planes-arch-probe 12086cebc, no build, 3 probe commands, all run whatever each does, push after each) queued last, after deform-damp4-1 (arrival order).
 
 ## Running now
 afb39-pave-m
@@ -142,7 +143,8 @@ afb39-pave-m
 2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
 3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
 4. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
