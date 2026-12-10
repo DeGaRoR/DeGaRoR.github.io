@@ -1,0 +1,118 @@
+  cub stand (a -> b, what moved)
+    stand/bytes.bufferSubData                         19072      14080  down
+    stand/draws.total                                  1077       1094  RED
+    stand/gl.bindFramebuffer                             25         28  RED
+    stand/gl.bindVertexArray                           1063       1080  RED
+    stand/gl.uniformMatrix4fv                          1181       1208  RED
+    stand/tris.main                                23660482   22120651  down
+  cub taxi (a -> b, what moved)
+    taxi/bytes.bufferSubData                          19072      14080  down
+    taxi/tris.main                                 26453763   25095827  down
+  cub boot (a -> b, what moved)
+    boot/garage:frames/bytes.bufferData           661566472  886914652  RED
+    boot/garage:frames/world.grHeight                 22749      23111  RED
+    boot/garage:images/gl.calls                          54         71  RED
+    boot/garage:images/three.updateMatrixWorld          262        265  RED
+    boot/garage:parking/io.worker.messages              228        200  down
+    boot/garage:parking/three.updateMatrixWorld        2846       3008  RED
+    boot/garage:scripts/io.fetchBytes             111560587  121450765  RED
+    boot/garage:scripts/io.fetches                      602        658  RED
+    boot/garage:settle/draws.total                     7134       7341  RED
+    boot/garage:settle/gl.calls                       43677      49133  RED
+    boot/garage:settle/three.frustumTests               268        308  RED
+    boot/garage:settle/three.updateMatrixWorld        37404      38454  RED
+    boot/garage:settle/world.grHeight              11907203   11561872  down
+    boot/garage:town/io.worker.messages                 388        392  RED
+    boot/garage:town/three.updateMatrixWorld           7303       7587  RED
+    boot/garage:town/world.grHeight                  134689     306755  RED
+    boot/garage:town/world.terrainH                  125608     296462  RED
+    boot/garage:world/bytes.bufferData            342448746  379727142  RED
+    boot/garage:world/gl.calls                       170853     173597  RED
+    boot/garage:world/io.worker.messages                148        172  RED
+    boot/garage:world/world.grHeight               13362517   18760858  RED
+    boot/garage:world/world.terrainH                4736747    8951798  RED
+    boot/garage:worldCompile/gl.calls                   102        121  RED
+    boot/garage:worldCompile/three.updateMatrixWorld        262        265  RED
+    boot/rollout:landing/bytes.uniforms               10604       3856  down
+    boot/rollout:landing/draws.total                     86         47  down
+    boot/rollout:landing/gl.calls                       997        482  down
+    boot/rollout:landing/three.frustumTests              40          0  down
+    boot/rollout:landing/three.updateMatrixWorld       1168       1085  down
+    boot/rollout:landing/world.grHeight               25530      19710  down
+  cub KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":442,"bytes":73975092,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 888
+  cub texture upload MiB by step (a -> b): garage:settle 72.7 -> 72.7, garage:frames 1.3 -> 1.3, total 1267.1 -> 1267.1
+  cub crew at the stand (a -> b): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)  ->  1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  cub memory after rollout (MiB, a -> b): heapUsed 861.2 -> 874.2, arrayBuffers 2790.1 -> 3090.2, external 2857.2 -> 3157.3, rss 4218.5 -> 4524.8
+  cub memory after end (MiB, a -> b): heapUsed 867.8 -> 880.9, arrayBuffers 2830.8 -> 3130.9, external 2897.9 -> 3198, rss 4270.5 -> 4526.3
+  cub the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              258        258  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                            248          0  down
+    craft.stand/materials                               153        153  
+    craft.stand/meshes                                  284        284  
+    craft.stand/programs                                 17         17  
+    craft.stand/skinnedDraws                              1          1  
+  cub the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               258        258  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0        248  RED
+    craft.taxi/materials                                153        153  
+    craft.taxi/meshes                                   284        284  
+    craft.taxi/programs                                  17         17  
+    craft.taxi/skinnedDraws                               1          1  
+  cessna stand (a -> b, what moved)
+    stand/bytes.bufferSubData                         19072      14080  down
+    stand/tris.main                                23793067   22253236  down
+  cessna taxi (a -> b, what moved)
+    taxi/bytes.bufferSubData                          19072      14080  down
+    taxi/tris.main                                 26578955   25221019  down
+  cessna boot (a -> b, what moved)
+    boot/garage:frames/bytes.bufferData           664251688  889599868  RED
+    boot/garage:frames/world.grHeight                 22458      22821  RED
+    boot/garage:images/gl.calls                          44         61  RED
+    boot/garage:parking/io.worker.messages              236        208  down
+    boot/garage:parking/three.updateMatrixWorld        1695       2034  RED
+    boot/garage:scripts/io.fetchBytes             111560587  121450765  RED
+    boot/garage:scripts/io.fetches                      602        658  RED
+    boot/garage:settle/draws.total                     7134       7340  RED
+    boot/garage:settle/gl.calls                       43677      49116  RED
+    boot/garage:settle/three.frustumTests               268        308  RED
+    boot/garage:settle/three.updateMatrixWorld        38699      39746  RED
+    boot/garage:settle/world.grHeight              11907203   11561873  down
+    boot/garage:town/io.worker.messages                 388        392  RED
+    boot/garage:town/three.updateMatrixWorld          11943      12227  RED
+    boot/garage:town/world.grHeight                  134689     306755  RED
+    boot/garage:town/world.terrainH                  125608     296462  RED
+    boot/garage:world/bytes.bufferData            342448746  379727142  RED
+    boot/garage:world/gl.calls                       170853     173597  RED
+    boot/garage:world/io.worker.messages                148        172  RED
+    boot/garage:world/world.grHeight               13362517   18760858  RED
+    boot/garage:world/world.terrainH                4736747    8951798  RED
+    boot/garage:worldCompile/gl.calls                    91        110  RED
+    boot/rollout:landing/bytes.uniforms               10604       3856  down
+    boot/rollout:landing/draws.total                     86         47  down
+    boot/rollout:landing/gl.calls                       997        482  down
+    boot/rollout:landing/three.frustumTests              40          0  down
+    boot/rollout:landing/three.updateMatrixWorld       1744       1661  down
+    boot/rollout:landing/world.grHeight               25840      20018  down
+  cessna KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":446,"bytes":77457167,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 896
+  cessna texture upload MiB by step (a -> b): garage:settle 72.7 -> 72.7, garage:frames 1.4 -> 1.4, total 1272.9 -> 1272.9
+  cessna crew at the stand (a -> b): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)  ->  2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+  cessna memory after rollout (MiB, a -> b): heapUsed 923.1 -> 936.2, arrayBuffers 2799.6 -> 3099.7, external 2866.7 -> 3166.7, rss 4296.1 -> 4672.4
+  cessna memory after end (MiB, a -> b): heapUsed 929.5 -> 942.6, arrayBuffers 2840.7 -> 3140.7, external 2907.7 -> 3207.8, rss 4353.6 -> 4738.5
+  cessna the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              281        281  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               158        158  
+    craft.stand/meshes                                  312        312  
+    craft.stand/programs                                 18         18  
+    craft.stand/skinnedDraws                              7          7  
+  cessna the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               281        281  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                158        158  
+    craft.taxi/meshes                                   312        312  
+    craft.taxi/programs                                  18         18  
+    craft.taxi/skinnedDraws                               7          7  

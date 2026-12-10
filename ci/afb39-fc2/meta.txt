@@ -7,3 +7,4 @@ node: v22.23.5
 1: cd 969b4ead3 && node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/afb39-fc2/fc_new2.json > ci/afb39-fc2/framecost_new2.txt 2>&1
 out: claude/ci-results-afb39-fc2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 2: cd 99a97bb1b && node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/afb39-fc2/fc_base2.json > ci/afb39-fc2/framecost_base2.txt 2>&1
+3: node flyDiy/tools/_framecost_check.js --compare ci/afb39-fc2/fc_base2.json ci/afb39-fc2/fc_new2.json > ci/afb39-fc2/fc_compare.txt 2>&1
