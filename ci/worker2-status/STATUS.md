@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:08Z
+# WORKER-2 status, 2026-12-10 13:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,14 +7,12 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:03:34Z:; CW_m: RUNNING; CW_nn: RUNNING; CW_p9: RUNNING; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; TILE: RUNNING
-- **fleet-jet**, started 12:34Z: step 1: exit 0 (a scratch script, no GATE line); 'done' seen
+- **fleet-dry**, started 13:18Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after perf-blocks-4, with no new queue job beside.
-- **fleet-jet** (Planes · fleet fixes; replaces fleet-hand): in /workspace/wt-m139 right after perf-blocks-4's alone runs (by 12:45Z at the latest), needed by 13:30Z; the queue stays held for it and then for plaintufts4's counts.
 - **glloss6** (World; ready due 15:30Z): in /workspace/wt-freight right after perf-blocks-4's alone runs (by 13:30Z at the latest): GLLOSS first, then the build, then 12 gates.
-- **fleet-dry** (Planes · fleet fixes; needed by 14:45Z): in /workspace/wt-gis right after fleet-jet (by 13:45Z at the latest, so before the 14:00Z drop line).
 - **pilot-t4rest** (Pilot): in /workspace/wt-b2 right after perf-blocks-4's last alone run (ROUNDTRIP on the parent, running now); built, no time limit; an early push when GH_HOME_p9 and GH_HOME_m end, then every 20 min.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 - bench-sweep (Planes · seaplanes): side job in wt-m5, nice 19, waits for plaintufts4 part 4 to end, then runs (hours); push every 40 min to claude/ci-results-bench-sweep
@@ -44,6 +42,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | job | ended | how | summary |
 |---|---|---|---|
 | ws181b-3 | 13:01 | end | build: 912120b3f (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST built: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T12:50:49Z; FRAMECOST master: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T13:01:05Z; FRAMECOST compare: framecost.compare.txt (49 lines) |
+| fleet-jet | 13:18 | end | step 1: exit 0 (a scratch script, no GATE line); 'done' seen; step 2: exit 0 (a scratch script, no GATE line); 'done' seen |
 | glloss7 | 12:42 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; STORY PASS; SAVE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
 | glloss6 | 12:12 | dropped |  |
 | fleet-hand | 11:50 | dropped |  |
