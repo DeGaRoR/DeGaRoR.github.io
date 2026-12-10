@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T13:02:35Z)
+# WORKER-3 status (2026-12-10T13:06:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -210,31 +210,33 @@ afb39-pave-m next.
 [12:48Z] * World · map reds: afb39-w9land DONE, pushed 12:48:08Z to claude/ci-results-afb39-w9land (run in afb39-r4's worktree on r4 files). All four exit 0 and "completed": cub_w9 at 248.2 s (one "! 22s vx-climb: ground ahead above the aeroplane"), c172_w9 at 277.7 s, pc6_w9 at 300.7 s, c172r_w9 at 272.8 s. afb39-fc runs now, then r5's gates.
 [12:56Z] * A0 REDS: master-node-e2795-sk3of3 REPLACED by master-node-99a9-sk3of3 (pinned 99a97bb1b), last in the queue, behind every job; nothing running or ahead changed. My third on 99a97bb1b: 470 gate ids, 18 dropped as browser gates (the 15 from before + CLOUDSOFT, PHONETAP, NOCONES, which start page_rig.js), 452 sorted byte order, i % 3 == 2 = 150 gates, ALL of them run. Order: quick first by run_gates.js 'wall' (none given: placed as 300 s), then the 19 of your known reds that fall in this third, last, in your order: TAKEOFF ALTIPORT ROUTE RADIALDIV SKISARDENT DMGSETTLE DMGDAMP DMGGEAR DMGTYRE DMGCLUSTERS CONTACT TERRAINMATCH PREMRASTER STOL JOINPARITY FRAMECOST DERIVED INSTANT HOUSEWORKER. Batches of 6 (--no-build --jobs=3), a push after each with the GATE lines and every red's failing rows. The e2795 branch is left as it was.
 [13:02Z] * World · map reds: afb39-fc DONE, pushed 13:02:27Z to claude/ci-results-afb39-fc (both .txt, both .json, fc_compare.txt, exits.txt). Base d56dcfafc: build 0, FRAMECOST exit 1 (356 s), "GATE FRAMECOST: FAIL (20)". New 47158fe1d: build 0, FRAMECOST exit 1 (421 s), "GATE FRAMECOST: FAIL (24)". Compare exit 0. New vs base (fc_compare, cub): stand/tris.main 23660482 -> 32675455, taxi/tris.main 26453763 -> 35650631, stand+taxi bytes.bufferSubData 19072 -> 25984; boot/garage:world world.terrainH 4736747 -> 8951798, world.grHeight 13362517 -> 20264310; garage:parking draws 0 -> 393. The 4 rows FAIL on new only: cub/cessna stand and taxi bytes.bufferSubData. (The base-side push failed at first for a missing sha line in my meta, fixed, pushed at 12:59:31Z.) r5's gates run now, PREMCOOK,PARKED first, alone.
+[13:06Z] * Pilot: pilot-t11c QUEUED (b03b53ce6, no build) behind afb39-r5 (now in its gates, --jobs=1: PREMCOOK,PARKED, then 3 more batches; nominal walls ~85 min, likely more) and float-tow (A0 placed it there; its length is unknown to me), ahead of A0 REDS' reds-d56-3 and the rest. My estimate for its start: about 15:00-16:00Z, maybe later. Its 26 runs then take the box (nproc-1 = 3 at a time), the eight ST_*.log pushed as soon as all have an "exit" line, a push every 10 min, the end when DONE appears; summary.txt names each run's exit line and marks CRASH (signal/fatal) or THROW (uncaught). If that is too late for 17:00Z, only A0 can move it ahead of r5's gates or float-tow.
 
 ## Running now
 afb39-r5
 
 ## Queue, in run order
 1. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
-2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-3. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
-4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-6. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
-7. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)
-8. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-9. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-10. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-11. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
-12. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
-13. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
-14. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
-15. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
-16. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
-17. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
-18. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
-19. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
-20. master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
+2. pilot-t11c - claude/pilot-taxi4-t11c (b03b53ce6)
+3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+4. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
+5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+6. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+7. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
+8. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)
+9. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+10. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+11. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+12. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
+13. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
+14. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
+15. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
+16. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
+17. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
+18. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
+19. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
+20. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
+21. master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
