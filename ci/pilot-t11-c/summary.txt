@@ -1,6 +1,4 @@
-## step 1/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=TAILWHEEL,ALTIPORT,SKISARDENT   [exit running]
-  NO VERDICT TAILWHEEL (still running)
-  NO VERDICT SKISARDENT (still running)
+## step 1/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=TAILWHEEL,ALTIPORT,SKISARDENT   [exit 1]
     FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
     FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 950 m, over the strip's 709 m)  (FINAL at 828.8 m MSL, 1397.7 m out (120 m over the strip's highest ground; the circuit 305 m))
   GATE ALTIPORT: FAIL (2)
@@ -12,3 +10,8 @@
     FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)a: the flown downhill run no longer than the contract law's  (never 2.5 m up)
     FAIL 5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200)b: the run fits the 280 m strip from its top end with 10 m to spare (the pilot lines up 18 m below the top: Pilot's)  (-)
   GATE ALTIPORT: FAIL (2)
+    FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+  GATE TAILWHEEL: FAIL (1)
+    FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 9163 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+  GATE SKISARDENT: FAIL (2)
