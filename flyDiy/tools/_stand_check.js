@@ -177,7 +177,10 @@ console.log('GATE STAND');
   const up = lift(C, '    function update() {', '    const api = {');
   ok(!!up && !/split\(|\+ ',' \+/.test(up), '4 update() makes no string key and splits none');
   ok(/const cellKey = \(cx, cz\) =>/.test(C) && !/cells\.(get|set|has)\([^)]*','/.test(C), '4 every cell lookup is by cellKey');
-  ok(/new THREE\.InstancedMesh\(part\.geo, part\.mat, 0\);\s*\n\s*m\.instanceMatrix = new THREE\.InstancedBufferAttribute\(new Float32Array\(n \* 16\), 16\); m\.count = n;/.test(C),
+  // (COVER-BLOCKS, 10 Dec: the buffer has spare room and is kept over the rebuilds, so it is made by a helper and the count set for both)
+  const made = C.match(/new THREE\.InstancedMesh\([^)]*\)/g) || [];
+  ok(made.length > 0 && made.every(s => /, 0\)$/.test(s)) && /ia = \(k, N\) => \{ const a = new THREE\.InstancedBufferAttribute\(new Float32Array\(cap \* k\), N\);/.test(C)
+     && /new THREE\.InstancedMesh\(part\.geo, part\.mat, 0\);\s*\n\s*m\.instanceMatrix = ia\(16, 16\);/.test(C) && /\n\s*m\.count = n; m\.visible = true;/.test(C),
      '4 a block\'s InstancedMesh is made empty and handed its buffer');
 }
 

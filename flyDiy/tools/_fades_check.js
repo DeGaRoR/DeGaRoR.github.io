@@ -156,8 +156,10 @@ const batchMats = CR => { const out = []; CR.root.traverse(o => { if (!o.isBatch
   // (a) planted in the open, near: the grow
   const A = ring(), Z = ring({ grow: 0 });
   A.CR.update(); Z.CR.update();
-  const born = blockMeshes(A.CR).map(m => m.geometry.getAttribute('aBorn'));
-  ok(born.length > 0 && born.every(a => a && a.array.every(v => Math.abs(v - A.now()) < 1e-3)), '4 planted in the open: every block instance carries aBorn = its birth', born.length + ' meshes');
+  // (COVER-BLOCKS, 10 Dec: a block's buffers keep a quarter of spare room behind its instances. Every instance the mesh holds is read, userData.n of
+  // them, and none past them may be drawn: the count never over n, n never over the buffer)
+  const born = blockMeshes(A.CR).map(m => ({ a: m.geometry.getAttribute('aBorn'), n: m.userData.n, count: m.count }));
+  ok(born.length > 0 && born.every(({ a, n, count }) => a && n > 0 && count <= n && n <= a.array.length && a.array.subarray(0, n).every(v => Math.abs(v - A.now()) < 1e-3)), '4 planted in the open: every block instance carries aBorn = its birth', born.length + ' meshes, ' + born.reduce((s, q) => s + q.n, 0) + ' instances');
   const mA = batchMats(A.CR), mZ = batchMats(Z.CR);
   const colN = e => Math.hypot(e[0], e[1], e[2]);
   ok(mA.length > 0 && mA.length === mZ.length, '4 the batched rocks are the same instances with and without the grow', mA.length + ' / ' + mZ.length);
