@@ -1,8 +1,18 @@
 STEP 1, the short strips (no verdict of their own; one line per take-off, as printed):
-  m.jodel NOT STARTED
-  p9.jodel NOT STARTED
-  m.pc6 NOT STARTED
-  p9.pc6 NOT STARTED
+  m.jodel exit 124 NO VERDICT: CUT at 3600 s
+     m jodel TORun 211 accepts w16 176, mt_strip 210, w4 216 | refuses nv_strip:strip-too-short w18:strip-too-short
+     m jodel w16 176 m landed + | ROLL never | LIFT - | over the end undefined m above the ground, dir undefined at undefined m/s | end STOPPED 224.4   | backtrack,pivot,replan,taxi-timeout,replan,lineup-timeout,replan,lineup-timeout,taxi-lost | 0 LINEUP > 24 STOP > 24 HOLD > 26 DEPART > 26 TAXI > 98 STOP > 98 HOLD > 100 DEPART > 100 LINEUP > 160 STOP > 160 HOLD > 162 DEPART > 162 LINEUP > 222 STOP > 22
+  p9.jodel exit 124 NO VERDICT: CUT at 3600 s
+     p9 jodel TORun 211 accepts w16 176, mt_strip 210, w4 216 | refuses nv_strip:strip-too-short w18:strip-too-short
+     p9 jodel w16 176 m landed + | ROLL never | LIFT - | over the end undefined m above the ground, dir undefined at undefined m/s | end STOPPED 248.3   | backtrack,pivot,lineup-timeout,replan,lineup-timeout,replan,lineup-timeout,replan,lineup-timeout,taxi-lost | 0 LINEUP > 60 STOP > 60 HOLD > 62 DEPART > 62 LINEUP > 122 STOP > 122 HOLD > 124 DEPART > 124 LINEUP > 184 STOP > 184 HOLD > 186 DEPART > 186 LINEUP > 246 STOP 
+  m.pc6 exit 124 NO VERDICT: CUT at 3600 s
+     m pc6 TORun 120 accepts w11 235, mn_strip 250, tw_ski 280 | refuses nv_strip:strip-too-short w18:strip-too-short w16:strip-too-short mt_strip:strip-too-short w4:strip-too-short w17:strip-too-short
+     m pc6 w11 235 m landed + | ROLL 33.7 s off 2.72 m -7.6 deg, ahead 227.5 m, used 0.6 m | LIFT 100.3 m, left 127.2 m | over the end 13.7 m above the ground, dir -1 at 40.2 m/s | end LIFTOFF 44.5   | backtrack,pivot,committed-takeoff | 0 LINEUP > 28 STOP > 28 HOLD > 30 LINEUP > 30 STOP > 30 HOLD > 32 LINEUP > 32 STOP > 32 HOLD > 34 ROLL > 41 LIFTOFF
+     m pc6 w11 235 m landed - | ROLL 113.8 s off 2.77 m -7.8 deg, ahead 227.9 m, used 0.9 m | LIFT 100.5 m, left 127.4 m | over the end 13.5 m above the ground, dir -1 at 40.3 m/s | end LIFTOFF 124.5   | pivot,backtrack,committed-takeoff | 0 TAXI > 90 LINEUP > 108 STOP > 108 HOLD > 110 LINEUP > 110 STOP > 110 HOLD > 112 LINEUP > 112 STOP > 112 HOLD > 114 ROLL > 121 LIFTOFF
+  p9.pc6 exit 124 NO VERDICT: CUT at 3600 s
+     p9 pc6 TORun 120 accepts w11 235, mn_strip 250, tw_ski 280 | refuses nv_strip:strip-too-short w18:strip-too-short w16:strip-too-short mt_strip:strip-too-short w4:strip-too-short w17:strip-too-short
+     p9 pc6 w11 235 m landed + | ROLL 39.6 s off 2.33 m 2.7 deg, ahead 207.5 m, used 20.6 m | LIFT 99.4 m, left 108.1 m | over the end 9.1 m above the ground, dir -1 at 39.8 m/s | end LIFTOFF 49.6   | backtrack,pivot,committed-takeoff | 0 LINEUP > 37 STOP > 38 HOLD > 40 ROLL > 47 LIFTOFF
+     p9 pc6 w11 235 m landed - | ROLL 101.3 s off 2.38 m 2.4 deg, ahead 204.7 m, used 23.4 m | LIFT 99.2 m, left 105.5 m | over the end 8.5 m above the ground, dir -1 at 39.7 m/s | end LIFTOFF 111.3   | pivot,backtrack,committed-takeoff | 0 TAXI > 70 LINEUP > 99 STOP > 99 HOLD > 101 ROLL > 108 LIFTOFF
 STEP 2, TDLINE per plane (from its own GATE line):
   beaver NOT STARTED
   beaverF NOT STARTED

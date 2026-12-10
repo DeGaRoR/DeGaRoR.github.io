@@ -1,0 +1,4 @@
+$ FLYDIY_STALE_OK=1 node flyDiy/tools/_scratch_short.js p9 jodel   (2026-12-10T09:28:57Z, limit 3600 s)
+p9 jodel TORun 211 accepts w16 176, mt_strip 210, w4 216 | refuses nv_strip:strip-too-short w18:strip-too-short
+p9 jodel w16 176 m landed + | ROLL never | LIFT - | over the end undefined m above the ground, dir undefined at undefined m/s | end STOPPED 248.3   | backtrack,pivot,lineup-timeout,replan,lineup-timeout,replan,lineup-timeout,replan,lineup-timeout,taxi-lost | 0 LINEUP > 60 STOP > 60 HOLD > 62 DEPART > 62 LINEUP > 122 STOP > 122 HOLD > 124 DEPART > 124 LINEUP > 184 STOP > 184 HOLD > 186 DEPART > 186 LINEUP > 246 STOP 
+===== EXIT 124 2026-12-10T10:28:57Z (CUT at the 3600 s limit)

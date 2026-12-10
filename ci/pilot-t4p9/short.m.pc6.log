@@ -1,0 +1,5 @@
+$ FLYDIY_STALE_OK=1 CORE=/tmp/core_m.js node flyDiy/tools/_scratch_short.js m pc6   (2026-12-10T09:28:57Z, limit 3600 s)
+m pc6 TORun 120 accepts w11 235, mn_strip 250, tw_ski 280 | refuses nv_strip:strip-too-short w18:strip-too-short w16:strip-too-short mt_strip:strip-too-short w4:strip-too-short w17:strip-too-short
+m pc6 w11 235 m landed + | ROLL 33.7 s off 2.72 m -7.6 deg, ahead 227.5 m, used 0.6 m | LIFT 100.3 m, left 127.2 m | over the end 13.7 m above the ground, dir -1 at 40.2 m/s | end LIFTOFF 44.5   | backtrack,pivot,committed-takeoff | 0 LINEUP > 28 STOP > 28 HOLD > 30 LINEUP > 30 STOP > 30 HOLD > 32 LINEUP > 32 STOP > 32 HOLD > 34 ROLL > 41 LIFTOFF
+m pc6 w11 235 m landed - | ROLL 113.8 s off 2.77 m -7.8 deg, ahead 227.9 m, used 0.9 m | LIFT 100.5 m, left 127.4 m | over the end 13.5 m above the ground, dir -1 at 40.3 m/s | end LIFTOFF 124.5   | pivot,backtrack,committed-takeoff | 0 TAXI > 90 LINEUP > 108 STOP > 108 HOLD > 110 LINEUP > 110 STOP > 110 HOLD > 112 LINEUP > 112 STOP > 112 HOLD > 114 ROLL > 121 LIFTOFF
+===== EXIT 124 2026-12-10T10:28:57Z (CUT at the 3600 s limit)
