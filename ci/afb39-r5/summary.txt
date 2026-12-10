@@ -1,77 +1,29 @@
-## step 1/10: cd flyDiy && { node tools/build.js && node tools/premises_cook.js --island jolene && node tools/town_kit.js --table && node tools/city_cook.js --island jolene && node tools/map_bake.js && node tools/fleet_spots.js --cook && node tools/build.js; } > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/cooks.log 2>&1; rc=$?; [ $rc -ne 0 ] && touch /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/.cookfail; echo "cooks exit $rc"; tail -15 /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/cooks.log; cd .. && bash /tmp/claude-0/s/289104190658/scratchpad/r5_tree.sh; exit $rc   [exit 0]
-  cooked src/viewer/fleet_spots_pack.js: w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 7, w6 3, w7 12, w4 12, w8 12, w1 3, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 12, w12 0, w13 12, w14 12, w15 3, w16 1, w17 0, w18 12, w19 0, w20 12, w21 12, w22 0, w23 12
-  tools/flight_core.js (5188.1 KB), index.html (20742.5 KB), dev.html (151.2 KB), career_core.73bd27b8.js (684.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0e01e5d8ae83 (490 named inputs), 3306 ms
-  changed.txt: 11 added, 9 modified, 11 deleted, 7 built files listed only; tree/ holds 14 files
-## step 2/10: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/.cookfail ] && { echo 'skipped: a cook failed in step 1'; exit 9; }; bash /tmp/claude-0/s/289104190658/scratchpad/r5_fly.sh   [exit 0]
-  cmd4: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js c172 w20 2,3.4 flights/c172_w20_a.csv --no-landing-strike   (start 11:42:03)
-  cmd4 exit: 0 12:00:13
-  LOOP c172 w20 wind 2,3.4: completed at 807.3 s, events 0, state [false,true,false,null,false,null,1,0], least clearance -0.067 m, taxi in {"went":true,"off":1.2} verdicts ["537s taxi-in: taxiing in to the stand, 1242 m"]
-## step 3/10: while [ -f /tmp/claude-0/s/289104190658/scratchpad/hold_box ]; do sleep 30; done; cd /workspace/wt-afb39-r4 || exit 8; echo '(afb39-w9land runs in afb39-r4 worktree, on r4 files, as map reds asked)'; [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail ] && { echo 'w9land skipped: an r4 cook failed'; exit 9; }; echo "##### afb39-w9land cub_w9 (out claude/ci-results-afb39-w9land)"; cd flyDiy && { echo "cmd: mkdir -p flights; FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w9 --to w9 --max 1200 --csv flights/cub_w9.csv"; echo "start: $(date -u +%FT%TZ)"; } >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/meta.txt; mkdir -p flights; FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w9 --to w9 --max 1200 --csv flights/cub_w9.csv > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/cub_w9.log 2>&1; rc=$?; echo "cub_w9 exit: $rc $(date -u +%T)" >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/meta.txt; cp flights/cub_w9.csv /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/flights/ 2>/dev/null; (cd /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land && { echo summary.txt; ls *.log; find flights -type f; } > extrafiles); python3 /tmp/claude-0/s/289104190658/scratchpad/w9_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/summary.txt; /tmp/claude-0/s/289104190658/scratchpad/push.sh afb39-w9land partial >> /tmp/claude-0/s/289104190658/scratchpad/ci/push.log 2>&1 && echo "$(date -u +%T) pushed afb39-w9land (cub_w9 ended)" >> /tmp/claude-0/s/289104190658/scratchpad/ci/queue.log; tail -3 /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/cub_w9.log; exit $rc   [exit 0]
-    ! 22s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
-    completed at 248.2 s (95 s wall)
-  {"key":"cub","name":"Cub-alike","from":"w9","to":"w9","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":248.2,"phases":["ROLL@0","LIFTOFF@12","CLIMB@22","CR
-## step 4/10: while [ -f /tmp/claude-0/s/289104190658/scratchpad/hold_box ]; do sleep 30; done; cd /workspace/wt-afb39-r4 || exit 8; echo '(afb39-w9land runs in afb39-r4 worktree, on r4 files, as map reds asked)'; [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail ] && { echo 'w9land skipped: an r4 cook failed'; exit 9; }; echo "##### afb39-w9land c172_w9 (out claude/ci-results-afb39-w9land)"; cd flyDiy && { echo "cmd: FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js c172 --world jolene --from w9 --to w9 --max 1200 --csv flights/c172_w9.csv"; echo "start: $(date -u +%FT%TZ)"; } >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/meta.txt; FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js c172 --world jolene --from w9 --to w9 --max 1200 --csv flights/c172_w9.csv > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/c172_w9.log 2>&1; rc=$?; echo "c172_w9 exit: $rc $(date -u +%T)" >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/meta.txt; cp flights/c172_w9.csv /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/flights/ 2>/dev/null; (cd /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land && { echo summary.txt; ls *.log; find flights -type f; } > extrafiles); python3 /tmp/claude-0/s/289104190658/scratchpad/w9_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/summary.txt; /tmp/claude-0/s/289104190658/scratchpad/push.sh afb39-w9land partial >> /tmp/claude-0/s/289104190658/scratchpad/ci/push.log 2>&1 && echo "$(date -u +%T) pushed afb39-w9land (c172_w9 ended)" >> /tmp/claude-0/s/289104190658/scratchpad/ci/queue.log; tail -3 /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/c172_w9.log; exit $rc   [exit 0]
-    stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.47 vHi 0.02 dev 0.28 sink 0.87 xt 0.13
-    completed at 277.7 s (188 s wall)
-  {"key":"c172","name":"C172-alike","from":"w9","to":"w9","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":277.7,"phases":["ROLL@0","LIFTOFF@17.8","CLIMB@31.
-## step 5/10: while [ -f /tmp/claude-0/s/289104190658/scratchpad/hold_box ]; do sleep 30; done; cd /workspace/wt-afb39-r4 || exit 8; echo '(afb39-w9land runs in afb39-r4 worktree, on r4 files, as map reds asked)'; [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail ] && { echo 'w9land skipped: an r4 cook failed'; exit 9; }; echo "##### afb39-w9land pc6_w9 (out claude/ci-results-afb39-w9land)"; cd flyDiy && { echo "cmd: FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js builds/candidates/pc6_drafting_2026-11-11.json --world jolene --from w9 --to w9 --max 1200 --csv flights/pc6_w9.csv"; echo "start: $(date -u +%FT%TZ)"; } >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/meta.txt; FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js builds/candidates/pc6_drafting_2026-11-11.json --world jolene --from w9 --to w9 --max 1200 --csv flights/pc6_w9.csv > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/pc6_w9.log 2>&1; rc=$?; echo "pc6_w9 exit: $rc $(date -u +%T)" >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/meta.txt; cp flights/pc6_w9.csv /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/flights/ 2>/dev/null; (cd /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land && { echo summary.txt; ls *.log; find flights -type f; } > extrafiles); python3 /tmp/claude-0/s/289104190658/scratchpad/w9_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/summary.txt; /tmp/claude-0/s/289104190658/scratchpad/push.sh afb39-w9land >> /tmp/claude-0/s/289104190658/scratchpad/ci/push.log 2>&1 && echo "$(date -u +%T) pushed afb39-w9land (pc6_w9 ended)" >> /tmp/claude-0/s/289104190658/scratchpad/ci/queue.log; tail -3 /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/pc6_w9.log; exit $rc   [exit 0]
-    stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.08 vHi 0.02 dev 0.08 sink 0.69 xt 0.12
-    completed at 300.7 s (225 s wall)
-  {"key":"builds/candidates/pc6_drafting_2026-11-11.json","name":"PC-6/B2-H4","from":"w9","to":"w9","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":300.7,"p
-## step 6/10: while [ -f /tmp/claude-0/s/289104190658/scratchpad/hold_box ]; do sleep 30; done; cd /workspace/wt-afb39-r4 || exit 8; echo '(afb39-w9land runs in afb39-r4 worktree, on r4 files, as map reds asked)'; [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r4/.cookfail ] && { echo 'w9land skipped: an r4 cook failed'; exit 9; }; echo "##### afb39-w9land c172r_w9 (out claude/ci-results-afb39-w9land)"; cd flyDiy && { echo "cmd: FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js builds/cessna172r_2026-11-08.json --world jolene --from w9 --to w9 --max 1200 --csv flights/c172r_w9.csv"; echo "start: $(date -u +%FT%TZ)"; } >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/meta.txt; FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js builds/cessna172r_2026-11-08.json --world jolene --from w9 --to w9 --max 1200 --csv flights/c172r_w9.csv > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/c172r_w9.log 2>&1; rc=$?; echo "c172r_w9 exit: $rc $(date -u +%T)" >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/meta.txt; cp flights/c172r_w9.csv /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/flights/ 2>/dev/null; (cd /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land && { echo summary.txt; ls *.log; find flights -type f; } > extrafiles); python3 /tmp/claude-0/s/289104190658/scratchpad/w9_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/summary.txt; /tmp/claude-0/s/289104190658/scratchpad/push.sh afb39-w9land >> /tmp/claude-0/s/289104190658/scratchpad/ci/push.log 2>&1 && echo "$(date -u +%T) pushed afb39-w9land (c172r_w9 ended)" >> /tmp/claude-0/s/289104190658/scratchpad/ci/queue.log; tail -3 /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-w9land/c172r_w9.log; exit $rc   [exit 0]
-    stabilised approach: gate 91 m, 1 final judged, 0 go-arounds · worst / limit vLo 0.43 vHi 0.02 dev 0.25 sink 0.86 xt 0.17
-    completed at 272.8 s (226 s wall)
-  {"key":"builds/cessna172r_2026-11-08.json","name":"Cessna 172","from":"w9","to":"w9","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":272.8,"phases":["ROLL
-## step 7/10: while [ -f /tmp/claude-0/s/289104190658/scratchpad/hold_box ]; do sleep 30; done; bash /tmp/claude-0/s/289104190658/scratchpad/fc.sh; while pgrep -f '[p]b5_wrap|[p]l_wrap|[p]l_hold|[d]ots[0-9]*_wrap|[s]ame4_wrap|[l]oopprobe|[p]ilot_trace|[r]un_gates' >/dev/null; do sleep 30; done; echo "quiet from $(date -u +%T): nothing else running beside PREMCOOK,PARKED"; [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/.cookfail ] && { echo 'skipped: a cook failed in step 1'; mkdir -p ci/afb39-r5; exit 9; }; mkdir -p ci/afb39-r5; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=PREMCOOK,PARKED 2>&1 | tee ../ci/afb39-r5/gates_a.log; rc=${PIPESTATUS[0]}; { echo; echo "## step 3a: PREMCOOK,PARKED on 0db174073 (--jobs=1, full rows in run.log)"; grep -E "^GATE |^\s*FAIL\b|^\s*! |ETIMEDOUT" ../ci/afb39-r5/gates_a.log; } >> ../ci/afb39-r5/summary.txt; exit $rc   [exit 143]
-  NO VERDICT PREMCOOK (no GATE line in log)
-  NO VERDICT PARKED (no GATE line in log)
-    FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cub taxi/tris.main rose 21913010 -> 26453763 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-    FAIL cessna stand/tris.main rose 22822489 -> 23793067 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cessna taxi/tris.main rose 22040785 -> 26578955 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-  GATE FRAMECOST: FAIL (20)
-    FAIL cub stand/bytes.bufferSubData rose 19072 -> 25984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cub stand/tris.main rose 22692000 -> 32675455 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cub taxi/bytes.bufferSubData rose 19072 -> 25984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cub taxi/tris.main rose 21913010 -> 35650631 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075596
-    FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
-    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68851
-    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
-    FAIL cessna stand/bytes.bufferSubData rose 19072 -> 25984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cessna stand/tris.main rose 22822489 -> 32808040 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cessna taxi/bytes.bufferSubData rose 19072 -> 25984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cessna taxi/tris.main rose 22040785 -> 35775823 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214320
-    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
-    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77557
-    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
-    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-  GATE FRAMECOST: FAIL (24)
-## step 8/10: while [ -f /tmp/claude-0/s/289104190658/scratchpad/hold_box ]; do sleep 30; done; { echo; echo '## step 3a on 0db174073: NEVER STARTED. Its wait for a quiet box matched its own command line (my error) and hung from 13:02Z until I killed it; then map reds moved every batch not yet started to 9d3f1da7e.'; } >> /workspace/wt-afb39-r5/ci/afb39-r5/summary.txt; cd /workspace/DeGaRoR.github.io && { [ -d /workspace/wt-afb39-r5b ] || git worktree add --detach /workspace/wt-afb39-r5b 9d3f1da7e30fbeeea9e2f3ae09fca52acae21b4e >/dev/null 2>&1; }; (cd /workspace/wt-afb39-r5b && node --max-old-space-size=6000 flyDiy/tools/build.js > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/build_r5b.out 2>&1; echo "r5b 9d3f1da7e build exit $?" | tee -a /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/meta.txt); grep -qx build_r5b.out /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/extrafiles || echo build_r5b.out >> /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/extrafiles; while pgrep -x node >/dev/null; do sleep 30; done; echo "quiet from $(date -u +%T): no other node process beside PREMCOOK,PARKED"; [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/.cookfail ] && { echo 'skipped: a cook failed in step 1'; exit 9; }; cd /workspace/wt-afb39-r5b/flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=PREMCOOK,PARKED 2>&1 | tee /workspace/wt-afb39-r5/ci/afb39-r5/gates_a.log; rc=${PIPESTATUS[0]}; { echo; echo "## step 3a: PREMCOOK,PARKED on 9d3f1da7e (map reds' new ref, built in /workspace/wt-afb39-r5b; --jobs=1, full rows in run.log)"; grep -E "^GATE |^\s*FAIL\b|^\s*! |ETIMEDOUT" /workspace/wt-afb39-r5/ci/afb39-r5/gates_a.log; } >> /workspace/wt-afb39-r5/ci/afb39-r5/summary.txt; exit $rc   [exit 1]
-    FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
-  GATE PREMCOOK: FAIL
-  GATE PARKED: PASS
+## step 2: loopprobe flights (FLYDIY_GROUND_RASTER=1), logs cmdN.log, csv in flights/
+== cmd1
+cmd1: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js builds/cessna172r_2026-11-08.json w20 -2,-3.4 flights/c172r_w20_b.csv   (start 11:20:45)
+cmd1 exit: 0 11:42:00
+LOOP builds/cessna172r_2026-11-08.json w20 wind -2,-3.4: completed at 832.8 s, events 0, state [false,true,false,null,false,null,1,0], least clearance 0.232 m, taxi in {"went":true,"off":1.2} verdicts ["151.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 34.5 m/s until clear","476.4s taxi-in: taxiing in to the stand, 1638 m"]
+
+== cmd2
+cmd2: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js builds/cessna172r_2026-11-08.json w20 2,3.4 flights/c172r_w20_a.csv   (start 11:20:45)
+cmd2 exit: 0 11:41:07
+LOOP builds/cessna172r_2026-11-08.json w20 wind 2,3.4: completed at 813.2 s, events 0, state [false,true,false,null,false,null,1,0], least clearance 0.239 m, taxi in {"went":true,"off":1.3} verdicts ["455s terrain-react: the ground ahead stands within 46 m of the plan on BASE - climbing to 155 m","544.8s taxi-in: taxiing in to the stand, 1232 m"]
+
+== cmd3
+cmd3: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js c172 w20 -2,-3.4 flights/c172_w20_b.csv --no-landing-strike   (start 11:42:03)
+cmd3 exit: 0 12:00:57
+LOOP c172 w20 wind -2,-3.4: completed at 849.1 s, events 0, state [false,true,false,null,false,null,1,0], least clearance -0.061 m, taxi in {"went":true,"off":1.2} verdicts ["170.9s vx-climb: ground ahead above the aeroplane — climbing at Vx 32.7 m/s until clear","490.7s taxi-in: taxiing in to the stand, 1648 m"]
+
+== cmd4
+cmd4: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js c172 w20 2,3.4 flights/c172_w20_a.csv --no-landing-strike   (start 11:42:03)
+cmd4 exit: 0 12:00:13
+LOOP c172 w20 wind 2,3.4: completed at 807.3 s, events 0, state [false,true,false,null,false,null,1,0], least clearance -0.067 m, taxi in {"went":true,"off":1.2} verdicts ["537s taxi-in: taxiing in to the stand, 1242 m"]
+
+
+## step 3a on 0db174073: NEVER STARTED. Its wait for a quiet box matched its own command line (my error) and hung from 13:02Z until I killed it; then map reds moved every batch not yet started to 9d3f1da7e.
+
+## step 3a: PREMCOOK,PARKED on 9d3f1da7e (map reds' new ref, built in /workspace/wt-afb39-r5b; --jobs=1, full rows in run.log)
+GATE PREMCOOK
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+GATE PREMCOOK: FAIL
+GATE PARKED: PASS
