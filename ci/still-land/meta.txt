@@ -5,3 +5,4 @@ origin/master: 172211c1cb4413816f86779a1aeb89b4db7fbe1b (the message's 172211c1c
 start: 2026-12-10T04:04:12Z; nproc 4; node v22.23.5
 step 2: BUILT, COMMITHYGIENE, FMIST, GFX one at a time (--verbose --jobs=1, 8192), a push after each; a FAIL re-run on master in ../wt-m5
 step 3: FRAMECOST, A = master 172211c1cb4413816f86779a1aeb89b4db7fbe1b in ../wt-m5 (its committed built files, clean checkout), then B = the built commit in ../wt-b2; one after the other, not side by side
+end: 2026-12-10T04:18:34Z
