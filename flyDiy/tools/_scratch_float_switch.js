@@ -73,6 +73,8 @@ for (const k in CASES) {
     row.rows = { fltDrop: c.fltDrop, fltPreset: c.fltPreset, fltL: r3(c.fltL), fltB: r3(c.fltB), fltZ: c.fltZ };
     if (g.floats) row.floats = { L: r3(g.floats.L), B: r3(g.floats.B), H: r3(g.floats.H), x: r3(g.floats.x), y: r3(g.floats.y) };
     row.sheet = { propClear: r3(sh.propClear), flyableCircuit: sh.flyableCircuit, design: ((sh.design && sh.design.rows) || []).filter(r => r.level === 'fail' || r.level === 'warn').map(r => r.level + ' ' + r.id + ' ' + r.value) };
+    // what the garage itself says of it: the design aids' own rows (64c_gen_aids.js), the disc over the water at gross
+    try { const AD = C.genDesignAids(build(spec), sh && isFinite(sh.cgX) ? { cgX: sh.cgX, npX: sh.npX, cBar: sh.cBar } : null, {}); row.aid = { water: (AD.prop || []).map(p => r3(p.water)), rows: (AD.rows || []).filter(r => r.level !== 'pass').map(r => [r.id, r.tier, r.level, r3(r.value), r.fix]) }; } catch (e) { row.aid = String(e.message).slice(0, 160); }
     if (g.type === 'floats') {
       { const H = TR.gameHost(C, W, def, from, to, { day: null, damage: true }), rd = reader(H.sim, H.def || def);
         row.propR = r3(rd().R); row.atPlacement = r3(rd().clear);
