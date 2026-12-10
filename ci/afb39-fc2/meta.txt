@@ -1,0 +1,8 @@
+job: afb39-fc2 (inside afb39-r5, right after its batch a)
+sha: 969b4ead37eb5f2b1d2bc0f58170b6a00f6e39af
+base: 99a97bb1be8134d12355da5dd168d708c3c15c42 (master; replaces d56dcfafc)
+start: 2026-12-10T13:38:09Z
+nproc: 4
+node: v22.23.5
+1: cd 969b4ead3 && node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/afb39-fc2/fc_new2.json > ci/afb39-fc2/framecost_new2.txt 2>&1
+out: claude/ci-results-afb39-fc2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
