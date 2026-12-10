@@ -1,1 +1,3 @@
 m pc6 TORun 120 accepts w11 235, mn_strip 250, tw_ski 280 | refuses nv_strip:strip-too-short w18:strip-too-short w16:strip-too-short mt_strip:strip-too-short w4:strip-too-short w17:strip-too-short
+m pc6 tw_ski 280 m landed - | ROLL never | LIFT - | over the end undefined m above the ground, dir undefined at undefined m/s | end STOP 193 CRASHED breaks 1 | pivot,backtrack,lineup-timeout,capsized | 0 TAXI > 63 LINEUP > 183 STOP
+EXIT 0 after 371 s
