@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-10 11:37Z
+# WORKER-2 status, 2026-12-10 11:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **perf-blocks-4**, started 10:11Z: COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 p
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
-- **fleet-power-node**, started 11:36Z
 - **fleet-power-1**, started 11:37Z
 
 ## Waiting beside the queue (side worktrees)
@@ -35,6 +34,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | job | ended | how | summary |
 |---|---|---|---|
 | fleet-stand-1 | 11:36 | dropped |  |
+| fleet-power-node | 11:44 | end | _scratch_page_power.js --node exit 0 (a scratch script, no GATE line); complete: 'done' seen |
 | bench-still-3 | 11:34 | end | _scratch_bench_still.js exit 0 2026-12-10T11:34:03Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still-3: 4 |
 | fleet-fin-today, fleet-fin-pre141, fleet-fin-with141, fleet-fin-dec2 | 11:26 | dropped |  |
 | glloss5 | 10:56 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
