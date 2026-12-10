@@ -8674,12 +8674,19 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // nearer). 'coarse' keeps its 900 m, 'full' draws every strip refined as before. The coarse form is picked out of the refined
   // one as the strip is stood (PAVEMENT.stripCoarse: no ground read, nothing to build in flight), and a strip goes coarse only
   // once its refined form is on the GPU: coming back to it sends nothing that 'full' would not have sent already
-  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, near: 900, auto: 2500, refPx: 1440 / (2 * Math.tan(46 * Math.PI / 360)), k: 1, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full' };
+  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, near: 900, auto: 2500, refPx: 1440 / (2 * Math.tan(46 * Math.PI / 360)), k: 1, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full',
+    lazy: typeof location !== 'undefined' && /[?&]pavlazy=1(?:&|$)/.test(location.search || '') };
   if (typeof window !== 'undefined') window.FLYDIY_STRIPLOD = STRIPLOD;
   const stripLodAdd = (pm, a, sd, raw) => {
     const L = pm.userData.stripLod = { a, sd, near: pm.geometry, raw: raw || null, far: null, no: false, up: false }, p = L.near.attributes.position, cb = p.onUploadCallback;
     p.onUploadCallback = function () { L.up = true; if (cb) cb.call(this); };
     STRIPLOD.meshes.add(pm);
+    // (?pavlazy=1, a TEST switch, A0 10 Dec: the memory on a small card) a strip far from the aeroplane as it is stood starts coarse: its
+    // refined form waits in the page's memory and is sent to the GPU the first time the strip is near
+    if (STRIPLOD.lazy && raw && typeof window !== 'undefined' && window.GFX && window.GFX.get().pavlod === 'auto') {
+      let at = null; try { at = window.FLYDIY_TOWN_AT ? window.FLYDIY_TOWN_AT() : null; } catch (e) { at = null; }
+      if (at && isFinite(at[0]) && isFinite(at[2]) && stripBoxDist(a, at[0], at[2]) > STRIPLOD.auto) { L.far = stripLodCoarse(L); if (L.far) { pm.geometry = L.far; STRIPLOD.coarse++; } else L.no = true; }
+    }
   };
   const stripLodUp = L => L.up || (L.up = L.near.attributes.position.array.length < L.near.attributes.position.count * 3);   // (its arrays given back after the upload: assets.js)
   const stripLodCoarse = L => {
@@ -8713,7 +8720,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
       const d = on ? stripBoxDist(L.a, eye.x, eye.z) : 0, isFar = pm.geometry === L.far && !!L.far;
       const want = on && (isFar ? d > STRIPLOD.far - STRIPLOD.hyst : d > STRIPLOD.far);
-      if (want && !isFar && !L.no && stripLodUp(L)) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
+      if (want && !isFar && !L.no && (STRIPLOD.lazy || stripLodUp(L))) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
       else if (!want && isFar) { pm.geometry = L.near; STRIPLOD.swaps++; }
       if (pm.geometry === L.far && L.far) n++;
     }
