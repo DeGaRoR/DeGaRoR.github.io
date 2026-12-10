@@ -1,0 +1,10 @@
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+held: Pilot's pilot-taxi4-c-x paused between its batch 1 and batch 2
+job: perf-row25-1
+ref: fcf331c253acfa6b15f12670411a3f203e1bcbee
+sha: fcf331c253acfa6b15f12670411a3f203e1bcbee
+start: 2026-12-10T07:38:44Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pl_wrap.sh
+out: claude/ci-results-perf-row25-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

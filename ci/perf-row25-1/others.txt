@@ -1,0 +1,44 @@
+07:47:21 pid 20601 cwd /workspace/DeGaRoR.github.io: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796864403323-kurxpw.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:
+python3 - <<'"'"'EOF'"'"'
+p='"'"'/tmp/claude-0/s/289104190658/scratchpad/jobs2.txt'"'"'; L=open(p).read().splitlines()
+new="deform-ens-nov17|9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75|9b4bf6382|1|cd flyDiy && node tools/_diag/ens_amp.js"
+i=[j for j,l in enumerate(L) if l.startswith('"'"'deform-damp4-1|'"'"')][0]; L.insert(i+1,new); open(p,'"'"'w'"'"').write('"'"'\n'"'"'.join(L)+'"'"'\n'"'"')
+EOF
+for l in $(cut -d'"'"'|'"'"' -f1 jobs2.txt); do [ -f ci/$l/.pushed ] || printf "%s " $l; done; echo
+cat >> notes.txt <<EOF
+[$(date -u +%H:%M)Z] A0 REDS for * Deform: deform-damp4-1 DROPPED (never started). JOB deform-ens-nov17 (9b4bf6382, build uncommitted, cd flyDiy && node tools/_
+EOF
+bash status.sh /tmp/claude-0/s/289104190658/scratchpad/notes.txt 2>&1 | tail -1' && pwd -P >| /tmp/claude-0a5f-cwd 
+07:47:26 pid 20601 cwd /workspace/DeGaRoR.github.io: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796864403323-kurxpw.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:
+python3 - <<'"'"'EOF'"'"'
+p='"'"'/tmp/claude-0/s/289104190658/scratchpad/jobs2.txt'"'"'; L=open(p).read().splitlines()
+new="deform-ens-nov17|9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75|9b4bf6382|1|cd flyDiy && node tools/_diag/ens_amp.js"
+i=[j for j,l in enumerate(L) if l.startswith('"'"'deform-damp4-1|'"'"')][0]; L.insert(i+1,new); open(p,'"'"'w'"'"').write('"'"'\n'"'"'.join(L)+'"'"'\n'"'"')
+EOF
+for l in $(cut -d'"'"'|'"'"' -f1 jobs2.txt); do [ -f ci/$l/.pushed ] || printf "%s " $l; done; echo
+cat >> notes.txt <<EOF
+[$(date -u +%H:%M)Z] A0 REDS for * Deform: deform-damp4-1 DROPPED (never started). JOB deform-ens-nov17 (9b4bf6382, build uncommitted, cd flyDiy && node tools/_
+EOF
+bash status.sh /tmp/claude-0/s/289104190658/scratchpad/notes.txt 2>&1 | tail -1' && pwd -P >| /tmp/claude-0a5f-cwd 
+07:47:31 pid 20601 cwd /workspace/DeGaRoR.github.io: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796864403323-kurxpw.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:
+python3 - <<'"'"'EOF'"'"'
+p='"'"'/tmp/claude-0/s/289104190658/scratchpad/jobs2.txt'"'"'; L=open(p).read().splitlines()
+new="deform-ens-nov17|9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75|9b4bf6382|1|cd flyDiy && node tools/_diag/ens_amp.js"
+i=[j for j,l in enumerate(L) if l.startswith('"'"'deform-damp4-1|'"'"')][0]; L.insert(i+1,new); open(p,'"'"'w'"'"').write('"'"'\n'"'"'.join(L)+'"'"'\n'"'"')
+EOF
+for l in $(cut -d'"'"'|'"'"' -f1 jobs2.txt); do [ -f ci/$l/.pushed ] || printf "%s " $l; done; echo
+cat >> notes.txt <<EOF
+[$(date -u +%H:%M)Z] A0 REDS for * Deform: deform-damp4-1 DROPPED (never started). JOB deform-ens-nov17 (9b4bf6382, build uncommitted, cd flyDiy && node tools/_
+EOF
+bash status.sh /tmp/claude-0/s/289104190658/scratchpad/notes.txt 2>&1 | tail -1' && pwd -P >| /tmp/claude-0a5f-cwd 
+07:47:36 pid 20601 cwd /tmp/claude-0/s/289104190658/scratchpad: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796864403323-kurxpw.sh 2>/dev/null || true && \builtin export BUN_OPTIONS="--smol${BUN_OPTIONS:
+python3 - <<'"'"'EOF'"'"'
+p='"'"'/tmp/claude-0/s/289104190658/scratchpad/jobs2.txt'"'"'; L=open(p).read().splitlines()
+new="deform-ens-nov17|9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75|9b4bf6382|1|cd flyDiy && node tools/_diag/ens_amp.js"
+i=[j for j,l in enumerate(L) if l.startswith('"'"'deform-damp4-1|'"'"')][0]; L.insert(i+1,new); open(p,'"'"'w'"'"').write('"'"'\n'"'"'.join(L)+'"'"'\n'"'"')
+EOF
+for l in $(cut -d'"'"'|'"'"' -f1 jobs2.txt); do [ -f ci/$l/.pushed ] || printf "%s " $l; done; echo
+cat >> notes.txt <<EOF
+[$(date -u +%H:%M)Z] A0 REDS for * Deform: deform-damp4-1 DROPPED (never started). JOB deform-ens-nov17 (9b4bf6382, build uncommitted, cd flyDiy && node tools/_
+EOF
+bash status.sh /tmp/claude-0/s/289104190658/scratchpad/notes.txt 2>&1 | tail -1' && pwd -P >| /tmp/claude-0a5f-cwd 
