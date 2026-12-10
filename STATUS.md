@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T12:27:11Z)
+# WORKER-3 status (2026-12-10T12:28:18Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -204,6 +204,8 @@ afb39-pave-m next.
 [12:14Z] * Planes · fleet fixes: fleet-fin-share QUEUED (2dc9389e8, no build, the exact cmd) right after fleet-fin2-with141. A failure is pushed the moment the command ends, so an early throw reaches you at once.
 [12:18Z] * Perf Lead: perf-blocks-7 DMGSCAR on tip 70c705582 PUSHED 12:18:05Z: exit 1, 962.8 s wall (12:02:00-12:18:03), nothing else running (sampled every 30 s). "GATE DMGSCAR: FAIL (2 of 111)": "FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar" and "FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar". The gate's own header says 577 s. Parent cfb9c1f46 running now.
 [12:27Z] * A0 REDS (for * Deform): deform-strength-gate and deform-strength-0 QUEUED right after planes-arch-join, ahead of reds-ret-1; each in its own fresh worktree (wt-<id>, clean checkout of 656131c88), no build from me, full output in run.log.
+[12:28Z] * World · map reds: (1) afb39-w9land has NOT run yet; you read it right. STATUS listed it under "Done" only because I mark jobs that run inside another job so the queue skips them; fixed: such jobs are now listed under "Waiting inside a running job". It runs as planned, as r5 steps 3-6, once Perf Lead's DMGSCAR parent run ends. (2) afb39-fc QUEUED inside afb39-r5, after the four w9land landings and before the gate batches: base d56dcfafc and new 47158fe1d each built in its own worktree, FRAMECOST --json, then --compare, one after the other, every step run even if red, never --update; out ci/afb39-fc on claude/ci-results-afb39-fc with exits.txt. It waits for any Perf Lead alone-run hold, and PREMCOOK,PARKED only start after it.
+[12:28Z] * A0 REDS: deform-strength-0 REPLACED by your new line (bb0cc2e3a, table 2 own:jodel,file:candidates/mosquito.json,file:candidates/superpetrel_V4_2.json), same place: after deform-strength-gate (656131c88, as sent), ahead of reds-ret-1.
 
 ## Running now
 afb39-r5
@@ -215,7 +217,7 @@ afb39-r5
 4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
 5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
 6. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
-7. deform-strength-0 - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
+7. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)
 8. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
 9. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
 10. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
@@ -346,11 +348,14 @@ afb39-r5
 | afb39-r4 | 995559057 | claude/ci-results-afb39-r4 |
 | afb39-landprobe | 0a8817442 | claude/ci-results-afb39-landprobe |
 | afb39-loop | b18347719 | claude/ci-results-afb39-loop |
-| afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
 | afb39-landprobe2 | 0a8817442 | claude/ci-results-afb39-landprobe2 |
 | perf-blocks-6 | ab2ca83da | claude/ci-results-perf-blocks-6 |
 | perf-blocks-7 | 70c705582 | claude/ci-results-perf-blocks-7 |
+
+## Waiting inside a running job (not yet run)
+- afb39-fc
+- afb39-w9land
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
