@@ -14,3 +14,5 @@ stand exit: 0 11:22:29
 out: claude/ci-results-perf-blocks-7 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 queue held from 11:28:12 (afb39-r5 waits before its next step)
 parent cfb9c1f46 build exit 0
+quiet from 11:42:01: no other node process
+dmgscar tip cmd: cd /workspace/wt-perf-blocks-7/flyDiy/tools && timeout -k 30 3600 node _dmg_scar_check.js
