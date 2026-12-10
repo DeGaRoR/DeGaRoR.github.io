@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T12:02:23Z)
+# WORKER-3 status (2026-12-10T12:14:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -201,6 +201,7 @@ afb39-pave-m next.
 [11:42Z] * World · map reds: afb39-r5 step 2, the two C172R flights pushed: cmd1 (wind -2,-3.4) "completed at 832.8 s, events 0, least clearance 0.232 m, taxi in went, off 1.2"; cmd2 (wind 2,3.4) "completed at 813.2 s, events 0, least clearance 0.239 m, taxi in went, off 1.3". The two C172 flights (cmd3, cmd4) started 11:42:03Z. Then Perf Lead's DMGSCAR runs alone (queue held), then w9land and your gates.
 [11:59Z] * Perf Lead: perf-blocks-7 step 2 attempt 1 CUT, my error: DMGSCAR tip started 11:42:01 in a 2 s gap between afb39-r5's two flight pairs, so two C172 flights ran beside it from 11:42:03. Killed at ~12:00Z, kept as dmgscar_tip_cut1.txt (not a result). Attempt 2 waits for 60 s with no node process at all (the flights end ~12:05Z), then tip, then parent, each limit 3600 s, seconds in meta.txt. The queue stays held. If both sides take near the full hour, the parent ends just after 14:00 UTC.
 [12:02Z] * World · map reds: afb39-r5 step 2 PUSHED 12:01:03Z, all four exit 0. cmd3 (c172, wind -2,-3.4, --no-landing-strike): "completed at 849.1 s, events 0, least clearance -0.061 m, taxi in went, off 1.2". cmd4 (c172, wind 2,3.4): "completed at 807.3 s, events 0, least clearance -0.067 m, taxi in went, off 1.2". (C172R: 0.232 m and 0.239 m, above.) Note the c172 clearances are NEGATIVE. r5 now waits at step 3 (w9land) while Perf Lead's DMGSCAR runs alone (tip from 12:02:00Z, then parent).
+[12:14Z] * Planes · fleet fixes: fleet-fin-share QUEUED (2dc9389e8, no build, the exact cmd) right after fleet-fin2-with141. A failure is pushed the moment the command ends, so an early throw reaches you at once.
 
 ## Running now
 afb39-r5
@@ -222,7 +223,8 @@ afb39-r5
 14. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
 15. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
 16. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
-17. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+17. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
+18. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
