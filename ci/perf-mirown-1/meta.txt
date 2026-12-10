@@ -1,0 +1,12 @@
+job perf-mirown-1
+ref f08e1053a8355e279126597dd0a1d53f37a70bc4 -> f08e1053a8355e279126597dd0a1d53f37a70bc4
+start 2026-12-10T07:44:12Z
+nproc 4
+build 0
+cwd /workspace/wt-job-perf-mirown-1
+cmd:
+echo '(step 1, the build; it is not committed: WORKER-1 never commits built files)'; node --max-old-space-size=6000 flyDiy/tools/build.js; e=$?; git status --short | grep -vE '^\?\? ci/' > ci/perf-mirown-1/built_changed.txt; echo "built files changed:"; cat ci/perf-mirown-1/built_changed.txt; exit $e
+echo '(step 3, on the uncommitted built tree)'; BUILT_STRICT=1 node --max-old-space-size=6000 flyDiy/tools/_built_check.js
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=MIRROWN,WATER,SHADOWSKY,GFX,ATMO,CLOUD,LIGHT,LOOKS,DRYHULL,UILAYER,ASSETS,MEDIA,WATERDAMP,COMMITHYGIENE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-mirown-1
+node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/perf-mirown-1/fc_own.json > ci/perf-mirown-1/framecost.txt 2>&1; e=$?; tail -30 ci/perf-mirown-1/framecost.txt; echo "framecost own exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-mirown-1
+P=$PWD; git worktree add -f --detach /workspace/wt-base-perf-mirown-1 312bc25e0f970ba644dea1c2095aa7d327369cc7 >/dev/null 2>&1 || git -C /workspace/wt-base-perf-mirown-1 checkout -q --detach 312bc25e0f970ba644dea1c2095aa7d327369cc7; echo "baseline tree $(git -C /workspace/wt-base-perf-mirown-1 rev-parse HEAD) (a built commit, no build)"; (cd /workspace/wt-base-perf-mirown-1 && node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $P/ci/perf-mirown-1/fc_base.json > $P/ci/perf-mirown-1/framecost_base.txt 2>&1; echo "framecost base exit $?"); tail -30 ci/perf-mirown-1/framecost_base.txt; node flyDiy/tools/_framecost_check.js --compare ci/perf-mirown-1/fc_base.json ci/perf-mirown-1/fc_own.json > ci/perf-mirown-1/fc_compare.txt 2>&1; echo "compare exit $?"; cat ci/perf-mirown-1/fc_compare.txt; git worktree remove --force /workspace/wt-base-perf-mirown-1; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-mirown-1
