@@ -6,3 +6,20 @@ $ FLYDIY_STALE_OK=1 node flyDiy/tools/_tdline_check.js --only=beaver --show   (2
   FAIL A beaver from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (23.00 m, 0.0 deg, 120 s, STOP)
   ok   A beaver from 23 m right: no damage
   ok   A beaver from 23 m right: the intercept it asks is 15 deg at least  (look 34 m, 34.4 deg)
+       B beaver HOME right: NOT ROUND (LINEUP) in 60.0 s, 0.0 m
+       B beaver w3 right: NOT ROUND (LINEUP) in 2.1 s, 0.0 m, a fus member broke: 7 members, 4 breaks, 268 yields, first {"beam":125,"cls":"fus","t":4.091447368423952}
+       B beaver w15 right: round in 8.2 s, 1.4 m
+       B beaver HOME right: NOT ROUND (LINEUP) in 60.0 s, 0.0 m
+       B beaver w3 right: NOT ROUND (LINEUP) in 2.1 s, 0.1 m, a fus member broke: 7 members, 4 breaks, 271 yields, first {"beam":125,"cls":"fus","t":4.091337719301145}
+       B beaver w15 left: round in 9.7 s, 6.2 m
+       B beaver HOME left: NOT ROUND (LINEUP) in 60.0 s, 0.0 m
+       B beaver w3 right: NOT ROUND (LINEUP) in 2.1 s, 0.0 m, a fus member broke: 7 members, 4 breaks, 268 yields, first {"beam":125,"cls":"fus","t":4.091447368423952}
+       B beaver w15 right: round in 8.1 s, 1.5 m
+       B beaver HOME right: NOT ROUND (LINEUP) in 60.0 s, 0.0 m
+  FAIL B beaver: 10 of 10 turns on the spot, within 8.9 m of where it stood  (3 of 10; worst 6.2 m; left 1/2, right 2/8)
+  FAIL B beaver: no damage in the turns  (3 of 10; a fus member broke: 7 members, 4 breaks, 268 yields, first {"beam":125,"cls":"fus","t":4.091447368423952})
+  ok   B beaver: both ways round were flown
+  FAIL C beaver w3 the way the game took: it takes off, whole  (TAXI, a fus member broke: 4 members, 2 breaks, 242 yields, first {"beam":127,"cls":"fus","t":2.0626096491223627})
+  FAIL C beaver w3 the way the game took: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (TAXI at 0 s, -0.07 m, 0.3 deg, the longest line-up 0 s, 0 timeouts/replans, a fus member broke: 4 members, 2 breaks, 242 yields, first {"beam":127,"cls":"fus","t":2.0626096491223627})
+  ok   C beaver w15 leaving west: it takes off, whole  (LIFTOFF)
+  ok   C beaver w15 leaving west: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 15 s, -0.05 m, 2.8 deg, the longest line-up 13 s, 0 timeouts/replans)
