@@ -55,3 +55,9 @@ DUMP 43 planes, 1 errors, PHYSICS_V 10
   ?     52 Cessna 172 on floats (draft): ENOENT: no such file or directory, open '/tmp/tmp.aSe6kmC09H/99a97bb1be8134d12355da5dd168d708c3c15c42/flyDiy/builds/cessna172r_floats_2026-11-08.json'
 KEYS fin: 42 the same, 0 moved, 1 unread; PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7
 == pilot 276b2d919859f97d6105413b5a2f234b347ca781
+113 Cessna STOL: eadcd4dc (17 s)
+DUMP 43 planes, 1 errors, PHYSICS_V 10
+  ?     52 Cessna 172 on floats (draft): ENOENT: no such file or directory, open '/tmp/tmp.aSe6kmC09H/99a97bb1be8134d12355da5dd168d708c3c15c42/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+KEYS pilot: 42 the same, 0 moved, 1 unread; PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7
+CERTKEYS DONE
+===== EXIT 0 2026-12-10T14:27:46Z
