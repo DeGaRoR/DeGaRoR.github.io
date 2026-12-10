@@ -1,0 +1,4 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-10T16:15:03Z: xargs -P 3 -L 1 /tmp/claude-0/s/347597138356/scratchpad/q/c4_pilot-t11-td.run.sh < /tmp/claude-0/s/347597138356/scratchpad/q/c4_pilot-t11-td.list; echo 'all 11 runs ended'; git worktree prune; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-td
+
+# parsed table (ID STATUS | first failing line)

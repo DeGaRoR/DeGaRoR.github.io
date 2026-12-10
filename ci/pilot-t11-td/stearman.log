@@ -1,0 +1,7 @@
+  ok   A stearman from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.52 m, -4.0 deg, 9 s, STOP)
+  ok   A stearman from 5 m right: no damage
+  ok   A stearman from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-1.35 m, 4.0 deg, 13 s, STOP)
+  ok   A stearman from 12 m left: no damage
+  ok   A stearman from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.52 m, -4.0 deg, 18 s, STOP)
+  ok   A stearman from 23 m right: no damage
+  ok   A stearman from 23 m right: the intercept it asks is 15 deg at least  (look 28 m, 39.6 deg)

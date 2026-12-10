@@ -1,0 +1,22 @@
+  ok   A beaverF from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.88 m, -4.0 deg, 8 s, STOP)
+  ok   A beaverF from 5 m right: no damage
+  ok   A beaverF from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-1.22 m, 4.0 deg, 13 s, STOP)
+  ok   A beaverF from 12 m left: no damage
+  ok   A beaverF from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.94 m, -4.0 deg, 18 s, STOP)
+  ok   A beaverF from 23 m right: no damage
+  ok   A beaverF from 23 m right: the intercept it asks is 15 deg at least  (look 31 m, 36.5 deg)
+       B beaverF HOME right: NOT ROUND (LINEUP) in 0.2 s, 0.0 m, a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979}
+       B beaverF w3 left: round in 9.3 s, 1.7 m
+       B beaverF w15 right: round in 8.3 s, 1.5 m, damaged: 1 members, 0 breaks, 203 yields
+       B beaverF HOME left: round in 13.2 s, 2.3 m
+       B beaverF w3 right: round in 8.0 s, 1.5 m
+       B beaverF w15 left: round in 12.6 s, 1.8 m
+       B beaverF HOME right: NOT ROUND (LINEUP) in 0.3 s, 0.0 m, a tail member broke: 1 members, 16 breaks, 489 yields, first {"beam":366,"cls":"tail","t":2.2667999999997894}
+       B beaverF w3 left: round in 9.2 s, 1.6 m
+       B beaverF w15 right: round in 7.8 s, 1.3 m, damaged: 2 members, 0 breaks, 351 yields
+       B beaverF HOME left: round in 13.1 s, 2.3 m
+  FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.3 m; left 5/5, right 3/5)
+  FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
+  ok   B beaverF: both ways round were flown
+GATE TDLINE: FAIL (2)
+EXIT 1 after 332 s (core: own)

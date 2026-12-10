@@ -1,0 +1,8 @@
+job pilot-t11-td
+ref 276b2d919859f97d6105413b5a2f234b347ca781 -> 276b2d919859f97d6105413b5a2f234b347ca781
+start 2026-12-10T16:15:03Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pilot-t11-td
+cmd:
+xargs -P <nproc-1> -L 1 /tmp/claude-0/s/347597138356/scratchpad/q/c4_pilot-t11-td.run.sh < /tmp/claude-0/s/347597138356/scratchpad/q/c4_pilot-t11-td.list; echo 'all 11 runs ended'; git worktree prune; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-td
