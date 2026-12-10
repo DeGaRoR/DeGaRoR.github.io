@@ -311,3 +311,18 @@ wall              27.3 s  (jobs 3)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T02:40:19Z
+===== GATE 4/7 2026-12-10T02:40:22Z: TREES
+=== TREES ===
+48 collections · 103 subjects · 205 rungs · 317 parts · 246 materials
+  maps 39.22 MB
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+
+──────── summary ────────
+TREES     PASS    17.0 s
+total             17.0 s
+wall              17.1 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T02:40:39Z
