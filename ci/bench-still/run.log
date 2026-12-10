@@ -1,0 +1,14 @@
+$ cd flyDiy && node tools/_scratch_bench_still.js --soft --rows 41 --out ../ci/bench-still   (2026-12-10T10:17:43Z, limit 3000 s)
+[10:17:45] seaplanes bench check: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[10:17:45] seaplanes bench check: load http://localhost:39221/flyDiy/index.html
+[10:29:33] seaplanes bench check: boot gone after 709 s
+[10:29:42] seaplanes bench check: PAGE_RIG ok
+[10:29:57] seaplanes bench check: open {"n":41,"name":"Super Petrel LS","file":"builds/candidates/superpetrel_V4_2.json","official":true}
+[10:32:16] seaplanes bench check: on the stand {"name":"Super Petrel LS","reg":"PU-PTL","fuselage":"carbon","wings":[["aluFabric",8.88],["aluFabric",7.38]],"before":"ENGINEERING BENCH\nUNTESTED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN\nnot run\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day
+[10:32:20] seaplanes bench check: pressed run
+[10:32:25] seaplanes bench check: RESULT Super Petrel LS: CANNOT MEASURE THIS BUILD | ok false | passed false | wing: undefined | commercial null
+[10:32:29] seaplanes bench check: still row41_result
+[10:32:30] seaplanes bench check: the bench panel {"x":20,"y":156.28125,"w":280,"h":585.8125,"shown":1}
+[10:32:35] seaplanes bench check: still row41_certificate_rows
+JOB END benchstill
+===== EXIT 0 2026-12-10T10:32:41Z

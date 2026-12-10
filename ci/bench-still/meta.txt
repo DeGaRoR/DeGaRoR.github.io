@@ -1,0 +1,5 @@
+job: bench-still (Planes · seaplanes; try-out for the 13:00Z GPU slot) - side worktree /workspace/wt-gis, beside the queue; no build
+ref: 2962a726d07061da7c057249c8c43dc3a5d78eba (parent 4a43929842ac09348ec73ac257f7c6b7a547ca5f)
+browser: CHROME=/opt/pw-browsers/chromium (playwright's headless Chromium, software GL, no GPU); limit 3000 s
+start: 2026-12-10T10:17:43Z; load 9.30 10.48 11.54
+end: 2026-12-10T10:32:41Z

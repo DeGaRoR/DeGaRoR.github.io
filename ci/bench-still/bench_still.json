@@ -1,0 +1,35 @@
+[
+ {
+  "n": 41,
+  "row": {
+   "n": 41,
+   "name": "Super Petrel LS",
+   "file": "builds/candidates/superpetrel_V4_2.json",
+   "official": true
+  },
+  "on": {
+   "name": "Super Petrel LS",
+   "reg": "PU-PTL",
+   "fuselage": "carbon",
+   "wings": [
+    [
+     "aluFabric",
+     8.88
+    ],
+    [
+     "aluFabric",
+     7.38
+    ]
+   ],
+   "before": "ENGINEERING BENCH\nUNTESTED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN\nnot run\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  },
+  "R": {
+   "verdict": "CANNOT MEASURE THIS BUILD",
+   "ok": false,
+   "passed": false,
+   "comm": null,
+   "report": "BENCH CHECK ·\nPU-PTL\n1\nfix before first flight\n✕\n✕\nCannot measure this build tail: the drawn vTaper 0.235 is outside the flown envelope 0.35–1 and flies clamped\nFound on the bench, not in the air.\nevery fix measured on this aeroplane",
+   "panel": "ENGINEERING BENCH\nNOT PASSED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN AGAIN\nCANNOT MEASURE THIS BUILD2026-12-10\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\ntail: the drawn vTaper 0.235 is outside the flown envelope 0.35–1 and flies clamped — the drawn tail is not the flown tail\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  }
+ }
+]
