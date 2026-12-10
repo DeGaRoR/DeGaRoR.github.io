@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T10:43:21Z)
+# WORKER-3 status (2026-12-10T10:46:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -179,6 +179,7 @@ afb39-pave-m next.
   - c172_w20_a: NOW DEPARTS and completes (995 s); taxi-in timeout 445.1 m from the stand. c172_w20_b: completes (1086 s), taxi-in timeout 72.7 m.
   afb39-landprobe starting now, then r4's gates.
 [10:43Z] * World · map reds: afb39-landprobe cmd1/cmd2 (last arg 0) pushed: both ended before lift-off, as you said (cmd1: PROPELLER STRUCK at 14.7 s on the roll, engine seized, rejected-takeoff). cmd3 still running. JOB afb39-landprobe2 (cmd1/cmd2 with last arg 1, in the same M worktree, SCRIPT = N's landprobe.js) started beside cmd3; each pushed to claude/ci-results-afb39-landprobe2 as it ends. r4's gates follow.
+[10:46Z] * Perf Lead: JOB perf-dots-1 (claude/perf-lead-mirdots 9e4d43ab0, no build) started at once (perf first), out of band beside map reds' landprobe runs: _mirrown_check.js -> mirrown.txt (pushed as soon as it ends), then _water_check.js -> water.txt (that is the file registered as id 'WATER'); whole outputs.
 
 ## Running now
 afb39-r4
@@ -199,6 +200,7 @@ afb39-r4
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
+| perf-dots-1 | 9e4d43ab0 | claude/ci-results-perf-dots-1 |
 | perf-same-4 | 1ef43fb67 | claude/ci-results-perf-same-4 |
 | h72-75-a | 35a3dd23d | claude/ci-results-h72-75-a |
 | pilot-ws175-a | c84e49fef | claude/ci-results-pilot-ws175-a |
