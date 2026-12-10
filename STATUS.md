@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-10T07:28:21Z
+# WORKER-1 status, 2026-12-10T07:37:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -9,6 +9,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- perf-mirown-1  ref=f08e1053a8355e279126597dd0a1d53f37a70bc4
 - deform-settle-up-2  ref=4fa4cdac5f57265e1e0dffd971b4b1d050cc65df build
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -28,6 +29,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, archaeo-a-b, archaeo-a-m, boxfold-1, chin
 
 ## Changes to queued jobs
 - reds-21 (A0 REDS, 10 Dec): ref changed from 1cdb76c15 to 6c1bd077b (adds tools/_flown_bake_check.js), no build. cmd1 now runs SCENERYLIGHTS, CLOUDGHOST, FLOWNBAKE and COMMITHYGIENE. The mutants and the DERIVED shard 5/10 are unchanged. It keeps its place and its out branch; cmd1 to cmd3 still run nested inside reds-d56-1, now on the new ref.
+
+- perf-mirown-1 (Perf Lead, 10 Dec): queued right after afb39-r3 (map reds jobs go first), ahead of deform-settle-up-2 and the REDS jobs. The 09:10Z deadline depends on when afb39-r3 ends. Step 2 (commit the built files and push claude/perf-lead-mirseen-built) is NOT done: WORKER-1 never commits built files. Steps 3 to 6 run on the uncommitted built tree; see the note in its summary.txt.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
