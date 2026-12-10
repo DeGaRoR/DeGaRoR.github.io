@@ -1,0 +1,11 @@
+job: afb39-taxi3
+ref: 0119c79b85f731da413408e08e402c04a84a0eff
+sha: 0119c79b85f731da413408e08e402c04a84a0eff
+start: 2026-12-10T06:07:09Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh afb39-taxi3 /tmp/claude-0/s/289104190658/scratchpad/steps_afb39-taxi3.txt # cleanup: worktree add --detach ../wt-t3m
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/taxi3_fly.sh /tmp/claude-0/s/289104190658/scratchpad/t3_list1.txt; mkdir -p ci/afb39-taxi3 && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi3_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi3/flights /tmp/claude-0/s/289104190658/scratchpad/t3_list1.txt > ci/afb39-taxi3/summary.txt; cat ci/afb39-taxi3/summary.txt
+out: claude/ci-results-afb39-taxi3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
