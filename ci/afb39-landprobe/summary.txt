@@ -17,5 +17,20 @@ flight ended rejected-takeoff at 36.2 struck null
 
 == cmd3
 cmd3: cd /workspace/wt-lpN/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_new c172 w20 -2,-3.4 1
+cmd3 exit: 0 10:51:18
 t 0.00 TAXI thr 0.00 brake 0.00 V 0.00 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+PROPELLER STRUCK {"eng":0,"what":"ground","t":92.46666666649557} noseAt {"t":92.4333333331632,"what":"prop","surf":"hard","bite":0.0008864254472421587,"tier":1} | t 82.45 TAXI thr 0.00 brake 0.02 V 4.33 wheels 3 engines [{"run":true,"seized":false,"key":"both"}] at -8652.9,32.3,-19563.3
+t 138.20 STOP thr 0.07 brake 0.00 V 0.58 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 138.32 HOLD thr 0.00 brake 0.70 V 0.24 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 140.33 ROLL thr 0.03 brake 0.50 V 0.06 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 156.28 LIFTOFF thr 1.00 brake 0.00 V 24.43 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 170.87 CLIMB thr 1.00 brake 0.00 V 28.60 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 213.33 CROSSWIND thr 1.00 brake 0.00 V 32.68 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 263.55 DOWNWIND thr 0.51 brake 0.00 V 36.70 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 344.27 BASE thr 0.16 brake 0.00 V 41.69 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 402.07 FINAL thr 0.29 brake 0.00 V 30.38 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 467.27 FLARE thr 0.46 brake 0.00 V 23.02 wheels 0 engines [{"run":true,"seized":false,"key":"both"}]
+t 472.52 ROLLOUT thr 0.00 brake 0.00 V 19.06 wheels 2 engines [{"run":true,"seized":false,"key":"both"}]
+t 490.78 TAXI thr 0.00 brake 0.00 V 0.38 wheels 3 engines [{"run":false,"seized":true,"key":"both"}]
+END t 517.53 TAXI thr 1.00 brake 0.00 V 0.00 wheels 3 engines [{"run":false,"seized":true,"key":"both"}] struck 82.45 s breaks 0 yields 0
 
