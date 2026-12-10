@@ -1,0 +1,11 @@
+job: pilot-thu2-b3-m
+ref: 03e8b05d2e02bc9145c36e056303f32002072aeb
+sha: 03e8b05d2e02bc9145c36e056303f32002072aeb
+start: 2026-12-10T04:39:31Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/b3_guard.sh pilot-thu2-b3-m && bash /tmp/claude-0/s/289104190658/scratchpad/steps.sh pilot-thu2-b3-m /tmp/claude-0/s/289104190658/scratchpad/steps_pilot-thu2-b3-m.txt
+note: SKIPPED - claude/ci-results-pilot-thu2-b-m exists on origin (set b already done), at Pilot's word
+exit: 1
+end: 2026-12-10T04:39:46Z
+out: claude/ci-results-pilot-thu2-b3-m (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
