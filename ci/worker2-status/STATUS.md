@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 12:21Z
+# WORKER-2 status, 2026-12-10 12:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -31,10 +31,11 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 9 | reds-page-2 | 39d727578 |
 | 10 | reds-21-derived | 1cdb76c15 |
 | 11 | garage-instant-sit-4 | ea27cd0d2 |
-| 12 | float-listed | 18e69c091 |
-| 13 | refusals | 889575606 |
-| 14 | petrel-load-7 | 9c809a485 |
-| 15 | petrel-nominal | 2962a726d |
+| 12 | garage-open-order-red | ecbba5d08 |
+| 13 | float-listed | 18e69c091 |
+| 14 | refusals | 889575606 |
+| 15 | petrel-load-7 | 9c809a485 |
+| 16 | petrel-nominal | 2962a726d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
