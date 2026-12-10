@@ -1,0 +1,103 @@
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 340 pavement meshes, 3985 patch chunks
+
+1. THE LATTICE - drawn ground on top - terrainH (mm; - = drawn under the wheels' surface: a tyre reads afloat), every Jolene aerodrome's runway box + 120 m, 1 m jittered
+  apron:asphalt   n   3709  mean   -0.0  p5   -0.2  p50   -0.1  p95    1.1  min  -26.1  max   30.5   |e| p95 4.0
+  apron:asphalt rimn    320  mean   31.1  p5    3.4  p50   31.5  p95   60.7  min   -7.3  max   69.6   |e| p95 60.7
+  apron:concrete  n  26897  mean    0.1  p5   -3.4  p50   -0.0  p95    3.8  min  -47.0  max   59.1   |e| p95 11.2
+  apron:concrete rimn   9999  mean    5.5  p5  -17.3  p50    1.3  p95   46.0  min  -97.7  max   72.5   |e| p95 46.1
+  apron:dirt      n  43192  mean    0.0  p5   -5.2  p50    0.0  p95    4.8  min -123.9  max   72.1   |e| p95 9.1
+  apron:dirt rim  n  10096  mean   20.2  p5   -1.1  p50   11.5  p95   59.4  min  -89.2  max   90.0   |e| p95 59.4
+  apron:grass     n  13006  mean   -1.4  p5  -21.5  p50   -0.5  p95   18.7  min -207.7  max  134.1   |e| p95 29.5
+  apron:grass rim n   1711  mean   30.4  p5    3.2  p50   30.1  p95   60.3  min  -56.5  max  106.3   |e| p95 60.3
+  apron:gravel    n  10870  mean    0.4  p5   -1.3  p50    0.0  p95    3.2  min  -47.0  max   47.1   |e| p95 4.6
+  apron:gravel rimn   1470  mean   28.0  p5   -0.0  p50   27.6  p95   62.0  min  -14.4  max  252.8   |e| p95 62.0
+  apron:sand      n  11654  mean    0.8  p5   -2.3  p50   -0.0  p95    2.2  min -3718.0  max 4438.5   |e| p95 4.9
+  apron:sand rim  n    491  mean   91.6  p5    2.5  p50   32.2  p95   67.2  min -886.9  max 3677.0   |e| p95 68.5
+  apron:snow      n    857  mean    0.1  p5   -5.0  p50    0.0  p95    4.0  min  -17.8  max   27.2   |e| p95 8.0
+  apron:snow rim  n    151  mean   34.9  p5   -0.3  p50   37.0  p95   80.8  min  -18.2  max  103.2   |e| p95 80.8
+  fine            n 127209  mean  -16.1  p5 -126.7  p50   -0.8  p95   16.6  min -9585.1  max 4914.8   |e| p95 130.9
+  patch           n 4191391  mean  -10.1  p5  -32.4  p50   -0.0  p95    9.1  min -7538.2  max 10649.6   |e| p95 39.9
+  patch, open grassn 3846409  mean    0.1  p5  -10.6  p50    0.0  p95    9.7  min -7538.2  max 10649.6   |e| p95 17.8
+  road            n  28442  mean   -0.0  p5   -1.0  p50    0.0  p95    1.0  min  -41.9  max   44.6   |e| p95 2.1
+  road rim        n  18803  mean   24.4  p5    0.2  p50   23.0  p95   53.1  min -131.5  max  197.2   |e| p95 53.1
+  strip:asphalt   n  34075  mean    0.2  p5   -0.5  p50    0.0  p95    1.7  min   -2.7  max    3.9   |e| p95 1.8
+  strip:asphalt rimn   3930  mean   28.0  p5    2.6  p50   28.2  p95   52.6  min   -0.0  max   60.0   |e| p95 52.6
+  strip:concrete  n 115413  mean   -0.0  p5   -0.0  p50    0.0  p95    0.0  min  -17.2  max    7.9   |e| p95 0.0
+  strip:concrete rimn   7704  mean   27.6  p5    2.3  p50   27.5  p95   53.1  min   -0.5  max   57.2   |e| p95 53.1
+  strip:dirt      n   5533  mean   -0.0  p5   -1.3  p50    0.0  p95    1.3  min  -62.4  max   10.7   |e| p95 2.0
+  strip:dirt rim  n   3400  mean   25.4  p5    0.5  p50   24.0  p95   54.0  min  -94.2  max   57.2   |e| p95 54.1
+  strip:grass     n  34442  mean   -0.1  p5   -1.3  p50   -0.0  p95    1.1  min -125.3  max   13.1   |e| p95 1.7
+  strip:grass rim n   5427  mean   27.1  p5    1.7  p50   26.7  p95   53.7  min -107.0  max   61.2   |e| p95 53.7
+  strip:gravel    n  54167  mean   -0.1  p5   -1.3  p50   -0.0  p95    1.1  min -136.4  max   12.7   |e| p95 2.1
+  strip:gravel rimn   7067  mean   25.3  p5    1.0  p50   25.3  p95   53.4  min -144.4  max   62.6   |e| p95 53.7
+  strip:snow      n   1590  mean   -0.0  p5   -0.9  p50   -0.0  p95    1.1  min  -43.0  max    3.5   |e| p95 1.6
+  strip:snow rim  n    433  mean   28.1  p5    2.6  p50   29.6  p95   53.6  min    0.1  max   55.6   |e| p95 53.6
+  the patch's open grass by position in its 2 m cell:
+    vertex    n 272473  mean   -0.0  p5   -3.6  p50    0.0  p95    3.3  min -5172.4  max 5557.0   |e| p95 6.2
+    edge      n 1114320  mean    0.0  p5   -7.6  p50    0.0  p95    6.9  min -5493.4  max 6864.9   |e| p95 13.7
+    diagonal  n 576494  mean    0.1  p5  -13.4  p50    0.0  p95   12.2  min -7538.2  max 7493.8   |e| p95 21.3
+    interior  n 1883122  mean    0.1  p5  -12.4  p50    0.0  p95   11.2  min -7526.3  max 10649.6   |e| p95 20.3
+  fine by position in its 5 m cell:
+    vertex    n   9198  mean  -11.9  p5  -82.9  p50   -0.2  p95    5.1  min -4301.7  max 2574.2   |e| p95 86.2
+    edge      n  36916  mean  -14.7  p5 -116.5  p50   -0.4  p95   10.6  min -464.3  max 3089.5   |e| p95 120.5
+    diagonal  n  19015  mean  -15.9  p5 -131.1  p50   -1.5  p95   23.9  min -8013.5  max 4861.7   |e| p95 136.3
+    interior  n  62080  mean  -17.5  p5 -133.0  p50   -1.1  p95   19.8  min -9585.1  max 4914.8   |e| p95 137.0
+cage float layer: gear modules not loaded
+
+2. THE STANDS - the drawn tyre's least height over the drawn ground (mm; + = afloat, - = into it), and the physics contact over terrainH, settled 10 s
+  HOME cub        mainsR on apron:concrete: tyre 0.3 (ground 0.0, contact 0.8)  |  mainsL on apron:concrete: tyre 0.1 (ground 0.0, contact 0.6)  |  tail on apron:concrete: tyre -0.1 (ground 0.0, contact -1.7)
+  HOME jodel      mainsR on apron:concrete: tyre 1.1 (ground 0.0, contact 1.1)  |  mainsL on apron:concrete: tyre 0.9 (ground 0.0, contact 0.9)  |  tail on apron:concrete: tyre -1.3 (ground 0.0, contact -2.3)
+  HOME cessna     mainsR on apron:concrete: tyre -0.9 (ground 0.0, contact -1.2)  |  mainsL on apron:concrete: tyre -1.0 (ground 0.0, contact -1.4)  |  nose on apron:concrete: tyre 3.7 (ground 0.0, contact 3.4)
+  w3 cub          mainsR on patch: tyre -1.6 (ground 1.9, contact 0.5)  |  mainsL on patch: tyre -1.5 (ground 1.9, contact 0.7)  |  tail on patch: tyre 0.3 (ground 0.0, contact -1.6)
+  w3 jodel        mainsR on patch: tyre -0.9 (ground 1.8, contact 0.9)  |  mainsL on patch: tyre -0.8 (ground 1.7, contact 0.9)  |  tail on patch: tyre -0.2 (ground -0.9, contact -2.2)
+  w3 cessna       mainsR on patch: tyre -0.8 (ground 0.0, contact -1.2)  |  mainsL on patch: tyre -0.4 (ground -0.1, contact -0.9)  |  nose on patch: tyre 0.1 (ground 2.8, contact 2.7)
+  mn_strip cub    mainsR on apron:gravel: tyre 0.3 (ground 0.0, contact 0.8)  |  mainsL on apron:gravel: tyre 0.1 (ground 0.0, contact 0.6)  |  tail on apron:gravel: tyre -0.1 (ground 0.0, contact -1.7)
+  mn_strip jodel  mainsR on apron:gravel: tyre 1.1 (ground 0.0, contact 1.1)  |  mainsL on apron:gravel: tyre 0.9 (ground 0.0, contact 0.9)  |  tail on apron:gravel: tyre -1.3 (ground 0.0, contact -2.3)
+  mn_strip cessna mainsR on apron:gravel: tyre -0.9 (ground 0.0, contact -1.2)  |  mainsL on apron:gravel: tyre -1.1 (ground 0.0, contact -1.4)  |  nose on road: tyre 3.6 (ground 0.0, contact 3.4)
+  nv_strip cub    mainsR on apron:grass: tyre 1.9 (ground -1.4, contact 0.8)  |  mainsL on apron:grass: tyre 0.9 (ground -0.8, contact 0.5)  |  tail on road: tyre 0.3 (ground -0.0, contact -1.8)
+  nv_strip jodel  mainsR on apron:grass: tyre 2.6 (ground -1.5, contact 1.1)  |  mainsL on apron:grass: tyre 0.9 (ground -0.2, contact 0.8)  |  tail on road rim: tyre -1.2 (ground -0.0, contact -2.3)
+  nv_strip cessna mainsR on apron:grass: tyre -0.7 (ground -0.0, contact -1.1)  |  mainsL on apron:grass: tyre 1.0 (ground -2.0, contact -1.4)  |  nose on apron:grass: tyre 4.1 (ground -0.5, contact 3.3)
+  tw_ski cub      mainsR on apron:grass: tyre 0.3 (ground -0.0, contact 0.8)  |  mainsL on apron:grass: tyre 0.1 (ground -0.0, contact 0.6)  |  tail on apron:grass: tyre -0.1 (ground -0.0, contact -1.7)
+  tw_ski jodel    mainsR on apron:grass: tyre 1.1 (ground -0.0, contact 1.1)  |  mainsL on apron:grass: tyre 0.9 (ground -0.0, contact 0.9)  |  tail on apron:grass: tyre -1.3 (ground -0.0, contact -2.3)
+  tw_ski cessna   mainsR on apron:grass: tyre -0.9 (ground -0.0, contact -1.2)  |  mainsL on apron:grass: tyre -1.0 (ground -0.0, contact -1.4)  |  nose on apron:grass: tyre 3.7 (ground -0.0, contact 3.4)
+  w4 cub          mainsR on apron:gravel: tyre 0.6 (ground -0.2, contact 0.8)  |  mainsL on apron:gravel: tyre 0.6 (ground -0.3, contact 0.6)  |  tail on apron:gravel: tyre 0.8 (ground -0.2, contact -1.9)
+  w4 jodel        mainsR on apron:gravel: tyre 1.3 (ground -0.2, contact 1.1)  |  mainsL on apron:gravel: tyre 1.2 (ground -0.3, contact 0.9)  |  tail on apron:gravel: tyre -0.6 (ground -0.2, contact -2.4)
+  w4 cessna       mainsR on apron:gravel: tyre -0.6 (ground -0.3, contact -1.3)  |  mainsL on apron:gravel: tyre -1.0 (ground -0.1, contact -1.5)  |  nose on apron:gravel: tyre 4.0 (ground -0.1, contact 3.7)
+  w1 cub          mainsR on apron:gravel: tyre 0.5 (ground 0.0, contact 0.8)  |  mainsL on apron:gravel: tyre 0.3 (ground -0.0, contact 0.6)  |  tail on apron:gravel: tyre 0.5 (ground 0.0, contact -1.8)
+  w1 jodel        mainsR on apron:gravel: tyre 1.1 (ground 0.0, contact 1.1)  |  mainsL on apron:gravel: tyre 0.9 (ground -0.0, contact 0.9)  |  tail on apron:gravel: tyre -0.9 (ground -0.0, contact -2.3)
+  w1 cessna       mainsR on apron:gravel: tyre -0.7 (ground 0.0, contact -1.2)  |  mainsL on apron:gravel: tyre -0.9 (ground -0.0, contact -1.4)  |  nose on apron:gravel: tyre 3.6 (ground 0.0, contact 3.3)
+  mt_strip cub    mainsR on apron:snow: tyre 0.4 (ground 0.0, contact 0.8)  |  mainsL on apron:snow: tyre 0.2 (ground -0.0, contact 0.5)  |  tail on apron:snow: tyre -0.1 (ground -0.0, contact -1.7)
+  mt_strip jodel  mainsR on apron:snow: tyre 1.1 (ground 0.0, contact 1.1)  |  mainsL on apron:snow: tyre 0.9 (ground -0.0, contact 0.9)  |  tail on apron:snow: tyre -1.2 (ground -0.0, contact -2.3)
+  mt_strip cessna mainsR on apron:snow: tyre -0.7 (ground -0.0, contact -1.1)  |  mainsL on apron:snow: tyre -1.0 (ground -0.0, contact -1.4)  |  nose on apron:snow: tyre 3.5 (ground 0.0, contact 3.2)
+
+3. THE TAXI - THE PILOT out of the stand until the roll (V > 16 m/s) or 90 s; per wheel and layer on top, 10 Hz: drawn tyre over drawn ground (mm)
+  HOME cub (90.0 s)
+    mainsL on apron:concreten    164  mean    1.7  p5    0.6  p50    1.2  p95    4.9  min    0.1  max    5.7
+    mainsL on road        n    307  mean    3.7  p5    0.3  p50    3.9  p95    7.4  min   -3.2  max   10.7
+    mainsL on strip:concreten    429  mean    4.7  p5    0.8  p50    5.0  p95    6.7  min   -1.5  max    7.0
+    mainsR on apron:concreten    164  mean    1.5  p5    0.3  p50    1.3  p95    3.2  min   -0.1  max    4.6
+    mainsR on road        n    309  mean    3.6  p5    0.6  p50    3.9  p95    7.4  min   -3.2  max   10.6
+    mainsR on strip:concreten    427  mean    4.4  p5    0.2  p50    5.0  p95    6.3  min   -1.6  max    7.0
+    tail on apron:concreten    178  mean   -1.1  p5   -2.4  p50   -0.8  p95   -0.7  min   -3.6  max    0.8
+    tail on road          n    308  mean   -2.4  p5   -5.2  p50   -2.1  p95   -0.8  min   -9.6  max    7.1
+    tail on strip:concreten    414  mean   -2.9  p5   -3.9  p50   -2.9  p95   -1.2  min   -3.9  max   -0.4
+  HOME jodel (90.0 s)
+    mainsL on apron:concreten    164  mean    2.0  p5    1.1  p50    1.6  p95    3.7  min    0.2  max    4.5
+    mainsL on road        n    307  mean    3.1  p5    0.4  p50    2.9  p95    6.4  min   -4.4  max   10.0
+    mainsL on strip:concreten    429  mean    3.9  p5    1.4  p50    4.0  p95    5.3  min   -0.7  max    6.2
+    mainsR on apron:concreten    164  mean    1.9  p5    0.7  p50    1.7  p95    3.3  min    0.0  max    4.2
+    mainsR on road        n    310  mean    3.4  p5    1.0  p50    3.3  p95    6.8  min   -4.2  max   12.0
+    mainsR on strip:concreten    426  mean    3.7  p5    0.4  p50    4.1  p95    5.4  min   -1.8  max    6.3
+    tail on apron:concreten    177  mean   -2.3  p5   -4.1  p50   -1.8  p95   -1.7  min   -5.8  max   -0.8
+    tail on road          n    307  mean   -3.1  p5   -6.0  p50   -2.8  p95   -1.3  min  -11.5  max    5.2
+    tail on strip:concreten    416  mean   -3.3  p5   -4.5  p50   -3.1  p95   -2.1  min   -4.8  max   -1.1
+  HOME cessna (90.0 s)
+    mainsL on apron:concreten    168  mean   -0.8  p5   -2.2  p50   -0.6  p95    0.8  min   -3.2  max    2.9
+    mainsL on road        n    306  mean   -0.5  p5   -2.9  p50   -0.6  p95    2.3  min   -8.2  max    7.1
+    mainsL on strip:concreten    426  mean   -0.6  p5   -1.8  p50   -0.7  p95    1.3  min   -2.5  max    2.6
+    mainsR on apron:concreten    169  mean   -0.8  p5   -2.9  p50   -0.7  p95    1.2  min   -4.1  max    2.9
+    mainsR on road        n    308  mean   -0.4  p5   -2.9  p50   -0.3  p95    2.6  min   -8.5  max    7.4
+    mainsR on strip:concreten    423  mean   -1.0  p5   -3.9  p50   -0.6  p95   -0.3  min   -7.5  max   -0.1
+    nose on apron:concreten    163  mean    4.4  p5    2.2  p50    3.6  p95    8.5  min    0.6  max   11.1
+    nose on road          n    308  mean    4.5  p5    0.0  p50    4.2  p95    9.8  min   -7.7  max   14.4
+    nose on strip:concreten    429  mean    5.4  p5    3.1  p50    5.4  p95    8.9  min    1.3  max   11.4
