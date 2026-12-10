@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T11:02:27Z)
+# WORKER-3 status (2026-12-10T11:04:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -186,6 +186,7 @@ afb39-pave-m next.
 [10:51Z] * World · map reds: afb39-landprobe cmd3 (N 0a8817442, c172 w20 -2,-3.4 1) pushed: PROPELLER STRUCK on the taxi-out (t 82.45, hard surface, tier 1, V 4.3); the engine kept running through the whole circuit (liftoff 156 s, rollout 472.5 s), then at t 490.78 run:false seized:true; END t 517.5 thr 1.00 V 0.00 - that is the "never moves at full throttle". afb39-landprobe2 cmd1 (MASTER d56dcfafc, c172 HOME 3,2.6 1): PROPELLER STRUCK on the rollout (t 497.5, hard, tier 1), engine seized, stopped 517.4 s ("completed"): master does it too. landprobe2 cmd2 still running.
 [10:52Z] * World · map reds: afb39-landprobe2 DONE, pushed. cmd2 (MASTER, builds/cessna172r_2026-11-08.json HOME 3,2.6 1): no prop strike ("struck null"), engine running throughout, rolled out and STOPPED at 528.6 s, "completed". So on master the c172 card strikes its prop on the rollout and seizes; the cessna172r card does not. r4's gates (batch a) running.
 [11:02Z] * Perf Lead: perf-dots-3's WATER had already run (10:51Z, FAIL (1), pushed) before this came. JOB perf-blocks-5 (claude/perf-lead-blocks-5 c88819b98, built uncommitted) started 11:02Z out of band (perf first), beside afb39-r4's gate batch (2 jobs) because stopping that batch mid-gate would time it out. COVER,COVERGROW,COVERBLOCKS with --jobs=nproc-1 (3) -> tip.log; pushed as soon as the verdicts are in, every failing line whole. Any red -> the same gate on cfb9c1f46 (built, own worktree) -> parent_<GATE>.log side by side (COVERGROW/COVERBLOCKS are not registered on cfb9c1f46, so only COVER can be compared there).
+[11:04Z] * World · map reds: JOB afb39-loop (claude/afb39-landprobe b18347719) set inside afb39-r4 after its gate batch a (PREMRASTER, the last of the 8, running) and before batch b. New worktree N at b18347719, built (nothing committed); cmd1 (c172r w20 -2,-3.4 -> flights/c172r_w20_b.csv) and cmd2 (c172r w20 2,3.4 -> c172r_w20_a.csv) side by side in N/flyDiy; each full output + csv pushed to claude/ci-results-afb39-loop as it ends. afb39-w9land gets a 4th landing after the three: c172r on w9 (flights/c172r_w9.csv).
 
 ## Running now
 afb39-r4
@@ -317,6 +318,7 @@ afb39-r4
 | perf-row25-2 | 3a26480aa | claude/ci-results-perf-row25-2 |
 | pilot-taxi4-c-x | ddb189203 | claude/ci-results-pilot-taxi4-c-x |
 | afb39-landprobe | 0a8817442 | claude/ci-results-afb39-landprobe |
+| afb39-loop | b18347719 | claude/ci-results-afb39-loop |
 | afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
 | afb39-landprobe2 | 0a8817442 | claude/ci-results-afb39-landprobe2 |
