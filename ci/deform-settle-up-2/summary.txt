@@ -13,6 +13,13 @@ GATE GEN: PASS
 GATE GEN: PASS
 GATE LIVERYSET: PASS
 GATE SIMWORKER: PASS
+=== CMD 2026-12-10T08:47:57Z: cd flyDiy && node tools/_dmg_scar_check.js; echo "=== DMGSCAR exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+GATE DMGSCAR (677 s, 3 builds, the certificate stamped)
+  FAIL  2J 30 m/s into a trunk, 2.5 m out: 11 skipping run(s) the reader saw (3, 3, 4, 3, 5, 8, 3, 5, 6, 7, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 41 (5 touchdowns): 0 % in one gouge, 0 craters on it
+  FAIL  2J 30 m/s into a trunk, 2.5 m out: 14 skipping run(s) the reader saw (4, 3, 6, 6, 4, 5, 7, 14, 4, 3, 6, 12, 5, 3 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 71 (3 touchdowns): 33 % in one gouge, 0 craters on it
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (4 of 111)
 
 # parsed table (ID STATUS | first failing line)
 STOL FAIL | FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =,
@@ -20,6 +27,8 @@ GEN PASS
 LIVERYSET PASS
 SIMWORKER PASS
 DMGSETTLE FAIL (direct)  | FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.070 m/s)
+DMGSCAR FAIL (direct) (4 of 111) | FAIL  2J 30 m/s into a trunk, 2.5 m out: 11 skipping run(s) the reader saw (3, 3, 4, 3, 5, 8, 3, 5, 6, 7, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 41 (5 touchdowns): 0 % in one gouge, 0 craters on it
 === CMD exit=0 2026-12-10T08:14:47Z
 === CMD exit=0 2026-12-10T08:16:34Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T08:47:57Z
