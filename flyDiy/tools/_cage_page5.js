@@ -2270,6 +2270,7 @@ window.CAGE_PAGE = {
     // the Chinook Plus 2 / Rotax 582 sheet and corrected through the headless
     // join (futureDesigns/CHINOOK-STUDY-2026-09-21.md; builds/chinook_2026-09-21_
     // corrected.json is the file this row was imported from, verbatim).
+    // (10 Dec: verbatim but for a row at its absent value, finVentralLand 0, left out here as a save leaves it out - GATE BUILD)
     // (8 Dec, * Planes · fleet fixes, GATE ARCHETYPES: RE-IMPORTED, the cage here and the build below. The row had
     //  stayed the 21 Sep copy while the file took 305 rows on - its lift struts and jury (wgStruts 2), the 0.15 m rod
     //  (here 0.12), the engine block 0.35 m lower, the wing 10.6 x 1.21 - so the stock Chinook was a strutless wing on
@@ -2698,7 +2699,6 @@ window.CAGE_PAGE = {
       "finProject": 1,
       "finCut": 1,
       "finVentralOn": 1,
-      "finVentralLand": 0,
       "finVentralH": 0.4,
       "finVentralC": 0.6,
       "finVentralZ": 0.08,
