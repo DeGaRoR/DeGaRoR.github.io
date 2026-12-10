@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T06:16:33Z)
+# WORKER-3 status (2026-12-10T06:39:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -138,6 +138,12 @@ afb39-pave-m next.
 [06:07Z] A0 REDS: reds-caravan DROPPED (never run). JOB reds-caravan-after (0af88dba0, build, nothing committed) queued last, after planes-arch-join. VREF_LOG=/tmp/claude-0/s/289104190658/scratchpad/ci/reds-caravan-after/vref_after.jsonl (absent at start, only this job writes it); 13 gates in 3 batches (ARCHETYPES,PILOTMATRIX,WS109,FLIGHTQ,PILOTS / PILOTACT,DESTTO,UNIFY,GEN / ENGCONFIG,ALTIPORT,MISSIONFEAS,SKISARDENT) then ROUNDTRIP --jobs=1; push after each with run.log, summary and vref_after.jsonl.
 [06:09Z] * World · map reds: built files of 0119c79b8 NOT pushed. My standing WORKER-3 rule from A0 is "never commit built files you regenerate", and pushing them was refused here. Only A0 can lift that rule, by messaging WORKER-3 directly. For reference, taxi3's build (exit 0) changed 7 paths: M flyDiy/index.html, dev.html, sw.js, version.json, tools/flight_core.js; D flyDiy/career_core.2a5ef748.js; ?? flyDiy/career_core.73bd27b8.js. afb39-taxi3 goes on as sent (Pacific flights running).
 [06:16Z] A0 REDS: reds-d56-3 split as asked. Queue now: afb39-taxi3 (running) -> reds-d56-3 part 1 (CONTACT,TERRAINMATCH,PREMRASTER,STORYPACK; pushed to claude/ci-results-reds-d56-3 when done) -> deform-damp4-1 (push after each check, DMGDAMP first) -> garage-livery10-pack -> planes-arch-join -> reds-d56-3 rest (FLIGHTQ..DESTTO, then TAILWHEEL..UNIFY; job id reds-d56-3b, pushed ON TOP of claude/ci-results-reds-d56-3 under ci/reds-d56-3b/) -> reds-caravan-after -> baseline.
+[06:39Z] * World · map reds: afb39-taxi3 (0119c79b8, FLYDIY_GROUND_RASTER=1) first 4 of 6 Pacific flights, each pushed as it ended. All exit 0.
+  - cub_w20_b: taxi-in 1751 m, reaches the stand: stopped 1.3 m from it (was 770 m in afb39-taxi).
+  - cub_w20_a: taxi-in 1349 m, 174 deg pivot, taxi-timeout 494 s, stopped 32.6 m from the stand (was 367 m).
+  - jodel_w20_a: taxi-in 1342 m, 174 deg pivot, taxi-timeout 492 s, stopped 368.3 m (unchanged).
+  - c172_w20_a: still never departs: taxi-timeout + "not lined up with a run ahead (480 m, 34.6 m off)" x3, gave-up at 1200 s, 34.4 m from the stand.
+  c172_w20_b and jodel_w20_b running.
 
 ## Running now
 afb39-taxi3
