@@ -1,0 +1,21 @@
+TAXICLEAR FAIL  FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)   [+ NO VERDICT on 1 shard(s): ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms]
+    FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+    GATE TAXICLEAR: FAIL (1)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+    GATE TAXICLEAR: FAIL (2)
+    GATE TAXICLEAR: PASS
+UNIFY FAIL  FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+    GATE UNIFY: FAIL
+    GATE UNIFY: PASS
+    GATE UNIFY: PASS
+    GATE UNIFY: PASS
+WS109 FAIL  FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (119 m)
+    FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (119 m)
+    GATE WS109: FAIL (1)
+    GATE WS109: PASS
+    GATE WS109: PASS
+    GATE WS109: PASS

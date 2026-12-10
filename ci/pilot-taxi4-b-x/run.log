@@ -1,0 +1,292 @@
+===== CMD 1/3 2026-12-10T06:53:42Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=UNIFY,WS109,TAXICLEAR
+[run_gates] 0/12 jobs done · running UNIFY/0 30 s, UNIFY/1 30 s, UNIFY/2 30 s
+[run_gates] 0/12 jobs done · running UNIFY/0 60 s, UNIFY/1 60 s, UNIFY/2 60 s
+[run_gates] 0/12 jobs done · running UNIFY/0 90 s, UNIFY/1 90 s, UNIFY/2 90 s
+[run_gates] 0/12 jobs done · running UNIFY/0 120 s, UNIFY/1 120 s, UNIFY/2 120 s
+[run_gates] 0/12 jobs done · running UNIFY/0 150 s, UNIFY/1 150 s, UNIFY/2 150 s
+[run_gates] 0/12 jobs done · running UNIFY/0 180 s, UNIFY/1 180 s, UNIFY/2 180 s
+[run_gates] 0/12 jobs done · running UNIFY/0 210 s, UNIFY/1 210 s, UNIFY/2 210 s
+[run_gates] 0/12 jobs done · running UNIFY/0 240 s, UNIFY/1 240 s, UNIFY/2 240 s
+[run_gates] 0/12 jobs done · running UNIFY/0 270 s, UNIFY/1 270 s, UNIFY/2 270 s
+[run_gates] 0/12 jobs done · running UNIFY/0 300 s, UNIFY/1 300 s, UNIFY/2 300 s
+[run_gates] 0/12 jobs done · running UNIFY/0 330 s, UNIFY/1 330 s, UNIFY/2 330 s
+[run_gates] 1/12 jobs done · running UNIFY/0 360 s, UNIFY/1 360 s, UNIFY/3 26 s
+[run_gates] 1/12 jobs done · running UNIFY/0 390 s, UNIFY/1 390 s, UNIFY/3 56 s
+[run_gates] 1/12 jobs done · running UNIFY/0 420 s, UNIFY/1 420 s, UNIFY/3 86 s
+[run_gates] 1/12 jobs done · running UNIFY/0 450 s, UNIFY/1 450 s, UNIFY/3 116 s
+[run_gates] 1/12 jobs done · running UNIFY/0 480 s, UNIFY/1 480 s, UNIFY/3 146 s
+[run_gates] 1/12 jobs done · running UNIFY/0 510 s, UNIFY/1 510 s, UNIFY/3 176 s
+[run_gates] 1/12 jobs done · running UNIFY/0 541 s, UNIFY/1 541 s, UNIFY/3 206 s
+[run_gates] 1/12 jobs done · running UNIFY/0 571 s, UNIFY/1 571 s, UNIFY/3 236 s
+[run_gates] 1/12 jobs done · running UNIFY/0 601 s, UNIFY/1 601 s, UNIFY/3 266 s
+[run_gates] 1/12 jobs done · running UNIFY/0 631 s, UNIFY/1 631 s, UNIFY/3 296 s
+[run_gates] 1/12 jobs done · running UNIFY/0 661 s, UNIFY/1 661 s, UNIFY/3 326 s
+[run_gates] 2/12 jobs done · running UNIFY/0 691 s, UNIFY/3 356 s, WS109/0 29 s
+[run_gates] 3/12 jobs done · running UNIFY/0 721 s, WS109/0 59 s, WS109/1 12 s
+[run_gates] 3/12 jobs done · running UNIFY/0 751 s, WS109/0 89 s, WS109/1 42 s
+[run_gates] 3/12 jobs done · running UNIFY/0 781 s, WS109/0 119 s, WS109/1 72 s
+[run_gates] 3/12 jobs done · running UNIFY/0 811 s, WS109/0 149 s, WS109/1 102 s
+[run_gates] 3/12 jobs done · running UNIFY/0 841 s, WS109/0 179 s, WS109/1 132 s
+[run_gates] 3/12 jobs done · running UNIFY/0 871 s, WS109/0 209 s, WS109/1 162 s
+[run_gates] 3/12 jobs done · running UNIFY/0 901 s, WS109/0 239 s, WS109/1 192 s
+[run_gates] 3/12 jobs done · running UNIFY/0 931 s, WS109/0 269 s, WS109/1 222 s
+[run_gates] 3/12 jobs done · running UNIFY/0 961 s, WS109/0 299 s, WS109/1 252 s
+[run_gates] 3/12 jobs done · running UNIFY/0 991 s, WS109/0 329 s, WS109/1 282 s
+[run_gates] 3/12 jobs done · running UNIFY/0 1021 s, WS109/0 359 s, WS109/1 312 s
+[run_gates] 3/12 jobs done · running UNIFY/0 1051 s, WS109/0 389 s, WS109/1 342 s
+[run_gates] 4/12 jobs done · running WS109/0 419 s, WS109/1 372 s, WS109/2 15 s
+[run_gates] 4/12 jobs done · running WS109/0 449 s, WS109/1 402 s, WS109/2 45 s
+[run_gates] 4/12 jobs done · running WS109/0 479 s, WS109/1 432 s, WS109/2 75 s
+[run_gates] 4/12 jobs done · running WS109/0 509 s, WS109/1 462 s, WS109/2 105 s
+[run_gates] 4/12 jobs done · running WS109/0 539 s, WS109/1 492 s, WS109/2 135 s
+[run_gates] 4/12 jobs done · running WS109/0 569 s, WS109/1 522 s, WS109/2 165 s
+[run_gates] 5/12 jobs done · running WS109/1 552 s, WS109/2 195 s, WS109/3 17 s
+[run_gates] 5/12 jobs done · running WS109/1 582 s, WS109/2 225 s, WS109/3 47 s
+[run_gates] 5/12 jobs done · running WS109/1 612 s, WS109/2 255 s, WS109/3 77 s
+[run_gates] 5/12 jobs done · running WS109/1 642 s, WS109/2 285 s, WS109/3 107 s
+[run_gates] 5/12 jobs done · running WS109/1 672 s, WS109/2 315 s, WS109/3 137 s
+[run_gates] 5/12 jobs done · running WS109/1 702 s, WS109/2 345 s, WS109/3 167 s
+[run_gates] 5/12 jobs done · running WS109/1 732 s, WS109/2 375 s, WS109/3 197 s
+[run_gates] 5/12 jobs done · running WS109/1 762 s, WS109/2 405 s, WS109/3 227 s
+[run_gates] 5/12 jobs done · running WS109/1 792 s, WS109/2 435 s, WS109/3 257 s
+[run_gates] 5/12 jobs done · running WS109/1 822 s, WS109/2 465 s, WS109/3 287 s
+[run_gates] 5/12 jobs done · running WS109/1 852 s, WS109/2 495 s, WS109/3 317 s
+[run_gates] 5/12 jobs done · running WS109/1 882 s, WS109/2 525 s, WS109/3 347 s
+[run_gates] 5/12 jobs done · running WS109/1 912 s, WS109/2 555 s, WS109/3 377 s
+[run_gates] 5/12 jobs done · running WS109/1 942 s, WS109/2 585 s, WS109/3 407 s
+[run_gates] 5/12 jobs done · running WS109/1 972 s, WS109/2 615 s, WS109/3 437 s
+[run_gates] 5/12 jobs done · running WS109/1 1002 s, WS109/2 645 s, WS109/3 467 s
+[run_gates] 5/12 jobs done · running WS109/1 1032 s, WS109/2 675 s, WS109/3 497 s
+[run_gates] 5/12 jobs done · running WS109/1 1062 s, WS109/2 705 s, WS109/3 527 s
+[run_gates] 5/12 jobs done · running WS109/1 1093 s, WS109/2 735 s, WS109/3 557 s
+[run_gates] 5/12 jobs done · running WS109/1 1123 s, WS109/2 765 s, WS109/3 587 s
+[run_gates] 5/12 jobs done · running WS109/1 1153 s, WS109/2 795 s, WS109/3 617 s
+[run_gates] 5/12 jobs done · running WS109/1 1183 s, WS109/2 825 s, WS109/3 647 s
+[run_gates] 6/12 jobs done · running WS109/1 1213 s, WS109/2 855 s, TAXICLEAR/0 16 s
+[run_gates] 6/12 jobs done · running WS109/1 1243 s, WS109/2 885 s, TAXICLEAR/0 46 s
+[run_gates] 6/12 jobs done · running WS109/1 1273 s, WS109/2 916 s, TAXICLEAR/0 76 s
+[run_gates] 6/12 jobs done · running WS109/1 1303 s, WS109/2 946 s, TAXICLEAR/0 106 s
+[run_gates] 6/12 jobs done · running WS109/1 1333 s, WS109/2 976 s, TAXICLEAR/0 136 s
+[run_gates] 6/12 jobs done · running WS109/1 1363 s, WS109/2 1006 s, TAXICLEAR/0 166 s
+[run_gates] 7/12 jobs done · running WS109/2 1036 s, TAXICLEAR/0 196 s, TAXICLEAR/1 24 s
+[run_gates] 7/12 jobs done · running WS109/2 1066 s, TAXICLEAR/0 226 s, TAXICLEAR/1 54 s
+[run_gates] 8/12 jobs done · running TAXICLEAR/0 256 s, TAXICLEAR/1 85 s, TAXICLEAR/2 30 s
+[run_gates] 9/12 jobs done · running TAXICLEAR/0 286 s, TAXICLEAR/2 60 s, TAXICLEAR/3 12 s
+[run_gates] 9/12 jobs done · running TAXICLEAR/0 316 s, TAXICLEAR/2 90 s, TAXICLEAR/3 42 s
+[run_gates] 9/12 jobs done · running TAXICLEAR/0 346 s, TAXICLEAR/2 120 s, TAXICLEAR/3 72 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 376 s, TAXICLEAR/2 150 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 406 s, TAXICLEAR/2 180 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 436 s, TAXICLEAR/2 210 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 466 s, TAXICLEAR/2 240 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 496 s, TAXICLEAR/2 270 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 526 s, TAXICLEAR/2 300 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 556 s, TAXICLEAR/2 330 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 586 s, TAXICLEAR/2 360 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 616 s, TAXICLEAR/2 390 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 646 s, TAXICLEAR/2 420 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 676 s, TAXICLEAR/2 450 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 706 s, TAXICLEAR/2 480 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 736 s, TAXICLEAR/2 510 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 766 s, TAXICLEAR/2 540 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 796 s, TAXICLEAR/2 570 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 826 s, TAXICLEAR/2 600 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 856 s, TAXICLEAR/2 630 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 886 s, TAXICLEAR/2 660 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 917 s, TAXICLEAR/2 690 s
+[run_gates] 10/12 jobs done · running TAXICLEAR/0 947 s, TAXICLEAR/2 720 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 977 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1007 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1037 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1067 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1097 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1127 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1157 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1187 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1217 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1247 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1277 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1307 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1337 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1367 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1397 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1427 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1457 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1487 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1517 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1547 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1577 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1607 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1637 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1667 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1697 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1727 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1757 s
+[run_gates] 11/12 jobs done · running TAXICLEAR/0 1787 s
+=== TAXICLEAR ===
+--- shard 0/4 (1800.1 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 444 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 49 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 93 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 1 (p), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 9 (aaaaaaaaa), w12 0 (), w13 9 (aarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 9 (rrrrrrrrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (); 43401 rows in 2.7 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 1/4 (102.4 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   304 turn-around plans, the tightest 3.69 m over its need (HOME end1 -15 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 53 s, the wing 5.03 m off (billboard ob:tw_g_launch at (315.5, -7807.5) in ROLL, t 41 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 93 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (741.0 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        304 turn-around plans, the tightest 4.89 m over its need (HOME end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: NOT airborne at 81 s, the wing 5.61 m off (billboard ob:tw_g_launch at (314.7, -7807.8) in ROLL, t 71 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 2/4] in 732 s
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (80.3 s) ---
+11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Cessna 172 (F-HCSN) 304 turn-around plans, the tightest 0.32 m over its need (mn_strip end1 -15 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 60 s, the wing 3.19 m off (item mn_s_mine/clinic at (7256.1, -15353.3) in ROLL, t 41 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 71 s
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(shard partition disagrees: none 3/10 2/10 2/10 — a heavy job was dropped or flown twice)
+=== UNIFY ===
+--- shard 0/4 (1066.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [short] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (661.8 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [short] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.1 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.4 m off, sink 0.43, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: PASS
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+--- shard 2/4 (334.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.4 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: PASS
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+--- shard 3/4 (374.9 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: PASS
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+=== WS109 ===
+--- shard 0/4 (582.8 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (175 s)
+  .. chinook:w2:student:w2: completed, 0 GA (192 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (216 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (51 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.79 m/s)
+  ok   1 chinook:w2:student:w2 down first time  (completed, 0 GA)
+  FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (119 m)
+  ok   1 chinook:w2:student:w2 flared: touchdown sink under 1 m/s  (0.74 m/s)
+  ok   1 at least one Chinook persona flew the approach to 02/20  (2 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (42.3 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: FAIL (1)
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+(exit code 1)
+--- shard 1/4 (1368.3 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (281 s)
+  .. jodel:w4:expert: completed, 0 GA (579 s)
+  .. jodel:w4:student: completed, 0 GA (509 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.3 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-loop","short":87}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (1066.0 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (303 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (395 s)
+  .. jodel:tw_ski:student: completed, 0 GA (368 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"top","short":2}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (661.5 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (147 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (515 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65.1 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+
+──────── summary ────────
+TAXICLEAR FAIL  1800.1 s  [4 shards]
+UNIFY     FAIL  1066.3 s  [4 shards]
+WS109     FAIL  1368.3 s  [4 shards]
+total           4234.7 s
+wall            3706.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-10T07:55:28Z
