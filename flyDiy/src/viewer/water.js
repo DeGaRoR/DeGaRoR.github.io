@@ -209,15 +209,22 @@ const WATER = (() => {
     // under its waterline, so the water plane - nearer the eye than the floor - drew INSIDE the boat. A water point inside
     // the hull is dropped: the point in the hull's water frame (32_hydro's: x aft of the step, y up from the step keel, z
     // across; uWDryM = world -> that frame, the hydro's own tetra) against the station table the hull is flown by
-    // (spec.gear.hull, resampled to 16 even stations): inside iff keel < y < gunwale and |z| < the half-width at y (keel 0
-    // -> chine b -> gunwale bd, straight lines) less the inset. S: (yk, yc, yd, b); B: bd, four stations a vec4; G: x0,
-    // 1 / dx, on, inset (m). No hull (G.z 0): one compare. setHullMask(); the CPU twin is hullMaskAt (GATE DRYHULL)
-    uniform mat4 uWDryM; uniform vec4 uWDryS[16]; uniform vec4 uWDryB[4]; uniform vec4 uWDryG;
+    // (spec.gear.hull, resampled to 16 even stations): inside iff the point is OVER THE BOTTOM at its own |z| (keel -> ridge
+    // -> chine, straight lines), under the gunwale and within the topside (chine b -> gunwale bd), less the inset (the bottom 1.5 of it). The
+    // bottom is read by height at |z|, not by width at y: a fluted bottom's ridge stands over its chine, and one width a
+    // height cannot say that. S: (yk, yc, yd, b); B: bd, four stations a vec4; R: the ridge (zr, yr), two stations a vec4;
+    // G: x0, 1 / dx, on, inset (m). No hull (G.z 0): one compare. setHullMask(); the CPU twin is hullMaskAt (GATE DRYHULL)
+    uniform mat4 uWDryM; uniform vec4 uWDryS[16]; uniform vec4 uWDryB[4]; uniform vec4 uWDryR[8]; uniform vec4 uWDryG;
     float wDryBd(int k) {
       vec4 q = uWDryB[0];
       for (int j = 1; j < 4; j++) if (j == k / 4) q = uWDryB[j];
       int m = k - 4 * (k / 4);
       return m == 0 ? q.x : m == 1 ? q.y : m == 2 ? q.z : q.w;
+    }
+    vec2 wDryRg(int k) {
+      vec4 q = uWDryR[0];
+      for (int j = 1; j < 8; j++) if (j == k / 2) q = uWDryR[j];
+      return k - 2 * (k / 2) == 0 ? q.xy : q.zw;
     }
     bool wDryIn(vec3 wp) {
       vec3 p = (uWDryM * vec4(wp, 1.0)).xyz;
@@ -230,8 +237,11 @@ const WATER = (() => {
       vec4 s = mix(a, c, t);
       float bd = mix(wDryBd(i), wDryBd(i + 1), t);
       if (p.y <= s.x || p.y >= s.z) return false;
-      float hw = p.y < s.y ? s.w * (p.y - s.x) / max(s.y - s.x, 1.0e-4) : s.w + (bd - s.w) * (p.y - s.y) / max(s.z - s.y, 1.0e-4);
-      return abs(p.z) < hw - uWDryG.w;
+      float z = abs(p.z), hw = s.w + (bd - s.w) * max(p.y - s.y, 0.0) / max(s.z - s.y, 1.0e-4);
+      if (z >= hw - uWDryG.w) return false;
+      vec2 r = mix(wDryRg(i), wDryRg(i + 1), t);
+      float yb = z < r.x ? mix(s.x, r.y, z / max(r.x, 1.0e-4)) : mix(r.y, s.y, min((z - r.x) / max(s.w - r.x, 1.0e-4), 1.0));
+      return p.y > yb + 1.5 * uWDryG.w;
     }
     #ifdef W_HULL
     uniform sampler2D uWHull; uniform mat4 uWHullVP; uniform vec4 uWHull4;   // G2831: the hull-only capture (x weight, y walk cap, z lod per roughness, w plane)
@@ -841,7 +851,7 @@ const WATER = (() => {
       uWNear: { value: v4() }, uWDbg: { value: 0 }, uWLook: { value: v4(S.reflKeep, S.slant, S.lap, S.wet) },
       uWSubA: { value: arr(SUB_N) }, uWSubB: { value: arr(SUB_N) }, uWSubN: { value: 0 },   // SWIMMERS: setSubmerged()
       uWSlick: { value: arr(SLICK_N) }, uWSlickN: { value: 0 },   // SWIMMERS: setSlicks()
-      uWDryM: { value: new THREE.Matrix4() }, uWDryS: { value: arr(16) }, uWDryB: { value: arr(4) }, uWDryG: { value: v4(0) },   // WS-181: setHullMask()
+      uWDryM: { value: new THREE.Matrix4() }, uWDryS: { value: arr(16) }, uWDryB: { value: arr(4) }, uWDryR: { value: arr(8) }, uWDryG: { value: v4(0) },   // WS-181: setHullMask()
     };
     subPack(); slickPack(); dryPack();
     applyPresets();
@@ -1896,26 +1906,41 @@ const WATER = (() => {
   // world); a null table clears that owner's. ONE hull (the flown aircraft's); dropped a second after its last call (frame()).
   // World -> hull frame is the tetra's own affine map, the one the hydro flies the hull by (tetraCtx), so the mask sits
   // where the water pushes. The table is resampled once per table to DRY_N even stations, raw rows (the gunwale's own bd,
-  // not the flown max(b, bd): the drawn ring's). Between stations every number is a straight line: across a convex
-  // planform that UNDER-reads the width, never over (no hole in the sea beside the hull). DRY.inset trims the sides.
-  const DRY_N = 16, DRY = { owner: null, at: 0, on: false, table: null, S: new Float32Array(DRY_N * 4), B: new Float32Array(DRY_N), x0: 0, idx: 0, inset: 0.02,   // (the inset agreed with * Planes 6 Dec: 2 cm off the table's sides)
+  // not the flown max(b, bd): the drawn ring's). Between stations every number is a straight line. DRY.inset trims the
+  // sides, 1.5 of it the bottom (3 cm: the drawn flute curves up to 11 mm under its straight lines at the bow, GATE DRYHULL 6).
+  // WS-181 (b) (10 Dec): THE BOTTOM IS THE DRAWN ONE, keel -> ridge (zr, yr) -> chine. As a straight V it passed the fluted
+  // skin by up to 29 cm, and the sea was dropped OUTSIDE the hull: the backdrop showed beside the nose wheel. The ridge is
+  // the row's RAW one (the hydro's fluteP is held under the chine). A row without one, on a table that has them (the
+  // Petrel's five bow rows), takes the nearest ridged row's proportions: zr / b, and the rise over the chine's. IN THE MASK
+  // ONLY: the table and the hydro are not touched. A table with no ridge at all keeps its straight V.
+  const DRY_N = 16, DRY = { owner: null, at: 0, on: false, table: null, S: new Float32Array(DRY_N * 4), B: new Float32Array(DRY_N), R: new Float32Array(DRY_N * 2), x0: 0, idx: 0, inset: 0.02,   // (the inset agreed with * Planes 6 Dec: 2 cm off the table's sides)
     M: new Float64Array(12) };   // M: world -> hull frame, 3 rows of (a b c | t)
+  function dryRidged(rows) {   // the rows with a ridge each (above); copies, the table stays as it is
+    const has = rows.filter(r => r.zr != null && r.yr != null && r.b > 1e-4 && r.yc - r.yk > 1e-4);
+    return rows.map(r => {
+      if (r.zr != null && r.yr != null) return r;
+      let n = null; for (const q of has) if (!n || Math.abs(q.x - r.x) < Math.abs(n.x - r.x)) n = q;
+      const kz = n ? n.zr / n.b : 0.5, ky = n ? (n.yr - n.yk) / (n.yc - n.yk) : 0.5;
+      return Object.assign({}, r, { zr: kz * r.b, yr: r.yk + ky * (r.yc - r.yk) });
+    });
+  }
   function drySec(rows, x) {   // a raw row at x (32_hydro tableSection's stations and clamps, without its max(b, bd))
     const n = rows.length; let i = 0;
     if (x <= rows[0].x) i = 0; else if (x >= rows[n - 1].x) i = n - 2; else while (i + 2 < n && x > rows[i + 1].x) i++;
     const a = rows[Math.max(0, i)], c = rows[Math.min(n - 1, i + 1)];
     const t = c.x - a.x > 1e-9 ? Math.max(0, Math.min(1, (x - a.x) / (c.x - a.x))) : 0, L = k => a[k] + (c[k] - a[k]) * t;
     const yk = L('yk'), yc = Math.max(yk, L('yc')), yd = Math.max(yc + 0.01, L('yd'));
-    return { yk, yc, yd, b: Math.max(1e-4, L('b')), bd: Math.max(1e-4, L('bd')) };
+    const b = Math.max(1e-4, L('b'));
+    return { yk, yc, yd, b, bd: Math.max(1e-4, L('bd')), zr: Math.min(0.98 * b, Math.max(0.02 * b, L('zr'))), yr: Math.max(yk, L('yr')) };
   }
   function drySample(table) {
-    const F = (table.F || []).slice().sort((a, b) => a.x - b.x), A = (table.A || []).slice().sort((a, b) => a.x - b.x);
+    const F = dryRidged((table.F || []).slice().sort((a, b) => a.x - b.x)), A = dryRidged((table.A || []).slice().sort((a, b) => a.x - b.x));
     if (F.length < 2 || A.length < 2) return false;
     const x0 = F[0].x, x1 = A[A.length - 1].x, dx = (x1 - x0) / (DRY_N - 1);
     if (!(dx > 1e-4)) return false;
     for (let i = 0; i < DRY_N; i++) {
       const x = x0 + i * dx, s = drySec(x <= 0 ? F : A, x);
-      DRY.S[i * 4] = s.yk; DRY.S[i * 4 + 1] = s.yc; DRY.S[i * 4 + 2] = s.yd; DRY.S[i * 4 + 3] = s.b; DRY.B[i] = s.bd;
+      DRY.S[i * 4] = s.yk; DRY.S[i * 4 + 1] = s.yc; DRY.S[i * 4 + 2] = s.yd; DRY.S[i * 4 + 3] = s.b; DRY.B[i] = s.bd; DRY.R[i * 2] = s.zr; DRY.R[i * 2 + 1] = s.yr;
     }
     DRY.x0 = x0; DRY.idx = 1 / dx; DRY.table = table;
     return true;
@@ -1959,6 +1984,7 @@ const WATER = (() => {
     U.uWDryM.value.set(M[0], M[1], M[2], M[3], M[4], M[5], M[6], M[7], M[8], M[9], M[10], M[11], 0, 0, 0, 1);
     for (let i = 0; i < DRY_N; i++) U.uWDryS.value[i].set(DRY.S[i * 4], DRY.S[i * 4 + 1], DRY.S[i * 4 + 2], DRY.S[i * 4 + 3]);
     for (let j = 0; j < 4; j++) U.uWDryB.value[j].set(DRY.B[j * 4], DRY.B[j * 4 + 1], DRY.B[j * 4 + 2], DRY.B[j * 4 + 3]);
+    for (let j = 0; j < DRY_N / 2; j++) U.uWDryR.value[j].set(DRY.R[j * 4], DRY.R[j * 4 + 1], DRY.R[j * 4 + 2], DRY.R[j * 4 + 3]);
   }
   // the shader's wDryIn on the same packed numbers (GATE DRYHULL): true = this world point's water is dropped
   function hullMaskAt(x, y, z) {
@@ -1969,8 +1995,11 @@ const WATER = (() => {
     const i = Math.min(Math.floor(u), DRY_N - 2), t = u - i, S = DRY.S, L = k => S[i * 4 + k] + (S[i * 4 + 4 + k] - S[i * 4 + k]) * t;
     const yk = L(0), yc = L(1), yd = L(2), b = L(3), bd = DRY.B[i] + (DRY.B[i + 1] - DRY.B[i]) * t;
     if (py <= yk || py >= yd) return false;
-    const hw = py < yc ? b * (py - yk) / Math.max(yc - yk, 1e-4) : b + (bd - b) * (py - yc) / Math.max(yd - yc, 1e-4);
-    return Math.abs(pz) < hw - DRY.inset;
+    const az = Math.abs(pz), hw = b + (bd - b) * Math.max(py - yc, 0) / Math.max(yd - yc, 1e-4);
+    if (az >= hw - DRY.inset) return false;
+    const R = DRY.R, zr = R[i * 2] + (R[i * 2 + 2] - R[i * 2]) * t, yr = R[i * 2 + 1] + (R[i * 2 + 3] - R[i * 2 + 1]) * t;
+    const yb = az < zr ? yk + (yr - yk) * az / Math.max(zr, 1e-4) : yr + (yc - yr) * Math.min((az - zr) / Math.max(b - zr, 1e-4), 1);
+    return py > yb + 1.5 * DRY.inset;
   }
   // THE INTERACTION SLOT (H7 writes it): a world-locked texture over [x0, x0+size] x [z0, z0+size];
   // RG = slope over [-2, 2] (0.5 = flat), B = foam, A unused. Linear, clamped, no mips.
