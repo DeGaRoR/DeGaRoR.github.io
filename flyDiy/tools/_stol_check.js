@@ -20,6 +20,12 @@
 //   WS-231 0e58d5d67 (hotfix 65, 7 Dec): the build metal (cessna172r) - its stored spec only, the nav aerial row
 //     cage.acc_navAerial_z undefined -> 1.91; def / fly / draw / check unchanged; re-taken on master f321ce05a
 //     (/_tmp/reds/stol_build_rec.js: spec, def, fly, draw, check re-taken, the old lap kept)
+//   FIN-FOLD 250905612 (hotfix 80 cb7d86fa4, 8 Dec): the build metal again - the folded fin root repaired, so the join
+//     measures a smaller fin: tail.Sv 1.5076 -> 1.4870, tail.vChord 0.8727 -> 0.8607, controls.rudder.chord 0.4467 ->
+//     0.4529. Proven on d1120a3b8 with hotfix 80's _fin_gen.js alone taken out: the join is the old record's to the bit
+//     (metal and cub SAME). Re-taken whole on master 99a97bb1b, its lap included; every other record untouched
+//     (the record says what master does, not that the fin is right: the fin flown where it is drawn, * Planes' step 1,
+//     asks/FIN-height-and-jet.md, will move it again)
 // The spec rows the capture writes differently (cage frLeanCap, boomRound(At), finVentralLand, cw_keel/deck rows at 0
 // dropped; tail.ctl / stabUp / stabDn null) are the absent keys GEN_CAGE_ROW_NEUTRAL already strips: neutral.
 //
