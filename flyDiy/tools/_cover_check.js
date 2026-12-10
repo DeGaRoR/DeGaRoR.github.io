@@ -66,7 +66,8 @@ function ring(batch, split, extra) {   // (extra: more of the ring's ctx - 18d's
   const scene = new THREE.Scene();
   const sun = new THREE.DirectionalLight(0xffffff, 1); sun.castShadow = true; sun.position.set(100, 200, 50);
   sun.shadow.camera.left = sun.shadow.camera.bottom = -150; sun.shadow.camera.right = sun.shadow.camera.top = 150; sun.shadow.camera.far = 600; scene.add(sun); scene.add(sun.target);
-  B.load(path.join('src', 'viewer', 'cover_ring.js'));
+  if (extra && extra.srcEdit) require('vm').runInContext(extra.srcEdit(require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), 'utf8')).replace(/^'use strict';/m, ''), ctx);   // (a row's deliberate break)
+  else B.load(path.join('src', 'viewer', 'cover_ring.js'));
   const CR = ctx.COVER_RING.make(THREE, { scene, world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null,
     biomeAt: () => 'mix', codeAt: () => 1, okAt: () => true, ...(extra || {}) });
   CR.set({ batch, budgetMs: split ? 0.05 : 1e9, blockBudget: 1e9, grow: 0 });   // the picture as planted (G670: the batched grow is on the CPU; GATE FADES holds it ends here)
@@ -164,9 +165,27 @@ ok(ia.all.length > 100 && JSON.stringify(ia.all) === JSON.stringify(ib.all) && r
   const good = s => { const a = s.indexOf('attribute float aRand;'), d = s.indexOf('#define aRand _bRand'), c = s.indexOf('_bRand = vColor.a; vColor.a = 1.0;'); return a >= 0 && d > a && c > d; };
   ok(batchedVs.length > 0 && batchedVs.every(good), '6 the batched fade takes its threshold from the colour\'s alpha, after the attribute it stands in for', batchedVs.length + ' programs');
   ok(instVs.length > 0, '6 the instanced fade programs still read aRand (the batch path is compiled out there)', instVs.length + ' programs');
-  const leafB = vs.filter(s => /#define USE_BATCHING/.test(s) && /LEAF_SWAY_PH/.test(s)), leafI = vs.filter(s => /#define USE_INSTANCING\b/.test(s) && /LEAF_SWAY_PH/.test(s));
-  ok(leafB.length > 0 && leafI.length > 0 && leafB.concat(leafI).every(s => /#define LEAF_SWAY_PH \(getIndirectIndex\(gl_DrawID\) \* 1\.7\)/.test(s) && /#define LEAF_SWAY_PH \(float\(gl_InstanceID\) \* 1\.7\)/.test(s)),
-     '6 a batched leaf sways on its own instance (the draw\'s indirect index), an instanced one on gl_InstanceID as before', leafB.length + ' + ' + leafI.length + ' programs'); }
+  // RESTATED 2 Dec (LOOK-1, THE USER: "the sway movement of the trees jumps"): this row pinned the leaf's phase to the DRAW'S
+  // order (the batch's indirect index, gl_InstanceID) - the defect itself, since a rebuilt block and the partition re-deal the
+  // instances. It now holds every batched AND every instanced leaf program to the one law (trees.js SWAY_DECL): the phase the
+  // tree's foot in the world, read through its own placement (the batch's matrix, the instance's), no draw index anywhere.
+  const leafB = vs.filter(s => /#define USE_BATCHING/.test(s) && /vAoV/.test(s)), leafI = vs.filter(s => /#define USE_INSTANCING\b/.test(s) && /vAoV/.test(s));
+  const oneLaw = s => /vec2 treeSway\(vec2 footW, float hW\)/.test(s) && /_swM = _swM \* batchingMatrix;/.test(s) && /_swM = _swM \* instanceMatrix;/.test(s) &&
+    /treeSway\(_swM\[3\]\.xz, _swH\)/.test(s) && !/LEAF_SWAY_PH|gl_InstanceID \* 1\.7|getIndirectIndex\(gl_DrawID\) \* 1\.7/.test(s);
+  ok(leafB.length > 0 && leafI.length > 0 && leafB.concat(leafI).every(oneLaw),
+     '6 a batched leaf and an instanced one sway by the one law, on the tree\'s foot in the world (its batch\'s / instance\'s matrix), never on a draw index', leafB.length + ' + ' + leafI.length + ' programs'); }
+// 6s A RIGID THING DOES NOT SWAY (10 Dec 2026, the user on the sway live: the rocks moved in the wind too): the wind blows (TREE_WIND's
+// gain 1), a frame is drawn, and the wind each drawn material really reads (three's own uniforms for it) is taken - 0 on every rock and
+// debris, batched or instanced, the climate's on every shrub and tuft. The break: the ring without its `still` line must be caught
+{ const winds = W => { const P = W.R.properties, TW = W.ctx.TREE_WIND.value; TW.set(9, 4, 1, 1); W.R.render(W.scene, W.camera); const n = { still: 0, sway: 0, badRigid: 0, badPlant: 0, none: 0 };
+    W.CR.root.traverse(o => { if (!(o.isInstancedMesh || o.isBatchedMesh) || !o.material) return; const u = P.get(o.material).uniforms, w = u && u.uWind; if (!w) { n.none++; return; }
+      if (/rock|debris/.test(o.userData.coverKind)) { if (w.value !== TW && w.value.w === 0) n.still++; else n.badRigid++; } else if (w.value === TW) n.sway++; else n.badPlant++; });
+    TW.set(0, 0, 0, 0); return n; };
+  const wi = winds(A), wb = winds(Bt), good = n => n.still > 0 && n.sway > 0 && n.badRigid === 0 && n.badPlant === 0;
+  ok(good(wi) && good(wb), '6s in a wind the rocks and the debris stand still and the shrubs and the tufts sway, instanced and batched', 'instanced ' + JSON.stringify(wi) + ', batched ' + JSON.stringify(wb));
+  const LINE = 'mat.userData.still = true;'; let cut = 0;
+  const X = ring(true, false, { srcEdit: s => { cut = s.split(LINE).length - 1; return s.replace(LINE, ''); } }), wx = winds(X);
+  ok(cut === 1 && wx.badRigid > 0, "6s' (the detector: a ring that does not say its rocks are rigid is caught)", wx.badRigid + ' swaying rock / debris draws'); }
 
 // 7 THE COUNT TRUNCATION (GRASS-DENSE G2561): a block's tufts are ordered by their fade threshold and only the prefix its nearest
 // point can show is submitted - every instance left out is one the vertex shader collapses (its _fg <= 0 from where the eye is),

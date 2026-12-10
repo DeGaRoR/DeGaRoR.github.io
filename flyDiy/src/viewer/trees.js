@@ -483,8 +483,9 @@
   //   3. THE IMPOSTOR IS SHEARED, NEVER ROTATED (the baked view direction has to
   //      stay valid), the shear goes in BEFORE the fade's shrink, and the
   //      collapse test stays last - a sheared card could otherwise un-collapse
-  //      at the near edge. It is scaled by uDiam because stand cards share this
-  //      material: a 47 m card for a 32 m stand would otherwise wave like wheat.
+  //      at the near edge. A tree's card leans by treeSway, the mesh's own law
+  //      (SWAY_DECL below); only a STAND card (47 m for a 32 m stand) is still
+  //      divided by its size, or it would wave like wheat.
   //   4. Nothing here calls replant(): the fill and the ring keep their own
   //      schedules.
   //
@@ -494,30 +495,71 @@
   // sheared card's shading does not follow its lean (acceptable at the 30 m+
   // where impostors start).
   const U_WIND = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(0, 0, 0, 0) : { x: 0, y: 0, z: 0, w: 0 } };
-  // a leaf leans with its height above the trunk's base and flutters on its own
-  // phase; `hi` is that height, `ph` the per-instance offset
+  // A RIGID THING DOES NOT SWAY (10 Dec 2026, the user on the sway live: "looks right now", but the rocks moved in the wind too). A rock,
+  // a boulder, a coast scan, a stick, a log, a branch heap, a stump, a cliff reads THIS wind - gain 0, never written - where a plant
+  // reads the climate's: the sway's branch (uWind.w > 0) is not taken. A uniform, not a variant: the same text, the same cache keys,
+  // the same programs (a first visit compiles nothing more). By the kind at the loader's hook (hookLeaf: the pieces a premises places);
+  // the cover ring's plain copies say it themselves (userData.still, before fadeHook). GATE SWAY 5, GATE COVER 6
+  const RIGID_KINDS = ['rock', 'debris', 'cliff'];
+  const U_WIND_STILL = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(0, 0, 0, 0) : { x: 0, y: 0, z: 0, w: 0 } };
+  const windOf = mat => (mat && mat.userData.still ? U_WIND_STILL : U_WIND);
+  // ONE SWAY LAW, IN THE WORLD (LOOK-1, THE USER 2 Dec: "the sway movement of the trees jumps. It is discontinuous at
+  // some point, and it should synchronize with the impostor swaying, so no jump when LOD changes"). Three things made the
+  // jumps, and the law below is the one place every tier now asks:
+  //   1. THE PHASE WAS THE DRAW'S, NOT THE TREE'S: a leaf fluttered on gl_InstanceID x 1.7 (a batch on its indirect index),
+  //      and the cover ring re-sorts a block's instances by aRand whenever it rebuilds it (G2561's count truncation), so a
+  //      rebuilt block or a re-planted cell handed every tree another's phase - the forest jumped in time. The phase is now
+  //      a hash of the tree's FOOT IN THE WORLD (its 0.25 m cell, integer arithmetic, so the mesh and its card agree bit for
+  //      bit): the same tree, the same phase, whatever buffer, cell or tier draws it.
+  //   2. THE MESH LEANED IN ITS OWN FRAME: the shear was added to the model's position before the instance matrix, which
+  //      turned it by the tree's random yaw and stretched it by its scale - every tree leaned its own way, and the card
+  //      (built in the world) leaned downwind. Now the lean is made in the WORLD (the wind's own direction, by the height
+  //      above the foot in metres) and taken back into the model's frame through the matrix's orthogonal columns.
+  //   3. THE CARD HAD ITS OWN LAW (0.010 x its card height / its size, 0.8 + 0.2 sin): at the LOD edge the lean changed
+  //      under the eye. It calls treeSway too (render_world.js impostorMat), with the same foot and the same height.
+  // And the clock wraps at ONE PERIOD (climate_link.js: the phase mod 2 pi; it wrapped at 1e6, which is not a multiple).
+  const SWAY_DECL = [
+    'uniform vec4 uWind;',
+    '// TREE SWAY, ONE LAW (trees.js SWAY_DECL): every tier calls these - mesh trees, the cover, the impostor cards',
+    'float treeSwayPh(vec2 footW) {',
+    '  uvec2 q = uvec2(ivec2(floor(footW * 4.0)) + ivec2(1048576));',
+    '  uint h = (q.x * 1664525u) ^ (q.y * 1013904223u);',
+    '  h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15; h *= 0x846ca68bu; h ^= h >> 16;',
+    '  return float(h >> 8) * (6.2831853 / 16777216.0);',
+    '}',
+    'vec2 treeSway(vec2 footW, float hW) {',
+    '  return uWind.xy * (uWind.w * 0.012 * max(0.0, hW) * (0.6 + 0.4 * sin(uWind.z + treeSwayPh(footW))));',
+    '}',
+  ].join('\n');
   // BOTH HOOKS RUN ON ONE MATERIAL (2026-09-23, the water session: "uniform vec4 uWind is declared twice
   // ... CommonBark does not compile"): a leaf material that also carries userData.fade goes through
   // hookLeaf AND fadeInject, and each prepended its own `uniform vec4 uWind;` and spliced its own sway
   // block - two declarations of the uniform and of swayPh/swayAmp/swayF in one scope, so every trunk on
   // such a material failed to compile and drew nothing (and vanished from the water's mirror with it).
   // The sway is ONE injection now, BRACED so its locals cannot collide with whatever splices after it,
-  // and every prologue line is added only if it is not already there. `ph` is the caller's phase: the
-  // leaf's instance id, the ring's aRand.
+  // and every prologue line is added only if it is not already there. The phase is the tree's (its foot in the world).
   const SWAY_MARK = '// tree sway';
-  const swayVS = ph => [
+  const swayVS = () => [
     SWAY_MARK,
-    '{',
-    '  float swayPh = ' + ph + ';',
-    '  float swayAmp = uWind.w * (0.012 * max(0.0, transformed.y));',
-    '  float swayF = 0.6 + 0.4 * sin(uWind.z + swayPh);',
-    '  transformed.xz += uWind.xy * swayAmp * swayF;',
+    'if (uWind.w > 0.0) {',   // the tier's gain 0 (sway off) pays nothing: a uniform branch, the same program
+    '  mat4 _swM = modelMatrix;',   // the model's frame to the world's, as project_vertex will apply it
+    '#ifdef USE_INSTANCING',
+    '  _swM = _swM * instanceMatrix;',
+    '#elif defined( USE_BATCHING )',
+    '  _swM = _swM * batchingMatrix;',
+    '#endif',
+    '  float _swH = _swM[0].y * transformed.x + _swM[1].y * transformed.y + _swM[2].y * transformed.z;',   // metres above the foot
+    '  vec2 _swD = treeSway(_swM[3].xz, _swH);',
+    '  vec3 _swW = vec3(_swD.x, 0.0, _swD.y), _sc0 = _swM[0].xyz, _sc1 = _swM[1].xyz, _sc2 = _swM[2].xyz;',
+    // back into the model's frame: a placement is a rotation times a scale (orthogonal columns), its inverse the columns
+    // over their squared lengths - no inverse() per vertex
+    '  transformed += vec3(dot(_sc0, _swW) / max(dot(_sc0, _sc0), 1e-12), dot(_sc1, _swW) / max(dot(_sc1, _sc1), 1e-12), dot(_sc2, _swW) / max(dot(_sc2, _sc2), 1e-12));',
     '}',
   ].join('\n');
   // a prologue line prepended once, and the sway spliced once, whichever hook gets there first
   const declOnce = (src, line) => src.indexOf(line) >= 0 ? src : line + '\n' + src;
-  const swayOnce = (src, ph) => src.indexOf(SWAY_MARK) >= 0 ? src
-    : src.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + swayVS(ph));
+  const swayOnce = src => src.indexOf(SWAY_MARK) >= 0 ? src
+    : src.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + swayVS());
   const UP_VS = 'if (uUp > 0.5) { objectNormal = vec3(0.0, 1.0, 0.0); }';
   // A BATCH HAS NO PER-INSTANCE ATTRIBUTE (G585): the cover ring draws its rocks and debris as BatchedMeshes, one
   // draw per material across the ring, and an instance there carries a matrix and a colour only. So the fade's
@@ -564,16 +606,16 @@
     sh.uniforms.uFadeSize = F.size; sh.uniforms.uFadeHRef = F.href; sh.uniforms.uFadeSizeMax = F.smax;
     sh.uniforms.uFadeBand = U_FADE_BAND; sh.uniforms.uFadeNow = U_FADE_NOW; sh.uniforms.uFadeGrow = U_FADE_GROW;
     sh.uniforms.uUp = sh.uniforms.uUp || { value: 0 };
-    sh.uniforms.uWind = U_WIND;
+    sh.uniforms.uWind = windOf(mat);
     let vs = sh.vertexShader
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRoot = 1.0 - uRoot.x + uRoot.x * position.y / max(uRoot.z * uRoot.y, 1e-4);\n' + ROOT_KEY_VS)   // G2571: the model's height, before any bend (12 Nov: the field's key AFTER the law - three's color_vertex comes before begin_vertex, so placed at color_vertex the law overwrote it and the key changed nothing; vColor is set by then)
       .replace('#include <color_vertex>', '#include <color_vertex>\n' + BATCH_RAND_VS)
       .replace('#include <project_vertex>', FADE_VS + '\n#include <project_vertex>\n' + FADE_CUT_VS)
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + UP_VS);
-    // the tuft bends BY HEIGHT (a 0.12 m lawn tuft by ~nothing), on the phase `aRand` already
-    // carries, and its NORMAL is not touched (see UP_VS)
-    vs = swayOnce(vs, 'aRand * 6.2831');
-    vs = declOnce(vs, 'uniform vec4 uWind;');
+    // the tuft bends BY HEIGHT (a 0.12 m lawn tuft by ~nothing), on its foot's phase (the one law),
+    // and its NORMAL is not touched (see UP_VS)
+    vs = swayOnce(vs);
+    vs = declOnce(vs, SWAY_DECL);
     vs = declOnce(vs, 'uniform vec4 uRoot; varying float vRoot;');
     vs = declOnce(vs, 'uniform float uFadeNear, uFadeReach, uFadeTaper, uFadeAgl, uUp, uFadeBand, uFadeNow, uFadeGrow, uFadeSize, uFadeHRef, uFadeSizeMax;');
     vs = declOnce(vs, '#ifdef USE_INSTANCING\nattribute float aBorn;\n#endif');
@@ -640,6 +682,7 @@
   // `tint` is the collection's row; `cut` the part's own cutoff (foliage only)
   function hookLeaf(mat, isLeaf, tint, cut, kind) {
     mat.userData.uLeaf = { value: isLeaf ? 1 : 0 };
+    mat.userData.still = RIGID_KINDS.includes(kind);
     mat.userData.kind = kind || 'tree';   // G1385: whose master (KIND_MASTER) it rides
     mat.userData.tint = tint || {};
     mat.userData.uHue = { value: 0 }; mat.userData.uSat = { value: 1 }; mat.userData.uLight = { value: 1 };
@@ -657,13 +700,10 @@
       sh.uniforms.uLight = mat.userData.uLight;
       sh.uniforms.uCut = mat.userData.uCut; sh.uniforms.uSharp = U_SHARP; sh.uniforms.uSoft = U_SOFT; sh.uniforms.uCrownN = U_CROWN;
       sh.uniforms.uFlat = mat.userData.uFlat; sh.uniforms.uFlatMean = mat.userData.uFlatMean;
-      sh.uniforms.uWind = U_WIND;
+      sh.uniforms.uWind = windOf(mat);
       { let vs = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAoV = aoV;');
-        vs = swayOnce(vs, 'LEAF_SWAY_PH');   // a leaf flutters on its own instance id
-        // ...which a batch (the cover ring's shrubs, G585) does not have: a multi-draw draws each instance as its own
-        // draw of one, gl_InstanceID 0 for all of them - its instance's own index is the draw's indirect index
-        vs = declOnce(vs, '#ifdef USE_BATCHING\n#define LEAF_SWAY_PH (getIndirectIndex(gl_DrawID) * 1.7)\n#else\n#define LEAF_SWAY_PH (float(gl_InstanceID) * 1.7)\n#endif');
-        vs = declOnce(vs, 'uniform vec4 uWind;');
+        vs = swayOnce(vs);   // a tree sways on its foot's phase (the one law; it was gl_InstanceID's, which a rebuilt block re-sorts)
+        vs = declOnce(vs, SWAY_DECL);
         vs = declOnce(vs, 'varying float vAoV;');
         if (isLeaf) { vs = declOnce(vs, 'uniform float uCrownN;'); vs = vs.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + CROWN_VS); }
         sh.vertexShader = declOnce(vs, 'attribute float aoV;'); }
@@ -706,6 +746,9 @@
     uniforms: { uWrap: U_WRAP, uSSS: U_SSS, uSSSP: U_SSSP, uAoBake: U_AO },
     terms: LEAF_TERMS,
     tintGlsl: TINT_GLSL,
+    rigidKinds: RIGID_KINDS,   // the kinds that never sway (GATE SWAY 5)
+    swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
+    swayMark: SWAY_MARK,
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     fadeHook: fadeHook, upHook: upHook, hookLeaf: hookLeaf,   // hookLeaf: GATE COVER builds a leaf the way the loader does

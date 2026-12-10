@@ -623,6 +623,7 @@ var COVER_RING = (() => {
                   sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>' + String.fromCharCode(10) + 'varying float vRockY; uniform float uCut;')
                     .replace('#include <map_fragment>', 'if (vRockY < uCut) discard;' + String.fromCharCode(10) + '#include <map_fragment>'); };
               }
+              mat.userData.still = true;   // a rock or debris does not sway (trees.js windOf)
               LEAF.fadeHook(mat, ROCKS ? FSET : null); if (place.cut > 0) mat.customProgramCacheKey = () => 'fade-rockcut';   // (the rocks' ring: its own fade set)
               if (c.kind === 'rock') rockSkin(mat);
               if (ROCKS) mat.userData.progOwner = 'scenery / alpine rocks / scatter';   // (PERF-TRACE's program registry)   // (17 Nov: the rock ring's boulder skin, when it runs - below)
@@ -1736,7 +1737,7 @@ var COVER_RING = (() => {
         // submits only the prefix the block's NEAREST point can show (update: mesh.count) - the ones left out are those the
         // vertex shader would have thrown off screen anyway, so the picture is the same to the pixel and the vertex work is
         // not paid for the ~70 % the fade has already collapsed. The matrices, colours, births move with their aRand (the
-        // sway's phase is the instance's own aRand, never re-derived).
+        // sway's phase is the tree's FOOT in the world since 2 Dec - trees.js SWAY_DECL - so the re-sort cannot move it).
         let bins = null;
         // (not a mesh that CASTS - the batch: false A/B's rocks and shrubs: three's depth pass has no fade, so a collapsed instance
         // still casts, and leaving it out would move a shadow; the tufts never cast)
