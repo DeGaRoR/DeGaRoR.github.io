@@ -1,0 +1,16 @@
+start 2026-12-10T14:43:50Z: MemAvailable 10 GB, load 5.72 5.60 5.21
+GATE FRAMECOST
+  ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+  ok   S3 source: at most two side sheds, never HOME's twice
+  ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+  ok   S3 source: nothing of it runs in the frame loop
+  ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+  FAIL cub: the page booted, rolled out and rendered its views  (exit null: )
+  FAIL cessna: the page booted, rolled out and rendered its views  (exit null: )
+  FAIL SELF-TEST: the injections ran
+  census -> /tmp/claude-0/s/227682572163/scratchpad/out-a0-163/mine.json
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  wall 376.5 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (3)
+===== EXIT 1 2026-12-10T14:50:07Z

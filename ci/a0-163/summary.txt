@@ -1,3 +1,55 @@
 BUILT PASS
 COMMITHYGIENE PASS
 BUILD PASS
+FRAMECOST FAIL (3)  (EXIT 1)
+   master 848483c98 (a0-162-fc's run, not re-run): GATE FRAMECOST: FAIL (20)
+   FAIL rows: mine 3, master 20
+   FAIL rows diff (< master only, > mine only; numbers kept):
+     <   FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cub taxi/tris.main rose 21913010 -> 26453763 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+     <   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+     <   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+     <   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+     <   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+     <   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+     <   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+     <   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+     <   FAIL cessna stand/tris.main rose 22822489 -> 23793067 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cessna taxi/tris.main rose 22040785 -> 26578955 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+     <   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+     <   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+     <   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+     <   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+     <   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+     <   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+     <   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+     >   FAIL cub: the page booted, rolled out and rendered its views  (exit null: )
+     >   FAIL cessna: the page booted, rolled out and rendered its views  (exit null: )
+     >   FAIL SELF-TEST: the injections ran
+   FAIL rows diff with numbers masked:
+     <   FAIL cub stand/tris.main rose # -> # (tolerance # % / #; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cub taxi/tris.main rose # -> # (tolerance # % / #; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cub boot/garage:firstFrame/bytes.uniforms rose # -> #
+     <   FAIL cub boot/garage:firstFrame/draws.total rose # -> #
+     <   FAIL cub boot/garage:firstFrame/three.frustumTests rose # -> #
+     <   FAIL cub boot/garage:landing/bytes.bufferData rose # -> #
+     <   FAIL cub boot/garage:landing/bytes.uniforms rose # -> #
+     <   FAIL cub boot/garage:landing/draws.total rose # -> #
+     <   FAIL cub boot/garage:landing/gl.calls rose # -> #
+     <   FAIL cub boot/garage:landing/three.frustumTests rose # -> #
+     <   FAIL cessna stand/tris.main rose # -> # (tolerance # % / #; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cessna taxi/tris.main rose # -> # (tolerance # % / #; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cessna boot/garage:firstFrame/draws.total rose # -> #
+     <   FAIL cessna boot/garage:firstFrame/three.frustumTests rose # -> #
+     <   FAIL cessna boot/garage:landing/bytes.bufferData rose # -> #
+     <   FAIL cessna boot/garage:landing/bytes.uniforms rose # -> #
+     <   FAIL cessna boot/garage:landing/draws.total rose # -> #
+     <   FAIL cessna boot/garage:landing/gl.calls rose # -> #
+     <   FAIL cessna boot/garage:landing/three.frustumTests rose # -> #
+     <   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose # -> #
+     >   FAIL cub: the page booted, rolled out and rendered its views  (exit null: )
+     >   FAIL cessna: the page booted, rolled out and rendered its views  (exit null: )
+     >   FAIL SELF-TEST: the injections ran
+   every count that differs (framecost.compare.txt, a = 848483c98, b = this):
