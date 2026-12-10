@@ -615,6 +615,7 @@ function genLoadStatic(def, cfg) {
       // CAPPED at its yield / crush force (it carries that and no more: the load goes round it, as on the rig), and a member
       // is broken only once its plastic strain passes its own travel
       const DS = makeSim(Object.assign({}, def, { cert: null, params: Object.assign({}, def.params, { damage: true }) }), null);
+      DS.undraw();                                   // (GEN_STRENGTH.undrawn: as makeLoadTest)
       const nb = DS.beams.length, cap = new Float64Array(nb * 2);
       let any = false;
       DS.beams.forEach((b, bi) => {

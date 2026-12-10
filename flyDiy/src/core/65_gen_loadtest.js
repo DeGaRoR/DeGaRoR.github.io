@@ -151,6 +151,7 @@ function makeLoadTest(sim, def, cfg) {
   // and the linearity check reads that as a bent rig.
   if (sim.setEngine && sim.eng)
     for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
+  if (sim.undraw) sim.undraw();   // (GEN_STRENGTH.undrawn: judged on the material's own strength, not a crash's draw)
   // THE ACTUAL WING ON THE TRESTLES (G610). A metal build FLIES a softened wing box (62_gen_aero
   // genFlightBox: its kilohertz axial mode cut to what 120 substeps carry); the sandbags go on the
   // wing as BUILT - the rig switches the sim it is handed to the true k and c and steps it at the

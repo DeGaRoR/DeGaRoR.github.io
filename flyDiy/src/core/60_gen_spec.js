@@ -576,6 +576,13 @@ const GEN_CRASH = {
   softShell:  { ty: 503e6, tu: 572e6,           etu: 0.11, cy: 503e6, ecu: 0.03, thf: 1.0 },
   fabric:     { cover: true, tuN_m: 14e3, etu: 0.15 },   // reported only (above)
 };
+// GEN_STRENGTH (* Deform, 10 Dec 2026): THE STRENGTH PACKAGE'S SWITCHES (flydiy-notes/plans/CERT-TAXI-PROPOSAL.md), off until it
+// lands. undrawn: the seeded draw (a laminate's +-scat, spruce's +-15 % in tension) is for CRASHES. A load test is judged on
+// the material's own strength (sim.undraw: 65 makeLoadTest, 66 genLoadStatic; to the next reset), and a certified member
+// drawn low is capped at its undrawn physics (30_solver certStamp: "at least its certificate"). Off: the draw is in all
+// three, and as it is seeded on every node's place, an edit anywhere on the aeroplane drew the wing's verdict again. (A glue
+// line's 0.6-0.8 and an opening's 1.5-2 have no undrawn value: left as they are.)
+const GEN_STRENGTH = { undrawn: false };
 // the GEN_MATERIALS key a phys row is (surface rows share their structure's phys object)
 function genPhysKey(ph) {
   for (const k in GEN_MATERIALS) if (GEN_MATERIALS[k].phys === ph) return k;

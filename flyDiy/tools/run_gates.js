@@ -590,6 +590,9 @@ const GATES = [
   // crashes, pieces off at 30 m/s, the shell cracked (never past 5 % + 1 cm) on more than one piece; damage OFF on the
   // base's bytes for the Cub, the Jodel and the metal Cessna. Three children at once. Carries --selftest
   { id: 'DMGCOMPOSITE', file: '_dmg_composite_check.js', tier: 'core', weight: 3, wall: 600 },
+  // 10 Dec 2026 (* Deform): the seeded draw of a member's strength is for crashes (GEN_STRENGTH.undrawn): a certified member holds at
+  // least its certificate, a load test reads the same limits whatever the draw, a reset puts it back. Carries its control and --selftest
+  { id: 'DMGSTRENGTH', file: '_dmg_strength_check.js', tier: 'core', weight: 1, wall: 600 },
   // G2357-G2360 (DMG-SCAR): the ground's scar - nothing on an intact aircraft or with the layer off (the page's bytes); the
   // standard crashes scar the ground under their contacts (craters, gouges, the prop's slot, the sweep; at most 64), read
   // never pushed (the same bits), the hop through the worker = inline, reset restores; the grass cull exactly the footprint

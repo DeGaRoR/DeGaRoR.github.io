@@ -858,6 +858,7 @@ function makeSim(def, world) {
   // Null on a build with no laminate member: every other build's bits are the old ones.
   const CMP = DMG_ON && beams.some(b => b.A > 0 && b.mat && GEN_CRASH[b.mat] && GEN_CRASH[b.mat].scat > 0) ? new Uint8Array(nb) : null;
   const PCORE = CMP ? new Float64Array(nb).fill(Infinity) : null;
+  const NOM = new Map();                             // (GEN_STRENGTH.undrawn) a drawn member's own strength, N: t tension, c compression
   function dmgMember(bi, b, R) {
     const Lb = b.L > 0 ? b.L : 0, ph = typeof GEN_MATERIALS !== 'undefined' && GEN_MATERIALS[b.mat] ? GEN_MATERIALS[b.mat].phys : null;
     const tube = b.cls === 'cabane' || b.cls === 'interplane' || (b.cls === 'fus' && (b.mat === 'tubeFabric' || b.mat === 'aluTube')) || (b.mat === 'softShell' && b.cls !== 'gear');   // (L4: a pole buckles wherever it stands)
@@ -872,12 +873,13 @@ function makeSim(def, world) {
     else if (b.seam === 'bond') { b.fy0 = b.fu = (0.6 + 0.2 * dmgRnd(bi, 1)) * fu; b.etu = 0; }
     else if (b.seam === 'opening') { b.fu = fu / (1.5 + 0.5 * dmgRnd(bi, 2)); b.fy0 = Math.min(b.fy0, 0.9 * b.fu); b.etu = R.etu > 0 ? Math.min(R.etu, 0.02) : 0; if (!(b.etu > 0)) b.fy0 = b.fu; }
     if (b.mat === 'wood' && b.seam !== 'fitting' && b.seam !== 'bond' && !(b.etu > 0)) {
+      NOM.set(bi, { t: b.fy0, c: b.fc0, d: null });
       b.fy0 *= 1 + 0.15 * (2 * dmgRnd(bi, 3) - 1); b.fu = b.fy0;
       b.rgN = dmgRnd(bi, 4) < 0.5 ? 2 : 3;
     }
     if (CMP && R.scat > 0 && b.cls !== 'gear') {
       const Dt = Math.sqrt(GEN_CRASH_TUBE_DT * b.A / Math.PI);
-      if (!b.seam) { const sc = 1 + R.scat * (2 * dmgRnd(bi, 5) - 1); b.fy0 *= sc; b.fu = b.fy0; b.fc0 *= sc; CMP[bi] = 1; }
+      if (!b.seam) { NOM.set(bi, { t: b.fy0, c: b.fc0, d: null }); const sc = 1 + R.scat * (2 * dmgRnd(bi, 5) - 1); b.fy0 *= sc; b.fu = b.fy0; b.fc0 *= sc; CMP[bi] = 1; }
       b.mp = b.fu * Dt / 4;                          // the fracture moment: the elastic section, no hinge
       if (R.tauC > 0 && R.tS > 0) PCORE[bi] = R.tauC * R.cC * b.A / R.tS;
     }
@@ -975,7 +977,8 @@ function makeSim(def, world) {
   //   and nothing past its physics either way (a member the certificate asks more of than its section can give is
   //     the bad design the bench finds).
   // Kept apart from the beam objects (no new fields on them: the beam loop's hidden class): the physics in PHY.
-  function certStamp(Cc) {
+  const UNDRAWN = typeof GEN_STRENGTH !== 'undefined' && GEN_STRENGTH.undrawn === true;
+  function certStamp(Cc, only) {                     // only: the drawn members alone (loadDraw)
     if (!PHY || !Cc || !Cc.Ft || Cc.Ft.length !== nb || DMG.yields || DMG.breaks || DMG.dents || peakOn) return false;
     const K = typeof GEN_CERT !== 'undefined' ? GEN_CERT : null; if (!K) return false;
     // G1895 (DMG-TUNE): the floor per role - the wing at kappa (the card's), the rest at GEN_CERT_FLOOR.body (66_gen_cert)
@@ -983,8 +986,11 @@ function makeSim(def, world) {
     let kap = kapW;
     const cap = (x, ph) => Math.min(Math.max(x, kap * ph), ph);
     for (let bi = 0; bi < nb; bi++) {
-      const b = beams[bi], fyP = PHY[bi * 4], fuP = PHY[bi * 4 + 1], fcP = PHY[bi * 4 + 2];
+      const b = beams[bi], N = UNDRAWN ? NOM.get(bi) : undefined;
+      if (only && !N) continue;
+      let fyP = PHY[bi * 4], fuP = PHY[bi * 4 + 1], fcP = PHY[bi * 4 + 2];
       if (!(fyP < Infinity) || CERT_ENG[bi]) continue;
+      if (N) { fyP = Math.max(fyP, N.t); fuP = Math.max(fuP, N.t); fcP = Math.max(fcP, N.c); }   // (drawn low: its undrawn physics; drawn high: as it was)
       if (b.cls === 'gear') { if (CERT_GEAR[bi] && K.leg) gearStamp(bi, b, Cc.Ft[bi], Cc.Fc[bi], m, K); continue; }
       const Ft = Cc.Ft[bi], Fc = Cc.Fc[bi], fit = !!b.seam;   // a joint: a fitting, a rivet line, a glue line, an opening (§7.2)
       kap = CERT_WING[bi] ? kapW : kapB;
@@ -1000,6 +1006,26 @@ function makeSim(def, world) {
     }
     CERT = Cc;
     return true;
+  }
+  // A LOAD TEST'S STRENGTHS (GEN_STRENGTH.undrawn): every drawn member at its own strength (on false) or as drawn (on true: the
+  // next reset), the certificate stamped again on it. Like certStamp only on a sim nothing has bent yet - a probed one too
+  // (its limits are its readout, fyP / fcP), before it has measured. Returns the members changed
+  let drawOff = false;
+  function loadDraw(on) {
+    if (!UNDRAWN || !PHY || !NOM.size || on !== drawOff) return 0;
+    if (!on && (DMG.yields || DMG.breaks || DMG.dents || (PEAK && (PEAK.t.some(x => x > 0) || PEAK.c.some(x => x > 0))))) return 0;
+    for (const [bi, N] of NOM) { const b = beams[bi], o = bi * 4;
+      if (!N.d) N.d = { t: PHY[o], c: PHY[o + 2] };
+      const t = on ? N.d.t : N.t, c = on ? N.d.c : N.c;
+      if (CMP && CMP[bi] && b.mp < Infinity) b.mp *= t / PHY[o];
+      PHY[o] = PHY[o + 1] = b.fy0 = b.fu = t; PHY[o + 2] = b.fc0 = c;
+      b.fyM = t; FY[bi] = t; FC[bi] = c; }
+    const pk = peakOn; peakOn = false;
+    if (CERT) certStamp(CERT, true);
+    peakOn = pk;
+    if (PEAK) for (const bi of NOM.keys()) { const b = beams[bi]; b.fyP = b.fy0; b.fcP = b.fc0; b.fy0 = 0; b.fyM = 0; FY[bi] = 0; b.fc0 = 0; FC[bi] = 0; }
+    drawOff = !on;
+    return NOM.size;
   }
   // G1835 (DMG-D2b): THE GEAR BRACKET (DEFORM §7.3). The gear is calibrated by the gear's own cases (66_gen_cert: the
   // drop at the limit sink in the attitudes 23.479-23.483 ask for, the side, braked, tailwheel and nosewheel loads,
@@ -3060,6 +3086,7 @@ function makeSim(def, world) {
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
     if (_obLive) { _obWay.fill(0); _obLive = false; }   // WS-193: a fresh aeroplane touches nothing
     dmgReset();                    // G1470: every member whole, every set undone (before G610's k restore below)
+    if (drawOff) loadDraw(true);   // (GEN_STRENGTH.undrawn: a load test's strengths last until the next reset, as its trueBox)
     // (G610) a reset is the aeroplane as it FLIES: a rig's trueBox() (the load test on the garage's own sim)
     // lasts until the next one, so the roll-out after a sandbag test flies the flight box again
     if (subN !== (P_.substeps ?? 24)) {
@@ -5380,6 +5407,7 @@ function makeSim(def, world) {
            // G1831 (DMG-D2a): stamp the certificate on a sim that has not bent yet (the page's arrives from its
            // worker); true if stamped. cert(): the certificate stamped, or null
            certStamp: Cc => certStamp(Cc), cert: () => CERT,
+           undraw: () => loadDraw(false),   // (GEN_STRENGTH.undrawn: a load test's strengths, to the next reset; the members changed)
            snap, unsnap,   // G1891: a whole aeroplane's state, saved and put back into a sim of the same def
            // G1815: break one member as a crash would (GATE DMGMEMBERS' closed-set check: its group, and nothing more)
            // (G1894: `how` - 'tension' / 'kink' break it as that, under the group rule; default 'gate': the joint let go)
