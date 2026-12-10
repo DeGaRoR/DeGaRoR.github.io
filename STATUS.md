@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-10T07:47:23Z
+# WORKER-1 status, 2026-12-10T08:02:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - perf-mirown-1 since 07:43:57Z
-- last progress: [run_gates] 1/14 jobs done · running ASSETS 1 s, DRYHULL 1 s, UILAYER 1 s
+- last progress: [run_gates] 13/14 jobs done · running CLOUD 900 s
 - gate lines so far: 2
 - STATUS.md is refreshed at every job start and end
 
