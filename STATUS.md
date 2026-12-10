@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T00:01:25Z)
+# WORKER-3 status (2026-12-10T00:10:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -89,6 +89,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - Pilot (00:0xZ): pilot-thu2-c-x and -c-m both done, pushed. Same verdicts on both except SKISARDENT: ALTIPORT FAIL on all 4 shards, TAILWHEEL FAIL (1), ROUNDTRIP FAIL (4), MISSIONFEAS FAIL (2) on both; SKISARDENT x FAIL (1) vs m FAIL (3) - m adds 'PACKED, TAKE-OFF: off in null m' and 'POWDER, TAKE-OFF downhill: off in null m'. The other rows match by check name, numbers moved slightly (e.g. 3d stops on the stand 909.2 vs 913.6 m; PACKED LANDING 6576 vs 5009 member yields).
 - World · map reds (00:0xZ): afb39-r1 had not started: now 3c7f1b93d (same steps incl. STORAGE + --selftest; 2nd in line, after ws170-framecost which started 23:57Z). meta.txt's sha: line names the SHA run.
 - Pilot (00:1xZ): pilot-thu2-b3-x (956768327) and pilot-thu2-b3-m (03e8b05d2) queued after afb39-r1, before the baseline. When each is reached: if claude/ci-results-pilot-thu2-b-x is on origin it is SKIPPED (said here); otherwise it runs both commands, no build, with a partial pushed at its start.
+- World (00:1xZ): ws170-framecost done, pushed. A master e0427c1d8 and B 141dc51a5 (each built, FRAMECOST --jobs=1): both GATE FRAMECOST: FAIL (20), the SAME 20 rows with the same numbers (garage boot firstFrame/landing counters, stand/taxi tris.main up to 26.5 M); 0 of 190 counters differ between A and B. Apart from timings and memory, master.log and branch.log are identical: on this measure the re-landed tree sway costs nothing and fixes none of the 20.
 
 ## Running now
 ws170-framecost
@@ -193,6 +194,7 @@ ws170-framecost
 | pavlod-c | eedf761c0 | claude/ci-results-pavlod-c |
 | pilot-thu2-c-x | 956768327 | claude/ci-results-pilot-thu2-c-x |
 | pilot-thu2-c-m | 03e8b05d2 | claude/ci-results-pilot-thu2-c-m |
+| ws170-framecost | 141dc51a5 | claude/ci-results-ws170-framecost |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
