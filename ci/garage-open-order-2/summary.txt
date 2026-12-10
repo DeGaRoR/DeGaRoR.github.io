@@ -28,6 +28,12 @@ GATE BUILT: PASS
 GATE OPENORDER: 3 rows (the engine layer's clearing taken out)
   FAIL 97 LS4-alike: the same after Piper Cub and after Super Petrel LS - spec 2, errors 2, notes 0, drawn 0 differ
   FAIL 1 Piper Cub: the same after the page's own and after LS4-alike - spec 1, errors 0, notes 0, drawn 0 differ
+=== CMD 2026-12-10T17:48:52Z: cd flyDiy && s=$(date +%s); node --max-old-space-size=8192 tools/_openorder_check.js --verbose --shard=0/4 > ../ci/garage-open-order-2/shard0.log 2>&1; e=$?; echo "EXIT $e after $(( $(date +%s) - s )) s" >> ../ci/garage-open-order-2/shard0.log; tail -40 ../ci/garage-open-order-2/shard0.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+GATE OPENORDER [shard 0/4]: 36 rows
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  FAIL 1 Piper Cub: the same after the page's own and after Jodel D112 - spec 1, errors 0, notes 0, drawn 0 differ
+GATE OPENORDER: FAIL (3)
 
 # parsed table (ID STATUS | first failing line)
 BUILD FAIL (1) | FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
@@ -43,5 +49,7 @@ DESIGN PASS
 ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
 BUILT PASS
 OPENORDER FAIL (direct) 3 rows (the engine layer's clearing taken out)
+OPENORDER FAIL (direct) (3) | FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T17:37:05Z
+=== CMD exit=0 2026-12-10T17:48:52Z

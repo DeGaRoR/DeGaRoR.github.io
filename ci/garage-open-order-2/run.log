@@ -1014,3 +1014,38 @@ GATE OPENORDER: 3 rows (the engine layer's clearing taken out)
 MUTANT caught (2 rows)
 mutant exit 0
 MUTANT caught: yes
+=== CMD exit=0 2026-12-10T17:48:52Z
+=== CMD 2026-12-10T17:48:52Z: cd flyDiy && s=$(date +%s); node --max-old-space-size=8192 tools/_openorder_check.js --verbose --shard=0/4 > ../ci/garage-open-order-2/shard0.log 2>&1; e=$?; echo "EXIT $e after $(( $(date +%s) - s )) s" >> ../ci/garage-open-order-2/shard0.log; tail -40 ../ci/garage-open-order-2/shard0.log; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+GATE OPENORDER [shard 0/4]: 36 rows
+  the page up, 210 s
+      1 Piper Cub after the page's own: 39 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 44 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 39 s, 1 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 52 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 57 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 76 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 52 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 141 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 40 s, 0 errors, 11 layers drawn
+  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Carbon Cub SS
+  PASS 41 Super Petrel LS: the same after PA-18 on floats and after Carbon Cub SS
+  PASS 25 PA-18 on floats: the same after DC-3-alike and after Super Petrel LS
+  PASS 12 DC-3-alike: the same after Tiger Moth-alike and after PA-18 on floats
+  PASS 10 Tiger Moth-alike: the same after Stearman-alike and after DC-3-alike
+  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -1.2244 | -1.0724
+         drawn.eng.hi.1: 1.2756 | 1.4276
+         spec.engines.0.y: 0.49235242281886465 | 0.6443524228188646
+  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+         errors.0: "prop: through the body (3 points), through the rod boom (48 mm of blade past it)" | absent
+         drawn.eng.lo.1: 0.0844 | 0.2364
+         drawn.eng.hi.1: 1.282 | 1.434
+         spec.engines.0.y: 1.0448844903082217 | 1.1968844903082219
+         spec.tail.stabH: 0.05160263796725616 | 0.05160263796725608
+  PASS 2 Jodel D112: the same after Piper Cub and after Chinook
+  FAIL 1 Piper Cub: the same after the page's own and after Jodel D112 - spec 1, errors 0, notes 0, drawn 0 differ
+         spec.cage.wgChordTip: 1.75 | 1.7
+  1294 s
+GATE OPENORDER: FAIL (3)
+SHARD 0/4: 1 of 4 heavy jobs
+EXIT 1 after 1294 s
