@@ -384,3 +384,339 @@ remote:
 === CMD exit=0 2026-12-10T04:37:13Z
 === CMD 2026-12-10T04:37:13Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 /tmp/claude-0/s/347597138356/scratchpad/pave_near.js > ../ci/afb39-r3/pave_near.txt 2>&1; echo "pave_near exit $?" >> ../ci/afb39-r3/pave_near.txt; tail -1 ../ci/afb39-r3/pave_near.txt; true ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
 pave_near exit 0
+=== CMD exit=0 2026-12-10T05:00:27Z
+=== CMD 2026-12-10T05:00:27Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=PREMCOOK,PREMRASTER,PREMISES,MAPBAKE,CITYCOOK,TOWNKIT,NAMES,GARAGEVIEW,COMMITHYGIENE,BUILT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+[run_gates] 0/10 jobs done · running PREMCOOK 30 s, MAPBAKE 30 s
+=== MAPBAKE ===
+THE BYTES
+  ok   the picture re-bakes byte for byte (716581 B, media/map/jolene_map.4adfdbe0.png)
+  ok   the projection re-bakes byte for byte (media/map/jolene_proj.d77e1204.json)
+  ok   map_pack.js names the picture by its content hash (4adfdbe0)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12090)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 391.7 x 12 m dirt, hdg 45.3 deg): 66 px for 32.6 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1400 x 150 m water, hdg 32.5 deg): 1588 px for 1458.3 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   the 32 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23)
+THE BUDGET
+  ok   the picture 700 KB <= 2048 KB
+  ok   the projection 113.8 KB <= 115 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.4adfdbe0.png, jolene_proj.d77e1204.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 20 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (130 of 130, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (194 of 194, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  ok   its budget: 85.3 KB raw <= 86 KB, 23.0 KB gzipped <= 23 KB (sha8 a05717b4)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(38.2 s)
+GATE MAPBAKE: PASS
+[run_gates] 2/10 jobs done · running PREMCOOK 60 s, GARAGEVIEW 3 s
+=== GARAGEVIEW ===
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+  PASS 1 jolene_cabin: its site file names the same world, field and sheds
+  PASS 2a jolene_cabin: every shed stands where the scene was cooked (w1)
+  PASS 2b jolene_cabin: cooked from today's record (rev 23)
+  PASS 3a jolene_cabin: every file the scene names is there (17)
+  PASS 3b jolene_cabin: every array lies inside scene.bin
+  PASS 3c jolene_cabin: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_cabin: under the budget - 109753 triangles (160000), scene.bin 5.69 MB (6), pictures 10.38 MB (24) and about 57 MB on the GPU (96), 7 meshes (10)
+  PASS 4a jolene_cabin: the scene's origin within 300 m of every shed (0 m)
+  INFO 4b jolene_cabin: the ground 2-12 m out of each door against its sill: w1 -0.00 m
+  PASS 4c jolene_cabin: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [w1 (22 x 18 m): cooked -0.01 m, stood -0.01 m (64 held under)]
+  PASS 1 jolene_home: its site file names the same world, field and sheds
+  PASS 2a jolene_home: every shed stands where the scene was cooked (HOME, HOME.2)
+  PASS 2b jolene_home: cooked from today's record (rev 23)
+  PASS 3a jolene_home: every file the scene names is there (19)
+  PASS 3b jolene_home: every array lies inside scene.bin
+  PASS 3c jolene_home: every mesh but the far ring wears a picture (the look is whole)
+  PASS 3d jolene_home: under the budget - 110885 triangles (160000), scene.bin 5.58 MB (6), pictures 12.63 MB (24) and about 58 MB on the GPU (96), 9 meshes (10)
+  PASS 4a jolene_home: the scene's origin within 300 m of every shed (35, 35 m)
+  INFO 4b jolene_home: the ground 2-12 m out of each door against its sill: HOME 0.00 m; HOME.2 -0.07 m
+  PASS 4c jolene_home: no ground or decal over a room's slab rises through its floor, as the page stands the scene (WS-055)  [HOME (25 x 30 m): cooked -0.01 m, stood -0.01 m (104 held under); HOME.2 (60 x 50 m): cooked +0.20 m, stood -0.02 m (129 held under)]
+  PASS 5a the build manifest carries garage_view.js after hangar_view.js
+  PASS 5b the room stands a scene by its shed's place in the world (gviewFrom, SHED_W)
+  PASS 5c the hand-drawn outdoors stay down while a scene stands (outdoorsShow)
+  PASS 5d the scene is placed by the shed's TRUE yaw (no siteToLocal quarter turn)
+  PASS 5e the scene's materials carry the WORLD's light themselves (unlit for three: no room lamp, no probe, no room fog), two program keys at most
+  PASS 5g a scene that lands takes the last day of the room at once (it stood black at the boot hour until the clock moved)
+  PASS 5h the world hands its light for a day on stand-in lights, with no renderer (WORLD_RIG.lightFor: nothing of the world moves)
+  PASS 5i the room asks the world's light BEFORE its own applyDay, and only while a scene stands (the dome's scale and the night grade are written back for the room)
+  PASS 5j the clouds through the door are the game's own pass, from the room's eye stood in the world (the world's branch of the hook unchanged)
+  PASS 5k the room's probe is shot at the room's level and the frame's draw puts the day back; the game's composite material is never disposed with a room
+  PASS 5l the programs of a scene link OFF the frame (built held down, compileSliced, then shown), behind one entry point (GARAGE_VIEW.prelink, GARAGE_VIEW.ready)
+  PASS 5m the first scene of a session waits for the garage to have run (never inside a boot step); the boot list may ask earlier through prelink()
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+[run_gates] 4/10 jobs done · running PREMCOOK 90 s, PREMISES 9 s
+[run_gates] 4/10 jobs done · running PREMCOOK 120 s, PREMISES 39 s
+[run_gates] 4/10 jobs done · running PREMCOOK 150 s, PREMISES 69 s
+[run_gates] 5/10 jobs done · running PREMCOOK 180 s, PREMRASTER 22 s
+[run_gates] 5/10 jobs done · running PREMCOOK 210 s, PREMRASTER 52 s
+[run_gates] 5/10 jobs done · running PREMCOOK 240 s, PREMRASTER 82 s
+[run_gates] 5/10 jobs done · running PREMCOOK 270 s, PREMRASTER 112 s
+[run_gates] 5/10 jobs done · running PREMCOOK 300 s, PREMRASTER 142 s
+[run_gates] 5/10 jobs done · running PREMCOOK 330 s, PREMRASTER 172 s
+[run_gates] 5/10 jobs done · running PREMCOOK 360 s, PREMRASTER 202 s
+[run_gates] 5/10 jobs done · running PREMCOOK 390 s, PREMRASTER 232 s
+[run_gates] 5/10 jobs done · running PREMCOOK 420 s, PREMRASTER 262 s
+[run_gates] 6/10 jobs done · running PREMCOOK 450 s, TOWNKIT 21 s
+=== COMMITHYGIENE ===
+note: 22 commit(s) since origin/master (merge-base d56dcfafc)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  584 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+PASS and off by default (the analytic ground, the same bits)
+FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.99 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 18078 tiles baked (0.25 m 4311, 1 m 9166, 0.5 m 1557, 0.2222222222222222 m 2555, 0.8888888888888888 m 432, 0.4444444444444444 m 57), 65651 tiles the ground itself, 50.3 MB, 15570 evicted, 2.23 ms a tile
+PASS the ceiling bounds the raster's ground: 276 rectangles, 428831 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 63360 reads, 0 differ (24120 evicted, 2.09 MB held)
+PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (6961 evictions), is made 2 time(s) - the sweep alone makes 7055 tiles, with the stand's reads 7057
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 179 -> 50 ms, excludeAt 521 -> 31 ms (90 k points, 4 m round the stand)
+GATE PREMRASTER: FAIL
+(exit code 1)
+[run_gates] 9/10 jobs done · running PREMCOOK 480 s
+[run_gates] 9/10 jobs done · running PREMCOOK 510 s
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 561, town 1045 entries)
+  ok   1015 cell files named, all on disk
+     raster 832 cells 111.31 MB; places default 76 cells 296.0 KB, town 105 cells 1064.4 KB (total 115345 KB)
+2. the cook is fresh
+     re-cooked in memory in 323.0 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (b2696a3bae87a7ad / b2696a3bae87a7ad)
+  ok   default: the record is the one cooked (a2983d52c8eb5a21 / a2983d52c8eb5a21)
+  ok   default: the placements hash as cooked - 561 things, 320dffdeb6a2f244 / 320dffdeb6a2f244
+  ok   default: every place cell as cooked, byte for byte (76 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (561 entries, b5e27f546b623846)
+  ok   town: the record is the one cooked (84d14dbee11b76f6 / 84d14dbee11b76f6)
+  ok   town: the placements hash as cooked - 1045 things, f2971b2c4b56e8c6 / f2971b2c4b56e8c6
+  ok   town: every place cell as cooked, byte for byte (105 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1045 entries, 5cce1c424ab47a64)
+  ok   every raster cell as cooked: its signature and its bytes (832 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3263 ms with the cook, 4006 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (635 taken, 113 refused; 635 cooked, 113 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0376 mm on 762000 points
+     inside a bumpy strip: worst 123.8 mm at (3967.5, -20598.1) (<= 120 mm: the bumpiness's named cost)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+  ok   nothing baked under the cook, only decoded (43104 tiles decoded in 2051 ms, 0.048 ms a tile; 0 baked)
+     the lazy raster on the same points: 43104 tiles baked in 76263 ms (1.769 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 60200 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (628 taken, 120 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (561 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (561 things, hash 320dffdeb6a2f244 / 320dffdeb6a2f244, 0 cells differ; 20.7 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (561 ranks, 0 differ)
+GATE PREMCOOK: FAIL
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s80/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+(exit code 1)
+=== TOWNKIT ===
+sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (27.2 s)
+  NOTE the committed pack 2e8c3968b3e6 is older than the generator (53a3205c174c): re-bake with tools/town_kit.js --media when the kit is next shipped
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  33.0 s
+GATE TOWNKIT: PASS
+=== CITYCOOK ===
+GATE CITYCOOK
+1. the manifest
+  ok   src/core/city_packs.json names jolene/metlakatla, v 2 (tools/city_cook.js --island jolene)
+  ok   the grid (512 m, world) and the LOD distances are the format's (far 1000 m, the dial)
+  ok   13 cell files and the lot kit named, all on disk
+  ok   every MEANS map is a shipped file (31 maps)
+2. determinism
+     cooked twice: 17.2 s (with the compose) + 0.3 s
+  ok   two cooks, the same 13 cells and lot kit byte for byte (hash b225568ff391331a / b225568ff391331a)
+3. the pack is fresh
+  ok   the hash as committed (b225568ff391331a / b225568ff391331a)
+  ok   every cell as committed, byte for byte (13 cells, 0 differ)
+  ok   the lot kit as committed, byte for byte (27 pieces, 107452 B)
+  ok   the manifest entry as committed (inputs fixture f36c00ba, record 84d14dbe, places f2971b2c, kitPack 2e8c3968, kitTable cb87d05b, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)
+4. coverage
+  ok   the town record has its plots (381 in the mk_ zones, less the town-OFF record)
+  ok   every plot of the record in exactly one cell (381 plots; 0 missing or twice, 0 not the record's)
+  ok   each plot in the cell of its anchor (0 elsewhere)
+  ok   every plot a row of the kit TABLE (381 of 381; 0 assigned by the cook - re-sow: node tools/town_kit.js --table)
+  ok   every town item (61, the uniques) and object (42, props) in exactly one cell
+  ok   nothing of the town-OFF record in the pack (561 default things; 0 leaked)
+5. the draw
+  ok   per cell: walls + roofs in order, ONE draw (13 far draws over 13 cells), the owners' ranges tiling each bucket; the shell within 14 tris a kit row / 10 a box; indices in range; at most 1770 far tris a cell
+6. the ids
+  ok   439 kit rows through townkit.js decodeInstances (WORLD, pack 2e8c3968b3e6): archetypes < 33, houses / outbuildings on their kind, finishes of the roof kind, the plots naming their rows; 3760 props, keys and owners in range; 36032 lot rows on the 27 pieces of the lot kit
+  ok   every cell's far vertices decode inside its box
+7. the lots
+  ok   13426 bays, each between two posts (0 not)
+  ok   414 owners' fences cover their plans' fenced edges, clipped to the land (41153 of 41146 m; 0 short, 0 over)
+  ok   every fence row on its plan's own edge, 5 cm (0 off)
+  ok   every lot row's corners on the composed ground, 2 cm (worst 0.88 cm, 0 off)
+  ok   no ground piece past 8 m (0), none a lawn: half a plot or more (0) - the terrain is the lot
+     36032 lot rows: post 14935, bay 13426, gate 379, gatepost 758, ground 4503, old 2031
+8. TOWN_OFF intact
+  ok   PREMISES_GEN.TOWN_OFF is the default variant's (drop ["mk_"], keep ["mk_sea","mk_mp_air","mk_mf_air"])
+  ok   the default places re-hash to their manifest hash from their own 76 files (320dffdeb6a2f244)
+  ok   none of the kept seaplane base (mk_sea, mk_mp_air, mk_mf_air) is in the pack
+  ok   the cooks left premises_packs.json, townkit_pack.json and city_packs.json byte-identical
+  ok   the cook writes neither premises_packs.json nor townkit_pack.json (its writes: media/city, city_packs.json)
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+=== NAMES ===
+GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
+  HELD x2 "Tongass Marine Supply" (A0 / the user): a PAINTED sign (assets/billboards, the user's own picture; sign_tex.js is sign_prep.js's output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js
+  HELD x1 "After this rain, Tamgas Hill strip will be soft" (A0): a RECORDED voice line (wx.softStrip.1): the mp3 says the old name - re-voice it as "Ridgeback strip" (tools/audio/voice_render.py, local) or drop the line
+SELFTEST (each break must go red; the kept case must stay green)
+  caught a brief names the real hill (src/core/72_contract_data.js:580: Tamgas in "Show us the old field still flies: over to Tamgas Hill and back.")
+  caught the table names the real town (src/core/01_names.js:30: Metlakatla in "Metlakatla")
+  caught the record's site back to a real organisation (tools/fixtures/island_jolene.json:.layers.sites[19].name: Tongass in "Tongass Federal Credit Union")
+  caught a card names the real island (src/viewer/boot_cards.js:46: Annette in "'s hills, shores and forests come from real elevation and land-cover data; it is Annette Island. Its highest )
+  caught the built page carries a real name (index.html script 2:42: Tamgas in "Tamgas Hill Strip")
+  caught the map pack says the old dock (src/viewer/map_pack.js:3: Annette in "Annette Dock")
+  caught the override undone (a saved record shows its old name) (a saved record naming HOME "Jumbo HOME" shows "Jumbo HOME" / "Jolene AFB 13/31", not the table's "Jolene AFB 13/31")
+  caught a stale hold (the sign fixed, the hold left) (a stale hold (nothing shows "Tongass Marine Supply" any more): remove it from HOLDS)
+  caught 5 the logbook prints its ids again (WS-232) (5 src/viewer/garage.js: the logbook row prints its ids ("HOME → w14"))
+  caught 5 the storage header prints its ids again (WS-232) (5 src/viewer/storage_ui.js: the storage header prints its ids ("HOME.2 at HOME"))
+  green  a real name in a COMMENT (never shown)
+  selftest: 11 of 11 as they must be
+(16.5 s)
+GATE NAMES: PASS
+=== BUILT ===
+fresh build b58380acb5ee (490 named inputs) in /tmp/flydiy-built-sb9uAJ
+  the working tree's outputs = the fresh build (7 files)
+  HEAD c11224d3e9's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, career_core.73bd27b8.js differ from the fresh build
+  the outputs were last committed in d56dcfafc "WS-170 tree-sway-5 (built)"
+  build inputs moved since d56dcfafc: 9 committed, 4 uncommitted (flyDiy/src/core/01_names.js, flyDiy/src/core/71_player_bases.js, flyDiy/src/core/72_contract_data.js, flyDiy/src/core/city_packs.json, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+MAPBAKE   PASS    38.2 s
+GARAGEVIEW PASS     7.0 s
+COMMITHYGIENE PASS     1.9 s
+PREMISES  PASS    77.2 s
+PREMRASTER FAIL   271.2 s
+PREMCOOK  FAIL   516.6 s
+TOWNKIT   PASS    33.4 s
+CITYCOOK  PASS    19.3 s
+NAMES     PASS    16.5 s
+BUILT     PASS     4.1 s
+total            985.4 s
+wall             516.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

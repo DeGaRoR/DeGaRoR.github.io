@@ -1,6 +1,35 @@
 # verbatim: GATE lines and FAIL lines, in run order
 === CMD 2026-12-10T04:29:16Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a2_afb39-r3.step1.sh ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
 === CMD 2026-12-10T04:37:13Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 /tmp/claude-0/s/347597138356/scratchpad/pave_near.js > ../ci/afb39-r3/pave_near.txt 2>&1; echo "pave_near exit $?" >> ../ci/afb39-r3/pave_near.txt; tail -1 ../ci/afb39-r3/pave_near.txt; true ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+=== CMD 2026-12-10T05:00:27Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=PREMCOOK,PREMRASTER,PREMISES,MAPBAKE,CITYCOOK,TOWNKIT,NAMES,GARAGEVIEW,COMMITHYGIENE,BUILT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+GATE MAPBAKE: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE COMMITHYGIENE: PASS
+GATE PREMISES: PASS
+FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.99 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
+GATE PREMRASTER: FAIL
+GATE PREMCOOK
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+GATE PREMCOOK: FAIL
+GATE TOWNKIT: PASS
+GATE CITYCOOK
+GATE CITYCOOK: PASS
+GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
+GATE NAMES: PASS
+GATE BUILT: PASS
 
 # parsed table (ID STATUS | first failing line)
+MAPBAKE PASS
+GARAGEVIEW PASS
+COMMITHYGIENE PASS
+PREMISES PASS
+PREMRASTER FAIL | FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.99 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
+PREMCOOK FAIL | FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+TOWNKIT PASS
+CITYCOOK PASS
+NAMES PASS
+BUILT PASS
 === CMD exit=0 2026-12-10T04:37:13Z
+=== CMD exit=0 2026-12-10T05:00:27Z
+BATTERY: FAIL — never deliver red.
