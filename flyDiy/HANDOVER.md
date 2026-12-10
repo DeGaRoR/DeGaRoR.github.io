@@ -321803,3 +321803,10 @@ Hotfix 37's tree-sway (LOOK-1, c5e66d2e6; see its entry above) was reverted on m
 WS-170 FIRST VISITS (10 Dec 01:00, RTX 3080, gamer, sway on, fresh Chrome profile, headed; cc33bfd77 against ace6565cf = e0427c1d8's game; in the order run: sway 1 / master 1 / master 2 / sway 2): garage up 49.5 / 46.0 / 46.1 / 45.5 s; Go to flying 107.4 / 103.2 / 103.8 / 101.6 s; worst freeze 3272 / 3083 / 3054 / 3027 ms; worst at the Cub's roll-out (105 s on 3 Dec) 714 / 601 / 601 / 568 ms; programs 544 / 543 / 544 / 544; wait on programs 4756 / 4790 / 4914 / 4709 ms. 61 sheets a run, none bad, held or retried; no cones, no exceptions.
 SWAY 1 was slower by about 3.5 s to the garage and 4 s to the world; sway 2 matches master. A0 accepted it as a one-time cost (10 Dec). CAVEAT: a fresh profile does not empty the NVIDIA driver's own shader cache, and this box ran the same sway code around 3 Dec, so a player's cold compile after the update may be longer than sway 1.
 The film (30 kt, a tree 60 m off, the near band swept across it): one smooth wave, no step at the mesh / impostor change. FRAMECOST: 190 counters, none different from master (both fail the same 20 rows). The windsock at 10 kt barely moves in 1.6 s of game time; at 25 kt its tail ripples and snaps.
+
+### 10 Dec - hotfix 152, perf-lead-mist-1 (* Perf Lead): the first visit on potato and retro takes the cloud-pass mist
+
+forest_mist.js picks its method before gfx_settings.js runs, from its own list of cloudless presets. Potato and retro took
+clouds on 4 Dec and stayed on that list, so a FIRST visit compiled the surface veil into 130 garage programs (9 Dec, RTX
+3080, cold, retro: garage up 62 s with the veil, 46.5 s with the cloud pass). The list (CLOUDLESS) is laptop alone now.
+TRAP: a preset whose clouds row changes must change CLOUDLESS too; GATE FMIST holds the two together, preset by preset.
