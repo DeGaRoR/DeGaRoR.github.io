@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T03:59:17Z)
+# WORKER-3 status (2026-12-10T04:03:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -108,6 +108,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 [03:16Z] A0 REDS: JOB reds-d56-arch (d56dcfafc, 4 _arch_check runs + ARCHETYPES, partial push after each) queued after reds-quad-pair and before reds-d56-3 (which has not started, so it runs before all of d56-3's commands). Pilot/afb39 jobs still ahead.
 [03:58Z] A0 REDS: JOB reds-caravan (A 907ed3715 built in its own command, nothing committed: cmdA1-3; then B d56dcfafc in a separate worktree: cmdB1; partial push after each, full logs) queued right after reds-d56-arch. Pilot/afb39 jobs still ahead.
 [03:59Z] A0 REDS: reds-caravan HELD (had not started; nothing run), taken out of the queue until its replacement pair arrives. reds-quad-pair, reds-d56-arch and reds-d56-3 stay as queued.
+[04:03Z] * World: still-framecost DROPPED (had not started; nothing run, nothing pushed).
 
 ## Running now
 afb39-taxi
@@ -118,9 +119,8 @@ afb39-taxi
 3. reds-d56-arch - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
 4. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
 5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-6. still-framecost - d7d59410e9fdf8fe9185834b30d205ff393ff30b (d7d59410e), build
-7. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-8. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+6. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+7. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -220,6 +220,7 @@ afb39-taxi
 | afb39-r1 | 3c7f1b93d | claude/ci-results-afb39-r1 |
 | pilot-thu2-b3-x | 956768327 | claude/ci-results-pilot-thu2-b3-x |
 | ws170-final | cc33bfd77 | claude/ci-results-ws170-final |
+| still-framecost | d7d59410e | claude/ci-results-still-framecost |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
