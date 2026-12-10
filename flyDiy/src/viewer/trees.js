@@ -174,6 +174,20 @@
 
   const pow2 = v => (v & (v - 1)) === 0 && v > 0;
 
+  // THE SCATTERED ROCKS IN THE CLIFFS' TEXTURE (WS-218, the user 10 Dec; a trial: ?rockcliff=1). The same models on the same unwrap, each
+  // with a second picture: the cliffs' own photo and colour correction painted on it (tools/rock_cliff_bake.py prints this table).
+  // The far marks (rock_map.js) are baked from the material's map, so they follow. Off: no extra picture is fetched
+  const ROCK_CLIFF = typeof location !== 'undefined' && /[?&]rockcliff=1/.test(location.search) ? {
+    coast_land_rocks_02: 'coast_land_rocks_02_cliff.e6fbfe14.jpg',
+    coast_land_rocks_03: 'coast_land_rocks_03_cliff.3f9313d3.jpg',
+    coast_land_rocks_04: 'coast_land_rocks_04_cliff.747096b2.jpg',
+    coast_rocks_03: 'coast_rocks_03_cliff.a6fb4e59.jpg',
+    coast_rocks_05: 'coast_rocks_05_cliff.4ce3e381.jpg',
+    rocks: 'rocks_cliff.a045b1e6.jpg',
+    sand_rocks_small_01: 'sand_rocks_small_01_cliff.740884d2.jpg',
+  } : null;
+  const rockCliff = col => { const u = ROCK_CLIFF && col.kind === 'rock' && ROCK_CLIFF[col.name];
+    return u ? ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + u : null; };
   const L1_OFF_T = typeof location !== 'undefined' && /[?&]l1tree=0/.test(location.search);   // LOOK-1 step 3's A/B
   function coverageMips(THREE, tex, img, cut255) {
     const w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
@@ -844,7 +858,7 @@
       // dresses a rung a premises garden draws.
       const scope = 'tree:' + found.col.name + '|' + (cutout ? 'leaf' : 'bark') + '|' + cut + (isTree(found.col) ? '' : '|' + ser + '|' + (lod || 0));
       const params = {
-        map: M.base ? texture(THREE, M.base, true,
+        map: M.base ? texture(THREE, rockCliff(found.col) || M.base, true,
           cutout && M.coverageMips ? Math.round(255 * cut) : null) : null,
         side: cutout ? THREE.DoubleSide : THREE.FrontSide,
         // the sharpen owns the cutout (uCut); the hard test only kills the
