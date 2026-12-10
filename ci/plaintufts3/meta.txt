@@ -1,0 +1,6 @@
+job: plaintufts3 (World · rocks & ground) - side worktree /workspace/wt-gis (ref), /workspace/wt-freight (master); no build
+ref: a1bfef9ff76e6387ee9f910461ae8652e9bac536 (claude/plain-tufts tip; parent 2cf8b7aacbbc519a59b4a074e3b7b6501b7a0e96)
+master: 39d7275788c4e118bf0ac14a9f0b9c7911f417cf
+CHROME=/opt/pw-browsers/chromium (headless, no GPU)
+load: other jobs share the 4 cores (glloss3/4 gates, perf-grow-3, the queue); the two FRAMECOST runs are one after the other, never together
+start: 2026-12-10T08:53:17Z

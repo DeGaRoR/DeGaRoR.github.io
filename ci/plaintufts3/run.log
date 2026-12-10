@@ -1,0 +1,29 @@
+===== 1/3 2026-12-10T08:53:17Z cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=BUILT,COMMITHYGIENE,GREENGRASS,GFX
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 3/4 jobs done · running GREENGRASS 30 s
+=== GREENGRASS ===
+  ok   12d on a textured step, the sets' mean as before  (125395 tufts, green / red 0.83)
+  ok   12e plain with the colour grid dropped (a small budget): the sets' mean  (125395 tufts, green / red 0.83)
+GATE GREENGRASS: PASS
+=== COMMITHYGIENE ===
+note: 4 commit(s) since origin/master (merge-base 39d727578)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD a1bfef9ff7's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+GFX       PASS     1.6 s
+GREENGRASS PASS    58.5 s
+COMMITHYGIENE PASS     2.2 s
+BUILT     PASS     9.5 s
+total             71.8 s
+wall              58.5 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T08:54:15Z
