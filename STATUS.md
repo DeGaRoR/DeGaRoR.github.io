@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T12:48:14Z)
+# WORKER-3 status (2026-12-10T12:56:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -208,6 +208,7 @@ afb39-pave-m next.
 [12:28Z] * A0 REDS: deform-strength-0 REPLACED by your new line (bb0cc2e3a, table 2 own:jodel,file:candidates/mosquito.json,file:candidates/superpetrel_V4_2.json), same place: after deform-strength-gate (656131c88, as sent), ahead of reds-ret-1.
 [12:35Z] * Perf Lead: perf-blocks-7 PUSHED 12:35:11Z. DMGSCAR straight (cd flyDiy/tools && node _dmg_scar_check.js), alone on the box (sampler saw no other node process): tip 70c705582 exit 1, 962.8 s wall, header "577 s", GATE DMGSCAR: FAIL (2 of 111); parent cfb9c1f46 exit 1, 1023.1 s wall, header "661 s", GATE DMGSCAR: FAIL (2 of 111). The same two rows on both sides: "a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar" and "a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar". Queue released 12:35:08Z.
 [12:48Z] * World · map reds: afb39-w9land DONE, pushed 12:48:08Z to claude/ci-results-afb39-w9land (run in afb39-r4's worktree on r4 files). All four exit 0 and "completed": cub_w9 at 248.2 s (one "! 22s vx-climb: ground ahead above the aeroplane"), c172_w9 at 277.7 s, pc6_w9 at 300.7 s, c172r_w9 at 272.8 s. afb39-fc runs now, then r5's gates.
+[12:56Z] * A0 REDS: master-node-e2795-sk3of3 REPLACED by master-node-99a9-sk3of3 (pinned 99a97bb1b), last in the queue, behind every job; nothing running or ahead changed. My third on 99a97bb1b: 470 gate ids, 18 dropped as browser gates (the 15 from before + CLOUDSOFT, PHONETAP, NOCONES, which start page_rig.js), 452 sorted byte order, i % 3 == 2 = 150 gates, ALL of them run. Order: quick first by run_gates.js 'wall' (none given: placed as 300 s), then the 19 of your known reds that fall in this third, last, in your order: TAKEOFF ALTIPORT ROUTE RADIALDIV SKISARDENT DMGSETTLE DMGDAMP DMGGEAR DMGTYRE DMGCLUSTERS CONTACT TERRAINMATCH PREMRASTER STOL JOINPARITY FRAMECOST DERIVED INSTANT HOUSEWORKER. Batches of 6 (--no-build --jobs=3), a push after each with the GATE lines and every red's failing rows. The e2795 branch is left as it was.
 
 ## Running now
 afb39-r5
@@ -232,7 +233,7 @@ afb39-r5
 17. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
 18. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
 19. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
-20. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+20. master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
