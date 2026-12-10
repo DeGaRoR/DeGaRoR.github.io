@@ -1,3 +1,4 @@
+Attempt 1 (08:16Z, Xeon @ 2.30GHz) was cut by a container restart at ~08:38Z and is kept as row25b_cut1.txt; THIS result is attempt 2, the whole row from round 1 on the restarted container (Xeon @ 2.10GHz), 08:40-09:27Z. Do not mix the two attempts.
 perf-row25-2: bash flyDiy/tools/_pl/row25b.sh row25b.txt, exit 0; last line: ROW25B_DONE
 Nothing else ran meanwhile: no other node/python3 process was seen (sampled every 5 s); WORKER-3 ran no command of its own during the run (bookkeeping held); the paused job sat between two batches. The only other activity: ~1 s git commit+pushes of partial results (the 10-min ones and the after-round-3 one).
 rounds_clock.txt: the UTC time each ROUND line was first seen (to within 5 s).
