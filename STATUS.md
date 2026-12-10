@@ -1,14 +1,15 @@
-# WORKER-1 status, 2026-12-10T14:39:45Z
+# WORKER-1 status, 2026-12-10T14:39:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b2 since 11:24:08Z
-- last progress: [run_gates] 4/5 jobs done · running DERIVED 1081 s
+- last progress: [run_gates] 4/5 jobs done · running DERIVED 1111 s
 - gate lines so far: 42
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- pilot-t11-a  ref=276b2d919859f97d6105413b5a2f234b347ca781
 - pilot-t11-td  ref=276b2d919859f97d6105413b5a2f234b347ca781
 - deform-taxi-0  ref=3de9f0a94653330f2cca51451ca3444c38f5610d build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-ens-d56  ref=ea7d9ce8482b52d0cb5a956e854403f1d10680bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -62,6 +63,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 
 ## Credits until Sat 18:00Z (A0 Integration, 10 Dec, replaces the order of 14:45)
 - run only: (1) Assist and Perf Lead jobs for landings, (2) Pilot: pilot-t11-td and its taxi-4 set on 276b2d919, (3) Garage and rocks & ground jobs for Fridays landing. Every other job stays in the queue, PAUSED, not started. archaeo-a-b2 was already running (5 of 6 commands done) and is let finish. A Pilot set that cannot finish by 08:00Z Friday is flagged here.
+
+- pilot-t11-a (Pilot, 10 Dec, final, needed by Fri 08:00Z): 276b2d919, no build, the commands of pilot-thu2-a-m; queued NEXT, ahead of pilot-t11-td. Expected to finish well before 08:00Z Friday; a line here if not.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
