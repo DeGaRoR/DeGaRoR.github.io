@@ -14,6 +14,8 @@
   ROLL@0 LIFTOFF@7.3 CLIMB@12.2 CROSSWIND@25.3 DOWNWIND@67.8 BASE@146.9 FINAL@193.5 FLARE@270 ROLLOUT@274.6 STOPPED@300.7
   completed at 300.7 s (225 s wall)
 
-== c172r_w9  (exit not run)
-   (no log)
+== c172r_w9  (exit 0)
+  cmd: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js builds/cessna172r_2026-11-08.json --world jolene --from w9 --to w9 --max 1200 --csv flights/c172r_w9.csv
+  ROLL@0 LIFTOFF@20.1 CLIMB@42.9 CROSSWIND@84.9 DOWNWIND@127 BASE@138.3 FINAL@190.5 FLARE@245 ROLLOUT@251.1 STOPPED@272.8
+  completed at 272.8 s (226 s wall)
 

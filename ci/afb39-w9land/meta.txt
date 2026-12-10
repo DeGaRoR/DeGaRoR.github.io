@@ -13,3 +13,6 @@ c172_w9 exit: 0 12:40:22
 cmd: FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js builds/candidates/pc6_drafting_2026-11-11.json --world jolene --from w9 --to w9 --max 1200 --csv flights/pc6_w9.csv
 start: 2026-12-10T12:40:28Z
 pc6_w9 exit: 0 12:44:13
+cmd: FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js builds/cessna172r_2026-11-08.json --world jolene --from w9 --to w9 --max 1200 --csv flights/c172r_w9.csv
+start: 2026-12-10T12:44:19Z
+c172r_w9 exit: 0 12:48:05
