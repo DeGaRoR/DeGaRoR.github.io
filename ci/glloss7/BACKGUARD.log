@@ -1,0 +1,61 @@
+=== BACKGUARD ===
+GATE BACKGUARD
+  ok   a player's browser: the guard is installed (on)
+  ok   no push at boot (Chrome's intervention skips a pre-input entry on Back)
+  ok   the first input pushes ONE sentinel on top of the game's entry
+  ok   later inputs push nothing more (1)
+  ok   before the game is up (no FLIGHT_PROBE: the welcome, the loading screen) nothing is armed
+  ok   a reload that kept the page on its sentinel adds none
+  ok   Back pops the sentinel and the box shows (popstate)
+  ok   Stay is the default (focused)
+  ok   the flight holds: the player's own Pause pressed (pause)
+  ok   the sentinel is back on top (Back once more lands here too)
+  ok   Stay hides the box
+  ok   Stay keeps the state: the flight resumes where it was (pause,resume)
+  ok   Stay leaves nothing: still on the game, no history move
+  ok   Back again opens it again
+  ok   Back once more while it is open = Stay (never a silent leave)
+  ok   the box again
+  ok   a key while it is open stops at the box (the flight never sees it)
+  ok   Esc = Stay
+  ok   keys reach the game again once it is closed
+  ok   Leave goes back past the sentinel and the game's entry to the page before (-2 -> back)
+  ok   the first-page fallback does not fire once the page has gone
+  ok   after Leave nothing asks any more (beforeunload passes)
+  ok   a game that was the tab's first page: Back still asks
+  ok   Leave on a first page replaces it with the referrer (https://degaror.github.io/)
+  ok   no referrer: the site's root (/)
+  ok   a flight the player paused: the box presses nothing
+  ok   ... and Stay leaves it paused
+  ok   the garage (Pause hidden: nothing runs): the box asks, presses nothing
+  ok   armed, no in-page click lately: beforeunload asks (the browser's own prompt)
+  ok   within 3 s of an in-page click (a settings reload, the update pill): it passes
+  ok   ... and asks again after
+  ok   Ctrl+R is never an in-page intent
+  ok   F5 is never an in-page intent
+  ok   never before the player's first input (not armed)
+  ok   NEGATIVE WELCOME.RIG: no guard (off on a rig), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE navigator.webdriver without welcome.js: no guard (off on a rig), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?nogate: no guard (off by ?nogate), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?nogate=1: no guard (off by ?nogate), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?backguard=0: no guard (off by ?backguard=0), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE a frame: no guard (off in a frame), 0 listeners, no push, Back leaves as before
+  ok   ?backguard=1 forces it on a rig that wants to test it
+  ok   a look-alike flag (?nogatex) is not ?nogate
+  ok   build.js: back_guard.js in the viewer scripts, before app.js (3 / 134)
+  ok   a top-edge card (fixed, under the safe area), never a centre card
+  ok   the garage's --ed-* tokens
+  ok   IBM Plex Sans upright: no serif, no italics
+  ok   the phone layout: the width inside 16 px gutters, 48 px buttons under html.phone
+  ok   draggable by its title line without card_drag.js
+  ok   a drag moves it (200px, 312px)
+  ok   with card_drag.js on the page: FLYDIY_DRAG.card(box, 'backGuard', its title line)
+  ok   no device test in the module (it asks WELCOME.RIG and html.phone - GATE GFX's rule)
+GATE BACKGUARD: PASS
+
+──────── summary ────────
+BACKGUARD PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T12:37:07Z
