@@ -1,0 +1,42 @@
+== on 14d682511, alone
+FRAMECOST FAIL (20)  (EXIT 1)
+   memory: MemAvailable at start 15022 MiB, lowest 6812 MiB at 15:15:34Z; the sandbox memory cgroup (limit 13674 MiB): at start 1504 MiB, highest 10145 MiB at 15:15:34Z
+   cgroup oom_kill count now 24 (was 24 at the start)
+   master 848483c98 (a0-162-fc's run): GATE FRAMECOST: FAIL (20)
+   FAIL rows: this 20, master 20
+   FAIL rows diff (< master only, > this only; numbers kept):
+     <   FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cub taxi/tris.main rose 21913010 -> 26453763 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     >   FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     >   FAIL cub taxi/tris.main rose 21913010 -> 26387478 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cessna stand/tris.main rose 22822489 -> 23793067 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     <   FAIL cessna taxi/tris.main rose 22040785 -> 26578955 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     >   FAIL cessna stand/tris.main rose 22822489 -> 23795438 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+     >   FAIL cessna taxi/tris.main rose 22040785 -> 26512670 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+   FAIL rows diff with numbers masked:
+   every count that differs (framecost.compare.txt, a = 848483c98, b = this):
+       taxi/grow.texSubImage2D                        67023500   64839484  down
+       boot/rollout:landing/bytes.uniforms               10604       3856  down
+       boot/rollout:landing/draws.total                     86         47  down
+       boot/rollout:landing/gl.calls                       997        332  down
+       boot/rollout:landing/three.frustumTests              40          0  down
+       boot/rollout:landing/three.updateMatrixWorld       1168       1085  down
+       taxi/gl.calls                                   10777.5      10664  down
+       taxi/grow.texSubImage2D                        69449176   65527548  down
+       boot/rollout:landing/gl.calls                       997        847  down
+   cub memory after rollout (MiB, a -> b):heapUsed 860.4 -> 861.7
+   cub memory after rollout (MiB, a -> b): arrayBuffers 2790.1 -> 2793.6
+   cub memory after rollout (MiB, a -> b): external 2857.2 -> 2860.7
+   cub memory after rollout (MiB, a -> b): rss 4231.8 -> 4223.9
+   cub memory after end (MiB, a -> b):heapUsed 867.2 -> 868.5
+   cub memory after end (MiB, a -> b): arrayBuffers 2830.8 -> 2836.7
+   cub memory after end (MiB, a -> b): external 2897.9 -> 2903.8
+   cub memory after end (MiB, a -> b): rss 4286.5 -> 4270.5
+   cessna memory after rollout (MiB, a -> b):heapUsed 923.6 -> 923.7
+   cessna memory after rollout (MiB, a -> b): arrayBuffers 2799.6 -> 2803.1
+   cessna memory after rollout (MiB, a -> b): external 2866.7 -> 2870.2
+   cessna memory after rollout (MiB, a -> b): rss 4310.5 -> 4312.1
+   cessna memory after end (MiB, a -> b):heapUsed 930.2 -> 930
+   cessna memory after end (MiB, a -> b): arrayBuffers 2840.7 -> 2846.5
+   cessna memory after end (MiB, a -> b): external 2907.7 -> 2913.6
+   cessna memory after end (MiB, a -> b): rss 4358.2 -> 4359.6

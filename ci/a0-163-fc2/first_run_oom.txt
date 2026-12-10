@@ -1,0 +1,18 @@
+THE FIRST RUN (a0-163, FRAMECOST at about 14:47-14:52Z): both pages ended 'exit null'. The kernel log of this box at that time (uptime 50918 s = about 14:49Z):
+[50817.546329] node invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[50817.546445] memory: usage 14002356kB, limit 14002356kB, failcnt 14613127
+[50817.546626] Memory cgroup out of memory: Killed process 30972 (node) total-vm:47272368kB, anon-rss:4499000kB, file-rss:33980kB, shmem-rss:0kB, UID:0 pgtables:39128kB oom_score_adj:0
+[50918.719953] node invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[50918.720046] memory: usage 14002356kB, limit 14002356kB, failcnt 14703636
+[50918.720230] Memory cgroup out of memory: Killed process 28346 (chrome) total-vm:1518545516kB, anon-rss:21172kB, file-rss:2008kB, shmem-rss:260kB, UID:0 pgtables:676kB oom_score_adj:300
+[50918.896411] node invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[50918.896506] memory: usage 14002356kB, limit 14002356kB, failcnt 14719736
+[50918.896697] Memory cgroup out of memory: Killed process 30173 (chrome) total-vm:1518545580kB, anon-rss:21032kB, file-rss:2024kB, shmem-rss:128kB, UID:0 pgtables:672kB oom_score_adj:300
+[50919.020281] node invoked oom-killer: gfp_mask=0x100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=0
+[50919.020395] memory: usage 14002356kB, limit 14002356kB, failcnt 14730042
+[50919.020548] Memory cgroup out of memory: Killed process 31879 (node) total-vm:46957072kB, anon-rss:4121532kB, file-rss:33736kB, shmem-rss:0kB, UID:0 pgtables:36556kB oom_score_adj:0
+[50919.028452] Chrome_ChildIOT invoked oom-killer: gfp_mask=0x100cca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=200
+[50919.028561] memory: usage 13992568kB, limit 14002356kB, failcnt 14730320
+[50919.028862] Memory cgroup out of memory: Killed process 31880 (node) total-vm:46812180kB, anon-rss:3982616kB, file-rss:34140kB, shmem-rss:0kB, UID:0 pgtables:35540kB oom_score_adj:0
+=> killed by the KERNEL OOM killer (SIGKILL) of the sandbox's memory cgroup: its limit is 13674 MiB, and it was full (usage = limit). Free memory in /proc/meminfo (MemAvailable) does not show that limit. Beside it then: perf-blocks-9 (ROUNDTRIP pages + DMGSCAR) and garage-cert-reload (a page up to 8 GB).
+cgroup oom_kill count before this run: 24
