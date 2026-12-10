@@ -1,0 +1,5 @@
+job: rigloss (World) - side worktree /workspace/wt-freight, between gates of glloss3
+ref: 28edc6d5f66bbb26dd35778e452b5e52d97302c5 (claude/page-rig-loss), parent eb1367072140b0e53c6ed6a4a3b7cb39d2b971fd; no build, no built commit
+files: flyDiy/tools/_pagerig_check.js flyDiy/tools/page_rig.js 
+gates one at a time (--no-build --verbose --jobs=1, 8192); CHROME=/opt/pw-browsers/chromium
+start: 2026-12-10T08:40:10Z
