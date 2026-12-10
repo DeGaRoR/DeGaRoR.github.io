@@ -619,20 +619,40 @@
   });
 
   // ---- THE LOST CONTEXT -----------------------------------------------------------------------------------------
+  // GL-LOSS (10 Dec, map reds): A RESTORED CONTEXT DOES NOT BRING THE WORLD BACK. The browser gives the context back after a moment
+  // and three uploads what it still holds, but the world gave its CPU copies back once uploaded (assets.js GPU_ONLY_GEO,
+  // house_tarr.js, the bakes drawn once): no near ground, no clouds, buildings without walls - and this message used to go away
+  // over it. It STAYS now, the flight held and the broken world not drawn under it, until the player reloads. One page is made
+  // whole: the phone's garage, the studio with no world behind it (GATE CTXRESTORE, WS-051) - there it goes as before.
+  const glComesBack = () => { try { return !!(W.PROFILE && W.PROFILE.is('room', 'studio') && !W.WORLD); } catch (e) { return false; } };
+  const inFlight = () => { try { const h = W.FLYDIY_HOLDS && W.FLYDIY_HOLDS(); return !!(h && !h.inGarage); } catch (e) { return false; } };
+  // the flight held as the player's own Pause holds it (back_guard.js's way): nothing flies on, or crashes, under the message
+  const holdGame = () => {
+    try { const b = W.document.getElementById('bPause'); if (b && !b.hidden && !b.classList.contains('on')) b.click(); } catch (e) {}
+    try { if (W.FLYDIY_UI_HOLD) W.FLYDIY_UI_HOLD(true); } catch (e) {}
+  };
+  // the reload keeps the aeroplane on the bench, saved or not (garage.js's autosave, written now: the Update pill's own door)
+  const reloadGame = preset => {
+    try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
+    if (preset) { try { const u = new URL(W.location.href); u.searchParams.set('gfx', preset); W.location.href = u.toString(); return; } catch (e) {} }
+    W.location.reload();
+  };
   const lostMsg = () => {
-    if (W.document.getElementById('welcome')) return;
+    const back = glComesBack();
+    if (!back) holdGame();
+    if (W.document.getElementById('welcome') && !W.FLIGHT_PROBE) return;   // a start screen, nothing built yet
     const { card } = open();
-    const cur = (W.GFX && W.GFX.get && W.GFX.get().preset) || '';
+    const g = (W.GFX && W.GFX.get && W.GFX.get()) || {}, at = ORDER.indexOf(ORDER.indexOf(g.preset) >= 0 ? g.preset : g.build), lighter = at > 0 ? ORDER[at - 1] : null;
     card.appendChild(el('h1', null, 'The graphics card stopped drawing'));
-    card.appendChild(el('p', null, 'The browser lost the game’s WebGL context. It usually means the graphics card ran out of memory' +
-      (cur && cur !== 'potato' ? ' on the ' + (LABEL[cur] || cur) + ' preset.' : '.') + ' The potato preset asks the least of it.'));
+    card.appendChild(el('p', null, 'The browser took the graphics card away from the game, often because its memory ran out. The world cannot be drawn any more: reload the game to go on.'));
+    card.appendChild(el('p', null, inFlight() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane is saved as you left it.'));
     const foot = el('div', 'wfoot');
-    const pot = el('button', 'wplay', 'Reload on potato'); pot.type = 'button';
-    pot.onclick = () => { try { const u = new URL(W.location.href); u.searchParams.set('gfx', 'potato'); W.location.href = u.toString(); } catch (e) { W.location.reload(); } };
-    const again = el('button', 'wlink', 'reload as it is'); again.type = 'button';
-    again.onclick = () => W.location.reload();
-    foot.appendChild(pot); foot.appendChild(again);
+    const again = el('button', 'wplay', 'Reload the game'); again.type = 'button';
+    again.onclick = () => reloadGame(null);
+    foot.appendChild(again);
+    if (lighter) { const less = el('button', 'wlink', 'reload on lighter graphics (' + (LABEL[lighter] || lighter) + ')'); less.type = 'button'; less.onclick = () => reloadGame(lighter); foot.appendChild(less); }
     card.appendChild(foot);
+    try { again.focus(); } catch (e) {}
   };
   const isGameCanvas = t => !!(t && t.isConnected && (t.id === 'c' || (W.FLYDIY_RENDERER && W.FLYDIY_RENDERER.domElement === t)));
 
@@ -657,7 +677,7 @@
   if (W.addEventListener) {
     W.addEventListener('webglcontextlost', e => { if (!API.RIG && isGameCanvas(e.target)) lostMsg(); }, true);
     W.addEventListener('webglcontextrestored', e => {
-      if (!isGameCanvas(e.target)) return;
+      if (!isGameCanvas(e.target) || !glComesBack()) return;   // GL-LOSS: the world is not whole again, the message stays
       const o = W.document.getElementById('welcome'); if (o && /stopped drawing/.test(o.textContent)) o.remove();
     }, true);
   }
