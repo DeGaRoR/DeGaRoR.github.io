@@ -20,7 +20,7 @@ STEP 2, TDLINE per plane (from its own GATE line):
         FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
   dc3 PASS
   pc6 PASS
-  stearman NOT STARTED
+  stearman PASS
   spitfire NOT STARTED
   cub NOT STARTED
   jodel NOT STARTED

@@ -10,3 +10,4 @@ short p9 jodel exit 124
 ===== CMD 3/3 2026-12-10T10:29:10Z: printf '%s\n' beaver beaverF dc3 pc6 stearman spitfire cub jodel | xargs -P2 -I{} /tmp/claude-0/s/227682572163/scratchpad/p9_one.sh pilot-t4p9 tdline {}
 tdline  beaverF exit 1
 tdline  dc3 exit 0
+tdline  pc6 exit 0
