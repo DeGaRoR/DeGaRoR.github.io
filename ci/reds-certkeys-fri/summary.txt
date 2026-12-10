@@ -1,6 +1,7 @@
-PARTIAL at 2026-12-10T14:05:30Z (still running)
-KEYS lines: 0
+PARTIAL at 2026-12-10T14:15:34Z (still running)
+KEYS lines: 1
 MOVED lines: 0
 lines with ERROR: 1
 == before 99a97bb1be8134d12355da5dd168d708c3c15c42
 == engine 3afb003c6bfbbfee6700317800b8e5e94204e9bf
+== fin b0c289c045dca73dd8fde9704f498a223cb4f361
