@@ -375,7 +375,8 @@ function analyze(log, opt) {
     over100: over100.slice(0, 30).map(r => ({ i: r.i, t: r.t, dt: r.dt, phase: r.ph })), over100N: over100.length, longTasks, evCount, catches, catcher: H.catcher || null, targets, editor,
     // PHONE-EDIT-PERF (D): the garage's edits (_cage_ui 'gedit': one per handler that built) and the named tasks after them ('gtask')
     gedits: events.filter(e => e.kind === 'gedit').map(e => Object.assign({ t: e.t, ms: e.ms }, e.detail && typeof e.detail === 'object' ? e.detail : {})),
-    gtasks: events.filter(e => e.kind === 'gtask').map(e => ({ t: e.t, ms: e.ms, name: String(e.detail) })) };
+    gtasks: events.filter(e => e.kind === 'gtask').map(e => ({ t: e.t, ms: e.ms, name: String(e.detail) })),
+    glLoss: { events: events.filter(e => e.kind === 'contextlost' || e.kind === 'contextrestored').map(e => ({ t: e.t, kind: e.kind, detail: e.detail })), before: (H.glLoss && H.glLoss.before) || null } };
   Object.defineProperty(A, 'rows', { value: rows, enumerable: false });   // G3322: --trace's (kept out of --json)
   return A;
 }
@@ -509,6 +510,11 @@ function report(A, opt) {
   L.push('SLOWER THAN 30 FPS (' + A.scopeName + '): ' + A.slowS.toFixed(1) + ' s in ' + A.stretches.length + '+ stretches; the longest: ' +
     (A.stretches.length ? A.stretches.slice(0, 5).map(s => (s.ms / 1000).toFixed(2) + ' s at ' + ts(s.start) + ' (' + s.phase + ', ' + s.frames + ' frames)').join('; ') : 'none'));
   L.push('FRAMES OVER 100 MS (' + A.scopeName + '): ' + A.over100N + (A.over100N ? ' - ' + A.over100.slice(0, 12).map(r => f0(r.dt) + ' ms at ' + ts(r.t) + ' ' + r.phase).join('; ') : ''));
+  // GL-LOSS (10 Dec): the graphics card lost / given back - first, before any frame rate is read: what is drawn after it is not the game
+  { const gl = A.glLoss || { events: [], before: null };
+    L.push('THE GRAPHICS CARD LOST: ' + gl.events.filter(e => e.kind === 'contextlost').length + (gl.events.length ? ' - the world is broken after the first one, whatever the frames say' : ''));
+    for (const e of gl.events) L.push('  ' + (e.kind === 'contextlost' ? 'LOST' : 'given back') + ' at ' + ts(e.t) + (e.detail ? ' (' + e.detail + ')' : ''));
+    if (gl.before) L.push('  and in the session BEFORE this one (' + gl.before.sid + '): ' + [gl.before.at, gl.before.where, gl.before.preset, gl.before.why].filter(Boolean).join(', ') + ' - save "previous session" for its log'); }
   L.push('LONG TASKS OVER 1 S (the whole log): ' + A.longTasks.length);
   for (const e of A.longTasks) L.push('  ' + f0(e.ms) + ' ms at ' + ts(e.t) + (e.afterReveal ? ' (after the reveal)' : ' (before the reveal)') + (e.detail ? ' ' + e.detail : '') + (e.loaf.length ? ' - ' + e.loaf.join(' | ').slice(0, 300) : ''));
   L.push('');
