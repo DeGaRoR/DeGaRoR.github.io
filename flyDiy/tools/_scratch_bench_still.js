@@ -1,0 +1,50 @@
+// SCRATCH, never for master. A stock plane from the plane list, opened as a player opens it, the bench check PRESSED, the result read and photographed.
+// node tools/_scratch_bench_still.js --rows 41,97,61 --out <dir> [--soft] [--headed] [--until HH:MM] [--cap 840]      (from flyDiy/)
+'use strict';
+const fs = require('fs'), path = require('path');
+const A = process.argv.slice(2), opt = (k, d) => { const i = A.indexOf('--' + k); return i >= 0 ? A[i + 1] : d; }, has = k => A.includes('--' + k);
+const OUT = path.resolve(opt('out', 'bench_still')), ROWS = opt('rows', '41').split(',').map(Number), SOFT = has('soft');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let stop = Infinity; if (opt('until')) { const [h, m] = opt('until').split(':'); const d = new Date(); d.setHours(+h, +m, 0, 0); stop = +d; }
+if (!process.env.CHROME && process.platform !== 'win32') for (const p of ['playwright', '/opt/node-tools/node_modules/playwright', 'playwright-core'])
+  try { const e = require(p).chromium.executablePath(); if (fs.existsSync(e)) { process.env.CHROME = e; break; } } catch (e) {}
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const left = stop === Infinity ? 1e9 : Math.floor((stop - Date.now()) / 1000) - 10;
+  if (left < 60) { console.log('no time left before ' + opt('until')); process.exit(2); }
+  const rig = await require('./page_rig.js').start({ name: 'seaplanes bench check', size: opt('size', '1600x1000'), cap: Math.min(+opt('cap', SOFT ? 3000 : 840), left), boot: SOFT ? 1800 : 420,
+    soft: SOFT, needGpu: !SOFT, headed: has('headed'), allowBootFailure: SOFT, args: process.platform === 'win32' ? [] : ['--no-sandbox'] });
+  const all = [];
+  const shot = async (name, clip) => { try {
+    const r = await Promise.race([rig.cmd('Page.captureScreenshot', Object.assign({ format: 'png' }, clip ? { clip: Object.assign({ scale: 1 }, clip) } : {})), sleep(SOFT ? 240000 : 30000).then(() => null)]);
+    if (r && r.result) { fs.writeFileSync(path.join(OUT, name + '.png'), Buffer.from(r.result.data, 'base64')); rig.log('still ' + name); } else rig.log('NO STILL ' + name + ' ' + JSON.stringify(r && r.error)); } catch (e) { rig.log('NO STILL ' + name + ' ' + e.message); } };
+  const until = async (js, s, what) => { const t = Date.now(); for (;;) { let v = null; try { v = await rig.ev(js); } catch (e) { rig.log('  ' + e.message.slice(0, 120)); } if (v) return v; if ((Date.now() - t) / 1000 > s) throw new Error('never: ' + what); await sleep(1000); } };
+  for (const n of ROWS) {
+    try {
+      const row = await rig.J('GARAGE_SPEC.planeLists().then(l => { const p = l.find(q => q.n === ' + n + '); return p ? { n: p.n, name: p.name, file: p.file, official: p.official } : null; })');
+      if (!row) { rig.log('row ' + n + ' is NOT offered to a player'); all.push({ n, offered: false }); continue; }
+      rig.log('open ' + JSON.stringify(row));
+      // the player's own door (the All planes screen calls it with the row), then the loading card gone and the page still for 5 s
+      await rig.ev('window.__was = GARAGE_SPEC.get(); GARAGE_SPEC.planeLists().then(l => GARAGE_SPEC.openListed(l.find(q => q.n === ' + n + '))).then(() => 1)');
+      await until("(() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get() !== window.__was && (!w || w.hidden || !w.getClientRects().length) && !(window.BOOT && BOOT.busy && BOOT.busy()); })()", SOFT ? 900 : 120, 'the plane on the stand');
+      await sleep(SOFT ? 20000 : 5000);
+      const on = await rig.J('(() => { const s = GARAGE_SPEC.get(); return { name: s.meta && s.meta.name, reg: s.meta && s.meta.reg, fuselage: s.fuselage && s.fuselage.material, wings: (s.wings || []).map(w => [w.material == null ? null : w.material, w.span]), before: (document.getElementById("bTests") || {}).innerText }; })()');
+      rig.log('on the stand ' + JSON.stringify(on).slice(0, 300));
+      // the press: the bench check row's own button
+      const pressed = await rig.ev("(() => { const b = document.querySelector('#bTests button[data-t=shake]'); if (!b) return 'no button'; if (b.disabled) return 'disabled'; b.click(); return 'pressed ' + b.textContent; })()");
+      rig.log(pressed); if (!/^pressed/.test(pressed)) throw new Error(pressed);
+      await until("(() => { const r = BENCH_STATE().results.shake; return r && !r.running && !r.stale && r.verdict; })()", SOFT ? 900 : 120, 'a verdict');
+      await sleep(2000);
+      const R = await rig.J("(() => { const S = BENCH_STATE(), r = S.results.shake; return { verdict: r.verdict, ok: r.ok, why: r.why, fix: r.fix, lines: r.lines, load: r.load, passed: S.passed, comm: S.comm, report: (document.getElementById('bReport') || {}).innerText, panel: document.getElementById('bTests').innerText }; })()");
+      all.push({ n, row, on, R });
+      rig.log('RESULT ' + row.name + ': ' + R.verdict + ' | ok ' + R.ok + ' | passed ' + R.passed + ' | wing: ' + JSON.stringify((R.lines || []).find(l => l.id === 'load')) + ' | commercial ' + JSON.stringify(R.comm));
+      await shot('row' + n + '_result');
+      const vis = await rig.J("(() => { const e = document.getElementById('bTests'); for (let p = e; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; e.scrollIntoView({ block: 'start' }); const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, shown: e.getClientRects().length }; })()");
+      rig.log('the bench panel ' + JSON.stringify(vis)); await sleep(1500);
+      await shot('row' + n + '_certificate_rows');
+    } catch (e) { rig.log('!! row ' + n + ': ' + e.message); all.push({ n, error: e.message }); try { rig.log('WHY ' + JSON.stringify(await rig.why()).slice(0, 900)); } catch (x) {} await shot('row' + n + '_failed'); }
+    fs.writeFileSync(path.join(OUT, 'bench_still.json'), JSON.stringify(all, null, 1));
+  }
+  fs.writeFileSync(path.join(OUT, 'bench_still.json'), JSON.stringify(all, null, 1));
+  console.log('JOB END benchstill'); await rig.close(); process.exit(0);
+})().catch(e => { console.error('benchstill: ' + (e.stack || e)); process.exit(1); });
