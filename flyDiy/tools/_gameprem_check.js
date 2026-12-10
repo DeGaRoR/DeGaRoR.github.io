@@ -526,16 +526,26 @@ function run(mut) {
     // the pack, GATE STORAGE), so the fourth and the fifth tie down outside and it is the SIXTH that goes long-term: the same
     // order of places, the overflow still reached, the apron's real count asserted)
     const JS6 = ['J1', 'J2', 'J3', 'J4', 'J5', 'J6'];
-    for (const n of JS6) { sc.fleet[n] = { hangar: null, aero: 'HOME', foot: FOOT('jodel') }; }
-    const k3 = [];
-    for (const n of JS6) { const a = R.playerArrive(sc, n, 'tw_ski', opts); k3.push(a.store); sc = a.doc; }
     // (L40U, 2 Dec: the altiport's tie-downs are the COOKED count - green-6 pinned 2, SCENERY-CLEANUP-1's cook stands 1 on
     // tw_m_park, GATE STORAGE holds PREM_STORE.spots to the pack: the row reads the count, the order of places is the check)
-    const twOut = R.PREM_STORE.spots.tw_ski, k3want = ['inside', 'inside', 'floor'].concat(Array(twOut).fill('outside'), Array(Math.max(0, 3 - twOut)).fill('long'));
-    ok(twOut >= 1 && twOut <= 3 && eq(k3, k3want), 'GQ7 / G2690: Jodels at a side club: two inside, the floor, the altiport ' + twOut + ' tie-down(s), then long-term (' + k3.join(' ') + ')');
-    before = clone(sc);
-    refused(R.playerStore(sc, 'J4', 'tw_ski', null, opts), before, sc, 'GQ7: wheeling into a side club with every slot taken');
-    refused(R.playerUpgrade(sc, 'tw_ski', { shell: 'field', dims: { HW: 9, HD: 10, EAVE: 4 } }, opts), before, sc, 'GQ7: a side club with two inside rebuilt as a one-slot field shed');
+    // (AFB39, 10 Dec: the user's AFB (39) save removes that car park, the cook stands 0. The row asked for at least 1, so that the tie-down
+    // step was always walked: now the order is walked at the cooked count AND with one spot, the wheel-in refusal on the one tied down outside)
+    const twWas = R.PREM_STORE.spots.tw_ski;
+    ok(Number.isInteger(twWas) && twWas >= 0 && twWas <= 3, 'the altiport has a cooked tie-down count (' + twWas + ')');
+    try {
+      for (const twOut of Array.from(new Set([1, twWas]))) {
+        R.PREM_STORE.spots.tw_ski = twOut;
+        sc = clone(side);
+        for (const n of JS6) { sc.fleet[n] = { hangar: null, aero: 'HOME', foot: FOOT('jodel') }; }
+        const k3 = [];
+        for (const n of JS6) { const a = R.playerArrive(sc, n, 'tw_ski', opts); k3.push(a.store); sc = a.doc; }
+        const k3want = ['inside', 'inside', 'floor'].concat(Array(twOut).fill('outside'), Array(3 - twOut).fill('long'));
+        ok(eq(k3, k3want), 'GQ7 / G2690: Jodels at a side club: two inside, the floor, the altiport ' + twOut + ' tie-down(s), then long-term (' + k3.join(' ') + ')');
+        before = clone(sc);
+        if (twOut) refused(R.playerStore(sc, 'J4', 'tw_ski', null, opts), before, sc, 'GQ7: wheeling into a side club with every slot taken');
+        refused(R.playerUpgrade(sc, 'tw_ski', { shell: 'field', dims: { HW: 9, HD: 10, EAVE: 4 } }, opts), before, sc, 'GQ7: a side club with two inside rebuilt as a one-slot field shed');
+      }
+    } finally { R.PREM_STORE.spots.tw_ski = twWas; }
     const fld = R.playerAcquire(clone(D), 'w3', 'w3', 'field', 'own').doc;
     ok(R.playerSlots(fld, 'w3').total === 1 && eq(R.playerSlots(fld, 'nope'), { bay: 0, parked: 0, total: 0, inside: 0, outside: 0 }), 'GQ7: a side field shed has one slot; nothing held has none');
 
