@@ -14,3 +14,4 @@ tdline  pc6 exit 0
 tdline  stearman exit 0
 tdline  beaver exit 1
 tdline  spitfire exit 0
+tdline  cub exit 0

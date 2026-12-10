@@ -32,4 +32,4 @@ STEP 2, TDLINE per plane (from its own GATE line):
   stearman PASS
   spitfire PASS
   cub PASS
-  jodel RUNNING
+  jodel PASS
