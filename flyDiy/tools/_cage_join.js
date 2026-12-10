@@ -544,7 +544,7 @@ function cageJoinSpec(P, M, T) {
     // save's 'fixed' that always flew linked) no key; 2 lockable (G3575's 'full swivel', the DC-3's) 'lock'; 3 fixed;
     // 4 the skid. A tricycle's nose wheel stays the rudder's (62_gen_aero reads the key on a taildragger only)
     { const sv = Math.round(+P.s2Steer || 0);
-      const mode = sv === 2 ? 'lock' : sv === 3 ? 'fixed' : sv === 4 ? 'skid' : null;
+      const mode = sv === 2 ? 'lock' : sv === 3 ? 'fixed' : sv === 4 ? 'skid' : sv === 5 ? 'steerlock' : null;   // (WS-175: 5 steerable + lock)
       if (mode) spec.gear.twMode = mode; else delete spec.gear.twMode;
       delete spec.gear.twSwivel; }
     // WS-237 (the user, 6 Dec: "the number of leaves ... working in physics too for the Tailwheel"): THE LEAF PACK - the

@@ -46,7 +46,15 @@ const rwy = a => { const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg);
   return { ux, uz, al: (x, z) => (x - a.x) * ux + (z - a.z) * uz, cr: (x, z) => -(x - a.x) * uz + (z - a.z) * ux }; };
 const noseHdg = sim => { const [xA] = sim.axes(); return Math.atan2(-xA[2], -xA[0]); };
 const wrap = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
-const cgOverGround = (sim, W) => { const c = sim.cgPos(); return c[1] - W.terrainH(c[0], c[2]); };
+// the CG over THE GROUND ITS MAINS STAND ON (their mean terrainH), at the stand and at the roll alike. LINEUP-B (9 Dec): w18
+// Sand Bar has no stand and bumpy sand - the ground under the CG lay 6 cm above the mains' on the spawn and 5 cm below it at
+// the strip's end, so the CG-over-terrainH read +12 cm with all three tyres on the ground (gaps < 2 mm) and the CG over the
+// mains' ground 1.134 m against 1.141 m (0.7 cm): the row read the sand's bumps, not the gear. Same 6 cm, read on the gear
+const cgOverGround = (sim, W, def) => {
+  const c = sim.cgPos(), m = def.refs.mains;
+  let g = 0; for (const i of m) g += W.terrainH(sim.p[i * 3], sim.p[i * 3 + 2]);
+  return c[1] - g / m.length;
+};
 const wheelGap = (sim, def, W) => {
   const ids = def.refs.mains.concat(def.refs.tw != null && def.refs.tw >= 0 ? [def.refs.tw] : []);
   let lo = Infinity, all = Infinity;
@@ -84,7 +92,7 @@ function poseFor(def, W, a, site) {
       const v = sim.cgVel(); still = Math.hypot(v[0], v[1], v[2]) < 0.005 ? still + 1 : 0;
       if (i >= 179 && still >= 30) break;
     } }
-  return { pose: ap.lineupPose(), restH: cgOverGround(sim, W), sim };
+  return { pose: ap.lineupPose(), restH: cgOverGround(sim, W, def), sim };
 }
 // skip: a fresh reset onto the pose, a fresh pilot on the hold; `doctor` bends the placement (selftest)
 function skipTo(def, W, a, site, pose, doctor) {
@@ -120,7 +128,7 @@ function oneStrip(def, W, a, tag, doctor) {
     if (ap.phase === 'ROLL') {
       const c = sim.cgPos();
       roll = { t: s / 60, cr: R.cr(c[0], c[2]), e: Math.abs(wrap(noseHdg(sim) - pose.hdg)), x: c[0], z: c[2] };
-      onRoll = sim.wheelsOnGround(); hRoll = cgOverGround(sim, W);
+      onRoll = sim.wheelsOnGround(); hRoll = cgOverGround(sim, W, def);
     }
   }
   // straight to the hold: DEPART hands over to STOP / HOLD and HOLD to ROLL - no taxi, no line-up turn, no replan
@@ -181,6 +189,33 @@ function taxiRoll(def, W, a, fix) {
   }
   return null;
 }
+// D. HOLD-WINDSOCK (A0 3 Dec): THE WIND TURNED BEHIND DURING THE TAXI, THE END IS PICKED AGAIN AT THE HOLD. The world's wind is
+// the test's: 5 m/s along HOME's strip from the stand (the plan takes the into-wind end), reversed the moment the pilot holds
+// (the planned run then has 5 m/s behind it). Returned: the first plan's direction, the roll's, the wind along the roll, what
+// was said. The world's own wind is put back
+function windsockRoll(def, W, a) {
+  const site = C.siteOf(a.id), sim = C.makeSim(def, W);
+  startPose(sim, a, site, W, def);
+  const u = [Math.cos(a.hdg), Math.sin(a.hdg)], w0 = W.wind;
+  let flip = false;
+  W.wind = (x, y, z, tt) => { const k = flip ? -5 : 5; return [k * u[0], 0, k * u[1]]; };
+  try {
+    const ap = C.makePilot(sim, def, W, {});
+    ap.setRoute(a, a); ap.departFrom(a, a, site);
+    let first = null;
+    for (let s = 0; s < 600 * 60; s++) {
+      ap.update(1 / 60); sim.step(1 / 60);
+      if (!first && ap.takeoffDir && ap.phase !== 'DEPART') first = ap.takeoffDir.slice();
+      if (ap.phase === 'HOLD') flip = true;
+      if (ap.phase === 'ROLL') {
+        const td = ap.takeoffDir, wv = W.wind(0, 0, 0, 0);
+        return { first, roll: td.slice(), hw: -(wv[0] * td[0] + wv[2] * td[1]), said: ap.report.verdicts.map(v => v.code), t: s / 60 };
+      }
+      if (ap.phase === 'STOPPED') break;
+    }
+    return { first, roll: null, said: ap.report.verdicts.map(v => v.code) };
+  } finally { W.wind = w0; }
+}
 // the wing's reach: the widest node pair across the aeroplane, built (a disc of it swept round the CG)
 function spanOf(def) { let lo = Infinity, hi = -Infinity; for (const n of def.nodes) { lo = Math.min(lo, n.p[2]); hi = Math.max(hi, n.p[2]); } return hi - lo; }
 const segDist = (p, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1e-9;
@@ -238,6 +273,12 @@ if (!SELF) {
     check(tx.t < 190, 'jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772)', tx.t.toFixed(0) + ' s');
     log('jolene HOME cub: ' + (tx.ids || []).join('>') + ' | ' + (tx.why || '') + ' | wing ' + tx.clr.c.toFixed(2) + ' m from ' + tx.clr.what);
   }
+  // D (HOLD-WINDSOCK)
+  { const ws = windsockRoll(defCub, J, home);
+    check(ws.said.includes('windsock'), 'jolene HOME cub: the wind turned behind during the taxi - the windsock read at the hold, said (HOLD-WINDSOCK)', ws.said.join(','));
+    check(!!(ws.first && ws.roll) && ws.first[0] * ws.roll[0] + ws.first[1] * ws.roll[1] < 0, 'jolene HOME cub: ...the other end picked, and the roll begun from it',
+          ws.first && ws.roll ? 'first ' + ws.first.map(v => v.toFixed(2)) + ' -> roll ' + ws.roll.map(v => v.toFixed(2)) + ' at ' + ws.t.toFixed(0) + ' s' : 'no roll');
+    check(ws.roll && ws.hw > 0, 'jolene HOME cub: ...into the wind it turned to', ws.roll ? ws.hw.toFixed(1) + ' m/s of headwind' : '-'); }
   if (tx && homeCub && homeCub.roll) {
     const d = Math.hypot(tx.x - homeCub.roll.x, tx.z - homeCub.roll.z), e = Math.abs(wrap(tx.hdg - homeCub.pose.hdg));
     // the taxi hands over anywhere inside HOLD's own gate (2.5 m, 6 deg; measured 0.3 m, 2.3 deg), the skip

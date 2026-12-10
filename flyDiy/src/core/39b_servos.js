@@ -110,6 +110,10 @@ const SERVO_GAINS = {
   // and keeps G2080's 0.25 s: without it the user's twin's rod boom twisted 2.64-3.04 deg against the mains on the taxi (GATE
   // TAKEOFF's 2.5; 2.13-2.42 with it); the stock build 16.1 a minute with it
   taxiRudTau: 0.25, taxiRudTauTrike: 0,
+  taxiRudTd: 1.2, // WS-175: the taxi rudder's rate term (s x the P gain, on the filtered heading rate S.eR); 0 = none (G630).
+                  // only where 43 asks (opts.taxiTd: a taildragger past 0.40 T/W) - on every aeroplane PILOTACT read 40-112 reversals
+                  // a minute (20). 1.2 s damps the Spitfire's weave (+-30-60 deg, never at the hold in 420 s -> lifts off at 256-270 s
+                  // from HOME's SW end); 0.6 was not enough; the Cub and the Jodel unchanged (lift-off 252 / 255 s)
   taxiBrakeDb: 0.8, taxiBrakeK: 0.3, taxiBrakeMax: 0.6, taxiHdgForgetS: 0.5,
   // G3077 (TORQUE-RETUNE-66): a tricycle's look-ahead heading filtered 0.8 s (taxiHdgTauTrike) - the target STEPS as the
   // look-ahead passes each sample of a bend, and with the swirl's standing boot every step was a pedal reversal (with taxiCap:
@@ -119,6 +123,8 @@ const SERVO_GAINS = {
   // the crosswind decrab
   decrabAgl: 3.5, decrabK: 2.2, decrabD: 0.6, decrabI: 1.0, decrabIMax: 0.2, decrabMax: 0.35,
   decrabBank: 0.12, xwArm: 0.5,
+  // WS-175 FLARE-ALIGN's grade limit (alignArmed below): no calm-air alignment onto an altiport steeper than this at the aim
+  alignGradeMax: 0.15,
   // G1937: THE STEP-ATTITUDE HOLD (servoStepHold): de = stepDe0 + stepK (stepTrim - trim) - stepD trim-rate, trim in
   // deg, from stepV (m/s) on the step - DAMP's GATE FLOATS script law, owned here as a technique the gates call
   stepDe0: 0.2, stepK: 0.04, stepD: 0.01, stepTrim: 6, stepV: 9,
@@ -137,6 +143,11 @@ const SERVO_GAINS = {
   // yawOscAmp or more between two reversals at most yawOscHalf s apart scores one; at yawOscN the yaw-rate terms step down by
   // oscStep (oscKMin at least); yawOscQuiet s with no score gives them back at yawOscBack /s
   yawOscAmp: 0.015, yawOscHalf: 0.15, yawOscWin: 1.0, yawOscN: 6, yawOscQuiet: 10, yawOscBack: 0.05,
+  // WS-151 (the user 1 Dec: "the expert should really catch itself doing that ... a global 'stop hunting'"): THE SLOW HUNT, on
+  // the scale the hands are judged at (PILOTACT / GATE ROUTE: a reversal is a swing of huntAmp, 0.03, turned back). Its rate
+  // (reversals a minute, a huntWin s memory) over huntMax winds the yaw-rate terms down at huntDown /s (huntKMin at least);
+  // under huntBack it gives them back at huntUp /s. A rudder that does not hunt is never touched (yawHuntK stays exactly 1)
+  huntAmp: 0.03, huntWin: 30, huntMax: 10, huntBack: 6, huntDown: 0.1, huntUp: 0.005, huntKMin: 0.25,
 };
 
 // ONE TABLE PER PILOT (A0, 2026-10-04: the Deform Coordinator's DMG-DAMP fixes the
@@ -176,6 +187,7 @@ function makeServos(sim, def, opts) {
   const FT = opts.features || {};
   const now = opts.now || (() => S.t);
   const trike = !!opts.trike, rotateTD = !!opts.rotateTD;
+  const taxiTdOn = !!opts.taxiTd;   // WS-175: the taxi rudder's rate term, for this aeroplane (43: a taildragger past 0.40 T/W)
   const TW = opts.TW || { Lwb: 4.0, steer: 0.5 };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const db = (x, w) => x - clamp(x, -w, w);
@@ -188,12 +200,12 @@ function makeServos(sim, def, opts) {
     beta: 0, V: 0, Vg: 0, vy: 0, onG: 0, accF: 0, vsSlow: 0, out: null,
     // the servos' memory a phase may set
     thCA: 0, phCA: 0, vsF: 0, thcI: 0.06, Ith: 0, It: 0, thrC: 0.6,
-    IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0,
+    IthMax: G.IthMax0, IthMaxT: G.IthMax0, IthGain: null, pitchK: 1, pitchDK: 1, deFloor: 0, oscK: 1, oscScore: 0, yawOscK: 1, yawOscScore: 0, yawHuntK: 1, yawHuntR: 0,
     eTrim: 0, phBias: 0, drTrim: 0, betaIK: 1, gI: 0, gIT: -1e9, bdOn: false, aDe: 0, aDa: 0, aDr: 0, tailUp: false, thrCap: 1,
     dcI: 0, dcT: -1, taxiI: 0, taxiLastT: -1e9, taxiHdgF: null, taxiHdgT: -1e9,
   };
   let init = false, thF = 0, phF = 0, thP = 0, phP = 0, eP = 0, eAP = 0;
-  let yawPrev = null, yawDir = 0, yawExt = 0, yawT = -1e9, yawScoreT = -1e9;   // RUDDER-CHATTER: the rudder's, the same way
+  let yawPrev = null, yawDir = 0, yawExt = 0, yawT = -1e9, yawScoreT = -1e9, huntX = null, huntD = 0;   // (WS-151: the slow hunt's last extreme, its direction)   // RUDDER-CHATTER: the rudder's, the same way
   let oscPrev = null, oscDir = 0, oscExt = 0, oscT = -1e9;   // G1949: the elevator's last value, its direction, its last extremum and when
   let tgtHP = null, tgtMovedT = -1e9, vPrev = null, pend = false;
   let holdActive = false, holdWas = false;
@@ -358,7 +370,7 @@ function makeServos(sim, def, opts) {
     // No pilot's foot moves at 15 Hz. The swings are counted as the elevator's
     // (G1949); scored, the two yaw-rate terms step down; the beta term, the trim and the aileron's share are not touched.
     // An aeroplane whose rudder does not chatter never scores and flies the old rudder to the bit (yawOscK stays exactly 1)
-    const kY = S.yawOscK;
+    const kY = S.yawOscK * S.yawHuntK;   // (WS-151: x the slow hunt's)
     c.dr = clamp(S.drTrim - g('betaK') * S.beta - kY * g('yawDampK') * (S.eAR - S.eARslow) - kY * g('yawRateK') * (S.eR - S.eRslow)
                  - g('ariK') * c.da, -G.drAirMax, G.drAirMax);
     if (S.onG === 0) {
@@ -374,7 +386,16 @@ function makeServos(sim, def, opts) {
       S.yawOscScore -= S.yawOscScore * S.dt / G.yawOscWin;
       if (S.yawOscScore >= G.yawOscN) { S.yawOscK = Math.max(G.oscKMin, S.yawOscK * G.oscStep); S.yawOscScore = 0; yawScoreT = S.t; }
       else if (S.yawOscK < 1 && S.t - yawScoreT > G.yawOscQuiet) S.yawOscK = Math.min(1, S.yawOscK + G.yawOscBack * S.dt);
-    } else { yawPrev = null; yawDir = 0; S.yawOscScore = 0; }
+      // WS-151: the slow hunt (huntAmp hysteresis, as the judges count it)
+      if (huntX === null) huntX = c.dr;
+      else { const dv = c.dr - huntX;
+        if (huntD === 0) { if (Math.abs(dv) > G.huntAmp) { huntD = Math.sign(dv); huntX = c.dr; } }
+        else if (huntD * dv > 0) huntX = c.dr;
+        else if (-huntD * dv > G.huntAmp) { S.yawHuntR += 60 / G.huntWin; huntD = -huntD; huntX = c.dr; } }
+      S.yawHuntR -= S.yawHuntR * S.dt / G.huntWin;
+      if (S.yawHuntR > G.huntMax && S.huntOK) S.yawHuntK = Math.max(G.huntKMin, S.yawHuntK - G.huntDown * S.dt);   // (S.huntOK: 43_pilot's en-route phases)
+      else if ((S.yawHuntR < G.huntBack || !S.huntOK) && S.yawHuntK < 1) S.yawHuntK = Math.min(1, S.yawHuntK + (S.huntOK ? G.huntUp : 10 * G.huntUp) * S.dt);   // (off the route: back at 0.05 /s)
+    } else { yawPrev = null; yawDir = 0; S.yawOscScore = 0; huntX = null; huntD = 0; }
   };
   // course over ground: the standing course trim (a slipping aeroplane needs a
   // standing bank), integrated only while the error is small. The classic
@@ -424,6 +445,20 @@ function makeServos(sim, def, opts) {
   // B4: armed on the STRIP-FRAME cross component
   S.crossWind = (F) => servoCrossWind(S.out || sim.out, F);
   S.decrabArmed = (agl, F) => agl < g('decrabAgl') && Math.abs(S.crossWind(F)) > G.xwArm;
+  // WS-175 FLARE-ALIGN (UNIFY STRIP, 8 Dec: Megan's Cub into tw_ski, 1 kt): A TAILDRAGGER TOUCHES DOWN WITH ITS NOSE ON THE
+  // RUNWAY'S AXIS, WIND OR NO WIND. The upslope flare is flown on power (0.33 -> 0.74, 780 N at 14 m/s): its torque and
+  // slipstream put 6.9 deg of sideslip on, the nose 5.9 deg off the axis with the track still straight, and the air law's
+  // beta loop answered with 0.09 of rudder. Touched down slipping, the wheels took the slip out at once, the runway law kicked
+  // 0.75 of rudder (the linked tail wheel 21 deg at 12.7 m/s) and the nose swung through to +24 deg: 4.8 m across a 6 m
+  // strip. FAA-H-8083-3 (as recalled): the longitudinal axis aligned with the runway at touchdown, held with the rudder, the
+  // drift with the aileron - the decrab's own law. Below decrabAgl, a taildragger flies it in calm air too; a tricycle and
+  // the water keep the crosswind arming bit for bit.
+  // ...NOT ONTO A STEEP ALTIPORT (GATE WS109 row 4, 8 Dec: the Expert Jodel onto Mountainside, 22-33 % at the aim). There the
+  // round-out is a pull-up onto the hill at full power (30 deg of pitch), and the flare's `agl` (over the aim's altitude) is
+  // under decrabAgl for only the ~2 s around the touch: the lateral flipped LOC -> DECRAB -> LOC in the pull-up, the Jodel
+  // touched 7 deg off, bounced, swung to 36 deg and parked 79 m short of the top (alignment off: the top, 2 m short, as
+  // master). Over alignGradeMax (0.15) at the aim the flare keeps master's law; Skyline's ~8-10 % (Megan) keeps the alignment
+  S.alignArmed = (agl, grade) => !trike && agl < g('decrabAgl') && !((grade || 0) > g('alignGradeMax'));
 
   // ---- throttle -----------------------------------------------------------------
   S.speedThrottle = (Vtgt) => {
@@ -609,7 +644,14 @@ function makeServos(sim, def, opts) {
     // a few degrees, full power at 0.6 m/s: the guard took the toe brake's 0.19 that held the start of the roll, the tail
     // wheel broke out at 1.5 s and the Cub looped 30 deg at 6.3 m/s). Within brakeCatchE of the line the roll keeps G3077
     const pivot = !trike && !tailUp && (S.Vg ?? V) < g('brakeDVTail') * g('VTailUp') && Math.abs(e) > g('brakeCatchE');
-    if (FT.groundP1D && !onWater && onG > 0 && (c.thr || 0) > 0.5 && !pivot) {
+    // WS-175 ROLL-TOE (UNIFY STRIP, 8 Dec: the user's Cub, the bush pilot, onto Skyline's 6 m strip): ...AND ON A TAILDRAGGER'S
+    // LANDING ROLL, TAIL DOWN, AT ANY POWER (S.rollToe: 43 sets it in ROLLOUT). Touched 5.8 deg off the line at 13.8 m/s,
+    // the rudder went -0.75 and back, the nose swung through to +24 deg with the rudder on its stop (0.82, shrinking with
+    // the speed) and no toe brake - the throttle closed - while both brakes ramped 0.2 -> 0.5; it slid 5 m across and off
+    // the strip. FAA-H-8083-3: a swerve the rudder cannot hold is caught on the toe brake. The line is the runway's (no
+    // turn to pivot through): the same past-the-stop share, the tail-up roll (a wheel landing) left to the rudder alone
+    const rollToe = !!S.rollToe && !trike && !tailUp;
+    if (FT.groundP1D && !onWater && onG > 0 && (((c.thr || 0) > 0.5 && !pivot) || rollToe)) {
       const over = Math.abs(-kP * e - kD * S.eR - S.gI) - drMax;
       if (over > 0) { c.brakeD = clamp(Math.sign(-kP * e - kD * S.eR - S.gI) * g('brakeDK') * over, -g('brakeDMax'), g('brakeDMax')); S.bdOn = true; }
       else if (S.bdOn) { c.brakeD = 0; S.bdOn = false; }
@@ -694,7 +736,8 @@ function makeServos(sim, def, opts) {
   // NO rate term (at taxi speed the wheel steers the heading kinematically)
   let taxiDrF = null, taxiDrT = -1e9;
   S.taxiRudder = (ff, lim) => {
-    const u = clamp(ff ? -S.steerK(false)[0] * S.e + ff : -S.steerK(false)[0] * S.e, -lim, lim);
+    const kP = S.steerK(false)[0], Td = taxiTdOn ? (g('taxiRudTd') || 0) : 0;
+    const u = clamp((ff ? -kP * S.e + ff : -kP * S.e) - (Td > 0 ? kP * Td * S.eR : 0), -lim, lim);
     const tau = trike ? g('taxiRudTauTrike') : g('taxiRudTau'), t = now();
     if (!(tau > 0)) return u;
     if (taxiDrF == null || t - taxiDrT > 0.1) taxiDrF = u;
