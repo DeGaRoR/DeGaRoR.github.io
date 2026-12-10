@@ -13,3 +13,4 @@ tdline  dc3 exit 0
 tdline  pc6 exit 0
 tdline  stearman exit 0
 tdline  beaver exit 1
+tdline  spitfire exit 0
