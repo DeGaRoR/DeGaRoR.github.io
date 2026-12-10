@@ -53,3 +53,4 @@ FRAMECOST FAIL (3)  (EXIT 1)
      >   FAIL cessna: the page booted, rolled out and rendered its views  (exit null: )
      >   FAIL SELF-TEST: the injections ran
    every count that differs (framecost.compare.txt, a = 848483c98, b = this):
+COVER PASS
