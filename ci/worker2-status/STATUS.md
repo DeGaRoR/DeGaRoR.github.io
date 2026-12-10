@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 12:17Z
+# WORKER-2 status, 2026-12-10 12:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -15,6 +15,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-jet** (Planes · fleet fixes; replaces fleet-hand): in /workspace/wt-m139 right after perf-blocks-4's alone runs (by 12:45Z at the latest), needed by 13:30Z; the queue stays held for it and then for plaintufts4's counts.
 - **glloss6** (World; ready due 15:30Z): in /workspace/wt-freight right after perf-blocks-4's alone runs (by 13:30Z at the latest): GLLOSS first, then the build, then 12 gates.
 - **fleet-dry** (Planes · fleet fixes; needed by 14:45Z): in /workspace/wt-gis right after fleet-jet (by 13:45Z at the latest, so before the 14:00Z drop line).
+- **pilot-t4rest** (Pilot): in /workspace/wt-b2 right after perf-blocks-4's last alone run (ROUNDTRIP on the parent, running now); built, no time limit; an early push when GH_HOME_p9 and GH_HOME_m end, then every 20 min.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
