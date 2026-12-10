@@ -18,3 +18,30 @@
     28.00 LINEUP x -656.2 z -2438.1 hdg -43 v 0.37 pitch 7.0 thr 0.35 de 0.00 dr 1.00 br 0.00 -0.80 tw 10 84 yields 0
     30.00 LINEUP x -655.8 z -2438.3 hdg -95 v 0.25 pitch 8.3 thr 0.15 de 0.00 dr 1.00 br 0.00 -0.26 tw 10 85 yields 0
     32.00 LINEUP x -655.7 z -2438.8 hdg -139 v 0.12 pitch 8.9 thr 0.15 de 0.00 dr 1.00 br 0.00 1.00 tw 00 31 yields 0
+    34.00 LINEUP x -655.9 z -2439.2 hdg -177 v 0.07 pitch 9.3 thr 0.00 de 0.00 dr 0.71 br 0.30 0.14 tw 10 83 yields 0
+    36.00 LINEUP x -656.1 z -2439.2 hdg 173 v 0.01 pitch 9.3 thr 0.25 de 0.00 dr 0.30 br 0.00 0.30 tw 00 9 yields 0
+    38.00 LINEUP x -656.1 z -2439.2 hdg 170 v 0.11 pitch 9.3 thr 0.54 de 0.00 dr 0.25 br 0.00 0.25 tw 00 11 yields 0
+  > 38.68 STOP x -656.2 z -2439.2 hdg 168 v 0.08 pitch 9.5 thr 0.56 de 0.01 dr 0.02 br 0.00 0.09 tw 10 51 yields 0
+  > 38.70 HOLD x -656.2 z -2439.2 hdg 168 v 0.07 pitch 9.5 thr 0.00 de 0.03 dr 0.01 br 0.70 0.06 tw 10 51 yields 0
+    40.00 HOLD x -656.2 z -2439.2 hdg 168 v 0.01 pitch 9.4 thr 0.05 de 0.30 dr 0.00 br 0.50 0.00 tw 10 53 yields 0
+  > 40.72 ROLL x -656.2 z -2439.2 hdg 168 v 0.00 pitch 9.4 thr 0.05 de 0.30 dr 0.00 br 0.50 0.00 tw 10 53 yields 0
+    42.00 ROLL x -657.5 z -2438.8 hdg 146 v 1.87 pitch 9.4 thr 0.54 de -0.01 dr -0.49 br 0.00 -0.47 tw 10 50 yields 0
+    44.00 ROLL x -660.2 z -2435.9 hdg 121 v 2.32 pitch 9.0 thr 0.85 de 0.00 dr -0.51 br 0.00 -0.71 tw 10 12 yields 0
+    46.00 ROLL x -663.2 z -2430.8 hdg 127 v 3.83 pitch 9.0 thr 0.58 de -0.01 dr -0.54 br 0.00 0.00 tw 00 -15 yields 0
+    48.00 ROLL x -668.8 z -2425.2 hdg 147 v 3.53 pitch 9.3 thr 0.10 de -0.01 dr -0.53 br 0.00 0.00 tw 00 -15 yields 0
+    50.00 ROLL x -673.6 z -2422.8 hdg 161 v 1.84 pitch 9.6 thr 0.18 de -0.02 dr -0.49 br 0.00 0.00 tw 00 -14 yields 0
+    52.00 ROLL x -676.7 z -2421.9 hdg 168 v 1.83 pitch 9.6 thr 0.73 de -0.02 dr -0.49 br 0.00 0.00 tw 00 -13 yields 0
+    54.00 ROLL x -681.9 z -2421.1 hdg 175 v 3.29 pitch 10.3 thr 0.64 de -0.04 dr -0.30 br 0.00 0.00 tw 00 -5 yields 0
+    56.00 ROLL x -689.0 z -2420.6 hdg 178 v 3.54 pitch 9.2 thr 0.10 de -0.00 dr -0.09 br 0.00 0.00 tw 00 -2 yields 0
+    58.00 ROLL x -698.0 z -2420.0 hdg 172 v 6.36 pitch 8.7 thr 1.00 de -0.04 dr -0.40 br 0.00 0.00 tw 00 -9 yields 0
+    60.00 ROLL x -713.6 z -2417.0 hdg 168 v 9.68 pitch 10.2 thr 1.00 de -0.04 dr -0.45 br 0.00 0.00 tw 00 -13 yields 0
+    62.00 ROLL x -735.8 z -2411.7 hdg 165 v 13.05 pitch 10.0 thr 1.00 de -0.04 dr -0.49 br 0.00 0.00 tw 00 -14 yields 0
+  > 63.60 ABORT x -757.9 z -2405.9 hdg 173 v 15.45 pitch 8.5 thr 1.00 de -0.01 dr -0.36 br 0.00 0.00 tw 00 -10 yields 0
+    64.00 ABORT x -763.9 z -2405.0 hdg 179 v 14.90 pitch 8.6 thr 0.00 de 0.29 dr -0.05 br 0.05 0.00 tw 00 -2 yields 0
+    66.00 ABORT x -790.1 z -2408.9 hdg -162 v 11.76 pitch 9.6 thr 0.00 de 0.35 dr 0.74 br 0.29 0.00 tw 00 18 yields 0
+    68.00 ABORT x -809.2 z -2412.7 hdg 169 v 7.57 pitch 10.1 thr 0.00 de 0.35 dr 0.62 br 0.30 0.00 tw 00 20 yields 0
+    70.00 ABORT x -818.7 z -2408.2 hdg 139 v 3.23 pitch 10.1 thr 0.00 de 0.35 dr -0.30 br 0.26 0.00 tw 00 -5 yields 0
+    72.00 ABORT x -821.6 z -2405.7 hdg 141 v 0.96 pitch 10.1 thr 0.00 de 0.35 dr -0.14 br 0.00 0.00 tw 00 -4 yields 0
+  > 72.72 STOPPED x -822.0 z -2405.4 hdg 141 v 0.38 pitch 10.1 thr 0.00 de 0.35 dr -0.14 br 0.00 0.00 tw 00 -4 yields 0
+p9 w3 ENDS 72.7 STOPPED whole | lowest nose 5.3 deg at 17.3 s | 26 pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot | 64 rejected-takeoff: will not reach Vr: 1.51 m/s^2 needs 125 m more, 326 m left
+exit 0
