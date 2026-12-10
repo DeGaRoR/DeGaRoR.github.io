@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T07:38:41Z)
+# WORKER-3 status (2026-12-10T07:47:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -162,6 +162,7 @@ afb39-pave-m next.
 [07:24Z] * World · map reds: JOB afb39-r4 (claude/afb39-land-wip 995559057, own worktree, nothing committed on the source branch) queued right after pilot-taxi4-c-x (running; Pilot jobs first per A0) and ahead of reds-d56-3. Step 1 the 7 cooks in your order (stops on the first failure, cooks.log pushed); then tree/ + changed.txt pushed before step 2. NOTE: the built files (index.html, dev.html, sw.js, version.json, tools/flight_core.js, hashed *.js bundles) are LISTED in changed.txt as "built: not copied" but NOT put under tree/: my standing A0 rule is never to commit regenerated built files, and pushing them was refused here this morning. Only A0, messaging WORKER-3 directly, can change that. Step 2 the 6 Pacific flights (c172 a and b first, FLYDIY_GROUND_RASTER=1, push as each ends with its csv); step 3 a/b/c gate batches, FAIL rows in summary.txt.
 [07:29Z] * Planes: JOB planes-trike-drop (claude/planes-trike-probe 50ce434dc, no build, 2 probe commands, both run whatever each does, push after each) queued last, in arrival order (after reds-caravan-after, so also after planes-arch-join).
 [07:38Z] * Perf Lead: JOB perf-row25-1 (claude/perf-lead-scratch-2 fcf331c25, no build) runs FIRST (perf rule): Pilot's pilot-taxi4-c-x is on its batch 1 (nearly done); when that batch ends, the job pauses, row25.sh runs alone, then Pilot's batches 2-3 resume. A sampler records any other node/python process every 5 s; summary.txt says whether anything else ran. meta.txt has nproc, CPU model, UTC times.
+[07:47Z] A0 REDS for * Deform: deform-damp4-1 DROPPED (never started). JOB deform-ens-nov17 (9b4bf6382, build uncommitted, cd flyDiy && node tools/_diag/ens_amp.js, no time limit, partial push every 10 min, full output in run.log) queued in its place: after reds-d56-3 part 1, ahead of garage-livery10-pack.
 
 ## Running now
 pilot-taxi4-c-x
@@ -170,7 +171,7 @@ pilot-taxi4-c-x
 1. perf-row25-1 - fcf331c253acfa6b15f12670411a3f203e1bcbee (fcf331c25)
 2. afb39-r4 - 9955590574b51490328a4281188588918c7c451f (995559057)
 3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-4. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+4. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
 5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
 6. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
 7. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
@@ -284,6 +285,7 @@ pilot-taxi4-c-x
 | afb39-pave-m | d56dcfafc | claude/ci-results-afb39-pave-m |
 | afb39-taxi3 | 0119c79b8 | claude/ci-results-afb39-taxi3 |
 | still-framecost | d7d59410e | claude/ci-results-still-framecost |
+| deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
