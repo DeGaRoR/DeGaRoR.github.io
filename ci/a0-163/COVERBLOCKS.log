@@ -1,0 +1,43 @@
+=== COVERBLOCKS ===
+GATE COVERBLOCKS
+  ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122356, missing 0.00, extra 0)
+  ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 956832, missing 0.00, extra 0)
+  ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+  ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122351, missing 0.00, extra 0)
+  ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 943171, missing 0.00, extra 0)
+  ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+  ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122065, missing 0.00, extra 0)
+  ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 941515, missing 0.00, extra 0)
+  ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+  ok   2 the memory is steady over 480 m  (103.9..117.6 MB)
+  ok   2 no block left behind  (0)
+  ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81766, missing 0.00, extra 0)
+  ok   1 descent, grass: what is drawn is what a fresh planting shows  (shown 327832, missing 0.00, extra 0)
+  ok   1 descent, lawn: what is drawn is what a fresh planting shows  (shown 330410, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, cover: what is drawn is what a fresh planting shows  (shown 21564, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, grass: what is drawn is what a fresh planting shows  (shown 58695, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, lawn: what is drawn is what a fresh planting shows  (shown 906038, missing 0.00, extra 0)
+  ok   2 the memory is steady on the budgets of the game at 40 m/s  (85 MB at first, at most 76)
+  ok   2 frames where cells only leave write no instance  (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)
+  ok   3 a standing eye settles: nothing queued or dirty, no rebuild  (0/0/0 0/0/4 0/0/2)
+  ok   4 a cell in the making is in no block; every plant drawn has its birth  (343 frames mid-cell, up to 13050 plants drawn, 0 without)
+  ok   5 a block let go frees its own buffers alone  (1051 wrappers, 0 with the prototype's)
+  ok   6 a shed's floor: no block keeps a far cell's grass under it  (0)
+  ok   6 ...and back there, cover is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, grass is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, lawn is a fresh planting's  (missing 0.00, extra 0)
+  ok   7 25 m/s: the field's planting does run late here  (112659 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (56884 drawn, 0 without, 108 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (1427 of 56884)
+GATE COVERBLOCKS: PASS
+
+──────── summary ────────
+COVERBLOCKS PASS   360.6 s
+total            360.6 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T14:58:38Z

@@ -55,3 +55,4 @@ FRAMECOST FAIL (3)  (EXIT 1)
    every count that differs (framecost.compare.txt, a = 848483c98, b = this):
 COVER PASS
 COVERGROW PASS
+COVERBLOCKS PASS
