@@ -1,0 +1,10 @@
+job perf-fc-4
+ref cf9810f1d8ad34632f8019cb543a2433d1cd35e0 -> cf9810f1d8ad34632f8019cb543a2433d1cd35e0
+start 2026-12-10T11:13:50Z
+nproc 4
+build 0
+cwd /workspace/wt-job-perf-fc-4
+cmd:
+P=$PWD; O=$P/ci/perf-fc-4; W=/workspace/wt-fc4-black; [ -d $W ] || git worktree add -f --detach $W c1f012ff0a0912d272556d477056a29bd366cf97 >/dev/null 2>&1; git -C $W checkout -q -f --detach c1f012ff0a0912d272556d477056a29bd366cf97; echo "black tree $(git -C $W rev-parse HEAD)"; cd $W && node --max-old-space-size=6000 flyDiy/tools/build.js > $O/build_black.txt 2>&1; echo "build black exit $? (in the working tree, not committed)"; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $O/fc_black.json > $O/framecost_black.txt 2>&1; e=$?; tail -8 $O/framecost_black.txt; echo "framecost black exit $e"; cd $P && git worktree remove --force $W; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-4
+P=$PWD; O=$P/ci/perf-fc-4; W=/workspace/wt-fc4-blocks4; [ -d $W ] || git worktree add -f --detach $W cf9810f1d8ad34632f8019cb543a2433d1cd35e0 >/dev/null 2>&1; git -C $W checkout -q -f --detach cf9810f1d8ad34632f8019cb543a2433d1cd35e0; echo "blocks4 tree $(git -C $W rev-parse HEAD)"; cd $W && node --max-old-space-size=6000 flyDiy/tools/build.js > $O/build_blocks4.txt 2>&1; echo "build blocks4 exit $? (in the working tree, not committed)"; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json $O/fc_blocks4.json > $O/framecost_blocks4.txt 2>&1; e=$?; tail -8 $O/framecost_blocks4.txt; echo "framecost blocks4 exit $e"; cd $P && git worktree remove --force $W; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-4
+cd flyDiy && node tools/_framecost_check.js --compare ../ci/perf-fc-4/fc_black.json ../ci/perf-fc-4/fc_blocks4.json > ../ci/perf-fc-4/fc_compare_black_blocks4.txt 2>&1; echo "compare exit $?"; cat ../ci/perf-fc-4/fc_compare_black_blocks4.txt; git worktree prune; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-fc-4
