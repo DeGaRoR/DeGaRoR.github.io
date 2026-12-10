@@ -311,3 +311,8 @@ $ node tools/_tdline_check.js --show --trace --only=beaver   (2026-12-10T06:40:3
   ok   B beaver: 10 of 10 turns on the spot, within 7.2 m of where it stood  (10 of 10; worst 5.8 m; left 5/5, right 5/5)
   ok   B beaver: no damage in the turns
   ok   B beaver: both ways round were flown
+  ok   C beaver w3 the way the game took: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 113 s, -1.95 m, 2.7 deg, the longest line-up 28 s, 0 timeouts/replans)
+  FAIL C beaver w15 leaving west: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (LINEUP at 10 s, -0.61 m, 5.5 deg, the longest line-up 10 s, 0 timeouts/replans, a tail member broke: 1 members, 16 breaks, 998 yields, first {"beam":332,"cls":"tail","t":11.973218390820204})
+  FAIL C beaver w15 leaving east: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (TAXI at 11 s, -0.60 m, 165.7 deg, the longest line-up 0 s, 0 timeouts/replans, a tail member broke: 1 members, 16 breaks, 2250 yields, first {"beam":328,"cls":"tail","t":13.466781609214426})
+GATE TDLINE: FAIL (2)
+===== EXIT 1 2026-12-10T06:53:28Z
