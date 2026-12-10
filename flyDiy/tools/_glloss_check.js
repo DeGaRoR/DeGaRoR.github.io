@@ -45,12 +45,13 @@ function msgPage(o) {
   const loc = { search: '', hostname: 'localhost', reload: () => log.push('reload') }; let href = 'http://localhost/flyDiy/index.html?world=jolene'; Object.defineProperty(loc, 'href', { get: () => href, set: v => { href = v; log.push('to ' + v); } });
   const w = { navigator: { userAgent: o.rig ? 'Mozilla/5.0 HeadlessChrome/141' : 'Mozilla/5.0 Chrome/141' }, location: loc, screen: { width: 1920, height: 1080 }, devicePixelRatio: 1, localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     document: { createElement: node, createTextNode: t => ({ textContent: String(t), children: [] }), getElementById: id => byId[id] || null, head, body, documentElement: body }, console: { warn() {}, log() {} }, addEventListener: (k, f) => { (L[k] = L[k] || []).push(f); } };
+  const ss = o.ss || {}; let every = null; w.sessionStorage = { getItem: k => (k in ss ? ss[k] : null), setItem: (k, v) => { ss[k] = String(v); }, removeItem: k => { delete ss[k]; } }; w.setInterval = f => { every = f; return 1; };
   w.window = w; let code = src('src/viewer/welcome.js'); if (o.edit) { const c2 = o.edit(code); if (c2 === code) throw Error('the negative control changed nothing'); code = c2; }
   vm.runInNewContext(code, Object.assign({ window: w, Promise, Date, JSON, URL }, w));
-  Object.assign(w, { FLIGHT_PROBE: {}, WORLD: o.noWorld ? null : {}, GFX: { get: () => ({ preset: o.preset || 'retro', build: 'gamer' }) }, PROFILE: { is: (k, v) => k === 'room' && v === 'studio' && !!o.phone },
+  Object.assign(w, { BOOT: { state: o.loading ? 'loading' : 'gone' }, FLIGHT_PROBE: {}, WORLD: o.noWorld ? null : {}, GFX: { get: () => ({ preset: o.preset || 'retro', build: 'gamer' }) }, PROFILE: { is: (k, v) => k === 'room' && v === 'studio' && !!o.phone },
     FLYDIY_HOLDS: () => ({ inGarage: !!o.garage }), FLYDIY_UI_HOLD: on => log.push('draw ' + (on ? 'held' : 'on')), UPDATE_NOW: { saveAll: () => log.push('saved') } });
   const all = () => { const out = [], walk = x => { out.push(x); (x.children || []).forEach(walk); }; walk(body); return out; };
-  return { log, fire: k => (L[k] || []).forEach(f => f({ target: cv })), text: () => (byId.welcome ? byId.welcome.textContent : null), btn: c => all().filter(x => x.tagName === 'button' && x.className.split(' ').includes(c)) };
+  return { w, log, ss, pause, beat: () => every && every(), fire: k => (L[k] || []).forEach(f => f({ target: cv })), text: () => (byId.welcome ? byId.welcome.textContent : null), btn: c => all().filter(x => x.tagName === 'button' && x.className.split(' ').includes(c)) };
 }
 const tick = () => new Promise(r => setImmediate(r));
 
@@ -92,13 +93,22 @@ const tick = () => new Promise(r => setImmediate(r));
   { const P = msgPage({ paused: true }); P.fire('webglcontextlost'); ok(!P.log.includes('pause'), '2f the player had paused: the pause is not pressed off');
     const C = msgPage({ preset: 'custom' }); C.fire('webglcontextlost'); ok(/3 current/.test(C.btn('wlink')[0].textContent), '2g a custom mix steps down from the preset it was built on');
     const Z = msgPage({ preset: 'laptop' }); Z.fire('webglcontextlost'); ok(Z.btn('wlink').length === 0 && Z.btn('wplay').length === 1, '2h the lightest preset: the one button alone');
-    const G = msgPage({ garage: true }); G.fire('webglcontextlost'); G.fire('webglcontextrestored'); ok(/saved as you left it/.test(G.text() || '') && !/This flight/.test(G.text()) && !G.log.includes('pause'), '2i the hangar: the aeroplane is kept, no flight spoken of; it stays too'); }
+    const G = msgPage({ garage: true }); G.fire('webglcontextlost'); G.fire('webglcontextrestored'); ok(/Your aeroplane and your progress are saved/.test(G.text() || '') && !/This flight/.test(G.text()) && !G.log.includes('pause'), '2i the hangar: the aeroplane is kept, no flight spoken of; it stays too'); }
   { const F = msgPage({ phone: true, garage: true, noWorld: true }); F.fire('webglcontextlost'); const had = !!F.text(); F.fire('webglcontextrestored');
     ok(had && F.text() === null && !F.log.includes('draw held'), '2j the phone\'s garage, made whole by studio.js: the message goes with the restore, as before');
     const T = msgPage({ phone: true }); T.fire('webglcontextlost'); T.fire('webglcontextrestored'); ok(/stopped drawing/.test(T.text() || ''), '2k the phone with a world built: it stays');
     const R = msgPage({ rig: true }); R.fire('webglcontextlost'); ok(R.text() === null && !R.log.length, '2l a rig: no message, nothing held (page_rig.js fails the run itself)');
     const N = msgPage({ edit: c => c.replace('if (!isGameCanvas(e.target) || !glComesBack()) return;', 'if (!isGameCanvas(e.target)) return;') }); N.fire('webglcontextlost'); N.fire('webglcontextrestored');
     ok(N.text() === null, '2m the negative control: with the old restore line the message goes away over the broken world'); }
+  { // a context never given back: 2b's message and 2d's button are there from the loss alone
+    const U = msgPage(); U.fire('webglcontextlost'); U.log.length = 0; U.btn('wplay')[0].onclick(); ok(U.log.join() === 'saved,reload', '2n never given back: the button works from the loss alone');
+    const V = msgPage({ loading: true }); V.pause.hidden = true; V.fire('webglcontextlost'); const t = V.text(), p0 = V.log.includes('pause'); V.pause.hidden = false; V.beat(); V.beat();
+    ok(/stopped drawing/.test(t || '') && !/This flight/.test(t) && !p0 && V.log.filter(x => x === 'pause').length === 1, '2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once');
+    const ss = {}, A = msgPage({ ss }); A.fire('webglcontextlost'); A.fire('webglcontextrestored'); A.fire('webglcontextlost'); const one = A.btn('wplay')[0].textContent;
+    const B = msgPage({ ss }); B.fire('webglcontextlost'); const b = B.btn('wplay'), l = B.btn('wlink'); B.log.length = 0; b[0].onclick(); const to = B.log.join(); B.log.length = 0; l[0].onclick();
+    ok(one === 'Reload the game' && b.length === 1 && b[0].textContent === 'Reload on lighter graphics (1 laptop)' && /saved,to .*gfx=potato/.test(to) && l.length === 1 && B.log.join() === 'saved,reload' && /happened again/.test(B.text()), '2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that');
+    const Z = msgPage({ ss, preset: 'laptop' }); Z.fire('webglcontextlost'); ok(Z.btn('wplay')[0].textContent === 'Reload the game' && !/Lighter/.test(Z.text()), '2q again on the lightest: no lighter one promised');
+    const O = msgPage({ ss: { 'flydiy.gl.at': String(Date.now() - 16 * 60e3) } }); O.fire('webglcontextlost'); ok(O.btn('wplay')[0].textContent === 'Reload the game', '2r a loss 16 minutes ago is not "again"'); }
   console.log('GATE GLLOSS: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e && e.stack || e); console.log('GATE GLLOSS: FAIL (threw)'); process.exit(1); });
