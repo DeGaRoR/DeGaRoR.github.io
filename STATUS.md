@@ -29,6 +29,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| perf-blocks-4 steps 3-4 14:40:55 |  | stopped |  |
 | garage-instant-sit-4 14:40:40 |  | stopped |  |
 | fleet-page-1 14:40:40 |  | stopped |  |
 | fleet-glass-roles 14:40:33 |  | dropped |  |
