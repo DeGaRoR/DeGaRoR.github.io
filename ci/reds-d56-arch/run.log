@@ -47,3 +47,16 @@ GATE ARCHETYPES: FAIL (1)
   1 archetypes flown, 0 skipped with reasons (the backlog above)
 GATE ARCHETYPES: FAIL (2)
 ##### step 3 exit: 1
+##### step 4/5: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=chinook
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Chinook-alike: flies the DRAWN tail
+  ok     Chinook-alike: clamp did not bite the declared span
+  ok     Chinook-alike: clamp did not bite the declared chord
+  ok     Chinook-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.7/15 · TORun 169.0/300 · staticMargin 0.1/0.15
+  ok     Chinook-alike: no NaN in flight
+  ok     Chinook-alike: the circuit completes
+  ok     Chinook-alike: full stop inside 700 s
+  1 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+##### step 4 exit: 0

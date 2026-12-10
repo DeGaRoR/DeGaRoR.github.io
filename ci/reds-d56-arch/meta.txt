@@ -12,3 +12,5 @@ cmd: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=ls4
 step 2 exit: 1 04:55:05
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=caravan
 step 3 exit: 1 05:00:04
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=chinook
+step 4 exit: 0 05:01:29

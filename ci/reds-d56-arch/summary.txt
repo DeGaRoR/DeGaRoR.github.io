@@ -10,3 +10,7 @@
              516 s  go-around  unstabilised approach at 16 m: 17 m off the centreline (attempt 2)
     1 archetypes flown, 0 skipped with reasons (the backlog above)
   GATE ARCHETYPES: FAIL (2)
+## step 4/5: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=chinook   [exit 0]
+    ok     Chinook-alike: full stop inside 700 s
+    1 archetypes flown, 0 skipped with reasons (the backlog above)
+  GATE ARCHETYPES: PASS
