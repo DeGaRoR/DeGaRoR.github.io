@@ -4,3 +4,4 @@ CENSUS card bad at rest: caravan [offered]
 CENSUS as offered, bad at rest or no take-off: none
 census --only=caravan exit 0
 ===== EXIT 0 2026-12-10T07:57:55Z
+===== CMD 2/3 2026-12-10T07:57:58Z: cd flyDiy && ( node --max-old-space-size=4096 tools/_scratch_beaver_turns.js > /workspace/wt/ci/fleet-cards-1/2-beaver-turns.log 2>&1; echo "beaver_turns exit $?" >> /workspace/wt/ci/fleet-cards-1/2-beaver-turns.log ) & P=$!; while kill -0 $P 2>/dev/null; do sleep 600; kill -0 $P 2>/dev/null && /tmp/claude-0/s/227682572163/scratchpad/push.sh fleet-cards-1 claude/ci-results-fleet-cards-1 ec474ec370ecd28ca869e5e0562af685595bfdd4 " (step 2 running, partial)" >/dev/null 2>&1; done; wait $P; cat /workspace/wt/ci/fleet-cards-1/2-beaver-turns.log
