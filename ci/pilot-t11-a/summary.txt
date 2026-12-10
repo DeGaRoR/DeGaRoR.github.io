@@ -6,8 +6,32 @@ FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 244 s
 GATE LINEUP: FAIL (3)
+=== CMD 2026-12-10T15:04:19Z: cd flyDiy && D=$(mktemp -d) && export D && printf '%s\n' '_tour_check.js 0/4' '_destto_check.js 1/3' '_destto_check.js 2/3' '_tour_check.js 1/4' '_tour_check.js 2/4' '_destto_check.js 0/3' '_tour_check.js 3/4' | xargs -P 3 -L 1 sh -c 'f=$D/$0.$(echo $1 | tr / _).log; node --max-old-space-size=4096 tools/$0 --shard=$1 --show > $f 2>&1; echo "SHARD-EXIT $0 $1 $?" >> $f'; for f in $D/*.log; do echo "##### $(basename $f)"; cat $f; done ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-a
+GATE DESTTO: PASS
+GATE DESTTO: PASS
+GATE DESTTO: PASS
+  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.6 m (the hold 110 m in))
+GATE TOUR: FAIL (2)
+  FAIL w3 > tw_ski            231 s | dep: turned 390.9 deg (U-turn), roll 109 m in, lift-off 395.7 m | final -, clear - | td - | fuel 206.9 L | FAULTS crash (the damage ended the flight: a fus member broke); yield (267 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.7856789316429})); break (3 member(s) broke); prop-strike (the propeller struck (ground, t 915.8)); dent (the airframe dented) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>GLIDE
+  FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 267 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.7856789316429}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)
+  FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+  FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+GATE TOUR: FAIL (4)
+  FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+GATE TOUR: FAIL (1)
+GATE TOUR: PASS
 
 # parsed table (ID STATUS | first failing line)
 TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 5.5 s, -5.6 m past an end
 LINEUP FAIL (3) | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+DESTTO PASS (direct)
+DESTTO PASS (direct)
+DESTTO PASS (direct)
+TOUR FAIL (direct) (2) | FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+TOUR FAIL (direct) (4) | FAIL w3 > tw_ski            231 s | dep: turned 390.9 deg (U-turn), roll 109 m in, lift-off 395.7 m | final -, clear - | td - | fuel 206.9 L | FAULTS crash (the damage ended the flight: a fus member broke); yield (267 member(s) yielded (fir
+TOUR FAIL (direct) (1) | FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+TOUR PASS (direct)
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T15:04:19Z
