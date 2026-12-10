@@ -24,3 +24,6 @@
   ok   C beaver w15 leaving west: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 15 s, -0.59 m, 3.0 deg, the longest line-up 13 s, 0 timeouts/replans)
   ok   C beaver w15 leaving east: it takes off, whole  (LIFTOFF)
   FAIL C beaver w15 leaving east: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 292 s, -1.77 m, 3.5 deg, the longest line-up 64 s, 0 timeouts/replans)
+  ok   D beaver out of HOME as the game starts it: it taxis out and takes off, the propeller clear, whole  (LIFTOFF at 263 s, the nose 2.4 deg at its lowest)
+GATE TDLINE: FAIL (2)
+EXIT 1 after 2441 s (core: own)
