@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T10:13:54Z)
+# WORKER-3 status (2026-12-10T10:40:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -173,6 +173,11 @@ afb39-pave-m next.
 [10:10Z] * Perf Lead: perf-row25-2 had already FINISHED and been pushed at 09:27Z (attempt 2 complete, ROW25B_DONE), so there was nothing left to stop. JOB perf-same-4 (1ef43fb67, no build) started at once, beside afb39-r4's flights (perf first; no quiet machine needed, no timing in it); same4.txt + summary.txt with the exit code to claude/ci-results-perf-same-4.
 [10:12Z] * Perf Lead: perf-same-4 DONE, pushed 10:12Z. Exit 0; all 4 lines "480 ring frames, 0 differ" (steps 0.02 / 0.3 ms at 25 and 40 m/s), every count equal on both files, NaN births 0 0.
 [10:13Z] * World · map reds: JOB afb39-landprobe (claude/afb39-landprobe 0a8817442) set inside afb39-r4: it starts as soon as r4's step 2 flights end, before r4's gates. N = 0a8817442 built (nothing committed), M = master d56dcfafc no build; SCRIPT = N's landprobe.js by absolute path; cmd1/cmd2 in M/flyDiy, cmd3 in N/flyDiy, side by side; each output pushed to claude/ci-results-afb39-landprobe as it ends, errors included. r4 step 2 so far: cub_w20_a, c172_w20_a, c172_w20_b ended (all exit 0).
+[10:40Z] * World · map reds: afb39-r4 step 2 (6 Pacific flights on 995559057 cooked+built, FLYDIY_GROUND_RASTER=1) pushed 10:40Z, all exit 0, all 6 complete the circuit:
+  - cub_w20_b / jodel_w20_b: at the stand, 1.3 m.
+  - cub_w20_a: taxi-timeout, 34.4 m from the stand. jodel_w20_a: taxi-timeout, 368.2 m.
+  - c172_w20_a: NOW DEPARTS and completes (995 s); taxi-in timeout 445.1 m from the stand. c172_w20_b: completes (1086 s), taxi-in timeout 72.7 m.
+  afb39-landprobe starting now, then r4's gates.
 
 ## Running now
 afb39-r4
