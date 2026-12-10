@@ -133,6 +133,24 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   verdict(rc.intersectObject(new THREE.Mesh(g, new THREE.MeshBasicMaterial())).length > 0, "polygon: a ray down onto the L's inner corner hits it");
 }
 
+{ // (AFB39, 10 Dec 2026) a long polygon across the axes: what can show is built whole, the box's empty rest is not
+  const c = Math.SQRT1_2, at = (u, v) => [u * c - v * c, u * c + v * c], poly = [at(-300, -15), at(300, -15), at(300, 15), at(-300, 15)], shW = 7;
+  const g = P.polyGeometry(THREE, { poly, cls: 'sand', shoulderW: shW, heightAt: hAt, res: 2 });
+  const pos = g.attributes.position, pav = g.attributes.aPav, idx = g.index; let far = 0, built = 0; const used = new Uint8Array(pos.count);
+  for (let i = 0; i < idx.count; i += 3) {
+    const q = [idx.getX(i), idx.getX(i + 1), idx.getX(i + 2)]; for (const k of q) used[k] = 1;
+    if (Math.max(pav.getZ(q[0]), pav.getZ(q[1]), pav.getZ(q[2])) < -(shW + 6 + 3)) far++;   // (3 m: a quad's other corner)
+    built += Math.abs((pos.getX(q[1]) - pos.getX(q[0])) * (pos.getZ(q[2]) - pos.getZ(q[0])) - (pos.getX(q[2]) - pos.getX(q[0])) * (pos.getZ(q[1]) - pos.getZ(q[0]))) / 2;
+  }
+  // the ground within the shoulder's reach, sampled on its own grid: a ray down hits the mesh at every point of it
+  const cell = new Set(); for (let i = 0; i < idx.count; i += 3) { let x = 0, z = 0; for (let k = 0; k < 3; k++) { x += pos.getX(idx.getX(i + k)) / 3; z += pos.getZ(idx.getX(i + k)) / 3; } cell.add(Math.floor(x) + ',' + Math.floor(z)); }
+  const near = (x, z) => { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (cell.has((Math.floor(x) + i) + ',' + (Math.floor(z) + j))) return true; return false; };
+  let holes = 0, pts = 0; for (let u = -300; u <= 300; u += 5) for (let v = -15 - shW + 0.5; v <= 15 + shW - 0.5; v += 2) { const p = at(u, v); pts++; if (!near(p[0], p[1])) holes++; }
+  const reach = (600 + 2 * (shW + 9)) * (30 + 2 * (shW + 9));
+  verdict(holes === 0 && pts > 2000, `a long polygon across the axes: no hole within its shoulder (${holes} of ${pts} points)`);
+  verdict(far === 0 && built <= reach && used.every(k => k === 1), `...and nothing built past it: ${far} triangles out of reach, ${Math.round(built)} m2 drawn (its reach ${Math.round(reach)}; its box 219000), no vertex unused`);
+}
+
 // ---- 3. THE RECORDER ------------------------------------------------------------
 console.log('3. THE RECORDER - sitePaintStrip on the analytic HOME');
 {

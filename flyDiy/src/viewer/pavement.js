@@ -608,6 +608,7 @@ const PAVEMENT = (() => {
   // with its long side), dEdge = the polygon's own signed distance (+ inside), the shoulder keep
   // 1; the alpha past the band is the mesh's own fade, so the grid's waste beyond it draws nothing.
   // `poly` is in the WORLD (the caller transforms a premises polygon first).
+  const POLY_REACH = 6;   // m past the shoulder a polygon's grid is still built (AFB39, below)
   function polyGeometry(THREE, o) {
     const cls = CLASSES.indexOf(o.cls || 'concrete'), seed = o.seed || 0, shW = o.shoulderW !== undefined ? o.shoulderW : 6;
     const lift = o.lift !== undefined ? o.lift : 0.08, res = o.res || 2;
@@ -627,11 +628,22 @@ const PAVEMENT = (() => {
       X = refineAxis(X, Z, H, (x, z) => inq(x, z), tol); Z = refineAxis(Z, X, Hz, (z, x) => inq(x, z), tol);
       nx = X.length - 1; nz = Z.length - 1;
     }
-    const n = (nx + 1) * (nz + 1);
+    // (AFB39, 10 Dec 2026) THE GRID'S WASTE IS NOT BUILT. The grid lies over the polygon's whole box, refined: a long polygon
+    // across the axes (Pacific's a54: 0.10 km2 of sand in a box of 1.08) paid 2.0 M triangles for the 0.2 M that can show, from
+    // anywhere on the island (the aprons are merged), and 100 MB. A quad whose four corners all lie further out than POLY_REACH
+    // past the shoulder is left out, with the vertices no quad keeps. Its every fragment has dE < -(shW + POLY_REACH), past the
+    // fade's end (alpha 0 from dE = -shW) and past the widest side fade a slider can ask (10 m, chipped; shW is 7 m or more):
+    // nothing that shows moves. A vertex that shows keeps its four quads, so its normal too; the order of what stays is the grid's
+    const ng = (nx + 1) * (nz + 1), D = new Float64Array(ng), id = new Int32Array(ng).fill(-1), out = -(shW + POLY_REACH);
+    for (let i = 0, g = 0; i <= nx; i++) for (let j = 0; j <= nz; j++, g++) D[g] = sd(X[i], Z[j]);
+    const quad = (i, j) => { const a = i * (nz + 1) + j, b = a + nz + 1; return D[a] >= out || D[a + 1] >= out || D[b] >= out || D[b + 1] >= out; };
+    let nq = 0;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (quad(i, j)) { const a = i * (nz + 1) + j, b = a + nz + 1; id[a] = id[a + 1] = id[b] = id[b + 1] = 0; nq++; }
+    let n = 0; for (let g = 0; g < ng; g++) if (id[g] === 0) id[g] = n++;
     const pos = new Float32Array(n * 3), pav = new Float32Array(n * 4), pk = new Float32Array(n * 4), pt = new Float32Array(n * 3), uv = new Float32Array(n * 2);
-    let k = 0;
-    for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++, k++) {
-      const x = X[i], z = Z[j], dE = sd(x, z);
+    for (let i = 0, g = 0; i <= nx; i++) for (let j = 0; j <= nz; j++, g++) {
+      const k = id[g]; if (k < 0) continue;
+      const x = X[i], z = Z[j], dE = D[g];
       const y = (o.heightAt ? o.heightAt(x, z) : 0) + liftOf(o, lift, dE, x, z);
       const dx = x - cx, dz = z - cz, u = dx * c + dz * sn, v = -dx * sn + dz * c;
       pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z;
@@ -640,10 +652,10 @@ const PAVEMENT = (() => {
       pt[k * 3] = c; pt[k * 3 + 1] = 1; pt[k * 3 + 2] = sn;
       uv[k * 2] = u; uv[k * 2 + 1] = v;
     }
-    const idx = new (n > 65535 ? Uint32Array : Uint16Array)(nx * nz * 6);
+    const idx = new (n > 65535 ? Uint32Array : Uint16Array)(nq * 6);
     let q = 0;
     // x then z is the left-handed order of the strip's u then v: wound the other way so the faces look up
-    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = i * (nz + 1) + j, b = a + nz + 1; idx[q++] = a; idx[q++] = a + 1; idx[q++] = b; idx[q++] = a + 1; idx[q++] = b + 1; idx[q++] = b; }
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { if (!quad(i, j)) continue; const a = i * (nz + 1) + j, b = a + nz + 1, A = id[a], A1 = id[a + 1], B = id[b], B1 = id[b + 1]; idx[q++] = A; idx[q++] = A1; idx[q++] = B; idx[q++] = A1; idx[q++] = B1; idx[q++] = B; }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('aPav', new THREE.BufferAttribute(pav, 4));
