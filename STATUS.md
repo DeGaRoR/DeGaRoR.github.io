@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-10T01:21:36Z
+# WORKER-1 status, 2026-12-10T01:41:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - reds-e04-1 since 01:16:58Z
 - last progress: 
-- gate lines so far: 1
+- gate lines so far: 2
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -17,6 +17,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
 - garage-phone-4-base  ref=2d9accb9d71b6877e132ac98b7af64c7ed79b0a4
+- afb39-r2  ref=0782c4c057fab89314fa25a1b44888b347530616
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
