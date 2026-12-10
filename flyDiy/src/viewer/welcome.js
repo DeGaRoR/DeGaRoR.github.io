@@ -626,6 +626,12 @@
   // whole: the phone's garage, the studio with no world behind it (GATE CTXRESTORE, WS-051) - there it goes as before.
   const glComesBack = () => { try { return !!(W.PROFILE && W.PROFILE.is('room', 'studio') && !W.WORLD); } catch (e) { return false; } };
   const inFlight = () => { try { const h = W.FLYDIY_HOLDS && W.FLYDIY_HOLDS(); return !!(h && !h.inGarage); } catch (e) { return false; } };
+  const loading = () => { try { return !!(W.BOOT && W.BOOT.state !== 'gone'); } catch (e) { return false; } };
+  // A SECOND LOSS SOON AFTER THE RELOAD (A0): the same reload again would only go round, so the lighter preset is then the button.
+  // The tab remembers its last loss (sessionStorage outlives a reload), read once here: two losses of one page are not a reload
+  const GLAGAIN = 'flydiy.gl.at', AGAIN_MS = 15 * 60e3;
+  let lostAt0 = 0; try { lostAt0 = +W.sessionStorage.getItem(GLAGAIN) || 0; } catch (e) {}
+  let holdT = null;
   // the flight held as the player's own Pause holds it (back_guard.js's way): nothing flies on, or crashes, under the message
   const holdGame = () => {
     try { const b = W.document.getElementById('bPause'); if (b && !b.hidden && !b.classList.contains('on')) b.click(); } catch (e) {}
@@ -639,20 +645,24 @@
   };
   const lostMsg = () => {
     const back = glComesBack();
-    if (!back) holdGame();
+    const again2 = lostAt0 > 0 && Date.now() - lostAt0 < AGAIN_MS;
+    try { W.sessionStorage.setItem(GLAGAIN, String(Date.now())); } catch (e) {}
+    // held again twice a second: lost while the world loads, the flight begins later, under the message
+    if (!back) { holdGame(); if (!holdT && W.setInterval) holdT = W.setInterval(holdGame, 500); }
     if (W.document.getElementById('welcome') && !W.FLIGHT_PROBE) return;   // a start screen, nothing built yet
     const { card } = open();
     const g = (W.GFX && W.GFX.get && W.GFX.get()) || {}, at = ORDER.indexOf(ORDER.indexOf(g.preset) >= 0 ? g.preset : g.build), lighter = at > 0 ? ORDER[at - 1] : null;
     card.appendChild(el('h1', null, 'The graphics card stopped drawing'));
     card.appendChild(el('p', null, 'The browser took the graphics card away from the game, often because its memory ran out. The world cannot be drawn any more: reload the game to go on.'));
-    card.appendChild(el('p', null, inFlight() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane is saved as you left it.'));
+    card.appendChild(el('p', null, inFlight() && !loading() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane and your progress are saved.'));
+    if (again2 && lighter) card.appendChild(el('p', null, 'It happened again soon after a reload. Lighter graphics use less of the card’s memory.'));
     const foot = el('div', 'wfoot');
-    const again = el('button', 'wplay', 'Reload the game'); again.type = 'button';
-    again.onclick = () => reloadGame(null);
-    foot.appendChild(again);
-    if (lighter) { const less = el('button', 'wlink', 'reload on lighter graphics (' + (LABEL[lighter] || lighter) + ')'); less.type = 'button'; less.onclick = () => reloadGame(lighter); foot.appendChild(less); }
+    const button = (cls, text, preset) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = () => reloadGame(preset); foot.appendChild(b); return b; };
+    const name = lighter && (LABEL[lighter] || lighter);
+    const main = again2 && lighter ? button('wplay', 'Reload on lighter graphics (' + name + ')', lighter) : button('wplay', 'Reload the game', null);
+    if (lighter) { if (again2) button('wlink', 'reload as it is', null); else button('wlink', 'reload on lighter graphics (' + name + ')', lighter); }
     card.appendChild(foot);
-    try { again.focus(); } catch (e) {}
+    try { main.focus(); } catch (e) {}
   };
   const isGameCanvas = t => !!(t && t.isConnected && (t.id === 'c' || (W.FLYDIY_RENDERER && W.FLYDIY_RENDERER.domElement === t)));
 
