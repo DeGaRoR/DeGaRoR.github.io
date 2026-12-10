@@ -631,3 +631,6 @@ BATTERY: PASS
 [master] wall             145.6 s  (jobs 2)
 [master] 
 [master] BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T00:55:24Z
+=== CMD 2026-12-10T00:55:24Z: git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-m-a0-h133a; true
+=== CMD exit=0 2026-12-10T00:55:28Z

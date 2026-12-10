@@ -43,6 +43,7 @@ GATE STORY: PASS
 GATE PAGERIG: PASS
 === CMD 2026-12-10T00:47:48Z: echo "##### MASTER CONTROL 5802d55cc (built): CONTRACTS,ENGCONFIG,BENCH"; M=/workspace/wt-m-a0-h133a; { [ -d $M/flyDiy ] || { git -C /workspace/DeGaRoR.github.io worktree prune; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $M 5802d55cc067691ab543b9521081d228eaad715d; }; } && cd $M/flyDiy && sed 's/^/[master] /' < <(node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=CONTRACTS,ENGCONFIG,BENCH 2>&1) ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
 === CMD 2026-12-10T00:52:56Z: echo "##### MASTER CONTROL 5802d55cc (built): JOINPARITY,SKINMAT,LIVERY"; M=/workspace/wt-m-a0-h133a; { [ -d $M/flyDiy ] || { git -C /workspace/DeGaRoR.github.io worktree prune; git -C /workspace/DeGaRoR.github.io worktree add -q --detach $M 5802d55cc067691ab543b9521081d228eaad715d; }; } && cd $M/flyDiy && sed 's/^/[master] /' < <(node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=JOINPARITY,SKINMAT,LIVERY 2>&1) ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-h133a
+=== CMD 2026-12-10T00:55:24Z: git -C /workspace/DeGaRoR.github.io worktree remove --force /workspace/wt-m-a0-h133a; true
 
 # parsed table (ID STATUS | first failing line)
 LIVERYREACH PASS
@@ -83,3 +84,31 @@ BATTERY: FAIL — never deliver red.
 BATTERY: PASS
 === CMD exit=0 2026-12-10T00:47:48Z
 === CMD exit=0 2026-12-10T00:52:56Z
+=== CMD exit=0 2026-12-10T00:55:24Z
+=== CMD exit=0 2026-12-10T00:55:28Z
+
+# master control 5802d55cc (CONTRACTS,ENGCONFIG,BENCH,JOINPARITY,SKINMAT,LIVERY), verbatim with a [master] prefix; the rows above are f5dc4f720
+[master] GATE BENCH: PASS
+[master] GATE CONTRACTS: PASS
+[master]   FAIL  quad level: never wings-level on the downwind
+[master]   FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+[master]   FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+[master]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+[master]   FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+[master]   FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+[master]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[master] FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+[master] GATE ENGCONFIG: FAIL
+[master] BENCH     PASS   102.2 s
+[master] CONTRACTS PASS    56.8 s
+[master] ENGCONFIG FAIL   292.1 s
+[master] GATE SKINMAT: PASS
+[master] GATE LIVERY: PASS
+[master] FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+[master] FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+[master] FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+[master] FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+[master] GATE JOINPARITY: 4 FAIL
+[master] SKINMAT   PASS     3.9 s
+[master] LIVERY    PASS    25.3 s
+[master] JOINPARITY FAIL   145.6 s
