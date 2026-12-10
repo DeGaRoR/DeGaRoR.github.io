@@ -290,6 +290,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // body, the engine off its mount, the wing off the cabin). Read only by the damage layer (30_solver.js, behind
   // params.damage); zero cost to anything else. dmgGroups (returned) is the group table.
   const dmgGroups = [], dmgGrpKey = {}, dmgSib = [], dmgIso = [];   // dmgIso: G2361, the nose mount's isolators
+  const dmgTop = [];                // DMG-SETTLE-2: the spar nodes' height under the wing's drawn top (parts.dmg.top)
   const dmgLump = [];               // G2367: a wing nacelle's fans over its bay (parts.dmg.lump: lumped stand-ins, no Euler)
   const dmgRootZ = [];                                   // per plane: the wing roots' |z| (a root node is a root fitting's)
   const dmgCovered = !(S.fuselage && S.fuselage.covering === 'open');
@@ -1534,12 +1535,13 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     const cF = [rootF, ...WF], cR = [rootR, ...WR];
     // DMG-SETTLE-2 (10 Dec, * Deform): THE WING'S TOP, FOR A WING ON ITS BACK. The spar nodes stand on the section's chord
     // line, the drawn top its upper ordinate over them (the Cub's 1.6 m chord: ~16 cm): upside down, a wing lay on its nodes
-    // with its top in the ground. `su` (m) is that ordinate at the spar, on the drawn chord; `sc` the other spar's node at the
-    // station and `sq` the same spar's next station out and in - the wing's own normal there (30_solver SUH: the contact
-    // meets the top only where the normal points down). Nothing else reads them
+    // with its top in the ground. parts.dmg.top, a row a spar node: [node, that ordinate at the spar on the drawn chord (m),
+    // the other spar's node at the station, the same spar's next stations out and in] - the last two the wing's own normal
+    // there (30_solver SUH: the contact meets the top only where the normal points down). A table, not fields on the nodes:
+    // the nodes are what they were, to the byte
     for (const [a, b, xs] of [[cF, cR, sparFront], [cR, cF, sparRear]]) for (let i = 0; i < a.length; i++) {
       const h = upAt(xs) * chordAt(i === 0 ? zRoot : zs[i - 1]);
-      if (h > 1e-3) { const nd = nodes[a[i]]; nd.su = +h.toFixed(4); nd.sc = b[i]; nd.sq = [a[i + 1], a[i - 1]].filter(q => q != null); }
+      if (h > 1e-3) dmgTop.push([a[i], +h.toFixed(4), b[i], [a[i + 1], a[i - 1]].filter(q => q != null)]);
     }
     for (let i = 0; i < zs.length; i++) {
       B(cF[i], cF[i + 1], 'wing', 0, 0, 0, SPAR); B(cR[i], cR[i + 1], 'wing', 0, 0, 0, SPAR);   // the spars (BIPLANE-SIZING)
@@ -4932,6 +4934,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     part: nodes.map((_, i) => dmgPart(i).p), supp: dmgSupp, iso: dmgIso, lump: dmgLump,
     // G2040 (DMG-FABRIC): the covered panels (cover() above), for the solver's cover ties
     cover: coverPan };
+  parts.dmg.top = dmgTop;
   return { nodes, beams, refs, parts, clusters };
 }
 

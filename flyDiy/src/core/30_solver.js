@@ -639,23 +639,22 @@ function makeSim(def, world) {
     for (const C of clusters) if (!C.off) { const r0 = ufFind(C.idx[0]); for (const i of C.idx) { const x = ufFind(i); if (x !== r0) ufP[x] = r0; } }
     return ufFind;
   }
-  // DMG-SETTLE-2 (10 Dec, * Deform): A WING ON ITS BACK LIES ON ITS TOP. 61_gen_frame's `su`: a spar node's height under the
-  // drawn top, along the wing's normal u there (the cross of the way to the other spar's node `sc` and to the next station
-  // `sq`, its sign the built pose's: up). Where u points DOWN the ground meets p + su u, not p; right way up nothing changes,
+  // DMG-SETTLE-2 (10 Dec, * Deform): A WING ON ITS BACK LIES ON ITS TOP. 61_gen_frame's parts.dmg.top: a spar node's height h
+  // under the drawn top, along the wing's normal u there (the cross of the way to the other spar's node and to the next
+  // station, its sign the built pose's: up). Where u points DOWN the ground meets p + h u, not p; right way up nothing changes,
   // to the bit. The push at that point is shared by the three nodes u is read off (its virtual work: momentum kept, and
   // turning the panel over costs what lifting it does). SUH the height in use: 0 on every other node, and for good (to the
   // reset) once no station of its own piece is left to read u off
-  const SUN = []; for (let i = 0; i < n; i++) if (def.nodes[i].su > 0 && def.nodes[i].sq && def.nodes[i].sq.length) SUN.push(i);
+  const SUN = ((def.parts && def.parts.dmg && def.parts.dmg.top) || []).filter(T => T[3].length);
   const SUH = new Float64Array(n), SUC = new Int32Array(n), SUQ = new Int32Array(n), SUG = new Float64Array(n);
   const _su = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // u, the two ways c and s, 1 / |c x s| signed
   function supRefs(fd) {
-    for (const i of SUN) {
-      const nd = def.nodes[i];
-      if (fd === null) SUH[i] = nd.su; else if (SUH[i] === 0) continue;
-      const q = fd === null ? nd.sq[0] : fd(nd.sc) !== fd(i) ? undefined : fd(SUQ[i]) === fd(i) ? SUQ[i] : nd.sq.find(k => fd(k) === fd(i));
+    for (const [i, h, o, sq] of SUN) {
+      if (fd === null) SUH[i] = h; else if (SUH[i] === 0) continue;
+      const q = fd === null ? sq[0] : fd(o) !== fd(i) ? undefined : fd(SUQ[i]) === fd(i) ? SUQ[i] : sq.find(k => fd(k) === fd(i));
       if (q === undefined) { SUH[i] = 0; continue; }
-      const a = nd.p, b = def.nodes[nd.sc].p, c = def.nodes[q].p;
-      SUC[i] = nd.sc; SUQ[i] = q;
+      const a = def.nodes[i].p, b = def.nodes[o].p, c = def.nodes[q].p;
+      SUC[i] = o; SUQ[i] = q;
       SUG[i] = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) >= 0 ? 1 : -1;
     }
   }
