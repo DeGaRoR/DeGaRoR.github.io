@@ -14,3 +14,5 @@
     ok     Chinook-alike: full stop inside 700 s
     1 archetypes flown, 0 skipped with reasons (the backlog above)
   GATE ARCHETYPES: PASS
+## step 5/5: cd flyDiy && node --max-old-space-size=6144 tools/run_gates.js --no-build --verbose --jobs=2 --only=ARCHETYPES   [exit running]
+  NO VERDICT ARCHETYPES (still running)
