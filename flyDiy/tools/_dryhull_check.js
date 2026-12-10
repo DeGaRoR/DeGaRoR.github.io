@@ -17,7 +17,13 @@
 //               reference, not the table: no water point outside the drawn skin by more than 5 mm is dropped. Rows 1-3 read
 //               the mask's own table, so they could not see that its straight V passed the fluted bottom by 29 cm (the
 //               backdrop beside the nose wheel). Its control: the same cut with that V put back must fail
-//   7. RULES    the shader declares the uniforms at DRY_N and discards on wDryIn(vWP); app.js feeds the flown hull
+//   7. CABIN    (WS-181 (b), 10 Dec) on real waterplanes - heel -6 / 0 / 6 deg, trim -6 .. 6, every depth - seen by the pilot's
+//               eye: no film of water left over the drawn bottom in the cabin (<= 40 cm2; the belly is the floor beside the
+//               boards). Row 6 alone passed a shape that left a patch in the footwell at 6 deg of heel (the GPU stills of
+//               10 Dec, ebfa98799). And on the same planes, from outside, no hole in the sea over 40 cm2. Its control: the
+//               outside eye's margin read in the cabin must show the film
+//   8. PLAIN V  the same hull with its ridges taken out of the table keeps the straight V keel -> chine
+//   9. RULES    the shader declares the uniforms at DRY_N and discards on wDryIn(vWP); app.js feeds the flown hull
 //
 //   node tools/_dryhull_check.js [--verbose]   -> "GATE DRYHULL: PASS|FAIL", exit 1 on FAIL
 'use strict';
@@ -175,18 +181,57 @@ console.log('\n6. THE DRAWN SKIN');
     const old = read(); W.dry.R.set(keep);
     verdict(old.n > 100, `CONTROL: the straight V of hotfix 56 put back drops ${old.n} points of sea outside the skin, the worst by ${old.worst ? f(old.worst[3] * 1000, 0) : 0} mm - this row sees it`);
     verdict(rows.some(r => r.zr == null) && rows.some(r => r.zr != null), 'the table keeps its bow rows without a ridge (the mask fills them in its own copy, the hydro\'s table is untouched)');
+
+    console.log('\n7. THE CABIN ON REAL WATERPLANES');
+    {
+      const D = Math.PI / 180, XS = [], ZS = [], EYE = toWorld(p0, [-1.0, 0.8, 0.25]);
+      for (let x = x0 + 0.03; x < x1 - 0.02; x += 0.02) XS.push(x);
+      for (let z = -0.6399; z < 0.65; z += 0.02) ZS.push(z);
+      const SEC = XS.map(x => { const seg = cut(best.z0 - x + 1e-5).map(q => [q[0], q[1] - best.y0, q[2], q[3] - best.y0]); return { seg, b: ZS.map(z => bottomAt(seg, Math.abs(z))) }; });
+      const planes = (eyeIn, heels) => { let film = [0], hole = [0], wet = 0;
+        for (const heel of heels) for (const trim of [-6, -3, 0, 3, 6]) for (let h = 0.12; h <= 0.361; h += 0.04) {
+          let a = 0, o = 0; const th = Math.tan(heel * D), tt = Math.tan(trim * D);
+          for (let i = 0; i < XS.length; i++) for (let j = 0; j < ZS.length; j++) {
+            const x = XS[i], z = ZS[j], y = h + th * z + tt * x, b = SEC[i].b[j]; if (y > 0.46) continue;
+            const w = toWorld(p0, [x, y, z]);
+            if (x > x0 + 0.24 && x < -0.3 && Number.isFinite(b) && y > b + 0.002 && Math.abs(z) < wideAt(SEC[i].seg, y) - 0.035) { wet++; if (!W.hullMaskAt(w[0], w[1], w[2], eyeIn)) a += 4; }
+            if ((!Number.isFinite(b) || y < b - 0.001) && W.hullMaskAt(w[0], w[1], w[2])) o += 4;
+          }
+          if (a > film[0]) film = [a, heel, trim, h]; if (o > hole[0]) hole = [o, heel, trim, h];
+        } return { film, hole, wet }; };
+      const say = q => q[0] + ' cm2' + (q[0] ? ' at heel ' + q[1] + ' trim ' + q[2] + ' depth ' + f(q[3], 2) : '');
+      for (const [tag, heels] of [['heeled 6 deg to one side', [6]], ['heeled 6 deg to the other', [-6]], ['level', [0]]]) {
+        const r = planes(EYE, heels);
+        verdict(r.wet > 1000 && r.film[0] <= 40, `${tag}: the cabin's bottom is dry to the pilot's eye, the worst film ${say(r.film)} (<= 40; ${r.wet} points)`);
+        verdict(r.hole[0] <= 40, `${tag}: no hole in the sea from outside, the worst ${say(r.hole)} (<= 40)`);
+      }
+      const c = planes(undefined, [6]);
+      verdict(c.film[0] > 100, `CONTROL: with the outside eye's margin the cabin shows a film of ${say(c.film)} - this row sees it`);
+    }
+
+    console.log('\n8. A PLAIN V (the ridges taken out of the table)');
+    {
+      const bare = rs => rs.map(r => { const q = Object.assign({}, r); delete q.zr; delete q.yr; return q; }), V = { F: bare(rec.P.table.F), A: bare(rec.P.table.A) };
+      W.setHullMask('craft', V, T, Q, p0);
+      const S = W.dry.S; let n = 0, out = 0, inn = 0, dry = 0;
+      for (let i = 1; i < W.DRY_N - 1; i++) { const x = W.dry.x0 + i / W.dry.idx + 1e-6, yk = S[i * 4], yc = S[i * 4 + 1], b = S[i * 4 + 3];
+        for (let z = 0; z < b - 0.03; z += 0.02) for (let y = yk - 0.05; y < yc + 0.1; y += 0.005) { const d = y - (yk + (yc - yk) * z / b), w = toWorld(p0, [x, y, z]), m = W.hullMaskAt(w[0], w[1], w[2]); n++; if (m && d < 0) out++; if (d > 0.02 && y > yk + 0.001) { inn++; if (m) dry++; } } }
+      verdict(out === 0 && inn > 100 && dry === inn, `the bottom is the straight V: ${out} of ${n} points under it dropped, ${dry} of ${inn} over it by 20 mm dropped`);
+    }
     W.setHullMask('craft', null);
   }
 }
 
-console.log('\n7. RULES');
+console.log('\n9. RULES');
 {
   const ws = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'water.js'), 'utf8');
   const app = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
   const N = W.DRY_N;
   verdict(W.GLSL.frag.includes(`uniform mat4 uWDryM; uniform vec4 uWDryS[${N}]; uniform vec4 uWDryB[${N / 4}]; uniform vec4 uWDryR[${N / 2}]; uniform vec4 uWDryG;`), `the fragment declares the dry hull's uniforms at DRY_N ${N}`);
   verdict(W.GLSL.frag.includes(`if (u < 0.0 || u > ${(N - 1).toFixed(1)}) return false;`) && W.GLSL.frag.includes(`min(floor(u), ${(N - 2).toFixed(1)})`) && W.GLSL.frag.includes(`for (int k = 1; k < ${N - 1}; k++)`), 'the shader\'s station range is DRY_N\'s');
-  verdict(W.GLSL.frag.includes('return p.y > yb + 1.5 * uWDryG.w;') && ws.includes('return py > yb + 1.5 * DRY.inset;'), 'the shader and its CPU twin hold the bottom off by the same 1.5 insets');
+  verdict(W.GLSL.frag.includes('return p.y > yb + (aboard ? -1.0 : 0.75) * uWDryG.w;') && ws.includes('return py > yb - rd + (aboard ? -1 : 0.75) * DRY.inset;'), 'the shader and its CPU twin hold the same bottom margins: an inset down for an eye aboard, three quarters of one up from outside');
+  verdict(W.GLSL.frag.includes('yb -= 0.12 * max(r.y - s.x - (s.y - r.y) * r.x / max(s.w - r.x, 1.0e-4), 0.0) * max(1.0 - abs(z - r.x) / max(0.3 * r.x, 1.0e-4), 0.0);') && ws.includes('const rd = 0.12 * Math.max(yr - yk - (yc - yr) * zr / Math.max(b - zr, 1e-4), 0) * Math.max(1 - Math.abs(az - zr) / Math.max(0.3 * zr, 1e-4), 0);'), 'and round the ridge alike');
+  verdict(W.GLSL.frag.includes('abs(e.z) < uWDryS[8].w && e.y > uWDryS[8].x') && ws.includes('Math.abs(ez) < S[8 * 4 + 3] && ey > S[8 * 4]'), 'and call the same eye aboard');
   verdict(ws.includes('if (uWDryG.z > 0.5 && wDryIn(vWP)) discard;'), 'the water pass discards on wDryIn(vWP) (the drawn, displaced point)');
   verdict(/uWDryM: \{ value: new THREE\.Matrix4\(\) \}, uWDryS: \{ value: arr\(16\) \}, uWDryB: \{ value: arr\(4\) \}, uWDryR: \{ value: arr\(8\) \}/.test(ws) && N === 16, 'the uniforms are made at DRY_N');
   verdict(app.includes("WATER.setHullMask('craft', recD.P.table, recD.tetra, recD.tetraLocal, sim.p)") && app.includes("WATER.setHullMask('craft', null)"), 'app.js feeds the flown hull every frame and clears it when there is none');

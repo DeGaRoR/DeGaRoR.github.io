@@ -210,9 +210,12 @@ const WATER = (() => {
     // the hull is dropped: the point in the hull's water frame (32_hydro's: x aft of the step, y up from the step keel, z
     // across; uWDryM = world -> that frame, the hydro's own tetra) against the station table the hull is flown by
     // (spec.gear.hull, resampled to 16 even stations): inside iff the point is OVER THE BOTTOM at its own |z| (keel -> ridge
-    // -> chine, straight lines), under the gunwale and within the topside (chine b -> gunwale bd), less the inset (the bottom 1.5 of it). The
+    // -> chine, straight lines), under the gunwale and within the topside (chine b -> gunwale bd), less the inset. The
     // bottom is read by height at |z|, not by width at y: a fluted bottom's ridge stands over its chine, and one width a
-    // height cannot say that. S: (yk, yc, yd, b); B: bd, four stations a vec4; R: the ridge (zr, yr), two stations a vec4;
+    // height cannot say that. The skin rounds the ridge off: the line is lowered there by a tent 0.3 zr wide, 0.12 of the
+    // ridge's height over the straight chord deep (0 on a plain V). AN EYE ABOARD (over the hull's own plan, above the keel) cannot see the sea under the bottom,
+    // an eye outside hardly the cabin's floor: aboard the bottom line goes one inset DOWN (no film of water on the floor),
+    // outside three quarters of one up (no hole in the sea). S: (yk, yc, yd, b); B: bd, four stations a vec4; R: the ridge (zr, yr), two stations a vec4;
     // G: x0, 1 / dx, on, inset (m). No hull (G.z 0): one compare. setHullMask(); the CPU twin is hullMaskAt (GATE DRYHULL)
     uniform mat4 uWDryM; uniform vec4 uWDryS[16]; uniform vec4 uWDryB[4]; uniform vec4 uWDryR[8]; uniform vec4 uWDryG;
     float wDryBd(int k) {
@@ -241,7 +244,11 @@ const WATER = (() => {
       if (z >= hw - uWDryG.w) return false;
       vec2 r = mix(wDryRg(i), wDryRg(i + 1), t);
       float yb = z < r.x ? mix(s.x, r.y, z / max(r.x, 1.0e-4)) : mix(r.y, s.y, min((z - r.x) / max(s.w - r.x, 1.0e-4), 1.0));
-      return p.y > yb + 1.5 * uWDryG.w;
+      yb -= 0.12 * max(r.y - s.x - (s.y - r.y) * r.x / max(s.w - r.x, 1.0e-4), 0.0) * max(1.0 - abs(z - r.x) / max(0.3 * r.x, 1.0e-4), 0.0);
+      vec3 e = (uWDryM * vec4(cameraPosition, 1.0)).xyz;
+      float ue = (e.x - uWDryG.x) * uWDryG.y;
+      bool aboard = ue > 0.0 && ue < 15.0 && abs(e.z) < uWDryS[8].w && e.y > uWDryS[8].x;
+      return p.y > yb + (aboard ? -1.0 : 0.75) * uWDryG.w;
     }
     #ifdef W_HULL
     uniform sampler2D uWHull; uniform mat4 uWHullVP; uniform vec4 uWHull4;   // G2831: the hull-only capture (x weight, y walk cap, z lod per roughness, w plane)
@@ -1907,7 +1914,7 @@ const WATER = (() => {
   // World -> hull frame is the tetra's own affine map, the one the hydro flies the hull by (tetraCtx), so the mask sits
   // where the water pushes. The table is resampled once per table to DRY_N even stations, raw rows (the gunwale's own bd,
   // not the flown max(b, bd): the drawn ring's). Between stations every number is a straight line. DRY.inset trims the
-  // sides, 1.5 of it the bottom (3 cm: the drawn flute curves up to 11 mm under its straight lines at the bow, GATE DRYHULL 6).
+  // sides; the bottom's margin is the eye's (wDryIn): 0.75 of it up from outside, one down from aboard (GATE DRYHULL 6 and 7).
   // WS-181 (b) (10 Dec): THE BOTTOM IS THE DRAWN ONE, keel -> ridge (zr, yr) -> chine. As a straight V it passed the fluted
   // skin by up to 29 cm, and the sea was dropped OUTSIDE the hull: the backdrop showed beside the nose wheel. The ridge is
   // the row's RAW one (the hydro's fluteP is held under the chine). A row without one, on a table that has them (the
@@ -1916,7 +1923,8 @@ const WATER = (() => {
   const DRY_N = 16, DRY = { owner: null, at: 0, on: false, table: null, S: new Float32Array(DRY_N * 4), B: new Float32Array(DRY_N), R: new Float32Array(DRY_N * 2), x0: 0, idx: 0, inset: 0.02,   // (the inset agreed with * Planes 6 Dec: 2 cm off the table's sides)
     M: new Float64Array(12) };   // M: world -> hull frame, 3 rows of (a b c | t)
   function dryRidged(rows) {   // the rows with a ridge each (above); copies, the table stays as it is
-    const has = rows.filter(r => r.zr != null && r.yr != null && r.b > 1e-4 && r.yc - r.yk > 1e-4);
+    const bM = Math.max(...rows.map(r => r.b || 0));
+    const has = rows.filter(r => r.zr != null && r.yr != null && r.b > 0.1 * bM && r.yc - r.yk > 1e-4);   // (a real section: the bow's tip, 7 mm wide, has a ridge whose proportions say nothing)
     return rows.map(r => {
       if (r.zr != null && r.yr != null) return r;
       let n = null; for (const q of has) if (!n || Math.abs(q.x - r.x) < Math.abs(n.x - r.x)) n = q;
@@ -1987,7 +1995,7 @@ const WATER = (() => {
     for (let j = 0; j < DRY_N / 2; j++) U.uWDryR.value[j].set(DRY.R[j * 4], DRY.R[j * 4 + 1], DRY.R[j * 4 + 2], DRY.R[j * 4 + 3]);
   }
   // the shader's wDryIn on the same packed numbers (GATE DRYHULL): true = this world point's water is dropped
-  function hullMaskAt(x, y, z) {
+  function hullMaskAt(x, y, z, eye) {   // eye: [x, y, z] world, the camera (absent: outside)
     if (!DRY.on) return false;
     const M = DRY.M, px = M[0] * x + M[1] * y + M[2] * z + M[3], py = M[4] * x + M[5] * y + M[6] * z + M[7], pz = M[8] * x + M[9] * y + M[10] * z + M[11];
     const u = (px - DRY.x0) * DRY.idx;
@@ -1999,7 +2007,14 @@ const WATER = (() => {
     if (az >= hw - DRY.inset) return false;
     const R = DRY.R, zr = R[i * 2] + (R[i * 2 + 2] - R[i * 2]) * t, yr = R[i * 2 + 1] + (R[i * 2 + 3] - R[i * 2 + 1]) * t;
     const yb = az < zr ? yk + (yr - yk) * az / Math.max(zr, 1e-4) : yr + (yc - yr) * Math.min((az - zr) / Math.max(b - zr, 1e-4), 1);
-    return py > yb + 1.5 * DRY.inset;
+    const rd = 0.12 * Math.max(yr - yk - (yc - yr) * zr / Math.max(b - zr, 1e-4), 0) * Math.max(1 - Math.abs(az - zr) / Math.max(0.3 * zr, 1e-4), 0);   // the rounded ridge
+    let aboard = false;
+    if (eye) {
+      const ex = M[0] * eye[0] + M[1] * eye[1] + M[2] * eye[2] + M[3], ey = M[4] * eye[0] + M[5] * eye[1] + M[6] * eye[2] + M[7], ez = M[8] * eye[0] + M[9] * eye[1] + M[10] * eye[2] + M[11];
+      const ue = (ex - DRY.x0) * DRY.idx;
+      aboard = ue > 0 && ue < DRY_N - 1 && Math.abs(ez) < S[8 * 4 + 3] && ey > S[8 * 4];
+    }
+    return py > yb - rd + (aboard ? -1 : 0.75) * DRY.inset;
   }
   // THE INTERACTION SLOT (H7 writes it): a world-locked texture over [x0, x0+size] x [z0, z0+size];
   // RG = slope over [-2, 2] (0.5 = flat), B = foam, A unused. Linear, clamped, no mips.
