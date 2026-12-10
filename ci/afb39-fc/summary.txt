@@ -3,6 +3,7 @@ base build exit: 0
 base framecost exit: 1 (356 s, 12:54:47)
 new build exit: 0
 new framecost exit: 1 (421 s, 13:02:21)
+compare exit: 0
 
 == framecost_base.txt
 GATE FRAMECOST
@@ -55,4 +56,6 @@ GATE FRAMECOST
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 GATE FRAMECOST: FAIL (24)
+
+== fc_compare.txt
 

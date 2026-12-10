@@ -8,3 +8,5 @@ node: v22.23.5
 base: cd /workspace/wt-fcb && node --max-old-space-size=6000 flyDiy/tools/build.js; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/afb39-fc/fc_base.json > ci/afb39-fc/framecost_base.txt 2>&1
 out: claude/ci-results-afb39-fc (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 new: cd /workspace/wt-fcn && node --max-old-space-size=6000 flyDiy/tools/build.js; node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/afb39-fc/fc_new.json > ci/afb39-fc/framecost_new.txt 2>&1
+compare: cd wt-fcn && node flyDiy/tools/_framecost_check.js --compare ci/afb39-fc/fc_base.json ci/afb39-fc/fc_new.json > ci/afb39-fc/fc_compare.txt 2>&1
+end: 2026-12-10T13:02:24Z
