@@ -33,3 +33,4 @@ BETA FAIL
      master FAIL   FAIL BETA: the normal garage booted and the probe ran  ([ 183.8 s] FAIL the page crashed waiting for the garage | PLANE_SHOT {"ok":false,"code":1,"builds":[],"errors":[],"fails":[{"code":1,"why":"the page crashed waiting for the garage"}],"t":{"all":186.3},"dialogs":[]})
      master FAIL   FAIL BETA: the ?beta=0 garage booted and the probe ran  ([ 116.2 s] FAIL the page crashed waiting for the garage | PLANE_SHOT {"ok":false,"code":1,"builds":[],"errors":[],"fails":[{"code":1,"why":"the page crashed waiting for the garage"}],"t":{"all":119.1},"dialogs":[]})
 UISMOKE PASS
+STORAGE PASS
