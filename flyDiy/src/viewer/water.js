@@ -1222,6 +1222,8 @@ const WATER = (() => {
     //     reads a capture through the capture's own view-projection (uWMirrorVP), so a kept one stays in place; the ripples are the
     //     water's shader's (perturb), at every frame. Low over the water one frame's move is over the limit: every frame, as today
     //   lean (?mirlean=1): a lake's / a bay's capture above leanAgl m leaves the cover ring and the grass out, as the sea ring's does
+    //   rect (?mirrect=1): a LAKE's capture draws only what its water can read (mirrorRect below); none of that water in view: no capture
+    rect: false, rectPad: 48, rectArea: 1, rectN: 0, rectNone: 0, rectLakes: 0, rectPx: null,
     pace: false, paceK: 0.005, paceMax: 4, paceN: 0, kept: 0, lean: false, leanAgl: 150, leaned: 0,
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
@@ -1234,7 +1236,8 @@ const WATER = (() => {
   { const S = typeof location !== 'undefined' ? (location.search || '') : '';
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
-    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); }
+    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S);
+    MIR.rect = /[?&]mirrect=1(?:&|$)/.test(S); }
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
   if (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.onPre) LIGHT_RIG.onPre(() => { MIR.last = null; });
   const mirrorTmp = {};
@@ -1348,6 +1351,68 @@ const WATER = (() => {
         for (let r = 10; r <= MIR.ringIn && r < wd; r += 10) if (!isLand(eye.x + dx * r, eye.z + dz * r) && onPlane(eye.x + dx * r, eye.z + dz * r)) { wd = r; break; } } }
     ringTmp.at = [eye.x, eye.z]; ringTmp.t = now; MIR.landD = best; MIR.waterD = wd;
     return best;
+  }
+  // THE PART OF A LAKE'S CAPTURE THE WATER READS (PERF-LEAD, 10 Dec 2026, ?mirrect=1; A0 and the GPU run of that morning: two small
+  // ponds at w15 drew the scene a second time, 11-13 ms of an RTX 3080 of 35-41). The user's rule of 20 Oct stands: lakes keep the
+  // full mirror, grass and cover in it. So nothing is left out that the water could show:
+  //   - a water pixel reads the capture where its own point projects, moved along the water by the slope's walk, MIR.perturb of the
+  //     view distance at most, and only if its surface is within 3 m of the capture's plane (the shader's mPlane);
+  //   - so the lakes on that plane, cut to the capture's frustum opened by the walk, each corner widened by the walk, give a
+  //     rectangle of the capture outside which no texel is read (+ MIR.rectPad texels for the mips the roughness reads).
+  // THE CAMERA DOES NOT CHANGE: the scene is culled against that rectangle and drawn with the capture's own projection, scissored -
+  // the texels inside are the ones drawn today (a narrower viewport squeezed the clouds' full-screen quad and every size in pixels).
+  // setLakes(quads, other): the drawn lakes' boxes (render_world lakeQuads); other: some water is drawn that is not in them - no cut
+  const LK = { quads: null, other: false };
+  function setLakes(quads, other) { LK.quads = quads && quads.length ? quads : null; LK.other = !!other; }
+  const rectTmp = {};
+  // mirrorRect(THREE, mc, eye, waterY, w, h): [x0, y0, x1, y1] in the capture's texels (y up), null = the whole capture, false = no water to read it
+  function mirrorRect(THREE, mc, eye, waterY, w, h) {
+    if (!LK.quads || LK.other || !(Math.abs(waterY - MIR.seaY) > 3.5)) return null;   // (the sea's surface reads this plane too: everything)
+    const P = mc.projectionMatrix.elements, V = mc.matrixWorldInverse.elements, Tx = 1 / P[0], Ty = 1 / P[5], K = MIR.perturb * 1.07;
+    // a point off the frustum walks into it by asin(K) at most: in x's angle by more the further it is off the axis in y, and the reverse
+    const open = (T, O) => Math.tan(Math.min(1.35, Math.atan(T) + Math.asin(Math.min(0.95, K * Math.sqrt(1 + O * O)))));
+    const Kx = open(Tx, Ty * 1.5), Ky = open(Ty, Tx * 1.5);
+    if (!(Kx > 0 && Ky > 0) || K * Math.sqrt(1 + Kx * Kx + Ky * Ky) > 0.9) return null;   // a lens too wide for the bound below: everything
+    const vs = (x, y, z) => [V[0] * x + V[4] * y + V[8] * z + V[12], V[1] * x + V[5] * y + V[9] * z + V[13], -(V[2] * x + V[6] * y + V[10] * z + V[14]), x, z];   // right, up, ahead, world x, world z
+    const planes = rectTmp.p || (rectTmp.p = [p => p[2] - 0.05, null, null, null, null]);
+    planes[1] = p => Kx * p[2] - p[0]; planes[2] = p => Kx * p[2] + p[0]; planes[3] = p => Ky * p[2] - p[1]; planes[4] = p => Ky * p[2] + p[1];
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, n = 0;
+    for (const L of LK.quads) {
+      if (Math.abs(L.y - waterY) >= 3) continue;
+      let poly = [vs(L.x0, L.y, L.z0), vs(L.x1, L.y, L.z0), vs(L.x1, L.y, L.z1), vs(L.x0, L.y, L.z1)];
+      for (const f of planes) {
+        const out = [];
+        for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], da = f(a), db = f(b);
+          if (da >= 0) out.push(a);
+          if ((da >= 0) !== (db >= 0)) { const t = da / (da - db); out.push(a.map((v, k) => v + (b[k] - v) * t)); } }
+        poly = out; if (!poly.length) break;
+      }
+      if (!poly.length) continue;
+      // each corner widened by the walk's circle (a 12-gon round it): the distance is convex, so the corners' circles hold every point's
+      let hit = false, a0 = Infinity, b0 = Infinity, a1 = -Infinity, b1 = -Infinity;
+      for (const p of poly) { const r = K * Math.hypot(p[3] - eye.x, L.y - eye.y, p[4] - eye.z) / Math.cos(Math.PI / 12);
+        for (let k = 0; k < 12; k++) { const c = vs(p[3] + r * Math.cos(k * Math.PI / 6), L.y, p[4] + r * Math.sin(k * Math.PI / 6));
+          if (!(c[2] > 1e-3)) return null;
+          const u = c[0] / c[2] / Tx, v = c[1] / c[2] / Ty; a0 = Math.min(a0, u); a1 = Math.max(a1, u); b0 = Math.min(b0, v); b1 = Math.max(b1, v); hit = true; } }
+      if (!hit || a0 >= 1 || a1 <= -1 || b0 >= 1 || b1 <= -1) continue;
+      n++; x0 = Math.min(x0, a0); x1 = Math.max(x1, a1); y0 = Math.min(y0, b0); y1 = Math.max(y1, b1);
+    }
+    MIR.rectLakes = n;
+    if (!n) return false;
+    if (U && U.uWStretch && U.uWStretch.value > 0) { y0 = -1; y1 = 1; }   // (NIGHT-SHINE reads up and down the capture: every row)
+    const px = (v, s) => Math.round((Math.max(-1, Math.min(1, v)) * 0.5 + 0.5) * s), pad = MIR.rectPad;
+    return [Math.max(0, px(x0, w) - pad), Math.max(0, px(y0, h) - pad), Math.min(w, px(x1, w) + pad), Math.min(h, px(y1, h) + pad)];
+  }
+  // rectCull(THREE, mc, r, w, h): mc's projection made the rectangle's for three's CULLING alone - x and y mapped from the rectangle to
+  // the whole frame, z and w untouched (the sort's depths, the oblique near plane). The object it returns goes LAST in the scene: three
+  // walks the children in order, culling each, and asks a LOD for its update(camera) on the way - the last one gives the projection back
+  function rectCull(THREE, mc, r, w, h) {
+    const full = rectTmp.full || (rectTmp.full = new THREE.Matrix4()), e = mc.projectionMatrix.elements; full.copy(mc.projectionMatrix);
+    const cx = (r[0] + r[2]) / w - 1, cy = (r[1] + r[3]) / h - 1, sx = w / (r[2] - r[0]), sy = h / (r[3] - r[1]);
+    for (let c = 0; c < 16; c += 4) { e[c] = (e[c] - cx * e[c + 3]) * sx; e[c + 1] = (e[c + 1] - cy * e[c + 3]) * sy; }
+    let o = rectTmp.o; if (!o) { o = rectTmp.o = new THREE.Object3D(); o.name = 'mirrorRectEnd'; o.isLOD = true; o.autoUpdate = true; }
+    o.update = cam => { if (cam === mc) mc.projectionMatrix.copy(full); };
+    return o;
   }
   // ringHorizon(THREE, camera, pos, waterY): the NDC y of the water plane's horizon across the frame (left / centre / right), Infinity
   // when the view looks straight down (no horizon in frame)
@@ -1482,6 +1547,11 @@ const WATER = (() => {
     mc.fov = 360 / Math.PI * Math.atan(tv * G); mc.aspect = camera.aspect; mc.near = camera.near; mc.far = camera.far;
     const margin = Math.min(Math.atan(tv * G) - Math.atan(tv), Math.atan(th * G) - Math.atan(th));
     mc.updateProjectionMatrix(); mc.updateMatrixWorld(true);
+    // (?mirrect) the part of a lake's capture its water reads; no water to read it: the uniforms as a capture leaves them, and no capture
+    let rect = MIR.rect && lake ? mirrorRect(THREE, mc, pos, waterY, w, h) : null;
+    if (rect === false) { MIR.rectNone++; MIR.last = null; MIR.on = true; U.uWMirror4.value.set(MIR.w, MIR.perturb, MIR.lod, waterY); U.uWRes.value.set(size.x, size.y); return false; }
+    MIR.rectArea = rect ? (rect[2] - rect[0]) * (rect[3] - rect[1]) / (w * h) : 1; MIR.rectPx = rect;
+    if (rect && MIR.rectArea > 0.95) rect = null;
     // the capture: the water's own material, the spray's and the sky dome hidden; the shadow maps reused
     const hidden = [];
     for (const m of (opts.hideMaterials || [])) if (m && m.visible !== false) { m.visible = false; hidden.push(m); }
@@ -1569,8 +1639,11 @@ const WATER = (() => {
         if (rows < h) { MIR.rt.scissor.set(0, 0, w, rows); MIR.rt.scissorTest = true; renderer.setRenderTarget(MIR.rt); sc = true; MIR.rows = rows / h; }   // (the TARGET's scissor: three applies it on binding)
       }
     }
+    let rEnd = null;
+    if (rect) { MIR.rt.scissor.set(rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]); MIR.rt.scissorTest = true; renderer.setRenderTarget(MIR.rt); sc = true; MIR.rectN++;
+      rEnd = rectCull(THREE, mc, rect, w, h); scene.add(rEnd); }
     MIR.capturing = true;
-    try { renderer.render(scene, mc); } finally { MIR.capturing = false; for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    try { renderer.render(scene, mc); } finally { MIR.capturing = false; if (rEnd) { rEnd.update(mc); scene.remove(rEnd); } for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.captures++; MIR.paceN = 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
@@ -2124,7 +2197,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, mirrorRect, rectCull, setLakes, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;

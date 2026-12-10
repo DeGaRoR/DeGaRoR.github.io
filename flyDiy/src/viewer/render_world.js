@@ -4242,6 +4242,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (typeof WATER !== 'undefined' && WATER.watch) WATER.watch(wm, renderer);   // G2830 (as the lakes')
         scene.add(wm);
       }
+      if (typeof WATER !== 'undefined' && WATER.setLakes) WATER.setLakes(lakeQuads, idx.length > 0);   // (?mirrect: the lakes a mirror's capture is read by; the ribbons are not in the list)
     }
   }
 
