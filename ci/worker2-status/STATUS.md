@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 12:57Z
+# WORKER-2 status, 2026-12-10 13:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **pilot-t4rest**, started 12:34Z: early: GH_HOME_p9 and GH_HOME_m have ended, 2026-12-10T12:43:28Z:; CW_m: RUNNING; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: RUNNING; GH_w3_p9: RUNNING; TILE: RUNNING
 - **fleet-jet**, started 12:34Z: step 1: exit 0 (a scratch script, no GATE line); 'done' seen
-- **ws181b-3**, started 12:34Z: build: 912120b3f (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST built: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T12:50:49Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -44,6 +43,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws181b-3 | 13:01 | end | build: 912120b3f (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST built: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T12:50:49Z; FRAMECOST master: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T13:01:05Z; FRAMECOST compare: framecost.compare.txt (49 lines) |
 | glloss7 | 12:42 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; STORY PASS; SAVE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
 | glloss6 | 12:12 | dropped |  |
 | fleet-hand | 11:50 | dropped |  |
