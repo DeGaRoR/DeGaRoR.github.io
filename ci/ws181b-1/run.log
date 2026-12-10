@@ -63,3 +63,16 @@ wall               7.4 s  (jobs 4)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T07:39:38Z
+===== 6/7 2026-12-10T07:39:41Z node flyDiy/tools/run_gates.js --no-build --only=WORLDRENDER
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3354 m (dense band 2500 m), near parts' worst wait 18 frames / 83 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+
+──────── summary ────────
+WORLDRENDER PASS    15.3 s
+total             15.3 s
+wall              15.4 s  (jobs 4)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T07:39:57Z
