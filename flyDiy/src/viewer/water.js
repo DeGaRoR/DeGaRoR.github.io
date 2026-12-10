@@ -1331,8 +1331,9 @@ const WATER = (() => {
   // shore falls between its points, and only where the water can read the capture. The share of frames with a hit tells how much there is.
   // ON, quick: 3 hits in a row (a patch as large as the grid's cell hits every frame), or a mean over 0.6. OFF, slow: a mean under 0.08
   // over dotsS, which leaves a wide gap between the two. Both are a dissolve over ownS, captured to its end. After a cut: captured, and
-  // the first 8 answers may say dots. OVER THE WATER (afloat, or flying over it) the switch does nothing
-  const DOTS = { on: true, r: 1, run: 0, n: 0, hits: 0, k: 1, t: 0, v: null, size: null };
+  // the first 8 answers may say dots. OVER THE WATER (the eye or the aeroplane over it: afloat, taxiing along a shore, flying over it) the
+  // switch does nothing, and for 2.5 s after. NO WATER IN THE LAST ANSWER: the grid is not drawn, so a view without any pays nothing
+  const DOTS = { over: false, on: true, r: 1, run: 0, n: 0, hits: 0, k: 1, t: 0, v: null, size: null };
   function dotsReset() { DOTS.on = true; DOTS.r = 1; DOTS.run = DOTS.n = DOTS.hits = 0; DOTS.k = 1; }
   function dotsStep(hit, dt) {
     const D = DOTS, a = 1 - Math.exp(-(dt === undefined ? D.dt || 1 / 30 : dt) / MIR.dotsS); D.r += ((hit ? 1 : 0) - D.r) * a; D.run = hit ? D.run + 1 : 0; D.n++; if (hit) D.hits++;
@@ -1357,7 +1358,7 @@ const WATER = (() => {
   function dotsFrame() {
     const D = DOTS, dt = Math.max(0, Math.min(0.1, MIR.t - D.t)); D.t = MIR.t; D.dt = dt;
     if (!MIR.dots || !DOTS_PROG) { D.k = 1; return true; }
-    if (MIR.waterD === 0) { if (!D.on) { D.on = true; D.r = 1; } }
+    if (D.over || MIR.waterD === 0) { D.on = true; D.r = 1; D.n = 9; }   // (and the mean starts whole when it leaves the water: no flicker along a shore)
     D.k = Math.max(0, Math.min(1, D.k + (D.on ? dt : -dt) / MIR.ownS));
     return D.on || D.k > 0;
   }
@@ -1460,7 +1461,7 @@ const WATER = (() => {
     // fading; OFF the sky. ?wrefl=legacy brings master's old AUTO back for a rig's A/B
     const RING = PROTO.ring && MIR.mode === 'auto';
     if (MIR.mode === 'off') { if (MIR.on && U) { MIR.on = false; U.uWMirror4.value.x = 0; } MIR.w = 0; return false; }
-    const auto = MIR.mode === 'auto', hasUnder = under !== null && under !== undefined && Number.isFinite(under);
+    const auto = MIR.mode === 'auto', hasUnder = under !== null && under !== undefined && Number.isFinite(under); DOTS.over = hasUnder;
     // LEGACY AUTO (master's behaviour until G2839, ?wrefl=legacy): no water under the eye or the CG = the mirror off. THE RING has no
     // such switch: its plane is kept over land (mirrorPlane) and its inland factor dissolves it over the first 150 m
     if (auto && !RING && !hasUnder) { if (MIR.on || MIR.last) mirrorOff(); MIR.w = 0; return false; }
@@ -1817,7 +1818,7 @@ const WATER = (() => {
       // (PERF-1 P1: the timer on the frames the flight recorder gives the subsystems - FLIGHT_REC.gpuMay)
       if (!timer.on || !timer.ext || !(typeof FLIGHT_REC === 'undefined' || !FLIGHT_REC.gpuMay || FLIGHT_REC.gpuMay())) return; q = timer.gl.createQuery(); timer.gl.beginQuery(timer.ext.TIME_ELAPSED_EXT, q); };
     mesh.onAfterRender = (r3, s3, c3, g3, m3, group) => {
-      const ask = oq && DOTS_PROG && MIR.dots && MIR.own && m3 === mat;
+      const ask = oq && DOTS_PROG && MIR.dots && MIR.own && m3 === mat && !!(seen.mask & 15);
       if (oq) { const gl = timer.gl; gl.endQuery(ot); seen.pending.push({ q: oq, f: seen.frame, k: ok }); seen.issued[seen.frame] = (seen.issued[seen.frame] || 0) + 1; oq = null; }
       if (ask) { const d = dotsGrid(r3, g3, m3, group); if (d) { seen.pending.push({ q: d, f: seen.frame, k: 16 }); seen.issued[seen.frame]++; } }
       if (!q) return; timer.gl.endQuery(timer.ext.TIME_ELAPSED_EXT); timer.pending.push({ q, f: timer.frame }); timer.issued[timer.frame] = (timer.issued[timer.frame] || 0) + 1; q = null; };

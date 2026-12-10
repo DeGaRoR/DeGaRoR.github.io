@@ -100,21 +100,20 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
 { const rw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
   verdict(/WATER\.watch\(m, renderer, 'lakes'\); if \(WATER\.setLakeMesh\) WATER\.setLakeMesh\(m, lakeQuads\);/.test(rw) && /WSH\.watch\(water, renderer, 'sea'\)/.test(rw) && /WSH\.watch\(seaNear, renderer, 'sea'\)/.test(rw), 'render_world tells the sea and the lakes apart, and hands the lakes over in the order of their quads');
   verdict(/smoothstep\(1\.0, 3\.0, abs\(vWP0\.y - uWMirror4\.w\)\)/.test(SRC), "the shader's reach is still 3 m"); }
-performance.now = realNow;
 { // A FEW DOTS OF WATER: the water's pixels as rectangles on the canvas; the stub context answers the second draw from the grid the module hands the program
   const D = page('?mirdots=1'), U4 = { z: 0 };
   const run = (size, scene, opt) => { opt = opt || {}; let px = [], clk = 0; const M = D.mirror; Object.assign(D.seen, { ok: null, frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, mask: 0 });
     const hit = () => { const N = U4.z; for (const [x, y, w, h] of px) { const a = Math.ceil((x + U4.x) / N) * N - U4.x, b = Math.ceil((y + U4.y) / N) * N - U4.y; if (a < x + w && b < y + h) return true; } return false; };
-    gl.drawElements = () => { gl.q.r = hit(); }; gl.TRIANGLES = 4; gl.UNSIGNED_INT = 5125; gl.UNSIGNED_SHORT = 5123;
+    gl.drawElements = () => { gl.grids = (gl.grids || 0) + 1; gl.q.r = hit(); }; gl.TRIANGLES = 4; gl.UNSIGNED_INT = 5125; gl.UNSIGNED_SHORT = 5123;
     const P = { getUniforms: () => ({ setValue: (g, n, v) => { if (n === 'uWDots') Object.assign(U4, { x: v.x, y: v.y, z: v.z, w: v.w }); } }) };
     const R = { capabilities: {}, shadowMap: { autoUpdate: true }, info: { render: { calls: 0 } }, autoClear: true, getContext: () => gl, getDrawingBufferSize: v => v.set(...size), getRenderTarget: () => null, setRenderTarget: () => {}, properties: { get: () => ({ currentProgram: P }) },
       state: { buffers: { color: { setMask: v => { R.mask = v; } } } }, getClearColor: c => c, getClearAlpha: () => 1, setClearColor: () => {}, clear: () => {}, render: () => { if (M.capturing) clk++; } };
     D.make(THREE); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 2, 1, 2, 3, 1]);
     const lakes = new THREE.Mesh(g, D.material()); D.watch(lakes, R, 'lakes'); D.setLakeMesh(lakes, [{ x0: 0, x1: 50, z0: 0, z1: 50, y: 28.65 }]);
     M.own = true; M.dots = opt.dots !== false; D.set({ mirror: 'live' }); D.mirrorOff(); const cam = new THREE.PerspectiveCamera(46, 16 / 9, 0.5, 60000), S = new THREE.Scene(), o = [];
-    for (let i = 0; i < opt.n; i++) { px = scene(i); clock += DT; cam.position.set(i, 60, 0); cam.updateMatrixWorld(true); M.waterD = opt.over ? 0 : 40; const c = clk; D.mirrorRender(THREE, R, S, cam, 28.65, {});
+    for (let i = 0; i < opt.n; i++) { px = scene(i); clock += DT; cam.position.set(i, 60, 0); cam.updateMatrixWorld(true); const on = opt.over ? opt.over(i) : i < 1; M.waterD = 40; const c = clk, g0 = gl.grids || 0; D.mirrorRender(THREE, R, S, cam, on ? 28.65 : null, {});
       const mesh = lakes, gr = g.groups.length ? g.groups : [null]; for (const q of gr) { mesh.onBeforeRender(R, S, cam, g, D.material(), q); gl.q.r = px.length > 0; mesh.onAfterRender(R, S, cam, g, D.material(), q); gl.q = null; }
-      o.push([clk > c ? 1 : 0, D.uniforms.uWMirror4.value.x]); }
+      o.push([clk > c ? 1 : 0, D.uniforms.uWMirror4.value.x / (M.w || 1), (gl.grids || 0) - g0]); }
     if (U4.z !== 0 || R.mask !== true) o.dirty = true; return o; };
   let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   // HOME's dots: 244 pixels of 4160 x 1271 in slivers of 2 x 3, drifting with the view; the same share on 1920 x 1080
@@ -133,7 +132,10 @@ performance.now = realNow;
     const S = [0.0001, 0.0002, 0.0004, 0.0008, 0.0016, 0.003].map(s => { const o = run(size, dots(size, s), { n: 3000 }); return [Math.round(A * s), flips(o), (100 * o.slice(40).filter(v => v[1] > 0).length / 2960).toFixed(0)]; });
     verdict(S.every(s => s[1] <= 12), `${nm}: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: ${JSON.stringify(S)}`);
     const J = Math.max(jump(a), jump(l), jump(th)); verdict(J <= DT / 250 + 0.03, `${nm}: every change is a dissolve: the weight's largest step ${J.toFixed(3)} a frame`); }
-  const o = run([4160, 1271], dots([4160, 1271], 4e-5), { n: 600, over: true }); verdict(caps(o, 40) === 560, `over the water the switch does nothing: ${caps(o, 40)} captures of 560 frames`);
+  const few = dots([4160, 1271], 4e-5), o = run([4160, 1271], few, { n: 600, over: () => true }); verdict(caps(o, 40) === 560, `over the water the switch does nothing: ${caps(o, 40)} captures of 560 frames`);
+  const sh = run([4160, 1271], few, { n: 900, over: i => i < 600 && i % 40 < 20 }); verdict(caps(sh, 40) >= 560 && flips(sh.slice(0, 660)) === 0 && flips(sh) === 1 && caps(sh, 720) === 0, `along a shore, over the water 20 frames of every 40 for 20 s: the mirror stays (${flips(sh.slice(0, 660))} changes), then goes once (captures from 4 s after the last crossing: ${caps(sh, 720)})`);
+  const no = run([4160, 1271], () => [], { n: 300 }), G = no.slice(40).reduce((a, v) => a + v[2], 0), G2 = o.slice(40).reduce((a, v) => a + v[2], 0); verdict(G === 0 && G2 > 0, `no water in view: the grid is drawn ${G} times in 260 frames (with a few dots in view ${G2} in 560)`);
 }
+performance.now = realNow;
 console.log('GATE MIRROWN: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
