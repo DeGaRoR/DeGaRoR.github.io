@@ -523,3 +523,17 @@ wall             356.9 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-10T11:21:24Z
+===== step 2 2026-12-10T11:21:27Z STAND on the parent
+parent side at cfb9c1f46 (c1f012ff0 + its build)
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+
+──────── summary ────────
+STAND     PASS     0.1 s
+total              0.1 s
+wall               0.1 s  (jobs 3)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T11:21:27Z

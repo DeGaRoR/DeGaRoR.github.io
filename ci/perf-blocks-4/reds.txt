@@ -11,3 +11,7 @@
      FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.52 ms (max 11.9), total 2472 ms, instances 55485]
    parent: GATE ROCKMAP: FAIL
      FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.66 ms (max 10.6), total 2711 ms, instances 55485]
+== STAND, side by side: branch cf9810f1d | parent c1f012ff0
+   branch: GATE STAND: FAIL (1)
+       FAIL 4 a block's InstancedMesh is made empty and handed its buffer
+   parent: GATE STAND: PASS
