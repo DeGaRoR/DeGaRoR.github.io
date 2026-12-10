@@ -1,0 +1,18 @@
+t 0.00 TAXI thr 0.00 brake 0.00 V 0.00 at -8438.4,-19265.7 least propeller clearance so far 0.043 m
+t 138.17 STOP thr 0.07 brake 0.00 V 0.59 at -8673.9,-19538.5 least propeller clearance so far 0.006 m
+t 138.28 HOLD thr 0.00 brake 0.70 V 0.24 at -8673.9,-19538.5 least propeller clearance so far 0.006 m
+t 140.30 ROLL thr 0.03 brake 0.50 V 0.06 at -8673.9,-19538.5 least propeller clearance so far 0.006 m
+t 156.23 LIFTOFF thr 1.00 brake 0.00 V 24.42 at -8573.7,-19368.7 least propeller clearance so far 0.006 m
+t 170.85 CLIMB thr 1.00 brake 0.00 V 28.60 at -8373.3,-19028.9 least propeller clearance so far 0.006 m
+t 213.30 CROSSWIND thr 1.00 brake 0.00 V 32.68 at -7700.8,-17884.5 least propeller clearance so far 0.006 m
+t 263.52 DOWNWIND thr 0.51 brake 0.00 V 36.70 at -8713.0,-16758.6 least propeller clearance so far 0.006 m
+t 344.25 BASE thr 0.16 brake 0.00 V 41.69 at -10634.0,-19319.7 least propeller clearance so far 0.006 m
+t 402.03 FINAL thr 0.29 brake 0.00 V 30.38 at -9527.8,-20499.0 least propeller clearance so far 0.006 m
+the landing strike left out at t 467.23
+t 467.23 FLARE thr 0.46 brake 0.00 V 23.02 at -8641.7,-19483.8 least propeller clearance so far 0.006 m
+t 472.48 ROLLOUT thr 0.00 brake 0.00 V 19.06 at -8587.3,-19390.5 least propeller clearance so far 0.006 m
+LOW t 472.92 ROLLOUT thr 0.00 brake 0.03 V 18.54 at -8583.1,-19383.6 least propeller clearance so far -0.018 m
+LOW t 472.93 ROLLOUT thr 0.00 brake 0.03 V 18.53 at -8583.0,-19383.3 least propeller clearance so far -0.032 m
+LOW t 472.95 ROLLOUT thr 0.00 brake 0.04 V 18.51 at -8582.8,-19383.1 least propeller clearance so far -0.044 m
+the landing strike counted again at t 490.70
+t 490.70 TAXI thr 0.00 brake 0.00 V 0.38 at -8511.8,-19263.0 least propeller clearance so far -0.061 m

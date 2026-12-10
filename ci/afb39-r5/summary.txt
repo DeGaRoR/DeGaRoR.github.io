@@ -10,8 +10,14 @@ cmd2 exit: 0 11:41:07
 LOOP builds/cessna172r_2026-11-08.json w20 wind 2,3.4: completed at 813.2 s, events 0, state [false,true,false,null,false,null,1,0], least clearance 0.239 m, taxi in {"went":true,"off":1.3} verdicts ["455s terrain-react: the ground ahead stands within 46 m of the plan on BASE - climbing to 155 m","544.8s taxi-in: taxiing in to the stand, 1232 m"]
 
 == cmd3
-(not started)
+cmd3: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js c172 w20 -2,-3.4 flights/c172_w20_b.csv --no-landing-strike   (start 11:42:03)
+LOW t 472.93 ROLLOUT thr 0.00 brake 0.03 V 18.53 at -8583.0,-19383.3 least propeller clearance so far -0.032 m
+LOW t 472.95 ROLLOUT thr 0.00 brake 0.04 V 18.51 at -8582.8,-19383.1 least propeller clearance so far -0.044 m
+the landing strike counted again at t 490.70
+t 490.70 TAXI thr 0.00 brake 0.00 V 0.38 at -8511.8,-19263.0 least propeller clearance so far -0.061 m
 
 == cmd4
-(not started)
+cmd4: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js c172 w20 2,3.4 flights/c172_w20_a.csv --no-landing-strike   (start 11:42:03)
+cmd4 exit: 0 12:00:13
+LOOP c172 w20 wind 2,3.4: completed at 807.3 s, events 0, state [false,true,false,null,false,null,1,0], least clearance -0.067 m, taxi in {"went":true,"off":1.2} verdicts ["537s taxi-in: taxiing in to the stand, 1242 m"]
 

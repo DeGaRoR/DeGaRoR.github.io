@@ -1,0 +1,22 @@
+t 0.00 TAXI thr 0.00 brake 0.00 V 0.00 at -8438.4,-19265.7 least propeller clearance so far 0.043 m
+t 186.75 STOP thr 0.00 brake 0.26 V 2.31 at -8106.5,-18573.8 least propeller clearance so far 0.033 m
+t 187.78 HOLD thr 0.00 brake 0.70 V 0.24 at -8107.1,-18574.9 least propeller clearance so far 0.026 m
+t 189.80 ROLL thr 0.03 brake 0.50 V 0.03 at -8107.1,-18574.9 least propeller clearance so far 0.026 m
+t 203.97 LIFTOFF thr 1.00 brake 0.00 V 24.50 at -8203.1,-18737.9 least propeller clearance so far 0.026 m
+t 218.28 CLIMB thr 1.00 brake 0.00 V 28.59 at -8399.2,-19069.7 least propeller clearance so far 0.026 m
+t 259.95 CROSSWIND thr 1.00 brake 0.00 V 32.41 at -9071.5,-20214.6 least propeller clearance so far 0.026 m
+t 310.28 DOWNWIND thr 0.52 brake 0.00 V 36.66 at -10546.7,-19872.9 least propeller clearance so far 0.026 m
+t 390.48 BASE thr 0.16 brake 0.00 V 41.69 at -9249.2,-16967.4 least propeller clearance so far 0.026 m
+t 448.25 FINAL thr 0.29 brake 0.00 V 30.38 at -7682.3,-17362.5 least propeller clearance so far 0.026 m
+the landing strike left out at t 512.67
+t 512.67 FLARE thr 0.45 brake 0.00 V 23.03 at -8139.0,-18629.4 least propeller clearance so far 0.026 m
+t 517.93 ROLLOUT thr 0.00 brake 0.00 V 19.04 at -8193.6,-18723.0 least propeller clearance so far 0.026 m
+LOW t 518.35 ROLLOUT thr 0.00 brake 0.03 V 18.56 at -8197.6,-18729.7 least propeller clearance so far 0.015 m
+LOW t 518.37 ROLLOUT thr 0.00 brake 0.03 V 18.54 at -8197.8,-18729.9 least propeller clearance so far -0.005 m
+LOW t 518.38 ROLLOUT thr 0.00 brake 0.03 V 18.53 at -8198.0,-18730.2 least propeller clearance so far -0.022 m
+LOW t 518.40 ROLLOUT thr 0.00 brake 0.04 V 18.52 at -8198.1,-18730.4 least propeller clearance so far -0.037 m
+LOW t 518.42 ROLLOUT thr 0.00 brake 0.04 V 18.50 at -8198.3,-18730.7 least propeller clearance so far -0.049 m
+the landing strike counted again at t 537.03
+t 537.03 TAXI thr 0.00 brake 0.00 V 0.38 at -8270.3,-18852.7 least propeller clearance so far -0.067 m
+t 807.28 STOPPED thr 0.06 brake 0.00 V 0.28 at -8440.1,-19264.9 least propeller clearance so far -0.067 m
+LOOP c172 w20 wind 2,3.4: completed at 807.3 s, events 0, state [false,true,false,null,false,null,1,0], least clearance -0.067 m, taxi in {"went":true,"off":1.2} verdicts ["537s taxi-in: taxiing in to the stand, 1242 m"]
