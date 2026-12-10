@@ -3,4 +3,5 @@ pc6 PASS
 spitfire PASS
 cub PASS
 jodel PASS
-stearman RUNNING
+stearman PASS
+beaver RUNNING
