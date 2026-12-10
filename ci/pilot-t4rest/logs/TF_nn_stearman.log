@@ -1,0 +1,6 @@
+   said 0.1 pivot the taxi point is behind — turning on the spot
+   said 127.6 backtrack rolling on to the end of the strip (421 m from it) to turn round 6 m from it - the whole strip for the take-off
+   said 180.4 committed-takeoff past the point of stopping at V=25.1 with 377 m left — continuing
+   the planner asked (last) undefined | ROLL least to spare undefined checks 0
+nn-stearman 8/70 w15 -0.25 -1 | first ROLL 166 s, 594 m ahead | LIFT 181 s, 349 m left | end LIFTOFF 181  breaks 0 | pivot,backtrack,committed-takeoff | 0 TAXI > 128 LINEUP > 163 STOP > 164 HOLD > 166 ROLL > 181 LIFTOFF
+exit 0
