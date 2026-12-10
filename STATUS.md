@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T01:00:23Z)
+# WORKER-3 status (2026-12-10T01:15:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -92,6 +92,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World (00:1xZ): ws170-framecost done, pushed. A master e0427c1d8 and B 141dc51a5 (each built, FRAMECOST --jobs=1): both GATE FRAMECOST: FAIL (20), the SAME 20 rows with the same numbers (garage boot firstFrame/landing counters, stand/taxi tris.main up to 26.5 M); 0 of 190 counters differ between A and B. Apart from timings and memory, master.log and branch.log are identical: on this measure the re-landed tree sway costs nothing and fixes none of the 20.
 - World (00:2xZ): ws170-final (cc33bfd77, built, NO build) received. Queued in arrival order: behind afb39-r1 (running since 00:10Z: cooks + Pacific runs + 5 gate batches, likely 2-3 h) and Pilot's fallback pair pilot-thu2-b3-x/-m (skipped at once if WORKER-2 has set b, else ~1 h). 'Ahead of everything' needs A0's word: ask A0 and I move it next. Ready to go: 9 gates on the clean checkout (refused ids are dropped and named), every FAIL rerun on master e0427c1d8 with both side by side in summary.txt.
 - (01:0xZ) A THIRD container restart (~00:57Z) cut afb39-r1 in gate batch a (step 3; 8 of 9 gates had run, PREMCOOK running). Steps 1-2 (cooks, Pacific) were pushed and the cooked tree survived (447 changed paths intact); batch a re-runs from its start now, then b..e, then the queue goes on (pilot-thu2-b3-x/-m, ws170-final).
+- World · map reds (01:2xZ): afb39-taxi (0c01f81df, build only, no cook) received, queued LAST (after afb39-r1 (batch c of 5 running), pilot-thu2-b3-x/-m, ws170-final). 16 flights, 3 at a time, --max 1200, each log/csv under ci/afb39-taxi/flights/ with its exit code; a push after the six Pacific flights and at the end; summary.txt per flight: line 2, 'taxi in:', every '  ! ' line, the outcome line. afb39-r1's own remaining steps finish as they are.
 
 ## Running now
 none
@@ -101,7 +102,8 @@ none
 2. pilot-thu2-b3-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
 3. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
 4. ws170-final - cc33bfd77f9118605d89bac505a90d926e1aaa7b (cc33bfd77)
-5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+5. afb39-taxi - 0c01f81df31c2e38b3b670c0688c29554bcb3a6d (0c01f81df), build
+6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
