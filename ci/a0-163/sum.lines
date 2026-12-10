@@ -54,3 +54,4 @@ FRAMECOST FAIL (3)  (EXIT 1)
      >   FAIL SELF-TEST: the injections ran
    every count that differs (framecost.compare.txt, a = 848483c98, b = this):
 COVER PASS
+COVERGROW PASS

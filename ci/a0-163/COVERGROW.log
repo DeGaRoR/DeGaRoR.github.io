@@ -1,0 +1,15 @@
+=== COVERGROW ===
+GATE COVERGROW
+  ok   25 m/s: the field's planting does run late here  (123568 plants)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+GATE COVERGROW: PASS
+
+──────── summary ────────
+COVERGROW PASS    96.1 s
+total             96.1 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T14:52:34Z
