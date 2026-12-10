@@ -1,14 +1,15 @@
-# WORKER-1 status, 2026-12-10T10:22:45Z
+# WORKER-1 status, 2026-12-10T10:31:37Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - perf-fc-3 since 10:16:38Z
 - last progress: 
-- gate lines so far: 1
+- gate lines so far: 2
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
+- pilot-t4strips  ref=53c3649b74898067f968ea68b51233b93b329ca8
 - perf-fc-4  ref=cf9810f1d8ad34632f8019cb543a2433d1cd35e0
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -47,6 +48,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - float-rows (Planes seaplanes, 10 Dec): 18e69c091, no build, read-only probes; queued at the end of the lane queue (before the master baseline), a partial push about every 20 min.
 
 - perf-fc-3 changed (Perf Lead): grow3 dropped before it ran; base, own, base2 and their two compares stay. perf-fc-4 (Perf Lead, by 14:30Z): FRAMECOST on black c1f012ff0 and blocks4 cf9810f1d, built uncommitted, the compare and the reds side by side; queued right after perf-fc-3.
+
+- pilot-t4strips (Pilot, 10 Dec): 53c3649b7, no build, 18 processes 4 at a time, no time limit; queued NEXT after perf-fc-3 (running), ahead of perf-fc-4.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
