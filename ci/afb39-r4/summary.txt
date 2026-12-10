@@ -67,3 +67,5 @@ GATE PREMRASTER: FAIL
 GATE PREMCOOK
   FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
 GATE CONTRACTS: PASS
+
+## DROPPED at 11:10:28Z: World . map reds sent afb39-r5, which replaces the rest of r4. Step 4 was in its loop probe (afb39-loop, killed); gate batches b and c and the PREMCOOK,PARKED rerun never ran. Steps 6-9 (afb39-w9land) still run, in this worktree on r4 files, inside afb39-r5 after its step 2.
