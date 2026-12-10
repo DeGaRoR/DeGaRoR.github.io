@@ -14,3 +14,4 @@ cub_SEA_floats exit 0
 cub_HOME_a exit 0
 cub_HOME_b exit 0
 cub_w11_master exit 0
+cub_w11_stand_master exit 0
