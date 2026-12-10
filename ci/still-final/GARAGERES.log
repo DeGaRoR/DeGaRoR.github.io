@@ -1,0 +1,20 @@
+=== GARAGERES ===
+PASS the desktop page on the laptop preset (desktop, laptop)
+PASS the laptop preset (0 Phone) carries the user's 50 % (USER 10 Dec; the GFX scale 0.5)
+PASS the garage keeps its resolution at boot, on the preset's own 50 % (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+PASS the garage keeps its resolution at boot, the player's 50 % picked (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+PASS the garage keeps its resolution after the player picked 0.67 in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67 on custom, buffer 300x150)
+PASS the garage keeps its resolution after the player picked 0.85 in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.85 on custom, buffer 300x150)
+PASS Fly rolls out (the flight)
+PASS the flight draws at the picked scale (the player's 0.85) (draw scale 0.85, the GFX scale 0.85 on custom, buffer 255x128)
+PASS the flight draws at the picked scale after the player picked 0.5 in flight (draw scale 0.5, the GFX scale 0.5 on laptop, buffer 150x75)
+PASS the way back (#bHangar2) reaches the garage
+PASS the garage keeps its resolution after the way back (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5 on laptop, buffer 300x150)
+GATE GARAGERES: PASS
+
+──────── summary ────────
+GARAGERES PASS   278.4 s
+total            278.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T02:50:17Z
