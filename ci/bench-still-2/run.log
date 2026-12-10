@@ -1,0 +1,38 @@
+$ cd flyDiy && node tools/_scratch_bench_still.js --soft --tailfix --rows 41,97,61 --cap 5400 --out ../ci/bench-still-2   (2026-12-10T10:35:24Z)
+[10:35:26] seaplanes bench check: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[10:35:26] seaplanes bench check: load http://localhost:43925/flyDiy/index.html
+[10:46:18] seaplanes bench check: boot gone after 653 s
+[10:46:29] seaplanes bench check: PAGE_RIG ok
+[10:46:41] seaplanes bench check: open {"n":41,"name":"Super Petrel LS","file":"builds/candidates/superpetrel_V4_2.json","official":true}
+[10:48:31] seaplanes bench check: on the stand {"name":"Super Petrel LS","reg":"PU-PTL","fuselage":"carbon","wings":[["aluFabric",8.88],["aluFabric",7.38]],"before":"ENGINEERING BENCH\nUNTESTED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN\nnot run\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day
+[10:48:35] seaplanes bench check: pressed run
+[10:48:45] seaplanes bench check: RESULT Super Petrel LS: CANNOT MEASURE THIS BUILD | ok false | passed false | wing: undefined | commercial null
+[10:48:49] seaplanes bench check: still row41_result
+[10:48:54] seaplanes bench check: still row41_certificate_rows_AS_IS
+[10:48:55] seaplanes bench check: TAILFIX in this page only: vTaper floor 0.35 -> 0.15
+[10:49:02] seaplanes bench check: pressed run again
+[11:01:22] seaplanes bench check: RESULT WITH THE TAIL LINE CORRECTED Super Petrel LS: FLIES, BUT THE DESIGN FAILS | ok false | passed false | wing: {"id":"load","name":"Wing and structure","verdict":"BROKE UP","ok":false,"note":"limit 17.29 % of semispan · ultimate 25.06 % · worst member 115 % of the yield proxy (wing)","why":"a member let go before the ultimate load","fix":"the levers below are measured on this wing: fixation (lift struts), construction (an aluminium or carbon wing), span.","warn":"worst member at 115 % of the yield proxy (wing) — reported, not failed: one area per member class, the lift strut sized as a wing member"} | commercial {"verdict":"fail","n":3,"warn":3,"fails":["wb.tank0","wb.tank1","wb.tank2"],"notes":["aid.range","aid.step","aid.reserve"],"airworthy":false,"ok":false}
+[11:01:37] seaplanes bench check: still row41_result_TAILFIX
+[11:01:49] seaplanes bench check: the bench panel {"x":20,"y":73.671875,"w":280,"h":1676.125,"shown":1}
+[11:02:09] seaplanes bench check: still row41_certificate_rows
+[11:02:45] seaplanes bench check: open {"n":97,"name":"LS4-alike","file":"builds/candidates/ls4_2026-11.json","official":true}
+[11:06:14] seaplanes bench check:   page_rig: a page call took over 150 s: (() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get(
+[11:08:45] seaplanes bench check:   page_rig: a page call took over 150 s: (() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get(
+[11:10:11] seaplanes bench check: on the stand {"name":"Garage Special","reg":"D-4LS4","fuselage":"glass","wings":[["glass",15]],"before":"ENGINEERING BENCH\nUNTESTED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN\nnot run\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on
+[11:10:13] seaplanes bench check: pressed run
+[11:10:17] seaplanes bench check: RESULT LS4-alike: CANNOT MEASURE THIS BUILD | ok false | passed false | wing: undefined | commercial null
+[11:10:26] seaplanes bench check: still row97_result
+[11:10:28] seaplanes bench check: the bench panel {"x":20,"y":144.28125,"w":280,"h":706.265625,"shown":1}
+[11:10:36] seaplanes bench check: still row97_certificate_rows
+[11:10:37] seaplanes bench check: open {"n":61,"name":"Electric trainer","file":"builds/candidates/electric_trainer.json","official":true}
+[11:13:26] seaplanes bench check:   page_rig: a page call took over 150 s: (() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get(
+[11:15:57] seaplanes bench check:   page_rig: a page call took over 150 s: (() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get(
+[11:18:28] seaplanes bench check:   page_rig: a page call took over 150 s: (() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get(
+[11:20:59] seaplanes bench check:   page_rig: a page call took over 150 s: (() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get(
+[11:23:30] seaplanes bench check:   page_rig: a page call took over 150 s: (() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get(
+[11:26:01] seaplanes bench check:   page_rig: a page call took over 150 s: (() => { const w = document.getElementById('gLoadWait'); return GARAGE_SPEC.get(
+[11:26:01] seaplanes bench check: !! row 61: never: the plane on the stand
+[11:26:11] seaplanes bench check: WHY {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+[11:26:11] seaplanes bench check: NO STILL row61_failed {"code":-32603,"message":"Internal error"}
+JOB END benchstill
+===== EXIT 0 2026-12-10T11:26:15Z

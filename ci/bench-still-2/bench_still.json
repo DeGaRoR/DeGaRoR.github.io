@@ -1,0 +1,141 @@
+[
+ {
+  "n": 41,
+  "row": {
+   "n": 41,
+   "name": "Super Petrel LS",
+   "file": "builds/candidates/superpetrel_V4_2.json",
+   "official": true
+  },
+  "on": {
+   "name": "Super Petrel LS",
+   "reg": "PU-PTL",
+   "fuselage": "carbon",
+   "wings": [
+    [
+     "aluFabric",
+     8.88
+    ],
+    [
+     "aluFabric",
+     7.38
+    ]
+   ],
+   "before": "ENGINEERING BENCH\nUNTESTED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN\nnot run\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  },
+  "R": {
+   "verdict": "CANNOT MEASURE THIS BUILD",
+   "ok": false,
+   "passed": false,
+   "comm": null,
+   "report": "BENCH CHECK ·\nPU-PTL\n1\nfix before first flight\n✕\n✕\nCannot measure this build tail: the drawn vTaper 0.235 is outside the flown envelope 0.35–1 and flies clamped\nFound on the bench, not in the air.\nevery fix measured on this aeroplane",
+   "panel": "ENGINEERING BENCH\nNOT PASSED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN AGAIN\nCANNOT MEASURE THIS BUILD2026-12-10\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\ntail: the drawn vTaper 0.235 is outside the flown envelope 0.35–1 and flies clamped — the drawn tail is not the flown tail\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  },
+  "withTailFix": {
+   "verdict": "FLIES, BUT THE DESIGN FAILS",
+   "ok": false,
+   "why": "tank 1 fits (second wing leading edge) fails (25 L); tank 2 fits (second wing root) fails (66 L); tank 3 fits (behind the cabin) fails (4 L); the wing and the structure: a member let go before the ultimate load",
+   "fix": "move or resize the tank (the red bead marks the contact), or pick the nose bay's auto-fit; move or resize the tank (the red bead marks the contact), or pick the nose bay's auto-fit; move or resize the tank (the red bead marks the contact), or pick the nose bay's auto-fit; the levers below are measured on this wing: fixation (lift struts), construction (an aluminium or carbon wing), span.",
+   "lines": [
+    {
+     "id": "load",
+     "name": "Wing and structure",
+     "verdict": "BROKE UP",
+     "ok": false,
+     "note": "limit 17.29 % of semispan · ultimate 25.06 % · worst member 115 % of the yield proxy (wing)",
+     "why": "a member let go before the ultimate load",
+     "fix": "the levers below are measured on this wing: fixation (lift struts), construction (an aluminium or carbon wing), span.",
+     "warn": "worst member at 115 % of the yield proxy (wing) — reported, not failed: one area per member class, the lift strut sized as a wing member"
+    },
+    {
+     "id": "dalt",
+     "name": "Hot day",
+     "advisory": true,
+     "verdict": "WORKS HOT AND HIGH",
+     "ok": true,
+     "note": "1614 m density altitude: 304 m take-off, 2.78 m/s climb on 83% power · service ceiling 5274 m",
+     "fix": ""
+    },
+    {
+     "id": "xwind",
+     "name": "Crosswind",
+     "advisory": true,
+     "ok": true,
+     "verdict": "HOLDS 15 KT ACROSS",
+     "note": "the rudder holds 15 kt of crosswind (the bar: 8 kt)",
+     "fix": ""
+    },
+    {
+     "id": "hydro",
+     "name": "Water take-off",
+     "verdict": "LIFTS OFF THE WATER",
+     "ok": true,
+     "note": "hump R/W 0.19 at 24 km/h · T/W 0.09 · step air 1.00 · trim -7…7° · off at 30 s, 357 m, 89 km/h · floats 5.17 x the 605 kg (oversized)",
+     "why": "",
+     "fix": ""
+    }
+   ],
+   "load": {
+    "limitPct": 17.29340433534139,
+    "ultPct": 25.064487929555337,
+    "ultYield": 115.1857116461011,
+    "worstCls": "wing",
+    "ms": 1179,
+    "static": true
+   },
+   "passed": false,
+   "comm": {
+    "verdict": "fail",
+    "n": 3,
+    "warn": 3,
+    "fails": [
+     "wb.tank0",
+     "wb.tank1",
+     "wb.tank2"
+    ],
+    "notes": [
+     "aid.range",
+     "aid.step",
+     "aid.reserve"
+    ],
+    "airworthy": false,
+    "ok": false
+   },
+   "report": "BENCH CHECK ·\nPU-PTL\nsizing the fixes…\n1\nfix before first flight\nthen 3 notes worth a look\n✕\n✕\nWing and structure a member let go before the ultimate load\nThe levers below are measured on this wing: fixation (lift struts), construction (an aluminium or carbon wing), span\nSHOW ME\nFound on the bench, not in the air.\nevery fix measured on this aeroplane",
+   "panel": "ENGINEERING BENCH\nNOT PASSED\nRUN THE TESTS\nno certificate yet\ncommercial ✗ 3 issues\nBench check\nRUN AGAIN\nFLIES, BUT THE DESIGN FAILS2026-12-10\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\nWing and structure: BROKE UP · limit 17.29 % of semispan · ultimate 25.06 % · worst member 115 % of the yield proxy (wing)\na member let go before the ultimate load — the levers below are measured on this wing: fixation (lift struts), construction (an aluminium or carbon wing), span.\nworst member at 115 % of the yield proxy (wing) — reported, not failed: one area per member class, the lift strut sized as a wing member\nHot day: WORKS HOT AND HIGH · 1614 m density altitude: 304 m take-off, 2.78 m/s climb on 83% power · service ceiling 5274 m\nCrosswind: HOLDS 15 KT ACROSS · the rudder holds 15 kt of crosswind (the bar: 8 kt)\nWater take-off: LIFTS OFF THE WATER · hump R/W 0.19 at 24 km/h · T/W 0.09 · step air 1.00 · trim -7…7° · off at 30 s, 357 m, 89 km/h · floats 5.17 x the 605 kg (oversized)\n77 km/h stall · 3.75 m/s climb · 202 m take-off (land estimate; on floats the hydroplane test decides)\nWARNINGS · SIZING THE REMEDIES…\nFloat step against the CG 20.78 deg aft of the CG\nsafety · warning\nthe step is 0.23 m aft of the CG (20.78 deg): far - the bow is heavy on the water\n→ move the floats forward 0.1 m (the step to 12 deg)\nFloat buoyancy reserve 5.17 x gross\nsafety · warning\nthe pair displaces 3128 kg for 605 kg (5.17 x); at gross it floats 0.19 m deep of 0.5 m\n→ smaller floats would carry it: 25 % smaller (weight and drag back)\nCG over every loading (seats x fuel) 0.016 MAC at the aft corner\ncommercial · robust and practical\nover the loadings the margin runs 14 to 2 % (the worst: solo · full fuel); every loading needs +5 % or more\n→ the aft corner (solo · full fuel) needs 0.03 m more margin: seats or tank nearer the CG, or the remedies of the static margin\nworst member at 115 % of the yield proxy (wing) — reported, not failed: one area per member class, the lift strut sized as a wing member\nMEASURING WHAT WOULD HELP… 0\nthe test to destruction (free): running past the ultimate…\nFULL REPORT\nthe tunnel set the stabiliser to\n0.5°\nfor cruise, elevator neutral — start with the trim at\nneutral\n; the test flight measures what the pilot actually holds.\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  }
+ },
+ {
+  "n": 97,
+  "row": {
+   "n": 97,
+   "name": "LS4-alike",
+   "file": "builds/candidates/ls4_2026-11.json",
+   "official": true
+  },
+  "on": {
+   "name": "Garage Special",
+   "reg": "D-4LS4",
+   "fuselage": "glass",
+   "wings": [
+    [
+     "glass",
+     15
+    ]
+   ],
+   "before": "ENGINEERING BENCH\nUNTESTED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN\nnot run\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  },
+  "R": {
+   "verdict": "CANNOT MEASURE THIS BUILD",
+   "ok": false,
+   "passed": false,
+   "comm": null,
+   "report": "BENCH CHECK ·\nD-4LS4\n1\nfix before first flight\n✕\n✕\nCannot measure this build prop: through the body (3 points) · tail: the drawn hChord 0.355m is outside the flown envelope 0.4–1.6m and flies clamped\nFound on the bench, not in the air.\nevery fix measured on this aeroplane",
+   "panel": "ENGINEERING BENCH\nNOT PASSED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN AGAIN\nCANNOT MEASURE THIS BUILD2026-12-10\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\nprop: through the body (3 points) · tail: the drawn hChord 0.355m is outside the flown envelope 0.4–1.6m and flies clamped — the drawn tail is not the flown tail\nOUTSIDE THE TESTED RANGE · 3 ROWS\nlength 6.140 tested 1.000 – 6.000\nspring length 0.120 tested 0.200 – 1.000\nswivel drop 0.000 tested 0.030 – 0.600\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  }
+ },
+ {
+  "n": 61,
+  "error": "never: the plane on the stand"
+ }
+]
