@@ -2,3 +2,4 @@
 5315339 /tmp/core_m.js
 ===== EXIT 0 2026-12-10T09:28:53Z
 ===== CMD 2/3 2026-12-10T09:28:57Z: printf '%s\n' 'm jodel' 'p9 jodel' 'm pc6' 'p9 pc6' | xargs -P4 -L1 /tmp/claude-0/s/227682572163/scratchpad/p9_one.sh pilot-t4p9 short
+short m pc6 exit 124
