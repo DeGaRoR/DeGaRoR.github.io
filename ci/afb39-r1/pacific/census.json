@@ -1,0 +1,9064 @@
+{
+ "margin": 3,
+ "builds": [
+  {
+   "name": "stock build",
+   "span": 10
+  },
+  {
+   "name": "Cessna 172 (F-HCSN)",
+   "span": 11
+  },
+  {
+   "name": "the user's Cub",
+   "span": 10.7
+  }
+ ],
+ "rows": [
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    942.812,
+    -900.284
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    942.812,
+    -900.284
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 32.04258043199395,
+   "need": 8,
+   "ok": true,
+   "at": [
+    285.17,
+    572.343
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    945.161,
+    -907.997
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 32.04258043199395,
+   "need": 8,
+   "ok": true,
+   "at": [
+    285.17,
+    572.343
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 19.205082047049917,
+   "need": null,
+   "ok": true,
+   "at": [
+    295.6907150036054,
+    548.7852785354015
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    942.812,
+    -900.284
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    942.812,
+    -900.284
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 32.04258043199395,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    285.17,
+    572.343
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    945.161,
+    -907.997
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 32.04258043199395,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    285.17,
+    572.343
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 19.205082047049917,
+   "need": null,
+   "ok": true,
+   "at": [
+    295.6907150036054,
+    548.7852785354015
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    942.812,
+    -900.284
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    942.812,
+    -900.284
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 32.04258043199395,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    285.17,
+    572.343
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    945.161,
+    -907.997
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 32.04258043199395,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    285.17,
+    572.343
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 19.205082047049917,
+   "need": null,
+   "ok": true,
+   "at": [
+    295.6907150036054,
+    548.7852785354015
+   ],
+   "near": "tree tree3619"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    824,
+    -591.936
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    824,
+    -591.936
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    440.605,
+    264.133
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    826.349,
+    -599.648
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    440.605,
+    264.133
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    838.2719035098874,
+    -623.8937212591857
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    824,
+    -591.936
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    824,
+    -591.936
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    440.605,
+    264.133
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    826.349,
+    -599.648
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    440.605,
+    264.133
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    838.2719035098874,
+    -623.8937212591857
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    824,
+    -591.936
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    824,
+    -591.936
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    440.605,
+    264.133
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    826.349,
+    -599.648
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    440.605,
+    264.133
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    838.2719035098874,
+    -623.8937212591857
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "stock build",
+   "what": "stand",
+   "d": 10.22760234259507,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "stock build",
+   "what": "parked box",
+   "d": 5.22080719048353,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -157.01071545395067,
+    616.738211075848
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": 10.22760234259507,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 10.22760234259507,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": 24.64903967070426,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1158.618,
+    -523.213
+   ],
+   "near": "prop ob:xw_winch"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    555.305,
+    966.723
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 24.042940381051615,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1151.1692513292048,
+    -518.0632544609018
+   ],
+   "near": "prop ob:xw_winch"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": 10.22760234259507,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": 4.719676000984933,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -157.4944875198467,
+    616.5594467767639
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": 10.22760234259507,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 10.22760234259507,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": 24.64903967070426,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1158.618,
+    -523.213
+   ],
+   "near": "prop ob:xw_winch"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    555.305,
+    966.723
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 24.042940381051615,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1151.1692513292048,
+    -518.0632544609018
+   ],
+   "near": "prop ob:xw_winch"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": 10.22760234259507,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": 4.869868465674901,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -157.3421546359766,
+    616.5455447876687
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": 10.22760234259507,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 10.22760234259507,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -152.07,
+    617.56
+   ],
+   "near": "prop ob:af_club_table"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": 24.64903967070426,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1158.618,
+    -523.213
+   ],
+   "near": "prop ob:xw_winch"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    555.305,
+    966.723
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "HOME",
+   "name": "Jolene AFB 13/31",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 24.042940381051615,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1151.1692513292048,
+    -518.0632544609018
+   ],
+   "near": "prop ob:xw_winch"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "stock build",
+   "what": "stand",
+   "d": 16.48928671286148,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "stock build",
+   "what": "parked box",
+   "d": 10.194533077582971,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -674.73978784762,
+    -2376.8297081392607
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": 16.48928671286148,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 16.48928671286148,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -575.395,
+    -2461.155
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1047.662,
+    -2334.716
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -549.0549156495697,
+    -2467.172222465508
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": 16.48928671286148,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": 9.64209081299611,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -674.1139408668392,
+    -2376.4254733316016
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": 16.48928671286148,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 16.48928671286148,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -575.395,
+    -2461.155
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1047.662,
+    -2334.716
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -549.0549156495697,
+    -2467.172222465508
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": 16.48928671286148,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": 10.507014171141751,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -674.4825342346936,
+    -2377.2221434919497
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": 16.48928671286148,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 16.48928671286148,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -681.07,
+    -2381.14
+   ],
+   "near": "item s_strip/shed"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -575.395,
+    -2461.155
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1047.662,
+    -2334.716
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -549.0549156495697,
+    -2467.172222465508
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    874.847,
+    -3164.329
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    874.847,
+    -3164.329
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -151.266,
+    -4171.841
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    888.937,
+    -3167.404
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -151.266,
+    -4171.841
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    900.0243998881286,
+    -3140.01646715466
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    874.847,
+    -3164.329
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    874.847,
+    -3164.329
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -151.266,
+    -4171.841
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    888.937,
+    -3167.404
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -151.266,
+    -4171.841
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    900.0243998881286,
+    -3140.01646715466
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    874.847,
+    -3164.329
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    874.847,
+    -3164.329
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -151.266,
+    -4171.841
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    888.937,
+    -3167.404
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -151.266,
+    -4171.841
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "SEA",
+   "name": "Greywater Dock",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    900.0243998881286,
+    -3140.01646715466
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4467.631,
+    -8897.084
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4467.631,
+    -8897.084
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3478.136,
+    -9940.582
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4464.311,
+    -8883.05
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3478.136,
+    -9940.582
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4491.5013746315235,
+    -8871.487152611662
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4467.631,
+    -8897.084
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4467.631,
+    -8897.084
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3478.136,
+    -9940.582
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4464.311,
+    -8883.05
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3478.136,
+    -9940.582
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4491.5013746315235,
+    -8871.487152611662
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4467.631,
+    -8897.084
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4467.631,
+    -8897.084
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3478.136,
+    -9940.582
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4464.311,
+    -8883.05
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3478.136,
+    -9940.582
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mk_sea",
+   "name": "Cedar Harbour Seaplane Base",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4491.5013746315235,
+    -8871.487152611662
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "stock build",
+   "what": "stand",
+   "d": 12.257734044851064,
+   "need": 8,
+   "ok": true,
+   "at": [
+    7278,
+    -15318
+   ],
+   "near": "item mn_s_mine/airtaxi"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "stock build",
+   "what": "parked box",
+   "d": 7.197783545373856,
+   "need": 3,
+   "ok": true,
+   "at": [
+    7282.359919457827,
+    -15320.569192667212
+   ],
+   "near": "item mn_s_mine/airtaxi"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": 8.822993975709272,
+   "need": 8,
+   "ok": true,
+   "at": [
+    7256.322553892294,
+    -15353.480529246532
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 8.81833059136482,
+   "need": 8,
+   "ok": true,
+   "at": [
+    7256.339014041332,
+    -15353.286523346973
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": 8.821148451441763,
+   "need": 8,
+   "ok": true,
+   "at": [
+    7256.327821904476,
+    -15353.41945545632
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 11.890107956351171,
+   "need": 8,
+   "ok": true,
+   "at": [
+    7243.576,
+    -15499.103
+   ],
+   "near": "item mn_s_mine/school"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 8.830385422139207,
+   "need": null,
+   "ok": true,
+   "at": [
+    7256.306653688828,
+    -15353.659449474408
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": 12.257734044851064,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    7278,
+    -15318
+   ],
+   "near": "item mn_s_mine/airtaxi"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": 6.684112526648317,
+   "need": 3,
+   "ok": true,
+   "at": [
+    7282.779457016492,
+    -15320.867598673547
+   ],
+   "near": "item mn_s_mine/airtaxi"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": 8.822993975709272,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    7256.322553892294,
+    -15353.480529246532
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 8.81833059136482,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    7256.339014041332,
+    -15353.286523346973
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": 8.821148451441763,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    7256.327821904476,
+    -15353.41945545632
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 11.890107956351171,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    7243.576,
+    -15499.103
+   ],
+   "near": "item mn_s_mine/school"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 8.830385422139207,
+   "need": null,
+   "ok": true,
+   "at": [
+    7256.306653688828,
+    -15353.659449474408
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": 12.257734044851064,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    7278,
+    -15318
+   ],
+   "near": "item mn_s_mine/airtaxi"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": 6.789975300978862,
+   "need": 3,
+   "ok": true,
+   "at": [
+    7282.533678694181,
+    -15321.080425879749
+   ],
+   "near": "item mn_s_mine/airtaxi"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": 8.822993975709272,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    7256.322553892294,
+    -15353.480529246532
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 8.81833059136482,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    7256.339014041332,
+    -15353.286523346973
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": 8.821148451441763,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    7256.327821904476,
+    -15353.41945545632
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 11.890107956351171,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    7243.576,
+    -15499.103
+   ],
+   "near": "item mn_s_mine/school"
+  },
+  {
+   "world": "jolene",
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 8.830385422139207,
+   "need": null,
+   "ok": true,
+   "at": [
+    7256.306653688828,
+    -15353.659449474408
+   ],
+   "near": "item mn_s_mine/clinic"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10062.86,
+    -11719.75
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "stock build",
+   "what": "parked box",
+   "d": null,
+   "need": 3,
+   "ok": true,
+   "at": [
+    10059.44276019964,
+    -11716.017424376274
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10062.86,
+    -11719.75
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 20.452853254868124,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10024.516746486779,
+    -11641.467431674919
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10046.546,
+    -11723.683
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 25.442030346710677,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10020.294,
+    -11623.778
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 19.954128182132656,
+   "need": null,
+   "ok": true,
+   "at": [
+    10024.823536310312,
+    -11640.681505657289
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10062.86,
+    -11719.75
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": null,
+   "need": 3,
+   "ok": true,
+   "at": [
+    10059.06386197336,
+    -11715.66886442179
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10062.86,
+    -11719.75
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 20.452853254868124,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10024.516746486779,
+    -11641.467431674919
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10046.546,
+    -11723.683
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 25.442030346710677,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10020.294,
+    -11623.778
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 19.954128182132656,
+   "need": null,
+   "ok": true,
+   "at": [
+    10024.823536310312,
+    -11640.681505657289
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10062.86,
+    -11719.75
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": null,
+   "need": 3,
+   "ok": true,
+   "at": [
+    10058.90661122473,
+    -11715.953424794074
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10062.86,
+    -11719.75
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 20.452853254868124,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10024.516746486779,
+    -11641.467431674919
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10046.546,
+    -11723.683
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 25.442030346710677,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10020.294,
+    -11623.778
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 19.954128182132656,
+   "need": null,
+   "ok": true,
+   "at": [
+    10024.823536310312,
+    -11640.681505657289
+   ],
+   "near": "item nv_grounds/smokehouse"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "stock build",
+   "what": "stand",
+   "d": 12.111467466282674,
+   "need": 8,
+   "ok": true,
+   "at": [
+    313.83,
+    -7841.94
+   ],
+   "near": "item tw_s_summit/groomer"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "stock build",
+   "what": "parked box",
+   "d": 4.832618169851915,
+   "need": 3,
+   "ok": true,
+   "at": [
+    306.4243575405993,
+    -7843.891066780614
+   ],
+   "near": "item tw_s_summit/groomer"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": 9.303615318284349,
+   "need": 8,
+   "ok": true,
+   "at": [
+    336.46247279127056,
+    -7863.76859063226
+   ],
+   "near": "item tw_s_summit/station"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 9.28304685857689,
+   "need": 8,
+   "ok": true,
+   "at": [
+    336.99385321320955,
+    -7864.327712038686
+   ],
+   "near": "item tw_s_summit/station"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    193.104,
+    -7605.609
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 10.496379973753385,
+   "need": 8,
+   "ok": true,
+   "at": [
+    313.72378661478837,
+    -7808.2845381987745
+   ],
+   "near": "prop ob:tw_o19"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 10.645799372285582,
+   "need": null,
+   "ok": true,
+   "at": [
+    314.13951202307265,
+    -7808.6848897822765
+   ],
+   "near": "prop ob:tw_o19"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": 12.111467466282674,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    313.83,
+    -7841.94
+   ],
+   "near": "item tw_s_summit/groomer"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": 4.187281354156489,
+   "need": 3,
+   "ok": true,
+   "at": [
+    305.70872429062746,
+    -7844.098332973251
+   ],
+   "near": "item tw_s_summit/groomer"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": 9.303615318284349,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    336.46247279127056,
+    -7863.76859063226
+   ],
+   "near": "item tw_s_summit/station"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 9.28304685857689,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    336.99385321320955,
+    -7864.327712038686
+   ],
+   "near": "item tw_s_summit/station"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    193.104,
+    -7605.609
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 10.496379973753385,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    313.72378661478837,
+    -7808.2845381987745
+   ],
+   "near": "prop ob:tw_o19"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 10.645799372285582,
+   "need": null,
+   "ok": true,
+   "at": [
+    314.13951202307265,
+    -7808.6848897822765
+   ],
+   "near": "prop ob:tw_o19"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": 12.111467466282674,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    313.83,
+    -7841.94
+   ],
+   "near": "item tw_s_summit/groomer"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": 4.630262388204446,
+   "need": 3,
+   "ok": true,
+   "at": [
+    306.55184413202426,
+    -7844.342655195446
+   ],
+   "near": "item tw_s_summit/groomer"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": 9.303615318284349,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    336.46247279127056,
+    -7863.76859063226
+   ],
+   "near": "item tw_s_summit/station"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 9.28304685857689,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    336.99385321320955,
+    -7864.327712038686
+   ],
+   "near": "item tw_s_summit/station"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    193.104,
+    -7605.609
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 10.496379973753385,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    313.72378661478837,
+    -7808.2845381987745
+   ],
+   "near": "prop ob:tw_o19"
+  },
+  {
+   "world": "jolene",
+   "id": "tw_ski",
+   "name": "Skyline Altiport",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 10.645799372285582,
+   "need": null,
+   "ok": true,
+   "at": [
+    314.13951202307265,
+    -7808.6848897822765
+   ],
+   "near": "prop ob:tw_o19"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "stock build",
+   "what": "stand",
+   "d": 25.85873237543928,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3169.287,
+    -2800.298
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": 16.39796934158316,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3150.2658888888886,
+    -2806.47837037037
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 18.98956296899241,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2991.4320659425493,
+    -2858.0705584130073
+   ],
+   "near": "car s8/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": 15.89056558238574,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3150.185602146468,
+    -2805.9707557918
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 18.98956296899241,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2991.4320659425493,
+    -2858.0705584130073
+   ],
+   "near": "car s8/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 16.397829702240347,
+   "need": null,
+   "ok": true,
+   "at": [
+    3150.265651629515,
+    -2806.4783005625054
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": 25.85873237543928,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3169.287,
+    -2800.298
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": 16.39796934158316,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3150.2658888888886,
+    -2806.47837037037
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 18.98956296899241,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2991.4320659425493,
+    -2858.0705584130073
+   ],
+   "near": "car s8/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": 15.89056558238574,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3150.185602146468,
+    -2805.9707557918
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 18.98956296899241,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2991.4320659425493,
+    -2858.0705584130073
+   ],
+   "near": "car s8/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 16.397829702240347,
+   "need": null,
+   "ok": true,
+   "at": [
+    3150.265651629515,
+    -2806.4783005625054
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": 25.85873237543928,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3169.287,
+    -2800.298
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": 16.39796934158316,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3150.2658888888886,
+    -2806.47837037037
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 18.98956296899241,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2991.4320659425493,
+    -2858.0705584130073
+   ],
+   "near": "car s8/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": 15.89056558238574,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3150.185602146468,
+    -2805.9707557918
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 18.98956296899241,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2991.4320659425493,
+    -2858.0705584130073
+   ],
+   "near": "car s8/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w5",
+   "name": "Cannery Runway",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 16.397829702240347,
+   "need": null,
+   "ok": true,
+   "at": [
+    3150.265651629515,
+    -2806.4783005625054
+   ],
+   "near": "car s9/i1#car2"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4067.916,
+    -22108.306
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4067.916,
+    -22108.306
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4309.2,
+    -22113.358
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4050.967,
+    -22109.021
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4309.2,
+    -22113.358
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4032.9207542128747,
+    -22107.71823756544
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4067.916,
+    -22108.306
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4067.916,
+    -22108.306
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4309.2,
+    -22113.358
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4050.967,
+    -22109.021
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4309.2,
+    -22113.358
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4032.9207542128747,
+    -22107.71823756544
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4067.916,
+    -22108.306
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4067.916,
+    -22108.306
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4309.2,
+    -22113.358
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4050.967,
+    -22109.021
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4309.2,
+    -22113.358
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w6",
+   "name": "Old Community Runway",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4032.9207542128747,
+    -22107.71823756544
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3088.96,
+    -23819.968
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3088.96,
+    -23819.968
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 9.712397777677806,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3978.09591566225,
+    -23630.97627710852
+   ],
+   "near": "prop ob:o153"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3081.135,
+    -23821.631
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 9.712397777677806,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3978.09591566225,
+    -23630.97627710852
+   ],
+   "near": "prop ob:o153"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 3.986446940160771,
+   "need": null,
+   "ok": true,
+   "at": [
+    -3926.254235879579,
+    -23641.995645798434
+   ],
+   "near": "prop ob:o160"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3088.96,
+    -23819.968
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3088.96,
+    -23819.968
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 9.712397777677806,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3978.09591566225,
+    -23630.97627710852
+   ],
+   "near": "prop ob:o153"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3081.135,
+    -23821.631
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 9.712397777677806,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3978.09591566225,
+    -23630.97627710852
+   ],
+   "near": "prop ob:o153"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 3.986446940160771,
+   "need": null,
+   "ok": true,
+   "at": [
+    -3926.254235879579,
+    -23641.995645798434
+   ],
+   "near": "prop ob:o160"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3088.96,
+    -23819.968
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3088.96,
+    -23819.968
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 9.712397777677806,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3978.09591566225,
+    -23630.97627710852
+   ],
+   "near": "prop ob:o153"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3081.135,
+    -23821.631
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 9.712397777677806,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3978.09591566225,
+    -23630.97627710852
+   ],
+   "near": "prop ob:o153"
+  },
+  {
+   "world": "jolene",
+   "id": "w7",
+   "name": "New Community Runway",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 3.986446940160771,
+   "need": null,
+   "ok": true,
+   "at": [
+    -3926.254235879579,
+    -23641.995645798434
+   ],
+   "near": "prop ob:o160"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "stock build",
+   "what": "stand",
+   "d": 19.62530098663612,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "stock build",
+   "what": "parked box",
+   "d": 13.136509849090755,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -1308.9155729431145,
+    -17597.59939990323
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": 19.62530098663612,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 19.62530098663612,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1339.954,
+    -17628.164
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1464.948,
+    -17771.051
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1332.3400886054167,
+    -17617.18220150021
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": 19.62530098663612,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": 12.582108939289878,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -1308.3656251635678,
+    -17597.344159501165
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": 19.62530098663612,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 19.62530098663612,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1339.954,
+    -17628.164
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1464.948,
+    -17771.051
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1332.3400886054167,
+    -17617.18220150021
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": 19.62530098663612,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": 13.447447639238424,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -1308.8544514305697,
+    -17598.064640795787
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": 19.62530098663612,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 19.62530098663612,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1316.49,
+    -17598.73
+   ],
+   "near": "prop? ob:o68"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1339.954,
+    -17628.164
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1464.948,
+    -17771.051
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1332.3400886054167,
+    -17617.18220150021
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4248.278,
+    -16364.972
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4248.278,
+    -16364.972
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4479.602,
+    -16130.041
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4241.937,
+    -16369.951
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4479.602,
+    -16130.041
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    4223.645807887567,
+    -16389.836472517858
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4248.278,
+    -16364.972
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4248.278,
+    -16364.972
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4479.602,
+    -16130.041
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4241.937,
+    -16369.951
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4479.602,
+    -16130.041
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    4223.645807887567,
+    -16389.836472517858
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4248.278,
+    -16364.972
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4248.278,
+    -16364.972
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4479.602,
+    -16130.041
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4241.937,
+    -16369.951
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4479.602,
+    -16130.041
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w8",
+   "name": "Hiking Strip",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    4223.645807887567,
+    -16389.836472517858
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "stock build",
+   "what": "stand",
+   "d": 14.083317789786824,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "stock build",
+   "what": "parked box",
+   "d": 6.432373378167759,
+   "need": 3,
+   "ok": true,
+   "at": [
+    2666.7191430344146,
+    -15901.365283649882
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": 14.083317789786824,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 14.083317789786824,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2577.725,
+    -16189.708
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 15.618707524326739,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2711.488,
+    -15888.8
+   ],
+   "near": "prop ob:o79"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 7.620569333872194,
+   "need": null,
+   "ok": true,
+   "at": [
+    2721.62236752795,
+    -15868.46288508085
+   ],
+   "near": "prop ob:o89"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": 14.083317789786824,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": 5.690691187927554,
+   "need": 3,
+   "ok": true,
+   "at": [
+    2666.41740587445,
+    -15900.684075231431
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": 14.083317789786824,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 14.083317789786824,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2577.725,
+    -16189.708
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 15.618707524326739,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2711.488,
+    -15888.8
+   ],
+   "near": "prop ob:o79"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 7.620569333872194,
+   "need": null,
+   "ok": true,
+   "at": [
+    2721.62236752795,
+    -15868.46288508085
+   ],
+   "near": "prop ob:o89"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": 14.083317789786824,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": 6.4879637219441495,
+   "need": 3,
+   "ok": true,
+   "at": [
+    2667.1468817391124,
+    -15901.172347059502
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": 14.083317789786824,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 14.083317789786824,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2669.99,
+    -15908.29
+   ],
+   "near": "prop ob:o91"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2577.725,
+    -16189.708
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 15.618707524326739,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2711.488,
+    -15888.8
+   ],
+   "near": "prop ob:o79"
+  },
+  {
+   "world": "jolene",
+   "id": "w1",
+   "name": "Cabin Strip",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 7.620569333872194,
+   "need": null,
+   "ok": true,
+   "at": [
+    2721.62236752795,
+    -15868.46288508085
+   ],
+   "near": "prop ob:o89"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    1329.133,
+    -18161.186
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    1329.133,
+    -18161.186
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2451.167,
+    -17432.195
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    1315.939,
+    -18155.364
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2451.167,
+    -17432.195
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    1299.613950127693,
+    -18179.99082960925
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    1329.133,
+    -18161.186
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    1329.133,
+    -18161.186
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2451.167,
+    -17432.195
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    1315.939,
+    -18155.364
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2451.167,
+    -17432.195
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    1299.613950127693,
+    -18179.99082960925
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    1329.133,
+    -18161.186
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    1329.133,
+    -18161.186
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2451.167,
+    -17432.195
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    1315.939,
+    -18155.364
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2451.167,
+    -17432.195
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "cb_sea",
+   "name": "Cabin Lake",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    1299.613950127693,
+    -18179.99082960925
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "stock build",
+   "what": "parked box",
+   "d": null,
+   "need": 3,
+   "ok": true,
+   "at": [
+    9227.777303582721,
+    -5954.842993440205
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    9409.314,
+    -5965.399
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    9225.086,
+    -5965.401
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    9422.199999997167,
+    -5961.899228626928
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": null,
+   "need": 3,
+   "ok": true,
+   "at": [
+    9227.570451981926,
+    -5955.31444897681
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    9409.314,
+    -5965.399
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    9225.086,
+    -5965.401
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    9422.199999997167,
+    -5961.899228626928
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": null,
+   "need": 3,
+   "ok": true,
+   "at": [
+    9227.890628723191,
+    -5955.370922490699
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    9230.2,
+    -5950.4
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    9409.314,
+    -5965.399
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    9225.086,
+    -5965.401
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    9422.199999997167,
+    -5961.899228626928
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4724.634,
+    -20243.9
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4724.634,
+    -20243.9
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3356.017,
+    -20867.04
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4732.331,
+    -20241.501
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3356.017,
+    -20867.04
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    4756.497201609717,
+    -20229.418506144164
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4724.634,
+    -20243.9
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4724.634,
+    -20243.9
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3356.017,
+    -20867.04
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4732.331,
+    -20241.501
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3356.017,
+    -20867.04
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    4756.497201609717,
+    -20229.418506144164
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4724.634,
+    -20243.9
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4724.634,
+    -20243.9
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3356.017,
+    -20867.04
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4732.331,
+    -20241.501
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3356.017,
+    -20867.04
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w9",
+   "name": "Cove Land",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    4756.497201609717,
+    -20229.418506144164
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    7371.294,
+    -17994.766
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    7371.294,
+    -17994.766
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    5798.129,
+    -19367.713
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    7383.559,
+    -17996.719
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    5798.129,
+    -19367.713
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    7397.768353066917,
+    -17971.872109642776
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    7371.294,
+    -17994.766
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    7371.294,
+    -17994.766
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    5798.129,
+    -19367.713
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    7383.559,
+    -17996.719
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    5798.129,
+    -19367.713
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    7397.768353066917,
+    -17971.872109642776
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    7371.294,
+    -17994.766
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    7371.294,
+    -17994.766
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    5798.129,
+    -19367.713
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    7383.559,
+    -17996.719
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    5798.129,
+    -19367.713
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w10",
+   "name": "Cove Sea",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    7397.768353066917,
+    -17971.872109642776
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    183.464,
+    -16015.076
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    183.464,
+    -16015.076
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 25.871462965978054,
+   "need": 8,
+   "ok": true,
+   "at": [
+    207.18,
+    -15830.826
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    179.738,
+    -16035.328
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 25.871462965978054,
+   "need": 8,
+   "ok": true,
+   "at": [
+    207.18,
+    -15830.826
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 26.078863101256868,
+   "need": null,
+   "ok": true,
+   "at": [
+    209.00031560377286,
+    -15824.781920999074
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    183.464,
+    -16015.076
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    183.464,
+    -16015.076
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 25.871462965978054,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    207.18,
+    -15830.826
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    179.738,
+    -16035.328
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 25.871462965978054,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    207.18,
+    -15830.826
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 26.078863101256868,
+   "need": null,
+   "ok": true,
+   "at": [
+    209.00031560377286,
+    -15824.781920999074
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    183.464,
+    -16015.076
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    183.464,
+    -16015.076
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 25.871462965978054,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    207.18,
+    -15830.826
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    179.738,
+    -16035.328
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 25.871462965978054,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    207.18,
+    -15830.826
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 26.078863101256868,
+   "need": null,
+   "ok": true,
+   "at": [
+    209.00031560377286,
+    -15824.781920999074
+   ],
+   "near": "item s79/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3868.493,
+    -15687.702
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3868.493,
+    -15687.702
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3865.978,
+    -15953.63
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3867.562,
+    -15675.558
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -3865.978,
+    -15953.63
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -3868.692230320632,
+    -15652.702626669747
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3868.493,
+    -15687.702
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3868.493,
+    -15687.702
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3865.978,
+    -15953.63
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3867.562,
+    -15675.558
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -3865.978,
+    -15953.63
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -3868.692230320632,
+    -15652.702626669747
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3868.493,
+    -15687.702
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3868.493,
+    -15687.702
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3865.978,
+    -15953.63
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3867.562,
+    -15675.558
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -3865.978,
+    -15953.63
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w12",
+   "name": "The Ridge",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -3868.692230320632,
+    -15652.702626669747
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3181.24,
+    -6075.738
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3181.24,
+    -6075.738
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 14.281465322203292,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3376.2826999088393,
+    -6281.6203180098855
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3174.627,
+    -6067.348
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 14.281465322203292,
+   "need": 8,
+   "ok": true,
+   "at": [
+    3376.2826999088393,
+    -6281.6203180098855
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 11.74140424711069,
+   "need": null,
+   "ok": true,
+   "at": [
+    3383.3692504434666,
+    -6287.85260996915
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3181.24,
+    -6075.738
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3181.24,
+    -6075.738
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 14.281465322203292,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3376.2826999088393,
+    -6281.6203180098855
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3174.627,
+    -6067.348
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 14.281465322203292,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    3376.2826999088393,
+    -6281.6203180098855
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 11.74140424711069,
+   "need": null,
+   "ok": true,
+   "at": [
+    3383.3692504434666,
+    -6287.85260996915
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3181.24,
+    -6075.738
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3181.24,
+    -6075.738
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 14.281465322203292,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3376.2826999088393,
+    -6281.6203180098855
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3174.627,
+    -6067.348
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 14.281465322203292,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    3376.2826999088393,
+    -6281.6203180098855
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 11.74140424711069,
+   "need": null,
+   "ok": true,
+   "at": [
+    3383.3692504434666,
+    -6287.85260996915
+   ],
+   "near": "prop ob:o102"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -5677.583,
+    -13217.215
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -5677.583,
+    -13217.215
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4160.823,
+    -13610.429
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -5685.074,
+    -13214.235
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -4160.823,
+    -13610.429
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 21.159806018584646,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4956.542075266684,
+    -13404.633483000029
+   ],
+   "near": "prop s54/i1#truck_fire_small0"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -5677.583,
+    -13217.215
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -5677.583,
+    -13217.215
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4160.823,
+    -13610.429
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -5685.074,
+    -13214.235
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -4160.823,
+    -13610.429
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 21.159806018584646,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4956.542075266684,
+    -13404.633483000029
+   ],
+   "near": "prop s54/i1#truck_fire_small0"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -5677.583,
+    -13217.215
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -5677.583,
+    -13217.215
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4160.823,
+    -13610.429
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -5685.074,
+    -13214.235
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -4160.823,
+    -13610.429
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w14",
+   "name": "Forest Air Club",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 21.159806018584646,
+   "need": null,
+   "ok": true,
+   "at": [
+    -4956.542075266684,
+    -13404.633483000029
+   ],
+   "near": "prop s54/i1#truck_fire_small0"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    449.355,
+    -8938.379
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    449.355,
+    -8938.379
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    1122.053,
+    -9062.764
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    441.674,
+    -8935.93
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    1122.053,
+    -9062.764
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    414.94768666594865,
+    -8931.965441516417
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    449.355,
+    -8938.379
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    449.355,
+    -8938.379
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    1122.053,
+    -9062.764
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    441.674,
+    -8935.93
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    1122.053,
+    -9062.764
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    414.94768666594865,
+    -8931.965441516417
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    449.355,
+    -8938.379
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    449.355,
+    -8938.379
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    1122.053,
+    -9062.764
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    441.674,
+    -8935.93
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    1122.053,
+    -9062.764
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    414.94768666594865,
+    -8931.965441516417
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -640.199,
+    -17286.315
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -640.199,
+    -17286.315
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 9.300007068705007,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -596.524575757628,
+    -17194.876484848595
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -650.619,
+    -17308.13
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 9.300007068705007,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -596.524575757628,
+    -17194.876484848595
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 9.292977221599877,
+   "need": null,
+   "ok": true,
+   "at": [
+    -596.6683885873715,
+    -17195.17748781716
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -640.199,
+    -17286.315
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -640.199,
+    -17286.315
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 9.300007068705007,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -596.524575757628,
+    -17194.876484848595
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -650.619,
+    -17308.13
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 9.300007068705007,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -596.524575757628,
+    -17194.876484848595
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 9.292977221599877,
+   "need": null,
+   "ok": true,
+   "at": [
+    -596.6683885873715,
+    -17195.17748781716
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -640.199,
+    -17286.315
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -640.199,
+    -17286.315
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 9.300007068705007,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -596.524575757628,
+    -17194.876484848595
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -650.619,
+    -17308.13
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 9.300007068705007,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -596.524575757628,
+    -17194.876484848595
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 9.292977221599877,
+   "need": null,
+   "ok": true,
+   "at": [
+    -596.6683885873715,
+    -17195.17748781716
+   ],
+   "near": "prop? ob:o167"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10890.603,
+    -5683.538
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10890.603,
+    -5683.538
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 23.74893838739713,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10785.717,
+    -5755.942
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10908.468,
+    -5671.206
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": 23.74893838739713,
+   "need": 8,
+   "ok": true,
+   "at": [
+    10785.717,
+    -5755.942
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 15.110257680792081,
+   "need": null,
+   "ok": true,
+   "at": [
+    10800.9002916736,
+    -5745.461093132661
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10890.603,
+    -5683.538
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10890.603,
+    -5683.538
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 23.74893838739713,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10785.717,
+    -5755.942
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10908.468,
+    -5671.206
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": 23.74893838739713,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    10785.717,
+    -5755.942
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 15.110257680792081,
+   "need": null,
+   "ok": true,
+   "at": [
+    10800.9002916736,
+    -5745.461093132661
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10890.603,
+    -5683.538
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10890.603,
+    -5683.538
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 23.74893838739713,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10785.717,
+    -5755.942
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10908.468,
+    -5671.206
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": 23.74893838739713,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    10785.717,
+    -5755.942
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w17",
+   "name": "Barely A Strip",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 15.110257680792081,
+   "need": null,
+   "ok": true,
+   "at": [
+    10800.9002916736,
+    -5745.461093132661
+   ],
+   "near": "prop ob:o169"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    8078.931,
+    181.765
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    8078.931,
+    181.765
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    8141.59,
+    95.591
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    8063.79,
+    202.589
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    8141.59,
+    95.591
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    8058.347949624641,
+    210.07313347565184
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    8078.931,
+    181.765
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    8078.931,
+    181.765
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    8141.59,
+    95.591
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    8063.79,
+    202.589
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    8141.59,
+    95.591
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    8058.347949624641,
+    210.07313347565184
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    8078.931,
+    181.765
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    8078.931,
+    181.765
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    8141.59,
+    95.591
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    8063.79,
+    202.589
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    8141.59,
+    95.591
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w18",
+   "name": "Sand Bar",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    8058.347949624641,
+    210.07313347565184
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    6063.482,
+    -5756.455
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    6063.482,
+    -5756.455
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    6598.897,
+    -6570.388
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    6067.138,
+    -5744.586
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    6598.897,
+    -6570.388
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    6044.5328560783,
+    -5727.028160871916
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    6063.482,
+    -5756.455
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    6063.482,
+    -5756.455
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    6598.897,
+    -6570.388
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    6067.138,
+    -5744.586
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    6598.897,
+    -6570.388
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    6044.5328560783,
+    -5727.028160871916
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    6063.482,
+    -5756.455
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    6063.482,
+    -5756.455
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    6598.897,
+    -6570.388
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    6067.138,
+    -5744.586
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    6598.897,
+    -6570.388
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w19",
+   "name": "High Lake",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    6044.5328560783,
+    -5727.028160871916
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "stock build",
+   "what": "stand",
+   "d": 14.644623503008454,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8438.95,
+    -19265.4
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "stock build",
+   "what": "parked box",
+   "d": 8.80262311791396,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -8431.414733311116,
+    -19264.03253601646
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": 14.644623503008454,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8438.95,
+    -19265.4
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": 13.550963792264985,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8503.927169913504,
+    -19317.70009891029
+   ],
+   "near": "aircraft ob:o219"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8064.509,
+    -18504.886
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8714.048,
+    -19608.648
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -8051.676812536542,
+    -18481.10898223851
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": 14.644623503008454,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8438.95,
+    -19265.4
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "parked box",
+   "d": 8.246160343352614,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -8430.685113205755,
+    -19263.881722472874
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": 14.644623503008454,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8438.95,
+    -19265.4
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": 13.550963792264985,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8503.927169913504,
+    -19317.70009891029
+   ],
+   "near": "aircraft ob:o219"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8064.509,
+    -18504.886
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8714.048,
+    -19608.648
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -8051.676812536542,
+    -18481.10898223851
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": 14.644623503008454,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8438.95,
+    -19265.4
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "the user's Cub",
+   "what": "parked box",
+   "d": 9.112265991989833,
+   "need": 3,
+   "ok": true,
+   "at": [
+    -8431.506606471472,
+    -19263.572379249897
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": 14.644623503008454,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8438.95,
+    -19265.4
+   ],
+   "near": "item s70/i1"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": 13.550963792264985,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8503.927169913504,
+    -19317.70009891029
+   ],
+   "near": "aircraft ob:o219"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8064.509,
+    -18504.886
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8714.048,
+    -19608.648
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -8051.676812536542,
+    -18481.10898223851
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8170.191,
+    -18612.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8170.191,
+    -18612.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8646.57,
+    -19422.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8165.267,
+    -18606.106
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -8646.57,
+    -19422.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": 22.380699404161255,
+   "need": null,
+   "ok": true,
+   "at": [
+    -8325.597901390169,
+    -18876.089276090126
+   ],
+   "near": "prop ob:o216"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8170.191,
+    -18612.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8170.191,
+    -18612.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8646.57,
+    -19422.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8165.267,
+    -18606.106
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -8646.57,
+    -19422.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": 22.380699404161255,
+   "need": null,
+   "ok": true,
+   "at": [
+    -8325.597901390169,
+    -18876.089276090126
+   ],
+   "near": "prop ob:o216"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8170.191,
+    -18612.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8170.191,
+    -18612.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8646.57,
+    -19422.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8165.267,
+    -18606.106
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -8646.57,
+    -19422.49
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": 22.380699404161255,
+   "need": null,
+   "ok": true,
+   "at": [
+    -8325.597901390169,
+    -18876.089276090126
+   ],
+   "near": "prop ob:o216"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2768.533,
+    -7646.371
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2768.533,
+    -7646.371
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4797.193,
+    -8030.458
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    2760.86,
+    -7643.897
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    4797.193,
+    -8030.458
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    2734.1468289318736,
+    -7639.843584079325
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2768.533,
+    -7646.371
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2768.533,
+    -7646.371
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4797.193,
+    -8030.458
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    2760.86,
+    -7643.897
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    4797.193,
+    -8030.458
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    2734.1468289318736,
+    -7639.843584079325
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2768.533,
+    -7646.371
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2768.533,
+    -7646.371
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4797.193,
+    -8030.458
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    2760.86,
+    -7643.897
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    4797.193,
+    -8030.458
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w22",
+   "name": "Long Lake",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    2734.1468289318736,
+    -7639.843584079325
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "stock build",
+   "what": "stand",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1584.306,
+    -8171.659
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "stock build",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1584.306,
+    -8171.659
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "stock build",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1620.468,
+    -7857.773
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "stock build",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1583.372,
+    -8179.767
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "stock build",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8,
+   "ok": true,
+   "at": [
+    -1620.468,
+    -7857.773
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "stock build",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1580.2999579104217,
+    -8206.428689593755
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "stand",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1584.306,
+    -8171.659
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1584.306,
+    -8171.659
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1620.468,
+    -7857.773
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1583.372,
+    -8179.767
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.5,
+   "ok": true,
+   "at": [
+    -1620.468,
+    -7857.773
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "Cessna 172 (F-HCSN)",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1580.2999579104217,
+    -8206.428689593755
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "the user's Cub",
+   "what": "stand",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1584.306,
+    -8171.659
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "the user's Cub",
+   "what": "route out[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1584.306,
+    -8171.659
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "the user's Cub",
+   "what": "route out[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1620.468,
+    -7857.773
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "the user's Cub",
+   "what": "route back[0]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1583.372,
+    -8179.767
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "the user's Cub",
+   "what": "route back[1]",
+   "d": null,
+   "need": 8.35,
+   "ok": true,
+   "at": [
+    -1620.468,
+    -7857.773
+   ],
+   "near": "nothing"
+  },
+  {
+   "world": "jolene",
+   "id": "w23",
+   "name": "Glider Field",
+   "build": "the user's Cub",
+   "what": "the roll (reported)",
+   "d": null,
+   "need": null,
+   "ok": true,
+   "at": [
+    -1580.2999579104217,
+    -8206.428689593755
+   ],
+   "near": "nothing"
+  }
+ ]
+}
