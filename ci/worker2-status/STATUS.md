@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 14:41Z
+# WORKER-2 status, 2026-12-10 14:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,6 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **garage-cert-reload**, started 14:28Z: PARTIAL at 2026-12-10T14:36:28Z: 'first reload' is done
 - **perf-blocks-9**, started 14:31Z
+- **a0-163**, started 14:43Z
 
 ## Waiting beside the queue (side worktrees)
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after pilot-t11-b; no new queue job beside.
