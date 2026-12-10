@@ -246,3 +246,23 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 0/2 jobs done · running ROUNDTRIP 240 s, MISSIONFEAS 240 s
 [run_gates] 0/2 jobs done · running ROUNDTRIP 270 s, MISSIONFEAS 270 s
 [run_gates] 0/2 jobs done · running ROUNDTRIP 300 s, MISSIONFEAS 300 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 330 s, MISSIONFEAS 330 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 360 s, MISSIONFEAS 360 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 390 s, MISSIONFEAS 390 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 420 s, MISSIONFEAS 420 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 450 s, MISSIONFEAS 450 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 480 s, MISSIONFEAS 480 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 511 s, MISSIONFEAS 511 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 541 s, MISSIONFEAS 541 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 571 s, MISSIONFEAS 571 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 601 s, MISSIONFEAS 601 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 631 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 661 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 691 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 721 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 751 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 781 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 811 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 841 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 871 s
+[run_gates] 1/2 jobs done · running ROUNDTRIP 901 s
