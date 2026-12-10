@@ -1,0 +1,7 @@
+  ok   A dc3 from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (-0.34 m, -4.0 deg, 20 s, STOP)
+  ok   A dc3 from 5 m right: no damage
+  ok   A dc3 from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (0.20 m, 4.0 deg, 17 s, STOP)
+  ok   A dc3 from 12 m left: no damage
+  ok   A dc3 from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (-0.28 m, -4.0 deg, 44 s, STOP)
+  ok   A dc3 from 23 m right: no damage
+  ok   A dc3 from 23 m right: the intercept it asks is 15 deg at least  (look 60 m, 21.0 deg)

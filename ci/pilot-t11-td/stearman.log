@@ -5,3 +5,18 @@
   ok   A stearman from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.52 m, -4.0 deg, 18 s, STOP)
   ok   A stearman from 23 m right: no damage
   ok   A stearman from 23 m right: the intercept it asks is 15 deg at least  (look 28 m, 39.6 deg)
+       B stearman HOME right: round in 11.2 s, 1.5 m
+       B stearman w3 left: round in 14.0 s, 4.8 m
+       B stearman w15 right: round in 11.3 s, 2.0 m
+       B stearman HOME left: round in 15.2 s, 6.1 m
+       B stearman w3 right: round in 14.6 s, 1.9 m
+       B stearman w15 left: round in 13.9 s, 5.8 m
+       B stearman HOME right: round in 11.0 s, 1.5 m
+       B stearman w3 left: round in 18.4 s, 4.8 m
+       B stearman w15 right: round in 11.5 s, 2.0 m
+       B stearman HOME left: round in 15.1 s, 6.1 m
+  ok   B stearman: 10 of 10 turns on the spot, within 7.3 m of where it stood  (10 of 10; worst 6.1 m; left 5/5, right 5/5)
+  ok   B stearman: no damage in the turns
+  ok   B stearman: both ways round were flown
+GATE TDLINE: PASS
+EXIT 0 after 509 s (core: own)
