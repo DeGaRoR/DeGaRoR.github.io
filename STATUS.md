@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T08:13:46Z)
+# WORKER-3 status (2026-12-10T09:28:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -165,21 +165,25 @@ afb39-pave-m next.
 [07:47Z] A0 REDS for * Deform: deform-damp4-1 DROPPED (never started). JOB deform-ens-nov17 (9b4bf6382, build uncommitted, cd flyDiy && node tools/_diag/ens_amp.js, no time limit, partial push every 10 min, full output in run.log) queued in its place: after reds-d56-3 part 1, ahead of garage-livery10-pack.
 [08:00Z] * Perf Lead: perf-row25-1 DONE, pushed (claude/ci-results-perf-row25-1: row25.txt whole, meta.txt with nproc 4 / Intel Xeon @ 2.30GHz / 07:38:44-08:00:18Z, others.txt, summary.txt). 10 runs, all rc 0, ROW25_DONE. Honest caveat: at 07:47:21-07:47:36Z my own queue bookkeeping ran one ~15-20 s shell command (a git fetch + a small python edit); no gate/build/node ran. The round overlapping 07:47 is not marked in row25.txt. Pilot's pilot-taxi4-c-x resumed at 08:00Z.
 [08:13Z] * Perf Lead: JOB perf-row25-2 (claude/perf-lead-scratch-3 3a26480aa, no build) runs first: as soon as Pilot's batch 2 (ROUNDTRIP,MISSIONFEAS, running since 08:00Z) ends, Pilot pauses and row25b.sh runs alone; WORKER-3 holds its own bookkeeping during the run (messages arriving meanwhile are handled after). row25b.txt pushed after round 3 and at the end; rounds_clock.txt gives the UTC time of each ROUND line. Then Pilot's ARCHETYPES batch.
+[09:28Z] Container restart ~08:38Z cut perf-row25-2 attempt 1 (12 runs done; kept as row25b_cut1.txt). New CPU (Xeon 2.10 GHz vs 2.30), so * Perf Lead's row was rerun whole and alone 08:40-09:27Z: ROW25B_DONE, pushed (claude/ci-results-perf-row25-2: row25b.txt, rounds_clock.txt, others.txt (empty), meta, summary). No other node/python3 process seen; WORKER-3 held its bookkeeping throughout.
+[09:28Z] * Pilot: pilot-taxi4-c-x batch 3 (ARCHETYPES) WITHDRAWN as asked: it started 09:27:09Z after perf and was stopped at once, no reading. Job pushed final 09:28Z; batches 1-2 (TAILWHEEL,ALTIPORT,SKISARDENT / ROUNDTRIP,MISSIONFEAS) stand with full logs.
+[09:28Z] * World · map reds: A0's order applied. afb39-r4 started 09:28Z (step 1 cooks+build, then tree/ + changed.txt pushed before step 2; built files listed as "built: not copied"). JOB afb39-w9land runs as r4's steps 6-8 in r4's own worktree (its cooked + built files): cub_w9, c172_w9, pc6_w9 (PC-6 drafting file as given), each pushed to claude/ci-results-afb39-w9land with its log and csv as it ends.
+[09:28Z] * Planes · seaplanes: float-tow (d205ed2c4) then float-chooser (18e69c091) queued at the end, tow first as asked; whole logs pushed.
 
 ## Running now
-pilot-taxi4-c-x
+afb39-r4
 
 ## Queue, in run order
-1. perf-row25-2 - 3a26480aaea9c52d8d914930fdd96e2d486d2128 (3a26480aa)
-2. afb39-r4 - 9955590574b51490328a4281188588918c7c451f (995559057)
-3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-4. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
-5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-6. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-7. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-8. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-9. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-10. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
+1. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+2. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
+3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+4. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+5. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+6. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+7. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+8. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
+9. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
+10. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
 11. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
@@ -288,6 +292,9 @@ pilot-taxi4-c-x
 | afb39-taxi3 | 0119c79b8 | claude/ci-results-afb39-taxi3 |
 | still-framecost | d7d59410e | claude/ci-results-still-framecost |
 | perf-row25-1 | fcf331c25 | claude/ci-results-perf-row25-1 |
+| perf-row25-2 | 3a26480aa | claude/ci-results-perf-row25-2 |
+| pilot-taxi4-c-x | ddb189203 | claude/ci-results-pilot-taxi4-c-x |
+| afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
