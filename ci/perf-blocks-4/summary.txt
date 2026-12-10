@@ -37,3 +37,4 @@ SWAY PASS
 == step 3-4, alone (--jobs=1 --verbose, one at a time; the first try without --verbose is in alone-first-try-no-figures/):
 PAVEMENT branch #1: PASS | PASS and is no dearer a call (best of 5 interleaved: 64 ms against 73, within 10 %) - the tree fill runs it on every lattice point | at start: load 1.00 1.24 3.08; beside: 
 PAVEMENT parent #1: PASS | PASS and is no dearer a call (best of 5 interleaved: 41 ms against 47, within 10 %) - the tree fill runs it on every lattice point | at start: load 1.00 1.22 3.01; beside: 
+PAVEMENT branch #2: PASS | PASS and is no dearer a call (best of 5 interleaved: 42 ms against 44, within 10 %) - the tree fill runs it on every lattice point | at start: load 1.26 1.27 2.96; beside: 
