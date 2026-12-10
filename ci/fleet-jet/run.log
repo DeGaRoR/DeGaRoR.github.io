@@ -95,3 +95,6 @@ FLY HOME quick   narrow holds | highest: 5.70 s 25.8 m/s thr 1.00 rudder 0.00 tu
 FLY w3 wrong     game   holds | highest: 3.52 s 6.9 m/s thr 1.00 rudder 1.00 turned -48 deg, fin 3815 N 3765 Nm air 54.9 m/s, joint 0.82 424 VX-TPB tail | bent members 0 | flies no | most turned 5915 | at 1.5 s: 1.50 s 1.1 m/s thr 0.50 rudder 0.06 turned -1 deg, fin 798 N 429 Nm air 40.8 m/s, joint 0.10
 FLY w3 steer     game   BREAKS 16 | before: 5.68 s 15.5 m/s thr 1.00 rudder 0.54 turned 2 deg, fin 3943 N 3661 Nm air 57.5 m/s, joint 1.01 | highest: 5.68 s 15.5 m/s thr 1.00 rudder 0.54 turned 2 deg, fin 3943 N 3661 Nm air 57.5 m/s, joint 1.01 424 VX-TPB tail | bent members 1 | flies no | most turned 11
 FLY w3 ease      game   holds | highest: 7.55 s 24.1 m/s thr 1.00 rudder 0.00 turned -53 deg, fin -1269 N -1972 Nm air 57.8 m/s, joint 0.44 420 VX-TPB tail | bent members 0 | flies 9.4 s at 29.7 m/s | most turned 56
+FLY w3 quick     game   holds | highest: 6.00 s 23.9 m/s thr 1.00 rudder 0.00 turned -53 deg, fin -1249 N -1949 Nm air 57.9 m/s, joint 0.42 420 VX-TPB tail | bent members 0 | flies 8.0 s at 30.0 m/s | most turned 56
+done
+===== EXIT 0 2026-12-10T13:18:53Z
