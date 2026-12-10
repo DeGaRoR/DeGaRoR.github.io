@@ -1701,6 +1701,18 @@ var COVER_RING = (() => {
       if (!b) { b = { key: k, bx: Math.floor(cx / B), bz: Math.floor(cz / B), group: new THREE.Group(), meshes: [], box: null, dirty: true }; root.add(b.group); blocks.set(k, b); }
       b.dirty = true;
     }
+    // THE GROW OF WHAT COMES LATE (the user, 10 Dec, at take-off speed: "the patches just appear, without growing"). A plant's birth is the
+    // rebuild that first DRAWS it. A finer tier's added plants took the birth of the cell they were added to: on time the fade still hides
+    // them, late (a fast eye, slow frames) it does not, and they stood whole in their first frame. The tiers nest in the stream's order, so
+    // one walk of both lists tells the plants that stood (their births kept: a rebuilt block restarts nothing) from the added ones (NaN:
+    // buildBlock stamps them)
+    function keepBirths(cell, was) {
+      if (was.born === undefined) return;   // (never drawn: the whole cell is born at its block's rebuild)
+      for (const [part, d] of cell.parts) { const o = was.parts.get(part), b = d.born = new Float32Array(d.n); let j = 0;
+        for (let i = 0; i < d.n; i++) { const a = i * 16, e = j * 16;
+          if (o && j < o.n && o.rand[j] === d.rand[i] && o.mats[e + 12] === d.mats[a + 12] && o.mats[e + 14] === d.mats[a + 14]) { b[i] = o.born ? o.born[j] : was.born; j++; } else b[i] = NaN; } }
+      cell.added = true;
+    }
     function buildBlock(b) {
       for (const m of b.meshes) { b.group.remove(m); m.geometry.dispose(); if (m.dispose) m.dispose(); }   // the wrapper and the instance buffers; the prototype's own are shared
       b.meshes = []; b.dirty = false;
@@ -1722,6 +1734,7 @@ var COVER_RING = (() => {
             growing.push([cell, t, L]); growTick(t);
           }
         }
+        if (cell.added) { cell.added = false; const v = root.visible ? t : -1e9; for (const d of cell.parts.values()) if (d.born) for (let i = 0; i < d.n; i++) if (d.born[i] !== d.born[i]) d.born[i] = v; }
         if (cell.inst.length) b.instCells.push(cell);
         if (cell.box) { const c = cell.box; box = box ? [Math.min(box[0], c[0]), Math.min(box[1], c[1]), Math.min(box[2], c[2]), Math.max(box[3], c[3]), Math.max(box[4], c[4]), Math.max(box[5], c[5])] : c.slice(); }
         for (const [part, d] of cell.parts) { let a = parts.get(part); if (!a) parts.set(part, a = []); a.push(d); }
@@ -1739,7 +1752,7 @@ var COVER_RING = (() => {
         m.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(n * 16), 16); m.count = n;
         const hasCol = list.some(d => d.col), col = hasCol ? new Float32Array(n * 3).fill(1) : null, rand = new Float32Array(n), born = new Float32Array(n);
         let o = 0, smax = 0;
-        for (const d of list) { m.instanceMatrix.array.set(d.mats, o * 16); if (d.col) col.set(d.col, o * 3); rand.set(d.rand, o); born.fill(d.cell.born, o, o + d.n); o += d.n; if (d.smax > smax) smax = d.smax; }
+        for (const d of list) { m.instanceMatrix.array.set(d.mats, o * 16); if (d.col) col.set(d.col, o * 3); rand.set(d.rand, o); if (d.born) born.set(d.born, o); else born.fill(d.cell.born, o, o + d.n); o += d.n; if (d.smax > smax) smax = d.smax; }
         // THE COUNT TRUNCATION (GRASS-DENSE G2561; GRASS-STUDY §4.3.1): an instance is drawn while the fade's keep x (1 + band)
         // is over its aRand, so the block's instances are put in order of aRand (a counting sort into BINS) and each frame
         // submits only the prefix the block's NEAREST point can show (update: mesh.count) - the ones left out are those the
@@ -1822,13 +1835,13 @@ var COVER_RING = (() => {
             for (let i = 0; i < d.n; i++) if (!scarCut(d.kind, d.mats[i * 16 + 12], d.mats[i * 16 + 14])) keep.push(i);
             c = { n: keep.length, cut: d.n - keep.length };
             if (c.cut) {
-              c.mats = new Float32Array(c.n * 16); c.rand = new Float32Array(c.n); c.col = d.col ? new Float32Array(c.n * 3) : null;
-              keep.forEach((i, j) => { c.mats.set(d.mats.subarray(i * 16, i * 16 + 16), j * 16); c.rand[j] = d.rand[i]; if (c.col) { c.col[j * 3] = d.col[i * 3]; c.col[j * 3 + 1] = d.col[i * 3 + 1]; c.col[j * 3 + 2] = d.col[i * 3 + 2]; } });
+              c.mats = new Float32Array(c.n * 16); c.rand = new Float32Array(c.n); c.born = d.born ? new Float32Array(c.n) : undefined; c.col = d.col ? new Float32Array(c.n * 3) : null;
+              keep.forEach((i, j) => { c.mats.set(d.mats.subarray(i * 16, i * 16 + 16), j * 16); c.rand[j] = d.rand[i]; if (c.born) c.born[j] = d.born[i]; if (c.col) { c.col[j * 3] = d.col[i * 3]; c.col[j * 3 + 1] = d.col[i * 3 + 1]; c.col[j * 3 + 2] = d.col[i * 3 + 2]; } });
               cut += c.cut; cell.n -= c.cut;
             }
             done.set(d.mats, c);
           }
-          if (c.cut) { d.n = c.n; d.mats = c.mats; d.rand = c.rand; d.col = c.col; }
+          if (c.cut) { d.n = c.n; d.mats = c.mats; d.rand = c.rand; d.col = c.col; d.born = c.born; }
         }
         // the batched shrubs and debris: their instances deleted (a block's reach switch no longer meets them)
         let gone = null;
@@ -1929,7 +1942,7 @@ var COVER_RING = (() => {
         const up = [];
         for (const cell of cells.values()) if (cell.dTier > 0) { const d = nearOf(cell); if (d < cell.dTier) up.push([d, cell]); }
         up.sort((a, b) => a[0] - b[0]); STAT.tierUp = up.length;
-        for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz)); buildCell(cell.cx, cell.cz, tierFor(d), born); }
+        for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz)); keepBirths(buildCell(cell.cx, cell.cz, tierFor(d), born), cell); }
       }
       STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
       for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop) dropCell(k); }
