@@ -5,3 +5,4 @@ start: 2026-12-10T15:10:16Z; load 1.44 1.82 3.33
 big processes at the start (pid etime rss-kB args):
 28298    02:35:59 326884 /opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --headle
 note: a hung page of fleet-page-1 (Chrome + node, about 0.5 GB, idle since 12:43Z) was still alive beside this run until 15:11:12Z, when I killed it
+end: 2026-12-10T15:15:42Z
