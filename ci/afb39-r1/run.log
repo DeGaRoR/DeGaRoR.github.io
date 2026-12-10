@@ -1649,3 +1649,230 @@ BATTERY: FAIL — never deliver red.
   caught  Fly without asking  (1 new)
 GATE STORAGE selftest: FAIL (13 of 14 caught)
 ##### step 4 exit: 1
+##### (container restart: step 5 restarted)
+##### step 5/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=RWYLIGHTS,RWYKIT,RWYTREES,GRASSSIDES,STRIPSURF,STRIPGROUND,STRIPINC,DRIVE-TRIP
+[run_gates] 0/8 jobs done · running RWYTREES 30 s
+[run_gates] 0/8 jobs done · running RWYTREES 60 s
+[run_gates] 0/8 jobs done · running RWYTREES 90 s
+[run_gates] 0/8 jobs done · running RWYTREES 120 s
+[run_gates] 0/8 jobs done · running RWYTREES 150 s
+[run_gates] 0/8 jobs done · running RWYTREES 180 s
+[run_gates] 0/8 jobs done · running RWYTREES 210 s
+[run_gates] 0/8 jobs done · running RWYTREES 240 s
+[run_gates] 0/8 jobs done · running RWYTREES 270 s
+[run_gates] 0/8 jobs done · running RWYTREES 300 s
+[run_gates] 0/8 jobs done · running RWYTREES 330 s
+[run_gates] 0/8 jobs done · running RWYTREES 360 s
+[run_gates] 0/8 jobs done · running RWYTREES 390 s
+[run_gates] 0/8 jobs done · running RWYTREES 420 s
+[run_gates] 0/8 jobs done · running RWYTREES 450 s
+[run_gates] 0/8 jobs done · running RWYTREES 480 s
+[run_gates] 0/8 jobs done · running RWYTREES 511 s
+[run_gates] 0/8 jobs done · running RWYTREES 541 s
+[run_gates] 0/8 jobs done · running RWYTREES 571 s
+[run_gates] 0/8 jobs done · running RWYTREES 601 s
+[run_gates] 0/8 jobs done · running RWYTREES 631 s
+[run_gates] 0/8 jobs done · running RWYTREES 661 s
+[run_gates] 0/8 jobs done · running RWYTREES 691 s
+[run_gates] 0/8 jobs done · running RWYTREES 721 s
+[run_gates] 0/8 jobs done · running RWYTREES 751 s
+[run_gates] 0/8 jobs done · running RWYTREES 781 s
+[run_gates] 0/8 jobs done · running RWYTREES 811 s
+[run_gates] 0/8 jobs done · running RWYTREES 841 s
+[run_gates] 0/8 jobs done · running RWYTREES 871 s
+[run_gates] 0/8 jobs done · running RWYTREES 901 s
+[run_gates] 0/8 jobs done · running RWYTREES 931 s
+[run_gates] 0/8 jobs done · running RWYTREES 961 s
+[run_gates] 0/8 jobs done · running RWYTREES 991 s
+[run_gates] 0/8 jobs done · running RWYTREES 1021 s
+[run_gates] 0/8 jobs done · running RWYTREES 1051 s
+[run_gates] 0/8 jobs done · running RWYTREES 1081 s
+[run_gates] 0/8 jobs done · running RWYTREES 1111 s
+[run_gates] 0/8 jobs done · running RWYTREES 1141 s
+[run_gates] 0/8 jobs done · running RWYTREES 1171 s
+[run_gates] 0/8 jobs done · running RWYTREES 1201 s
+[run_gates] 0/8 jobs done · running RWYTREES 1231 s
+[run_gates] 0/8 jobs done · running RWYTREES 1261 s
+[run_gates] 0/8 jobs done · running RWYTREES 1291 s
+[run_gates] 0/8 jobs done · running RWYTREES 1321 s
+[run_gates] 0/8 jobs done · running RWYTREES 1351 s
+[run_gates] 0/8 jobs done · running RWYTREES 1381 s
+[run_gates] 0/8 jobs done · running RWYTREES 1411 s
+[run_gates] 0/8 jobs done · running RWYTREES 1441 s
+[run_gates] 0/8 jobs done · running RWYTREES 1471 s
+[run_gates] 0/8 jobs done · running RWYTREES 1501 s
+[run_gates] 0/8 jobs done · running RWYTREES 1531 s
+[run_gates] 0/8 jobs done · running RWYTREES 1561 s
+[run_gates] 0/8 jobs done · running RWYTREES 1592 s
+[run_gates] 0/8 jobs done · running RWYTREES 1622 s
+[run_gates] 0/8 jobs done · running RWYTREES 1652 s
+[run_gates] 0/8 jobs done · running RWYTREES 1682 s
+[run_gates] 0/8 jobs done · running RWYTREES 1712 s
+[run_gates] 0/8 jobs done · running RWYTREES 1742 s
+[run_gates] 0/8 jobs done · running RWYTREES 1772 s
+[run_gates] 1/8 jobs done · running STRIPINC 2 s, DRIVE-TRIP 2 s, STRIPSURF 2 s, STRIPGROUND 2 s
+[run_gates] 3/8 jobs done · running STRIPINC 32 s, DRIVE-TRIP 32 s, STRIPSURF 32 s, RWYKIT 8 s
+=== STRIPSURF ===
+(31.5 s)
+GATE STRIPSURF: PASS
+[run_gates] 6/8 jobs done · running STRIPINC 62 s, DRIVE-TRIP 62 s
+[run_gates] 6/8 jobs done · running STRIPINC 92 s, DRIVE-TRIP 92 s
+=== DRIVE-TRIP ===
+ok   GRAPH   premises 348 nodes / 411 spans -> 27265 vertices / 27375 edges in 701 ms; HOME and Cedar Harbour on one network by the record's own junctions (r3 x mk_sa01: jd10, the vehicle's joins off: one network); still joined vehicle-side: 84 (drawn crossings / T's the record leaves); 287 spans rebuilt off their waypoints (the premises graph's straight-street bug); the largest network 96.35 km (99 roads), next 13.21 km, 7.13 km; 423 turning places (junctions, road ends); destinations w2, xw_rough, HOME, w3, mk_sea, w5, w14, w20, w21, w23, mk_hall, car:harbour, car:village, car:tramway, car:cannery (Cedar Harbour 15 m off the hall)
+FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 4.22 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 4.22 m (exactly r39 onto r_taxi_e at 10.9 m)
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 17.8 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.63 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 18.4 min, 12.08 km, 71 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.88 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.217 m rms; the body's corners off the road 0.46 m at most (4 corner-samples past 0.3 m, the worst at -2819, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+ok   PERF    a 60 Hz frame: the physics 0.254 ms (4 substeps), the driver 0.004 ms (66419 frames); setDest 77 ms / 193 ms / 48 ms (a route + a U-turn planned)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 69 s, 0.04 m off, 0 U-turns, x-track 1.48 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 123 s, 0.04 m off, 0 U-turns, x-track 0.01 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 109 s, 0.15 m off, 0 U-turns, x-track 0.79 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 601 s, 0.06 m off, 0 U-turns, x-track 3.67 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 602 s, 0.63 m off, 0 U-turns, x-track 3.53 m; 73 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 10 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> r57 40.8 m, w4 -> r45 240.8 m, w1 -> r46 56.8 m, w20 -> r59 29.2 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 11 roads
+ok   TOWNOFF the town not built (laptop / potato budget, software rendering; 213 entries dropped): the car's places HOME - Cedar Harbour unreachable, the To picker lists it greyed ("not built at this graphics budget"); the town is on by default
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 13.2 min, 0.24 m from the stop, 64 km/h at most, 0.00 m off the road at worst
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: FAIL
+(exit code 1)
+=== GRASSSIDES ===
+GATE GRASSSIDES
+  ok   1 the default law is 'sides' (train 44, the user: grass on the sides and the grass runway); 'today' stays a dial
+  ok   1 under 'today': HOME bare on its surface and across its 40 m band, the grass strip's surface bare (G665), no cut / surf in the answer  (HOME +30 m kill 1, tw_ski surface kill 1)
+  ok   2 the pave half (rocks, debris, trees) answers the same under both laws  (168 probes)
+  ok   3 'sides': HOME bare on its surface and its drawn side (0 m)  (at -930 m along: surface 1, +0.0 m 1)
+  ok   3 'sides': cut grass across the 40 m band and the 1.5 m mow band past it  (+30 m cut 1, +40.5 m cut 1)
+  ok   3 'sides': wild past the blend  (+44.5 m cut 0)
+  ok   3 'sides': the grass strip's running surface is cut grass (surf 1)  (tw_ski kill 0 surf 1)
+  ok   3 'sides': the grass strip's trail - its wheel lanes nearly bare, its middle thinned, cut grass beside  (tw_ski lane 0.85, middle 0.17, 5 m out 0)
+  ok   3 'sides': past the narrow drawn track (trackW 2.7 m) the trail strip grows the wild grass  (tw_ski 2.85 m off the centreline (on its 6 m surface): cut 0 surf 0)
+  ok   3 'sides': a soft (gravel) strip's torn edge lets the grass in past 0.3 m (wild since GRASS TO THE EDGE, 7)  (w3 +1 m kill 0 cut 1)
+  ok   3 'sides' with stripGrass 0: the grass strip's surface bare again (G665's answer)
+  ok   4 the dials: an unknown law and key refused, a negative clamped to 0, a number read
+  ok   4 back to GRASS_SIDES_DEF
+  ok   5a world.setGrassSides sets and reads the premises law
+  ok   5b a margin point's wheels' ground follows the law: given way under hard 1, the strip's gravel under hard 0  (surface 0 -> 5)
+  ok   5c a world made with opts.grassSides (the worker's, sim_link worldMsg) takes the page's law first
+  ok   5d the worker gets it: sim_link WORLD_FNS + worldMsg, sim_host SIM_HOST_WORLD_FNS
+  ok   5e the editor's grass rows set the law through the world (gsSet), never PREMISES_GEN alone
+  ok   6 the page (no process): hard stays the default unless window.FLYDIY_GRASS_HARD is set  (1 / 0 / 0)
+  ok   7a the defaults: softBandK 0, mowBand 1.5 m (the user's refinement: a narrow TALL cut band, then the wild grass)  (softBandK 0, mowBand 1.5)
+  ok   7b Cabin Strip (gravel, its own band 4 m): wild grass 3 m and 4 m past the edge (past mowBand 1.5 + the 1 m blend) - no cut, no kill  (+3 m cut 0 kill 0, +4 m cut 0)
+  ok   7f 1 m past a soft strip the cut is TALL (the field draws it at tallH); HOME's lawn is not  (+1 m cut 1 tall 1, HOME +20 m tall 0)
+  ok   7c HOME (old concrete): its 40 m band stays cut  (+20 m cut 1)
+  ok   7d softBandK 1 puts the strip's own cut band back; mowBand 3 m cuts a slight band and no further  (+3.5 m cut 1 (K 1), +2 m 1 / +4.5 m 0 (mowBand 3))
+  ok   7e look only: past the edge the surface is never the strip's (the wheels read the ground)
+  ok   8 town plots: the lawn by default (townLawn 1); townLawn 0 none on 92 %), the street verge keeps its cut grass (1863 points), townLawn 1 the lawn back (99 %)  (22713 points on 120 plots)
+GATE GRASSSIDES: PASS
+[run_gates] 7/8 jobs done · running STRIPINC 122 s
+[run_gates] 7/8 jobs done · running STRIPINC 152 s
+[run_gates] 7/8 jobs done · running STRIPINC 182 s
+[run_gates] 7/8 jobs done · running STRIPINC 212 s
+[run_gates] 7/8 jobs done · running STRIPINC 242 s
+[run_gates] 7/8 jobs done · running STRIPINC 272 s
+[run_gates] 7/8 jobs done · running STRIPINC 302 s
+[run_gates] 7/8 jobs done · running STRIPINC 332 s
+[run_gates] 7/8 jobs done · running STRIPINC 362 s
+=== STRIPINC ===
+GATE STRIPINC - build 5cc2ea525a5f; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 26 strips stood in 10012 ms; the full repaint 37993 ms; 26 of 26 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 13257 ms; the full repaint 37747 ms; 26 of 26 strips the same
+GATE STRIPINC: PASS
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  FAIL   CLASS every Jolene strip (26, records that never say) keeps its lights - no night job moves  (w2 nv_strip w15 w21 w23)
+  FAIL   CLASS the AFB (HOME 2325 m concrete): signs, approach bars, the beacon, two socks; w2 (1758 m): bars, two socks, no beacon; w3 (gravel): one sock, none of them
+  49 ok, 2 failed
+GATE RWYKIT: FAIL (2 of 51)
+(exit code 1)
+=== RWYLIGHTS ===
+FAIL   jolene w23: the strip keeps its lights (20 of 26, 2 flush) - 20 of 26
+  jolene: 873 lights on 26 strips - 537 elevated, 336 flush, 71 left out (w2 72/0, xw_rough 20/2, HOME 15/2, w3 11/4, mn_strip 6/2, nv_strip 6/2, tw_ski 0/4, w5 10/9, w6 5/3, w7 10/7, w4 10/6, w1 1/0, mt_strip 7/1, w11 0/4, w14 68/0, w15 0/2, w17 0/1, w18 14/6, w20 54/4, w21 25/6, w23 2/6)
+  the procedural world: 274 lights on 8 strips - 274 elevated, 0 flush, 0 left out
+GATE RWYLIGHTS: FAIL (1 of 162)
+(exit code 1)
+=== RWYTREES ===
+GATE RWYTREES - the trees by the runways (core + full)
+  FAIL 1 Jolene's runway clearances are named  (fans a36~x a46~x a48~x a50~x a51~x a62~x a63~x a71~x a72~x mn_x_fan_n nv_fan_s x_fan3_0 x_fan_w1_0 | boxes 26 | shoulders )
+  ok   1 today lifts none  (0 lifted: none)
+  ok   1 map lifts box+fan  (39 lifted: box+fan)
+  ok   1 mapx lifts box  (26 lifted: box)
+  ok   3 today: no collidable tree on paving  (24634 trees; 0 on paving, 0 on a side)
+  ok   5 today: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 today: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 today: no collidable tree inside the aerodrome box the fill keeps (no unseen hitbox)  (0 inside)
+  ok   3 map: no collidable tree on paving or its drawn side  (24711 trees; 0 on paving, 0 on a side)
+  ok   5 map: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 map: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   3 mapx: no collidable tree on paving or its drawn side  (24695 trees; 0 on paving, 0 on a side)
+  ok   5 mapx: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 mapx: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 mapx: the shoulders and the fans stay clear  (0 inside)
+  ok   4 map: 13/31 has its woods nearer than today on both sides, and no side of 13/31 or 02/20 farther  (nearer HOME L, HOME R | HOME L 50.8 -> 39.0, HOME R 46.9 -> 33.2, w2 L 70.5 -> 70.5, w2 R 40.5 -> 40.5)
+  ok   6 map: every stand's way out clears every collidable tree by the widest half-span (twinBush 8 m)  (least margin 21.3 m)
+  ok   6 map: every runway's centreline clears every collidable tree by the widest half-span  (least margin 8.8 m)
+  ok   6 map: 13/31's climb-out and approach clear a 5 % surface over the collidable trees  (7.5 m under it at worst (past end 0, 162 m out))
+  ok   3 no collidable tree on a taxiway, an apron or a road in any variant  (today taxiway 64.2 apron 8.3 road 7.2 | map taxiway 64.2 apron 3.6 road 2.1 | mapx taxiway 64.2 apron 3.6 road 2.1)
+  ok   7 today: the page composed Jolene in its variant  (jolene / today / today, 597 s)
+  ok   7 today: no visible tree on paving  (205183 fill trees near the runways; 0 on paving)
+  ok   7 today: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 today: the page threw nothing
+  ok   7 today: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 9.5 apron 6.8 road 7.2)
+  ok   7 map: the page composed Jolene in its variant  (jolene / map / map, 405 s)
+  ok   7 map: no visible tree on paving  (216859 fill trees near the runways; 0 on paving)
+  ok   7 map: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 map: the page threw nothing
+  ok   7 map: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 2.1 apron 1.9 road 2.0)
+  ok   7 mapx: the page composed Jolene in its variant  (jolene / mapx / mapx, 381 s)
+  ok   7 mapx: no visible tree on paving  (216332 fill trees near the runways; 0 on paving)
+  ok   7 mapx: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 mapx: the page threw nothing
+  ok   7 mapx: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 2.1 apron 1.9 road 2.0)
+  ok   7 map: the visible forest of 13/31 and 02/20 nearer than today on every side (as near where the record plants its own: w2 L, w2 R)  (HOME L, HOME R, w2 L, w2 R | HOME L 46.0 -> 11.1, HOME R 46.0 -> 6.9, w2 L 45.5 -> 45.5, w2 R 14.2 -> 10.7)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== STRIPGROUND ===
+ok  seed 0  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 0  A0    main  hdg  113 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morford Airfield
+ok  seed 0  A1    main  hdg   23 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelham Field
+ok  seed 0  A2    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunford Field
+ok  seed 0  A3    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Berton Field
+ok  seed 0  A4    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 0  A5    strip hdg   68 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Ulv Strip
+ok  seed 0  A6    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 1  A0    main  hdg   45 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Weswesford Field
+ok  seed 1  A1    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelholstad Field
+ok  seed 1  A2    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morwick Field
+ok  seed 1  A3    main  hdg  113 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morholford Field
+ok  seed 1  A4    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 1  A5    strip hdg  135 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 1  A6    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  A7    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 2  A0    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Holvik Field
+ok  seed 2  A1    main  hdg   45 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Wesdorf Field
+ok  seed 2  A2    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 2  A3    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  A4    strip hdg   45 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Brekk Strip
+ok  seed 2  A5    strip hdg  113 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 3  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 3  A0    main  hdg    0 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Mordalfield Airfield
+ok  seed 3  A1    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Dalvik Field
+ok  seed 3  A2    main  hdg  158 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Rosstad Field
+ok  seed 3  A3    strip hdg    0 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 3  A4    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+
+──────── summary ────────
+STRIPSURF PASS    31.7 s
+DRIVE-TRIP FAIL    95.5 s
+GRASSSIDES PASS    15.7 s
+STRIPINC  PASS   372.1 s
+RWYKIT    FAIL    14.7 s
+RWYLIGHTS FAIL     8.3 s
+RWYTREES  FAIL  1800.1 s
+STRIPGROUND PASS     7.5 s
+total           2345.6 s
+wall            2172.2 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+##### step 5 exit: 1

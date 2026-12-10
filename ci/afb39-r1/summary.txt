@@ -56,3 +56,20 @@
   GATE CONTRACTS: FAIL (1 of 2672)
   GATE STAGES: PASS
   GATE WORLD: PASS
+## step 5/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=RWYLIGHTS,RWYKIT,RWYTREES,GRASSSIDES,STRIPSURF,STRIPGROUND,STRIPINC,DRIVE-TRIP   [exit 1]
+  NO VERDICT RWYTREES (no GATE line in log)
+  NO VERDICT RWYTREES (a run was killed: ETIMEDOUT/spawn error; any GATE lines below are partial)
+  GATE STRIPSURF: PASS
+  FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 4.22 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 4.22 m (exactly r39 onto r_taxi_e at 10.9 m)
+  GATE DRIVE-TRIP: FAIL
+  GATE GRASSSIDES: PASS
+  GATE STRIPINC: PASS
+    FAIL   CLASS every Jolene strip (26, records that never say) keeps its lights - no night job moves  (w2 nv_strip w15 w21 w23)
+    FAIL   CLASS the AFB (HOME 2325 m concrete): signs, approach bars, the beacon, two socks; w2 (1758 m): bars, two socks, no beacon; w3 (gravel): one sock, none of them
+  GATE RWYKIT: FAIL (2 of 51)
+  FAIL   jolene w23: the strip keeps its lights (20 of 26, 2 flush) - 20 of 26
+  GATE RWYLIGHTS: FAIL (1 of 162)
+    FAIL 1 Jolene's runway clearances are named  (fans a36~x a46~x a48~x a50~x a51~x a62~x a63~x a71~x a72~x mn_x_fan_n nv_fan_s x_fan3_0 x_fan_w1_0 | boxes 26 | shoulders )
+  [spawn error] ETIMEDOUT after 1800000 ms
+  (exit code null)
+  GATE STRIPGROUND: PASS
