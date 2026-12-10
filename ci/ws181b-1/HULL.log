@@ -1,0 +1,15 @@
+[run_gates] 0/1 jobs done · running HULL 30 s
+[run_gates] 0/1 jobs done · running HULL 60 s
+[run_gates] 0/1 jobs done · running HULL 90 s
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+
+──────── summary ────────
+HULL      PASS    97.9 s
+total             97.9 s
+wall              97.9 s  (jobs 4)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T07:41:38Z
