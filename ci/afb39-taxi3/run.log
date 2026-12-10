@@ -229,3 +229,153 @@ Updating files:   0% (151/21429)Updating files:   1% (215/21429)Updating files
 master build exit 0
 cub_w11_master exit 0
 cub_w11_stand_master exit 0
+== cub_w20_a  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w20 --to w20 --stand --taxi-in --wind 2,3.4 --max 1200 --csv flights/cub_w20_a.csv
+  TAXI@0 STOP@187.7 HOLD@188.2 ROLL@190.2 LIFTOFF@199.3 CLIMB@208.3 CROSSWIND@265.9 DOWNWIND@298.6 BASE@382.9 FINAL@416.5 FLARE@513.2 ROLLOUT@517.9 TAXI@529.2 STOPPED@1023.4
+  taxi in: stopped 32.6 m from the stand
+  ! 208.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 529.2s taxi-in: taxiing in to the stand, 1349 m
+  ! 720.4s pivot: a 174 deg turn tighter than the wheels steer (11.3 m) — turning on the spot
+  ! 1023.4s taxi-timeout: the route took 494 s — stopping where it is
+  completed at 1023.4 s (675 s wall)
+
+== c172_w20_a  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js c172 --world jolene --from w20 --to w20 --stand --taxi-in --wind 2,3.4 --max 1200 --csv flights/c172_w20_a.csv
+  TAXI@0 STOP@323.4 HOLD@323.4 DEPART@325.4 TAXI@325.5 STOP@657.5 HOLD@657.5 DEPART@659.5 TAXI@659.5 STOP@991.6 HOLD@991.6 DEPART@993.6 TAXI@993.6
+  taxi in: NOT TAKEN, 34.4 m from the stand
+  ! 323.4s taxi-timeout: the route took 323 s — stopping where it is
+  ! 325.5s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again
+  ! 600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky
+  ! 657.5s taxi-timeout: the route took 332 s — stopping where it is
+  ! 659.5s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again
+  ! 991.6s taxi-timeout: the route took 332 s — stopping where it is
+  ! 993.6s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again
+   (no outcome line found; last line:)
+  gave-up at 1200 s (1924 s wall)
+
+== jodel_w20_a  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js jodel --world jolene --from w20 --to w20 --stand --taxi-in --wind 2,3.4 --max 1200 --csv flights/jodel_w20_a.csv
+  TAXI@0 STOP@187.1 HOLD@187.6 ROLL@189.6 LIFTOFF@201.5 CLIMB@212.8 CROSSWIND@273.6 DOWNWIND@310.2 BASE@394.7 FINAL@434.4 FLARE@510 ROLLOUT@516.4 TAXI@527.1 STOPPED@1019.2
+  taxi in: stopped 368.3 m from the stand
+  ! 527.1s taxi-in: taxiing in to the stand, 1342 m
+  ! 716.8s pivot: a 174 deg turn tighter than the wheels steer (9.2 m) — turning on the spot
+  ! 1019.2s taxi-timeout: the route took 492 s — stopping where it is
+  completed at 1019.2 s (1226 s wall)
+
+== cub_w20_b  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w20 --to w20 --stand --taxi-in --wind -2,-3.4 --max 1200 --csv flights/cub_w20_b.csv
+  TAXI@0 STOP@118.4 HOLD@118.6 ROLL@120.6 LIFTOFF@131.7 CLIMB@140.7 CROSSWIND@198.9 DOWNWIND@231.2 BASE@315.6 FINAL@349.2 FLARE@448.2 ROLLOUT@453 TAXI@463.9 STOPPED@930.5
+  taxi in: stopped 1.3 m from the stand
+  ! 91.6s pivot: a 157 deg turn tighter than the wheels steer (11.3 m) — turning on the spot
+  ! 140.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 463.9s taxi-in: taxiing in to the stand, 1751 m
+  ! 746.7s pivot: a turn of 65 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  completed at 930.5 s (617 s wall)
+
+== c172_w20_b  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js c172 --world jolene --from w20 --to w20 --stand --taxi-in --wind -2,-3.4 --max 1200 --csv flights/c172_w20_b.csv
+  TAXI@0 STOP@225 HOLD@225 DEPART@227 TAXI@227.1 STOP@468.3 HOLD@468.4 DEPART@470.4 TAXI@470.4 STOP@711.7 HOLD@711.7 DEPART@713.7 TAXI@713.7 STOP@955 HOLD@955 STOPPED@957
+  taxi in: NOT TAKEN, 51.2 m from the stand
+  ! 225s taxi-timeout: the route took 225 s — stopping where it is
+  ! 227.1s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again
+  ! 468.3s taxi-timeout: the route took 241 s — stopping where it is
+  ! 470.4s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again
+  ! 600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky
+  ! 711.7s taxi-timeout: the route took 241 s — stopping where it is
+  ! 713.7s replan: not lined up with a run ahead (914 m, 34.6 m off) — planning the departure again
+  ! 955s taxi-timeout: the route took 241 s — stopping where it is
+  ! 957s taxi-lost: could not reach a lined-up hold in 3 plans — giving up on the ground
+   (no outcome line found; last line:)
+  gave-up at 957 s (1618 s wall)
+
+== jodel_w20_b  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js jodel --world jolene --from w20 --to w20 --stand --taxi-in --wind -2,-3.4 --max 1200 --csv flights/jodel_w20_b.csv
+  TAXI@0 STOP@119.6 HOLD@119.7 ROLL@121.7 LIFTOFF@135.8 CLIMB@146.7 CROSSWIND@208.5 DOWNWIND@244.7 BASE@329.3 FINAL@368.6 FLARE@445.7 ROLLOUT@452.1 TAXI@528.1 STOPPED@967.8
+  taxi in: stopped 1.3 m from the stand
+  ! 91.3s pivot: a 157 deg turn tighter than the wheels steer (9.2 m) — turning on the spot
+  ! 146.8s vx-climb: ground ahead above the aeroplane — climbing at Vx 24.6 m/s until clear
+  ! 451.7s wings-level: the rudder eased off: the aileron on its stop against 10 deg of bank (0 deg of sideslip)
+  ! 458.1s slope: stopped on a 2.2 % grade — rolling 180 m on to the level part
+  ! 528.1s taxi-in: taxiing in to the stand, 1597 m
+  ! 701.8s pivot: a turn of 71 deg that the wheels (9.2 m) cannot steer on the route - turning on the spot
+  completed at 967.8 s (1373 s wall)
+
+== cub_w14_stand  (exit 1)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w14 --to w14 --stand --taxi-in --max 1200 --csv flights/cub_w14_stand.csv
+   (no outcome line found; last line:)
+   (empty log)
+
+== c172_w14_stand  (exit 1)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js c172 --world jolene --from w14 --to w14 --stand --taxi-in --max 1200 --csv flights/c172_w14_stand.csv
+   (no outcome line found; last line:)
+   (empty log)
+
+== cub_tw_ski  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from tw_ski --to tw_ski --stand --taxi-in --max 1200 --csv flights/cub_tw_ski.csv
+  TAXI@0 STOP@34.2 HOLD@34.6 LINEUP@36.6 STOP@36.6 HOLD@36.6 LINEUP@38.6 STOP@38.7 HOLD@38.7 ROLL@40.7 LIFTOFF@52.1 CLIMB@61.8 CROSSWIND@131.7 DOWNWIND@155 BASE@172.1 FINAL@194.5 FLARE@269.9 ROLLOUT@277.8 TAXI@288.6 STOPPED@384.4
+  taxi in: stopped 2 m from the stand
+  ! 17.5s pivot: a turn of 81 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  ! 51.4s committed-takeoff: past the point of stopping at V=15.1 with 228 m left — Vr in 14 m, continuing
+  ! 277.8s slope: rolling up a 6.6 % grade - power on to the top, 120 m
+  ! 288.6s slope-top: at the top of the strip
+  ! 288.6s taxi-in: taxiing in to the stand, 125 m
+  completed at 384.4 s (160 s wall)
+
+== cub_HOME_a  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from HOME --to HOME --stand --taxi-in --wind 3,2.6 --max 1200 --csv flights/cub_HOME_a.csv
+  TAXI@0 STOP@179.2 HOLD@179.6 ROLL@181.6 LIFTOFF@190.9 CLIMB@199.4 CROSSWIND@257.1 DOWNWIND@289.8 BASE@365.5 FINAL@399 FLARE@495.9 ROLLOUT@501 TAXI@513.2 STOPPED@618.1
+  taxi in: stopped 1.1 m from the stand
+  ! 2.4s pivot: a turn of 104 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  ! 199.4s vx-climb: ground ahead above the aeroplane — climbing at Vx 21.4 m/s until clear
+  ! 513.2s taxi-in: taxiing in to the stand, 605 m
+  completed at 618.1 s (295 s wall)
+
+== cub_HOME_b  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from HOME --to HOME --stand --taxi-in --wind -3,-2.6 --max 1200 --csv flights/cub_HOME_b.csv
+  TAXI@0 STOP@223.8 HOLD@224.2 LINEUP@226.2 STOP@273.5 HOLD@274.7 LINEUP@276.7 STOP@276.7 HOLD@276.7 ROLL@278.7 LIFTOFF@288 CLIMB@296.6 CROSSWIND@351.2 DOWNWIND@383.9 BASE@459.8 FINAL@493.2 FLARE@586.8 ROLLOUT@592.5 TAXI@606.8 STOPPED@769.1
+  taxi in: stopped 1.1 m from the stand
+  ! 236s pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  ! 606.8s taxi-in: taxiing in to the stand, 1059 m
+  completed at 769.1 s (347 s wall)
+
+== cub_w11  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w11 --to w11 --max 1200 --csv flights/cub_w11.csv
+  ROLL@0 ABORT@11.1 STOPPED@17
+  ! 11.1s rejected-takeoff: will not reach Vr: 0.77 m/s^2 needs 78 m more, 127 m left
+   (no outcome line found; last line:)
+  rejected-takeoff at 17 s (28 s wall)
+
+== cub_w11_stand  (exit 1)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w11 --to w11 --stand --taxi-in --max 1200 --csv flights/cub_w11_stand.csv
+   (no outcome line found; last line:)
+   (empty log)
+
+== cub_w22_floats  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --floats --world jolene --from w22 --to w22 --max 1200 --csv flights/cub_w22_floats.csv
+  ROLL@0 ABORT@40 STOPPED@40
+  ! 40s rejected-takeoff: stuck on the hump at V=0.0 (-0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)
+   (no outcome line found; last line:)
+  rejected-takeoff at 40 s (41 s wall)
+
+== cub_SEA_floats  (exit 0)
+  cmd: cd /workspace/wt-afb39-taxi3/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --floats --world jolene --from SEA --to SEA --max 1200 --csv flights/cub_SEA_floats.csv
+  ROLL@0 ABORT@40 STOPPED@40
+  ! 40s rejected-takeoff: stuck on the hump at V=0.0 (-0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)
+   (no outcome line found; last line:)
+  rejected-takeoff at 40 s (44 s wall)
+
+== cub_w11_master  (exit 0)
+  cmd: cd /workspace/wt-t3m/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w11 --to w11 --max 1200 --csv flights/cub_w11_master.csv
+  ROLL@0 ABORT@11.2 STOPPED@17.4
+  ! 11.2s rejected-takeoff: will not reach Vr: 0.77 m/s^2 needs 76 m more, 125 m left
+   (no outcome line found; last line:)
+  rejected-takeoff at 17.4 s (24 s wall)
+
+== cub_w11_stand_master  (exit 0)
+  cmd: cd /workspace/wt-t3m/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --world jolene --from w11 --to w11 --stand --taxi-in --max 1200 --csv flights/cub_w11_stand_master.csv
+  ROLL@0 ABORT@11.2 STOPPED@17.4
+  ! 11.2s rejected-takeoff: will not reach Vr: 0.77 m/s^2 needs 76 m more, 125 m left
+   (no outcome line found; last line:)
+  rejected-takeoff at 17.4 s (26 s wall)
+
+##### step 3 exit: 0

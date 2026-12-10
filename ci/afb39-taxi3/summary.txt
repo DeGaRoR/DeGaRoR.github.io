@@ -6,3 +6,7 @@
     ! 40s rejected-takeoff: stuck on the hump at V=0.0 (-0.00 m/s^2 for 20 s) — the thrust cannot push the hull onto the step (lighter, more power, bigger floats)
      (no outcome line found; last line:)
     rejected-takeoff at 40 s (44 s wall)
+## step 3/4: git worktree add --detach ../wt-t3m d56dcfafcf42e709241b632a65d136eeb8316d73 >/dev/null && (cd ../wt-t3m && node flyDiy/tools/build.js > /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi3/build_master.out 2>&1; echo "master build exit $?") && bash /tmp/claude-0/s/289104190658/scratchpad/taxi3_fly.sh /tmp/claude-0/s/289104190658/scratchpad/t3_list3.txt $(cd ../wt-t3m && pwd); mkdir -p ci/afb39-taxi3 && python3 /tmp/claude-0/s/289104190658/scratchpad/taxi3_sum.py /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi3/flights /tmp/claude-0/s/289104190658/scratchpad/t3_list1.txt /tmp/claude-0/s/289104190658/scratchpad/t3_list2.txt /tmp/claude-0/s/289104190658/scratchpad/t3_list3.txt > ci/afb39-taxi3/summary.txt; git worktree remove --force ../wt-t3m; cat ci/afb39-taxi3/summary.txt   [exit 0]
+    ! 11.2s rejected-takeoff: will not reach Vr: 0.77 m/s^2 needs 76 m more, 125 m left
+     (no outcome line found; last line:)
+    rejected-takeoff at 17.4 s (26 s wall)
