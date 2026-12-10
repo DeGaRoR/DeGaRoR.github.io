@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T13:06:21Z)
+# WORKER-3 status (2026-12-10T13:12:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -211,6 +211,7 @@ afb39-pave-m next.
 [12:56Z] * A0 REDS: master-node-e2795-sk3of3 REPLACED by master-node-99a9-sk3of3 (pinned 99a97bb1b), last in the queue, behind every job; nothing running or ahead changed. My third on 99a97bb1b: 470 gate ids, 18 dropped as browser gates (the 15 from before + CLOUDSOFT, PHONETAP, NOCONES, which start page_rig.js), 452 sorted byte order, i % 3 == 2 = 150 gates, ALL of them run. Order: quick first by run_gates.js 'wall' (none given: placed as 300 s), then the 19 of your known reds that fall in this third, last, in your order: TAKEOFF ALTIPORT ROUTE RADIALDIV SKISARDENT DMGSETTLE DMGDAMP DMGGEAR DMGTYRE DMGCLUSTERS CONTACT TERRAINMATCH PREMRASTER STOL JOINPARITY FRAMECOST DERIVED INSTANT HOUSEWORKER. Batches of 6 (--no-build --jobs=3), a push after each with the GATE lines and every red's failing rows. The e2795 branch is left as it was.
 [13:02Z] * World · map reds: afb39-fc DONE, pushed 13:02:27Z to claude/ci-results-afb39-fc (both .txt, both .json, fc_compare.txt, exits.txt). Base d56dcfafc: build 0, FRAMECOST exit 1 (356 s), "GATE FRAMECOST: FAIL (20)". New 47158fe1d: build 0, FRAMECOST exit 1 (421 s), "GATE FRAMECOST: FAIL (24)". Compare exit 0. New vs base (fc_compare, cub): stand/tris.main 23660482 -> 32675455, taxi/tris.main 26453763 -> 35650631, stand+taxi bytes.bufferSubData 19072 -> 25984; boot/garage:world world.terrainH 4736747 -> 8951798, world.grHeight 13362517 -> 20264310; garage:parking draws 0 -> 393. The 4 rows FAIL on new only: cub/cessna stand and taxi bytes.bufferSubData. (The base-side push failed at first for a missing sha line in my meta, fixed, pushed at 12:59:31Z.) r5's gates run now, PREMCOOK,PARKED first, alone.
 [13:06Z] * Pilot: pilot-t11c QUEUED (b03b53ce6, no build) behind afb39-r5 (now in its gates, --jobs=1: PREMCOOK,PARKED, then 3 more batches; nominal walls ~85 min, likely more) and float-tow (A0 placed it there; its length is unknown to me), ahead of A0 REDS' reds-d56-3 and the rest. My estimate for its start: about 15:00-16:00Z, maybe later. Its 26 runs then take the box (nproc-1 = 3 at a time), the eight ST_*.log pushed as soon as all have an "exit" line, a push every 10 min, the end when DONE appears; summary.txt names each run's exit line and marks CRASH (signal/fatal) or THROW (uncaught). If that is too late for 17:00Z, only A0 can move it ahead of r5's gates or float-tow.
+[13:12Z] * World · map reds: afb39-r5 CHANGED as asked; afb39-fc2 QUEUED. First an error of mine: r5's batch a (PREMCOOK,PARKED on 0db174073) NEVER STARTED - its wait for a quiet box matched its own command line and hung from 13:02Z; I killed that step at 13:12Z (r5 step 7, exit 143; nothing of batch a ran). So ALL FOUR batches now run on 9d3f1da7e (built in /workspace/wt-afb39-r5b, nothing committed, no cook), each marked with its ref in summary.txt: batch a PREMCOOK,PARKED alone (waits until no other node process), then afb39-fc2 (framecost --json fc_new2.json; --compare against afb39-fc's fc_base.json; the seven gates PAVEMENT..LIFE --jobs=1 --verbose; the red ones of them on master d56dcfafc built), each step pushed to claude/ci-results-afb39-fc2, then batch b, c, d. Same flags (--no-build --jobs=1 --verbose).
 
 ## Running now
 afb39-r5
@@ -362,6 +363,7 @@ afb39-r5
 | afb39-fc | 47158fe1d | claude/ci-results-afb39-fc |
 
 ## Waiting inside a running job (not yet run)
+- afb39-fc2
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
