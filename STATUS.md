@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-10T03:01:49Z
+# WORKER-1 status, 2026-12-10T03:21:52Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -10,15 +10,17 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 
 ## Queue, in order
 - afb39-r3  ref=0a0c0ad0f3067ca1d1e90ed617bd39e7fe61ad32
-- afb39-m1  ref=d56dcfafcf42e709241b632a65d136eeb8316d73
+- afb39-m1  ref=d56dcfafcf42e709241b632a65d136eeb8316d73 build
 - reds-d56-1  ref=d56dcfafcf42e709241b632a65d136eeb8316d73
-- reds-21  ref=1cdb76c1566c300be90a691ca74c8e5cd64710a5
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
+- reds-21  ref=1cdb76c1566c300be90a691ca74c8e5cd64710a5
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
 - garage-phone-4-base  ref=2d9accb9d71b6877e132ac98b7af64c7ed79b0a4
+- deform-twist3-1  ref=1f946814d770ec8194852b33fc236cb69c692b7f
+- deform-settle-up-1  ref=0964a0cfcf808ab458582490e51f40ed828bee65 build
 - then the baseline master-node-e2795-sk1of3: 109 gates left, in 8-gate batches, a push after each
 
 ## Pushed (claude/ci-results-<id>)
