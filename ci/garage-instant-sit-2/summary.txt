@@ -53,3 +53,7 @@ TAILWHEEL FAIL  FAIL I down & out: takes off, flies HOME's circuit and lands (18
 INSTANT PASS
 == 6-INSTANTREL.log
 INSTANTREL NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+
+== 4-JOINPARITY.base-e0427c1d8.log (run by hand at 06:13:18Z: its GATE line 'GATE JOINPARITY: 4 FAIL' was missed by the step's red-finder, which looked for 'GATE X: FAIL')
+JOINPARITY FAIL  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+JOINPARITY: the same 4 FAIL rows at the base e0427c1d8 as at a4dcaa4d5 (metal Cessna mass, twin floatplane mass, metal Cessna engine x, _phonetap_check.js)
