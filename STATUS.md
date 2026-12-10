@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T04:39:24Z)
+# WORKER-3 status (2026-12-10T04:39:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -122,6 +122,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
   - cub_w22_floats: rejected-takeoff at 40 s, "stuck on the hump at V=0.0 ... cannot push the hull onto the step".
   Part 1 as noted above (no w20 Pacific flight reaches its stand; c172 never departs).
 [04:39Z] pilot-thu2-b3-m started 04:39Z (claude/ci-results-pilot-thu2-b-m was not on origin).
+- Pilot (04:39Z): pilot-thu2-b3-m SKIPPED: claude/ci-results-pilot-thu2-b-m exists on origin (set b already done).
 
 ## Running now
 pilot-thu2-b3-m
