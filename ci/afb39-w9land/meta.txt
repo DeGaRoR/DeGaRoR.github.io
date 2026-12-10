@@ -7,3 +7,6 @@ cmd: mkdir -p flights; FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js cub --wo
 start: 2026-12-10T12:35:33Z
 cub_w9 exit: 0 12:37:09
 out: claude/ci-results-afb39-w9land (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+cmd: FLYDIY_GROUND_RASTER=1 node tools/pilot_trace.js c172 --world jolene --from w9 --to w9 --max 1200 --csv flights/c172_w9.csv
+start: 2026-12-10T12:37:14Z
+c172_w9 exit: 0 12:40:22
