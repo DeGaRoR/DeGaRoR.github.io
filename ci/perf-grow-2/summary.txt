@@ -1,0 +1,13 @@
+COVER PASS
+COVERGROW PASS
+COVERIDLE PASS
+DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+FADES PASS
+GRASSSIDES PASS
+GREENGRASS PASS
+LAWN PASS
+MEDIA PASS
+ROUNDTRIP NO VERDICT  no GATE line (0 of 1 shard verdicts)
+STAND PASS
+
+NOTE: STOPPED at 08:15:37Z by Perf Lead (branch replaced by perf-lead-grow-3): step 4 was cut while running; steps 5-6 not run. Gates without a GATE line above were cut, not red.
