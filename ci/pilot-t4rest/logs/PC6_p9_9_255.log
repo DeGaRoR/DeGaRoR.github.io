@@ -1,0 +1,4 @@
+p9 pc6 TORun 120 accepts w11 235, mn_strip 250, tw_ski 280 | refuses nv_strip:strip-too-short w18:strip-too-short w16:strip-too-short mt_strip:strip-too-short w4:strip-too-short w17:strip-too-short
+p9 pc6 w11 235 m landed + | ROLL 40.2 s off 2.3 m 2.6 deg, ahead 205 m, used 23 m | LIFT 99.2 m, left 105.8 m | over the end 8.7 m above the ground, dir -1 at 39.7 m/s | end LIFTOFF 50.1   | backtrack,pivot,committed-takeoff | 0 LINEUP > 37 STOP > 38 HOLD > 40 ROLL > 47 LIFTOFF
+p9 pc6 w11 235 m landed - | ROLL 106.8 s off 2 m 2.2 deg, ahead 191.8 m, used 36.3 m | LIFT 94.8 m, left 97 m | over the end 6.5 m above the ground, dir -1 at 39.1 m/s | end LIFTOFF 116.3   | pivot,backtrack,committed-takeoff | 0 TAXI > 70 LINEUP > 104 STOP > 105 HOLD > 107 ROLL > 114 LIFTOFF
+exit 0

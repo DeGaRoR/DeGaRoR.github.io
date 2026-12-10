@@ -1,0 +1,6 @@
+   said 0.0 pivot the taxi point is behind — turning on the spot
+   said 339.8 backtrack rolling on to the end of the strip (681 m from it) to turn round 16 m from it - the whole strip for the take-off
+   said 449.1 committed-takeoff past the point of stopping at V=35.8 with 658 m left — continuing
+   the planner asked (last) {"s":-99,"grade":0.0001,"hold":778,"cap":1230,"run":364,"stop":467,"res":80,"roll":966,"gs":35.4,"vr":32.4} | ROLL least to spare {"m":150,"t":7,"V":12.8,"acc":2.18,"dVr":231,"left":929,"stop":469} checks 492
+p9-dc3 8/250 w2 -0.25 -1 | first ROLL 432 s, 979 m ahead | LIFT 449 s, 643 m left | end LIFTOFF 449  breaks 0 | pivot,backtrack,committed-takeoff | 0 TAXI > 340 LINEUP > 430 STOP > 430 HOLD > 432 ROLL > 449 LIFTOFF
+exit 0
