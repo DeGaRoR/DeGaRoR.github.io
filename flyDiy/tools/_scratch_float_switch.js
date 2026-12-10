@@ -58,7 +58,7 @@ CASES['T'] = vary(ALL);
 for (const k of ALL) CASES['T-' + k] = vary(ALL.filter(q => q !== k));
 CASES['B+2100'] = vary([{ k: 'fltPreset', v: 1, name: 'Wipline 2100' }]);
 const EDO = C.HYDRO ? { k: 'fltPreset', v: 16, name: 'EDO 1320' } : null, CLIMB = { k: 'propPitch', v: 1, name: 'climb' };
-CASES['B+climb'] = vary([CLIMB]); CASES['B+edo1320'] = vary([EDO]); CASES['B+edo1320+seaprop'] = vary([EDO, 'propPitch']); CASES['B+wip1450+seaprop'] = vary(['fltPreset', 'propPitch']); CASES['B+2100+seaprop'] = vary([{ k: 'fltPreset', v: 1, name: 'Wipline 2100' }, 'propPitch']);
+CASES['B+climb'] = vary([CLIMB]); CASES['B+edo1320'] = vary([EDO]); CASES['B+edo1320+rotax'] = vary([EDO, 'propPitch', 'engPreset']); CASES['B+edo1320+seaprop'] = vary([EDO, 'propPitch']); CASES['B+wip1450+seaprop'] = vary(['fltPreset', 'propPitch']); CASES['B+2100+seaprop'] = vary([{ k: 'fltPreset', v: 1, name: 'Wipline 2100' }, 'propPitch']);
 for (const [n, m] of [['fwd.15', { fltZ: 0.15 }], ['aft.15', { fltZ: -0.15 }], ['inc+2', { fltInc: 2 }], ['inc-2', { fltInc: -2 }]]) CASES['B+' + n] = vary([], m);
 const DUMP = arg('dump', ''), NOREST = process.argv.includes('--norest');
 const TW = TR.tourWorld(C, IN, fs), W = TW.W, A = id => W.aerodromes.find(q => q.id === id);
@@ -87,6 +87,7 @@ const state = (sim) => { const q = sim.damage(); return { strike: !!q.propStrike
 // --hump=SEC: past the pilot's abort, in this script only. The pilot flies its own take-off first and its stick is recorded; then the same start
 // again with no pilot: full throttle, the recorded stick (its last value before the abort kept on), the heading held on the rudder; then once with the
 // stick held back (--back=<de>). --kg=N loads the aeroplane to N kg at its CG.
+const wdrag = (sim, v) => { const V = Math.hypot(v[0], v[2]) || 1e-9; return sim.hydro ? -sim.hydro.floats.reduce((a, q) => a + (q.out.F[0] * v[0] + q.out.F[2] * v[2]) / V, 0) / (sim.totalM * 9.81) : null; };
 const HUMP = +arg('hump', 0), BACK = +arg('back', 1), KG = +arg('kg', 0);
 function loadTo(H) { if (!KG) return; const sim = H.sim, add = KG - sim.totalM; if (!(add > 0.5)) return; const cg = sim.cgPos(), P = sim.p;
   const near = [...Array(sim.n).keys()].filter(i => /^S\d/.test(H.def.nodes[i].tag || '')).map(i => [i, P[i * 3] - cg[0], P[i * 3 + 2] - cg[2]]).map(a => [a[0], Math.hypot(a[1], a[2])]).sort((a, b) => a[1] - b[1]).slice(0, 8);
@@ -100,11 +101,11 @@ function hump(def, stick) {
     sim.ctl.thr = 1; sim.ctl.brake = 0; sim.ctl.da = 0; sim.ctl.dr = Math.max(-0.5, Math.min(0.5, 1.5 * e + 1.0 * de)); sim.ctl.de = typeof stick === 'number' ? stick : stick[Math.min(i, stick.length - 1)];
     sim.step(1 / 60); H.dayTick(1 / 60);
     const v = sim.cgVel(), V = Math.hypot(v[0], v[2]), q = rd(), c = sim.cgPos(); vMax = Math.max(vMax, V);
-    if (i % 60 === 59) rows.push([(i + 1) / 60, +V.toFixed(2), +q.pitch.toFixed(1), +q.deep.toFixed(3), +q.clear.toFixed(2), Math.round(sim.out.thrust || 0), sim.out.rpm ? Math.round(sim.out.rpm[0] != null ? sim.out.rpm[0] : sim.out.rpm) : null, +(+sim.ctl.de).toFixed(2), +(e * 57.3).toFixed(0)]);
+    if (i % 60 === 59) rows.push([(i + 1) / 60, +V.toFixed(2), +q.pitch.toFixed(1), +q.deep.toFixed(3), +q.clear.toFixed(2), Math.round(sim.out.thrust || 0), sim.out.rpm ? Math.round(sim.out.rpm[0] != null ? sim.out.rpm[0] : sim.out.rpm) : null, +(+sim.ctl.de).toFixed(2), +(e * 57.3).toFixed(0), r3(wdrag(sim, v)), r3((sim.out.thrust || 0) / (sim.totalM * 9.81))]);
     if (c[1] - c0[1] > 15) { air = (i + 1) / 60; break; }
     if (sim.damage().propStrike || !sim.eng.every(g => g.running)) { rows.push(['engine out', (i + 1) / 60]); break; }
   }
-  const c = sim.cgPos(); return { kg: Math.round(sim.totalM), airborne15m: r3(air), vMax: r3(vMax), run: Math.round(Math.hypot(c[0] - c0[0], c[2] - c0[2])), t_V_noseUp_depth_clear_thrustN_rpm_de_hdgErr: rows };
+  const c = sim.cgPos(); return { kg: Math.round(sim.totalM), airborne15m: r3(air), vMax: r3(vMax), run: Math.round(Math.hypot(c[0] - c0[0], c[2] - c0[2])), t_V_noseUp_depth_clear_thrustN_rpm_de_hdgErr_waterDragW_thrustW: rows };
 }
 const build = spec => { const d = C.buildGen(C.genMigrateSpec ? C.genMigrateSpec(cl(spec)) : cl(spec)); d.params = Object.assign({}, d.params, { damage: true }); return d; };
 for (const k of ONLY.length ? ONLY : Object.keys(CASES)) {
@@ -138,14 +139,14 @@ for (const k of ONLY.length ? ONLY : Object.keys(CASES)) {
           H.step(); t = (i + 1) / 60; if (H.ap.phase === 'ROLL') stick.push(+sim.ctl.de || 0);
           const q = rd(); if (q.clear < mn) { mn = q.clear; mnT = t; }
           const v = sim.cgVel(); vMax = Math.max(vMax, Math.hypot(v[0], v[2]));
-          if (i % 120 === 119 && tr.length < 30) tr.push([Math.round(t), +Math.hypot(v[0], v[2]).toFixed(1), +q.pitch.toFixed(1), +q.deep.toFixed(2), +(+sim.ctl.thr || 0).toFixed(2), +(+sim.ctl.de || 0).toFixed(2), sim.out.rpm ? Math.round(sim.out.rpm[0]) : null]);
+          if (i % 30 === 29 && tr.length < 130) tr.push([+t.toFixed(1), +Math.hypot(v[0], v[2]).toFixed(1), +q.pitch.toFixed(1), +q.deep.toFixed(2), +(+sim.ctl.thr || 0).toFixed(2), +(+sim.ctl.de || 0).toFixed(2), sim.out.rpm ? Math.round(sim.out.rpm[0]) : null, r3(wdrag(sim, v)), r3((sim.out.thrust || 0) / (sim.totalM * 9.81))]);
           if (ph[ph.length - 1] !== H.ap.phase) ph.push(H.ap.phase);
           if (first == null && sim.damage().propStrike) first = t;
           if (stop == null && sim.eng.some(e => !e.running)) stop = t;
           if (sim.cgPos()[1] - y0 > 15) { air = t; break; }
           if (stop != null && t > stop + 10) break;
         }
-        row.game = Object.assign({ minClear: r3(mn), minAt: r3(mnT), firstStrike: r3(first), engineStops: r3(stop), airborne15m: r3(air), vMax: r3(vMax), t: r3(t), phases: ph.join('>'), trace_t_V_noseUp_depth_thr_de_rpm: tr, says: (H.ap.report.verdicts || []).map(v => v.code + (v.note ? ': ' + v.note : '')).slice(0, 8), thr: r3(sim.ctl.thr), hp: r3((sim.out.power || 0) / 745.7), kg: Math.round(sim.totalM) }, state(sim));
+        row.game = Object.assign({ minClear: r3(mn), minAt: r3(mnT), firstStrike: r3(first), engineStops: r3(stop), airborne15m: r3(air), vMax: r3(vMax), t: r3(t), phases: ph.join('>'), trace_t_V_noseUp_depth_thr_de_rpm_waterDragW_thrustW: tr, says: (H.ap.report.verdicts || []).map(v => v.code + (v.note ? ': ' + v.note : '')).slice(0, 8), thr: r3(sim.ctl.thr), hp: r3((sim.out.power || 0) / 745.7), kg: Math.round(sim.totalM) }, state(sim));
         if (HUMP) { row.humpPilotStick = hump(def, stick); row.humpBack = hump(def, BACK); } }
     }
   } catch (e) { row.error = String(e && e.stack || e).slice(0, 600); }
