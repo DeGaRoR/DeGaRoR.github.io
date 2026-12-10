@@ -1,0 +1,13 @@
+job: perf-blocks-6
+ref: ab2ca83dacf7f80cac7168e06c9f0c2c35f510f5
+sha: ab2ca83dacf7f80cac7168e06c9f0c2c35f510f5
+start: 2026-12-10T11:17:32Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pb6_wrap.sh
+beside at start 11:17:36: 0 run_gates, 0 flights, afb39-r5 in the queue
+step1 cmd: node flyDiy/tools/_coverblocks_check.js --rows 4,8
+step1 exit: 0 11:17:37
+out: claude/ci-results-perf-blocks-6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
