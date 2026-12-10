@@ -1,0 +1,56 @@
+
+== FRAMECOST: A = master 172211c1c (framecost_master.log), B = the built commit 78778e528 (framecost_branch.log)
+A GATE FRAMECOST: FAIL (20)
+B GATE FRAMECOST: FAIL (20)
+FAIL rows: 20 in A, 20 in B; in both 20, only A 0, only B 0
+  [in both] FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [in both] FAIL cub taxi/tris.main rose 21913010 -> 26453763 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [in both] FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  [in both] FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  [in both] FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  [in both] FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  [in both] FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  [in both] FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  [in both] FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  [in both] FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  [in both] FAIL cessna stand/tris.main rose 22822489 -> 23793067 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [in both] FAIL cessna taxi/tris.main rose 22040785 -> 26578955 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [in both] FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  [in both] FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  [in both] FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  [in both] FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  [in both] FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  [in both] FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  [in both] FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  [in both] FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+counters whose measured value differs (key: A -> B; a key seen twice is per aeroplane, cub then cessna):
+  boot/garage:frames/bytes.uniforms: 2744368 -> 2744192
+  boot/garage:frames/gl.calls: 137748,141208 -> 137737,141197
+program and link counts, A then B:
+  A: ok   cub: the page booted, rolled out and rendered its views  (garage 240.5 s, roll-out 51.3 s, total 364.1 s wall; 554 programs; page errors 235)
+  B: ok   cub: the page booted, rolled out and rendered its views  (garage 237.7 s, roll-out 48.4 s, total 359.6 s wall; 554 programs; page errors 235)
+  A: info cub stand: the aeroplane draws 258 main + 248 shadow + 0 other (1 skinned), 153 materials, 17 programs, 284 meshes
+  B: info cub stand: the aeroplane draws 258 main + 248 shadow + 0 other (1 skinned), 153 materials, 17 programs, 284 meshes
+  A: info cub taxi: the aeroplane draws 258 main + 0 shadow + 0 other (1 skinned), 153 materials, 17 programs, 284 meshes
+  B: info cub taxi: the aeroplane draws 258 main + 0 shadow + 0 other (1 skinned), 153 materials, 17 programs, 284 meshes
+  A: ok   cessna: the page booted, rolled out and rendered its views  (garage 268.2 s, roll-out 76.8 s, total 374.2 s wall; 563 programs; page errors 232)
+  B: ok   cessna: the page booted, rolled out and rendered its views  (garage 259.8 s, roll-out 77.9 s, total 365.3 s wall; 563 programs; page errors 232)
+  A: info cessna stand: the aeroplane draws 281 main + 0 shadow + 0 other (7 skinned), 158 materials, 18 programs, 312 meshes
+  B: info cessna stand: the aeroplane draws 281 main + 0 shadow + 0 other (7 skinned), 158 materials, 18 programs, 312 meshes
+  A: info cessna taxi: the aeroplane draws 281 main + 0 shadow + 0 other (7 skinned), 158 materials, 18 programs, 312 meshes
+  B: info cessna taxi: the aeroplane draws 281 main + 0 shadow + 0 other (7 skinned), 158 materials, 18 programs, 312 meshes
+  boot/garage:bake/links: A 113,116 | B 113,116
+  boot/garage:compile/links: A 64,66 | B 64,66
+  boot/garage:craft/links: A 7,7 | B 7,7
+  boot/garage:frames/links: A 7,7 | B 7,7
+  boot/garage:garage/links: A 2,2 | B 2,2
+  boot/garage:landing/links: A 0 | B 0
+  boot/garage:settle/links: A 25,25 | B 25,25
+  boot/garage:snapshot/links: A 89,88 | B 89,88
+  boot/garage:spec/links: A 177,182 | B 177,182
+  boot/garage:town/links: A 58,58 | B 58,58
+  boot/garage:world/links: A 18,18 | B 18,18
+  boot/garage:worldCompile/links: A 4,3 | B 4,3
+  boot/rollout:click/links: A 1,1 | B 1,1
+  stand/programs: A 97.5,98.5 | B 97.5,98.5
+  taxi/programs: A 83.5,85.5 | B 83.5,85.5
