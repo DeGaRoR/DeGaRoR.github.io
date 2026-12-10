@@ -1,0 +1,24 @@
+job: ws170-build5 (World)
+ref: f4636f1c2db49f739cfaf3fd986d49c8293b6077
+built commit: d56dcfafcf42e709241b632a65d136eeb8316d73 (parent f4636f1c2db49f739cfaf3fd986d49c8293b6077)
+origin/master: f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a; merge-base: f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a
+files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json
+build: 758cacd5c9be
+===== 2026-12-10T01:04:27Z node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=BUILT,COMMITHYGIENE (clean tree, HEAD = the built commit)
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base f1a3dfa03)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build 758cacd5c9be (490 named inputs) in /tmp/flydiy-built-jpI4MF
+  the working tree's outputs = the fresh build (7 files)
+  HEAD d56dcfafcf's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.9 s
+BUILT     PASS     3.7 s
+total              4.6 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T01:04:32Z
