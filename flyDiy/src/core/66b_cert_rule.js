@@ -69,16 +69,14 @@ function certCanon(v) {
   const ks = Object.keys(v).filter(k => v[k] !== undefined).sort();
   return '{' + ks.map(k => JSON.stringify(k) + ':' + certCanon(v[k])).join(',') + '}';
 }
-function certHash(str) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-  return ('0000000' + h.toString(16)).slice(-8);
-}
+function certHashOn(h, str) { for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h; }
+const certHex = h => ('0000000' + h.toString(16)).slice(-8);
+function certHash(str) { return certHex(certHashOn(0x811c9dc5, str)); }
 // the spec -> the design's major rows only (a clone; the caller's spec untouched). o.condition: keep the condition
 // (the hash before WEAR-PRICE: only the re-signing of an airframe signed then asks for it)
 function certStrip(spec, o) {
   if (!spec || typeof spec !== 'object') return null;
-  const c = JSON.parse(JSON.stringify(spec));
+  const c = certTipHeld(JSON.parse(JSON.stringify(spec)));
   for (const k of CERT_COSMETIC.concat(CERT_MINOR_BLOCKS, CERT_BOLT_ONS, CERT_MEASURED_BLOCKS, o && o.condition ? [] : CERT_CONDITION)) delete c[k];
   if (c.energy && typeof c.energy === 'object') {
     for (const k of CERT_LOOK.energy) delete c.energy[k];
@@ -111,15 +109,54 @@ function certStrip(spec, o) {
 }
 // a stripped spec -> { fp, groups: { structure: h, ... } }. A block no group names counts with the structure: an
 // unknown row is a change to the aeroplane until someone lists it as minor.
-function certMajorOf(stripped) {
+function certMajorOf(stripped) { const P = certMajorParts(stripped); return P && { fp: P.fp, groups: P.groups }; }
+function certMajorParts(stripped) {
   if (!stripped) return null;
   const by = {}; for (const g of CERT_GROUP_KEYS) by[g] = {};
   const owner = {}; for (const g of CERT_GROUP_KEYS) for (const b of CERT_GROUPS[g].blocks) owner[b] = g;
   for (const k of Object.keys(stripped)) by[owner[k] || 'structure'][k] = stripped[k];
-  const groups = {}; for (const g of CERT_GROUP_KEYS) groups[g] = certHash(g + '|' + certCanon(by[g]));
-  return { fp: certHash(CERT_FP_SCHEME + '|' + CERT_GROUP_KEYS.map(g => groups[g]).join('|')), groups };
+  const groups = {}, canon = {}; for (const g of CERT_GROUP_KEYS) { canon[g] = certCanon(by[g]); groups[g] = certHash(g + '|' + canon[g]); }
+  return { fp: certHash(CERT_FP_SCHEME + '|' + CERT_GROUP_KEYS.map(g => groups[g]).join('|')), groups, canon };
 }
 function certMajor(spec) { return certMajorOf(certStrip(spec)); }
+// TIP-ROW (10 Dec; A0: what is saved flies as saved, no valid certificate reads as outdated): A TIP ROW WIDER THAN ITS ROOT IS
+// THE ROOT. The wing flies and draws such a tip at the root chord, and the editor writes the row back to it (G3050) - but only
+// when the resolved wing had changed, so a new player's Cub (1.75 m asked on a 1.70 m chord) was signed at 1.75 and read 1.70
+// after one reload: "outdated - the wing or the structure changed", nothing touched. The key reads the tip as flown.
+// [the tip row, its root's row, the plane, whether the plane stands]
+const CERT_TIPS = [['wgChordTip', 'wgChord', 0, g => g.wingOn == null || !!+g.wingOn], ['w2ChordTip', 'w2Chord', 1, g => !!+g.w2On]];
+const certRoot = (spec, t) => { const g = spec.cage, w = Array.isArray(spec.wings) ? spec.wings[t[2]] : null;
+  const c = g[t[1]] != null ? +g[t[1]] : w ? +w.chord : NaN; return c > 0 && t[3](g) ? c : NaN; };
+function certTipHeld(spec) {
+  if (!spec || !spec.cage || typeof spec.cage !== 'object') return spec;
+  let out = spec;
+  for (const t of CERT_TIPS) { const c = certRoot(spec, t);
+    if (spec.cage[t[0]] != null && +spec.cage[t[0]] > c) { if (out === spec) out = Object.assign({}, spec, { cage: Object.assign({}, spec.cage) }); out.cage[t[0]] = c; } }
+  return out;
+}
+// ...AND THE KEYS SUCH A WING WAS SIGNED UNDER BEFORE: this very aeroplane with one tip row asked wider than its root, every
+// step of the row (0.01 m, up to its 6 m). `strip` is the caller's own (the bench's, with the page's defaults, or certStrip).
+// A key that matches differs from this aeroplane in that row ALONE, every other row to the bit, and flies the same wing; a tip
+// that is not at its root (1.60 on 1.70) has none. -> Set of keys
+function certTipKeys(spec, strip) {
+  const out = new Set(), MARK = 987654.25, MAX = 600;
+  if (!spec || !spec.cage || typeof spec.cage !== 'object') return out;
+  const base = certTipHeld(spec);
+  for (const t of CERT_TIPS) {
+    const c = certRoot(base, t), w = Array.isArray(base.wings) ? base.wings[t[2]] : null;
+    const tip = base.cage[t[0]] != null ? +base.cage[t[0]] : w ? +w.chord * +w.taper : NaN;
+    if (!(Math.abs(tip - c) < 1e-9)) continue;
+    const raw = v => { const s = Object.assign({}, base, { cage: Object.assign({}, base.cage) }); s.cage[t[0]] = v; return certMajorParts(strip(s, true)); };
+    const P = raw(MARK), mark = '"' + t[0] + '":' + JSON.stringify(MARK), g = CERT_GROUP_KEYS.find(k => P.canon[k].indexOf(mark) >= 0);
+    if (!g) continue;
+    const i = P.canon[g].indexOf(mark), a = P.canon[g].slice(0, i), z = P.canon[g].slice(i + mark.length), h0 = certHashOn(0x811c9dc5, g + '|' + a);
+    for (let n = Math.floor(c * 100 + 1e-6) + 1; n <= MAX; n++) {
+      const h = certHex(certHashOn(h0, '"' + t[0] + '":' + JSON.stringify(n / 100) + z));
+      out.add(certHash(CERT_FP_SCHEME + '|' + CERT_GROUP_KEYS.map(k => k === g ? h : P.groups[k]).join('|')));
+    }
+  }
+  return out;
+}
 // which groups moved between two stamps (both carry `groups`); null when either cannot say
 function certGroupsChanged(a, b) {
   if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return null;
