@@ -2879,9 +2879,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       for (const k of names) { const A = list[0].g.attributes[k]; arrays[k] = new A.array.constructor(nV * A.itemSize); }
       const index = new (nV > 65535 ? Uint32Array : Uint16Array)(nI);
       let vo = 0, io = 0, order = Infinity;
-      const rows = [];
+      const rows = [], grids = [];
       for (const e of cl) {
         const G = e.p.g;
+        // ROAD-FAR-LOD: a whole road part is a grid (rows across, cols along) - where its triangles start, for roadLod below
+        { const q = G.userData.pav; if (q && q.kind === 'road' && e.idx.length === (q.rows - 1) * (q.cols - 1) * 6) grids.push({ at: io, rows: q.rows, cols: q.cols }); }
         for (const k of names) { const A = G.attributes[k], s = A.itemSize, src = A.array, dst = arrays[k]; let w = vo * s;
           for (const v of e.verts) { const r = v * s; for (let c = 0; c < s; c++) dst[w++] = src[r + c]; } }
         for (let i = 0; i < e.idx.length; i++) index[io + i] = e.idx[i] + vo;
@@ -2910,7 +2912,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
             yield 'pavement:sphere'; }
           g.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), Math.sqrt(r2));
         } }
-      g.userData.pavRows = rows;
+      g.userData.pavRows = rows; if (grids.length && grids.length === cl.length) g.userData.pavGrids = grids;
       g.userData.pav = { kind: 'merged', parts: new Set(cl.map(e => e.p.i)).size, verts: nV, tris: nI / 3 };
       out.push({ geo: g, order, parts: g.userData.pav.parts });
       yield 'pavement:merge';
@@ -2918,9 +2920,60 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (const p of list) delete p.g.userData.pavRow;   // the rows are the merged geometries' now
     return out;
   }
+  // ---- ROAD-FAR-LOD (A0, the user 10 Dec: "our runways are super laggy"): THE FAR ROADS' COARSE ROWS -----------
+  // Jolene's roads are ONE merged mesh (the 25 km island road's box meets every other's): 4.2 M triangles, ~40 rows across
+  // every 3 m, never culled - 3.1 ms of a 23 ms frame at the home stand (3080, 2560x1440). The mesh, its vertices, its one draw
+  // and the parts' draw order stay; only the INDEX is composed: chunks of CH stations, the full triangles within `near`
+  // metres of the eye, past it every second station on the rows that carry the shape (the sides, the edge, where the edge's
+  // lift ends, the centre, and none further apart than GAP). Colours, marks and edges are per pixel off aPav (linear across),
+  // so they do not change. Composed again when the eye has moved `move` metres. The wheels read terrainH, never a mesh.
+  // Graphics > terrain > 'far strips and roads' (pavlod): 'full' puts the full index back.
+  const ROADLOD = { near: 450, move: 40, every: 250, CH: 32, GAP: 1.6, set: new Set(), tris: 0, full: 0, composed: 0, ms: 0 };
+  function roadLod(THREE, g) {
+    const G = g.userData.pavGrids; if (!G || !g.index) return null;
+    const I = g.index.array, P = g.attributes.position.array, A = g.attributes.aPav.array, ch = [], far = [];
+    for (const q of G) {
+      const m = q.rows - 1, n = q.cols - 1;
+      // the vertex at station i, row j, read off the quads (a, b, a+1, a+1, b, b+1: i the station, b the next one)
+      const at = (i, j) => { const ii = Math.min(i, n - 1), jj = Math.min(j, m - 1), k = q.at + (ii * m + jj) * 6; return I[k + (i > ii ? (j > jj ? 5 : 1) : (j > jj ? 2 : 0))]; };
+      const keep = [0], d = []; for (let j = 0; j <= m; j++) d.push(A[at(0, j) * 4 + 2]);   // dEdge per row
+      const v = j => A[at(0, j) * 4 + 1];
+      const pin = new Set([m]); for (const s of [-1, 1]) for (const t of [0, SINK.liftIn]) { let b = -1, e = 0.05; for (let j = 0; j <= m; j++) if (Math.sign(v(j)) === s && Math.abs(d[j] - t) < e) { b = j; e = Math.abs(d[j] - t); } if (b >= 0) pin.add(b); }
+      for (let j = 0; j <= m; j++) if (Math.abs(v(j)) < 1e-4) pin.add(j);
+      for (let j = 1; j <= m; j++) if (pin.has(j) || v(j + 1 > m ? m : j + 1) - v(keep[keep.length - 1]) > ROADLOD.GAP) keep.push(j);
+      for (let i0 = 0; i0 < n; i0 += ROADLOD.CH) {
+        const i1 = Math.min(n, i0 + ROADLOD.CH), f0 = far.length; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+        for (let i = i0; i <= i1; i++) for (const j of [0, m]) { const p = at(i, j) * 3; x0 = Math.min(x0, P[p]); x1 = Math.max(x1, P[p]); y0 = Math.min(y0, P[p + 1]); y1 = Math.max(y1, P[p + 1]); z0 = Math.min(z0, P[p + 2]); z1 = Math.max(z1, P[p + 2]); }
+        for (let i = i0; i < i1; i += 2) { const e = Math.min(i1, i + 2);
+          for (let r = 1; r < keep.length; r++) { const a = at(i, keep[r - 1]), b = at(e, keep[r - 1]), a1 = at(i, keep[r]), b1 = at(e, keep[r]); far.push(a, b, a1, a1, b, b1); } }
+        ch.push({ s: q.at + i0 * m * 6, e: q.at + i1 * m * 6, f0, f1: far.length, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, r: Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 });
+      }
+    }
+    const L = { THREE, g, fullAttr: g.index, full: I, far: Uint32Array.from(far), ch, attr: null, on: false, x: 0, y: 0, z: 0 };
+    ROADLOD.set.add(L); g.addEventListener('dispose', () => ROADLOD.set.delete(L));
+    return L;
+  }
+  let roadLodT = -1e9;
+  function roadLodTick(eye, on) {
+    if (!ROADLOD.set.size) return;
+    const now = performance.now(); if (now - roadLodT < ROADLOD.every) return; roadLodT = now;
+    for (const L of ROADLOD.set) {
+      if (!on) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } continue; }
+      if (L.on && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
+      const near = c => Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < ROADLOD.near;
+      let n = 0; for (const c of L.ch) { c.n = near(c); n += c.n ? c.e - c.s : c.f1 - c.f0; }
+      if (!L.attr || L.attr.array.length < n) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(Math.min(L.full.length, Math.ceil(n * 1.5))), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); }
+      const O = L.attr.array; let w = 0;
+      for (const c of L.ch) { const part = c.n ? L.full.subarray(c.s, c.e) : L.far.subarray(c.f0, c.f1); O.set(part, w); w += part.length; }
+      if (L.attr.clearUpdateRanges) { L.attr.clearUpdateRanges(); L.attr.addUpdateRange(0, w); }
+      L.attr.needsUpdate = true; if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, w);
+      L.on = true; L.x = eye.x; L.y = eye.y; L.z = eye.z;
+      ROADLOD.tris = w / 3; ROADLOD.full = L.full.length / 3; ROADLOD.composed++; ROADLOD.ms = Math.max(ROADLOD.ms, performance.now() - now);
+    }
+  }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    stripGeometry, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
+    ROADLOD, roadLod, roadLodTick, stripGeometry, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },

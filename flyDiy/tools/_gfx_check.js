@@ -215,11 +215,12 @@ console.log('GATE GFX');
   ok(keys.includes('ctlstrip') && G.OPTIONS.find(o => o.k === 'ctlstrip').free && G.get().ctlstrip === 'on' &&
      Object.keys(G.PRESETS).every(p => !('ctlstrip' in G.PRESETS[p])),
      'the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)');
-  // PAV-FAR-LOD (A0 9 Dec): the far strips' row - free, 'full' (today) by default, set by no preset, in the terrain fold
-  ok(keys.includes('pavlod') && G.OPTIONS.find(o => o.k === 'pavlod').free && G.get().pavlod === 'full' &&
+  // PAV-FAR-LOD (A0 9 Dec): the far strips' row - free, set by no preset, in the terrain fold. 'coarse' by default since 10 Dec (the
+  // user: "our runways are super laggy", implement the first easy items now; measured -1.5 ms at the home stand), the roads with it
+  ok(keys.includes('pavlod') && G.OPTIONS.find(o => o.k === 'pavlod').free && G.get().pavlod === 'coarse' &&
      G.OPTIONS.find(o => o.k === 'pavlod').steps.map(x => x.v).join(',') === 'full,coarse' &&
      Object.keys(G.PRESETS).every(p => !('pavlod' in G.PRESETS[p])),
-     'the far strips: a free row, full (today) by default, set by no preset (PAV-FAR-LOD)');
+     'the far strips and roads: a free row, coarse by default, set by no preset (PAV-FAR-LOD)');
   ok(G.GROUPS[0].rows.slice(0, 3).join() === 'fps,scale,aa', 'performance carries the frame rate, the scale and the smoothing (the preset heads it)');
   const collect = grouped => {
     const got = { rows: [], pills: [], secs: [] };
@@ -449,6 +450,8 @@ console.log('GATE GFX');
     const c11 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, FROZEN.gamer, { preset: 'custom', pv: 11, fps: 30, density: 128 })) }).GFX.get();
     ok(g11.preset === 'gamer' && g11.density === 160 && g11.aa === 'msaa' && g11.pv >= 12 && c11.density === 128,
       `...a gamer saved at pv 11 takes the ladder's gamer (${g11.preset}, density ${g11.density}, aa ${g11.aa}); a custom mix keeps its density (${c11.density})`); }
+  { const pl = (pv, pavlod) => boot({ 'flydiy.gfx': JSON.stringify({ preset: 'gamer', pv, pavlod }) }).GFX.get().pavlod;
+    ok(pl(13, 'full') === 'coarse' && pl(14, 'full') === 'full' && pl(13, 'coarse') === 'coarse', "pv 14: a stored 'full' far strips was the old default and takes coarse; one picked since stays"); }
   // pv 13 (the user 10 Dec: "get rid of the dense mown grass, we said none of it apart from ultra"): a mown grass pick saved before goes
   // back to auto once, nothing else in the pref moves; auto is dense ON the ultra preset alone - a mix built on ultra has none
   { const lawnW = pref => { const w = makeWindow({ 'flydiy.gfx': JSON.stringify(pref) }), L = { on: true, off: null }, st = { o: L };

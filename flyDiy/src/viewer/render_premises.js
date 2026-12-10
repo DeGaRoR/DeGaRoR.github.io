@@ -1654,6 +1654,7 @@ function make(THREE, scene, world, rec0, opts) {
       for (const c of out) {
         const m = new THREE.Mesh(c.geo, list[0].material);
         m.renderOrder = c.order; m.receiveShadow = true; m.name = k + ':merged'; m.userData.pavMerged = true;
+        if (o.game && k === 'road' && PAV.roadLod) PAV.roadLod(THREE, c.geo);   // ROAD-FAR-LOD: the far roads' coarse rows (pavement.js)
         G.roads.add(m); made.push(m);
       }
       for (const m of list) { G.roads.remove(m); m.geometry.dispose(); }
