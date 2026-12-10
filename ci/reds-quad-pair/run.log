@@ -1,2 +1,25 @@
 ##### step 1/1: rm -rf /tmp/pair_out; cd flyDiy && node --max-old-space-size=6144 tools/reds_pair/sesqui_pair.js /tmp/pair_out; rc=$?; mkdir -p /tmp/claude-0/s/289104190658/scratchpad/ci/reds-quad-pair/pair_out; cp -r /tmp/pair_out/. /tmp/claude-0/s/289104190658/scratchpad/ci/reds-quad-pair/pair_out/ 2>/dev/null; (cd /tmp/claude-0/s/289104190658/scratchpad/ci/reds-quad-pair && find pair_out -type f > extrafiles); ls -la /tmp/pair_out; exit $rc
 PLANE sesqui joined: bankLim 0.4 bankSlew 0.149 tau 5.369 l1T 4.230
+== sesqui calm expert
+base {"outcome":"completed","t":449.7,"goArounds":0,"DOWNWIND":{"s":185.3,"xtRms":554.44,"xtMax":560.7,"bankRev":1,"bankMax":18},"BASE":{"s":16.5,"xtRms":464.62,"xtMax":560.3,"bankRev":1,"bankMax":24},"FINAL":{"s":75.8,"xtRms":49.89,"xtMax":248,"bankRev":6,"bankMax":25.2},"track":{"xtRms":1,"n":10423},"landing":{"sink":1.8,"V":23.6,"VoverVs":1.2,"pastAim":-5,"off":1.8,"run":359,"three":true,"drift":-0.26},"legs":[{"name":"CROSSWIND","overshoot":5,"settleT":13.2,"rollRev":1.1},{"name":"DOWNWIND","overshoot":3,"settleT":10.9,"rollRev":0.1},{"name":"BASE","overshoot":9,"settleT":9.7,"rollRev":0.6}]}
+fix  {"outcome":"completed","t":449.4,"goArounds":0,"DOWNWIND":{"s":185.2,"xtRms":554.42,"xtMax":560.7,"bankRev":2,"bankMax":17.7},"BASE":{"s":16.5,"xtRms":465.05,"xtMax":560.3,"bankRev":1,"bankMax":24},"FINAL":{"s":75.7,"xtRms":50.14,"xtMax":248.9,"bankRev":5,"bankMax":25.1},"track":{"xtRms":1,"n":10422},"landing":{"sink":1.8,"V":23.6,"VoverVs":1.2,"pastAim":-5,"off":1.4,"run":359,"three":true,"drift":-0.11},"legs":[{"name":"CROSSWIND","overshoot":5,"settleT":13.1,"rollRev":1.1},{"name":"DOWNWIND","overshoot":2,"settleT":10.9,"rollRev":0.1},{"name":"BASE","overshoot":9,"settleT":9.8,"rollRev":0.6}]}
+== sesqui wind expert
+base {"outcome":"rejected-takeoff","t":25.6,"goArounds":0,"DOWNWIND":{"s":0,"xtRms":null,"xtMax":0,"bankRev":0,"bankMax":0},"BASE":{"s":0,"xtRms":null,"xtMax":0,"bankRev":0,"bankMax":0},"FINAL":{"s":0,"xtRms":null,"xtMax":0,"bankRev":0,"bankMax":0},"track":{"xtRms":null,"n":0},"landing":null,"legs":[]}
+fix  {"outcome":"rejected-takeoff","t":25.6,"goArounds":0,"DOWNWIND":{"s":0,"xtRms":null,"xtMax":0,"bankRev":0,"bankMax":0},"BASE":{"s":0,"xtRms":null,"xtMax":0,"bankRev":0,"bankMax":0},"FINAL":{"s":0,"xtRms":null,"xtMax":0,"bankRev":0,"bankMax":0},"track":{"xtRms":null,"n":0},"landing":null,"legs":[]}
+total 1220
+drwxr-xr-x  2 root root   4096 Dec 10 04:53 .
+drwxrwxrwt 26 root root   4096 Dec 10 04:40 ..
+-rw-r--r--  1 root root 561253 Dec 10 04:45 sesqui_calm_expert_base.csv
+-rw-r--r--  1 root root   3343 Dec 10 04:45 sesqui_calm_expert_base.json
+-rw-r--r--  1 root root   4094 Dec 10 04:45 sesqui_calm_expert_base.log
+-rw-r--r--  1 root root 560948 Dec 10 04:50 sesqui_calm_expert_fix.csv
+-rw-r--r--  1 root root   3350 Dec 10 04:50 sesqui_calm_expert_fix.json
+-rw-r--r--  1 root root   4096 Dec 10 04:50 sesqui_calm_expert_fix.log
+-rw-r--r--  1 root root  21055 Dec 10 04:40 sesqui_joined.json
+-rw-r--r--  1 root root  24886 Dec 10 04:52 sesqui_wind_expert_base.csv
+-rw-r--r--  1 root root   1520 Dec 10 04:52 sesqui_wind_expert_base.json
+-rw-r--r--  1 root root   1550 Dec 10 04:52 sesqui_wind_expert_base.log
+-rw-r--r--  1 root root  24886 Dec 10 04:53 sesqui_wind_expert_fix.csv
+-rw-r--r--  1 root root   1519 Dec 10 04:53 sesqui_wind_expert_fix.json
+-rw-r--r--  1 root root   1549 Dec 10 04:53 sesqui_wind_expert_fix.log
+##### step 1 exit: 0
