@@ -321845,3 +321845,12 @@ propeller pitch", the name of the row (propeller, pitch). Text only, no number o
 (genShakedown, cruise / standard / climb / seaplane pitch): Cub climb 2.43 / 2.95 / 3.38 / 3.99 m/s, take-off 197 / 158 / 134 / 107 m;
 C172R 3.00 / 3.64 / 4.14 / 4.86, 490 / 407 / 355 / 290; Jodel 2.50 / 3.06 / 3.48 / 4.07, 211 / 176 / 154 / 127. At the hump: the Cub
 on the clicked floats sticks at the standard pitch and is off the water in 28.5 s on the seaplane one (one run each).
+
+## A LOST GRAPHICS CARD IS NEVER HIDDEN (GL-LOSS 2, * World, 10 Dec 2026)
+welcome.js took its "stopped drawing" message away when the context came back, over the world with holes (GL-LOSS 1 above says why it has them). It STAYS now: the flight paused (#bPause's own click), the draw held (FLYDIY_UI_HOLD), one button "Reload the game" (UPDATE_NOW.saveAll first) and a quiet link one preset lighter. Only the phone's garage (the studio, no world built) is made whole and still loses the message (glComesBack).
+It shows at the LOSS, so a context never given back has the same message and button. Lost again within 15 minutes of a loss in the same tab, after a reload (sessionStorage flydiy.gl.at): the lighter preset is the button, "reload as it is" the link. Lost while the world loads: the hold is pressed again twice a second, so the flight that begins under the message is paused.
+WHAT A RELOAD KEEPS: the aeroplane on the bench, saved to a card or not (flydiy.wip); the career (written at every change; nothing moves in it while flying, so the aeroplane is where the flight departed from). The flight itself is gone.
+page_rig.js: a run that loses the context throws at its next grab, says so at close() and ends with exit code 4; a restore does not clear it. A probe that loses it on purpose passes allowLoss: true. GATES GLLOSS (2a-2t, 3a-3c), PAGERIG (8a-8e).
+The message stands over every layer (z-index 2147483647), and app.js's storyTutorGuard lets #welcome through: in a career's tutorial the guard held the click on its button (seen on the card, 10 Dec).
+THE LOG OF A LOSS: "save the log" in the message, or after the reload the graphics panel's "flight log", "previous session" (the store is written at the loss; the LAST session before this one only, so save it before a second reload).
+TRAP: anything new that frees its CPU copy after upload, or is drawn once into a target, is one more thing a restore does not bring back; do not let the message go away for a page that has any.

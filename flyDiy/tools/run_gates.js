@@ -326,7 +326,7 @@ const GATES = [
   // the studio's reflections (they came back black: every metal panel and pane of glass), and an edit still waiting out
   // the autosave's 400 ms is written when the page goes (pagehide / hidden), with a negative control (_ctxrestore_check.js)
   { id: 'CTXRESTORE', file: '_ctxrestore_check.js', tier: 'core', wall: 240 },
-  // GL-LOSS (* World, 10 Dec): a lost graphics card is never hidden - the flight log names it (_glloss_check.js)
+  // GL-LOSS (* World, 10 Dec): a lost graphics card is never hidden - the flight log names it, the message stays until the player reloads (_glloss_check.js)
   { id: 'GLLOSS', file: '_glloss_check.js', tier: 'core', wall: 5 },
   // MOBILE-LOOP 2 (WS-052 + WS-091): the phone's studio raises the panes' reflection alone, its particles are few (the dust's
   // few tier, no rain streaks, the spray halved), its render scale the preset's until the S20 times a step; the switches
