@@ -15,6 +15,12 @@
     FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
     FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 9163 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
   GATE SKISARDENT: FAIL (2)
-## step 2/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ROUNDTRIP,MISSIONFEAS   [exit running]
-  NO VERDICT ROUNDTRIP (still running)
-  NO VERDICT MISSIONFEAS (still running)
+## step 2/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ROUNDTRIP,MISSIONFEAS   [exit 1]
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":8729.538146000006,"readyWaitFrames":2})
+    FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":8431.992674000008,"readyWaitFrames":2})
+  GATE ROUNDTRIP: FAIL (4)
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (907.2 m)
+  GATE MISSIONFEAS: FAIL (2)
