@@ -321829,3 +321829,11 @@ TRAP: the runs come from G.occ once; a change that rewrites occ on a living grid
 ## A LOST GRAPHICS CARD IN THE FLIGHT LOG (GL-LOSS 1, * World, 10 Dec 2026)
 Map reds saw it and forced it: a WebGL context lost and given back in flight leaves a world with holes (no near ground, no clouds, buildings without walls), no error, no failed program. The log had the two events; it now says where the player was, the preset and the browser's reason, writes them to the store at once (a dying tab may not live its 5 s), carries them in the header (glLoss), and the NEXT session's header names the loss before it (glLoss.before, localStorage flydiy.gl.lost): a player reloads after a loss, then saves the log. tools/analyze_log.js prints THE GRAPHICS CARD LOST. GATE GLLOSS.
 WHY THE WORLD DOES NOT COME BACK: three uploads again what it still holds, and the world gave its copies back: GPU_ONLY_GEO (assets.js: the far terrain, the premises' ground, the town's merges), house_tarr.js's texture arrays, and every render target drawn once (the clouds' noise, the bakes). Only the island's textures (render_world.js gpuOnly) and the phone's studio (GATE CTXRESTORE) are made again.
+
+## THE BLACK WORLD AFTER A COVER CHANGE (COVER-BLACK, * World rocks & ground, 10 Dec 2026, hotfix 160)
+Ground cover changed in flight from lean to full (so Current to Gamer or Ultra) threw on every frame, and the world went black or stayed on the old picture until a reload.
+CAUSE: a cover batch (cover_ring.js `batchFor`) holds the shapes whose shadow class (`castOf`) matched WHEN IT WAS MADE; lean and full have other shadow limits, so a plant asked an old batch for a shape it never had.
+FIX: `set()` now frees the batches right after the replant when one of `CAST_KEYS` (castMinH, castMinDebris, castMinShrub) moves, and the next planting makes them again.
+TRAP: a new dial read by `castOf` must go into `CAST_KEYS` and into the planting list.
+THE GUARD: a shape a batch does not hold is left out, counted in `stat().noShape` and said once in the console; it should stay 0.
+GATE COVER row 20: every change of rung against a ring that began there, a half-planted cell, a crash scar, ten changes without a leak, and the fault put back. No count in FRAMECOST moved.
