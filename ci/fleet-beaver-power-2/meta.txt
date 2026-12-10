@@ -1,0 +1,4 @@
+job: fleet-beaver-power-2 (Planes · fleet fixes; replaces fleet-beaver-power) - side worktree /workspace/wt-m139, after fleet-cards-3 step 1; no build
+ref: 48c7ca62b2602357c1af7628e3cc7d8453fc48fc (claude/scratch-planes-fleet-power2; parent db632a4bcb7148cfb7377d78833978af6ddcecf7)
+start: 2026-12-10T10:17:13Z
+end: 2026-12-10T11:27:57Z

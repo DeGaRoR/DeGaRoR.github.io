@@ -1,0 +1,183 @@
+$ cd flyDiy && node --max-old-space-size=4096 tools/_scratch_beaver_power2.js   (2026-12-10T10:17:13Z)
+## HOME file
+  HOME file | thr0.5 step                    members 0 breaks 0 moved 5.2 m | highest tail load 0.94 of its limit (370 VX-TPB, -8019 N, 0.13 s)
+  HOME file | thr0.5 step, braked            members 0 breaks 0 moved 1.6 m | highest tail load 0.94 of its limit (370 VX-TPB, -8023 N, 0.13 s)
+  HOME file | rudder step                    members 0 breaks 0 moved 0.0 m | highest tail load 0.08 of its limit (352 HTR-S7TR, -668 N, 0.10 s)
+  HOME file | both step                      members 0 breaks 16 moved 25.4 m | highest tail load 0.86 of its limit (366 VX-TPB, 11517 N, 0.05 s) | BREAK 0.07 s 366 VX-TPB tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1567]}
+  HOME file | both step, braked              members 0 breaks 16 moved 0.1 m | highest tail load 0.86 of its limit (366 VX-TPB, 11515 N, 0.05 s) | BREAK 0.07 s 366 VX-TPB tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1567]}
+  HOME file | both, other side               members 1 breaks 16 moved 25.4 m | highest tail load 1.01 of its limit (366 VX-TPB, -8574 N, 0.10 s) | yield 0.10 s 366 VX-TPB | BREAK 0.13 s 370 VX-TPB tension after 0.01 m {"thr":0.5,"dr":-1,"rpm":[1567]}
+  HOME file | thr 3 s + rudder step          members 1 breaks 16 moved 4.6 m | highest tail load 1.01 of its limit (370 VX-TPB, -8565 N, 3.10 s) | yield 3.10 s 370 VX-TPB | BREAK 3.12 s 366 VX-TPB tension after 0.98 m {"thr":0.5,"dr":1,"rpm":[1568]}
+  HOME file | thr 3 s + rudder 1 s           members 1 breaks 16 moved 4.6 m | highest tail load 1.01 of its limit (370 VX-TPB, -8561 N, 3.10 s) | yield 3.10 s 370 VX-TPB | BREAK 3.12 s 366 VX-TPB tension after 0.98 m {"thr":0.5,"dr":1,"rpm":[1568]}
+  HOME file | thr step + rudder 0.15         members 1 breaks 16 moved 39.5 m | highest tail load 1.01 of its limit (370 VX-TPB, -8572 N, 0.10 s) | yield 0.10 s 370 VX-TPB | BREAK 0.13 s 366 VX-TPB tension after 0.02 m {"thr":0.5,"dr":0.15,"rpm":[1567]}
+  HOME file | full thr step                  members 1 breaks 16 moved 86.4 m | highest tail load 1.01 of its limit (370 VX-TPB, -8580 N, 0.10 s) | yield 0.10 s 370 VX-TPB | BREAK 0.15 s 366 VX-TPB tension after 0.04 m {"thr":1,"dr":0,"rpm":[2120]}
+  HOME file | full thr 3 s                   members 1 breaks 16 moved 5.4 m | highest tail load 1.01 of its limit (366 VX-TPB, -8584 N, 3.62 s) | yield 3.62 s 366 VX-TPB | BREAK 3.70 s 370 VX-TPB tension after 5.57 m {"thr":1,"dr":0,"rpm":[2122]}
+  HOME file | turn                           members 1 breaks 16 moved 1.6 m | highest tail load 1.01 of its limit (370 VX-TPB, -8563 N, 0.08 s) | yield 0.08 s 370 VX-TPB | BREAK 0.10 s 366 VX-TPB tension after 0.01 m {"thr":0.36,"dr":1,"rpm":[1380]}
+  HOME file | turn de+0.6                    members 1 breaks 16 moved 0.5 m | highest tail load 1.01 of its limit (370 VX-TPB, -8587 N, 0.08 s) | yield 0.08 s 370 VX-TPB | BREAK 0.10 s 366 VX-TPB tension after 0.01 m {"thr":0.36,"dr":1,"rpm":[1380]}
+  HOME file | turn de-0.6                    members 1 breaks 16 moved 1.4 m | highest tail load 1.00 of its limit (370 VX-TPB, -8522 N, 0.08 s) | PROP STRIKE 2.75 s | yield 0.10 s 370 VX-TPB | BREAK 0.10 s 366 VX-TPB tension after 0.01 m {"thr":0.36,"dr":1,"rpm":[1380]}
+## HOME card
+  HOME card | thr0.5 step                    members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -551 N, 0.02 s) | PROP STRIKE -2.00 s
+  HOME card | thr0.5 step, braked            members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -551 N, 0.02 s) | PROP STRIKE -2.00 s
+  HOME card | rudder step                    members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -550 N, 0.00 s) | PROP STRIKE -2.00 s
+  HOME card | both step                      members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -550 N, 0.00 s) | PROP STRIKE -2.00 s
+  HOME card | both step, braked              members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -550 N, 0.00 s) | PROP STRIKE -2.00 s
+  HOME card | both, other side               members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -547 N, 0.00 s) | PROP STRIKE -2.00 s
+  HOME card | thr 3 s + rudder step          members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -550 N, 0.00 s) | PROP STRIKE -2.00 s
+  HOME card | thr 3 s + rudder 1 s           members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -552 N, 0.28 s) | PROP STRIKE -2.00 s
+  HOME card | thr step + rudder 0.15         members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -552 N, 0.03 s) | PROP STRIKE -2.00 s
+  HOME card | full thr step                  members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -551 N, 0.02 s) | PROP STRIKE -2.00 s
+  HOME card | full thr 3 s                   members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -551 N, 0.02 s) | PROP STRIKE -2.00 s
+  HOME card | turn                           members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -550 N, 0.00 s) | PROP STRIKE -2.00 s
+  HOME card | turn de+0.6                    members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -550 N, 0.00 s) | PROP STRIKE -2.00 s
+  HOME card | turn de-0.6                    members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (286 HTR-S6TR, -550 N, 0.00 s) | PROP STRIKE -2.00 s
+## HOME file hw0.25
+  HOME file hw0.25 | thr0.5 step             members 0 breaks 0 moved 12.9 m | highest tail load 0.69 of its limit (370 VX-TPB, -5923 N, 0.12 s)
+  HOME file hw0.25 | thr0.5 step, braked     members 0 breaks 0 moved 1.5 m | highest tail load 0.70 of its limit (370 VX-TPB, -5972 N, 0.10 s)
+  HOME file hw0.25 | rudder step             members 0 breaks 0 moved 0.0 m | highest tail load 0.08 of its limit (352 HTR-S7TR, -642 N, 0.02 s)
+  HOME file hw0.25 | both step               members 0 breaks 16 moved 25.3 m | highest tail load 0.87 of its limit (366 VX-TPB, 11630 N, 0.05 s) | BREAK 0.07 s 366 VX-TPB tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1567]}
+  HOME file hw0.25 | both step, braked       members 0 breaks 16 moved 0.1 m | highest tail load 0.87 of its limit (366 VX-TPB, 11628 N, 0.05 s) | BREAK 0.07 s 366 VX-TPB tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1567]}
+  HOME file hw0.25 | both, other side        members 2 breaks 16 moved 24.4 m | highest tail load 1.01 of its limit (366 VX-TPB, -8576 N, 6.55 s) | yield 6.55 s 366 VX-TPB | BREAK 6.57 s 370 VX-TPB tension after 19.88 m {"thr":0.5,"dr":-1,"rpm":[1567]}
+  HOME file hw0.25 | thr 3 s + rudder step   members 0 breaks 0 moved 0.4 m | highest tail load 0.71 of its limit (370 VX-TPB, -6018 N, 5.83 s)
+  HOME file hw0.25 | thr 3 s + rudder 1 s    members 0 breaks 0 moved 0.4 m | highest tail load 0.71 of its limit (370 VX-TPB, -6022 N, 5.83 s)
+  HOME file hw0.25 | thr step + rudder 0.15  members 1 breaks 16 moved 38.4 m | highest tail load 1.00 of its limit (370 VX-TPB, -8552 N, 0.15 s) | yield 0.10 s 370 VX-TPB | BREAK 0.18 s 366 VX-TPB tension after 0.03 m {"thr":0.5,"dr":0.15,"rpm":[1567]}
+  HOME file hw0.25 | full thr step           members 0 breaks 0 moved 10.1 m | highest tail load 0.98 of its limit (366 VX-TPB, -8370 N, 2.53 s)
+  HOME file hw0.25 | full thr 3 s            members 0 breaks 0 moved 8.5 m | highest tail load 0.95 of its limit (366 VX-TPB, -8110 N, 4.22 s)
+  HOME file hw0.25 | turn                    members 1 breaks 16 moved 1.2 m | highest tail load 1.01 of its limit (370 VX-TPB, -8591 N, 0.08 s) | yield 0.08 s 370 VX-TPB | BREAK 0.12 s 366 VX-TPB tension after 0.01 m {"thr":0.37,"dr":1,"rpm":[1384]}
+  HOME file hw0.25 | turn de+0.6             members 1 breaks 16 moved 0.8 m | highest tail load 1.01 of its limit (370 VX-TPB, -8593 N, 0.08 s) | yield 0.08 s 370 VX-TPB | BREAK 0.12 s 366 VX-TPB tension after 0.01 m {"thr":0.37,"dr":1,"rpm":[1384]}
+  HOME file hw0.25 | turn de-0.6             members 1 breaks 16 moved 1.2 m | highest tail load 1.01 of its limit (370 VX-TPB, -8590 N, 0.08 s) | PROP STRIKE 2.97 s | yield 0.08 s 370 VX-TPB | BREAK 0.12 s 366 VX-TPB tension after 0.01 m {"thr":0.37,"dr":1,"rpm":[1384]}
+## HOME stearman
+  HOME stearman | thr0.5 step                members 0 breaks 0 moved 31.2 m | highest tail load 0.11 of its limit (557 HTL-S6BL, -1176 N, 0.25 s)
+  HOME stearman | thr0.5 step, braked        members 0 breaks 0 moved 0.0 m | highest tail load 0.09 of its limit (557 HTL-S6BL, -1001 N, 0.18 s)
+  HOME stearman | rudder step                members 0 breaks 0 moved 0.0 m | highest tail load 0.04 of its limit (628 HF-HF, 483 N, 0.30 s)
+  HOME stearman | both step                  members 0 breaks 0 moved 19.4 m | highest tail load 0.11 of its limit (557 HTL-S6BL, -1166 N, 0.27 s)
+  HOME stearman | both step, braked          members 0 breaks 0 moved 0.0 m | highest tail load 0.10 of its limit (557 HTL-S6BL, -1056 N, 0.20 s)
+  HOME stearman | both, other side           members 0 breaks 0 moved 20.6 m | highest tail load 0.06 of its limit (627 HTR-S6BR, -635 N, 7.98 s)
+  HOME stearman | thr 3 s + rudder step      members 0 breaks 0 moved 13.4 m | highest tail load 0.08 of its limit (557 HTL-S6BL, -848 N, 5.97 s)
+  HOME stearman | thr 3 s + rudder 1 s       members 0 breaks 0 moved 13.4 m | highest tail load 0.08 of its limit (557 HTL-S6BL, -848 N, 5.97 s)
+  HOME stearman | thr step + rudder 0.15     members 0 breaks 0 moved 30.3 m | highest tail load 0.11 of its limit (557 HTL-S6BL, -1241 N, 0.25 s)
+  HOME stearman | full thr step              members 0 breaks 0 moved 63.3 m | highest tail load 0.15 of its limit (557 HTL-S6BL, -1652 N, 0.35 s)
+  HOME stearman | full thr 3 s               members 0 breaks 0 moved 43.1 m | highest tail load 0.12 of its limit (557 HTL-S6BL, -1306 N, 5.97 s)
+  HOME stearman | turn                       members 0 breaks 0 moved 1.4 m | highest tail load 0.11 of its limit (557 HTL-S6BL, -1186 N, 2.08 s)
+  HOME stearman | turn de+0.6                members 0 breaks 0 moved 0.1 m | highest tail load 0.13 of its limit (557 HTL-S6BL, -1467 N, 2.93 s)
+  HOME stearman | turn de-0.6                members 0 breaks 0 moved 1.4 m | highest tail load 0.10 of its limit (629 HR-HR, -1097 N, 6.25 s)
+## HOME pc6
+  HOME pc6 | thr0.5 step                     members 0 breaks 0 moved 70.3 m | highest tail load 0.37 of its limit (424 VX-TPB, -3448 N, 0.07 s)
+  HOME pc6 | thr0.5 step, braked             members 0 breaks 0 moved 0.0 m | highest tail load 0.38 of its limit (424 VX-TPB, -3499 N, 0.07 s)
+  HOME pc6 | rudder step                     members 0 breaks 0 moved 0.0 m | highest tail load 0.11 of its limit (408 HF-HF, 1023 N, 0.25 s)
+  HOME pc6 | both step                       members 0 breaks 0 moved 6.4 m | highest tail load 0.91 of its limit (424 VX-TPB, -8373 N, 0.07 s)
+  HOME pc6 | both step, braked               members 0 breaks 0 moved 0.2 m | highest tail load 0.91 of its limit (424 VX-TPB, -8421 N, 0.07 s)
+  HOME pc6 | both, other side                members 0 breaks 0 moved 24.2 m | highest tail load 0.71 of its limit (420 VX-TPB, -6561 N, 1.57 s)
+  HOME pc6 | thr 3 s + rudder step           members 0 breaks 0 moved 19.8 m | highest tail load 0.47 of its limit (424 VX-TPB, -4360 N, 3.03 s)
+  HOME pc6 | thr 3 s + rudder 1 s            members 0 breaks 0 moved 19.8 m | highest tail load 0.47 of its limit (424 VX-TPB, -4362 N, 3.03 s)
+  HOME pc6 | thr step + rudder 0.15          members 0 breaks 0 moved 63.9 m | highest tail load 0.54 of its limit (424 VX-TPB, -4997 N, 0.07 s)
+  HOME pc6 | full thr step                   members 0 breaks 0 moved 120.8 m | highest tail load 0.55 of its limit (424 VX-TPB, -5072 N, 0.07 s)
+  HOME pc6 | full thr 3 s                    members 0 breaks 0 moved 82.9 m | highest tail load 0.55 of its limit (420 VX-TPB, -5109 N, 6.20 s)
+  HOME pc6 | turn                            members 0 breaks 0 moved 0.7 m | highest tail load 0.67 of its limit (424 VX-TPB, -6184 N, 0.07 s)
+  HOME pc6 | turn de+0.6                     members 0 breaks 0 moved 0.7 m | highest tail load 0.87 of its limit (408 HF-HF, 8040 N, 4.65 s)
+  HOME pc6 | turn de-0.6                     members 0 breaks 0 moved 0.5 m | highest tail load 0.68 of its limit (424 VX-TPB, -6259 N, 0.07 s)
+## HOME cub
+  HOME cub | thr0.5 step                     members 0 breaks 0 moved 25.6 m | highest tail load 0.08 of its limit (310 HTR-S6TR, -571 N, 0.25 s)
+  HOME cub | thr0.5 step, braked             members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (310 HTR-S6TR, -497 N, 0.23 s)
+  HOME cub | rudder step                     members 0 breaks 0 moved 0.0 m | highest tail load 0.02 of its limit (312 HF-HF, 128 N, 0.10 s)
+  HOME cub | both step                       members 0 breaks 0 moved 1.9 m | highest tail load 0.11 of its limit (310 HTR-S6TR, -838 N, 0.25 s)
+  HOME cub | both step, braked               members 0 breaks 0 moved 0.0 m | highest tail load 0.11 of its limit (310 HTR-S6TR, -777 N, 0.23 s)
+  HOME cub | both, other side                members 0 breaks 0 moved 17.9 m | highest tail load 0.04 of its limit (252 HTL-S6TL, -293 N, 7.73 s)
+  HOME cub | thr 3 s + rudder step           members 0 breaks 0 moved 8.4 m | highest tail load 0.07 of its limit (310 HTR-S6TR, -501 N, 3.10 s)
+  HOME cub | thr 3 s + rudder 1 s            members 0 breaks 0 moved 8.4 m | highest tail load 0.07 of its limit (310 HTR-S6TR, -501 N, 3.10 s)
+  HOME cub | thr step + rudder 0.15          members 0 breaks 0 moved 22.8 m | highest tail load 0.09 of its limit (310 HTR-S6TR, -650 N, 0.25 s)
+  HOME cub | full thr step                   members 0 breaks 0 moved 3.8 m | highest tail load 0.10 of its limit (310 HTR-S6TR, -763 N, 0.23 s)
+  HOME cub | full thr 3 s                    members 0 breaks 0 moved 7.0 m | highest tail load 0.06 of its limit (310 HTR-S6TR, -463 N, 2.90 s)
+  HOME cub | turn                            members 0 breaks 0 moved 0.5 m | highest tail load 0.09 of its limit (310 HTR-S6TR, -628 N, 0.25 s)
+  HOME cub | turn de+0.6                     members 0 breaks 0 moved 1.5 m | highest tail load 0.09 of its limit (310 HTR-S6TR, -627 N, 2.13 s)
+  HOME cub | turn de-0.6                     members 0 breaks 0 moved 0.3 m | highest tail load 0.09 of its limit (310 HTR-S6TR, -646 N, 0.25 s)
+## w3 file
+  w3 file | thr0.5 step                      members 0 breaks 0 moved 34.5 m | highest tail load 0.82 of its limit (352 HTR-S7TR, -6962 N, 5.00 s)
+  w3 file | thr0.5 step, braked              members 0 breaks 0 moved 1.7 m | highest tail load 0.31 of its limit (366 VX-TPB, -2616 N, 7.87 s)
+  w3 file | rudder step                      members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (282 HTL-S7TL, -610 N, 1.43 s)
+  w3 file | both step                        members 1 breaks 16 moved 24.6 m | highest tail load 1.02 of its limit (370 VX-TPB, -8669 N, 0.08 s) | yield 0.08 s 370 VX-TPB | BREAK 0.10 s 366 VX-TPB tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1566]}
+  w3 file | both step, braked                members 1 breaks 16 moved 0.1 m | highest tail load 1.02 of its limit (370 VX-TPB, -8666 N, 0.08 s) | yield 0.08 s 370 VX-TPB | BREAK 0.10 s 366 VX-TPB tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1566]}
+  w3 file | both, other side                 members 1 breaks 16 moved 25.6 m | highest tail load 1.01 of its limit (366 VX-TPB, -8583 N, 0.10 s) | yield 0.10 s 366 VX-TPB | BREAK 0.12 s 370 VX-TPB tension after 0.01 m {"thr":0.5,"dr":-1,"rpm":[1566]}
+  w3 file | thr 3 s + rudder step            members 1 breaks 16 moved 4.9 m | highest tail load 1.01 of its limit (370 VX-TPB, -8578 N, 3.70 s) | yield 3.70 s 370 VX-TPB | BREAK 3.72 s 366 VX-TPB tension after 2.14 m {"thr":0.5,"dr":1,"rpm":[1566]}
+  w3 file | thr 3 s + rudder 1 s             members 1 breaks 16 moved 4.9 m | highest tail load 1.02 of its limit (370 VX-TPB, -8650 N, 3.68 s) | yield 3.68 s 370 VX-TPB | BREAK 3.70 s 366 VX-TPB tension after 2.14 m {"thr":0.5,"dr":1,"rpm":[1566]}
+  w3 file | thr step + rudder 0.15           members 0 breaks 0 moved 4.7 m | highest tail load 0.65 of its limit (370 VX-TPB, -5560 N, 0.13 s)
+  w3 file | full thr step                    members 1 breaks 16 moved 13.4 m | highest tail load 1.01 of its limit (366 VX-TPB, -8608 N, 2.92 s) | yield 2.92 s 366 VX-TPB | BREAK 3.00 s 370 VX-TPB tension after 8.54 m {"thr":1,"dr":0,"rpm":[2119]}
+  w3 file | full thr 3 s                     members 1 breaks 16 moved 16.9 m | highest tail load 1.00 of its limit (366 VX-TPB, -8542 N, 5.03 s) | yield 4.98 s 366 VX-TPB | BREAK 5.05 s 370 VX-TPB tension after 14.67 m {"thr":1,"dr":0,"rpm":[2119]}
+  w3 file | turn                             members 1 breaks 16 moved 4.7 m | highest tail load 1.01 of its limit (370 VX-TPB, -8582 N, 0.10 s) | yield 0.10 s 370 VX-TPB | BREAK 0.13 s 366 VX-TPB tension after 0.01 m {"thr":0.37,"dr":1,"rpm":[1386]}
+  w3 file | turn de+0.6                      members 1 breaks 16 moved 9.5 m | highest tail load 1.01 of its limit (370 VX-TPB, -8579 N, 0.10 s) | yield 0.10 s 370 VX-TPB | BREAK 0.13 s 366 VX-TPB tension after 0.01 m {"thr":0.37,"dr":1,"rpm":[1386]}
+  w3 file | turn de-0.6                      members 2 breaks 16 moved 1.8 m | highest tail load 1.01 of its limit (370 VX-TPB, -8584 N, 0.10 s) | PROP STRIKE 2.68 s | yield 0.10 s 370 VX-TPB | BREAK 0.13 s 366 VX-TPB tension after 0.01 m {"thr":0.37,"dr":1,"rpm":[1386]}
+## w3 card
+  w3 card | thr0.5 step                      members 26 breaks 9 moved 3.7 m | highest tail load 0.38 of its limit (286 HTR-S6TR, -3151 N, 0.03 s) | PROP STRIKE -2.00 s | yield 0.03 s 122 MNTTL-S0TR | BREAK 0.03 s 118 MNTTR-ENGR tension after 0.01 m {"thr":0.5,"dr":0,"rpm":[1565]}
+  w3 card | thr0.5 step, braked              members 18 breaks 6 moved 0.1 m | highest tail load 0.37 of its limit (286 HTR-S6TR, -3060 N, 0.03 s) | PROP STRIKE -2.00 s | yield 0.03 s 122 MNTTL-S0TR | BREAK 0.03 s 118 MNTTR-ENGR tension after 0.01 m {"thr":0.5,"dr":0,"rpm":[1565]}
+  w3 card | rudder step                      members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (240 HTL-S6TL, -541 N, 0.17 s) | PROP STRIKE -2.00 s
+  w3 card | both step                        members 29 breaks 6 moved 3.4 m | highest tail load 0.43 of its limit (286 HTR-S6TR, -3562 N, 0.03 s) | PROP STRIKE -2.00 s | yield 0.03 s 122 MNTTL-S0TR | BREAK 0.03 s 118 MNTTR-ENGR tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1565]}
+  w3 card | both step, braked                members 17 breaks 6 moved 0.1 m | highest tail load 0.42 of its limit (286 HTR-S6TR, -3503 N, 0.03 s) | PROP STRIKE -2.00 s | yield 0.03 s 122 MNTTL-S0TR | BREAK 0.03 s 118 MNTTR-ENGR tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1565]}
+  w3 card | both, other side                 members 18 breaks 6 moved 2.7 m | highest tail load 0.30 of its limit (286 HTR-S6TR, -2501 N, 0.03 s) | PROP STRIKE -2.00 s | yield 0.03 s 122 MNTTL-S0TR | BREAK 0.03 s 118 MNTTR-ENGR tension after 0.01 m {"thr":0.5,"dr":-1,"rpm":[1565]}
+  w3 card | thr 3 s + rudder step            members 16 breaks 7 moved 4.3 m | highest tail load 0.38 of its limit (241 HTL-S6BL, -3162 N, 2.63 s) | PROP STRIKE -2.00 s | yield 2.63 s 127 MNTBL-S0BR | BREAK 2.63 s 127 MNTBL-S0BR kink after 0.80 m {"thr":0.44,"dr":1,"rpm":[1484]}
+  w3 card | thr 3 s + rudder 1 s             members 16 breaks 7 moved 4.3 m | highest tail load 0.38 of its limit (241 HTL-S6BL, -3162 N, 2.63 s) | PROP STRIKE -2.00 s | yield 2.63 s 127 MNTBL-S0BR | BREAK 2.63 s 127 MNTBL-S0BR kink after 0.81 m {"thr":0.44,"dr":1,"rpm":[1484]}
+  w3 card | thr step + rudder 0.15           members 19 breaks 6 moved 2.5 m | highest tail load 0.39 of its limit (286 HTR-S6TR, -3253 N, 0.03 s) | PROP STRIKE -2.00 s | yield 0.03 s 122 MNTTL-S0TR | BREAK 0.03 s 118 MNTTR-ENGR tension after 0.01 m {"thr":0.5,"dr":0.15,"rpm":[1565]}
+  w3 card | full thr step                    members 21 breaks 8 moved 9.0 m | highest tail load 0.29 of its limit (288 HF-HF, 2376 N, 0.03 s) | PROP STRIKE -2.00 s | yield 0.03 s 378 VSNR-S0BR | BREAK 0.03 s 117 MNTBL-ENGL tension after 0.01 m {"thr":1,"dr":0,"rpm":[2118]}
+  w3 card | full thr 3 s                     members 15 breaks 6 moved 1.6 m | highest tail load 0.37 of its limit (241 HTL-S6BL, -3046 N, 1.33 s) | PROP STRIKE -2.00 s | yield 1.33 s 127 MNTBL-S0BR | BREAK 1.33 s 125 MNTTR-S0TL kink after 0.24 m {"thr":0.44,"dr":0,"rpm":[1492]}
+  w3 card | turn                             members 24 breaks 13 moved 1.9 m | highest tail load 0.20 of its limit (286 HTR-S6TR, -1664 N, 0.05 s) | PROP STRIKE -2.00 s | yield 0.58 s 125 MNTTR-S0TL | BREAK 0.58 s 125 MNTTR-S0TL kink after 0.04 m {"thr":0.44,"dr":1,"rpm":[1482]}
+  w3 card | turn de+0.6                      members 27 breaks 24 moved 2.3 m | highest tail load 0.20 of its limit (286 HTR-S6TR, -1681 N, 0.05 s) | PROP STRIKE -2.00 s | yield 0.58 s 125 MNTTR-S0TL | BREAK 0.58 s 125 MNTTR-S0TL kink after 0.03 m {"thr":0.44,"dr":1,"rpm":[1482]}
+  w3 card | turn de-0.6                      members 21 breaks 12 moved 1.4 m | highest tail load 0.20 of its limit (286 HTR-S6TR, -1614 N, 0.05 s) | PROP STRIKE -2.00 s | yield 0.58 s 125 MNTTR-S0TL | BREAK 0.58 s 125 MNTTR-S0TL kink after 0.04 m {"thr":0.44,"dr":1,"rpm":[1482]}
+## w3 file hw0.25
+  w3 file hw0.25 | thr0.5 step               members 0 breaks 0 moved 37.8 m | highest tail load 0.48 of its limit (352 HTR-S7TR, -4068 N, 4.32 s)
+  w3 file hw0.25 | thr0.5 step, braked       members 0 breaks 0 moved 1.9 m | highest tail load 0.24 of its limit (366 VX-TPB, -2037 N, 7.65 s)
+  w3 file hw0.25 | rudder step               members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (282 HTL-S7TL, -622 N, 0.62 s)
+  w3 file hw0.25 | both step                 members 1 breaks 16 moved 24.4 m | highest tail load 1.01 of its limit (370 VX-TPB, -8598 N, 0.08 s) | yield 0.08 s 370 VX-TPB | BREAK 0.10 s 366 VX-TPB tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1566]}
+  w3 file hw0.25 | both step, braked         members 1 breaks 16 moved 0.1 m | highest tail load 1.01 of its limit (370 VX-TPB, -8598 N, 0.08 s) | yield 0.08 s 370 VX-TPB | BREAK 0.10 s 366 VX-TPB tension after 0.01 m {"thr":0.5,"dr":1,"rpm":[1566]}
+  w3 file hw0.25 | both, other side          members 1 breaks 16 moved 24.1 m | highest tail load 1.00 of its limit (366 VX-TPB, -8554 N, 0.10 s) | yield 0.10 s 366 VX-TPB | BREAK 0.13 s 370 VX-TPB tension after 0.01 m {"thr":0.5,"dr":-1,"rpm":[1566]}
+  w3 file hw0.25 | thr 3 s + rudder step     members 0 breaks 0 moved 3.9 m | highest tail load 0.67 of its limit (352 HTR-S7TR, -5684 N, 5.42 s)
+  w3 file hw0.25 | thr 3 s + rudder 1 s      members 0 breaks 0 moved 4.0 m | highest tail load 0.66 of its limit (355 HR-HR, -5597 N, 5.63 s)
+  w3 file hw0.25 | thr step + rudder 0.15    members 0 breaks 0 moved 4.9 m | highest tail load 0.47 of its limit (370 VX-TPB, -4003 N, 0.10 s)
+  w3 file hw0.25 | full thr step             members 0 breaks 0 moved 14.0 m | highest tail load 0.94 of its limit (366 VX-TPB, -8042 N, 3.78 s)
+  w3 file hw0.25 | full thr 3 s              members 0 breaks 0 moved 17.3 m | highest tail load 0.92 of its limit (366 VX-TPB, -7849 N, 5.58 s)
+  w3 file hw0.25 | turn                      members 1 breaks 16 moved 3.5 m | highest tail load 1.00 of its limit (370 VX-TPB, -8538 N, 0.12 s) | yield 0.12 s 370 VX-TPB | BREAK 0.15 s 366 VX-TPB tension after 0.01 m {"thr":0.37,"dr":1,"rpm":[1390]}
+  w3 file hw0.25 | turn de+0.6               members 1 breaks 16 moved 8.5 m | highest tail load 1.00 of its limit (370 VX-TPB, -8540 N, 0.12 s) | yield 0.12 s 370 VX-TPB | BREAK 0.15 s 366 VX-TPB tension after 0.01 m {"thr":0.37,"dr":1,"rpm":[1390]}
+  w3 file hw0.25 | turn de-0.6               members 2 breaks 16 moved 1.8 m | highest tail load 1.00 of its limit (370 VX-TPB, -8536 N, 0.12 s) | PROP STRIKE 2.88 s | yield 0.12 s 370 VX-TPB | BREAK 0.17 s 366 VX-TPB tension after 0.02 m {"thr":0.38,"dr":1,"rpm":[1394]}
+## w3 stearman
+  w3 stearman | thr0.5 step                  members 0 breaks 0 moved 35.7 m | highest tail load 0.07 of its limit (557 HTL-S6BL, -804 N, 0.25 s)
+  w3 stearman | thr0.5 step, braked          members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (557 HTL-S6BL, -788 N, 0.20 s)
+  w3 stearman | rudder step                  members 0 breaks 0 moved 0.0 m | highest tail load 0.04 of its limit (628 HF-HF, 476 N, 0.30 s)
+  w3 stearman | both step                    members 0 breaks 0 moved 18.2 m | highest tail load 0.18 of its limit (557 HTL-S6BL, -2036 N, 5.08 s)
+  w3 stearman | both step, braked            members 0 breaks 0 moved 0.0 m | highest tail load 0.08 of its limit (557 HTL-S6BL, -876 N, 0.18 s)
+  w3 stearman | both, other side             members 0 breaks 0 moved 19.5 m | highest tail load 0.11 of its limit (556 HTL-S6TL, -1201 N, 4.95 s)
+  w3 stearman | thr 3 s + rudder step        members 0 breaks 0 moved 16.4 m | highest tail load 0.19 of its limit (557 HTL-S6BL, -2090 N, 6.75 s)
+  w3 stearman | thr 3 s + rudder 1 s         members 0 breaks 0 moved 16.4 m | highest tail load 0.18 of its limit (557 HTL-S6BL, -2029 N, 6.73 s)
+  w3 stearman | thr step + rudder 0.15       members 0 breaks 0 moved 35.2 m | highest tail load 0.08 of its limit (557 HTL-S6BL, -887 N, 0.25 s)
+  w3 stearman | full thr step                members 0 breaks 0 moved 74.0 m | highest tail load 0.12 of its limit (557 HTL-S6BL, -1290 N, 0.25 s)
+  w3 stearman | full thr 3 s                 members 0 breaks 0 moved 49.6 m | highest tail load 0.12 of its limit (557 HTL-S6BL, -1281 N, 7.90 s)
+  w3 stearman | turn                         members 0 breaks 0 moved 2.1 m | highest tail load 0.19 of its limit (563 HR-TPT, -2107 N, 7.77 s)
+  w3 stearman | turn de+0.6                  members 0 breaks 0 moved 3.1 m | highest tail load 0.17 of its limit (626 HTR-S6TR, -1914 N, 7.12 s)
+  w3 stearman | turn de-0.6                  members 0 breaks 0 moved 1.5 m | highest tail load 0.21 of its limit (626 HTR-S6TR, -2299 N, 6.72 s)
+## w3 pc6
+  w3 pc6 | thr0.5 step                       members 0 breaks 0 moved 75.3 m | highest tail load 0.13 of its limit (408 HF-HF, 1221 N, 0.07 s)
+  w3 pc6 | thr0.5 step, braked               members 0 breaks 0 moved 0.0 m | highest tail load 0.14 of its limit (337 HTL-S6BL, -1250 N, 0.05 s)
+  w3 pc6 | rudder step                       members 0 breaks 0 moved 0.0 m | highest tail load 0.11 of its limit (408 HF-HF, 1001 N, 0.17 s)
+  w3 pc6 | both step                         members 0 breaks 0 moved 8.6 m | highest tail load 0.67 of its limit (424 VX-TPB, -6199 N, 0.07 s)
+  w3 pc6 | both step, braked                 members 0 breaks 0 moved 2.1 m | highest tail load 0.77 of its limit (424 VX-TPB, -7123 N, 7.55 s)
+  w3 pc6 | both, other side                  members 0 breaks 0 moved 22.4 m | highest tail load 0.59 of its limit (420 VX-TPB, -5448 N, 0.07 s)
+  w3 pc6 | thr 3 s + rudder step             members 0 breaks 0 moved 22.2 m | highest tail load 0.43 of its limit (424 VX-TPB, -3979 N, 5.43 s)
+  w3 pc6 | thr 3 s + rudder 1 s              members 0 breaks 0 moved 22.2 m | highest tail load 0.43 of its limit (424 VX-TPB, -3976 N, 5.43 s)
+  w3 pc6 | thr step + rudder 0.15            members 0 breaks 0 moved 70.4 m | highest tail load 0.20 of its limit (424 VX-TPB, -1840 N, 0.07 s)
+  w3 pc6 | full thr step                     members 0 breaks 0 moved 147.3 m | highest tail load 0.38 of its limit (420 VX-TPB, -3545 N, 5.55 s)
+  w3 pc6 | full thr 3 s                      members 0 breaks 0 moved 100.1 m | highest tail load 0.38 of its limit (420 VX-TPB, -3526 N, 7.10 s)
+  w3 pc6 | turn                              members 0 breaks 0 moved 2.5 m | highest tail load 0.55 of its limit (424 VX-TPB, -5066 N, 2.48 s)
+  w3 pc6 | turn de+0.6                       members 0 breaks 0 moved 3.2 m | highest tail load 0.57 of its limit (424 VX-TPB, -5302 N, 2.68 s)
+  w3 pc6 | turn de-0.6                       members 0 breaks 0 moved 2.6 m | highest tail load 0.56 of its limit (424 VX-TPB, -5216 N, 2.33 s)
+## w3 cub
+  w3 cub | thr0.5 step                       members 0 breaks 0 moved 32.1 m | highest tail load 0.04 of its limit (253 HTL-S6BL, -274 N, 0.35 s)
+  w3 cub | thr0.5 step, braked               members 0 breaks 0 moved 0.0 m | highest tail load 0.04 of its limit (253 HTL-S6BL, -261 N, 0.13 s)
+  w3 cub | rudder step                       members 0 breaks 0 moved 0.0 m | highest tail load 0.02 of its limit (312 HF-HF, 127 N, 0.13 s)
+  w3 cub | both step                         members 0 breaks 0 moved 10.2 m | highest tail load 0.10 of its limit (310 HTR-S6TR, -703 N, 4.57 s)
+  w3 cub | both step, braked                 members 0 breaks 0 moved 0.0 m | highest tail load 0.07 of its limit (310 HTR-S6TR, -515 N, 0.23 s)
+  w3 cub | both, other side                  members 0 breaks 0 moved 12.6 m | highest tail load 0.11 of its limit (252 HTL-S6TL, -809 N, 5.37 s)
+  w3 cub | thr 3 s + rudder step             members 0 breaks 0 moved 12.1 m | highest tail load 0.09 of its limit (310 HTR-S6TR, -676 N, 6.23 s)
+  w3 cub | thr 3 s + rudder 1 s              members 0 breaks 0 moved 12.1 m | highest tail load 0.09 of its limit (310 HTR-S6TR, -681 N, 6.25 s)
+  w3 cub | thr step + rudder 0.15            members 0 breaks 0 moved 31.4 m | highest tail load 0.07 of its limit (310 HTR-S6TR, -491 N, 7.77 s)
+  w3 cub | full thr step                     members 0 breaks 0 moved 39.5 m | highest tail load 0.17 of its limit (310 HTR-S6TR, -1229 N, 3.72 s)
+  w3 cub | full thr 3 s                      members 0 breaks 0 moved 37.6 m | highest tail load 0.14 of its limit (310 HTR-S6TR, -1002 N, 5.73 s)
+  w3 cub | turn                              members 0 breaks 0 moved 0.9 m | highest tail load 0.10 of its limit (253 HTL-S6BL, -749 N, 3.58 s)
+  w3 cub | turn de+0.6                       members 0 breaks 0 moved 0.6 m | highest tail load 0.13 of its limit (253 HTL-S6BL, -975 N, 3.58 s)
+  w3 cub | turn de-0.6                       members 0 breaks 0 moved 0.9 m | highest tail load 0.08 of its limit (252 HTL-S6TL, -584 N, 3.38 s)
+done
+===== EXIT 0 2026-12-10T11:27:57Z
