@@ -145,11 +145,43 @@ function makeTowLine(sim, car, o) {
   return T;
 }
 
+// THE LAUNCH'S PLAN AND THE CAR'S DRIVER (WS-134, 10 Dec; the user: "go for the archeopteryx fix"): each glider towed its
+// own way. Every glider was pulled at 28 m/s into a 32 deg climb whatever it weighed: the Archaeopteryx (166 kg, off the
+// ground at 17 m/s) ran up to 38 m/s and broke the 6 kN link at 97 m, nose high. THE CAUSE (measured): the line pulls at
+// the pod's belly, well under the CG, so it lifts the nose; over ~1.5 x its weight the full nose-down elevator no longer
+// holds it, the climb steepens, the pull grows, the link goes. A slower car alone did not cure it.
+//   towPlan(def, Vs) -> { v, pull, maxPitch }: a glider whose own launch speed (the winch's, winch_mode.js: the larger of
+//     1.6 Vs and 1.15 VClimb) is within TOW_DRV.near of 28 m/s, or over it, is towed as before (the motorglider 25.9, the
+//     LS4 34.0); a slower one is a LIGHT glider (the Archaeopteryx 18.4): at its own speed, a shallow climb, a soft pull
+//   makeTowDriver(D, line, plan, sim): step(dt), before the driver's own D.step - the cap on the car's speed (D.vMax) is
+//     plan.v; while the line pulls over plan.pull x the glider's weight (smoothed over TOW_DRV.tau), or the glider flies
+//     faster than TOW_DRV.vAir x plan.v, the driver lifts off, never under TOW_DRV.kMin plan.v, and comes back gently.
+//     Neither is reached by the motorglider (1.62 x its weight, 1.40 x 28 m/s) or the LS4: their launches are as they were
+const TOW_DRV = { near: 0.9, kVs: 1.6, kClimb: 1.15, std: { v: 28, pull: 1.65, maxPitch: 32 }, light: { pull: 1.0, maxPitch: 20 },
+                  vAir: 1.45, kAir: 3, kMin: 0.7, tau: 0.4, off: 6, offMax: 3, on: 0.6, nose: 20, noseMax: 30 };
+function towPlan(def, Vs) {
+  const ap = def && def.params && def.params.ap, v = Math.max(TOW_DRV.kVs * (Vs || 0), TOW_DRV.kClimb * ((ap && ap.VClimb) || 0));
+  return v > 0 && v < TOW_DRV.near * TOW_DRV.std.v ? Object.assign({ v }, TOW_DRV.light) : Object.assign({}, TOW_DRV.std);
+}
+function makeTowDriver(D, line, plan, sim) {
+  const v = plan.v, W = (sim.totalM || 300) * 9.81, S = { v, cap: v, T: 0, eased: 0, capMin: v };
+  D.vMax = v;
+  S.step = (dt) => {
+    if (!line.on) return;
+    S.T += (Math.hypot(line.Fcar[0], line.Fcar[1], line.Fcar[2]) - S.T) * Math.min(1, dt / TOW_DRV.tau);
+    const c = sim.cgVel(), over = Math.max(S.T / (plan.pull * W) - 1, TOW_DRV.kAir * (Math.hypot(c[0], c[1], c[2]) / (TOW_DRV.vAir * v) - 1));
+    if (over > 0) { S.cap = Math.max(TOW_DRV.kMin * v, S.cap - Math.min(TOW_DRV.offMax, TOW_DRV.off * over) * dt); S.eased += dt; }
+    else if (S.cap < v) S.cap = Math.min(v, S.cap + TOW_DRV.on * dt);
+    S.capMin = Math.min(S.capMin, S.cap); D.vMax = S.cap;
+  };
+  return S;
+}
+
 // THE TOWED GLIDER'S HANDS (the gate's; the page's player flies): wings level on the ailerons, the nose on the line with
 // the rudder, the pitch by height - never past `maxPitch`
 function makeTowHands(sim, o) {
   o = o || {};
-  const g0 = o.ground || 0, maxP = o.maxPitch ?? 32;
+  const g0 = o.ground || 0, maxP = o.maxPitch ?? TOW_DRV.std.maxPitch, maxPull = o.pull ?? TOW_DRV.std.pull;   // (towPlan's)
   const cl = (x, m) => Math.max(-m, Math.min(m, x));
   // (the signs are the glider study's, flown: probe_aerotow - bank + = the right wing down, a negative aileron rolls it up;
   //  the nose left of the line + , a negative rudder yaws it right)
@@ -158,7 +190,7 @@ function makeTowHands(sim, o) {
   // with it to WING_RUN.V (a sprint), then lets go; the ailerons have the air by then. Its tip: the node farthest to the
   // right at the start
   // right at the start (makeWingRunner below - WS-090 shares it with the winch launch and a launch flown by hand)
-  let bank0 = null, pitch0 = null, head0 = null;
+  let bank0 = null, pitch0 = null, head0 = null, pull = 0;
   const runner = o.wingRunner !== false ? makeWingRunner(sim) : null;
   const hands = (tow, dt) => {
     const A = sim.axes(), xA = A[0], zR = A[2], cg = sim.cgPos(), agl = cg[1] - g0, v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
@@ -182,6 +214,11 @@ function makeTowHands(sim, o) {
       // where a wing that drops has no room): the Archaeopteryx, lifted off at 18.6 m/s, pitched to 13 deg in a
       // second, stalled a wing and rolled to 80 deg on full aileron. The pitch's rate damps the elevator
       if (tow && tow.on && !onG) want = Math.min(want, gam + (agl < 15 ? TOW_AOA.low : TOW_AOA.high));
+      // THE LINE'S PULL WATCHED (WS-134): over the plan's pull the hands lower the nose, as a pilot does on a fast launch
+      if (tow && tow.on && !onG) {
+        pull += (Math.hypot(tow.Fcar[0], tow.Fcar[1], tow.Fcar[2]) / (sim.totalM * 9.81) - pull) * Math.min(1, (dt || 0) / 0.2);
+        if (pull > maxPull) want -= Math.min(TOW_DRV.noseMax, TOW_DRV.nose * (pull - maxPull));
+      }
       sim.ctl.de = cl(0.06 * (want - pitch) - 0.015 * pRate, 0.7);
     }
     // (the wings on the ROLL: firmer, damped by the bank's rate and with no heading in them - on one wheel a drift of 8 deg
@@ -264,4 +301,4 @@ function towRingRig(T) {
   } };
 }
 
-if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
+if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, makeTowDriver, TOW_DRV, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };

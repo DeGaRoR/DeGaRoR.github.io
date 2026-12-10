@@ -24694,7 +24694,7 @@
     const byAp = launchArm();
     setManual(true, 'tow');
     window.FLYDIY_LAZY(['cars_car', 'cars_lods', 'vehicle', 'vehicle_drive', 'vehicle_island', 'tow', 'drive_mode'])
-      .then(() => window.DRIVE_MODE.towStart({ THREE, scene, world, sim, hands: byAp }))
+      .then(() => window.DRIVE_MODE.towStart({ THREE, scene, world, sim, def, hands: byAp }))
       .then(to => { TOWS.busy = false; console.info('flyDiy tow: on the line, the car to ' + to); })
       .catch(e => { TOWS.busy = false; TOWS.failed = (e && e.message) || 'failed'; console.warn('flyDiy: the tow could not start -', TOWS.failed); });
   }

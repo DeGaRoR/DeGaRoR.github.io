@@ -458,8 +458,12 @@
     const car1 = makeVehicle(def, world_), rear = def.foot.rear;
     car1.place(hx + dx * (TW.L0 - 2 + rear), hz + dz * (TW.L0 - 2 + rear), Math.atan2(dz, dx)); for (let i = 0; i < 30; i++) car1.step(1 / 60);
     car = car1;                                   // (the rig poses `car`: the tow's car is the one drawn)
+    // (WS-134: the glider's own launch - the speed, the climb, the pull - and the driver who lifts off over it: tow.js towPlan)
+    const sheet = ctx.def && typeof machineSheet === 'function' ? machineSheet(ctx.def) : null;
+    const plan = towPlan(ctx.def, sheet && sheet.Vs); TW.Vtow = plan.v;
     TW.car = car1; TW.D = makeDriver(car1, G, { vCruise: TW.Vtow }); TW.to = to; TW.go = false;
     TW.line = makeTowLine(sim, car1, { L0: TW.L0, hook, groundAt: (x, z) => world_.terrainH(x, z) });
+    TW.drv = makeTowDriver(TW.D, TW.line, plan, sim);
     if (!rig) { rig = buildRig(); } if (!rig.g.parent) scene_.add(rig.g);
     const T = THREE_, gm = new T.BufferGeometry(); gm.setAttribute('position', new T.BufferAttribute(new Float32Array(25 * 3), 3));
     TW.rope = new T.Line(gm, new T.LineBasicMaterial({ userData: { progOwner: 'vehicles / tow car / rope line' }, color: 0xf2e6c8 })); TW.rope.frustumCulled = false; scene_.add(TW.rope);
@@ -469,7 +473,7 @@
     TW.sim = sim; TW.active = true; TW.why = null; TW.t = 0;
     // (?towhands=1: the gate's hands fly the glider - a rig's, a player without a stick's; the player flies otherwise)
     // (ctx.hands: the autopilot flies the launch - app.js's LAUNCH; ?towhands=1 the rig's)
-    TW.hands = ctx.hands || /[?&]towhands=1/.test(location.search || '') ? makeTowHands(sim, { ground: world_.terrainH(cg[0], cg[2]) }) : null;
+    TW.hands = ctx.hands || /[?&]towhands=1/.test(location.search || '') ? makeTowHands(sim, { ground: world_.terrainH(cg[0], cg[2]), maxPitch: plan.maxPitch, pull: plan.pull }) : null;
     TW.runner = typeof makeWingRunner === 'function' ? makeWingRunner(sim) : null;
     poseRig();
     return to;
@@ -537,6 +541,7 @@
       return;
     }
     if (TW.line) TW.line.after(dt);
+    if (TW.go && TW.drv) TW.drv.step(dt);
     if (TW.go) TW.D.step(dt); else { TW.car.ctl.thr = 0; TW.car.ctl.brake = 1; }
     TW.car.step(dt); TW.t += dt;
   };
@@ -578,7 +583,7 @@
     if (TW.rope && TW.rope.parent) TW.rope.parent.remove(TW.rope);
     if (TW.rings && TW.rings.group.parent) TW.rings.group.parent.remove(TW.rings.group);
     if (rig && rig.g.parent && !DM.on) rig.g.parent.remove(rig.g);
-    Object.assign(TW, { active: false, line: null, car: null, D: null, rope: null, rings: null, go: false, kind: null, launch: null, model: null, hitch: null, runner: null });
+    Object.assign(TW, { active: false, line: null, car: null, D: null, rope: null, rings: null, go: false, kind: null, launch: null, model: null, hitch: null, runner: null, drv: null });
   };
   // the graph's report (the joins made vehicle-side, the spans rebuilt): the console and the dev's handle
   DM.report = () => rep;
