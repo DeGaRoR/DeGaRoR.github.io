@@ -2410,6 +2410,8 @@ let NOSE_KEY_LAST = null, NOSE_JOB = null;
 // (tools/join_parity_page.js) waits for it: its "settled" test (the spec unchanged for 4 s) caught the spec while the
 // tank still read "fitting to the nose" (nothing written back) and froze the saved file's 45 L box as the game's tank
 window.TANK_NOSE_PENDING = () => !!NOSE_JOB;
+// WS-260b: ...and the write-back a layout asked for and has not made yet (commitLater's 120 ms, a release's commitSoon)
+window.TANK_COMMIT_PENDING = () => !!(laterT || soonT || soonI);
 const noseSliced = () => !window.TANK_AUTO_SYNC && typeof navigator !== 'undefined' && !!navigator.userAgent && navigator.userAgent !== 'node';
 const noseSchedule = fn => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(fn) : setTimeout(fn, 16));
 function noseAuto(ctx, inv, bay, v, zFw, cache) {
