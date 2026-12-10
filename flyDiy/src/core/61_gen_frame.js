@@ -1314,6 +1314,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // G2044: the drawn section's lower ordinate (chord fractions; genWingInto lofts this plane's NACA on the spar nodes)
   const AFk = typeof genAfEval === 'function' ? genAfEval(w.naca) : null;
   const loAt = xs => AFk ? AFk.lo(xs)[1] : 0;
+  const upAt = xs => AFk ? AFk.up(xs)[1] : 0;
   const sparSpacing = (sparRear - sparFront) * w.chord;
   const xF = w.xLE + sparFront * w.chord, xR = w.xLE + sparRear * w.chord;
   // THE SECTION WALK: both spars move together with the station's own
@@ -1531,6 +1532,15 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     const WF = zs.map(z => N(xFat(z), yF(z), s * z, 'WF'));
     const WR = zs.map(z => N(xRat(z), yF(z) - sparSpacing * Math.tan(incAt(z)), s * z, 'WR'));
     const cF = [rootF, ...WF], cR = [rootR, ...WR];
+    // DMG-SETTLE-2 (10 Dec, * Deform): THE WING'S TOP, FOR A WING ON ITS BACK. The spar nodes stand on the section's chord
+    // line, the drawn top its upper ordinate over them (the Cub's 1.6 m chord: ~16 cm): upside down, a wing lay on its nodes
+    // with its top in the ground. `su` (m) is that ordinate at the spar, on the drawn chord; `sc` the other spar's node at the
+    // station and `sq` the same spar's next station out and in - the wing's own normal there (30_solver SUH: the contact
+    // meets the top only where the normal points down). Nothing else reads them
+    for (const [a, b, xs] of [[cF, cR, sparFront], [cR, cF, sparRear]]) for (let i = 0; i < a.length; i++) {
+      const h = upAt(xs) * chordAt(i === 0 ? zRoot : zs[i - 1]);
+      if (h > 1e-3) { const nd = nodes[a[i]]; nd.su = +h.toFixed(4); nd.sc = b[i]; nd.sq = [a[i + 1], a[i - 1]].filter(q => q != null); }
+    }
     for (let i = 0; i < zs.length; i++) {
       B(cF[i], cF[i + 1], 'wing', 0, 0, 0, SPAR); B(cR[i], cR[i + 1], 'wing', 0, 0, 0, SPAR);   // the spars (BIPLANE-SIZING)
       B(cF[i + 1], cR[i + 1], 'wing', 0, 0, 0, STAND);         // rib (UL-WING: a stand-in's share on the ultralight row)
