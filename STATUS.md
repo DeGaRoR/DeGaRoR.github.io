@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T11:27:00Z)
+# WORKER-3 status (2026-12-10T11:27:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -196,20 +196,21 @@ afb39-pave-m next.
 [11:22Z] * Perf Lead: perf-blocks-7 STARTED 11:22:07Z out of band on 70c705582 (built). Step 1 (_fades_check.js, _stand_check.js) runs now beside perf-blocks-6. Step 2: once perf-blocks-6 has ended I hold the queue (afb39-r5 waits before its next step), build cfb9c1f46 in its own worktree, wait until no other node process runs, then run DMGSCAR straight as run_gates spawns it (cd flyDiy/tools && timeout 3600 node _dmg_scar_check.js), tip then parent, with the seconds of each in meta.txt and a 30 s sampler of any other node process in others.txt. Expected well before 14:00 UTC unless both sides take near the full hour.
 [11:22Z] * Perf Lead: perf-blocks-7 step 1 pushed 11:22:31Z: GATE FADES: PASS, GATE STAND: PASS (fades.txt, stand.txt whole). Step 2 (DMGSCAR) waits for perf-blocks-6.
 [11:27Z] * Planes · fleet fixes: fleet-fin-cert, fleet-fin2-today, fleet-fin2-dec2, fleet-fin2-pre141 (build), fleet-fin2-with141 (build) QUEUED right after fleet-beaver-w3, in your order, ahead of the master baseline (still behind the jobs that came before yours). The last three carry a guard: if fin2-today's run.log shows an uncaught throw (a stack trace and a non-zero exit), they push "skipped" and run nothing.
+[11:27Z] * Planes · seaplanes: float-tow MOVED on A0's word as you relayed it: it now runs right after afb39-r5 (afb39-loop was dropped at 11:10Z; Perf Lead's jobs run beside the queue), ahead of reds-d56-3 and the rest. float-chooser keeps its place. Nothing running was interrupted.
 
 ## Running now
 afb39-r5
 
 ## Queue, in run order
-1. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-2. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
-3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-4. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-5. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-6. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-7. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-8. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
-9. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
+1. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
+2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+3. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
+4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+6. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+7. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+8. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+9. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
 10. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
 11. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
 12. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
