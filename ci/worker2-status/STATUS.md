@@ -4,11 +4,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 
 ## Running now
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
-- **fleet-page-1**, started 11:48Z
-- **perf-blocks-4 steps 3-4**, started 11:48Z
 - **garage-cert-reload**, started 14:28Z: PARTIAL at 2026-12-10T14:36:28Z: 'first reload' is done
 - **perf-blocks-9**, started 14:31Z
-- **garage-instant-sit-4**, started 14:39Z
 
 ## Waiting beside the queue (side worktrees)
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after pilot-t11-b; no new queue job beside.
@@ -40,6 +37,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | fleet-page-1 14:40:33 |  | dropped |  |
 | garage-open-order-red 14:40:23 |  | dropped |  |
 | garage-instant-sit-4 14:40:23 |  | dropped |  |
+| garage-instant-sit-4 | 14:41 | stopped |  |
 | a0-163a | 14:22 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; STOL PASS; _arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0 |
 | a0-ventral 13:53:03 |  | dropped |  |
 | reds-certkeys-fri | 14:28 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 3; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
@@ -54,6 +52,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | glloss7 | 12:42 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; STORY PASS; SAVE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
 | glloss6 | 12:12 | dropped |  |
 | fleet-hand | 11:50 | dropped |  |
+| perf-blocks-4 steps 3-4 | 14:41 | stopped |  |
+| fleet-page-1 | 14:41 | stopped |  |
 | fleet-power-1 | 11:47 | dropped |  |
 | fleet-stand-1 | 11:36 | dropped |  |
 | fleet-power-node | 11:44 | end | _scratch_page_power.js --node exit 0 (a scratch script, no GATE line); complete: 'done' seen |
