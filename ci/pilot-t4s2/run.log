@@ -3,3 +3,4 @@ tools/flight_core.js (5207.3 KB), index.html (20762.8 KB), dev.html (151.2 KB), 
 ===== BUILD EXIT 0
 ===== CMD 1/1 2026-12-10T06:21:16Z: printf '%s\n' dc3 pc6 spitfire cub jodel stearman beaver beaverF | xargs -P2 -I{} /tmp/claude-0/s/227682572163/scratchpad/t4_plane.sh pilot-t4s2 {}; cat /workspace/wt/ci/pilot-t4s2/summary.txt
 pc6 exit 0
+dc3 exit 0

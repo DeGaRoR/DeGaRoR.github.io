@@ -1,3 +1,4 @@
 dc3 PASS
 pc6 PASS
 spitfire RUNNING
+cub PASS
