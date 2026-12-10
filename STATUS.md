@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 14:28Z
+# WORKER-2 status, 2026-12-10 14:32Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,6 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **garage-cert-reload**, started 14:28Z
+- **perf-blocks-9**, started 14:31Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -21,6 +22,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - ORDER until Fri 10:00 (A0 Integration): 1 Assist landings + Perf Lead ROUNDTRIP/DMGSCAR (cover fix) 2 reds-certkeys-fri 3 Pilot's taxi-4 set (~17:00Z, next after the running job) 4 the rest as queued; bench-sweep and the baseline after taxi-4
 - garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
 - a0-ventral (A0 Assist): CANCELLED by its sender before it started; nothing run, nothing pushed. Keeping a slot free for tonight's landing job (~16:00Z)
+- perf-blocks-9 (Perf Lead, cover fix; by 16:15Z): ROUNDTRIP + DMGSCAR (60 min) side by side in wt-gis on cb137a265; push after each
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
