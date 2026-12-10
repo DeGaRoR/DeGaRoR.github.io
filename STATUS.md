@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-10T09:22:37Z
+# WORKER-1 status, 2026-12-10T09:22:52Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
+- deform-taxi-0  ref=c18e44bfdf64e9610ee00206165a69b327e7a789 build
 - deform-ens-d56  ref=ea7d9ce8482b52d0cb5a956e854403f1d10680bf build
 - reds-d56-1  ref=4a43929842ac09348ec73ac257f7c6b7a547ca5f
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
@@ -40,6 +41,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - reds-d56-1 and reds-21 (A0 REDS, 10 Dec, places unchanged): reds-d56-1 is now ENGCONFIG only on master 4a4392984, no build; reds-21 is now only the DERIVED shard 5/10 on 6c1bd077b (the SCENERYLIGHTS, CLOUDGHOST, FLOWNBAKE and COMMITHYGIENE steps and their mutants are out: hotfix 157). reds-21 no longer runs nested inside reds-d56-1.
 
 - pilot-t4census (Pilot, 10 Dec): 53c3649b7, no build; queued NEXT after deform-settle-up-2, ahead of perf-fc-3 and coverblack1 (Pilot jobs go first).
+
+- deform-taxi-0 (A0 REDS for Deform, 10 Dec): c18e44bfd (HEAD~2 = d56dcfafc checked), with a build, nothing committed; queued right before deform-ens-d56. It stops if /tmp/core_today.js and /tmp/core_fix.js are identical.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
