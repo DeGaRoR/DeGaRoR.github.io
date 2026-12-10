@@ -1,0 +1,132 @@
+w16 Top of the World Strip len 176.4 wid 5 surface 0 micro {"chaos":0.67} landHdg 1.1252 takeoffHdg null
+  ground s -100 h 782.34 surface 0
+  ground s -90 h 782.62 surface 0
+  ground s -80 h 783.92 surface 0
+  ground s -70 h 785.75 surface 0
+  ground s -60 h 787.69 surface 0
+  ground s -50 h 789.83 surface 0
+  ground s -40 h 791.87 surface 0
+  ground s -30 h 793.74 surface 0
+  ground s -20 h 795.45 surface 0
+  ground s -10 h 796.66 surface 0
+  ground s 0 h 797.37 surface 0
+  ground s 10 h 797.40 surface 0
+  ground s 20 h 797.31 surface 0
+  ground s 30 h 796.94 surface 0
+  ground s 40 h 796.58 surface 0
+  ground s 50 h 796.01 surface 0
+  ground s 60 h 795.28 surface 0
+  ground s 70 h 794.07 surface 0
+  ground s 80 h 792.44 surface 0
+  ground s 90 h 791.04 surface 0
+  ground s 100 h 791.22 surface 0
+  ground s 110 h 791.31 surface 3
+0.0 LINEUP s 43.5 x 0.0 v 0.01 pitch 6.6 thr 0.00 de 0.02 dr 0.00 br 1.00 0.00 rpm 641 run true seized false yields 0 strike false
+1.0 LINEUP s 44.4 x 0.0 v 1.78 pitch 6.5 thr 0.78 de 0.30 dr -0.00 br 0.00 0.00 rpm 1888 run true seized false yields 0 strike false
+2.0 LINEUP s 46.9 x -0.1 v 2.98 pitch 4.5 thr 0.58 de 0.30 dr -0.04 br 0.00 0.00 rpm 1661 run true seized false yields 0 strike false
+3.0 LINEUP s 48.7 x -0.5 v 2.21 pitch -4.2 thr 0.62 de 0.30 dr -0.44 br 0.00 0.00 rpm 1703 run true seized false yields 0 strike false
+4.0 LINEUP s 51.0 x -1.7 v 3.20 pitch 4.6 thr 0.59 de 0.30 dr -0.45 br 0.00 0.00 rpm 1665 run true seized false yields 0 strike false
+5.0 LINEUP s 54.5 x -3.0 v 4.17 pitch 5.1 thr 0.34 de 0.30 dr -0.45 br 0.11 0.00 rpm 1328 run true seized false yields 0 strike false
+6.0 LINEUP s 58.8 x -3.5 v 4.35 pitch 4.8 thr 0.17 de 0.30 dr -0.45 br 0.17 0.00 rpm 1048 run true seized false yields 0 strike false
+7.0 LINEUP s 63.1 x -3.1 v 4.31 pitch 4.1 thr 0.04 de 0.30 dr -0.03 br 0.16 0.00 rpm 757 run true seized false yields 0 strike false
+8.0 LINEUP s 67.3 x -2.4 v 4.33 pitch 2.9 thr 0.00 de 0.30 dr 0.03 br 0.17 0.00 rpm 645 run true seized false yields 0 strike false
+9.0 LINEUP s 71.6 x -1.7 v 4.41 pitch 1.9 thr 0.00 de 0.30 dr 0.01 br 0.19 0.00 rpm 645 run true seized false yields 0 strike false
+10.0 LINEUP s 76.0 x -1.0 v 4.35 pitch 0.8 thr 0.00 de 0.30 dr -0.00 br 0.42 0.00 rpm 645 run true seized false yields 0 strike false
+11.0 LINEUP s 79.9 x -0.4 v 3.44 pitch 0.2 thr 0.00 de 0.30 dr 0.01 br 0.51 0.00 rpm 643 run true seized false yields 0 strike false
+12.0 LINEUP s 83.2 x 0.2 v 3.57 pitch 0.0 thr 0.00 de 0.30 dr -0.40 br 0.12 0.00 rpm 644 run true seized false yields 0 strike false
+13.0 LINEUP s 86.8 x 1.2 v 3.91 pitch 0.1 thr 0.00 de 0.30 dr -0.45 br 0.23 0.00 rpm 645 run true seized false yields 0 strike false
+14.0 LINEUP s 90.0 x 2.8 v 3.19 pitch 6.3 thr 0.02 de 0.30 dr -0.45 br 0.00 0.00 rpm 697 run true seized false yields 0 strike false
+15.0 LINEUP s 92.1 x 4.4 v 1.64 pitch 10.1 thr 0.00 de -0.33 dr -1.00 br 0.00 -1.00 rpm 642 run true seized false yields 0 strike false
+16.0 LINEUP s 92.8 x 5.2 v 0.60 pitch 10.3 thr 0.15 de 0.00 dr -1.00 br 0.00 0.18 rpm 1007 run true seized false yields 0 strike false
+17.0 LINEUP s 93.0 x 5.5 v 0.34 pitch 10.2 thr 0.22 de 0.00 dr -1.00 br 0.00 -0.05 rpm 1134 run true seized false yields 0 strike false
+18.0 LINEUP s 93.1 x 5.8 v 0.38 pitch 10.0 thr 0.26 de 0.00 dr -1.00 br 0.00 0.09 rpm 1211 run true seized false yields 0 strike false
+19.0 LINEUP s 93.0 x 6.2 v 0.37 pitch 9.6 thr 0.32 de 0.00 dr -1.00 br 0.00 0.04 rpm 1295 run true seized false yields 0 strike false
+20.0 LINEUP s 92.9 x 6.5 v 0.36 pitch 9.2 thr 0.28 de 0.00 dr -1.00 br 0.00 0.02 rpm 1236 run true seized false yields 0 strike false
+21.0 LINEUP s 92.7 x 6.7 v 0.10 pitch 9.0 thr 0.15 de 0.00 dr -0.69 br 0.00 -0.39 rpm 1012 run true seized false yields 0 strike false
+22.0 LINEUP s 92.6 x 6.7 v 0.05 pitch 8.9 thr 0.30 de 0.00 dr -0.55 br 0.00 -0.49 rpm 1275 run true seized false yields 0 strike false
+23.0 LINEUP s 92.6 x 6.8 v 0.05 pitch 8.9 thr 0.45 de 0.00 dr -0.46 br 0.00 -0.39 rpm 1493 run true seized false yields 0 strike false
+24.0 LINEUP s 92.6 x 6.8 v 0.10 pitch 8.8 thr 0.60 de 0.00 dr -0.35 br 0.00 -0.22 rpm 1683 run true seized false yields 0 strike false
+25.0 LINEUP s 92.3 x 6.9 v 0.48 pitch 8.8 thr 0.75 de 0.00 dr -0.25 br 0.00 -0.07 rpm 1851 run true seized false yields 0 strike false
+26.0 LINEUP s 91.8 x 6.9 v 0.50 pitch 8.8 thr 0.75 de 0.00 dr -0.25 br 0.00 -0.25 rpm 1851 run true seized false yields 0 strike false
+27.0 LINEUP s 91.3 x 6.9 v 0.73 pitch 8.9 thr 0.50 de 0.30 dr -0.38 br 0.00 0.00 rpm 1556 run true seized false yields 0 strike false
+28.0 LINEUP s 90.3 x 7.0 v 1.29 pitch 9.0 thr 0.50 de 0.30 dr -0.45 br 0.00 0.00 rpm 1556 run true seized false yields 0 strike false
+29.0 LINEUP s 88.7 x 7.0 v 1.80 pitch 9.2 thr 0.50 de 0.30 dr -0.45 br 0.00 0.00 rpm 1556 run true seized false yields 0 strike false
+30.0 LINEUP s 87.3 x 6.8 v 1.02 pitch 12.2 thr 0.50 de 0.30 dr -0.45 br 0.00 0.00 rpm 1556 run true seized false yields 0 strike false
+31.0 LINEUP s 86.7 x 6.7 v 0.21 pitch 13.6 thr 0.50 de 0.30 dr -0.40 br 0.00 0.00 rpm 1556 run true seized false yields 0 strike false
+32.0 LINEUP s 86.7 x 6.7 v 0.01 pitch 13.7 thr 0.50 de 0.30 dr -0.38 br 0.00 0.00 rpm 1556 run true seized false yields 0 strike false
+33.0 LINEUP s 86.7 x 6.7 v 0.00 pitch 13.7 thr 0.50 de 0.30 dr -0.38 br 0.00 0.00 rpm 1556 run true seized false yields 0 strike false
+34.0 LINEUP s 86.7 x 6.7 v 0.00 pitch 13.7 thr 0.75 de 0.30 dr -0.38 br 0.00 0.00 rpm 1846 run true seized false yields 0 strike false
+35.0 LINEUP s 86.7 x 6.7 v 0.04 pitch 13.7 thr 1.00 de 0.30 dr -0.38 br 0.00 0.00 rpm 2101 run true seized false yields 0 strike false
+36.0 LINEUP s 86.5 x 6.7 v 0.25 pitch 14.0 thr 1.00 de 0.30 dr -0.36 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+37.0 LINEUP s 86.2 x 6.6 v 0.46 pitch 14.8 thr 1.00 de 0.30 dr -0.31 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+38.0 LINEUP s 85.6 x 6.4 v 0.68 pitch 16.1 thr 1.00 de 0.30 dr -0.24 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+39.0 LINEUP s 84.9 x 6.3 v 0.88 pitch 17.8 thr 1.00 de 0.30 dr -0.16 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+40.0 LINEUP s 84.0 x 6.0 v 0.95 pitch 18.2 thr 1.00 de 0.30 dr -0.10 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+41.0 LINEUP s 83.0 x 5.8 v 0.97 pitch 18.3 thr 1.00 de 0.30 dr -0.07 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+42.0 LINEUP s 82.1 x 5.5 v 0.94 pitch 18.4 thr 1.00 de 0.30 dr -0.05 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+43.0 LINEUP s 81.2 x 5.3 v 0.89 pitch 18.5 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+44.0 LINEUP s 80.4 x 5.1 v 0.83 pitch 18.6 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+45.0 LINEUP s 79.6 x 4.9 v 0.77 pitch 18.8 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+46.0 LINEUP s 78.9 x 4.7 v 0.69 pitch 18.9 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+47.0 LINEUP s 78.3 x 4.5 v 0.60 pitch 18.9 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+48.0 LINEUP s 77.7 x 4.4 v 0.51 pitch 18.9 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+49.0 LINEUP s 77.3 x 4.3 v 0.41 pitch 19.0 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+50.0 LINEUP s 76.9 x 4.2 v 0.33 pitch 19.0 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+51.0 LINEUP s 76.6 x 4.2 v 0.29 pitch 18.9 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+52.0 LINEUP s 76.4 x 4.1 v 0.26 pitch 18.9 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+53.0 LINEUP s 76.1 x 4.1 v 0.22 pitch 18.9 thr 1.00 de 0.30 dr -0.04 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+54.0 LINEUP s 75.9 x 4.0 v 0.19 pitch 18.9 thr 1.00 de 0.30 dr -0.04 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+55.0 LINEUP s 75.8 x 4.0 v 0.16 pitch 18.8 thr 1.00 de 0.30 dr -0.03 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+56.0 LINEUP s 75.6 x 4.0 v 0.12 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+57.0 LINEUP s 75.5 x 4.0 v 0.09 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+58.0 LINEUP s 75.4 x 4.0 v 0.06 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+59.0 LINEUP s 75.4 x 3.9 v 0.02 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+60.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+61.0 HOLD s 75.4 x 3.9 v 0.00 pitch 18.8 thr 0.07 de 0.30 dr 0.00 br 0.50 0.00 rpm 823 run true seized false yields 0 strike false
+62.0 HOLD s 75.4 x 3.9 v 0.00 pitch 18.8 thr 0.07 de 0.30 dr 0.00 br 0.50 0.00 rpm 823 run true seized false yields 0 strike false
+63.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 0.85 de 0.30 dr -0.01 br 0.00 0.00 rpm 1956 run true seized false yields 0 strike false
+64.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 0.85 de 0.30 dr -0.02 br 0.00 0.00 rpm 1956 run true seized false yields 0 strike false
+65.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+66.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+67.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+68.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+69.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+70.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+71.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+72.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+73.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+74.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+75.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+76.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+77.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+78.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+79.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+80.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+81.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+82.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+83.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+84.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+85.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+86.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+87.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+88.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+89.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+90.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+91.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+92.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+93.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+94.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+95.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+96.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+97.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+98.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+99.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+100.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+101.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+102.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+103.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+104.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+105.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+106.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+107.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+108.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false

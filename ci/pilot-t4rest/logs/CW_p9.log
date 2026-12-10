@@ -40,3 +40,90 @@ p9 tile 965 kg 380 members
       181.2 ROLL s -198.1 x -1.94 e 3.1 v 0.00 thr 0.05 dr 0.00 br 0.50 0.00 tw 00 0
       181.7 ROLL s -197.8 x -1.92 e 1.4 v 1.03 thr 1.00 dr -0.25 br 0.00 0.00 tw 00 -1
       182.2 ROLL s -197.1 x -1.90 e -1.3 v 2.06 thr 1.00 dr -0.40 br 0.00 0.00 tw 00 -6
+      182.7 ROLL s -195.8 x -1.93 e -2.8 v 3.07 thr 1.00 dr -0.39 br 0.00 0.00 tw 00 -7
+      183.2 ROLL s -194.0 x -2.01 e -3.3 v 4.11 thr 1.00 dr -0.39 br 0.00 0.00 tw 00 -7
+      183.7 ROLL s -191.7 x -2.14 e -3.5 v 5.13 thr 1.00 dr -0.40 br 0.00 0.00 tw 00 -8
+      184.2 ROLL s -188.9 x -2.33 e -3.6 v 6.15 thr 1.00 dr -0.41 br 0.00 0.00 tw 00 -9
+      184.7 ROLL s -185.5 x -2.55 e -3.8 v 7.13 thr 1.00 dr -0.45 br 0.00 0.00 tw 00 -9
+      185.2 ROLL s -181.7 x -2.80 e -3.7 v 8.12 thr 1.00 dr -0.45 br 0.00 0.00 tw 00 -9
+      185.7 ROLL s -177.5 x -3.08 e -3.5 v 9.08 thr 1.00 dr -0.46 br 0.00 0.00 tw 00 -12
+      186.2 ROLL s -172.7 x -3.37 e -3.2 v 10.05 thr 1.00 dr -0.47 br 0.00 0.00 tw 00 -12
+      186.7 ROLL s -167.4 x -3.67 e -2.9 v 11.02 thr 1.00 dr -0.49 br 0.00 0.00 tw 00 -14
+      198.8 > LIFTOFF
+p9 tile w3 | ENDS LIFTOFF whole | at the roll: ROLL 181 s, -1.94 m, 3.1 deg, line-up 65 s, replans 0
+      0.0 > LINEUP
+      2.0 LINEUP s 407.7 x 0.27 e 180.0 v 0.01 thr 0.42 dr 1.00 br 0.00 1.00 tw 00 29
+      4.0 LINEUP s 408.0 x 0.36 e 154.3 v 0.28 thr 0.47 dr 1.00 br 0.00 -0.75 tw 10 86
+      6.0 LINEUP s 408.5 x 0.20 e 107.0 v 0.31 thr 0.17 dr 1.00 br 0.00 -0.16 tw 10 83
+      8.0 LINEUP s 408.8 x -0.03 e 61.2 v 0.20 thr 0.15 dr 1.00 br 0.00 -0.32 tw 10 89
+      10.0 LINEUP s 408.7 x -0.46 e 16.8 v 0.14 thr 0.00 dr 0.66 br 0.30 0.65 tw 00 32
+      12.0 LINEUP s 408.5 x -0.56 e 6.4 v 0.18 thr 0.28 dr 0.25 br 0.00 0.09 tw 10 69
+      12.8 > STOP
+      12.8 > HOLD
+      14.8 > ROLL
+      14.8 ROLL s 408.4 x -0.59 e 3.0 v 0.00 thr 0.10 dr 0.00 br 0.50 0.00 tw 10 65
+      15.3 ROLL s 408.2 x -0.63 e -2.6 v 1.15 thr 1.00 dr -0.13 br 0.00 -0.19 tw 10 65
+      15.8 ROLL s 407.3 x -0.59 e -15.8 v 2.03 thr 1.00 dr -0.50 br 0.00 -0.49 tw 10 56
+      16.4 ROLL s 406.3 x -0.28 e -27.6 v 2.21 thr 0.57 dr -0.66 br 0.00 -0.30 tw 10 47
+      16.9 ROLL s 405.4 x 0.29 e -34.2 v 2.37 thr 0.61 dr -0.81 br 0.00 -0.60 tw 10 19
+      17.4 ROLL s 404.3 x 0.98 e -35.4 v 2.55 thr 0.61 dr -0.63 br 0.00 -0.53 tw 10 -1
+      17.9 ROLL s 403.2 x 1.77 e -33.0 v 2.89 thr 0.58 dr -0.71 br 0.00 0.00 tw 00 -18
+      18.4 ROLL s 401.9 x 2.60 e -27.4 v 3.41 thr 0.48 dr -0.66 br 0.00 0.00 tw 00 -20
+      18.9 ROLL s 400.3 x 3.41 e -21.4 v 3.80 thr 0.31 dr -0.67 br 0.00 0.00 tw 00 -20
+      19.4 ROLL s 398.4 x 4.07 e -14.9 v 3.97 thr 0.10 dr -0.61 br 0.00 0.00 tw 00 -19
+      19.9 ROLL s 396.5 x 4.55 e -9.3 v 4.00 thr 0.10 dr -0.48 br 0.00 0.00 tw 00 -15
+      20.4 ROLL s 394.5 x 4.84 e -5.0 v 4.04 thr 0.10 dr -0.37 br 0.00 0.00 tw 00 -11
+      32.3 > LIFTOFF
+p9 tile w15 west | ENDS LIFTOFF whole | at the roll: ROLL 15 s, -0.59 m, 3.0 deg, line-up 13 s, replans 0
+      0.0 > TAXI
+      224.9 > LINEUP
+      226.0 LINEUP s -365.4 x 2.45 e -173.6 v 3.38 thr 0.05 dr -0.06 br 0.00 0.00 tw 00 -1
+      228.0 LINEUP s -371.5 x 1.73 e -173.1 v 2.86 thr 0.13 dr -0.06 br 0.00 0.00 tw 00 -0
+      230.0 LINEUP s -376.9 x 1.08 e -172.7 v 2.55 thr 0.07 dr -0.10 br 0.00 0.00 tw 00 -2
+      232.0 LINEUP s -381.1 x 0.50 e -170.7 v 1.63 thr 0.00 dr -0.15 br 0.00 0.00 tw 00 -4
+      234.0 LINEUP s -382.8 x 0.25 e -161.2 v 0.23 thr 0.53 dr -1.00 br 0.00 -0.44 tw 10 -80
+      236.0 LINEUP s -383.7 x -0.25 e -119.1 v 0.70 thr 0.20 dr -1.00 br 0.00 0.05 tw 10 -71
+      238.0 LINEUP s -384.2 x -1.52 e -80.8 v 0.87 thr 0.42 dr -1.00 br 0.00 0.01 tw 10 -69
+      240.0 LINEUP s -383.4 x -3.27 e -41.0 v 1.07 thr 0.31 dr -1.00 br 0.00 0.06 tw 10 -63
+      242.0 LINEUP s -382.6 x -3.98 e -12.6 v 0.02 thr 0.20 dr -0.49 br 0.00 -0.53 tw 10 -51
+      244.0 LINEUP s -382.6 x -3.98 e -12.6 v 0.01 thr 0.50 dr -0.49 br 0.00 -0.57 tw 10 -51
+      246.0 LINEUP s -382.0 x -4.11 e -8.7 v 1.07 thr 0.80 dr -0.34 br 0.00 -0.15 tw 10 -23
+      248.0 LINEUP s -381.0 x -4.26 e -7.0 v 0.50 thr 0.00 dr -0.26 br 0.60 0.00 tw 00 -9
+      250.0 LINEUP s -380.0 x -4.38 e -6.5 v 0.45 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -2
+      252.0 LINEUP s -379.0 x -4.49 e -6.6 v 0.47 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -3
+      254.0 LINEUP s -378.0 x -4.60 e -6.6 v 0.50 thr 0.00 dr -0.24 br 0.60 0.00 tw 00 -6
+      256.0 LINEUP s -377.1 x -4.71 e -6.5 v 0.51 thr 0.00 dr -0.24 br 0.60 0.00 tw 00 -3
+      258.0 LINEUP s -376.1 x -4.82 e -6.4 v 0.47 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -4
+      260.0 LINEUP s -375.1 x -4.93 e -6.5 v 0.48 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -2
+      262.0 LINEUP s -374.1 x -5.04 e -6.5 v 0.50 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -7
+      264.0 LINEUP s -373.2 x -5.15 e -6.5 v 0.46 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -2
+      266.0 LINEUP s -372.2 x -5.26 e -6.4 v 0.49 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -6
+      268.0 LINEUP s -371.2 x -5.38 e -6.3 v 0.45 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -3
+      270.0 LINEUP s -370.2 x -5.48 e -6.3 v 0.50 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -6
+      272.0 LINEUP s -369.3 x -5.59 e -6.3 v 0.46 thr 1.00 dr -0.25 br 0.00 -0.25 tw 00 -3
+      274.0 LINEUP s -367.7 x -5.75 e -4.0 v 1.47 thr 0.48 dr -0.45 br 0.00 0.00 tw 00 -12
+      276.0 LINEUP s -363.4 x -5.79 e 4.4 v 2.65 thr 0.32 dr -0.31 br 0.00 0.00 tw 00 -9
+      278.0 LINEUP s -357.8 x -5.11 e 8.7 v 2.91 thr 0.19 dr -0.06 br 0.00 0.00 tw 00 -1
+      280.0 LINEUP s -352.2 x -4.26 e 8.7 v 2.70 thr 0.14 dr 0.02 br 0.00 0.00 tw 00 1
+      282.0 LINEUP s -347.1 x -3.51 e 7.6 v 2.45 thr 0.15 dr 0.04 br 0.00 0.00 tw 00 2
+      284.0 LINEUP s -342.4 x -2.93 e 6.4 v 2.36 thr 0.17 dr 0.03 br 0.00 0.00 tw 00 1
+      286.0 LINEUP s -337.8 x -2.44 e 5.2 v 2.36 thr 0.18 dr 0.02 br 0.00 0.00 tw 00 2
+      288.0 LINEUP s -333.0 x -2.00 e 4.7 v 2.47 thr 0.17 dr 0.04 br 0.00 0.00 tw 00 2
+      288.9 > STOP
+      289.6 > HOLD
+      291.6 > ROLL
+      291.6 ROLL s -329.8 x -1.77 e 3.5 v 0.02 thr 0.05 dr 0.00 br 0.50 0.00 tw 00 0
+      292.1 ROLL s -329.5 x -1.76 e 3.3 v 1.12 thr 1.00 dr -0.04 br 0.00 0.00 tw 00 4
+      292.6 ROLL s -328.7 x -1.72 e 2.4 v 2.27 thr 1.00 dr -0.11 br 0.00 0.00 tw 00 3
+      293.1 ROLL s -327.2 x -1.68 e 0.9 v 3.40 thr 1.00 dr -0.20 br 0.00 0.00 tw 00 -1
+      293.6 ROLL s -325.3 x -1.69 e 0.0 v 4.51 thr 1.00 dr -0.21 br 0.00 0.00 tw 00 -2
+      294.1 ROLL s -322.7 x -1.74 e -0.1 v 5.62 thr 1.00 dr -0.24 br 0.00 0.00 tw 00 -2
+      294.6 ROLL s -319.6 x -1.79 e -0.0 v 6.71 thr 1.00 dr -0.24 br 0.00 0.00 tw 00 -1
+      295.1 ROLL s -316.0 x -1.80 e 0.3 v 7.81 thr 1.00 dr -0.25 br 0.00 0.00 tw 00 -2
+      295.6 ROLL s -311.8 x -1.78 e 0.5 v 8.88 thr 1.00 dr -0.28 br 0.00 0.00 tw 00 -4
+      296.1 ROLL s -307.1 x -1.76 e 0.7 v 9.90 thr 1.00 dr -0.28 br 0.00 0.00 tw 00 -5
+      296.6 ROLL s -301.9 x -1.69 e 1.0 v 10.93 thr 1.00 dr -0.29 br 0.00 0.00 tw 00 -6
+      297.1 ROLL s -296.2 x -1.60 e 1.1 v 11.96 thr 1.00 dr -0.30 br 0.00 0.00 tw 00 -3
+      307.6 > LIFTOFF
+p9 tile w15 east | ENDS LIFTOFF whole | at the roll: ROLL 292 s, -1.77 m, 3.5 deg, line-up 64 s, replans 0
+exit 0
