@@ -2,3 +2,19 @@
   ok   A beaver from 5 m right: no damage
   FAIL A beaver from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-8.00 m, 1.4 deg, 35 s, STOP)
   ok   A beaver from 12 m left: no damage
+  FAIL A beaver from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (8.00 m, -0.9 deg, 118 s, STOP)
+  ok   A beaver from 23 m right: no damage
+  FAIL A beaver from 23 m right: the intercept it asks is 15 deg at least  (no ap.lineupLook)
+       B beaver HOME right: round in 14.3 s, 20.4 m
+       B beaver w3 left: round in 14.8 s, 2.2 m
+       B beaver w15 right: round in 9.4 s, 1.5 m
+       B beaver HOME left: round in 17.4 s, 25.9 m
+       B beaver w3 right: round in 9.4 s, 1.3 m
+       B beaver w15 left: round in 10.8 s, 2.9 m
+       B beaver HOME right: round in 13.9 s, 19.6 m
+       B beaver w3 left: round in 15.2 s, 2.2 m
+       B beaver w15 right: round in 9.3 s, 1.3 m
+       B beaver HOME left: round in 16.7 s, 24.8 m
+  FAIL B beaver: 10 of 10 turns on the spot, within 7.9 m of where it stood  (6 of 10; worst 25.9 m; left 3/5, right 3/5)
+  ok   B beaver: no damage in the turns
+  ok   B beaver: both ways round were flown
