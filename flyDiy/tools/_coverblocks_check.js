@@ -207,7 +207,7 @@ if (AB) {
 
 console.log('GATE COVERBLOCKS');
 if (want('1')) for (const [nm, p] of PATHS.concat([['20 m/s on lean', { v: 20, secs: 8, y: () => 2.5, rung: 'lean' }]])) {
-  const T = stage(), r = flight(T, Object.assign({ free: true, every: 30 }, p));
+  const T = stage(), r = flight(T, Object.assign({ free: true, every: 29 }, p));
   for (const n of NAMES) { const x = r[n]; ok(x.tot > 0 && x.miss === 0 && x.extra === 0, '1 ' + nm + ', ' + n + ': what is drawn is what a fresh planting shows', 'shown ' + x.tot.toFixed(0) + ', missing ' + x.miss.toFixed(2) + ', extra ' + x.extra); }
   if (nm === '40 m/s') { const h = r.mem.slice(2), lo = Math.min(...h.map(m => m.MB)), hi = Math.max(...h.map(m => m.MB)); ok(hi < 1.6 * lo, '2 the memory is steady over ' + p.v * p.secs + ' m', lo.toFixed(1) + '..' + hi.toFixed(1) + ' MB');
     let back = 0; const e = r.W.camera.position; for (const n of NAMES) { const S = r.W.R[n].get(), far = S.reach * 1.5 + S.cell * 12; r.W.R[n].root.traverse(o => { if (o.isInstancedMesh && e.distanceTo(o.boundingSphere.center) - o.boundingSphere.radius > far) back++; }); } ok(back === 0, '2 no block left behind', back); }
