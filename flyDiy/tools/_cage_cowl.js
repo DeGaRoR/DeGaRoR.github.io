@@ -81,6 +81,7 @@ const ABSENT_AT = { apLift: 0, wAftTop: 1, wAftBot: 1, inletOn: 0, inletW: 0.42,
   gillOn: 0, gillN: 6, gillZ: 0.35, gillY: 0.5, gillL: 0.22, gillH: 0.12, gillSlant: 25, gillLip: 0.012, gillT: 0.004, tailHold: 0, inletBand: 0, gillUp: null,
   grilleOn: 0, grilleN: 9, grilleBar: 0.012, grilleSet: 0.03, grilleHBar: 1, capOn: 0, capR: 0.032, capBack: 0.07,
   grilleNum: 0, grilleNumH: 0.5, grilleRows: 0, lampOn: 0, lampR: 0.085, lampGap: 0.06, lampY: 0.05, lampBack: 0.10, lampIn: 0, blinkOn: 0, blinkY: 0 };   // PROPER-COWLS: the exit   // PROPER-COWLS: faceRing, waistF (null = follows waist)   // (PETREL-LS: tailHold, the tail cone's held height; inletBand, the inlet's even band)
+const CW_OWN = Object.assign({}, CW.P);   // OPEN-ORDER: the generator's own values, before any aeroplane's
 const cowlDef = { cowlOn: 1, fitNose: 2, cowlGap: 0.0 };
 for (const k of SHOWN) if (!(k in ABSENT_AT)) cowlDef['cw_' + k] = CW.P[k];
 PAGE.defaults = Object.assign(cowlDef, PAGE.defaults || {});
@@ -1427,7 +1428,10 @@ function cowlPlace(ctx, again) {
   dispose(group); group = null;
   // ENGINE-COOLING: what the cowl opens to the air (CW.coolOpenings, below), the join's spec.cooling; no cowl, no openings
   window.CAGE_COOL_OPEN = null; window.CAGE_COWL_SHELLS = null;
-  if (!P.cowlOn) { birthPreset = null; return null; }
+  // OPEN-ORDER (10 Dec): NO COWL, NO COWL'S AXIS. The engine stands on the generator's axis (axisXY) with a cowl or without, and CW.P is one
+  // object for every build: an uncowled engine stood at the LAST cowl's height (a Ruckus 20 cm lower after the Electric trainer than after
+  // the Cessna 172). The generator's own values again: what a build loaded alone flies, and what the saved cards hold
+  if (!P.cowlOn) { birthPreset = null; Object.assign(CW.P, CW_OWN); return null; }
 
   LIVE_P = P;
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
