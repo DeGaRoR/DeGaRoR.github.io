@@ -1,0 +1,13 @@
+===== 1/13 2026-12-10T14:43:29Z BUILT on the built commit
+=== BUILT ===
+fresh build b7ab34f796bb (490 named inputs) in /tmp/flydiy-built-fgCUb0
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 14d682511a's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     4.5 s
+total              4.5 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T14:43:33Z

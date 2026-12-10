@@ -1,0 +1,6 @@
+job: a0-163 (A0 Assist; tonight's landing, urgent, by 16:30Z; ROUNDTRIP and DMGSCAR left out: already running in perf-blocks-9 on cb137a265, which this ref contains whole; the built commit is what lands) - side worktree /workspace/wt-m5
+ref: 6d6fd193d94d7a8fbcb5c7e71ba96aff2328a584 (claude/a0-cand-163, on master 848483c98)
+built commit: 14d682511a782fa47719403754daa924a2b2f0b5 (parent 6d6fd193d94d7a8fbcb5c7e71ba96aff2328a584), the tip of claude/ci-results-a0-163-built
+origin/master: 848483c98b768e7bb9a05489ab4470e2d185d9bb; merge-base: 848483c98b768e7bb9a05489ab4470e2d185d9bb
+gates one at a time (--verbose --jobs=1, 8192), a push after each; a FAIL re-run on 848483c98b768e7bb9a05489ab4470e2d185d9bb in /workspace/wt-b2
+start: 2026-12-10T14:43:29Z
