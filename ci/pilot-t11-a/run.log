@@ -352,3 +352,4 @@ SHARD-EXIT _tour_check.js 2/4 1
 GATE TOUR: PASS
 SHARD 3/4: 1 of 4 heavy jobs
 SHARD-EXIT _tour_check.js 3/4 0
+=== CMD exit=0 2026-12-10T16:14:39Z
