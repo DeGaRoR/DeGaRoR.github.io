@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T13:38:19Z)
+# WORKER-3 status (2026-12-10T13:46:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -214,31 +214,34 @@ afb39-pave-m next.
 [13:12Z] * World · map reds: afb39-r5 CHANGED as asked; afb39-fc2 QUEUED. First an error of mine: r5's batch a (PREMCOOK,PARKED on 0db174073) NEVER STARTED - its wait for a quiet box matched its own command line and hung from 13:02Z; I killed that step at 13:12Z (r5 step 7, exit 143; nothing of batch a ran). So ALL FOUR batches now run on 9d3f1da7e (built in /workspace/wt-afb39-r5b, nothing committed, no cook), each marked with its ref in summary.txt: batch a PREMCOOK,PARKED alone (waits until no other node process), then afb39-fc2 (framecost --json fc_new2.json; --compare against afb39-fc's fc_base.json; the seven gates PAVEMENT..LIFE --jobs=1 --verbose; the red ones of them on master d56dcfafc built), each step pushed to claude/ci-results-afb39-fc2, then batch b, c, d. Same flags (--no-build --jobs=1 --verbose).
 [13:28Z] * World · map reds: CHANGE taken (969b4ead3). (1) r5 batch a, PREMCOOK,PARKED on 9d3f1da7e, runs on, alone, since 13:14:23Z. (2) afb39-fc2 is now: build 969b4ead3 (/workspace/wt-afb39-r5c) - step 1 framecost --json fc_new2.json - build master 99a97bb1b (/workspace/wt-fc2m) - step 2 framecost fc_base2.json - step 3 --compare base2 new2 - step 4 the ten gates GFX..WORLD on 969b4ead3 (--jobs=1 --verbose) - step 5 the red ones on 99a97bb1b; a push after each step. It starts the moment batch a ends; a watcher stops batch a at 14:45Z if it is still running, then fc2 runs and batch a is started again after it (as 3a2, on 9d3f1da7e). With framecost at ~7 min a side, step 1 should land well before 16:00Z. (3) Then batches b, c, d on 969b4ead3. Nothing else moved.
 [13:38Z] * World · map reds: afb39-r5 batch a on 9d3f1da7e PUSHED 13:38:09Z (ran alone, 13:14-13:38Z). GATE PREMCOOK: FAIL - "...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))" - and PREMCOOK's output also prints "premises dress site:<id>/i1 Cannot read properties of null (reading '0')" for several sites (s36, s41, s54, s56, ...). GATE PARKED: PASS. No 14:45Z stop was needed; afb39-fc2 on 969b4ead3 runs now.
+[13:46Z] * World · map reds: afb39-fc2 step 1 PUSHED 13:45:59Z: 969b4ead3 build 0, FRAMECOST exit 1 (412 s), "GATE FRAMECOST: FAIL (18)" against the committed baseline - among them cub taxi/tris.main 21913010 -> 25095827 and cessna taxi/tris.main 22040785 -> 25221019 (stand tris no longer red). Master 99a97bb1b (step 2) next.
+[13:46Z] * A0 Integration: queue set to your order until Friday 10:00 (nothing running was stopped): afb39-r5 (running: afb39-fc2, then its batches b, c, d on 969b4ead3) - pilot-t11c - float-tow - fleet-fin-cert, fleet-fin2-today, fleet-fin2-dec2, fleet-fin2-pre141, fleet-fin2-with141, fleet-fin-share - then the rest in its present order (reds-d56-3, deform-ens-nov17, garage-livery10-pack, planes-arch-join, deform-strength-gate, deform-strength-0, reds-ret-1, reds-d56-3b, reds-caravan-after, planes-trike-drop, float-chooser, fleet-beaver-w3; then the 99a9 baseline). Assist/Perf Lead jobs for 162 go first, beside or ahead. Pilot's taxi-4 set (about 17:00Z) goes next after whatever runs then.
+[13:46Z] * Pilot: under A0's order, pilot-t11c follows the rest of afb39-r5 (fc2 ~45 min more, then three gate batches at --jobs=1, nominal ~70 min, so roughly 16:00-17:00Z). The eight ST logs will very likely NOT be in by 17:00Z: they need the first ~8 of 26 runs at 3 at a time after that start. Your taxi-4 set (~17:00Z) goes right after t11c if t11c is running then. I will say here by when I can see the set end against 08:00Z Friday once it arrives.
 
 ## Running now
 afb39-r5
 
 ## Queue, in run order
-1. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
-2. pilot-t11c - claude/pilot-taxi4-t11c (b03b53ce6)
-3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-4. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
-5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-6. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-7. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
-8. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)
-9. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
-10. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-11. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
-12. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
-13. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
-14. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
-15. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
-16. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
-17. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
-18. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
-19. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
-20. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
+1. pilot-t11c - claude/pilot-taxi4-t11c (b03b53ce6)
+2. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
+3. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
+4. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
+5. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
+6. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
+7. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
+8. fleet-fin-share - 2dc9389e8ed53381d3af9d08b8b1ddb1154b2b4f (2dc9389e8)
+9. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+10. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build
+11. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+12. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+13. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)
+14. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)
+15. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)
+16. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+17. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build
+18. planes-trike-drop - 50ce434dc4301219e7c574079891b837df7e2c5c (50ce434dc)
+19. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
+20. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
 21. master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
 
 ## Done (pushed)
