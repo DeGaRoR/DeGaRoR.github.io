@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
-- **glloss7**, started 12:17Z: GLLOSS PASS
+- **glloss7**, started 12:17Z: GLLOSS PASS; BUILT PASS
 - **pilot-t4rest**, started 12:34Z
 - **fleet-jet**, started 12:34Z
 - **ws181b-3**, started 12:34Z
