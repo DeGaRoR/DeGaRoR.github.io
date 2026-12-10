@@ -20,6 +20,11 @@ GATE DMGSCAR (677 s, 3 builds, the certificate stamped)
   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 GATE DMGSCAR: FAIL (4 of 111)
+=== CMD 2026-12-10T09:08:23Z: cd flyDiy && node tools/_dmg_fabric_check.js; echo "=== DMGFABRIC exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (000384a78d01)
+  FAIL  metal t0: damage OFF - the base's bits (8e9aa0cbfbc8), no tie store
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (38b20d658ef5)
+GATE DMGFABRIC: FAIL
 
 # parsed table (ID STATUS | first failing line)
 STOL FAIL | FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =,
@@ -28,7 +33,9 @@ LIVERYSET PASS
 SIMWORKER PASS
 DMGSETTLE FAIL (direct)  | FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.070 m/s)
 DMGSCAR FAIL (direct) (4 of 111) | FAIL  2J 30 m/s into a trunk, 2.5 m out: 11 skipping run(s) the reader saw (3, 3, 4, 3, 5, 8, 3, 5, 6, 7, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 41 (5 touchdowns): 0 % in one gouge, 0 craters on it
+DMGFABRIC FAIL (direct)  | FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (000384a78d01)
 === CMD exit=0 2026-12-10T08:14:47Z
 === CMD exit=0 2026-12-10T08:16:34Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T08:47:57Z
+=== CMD exit=0 2026-12-10T09:08:23Z
