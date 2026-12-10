@@ -3,3 +3,4 @@ ref: 247fb3e08ce9a55ff0ef28cd293a6c2c72eb1067 (claude/plain-tufts; parents d38fb
 master: cfb9c1f46c7eec79d7ae7ec15ada172d15231e3d
 CHROME=/opt/pw-browsers/chromium (headless, software GL, no GPU)
 start: 2026-12-10T11:02:15Z
+built commit: 25986c4b7c4c57cf5e48e53314e85d70e2661d53 (parent 247fb3e08ce9a55ff0ef28cd293a6c2c72eb1067), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; the tip of claude/ci-results-plaintufts4-built (25986c4b7)

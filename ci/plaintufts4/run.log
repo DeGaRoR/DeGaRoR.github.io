@@ -1,1 +1,13 @@
 ===== 1 2026-12-10T11:02:15Z node flyDiy/tools/_greengrass_check.js on the ref (built files are master's)
+===== 2 2026-12-10T11:03:27Z build
+tools/flight_core.js (5186.5 KB), index.html (20750.4 KB), dev.html (151.2 KB), career_core.2a5ef748.js (684.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build ce16bb5dd2ab (490 named inputs), 4659 ms
+build exit 0
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/version.json
+remote: 
+remote: Create a pull request for 'claude/ci-results-plaintufts4-built' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-plaintufts4-built        
+remote: 
+built commit: 25986c4b7c4c57cf5e48e53314e85d70e2661d53 (parent 247fb3e08ce9a55ff0ef28cd293a6c2c72eb1067), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; the tip of claude/ci-results-plaintufts4-built (25986c4b7)
