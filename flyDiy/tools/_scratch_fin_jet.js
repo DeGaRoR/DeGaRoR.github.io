@@ -1,0 +1,50 @@
+// SCRATCH, never for master (* Planes, 10 Dec). HOW MUCH OF A FIN IS IN THE PROPELLER'S JET, AND WHAT THAT DOES TO PLANE 102.
+//   node tools/_scratch_fin_jet.js table    every official plane with a nose engine: the fin above and below the thrust line, the jet's radius, the area share inside, full rudder's force both ways
+//   node tools/_scratch_fin_jet.js fly      102, 102 with only its last frame wide (tailHalfW 0.25, a scratch copy), the PC-6: four hands x three jets, calm air
+// THE THREE JETS: game = the whole fin in the full jet (today); spread = only inside 1.12 x the propeller's radius (the game's own rule for the WING, washSpread);
+// narrow = only inside the contracted jet (0.71 x R at standstill, momentum theory). Nothing in the core is changed: the fin's strips are cut in 12 and each piece is in or out.
+'use strict';
+const fs = require('fs'), path = require('path'), T = __dirname, MODE = process.argv[2] || 'fly';
+{ const M = require('module'), js = M._extensions['.js'], A = "      if (st.kind === 'wing') { out.wingFy += Fy; out.dbgAl += al; out.dbgN++;";
+  M._extensions['.js'] = function (m, f) { if (path.basename(f) !== 'flight_core.js') return js(m, f); const c = fs.readFileSync(f, 'utf8'); if (c.split(A).length !== 2) throw new Error('flight_core: anchor');
+    m._compile(c.replace(A, () => "      if (globalThis.__TAIL && !probe && st.kind === 'fin') globalThis.__TAIL(st, Fx, Fy, Fz, Math.sqrt(V2), al, Cl);\n" + A), f); }; }
+const C = require('./flight_core.js'), J = require('./_load_build.js'), G = 180 / Math.PI, RHO = 1.225, r = (x, n) => (x == null || !isFinite(x) ? '-' : (+x).toFixed(n == null ? 2 : n)); process.chdir(path.join(T, '..'));
+const src = fs.readFileSync(path.join(T, '_scratch_page_power.js'), 'utf8'), i0 = src.indexOf('function recorder('), i1 = src.indexOf('function nodeRun('); if (i0 < 0 || i1 < 0) throw new Error('recorder');
+const { recorder, brief } = new Function(src.slice(i0, i1) + '\nreturn { recorder, brief };')();
+const yAt = (d, i) => d.nodes[i].p[1], axisY = d => { const e = d.refs.engine || []; return e.reduce((s, i) => s + yAt(d, i), 0) / e.length; };
+// the fin's strips cut in 12 (the same nodes, weights between the lower and the upper row), each with its height; wash 1 inside `rad` of the thrust line, else 0
+function cut(d, rad) { const N = 12, ey = axisY(d), out = []; for (const s of d.strips) { if (s.kind !== 'fin') { out.push(s); continue; } if (!s.w || s.w.length !== 4) throw new Error('a fin strip of ' + (s.w && s.w.length) + ' nodes');
+    const [a, b, c, e] = s.w, lo = (yAt(d, a[0]) * a[1] + yAt(d, c[0]) * c[1]) / (a[1] + c[1]), hi = (yAt(d, b[0]) * b[1] + yAt(d, e[0]) * e[1]) / (b[1] + e[1]);
+    for (let j = 0; j < N; j++) { const u = (j + 0.5) / N, y = lo + (hi - lo) * u; out.push(Object.assign({}, s, { area: s.area / N, __y: y, __d: y - ey, w: [[a[0], 2 * a[1] * (1 - u)], [b[0], 2 * b[1] * u], [c[0], 2 * c[1] * (1 - u)], [e[0], 2 * e[1] * u]], wash: rad == null || Math.abs(y - ey) <= rad ? s.wash : 0 })); } }
+  return out; }
+const polar = (al, P) => { const s = Math.min(1, Math.max(0, (Math.abs(al) - P.aStall) / 0.10)); return (P.Cl0 + P.a3d * al) * (1 - s) + 1.1 * Math.sin(2 * al) * s; };
+if (MODE === 'table') {
+  const L = JSON.parse(fs.readFileSync('builds/lists/plane_lists.json', 'utf8')), rows = L.planes || L.rows || Object.values(L).find(Array.isArray), off = JSON.parse(fs.readFileSync('builds/lists/official_planes.json', 'utf8')).rows;
+  console.log('n | plane | hp | prop m | fin + rudder m2 | fin from..to the thrust line m | jet radius at standstill m | share of the area inside: narrow jet, 1.12 x R | full rudder standing, full power: game N, 1.12 R N, narrow N | swirl deg at the jet\'s edge | last frame half width m');
+  for (const n of off) { const q = rows.find(x => x.n === n); try { const spec = J.loadBuild(q.file).spec, d = C.buildGen(spec), P = d.params, PR = P.prop, EN = P.engine || {}, f = d.strips.filter(s => s.kind === 'fin'); if (!(PR && PR.Tstatic > 0) || !f.length || !f.some(s => s.wash > 0)) { console.log(n + ' | ' + q.name + ' | no propeller jet on a fin'); continue; }
+      const R = PR.D / 2, A = Math.PI * R * R, w = Math.sqrt(2 * PR.Tstatic / (RHO * A)), Rw = R * Math.SQRT1_2, om = 2 * Math.PI * ((EN.rpm || 2300) / (EN.gear > 0 ? EN.gear : 1)) / 60, ws = 2 * (EN.powerW || 0) / om / (RHO * w * Math.PI * Rw ** 4), PF = P.polarFin || P.polarTail;
+      const S = cut(d, null).filter(s => s.kind === 'fin'), tot = S.reduce((a, s) => a + s.area, 0), sh = rad => S.reduce((a, s) => a + (Math.abs(s.__d) <= rad ? s.area : 0), 0) / tot, F = rad => Math.max(...[1, -1].map(k => Math.abs(S.reduce((a, s) => { if (rad != null && Math.abs(s.__d) > rad) return a; const v = Math.abs(s.__d) <= Rw ? ws * s.__d : 0; return a + 0.5 * RHO * (w * w + v * v) * s.area * polar(Math.atan2(v, w) + P.rudTau * k, PF); }, 0))));
+      console.log([n, q.name, r((EN.powerW || 0) / 745.7, 0), r(PR.D), r(tot), r(Math.min(...S.map(s => s.__d))) + '..' + r(Math.max(...S.map(s => s.__d))), r(Rw), r(100 * sh(Rw), 0) + ' %, ' + r(100 * sh(1.12 * R), 0) + ' %', r(F(null), 0) + ', ' + r(F(1.12 * R), 0) + ', ' + r(F(Rw), 0), r(Math.atan2(ws * Rw, w) * G, 0), r(spec.cage && spec.cage.tailHalfW, 3)].join(' | ')); } catch (e) { console.log(n + ' | ' + (q && q.name) + ' | FAILED ' + String(e.message).slice(0, 160)); } }
+  console.log('done'); process.exit(0);
+}
+// ---- the flights
+const IN = require('./island_node.js'), fx = path.join(T, 'fixtures', 'island_jolene.json'), W = IN.islandWorld('jolene', { premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null }); W.wind = () => [0, 0, 0];
+const file = (f, hw) => J.loadBuild(f, hw ? { patch: j => { j.spec.cage.tailHalfW = hw; return j; } } : undefined).spec, B = 'builds/player/beaver_2026-12-04.json';
+const PL = { '102': () => file(B), '102 wide frame': () => file(B, 0.25), pc6: () => file('builds/candidates/pc6_drafting_2026-11-11.json') };
+function fly(d, at, jet, hand) {
+  const R0 = d.params.prop.D / 2, rad = { uncut: 0, game: null, spread: 1.12 * R0, narrow: Math.SQRT1_2 * R0 }[jet], def = Object.assign({}, d, { strips: jet === 'uncut' ? d.strips : cut(d, rad), params: Object.assign({}, d.params, { damage: true }) }), s = C.makeSim(def, W), a = W.aerodromes.find(q => q.id === at), k = -0.4 * a.len, VR = (d.params.ap && d.params.ap.VRot) || 24;
+  s.reset(0); if (s.stance) s.stance(); C.placeAtLineup(s, a, { x: a.x + k * Math.cos(a.hdg), z: a.z + k * Math.sin(a.hdg), hdg: a.hdg }, W, def.refs); for (let i = 0; i < s.eng.length; i++) s.setEngine(i, { key: 'both', running: true }); for (let i = 0; i < 120; i++) { s.ctl.brake = 1; s.step(1 / 60); } s.ctl.brake = 0;
+  const fin = def.strips.filter(q => q.kind === 'fin'), y0 = Math.min(...fin.flatMap(q => q.w.map(([i]) => yAt(d, i)))), hgt = new Map(fin.map(q => [q, q.w.reduce((x, [i, w]) => x + yAt(d, i) * w, 0) - y0])); let cur = [0, 0, 0], got = [0, 0, 0], z = s.axes()[2];
+  globalThis.__TAIL = (st, Fx, Fy, Fz, V) => { if (st === fin[0]) { got = cur; cur = [0, 0, 0]; } const f = Fx * z[0] + Fy * z[1] + Fz * z[2]; cur[0] += f; cur[1] += f * (hgt.get(st) || 0); if (V > cur[2]) cur[2] = V; };
+  const R = recorder(s, def, W); let pull = null, ped = 0, after = 0; const old = R.sample; let Q = R.rows;
+  for (let i = 0; i < 40 * 60; i++) { const t = i / 60, l = Q[Q.length - 1], o = Q[Q.length - 13], v = l ? l.V : 0; z = s.axes()[2]; s.ctl.thr = Math.min(1, t / (hand === 'quick' ? 0.4 : 3)); if (pull == null && v > VR) pull = t;
+    s.ctl.de = pull != null ? Math.min(0.35, 0.2 * (t - pull)) : hand === 'steer' ? 0.6 * Math.max(0, Math.min(1, (0.7 * VR - v) / (0.3 * VR))) : 0;
+    if (hand === 'steer' && o) { const g = Math.min(1, (14 / Math.max(1, v)) ** 2), w = Math.max(-1, Math.min(1, g * (0.08 * o.turned + 0.04 * o.yaw))); ped += Math.max(-4 / 60, Math.min(4 / 60, w - ped)); s.ctl.dr = ped; } else if (hand === 'wrong' && l) s.ctl.dr = Math.max(-1, Math.min(1, -(0.08 * l.turned + 0.04 * l.yaw)));
+    s.step(1 / 60); const e = Q[Q.length - 1]; if (e) { e.F = Math.round(got[0]); e.M = Math.round(got[1]); e.air = +got[2].toFixed(1); } const D = s.damage(); if (D.breaks && ++after > 10) break; if (e && e.up > 10 && !e.on) break; }
+  globalThis.__TAIL = null; const D = s.damage(), b = Q.findIndex(x => x.breaks), pre = Q.slice(0, b < 0 ? undefined : b), top = pre.reduce((m, x) => (x.root > m.root ? x : m), { root: 0 }), air = Q.find(x => x.up > 3 && !x.on), w = x => (x ? r(x.t) + ' s ' + r(x.V, 1) + ' m/s thr ' + r(x.thr) + ' rudder ' + r(x.dr) + ' turned ' + r(x.turned, 0) + ' deg, fin ' + x.F + ' N ' + x.M + ' Nm air ' + x.air + ' m/s, joint ' + r(x.root) : '-');
+  console.log(('FLY ' + at + ' ' + hand).padEnd(16) + ' ' + jet.padEnd(7) + (D.breaks ? 'BREAKS ' + D.breaks + ' | before: ' + w(pre[pre.length - 1]) : 'holds') + ' | highest: ' + w(top) + (top.tie ? ' ' + top.tie : '') + ' | bent members ' + D.members + (D.propStrike ? ' | PROP STRIKE' : '') + ' | flies ' + (air ? r(air.t, 1) + ' s at ' + r(air.V, 1) + ' m/s' : 'no') + ' | most turned ' + r(Math.max(...Q.map(x => Math.abs(x.turned))), 0)
+    + (hand === 'wrong' ? ' | at 1.5 s: ' + w(Q.find(x => x.t >= 1.5)) : ''));
+}
+for (const k in PL) { let d; try { d = C.buildGen(PL[k]()); } catch (e) { console.log('## ' + k + ' FAILED ' + e.message); continue; } const f = d.strips.filter(s => s.kind === 'fin'); console.log('\n## ' + k + ': ' + r(d.nodes.reduce((s, n) => s + n.m, 0), 0) + ' kg, lift-off speed of its own pilot ' + r(d.params.ap && d.params.ap.VRot, 1) + ' m/s, prop ' + r(d.params.prop.D) + ' m, static thrust ' + r(d.params.prop.Tstatic, 0) + ' N, fin ' + r(f.reduce((s, q) => s + q.area, 0)) + ' m2 in ' + f.length + ' strips');
+  for (const at of ['HOME', 'w3']) for (const hand of ['wrong', 'steer', 'ease', 'quick']) for (const jet of at === 'HOME' && hand === 'wrong' ? ['uncut', 'game', 'spread', 'narrow'] : at === 'HOME' ? ['game', 'spread', 'narrow'] : ['game']) { try { fly(d, at, jet, hand); } catch (e) { console.log('FLY ' + at + ' ' + hand + ' ' + jet + ' FAILED ' + String(e.stack || e).slice(0, 300)); } } }
+console.log('done');
