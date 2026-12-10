@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 11:49Z
+# WORKER-2 status, 2026-12-10 11:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -34,6 +34,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| fleet-hand | 11:50 | dropped |  |
 | fleet-power-1 | 11:47 | dropped |  |
 | fleet-stand-1 | 11:36 | dropped |  |
 | fleet-power-node | 11:44 | end | _scratch_page_power.js --node exit 0 (a scratch script, no GATE line); complete: 'done' seen |
