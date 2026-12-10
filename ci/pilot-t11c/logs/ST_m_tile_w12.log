@@ -1,0 +1,2 @@
+m tile w12 s0 0.25 facing 1 | ROLL 42 s   | past the end -5.7 off 1.7 fastest 3.8 lowest nose 7.8 | stops 0.1 m/s > 0.0 m, 0.0 m/s > 0.0 m, 0.0 m/s > 0.0 m | guard -
+m tile w12 s0 0.25 facing -1 | ROLL 92 s   | past the end -6.3 off 8.9 fastest 3.1 lowest nose 7.1 | stops 0.1 m/s > 0.0 m, 0.0 m/s > 0.0 m, 0.0 m/s > 0.0 m | guard -

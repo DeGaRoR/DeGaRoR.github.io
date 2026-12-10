@@ -1,0 +1,5 @@
+t11 cub w12 s0 0.25 facing 1 | ROLL 39 s   | past the end -5.6 off 1.9 fastest 3.9 lowest nose 6.9 | stops 0.0 m/s > 0.0 m | guard -
+t11 cub w12 s0 0.25 facing -1 | ROLL 57 s   | past the end -5.6 off 1.9 fastest 3.3 lowest nose 6.1 | stops 0.0 m/s > 0.0 m | guard -
+t11 cub w12 s0 -0.25 facing 1 | ROLL 93 s   | past the end -5.6 off 1.9 fastest 3.9 lowest nose 6.8 | stops 0.0 m/s > 0.0 m | guard -
+t11 cub w12 s0 -0.25 facing -1 | ROLL 123 s   | past the end -5.7 off 2.4 fastest 3.3 lowest nose 6.4 | stops 0.0 m/s > 0.0 m | guard -
+exit 0

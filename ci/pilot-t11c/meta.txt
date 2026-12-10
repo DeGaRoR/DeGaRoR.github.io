@@ -1,0 +1,9 @@
+job: pilot-t11c
+ref: claude/pilot-taxi4-t11c
+sha: b03b53ce67ab16f222d7b8cb4f27cc4cfc52a66e
+start: 2026-12-10T16:21:51Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/t11c_wrap.sh
+cmd: OUT=/tmp/t11c bash flyDiy/tools/_scratch_t11c.sh  (started 16:21:51, /tmp/t11c emptied first)
+out: claude/ci-results-pilot-t11c (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
