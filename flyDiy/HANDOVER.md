@@ -321854,3 +321854,11 @@ page_rig.js: a run that loses the context throws at its next grab, says so at cl
 The message stands over every layer (z-index 2147483647), and app.js's storyTutorGuard lets #welcome through: in a career's tutorial the guard held the click on its button (seen on the card, 10 Dec).
 THE LOG OF A LOSS: "save the log" in the message, or after the reload the graphics panel's "flight log", "previous session" (the store is written at the loss; the LAST session before this one only, so save it before a second reload).
 TRAP: anything new that frees its CPU copy after upload, or is drawn once into a target, is one more thing a restore does not bring back; do not let the message go away for a page that has any.
+
+## HOTFIX 163 (10 Dec 2026): THE GROUND COVER AT SPEED, GATE STOL's RECORD, GATE BUILD
+COVER (perf-lead-cover-1 cb137a265, * Perf Lead with rocks & ground; src/viewer/cover_ring.js only). A block is rebuilt only for plants that can show, and keeps its buffers (a quarter of spare room: gamer 31 -> 40 MB, current 7 -> 10 MB, accepted by A0). Each plant has its own birth, so plants that come late at take-off speed grow in (0.8 s) instead of standing whole.
+MEASURED on the 3080 before the last births fix, two boots a side: w15's approach on gamer, mean 40.1 / 40.2 -> 38.2 / 37.5 ms, frames over 50 ms 144 / 154 -> 101 / 89. HOME: no gain. Current on w15: no difference seen.
+NEW GATES COVERGROW, COVERBLOCKS (about 5 min). COVER rows 2 and 19 ask for whole blocks (`wait` 0); FADES 4 and STAND 4 read the instances a kept buffer holds. OLDER, the same before: the square patch of tall grass at w15's shore.
+FRAMECOST against 848483c98: the same 20 red rows; stand/tris.main +2,371 (+0.01 %), taxi/tris.main -66,285, both builds. NOT EXPLAINED, cub only, boot rows catch timers: garage:frames/three.renders 133 -> 169 (draws 9150 -> 9184). The next landing's FRAMECOST says whether they come back.
+STOL (reds-23-1): the metal Cessna's record re-taken after hotfix 80's fin repair. BUILD (planes-ventral-absent-1): the stock Chinook leaves finVentralLand out at 0, as a save does. Both gates green.
+TRAP: FRAMECOST and ROUNDTRIP take up to 10 GB; beside other jobs on a 14 GB cloud machine their pages are killed and the gate prints "exit null" with FEWER red rows. That is no result: run it again alone.
