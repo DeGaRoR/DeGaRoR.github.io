@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:33Z
+# WORKER-2 status, 2026-12-10 13:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:23:39Z:; CW_m: exit 0; CW_nn: exit 0; CW_p9: exit 0; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; J16_m: RUNNING; J16_p9: RUNNING; NEED_tile: RUNNING; TILE: RUNNING
-- **a0-162**, started 13:22Z: BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; STORY PASS; SAVE PASS; BENCH PASS; BENCHREPORT PASS; AIDS PASS; BUILD FAIL (1); UISMOKE PASS
+- **a0-162-fc**, started 13:34Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -45,6 +45,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-162 | 13:34 | end | BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; STORY PASS; SAVE PASS; BENCH PASS; BENCHREPORT PASS; AIDS PASS; BUILD FAIL (1); UISMOKE PASS; CTXRESTORE PASS; UPDATE PASS; BACKGUARD PASS |
 | fleet-dry | 13:32 | end | _scratch_fly102.js exit 1 2026-12-10T13:32:24Z (a scratch script, no GATE line); no 'ENDED OK' line (yet); files from ../../fleet-dry: 3 |
 | ws181b-3 | 13:01 | end | build: 912120b3f (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST built: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T12:50:49Z; FRAMECOST master: GATE FRAMECOST: FAIL (20)===== EXIT 1 2026-12-10T13:01:05Z; FRAMECOST compare: framecost.compare.txt (49 lines) |
 | fleet-jet | 13:18 | end | step 1: exit 0 (a scratch script, no GATE line); 'done' seen; step 2: exit 0 (a scratch script, no GATE line); 'done' seen |
