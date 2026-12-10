@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-10T07:11:13Z
+# WORKER-1 status, 2026-12-10T07:22:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - afb39-r3 since 04:29:02Z
-- last progress: [run_gates] 0/3 jobs done · running PARKED 510 s, TERRAINMATCH 510 s
-- gate lines so far: 50
+- last progress: [run_gates] 2/3 jobs done · running CONTACT 337 s
+- gate lines so far: 53
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
