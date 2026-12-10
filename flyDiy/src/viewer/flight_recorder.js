@@ -217,6 +217,17 @@
     // events: [t, kind, ms, detail]; the rare path, so plain arrays (capped)
     const EV_CAP = opt.eventCap || 40000;
     let events = [], evDropped = 0, evSaved = 0;
+    // EVENT-CAP (PERF-LEAD 10 Dec; the user's 64 min log of 9 Dec: 29 874 'deliver' and 17 914 'longtask' of 54 599 events): at the cap
+    // the oldest of the crowd go first, so a settings change, a flight or a crash is never pushed out by them; the others go only when
+    // the crowd has fewer than DROP_N left. `evDropBy`: what went, by kind (the header's eventsDroppedBy)
+    const EV_CROWD = { deliver: 1, longtask: 1, loaf: 1, gpuup: 1, tree: 1 }, DROP_N = Math.min(1000, Math.max(1, EV_CAP >> 2)), evDropBy = {};
+    function evMakeRoom() {
+      let crowd = 0; for (let i = 0; i < events.length && crowd < DROP_N; i++) if (EV_CROWD[events[i][1]]) crowd++;
+      let a = crowd, b = DROP_N - crowd, n = 0, saved = evSaved;
+      for (let i = 0; i < events.length; i++) { const e = events[i], c = EV_CROWD[e[1]];
+        if (c ? a > 0 : b > 0) { if (c) a--; else b--; evDropBy[e[1]] = (evDropBy[e[1]] || 0) + 1; if (i < evSaved) saved--; } else events[n++] = e; }
+      evDropped += events.length - n; events.length = n; evSaved = saved;
+    }
     const LAPS = new Float64Array(224); let lapK = 0;   // PERF-TRACE: the frame's laps (lapNote)
     const LAPN = (() => { const m = /[?&]reclaps=(\d+)(?:&|$)/.exec(q), n = m ? +m[1] : 256; return n >= 1 && n <= 65536 ? n : 256; })();
     const LAPW = 2 + 7 * 14, LAPCAP = LAPN < 256 ? 16384 : 2048, LAPR = new Float64Array(LAPCAP * LAPW); let lapRn = 0;   // the census' ring: [work, n, the laps' numbers]
@@ -237,7 +248,7 @@
     };
 
     function event(kind, t, ms, detail) {
-      if (events.length >= EV_CAP) { events.splice(0, 1000); evDropped += 1000; evSaved = Math.max(0, evSaved - 1000); }
+      if (events.length >= EV_CAP) evMakeRoom();
       events.push([Math.round((t == null ? clock() : t) * 100) / 100, kind, ms == null ? null : Math.round(ms * 100) / 100, detail == null ? null : detail]);
     }
 
@@ -758,7 +769,8 @@
         window: { w: W.innerWidth, h: W.innerHeight }, dpr: W.devicePixelRatio || 1,
         cols: COLS, slots: SLOTS, flags: F, fewDrawsUnder: FEW_DRAWS, freezeMs: FREEZE_MS, codes: names, units: UNITS,
         sceneDetail: detail ? detail.meta() : null,
-        frames: fi, ring: N, events: events.length, eventsDropped: evDropped, revealAt,
+        frames: fi, ring: N, events: events.length, eventsDropped: evDropped, eventsDroppedBy: evDropped ? Object.assign({}, evDropBy) : null, revealAt,   // (dropped from memory: a batch already stored is still in a stored session's file)
+       
         overhead: { frameUsMean: sampN ? +(V[SAMP_SUM] / sampN * 1000).toFixed(1) : null, frameUsMax: +(V[SAMP_MAX] * 1000).toFixed(1), sampled: sampN,
           gpuTimerUsMean: sampN ? +(V[SAMP_GL_SUM] / sampN * 1000).toFixed(1) : null,
           endUsMean: selfN ? +(V[SELF_US] / selfN).toFixed(2) : null, endUsMax: +V[SELF_MAX].toFixed(1), frames: selfN },

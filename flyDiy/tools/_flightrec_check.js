@@ -257,6 +257,21 @@ const S = FR.rec.S, SL = FR.SLOTS;
     `  G3322 the header: format v${L.header.v}, the flight's ${Object.keys(FLIGHT_FIELDS).length} columns with their units, the pilot's codes, ${L.header.flights} flights`);
 }
 
+// ---- 4b. the events' cap (EVENT-CAP, 10 Dec): the crowd goes first, a settings change never ------------------------------------
+{
+  const R = FR.make({ now: () => clock.t, frames: 1024, chunk: 256, eventCap: 4000 });
+  R.event('gfx', null, null, 'lawn = D'); R.event('flight', null, null, { n: 1 });
+  const stored = []; for (let i = 0; i < 20000; i++) { clock.t += 1; R.event(i % 3 ? 'deliver' : 'longtask', null, 5, i); if (i === 9000) R.event('gfx', null, null, 'bands = mid'); if (i % 700 === 0) stored.push(...R.eventsSince()); }
+  stored.push(...R.eventsSince());
+  const E = R.events, k = n => E.filter(e => e[1] === n).length, H = R.header(), by = H.eventsDroppedBy || {};
+  verdict(k('gfx') === 2 && k('flight') === 1 && E.length <= 4000, '4b 20 000 deliver / longtask events past a cap of 4 000: both settings changes and the flight are still held (' + E.length + ' events)');
+  verdict(H.eventsDropped === 20003 - E.length && (by.deliver || 0) + (by.longtask || 0) === H.eventsDropped && !by.gfx, '4b the header says what went, by kind (' + JSON.stringify(by) + ')');
+  verdict(stored.length === 20003 && new Set(stored.map(e => e[1] + '|' + JSON.stringify(e[3]))).size === 20003, '4b the store was handed every event once (' + stored.length + ')');
+  verdict(E.every((e, i) => !i || e[0] >= E[i - 1][0]), '4b the events kept are in their order');
+  const Q = FR.make({ now: () => clock.t, frames: 1024, chunk: 256, eventCap: 400 }); for (let i = 0; i < 2000; i++) Q.event('gfx', null, null, 'k = ' + i);
+  verdict(Q.events.length <= 400 && Q.events[Q.events.length - 1][3] === 'k = 1999', '4b with no crowd to drop the oldest go: the cap holds (' + Q.events.length + ')');
+}
+
 // ---- 5. the reader on two scripted sessions ------------------------------------------------------------------------------
 function session(script) {
   const R = FR.make({ now: () => clock.t, frames: 65536 });
