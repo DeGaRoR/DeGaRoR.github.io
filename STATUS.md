@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-10T07:44:02Z
+# WORKER-1 status, 2026-12-10T07:47:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - perf-mirown-1 since 07:43:57Z
+- last progress: [run_gates] 1/14 jobs done · running ASSETS 1 s, DRYHULL 1 s, UILAYER 1 s
+- gate lines so far: 2
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -12,6 +14,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-d-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
+- deform-ens-d56  ref=ea7d9ce8482b52d0cb5a956e854403f1d10680bf build
 - reds-d56-1  ref=78778e52834e1ac1a29f2fb2e268f69081bfe8ce
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf
@@ -28,6 +31,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - reds-21 (A0 REDS, 10 Dec): ref changed from 1cdb76c15 to 6c1bd077b (adds tools/_flown_bake_check.js), no build. cmd1 now runs SCENERYLIGHTS, CLOUDGHOST, FLOWNBAKE and COMMITHYGIENE. The mutants and the DERIVED shard 5/10 are unchanged. It keeps its place and its out branch; cmd1 to cmd3 still run nested inside reds-d56-1, now on the new ref.
 
 - perf-mirown-1 (Perf Lead, 10 Dec): queued right after afb39-r3 (map reds jobs go first), ahead of deform-settle-up-2 and the REDS jobs. The 09:10Z deadline depends on when afb39-r3 ends. Step 2 (commit the built files and push claude/perf-lead-mirseen-built) is NOT done: WORKER-1 never commits built files. Steps 3 to 6 run on the uncommitted built tree; see the note in its summary.txt.
+
+- deform-ens-d56 (A0 REDS for Deform, 10 Dec): ea7d9ce84 with a build (not committed), node tools/_diag/ens_amp.js with no time limit, a partial push about every 20 min. Queued in reds-d56-1's old place after archaeo-d-b2; reds-d56-1 now runs right after it.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
