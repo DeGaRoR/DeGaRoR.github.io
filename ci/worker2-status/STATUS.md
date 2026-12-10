@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 14:32Z
+# WORKER-2 status, 2026-12-10 14:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,8 +6,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
-- **garage-cert-reload**, started 14:28Z
+- **garage-cert-reload**, started 14:28Z: PARTIAL at 2026-12-10T14:36:28Z: 'first reload' is done
 - **perf-blocks-9**, started 14:31Z
+- **garage-instant-sit-4**, started 14:39Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -27,23 +28,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | fleet-page-1b | 51e23fa36 |
-| 2 | fleet-stand-2 | ecf7a210a |
-| 3 | fleet-save-2 | 4e19983d5 |
-| 4 | fleet-cards-4 | 6ad7e6c71 |
-| 5 | fleet-glass-roles | d46fbea42 |
-| 6 | reds-d56-2 | d56dcfafc |
-| 7 | reds-bootlift | 6b41abfec |
-| 8 | reds-jp-cap | d56dcfafc |
-| 9 | reds-page-2 | 39d727578 |
-| 10 | reds-21-derived | 1cdb76c15 |
-| 11 | garage-instant-sit-4 | ea27cd0d2 |
-| 12 | garage-open-order-red | ecbba5d08 |
-| 13 | float-listed | 18e69c091 |
-| 14 | refusals | 889575606 |
-| 15 | petrel-load-7 | 9c809a485 |
-| 16 | petrel-nominal | 2962a726d |
-| 17 | master-node-99a9-sk2of3 | 99a97bb1b |
+| 1 | garage-open-order-red | ecbba5d08 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
