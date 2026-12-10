@@ -1,0 +1,6 @@
+job: a0-162 (A0 Assist; urgent, by 14:30Z; the built commit is what lands) - side worktree /workspace/wt-freight
+ref: 4126be22de3eeb69eb9afa5de8a33c61110f19ce (claude/a0-cand-162)
+built commit: 848483c98b768e7bb9a05489ab4470e2d185d9bb (parent 4126be22de3eeb69eb9afa5de8a33c61110f19ce), the tip of claude/ci-results-a0-162-built
+origin/master: 99a97bb1be8134d12355da5dd168d708c3c15c42; merge-base: 99a97bb1be8134d12355da5dd168d708c3c15c42
+gates one at a time (--verbose --jobs=1, 8192), a push after each; a FAIL re-run on 99a97bb1be8134d12355da5dd168d708c3c15c42 in /workspace/wt-m
+start: 2026-12-10T13:23:05Z
