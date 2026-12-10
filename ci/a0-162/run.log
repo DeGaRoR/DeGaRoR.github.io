@@ -639,3 +639,71 @@ total              0.2 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T13:25:59Z
+===== 8/13 2026-12-10T13:26:03Z AIDS on the built commit
+=== AIDS ===
+THE TWIN (_2): what would have helped
+  ok     pitch.sm fail (-0.158), safe tier (GEN_CERT_TIER; the sheet's rows carry no tier: master's bytes)
+  ok     aid.step: the step -3.26 deg (ahead of the CG) -> move the floats aft 0.46 m (the step to 12 deg)
+  ok     aid.reserve: 1.6 x -> floats 11 % too small: scale them 4 % (length, beam and depth), or 90 kg lighter
+  ok     aid.prop: 0.03 m from the flap, down 35 deg
+  ok     the lift: wing 0.83 of the area at x 0.96, stab at 5.69
+  ok     the thrust line 0.22 m above the CG: nose-down 536 N m
+  ok     tiers: airworthiness fail (pitch.sm, pitch.short, aid.step, aid.reserve, aid.prop, cool.climb), commercial fail
+  ok     key issue 1: Static margin (CG ahead of the neutral point) -> move the wing aft ~0.53 m, or the stabiliser alone cannot (it would take +359 %), or move ~126 kg forward 2 m (or 0.32 m of CG) - to a margin of 5 %
+  ok     key issues: pitch.sm, aid.step, aid.reserve, aid.prop, cool.climb
+  ok     the floats moved 0.46 m aft: the step 11.9 deg (pass)
+CORNERS: the ledger against the envelope
+  ok     the Cub: every corner within 0.0 % of the chord (solo · full fuel 0.67/0.67, solo · reserves 0.73/0.73, full cabin · full fuel 0.86/0.86, full cabin · reserves 0.92/0.92)
+  ok     the Cub: airworthiness warn, commercial warn (pitch.sm, roll.spiral, aid.range)
+TIERS: as the user ruled
+  ok     the Cub's fin at 30 %: yaw.Vv fail is commercial; airworthiness warn
+  ok     the design check's safe fails are a subset of the old fails (yaw.Vv)
+  ok     D3: the elevator at the forward CG and the flare are commercial (the tail volumes too)
+  ok     D5: _4b's sheet (climb 5.68 m/s, take-off 1134 m) flies a circuit on floats (the hydroplane test judges the take-off), not on wheels
+PROP DISCS: every disc where it is drawn, in its own plane (LAZAIR-TWIN, 24 Nov)
+  ok     the Cub: 1 disc(s) for 1 engine(s), R 0.96 at [-1.06, 0.6, 0] pass -> aid.prop pass
+  ok     the metal Cessna: 1 disc(s) for 1 engine(s), R 0.95 at [-1.02, 0.59, 0] pass -> aid.prop pass
+  ok     the twin on floats: 2 disc(s) for 2 engine(s), port R 0.96 at [0.39, 1.19, -1.65] warn; stbd R 0.96 at [0.39, 1.19, 1.65] warn -> aid.prop warn
+  ok     the twin-boom pusher (_2): 1 disc(s) for 1 engine(s), R 0.96 at [2.51, 0.99, 0] fail -> aid.prop fail
+  ok     the Lazair: 2 disc(s) for 2 engine(s), port R 0.53 at [0.14, 1.25, -0.95] pass; stbd R 0.53 at [0.14, 1.25, 0.95] pass -> aid.prop pass
+  ok     the Minimax: 1 disc(s) for 1 engine(s), R 0.86 at [-0.64, 0.5, 0] warn -> aid.prop warn
+  ok     the Lazair: two discs, mirrored at the frame's engines (port z -0.95 at ENGL -0.95, starboard 0.95 at ENGR 0.95)
+  ok     the Lazair: each disc's radius the drawn blade's (0.53 / 0.53 m, the editor's 0.53 / 0.53)
+  ok     the Lazair: each disc square to its own thrust axis (no tilt: the y-z plane)
+  ok     the Lazair: aid.prop judges every disc (pass, pass -> pass): the port disc (the worst of 2) is 0.81 m over the ground, 0.23 m from the wing's leading edge
+  ok     the Lazair: the stance a taildragger's on its tips, the nose wheel a bumper (pass: the mains 6.87 deg; it rests on the mains and the tail's tip wheels, -0.8 deg tail-down, the nose wheel a bumper 4 cm off the ground)
+  ok     the Lazair, the nacelles 0.4 m out: the discs meet (fail) -> the discs 1.1 m apart centre to centre (now 0.8 m): each nacelle 16 cm further out, or a smaller propeller
+  ok     the Lazair, the nacelles 0.62 m out: the discs clear each other (pass the wing's leading edge, pass the wing's leading edge)
+  ok     the Minimax: one disc on the centreline at the drawn hub (x -0.64, y 0.5), its radius the drawn 0.86 m
+  ok     the Minimax as built: the prop clears (warn: the disc is 0.3 m over the ground on its three points (0.17 m tail up, level), 0.97 m from the wing's leading edge)
+  ok     the Minimax, a 1.0 m drawn propeller: pass (the disc is 0.66 m over the ground on its three points (0.53 m tail up, level), 3.95 m from the stabiliser)
+  ok     the Minimax, the drawn disc 10 cm into the ground: fail -> raise the disc 41 cm (or a smaller propeller, or longer legs)
+UI
+  ok     the quick bar: the indicators' button, no reference-cut button
+  ok     the menu carries the reference's cut
+  ok     the aids: cg, lift, thrust, floats, range, tails, prop, stance, doors
+  ok     the toggles persist (flydiy.aids)
+  ok     the key-issue card renders the remedy and the tiers (the margin and the three promoted rows: not safe to fly)
+SIM STEPS (WS-092): the build the simulation cannot step
+  ok     the PC-6, its tail oleo strokeless: 120 substeps, aid.sim pass (120 substeps per frame)
+  ok     the PC-6 as drawn: aid.sim pass, 120 substeps, tier safe
+  ok     a NaN member: aid.sim fail (1 member(s) not a number: S0BR-S0TR; the substep count is NaN: the flight would stand still)
+  ok     the sim with a NaN substep count: stats().bad true
+THRUST (TAIL-vs-THRUST, the user via A0 30 Nov): a small tail under a high thrust line warns, by name
+  ok     the Lazair: aid.thrust warn - the thrust line 0.52 m above the CG: full power at 21.5 m/s pitches the nose DOWN 586 N m, 32 % of the stick left after the approach trim (1 of the travel 1); the tail volume Vh 0.18 (under 0.3: x1.68, 53 %) - a bigger tail (Vh 0.21 or more), or the thrust line 0.13 m lower; a gentle throttle on the go-around in the meantime
+  ok     the v7 floats (Vh 0.32): aid.thrust pass - the thrust line 0.52 m above the CG: full power pitches the nose DOWN 1266 N m (41 % of the elevator at 1.3 Vs)
+  ok     the tail grown from Vh 0.18 to 0.21 (the remedy's 0.21): warn -> pass
+  ok     the moment x4: 127 % of the stick left - fail
+MOUNT (WS-068): the engine mount braced along the thrust line
+  ok     the Chinook as drawn: aid.mount pass, 25.3 % of the bearers' stiffness fore-aft (ENGL: fore-aft 25.3 %, up-down 62.4 %, sideways 12.3 %)
+  ok     the engine pair bolted to two rings (at x 2.68, 1.98)
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+
+──────── summary ────────
+AIDS      PASS   114.4 s
+total            114.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T13:27:57Z
