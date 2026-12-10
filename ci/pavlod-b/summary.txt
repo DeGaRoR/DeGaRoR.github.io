@@ -1,0 +1,5 @@
+STRIPINC NO VERDICT  no GATE line (0 of 1 shard verdicts)
+    GATE STRIPINC - build 9f551216a2bb; 23 premises strips, 23 pavement meshes, 94 objects the strips stand, 0 merged at load
+STRIPWORKER FAIL  GATE STRIPWORKER: FAIL
+    GATE STRIPWORKER
+    GATE STRIPWORKER: FAIL
