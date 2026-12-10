@@ -1,0 +1,5 @@
+job: ws181b-3 (World · water) - side worktree /workspace/wt-m5 (built), the same worktree for master FRAMECOST afterwards
+ref: 212e1e443a28b354f5c2cf4441c995dfd6872414 (claude/ws181b-drybottom-4; parent 43b09a335f75b90b321033ca52ec6fd4a6512b45); master 99a97bb1be8134d12355da5dd168d708c3c15c42
+CHROME=/opt/pw-browsers/chromium (headless, no GPU)
+start: 2026-12-10T12:34:26Z
+built commit: 912120b3f4d0195dc1f1a165973f7791dfc63429 (parent 212e1e443a28b354f5c2cf4441c995dfd6872414), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; the tip of claude/ci-results-ws181b-3-built (912120b3f)
