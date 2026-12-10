@@ -1,13 +1,14 @@
 'use strict';
 // THE STRENGTH PACKAGE, ONE ROW PER AEROPLANE (diagnostic, never to land; flydiy-notes/plans/CERT-TAXI-PROPOSAL.md section 6).
 // node tools/_diag/strength_table.js <core> <core with the twist fix> <jobs> <all | key,key | partKofN>
+// Keys: own:<the validated build>, a card's key, file:player/<x>.json or file:candidates/<x>.json (the planes a player gets ready made).
 // Columns: today | the twist fix alone | undrawn alone | both. (The taxi paths and the glass roles join when they are decided.)
 // Each: the garage's instant check (genLoadStatic), the certified wing to destruction (genFicheDestroy: the first break, the part
 // off), the first member with its role and material, and the members whose strength moves by more than 1 % from today.
 const cp = require('child_process'), path = require('path'), T = path.join(__dirname, '..');
 function one(key, f0, f1) {
   const LB = require(path.join(T, '_load_build.js')), { D } = require(path.join(T, '_bake_joined.js')).loadPanel(); let spec;
-  if (key.startsWith('own:')) spec = LB.loadValidated(key.slice(4)).spec;
+  if (key.startsWith('own:')) spec = LB.loadValidated(key.slice(4)).spec; else if (key.startsWith('file:')) spec = LB.loadBuild('builds/' + key.slice(5)).spec;
   else { const A = D.ARCHETYPES.find(x => x.key === key), s0 = D.designBake(Object.assign({}, A.sel), { cage: Object.assign({}, A.over && A.over.cage), spec: Object.assign({}, A.over && A.over.spec) }); spec = LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec; }
   const cores = [require(path.resolve(f0)), require(path.resolve(f1))]; if (!cores[0].GEN_STRENGTH || !cores[1].GEN_STRENGTH) throw new Error('a core without GEN_STRENGTH');
   const certs = [], defs = cores.map(C => C.buildGen(JSON.parse(JSON.stringify(spec)))), nb = defs[0].beams.length; if (defs[1].beams.length !== nb) throw new Error('not the same members');
@@ -30,7 +31,7 @@ function one(key, f0, f1) {
 if (process.argv[2] === '--one') { try { one(process.argv[3], process.argv[4], process.argv[5]); } catch (e) { console.log(`ROW ${process.argv[3]} | ERROR ${e.stack.split('\n').slice(0, 4).join(' / ')}`); process.exit(1); } }
 else {
   const [, , a, b, J, which] = process.argv; if (!which) { console.log('usage: strength_table.js <core> <core twist> <jobs> <all | keys | partKofN>'); process.exit(2); }
-  const { D } = require(path.join(T, '_bake_joined.js')).loadPanel(), all = Object.keys(require(path.join(T, '_load_build.js')).VALIDATED).map(k => 'own:' + k).concat(D.ARCHETYPES.map(x => x.key)), m = /^part(\d+)of(\d+)$/.exec(which);
+  const { D } = require(path.join(T, '_bake_joined.js')).loadPanel(), all = Object.keys(require(path.join(T, '_load_build.js')).VALIDATED).map(k => 'own:' + k).concat(D.ARCHETYPES.map(x => x.key)).concat(['player', 'candidates'].flatMap(d => require('fs').readdirSync(path.join(T, '..', 'builds', d)).filter(x => /.json$/.test(x) && !/^(index|buggy|roadster)/.test(x)).map(x => 'file:' + d + '/' + x))), m = /^part(\d+)of(\d+)$/.exec(which);
   const q = which === 'all' ? all.slice() : m ? all.filter((k, i) => i % +m[2] === +m[1] - 1) : which.split(','), N = q.length; let done = 0, bad = 0;
   const next = () => { const k = q.shift(); if (!k) return; const t = Date.now(), c = cp.spawn(process.execPath, ['--max-old-space-size=4096', __filename, '--one', k, path.resolve(a), path.resolve(b)], { stdio: ['ignore', 'pipe', 'pipe'] }); let o = '', e = '';
     c.stdout.on('data', x => { o += x; }); c.stderr.on('data', x => { e += x; });
