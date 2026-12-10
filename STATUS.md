@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T04:39:31Z)
+# WORKER-3 status (2026-12-10T04:39:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -121,19 +121,18 @@ Alive. This worker cannot message sessions back: this file and the result branch
   - cub_w11: rejected-takeoff at 11 s ("will not reach Vr: 0.77 m/s^2 needs 77 m more, 126 m left").
   - cub_w22_floats: rejected-takeoff at 40 s, "stuck on the hump at V=0.0 ... cannot push the hull onto the step".
   Part 1 as noted above (no w20 Pacific flight reaches its stand; c172 never departs).
-[04:39Z] pilot-thu2-b3-m started 04:39Z (claude/ci-results-pilot-thu2-b-m was not on origin).
+[04:39Z] pilot-thu2-b3-m: SKIPPED at 04:39Z, claude/ci-results-pilot-thu2-b-m exists on origin (4694d239b); nothing run.
 - Pilot (04:39Z): pilot-thu2-b3-m SKIPPED: claude/ci-results-pilot-thu2-b-m exists on origin (set b already done).
 
 ## Running now
-pilot-thu2-b3-m
+reds-quad-pair
 
 ## Queue, in run order
-1. reds-quad-pair - 21d4bc80b28eb7b18fbfb634c8e4faf27e43b060 (21d4bc80b)
-2. reds-d56-arch - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-5. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. reds-d56-arch - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+4. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -233,6 +232,7 @@ pilot-thu2-b3-m
 | afb39-r1 | 3c7f1b93d | claude/ci-results-afb39-r1 |
 | afb39-taxi | 0c01f81df | claude/ci-results-afb39-taxi |
 | pilot-thu2-b3-x | 956768327 | claude/ci-results-pilot-thu2-b3-x |
+| pilot-thu2-b3-m | 03e8b05d2 | claude/ci-results-pilot-thu2-b3-m |
 | ws170-final | cc33bfd77 | claude/ci-results-ws170-final |
 | still-framecost | d7d59410e | claude/ci-results-still-framecost |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
