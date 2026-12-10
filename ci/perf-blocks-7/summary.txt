@@ -1,0 +1,9 @@
+perf-blocks-7: tip 70c705582 (built, uncommitted); parent cfb9c1f46 (built)
+
+== step 1: node flyDiy/tools/_fades_check.js (exit 0; whole in fades.txt)
+GATE FADES
+GATE FADES: PASS
+
+== step 1: node flyDiy/tools/_stand_check.js (exit 0; whole in stand.txt)
+GATE STAND
+GATE STAND: PASS
