@@ -14,6 +14,21 @@ GATE ULTRALIGHT: PASS
 GATE SAILPLANE: PASS
 [spawn error] ETIMEDOUT after 1800000 ms
 GATE SOAR: PASS
+=== CMD 2026-12-10T12:21:36Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ARCHETYPES,NACELLE,HUB,LIGHTWING,RODROW,WATERTANK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+GATE HUB: PASS
+GATE NACELLE: PASS
+GATE LIGHTWING: PASS
+GATE RODROW: PASS
+GATE WATERTANK: PASS
+GATE ARCHETYPES: PASS
+  FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (1)
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — in-the-water
+GATE ARCHETYPES: FAIL (1)
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -22,4 +37,12 @@ ULTRALIGHT PASS
 SAILPLANE PASS
 TOW CUT | [spawn error] ETIMEDOUT after 1800000 ms
 SOAR PASS
+HUB PASS
+NACELLE PASS
+LIGHTWING PASS
+RODROW PASS
+WATERTANK PASS
+ARCHETYPES FAIL (3/4 shards: FAIL (1) FAIL (3) FAIL (1)) | FAIL   Chinook-alike: the circuit completes — rejected-takeoff
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T12:21:36Z
 BATTERY: FAIL — never deliver red.
