@@ -1,0 +1,1 @@
+STOPPED at 06:20:19Z at Pilot's request: dc3 allowed to finish (pushed when done); beaver (was running), beaverF and cub dropped - replaced by pilot-t4s2 (9e319a891).

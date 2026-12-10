@@ -1,7 +1,4 @@
-
-== beaver.log
-
-== dc3.log
-
-== stearman.log
-
+dc3 FAIL (2)
+      FAIL A dc3 from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (4.03 m, 1.7 deg, 120 s, STOP)
+      FAIL A dc3 from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (2.56 m, 0.6 deg, 120 s, STOP)
+stearman PASS

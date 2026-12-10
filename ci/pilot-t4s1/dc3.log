@@ -786,3 +786,65 @@ $ node tools/_tdline_check.js --show --trace --only=dc3   (2026-12-10T06:09:53Z,
     B dc3 w15 8 6.0 s  e 166  cr -0.3  s -205.3  thr 1.00 de 0.00 dr 1.00 br 0.0 0.65  tw 1 58
     B dc3 w15 8 6.5 s  e 161  cr -0.2  s -205.9  thr 1.00 de 0.00 dr 1.00 br 0.0 0.46  tw 1 66
     B dc3 w15 8 7.0 s  e 154  cr -0.1  s -206.5  thr 0.00 de 0.00 dr 1.00 br 0.6 0.29  tw 1 68
+    B dc3 w15 8 7.5 s  e 146  cr -0.0  s -207.1  thr 1.00 de 0.00 dr 1.00 br 0.0 0.18  tw 1 71
+    B dc3 w15 8 8.0 s  e 137  cr 0.2  s -207.7  thr 1.00 de 0.00 dr 1.00 br 0.0 0.09  tw 1 72
+    B dc3 w15 8 8.5 s  e 128  cr 0.5  s -208.2  thr 1.00 de 0.00 dr 1.00 br 0.0 0.09  tw 1 72
+    B dc3 w15 8 9.0 s  e 119  cr 0.8  s -208.7  thr 0.00 de 0.00 dr 1.00 br 0.6 0.05  tw 1 74
+    B dc3 w15 8 9.5 s  e 110  cr 1.2  s -209.1  thr 1.00 de 0.00 dr 1.00 br 0.0 0.07  tw 1 72
+    B dc3 w15 8 10.0 s  e 101  cr 1.7  s -209.5  thr 0.00 de 0.00 dr 1.00 br 0.6 0.06  tw 1 73
+    B dc3 w15 8 10.5 s  e 92  cr 2.2  s -209.7  thr 0.00 de 0.00 dr 1.00 br 0.6 0.08  tw 1 72
+    B dc3 w15 8 11.0 s  e 83  cr 2.8  s -209.9  thr 1.00 de 0.00 dr 1.00 br 0.0 0.08  tw 1 72
+    B dc3 w15 8 11.5 s  e 75  cr 3.4  s -210.0  thr 0.00 de 0.00 dr 1.00 br 0.6 0.10  tw 1 72
+    B dc3 w15 8 12.0 s  e 66  cr 4.0  s -210.0  thr 1.00 de 0.00 dr 1.00 br 0.0 0.10  tw 1 71
+    B dc3 w15 8 12.5 s  e 57  cr 4.6  s -209.9  thr 1.00 de 0.00 dr 1.00 br 0.0 0.12  tw 1 73
+    B dc3 w15 8 13.0 s  e 49  cr 5.2  s -209.7  thr 1.00 de 0.00 dr 1.00 br 0.0 0.12  tw 1 70
+    B dc3 w15 8 13.5 s  e 40  cr 5.7  s -209.5  thr 0.00 de 0.00 dr 1.00 br 0.6 0.13  tw 1 71
+    B dc3 w15 8 14.0 s  e 32  cr 6.2  s -209.1  thr 0.00 de 0.00 dr 1.00 br 0.6 0.13  tw 1 71
+    B dc3 w15 8 14.5 s  e 23  cr 6.6  s -208.7  thr 0.00 de 0.00 dr 0.89 br 0.3 0.01  tw 1 74
+    B dc3 w15 8 15.0 s  e 16  cr 6.9  s -208.5  thr 0.00 de 0.00 dr 0.60 br 0.3 -0.12  tw 1 77
+    B dc3 HOME 9 0.0 s  e -175  cr 0.5  s -576.2  thr 0.34 de 0.00 dr -0.02 br 0.0 0.80  tw 1 0
+    B dc3 HOME 9 0.5 s  e -175  cr 0.5  s -576.1  thr 0.28 de 0.00 dr -0.64 br 0.0 -0.80  tw 1 0
+    B dc3 HOME 9 1.0 s  e -174  cr 0.5  s -576.2  thr 0.35 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 0
+    B dc3 HOME 9 1.5 s  e -174  cr 0.5  s -576.2  thr 0.43 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 0
+    B dc3 HOME 9 2.0 s  e -174  cr 0.5  s -576.2  thr 0.50 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 0
+    B dc3 HOME 9 2.5 s  e -174  cr 0.5  s -576.2  thr 0.58 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 0
+    B dc3 HOME 9 3.0 s  e -174  cr 0.5  s -576.2  thr 0.65 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 0
+    B dc3 HOME 9 3.5 s  e -174  cr 0.5  s -576.2  thr 0.73 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 0
+    B dc3 HOME 9 4.0 s  e -174  cr 0.5  s -576.3  thr 0.80 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -1
+    B dc3 HOME 9 4.5 s  e -174  cr 0.5  s -576.5  thr 0.88 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -7
+    B dc3 HOME 9 5.0 s  e -174  cr 0.4  s -576.9  thr 0.95 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -16
+    B dc3 HOME 9 5.5 s  e -172  cr 0.4  s -577.5  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -32
+    B dc3 HOME 9 6.0 s  e -170  cr 0.3  s -578.1  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -47
+    B dc3 HOME 9 6.5 s  e -165  cr 0.3  s -578.7  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.59  tw 1 -59
+    B dc3 HOME 9 7.0 s  e -159  cr 0.3  s -579.3  thr 0.00 de 0.00 dr -1.00 br 0.6 -0.39  tw 1 -67
+    B dc3 HOME 9 7.5 s  e -152  cr 0.2  s -579.9  thr 0.00 de 0.00 dr -1.00 br 0.6 -0.24  tw 1 -69
+    B dc3 HOME 9 8.0 s  e -144  cr 0.0  s -580.5  thr 0.00 de 0.00 dr -1.00 br 0.6 -0.16  tw 1 -71
+    B dc3 HOME 9 8.5 s  e -135  cr -0.2  s -581.0  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.13  tw 1 -72
+    B dc3 HOME 9 9.0 s  e -126  cr -0.5  s -581.6  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.11  tw 1 -72
+    B dc3 HOME 9 9.5 s  e -118  cr -0.9  s -582.0  thr 0.00 de 0.00 dr -1.00 br 0.6 -0.09  tw 1 -73
+    B dc3 HOME 9 10.0 s  e -109  cr -1.3  s -582.4  thr 0.00 de 0.00 dr -1.00 br 0.6 -0.08  tw 1 -72
+    B dc3 HOME 9 10.5 s  e -100  cr -1.8  s -582.8  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.08  tw 1 -73
+    B dc3 HOME 9 11.0 s  e -91  cr -2.3  s -583.0  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.07  tw 1 -72
+    B dc3 HOME 9 11.5 s  e -82  cr -2.9  s -583.2  thr 0.00 de 0.00 dr -1.00 br 0.6 -0.06  tw 1 -73
+    B dc3 HOME 9 12.0 s  e -73  cr -3.5  s -583.3  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.05  tw 1 -73
+    B dc3 HOME 9 12.5 s  e -64  cr -4.1  s -583.3  thr 0.00 de 0.00 dr -1.00 br 0.6 -0.04  tw 1 -73
+    B dc3 HOME 9 13.0 s  e -54  cr -4.7  s -583.2  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.03  tw 1 -73
+    B dc3 HOME 9 13.5 s  e -45  cr -5.3  s -583.0  thr 0.00 de 0.00 dr -1.00 br 0.6 -0.02  tw 1 -73
+    B dc3 HOME 9 14.0 s  e -35  cr -5.8  s -582.7  thr 1.00 de 0.00 dr -1.00 br 0.0 -0.01  tw 1 -73
+    B dc3 HOME 9 14.5 s  e -26  cr -6.2  s -582.3  thr 0.00 de 0.00 dr -1.00 br 0.3 0.01  tw 1 -74
+    B dc3 HOME 9 15.0 s  e -17  cr -6.6  s -582.1  thr 0.00 de 0.00 dr -0.65 br 0.3 0.24  tw 1 -81
+       B dc3 HOME right: round in 15.3 s, 8.5 m
+       B dc3 w3 left: round in 14.2 s, 9.5 m
+       B dc3 w15 right: round in 15.4 s, 9.2 m
+       B dc3 HOME left: round in 15.6 s, 9.3 m
+       B dc3 w3 right: round in 14.7 s, 9.6 m
+       B dc3 w15 left: round in 15.0 s, 9.7 m
+       B dc3 HOME right: round in 15.2 s, 8.5 m
+       B dc3 w3 left: round in 13.3 s, 9.0 m
+       B dc3 w15 right: round in 15.5 s, 9.4 m
+       B dc3 HOME left: round in 15.4 s, 9.3 m
+  ok   B dc3: 10 of 10 turns on the spot, within 14.9 m of where it stood  (10 of 10; worst 9.7 m; left 5/5, right 5/5)
+  ok   B dc3: no damage in the turns
+  ok   B dc3: both ways round were flown
+GATE TDLINE: FAIL (2)
+===== EXIT 1 2026-12-10T06:20:55Z
