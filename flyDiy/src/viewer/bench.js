@@ -296,7 +296,7 @@ function benchHydroVerdict(r) {
   const off = !!r.lift && !r.bad;
   if (r.bad) why.push('the simulation diverged on the water');   // G1800
   if (A && A.reserve < 1.8) { why.push('the floats are UNDERSIZED: the pair displaces ' + benchNum(A.reserve, 2) + ' x the weight (1.8 needed)'); fix.push('a bigger float — the catalogue puts ' + benchNum(A.grossKg, 0) + ' kg on the ' + A.recommend); }
-  if (!off && r.hump.R >= 0.8 * r.TW) { why.push('the hump costs R/W ' + benchNum(r.hump.R, 2) + ' at ' + benchNum(r.hump.V * 3.6, 0) + ' km/h against ' + benchNum(r.TW, 2) + ' of thrust — no margin to climb it'); fix.push('more thrust or less weight over the hump: a coarser propeller, a bigger engine, fuel off'); }
+  if (!off && r.hump.R >= 0.8 * r.TW) { why.push('the hump costs R/W ' + benchNum(r.hump.R, 2) + ' at ' + benchNum(r.hump.V * 3.6, 0) + ' km/h against ' + benchNum(r.TW, 2) + ' of thrust — no margin to climb it'); fix.push('more thrust or less weight over the hump: a finer propeller pitch (seaplane is the finest), a bigger engine, fuel off'); }
   if (!off && A && A.narrow) { why.push('the floats are NARROW for the weight (' + A.line.replace(/^.*NARROW: /, '') + ')'); fix.push('the catalogue' + String.fromCharCode(39) + 's row for ' + benchNum(A.grossKg, 0) + ' kg is the ' + A.recommend); }
   if (!off && r.ventMax < 0.5) { why.push('the step never ventilated (air ' + benchNum(r.airMax, 2) + '): the chine sits too deep'); fix.push('a wider or longer float, or less weight — the chine must ride within the step\'s height of the surface'); }
   if (!off && r.trimMax > 14) { why.push('the trim ran to ' + benchNum(r.trimMax, 0) + '° nose-up'); fix.push('the step further aft under the CG, or less back-stick'); }
@@ -485,7 +485,7 @@ const BENCH_TESTS = [
       if (!flies) key.unshift({ id: 'shake.circuit', tier: 'safe', level: 'fail', title: 'Cannot fly a circuit',
         what: (CI.why.join('; ') || 'climb or field length') + (floats ? ' (the bar: a climb of 0.3 m/s or more; the take-off is the hydroplane test\'s)'
                                                                    : ' (the bar: a climb of 0.3 m/s or more, a take-off within 1100 m)'),
-        remedy: 'power against weight: a bigger engine, a coarser propeller, less structure, or more wing area' });
+        remedy: 'power against weight: a bigger engine, a finer propeller pitch, less structure, or more wing area' });
       // THE COMMERCIAL CERTIFICATE's data (Game reads it through BENCH_STATE().comm, which adds the airworthiness): its
       // verdict over every row (a fail of either tier fails it; a circuit it cannot fly too), the counts, and the ids
       const comm = TI ? { verdict: !flies ? 'fail' : TI.comm, n: TI.commFail.length + (flies ? 0 : 1), warn: TI.warns.length,
@@ -503,8 +503,8 @@ const BENCH_TESTS = [
               benchNum(s.climbRate, 2) + ' m/s climb · ' +
               (floats ? benchNum(s.TORun, 0) + ' m take-off (land estimate; on floats the hydroplane test decides)' : benchNum(s.TORun, 0) + ' m take-off'),
         why: why.join('; '),
-        fix: !flies ? 'power against weight: a bigger engine, a coarser '
-           + 'propeller, less structure, or more wing area. The plaque\'s rows say which.'
+        fix: !flies ? 'power against weight: a bigger engine, a finer '
+           + 'propeller pitch, less structure, or more wing area. The plaque\'s rows say which.'
            : dFail.map(r => r.fix).filter(Boolean).join('; '),
         fills: 'plaque',
         // G208: THE TRIM ADVISOR's first reading — the tunnel's stabiliser
