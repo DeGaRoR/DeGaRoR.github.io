@@ -3,3 +3,4 @@ ref: 1d4961af796811c94254d5555e55f99596071dbf (claude/ws181b-drybottom-2)
 built commit: 5f902d317b5eff342e1b2bb950581968728520b0 (parent 1d4961af796811c94254d5555e55f99596071dbf), the tip of claude/ci-results-ws181b-1-built
 gates one at a time: node flyDiy/tools/run_gates.js --no-build --only=<ID>, a push after each; no source or gate file changed
 start: 2026-12-10T07:38:38Z
+end: 2026-12-10T07:41:41Z; tree after: 0 changed files
