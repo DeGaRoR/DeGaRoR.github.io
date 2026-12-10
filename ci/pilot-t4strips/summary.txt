@@ -1,4 +1,21 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-10T10:33:45Z: git show 78778e52834e1ac1a29f2fb2e268f69081bfe8ce:flyDiy/tools/flight_core.js > /tmp/core_m.js && echo "core_m.js $(wc -c < /tmp/core_m.js) bytes" && xargs -P 4 -L 1 /tmp/claude-0/s/347597138356/scratchpad/q/b9_pilot-t4strips.run.sh < /tmp/claude-0/s/347597138356/scratchpad/q/b9_pilot-t4strips.list; echo 'all 18 processes ended'; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t4strips
+=== CMD exit=0 2026-12-10T11:13:30Z
 
-# parsed table (ID STATUS | first failing line)
+# 18 processes (9 cases x master m / new p9), 4 at a time, no time limit; each has its own log ci/pilot-t4strips/<n>_<tag>_<plane>_<strip>_way<dir>.log and its own folder out/<same>/ for the S3_*.json it writes (the two directions of one strip would overwrite each other's file in one folder)
+01_m_jodel_mt_strip_way1: EXIT 0 after 784 s, 2 lines, json: S3_m_jodel_8_250_mt_strip.json 
+02_p9_jodel_mt_strip_way1: EXIT 0 after 767 s, 2 lines, json: S3_p9_jodel_8_250_mt_strip.json 
+03_m_jodel_mt_strip_way-1: EXIT 0 after 759 s, 2 lines, json: S3_m_jodel_8_250_mt_strip.json 
+04_p9_jodel_mt_strip_way-1: EXIT 0 after 763 s, 2 lines, json: S3_p9_jodel_8_250_mt_strip.json 
+05_m_jodel_w4_way1: EXIT 0 after 712 s, 2 lines, json: S3_m_jodel_8_250_w4.json 
+06_p9_jodel_w4_way1: EXIT 0 after 737 s, 2 lines, json: S3_p9_jodel_8_250_w4.json 
+07_m_jodel_w4_way-1: EXIT 0 after 596 s, 2 lines, json: S3_m_jodel_8_250_w4.json 
+08_p9_jodel_w4_way-1: EXIT 0 after 146 s, 2 lines, json: S3_p9_jodel_8_250_w4.json 
+09_m_pc6_mn_strip_way1: EXIT 0 after 286 s, 2 lines, json: S3_m_pc6_8_250_mn_strip.json 
+10_p9_pc6_mn_strip_way1: EXIT 0 after 278 s, 2 lines, json: S3_p9_pc6_8_250_mn_strip.json 
+11_m_pc6_mn_strip_way-1: EXIT 0 after 126 s, 2 lines, json: S3_m_pc6_8_250_mn_strip.json 
+12_p9_pc6_mn_strip_way-1: EXIT 0 after 113 s, 2 lines, json: S3_p9_pc6_8_250_mn_strip.json 
+13_m_pc6_tw_ski_way1: EXIT 0 after 246 s, 2 lines, json: S3_m_pc6_8_250_tw_ski.json 
+14_p9_pc6_tw_ski_way1: EXIT 0 after 131 s, 2 lines, json: S3_p9_pc6_8_250_tw_ski.json 
+15_m_pc6_tw_ski_way-1: EXIT 0 after 371 s, 2 lines, json: S3_m_pc6_8_250_tw_ski.json 
+16_p9_pc6_tw_ski_way-1: EXIT 0 after 117 s, 2 lines, json: S3_p9_pc6_8_250_tw_ski.json 
+17_m_jodel_w16_way-1: EXIT 0 after 742 s, 2 lines, json: S3_m_jodel_8_250_w16.json 
+18_p9_jodel_w16_way-1: EXIT 0 after 615 s, 2 lines, json: S3_p9_jodel_8_250_w16.json 
