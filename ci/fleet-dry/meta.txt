@@ -2,3 +2,4 @@ job: fleet-dry (Planes · fleet fixes; GPU-slot try-out) - side worktree /worksp
 ref: 5d608b74aa00a5624fd55ffeca1506804909816d (parent 99a97bb1be8134d12355da5dd168d708c3c15c42)
 browser: CHROME=/opt/pw-browsers/chromium (the job's glob /opt/pw-browsers/chromium-*/chrome-linux/chrome matches nothing here; this is playwright's headless Chromium, software GL); my limit 4800 s
 start: 2026-12-10T13:19:00Z; load 4.44 4.25 5.21
+end: 2026-12-10T13:32:34Z

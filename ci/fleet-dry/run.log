@@ -12,3 +12,6 @@ $ cd flyDiy && CHROME=/opt/pw-browsers/chromium node --max-old-space-size=4096 t
 [13:23:27] waiting for the flight {"st":"loading","cls":"fl2 mode-ws","t":0,"rec":false,"over":false,"err":null,"tb":null,"n":0,"last":null}
 [13:24:29] waiting for the flight {"st":"loading","cls":"fl2 mode-ws","t":0,"rec":false,"over":false,"err":null,"tb":null,"n":0,"last":null}
 [13:28:55] waiting for the flight {"st":"loading","cls":"fl2 mode-ws","t":0,"rec":false,"over":false,"err":null,"tb":null,"n":0,"last":null}
+FAILED page_rig: a page call took over 150 s: Promise.resolve(({ st: BOOT.state, cls: document.body.className.slice(0, 120), t
+ENDED BAD 794 s, page errors 0
+===== EXIT 1 2026-12-10T13:32:24Z

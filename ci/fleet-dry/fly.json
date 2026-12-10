@@ -4,7 +4,11 @@
  "list": "102",
  "soft": true,
  "short": true,
- "runs": [],
+ "runs": [
+  {
+   "mode": "steer"
+  }
+ ],
  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
  "bootS": 144,
  "tile": "#102BeaverF-PGAROriginalLoadFiche",
@@ -31,5 +35,9 @@
   },
   "name": "Beaver",
   "reg": "F-PGAR"
- }
+ },
+ "pressed": "edRoll: Fly",
+ "error": "page_rig: a page call took over 150 s: Promise.resolve(({ st: BOOT.state, cls: document.body.className.slice(0, 120), t",
+ "errors": [],
+ "secs": 794
 }
