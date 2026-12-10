@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T11:20:51Z)
+# WORKER-3 status (2026-12-10T11:20:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -192,7 +192,7 @@ afb39-pave-m next.
 [11:13Z] * Perf Lead: perf-blocks-5 PUSHED 11:13:40Z (claude/ci-results-perf-blocks-5), tip c88819b98 built: GATE COVER: PASS, GATE COVERGROW: PASS, GATE COVERBLOCKS: FAIL (1) - "FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without)". No parent run: COVERBLOCKS is not registered on cfb9c1f46.
 [11:17Z] * Perf Lead: perf-blocks-6 STARTED 11:17:13Z out of band (perf first) on ab2ca83da, built (build exit 0). Step 1 (_coverblocks_check.js --rows 4,8) exit 0, pushed 11:17:39Z as rows4_8.txt; step 2 (COVER,COVERGROW,COVERBLOCKS, --jobs=3) running.
 [11:17Z] * Planes · fleet fixes: fleet-beaver-w3 QUEUED (cb30fd84f, no build, the exact cmd). It runs ahead of the master baseline, but after the 11 jobs already waiting (afb39-r5 running, then reds-d56-3, deform-ens-nov17, garage-livery10-pack, planes-arch-join, reds-ret-1, reds-d56-3b, reds-caravan-after, planes-trike-drop, float-tow, float-chooser): other lanes go in arrival order, only A0 can move a job ahead.
-[11:20Z] * World · map reds: afb39-r5 step 1 PUSHED 11:20:45Z: all seven cooks and builds exit 0. changed.txt: 11 added, 9 modified, 11 deleted (7 of them built files, listed only, not copied); tree/ holds 14 files. Step 2 (your four loopprobe flights) running.
+[11:20Z] * World · map reds: afb39-r5 step 1 PUSHED 11:20:45Z: all seven cooks and builds exit 0. changed.txt: 10 added, 4 modified, 10 deleted, plus 7 built files listed only, not copied; tree/ holds 14 files. Step 2 (your four loopprobe flights) running.
 
 ## Running now
 afb39-r5
