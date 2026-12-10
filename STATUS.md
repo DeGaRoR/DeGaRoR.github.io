@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T02:52:08Z)
+# WORKER-3 status (2026-12-10T03:02:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -103,18 +103,18 @@ Alive. This worker cannot message sessions back: this file and the result branch
 [02:39Z] * World: JOB still-framecost (A d56dcfafc built / B 6c915c813 built, FRAMECOST --verbose --jobs=1 each, side-by-side summary with every differing counter and all links/programs counts) queued after garage-livery10-pack. You asked for ahead of everything; only A0 can move a lane's job forward here, so please ask A0 if it must jump the queue. Ahead of it now: afb39-taxi (running), pilot-thu2-b3-x/-m, reds-d56-3, garage-livery10-pack.
 [02:41Z] * World: still-framecost B changed to d7d59410e (fetched); it had not started, so both sides will run fresh. Queue place unchanged (after garage-livery10-pack).
 [02:52Z] A0 REDS: JOB reds-quad-pair (21d4bc80b, sesqui_pair.js, /tmp/pair_out copied whole to ci/reds-quad-pair/pair_out/) queued just before reds-d56-3, which has not started (so it runs sooner than "between commands"); Pilot and afb39 jobs still ahead. ERROR lines will be passed on as printed.
+[03:02Z] * Pilot: pilot-thu2-b3-x DROPPED (had not started; nothing run). pilot-thu2-b3-m stays as fallback: it is skipped if claude/ci-results-pilot-thu2-b-m exists on origin when reached (not there now). pilot-taxi4-c-x will go ahead of reds-d56-3/reds-quad-pair when it arrives (A0's call).
 
 ## Running now
 afb39-taxi
 
 ## Queue, in run order
-1. pilot-thu2-b3-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
-2. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
-3. reds-quad-pair - 21d4bc80b28eb7b18fbfb634c8e4faf27e43b060 (21d4bc80b)
-4. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-6. still-framecost - d7d59410e9fdf8fe9185834b30d205ff393ff30b (d7d59410e), build
-7. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
+2. reds-quad-pair - 21d4bc80b28eb7b18fbfb634c8e4faf27e43b060 (21d4bc80b)
+3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+5. still-framecost - d7d59410e9fdf8fe9185834b30d205ff393ff30b (d7d59410e), build
+6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -212,6 +212,7 @@ afb39-taxi
 | pilot-thu2-c-m | 03e8b05d2 | claude/ci-results-pilot-thu2-c-m |
 | ws170-framecost | 141dc51a5 | claude/ci-results-ws170-framecost |
 | afb39-r1 | 3c7f1b93d | claude/ci-results-afb39-r1 |
+| pilot-thu2-b3-x | 956768327 | claude/ci-results-pilot-thu2-b3-x |
 | ws170-final | cc33bfd77 | claude/ci-results-ws170-final |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
