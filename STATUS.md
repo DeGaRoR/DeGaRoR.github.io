@@ -1,17 +1,15 @@
-# WORKER-2 status, 2026-12-10 14:55Z
+# WORKER-2 status, 2026-12-10 14:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
-- **garage-cert-reload**, started 14:28Z: PARTIAL at 2026-12-10T14:36:28Z: 'first reload' is done
 - **a0-163**, started 14:43Z: BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; FRAMECOST FAIL (3)  (EXIT 1); COVER PASS; COVERGROW PASS
 
 ## Waiting beside the queue (side worktrees)
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after pilot-t11-b; no new queue job beside.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
-- garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
 - perf-blocks-9 (Perf Lead, cover fix) DONE 14:55Z on cb137a265: ROUNDTRIP FAIL (3), DMGSCAR FAIL (2 of 111); these stand for a0-163 (left out there)
 - ORDER (A0 Integration, ~14:40Z; credits until Sat 18:00Z): run ONLY (1) Assist + Perf Lead landing jobs (2) Pilot's taxi-4 set on 276b2d919 (3) Garage, rocks & ground, Planes' Archaeopteryx tow fix for Friday. Everything else PAUSED (kept, not started).
 - PAUSED (runners kept in the scratchpad, restartable): bench-sweep, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
@@ -40,6 +38,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | garage-instant-sit-4 14:40:23 |  | dropped |  |
 | garage-instant-sit-4 | 14:41 | stopped |  |
 | perf-blocks-9 | 14:55 | end | ROUNDTRIP: GATE ROUNDTRIP: FAIL (3)  ===== EXIT 1 2026-12-10T14:53:38Z; DMGSCAR: GATE DMGSCAR: FAIL (2 of 111)  ===== EXIT 1 2026-12-10T14:55:26Z |
+| garage-cert-reload | 14:57 | end |  |
 | a0-163a | 14:22 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; STOL PASS; _arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0 |
 | a0-ventral 13:53:03 |  | dropped |  |
 | reds-certkeys-fri | 14:28 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 3; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
