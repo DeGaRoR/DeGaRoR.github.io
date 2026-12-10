@@ -118,6 +118,7 @@ GATE CONTACT: FAIL
   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4991284 (patch 1264048, pavement 3719044, tier 8192))
 GATE TERRAINMATCH: FAIL
 GATE PARKED: PASS
+=== CMD 2026-12-10T07:17:49Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/taxi_census.js --seeds none > census.log 2>&1; echo "=== taxi_census exit=$?"; tail -30 census.log; cp -p census.log ../ci/afb39-r3/census.log ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
 
 # parsed table (ID STATUS | first failing line)
 MAPBAKE PASS
@@ -168,3 +169,4 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T07:02:14Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T07:17:49Z
