@@ -7,7 +7,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **reds-certkeys-fri**, started 13:45Z: PARTIAL at 2026-12-10T14:15:34Z (still running); KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1
-- **a0-163a**, started 14:08Z: BUILT PASS; COMMITHYGIENE PASS; BUILD PASS
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -23,7 +22,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - ORDER until Fri 10:00 (A0 Integration): 1 Assist landings + Perf Lead ROUNDTRIP/DMGSCAR (cover fix) 2 reds-certkeys-fri 3 Pilot's taxi-4 set (~17:00Z, next after the running job) 4 the rest as queued; bench-sweep and the baseline after taxi-4
 - garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
 - a0-ventral (A0 Assist): CANCELLED by its sender before it started; nothing run, nothing pushed. Keeping a slot free for tonight's landing job (~16:00Z)
-- a0-163a (A0 Assist, tonight's landing, by 15:30Z): side job in wt-gis; built -> claude/ci-results-a0-163a-built; BUILT COMMITHYGIENE BUILD STOL + _arch_check --only=none; a red re-run on master 848483c98 in wt-m5
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -49,6 +47,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-163a | 14:22 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; STOL PASS; _arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0 |
 | a0-ventral 13:53:03 |  | dropped |  |
 | fleet-dry-2 | 14:04 | end | _scratch_fly102.js exit 0 2026-12-10T14:04:37Z (a scratch script, no GATE line); complete: ENDED OK seen; files from ../../fleet-dry-2: 14 |
 | fleet-dry retry |  | dropped |  |
