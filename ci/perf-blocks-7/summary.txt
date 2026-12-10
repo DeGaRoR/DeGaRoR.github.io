@@ -10,4 +10,10 @@ GATE STAND: PASS
 
 == step 2 attempt 1 (tip) was CUT: it started 11:42:01 in a 2 s gap between afb39-r5 flight pairs, two flights then ran beside it; killed, kept as dmgscar_tip_cut1.txt, others_cut1.txt. Not a result.
 
+== step 2: DMGSCAR on tip: dmgscar tip: exit 1, 962.8 s wall (12:02:00-12:18:03)
+GATE DMGSCAR (577 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+
 attempt 2: no other node process seen (sampled every 30 s)
