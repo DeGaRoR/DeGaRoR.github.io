@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T04:03:34Z)
+# WORKER-3 status (2026-12-10T04:27:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -109,6 +109,12 @@ Alive. This worker cannot message sessions back: this file and the result branch
 [03:58Z] A0 REDS: JOB reds-caravan (A 907ed3715 built in its own command, nothing committed: cmdA1-3; then B d56dcfafc in a separate worktree: cmdB1; partial push after each, full logs) queued right after reds-d56-arch. Pilot/afb39 jobs still ahead.
 [03:59Z] A0 REDS: reds-caravan HELD (had not started; nothing run), taken out of the queue until its replacement pair arrives. reds-quad-pair, reds-d56-arch and reds-d56-3 stay as queued.
 [04:03Z] * World: still-framecost DROPPED (had not started; nothing run, nothing pushed).
+[04:27Z] * World · map reds: afb39-taxi part 1 (6 Pacific flights, w20->w20 jolene, --stand --taxi-in, 0c01f81df built) pushed. All exit 0, none reaches its stand:
+  - cub_w20_a / jodel_w20_a: circuit flown, taxi-in 1356 m, 174 deg pivot at ~724 s, taxi-timeout (497 s) -> stopped 367 m from the stand.
+  - cub_w20_b: circuit flown, taxi-in 1758 m, taxi-timeout (632 s) -> 770 m from the stand.
+  - jodel_w20_b: circuit flown, taxi-in 632 m, 93 deg pivot, taxi-timeout (523 s) -> 368 m from the stand.
+  - c172_w20_a / _b: never leave the ground: departure taxi times out, "not lined up with a run ahead (37 m off)" replan x3 -> gave-up (a) / taxi-lost (b); taxi-in NOT TAKEN.
+  Full per-flight lines in run.log; logs+csv in flights/. Part 2 (10 flights) running.
 
 ## Running now
 afb39-taxi
