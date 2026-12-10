@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:01Z
+# WORKER-2 status, 2026-12-10 13:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -26,9 +26,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 3 | fleet-save-2 | 4e19983d5 |
 | 4 | fleet-cards-4 | 6ad7e6c71 |
 | 5 | fleet-glass-roles | d46fbea42 |
-| 6 | reds-bootlift | 6b41abfec |
-| 7 | reds-jp-cap | d56dcfafc |
-| 8 | reds-d56-2 | d56dcfafc |
+| 6 | reds-d56-2 | d56dcfafc |
+| 7 | reds-bootlift | 6b41abfec |
+| 8 | reds-jp-cap | d56dcfafc |
 | 9 | reds-page-2 | 39d727578 |
 | 10 | reds-21-derived | 1cdb76c15 |
 | 11 | garage-instant-sit-4 | ea27cd0d2 |
