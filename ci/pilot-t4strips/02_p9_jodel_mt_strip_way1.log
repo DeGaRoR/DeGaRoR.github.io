@@ -1,1 +1,3 @@
 p9 jodel TORun 211 accepts w16 176, mt_strip 210, w4 216 | refuses nv_strip:strip-too-short w18:strip-too-short
+p9 jodel mt_strip 210 m landed + | ROLL never | LIFT - | over the end undefined m above the ground, dir undefined at undefined m/s | end TAXI 300   | backtrack,pivot,backtrack | 0 LINEUP > 113 STOP > 113 HOLD > 115 TAXI
+EXIT 0 after 767 s
