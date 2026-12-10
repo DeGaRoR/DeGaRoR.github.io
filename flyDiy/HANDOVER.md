@@ -321837,3 +321837,11 @@ FIX: `set()` now frees the batches right after the replant when one of `CAST_KEY
 TRAP: a new dial read by `castOf` must go into `CAST_KEYS` and into the planting list.
 THE GUARD: a shape a batch does not hold is left out, counted in `stat().noShape` and said once in the console; it should stay 0.
 GATE COVER row 20: every change of rung against a ring that began there, a half-planted cell, a crash scar, ten changes without a leak, and the fault put back. No count in FRAMECOST moved.
+
+## THE PROPELLER HINTS SAID COARSER WHERE FINER HELPS (prop-advice-1, * Planes · seaplanes, 10 Dec 2026)
+Four hints told a player short of climb or stuck at the hump to fit "a coarser propeller", which makes both worse: the bench's
+water take-off (benchHydroVerdict), its "Cannot fly a circuit" issue and fix, and the plaque's climb row. They now say "a finer
+propeller pitch", the name of the row (propeller, pitch). Text only, no number or bar moved. CHECKED ON THE MODEL FIRST
+(genShakedown, cruise / standard / climb / seaplane pitch): Cub climb 2.43 / 2.95 / 3.38 / 3.99 m/s, take-off 197 / 158 / 134 / 107 m;
+C172R 3.00 / 3.64 / 4.14 / 4.86, 490 / 407 / 355 / 290; Jodel 2.50 / 3.06 / 3.48 / 4.07, 211 / 176 / 154 / 127. At the hump: the Cub
+on the clicked floats sticks at the standard pitch and is off the water in 28.5 s on the seaplane one (one run each).
