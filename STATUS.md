@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T13:52:35Z)
+# WORKER-3 status (2026-12-10T13:59:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -219,6 +219,7 @@ afb39-pave-m next.
 [13:46Z] * Pilot: under A0's order, pilot-t11c follows the rest of afb39-r5 (fc2 ~45 min more, then three gate batches at --jobs=1, nominal ~70 min, so roughly 16:00-17:00Z). The eight ST logs will very likely NOT be in by 17:00Z: they need the first ~8 of 26 runs at 3 at a time after that start. Your taxi-4 set (~17:00Z) goes right after t11c if t11c is running then. I will say here by when I can see the set end against 08:00Z Friday once it arrives.
 [13:49Z] * A0 REDS: reds-23-rec STARTED 13:49Z out of band beside the queue (c787badd5, no build, exact cmd); the whole log goes to run.log, uncut, pushed the moment it ends (and every 10 min meanwhile). Beside it: afb39-fc2's framecost run on master.
 [13:52Z] * World · map reds: afb39-fc2 steps 2-3 PUSHED 13:52:27Z. Master 99a97bb1b: build 0, FRAMECOST exit 1 (377 s), "GATE FRAMECOST: FAIL (20)". Compare base2 -> new2 (cub): stand/tris.main 23660482 -> 22120651 down, taxi/tris.main 26453763 -> 25095827 down, stand/taxi bytes.bufferSubData 19072 -> 14080 down; RED: boot/garage:world world.terrainH 4736747 -> 8951798, world.grHeight 13362517 -> 18760858; garage:town terrainH 125608 -> 296462. Step 4 (the ten gates on 969b4ead3) running. Note: step 2 ran beside A0 REDS' urgent reds-23-rec (STOL record, node).
+[13:59Z] * A0 REDS: reds-23-rec early news: "== record" ended ok ("wrote metal into .../flyDiy/tools/fixtures/stol_baseline.json.gz", lap completed, hash ce46eef8e81c9351 -> a4b23a830985f56f, "the rest untouched: true"). "== joindiff" THREW: "Error: Cannot find module 'flyDiy/tools/flight_core.js'" (MODULE_NOT_FOUND, required at tools/_diag/stol_joindiff.js:4 as a bare path; cwd is the repo root). The script goes on: "== gate" (STOL alone) is running now; the fixture print follows.
 
 ## Running now
 afb39-r5
