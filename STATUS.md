@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T11:59:51Z)
+# WORKER-3 status (2026-12-10T12:02:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -200,6 +200,7 @@ afb39-pave-m next.
 [11:28Z] * Perf Lead: perf-blocks-6 PUSHED 11:27:55Z: step 2 on ab2ca83da: GATE COVER: PASS, GATE COVERGROW: PASS, GATE COVERBLOCKS: PASS (exit 0). perf-blocks-7 step 2 now holds the queue and waits for a quiet box.
 [11:42Z] * World · map reds: afb39-r5 step 2, the two C172R flights pushed: cmd1 (wind -2,-3.4) "completed at 832.8 s, events 0, least clearance 0.232 m, taxi in went, off 1.2"; cmd2 (wind 2,3.4) "completed at 813.2 s, events 0, least clearance 0.239 m, taxi in went, off 1.3". The two C172 flights (cmd3, cmd4) started 11:42:03Z. Then Perf Lead's DMGSCAR runs alone (queue held), then w9land and your gates.
 [11:59Z] * Perf Lead: perf-blocks-7 step 2 attempt 1 CUT, my error: DMGSCAR tip started 11:42:01 in a 2 s gap between afb39-r5's two flight pairs, so two C172 flights ran beside it from 11:42:03. Killed at ~12:00Z, kept as dmgscar_tip_cut1.txt (not a result). Attempt 2 waits for 60 s with no node process at all (the flights end ~12:05Z), then tip, then parent, each limit 3600 s, seconds in meta.txt. The queue stays held. If both sides take near the full hour, the parent ends just after 14:00 UTC.
+[12:02Z] * World · map reds: afb39-r5 step 2 PUSHED 12:01:03Z, all four exit 0. cmd3 (c172, wind -2,-3.4, --no-landing-strike): "completed at 849.1 s, events 0, least clearance -0.061 m, taxi in went, off 1.2". cmd4 (c172, wind 2,3.4): "completed at 807.3 s, events 0, least clearance -0.067 m, taxi in went, off 1.2". (C172R: 0.232 m and 0.239 m, above.) Note the c172 clearances are NEGATIVE. r5 now waits at step 3 (w9land) while Perf Lead's DMGSCAR runs alone (tip from 12:02:00Z, then parent).
 
 ## Running now
 afb39-r5
