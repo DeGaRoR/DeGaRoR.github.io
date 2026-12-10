@@ -5063,12 +5063,13 @@ function makeSim(def, world) {
           // WS-189: out through the SIDE as out of a trunk - the ground's spring on the depth behind the drawn face and its damper
           // both ways, never pulling (the woodland's KTn on the whole cell's way out, hardly damped, threw the aeroplane back at
           // three quarters of its speed). An engine's own nodes behind a nose on an obstacle are the nose's (noseIn's rule);
-          // up and down, a top ridden, as they were
+          // up and down, a top ridden, as they were - and all of it with the damage off (params.damage === false keeps its bits: with
+          // no crush and no set the harder contact gave back 4.84 of 8 m/s, the old one 1.80)
           const side = ny < 0.5 && ny > -0.5;
           if (side && NOSE && NZ.node[i] && NZ.ob[NZ.node[i] - 1] && noseArm) { if (!way) way = 3; out.obst++; continue; }
           // (No crush give-back per node here, the trunk's TK_RU: tried 10 Dec - the wall row as it was, 2.93 against 2.91 m/s, and the
           // Petrel drifting beam-on into the float put a hull node 4 cm over its deck, GATE OBSTACLE 6)
-          const fk = side ? Math.max(0, KGn[i] * _pen[3] - CGn[i] * vn) : KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
+          const fk = side && DMG_ON ? Math.max(0, KGn[i] * _pen[3] - CGn[i] * vn) : KTn[i] * L - (vn < 0 ? CTn[i] * vn : 0);
           f[i3] += fk*nx; f[i3+1] += fk*ny; f[i3+2] += fk*nz;
           cIx += fk * nx * dt; cIy += fk * ny * dt; cIz += fk * nz * dt;
           if (ny > 0.5) way = 1; else if (ny < -0.5) { if (way !== 1) way = 2; } else if (!way) way = 3;
