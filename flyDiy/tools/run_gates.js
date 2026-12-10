@@ -1296,7 +1296,7 @@ const GATES = [
   // the ground paths and a 5 % surface in 'map' (core, ~1 min); under --all the fill's own trees in the page harness per
   // variant and the circuits flown in 'map' (~20 min). WEIGHT 4, THE WHOLE POOL: its page children (up to 6 GB heap each,
   // one at a time) beside ROUNDTRIP's page and an ARCHETYPES shard took a 15 GB cloud box out of memory (measured)
-  { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, wall: 1200 },
+  { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, shards: 4, wall: 1200 },   // (AFB39: shard 0 the core and the pages, 1-3 a circuit each - the whole met the 1 800 s limit on a cloud worker)
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled

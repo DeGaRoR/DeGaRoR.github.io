@@ -90,6 +90,10 @@ if (argv[0] === '--page') {
 const C = require(path.join(T, 'flight_core.js'));
 const IN = require(path.join(T, 'island_node.js'));
 const FULL = process.env.GATES_CORE !== '1' || argv.includes('--all');
+// (AFB39, 10 Dec; A0: "the full sweep, split into parts so that it finishes ... No higher time limit". On a 4-core cloud worker the three
+// pages of 7 took 1 383 s and the circuits of 8 met the runner's 1 800 s: FOUR SHARDS - 0 the core and the pages, every strip in every
+// variant; 1, 2, 3 a circuit each. No --shard: the whole gate in one process, as before. In the core tier shard 0 is the gate)
+const SH = require('./_shard.js');
 let bad = 0;
 const check = (ok, what, detail) => { if (!ok) bad++; console.log((ok ? '  ok   ' : '  FAIL ') + what + (detail ? '  (' + detail + ')' : '')); return ok; };
 const f1 = v => (v === Infinity || v == null ? '  -  ' : v.toFixed(1).padStart(5));
@@ -97,7 +101,8 @@ const f1 = v => (v === Infinity || v == null ? '  -  ' : v.toFixed(1).padStart(5
 // THE PAGE CHILDREN FIRST (full): each is the whole page (~3.6 GB, up to a 6 GB heap), and they run before this
 // process composes its own three Jolenes, so the two never hold their memory at once (a 15 GB cloud box, measured)
 const pageRaw = {};
-if (FULL) for (const v of VARIANTS) {
+if (FULL) SH.take();   // the partition's first job: the pages, shard 0's
+if (FULL && SH.first) for (const v of VARIANTS) {
   const t0 = Date.now();
   const r = spawnSync(process.execPath, ['--max-old-space-size=6000', __filename, '--page', v], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 1800000 });
   pageRaw[v] = { line: (r.stdout || '').split('\n').filter(l => l.startsWith('PAGE ')).pop() || null, status: r.status, err: String(r.stderr || '').slice(-400), secs: (Date.now() - t0) / 1000 };
@@ -105,12 +110,17 @@ if (FULL) for (const v of VARIANTS) {
 
 const txt = fs.readFileSync(FX, 'utf8');
 const worlds = {};
-for (const v of VARIANTS) worlds[v] = IN.islandWorld('jolene', { premises: txt, rwyTrees: v });
+for (const v of SH.first ? VARIANTS : FULL ? ['map'] : []) worlds[v] = IN.islandWorld('jolene', { premises: txt, rwyTrees: v });
+const R_OF = Tr => 0.7 * Tr.s + 0.12;                                      // the solver's tree cylinder (30_solver.js)
+if (!SH.first) {   // (AFB39) shards 1-3: their circuit in 'map', and nothing else (the core tier has none: shard 0 is the gate)
+  if (FULL) flown();
+  console.log('GATE RWYTREES: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
+  process.exit(bad ? 1 : 0);
+}
 const W0 = worlds.today, O0 = W0.premises.overlay, I = W0.island, WC = I.WC;
 const land = O0.rec.layers.runways.filter(r => +r.surface !== 4);
 const HALF = Math.max(...Object.values(C.GP_PARKED_FOOT).map(f => f[0]));   // the widest parked footprint's half-span
 const widest = Object.entries(C.GP_PARKED_FOOT).find(([, f]) => f[0] === HALF)[0];
-const R_OF = Tr => 0.7 * Tr.s + 0.12;                                      // the solver's tree cylinder (30_solver.js)
 const frame = r => { const E = [Math.cos(r.hdg), Math.sin(r.hdg)]; return p => { const dx = p[0] - r.c[0], dz = p[1] - r.c[1]; return [dx * E[0] + dz * E[1], -dx * E[1] + dz * E[0]]; }; };
 
 // 1 the clearances, named, and lifted by the variant
@@ -268,7 +278,7 @@ if (FULL) {
 }
 
 // 8 the circuit flown in 'map' (full)
-if (FULL) {
+function flown() {
   const PT = require(path.join(T, 'pilot_trace.js'));
   PT.loadPanel();
   const GROUP = { DEPART: 'taxi', TAXI: 'taxi', LINEUP: 'taxi', STOP: 'taxi', HOLD: 'taxi', ROLL: 'roll', ABORT: 'roll', LIFTOFF: 'climb', PUTDOWN: 'climb', CLIMB: 'climb',
@@ -277,6 +287,7 @@ if (FULL) {
   // strip whose fans and box the map lifts nearest (its 5 % surface goes 0.4 m under). Tamgas Hill (w3) is not flown:
   // the Cub cycles taxi / hold / line-up there without taking off in every variant (measured: 'today' and 'map' alike)
   for (const [name, key, fld] of [['Cessna 172 (F-HCSN)', path.join(T, '..', 'builds', 'cessna172r_2026-11-08.json'), 'HOME'], ['Cub', 'cub', 'HOME'], ['Cub', 'cub', 'nv_strip']]) {
+    if (!SH.take()) continue;   // (AFB39) a circuit a shard
     const world = worlds.map;
     const def = C.buildGen(PT.specOf(key).spec);
     const sim = C.makeSim(def, world); sim.reset(0);
@@ -312,6 +323,7 @@ if (FULL) {
       ap.phase + ' at ' + ap.t.toFixed(0) + ' s, highest ' + aglMax.toFixed(0) + ' m over the ground, ' + ap.report.outcome + '; ' + (contact ? contact + ' contacts, first ' + contactAt : 'nearest node to a tree cylinder (below its top): ' + Object.entries(g).map(([k, m]) => k + ' ' + (m === Infinity ? 'none within 64 m' : m.toFixed(1) + ' m')).join(', ')));
   }
 }
+if (FULL) flown();   // (shard 0 takes none of them: it calls for the partition's count)
 
 // 9 A STRIP'S OWN CLEARANCE (G1385 EDITOR-VEG, core): 02/20 (w2) given `clear` - a wide one with a taper (200 m each side,
 // 500 m past the ends, +15 m a 100 m) and a narrow one (10 m, 20 m) - in a node census of the collidable trees round it,
@@ -333,7 +345,8 @@ if (FULL) {
   // (G3020 rev 28: HOME 0 / 60, w2 4 / 5, w3 6 / 150, w4 0 / 20, w8 12 / 150 - every own clear as authored)
   // (AFB-0220, 13 Nov: + xw_rough, 02/20's rough lane, side 3 / beyond 10 - authored by AFB-0220, not the user; no tree inside it either)
   // (SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w14 strip 23, its own clear as the user authored it - side 10 / beyond 150)
-  const OWN = ['HOME', 'w14', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'xw_rough'], ownNow = (env.premises || env).layers.runways.filter(q => q.clear).map(q => q.id).sort();
+  // (AFB39, 10 Dec, the user's AFB (39) save: + w9 Cove Land, side 35 / beyond 150; w14's side 10 -> 20)
+  const OWN = ['HOME', 'w14', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9', 'xw_rough'], ownNow = (env.premises || env).layers.runways.filter(q => q.clear).map(q => q.id).sort();
   const inOwn = OWN.map(id => { const q = land.find(z => z.id === id), a = W0.aerodromes.find(z => z.id === id); if (!q || !a || !a.treeClear) return id + ' none';
     const c = q.clear, Eq = [Math.cos(q.hdg), Math.sin(q.hdg)]; let n = 0;
     for (const Tr of W0.trees) { const dx = Tr.x - q.c[0], dz = Tr.z - q.c[1], u = Math.abs(dx * Eq[0] + dz * Eq[1]), v = Math.abs(-dx * Eq[1] + dz * Eq[0]);
