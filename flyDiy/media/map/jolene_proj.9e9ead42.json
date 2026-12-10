@@ -2428,8 +2428,8 @@
     "main": true,
     "p": [
      "193,619 243,704",
-     "193,619 196,619 244,700 243,704",
-     "193,619 196,619 244,700 243,704"
+     "193,619 196,620 244,700 243,704",
+     "193,619 195,619 195,620 196,620 196,621 243,700 244,700 243,704"
     ]
    },
    {
@@ -3589,9 +3589,9 @@
   }
  },
  "credit": "Jolene Island: the ground from USGS 3DEP IFSAR and ESA WorldCover; every name fictional (flyDiy/CREDITS.md)",
- "img": "media/map/jolene_map.4adfdbe0.png",
+ "img": "media/map/jolene_map.bf910cae.png",
  "imgBytes": 716581,
- "imgHash": "4adfdbe0",
+ "imgHash": "bf910cae",
  "art": {
   "img": "media/map/jolene_art.1b6f317e.jpg",
   "bytes": 936836,
