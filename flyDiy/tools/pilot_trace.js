@@ -170,7 +170,13 @@ function runTrace(o) {
   const site = o.stand && typeof C.siteOf === 'function' ? C.siteOf(from.id) : null;
   if (site && site.stand) { if (typeof sim.stance === 'function') sim.stance(); C.placeAtStand(sim, from, site.stand); }
   else if (from.id !== 'HOME' || o.world) C.placeAtAerodrome(sim, from);
+  // AFB39 (10 Dec): --taxi-in stands where the GAME stands (app.js applyRoute, G700: the wheels seated on their ground), the toe
+  // brakes held while it settles. Without it Pacific's stand (3.7 % down, its declared height 22 cm up) dropped the C172 onto its
+  // own propeller: the engine stopped before the first metre. The older --stand runs keep their datum
+  const seatTI = !!(o.taxiIn && site && site.stand && typeof C.seatOnGround === 'function');
+  if (seatTI) { C.seatOnGround(sim, (x, z) => world.terrainH(x, z), def.refs); sim.ctl.brake = 1; }
   for (let i = 0; i < 600; i++) sim.step(1 / 60);
+  if (seatTI) sim.ctl.brake = 0;
   // the machine sheet (P0.4): the shakedown handed lazily (2 s, once), the ladder flag on request
   let shk = null;
   // G2085 (PILOT-PERSONA): --profile <name | JSON> - the personality the pilot flies (43 PILOT_PROFILES; 'expert' = none)
