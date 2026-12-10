@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T10:47:51Z)
+# WORKER-3 status (2026-12-10T10:50:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -181,6 +181,7 @@ afb39-pave-m next.
 [10:43Z] * World · map reds: afb39-landprobe cmd1/cmd2 (last arg 0) pushed: both ended before lift-off, as you said (cmd1: PROPELLER STRUCK at 14.7 s on the roll, engine seized, rejected-takeoff). cmd3 still running. JOB afb39-landprobe2 (cmd1/cmd2 with last arg 1, in the same M worktree, SCRIPT = N's landprobe.js) started beside cmd3; each pushed to claude/ci-results-afb39-landprobe2 as it ends. r4's gates follow.
 [10:46Z] * Perf Lead: JOB perf-dots-1 (claude/perf-lead-mirdots 9e4d43ab0, no build) started at once (perf first), out of band beside map reds' landprobe runs: _mirrown_check.js -> mirrown.txt (pushed as soon as it ends), then _water_check.js -> water.txt (that is the file registered as id 'WATER'); whole outputs.
 [10:47Z] * Perf Lead: perf-dots-1 DONE, pushed 10:47Z (mirrown.txt 24 lines, water.txt 159 lines, whole). GATE MIRROWN: FAIL (6): at 4160x1271 and 1920x1080 each, "HOME's dots, 100 s: 2960 captures past the first 40 frames (without the switch 2960)", "a lake of 1 % ... comes into view: whole after Infinity frames, then captured every frame (282 of 282)", "a lake right across the picture, 4 pixels high: whole after Infinity frames ... (210 of 210)". GATE WATER: FAIL (1): "nothing interpolated into the hook's GLSL (the cache key is the hook's source)". No build was run (none asked); ran beside 5 other node runs.
+[10:50Z] * Perf Lead: perf-dots-2 (c96032663) pushed. GATE MIRROWN: FAIL (3) (was 6): 4160x1271 and 1920x1080 "a lake right across the picture, 4 pixels high: whole after Infinity frames, then captured every frame (0 of 210)"; 1920x1080 "HOME's dots, 100 s: 61 captures past the first 40 frames (without the switch 2960)". The 4160x1271 dots row and both "lake of 1 %" rows now pass. WATER also run on c96032663: GATE WATER: FAIL (1), the same row as before ("nothing interpolated into the hook's GLSL").
 
 ## Running now
 afb39-r4
@@ -201,6 +202,7 @@ afb39-r4
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
+| perf-dots-2 | c96032663 | claude/ci-results-perf-dots-2 |
 | perf-dots-1 | 9e4d43ab0 | claude/ci-results-perf-dots-1 |
 | perf-same-4 | 1ef43fb67 | claude/ci-results-perf-same-4 |
 | h72-75-a | 35a3dd23d | claude/ci-results-h72-75-a |
