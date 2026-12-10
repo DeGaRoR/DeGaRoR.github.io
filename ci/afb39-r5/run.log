@@ -68,3 +68,64 @@ LOOP c172 w20 wind 2,3.4: completed at 807.3 s, events 0, state [false,true,fals
 {"key":"builds/cessna172r_2026-11-08.json","name":"Cessna 172","from":"w9","to":"w9","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"completed","phase":"STOPPED","t":272.8,"phases":["ROLL@0","LIFTOFF@20.1","CLIMB@42.9","CROSSWIND@84.9","DOWNWIND@127","BASE@138.3","FINAL@190.5","FLARE@245","ROLLOUT@251.1","STOPPED@272.8"],"goArounds":0,"verdicts":[],"slopeRoll":null,"takeoff":{"run":291,"Vlo":28.1,"lifts":1,"qMax":7.3},"climb":{"hTurn":183.1,"vsMean":3.26},"legs":[{"name":"CROSSWIND","overshoot":7,"settleT":15.6,"rollRev":0.5},{"name":"DOWNWIND","overshoot":0,"settleT":10.4,"rollRev":0},{"name":"BASE","overshoot":80,"settleT":10.6,"rollRev":0.4}],"final":{"captureT":195.5,"aboveRms":2.2,"vRms":0.66,"vErrMean":0.08,"thrMin":0.26,"thrMax":0.48},"flare":{"entryAgl":8.42,"entryVs":-2.32,"t0":245.03333333333333,"dur":6.1},"arrivals":[{"dw":true,"dwV":37.3,"dwVoverVref":1.31,"Vbase":37.7,"baseLost":135.4,"rollOut":null,"finalLen":null,"finalT":54.6,"lineP50":1,"lineP95":5,"lowP50":1,"lowP95":5,"signedP50":-1,"flapT":12,"end":"FLARE"}],"track":{"xtRms":16.8,"n":3326},"bounces":0,"pitchMax":9.2,"taxiIn":null,"stab":{"gateH":91,"finals":1,"ga":0,"committed":null,"worst":{"vLo":0.43,"vHi":0.02,"dev":0.25,"sink":0.86,"xt":0.17}},"landing":{"sink":1.13,"V":23.7,"VoverVs":1.09,"pastAim":46,"off":-0.4,"run":240,"three":false,"drift":0.04},"activity":{"takeoff":{"s":43,"da":7,"dr":12.6,"de":4.2},"climb":{"s":42,"da":0,"dr":0,"de":1.4},"legs":{"s":42,"da":2.8,"dr":4.3,"de":1.4},"downwind":{"s":11,"da":2,"dr":2,"de":6},"base":{"s":52,"da":2.3,"dr":111.6,"de":4.6},"final":{"s":55,"da":1.1,"dr":5.5,"de":4.4},"landing":{"s":28,"da":12,"dr":4,"de":10}},"rollout":{"maxE":2.4,"zeroX":0,"maxDr":0.06,"xtEnd":0},"Vs":26.4,"VsLanding":21.8,"VAppr":28.4,"appr":{"technique":"normal","Vref":28.4,"Vbase":28.4,"gust":0,"aimIn":324,"flap":1,"len":1565.8,"surface":6,"runNeed":242,"gs":0.082,"reqGs":0.072,"gsWhy":"type","obst":{"d":100,"h":7.2}},"dep":{"technique":"normal","Vx":31.7,"runNeed":407,"len":1565.8,"surface":6},"circuit":{"hand":"left","hC":305,"join":"straight","declared":null},"mass":1068,"sheet":{"Vs":25.8,"Vs0":21.84,"Vref":28.4,"Vrot":26.1,"Vx":31.67,"Vy":36.4,"Vbg":38.67,"Vms":29.39,"Vcruise":53.4,"climbMax":3.64,"sinkMin":2.94,"LDbest":11.52,"TORun":407,"LDGrun":242.41,"mass":1069.48},"tecs":true,"path":true,"wall":226,"csv":"flights/c172r_w9.csv"}
 ##### step 6 exit: 0
 ##### step 7/10: while [ -f /tmp/claude-0/s/289104190658/scratchpad/hold_box ]; do sleep 30; done; bash /tmp/claude-0/s/289104190658/scratchpad/fc.sh; while pgrep -f '[p]b5_wrap|[p]l_wrap|[p]l_hold|[d]ots[0-9]*_wrap|[s]ame4_wrap|[l]oopprobe|[p]ilot_trace|[r]un_gates' >/dev/null; do sleep 30; done; echo "quiet from $(date -u +%T): nothing else running beside PREMCOOK,PARKED"; [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r5/.cookfail ] && { echo 'skipped: a cook failed in step 1'; mkdir -p ci/afb39-r5; exit 9; }; mkdir -p ci/afb39-r5; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=1 --only=PREMCOOK,PARKED 2>&1 | tee ../ci/afb39-r5/gates_a.log; rc=${PIPESTATUS[0]}; { echo; echo "## step 3a: PREMCOOK,PARKED on 0db174073 (--jobs=1, full rows in run.log)"; grep -E "^GATE |^\s*FAIL\b|^\s*! |ETIMEDOUT" ../ci/afb39-r5/gates_a.log; } >> ../ci/afb39-r5/summary.txt; exit $rc
+afb39-fc: FRAMECOST base d56dcfafc vs new 47158fe1d (each built in its own worktree, nothing committed)
+base build exit: 0
+base framecost exit: 1 (356 s, 12:54:47)
+new build exit: 0
+new framecost exit: 1 (421 s, 13:02:21)
+compare exit: 0
+
+== framecost_base.txt
+GATE FRAMECOST
+  FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/tris.main rose 21913010 -> 26453763 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna stand/tris.main rose 22822489 -> 23793067 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/tris.main rose 22040785 -> 26578955 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (20)
+
+== framecost_new.txt
+GATE FRAMECOST
+  FAIL cub stand/bytes.bufferSubData rose 19072 -> 25984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub stand/tris.main rose 22692000 -> 32675455 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/bytes.bufferSubData rose 19072 -> 25984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/tris.main rose 21913010 -> 35650631 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2075596
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 13189
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68851
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14602
+  FAIL cessna stand/bytes.bufferSubData rose 19072 -> 25984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/tris.main rose 22822489 -> 32808040 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/bytes.bufferSubData rose 19072 -> 25984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/tris.main rose 22040785 -> 35775823 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2214320
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 15169
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77557
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 17107
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (24)
+
+== fc_compare.txt
+
