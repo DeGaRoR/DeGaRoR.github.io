@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T04:27:41Z)
+# WORKER-3 status (2026-12-10T04:39:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -115,18 +115,24 @@ Alive. This worker cannot message sessions back: this file and the result branch
   - jodel_w20_b: circuit flown, taxi-in 632 m, 93 deg pivot, taxi-timeout (523 s) -> 368 m from the stand.
   - c172_w20_a / _b: never leave the ground: departure taxi times out, "not lined up with a run ahead (37 m off)" replan x3 -> gave-up (a) / taxi-lost (b); taxi-in NOT TAKEN.
   Full per-flight lines in run.log; logs+csv in flights/. Part 2 (10 flights) running.
+[04:39Z] * World · map reds: afb39-taxi DONE, pushed (claude/ci-results-afb39-taxi). Part 2, all exit 0:
+  - cub_HOME_a / cub_HOME_b / cub_tw_ski: flown, taxied in, stopped 1.1 / 1.1 / 1.7 m from the stand.
+  - cub_w9, w13, w14, w15, w23: completed (no stand leg); w15/w23 terrain-turn at 24-28 m after take-off; w23 slope 5.5 % at the top.
+  - cub_w11: rejected-takeoff at 11 s ("will not reach Vr: 0.77 m/s^2 needs 77 m more, 126 m left").
+  - cub_w22_floats: rejected-takeoff at 40 s, "stuck on the hump at V=0.0 ... cannot push the hull onto the step".
+  Part 1 as noted above (no w20 Pacific flight reaches its stand; c172 never departs).
+[04:39Z] pilot-thu2-b3-m started 04:39Z (claude/ci-results-pilot-thu2-b-m was not on origin).
 
 ## Running now
-afb39-taxi
+pilot-thu2-b3-m
 
 ## Queue, in run order
-1. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
-2. reds-quad-pair - 21d4bc80b28eb7b18fbfb634c8e4faf27e43b060 (21d4bc80b)
-3. reds-d56-arch - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-4. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-5. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-6. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-7. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. reds-quad-pair - 21d4bc80b28eb7b18fbfb634c8e4faf27e43b060 (21d4bc80b)
+2. reds-d56-arch - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+5. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -224,6 +230,7 @@ afb39-taxi
 | pilot-thu2-c-m | 03e8b05d2 | claude/ci-results-pilot-thu2-c-m |
 | ws170-framecost | 141dc51a5 | claude/ci-results-ws170-framecost |
 | afb39-r1 | 3c7f1b93d | claude/ci-results-afb39-r1 |
+| afb39-taxi | 0c01f81df | claude/ci-results-afb39-taxi |
 | pilot-thu2-b3-x | 956768327 | claude/ci-results-pilot-thu2-b3-x |
 | ws170-final | cc33bfd77 | claude/ci-results-ws170-final |
 | still-framecost | d7d59410e | claude/ci-results-still-framecost |
