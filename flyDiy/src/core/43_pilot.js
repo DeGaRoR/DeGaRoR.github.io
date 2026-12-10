@@ -2984,6 +2984,14 @@ function makePilot(sim, def, world, opts) {
     const taxi = (Vtgt) => {
       const brk0 = c.brake || 0;
       SV.taxi(Vtgt, taxiFF(), taxiCap());
+      // TAIL-DOWN TAXI (10 Dec, the new-aeroplane Beaver out of HOME): STOP's TAIL-DOWN BRAKING, IN THE TAXI. The governor braked it at 0.6
+      // from 8.2 m/s with the stick at 0.30: the pitch went +8.5 > 0 > -11 deg in 2 s, the propeller into the taxiway. A taildragger whose
+      // tail is coming up under the brakes (its attitude over the GROUND it stands on, led 0.35 s by its rate: at 0 deg it was already
+      // going over) eases them to 0.15 with the stick back until it is down again. Over the ground: a strip taxied downhill keeps its brakes
+      if (!trike && !sim.hydro && c.brake > 0.15) {
+        const gp = Math.atan2(world.terrainH(cg[0] + 2 * nose[0], cg[2] + 2 * nose[1]) - world.terrainH(cg[0] - 2 * nose[0], cg[2] - 2 * nose[1]), 4);
+        if (SV.th - gp + 0.35 * Math.min(0, SV.q) < (A.tailUpTh ?? 0.03)) { c.brake = 0.15; c.de = A.deBack ?? 0.8; }
+      }
       if (sim.hydro || !(Vtgt > 0.5) || brk0 > 0.01 || (c.brake || 0) > 0.01 || SV.Vg >= Vtgt) { ap.breakAwayT = 0; ap.breakAwayThr = 0; return; }
       if (SV.Vg < 0.2) ap.breakAwayT = (ap.breakAwayT || 0) + dt;
       else if (SV.Vg > 0.5) ap.breakAwayT = 0;
@@ -4339,7 +4347,10 @@ function makePilot(sim, def, world, opts) {
           const drMaxG = 0.85 - 0.40 * clamp((Vg - 6) / 4, 0, 1);
           // a long straight (a backtrack) is taxied faster; the bend ahead
           // and the stop still govern through pathSpeed
-          const vMax = !(stripRough > 0) && L.sRem > 150 && Math.abs(L.ey) < 2 ? Math.min(A.taxiVFast ?? 8, 1.6 * taxiV) : taxiV;   // (STRIP-LANE: not on a rough strip)
+          // (TAIL-DOWN TAXI: ...and a taildragger's LONG straight is one with no bend in its next 90 m. Between HOME's two bends, 30 m apart,
+          //  the Beaver opened up to 8.2 m/s and braked at 0.6 for the second one)
+          const vFast = Math.min(A.taxiVFast ?? 8, 1.6 * taxiV), bendIn = d => { const P = ap.path.pts; for (let k = L.i; k < P.length && P[k].s - P[L.i].s < d; k++) if (Math.abs(P[k].kap) * vFast * vFast > 1) return true; return false; };
+          const vMax = !(stripRough > 0) && L.sRem > 150 && Math.abs(L.ey) < 2 && (trike || !bendIn(90)) ? vFast : taxiV;   // (STRIP-LANE: not on a rough strip)
           // G630: groundSteer's gain schedule (speed, mass), and NO rate
           // term: at taxi speed the wheel steers the heading kinematically on
           // either gear, and the rate term only differentiated the contact's

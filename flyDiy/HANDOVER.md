@@ -321857,6 +321857,11 @@ look-ahead the same Beaver never left Plateau to the west). All in src/core/43_p
 - NEED-THERE. The planner's turn-round on a rough strip over 300 m reads the run it needs where HOLD will read it (runNeeded's stop is on the grade under the
   aeroplane): the Beaver lined up at Plateau first time, found 509 m ahead for 564 and turned round twice more. It also takes ROLL's own sum (over the ground, not
   capped at 0.7 of the strip): lined up and rolling, it rejected both take-offs at 7 s ('will not reach Vr') with strip unused behind it.
-GATE TDLINE (tools/_tdline_check.js, 3 shards): line-ups from 5 / 12 / 23 m, ten 180s each, the Beaver's departures from w3 and w15, flown until it lifts off whole. --trace prints the controls, --spec=FILE flies a bare spec.
+- TAIL-DOWN TAXI. The Beaver of the new-aeroplane screen went over on its nose 59 s out of HOME, on master too: up to 8.2 m/s between two bends 30 m apart, then 0.6 of brake
+  with the stick at 0.30. A taildragger's long-straight speed (8 m/s) now needs 90 m without a bend, and the taxi governor has STOP's rule: the tail coming up under the brakes
+  (attitude over the ground, led 0.35 s) eases them to 0.15 with the stick back.
+GATE TDLINE (tools/_tdline_check.js, 3 shards): line-ups from 5 / 12 / 23 m, ten 180s each, the Beaver's departures from w3 and w15 and out of HOME as the game starts it, flown until it lifts off whole. Its Beaver is the one the new-aeroplane tile makes (965 kg), built in a process of its own: never load pilot_trace's panel before _newplane_lib.init() ('not a tile, engType'). --trace prints the controls, --spec=FILE flies a bare spec.
 TRAP: the planner's, the hold's and the roll's numbers must agree, and come from the same place on the strip. TRAP: a replay that stops at ROLL has not shown a take-off. TRAP: a brake law added for TAXI also runs in every phase that engages 'TAXI' (LINEUP, the pivots).
+OWED: the roll starts with the tail wheel still ~80 deg sideways after a turn on the spot (a 17-20 deg swing in its first seconds): roll a few metres straight first. The Jodel at w16, a hilltop:
+  landed over the top it rolls to the far end to turn round and can't climb back (~16 %). The tile Beaver's line-ups at w3 and w15 east: 64-65 s.
 OWED: HOME's taxi out (the user's Beaver weaves for its first 170 m, up to 9 m off; the last bend is drawn at 12 m radius, its wheels need 15.7).

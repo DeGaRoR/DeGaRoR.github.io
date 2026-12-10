@@ -20,6 +20,11 @@
 //    all 10 round, the CG never further from where it stood than 0.6 x the circle the wheels steer (6 m at least).
 // C. END TO END, the Beaver: w3 (the way the game took) and w15 (leaving west) from where the user's landing stopped: the take-off
 //    roll begins within 2.5 m and 6 deg, no line-up over 60 s, no replan, and it ends in a take-off.
+// D. OUT OF HOME, the Beaver, the GAME's own start (_tour_lib gameHost: the stand, the page's pilot, the game's day): it taxis out and
+//    takes off whole, the propeller clear of the ground. Braked at 0.6 from 8 m/s before a bend it went over on its nose at 59 s
+//    (TAIL-DOWN TAXI, 43_pilot.js).
+// THE BEAVER is the one the new-aeroplane screen's tile makes (its choices > generate > the stance fit > the load door), built in a process
+// of its own: the screen's library loads its own garage panel.
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname;
@@ -30,13 +35,22 @@ const SH = require(path.join(T, '_shard.js'));
 const SHOW = process.argv.includes('--show');
 const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 const PLANES = [
-  ['beaver', 'card:beaver'], ['beaverF', 'builds/player/beaver_2026-12-04.json'], ['dc3', 'builds/candidates/dc3_2026-10.json'],
+  ['beaver', 'tile:beaver'], ['beaverF', 'builds/player/beaver_2026-12-04.json'], ['dc3', 'builds/candidates/dc3_2026-10.json'],
   ['pc6', 'builds/candidates/pc6_drafting_2026-11-11.json'], ['stearman', 'builds/candidates/stearman_2026-10.json'],
   ['spitfire', 'builds/player/spitfire_wip_2026-12-04.json'], ['cub', 'builds/cub_2026-09-20_corrected.json'],
   ['jodel', 'builds/jodel_2026-09-20_corrected.json'],
 ].filter(p => !ONLY.length || ONLY.includes(p[0]));
 const TRACE = process.argv.includes('--trace');   // every 0.5 s of A and B
 const SPEC = (process.argv.find(a => a.startsWith('--spec=')) || '').slice(7);
+const TILE = (process.argv.find(a => a.startsWith('--tile=')) || '').slice(7);   // (the gate's own child: the tile's spec to --out=)
+if (TILE) {
+  const NL = require(path.join(T, '_newplane_lib.js')); NL.init();
+  const NP = require(path.join(T, '_new_plane.js')), c = NP.complete(NP.fromArchetype(require(path.join(T, '_cage_design.js')).ARCHETYPES.find(q => q.key === TILE)));
+  if (c.cleared.length) throw new Error(TILE + ': not a tile, ' + c.cleared);
+  const q = NL.judge(c.choices, { hop: false, keepSpec: true }); if (!q.spec) throw new Error(TILE + ': ' + q.fails.join(' | '));
+  fs.writeFileSync(process.argv.find(a => a.startsWith('--out=')).slice(6), JSON.stringify(J.gameSpecFull({ v: q.spec.v, spec: q.spec }).spec));
+  process.exit(0);
+}
 const DAY = { wind: { kts: 8, dirDeg: 250, gust: 0.15, refH: 10, breeze: 1 } };
 let nFail = 0;
 const check = (ok, label, extra) => { if (!ok) { nFail++; console.log('  FAIL ' + label + (extra ? '  (' + extra + ')' : '')); } else if (SHOW) console.log('  ok   ' + label + (extra ? '  (' + extra + ')' : '')); return ok; };
@@ -48,11 +62,10 @@ const world = () => W || (W = IN.islandWorld('jolene', { premises: fs.existsSync
 const defs = {};
 const specOf = (k, f) => {
   if (k === 'beaver' && SPEC) return C.genMigrateSpec(JSON.parse(fs.readFileSync(SPEC, 'utf8')));
-  if (!f.startsWith('card:')) return J.loadBuild(f).spec;
-  require(path.join(T, 'pilot_trace.js')).loadPanel();   // (the garage panel's globals: designBake needs CAGE2)
-  const G = require(path.join(T, '_cage_design.js')), a = G.ARCHETYPES.find(q => q.key === f.slice(5));
-  const s = G.designBake(a.sel, a.over);
-  return J.gameSpecFull({ v: s.v, birth: 1, spec: s }).spec;   // (the card's bake, joined. NOT the Beaver a player makes: the new-aeroplane tile goes through generate() and its stance fit - Planes, 10 Dec)
+  if (!f.startsWith('tile:')) return J.loadBuild(f).spec;
+  const out = path.join(require('os').tmpdir(), 'tdline_tile_' + process.pid + '.json');
+  require('child_process').execFileSync(process.execPath, [__filename, '--tile=' + f.slice(5), '--out=' + out], { stdio: ['ignore', 'ignore', 'inherit'] });
+  const s = JSON.parse(fs.readFileSync(out, 'utf8')); fs.unlinkSync(out); return s;
 };
 const defOf = (k, f) => { if (!defs[k]) { const d = C.buildGen(specOf(k, f)); defs[k] = Object.assign({}, d, { params: Object.assign({}, d.params, { damage: true }) }); } return defs[k]; };
 const strip = (id, way) => Object.assign({}, world().aerodromes.find(a => a.id === id), way == null ? {} : { takeoffHdg: way });
@@ -106,7 +119,7 @@ function caseB(k, f, n) {
   return { at, side: turn > 0 ? 'left' : 'right', t: t / 60, sw, done: Math.abs(wrap(nose(sim) - a.hdg)) < 0.2, bad: dmg(sim), ph: ap.phase };
 }
 function caseC(name, id, to, x, z, hdg, way) {
-  const def = defOf('beaver', 'card:beaver'), h = world().aerodromes.find(a => a.id === id), a = strip(id, h.hdg + (way < 0 ? Math.PI : 0)), b = strip(to);
+  const def = defOf('beaver', 'tile:beaver'), h = world().aerodromes.find(a => a.id === id), a = strip(id, h.hdg + (way < 0 ? Math.PI : 0)), b = strip(to);
   const sim = stand(def, a, x, z, hdg), ap = C.makePilot(sim, def, world(), { style: 'normal', profile: 'expert' });
   ap.departFrom(a, b);
   let t = 0, lu = 0, luMax = 0, re = 0, last = null;
@@ -121,6 +134,19 @@ function caseC(name, id, to, x, z, hdg, way) {
   // ...and the roll is flown until the wheels leave: lined up with the strip's other end still behind it, the user's Beaver rejected both take-offs at 7 s
   for (let i = 0; i < 60 * 60 && ap.phase === 'ROLL' && !crashed(sim); i++) { ap.update(1 / 60); sim.step(1 / 60); }
   return { name, t: t / 60, ph, off: ap.phase, cr, e, lu: luMax / 60, re: codes(ap).filter(q => q === 'replan' || q === 'lineup-timeout').length, bad: dmg(sim) };
+}
+
+function caseD() {
+  const TR = require(path.join(T, '_tour_lib.js')), W2 = IN.islandWorld('jolene', { premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null });
+  const a = W2.aerodromes.find(q => q.id === 'HOME'), b = W2.aerodromes.find(q => q.id === 'w3'), def = Object.assign({}, defOf('beaver', 'tile:beaver'));
+  const H = TR.gameHost(C, W2, def, a, b, {}); H.queueCmd({ cmd: 'start' });
+  let t = 0, low = 99;
+  for (; t < 420 * 60; t++) {
+    H.step(); low = Math.min(low, Math.asin(-H.sim.axes()[0][1]) * D);
+    const q = H.sim.damage(), ph = H.ap && H.ap.phase;
+    if (q.propStrike || q.crashed || ph === 'LIFTOFF' || ph === 'ABORT' || ph === 'STOPPED') break;
+  }
+  return { t: t / 60, ph: H.ap && H.ap.phase, low, strike: !!H.sim.damage().propStrike, run: H.sim.eng.every(e => e.running), bad: dmg(H.sim) };
 }
 
 for (const [k, f] of PLANES) {
@@ -149,5 +175,10 @@ if (!ONLY.length || ONLY.includes('beaver')) for (const c of [['w3 the way the g
     check(r.ph === 'ROLL' && Math.abs(r.cr) < 2.5 && Math.abs(r.e) < 6 && r.lu < 60 && !r.re, 'C beaver ' + r.name + ': the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan',
       r.ph + ' at ' + r.t.toFixed(0) + ' s, ' + r.cr.toFixed(2) + ' m, ' + r.e.toFixed(1) + ' deg, the longest line-up ' + r.lu.toFixed(0) + ' s, ' + r.re + ' timeouts/replans' + (r.bad ? ', ' + r.bad : ''));
   }
+if ((!ONLY.length || ONLY.includes('beaver')) && SH.take()) {
+  const r = caseD();
+  check(r.ph === 'LIFTOFF' && !r.strike && r.run && !r.bad, 'D beaver out of HOME as the game starts it: it taxis out and takes off, the propeller clear, whole',
+    r.ph + ' at ' + r.t.toFixed(0) + ' s, the nose ' + r.low.toFixed(1) + ' deg at its lowest' + (r.strike ? ', PROPELLER STRIKE' : '') + (r.run ? '' : ', the engine stopped') + (r.bad ? ', ' + r.bad : ''));
+}
 console.log('GATE TDLINE: ' + (nFail ? 'FAIL (' + nFail + ')' : 'PASS'));
 process.exit(nFail ? 1 : 0);
