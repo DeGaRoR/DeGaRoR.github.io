@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-10T13:43:13Z
+# WORKER-1 status, 2026-12-10T13:46:06Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - archaeo-a-b2 since 11:24:08Z
-- last progress: [run_gates] 0/6 jobs done · running MONOWHEEL 120 s
+- last progress: [run_gates] 0/6 jobs done · running MONOWHEEL 300 s
 - gate lines so far: 26
 - STATUS.md is refreshed at every job start and end
 
@@ -65,6 +65,9 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - master-node-99a9-sk1of3 (A0 REDS with A0 OK, 10 Dec): replaces master-node-e2795-sk1of3, last in the queue. The same 149 gates of third 1, all re-run on 99a97bb1b (pinned), quick first, the known reds last, 19 batches of 8 with a push after each. 14 gate ids new since e27956091 are in no third yet: BATTPLACE BENCHREPORT BRAKEDRAW BUGPILL CLOUDSOFT DEPOSITCOST GLLOSS LEAVES NOCONES PHONEBENCH PHONETAP SCENES SKISEL SWAY.
 
 - garage-open-order-fix (Garage, 10 Dec, for Friday): 3afb003c6, no build; the mutant then 4 shards then the rows, ONE AT A TIME (8 GB each, 15 GB here), no time limit; queued after tail-env, before the baseline.
+
+## Queue order until Fri 10:00 CET (A0 Integration, 10 Dec)
+- a running job is never stopped; 1. any Assist job for todays landings (162, the cover fix); 2. Pilot: pilot-t11-td, then the taxi-4 set due ~17:00Z as the next job after the one then running; 3. everything else in its present order. A Pilot set that cannot finish by 08:00Z Friday is flagged here as soon as it shows.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
