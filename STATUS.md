@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 11:23Z
+# WORKER-2 status, 2026-12-10 11:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,11 +6,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-t4p9**, started 09:28Z: STEP 1, the short strips (no verdict of their own; one line per take-off, as printed):; STEP 2, TDLINE per plane (from its own GATE line):
 - **perf-blocks-4**, started 10:11Z: COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 p
 - **fleet-beaver-power-2**, started 10:17Z
-- **bench-still-2**, started 10:35Z
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 
 ## Waiting beside the queue (side worktrees)
-- **fleet-fin-today, fleet-fin-pre141, fleet-fin-with141, fleet-fin-dec2** (Planes · fleet fixes): in that order, after fleet-beaver-power-2, in /workspace/wt-m139.
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after perf-blocks-4, with no new queue job beside.
 
@@ -36,7 +34,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| fleet-fin-today, fleet-fin-pre141, fleet-fin-with141, fleet-fin-dec2 | 11:26 | dropped |  |
 | glloss5 | 10:56 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
+| bench-still-2 | 11:26 | end | _scratch_bench_still.js exit 0 2026-12-10T11:26:15Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still-2: 7 |
 | fleet-cards-3 step 2 | 10:24 | dropped |  |
 | bench-still | 10:32 | end | _scratch_bench_still.js exit 0 2026-12-10T10:32:41Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still: 3 |
 | fleet-beaver-power | 10:17 | dropped |  |
