@@ -81,3 +81,4 @@ c172_w20_b exit 0
 cub_w14_stand exit 1
 c172_w14_stand exit 1
 cub_tw_ski exit 0
+cub_w11 exit 0
