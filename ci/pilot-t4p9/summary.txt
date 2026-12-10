@@ -30,6 +30,6 @@ STEP 2, TDLINE per plane (from its own GATE line):
   dc3 PASS
   pc6 PASS
   stearman PASS
-  spitfire RUNNING
-  cub NOT STARTED
+  spitfire PASS
+  cub RUNNING
   jodel NOT STARTED
