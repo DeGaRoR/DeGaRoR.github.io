@@ -11,3 +11,61 @@ remote: Create a pull request for 'claude/ci-results-coverblack2-built' on GitHu
 remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-coverblack2-built        
 remote: 
 built commit: cfb9c1f46c7eec79d7ae7ec15ada172d15231e3d (parent c1f012ff0a0912d272556d477056a29bd366cf97), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json, the tip of claude/ci-results-coverblack2-built (cfb9c1f46)
+===== 3 2026-12-10T09:18:40Z cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --only=COVER,COVERBOOT,COVERIDLE,STAND,FADES,GFX,BUILT,COMMITHYGIENE (built commit)
+[run_gates] 0/8 jobs done · running COVERBOOT 30 s
+[run_gates] 0/8 jobs done · running COVERBOOT 60 s
+[run_gates] 0/8 jobs done · running COVERBOOT 90 s
+[run_gates] 0/8 jobs done · running COVERBOOT 120 s
+[run_gates] 0/8 jobs done · running COVERBOOT 150 s
+[run_gates] 0/8 jobs done · running COVERBOOT 180 s
+[run_gates] 0/8 jobs done · running COVERBOOT 210 s
+[run_gates] 0/8 jobs done · running COVERBOOT 240 s
+[run_gates] 0/8 jobs done · running COVERBOOT 270 s
+[run_gates] 0/8 jobs done · running COVERBOOT 300 s
+[run_gates] 0/8 jobs done · running COVERBOOT 330 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 7/8 jobs done · running COVER 21 s
+=== COVER ===
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== FADES ===
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== COMMITHYGIENE ===
+note: 3 commit(s) since origin/master (merge-base d1120a3b8)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25074 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD cfb9c1f46c's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.1 s
+GFX       PASS     0.9 s
+COVER     PASS    46.6 s
+STAND     PASS     0.1 s
+FADES     PASS     1.3 s
+COMMITHYGIENE PASS     0.9 s
+COVERBOOT PASS   339.0 s
+BUILT     PASS     5.7 s
+total            394.6 s
+wall             385.7 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T09:25:06Z
