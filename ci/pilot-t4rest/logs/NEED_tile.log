@@ -1,0 +1,5 @@
+   said 0.0 pivot the taxi point is behind — turning on the spot
+   said 194.3 backtrack rolling on to the end of the strip (708 m from it) to turn round 7 m from it - the whole strip for the take-off
+   the planner asked (last) {"s":-240,"grade":-0.0001,"hold":508,"cap":582,"run":251,"stop":282,"res":80,"roll":651,"gs":27.2,"vr":24.3} | ROLL least to spare {"m":181,"t":7,"V":11.9,"acc":1.81,"dVr":144,"left":686,"stop":281} checks 392
+tile 8/250 w15 0.457 1 | first ROLL 217 s, 738 m ahead | LIFT 233 s, 476 m left | end LIFTOFF 233  breaks 0 | pivot,backtrack | 0 TAXI > 194 LINEUP > 215 STOP > 215 HOLD > 217 ROLL > 233 LIFTOFF
+exit 0

@@ -130,3 +130,26 @@ w16 Top of the World Strip len 176.4 wid 5 surface 0 micro {"chaos":0.67} landHd
 106.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
 107.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
 108.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+109.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+110.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+111.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+112.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+113.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+114.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+115.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+116.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+117.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+118.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+119.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+120.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+121.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+122.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+123.0 HOLD s 75.4 x 3.9 v 0.00 pitch 18.8 thr 0.07 de 0.30 dr 0.00 br 0.50 0.00 rpm 823 run true seized false yields 0 strike false
+124.0 HOLD s 75.4 x 3.9 v 0.00 pitch 18.8 thr 0.07 de 0.30 dr 0.00 br 0.50 0.00 rpm 823 run true seized false yields 0 strike false
+125.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 0.85 de 0.30 dr -0.01 br 0.00 0.00 rpm 1956 run true seized false yields 0 strike false
+126.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 0.85 de 0.30 dr -0.02 br 0.00 0.00 rpm 1956 run true seized false yields 0 strike false
+127.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+128.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+129.0 LINEUP s 75.4 x 3.9 v 0.00 pitch 18.8 thr 1.00 de 0.30 dr -0.02 br 0.00 0.00 rpm 2105 run true seized false yields 0 strike false
+said backtrack: rolling on to the end of the strip (45 m from it) to turn round 6 m from it - the whole strip for the take-off | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot | lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (164 m, 3.9 m off) — planning the departure again | lineup-timeout: could not line up in 60 s — stopping to replan | replan: not lined up with a run ahead (164 m, 3.9 m off) — planning the departure again
+exit 0

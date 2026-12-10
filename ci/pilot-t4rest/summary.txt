@@ -1,4 +1,4 @@
-partial, 2026-12-10T13:23:39Z:
+partial, 2026-12-10T13:43:44Z:
 CW_m: exit 0
 CW_nn: exit 0
 CW_p9: exit 0
@@ -6,7 +6,11 @@ GH_HOME_m: exit 0
 GH_HOME_p9: exit 0
 GH_w3_m: exit 0
 GH_w3_p9: exit 0
-J16_m: RUNNING
-J16_p9: RUNNING
-NEED_tile: RUNNING
+J16_m: exit 0
+J16_p9: exit 0
+NEED_joined: exit 0
+NEED_tile: exit 0
+TF_nn_dc3: RUNNING
+TF_nn_stearman: RUNNING
+TF_p9_stearman: RUNNING
 TILE: RUNNING
