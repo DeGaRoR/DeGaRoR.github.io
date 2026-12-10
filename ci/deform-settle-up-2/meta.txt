@@ -1,0 +1,13 @@
+job deform-settle-up-2
+ref 4fa4cdac5f57265e1e0dffd971b4b1d050cc65df -> 4fa4cdac5f57265e1e0dffd971b4b1d050cc65df
+start 2026-12-10T08:12:35Z
+nproc 4
+build 1
+cwd /workspace/wt-job-deform-settle-up-2
+cmd:
+cd flyDiy && node tools/_diag/inverted.js; echo "=== inverted exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+cd flyDiy && node tools/_dmg_settle_check.js; echo "=== DMGSETTLE exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=STOL,SIMWORKER,GEN,LIVERYSET ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+cd flyDiy && node tools/_dmg_scar_check.js; echo "=== DMGSCAR exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+cd flyDiy && node tools/_dmg_fabric_check.js; echo "=== DMGFABRIC exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+cd flyDiy && node tools/_treecrash_check.js; echo "=== TREECRASH exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2

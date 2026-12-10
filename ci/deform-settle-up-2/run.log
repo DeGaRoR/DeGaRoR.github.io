@@ -1,0 +1,12 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5191.1 KB), index.html (20745.6 KB), dev.html (151.2 KB), career_core.2a5ef748.js (684.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 91363c77ba1d (490 named inputs), 3035 ms
+=== build exit=0
+=== CMD 2026-12-10T08:12:39Z: cd flyDiy && node tools/_diag/inverted.js; echo "=== inverted exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+cub: E0 8763 max 8763 end 3520 J | broken 0 | vmax 0.017 m/s | lowest node 2.0 cm
+   spar nodes y / top y (cm): WF37 10.8 / -2.3, WF39 16.7 / 3.1, WF40 15.5 / 1.9, WR38 42.0 / 28.9, WR42 39.5 / 26.0, WR43 37.1 / 23.6, WF45 10.8 / -2.4, WF47 16.1 / 2.4, WF48 14.4 / 0.7, WR46 41.9 / 28.9, WR50 39.1 / 25.6, WR51 36.4 / 22.9
+jodel: E0 9567 max 9567 end 2773 J | broken 19 | vmax 0.004 m/s | lowest node -5.5 cm
+   spar nodes y / top y (cm): WF37 79.0 / 65.9, WF39 78.8 / 65.8, WF40 78.7 / 66.2, WF41 65.6 / 54.4, WF42 28.4 / 20.7, WR38 99.6 / 88.2, WR43 98.6 / 87.3, WR44 98.0 / 87.1, WR45 84.7 / 74.9, WR46 46.6 / 40.0, WF57 78.9 / 65.9, WF59 78.6 / 65.6, WF60 78.4 / 66.0, WF61 64.9 / 53.8, WF62 24.7 / 17.0, WR58 99.5 / 88.2, WR63 98.4 / 87.1, WR64 97.6 / 86.8, WR65 84.2 / 75.2, WR66 25.4 / 19.1
+metal: E0 24204 max 24204 end 6912 J | broken 20 | vmax 0.003 m/s | lowest node -0.9 cm
+   spar nodes y / top y (cm): WF37 9.7 / -0.1, WF40 11.3 / 2.2, WF41 7.9 / -1.0, WF42 11.6 / 3.9, WF43 15.8 / 9.6, WR38 20.5 / 11.8, WR44 44.4 / 36.2, WR45 44.3 / 36.4, WR46 46.8 / 39.9, WR47 49.8 / 44.3, WF54 9.8 / -0.1, WF57 11.1 / 2.1, WF58 7.9 / -1.0, WF59 11.6 / 3.9, WF60 15.8 / 9.6, WR55 20.3 / 11.6, WR61 44.4 / 36.3, WR62 44.4 / 36.5, WR63 46.8 / 40.0, WR64 49.8 / 44.3
+INVERTED DONE
+=== inverted exit 0
