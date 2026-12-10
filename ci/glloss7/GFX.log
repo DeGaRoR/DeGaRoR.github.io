@@ -1,0 +1,206 @@
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 29 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin and uses smooth AA
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: gamer smooth, dense forest)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5: retro uses soft AA (4x), 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts
+  ok   one option changed under a preset makes it custom
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   a lighting row change re-asserts the shadow choice over the row’s own
+  ok   the saved choice is the choice at the next boot ({"preset":"custom","build":"ultra","pv":13,"fps":"auto","fpsOwn":false,"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"fmist":"on","rain":"auto","lawn":"auto","pavlod":"full","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"rockLook":"classic","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (31 of 44)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, full (today) by default, set by no preset (PAV-FAR-LOD)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   no row lost: 49 rows flat, 49 grouped (8 folds) + the map, the meter and the log placed by the hosts
+  ok   and no pill: 174 flat, 174 grouped
+  ok   a host with sections gets one per group, keyed gfx.<group>
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 36 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   the menu carries "re-check my computer" (not on the loading screen)
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:453, render_world.js:1476, hangar.js:866, app.js:288, aa_resolve.js:419)
+  ok   retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop, potato and retro draw plain ground
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa msaa); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   the rows: no Continue (no career saved), New career LIVE (G2740), Sandbox, Garage only disabled, Settings naming the preset
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmxhjhxa2 named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmxhjhxab), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: the menu again, nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+
+──────── summary ────────
+GFX       PASS     1.2 s
+total              1.2 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T12:35:01Z
