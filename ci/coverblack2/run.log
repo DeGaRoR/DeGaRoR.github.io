@@ -69,3 +69,4 @@ wall             385.7 s  (jobs 2)
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T09:25:06Z
+===== 4 2026-12-10T09:25:10Z FRAMECOST --jobs=1 on the built commit (framecost.ref.log), then on master (framecost.master.log)
