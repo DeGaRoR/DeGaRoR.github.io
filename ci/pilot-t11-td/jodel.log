@@ -1,0 +1,7 @@
+  ok   A jodel from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.40 m, -4.0 deg, 8 s, STOP)
+  ok   A jodel from 5 m right: no damage
+  ok   A jodel from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-1.12 m, 4.0 deg, 12 s, STOP)
+  ok   A jodel from 12 m left: no damage
+  ok   A jodel from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.37 m, -4.0 deg, 16 s, STOP)
+  ok   A jodel from 23 m right: no damage
+  ok   A jodel from 23 m right: the intercept it asks is 15 deg at least  (look 21 m, 48.0 deg)

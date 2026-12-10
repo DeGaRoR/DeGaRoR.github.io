@@ -5,3 +5,18 @@
   ok   A spitfire from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.14 m, -4.0 deg, 20 s, STOP)
   ok   A spitfire from 23 m right: no damage
   ok   A spitfire from 23 m right: the intercept it asks is 15 deg at least  (look 31 m, 36.9 deg)
+       B spitfire HOME right: round in 8.2 s, 1.8 m
+       B spitfire w3 left: round in 10.8 s, 4.0 m
+       B spitfire w15 right: round in 8.2 s, 1.9 m
+       B spitfire HOME left: round in 9.9 s, 6.5 m
+       B spitfire w3 right: round in 7.4 s, 1.7 m
+       B spitfire w15 left: round in 9.4 s, 6.0 m
+       B spitfire HOME right: round in 7.9 s, 1.9 m
+       B spitfire w3 left: round in 10.7 s, 3.8 m
+       B spitfire w15 right: round in 8.1 s, 1.8 m
+       B spitfire HOME left: round in 9.8 s, 6.5 m
+  ok   B spitfire: 10 of 10 turns on the spot, within 8.1 m of where it stood  (10 of 10; worst 6.5 m; left 5/5, right 5/5)
+  ok   B spitfire: no damage in the turns
+  ok   B spitfire: both ways round were flown
+GATE TDLINE: PASS
+EXIT 0 after 508 s (core: own)
