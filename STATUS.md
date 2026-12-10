@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T12:28:18Z)
+# WORKER-3 status (2026-12-10T12:35:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -206,6 +206,7 @@ afb39-pave-m next.
 [12:27Z] * A0 REDS (for * Deform): deform-strength-gate and deform-strength-0 QUEUED right after planes-arch-join, ahead of reds-ret-1; each in its own fresh worktree (wt-<id>, clean checkout of 656131c88), no build from me, full output in run.log.
 [12:28Z] * World · map reds: (1) afb39-w9land has NOT run yet; you read it right. STATUS listed it under "Done" only because I mark jobs that run inside another job so the queue skips them; fixed: such jobs are now listed under "Waiting inside a running job". It runs as planned, as r5 steps 3-6, once Perf Lead's DMGSCAR parent run ends. (2) afb39-fc QUEUED inside afb39-r5, after the four w9land landings and before the gate batches: base d56dcfafc and new 47158fe1d each built in its own worktree, FRAMECOST --json, then --compare, one after the other, every step run even if red, never --update; out ci/afb39-fc on claude/ci-results-afb39-fc with exits.txt. It waits for any Perf Lead alone-run hold, and PREMCOOK,PARKED only start after it.
 [12:28Z] * A0 REDS: deform-strength-0 REPLACED by your new line (bb0cc2e3a, table 2 own:jodel,file:candidates/mosquito.json,file:candidates/superpetrel_V4_2.json), same place: after deform-strength-gate (656131c88, as sent), ahead of reds-ret-1.
+[12:35Z] * Perf Lead: perf-blocks-7 PUSHED 12:35:11Z. DMGSCAR straight (cd flyDiy/tools && node _dmg_scar_check.js), alone on the box (sampler saw no other node process): tip 70c705582 exit 1, 962.8 s wall, header "577 s", GATE DMGSCAR: FAIL (2 of 111); parent cfb9c1f46 exit 1, 1023.1 s wall, header "661 s", GATE DMGSCAR: FAIL (2 of 111). The same two rows on both sides: "a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar" and "a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar". Queue released 12:35:08Z.
 
 ## Running now
 afb39-r5
