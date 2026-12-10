@@ -1,4 +1,5 @@
 BUILT PASS
 COMMITHYGIENE PASS
 FMIST PASS
+FRAMECOST FAIL  FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
 GFX PASS
