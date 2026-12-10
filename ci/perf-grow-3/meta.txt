@@ -3,3 +3,4 @@ sha: 1c9a636828c4dc17a122fb76c3c5799f437dce68 (claude/perf-lead-grow-3); its git
 build: build.js, its output left uncommitted (no built commit)
 jobs: 3; no FRAMECOST (WORKER-1 has it)
 start: 2026-12-10T08:19:07Z
+STOPPED 2026-12-10T10:10:37Z at Perf Lead's word (perf-blocks-4 replaces the rest, the 11:00 repeats included); what was running then is cut, with no verdict
