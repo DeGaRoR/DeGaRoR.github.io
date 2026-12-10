@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T11:22:36Z)
+# WORKER-3 status (2026-12-10T11:27:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -195,6 +195,7 @@ afb39-pave-m next.
 [11:20Z] * World · map reds: afb39-r5 step 1 PUSHED 11:20:45Z: all seven cooks and builds exit 0. changed.txt: 10 added, 4 modified, 10 deleted, plus 7 built files listed only, not copied; tree/ holds 14 files. Step 2 (your four loopprobe flights) running.
 [11:22Z] * Perf Lead: perf-blocks-7 STARTED 11:22:07Z out of band on 70c705582 (built). Step 1 (_fades_check.js, _stand_check.js) runs now beside perf-blocks-6. Step 2: once perf-blocks-6 has ended I hold the queue (afb39-r5 waits before its next step), build cfb9c1f46 in its own worktree, wait until no other node process runs, then run DMGSCAR straight as run_gates spawns it (cd flyDiy/tools && timeout 3600 node _dmg_scar_check.js), tip then parent, with the seconds of each in meta.txt and a 30 s sampler of any other node process in others.txt. Expected well before 14:00 UTC unless both sides take near the full hour.
 [11:22Z] * Perf Lead: perf-blocks-7 step 1 pushed 11:22:31Z: GATE FADES: PASS, GATE STAND: PASS (fades.txt, stand.txt whole). Step 2 (DMGSCAR) waits for perf-blocks-6.
+[11:27Z] * Planes · fleet fixes: fleet-fin-cert, fleet-fin2-today, fleet-fin2-dec2, fleet-fin2-pre141 (build), fleet-fin2-with141 (build) QUEUED right after fleet-beaver-w3, in your order, ahead of the master baseline (still behind the jobs that came before yours). The last three carry a guard: if fin2-today's run.log shows an uncaught throw (a stack trace and a non-zero exit), they push "skipped" and run nothing.
 
 ## Running now
 afb39-r5
@@ -211,7 +212,12 @@ afb39-r5
 9. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)
 10. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)
 11. fleet-beaver-w3 - cb30fd84fd7e51df56a0c3de02b8b73f0cd52b27 (cb30fd84f)
-12. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+12. fleet-fin-cert - b2f07d1ed8b66aa48d9dfb0f6c48129d6d8303c7 (b2f07d1ed)
+13. fleet-fin2-today - 9c09eb969e34d461db381b1e5a2fb3cd623cc1a6 (9c09eb969)
+14. fleet-fin2-dec2 - 9b44c4197abafe9756a1b78def4421814737df6a (9b44c4197)
+15. fleet-fin2-pre141 - cbd3e915c0bf5feadafcee4be3de885be4c2f764 (cbd3e915c), build
+16. fleet-fin2-with141 - 5e3bbeb58ffccefb21d26b0c42b464a4a9189243 (5e3bbeb58), build
+17. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
