@@ -1,0 +1,6 @@
+job: glloss1 (World; for tonight's test) - side worktree /workspace/wt-m133
+ref: acc1e3ab416766bb32c607e69043895fbe35adc7 (claude/gl-loss)
+built commit: d1120a3b8af0218e0a8bed10b8f10829bff28f82 (parent acc1e3ab416766bb32c607e69043895fbe35adc7), the tip of claude/ci-results-glloss1-built
+origin/master: eb1367072140b0e53c6ed6a4a3b7cb39d2b971fd; merge-base: eb1367072140b0e53c6ed6a4a3b7cb39d2b971fd
+gates one at a time (--verbose --jobs=1, 8192), a push after each; a FAIL re-run on eb1367072140b0e53c6ed6a4a3b7cb39d2b971fd in /workspace/wt-m
+start: 2026-12-10T08:29:20Z
