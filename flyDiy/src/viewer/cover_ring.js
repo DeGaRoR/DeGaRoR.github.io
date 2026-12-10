@@ -1737,7 +1737,7 @@ var COVER_RING = (() => {
         for (let i = 0; i < n; i++) if (j < m && R0[j] === R[i] && M0[j * 16 + 12] === M[i * 16 + 12] && M0[j * 16 + 14] === M[i * 16 + 14]) { b[i] = B0 ? B0[j] : w; j++; } else { b[i] = NaN; added = true; }
         last = d;
       }
-      cell.added = added;
+      cell.added = added || !!was.added;   // (swapped again before its block was rebuilt: the first swap's plants still have no birth)
     }
     // a whole cell: does its block change? (an empty one brings nothing; a finer tier with no more plants than the one it replaces is
     // the same plants, the tiers nest). A cell that does not go in now is born now, as the rebuild would have said
@@ -1995,7 +1995,6 @@ var COVER_RING = (() => {
       const room = () => performance.now() - t0 < budget && ledgerOpen();
       const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true);
         try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };
-      // (COVER-BLOCKS: a ring late in the frame's order is given its first step whatever the ledger has left)
       if (pend && room()) step();
       while (!pend && queue.length && room() && cells.size < S.maxCells) { const [, cx, cz] = queue.shift();
         if (!FIELD && !LAWN) { pend = { key: cellKey(cx, cz), g: cellGen(cx, cz) }; step(); continue; }

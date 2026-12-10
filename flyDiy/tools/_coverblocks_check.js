@@ -9,10 +9,13 @@
 //   1. no budget: at 5, 20 and 40 m/s and on a descent through the pre-grow, nothing missing and nothing extra
 //   2. a cell that leaves by distance rebuilds nothing; the blocks behind go, and their buffers with them (the memory is steady)
 //   3. a standing eye settles: nothing queued, nothing dirty, no rebuild after that
+//   1. ...and on the lean rung at 20 m/s
 //   4. a cover cell in the making is in no block, and its birth is not stamped before it is whole
 //   5. a rebuilt block lets go of its own buffers alone, never of the prototype's shared ones
 //   7. plants that come late grow in, and a rebuild restarts no grow
 //   6. a scar and a shed's floor reach the blocks that still hold far cells
+//   8. a cell planted finer twice before its block is rebuilt: every plant drawn has its birth (rocks & ground's find, 10 Dec)
+//   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
 'use strict';
@@ -20,6 +23,7 @@ const path = require('path'), fs = require('fs'), vm = require('vm');
 const { boot } = require('./_fake_gl.js');
 const argv = process.argv.slice(2), AB = argv.includes('--ab') ? argv[argv.indexOf('--ab') + 1] : null;
 let fails = 0;
+const ROWS = argv.includes('--rows') ? argv[argv.indexOf('--rows') + 1].split(',') : null, want = n => !ROWS || ROWS.includes(n);
 const ok = (c, m, x) => { console.log((c ? '  ok   ' : '  FAIL ') + m + (x !== undefined ? '  (' + x + ')' : '')); if (!c) fails++; };
 const DT = 1000 / 30, BIG = 1e9;
 
@@ -29,7 +33,7 @@ function stage(ringFile, game) {   // game: the game's own ground plants (trees_
   // the clock: a frame's start plus the real time spent since (the budgets are real ms, the eye's speed is the gate's)
   const CK = { base: 1000, at: real(), ledger: false, slow: 1 };   // (slow: a machine that many times slower, for the budgets)
     // (ledger: the rings share the frame's planting ms, as in the page; off, none)
-  ctx.performance = { now: () => CK.base + (real() - CK.at) * CK.slow };
+  ctx.performance = { now: () => CK.tick ? (CK.base += CK.tick) : CK.base + (real() - CK.at) * CK.slow };   // (tick: every look at the clock is that many ms later, on any machine)
   ctx.document = ctx.document || {}; ctx.document.timeline = { get currentTime() { return CK.ledger ? CK.base : null; } };
   const frame = dt => { CK.base += dt || DT; CK.at = real(); };
   B.load(path.join('src', 'viewer', 'trees.js'));
@@ -68,7 +72,7 @@ function stage(ringFile, game) {   // game: the game's own ground plants (trees_
   const K = ctx.COVER_RING, GRASS = [0.119, 0.1528, 0.0305];
   const D = { on: true, off: false, dens: 300, cutH: 0.10, reach: 20, near: 6, cell: 4, block: 8, lean: 1 };   // gfx_settings LAWN_LADDER.D
   const floor = { box: null };
-  function set(free, gamer) {   // (gamer: no lawn, the plants grow - the game on its gamer preset)   // the three rings round one eye; free: no budget
+  function set(free, gamer, rung) {   // (gamer: no lawn, the plants grow - the game on its gamer preset)   // the three rings round one eye; free: no budget
     const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 5000), scene = new THREE.Scene(), world = { terrainH: () => 0, waterH: () => -10, island: null }, R = {};
     const base = { scene, world, camera, treeBuild, treeList, LEAF: ctx.TREE_LEAF, BIO, GF: null, biomeAt: mixAt, codeAt: () => 2, okAt: () => true, coverAt, groundMeanAt: () => GRASS.slice(),
       floorAt: (x, z) => !!floor.box && x > floor.box[0] && x < floor.box[2] && z > floor.box[1] && z < floor.box[3] };
@@ -77,8 +81,9 @@ function stage(ringFile, game) {   // game: the game's own ground plants (trees_
     R.lawn = K.make(THREE, Object.assign({}, base, { layer: 'lawn' }));
     const open = free ? { budgetMs: BIG, preBudgetMs: BIG, blockBudget: BIG, maxCells: 1e5 } : {};
     const g0 = gamer ? {} : { grow: 0 };
-    R.cover.set(Object.assign({}, K.DENSITY.full.ring, g0, open));
-    R.grass.set(Object.assign({}, K.DENSITY.full.field, { on: true, green: 0 }, g0, open));
+    const DN = K.DENSITY[rung || 'full'];
+    R.cover.set(Object.assign({}, DN.ring, g0, open));
+    R.grass.set(Object.assign({}, DN.field, { on: true, green: 0 }, g0, open));
     R.lawn.set(Object.assign({}, D, { grow: 0 }, gamer ? { off: true } : {}, open));
     const eye = (x, y, z) => camera.position.set(x, y, z);
     return { R, eye, camera, scene, update: () => { for (const n of ['cover', 'grass', 'lawn']) R[n].update(); } };
@@ -114,7 +119,7 @@ function mem(W) { let bytes = 0, meshes = 0; for (const n of NAMES) W.R[n].root.
 
 // one flight: the eye from z0 at v m/s for `secs`, at height y(t); every `every` frames held to the truth
 function flight(T, o) {
-  const W = T.set(o.free), TR = T.set(true), N = Math.round(o.secs * 30), res = {}; for (const n of NAMES) res[n] = { miss: 0, tot: 0, extra: 0, worst: 0, ms: 0, plant: 0, block: 0, rebuilt: 0, p: [] };
+  const W = T.set(o.free, false, o.rung), TR = T.set(true, false, o.rung), N = Math.round(o.secs * 30), res = {}; for (const n of NAMES) res[n] = { miss: 0, tot: 0, extra: 0, worst: 0, ms: 0, plant: 0, block: 0, rebuilt: 0, p: [] };
   const at = f => [10 + 2 * Math.sin(f / 40), o.y(f / 30), o.v * f / 30];
   // settled at the start, whatever the budget
   W.eye(...at(0)); for (let i = 0; i < (o.free ? 3 : 900); i++) { T.frame(); W.update(); if (i > 2 && NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
@@ -201,18 +206,18 @@ if (AB) {
 }
 
 console.log('GATE COVERBLOCKS');
-for (const [nm, p] of PATHS) {
+if (want('1')) for (const [nm, p] of PATHS.concat([['20 m/s on lean', { v: 20, secs: 8, y: () => 2.5, rung: 'lean' }]])) {
   const T = stage(), r = flight(T, Object.assign({ free: true, every: 12 }, p));
   for (const n of NAMES) { const x = r[n]; ok(x.tot > 0 && x.miss === 0 && x.extra === 0, '1 ' + nm + ', ' + n + ': what is drawn is what a fresh planting shows', 'shown ' + x.tot.toFixed(0) + ', missing ' + x.miss.toFixed(2) + ', extra ' + x.extra); }
   if (nm === '40 m/s') { const h = r.mem.slice(2), lo = Math.min(...h.map(m => m.MB)), hi = Math.max(...h.map(m => m.MB)); ok(hi < 1.6 * lo, '2 the memory is steady over ' + p.v * p.secs + ' m', lo.toFixed(1) + '..' + hi.toFixed(1) + ' MB');
     let back = 0; const e = r.W.camera.position; for (const n of NAMES) { const S = r.W.R[n].get(), far = S.reach * 1.5 + S.cell * 12; r.W.R[n].root.traverse(o => { if (o.isInstancedMesh && e.distanceTo(o.boundingSphere.center) - o.boundingSphere.radius > far) back++; }); } ok(back === 0, '2 no block left behind', back); }
 }
-{
+if (want('2')) {
   // 2. ...and on the game's budgets too (10 Dec: the emptied blocks, the farthest, waited behind the near ones for ever: 88 -> 328 MB in 12 s)
   const r = flight(stage(), { free: false, every: 30, v: 40, secs: 12, y: () => 3 }), m = r.mem.map(x => x.MB), hi = Math.max(...m.slice(2));
   ok(hi < 1.6 * m[0], '2 the memory is steady on the budgets of the game at 40 m/s', m[0].toFixed(0) + ' MB at first, at most ' + hi.toFixed(0));
 }
-{
+if (want('2')) {
   // 2. a cell leaving by distance: settled ground, then no cell planted any more (maxCells 0) while the eye goes on 160 m - what is left to
   // happen is cells leaving. Read by the instances WRITTEN (stat().merged: a block that empties goes, and writes none), leaving out the
   // frames where a waiting cell came due (3's and 1's business)
@@ -226,21 +231,21 @@ for (const [nm, p] of PATHS) {
   const a = NAMES.map(n => W.R[n].stat()); for (let i = 0; i < 30; i++) { T.frame(); W.update(); } const b = NAMES.map(n => W.R[n].stat());
   ok(a.every((s, i) => !s.queued && !s.dirty && b[i].rebuilt === s.rebuilt && b[i].built === s.built), '3 a standing eye settles: nothing queued or dirty, no rebuild', b.map(s => s.queued + '/' + s.dirty + '/' + s.waiting).join(' '));
 }
-{
-  // 4. the cover's cell over frames
-  const T = stage(), W = T.set(true); W.R.cover.set({ budgetMs: 0, grow: 0.8 }); W.eye(10, 2.5, 0);
-  let bad = 0, seen = 0; for (let i = 0; i < 400; i++) { T.frame(); W.R.cover.update(); const s = W.R.cover.stat(); if (s.pending != null) seen++;
-    W.R.cover.root.traverse(o => { if (o.isInstancedMesh) { const B = o.geometry.attributes.aBorn.array; for (let k = 0; k < o.userData.n; k++) if (!(B[k] > 0)) bad++; } }); }
-  ok(seen > 5 && bad === 0, '4 a cell in the making is in no block; every plant drawn has its birth', seen + ' frames mid-cell, ' + bad + ' without');
+if (want('4')) {
+  // 4. the cover's cell over frames (the clock ticks 1 ms a look, the budget is 1.5: one step of one cell a frame, on any machine)
+  const T = stage(), W = T.set(true); W.R.cover.set({ budgetMs: 1.5, grow: 0.8 }); W.eye(10, 2.5, 0); T.CK.tick = 1;
+  let bad = 0, seen = 0, most = 0; for (let i = 0; i < 400; i++) { T.frame(); W.R.cover.update(); const s = W.R.cover.stat(); if (s.pending != null) seen++; let n = 0;
+    W.R.cover.root.traverse(o => { if (o.isInstancedMesh) { const B = o.geometry.attributes.aBorn.array; n += o.userData.n; for (let k = 0; k < o.userData.n; k++) if (!(B[k] > 0)) bad++; } }); most = Math.max(most, n); }
+  ok(seen > 50 && most > 100 && bad === 0, '4 a cell in the making is in no block; every plant drawn has its birth', seen + ' frames mid-cell, up to ' + most + ' plants drawn, ' + bad + ' without');
 }
-{
+if (want('5')) {
   // 5. the shared buffers
   const T = stage(), W = T.set(true); W.eye(10, 2.5, 0); for (let i = 0; i < 3; i++) { T.frame(); W.update(); }
   let gone = 0, shared = 0; const hook = () => { for (const n of NAMES) W.R[n].root.traverse(o => { if (o.isInstancedMesh && !o.userData.hooked) { o.userData.hooked = true; o.geometry.addEventListener('dispose', ev => { gone++; const g = ev.target; if (g.index || Object.keys(g.attributes).some(k => k !== 'aRand' && k !== 'aBorn')) shared++; }); } }); };
   for (let i = 1; i < 200; i++) { hook(); T.frame(); W.eye(10, 2.5, i * 0.7); W.update(); }
   ok(gone > 0 && shared === 0, '5 a block let go frees its own buffers alone', gone + ' wrappers, ' + shared + ' with the prototype\'s');
 }
-{
+if (want('6')) {
   // 6. a shed stood on ground whose cells have left the ring but not their block
   const T = stage(), W = T.set(true), TR = T.set(true); W.eye(10, 2.5, 0); for (let i = 0; i < 3; i++) { T.frame(); W.update(); }
   for (let i = 1; i <= 90; i++) { T.frame(); W.eye(10, 2.5, i); W.update(); }
@@ -251,12 +256,23 @@ for (const [nm, p] of PATHS) {
   W.eye(10, 2.5, 60); for (let i = 0; i < 4; i++) { T.frame(); W.update(); } TR.eye(10, 2.5, 60); for (let i = 0; i < 4; i++) TR.update();
   for (const n of NAMES) { const q = against(drawn(T, W, n), drawn(T, TR, n)); ok(q.miss === 0 && q.extra === 0, '6 ...and back there, ' + n + ' is a fresh planting\'s', 'missing ' + q.miss.toFixed(2) + ', extra ' + q.extra); }
 }
-{
+if (want('7')) {
   // 7. late plants grow (the user at take-off speed, 10 Dec): 25 m/s at 18 frames a second on a machine half as fast, where the planting runs
   // late (late: the fade already showed the plant's place over POP when it came; a run with none proves nothing)
   const r = pops(stage(), { v: 25, dt: 55, slow: 2, secs: 8 });
   ok(r.grass.late > 100, '7 25 m/s: the field\'s planting does run late here', r.grass.late + ' plants');
   for (const n of ['cover', 'grass']) { const q = r[n]; ok(q.n > 1000 && q.pop <= 20, '7 25 m/s, late: no plant of the ' + n + ' appears whole', q.pop + ' popped, the most in a frame ' + q.worst); ok(q.fell <= 20, '7 ...and a rebuilt block starts no grow again (' + n + ')', q.fell + ' shrank'); }
 }
+if (want('8')) {
+  // 8. the field, sparse (3 tufts: a finer tier often adds nothing), its blocks held while the eye comes 60 m closer in 2 m steps: the cells are planted
+  // finer several times over, then the blocks are rebuilt. The control: the ring with the first swap's mark forgotten must draw plants with no birth
+  const births = file => { const T = stage(file), W = T.set(true, true), G = W.R.grass; G.set({ tufts: 3 }); W.eye(10, 2.5, 0); for (let i = 0; i < 40; i++) { T.frame(); G.update(); }
+    const up0 = G.stat().built; G.set({ blockBudget: 0 }); for (let i = 1; i <= 30; i++) { T.frame(); W.eye(10, 2.5, i * 2); G.update(); } const swaps = G.stat().built - up0; G.set({ blockBudget: BIG }); for (let i = 0; i < 3; i++) { T.frame(); G.update(); }
+    let n = 0, none = 0; G.root.traverse(o => { if (o.isInstancedMesh) { const B = o.geometry.attributes.aBorn.array; for (let k = 0; k < o.userData.n; k++) { n++; if (B[k] !== B[k]) none++; } } }); return { n, none, swaps }; };
+  const src = path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), t = fs.readFileSync(src, 'utf8'), cut = t.replace('cell.added = added || !!was.added;', 'cell.added = added;'), f = path.join(require('os').tmpdir(), 'coverblocks_control_' + process.pid + '.js');
+  const a = births(); ok(a.n > 100 && a.none === 0, '8 planted finer again and again before the rebuild: every plant drawn has its birth', a.n + ' drawn, ' + a.none + ' without, ' + a.swaps + ' cells planted meanwhile');
+  fs.writeFileSync(f, cut); let b; try { b = births(f); } finally { fs.unlinkSync(f); } ok(cut !== t && b.none > 0, '8 the control: the first swap forgotten, and plants are drawn with no birth', b.none + ' of ' + b.n);
+}
+if (ROWS) { console.log('rows ' + ROWS.join() + ' alone: ' + fails + ' failed'); process.exit(fails ? 1 : 0); }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
