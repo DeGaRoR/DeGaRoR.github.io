@@ -1228,7 +1228,7 @@ var COVER_RING = (() => {
         for (let i = 0; i < k; i++) { const o = i * 7, s = it.xs[o + 3], a = it.xs[o + 4], co = Math.cos(a) * s, si = Math.sin(a) * s, e = i * 16;
           mm[e] = co; mm[e + 2] = -si; mm[e + 5] = s; mm[e + 8] = si; mm[e + 10] = co; mm[e + 12] = it.xs[o]; mm[e + 13] = it.xs[o + 1]; mm[e + 14] = it.xs[o + 2]; mm[e + 15] = 1;
           if (s > smax) smax = s; if (it.xs[o + 1] < yLo) yLo = it.xs[o + 1]; if (it.xs[o + 1] > yHi) yHi = it.xs[o + 1]; }
-        for (const part of it.p.parts) cell.parts.set(part, { n: k, mats: mm, col: new Float32Array(it.col), rand: new Float32Array(it.rand), cast: false, kind: 'cover', cell, smax });
+        for (const part of it.p.parts) cell.parts.set(part, { n: k, mats: mm, col: new Float32Array(it.col), rand: new Float32Array(it.rand), cast: false, kind: 'cover', cell, smax, born: null });
         cell.n += k; cell.by[c.name] = (cell.by[c.name] || 0) + k; STAT.by[c.name] = (STAT.by[c.name] || 0) + k;
       }
       if (!isFinite(yLo)) { yLo = yHi = G.hAt(x0 + C / 2, z0 + C / 2); }
@@ -1646,7 +1646,7 @@ var COVER_RING = (() => {
               cell.inst.push(bm, id);
             }
           }
-        } else for (const part of it.p.parts) cell.parts.set(part, { n, mats, col, rand, cast, kind: it.p.kind, cell });
+        } else for (const part of it.p.parts) cell.parts.set(part, { n, mats, col, rand, cast, kind: it.p.kind, cell, born: null });
         cell.n += n;
       }
       if (cell.dead) return cell;   // (dropped while it was being made: dropCell took what it had)
@@ -1705,13 +1705,18 @@ var COVER_RING = (() => {
     // rebuild that first DRAWS it. A finer tier's added plants took the birth of the cell they were added to: on time the fade still hides
     // them, late (a fast eye, slow frames) it does not, and they stood whole in their first frame. The tiers nest in the stream's order, so
     // one walk of both lists tells the plants that stood (their births kept: a rebuilt block restarts nothing) from the added ones (NaN:
-    // buildBlock stamps them)
+    // buildBlock stamps them). ONE WALK A SPECIES: its parts share their places (mats), so they share their births (a walk a part was
+    // 0.3 ms a frame of the grass at 25 m/s)
     function keepBirths(cell, was) {
       if (was.born === undefined) return;   // (never drawn: the whole cell is born at its block's rebuild)
-      for (const [part, d] of cell.parts) { const o = was.parts.get(part), b = d.born = new Float32Array(d.n); let j = 0;
-        for (let i = 0; i < d.n; i++) { const a = i * 16, e = j * 16;
-          if (o && j < o.n && o.rand[j] === d.rand[i] && o.mats[e + 12] === d.mats[a + 12] && o.mats[e + 14] === d.mats[a + 14]) { b[i] = o.born ? o.born[j] : was.born; j++; } else b[i] = NaN; } }
-      cell.added = true;
+      let last = null, added = false;
+      for (const [part, d] of cell.parts) {
+        if (last && last.mats === d.mats) { d.born = last.born; continue; }
+        const o = was.parts.get(part), n = d.n, m = o ? o.n : 0, b = d.born = new Float32Array(n), R = d.rand, M = d.mats, R0 = o && o.rand, M0 = o && o.mats, B0 = o && o.born, w = was.born; let j = 0;
+        for (let i = 0; i < n; i++) if (j < m && R0[j] === R[i] && M0[j * 16 + 12] === M[i * 16 + 12] && M0[j * 16 + 14] === M[i * 16 + 14]) { b[i] = B0 ? B0[j] : w; j++; } else { b[i] = NaN; added = true; }
+        last = d;
+      }
+      cell.added = added;
     }
     function buildBlock(b) {
       for (const m of b.meshes) { b.group.remove(m); m.geometry.dispose(); if (m.dispose) m.dispose(); }   // the wrapper and the instance buffers; the prototype's own are shared
@@ -1734,7 +1739,7 @@ var COVER_RING = (() => {
             growing.push([cell, t, L]); growTick(t);
           }
         }
-        if (cell.added) { cell.added = false; const v = root.visible ? t : -1e9; for (const d of cell.parts.values()) if (d.born) for (let i = 0; i < d.n; i++) if (d.born[i] !== d.born[i]) d.born[i] = v; }
+        if (cell.added) { const v = root.visible ? t : -1e9; let was = null; cell.added = false; for (const d of cell.parts.values()) { const b = d.born; if (!b || b === was) continue; was = b; for (let i = 0; i < b.length; i++) if (b[i] !== b[i]) b[i] = v; } }   // (read from the parts: a scar may have cut them since)
         if (cell.inst.length) b.instCells.push(cell);
         if (cell.box) { const c = cell.box; box = box ? [Math.min(box[0], c[0]), Math.min(box[1], c[1]), Math.min(box[2], c[2]), Math.max(box[3], c[3]), Math.max(box[4], c[4]), Math.max(box[5], c[5])] : c.slice(); }
         for (const [part, d] of cell.parts) { let a = parts.get(part); if (!a) parts.set(part, a = []); a.push(d); }
