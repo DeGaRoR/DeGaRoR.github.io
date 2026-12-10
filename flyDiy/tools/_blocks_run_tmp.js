@@ -77,8 +77,8 @@ function stage(ringFile, game) {   // game: the game's own ground plants (trees_
     R.lawn = K.make(THREE, Object.assign({}, base, { layer: 'lawn' }));
     const open = free ? { budgetMs: BIG, preBudgetMs: BIG, blockBudget: BIG, maxCells: 1e5 } : {};
     const g0 = gamer ? {} : { grow: 0 };
-    R.cover.set(Object.assign({}, K.DENSITY.full.ring, g0, open));
-    R.grass.set(Object.assign({}, K.DENSITY.full.field, { on: true, green: 0 }, g0, open));
+    R.cover.set(Object.assign({}, K.DENSITY[process.env.DENS || 'full'].ring, g0, open));
+    R.grass.set(Object.assign({}, K.DENSITY[process.env.DENS || 'full'].field, { on: true, green: 0 }, g0, open));
     R.lawn.set(Object.assign({}, D, { grow: 0 }, gamer ? { off: true } : {}, open));
     const eye = (x, y, z) => camera.position.set(x, y, z);
     return { R, eye, camera, scene, update: () => { for (const n of ['cover', 'grass', 'lawn']) R[n].update(); } };
