@@ -4,3 +4,4 @@ built commit: 826bc82101a2eb344468dfbb1ff30c117c90be9a (parent 14354427c1c383ae6
 origin/master: 848483c98b768e7bb9a05489ab4470e2d185d9bb; merge-base: 848483c98b768e7bb9a05489ab4470e2d185d9bb
 gates one at a time (--verbose --jobs=1, 8192), a push after each; a FAIL re-run on 848483c98b768e7bb9a05489ab4470e2d185d9bb in /workspace/wt-m5
 start: 2026-12-10T14:08:30Z
+end: 2026-12-10T14:22:30Z; tree after: 0 changed files

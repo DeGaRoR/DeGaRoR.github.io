@@ -390,3 +390,8 @@ total            816.2 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T14:22:26Z
+===== 2026-12-10T14:22:28Z cd flyDiy && FLYDIY_STALE_OK=1 node tools/_arch_check.js --only=none (on the built commit)
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+  0 archetypes flown, 0 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+===== EXIT 0 2026-12-10T14:22:30Z

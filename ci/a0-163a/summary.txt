@@ -2,3 +2,5 @@ BUILT PASS
 COMMITHYGIENE PASS
 BUILD PASS
 STOL PASS
+_arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0
+   its line:   ok     the stock 'chinook' is its file, verbatim (cage and build)
