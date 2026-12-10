@@ -321829,3 +321829,36 @@ TRAP: the runs come from G.occ once; a change that rewrites occ on a living grid
 ## A LOST GRAPHICS CARD IN THE FLIGHT LOG (GL-LOSS 1, * World, 10 Dec 2026)
 Map reds saw it and forced it: a WebGL context lost and given back in flight leaves a world with holes (no near ground, no clouds, buildings without walls), no error, no failed program. The log had the two events; it now says where the player was, the preset and the browser's reason, writes them to the store at once (a dying tab may not live its 5 s), carries them in the header (glLoss), and the NEXT session's header names the loss before it (glLoss.before, localStorage flydiy.gl.lost): a player reloads after a loss, then saves the log. tools/analyze_log.js prints THE GRAPHICS CARD LOST. GATE GLLOSS.
 WHY THE WORLD DOES NOT COME BACK: three uploads again what it still holds, and the world gave its copies back: GPU_ONLY_GEO (assets.js: the far terrain, the premises' ground, the town's merges), house_tarr.js's texture arrays, and every render target drawn once (the clouds' noise, the bakes). Only the island's textures (render_world.js gpuOnly) and the phone's studio (GATE CTXRESTORE) are made again.
+
+## THE BLACK WORLD AFTER A COVER CHANGE (COVER-BLACK, * World rocks & ground, 10 Dec 2026, hotfix 160)
+Ground cover changed in flight from lean to full (so Current to Gamer or Ultra) threw on every frame, and the world went black or stayed on the old picture until a reload.
+CAUSE: a cover batch (cover_ring.js `batchFor`) holds the shapes whose shadow class (`castOf`) matched WHEN IT WAS MADE; lean and full have other shadow limits, so a plant asked an old batch for a shape it never had.
+FIX: `set()` now frees the batches right after the replant when one of `CAST_KEYS` (castMinH, castMinDebris, castMinShrub) moves, and the next planting makes them again.
+TRAP: a new dial read by `castOf` must go into `CAST_KEYS` and into the planting list.
+THE GUARD: a shape a batch does not hold is left out, counted in `stat().noShape` and said once in the console; it should stay 0.
+GATE COVER row 20: every change of rung against a ring that began there, a half-planted cell, a crash scar, ten changes without a leak, and the fault put back. No count in FRAMECOST moved.
+
+## THE PROPELLER HINTS SAID COARSER WHERE FINER HELPS (prop-advice-1, * Planes · seaplanes, 10 Dec 2026)
+Four hints told a player short of climb or stuck at the hump to fit "a coarser propeller", which makes both worse: the bench's
+water take-off (benchHydroVerdict), its "Cannot fly a circuit" issue and fix, and the plaque's climb row. They now say "a finer
+propeller pitch", the name of the row (propeller, pitch). Text only, no number or bar moved. CHECKED ON THE MODEL FIRST
+(genShakedown, cruise / standard / climb / seaplane pitch): Cub climb 2.43 / 2.95 / 3.38 / 3.99 m/s, take-off 197 / 158 / 134 / 107 m;
+C172R 3.00 / 3.64 / 4.14 / 4.86, 490 / 407 / 355 / 290; Jodel 2.50 / 3.06 / 3.48 / 4.07, 211 / 176 / 154 / 127. At the hump: the Cub
+on the clicked floats sticks at the standard pitch and is off the water in 28.5 s on the seaplane one (one run each).
+
+## A LOST GRAPHICS CARD IS NEVER HIDDEN (GL-LOSS 2, * World, 10 Dec 2026)
+welcome.js took its "stopped drawing" message away when the context came back, over the world with holes (GL-LOSS 1 above says why it has them). It STAYS now: the flight paused (#bPause's own click), the draw held (FLYDIY_UI_HOLD), one button "Reload the game" (UPDATE_NOW.saveAll first) and a quiet link one preset lighter. Only the phone's garage (the studio, no world built) is made whole and still loses the message (glComesBack).
+It shows at the LOSS, so a context never given back has the same message and button. Lost again within 15 minutes of a loss in the same tab, after a reload (sessionStorage flydiy.gl.at): the lighter preset is the button, "reload as it is" the link. Lost while the world loads: the hold is pressed again twice a second, so the flight that begins under the message is paused.
+WHAT A RELOAD KEEPS: the aeroplane on the bench, saved to a card or not (flydiy.wip); the career (written at every change; nothing moves in it while flying, so the aeroplane is where the flight departed from). The flight itself is gone.
+page_rig.js: a run that loses the context throws at its next grab, says so at close() and ends with exit code 4; a restore does not clear it. A probe that loses it on purpose passes allowLoss: true. GATES GLLOSS (2a-2t, 3a-3c), PAGERIG (8a-8e).
+The message stands over every layer (z-index 2147483647), and app.js's storyTutorGuard lets #welcome through: in a career's tutorial the guard held the click on its button (seen on the card, 10 Dec).
+THE LOG OF A LOSS: "save the log" in the message, or after the reload the graphics panel's "flight log", "previous session" (the store is written at the loss; the LAST session before this one only, so save it before a second reload).
+TRAP: anything new that frees its CPU copy after upload, or is drawn once into a target, is one more thing a restore does not bring back; do not let the message go away for a page that has any.
+
+## HOTFIX 163 (10 Dec 2026): THE GROUND COVER AT SPEED, GATE STOL's RECORD, GATE BUILD
+COVER (perf-lead-cover-1 cb137a265, * Perf Lead with rocks & ground; src/viewer/cover_ring.js only). A block is rebuilt only for plants that can show, and keeps its buffers (a quarter of spare room: gamer 31 -> 40 MB, current 7 -> 10 MB, accepted by A0). Each plant has its own birth, so plants that come late at take-off speed grow in (0.8 s) instead of standing whole.
+MEASURED on the 3080 before the last births fix, two boots a side: w15's approach on gamer, mean 40.1 / 40.2 -> 38.2 / 37.5 ms, frames over 50 ms 144 / 154 -> 101 / 89. HOME: no gain. Current on w15: no difference seen.
+NEW GATES COVERGROW, COVERBLOCKS (about 5 min). COVER rows 2 and 19 ask for whole blocks (`wait` 0); FADES 4 and STAND 4 read the instances a kept buffer holds. OLDER, the same before: the square patch of tall grass at w15's shore.
+FRAMECOST against 848483c98: the same 20 red rows; stand/tris.main +2,371 (+0.01 %), taxi/tris.main -66,285, both builds. NOT EXPLAINED, cub only, boot rows catch timers: garage:frames/three.renders 133 -> 169 (draws 9150 -> 9184). The next landing's FRAMECOST says whether they come back.
+STOL (reds-23-1): the metal Cessna's record re-taken after hotfix 80's fin repair. BUILD (planes-ventral-absent-1): the stock Chinook leaves finVentralLand out at 0, as a save does. Both gates green.
+TRAP: FRAMECOST and ROUNDTRIP take up to 10 GB; beside other jobs on a 14 GB cloud machine their pages are killed and the gate prints "exit null" with FEWER red rows. That is no result: run it again alone.
