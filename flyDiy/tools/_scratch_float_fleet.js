@@ -14,6 +14,23 @@ const cl = o => JSON.parse(JSON.stringify(o)), r3 = v => (v == null || !isFinite
 const door = s => LB.gameSpecFull({ v: s.v, spec: s }).spec;
 const W = C.makeWorld(), SEA = W.aerodromes.find(a => a.id === 'SEA');
 const AIM = 0.40;
+// --fly: each plane, its height already right (--fix), flown off SEA in the game's start by the game's pilot, twice: its own propeller, then the same
+// with the seaplane pitch. tools/_scratch_float_switch.js has the detail; here one line each
+const FLY = process.argv.includes('--fly'), TMAX = +arg('tmax', 75), TC = require('./tutorial_cubs.js'), SEAP = TC.FLOATS.find(e => e.k === 'propPitch');
+let FW = null;
+function tw(spec) { const def = C.buildGen(C.genMigrateSpec(cl(spec))), PP = def.params.prop || {}, kg = def.nodes.reduce((a, n) => a + n.m, 0); return { pitch: (def.spec.prop || {}).pitchUsed || (def.spec.prop || {}).pitch, T: Math.round((PP.Tstatic || 0) * (def.params.nEngines || 1)), TW: r3((PP.Tstatic || 0) * (def.params.nEngines || 1) / (kg * 9.81)) }; }
+function fly(spec) {
+  const TR = require('./_tour_lib.js'); if (!FW) FW = TR.tourWorld(C, require('./island_node.js'), fs).W;
+  const def = C.buildGen(C.genMigrateSpec(cl(spec))); def.params = Object.assign({}, def.params, { damage: true });
+  const from = FW.aerodromes.find(a => a.id === 'SEA'), to = FW.aerodromes.find(a => a.id === 'mk_sea'), H = TR.gameHost(C, FW, def, from, to, { damage: true }), sim = H.sim, y0 = sim.cgPos()[1];
+  H.queueCmd({ cmd: 'start' }); let vMax = 0, strike = null, stop = null, hump = { R: 0, V: 0 }, air = null, t = 0; const ph = [];
+  for (let i = 0; i < TMAX * 60; i++) { H.step(); t = (i + 1) / 60; const v = sim.cgVel(), V = Math.hypot(v[0], v[2]); vMax = Math.max(vMax, V);
+    if (V > 2 && V < 14) { const R = -sim.hydro.floats.reduce((a, q) => a + (q.out.F[0] * v[0] + q.out.F[2] * v[2]) / V, 0) / (sim.totalM * 9.81); if (R > hump.R) hump = { R, V }; }
+    if (ph[ph.length - 1] !== H.ap.phase) ph.push(H.ap.phase);
+    if (strike == null && sim.damage().propStrike) strike = t; if (stop == null && sim.eng.some(e => !e.running)) stop = t;
+    if (sim.cgPos()[1] - y0 > 15) { air = t; break; } if (H.ap.phase === 'ABORT' || (stop != null && t > stop + 5)) break; }
+  return { up15mAt: r3(air), vMax: r3(vMax), humpR: r3(hump.R), humpV: r3(hump.V), strike: r3(strike), engineStops: r3(stop), t: r3(t), phases: ph.join('>'), says: (H.ap.report.verdicts || []).map(v => v.code + (v.note ? ': ' + v.note : '')).slice(0, 2) };
+}
 function read(spec) {
   const def = C.buildGen(C.genMigrateSpec ? C.genMigrateSpec(cl(spec)) : cl(spec)); def.params = Object.assign({}, def.params, { damage: true });
   const o = { gear: def.spec.gear.type, kg: Math.round(def.nodes.reduce((s, n) => s + n.m, 0)), drop: (spec.cage || {}).fltDrop, L: r3((def.spec.gear.floats || {}).L) };
@@ -69,6 +86,8 @@ for (const j of JOBS) {
         const want = (s.cage.fltDrop == null ? 0.55 : +s.cage.fltDrop) + AIM - w, d = Math.min(3, Math.ceil(want * 100) / 100);
         s = cl(s); s.cage.fltDrop = d; if (s.gear && s.gear.floats) delete s.gear.floats.x;   // the edit hands the step back to the rule
         s = door(s); const q = read(s); row.fix.push({ drop: d, aidWater: q.aidWater, rest: q.rest, kg: q.kg }); w = q.aidWater; } }
+    if (row.gear === 'floats') { row.own = tw(s); const s2 = door(TC.applyEdits(cl(s), [SEAP])); row.sea = tw(s2);
+      if (FLY) { row.own.fly = fly(s); row.sea.fly = fly(s2); } }
   } catch (e) { row.error = String(e && e.message || e).slice(0, 240); }
   row.s = Math.round((Date.now() - t0) / 1000);
   console.log('ROW ' + JSON.stringify(row));
