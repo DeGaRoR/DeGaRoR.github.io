@@ -103,7 +103,7 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
 { // A FEW DOTS OF WATER: the water's pixels as rectangles on the canvas; the stub context answers the second draw from the grid the module hands the program
   const D = page('?mirdots=1'), U4 = { z: 0 };
   const run = (size, scene, opt) => { opt = opt || {}; let px = [], clk = 0; const M = D.mirror; Object.assign(D.seen, { ok: null, frame: 0, pending: [], issued: {}, any: {}, base: 0, lastAnswered: 0, lastTrue: -1, mask: 0 });
-    const hit = () => { const N = U4.z; for (const [x, y, w, h] of px) { const a = Math.ceil((x + U4.x) / N) * N - U4.x, b = Math.ceil((y + U4.y) / N) * N - U4.y; if (a < x + w && b < y + h) return true; } return false; };
+    const hit = () => { const M = U4.z; for (const [x, y, w, h] of px) for (let j = y; j < y + h; j++) if ((((U4.x - x - j * U4.y) % M) + M) % M < w) return true; return false; };   // (the shader's test, a row at a time)
     gl.drawElements = () => { gl.grids = (gl.grids || 0) + 1; gl.q.r = hit(); }; gl.TRIANGLES = 4; gl.UNSIGNED_INT = 5125; gl.UNSIGNED_SHORT = 5123;
     const P = { getUniforms: () => ({ setValue: (g, n, v) => { if (n === 'uWDots') Object.assign(U4, { x: v.x, y: v.y, z: v.z, w: v.w }); } }) };
     const R = { capabilities: {}, shadowMap: { autoUpdate: true }, info: { render: { calls: 0 } }, autoClear: true, getContext: () => gl, getDrawingBufferSize: v => v.set(...size), getRenderTarget: () => null, setRenderTarget: () => {}, properties: { get: () => ({ currentProgram: P }) },
@@ -120,15 +120,16 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
   const dots = (size, share) => { const n = Math.max(1, Math.round(size[0] * size[1] * share / 6)), L = Array.from({ length: n }, () => [rnd() * size[0], size[1] * 0.4 + rnd() * 30]); return i => L.map(([x, y]) => [Math.floor((x + i * 3) % size[0]), Math.floor(y), 2, 3]); };
   const caps = (o, a) => o.slice(a).filter(v => v[0]).length, jump = o => { let m = 0; for (let i = 41; i < o.length; i++) m = Math.max(m, Math.abs(o[i][1] - o[i - 1][1])); return m; }, full = (o, a) => { for (let i = a; i < o.length; i++) if (o[i][1] >= 0.999) return i - a; return Infinity; };
   const flips = o => { let n = 0; for (let i = 41; i < o.length; i++) if ((o[i][1] > 0) !== (o[i - 1][1] > 0)) n++; return n; };
-  for (const size of [[4160, 1271], [1920, 1080]]) { const nm = size.join(' x '), A = size[0] * size[1], N = D.dotsN(...size);
+  for (const size of [[4160, 1271], [1920, 1080]]) { const nm = size.join(' x '), A = size[0] * size[1], N = D.dotsGridOf(...size);
     const few = dots(size, 244 / (4160 * 1271)), a = run(size, few, { n: 3000 }), b = run(size, few, { n: 3000, dots: false });
-    verdict(caps(a, 40) <= 60 && caps(b, 40) > 2900 && !a.dirty, `${nm}, the grid 1 in ${N} x ${N}: HOME's dots, 100 s: ${caps(a, 40)} captures past the first 40 frames (without the switch ${caps(b, 40)})`);
+    verdict(caps(a, 40) <= 90 && flips(a) === 1 && caps(b, 40) > 2900 && !a.dirty, `${nm}, the grid 1 in ${N[0]}, slant ${N[1]}: HOME's dots, 100 s from over the pond on: the mirror goes once and stays away, ${caps(a, 40)} captures past the first 40 frames (71 expected of the rule; without the switch ${caps(b, 40)})`);
     // a lake comes into view after 10 s of dots: a patch of 1 % of the canvas, and a thin one right across it, 4 pixels high
     const at = 300, w = Math.round(Math.sqrt(A * 0.01)), lake = i => i < at ? few(i) : [[300 + i, Math.floor(size[1] * 0.4), w, w]], thin = i => i < at ? few(i) : [[0, Math.floor(size[1] * 0.42 + (i % 3)), size[0], 4]];
     const l = run(size, lake, { n: 600 }), th = run(size, thin, { n: 600 }), lf = full(l, at), tf = full(th, at);
     verdict(lf <= 18 && caps(l, at + 18) === 600 - at - 18, `${nm}: a lake of 1 % of the picture comes into view: whole after ${lf} frames, then captured every frame (${caps(l, at + 18)} of ${600 - at - 18})`);
     verdict(tf <= 90 && caps(th, at + 90) === 600 - at - 90, `${nm}: a lake right across the picture, 4 pixels high: whole after ${tf} frames, then captured every frame (${caps(th, at + 90)} of ${600 - at - 90})`);
     // the sizes in between: how often the mirror comes and goes in 100 s, and the most pixels that stay without it
+    const up = i => i < at ? few(i) : [[Math.floor(size[0] * 0.4 + (i % 5)), 0, 3, size[1]]], u = run(size, up, { n: 600 }), uf = full(u, at); verdict(uf <= 90, `${nm}: a strip of water 3 pixels wide from top to bottom: whole after ${uf} frames`);
     const S = [0.0001, 0.0002, 0.0004, 0.0008, 0.0016, 0.003].map(s => { const o = run(size, dots(size, s), { n: 3000 }); return [Math.round(A * s), flips(o), (100 * o.slice(40).filter(v => v[1] > 0).length / 2960).toFixed(0)]; });
     verdict(S.every(s => s[1] <= 12), `${nm}: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: ${JSON.stringify(S)}`);
     const J = Math.max(jump(a), jump(l), jump(th)); verdict(J <= DT / 250 + 0.03, `${nm}: every change is a dissolve: the weight's largest step ${J.toFixed(3)} a frame`); }

@@ -1241,7 +1241,7 @@ const WATER = (() => {
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
-  const DOTS_TEST = 'if (uWDots.z > 0.5 && (any(greaterThan(mod(floor(gl_FragCoord.xy) + uWDots.xy, uWDots.z), vec2(0.5))) || abs(vWP0.y - uWDots.w) > 3.0)) discard;\n        ';
+  const DOTS_TEST = 'if (uWDots.z > 0.5 && ((int(gl_FragCoord.x) + int(gl_FragCoord.y) * int(uWDots.y)) % int(uWDots.z) != int(uWDots.x) || abs(vWP0.y - uWDots.w) > 3.0)) discard;\n        ';
   const DOTS_PROG = MIR.dots;   // (the grid's test is in the water's program only on a page that asked for it)
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
   if (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.onPre) LIGHT_RIG.onPre(() => { MIR.last = null; });
@@ -1327,26 +1327,28 @@ const WATER = (() => {
   }
   // A FEW DOTS OF WATER (?mirdots=1; PERF-LEAD, 10 Dec 2026). HOME's lift-off, an RTX 3080: 12 ms a frame for 17 to 244 pixels of water
   // between the trunks, of 5.3 million. A query only says yes or no, so the water is drawn once more with no colour, and only on a GRID
-  // of single pixels: one in N x N (N x N = dotsShare of the canvas, so every screen is judged alike), moved every frame so that no thin
-  // shore falls between its points, and only where the water can read the capture. The share of frames with a hit tells how much there is.
+  // of single pixels: one in M (M = dotsShare of the canvas, so every screen is judged alike), only where the water can read the capture.
+  // The grid is SLANTED (x + K y = s modulo M, K / M the golden ratio) and moved every frame: a square one puts its points in few rows, and
+  // a lake right across the picture but 4 pixels high was missed 18 frames of 19 (GATE MIRROWN). The share of frames with a hit tells how much there is.
   // ON, quick: 3 hits in a row (a patch as large as the grid's cell hits every frame), or a mean over 0.6. OFF, slow: a mean under 0.08
   // over dotsS, which leaves a wide gap between the two. Both are a dissolve over ownS, captured to its end. After a cut: captured, and
   // the first 8 answers may say dots. OVER THE WATER (the eye or the aeroplane over it: afloat, taxiing along a shore, flying over it) the
   // switch does nothing, and for 2.5 s after. NO WATER IN THE LAST ANSWER: the grid is not drawn, so a view without any pays nothing
-  const DOTS = { over: false, on: true, r: 1, run: 0, n: 0, hits: 0, k: 1, t: 0, v: null, size: null };
+  const DOTS = { over: false, on: true, r: 1, run: 0, n: 0, hits: 0, k: 1, t: 0, v: null, size: null, w: 0, h: 0, g: null };
   function dotsReset() { DOTS.on = true; DOTS.r = 1; DOTS.run = DOTS.n = DOTS.hits = 0; DOTS.k = 1; }
   function dotsStep(hit, dt) {
     const D = DOTS, a = 1 - Math.exp(-(dt === undefined ? D.dt || 1 / 30 : dt) / MIR.dotsS); D.r += ((hit ? 1 : 0) - D.r) * a; D.run = hit ? D.run + 1 : 0; D.n++; if (hit) D.hits++;
     if (D.on) { if (D.r < 0.08 || (D.n === 8 && D.hits <= 1)) { D.on = false; D.r = Math.min(D.r, 0.08); } }
     else if (D.run >= 3 || D.r > 0.6) { D.on = true; D.r = 1; }
   }
-  // dotsShift(i, N): where the grid stands in frame i (the R2 sequence: even over the cell)
-  const dotsShift = (i, N) => [Math.floor(N * ((i * 0.7548776662) % 1)), Math.floor(N * ((i * 0.5698402910) % 1))], dotsN = (w, h) => Math.max(8, Math.round(Math.sqrt(w * h * MIR.dotsShare)));
+  // dotsGridOf(w, h): [M, K] for a canvas, K the nearest to M / 1.618 that shares no factor with M
+  const gcd = (a, b) => b ? gcd(b, a % b) : a, dotsGridOf = (w, h) => { const M = Math.max(64, Math.round(w * h * MIR.dotsShare)); let K = Math.round(M * 0.6180339887); while (gcd(M, K) !== 1) K++; return [M, K]; };
   // dotsGrid(...): the second draw, straight on the context: the program, the vertex arrays and the depth test are the draw's that has just ended
   function dotsGrid(renderer, geometry, material, group) {
     const gl = timer.gl, P = renderer.properties && renderer.properties.get(material).currentProgram, ix = geometry.index; if (!P || !ix || MIR.plane === null) return null;
     const D = DOTS, s = D.size || (D.size = new T3.Vector2()), v = D.v || (D.v = new T3.Vector4()), rt = renderer.getRenderTarget(); if (rt) s.set(rt.width, rt.height); else renderer.getDrawingBufferSize(s);
-    const N = dotsN(s.x, s.y), o = dotsShift(seen.frame % 4096, N), un = P.getUniforms(); v.set(o[0], o[1], N, MIR.plane);
+    if (D.w !== s.x || D.h !== s.y) { D.w = s.x; D.h = s.y; D.g = dotsGridOf(s.x, s.y); }
+    const un = P.getUniforms(); v.set(Math.floor(D.g[0] * (((seen.frame % 4096) * 0.7548776662) % 1)), D.g[1], D.g[0], MIR.plane);
     const dr = geometry.drawRange, a0 = Math.max(dr.start, group ? group.start : 0), a1 = Math.min(ix.count, dr.start + dr.count, group ? group.start + group.count : Infinity); if (!(a1 > a0)) return null;
     const q = gl.createQuery(), A = ix.array, col = renderer.state.buffers.color;
     un.setValue(gl, 'uWDots', v); col.setMask(false); gl.beginQuery(gl.ANY_SAMPLES_PASSED, q);
@@ -2219,7 +2221,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsN, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;
