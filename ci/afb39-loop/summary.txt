@@ -1,0 +1,9 @@
+DROPPED (killed while running, superseded by afb39-r5)
+== cmd1
+cmd1: cd N/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js builds/cessna172r_2026-11-08.json w20 -2,-3.4 flights/c172r_w20_b.csv
+t 0.00 TAXI thr 0.00 brake 0.00 V 0.00 at -8438.0,-19266.0 least propeller clearance so far 0.285 m
+
+== cmd2
+cmd2: cd N/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js builds/cessna172r_2026-11-08.json w20 2,3.4 flights/c172r_w20_a.csv
+t 0.00 TAXI thr 0.00 brake 0.00 V 0.00 at -8438.0,-19266.0 least propeller clearance so far 0.285 m
+

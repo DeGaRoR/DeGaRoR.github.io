@@ -1,0 +1,12 @@
+job: afb39-loop
+ref: claude/afb39-landprobe
+sha: b18347719380b3110c5d142da9ee3d5a23fc8810
+nproc: 4
+node: v22.23.5
+place: inside afb39-r4, after its gate batch a, before batch b (map reds' own time)
+start: 2026-12-10T11:06:49Z
+N (b18347719) build: cd flyDiy && node tools/build.js exit 0
+cmd1: cd N/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js builds/cessna172r_2026-11-08.json w20 -2,-3.4 flights/c172r_w20_b.csv
+cmd2: cd N/flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js builds/cessna172r_2026-11-08.json w20 2,3.4 flights/c172r_w20_a.csv
+DROPPED: 2026-12-10T11:10:19Z both flights killed while running (cmd1, cmd2 about 1.5 min in), as World . map reds asked (afb39-r5 replaces afb39-r4 and this loop; r5 step 2 flies the same two flights on 0db174073). Logs below are cut, not finished.
+out: claude/ci-results-afb39-loop (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
