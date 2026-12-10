@@ -1,0 +1,12 @@
+=== DRYHULL ===
+PASS app.js feeds the flown hull every frame and clears it when there is none
+
+GATE DRYHULL: PASS
+
+──────── summary ────────
+DRYHULL   PASS    20.7 s
+total             20.7 s
+wall              20.7 s  (jobs 4)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T07:38:58Z
