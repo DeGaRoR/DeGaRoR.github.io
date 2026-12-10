@@ -9,8 +9,11 @@ flight ended rejected-takeoff at 44 struck 14.666666666666666
 
 == cmd2
 cmd2: cd /workspace/wt-lpM/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_master builds/cessna172r_2026-11-08.json HOME 3,2.6 0
+cmd2 exit: 0 10:42:10
 t 0.00 ROLL thr 0.00 brake 0.00 V 0.00 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
 t 13.38 ABORT thr 1.00 brake 0.00 V 17.37 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 36.20 STOPPED thr 0.00 brake 0.00 V 0.39 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+flight ended rejected-takeoff at 36.2 struck null
 
 == cmd3
 cmd3: cd /workspace/wt-lpN/flyDiy && FLYDIY_GROUND_RASTER=1 node /workspace/wt-lpN/flyDiy/tools/_diag/afb39/landprobe.js probe_new c172 w20 -2,-3.4 1

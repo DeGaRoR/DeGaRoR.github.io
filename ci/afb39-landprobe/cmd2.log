@@ -1,2 +1,4 @@
 t 0.00 ROLL thr 0.00 brake 0.00 V 0.00 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
 t 13.38 ABORT thr 1.00 brake 0.00 V 17.37 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+t 36.20 STOPPED thr 0.00 brake 0.00 V 0.39 wheels 3 engines [{"run":true,"seized":false,"key":"both"}]
+flight ended rejected-takeoff at 36.2 struck null
