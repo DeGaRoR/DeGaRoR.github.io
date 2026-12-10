@@ -1,5 +1,5 @@
 // SCRATCH, never for master. Our floats towed as NACA TN 716 towed models 57-A/B/C: trim held, heave free, a constant load, still water.
-// The report's own figure at the true hump (C_V 3.5): load over resistance 5.1 at a load coefficient of 0.9 falling about linearly to 4.4 at 1.8,
+// Water force on the hull only: no aeroplane, no wind, no air drag. The report's own figure at the true hump (C_V 3.5): load over resistance 5.1 at a load coefficient of 0.9 falling about linearly to 4.4 at 1.8,
 // at best trim and at zero moment alike. C_V = V / sqrt(g b), C_load = load / (rho b^3), one float.
 //   node tools/_scratch_float_tow.js --spec=<joined spec json>[,...] [--kg=590] [--cv=2,2.5,...] [--trim=4,6,...]
 'use strict';
@@ -7,10 +7,13 @@ const fs = require('fs'), path = require('path'), C = require('./flight_core.js'
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const KG = arg('kg', '590').split(',').map(Number), CV = arg('cv', '2,2.4,2.7,3,3.3,3.5,3.8,4.2').split(',').map(Number), TR = arg('trim', '5,7,9,11').split(',').map(Number);
 const r3 = v => +(+v).toFixed(3);
-for (const file of arg('spec', '').split(',').filter(Boolean)) for (const kg of KG) {
-  const def = C.buildGen(C.genMigrateSpec(JSON.parse(fs.readFileSync(file, 'utf8')))), P0 = def.parts.floats[0].P, b = P0.B, load = kg / 2;
+// a spec may carry its own weight and a change of size: <file>[@kg][@B*1.05|@L*0.95]; @C1.25 loads it to that load coefficient instead
+for (const item of arg('spec', '').split(',').filter(Boolean)) for (const kg0 of KG) {
+  const [file, ...mods] = item.split('@'), def = C.buildGen(C.genMigrateSpec(JSON.parse(fs.readFileSync(file, 'utf8')))), P0 = Object.assign({}, def.parts.floats[0].P); let kg = kg0;
+  for (const m of mods) { if (/^C/.test(m)) kg = 2 * +m.slice(1) * (P0.rho || 1000) * P0.B ** 3; else if (/^[BL]\*/.test(m)) { const k = +m.slice(2); P0[m[0]] *= k; if (m[0] === 'L') P0.xs *= k; } else if (m === 'own') kg = def.nodes.reduce((a, n) => a + n.m, 0); else kg = +m; }
+  const b = P0.B, load = kg / 2;
   const cL = load / ((P0.rho || 1000) * b ** 3), ref = 1 / (5.1 + (4.4 - 5.1) * (cL - 0.9) / 0.9);
-  console.log('HULL ' + path.basename(file, '.json') + ' L ' + r3(P0.L) + ' b ' + r3(b) + ' deadrise ' + r3(P0.beta) + ' | ' + kg + ' kg aeroplane, C_load ' + r3(cL) + ' | TN 716 at C_V 3.5: R/load ' + r3(ref));
+  console.log('HULL ' + path.basename(file, '.json') + (mods.length ? ' [' + mods.join(' ') + ']' : '') + ' L ' + r3(P0.L) + ' b ' + r3(b) + ' deadrise ' + r3(P0.beta) + ' | ' + Math.round(kg) + ' kg aeroplane, C_load ' + r3(cL) + ' | TN 716 at C_V 3.5: R/load ' + r3(ref));
   for (const cv of CV) { const V = cv * Math.sqrt(G * b), row = [];
     for (const tau of TR) {
       const P = Object.assign({}, P0, { mLoad: load - P0.mFloat, cgLoad: [-0.3, 1.2, 0], loadI: [80, 160, 160] }); delete P._keel;
