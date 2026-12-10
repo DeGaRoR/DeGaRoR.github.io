@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // strip_end_roll.js (AFB39, 2026-12-10) - AN AEROPLANE ROLLED OVER A BUMPY STRIP'S END, against the same strip made flat.
 //
-//   node tools/strip_end_roll.js                                   HOME and w20; cub, c172, jodel; both ends; 5 and 20 m/s; in and out
-//   node tools/strip_end_roll.js --strips HOME --planes cub,c172 --v 5,20 [--json file]
+//   node tools/strip_end_roll.js                                   w20 (Pacific Airfield); cub, c172, jodel; both ends; 5 and 20 m/s; in and out
+//   node tools/strip_end_roll.js --strips w20,w14 --planes cub,c172 --v 5,20 [--json file]
 //   FLYDIY_GROUND_RASTER=1 node tools/strip_end_roll.js            the same on the cooked-grid ground, as the page's wheels read it
 //
 // Why: a strip's `micro` (its bumpiness) also gives it a crown, which rises from nothing over the last 4 m of each end
-// (26b_strip_micro END_IN): the user's HOME at chaos 0.05 climbs 17 cm there, 6.6 % at the steepest. The autopilot joins HOME
-// half way along, so no taxi flight crosses an end; a player's taxi, a landing short or an overrun does. Each run is placed
+// (26b_strip_micro END_IN): Pacific Airfield's w20 climbs 12 cm there, 4.4 % at the steepest (HOME at the same chaos: 17 cm, 6.6 % - the user, 10 Dec:
+// 'Leave the home runway flat'). The autopilot joins a strip inside its ends,
+// so no taxi flight crosses one; a player's taxi, a landing short or an overrun does. Each run is placed
 // 20 m before the line on the centreline, given its speed, the throttle closed, and rolled 45 m. Printed per run, bumpy
 // beside flat: the longest time all the mains were off the ground (a hop), the pitch's swing, the contact's peak g, a prop
 // strike, and what the damage layer says. It judges nothing but the three that are never acceptable: exit 1 on a prop
@@ -17,7 +18,7 @@ const fs = require('fs'), path = require('path');
 const T = __dirname, arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const PT = require(path.join(T, 'pilot_trace.js')); PT.loadPanel();
 const C = require(path.join(T, 'flight_core.js')), IN = require(path.join(T, 'island_node.js')), DS = require(path.join(T, '_cage_design.js'));
-const STRIPS = arg('strips', 'HOME,w20').split(','), PLANES = arg('planes', 'cub,c172,jodel').split(','), VS = arg('v', '5,20').split(',').map(Number);
+const STRIPS = arg('strips', 'w20').split(','), PLANES = arg('planes', 'cub,c172,jodel').split(','), VS = arg('v', '5,20').split(',').map(Number);
 const text = fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8');
 const flat = JSON.parse(text); for (const r of flat.layers.runways) if (STRIPS.includes(r.id)) { if (!r.micro) throw new Error(r.id + ' has no micro: nothing to compare'); delete r.micro; }
 
