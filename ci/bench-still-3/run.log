@@ -1,0 +1,18 @@
+$ cd flyDiy && node tools/_scratch_bench_still.js --soft --force --rows 97 --cap 4200 --out ../ci/bench-still-3   (2026-12-10T11:29:27Z)
+[11:29:28] seaplanes bench check: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[11:29:28] seaplanes bench check: load http://localhost:36929/flyDiy/index.html
+[11:32:27] seaplanes bench check: boot gone after 179 s
+[11:32:32] seaplanes bench check: PAGE_RIG ok
+[11:32:39] seaplanes bench check: open {"n":97,"name":"LS4-alike","file":"builds/candidates/ls4_2026-11.json","official":true}
+[11:33:42] seaplanes bench check: on the stand {"name":"Garage Special","reg":"D-4LS4","fuselage":"glass","wings":[["glass",15]],"before":"ENGINEERING BENCH\nUNTESTED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN\nnot run\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on
+[11:33:43] seaplanes bench check: pressed run
+[11:33:46] seaplanes bench check: RESULT LS4-alike: CANNOT MEASURE THIS BUILD | ok false | passed false | wing: undefined | commercial null
+[11:33:48] seaplanes bench check: still row97_result
+[11:33:49] seaplanes bench check: FIT {"engOn":0,"errors":["tail: the drawn hChord 0.355m is outside the flown envelope 0.4–1.6m and flies clamped — the drawn tail is not the flown tail"],"tanks":[{"ok":true,"bay":"Wing root","litres":140,"why":[]},{"ok":true,"bay":"Outboard panel","litres":30,"why":[]}]}
+[11:33:50] seaplanes bench check: FORCED in this page only: 1 refusal lines emptied, pressed run again
+[11:33:54] seaplanes bench check: RESULT WITH THE REFUSALS EMPTIED LS4-alike: WILL NOT FLY A CIRCUIT | ok false | wing: {"id":"load","name":"Wing and structure","verdict":"NOT SOLVED","ok":false,"note":"","why":"the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)","fix":"a member the wing needs is missing or slack: the wing page's fixation and construction","warn":""} | why "it climbs 0.12 m/s; it needs 2839 m to take off; propeller clearance (ground / water / structure, flaps down) fails (-0.07 m); the wing and the structure: the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)" | commercial {"verdict":"fail","n":2,"warn":0,"fails":["aid.prop","shake.circuit"],"notes":[],"airworthy":false,"ok":false}
+[11:33:56] seaplanes bench check: still row97_result_FORCED
+[11:33:57] seaplanes bench check: the bench panel {"x":20,"y":73.671875,"w":280,"h":1409.140625,"shown":1}
+[11:34:01] seaplanes bench check: still row97_certificate_rows
+JOB END benchstill
+===== EXIT 0 2026-12-10T11:34:03Z

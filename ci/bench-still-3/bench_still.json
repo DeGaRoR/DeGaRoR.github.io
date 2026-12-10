@@ -1,0 +1,110 @@
+[
+ {
+  "n": 97,
+  "row": {
+   "n": 97,
+   "name": "LS4-alike",
+   "file": "builds/candidates/ls4_2026-11.json",
+   "official": true
+  },
+  "on": {
+   "name": "Garage Special",
+   "reg": "D-4LS4",
+   "fuselage": "glass",
+   "wings": [
+    [
+     "glass",
+     15
+    ]
+   ],
+   "before": "ENGINEERING BENCH\nUNTESTED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN\nnot run\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  },
+  "R": {
+   "verdict": "CANNOT MEASURE THIS BUILD",
+   "ok": false,
+   "passed": false,
+   "comm": null,
+   "report": "BENCH CHECK ·\nD-4LS4\n1\nfix before first flight\n✕\n✕\nCannot measure this build tail: the drawn hChord 0.355m is outside the flown envelope 0.4–1.6m and flies clamped\nFound on the bench, not in the air.\nevery fix measured on this aeroplane",
+   "panel": "ENGINEERING BENCH\nNOT PASSED\nRUN THE TESTS\nno certificate yet\nBench check\nRUN AGAIN\nCANNOT MEASURE THIS BUILD2026-12-10\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\ntail: the drawn hChord 0.355m is outside the flown envelope 0.4–1.6m and flies clamped — the drawn tail is not the flown tail\nOUTSIDE THE TESTED RANGE · 3 ROWS\nlength 6.140 tested 1.000 – 6.000\nspring length 0.120 tested 0.200 – 1.000\nswivel drop 0.000 tested 0.030 – 0.600\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  },
+  "fit": {
+   "engOn": 0,
+   "errors": [
+    "tail: the drawn hChord 0.355m is outside the flown envelope 0.4–1.6m and flies clamped — the drawn tail is not the flown tail"
+   ],
+   "tanks": [
+    {
+     "ok": true,
+     "bay": "Wing root",
+     "litres": 140,
+     "why": []
+    },
+    {
+     "ok": true,
+     "bay": "Outboard panel",
+     "litres": 30,
+     "why": []
+    }
+   ]
+  },
+  "forced": {
+   "verdict": "WILL NOT FLY A CIRCUIT",
+   "ok": false,
+   "why": "it climbs 0.12 m/s; it needs 2839 m to take off; propeller clearance (ground / water / structure, flaps down) fails (-0.07 m); the wing and the structure: the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)",
+   "fix": "power against weight: a bigger engine, a coarser propeller, less structure, or more wing area. The plaque's rows say which.; a member the wing needs is missing or slack: the wing page's fixation and construction",
+   "lines": [
+    {
+     "id": "load",
+     "name": "Wing and structure",
+     "verdict": "NOT SOLVED",
+     "ok": false,
+     "note": "",
+     "why": "the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)",
+     "fix": "a member the wing needs is missing or slack: the wing page's fixation and construction",
+     "warn": ""
+    },
+    {
+     "id": "dalt",
+     "name": "Hot day",
+     "advisory": true,
+     "verdict": "SEA LEVEL ONLY — climbs -1.33 m/s, needs 3295 m",
+     "ok": false,
+     "note": "1614 m density altitude: 3295 m take-off, -1.33 m/s climb on 83% power · service ceiling 0 m",
+     "fix": "thin air takes power and lift together: weight off first, then installed power; a turbocharged or electric powerplant holds its output with height."
+    },
+    {
+     "id": "xwind",
+     "name": "Crosswind",
+     "advisory": true,
+     "ok": true,
+     "verdict": "HOLDS 14 KT ACROSS",
+     "note": "the rudder holds 14 kt of crosswind (the bar: 8 kt)",
+     "fix": ""
+    }
+   ],
+   "load": {
+    "limitPct": null,
+    "ultPct": null,
+    "ultYield": null,
+    "worstCls": null,
+    "ms": 119.80000000447035,
+    "static": true
+   },
+   "passed": false,
+   "comm": {
+    "verdict": "fail",
+    "n": 2,
+    "warn": 0,
+    "fails": [
+     "aid.prop",
+     "shake.circuit"
+    ],
+    "notes": [],
+    "airworthy": false,
+    "ok": false
+   },
+   "report": "BENCH CHECK ·\nD-4LS4\n3\nfixes before first flight\n✕\n✕\nCannot fly a circuit it climbs 0.12 m/s\nPower against weight: a bigger engine, a coarser propeller, less structure\nor more wing area\nSHOW ME\n✕\nPropeller clearance (ground / water / structure, flaps down) the disc is -0.07 m over the ground on its three points (-0.4 m tail up, level), 2.72 m from the wing's leading edge\nRaise the disc 59 cm (or a smaller propeller\nor longer legs)\nSHOW ME\n✕\nWing and structure the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)\nA member the wing needs is missing or slack: the wing page's fixation and construction\nSHOW ME\nFound on the bench, not in the air.\nevery fix measured on this aeroplane",
+   "panel": "ENGINEERING BENCH\nNOT PASSED\nRUN THE TESTS\nno certificate yet\ncommercial ✗ 2 issues\nBench check\nRUN AGAIN\nWILL NOT FLY A CIRCUIT2026-12-10\nTrim, balance and field length; the wing and the structure at 3.8 g and 5.7 g; the hot day and the crosswind - and on floats, the water take-off. One press, one report.\nWing and structure: NOT SOLVED\nthe static equilibrium did not converge (a mechanism in the wing: a slack or missing member) — a member the wing needs is missing or slack: the wing page's fixation and construction\nHot day: SEA LEVEL ONLY — climbs -1.33 m/s, needs 3295 m · 1614 m density altitude: 3295 m take-off, -1.33 m/s climb on 83% power · service ceiling 0 m\nthin air takes power and lift together: weight off first, then installed power; a turbocharged or electric powerplant holds its output with height.\nCrosswind: HOLDS 14 KT ACROSS · the rudder holds 14 kt of crosswind (the bar: 8 kt)\n77 km/h stall · 0.12 m/s climb · 2839 m take-off\nOUTSIDE THE TESTED RANGE · 3 ROWS\nlength 6.140 tested 1.000 – 6.000\nspring length 0.120 tested 0.200 – 1.000\nswivel drop 0.000 tested 0.030 – 0.600\nKEY ISSUES\nCannot fly a circuit\nnot safe to fly\nit climbs 0.12 m/s; it needs 2839 m to take off (the bar: a climb of 0.3 m/s or more, a take-off within 1100 m)\n→ power against weight: a bigger engine, a coarser propeller, less structure, or more wing area\nPropeller clearance (ground / water / structure, flaps down) -0.07 m\nnot safe to fly\nthe disc is -0.07 m over the ground on its three points (-0.4 m tail up, level), 2.72 m from the wing's leading edge\n→ raise the disc 59 cm (or a smaller propeller, or longer legs)\nFULL REPORT\nthe tunnel set the stabiliser to\n-6.9°\nfor cruise, elevator neutral — start with the trim at\nneutral\n; the test flight measures what the pilot actually holds.\nTest flight\nFLY IT NOW\nnot run\nA circuit on the pilot, out on the field — awarded on arrival, yours or the pilot’s.\naltitude\nm\nspeed\nkm/h\nNo belly pod\nFIT ONE\na cargo pod under the fuselage: freight outside the cabin, at a cost"
+  }
+ }
+]

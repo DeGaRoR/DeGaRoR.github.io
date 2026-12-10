@@ -1,0 +1,5 @@
+job: bench-still-3 (Planes · seaplanes) - side worktree /workspace/wt-gis, beside the queue; no build
+ref: f5b8510e4a60ac9a318910fd848eb984700100f9 (parent 8b414c6fbf44ff511f6587477514352a89b92b9b)
+browser: CHROME=/opt/pw-browsers/chromium (playwright's headless Chromium, software GL, no GPU); its own --cap 4200, my limit 4300 s; a partial push at 12:50Z if still running
+start: 2026-12-10T11:29:27Z; load 2.24 3.49 6.29
+end: 2026-12-10T11:34:07Z
