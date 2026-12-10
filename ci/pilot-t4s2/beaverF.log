@@ -1,0 +1,272 @@
+$ node tools/_tdline_check.js --show --trace --only=beaverF   (2026-12-10T06:42:18Z, limit 1800 s)
+    A beaverF 5 0.0 s  e 0  cr 5.0  s -301.5  thr 0.50 de 0.05 dr -0.02 br 0.0 0.00  tw 0 -1
+    A beaverF 5 0.5 s  e -0  cr 5.0  s -301.3  thr 0.50 de 0.30 dr 0.22 br 0.0 0.00  tw 0 10
+    A beaverF 5 1.0 s  e -1  cr 5.0  s -300.8  thr 0.50 de 0.30 dr 0.29 br 0.0 0.00  tw 0 12
+    A beaverF 5 1.5 s  e -3  cr 5.0  s -299.9  thr 0.50 de 0.30 dr 0.25 br 0.0 0.00  tw 0 10
+    A beaverF 5 2.0 s  e -5  cr 5.0  s -298.6  thr 0.47 de 0.30 dr 0.19 br 0.0 0.00  tw 0 8
+    A beaverF 5 2.5 s  e -6  cr 4.8  s -297.0  thr 0.42 de 0.30 dr 0.12 br 0.0 0.00  tw 0 5
+    A beaverF 5 3.0 s  e -7  cr 4.6  s -295.1  thr 0.35 de 0.30 dr 0.06 br 0.0 0.00  tw 0 3
+    A beaverF 5 3.5 s  e -8  cr 4.3  s -293.0  thr 0.28 de 0.30 dr 0.02 br 0.0 0.00  tw 0 1
+    A beaverF 5 4.0 s  e -8  cr 4.0  s -290.6  thr 0.21 de 0.30 dr -0.01 br 0.0 0.00  tw 0 -0
+    A beaverF 5 4.5 s  e -8  cr 3.6  s -288.1  thr 0.14 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A beaverF 5 5.0 s  e -7  cr 3.3  s -285.6  thr 0.09 de 0.30 dr -0.03 br 0.0 0.00  tw 0 -2
+    A beaverF 5 5.5 s  e -6  cr 3.0  s -283.0  thr 0.04 de 0.30 dr -0.03 br 0.0 0.00  tw 0 -2
+    A beaverF 5 6.0 s  e -6  cr 2.7  s -280.4  thr 0.01 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A beaverF 5 6.5 s  e -5  cr 2.5  s -277.8  thr 0.00 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A beaverF 5 7.0 s  e -5  cr 2.2  s -275.3  thr 0.00 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A beaverF 5 7.5 s  e -4  cr 2.0  s -272.8  thr 0.00 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+  ok   A beaverF from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.88 m, -4.0 deg, 8 s, STOP)
+  ok   A beaverF from 5 m right: no damage
+    A beaverF -12 0.0 s  e 0  cr -12.0  s -301.5  thr 0.50 de 0.05 dr -0.02 br 0.0 0.00  tw 0 -1
+    A beaverF -12 0.5 s  e 0  cr -12.0  s -301.3  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -14
+    A beaverF -12 1.0 s  e 2  cr -12.0  s -300.7  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -14
+    A beaverF -12 1.5 s  e 4  cr -12.0  s -299.8  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -14
+    A beaverF -12 2.0 s  e 7  cr -11.9  s -298.5  thr 0.46 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -15
+    A beaverF -12 2.5 s  e 11  cr -11.7  s -296.8  thr 0.40 de 0.30 dr -0.40 br 0.0 0.00  tw 0 -14
+    A beaverF -12 3.0 s  e 15  cr -11.4  s -294.9  thr 0.33 de 0.30 dr -0.27 br 0.0 0.00  tw 0 -10
+    A beaverF -12 3.5 s  e 17  cr -10.8  s -292.8  thr 0.25 de 0.30 dr -0.13 br 0.0 0.00  tw 0 -6
+    A beaverF -12 4.0 s  e 19  cr -10.1  s -290.5  thr 0.19 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -2
+    A beaverF -12 4.5 s  e 19  cr -9.2  s -288.1  thr 0.13 de 0.30 dr 0.06 br 0.0 0.00  tw 0 0
+    A beaverF -12 5.0 s  e 19  cr -8.4  s -285.7  thr 0.08 de 0.30 dr 0.10 br 0.0 0.00  tw 0 2
+    A beaverF -12 5.5 s  e 18  cr -7.6  s -283.2  thr 0.04 de 0.30 dr 0.13 br 0.0 0.00  tw 0 3
+    A beaverF -12 6.0 s  e 16  cr -6.8  s -280.7  thr 0.01 de 0.30 dr 0.14 br 0.0 0.00  tw 0 3
+    A beaverF -12 6.5 s  e 15  cr -6.1  s -278.3  thr 0.00 de 0.30 dr 0.14 br 0.0 0.00  tw 0 4
+    A beaverF -12 7.0 s  e 14  cr -5.4  s -275.8  thr 0.00 de 0.30 dr 0.14 br 0.0 0.00  tw 0 3
+    A beaverF -12 7.5 s  e 12  cr -4.8  s -273.4  thr 0.00 de 0.30 dr 0.13 br 0.0 0.00  tw 0 3
+    A beaverF -12 8.0 s  e 11  cr -4.3  s -271.1  thr 0.00 de 0.30 dr 0.12 br 0.0 0.00  tw 0 3
+    A beaverF -12 8.5 s  e 10  cr -3.9  s -268.7  thr 0.00 de 0.30 dr 0.11 br 0.0 0.00  tw 0 3
+    A beaverF -12 9.0 s  e 9  cr -3.5  s -266.4  thr 0.00 de 0.30 dr 0.10 br 0.0 0.00  tw 0 3
+    A beaverF -12 9.5 s  e 8  cr -3.1  s -264.1  thr 0.01 de 0.30 dr 0.10 br 0.0 0.00  tw 0 2
+    A beaverF -12 10.0 s  e 8  cr -2.8  s -261.8  thr 0.02 de 0.30 dr 0.09 br 0.0 0.00  tw 0 2
+    A beaverF -12 10.5 s  e 7  cr -2.5  s -259.6  thr 0.03 de 0.30 dr 0.09 br 0.0 0.00  tw 0 2
+    A beaverF -12 11.0 s  e 6  cr -2.2  s -257.4  thr 0.03 de 0.30 dr 0.08 br 0.0 0.00  tw 0 2
+    A beaverF -12 11.5 s  e 6  cr -2.0  s -255.2  thr 0.04 de 0.30 dr 0.08 br 0.0 0.00  tw 0 2
+    A beaverF -12 12.0 s  e 5  cr -1.7  s -253.0  thr 0.04 de 0.30 dr 0.07 br 0.0 0.00  tw 0 1
+    A beaverF -12 12.5 s  e 5  cr -1.5  s -250.8  thr 0.05 de 0.30 dr 0.07 br 0.0 0.00  tw 0 1
+    A beaverF -12 13.0 s  e 4  cr -1.4  s -248.6  thr 0.05 de 0.30 dr 0.07 br 0.0 0.00  tw 0 1
+  ok   A beaverF from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-1.22 m, 4.0 deg, 13 s, STOP)
+  ok   A beaverF from 12 m left: no damage
+    A beaverF 23 0.0 s  e -0  cr 23.0  s -301.5  thr 0.50 de 0.05 dr -0.02 br 0.0 0.00  tw 0 -1
+    A beaverF 23 0.5 s  e -0  cr 23.0  s -301.3  thr 0.50 de 0.30 dr 0.34 br 0.0 0.00  tw 0 14
+    A beaverF 23 1.0 s  e -2  cr 23.0  s -300.8  thr 0.50 de 0.30 dr 0.44 br 0.0 0.00  tw 0 17
+    A beaverF 23 1.5 s  e -4  cr 23.0  s -299.9  thr 0.50 de 0.30 dr 0.45 br 0.0 0.00  tw 0 17
+    A beaverF 23 2.0 s  e -8  cr 22.9  s -298.6  thr 0.47 de 0.30 dr 0.45 br 0.0 0.00  tw 0 17
+    A beaverF 23 2.5 s  e -12  cr 22.7  s -297.0  thr 0.42 de 0.30 dr 0.45 br 0.0 0.00  tw 0 17
+    A beaverF 23 3.0 s  e -17  cr 22.3  s -295.2  thr 0.36 de 0.30 dr 0.45 br 0.0 0.00  tw 0 16
+    A beaverF 23 3.5 s  e -22  cr 21.7  s -293.1  thr 0.29 de 0.30 dr 0.45 br 0.0 0.00  tw 0 16
+    A beaverF 23 4.0 s  e -27  cr 20.8  s -291.0  thr 0.22 de 0.30 dr 0.32 br 0.0 0.00  tw 0 12
+    A beaverF 23 4.5 s  e -31  cr 19.6  s -288.8  thr 0.15 de 0.30 dr 0.14 br 0.0 0.00  tw 0 5
+    A beaverF 23 5.0 s  e -32  cr 18.3  s -286.6  thr 0.10 de 0.30 dr 0.01 br 0.0 0.00  tw 0 1
+    A beaverF 23 5.5 s  e -31  cr 16.9  s -284.4  thr 0.05 de 0.30 dr -0.07 br 0.0 0.00  tw 0 -2
+    A beaverF 23 6.0 s  e -30  cr 15.5  s -282.1  thr 0.02 de 0.30 dr -0.11 br 0.0 0.00  tw 0 -4
+    A beaverF 23 6.5 s  e -29  cr 14.2  s -279.9  thr 0.00 de 0.30 dr -0.13 br 0.0 0.00  tw 0 -4
+    A beaverF 23 7.0 s  e -27  cr 13.0  s -277.6  thr 0.00 de 0.30 dr -0.15 br 0.0 0.00  tw 0 -4
+    A beaverF 23 7.5 s  e -25  cr 11.9  s -275.4  thr 0.00 de 0.30 dr -0.15 br 0.0 0.00  tw 0 -5
+    A beaverF 23 8.0 s  e -23  cr 10.8  s -273.2  thr 0.00 de 0.30 dr -0.15 br 0.0 0.00  tw 0 -5
+    A beaverF 23 8.5 s  e -22  cr 9.9  s -270.9  thr 0.00 de 0.30 dr -0.15 br 0.0 0.00  tw 0 -5
+    A beaverF 23 9.0 s  e -20  cr 9.0  s -268.7  thr 0.00 de 0.30 dr -0.14 br 0.0 0.00  tw 0 -4
+    A beaverF 23 9.5 s  e -18  cr 8.2  s -266.5  thr 0.00 de 0.30 dr -0.13 br 0.0 0.00  tw 0 -4
+    A beaverF 23 10.0 s  e -17  cr 7.5  s -264.3  thr 0.01 de 0.30 dr -0.12 br 0.0 0.00  tw 0 -4
+    A beaverF 23 10.5 s  e -16  cr 6.8  s -262.1  thr 0.02 de 0.30 dr -0.12 br 0.0 0.00  tw 0 -4
+    A beaverF 23 11.0 s  e -14  cr 6.2  s -259.9  thr 0.02 de 0.30 dr -0.11 br 0.0 0.00  tw 0 -4
+    A beaverF 23 11.5 s  e -13  cr 5.7  s -257.7  thr 0.03 de 0.30 dr -0.10 br 0.0 0.00  tw 0 -3
+    A beaverF 23 12.0 s  e -12  cr 5.2  s -255.5  thr 0.04 de 0.30 dr -0.09 br 0.0 0.00  tw 0 -3
+    A beaverF 23 12.5 s  e -11  cr 4.7  s -253.4  thr 0.04 de 0.30 dr -0.08 br 0.0 0.00  tw 0 -3
+    A beaverF 23 13.0 s  e -10  cr 4.3  s -251.2  thr 0.05 de 0.30 dr -0.07 br 0.0 0.00  tw 0 -3
+    A beaverF 23 13.5 s  e -9  cr 3.9  s -249.0  thr 0.05 de 0.30 dr -0.06 br 0.0 0.00  tw 0 -3
+    A beaverF 23 14.0 s  e -8  cr 3.6  s -246.8  thr 0.05 de 0.30 dr -0.05 br 0.0 0.00  tw 0 -2
+    A beaverF 23 14.5 s  e -7  cr 3.3  s -244.6  thr 0.05 de 0.30 dr -0.05 br 0.0 0.00  tw 0 -2
+    A beaverF 23 15.0 s  e -7  cr 3.0  s -242.4  thr 0.06 de 0.30 dr -0.04 br 0.0 0.00  tw 0 -2
+    A beaverF 23 15.5 s  e -6  cr 2.8  s -240.2  thr 0.06 de 0.30 dr -0.04 br 0.0 0.00  tw 0 -2
+    A beaverF 23 16.0 s  e -5  cr 2.5  s -238.0  thr 0.05 de 0.30 dr -0.03 br 0.0 0.00  tw 0 -2
+    A beaverF 23 16.5 s  e -5  cr 2.3  s -235.8  thr 0.05 de 0.30 dr -0.03 br 0.0 0.00  tw 0 -1
+    A beaverF 23 17.0 s  e -4  cr 2.1  s -233.5  thr 0.05 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A beaverF 23 17.5 s  e -4  cr 2.0  s -231.3  thr 0.05 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+  ok   A beaverF from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.94 m, -4.0 deg, 18 s, STOP)
+  ok   A beaverF from 23 m right: no damage
+  ok   A beaverF from 23 m right: the intercept it asks is 15 deg at least  (look 31 m, 36.5 deg)
+    B beaverF HOME 0 0.0 s  e 179  cr -0.0  s -579.8  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B beaverF w3 1 0.0 s  e -179  cr 0.0  s -134.3  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B beaverF w3 1 0.5 s  e -178  cr 0.0  s -134.3  thr 0.20 de 0.00 dr -0.71 br 0.0 -1.00  tw 0 -20
+    B beaverF w3 1 1.0 s  e -178  cr 0.1  s -134.3  thr 0.28 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B beaverF w3 1 1.5 s  e -177  cr 0.1  s -134.3  thr 0.35 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -64
+    B beaverF w3 1 2.0 s  e -171  cr 0.1  s -134.4  thr 0.43 de 0.00 dr -1.00 br 0.0 -0.24  tw 1 -83
+    B beaverF w3 1 2.5 s  e -158  cr 0.2  s -134.7  thr 0.34 de 0.00 dr -1.00 br 0.0 0.66  tw 1 -82
+    B beaverF w3 1 3.0 s  e -141  cr 0.3  s -134.9  thr 0.19 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -37
+    B beaverF w3 1 3.5 s  e -127  cr 0.3  s -135.1  thr 0.15 de 0.00 dr -1.00 br 0.0 0.31  tw 1 -83
+    B beaverF w3 1 4.0 s  e -114  cr 0.3  s -135.2  thr 0.15 de 0.00 dr -1.00 br 0.0 0.50  tw 1 -87
+    B beaverF w3 1 4.5 s  e -100  cr 0.4  s -135.4  thr 0.15 de 0.00 dr -1.00 br 0.0 0.50  tw 1 -58
+    B beaverF w3 1 5.0 s  e -90  cr 0.2  s -135.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.12  tw 1 -83
+    B beaverF w3 1 5.5 s  e -78  cr 0.1  s -135.7  thr 0.15 de 0.00 dr -1.00 br 0.0 0.37  tw 1 -87
+    B beaverF w3 1 6.0 s  e -64  cr 0.0  s -135.8  thr 0.15 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -40
+    B beaverF w3 1 6.5 s  e -53  cr -0.1  s -135.8  thr 0.15 de 0.00 dr -1.00 br 0.0 0.18  tw 1 -85
+    B beaverF w3 1 7.0 s  e -41  cr -0.3  s -135.9  thr 0.15 de 0.00 dr -1.00 br 0.0 0.33  tw 1 -86
+    B beaverF w3 1 7.5 s  e -31  cr -0.4  s -135.9  thr 0.18 de 0.00 dr -1.00 br 0.0 -0.16  tw 1 -81
+    B beaverF w3 1 8.0 s  e -22  cr -0.5  s -135.9  thr 0.00 de 0.00 dr -0.86 br 0.3 0.23  tw 1 -86
+    B beaverF w3 1 8.5 s  e -15  cr -0.6  s -135.9  thr 0.00 de 0.00 dr -0.57 br 0.3 -0.03  tw 1 -67
+    B beaverF w3 1 9.0 s  e -12  cr -0.6  s -135.9  thr 0.20 de 0.00 dr -0.48 br 0.0 -0.31  tw 1 -79
+    B beaverF w15 2 0.0 s  e 178  cr -0.1  s -206.2  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B beaverF w15 2 0.5 s  e 176  cr -0.1  s -206.3  thr 0.34 de 0.00 dr 0.71 br 0.0 0.62  tw 1 80
+    B beaverF w15 2 1.0 s  e 163  cr -0.2  s -206.4  thr 0.31 de 0.00 dr 1.00 br 0.0 -0.74  tw 1 88
+    B beaverF w15 2 1.5 s  e 143  cr -0.4  s -206.4  thr 0.16 de -0.09 dr 1.00 br 0.0 1.00  tw 0 45
+    B beaverF w15 2 2.0 s  e 128  cr -0.4  s -206.7  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.59  tw 1 86
+    B beaverF w15 2 2.5 s  e 115  cr -0.4  s -206.8  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.29  tw 1 79
+    B beaverF w15 2 3.0 s  e 102  cr -0.4  s -207.0  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.45  tw 1 88
+    B beaverF w15 2 3.5 s  e 89  cr -0.4  s -207.2  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B beaverF w15 2 4.0 s  e 78  cr -0.2  s -207.3  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.25  tw 1 86
+    B beaverF w15 2 4.5 s  e 65  cr -0.1  s -207.4  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.51  tw 1 87
+    B beaverF w15 2 5.0 s  e 53  cr 0.0  s -207.5  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.10  tw 1 82
+    B beaverF w15 2 5.5 s  e 42  cr 0.2  s -207.5  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.28  tw 1 85
+    B beaverF w15 2 6.0 s  e 29  cr 0.4  s -207.5  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.44  tw 1 86
+    B beaverF w15 2 6.5 s  e 19  cr 0.4  s -207.6  thr 0.00 de 0.00 dr 0.73 br 0.3 -0.10  tw 1 -7
+    B beaverF w15 2 7.0 s  e 18  cr 0.5  s -207.6  thr 0.20 de 0.00 dr 0.69 br 0.0 0.71  tw 1 -14
+    B beaverF w15 2 7.5 s  e 17  cr 0.5  s -207.6  thr 0.28 de 0.00 dr 0.66 br 0.0 0.66  tw 1 24
+    B beaverF w15 2 8.0 s  e 14  cr 0.5  s -207.6  thr 0.00 de 0.00 dr 0.53 br 0.0 0.14  tw 1 85
+    B beaverF HOME 3 0.0 s  e -178  cr 0.1  s -579.8  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B beaverF HOME 3 0.5 s  e -178  cr 0.1  s -579.8  thr 0.28 de 0.00 dr -0.71 br 0.0 -1.00  tw 0 -20
+    B beaverF HOME 3 1.0 s  e -178  cr 0.1  s -579.8  thr 0.35 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B beaverF HOME 3 1.5 s  e -178  cr 0.1  s -579.8  thr 0.43 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B beaverF HOME 3 2.0 s  e -177  cr 0.1  s -579.8  thr 0.50 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -37
+    B beaverF HOME 3 2.5 s  e -175  cr 0.1  s -579.9  thr 0.58 de 0.00 dr -1.00 br 0.0 -0.77  tw 1 -72
+    B beaverF HOME 3 3.0 s  e -166  cr 0.2  s -580.1  thr 0.63 de 0.00 dr -1.00 br 0.0 0.13  tw 1 -77
+    B beaverF HOME 3 3.5 s  e -151  cr 0.2  s -580.4  thr 0.48 de 0.00 dr -1.00 br 0.0 0.73  tw 1 -83
+    B beaverF HOME 3 4.0 s  e -135  cr 0.3  s -580.6  thr 0.33 de 0.00 dr -1.00 br 0.0 0.76  tw 1 -86
+    B beaverF HOME 3 4.5 s  e -125  cr 0.3  s -580.8  thr 0.24 de 0.00 dr -1.00 br 0.0 -0.02  tw 1 -79
+    B beaverF HOME 3 5.0 s  e -115  cr 0.2  s -581.0  thr 0.31 de 0.00 dr -1.00 br 0.0 0.05  tw 1 -78
+    B beaverF HOME 3 5.5 s  e -104  cr -0.0  s -581.2  thr 0.17 de 0.00 dr -1.00 br 0.0 0.23  tw 1 -79
+    B beaverF HOME 3 6.0 s  e -93  cr -0.2  s -581.3  thr 0.15 de 0.00 dr -1.00 br 0.0 0.16  tw 1 -82
+    B beaverF HOME 3 6.5 s  e -82  cr -0.4  s -581.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.12  tw 1 -83
+    B beaverF HOME 3 7.0 s  e -72  cr -0.5  s -581.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.12  tw 1 -83
+    B beaverF HOME 3 7.5 s  e -61  cr -0.7  s -581.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.14  tw 1 -83
+    B beaverF HOME 3 8.0 s  e -50  cr -0.9  s -581.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.20  tw 1 -83
+    B beaverF HOME 3 8.5 s  e -38  cr -1.1  s -581.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.26  tw 1 -84
+    B beaverF HOME 3 9.0 s  e -26  cr -1.3  s -581.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.36  tw 1 -89
+    B beaverF HOME 3 9.5 s  e -18  cr -1.4  s -581.6  thr 0.00 de 0.00 dr -0.71 br 0.3 -0.71  tw 0 -19
+    B beaverF HOME 3 10.0 s  e -17  cr -1.4  s -581.6  thr 0.20 de 0.00 dr -0.66 br 0.0 -0.71  tw 1 1
+    B beaverF HOME 3 10.5 s  e -17  cr -1.4  s -581.6  thr 0.28 de 0.00 dr -0.66 br 0.0 -0.78  tw 1 1
+    B beaverF HOME 3 11.0 s  e -17  cr -1.4  s -581.6  thr 0.35 de 0.00 dr -0.66 br 0.0 -0.78  tw 1 1
+    B beaverF HOME 3 11.5 s  e -17  cr -1.4  s -581.6  thr 0.43 de 0.00 dr -0.66 br 0.0 -0.78  tw 1 1
+    B beaverF HOME 3 12.0 s  e -17  cr -1.4  s -581.6  thr 0.50 de 0.00 dr -0.65 br 0.0 -0.65  tw 0 -23
+    B beaverF HOME 3 12.5 s  e -16  cr -1.4  s -581.5  thr 0.58 de 0.00 dr -0.62 br 0.0 -0.62  tw 1 -32
+    B beaverF HOME 3 13.0 s  e -13  cr -1.6  s -581.2  thr 0.00 de 0.00 dr -0.52 br 0.0 -0.18  tw 1 -45
+    B beaverF w3 4 0.0 s  e 177  cr -0.1  s -134.3  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B beaverF w3 4 0.5 s  e 175  cr -0.1  s -134.3  thr 0.22 de 0.00 dr 0.71 br 0.0 0.80  tw 1 76
+    B beaverF w3 4 1.0 s  e 167  cr -0.2  s -134.4  thr 0.28 de 0.00 dr 1.00 br 0.0 -0.08  tw 1 85
+    B beaverF w3 4 1.5 s  e 151  cr -0.3  s -134.6  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 0 40
+    B beaverF w3 4 2.0 s  e 136  cr -0.4  s -134.8  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.58  tw 1 85
+    B beaverF w3 4 2.5 s  e 121  cr -0.4  s -134.9  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.70  tw 1 45
+    B beaverF w3 4 3.0 s  e 108  cr -0.4  s -135.1  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.42  tw 1 85
+    B beaverF w3 4 3.5 s  e 92  cr -0.4  s -135.3  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 0 38
+    B beaverF w3 4 4.0 s  e 79  cr -0.2  s -135.5  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.44  tw 1 86
+    B beaverF w3 4 4.5 s  e 65  cr -0.1  s -135.6  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.61  tw 1 88
+    B beaverF w3 4 5.0 s  e 51  cr 0.0  s -135.7  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 0 31
+    B beaverF w3 4 5.5 s  e 40  cr 0.2  s -135.7  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.19  tw 1 83
+    B beaverF w3 4 6.0 s  e 25  cr 0.4  s -135.7  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 0 22
+    B beaverF w3 4 6.5 s  e 16  cr 0.5  s -135.8  thr 0.00 de 0.00 dr 0.63 br 0.3 0.63  tw 0 27
+    B beaverF w3 4 7.0 s  e 14  cr 0.5  s -135.7  thr 0.20 de 0.00 dr 0.55 br 0.0 0.50  tw 1 -6
+    B beaverF w3 4 7.5 s  e 14  cr 0.5  s -135.7  thr 0.27 de 0.00 dr 0.54 br 0.0 0.54  tw 0 20
+    B beaverF w3 4 8.0 s  e 12  cr 0.6  s -135.7  thr 0.35 de 0.00 dr 0.46 br 0.0 0.17  tw 1 76
+    B beaverF w15 5 0.0 s  e -177  cr 0.1  s -206.2  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B beaverF w15 5 0.5 s  e -177  cr 0.1  s -206.2  thr 0.38 de 0.00 dr -0.71 br 0.0 -1.00  tw 0 -20
+    B beaverF w15 5 1.0 s  e -175  cr 0.1  s -206.2  thr 0.45 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -74
+    B beaverF w15 5 1.5 s  e -167  cr 0.2  s -206.4  thr 0.51 de 0.00 dr -1.00 br 0.0 0.12  tw 1 -83
+    B beaverF w15 5 2.0 s  e -151  cr 0.3  s -206.6  thr 0.36 de 0.00 dr -1.00 br 0.0 0.80  tw 1 -88
+    B beaverF w15 5 2.5 s  e -136  cr 0.4  s -206.7  thr 0.21 de -0.02 dr -1.00 br 0.0 -1.00  tw 0 -39
+    B beaverF w15 5 3.0 s  e -125  cr 0.4  s -206.9  thr 0.15 de 0.00 dr -1.00 br 0.0 0.21  tw 1 -85
+    B beaverF w15 5 3.5 s  e -114  cr 0.3  s -207.1  thr 0.15 de 0.00 dr -1.00 br 0.0 0.13  tw 1 -86
+    B beaverF w15 5 4.0 s  e -103  cr 0.3  s -207.2  thr 0.15 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -85
+    B beaverF w15 5 4.5 s  e -94  cr 0.2  s -207.4  thr 0.21 de 0.00 dr -1.00 br 0.0 0.03  tw 1 -82
+    B beaverF w15 5 5.0 s  e -83  cr 0.0  s -207.5  thr 0.17 de 0.00 dr -1.00 br 0.0 0.10  tw 1 -83
+    B beaverF w15 5 5.5 s  e -73  cr -0.1  s -207.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.06  tw 1 -81
+    B beaverF w15 5 6.0 s  e -63  cr -0.3  s -207.6  thr 0.17 de 0.00 dr -1.00 br 0.0 0.02  tw 1 -83
+    B beaverF w15 5 6.5 s  e -54  cr -0.5  s -207.6  thr 0.25 de 0.00 dr -1.00 br 0.0 -0.02  tw 1 -82
+    B beaverF w15 5 7.0 s  e -44  cr -0.7  s -207.6  thr 0.24 de 0.00 dr -1.00 br 0.0 0.11  tw 1 -80
+    B beaverF w15 5 7.5 s  e -33  cr -0.9  s -207.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.14  tw 1 -83
+    B beaverF w15 5 8.0 s  e -23  cr -1.1  s -207.5  thr 0.00 de 0.00 dr -0.91 br 0.3 0.15  tw 1 -84
+    B beaverF w15 5 8.5 s  e -16  cr -1.2  s -207.5  thr 0.00 de 0.00 dr -0.62 br 0.3 0.10  tw 1 -35
+    B beaverF w15 5 9.0 s  e -15  cr -1.2  s -207.5  thr 0.20 de 0.00 dr -0.58 br 0.0 -0.65  tw 1 -12
+    B beaverF w15 5 9.5 s  e -15  cr -1.2  s -207.4  thr 0.28 de 0.00 dr -0.57 br 0.0 -0.67  tw 1 -12
+    B beaverF w15 5 10.0 s  e -15  cr -1.2  s -207.4  thr 0.35 de 0.00 dr -0.58 br 0.0 -0.68  tw 1 -12
+    B beaverF w15 5 10.5 s  e -15  cr -1.2  s -207.4  thr 0.43 de 0.00 dr -0.57 br 0.0 -0.67  tw 1 -12
+    B beaverF w15 5 11.0 s  e -15  cr -1.2  s -207.4  thr 0.50 de 0.00 dr -0.57 br 0.0 -0.67  tw 1 -12
+    B beaverF w15 5 11.5 s  e -15  cr -1.2  s -207.4  thr 0.57 de 0.00 dr -0.57 br 0.0 -0.64  tw 1 -13
+    B beaverF w15 5 12.0 s  e -14  cr -1.3  s -207.1  thr 0.65 de 0.00 dr -0.54 br 0.0 -0.52  tw 1 -19
+    B beaverF w15 5 12.5 s  e -12  cr -1.4  s -206.6  thr 0.00 de 0.00 dr -0.46 br 0.6 -0.22  tw 1 -29
+    B beaverF HOME 6 0.0 s  e 176  cr -0.1  s -579.8  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B beaverF w3 7 0.0 s  e -176  cr 0.1  s -134.3  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B beaverF w3 7 0.5 s  e -175  cr 0.1  s -134.3  thr 0.20 de 0.00 dr -0.71 br 0.0 -1.00  tw 0 -20
+    B beaverF w3 7 1.0 s  e -175  cr 0.1  s -134.3  thr 0.28 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -13
+    B beaverF w3 7 1.5 s  e -173  cr 0.2  s -134.4  thr 0.35 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -74
+    B beaverF w3 7 2.0 s  e -166  cr 0.2  s -134.5  thr 0.43 de 0.00 dr -1.00 br 0.0 -0.06  tw 1 -83
+    B beaverF w3 7 2.5 s  e -151  cr 0.3  s -134.7  thr 0.30 de 0.00 dr -1.00 br 0.0 0.77  tw 1 -84
+    B beaverF w3 7 3.0 s  e -134  cr 0.4  s -134.9  thr 0.15 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B beaverF w3 7 3.5 s  e -122  cr 0.4  s -135.1  thr 0.15 de 0.00 dr -1.00 br 0.0 0.31  tw 1 -85
+    B beaverF w3 7 4.0 s  e -109  cr 0.4  s -135.2  thr 0.15 de 0.00 dr -1.00 br 0.0 0.54  tw 1 -89
+    B beaverF w3 7 4.5 s  e -96  cr 0.4  s -135.4  thr 0.15 de -0.02 dr -1.00 br 0.0 0.17  tw 1 -73
+    B beaverF w3 7 5.0 s  e -85  cr 0.2  s -135.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.27  tw 1 -85
+    B beaverF w3 7 5.5 s  e -72  cr 0.1  s -135.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.51  tw 1 -89
+    B beaverF w3 7 6.0 s  e -60  cr 0.0  s -135.7  thr 0.15 de 0.00 dr -1.00 br 0.0 0.14  tw 1 -78
+    B beaverF w3 7 6.5 s  e -49  cr -0.2  s -135.7  thr 0.15 de 0.00 dr -1.00 br 0.0 0.28  tw 1 -85
+    B beaverF w3 7 7.0 s  e -37  cr -0.3  s -135.8  thr 0.15 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -38
+    B beaverF w3 7 7.5 s  e -28  cr -0.4  s -135.8  thr 0.19 de 0.00 dr -1.00 br 0.0 -0.10  tw 1 -82
+    B beaverF w3 7 8.0 s  e -18  cr -0.6  s -135.7  thr 0.00 de 0.00 dr -0.72 br 0.3 0.23  tw 1 -89
+    B beaverF w3 7 8.5 s  e -14  cr -0.6  s -135.7  thr 0.17 de 0.00 dr -0.55 br 0.0 -0.30  tw 1 -70
+    B beaverF w3 7 9.0 s  e -12  cr -0.7  s -135.7  thr 0.24 de 0.00 dr -0.47 br 0.0 -0.31  tw 1 -79
+    B beaverF w15 8 0.0 s  e 175  cr -0.1  s -206.2  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B beaverF w15 8 0.5 s  e 173  cr -0.2  s -206.3  thr 0.33 de 0.00 dr 0.71 br 0.0 0.68  tw 1 77
+    B beaverF w15 8 1.0 s  e 161  cr -0.3  s -206.4  thr 0.31 de 0.00 dr 1.00 br 0.0 -0.63  tw 1 89
+    B beaverF w15 8 1.5 s  e 143  cr -0.5  s -206.4  thr 0.16 de 0.00 dr 1.00 br 0.0 1.00  tw 0 38
+    B beaverF w15 8 2.0 s  e 129  cr -0.5  s -206.6  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.63  tw 1 88
+    B beaverF w15 8 2.5 s  e 116  cr -0.5  s -206.8  thr 0.15 de -0.07 dr 1.00 br 0.0 1.00  tw 0 34
+    B beaverF w15 8 3.0 s  e 103  cr -0.5  s -206.9  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.42  tw 1 88
+    B beaverF w15 8 3.5 s  e 90  cr -0.5  s -207.1  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.36  tw 1 74
+    B beaverF w15 8 4.0 s  e 78  cr -0.3  s -207.2  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.34  tw 1 88
+    B beaverF w15 8 4.5 s  e 65  cr -0.3  s -207.4  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 0 37
+    B beaverF w15 8 5.0 s  e 54  cr -0.1  s -207.4  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.11  tw 1 85
+    B beaverF w15 8 5.5 s  e 42  cr 0.1  s -207.4  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.38  tw 1 87
+    B beaverF w15 8 6.0 s  e 29  cr 0.2  s -207.5  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 0 47
+    B beaverF w15 8 6.5 s  e 22  cr 0.3  s -207.4  thr 0.00 de 0.00 dr 0.84 br 0.3 0.10  tw 1 82
+    B beaverF w15 8 7.0 s  e 17  cr 0.4  s -207.4  thr 0.00 de 0.00 dr 0.65 br 0.3 0.22  tw 1 82
+    B beaverF w15 8 7.5 s  e 13  cr 0.5  s -207.3  thr 0.18 de 0.00 dr 0.52 br 0.0 0.24  tw 1 83
+    B beaverF HOME 9 0.0 s  e -175  cr 0.1  s -579.8  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B beaverF HOME 9 0.5 s  e -175  cr 0.1  s -579.8  thr 0.28 de 0.00 dr -0.71 br 0.0 -1.00  tw 0 -20
+    B beaverF HOME 9 1.0 s  e -175  cr 0.2  s -579.8  thr 0.35 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B beaverF HOME 9 1.5 s  e -175  cr 0.1  s -579.8  thr 0.43 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B beaverF HOME 9 2.0 s  e -174  cr 0.2  s -579.8  thr 0.50 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -33
+    B beaverF HOME 9 2.5 s  e -173  cr 0.2  s -579.9  thr 0.58 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -69
+    B beaverF HOME 9 3.0 s  e -165  cr 0.2  s -580.1  thr 0.65 de 0.00 dr -1.00 br 0.0 0.02  tw 1 -78
+    B beaverF HOME 9 3.5 s  e -150  cr 0.3  s -580.4  thr 0.51 de 0.00 dr -1.00 br 0.0 0.69  tw 1 -81
+    B beaverF HOME 9 4.0 s  e -134  cr 0.3  s -580.6  thr 0.36 de 0.00 dr -1.00 br 0.0 0.78  tw 1 -89
+    B beaverF HOME 9 4.5 s  e -122  cr 0.3  s -580.8  thr 0.21 de -0.09 dr -1.00 br 0.0 -1.00  tw 0 -31
+    B beaverF HOME 9 5.0 s  e -115  cr 0.2  s -580.9  thr 0.25 de 0.00 dr -1.00 br 0.0 -0.36  tw 1 -51
+    B beaverF HOME 9 5.5 s  e -109  cr 0.1  s -581.1  thr 0.33 de 0.00 dr -1.00 br 0.0 -0.32  tw 1 -81
+    B beaverF HOME 9 6.0 s  e -99  cr -0.0  s -581.2  thr 0.40 de 0.00 dr -1.00 br 0.0 0.05  tw 1 -79
+    B beaverF HOME 9 6.5 s  e -87  cr -0.3  s -581.3  thr 0.26 de 0.00 dr -1.00 br 0.0 0.34  tw 1 -80
+    B beaverF HOME 9 7.0 s  e -75  cr -0.5  s -581.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.32  tw 1 -84
+    B beaverF HOME 9 7.5 s  e -64  cr -0.6  s -581.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.20  tw 1 -85
+    B beaverF HOME 9 8.0 s  e -53  cr -0.8  s -581.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.20  tw 1 -85
+    B beaverF HOME 9 8.5 s  e -41  cr -0.9  s -581.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.24  tw 1 -86
+    B beaverF HOME 9 9.0 s  e -29  cr -1.1  s -581.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.33  tw 1 -89
+    B beaverF HOME 9 9.5 s  e -19  cr -1.2  s -581.7  thr 0.00 de 0.00 dr -0.76 br 0.3 -0.76  tw 0 -25
+    B beaverF HOME 9 10.0 s  e -18  cr -1.2  s -581.7  thr 0.19 de 0.00 dr -0.69 br 0.0 -0.72  tw 1 -8
+    B beaverF HOME 9 10.5 s  e -18  cr -1.2  s -581.7  thr 0.27 de 0.00 dr -0.69 br 0.0 -0.80  tw 1 -8
+    B beaverF HOME 9 11.0 s  e -18  cr -1.2  s -581.7  thr 0.34 de 0.00 dr -0.69 br 0.0 -0.80  tw 1 -8
+    B beaverF HOME 9 11.5 s  e -18  cr -1.2  s -581.7  thr 0.42 de 0.00 dr -0.69 br 0.0 -0.80  tw 1 -8
+    B beaverF HOME 9 12.0 s  e -17  cr -1.2  s -581.6  thr 0.49 de 0.00 dr -0.68 br 0.0 -0.68  tw 0 -24
+    B beaverF HOME 9 12.5 s  e -16  cr -1.3  s -581.6  thr 0.56 de 0.00 dr -0.64 br 0.0 -0.58  tw 1 -45
+    B beaverF HOME 9 13.0 s  e -13  cr -1.4  s -581.3  thr 0.00 de 0.00 dr -0.49 br 0.3 -0.01  tw 1 -58
+       B beaverF HOME right: NOT ROUND (LINEUP) in 0.2 s, 0.0 m, a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979}
+       B beaverF w3 left: round in 9.3 s, 1.7 m
+       B beaverF w15 right: round in 8.3 s, 1.5 m, damaged: 1 members, 0 breaks, 203 yields
+       B beaverF HOME left: round in 13.2 s, 2.3 m
+       B beaverF w3 right: round in 8.0 s, 1.5 m
+       B beaverF w15 left: round in 12.6 s, 1.8 m
+       B beaverF HOME right: NOT ROUND (LINEUP) in 0.3 s, 0.0 m, a tail member broke: 1 members, 16 breaks, 489 yields, first {"beam":366,"cls":"tail","t":2.2667999999997894}
+       B beaverF w3 left: round in 9.2 s, 1.6 m
+       B beaverF w15 right: round in 7.8 s, 1.3 m, damaged: 2 members, 0 breaks, 351 yields
+       B beaverF HOME left: round in 13.1 s, 2.3 m
+  FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.3 m; left 5/5, right 3/5)
+  FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
+  ok   B beaverF: both ways round were flown
+GATE TDLINE: FAIL (2)
+===== EXIT 1 2026-12-10T06:47:13Z
