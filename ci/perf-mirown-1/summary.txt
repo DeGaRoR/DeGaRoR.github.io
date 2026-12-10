@@ -18,6 +18,16 @@ GATE WATER: FAIL (1)
 GATE DRYHULL: PASS
 GATE MIRROWN: PASS
 GATE WATERDAMP: PASS
+=== CMD 2026-12-10T08:04:38Z: node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/perf-mirown-1/fc_own.json > ci/perf-mirown-1/framecost.txt 2>&1; e=$?; tail -30 ci/perf-mirown-1/framecost.txt; echo "framecost own exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-mirown-1
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (20)
 
 # parsed table (ID STATUS | first failing line)
 ATMO PASS
@@ -35,6 +45,8 @@ DRYHULL PASS
 MIRROWN PASS
 WATERDAMP PASS
 BUILT FAIL (direct) (strict: the committed outputs lag the sources: index.html, dev.html, sw.js, version.json)
+FRAMECOST FAIL (direct) (20) | FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
 === CMD exit=0 2026-12-10T07:44:15Z
 === CMD exit=1 2026-12-10T07:44:18Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T08:04:38Z

@@ -288,3 +288,40 @@ total           1273.2 s
 wall            1217.0 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+remote: 
+remote: Create a pull request for 'claude/ci-results-perf-mirown-1' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-perf-mirown-1        
+remote: 
+=== CMD exit=0 2026-12-10T08:04:38Z
+=== CMD 2026-12-10T08:04:38Z: node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/perf-mirown-1/fc_own.json > ci/perf-mirown-1/framecost.txt 2>&1; e=$?; tail -30 ci/perf-mirown-1/framecost.txt; echo "framecost own exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh perf-mirown-1
+    boot/rollout:click/bytes.uniforms             386614648  391610316  ALLOW
+    boot/rollout:click/draws.total                  1072073    1090312  ALLOW
+    boot/rollout:click/gl.calls                     7325132    7558922  ALLOW
+    boot/rollout:click/links                              3          1  
+    boot/rollout:click/three.frustumTests            258783     281951  ALLOW
+    boot/rollout:click/three.updateMatrixWorld      2524962    2587152  ALLOW
+    boot/rollout:click/world.grHeight                  2643       2214  down
+    boot/rollout:click/world.terrainH                  5811       5524  down
+    boot/rollout:landing/bytes.uniforms               11104      10604  down
+    boot/rollout:landing/draws.total                     90         86  down
+    boot/rollout:landing/gl.calls                      1162        997  down
+    boot/rollout:landing/three.updateMatrixWorld       2425       1744  down
+    boot/rollout:landing/world.grHeight              131944      25840  down
+    boot/rollout:landing/world.terrainH              219600      51215  down
+    boot/rollout:restore/gl.calls                       116        116  
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  census -> ci/perf-mirown-1/fc_own.json
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  ratchet down: 77 counters fell below the baseline - run `node tools/_framecost_check.js --update` to keep the gain
+  ALLOWED: 93 rises admitted by the ALLOW list
+  wall 328.2 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (20)
+framecost own exit 1
