@@ -11,3 +11,6 @@ step 1 exit: 1 15:16:05
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ROUNDTRIP,MISSIONFEAS
 step 2 exit: 1 15:34:07
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ARCHETYPES
+step 3 exit: 1 16:21:29
+exit: 1
+end: 2026-12-10T16:21:32Z
