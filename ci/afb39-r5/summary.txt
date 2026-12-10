@@ -1,10 +1,8 @@
 ## step 2: loopprobe flights (FLYDIY_GROUND_RASTER=1), logs cmdN.log, csv in flights/
 == cmd1
 cmd1: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js builds/cessna172r_2026-11-08.json w20 -2,-3.4 flights/c172r_w20_b.csv   (start 11:20:45)
-t 389.10 FINAL thr 0.30 brake 0.00 V 32.05 at -9579.6,-20547.7 least propeller clearance so far 0.274 m
-t 453.27 FLARE thr 0.48 brake 0.00 V 24.49 at -8643.6,-19486.5 least propeller clearance so far 0.274 m
-t 458.62 ROLLOUT thr 0.00 brake 0.00 V 20.21 at -8584.2,-19385.6 least propeller clearance so far 0.274 m
-t 476.37 TAXI thr 0.00 brake 0.00 V 0.39 at -8506.7,-19254.4 least propeller clearance so far 0.232 m
+cmd1 exit: 0 11:42:00
+LOOP builds/cessna172r_2026-11-08.json w20 wind -2,-3.4: completed at 832.8 s, events 0, state [false,true,false,null,false,null,1,0], least clearance 0.232 m, taxi in {"went":true,"off":1.2} verdicts ["151.7s vx-climb: ground ahead above the aeroplane — climbing at Vx 34.5 m/s until clear","476.4s taxi-in: taxiing in to the stand, 1638 m"]
 
 == cmd2
 cmd2: cd flyDiy && FLYDIY_GROUND_RASTER=1 node tools/_diag/afb39/loopprobe.js builds/cessna172r_2026-11-08.json w20 2,3.4 flights/c172r_w20_a.csv   (start 11:20:45)
