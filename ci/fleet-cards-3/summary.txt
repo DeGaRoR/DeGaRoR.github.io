@@ -1,0 +1,1 @@
+1-seat-listed: exit 00 (a scratch script, no GATE line)

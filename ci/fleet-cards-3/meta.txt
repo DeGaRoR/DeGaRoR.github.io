@@ -1,0 +1,3 @@
+job: fleet-cards-3 (Planes · fleet fixes; replaces fleet-cards-2) - side worktree /workspace/wt-m139; no build
+ref: db632a4bcb7148cfb7377d78833978af6ddcecf7 (claude/scratch-planes-fleet-cards3; parent 8750255644a854c976c50cf6f7d971ec3de622b4)
+step 1 started 2026-12-10T09:37:31Z, beside the queue; step 2 runs in the queue's place after fleet-page-1 and fleet-save-2
