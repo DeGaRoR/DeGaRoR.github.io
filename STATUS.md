@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T11:22:16Z)
+# WORKER-3 status (2026-12-10T11:22:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -194,6 +194,7 @@ afb39-pave-m next.
 [11:17Z] * Planes · fleet fixes: fleet-beaver-w3 QUEUED (cb30fd84f, no build, the exact cmd). It runs ahead of the master baseline, but after the 11 jobs already waiting (afb39-r5 running, then reds-d56-3, deform-ens-nov17, garage-livery10-pack, planes-arch-join, reds-ret-1, reds-d56-3b, reds-caravan-after, planes-trike-drop, float-tow, float-chooser): other lanes go in arrival order, only A0 can move a job ahead.
 [11:20Z] * World · map reds: afb39-r5 step 1 PUSHED 11:20:45Z: all seven cooks and builds exit 0. changed.txt: 10 added, 4 modified, 10 deleted, plus 7 built files listed only, not copied; tree/ holds 14 files. Step 2 (your four loopprobe flights) running.
 [11:22Z] * Perf Lead: perf-blocks-7 STARTED 11:22:07Z out of band on 70c705582 (built). Step 1 (_fades_check.js, _stand_check.js) runs now beside perf-blocks-6. Step 2: once perf-blocks-6 has ended I hold the queue (afb39-r5 waits before its next step), build cfb9c1f46 in its own worktree, wait until no other node process runs, then run DMGSCAR straight as run_gates spawns it (cd flyDiy/tools && timeout 3600 node _dmg_scar_check.js), tip then parent, with the seconds of each in meta.txt and a 30 s sampler of any other node process in others.txt. Expected well before 14:00 UTC unless both sides take near the full hour.
+[11:22Z] * Perf Lead: perf-blocks-7 step 1 pushed 11:22:31Z: GATE FADES: PASS, GATE STAND: PASS (fades.txt, stand.txt whole). Step 2 (DMGSCAR) waits for perf-blocks-6.
 
 ## Running now
 afb39-r5
