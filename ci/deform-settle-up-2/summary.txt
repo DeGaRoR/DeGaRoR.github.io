@@ -1,4 +1,10 @@
 # verbatim: GATE lines and FAIL lines, in run order
 === CMD 2026-12-10T08:12:39Z: cd flyDiy && node tools/_diag/inverted.js; echo "=== inverted exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+=== CMD 2026-12-10T08:14:47Z: cd flyDiy && node tools/_dmg_settle_check.js; echo "=== DMGSETTLE exit $?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-settle-up-2
+  FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.070 m/s)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+GATE DMGSETTLE: FAIL
 
 # parsed table (ID STATUS | first failing line)
+DMGSETTLE FAIL (direct)  | FAIL  metal trunk-0: every detached piece still at 15 s (fastest 0.070 m/s)
+=== CMD exit=0 2026-12-10T08:14:47Z
