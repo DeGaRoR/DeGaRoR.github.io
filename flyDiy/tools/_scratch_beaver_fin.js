@@ -25,9 +25,12 @@ console.log('fin + rudder area ' + r(fin.reduce((s, q) => s + q.area, 0)) + ' m2
 for (const n of VX) console.log('VX-TPB ' + bn(n) + ': ' + d.beams[n].mat + ', A ' + r(d.beams[n].A * 1e6, 1) + ' mm2, L ' + r(Math.hypot(...[0, 1, 2].map(k => d.nodes[d.beams[n].a].p[k] - d.nodes[d.beams[n].b].p[k]))) + ' m');
 const h = world().aerodromes.find(q => q.id === 'HOME'), a = strip('HOME', h.hdg), u = [Math.cos(a.hdg), Math.sin(a.hdg)], s0 = -0.25 * a.len;
 // [throttle, s to reach it, rudder, s to reach it]
-const V = { 'both step': [0.5, 0, 1, 0], 'both over 3 s': [0.5, 3, 1, 3], 'throttle step, no rudder': [0.5, 0, 0, 0], 'rudder step, idle': [0, 0, 1, 0] };
+const V = { 'both step': [0.5, 0, 1, 0], 'both over 3 s': [0.5, 3, 1, 3], 'throttle step, no rudder': [0.5, 0, 0, 0], 'rudder step, idle': [0, 0, 1, 0],
+  // the propeller's swirl off (PAR.propFx, the core's own A/B): what the wash does to the fin without it; slower throttles; Pilot's steps (0.34, 0.49, 0.19 > 0.85 in 0.4 s)
+  'throttle step, no rudder, NO SWIRL': [0.5, 0, 0, 0, 1], 'both step, NO SWIRL': [0.5, 0, 1, 0, 1], 'throttle over 0.5 s': [0.5, 0.5, 0, 0], 'throttle over 1 s': [0.5, 1, 0, 0], 'throttle over 3 s': [0.5, 3, 0, 0],
+  'full throttle over 3 s': [1, 3, 0, 0], 'full throttle over 3 s + full rudder over 3 s': [1, 3, 1, 3], 'throttle 0.34 step': [0.34, 0, 0, 0], 'throttle 0.49 step, rudder 1.4 a second': [0.49, 0, 1, 0.7], 'full rudder other side, throttle step': [0.5, 0, -1, 0] };
 for (const c in V) {
-  const [T1, tT, R1, tR] = V[c], sim = stand(def, a, a.x + s0 * u[0], a.z + s0 * u[1], a.hdg + Math.PI - Math.PI / 180), F = sim.damageCaps(), lim = n => [F.FY[n], F.FC[n]], seam = VX.map(n => sim.beams[n].seam || '-');
+  const [T1, tT, R1, tR, noSw] = V[c]; C.PAR.propFx = noSw ? { swirl: 0 } : {}; const sim = stand(def, a, a.x + s0 * u[0], a.z + s0 * u[1], a.hdg + Math.PI - Math.PI / 180), F = sim.damageCaps(), lim = n => [F.FY[n], F.FC[n]], seam = VX.map(n => sim.beams[n].seam || '-');
   let zNow = sim.axes()[2], peak = { side: 0 }, worst = { x: 0 }, tb = null; const first = d.strips.find(s => s.kind === 'fin' || s.kind === 'stab'), rows = [];
   let cur = null; const seen = () => { if (cur && Math.abs(cur.side) > Math.abs(peak.side)) peak = Object.assign({ t: tNow }, cur); }; let tNow = 0;
   globalThis.__TAIL = (st, Fx, Fy, Fz, Vr, wsh, al, Cl) => { if (st.kind !== 'fin') return; if (st === fin[0] || !cur) { seen(); cur = { side: 0, V: 0, wash: 0, al: 0, Cl: 0 }; } const z = zNow; cur.side += Fx * z[0] + Fy * z[1] + Fz * z[2]; if (Vr > cur.V) { cur.V = Vr; cur.wash = wsh; cur.al = al * 57.3; cur.Cl = Cl; } };
