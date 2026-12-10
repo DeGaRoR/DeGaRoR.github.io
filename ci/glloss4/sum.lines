@@ -1,0 +1,22 @@
+GLLOSS FAIL (1)
+   master d1120a3b8: GATE GLLOSS: PASS
+   rows, branch | master:
+     branch    ok   2a no loss: no message
+     branch    ok   2b a loss in flight: the message, the flight paused, the draw held 
+     branch    ok   2c the context given back: the message STAYS, still paused, still not drawn
+     branch    ok   2d one button, "Reload the game": the work saved, then the reload 
+     branch    ok   2e the lighter preset is one step down , the address kept 
+     branch    ok   2f the player had paused: the pause is not pressed off
+     branch    ok   2g a custom mix steps down from the preset it was built on
+     branch    ok   2h the lightest preset: the one button alone
+     branch    ok   2i the hangar: the aeroplane is kept, no flight spoken of; it stays too
+     branch    ok   2j the phone's garage, made whole by studio.js: the message goes with the restore, as before
+     branch    ok   2k the phone with a world built: it stays
+     branch    ok   2l a rig: no message, nothing held 
+     branch    ok   2m the negative control: with the old restore line the message goes away over the broken world
+     branch    ok   2n never given back: the button works from the loss alone
+     branch    ok   2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once
+     branch    FAIL 2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that
+     branch    ok   2q again on the lightest: no lighter one promised
+     branch    ok   2r a loss 16 minutes ago is not "again"
+     branch FAIL   FAIL 2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that
