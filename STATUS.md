@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-09T23:59:18Z)
+# WORKER-3 status (2026-12-10T00:01:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -88,13 +88,16 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World · map reds (23:3xZ): afb39-r1 had not started: moved again to 8129918c6 (not 1b78e59ee); batch b now ends with STORAGE, then node tools/_storage_check.js --selftest with its whole output. Same place (3rd), same branch out.
 - Pilot (00:0xZ): pilot-thu2-c-x and -c-m both done, pushed. Same verdicts on both except SKISARDENT: ALTIPORT FAIL on all 4 shards, TAILWHEEL FAIL (1), ROUNDTRIP FAIL (4), MISSIONFEAS FAIL (2) on both; SKISARDENT x FAIL (1) vs m FAIL (3) - m adds 'PACKED, TAKE-OFF: off in null m' and 'POWDER, TAKE-OFF downhill: off in null m'. The other rows match by check name, numbers moved slightly (e.g. 3d stops on the stand 909.2 vs 913.6 m; PACKED LANDING 6576 vs 5009 member yields).
 - World · map reds (00:0xZ): afb39-r1 had not started: now 3c7f1b93d (same steps incl. STORAGE + --selftest; 2nd in line, after ws170-framecost which started 23:57Z). meta.txt's sha: line names the SHA run.
+- Pilot (00:1xZ): pilot-thu2-b3-x (956768327) and pilot-thu2-b3-m (03e8b05d2) queued after afb39-r1, before the baseline. When each is reached: if claude/ci-results-pilot-thu2-b-x is on origin it is SKIPPED (said here); otherwise it runs both commands, no build, with a partial pushed at its start.
 
 ## Running now
 ws170-framecost
 
 ## Queue, in run order
 1. afb39-r1 - 3c7f1b93de2c78b882b83e631022bf2daa81dd10 (3c7f1b93d)
-2. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+2. pilot-thu2-b3-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
+3. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
+4. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
