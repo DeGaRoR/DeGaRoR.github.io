@@ -46,6 +46,19 @@ GATE MEDIA: PASS
 GATE DESIGNCHECK: FAIL
 GATE TECH: PASS
 GATE TANKMOUNT: PASS
+=== CMD 2026-12-10T14:05:17Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LOAD,FLEX,BENCH,CARDS,PLANEFICHE,ENGINELESS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+GATE ENGINELESS: PASS
+GATE CARDS: PASS
+  FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+  FAIL builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded cc88a9ce)
+GATE BENCH: FAIL
+GATE PLANEFICHE: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+  FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+GATE FLEX: FAIL
+  FAIL  every airframe survived the ultimate load
+GATE LOAD: FAIL
 
 # parsed table (ID STATUS | first failing line)
 GLIDE PASS
@@ -72,10 +85,18 @@ MEDIA PASS
 DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
 TECH PASS
 TANKMOUNT PASS
+ENGINELESS PASS
+CARDS PASS
+BENCH FAIL | FAIL builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 9; now 10, 10)
+PLANEFICHE PASS
+FLEX FAIL (1/3 shards: FAIL) | FAIL  tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+LOAD FAIL | FAIL  every airframe survived the ultimate load
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T12:21:36Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T13:25:44Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T13:40:51Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T14:05:17Z
 BATTERY: FAIL — never deliver red.
