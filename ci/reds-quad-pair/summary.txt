@@ -1,0 +1,2 @@
+## step 1/1: rm -rf /tmp/pair_out; cd flyDiy && node --max-old-space-size=6144 tools/reds_pair/sesqui_pair.js /tmp/pair_out; rc=$?; mkdir -p /tmp/claude-0/s/289104190658/scratchpad/ci/reds-quad-pair/pair_out; cp -r /tmp/pair_out/. /tmp/claude-0/s/289104190658/scratchpad/ci/reds-quad-pair/pair_out/ 2>/dev/null; (cd /tmp/claude-0/s/289104190658/scratchpad/ci/reds-quad-pair && find pair_out -type f > extrafiles); ls -la /tmp/pair_out; exit $rc   [exit running]
+  PLANE sesqui joined: bankLim 0.4 bankSlew 0.149 tau 5.369 l1T 4.230
