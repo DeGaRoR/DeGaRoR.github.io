@@ -22,3 +22,13 @@ GATE HINGE: FAIL
   6 wings, every control surface hung and clear
 GATE HINGE: PASS
 ===== EXIT 0 2026-12-10T04:46:17Z
+===== CMD 3/6 2026-12-10T04:46:19Z: set -o pipefail; cd flyDiy && node --max-old-space-size=4096 tools/_instant_check.js --builds cub --only halfW,roofY,noseDroop,dashBack 2>&1 | tee /workspace/wt/ci/garage-instant-sit-2/3-instant-check.log
+  == cub  boot spec 77322bf8524af6df  chain ok, 17 layers
+  halfW        previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (18.8 s)
+  roofY        previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (17.2 s)
+  noseDroop    previews 4/4 (deformed 4)  objects 700/700  same  (noise 3)  release: whole (a deformed drag)  (16.5 s)
+  dashBack     previews 4/4 (deformed 0)  objects 700/700  same  (noise 3)  release: partial [panel(always) cowl(sheet) cowlAft(always) eng(fed) wing(sheet) brace(fed) gear(sheet) float(fed) fin(fed) stab(fed) pod(fed) ext(always); floor cut again] sliced [access light energy hinge] in 5 task(s)  (17.7 s)
+  wall cub: 364 s (boot 236 s; slowest rows halfW 19 s, dashBack 18 s, roofY 17 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+===== EXIT 0 2026-12-10T04:52:23Z

@@ -3,3 +3,5 @@
 
 == 2-hinge-selftest.log
 
+== 3-instant-check.log
+
