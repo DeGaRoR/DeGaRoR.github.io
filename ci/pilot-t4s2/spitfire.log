@@ -1,0 +1,137 @@
+$ node tools/_tdline_check.js --show --trace --only=spitfire   (2026-12-10T06:26:36Z, limit 1800 s)
+    A spitfire 5 0.0 s  e -0  cr 5.0  s -299.7  thr 0.33 de 0.04 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire 5 0.5 s  e 0  cr 5.0  s -299.5  thr 0.33 de 0.30 dr -0.41 br 0.0 0.00  tw 0 -11
+    A spitfire 5 1.0 s  e 0  cr 5.0  s -298.8  thr 0.33 de 0.30 dr 0.12 br 0.0 0.00  tw 0 5
+    A spitfire 5 1.5 s  e -1  cr 5.0  s -297.8  thr 0.33 de 0.30 dr 0.15 br 0.0 0.00  tw 0 7
+    A spitfire 5 2.0 s  e -2  cr 5.0  s -296.3  thr 0.29 de 0.30 dr 0.10 br 0.0 0.00  tw 0 5
+    A spitfire 5 2.5 s  e -4  cr 4.9  s -294.4  thr 0.22 de 0.30 dr 0.07 br 0.0 0.00  tw 0 3
+    A spitfire 5 3.0 s  e -4  cr 4.8  s -292.3  thr 0.15 de 0.30 dr 0.05 br 0.0 0.00  tw 0 2
+    A spitfire 5 3.5 s  e -5  cr 4.6  s -290.0  thr 0.10 de 0.30 dr 0.04 br 0.0 0.00  tw 0 1
+    A spitfire 5 4.0 s  e -5  cr 4.4  s -287.7  thr 0.06 de 0.30 dr 0.03 br 0.0 0.00  tw 0 1
+    A spitfire 5 4.5 s  e -6  cr 4.1  s -285.2  thr 0.03 de 0.30 dr 0.02 br 0.0 0.00  tw 0 0
+    A spitfire 5 5.0 s  e -6  cr 3.9  s -282.8  thr 0.02 de 0.30 dr 0.01 br 0.0 0.00  tw 0 0
+    A spitfire 5 5.5 s  e -6  cr 3.6  s -280.4  thr 0.01 de 0.30 dr 0.00 br 0.0 0.00  tw 0 -0
+    A spitfire 5 6.0 s  e -6  cr 3.4  s -278.0  thr 0.00 de 0.30 dr -0.00 br 0.0 0.00  tw 0 -0
+    A spitfire 5 6.5 s  e -6  cr 3.2  s -275.7  thr 0.00 de 0.30 dr -0.01 br 0.0 0.00  tw 0 -0
+    A spitfire 5 7.0 s  e -5  cr 2.9  s -273.3  thr 0.01 de 0.30 dr -0.01 br 0.0 0.00  tw 0 -1
+    A spitfire 5 7.5 s  e -5  cr 2.7  s -271.0  thr 0.01 de 0.30 dr -0.01 br 0.0 0.00  tw 0 -1
+    A spitfire 5 8.0 s  e -5  cr 2.5  s -268.8  thr 0.02 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire 5 8.5 s  e -5  cr 2.3  s -266.5  thr 0.02 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire 5 9.0 s  e -5  cr 2.1  s -264.3  thr 0.02 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire 5 9.5 s  e -4  cr 2.0  s -262.0  thr 0.03 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire 5 10.0 s  e -4  cr 1.8  s -259.8  thr 0.03 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+  ok   A spitfire from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.80 m, -4.0 deg, 10 s, STOP)
+  ok   A spitfire from 5 m right: no damage
+    A spitfire -12 0.0 s  e -0  cr -12.0  s -299.7  thr 0.33 de 0.04 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire -12 0.5 s  e 0  cr -12.0  s -299.5  thr 0.33 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -12
+    A spitfire -12 1.0 s  e 2  cr -12.0  s -298.8  thr 0.33 de 0.30 dr -0.44 br 0.0 0.00  tw 0 -12
+    A spitfire -12 1.5 s  e 3  cr -12.0  s -297.8  thr 0.33 de 0.30 dr -0.37 br 0.0 0.00  tw 0 -10
+    A spitfire -12 2.0 s  e 5  cr -11.9  s -296.3  thr 0.29 de 0.30 dr -0.29 br 0.0 0.00  tw 0 -8
+    A spitfire -12 2.5 s  e 8  cr -11.7  s -294.4  thr 0.22 de 0.30 dr -0.22 br 0.0 0.00  tw 0 -6
+    A spitfire -12 3.0 s  e 9  cr -11.4  s -292.3  thr 0.15 de 0.30 dr -0.16 br 0.0 0.00  tw 0 -5
+    A spitfire -12 3.5 s  e 11  cr -11.0  s -290.1  thr 0.10 de 0.30 dr -0.11 br 0.0 0.00  tw 0 -4
+    A spitfire -12 4.0 s  e 12  cr -10.6  s -287.7  thr 0.06 de 0.30 dr -0.08 br 0.0 0.00  tw 0 -3
+    A spitfire -12 4.5 s  e 13  cr -10.0  s -285.4  thr 0.03 de 0.30 dr -0.05 br 0.0 0.00  tw 0 -2
+    A spitfire -12 5.0 s  e 13  cr -9.5  s -283.0  thr 0.02 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire -12 5.5 s  e 14  cr -8.9  s -280.6  thr 0.01 de 0.30 dr -0.00 br 0.0 0.00  tw 0 -0
+    A spitfire -12 6.0 s  e 14  cr -8.4  s -278.3  thr 0.01 de 0.30 dr 0.01 br 0.0 0.00  tw 0 0
+    A spitfire -12 6.5 s  e 14  cr -7.8  s -276.0  thr 0.01 de 0.30 dr 0.03 br 0.0 0.00  tw 0 1
+    A spitfire -12 7.0 s  e 13  cr -7.3  s -273.7  thr 0.01 de 0.30 dr 0.04 br 0.0 0.00  tw 0 1
+    A spitfire -12 7.5 s  e 13  cr -6.7  s -271.5  thr 0.01 de 0.30 dr 0.05 br 0.0 0.00  tw 0 1
+    A spitfire -12 8.0 s  e 13  cr -6.2  s -269.3  thr 0.02 de 0.30 dr 0.05 br 0.0 0.00  tw 0 1
+    A spitfire -12 8.5 s  e 12  cr -5.7  s -267.1  thr 0.02 de 0.30 dr 0.06 br 0.0 0.00  tw 0 1
+    A spitfire -12 9.0 s  e 12  cr -5.2  s -264.9  thr 0.02 de 0.30 dr 0.06 br 0.0 0.00  tw 0 2
+    A spitfire -12 9.5 s  e 11  cr -4.8  s -262.7  thr 0.03 de 0.30 dr 0.07 br 0.0 0.00  tw 0 2
+    A spitfire -12 10.0 s  e 10  cr -4.4  s -260.5  thr 0.03 de 0.30 dr 0.07 br 0.0 0.00  tw 0 2
+    A spitfire -12 10.5 s  e 10  cr -4.0  s -258.3  thr 0.03 de 0.30 dr 0.07 br 0.0 0.00  tw 0 2
+    A spitfire -12 11.0 s  e 9  cr -3.6  s -256.1  thr 0.03 de 0.30 dr 0.07 br 0.0 0.00  tw 0 2
+    A spitfire -12 11.5 s  e 9  cr -3.2  s -253.8  thr 0.03 de 0.30 dr 0.07 br 0.0 0.00  tw 0 2
+    A spitfire -12 12.0 s  e 8  cr -2.9  s -251.6  thr 0.03 de 0.30 dr 0.06 br 0.0 0.00  tw 0 2
+    A spitfire -12 12.5 s  e 7  cr -2.6  s -249.4  thr 0.03 de 0.30 dr 0.06 br 0.0 0.00  tw 0 2
+    A spitfire -12 13.0 s  e 7  cr -2.3  s -247.2  thr 0.03 de 0.30 dr 0.06 br 0.0 0.00  tw 0 2
+    A spitfire -12 13.5 s  e 6  cr -2.1  s -244.9  thr 0.03 de 0.30 dr 0.06 br 0.0 0.00  tw 0 2
+    A spitfire -12 14.0 s  e 6  cr -1.8  s -242.7  thr 0.03 de 0.30 dr 0.06 br 0.0 0.00  tw 0 1
+    A spitfire -12 14.5 s  e 5  cr -1.6  s -240.5  thr 0.03 de 0.30 dr 0.05 br 0.0 0.00  tw 0 1
+    A spitfire -12 15.0 s  e 5  cr -1.4  s -238.2  thr 0.03 de 0.30 dr 0.05 br 0.0 0.00  tw 0 1
+    A spitfire -12 15.5 s  e 4  cr -1.2  s -236.0  thr 0.03 de 0.30 dr 0.05 br 0.0 0.00  tw 0 1
+  ok   A spitfire from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-1.06 m, 4.0 deg, 16 s, STOP)
+  ok   A spitfire from 12 m left: no damage
+    A spitfire 23 0.0 s  e -0  cr 23.0  s -299.7  thr 0.33 de 0.04 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire 23 0.5 s  e 0  cr 23.0  s -299.5  thr 0.33 de 0.30 dr -0.31 br 0.0 0.00  tw 0 -8
+    A spitfire 23 1.0 s  e -0  cr 23.0  s -298.8  thr 0.33 de 0.30 dr 0.23 br 0.0 0.00  tw 0 9
+    A spitfire 23 1.5 s  e -3  cr 23.0  s -297.8  thr 0.33 de 0.30 dr 0.44 br 0.0 0.00  tw 0 16
+    A spitfire 23 2.0 s  e -6  cr 22.9  s -296.3  thr 0.29 de 0.30 dr 0.45 br 0.0 0.00  tw 0 16
+    A spitfire 23 2.5 s  e -11  cr 22.7  s -294.5  thr 0.22 de 0.30 dr 0.40 br 0.0 0.00  tw 0 14
+    A spitfire 23 3.0 s  e -15  cr 22.3  s -292.4  thr 0.15 de 0.30 dr 0.30 br 0.0 0.00  tw 0 10
+    A spitfire 23 3.5 s  e -18  cr 21.7  s -290.2  thr 0.10 de 0.30 dr 0.23 br 0.0 0.00  tw 0 8
+    A spitfire 23 4.0 s  e -21  cr 20.9  s -287.9  thr 0.06 de 0.30 dr 0.17 br 0.0 0.00  tw 0 5
+    A spitfire 23 4.5 s  e -22  cr 20.0  s -285.7  thr 0.03 de 0.30 dr 0.13 br 0.0 0.00  tw 0 4
+    A spitfire 23 5.0 s  e -24  cr 19.1  s -283.4  thr 0.02 de 0.30 dr 0.09 br 0.0 0.00  tw 0 3
+    A spitfire 23 5.5 s  e -24  cr 18.1  s -281.2  thr 0.01 de 0.30 dr 0.05 br 0.0 0.00  tw 0 2
+    A spitfire 23 6.0 s  e -25  cr 17.1  s -279.0  thr 0.00 de 0.30 dr 0.02 br 0.0 0.00  tw 0 1
+    A spitfire 23 6.5 s  e -25  cr 16.1  s -276.9  thr 0.00 de 0.30 dr -0.00 br 0.0 0.00  tw 0 -0
+    A spitfire 23 7.0 s  e -25  cr 15.2  s -274.7  thr 0.01 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A spitfire 23 7.5 s  e -24  cr 14.2  s -272.6  thr 0.01 de 0.30 dr -0.04 br 0.0 0.00  tw 0 -1
+    A spitfire 23 8.0 s  e -24  cr 13.3  s -270.6  thr 0.02 de 0.30 dr -0.06 br 0.0 0.00  tw 0 -2
+    A spitfire 23 8.5 s  e -23  cr 12.4  s -268.5  thr 0.02 de 0.30 dr -0.07 br 0.0 0.00  tw 0 -2
+    A spitfire 23 9.0 s  e -22  cr 11.5  s -266.4  thr 0.02 de 0.30 dr -0.08 br 0.0 0.00  tw 0 -2
+    A spitfire 23 9.5 s  e -21  cr 10.6  s -264.3  thr 0.03 de 0.30 dr -0.08 br 0.0 0.00  tw 0 -3
+    A spitfire 23 10.0 s  e -20  cr 9.8  s -262.3  thr 0.03 de 0.30 dr -0.09 br 0.0 0.00  tw 0 -3
+    A spitfire 23 10.5 s  e -20  cr 9.0  s -260.2  thr 0.03 de 0.30 dr -0.09 br 0.0 0.00  tw 0 -3
+    A spitfire 23 11.0 s  e -18  cr 8.3  s -258.0  thr 0.03 de 0.30 dr -0.10 br 0.0 0.00  tw 0 -3
+    A spitfire 23 11.5 s  e -17  cr 7.6  s -255.9  thr 0.03 de 0.30 dr -0.10 br 0.0 0.00  tw 0 -3
+    A spitfire 23 12.0 s  e -16  cr 6.9  s -253.8  thr 0.03 de 0.30 dr -0.10 br 0.0 0.00  tw 0 -3
+    A spitfire 23 12.5 s  e -15  cr 6.3  s -251.6  thr 0.03 de 0.30 dr -0.10 br 0.0 0.00  tw 0 -3
+    A spitfire 23 13.0 s  e -14  cr 5.7  s -249.5  thr 0.03 de 0.30 dr -0.09 br 0.0 0.00  tw 0 -3
+    A spitfire 23 13.5 s  e -13  cr 5.2  s -247.3  thr 0.03 de 0.30 dr -0.09 br 0.0 0.00  tw 0 -3
+    A spitfire 23 14.0 s  e -12  cr 4.7  s -245.1  thr 0.03 de 0.30 dr -0.09 br 0.0 0.00  tw 0 -3
+    A spitfire 23 14.5 s  e -11  cr 4.2  s -242.9  thr 0.03 de 0.30 dr -0.08 br 0.0 0.00  tw 0 -3
+    A spitfire 23 15.0 s  e -10  cr 3.8  s -240.7  thr 0.03 de 0.30 dr -0.08 br 0.0 0.00  tw 0 -3
+    A spitfire 23 15.5 s  e -10  cr 3.4  s -238.5  thr 0.03 de 0.30 dr -0.08 br 0.0 0.00  tw 0 -2
+    A spitfire 23 16.0 s  e -9  cr 3.0  s -236.2  thr 0.03 de 0.30 dr -0.07 br 0.0 0.00  tw 0 -2
+    A spitfire 23 16.5 s  e -8  cr 2.7  s -234.0  thr 0.03 de 0.30 dr -0.07 br 0.0 0.00  tw 0 -2
+    A spitfire 23 17.0 s  e -7  cr 2.3  s -231.8  thr 0.03 de 0.30 dr -0.06 br 0.0 0.00  tw 0 -2
+    A spitfire 23 17.5 s  e -6  cr 2.1  s -229.6  thr 0.03 de 0.30 dr -0.06 br 0.0 0.00  tw 0 -2
+    A spitfire 23 18.0 s  e -6  cr 1.8  s -227.3  thr 0.03 de 0.30 dr -0.05 br 0.0 0.00  tw 0 -2
+    A spitfire 23 18.5 s  e -5  cr 1.6  s -225.1  thr 0.03 de 0.30 dr -0.05 br 0.0 0.00  tw 0 -2
+    A spitfire 23 19.0 s  e -5  cr 1.4  s -222.8  thr 0.03 de 0.30 dr -0.04 br 0.0 0.00  tw 0 -2
+    A spitfire 23 19.5 s  e -4  cr 1.2  s -220.6  thr 0.03 de 0.30 dr -0.04 br 0.0 0.00  tw 0 -1
+  ok   A spitfire from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.14 m, -4.0 deg, 20 s, STOP)
+  ok   A spitfire from 23 m right: no damage
+  ok   A spitfire from 23 m right: the intercept it asks is 15 deg at least  (look 31 m, 36.9 deg)
+    B spitfire HOME 0 0.0 s  e 179  cr 0.0  s -581.5  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B spitfire HOME 0 0.5 s  e 175  cr -0.0  s -581.6  thr 0.29 de 0.00 dr 0.55 br 0.0 0.80  tw 1 61
+    B spitfire HOME 0 1.0 s  e 162  cr -0.1  s -581.8  thr 0.26 de 0.00 dr 1.00 br 0.0 -0.73  tw 1 83
+    B spitfire HOME 0 1.5 s  e 144  cr -0.2  s -582.0  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 0 34
+    B spitfire HOME 0 2.0 s  e 132  cr -0.2  s -582.2  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.24  tw 1 83
+    B spitfire HOME 0 2.5 s  e 119  cr -0.2  s -582.4  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.51  tw 1 88
+    B spitfire HOME 0 3.0 s  e 106  cr -0.2  s -582.5  thr 0.15 de 0.00 dr 1.00 br 0.0 1.00  tw 1 47
+    B spitfire HOME 0 3.5 s  e 96  cr 0.0  s -582.6  thr 0.19 de 0.00 dr 1.00 br 0.0 -0.10  tw 1 79
+    B spitfire HOME 0 4.0 s  e 83  cr 0.3  s -582.8  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.52  tw 1 82
+    B spitfire HOME 0 4.5 s  e 69  cr 0.4  s -582.9  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.47  tw 1 86
+    B spitfire HOME 0 5.0 s  e 56  cr 0.6  s -583.0  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.44  tw 1 88
+    B spitfire HOME 0 5.5 s  e 44  cr 0.7  s -583.0  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.39  tw 1 89
+    B spitfire HOME 0 6.0 s  e 31  cr 0.8  s -583.1  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.39  tw 1 90
+    B spitfire HOME 0 6.5 s  e 22  cr 0.9  s -583.1  thr 0.00 de 0.00 dr 0.86 br 0.3 0.86  tw 1 36
+    B spitfire HOME 0 7.0 s  e 20  cr 0.9  s -583.1  thr 0.00 de 0.00 dr 0.78 br 0.0 0.47  tw 1 86
+    B spitfire HOME 0 7.5 s  e 16  cr 1.0  s -583.0  thr 0.00 de 0.00 dr 0.63 br 0.0 0.23  tw 1 79
+    B spitfire HOME 0 8.0 s  e 13  cr 1.0  s -583.0  thr 0.00 de 0.00 dr 0.49 br 0.0 0.12  tw 1 82
+    B spitfire w3 1 0.0 s  e -178  cr -0.0  s -136.1  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B spitfire w3 1 0.5 s  e -179  cr -0.0  s -136.1  thr 0.20 de 0.00 dr -0.55 br 0.0 -1.00  tw 0 -15
+    B spitfire w3 1 1.0 s  e -178  cr -0.0  s -136.2  thr 0.28 de 0.00 dr -1.00 br 0.0 -1.00  tw 1 -30
+    B spitfire w3 1 1.5 s  e -176  cr -0.0  s -136.2  thr 0.35 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -66
+    B spitfire w3 1 2.0 s  e -169  cr 0.0  s -136.5  thr 0.43 de 0.00 dr -1.00 br 0.0 -0.19  tw 1 -68
+    B spitfire w3 1 2.5 s  e -159  cr -0.0  s -137.1  thr 0.00 de 0.00 dr -1.00 br 0.6 0.20  tw 1 -64
+    B spitfire w3 1 3.0 s  e -146  cr -0.2  s -137.7  thr 0.00 de 0.00 dr -1.00 br 0.6 0.39  tw 1 -67
+    B spitfire w3 1 3.5 s  e -133  cr -0.4  s -138.2  thr 0.15 de 0.00 dr -1.00 br 0.0 0.45  tw 1 -69
+    B spitfire w3 1 4.0 s  e -120  cr -0.7  s -138.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.38  tw 1 -71
+    B spitfire w3 1 4.5 s  e -108  cr -1.0  s -138.9  thr 0.15 de 0.00 dr -1.00 br 0.0 0.37  tw 1 -75
+    B spitfire w3 1 5.0 s  e -96  cr -1.3  s -139.0  thr 0.15 de 0.00 dr -1.00 br 0.0 0.30  tw 1 -79
+    B spitfire w3 1 5.5 s  e -84  cr -1.5  s -139.2  thr 0.15 de 0.00 dr -1.00 br 0.0 0.29  tw 1 -82
+    B spitfire w3 1 6.0 s  e -73  cr -1.7  s -139.2  thr 0.15 de 0.00 dr -1.00 br 0.0 0.20  tw 1 -81
+    B spitfire w3 1 6.5 s  e -61  cr -1.9  s -139.3  thr 0.15 de 0.00 dr -1.00 br 0.0 0.20  tw 1 -81
+    B spitfire w3 1 7.0 s  e -50  cr -2.1  s -139.3  thr 0.15 de 0.00 dr -1.00 br 0.0 0.21  tw 1 -81
+    B spitfire w3 1 7.5 s  e -39  cr -2.3  s -139.2  thr 0.15 de 0.00 dr -1.00 br 0.0 0.18  tw 1 -81
+    B spitfire w3 1 8.0 s  e -28  cr -2.5  s -139.1  thr 0.15 de 0.00 dr -1.00 br 0.0 0.21  tw 1 -82
+    B spitfire w3 1 8.5 s  e -19  cr -2.6  s -139.1  thr 0.00 de 0.00 dr -0.73 br 0.3 -0.73  tw 0 -28
+    B spitfire w3 1 9.0 s  e -17  cr -2.6  s -139.0  thr 0.20 de 0.00 dr -0.68 br 0.0 -0.69  tw 1 -57

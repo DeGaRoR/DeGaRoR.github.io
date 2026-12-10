@@ -1,2 +1,3 @@
-dc3 RUNNING
+dc3 PASS
 pc6 PASS
+spitfire RUNNING
