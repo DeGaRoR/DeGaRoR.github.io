@@ -4,3 +4,4 @@ built commit: 2cf8b7aacbbc519a59b4a074e3b7b6501b7a0e96 (parent 5bea18fbdc2b6e0a3
 start: 2026-12-10T06:38:26Z
 GFX and SPLAT run here (headless Chromium on this box; run_gates runs them itself)
 a gate whose own GATE line says FAIL is re-run on master 39d7275788c4e118bf0ac14a9f0b9c7911f417cf in /workspace/wt-m6 (--no-build): <GATE>.master-39d727578.log
+end: 2026-12-10T06:44:33Z
