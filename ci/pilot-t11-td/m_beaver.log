@@ -1,0 +1,4 @@
+  FAIL A beaver from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (5.00 m, -0.0 deg, 1 s, STOP)
+  ok   A beaver from 5 m right: no damage
+  FAIL A beaver from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-8.00 m, 1.4 deg, 35 s, STOP)
+  ok   A beaver from 12 m left: no damage

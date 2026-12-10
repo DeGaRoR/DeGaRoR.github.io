@@ -5,3 +5,18 @@
   ok   A jodel from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.37 m, -4.0 deg, 16 s, STOP)
   ok   A jodel from 23 m right: no damage
   ok   A jodel from 23 m right: the intercept it asks is 15 deg at least  (look 21 m, 48.0 deg)
+       B jodel HOME right: round in 11.2 s, 1.1 m
+       B jodel w3 left: round in 12.2 s, 2.2 m
+       B jodel w15 right: round in 11.0 s, 1.9 m
+       B jodel HOME left: round in 13.8 s, 3.2 m
+       B jodel w3 right: round in 11.3 s, 1.6 m
+       B jodel w15 left: round in 14.6 s, 2.1 m
+       B jodel HOME right: round in 11.1 s, 1.2 m
+       B jodel w3 left: round in 12.1 s, 2.2 m
+       B jodel w15 right: round in 11.0 s, 1.9 m
+       B jodel HOME left: round in 14.1 s, 3.2 m
+  ok   B jodel: 10 of 10 turns on the spot, within 6.0 m of where it stood  (10 of 10; worst 3.2 m; left 5/5, right 5/5)
+  ok   B jodel: no damage in the turns
+  ok   B jodel: both ways round were flown
+GATE TDLINE: PASS
+EXIT 0 after 421 s (core: own)
