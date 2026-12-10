@@ -1,0 +1,21 @@
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+tree meshes: 150 chunks | trunks 1600 cones 4764 blobs 19981
+cull check: 51090 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/100 chunks on (furthest 1448 m) | impostor 46/50 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 269 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 5 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3354 m (dense band 2500 m), near parts' worst wait 20 frames / 132 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+
+──────── summary ────────
+WORLDRENDER PASS    18.7 s
+total             18.7 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T12:36:25Z
