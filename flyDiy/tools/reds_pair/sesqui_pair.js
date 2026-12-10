@@ -20,10 +20,11 @@ const file = path.join(OUT, KEY + '_joined.json');
 const rms = a => a.length ? Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length) : NaN;
 const revs = b => { let rev = 0, dir = 0, ext = b[0] || 0;   // pilot_trace's own count: bank swings over 2 deg
   for (const v of b) { const d = v - ext; if (!dir) { if (Math.abs(d) > 2) { dir = Math.sign(d); ext = v; } } else if (dir * d > 0) ext = v; else if (dir * d < -2) { rev++; dir = -dir; ext = v; } } return rev; };
+// --stand: the game's start (the stand, the taxi out). Without it the tool starts at HOME's spawn and takes off across the runway (10 Dec: both wind flights rejected there).
 const days = { calm: [], wind: ['--day-wind', '8,250'] }, profiles = { expert: [] };   // (no --profile = the expert, the game's autopilot)
 for (const dn in days) for (const pn in profiles) { const row = {};
   for (const cn of ['base', 'fix']) { const tag = [KEY, dn, pn, cn].join('_'), csv = path.join(OUT, tag + '.csv');
-    const r = spawnSync(process.execPath, ['--max-old-space-size=6144', path.join(T, 'pilot_trace.js'), file, '--world', 'jolene', '--core', cores[cn], '--csv', csv, '--json', path.join(OUT, tag + '.json'), ...days[dn], ...profiles[pn]], { encoding: 'utf8', maxBuffer: 1 << 28 });
+    const r = spawnSync(process.execPath, ['--max-old-space-size=6144', path.join(T, 'pilot_trace.js'), file, '--world', 'jolene', '--stand', '--core', cores[cn], '--csv', csv, '--json', path.join(OUT, tag + '.json'), ...days[dn], ...profiles[pn]], { encoding: 'utf8', maxBuffer: 1 << 28 });
     fs.writeFileSync(path.join(OUT, tag + '.log'), (r.stdout || '') + (r.stderr || ''));
     let J; try { J = JSON.parse(r.stdout.trim().split('\n').pop()); } catch (e) { console.log('ERROR ' + tag + ' exit ' + r.status + ' ' + (r.stderr || r.stdout || '').slice(-400)); continue; }
     const m = { outcome: J.outcome, t: J.t, goArounds: J.goArounds };
