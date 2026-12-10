@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T02:33:40Z)
+# WORKER-3 status (2026-12-10T02:36:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -97,13 +97,16 @@ Alive. This worker cannot message sessions back: this file and the result branch
 - World (01:4xZ): ws170-final DROPPED (never started; landed as master d56dcfafc). Nothing pushed for it.
 - World · map reds (02:3xZ): afb39-r1 DONE, pushed (3c7f1b93d, after the 00:57Z restart batch a re-ran). Cooks OK (246 added / 10 modified / 191 deleted; tree/ + changed.txt). Pacific: all 10 runs exit 0 (superseded by afb39-taxi). a) BUILT, CITYCOOK, TOWNKIT, NAMES, GARAGEVIEW PASS; MAPBAKE, MEDIA, PREMCOOK FAIL, PREMISES FAIL (3). b) CONTRACTS FAIL (1 of 2672), STAGES, SITE, WORLD, STAND, FLEET, GAMEPREM PASS; SCENERYED FAIL (4), STORAGE FAIL (1 of 100: PREM_STORE.spots vs the cooked pack); --selftest 13 of 14 caught (MISSED: the spots table drifts from the cook). c) STRIPSURF, GRASSSIDES, STRIPINC, STRIPGROUND PASS; DRIVE-TRIP FAIL, RWYKIT FAIL (2 of 51), RWYLIGHTS FAIL (1 of 162); RWYTREES NO VERDICT (ETIMEDOUT). d) TAKEOFF FAIL, TAXICLEAR 2 of 4 shards FAIL, LINEUP FAIL (6), DESTTO 1 of 3 shards FAIL. e) CONTACT, TERRAINMATCH, PREMRASTER FAIL, PARKED FAIL (1). Every FAIL row is in run.log (these gates mark rows '!' / '-', not 'FAIL'). afb39-taxi started 02:33Z.
 
+[02:36Z] A0 REDS: JOB reds-d56-3 (d56dcfafc, 3 commands, partial push after each) queued after afb39-taxi and Pilot's b3-x/b3-m pair (arrival order; A0 can move it). A Pilot taxi job arriving meanwhile will be slotted between its commands as asked.
+
 ## Running now
 afb39-taxi
 
 ## Queue, in run order
 1. pilot-thu2-b3-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
 2. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
-3. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+4. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
