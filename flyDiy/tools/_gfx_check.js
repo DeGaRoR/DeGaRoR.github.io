@@ -448,6 +448,22 @@ console.log('GATE GFX');
     const c11 = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, FROZEN.gamer, { preset: 'custom', pv: 11, fps: 30, density: 128 })) }).GFX.get();
     ok(g11.preset === 'gamer' && g11.density === 160 && g11.aa === 'msaa' && g11.pv >= 12 && c11.density === 128,
       `...a gamer saved at pv 11 takes the ladder's gamer (${g11.preset}, density ${g11.density}, aa ${g11.aa}); a custom mix keeps its density (${c11.density})`); }
+  // pv 13 (the user 10 Dec: "get rid of the dense mown grass, we said none of it apart from ultra"): a mown grass pick saved before goes
+  // back to auto once, nothing else in the pref moves; auto is dense ON the ultra preset alone - a mix built on ultra has none
+  { const lawnW = pref => { const w = makeWindow({ 'flydiy.gfx': JSON.stringify(pref) }), L = { on: true, off: null }, st = { o: L };
+      w.TREE_FILL.lawn = () => ({ get: () => L, set(o) { Object.assign(L, o); st.last = o; } });
+      vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w));
+      const S0 = JSON.parse(JSON.stringify(w.GFX.get())); w.GFX.apply(); return { S: S0, w, L, drawn: () => (L.off === false ? L.dens + '@' + L.reach : 'none') }; };
+    const P = (base, o) => Object.assign({}, FROZEN[base], { preset: base, build: base, fps: 30 }, o);
+    const sg = lawnW(P('gamer', { pv: 12, lawn: 'D' })), su = lawnW(P('ultra', { pv: 12, lawn: 'D' }));
+    const mix = { preset: 'custom', density: 128, town: 'nearby', covRocks: 0.5 }, sc = lawnW(P('gamer', Object.assign({ pv: 12, lawn: 'D' }, mix))), ref = lawnW(P('gamer', Object.assign({ pv: 12, lawn: 'auto' }, mix)));
+    const uc = lawnW(P('ultra', { pv: 12, lawn: 'D', preset: 'custom', density: 128 }));
+    ok(sg.S.lawn === 'auto' && sg.S.preset === 'gamer' && sg.drawn() === 'none' && su.S.lawn === 'auto' && su.S.preset === 'ultra' && su.drawn() === '300@20' && sc.S.lawn === 'auto' && sc.S.preset === 'custom' && sc.drawn() === 'none' && sg.S.pv >= 13,
+      `pv 13: a dense lawn saved before is auto again - gamer ${sg.drawn()}, ultra ${su.drawn()}, a custom mix ${sc.drawn()}`);
+    ok(JSON.stringify(sc.S) === JSON.stringify(ref.S) && sc.S.density === 128 && sc.S.town === 'nearby' && sc.S.covRocks === 0.5, '...and nothing else in the saved mix moves');
+    ok(uc.S.preset === 'custom' && uc.S.build === 'ultra' && uc.drawn() === 'none', `...a custom mix built on ultra has no lawn (${uc.S.preset} on ${uc.S.build}: ${uc.drawn()})`);
+    const own = lawnW(P('gamer', { pv: 13, lawn: 'D' }));
+    ok(own.S.lawn === 'D' && own.drawn() === '300@20', `...one picked from now on is the player's own and stays (${own.drawn()})`); }
   const wg = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, FROZEN.gamer, { preset: 'gamer', pv: 7, fps: 30 })) });
   ok(wg.GFX.get().preset === 'gamer' && Object.keys(FROZEN.gamer).every(k => wg.GFX.get()[k] === FROZEN.gamer[k]), '...a gamer saved at pv 7 reads gamer, every row the same');
   const wc = boot({ 'flydiy.gfx': JSON.stringify(Object.assign({}, FROZEN.gamer, { preset: 'custom', pv: 7, fps: 30, shadows: 'off' })) });
