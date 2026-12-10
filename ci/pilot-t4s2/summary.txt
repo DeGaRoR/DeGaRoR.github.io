@@ -1,17 +1,12 @@
-
-== beaver.log
-
-== beaverF.log
-
-== cub.log
-
-== dc3.log
-
-== jodel.log
-
-== pc6.log
-
-== spitfire.log
-
-== stearman.log
-
+dc3 PASS
+pc6 PASS
+spitfire PASS
+cub PASS
+jodel PASS
+stearman PASS
+beaver FAIL (2)
+      FAIL C beaver w15 leaving west: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (LINEUP at 10 s, -0.61 m, 5.5 deg, the longest line-up 10 s, 0 timeouts/replans, a tail member broke: 1 members, 16 breaks, 998 yields, first {"beam":332,"cls":"tail","t":11.973218390820204})
+      FAIL C beaver w15 leaving east: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (TAXI at 11 s, -0.60 m, 165.7 deg, the longest line-up 0 s, 0 timeouts/replans, a tail member broke: 1 members, 16 breaks, 2250 yields, first {"beam":328,"cls":"tail","t":13.466781609214426})
+beaverF FAIL (2)
+      FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.3 m; left 5/5, right 3/5)
+      FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
