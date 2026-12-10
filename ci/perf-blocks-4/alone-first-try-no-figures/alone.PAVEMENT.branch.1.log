@@ -1,0 +1,12 @@
+# PAVEMENT on the branch (cf9810f1d), run 1, 2026-12-10T11:44:51Z; load 0.92 1.43 3.60; beside:  1 --only=[^, 1 tools/[^, 1 tools/_serve.js
+=== PAVEMENT ===
+PASS the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits 6.6 cm lower 3.2-3.8 m out (the lanes spread there), 0.00 um apart 9 m out; no rutBand: the same field to the bit
+PASS the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip
+GATE PAVEMENT: PASS
+
+──────── summary ────────
+PAVEMENT  PASS    31.2 s
+total             31.2 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T11:45:23Z

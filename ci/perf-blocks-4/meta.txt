@@ -4,3 +4,4 @@ parent side: c1f012ff0 (claude/cover-black's source) run as its built commit cfb
 CHROME=/opt/pw-browsers/chromium (headless, software GL, no GPU); 4 cores, step 1 --jobs=3
 start: 2026-12-10T10:11:32Z
 build exit 0; changed: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json 
+steps 3-4: the first try (7 files, 5 PAVEMENT runs, all PASS) ran without --verbose, so its logs lack the 'no dearer a call' line; it is kept in alone-first-try-no-figures/ and steps 3-4 start again with --verbose 2026-12-10T11:48:20Z
