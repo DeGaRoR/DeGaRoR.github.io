@@ -1,0 +1,6 @@
+job: a0-163-rt (A0 Assist; urgent, by 16:30Z) - ALONE, right after a0-163-fc2; side worktree /workspace/wt-m5
+ref: 14d682511a782fa47719403754daa924a2b2f0b5 (hotfix 163 (built)); no build
+cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=ROUNDTRIP
+STOL: already run in a0-163 (gate 13/13, 14:59Z, alone after perf-blocks-9 and garage-cert-reload ended) - not run again
+start: 2026-12-10T15:15:45Z; load 2.35 2.65 3.29
+big processes at the start:

@@ -1,0 +1,9 @@
+== on 14d682511, alone
+ROUNDTRIP FAIL (4)  (EXIT 1); exit null lines: 0
+   memory: MemAvailable at start 15454 MiB, lowest 8741 MiB at 15:28:51Z; the sandbox memory cgroup (limit 13674 MiB): at start 1444 MiB, highest 8181 MiB at 15:29:29Z
+   cgroup oom_kill count now 24 (was 24 at the start)
+   every FAIL row:
+       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+       FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7793.0977469999925,"readyWaitFrames":2})
+       FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+       FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7957.59817100002,"readyWaitFrames":2})
