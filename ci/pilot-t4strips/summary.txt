@@ -1,0 +1,4 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-10T10:33:45Z: git show 78778e52834e1ac1a29f2fb2e268f69081bfe8ce:flyDiy/tools/flight_core.js > /tmp/core_m.js && echo "core_m.js $(wc -c < /tmp/core_m.js) bytes" && xargs -P 4 -L 1 /tmp/claude-0/s/347597138356/scratchpad/q/b9_pilot-t4strips.run.sh < /tmp/claude-0/s/347597138356/scratchpad/q/b9_pilot-t4strips.list; echo 'all 18 processes ended'; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t4strips
+
+# parsed table (ID STATUS | first failing line)

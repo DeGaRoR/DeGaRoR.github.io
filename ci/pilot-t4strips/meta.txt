@@ -1,0 +1,8 @@
+job pilot-t4strips
+ref 53c3649b74898067f968ea68b51233b93b329ca8 -> 53c3649b74898067f968ea68b51233b93b329ca8
+start 2026-12-10T10:33:45Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pilot-t4strips
+cmd:
+git show 78778e52834e1ac1a29f2fb2e268f69081bfe8ce:flyDiy/tools/flight_core.js > /tmp/core_m.js && echo "core_m.js $(wc -c < /tmp/core_m.js) bytes" && xargs -P 4 -L 1 /tmp/claude-0/s/347597138356/scratchpad/q/b9_pilot-t4strips.run.sh < /tmp/claude-0/s/347597138356/scratchpad/q/b9_pilot-t4strips.list; echo 'all 18 processes ended'; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t4strips
