@@ -1,15 +1,16 @@
-# WORKER-1 status, 2026-12-10T08:42:32Z
+# WORKER-1 status, 2026-12-10T08:56:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-settle-up-2 since 08:12:19Z
-- last progress: [run_gates] 6/7 jobs done · running GEN/3 308 s
-- gate lines so far: 2
+- last progress: [run_gates] 6/7 jobs done · running GEN/3 639 s
+- gate lines so far: 8
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
 - perf-fc-3  ref=49eeeb9374fb3dad4a80196ca490969b3571ccf2
+- coverblack1  ref=e47af4d413800082440a24332f00639dfcf0c638 build
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -35,6 +36,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 - deform-ens-d56 (A0 REDS for Deform, 10 Dec): ea7d9ce84 with a build (not committed), node tools/_diag/ens_amp.js with no time limit, a partial push about every 20 min. Queued in reds-d56-1's old place after archaeo-d-b2; reds-d56-1 now runs right after it.
 
 - perf-fc-3 (Perf Lead, 10 Dec, needed by 11:00Z): FRAMECOST on base 312bc25e0, own 49eeeb937, grow3 1c9a63682, then base again, each built uncommitted, then the three compares. Queued right after deform-settle-up-2.
+
+- coverblack1 (World rocks & ground, 10 Dec): queued after perf-fc-3. The built commit and claude/ci-results-coverblack1-built are NOT made (WORKER-1 never commits built files); the gates and both FRAMECOSTs run on the uncommitted build.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
