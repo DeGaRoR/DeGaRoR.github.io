@@ -39,6 +39,8 @@ if (!process.env.CHROME && process.platform !== 'win32') for (const p of ['playw
       all.push({ n, row, on, R });
       rig.log('RESULT ' + row.name + ': ' + R.verdict + ' | ok ' + R.ok + ' | passed ' + R.passed + ' | wing: ' + JSON.stringify((R.lines || []).find(l => l.id === 'load')) + ' | commercial ' + JSON.stringify(R.comm));
       await shot('row' + n + '_result');
+      // each tank's drawn fit, in the editor's own words, and the engine switch (a refusal over a propeller that is not there)
+      try { const K = await rig.J("(() => { const E = window.CAGE_ENERGY, r = E && E.results ? E.results() : null, P = (window.CAGE_UI && CAGE_UI.params) || (GARAGE_SPEC.get() || {}).cage || {}; return { engOn: P.engOn, errors: CAGE_JOIN.errors(), tanks: (r || []).map(q => q && ({ ok: q.ok, unmounted: q.unmounted, bay: (q.bay && q.bay.name) || (q.v && q.v.bay), litres: q.v && q.v.capacity, why: q.why })) }; })()"); all[all.length - 1].fit = K; rig.log('FIT ' + JSON.stringify(K).slice(0, 1800)); } catch (e) { rig.log('no fit read: ' + e.message); }
       // --tailfix: the plane REFUSED for its drawn fin taper is pressed again with the page's own list corrected IN THIS PAGE ONLY (the core's
       // floor for a tail 'as drawn', 0.15, is what it flies): what the check would say once that line is right. Labelled, never the game as it is
       if (has('tailfix') && R.verdict === 'CANNOT MEASURE THIS BUILD' && /drawn vTaper/.test(R.panel)) {
@@ -54,6 +56,16 @@ if (!process.env.CHROME && process.platform !== 'win32') for (const p of ['playw
         await shot('row' + n + '_result_TAILFIX');
         await rig.ev("GEN_TAIL_ENVELOPE.vTaper[0] = 0.35; 1");
       }
+      // --force: any other REFUSED plane is pressed again with the refusal lines emptied IN THIS PAGE ONLY: what stands behind the refusal. Labelled, never the game as it is; its own try, so the plain result above is kept
+      if (has('force') && R.verdict === 'CANNOT MEASURE THIS BUILD' && !all[all.length - 1].withTailFix) try {
+        rig.log('FORCED in this page only: ' + await rig.ev("(() => { window.__errs = CAGE_JOIN.errors; const n = CAGE_JOIN.errors().length; CAGE_JOIN.errors = () => []; const b = document.querySelector('#bTests button[data-t=shake]'); if (!b || b.disabled) return 'no second press'; window.__r0 = BENCH_STATE().results.shake; b.click(); return n + ' refusal lines emptied, pressed ' + b.textContent; })()"));
+        await until("(() => { const r = BENCH_STATE().results.shake; return r && r !== window.__r0 && !r.running && !r.stale && r.verdict; })()", SOFT ? 1200 : 120, 'a forced verdict');
+        await sleep(2000);
+        const Q = await rig.J("(() => { const S = BENCH_STATE(), r = S.results.shake; return { verdict: r.verdict, ok: r.ok, why: r.why, fix: r.fix, lines: r.lines, load: r.load, passed: S.passed, comm: S.comm, report: (document.getElementById('bReport') || {}).innerText, panel: document.getElementById('bTests').innerText }; })()");
+        all[all.length - 1].forced = Q;
+        rig.log('RESULT WITH THE REFUSALS EMPTIED ' + row.name + ': ' + Q.verdict + ' | ok ' + Q.ok + ' | wing: ' + JSON.stringify((Q.lines || []).find(l => l.id === 'load')) + ' | why ' + JSON.stringify(Q.why) + ' | commercial ' + JSON.stringify(Q.comm));
+        await shot('row' + n + '_result_FORCED');
+      } catch (e) { rig.log('!! forced press: ' + e.message); all[all.length - 1].forcedFailed = e.message; } finally { try { await rig.ev('if (window.__errs) { CAGE_JOIN.errors = window.__errs; window.__errs = null; } 1'); } catch (e) {} }
       const vis = await rig.J("(() => { const e = document.getElementById('bTests'); for (let p = e; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; e.scrollIntoView({ block: 'start' }); const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, shown: e.getClientRects().length }; })()");
       rig.log('the bench panel ' + JSON.stringify(vis)); await sleep(1500);
       await shot('row' + n + '_certificate_rows');
