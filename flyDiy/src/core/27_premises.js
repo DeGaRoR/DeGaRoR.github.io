@@ -3591,7 +3591,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // an eviction takes the tail - O(1) both. What a tile holds is unchanged (the bake and the decode are pure), so a
   // read answers the same bits whatever was evicted (GATE PREMRASTER: a tiny cap against the default, Object.is).
   // `o.rasterCap` (bytes): the cap, for a proof.
-  const GR_TS = 16, GR_CAP = o.rasterCap > 0 ? o.rasterCap : 48 * 1024 * 1024, GR_TOL = 0.01, GR_RELIEF = 2;
+  const GR_TS = 16, GR_CAP = o.rasterCap > 0 ? o.rasterCap : 48 * 1024 * 1024, GR_TOL = 0.01, GR_RELIEF = 2, GR_THIN = 0.002;
   const grOn = o.raster !== false && mods.length > 0;
   const grTiles = new Map(), grStats = { baked: 0, empty: 0, evicted: 0, bytes: 0, bakeMs: 0, rMin: Infinity, rMax: 0, decoded: 0, decodeMs: 0 };
   let grRmax = 0, grHead = null, grTail = null;   // the most / least recently read baked tile
@@ -3628,6 +3628,8 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // cell's midpoint reads more than GR_TOL (1 cm) off the analytic ground there - a deep cut's feather (twenty metres
     // of target over the DEM) needs a finer lattice than a road's half metre
     let n = Math.min(64, Math.max(16, Math.ceil(GR_TS / Math.max(0.25, Math.min(1, fe / 4))))), N, r, A, B, hc, relief;
+    const ground = () => { const w = F.toWorld(x0 + GR_TS / 2, z0 + GR_TS / 2); hc = world.terrainH(w[0], w[1]); relief = GR_RELIEF;
+        for (const q of [[0, 0], [GR_TS, 0], [0, GR_TS], [GR_TS, GR_TS], [GR_TS / 2, 0], [0, GR_TS / 2], [GR_TS, GR_TS / 2], [GR_TS / 2, GR_TS]]) { const v = F.toWorld(x0 + q[0], z0 + q[1]); relief = Math.max(relief, Math.abs(world.terrainH(v[0], v[1]) - hc)); } };
     for (;;) {
       N = n + 1; r = GR_TS / n; A = new Float64Array(N * N); B = new Float64Array(N * N);
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
@@ -3642,8 +3644,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       //  least GR_RELIEF. A fixed 2 m held on the lowland; a 16 m tile on Mount Ardent's 20-40 % spans 4-6 m, and the lattice
       //  stopped refining with the midpoint error |dA| x (h - hc) over the 1 cm it promises - GATE PREMRASTER's p99 went
       //  2.07 mm with the summit's altiport, 92 of 93 bad probes in such tiles; measured: 1.94 mm, master's own probes better too)
-      if (hc === undefined) { const w = F.toWorld(x0 + GR_TS / 2, z0 + GR_TS / 2); hc = world.terrainH(w[0], w[1]); relief = GR_RELIEF;
-        for (const q of [[0, 0], [GR_TS, 0], [0, GR_TS], [GR_TS, GR_TS], [GR_TS / 2, 0], [0, GR_TS / 2], [GR_TS, GR_TS / 2], [GR_TS / 2, GR_TS]]) { const v = F.toWorld(x0 + q[0], z0 + q[1]); relief = Math.max(relief, Math.abs(world.terrainH(v[0], v[1]) - hc)); } }
+      if (hc === undefined) ground();
       let bad = false;
       for (let j = 0; j < n && !bad; j++) for (let i = 0; i < n && !bad; i++) {
         const x = x0 + (i + 0.5) * r, z = z0 + (j + 0.5) * r;
@@ -3654,6 +3655,30 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       }
       if (!bad) break;
       n *= 2;
+    }
+    // A GENTLE STRIP'S TILE GIVES BACK THE NODES IT DOES NOT NEED (AFB39, 10 Dec). A micro strip's tiles start at the finest
+    // lattice whatever its bumps (its feather is 1): the user's HOME at chaos 0.05, flat before, went from 1 m to 0.25 m over its
+    // 2.3 km - 2.4 -> 4.4 MB of the download for bumps a 1 m lattice holds to 2.2 mm. The finest lattice is baked as before;
+    // every other node is dropped (twice at most: 1 m) while EVERY dropped node stands within GR_THIN of what the kept ones
+    // read there, over the tile's own relief as above. The kept nodes are the same bits; a rough tile keeps them all
+    if (n === 64 && hit.some(M => M.kind === 'micro')) {
+      if (hc === undefined) ground();
+      const held = s => {
+        for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+          if (i % s === 0 && j % s === 0) continue;
+          const i0 = Math.min(64 - s, i - i % s), j0 = Math.min(64 - s, j - j % s), a = (i - i0) / s, b = (j - j0) / s, q = j0 * N + i0, p = q + s * N, k = j * N + i;
+          const da = (A[q] * (1 - a) + A[q + s] * a) * (1 - b) + (A[p] * (1 - a) + A[p + s] * a) * b - A[k];
+          const db = (B[q] * (1 - a) + B[q + s] * a) * (1 - b) + (B[p] * (1 - a) + B[p + s] * a) * b - B[k];
+          if (Math.abs(da * hc + db) + Math.abs(da) * relief > GR_THIN) return false;
+        }
+        return true;
+      };
+      const s = held(2) ? (held(4) ? 4 : 2) : 1;
+      if (s > 1) {
+        const m = 64 / s, M1 = m + 1, A1 = new Float64Array(M1 * M1), B1 = new Float64Array(M1 * M1);
+        for (let j = 0; j < M1; j++) for (let i = 0; i < M1; i++) { A1[j * M1 + i] = A[j * s * N + i * s]; B1[j * M1 + i] = B[j * s * N + i * s]; }
+        n = m; N = M1; r = GR_TS / n; A = A1; B = B1;
+      }
     }
     if (quiet) return { x0, z0, r, n, N, A, B };                      // (G835) the cook's walk: no stats, no cache
     if (r > grRmax) grRmax = r;
@@ -3704,6 +3729,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   const h64 = t => { let a = 0x811c9dc5, b = 0x6c62272e; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b ^ c, 0x5bd1e995); b ^= b >>> 15; } return (a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0'); };
   function modParts(M) {
     const b = M.bbox, parts = [M.kind, M.id, num(M.feather), num(M.y0), num(M.def || null), num(b.x0), num(b.z0), num(b.x1), num(b.z1)];
+    if (M.kind === 'micro') parts.push('thin', num(GR_THIN));   // (AFB39: grBake thins a micro strip's tiles - those cells alone are cooked anew, so GR_V stays)
     const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
     for (const [x, z] of [[cx, cz], [b.x0, b.z0], [b.x1, b.z1], [(cx + b.x0) / 2, (cz + b.z1) / 2], [(cx + b.x1) / 2, (cz + b.z0) / 2]])
       parts.push(num(M.apply(x, z, 0)), num(M.apply(x, z, 1)));

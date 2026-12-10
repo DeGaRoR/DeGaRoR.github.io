@@ -45,6 +45,16 @@ let s = 20260926; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>>
   errs.sort((a, b) => a - b); const q = f => errs[Math.floor(f * (errs.length - 1))];
   verdict(q(0.99) <= 0.002 && q(0.999) <= 0.01 && worst.d <= 0.06 && worstL <= LONE.worst,
     `the raster against the analytic ground, ${errs.length} points: p50 ${(q(0.5) * 1000).toFixed(3)} mm, p99 ${(q(0.99) * 1000).toFixed(2)} mm, p99.9 ${(q(0.999) * 1000).toFixed(1)} mm, worst ${(worst.d * 1000).toFixed(1)} mm (${worst.tag})`);
+  // (AFB39, 10 Dec) A GENTLE BUMPY STRIP, thinned (27_premises grBake GR_THIN): every strip of chaos <= 0.1, 3 m inside its edges and
+  // ends, is held to the raster's own 1 cm - and it IS thinned: HOME's finest-lattice tiles would cost 16 x the nodes for nothing
+  for (const r of (JSON.parse(PREM).layers.runways || []).filter(q => q.micro && +q.micro.chaos > 0 && +q.micro.chaos <= 0.1)) {
+    const e = [], cs = Math.cos(r.hdg), sn = Math.sin(r.hdg);
+    for (let k = 0; k < 6000; k++) { const u = (rnd() - 0.5) * (r.len - 6), v = (rnd() - 0.5) * (r.wid - 6), w = F.toWorld(r.c[0] + u * cs - v * sn, r.c[1] + u * sn + v * cs); e.push(Math.abs(W.terrainH(w[0], w[1]) - exact(w[0], w[1]))); }
+    e.sort((p, q) => p - q);
+    const t = new Map(); O.rasterEach((i, j, T) => t.set(T.n, (t.get(T.n) || 0) + 1), (i, j) => { const x = (i + 0.5) * O.rasterTile - r.c[0], z = (j + 0.5) * O.rasterTile - r.c[1]; return Math.abs(x * cs + z * sn) < r.len / 2 - 8 && Math.abs(-x * sn + z * cs) < r.wid / 2; });
+    const fine = t.get(64) || 0, n = Array.from(t.values()).reduce((p, q) => p + q, 0);
+    verdict(e[e.length - 1] <= 0.01 && fine < n, `${r.id} (chaos ${r.micro.chaos}) is thinned and holds: p99 ${(e[Math.floor(0.99 * e.length)] * 1000).toFixed(2)} mm, worst ${(e[e.length - 1] * 1000).toFixed(1)} mm (<= 10), ${fine} of its ${n} tiles at 0.25 m`);
+  }
   const lvl = W.terrainH(st.x, st.z), lvl0 = exact(st.x, st.z);
   let pad = 0; for (let k = 0; k < 400; k++) pad = Math.max(pad, Math.abs(W.terrainH(st.x + (rnd() - 0.5) * 6, st.z + (rnd() - 0.5) * 6) - lvl0));
   verdict(Math.abs(lvl - lvl0) < 1e-9 && pad < 1e-9, `the stand's pad reads its level (${lvl0.toFixed(3)} m): ${pad.toExponential(1)} m at 400 points round it`);
