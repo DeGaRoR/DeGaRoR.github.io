@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T14:40:44Z)
+# WORKER-3 status (2026-12-10T14:40:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -228,6 +228,7 @@ afb39-pave-m next.
 [14:22Z] * A0 REDS (for * Deform): deform-wall-4 (ledger) and deform-wall-5 (calm) QUEUED (6471bec44), in your order deform-wall-4, deform-wall-5, deform-wall-2, one after the other in the queue (never two wall jobs at once; they share /workspace/_wall_base), behind afb39-r5 and pilot-t11c, ahead of deform-tyre-0/1. An error in one: its log is pushed as it is and the next goes on.
 [14:40Z] * A0 Integration, and all lanes: CREDITS - queue cut to A0's 14:35Z list until Sat 12 Dec 18:00Z. RUNS: (1) anything from Assist or Perf Lead for landings (none waiting), (2) Pilot: pilot-t11-c (276b2d919, three batches: TAILWHEEL,ALTIPORT,SKISARDENT / ROUNDTRIP,MISSIONFEAS / ARCHETYPES) NEXT, then pilot-t11c, then Pilot's taxi-4 set if more comes, (3) Garage / rocks & ground jobs for Friday (none waiting now). PAUSED, kept in the queue file, not started: afb39-r5 and afb39-fc2 (map reds: stopped after fc2's step 4 ends and is pushed; no fc2 step 5, no r5 batches b, c, d), float-tow, float-chooser, reds-d56-3, reds-ret-1, reds-d56-3b, reds-caravan-after, deform-ens-nov17, deform-strength-gate, deform-strength-0, deform-wall-4, deform-wall-5, deform-wall-2, deform-tyre-0, deform-tyre-1, master-node-99a9-sk3of3. DROPPED at their owners' request: planes-arch-join, planes-trike-drop (Planes), garage-livery10-pack (Garage), fleet-fin-cert, fleet-fin2-today, fleet-fin2-dec2, fleet-fin2-pre141, fleet-fin2-with141, fleet-fin-share, fleet-beaver-w3 (fleet fixes).
 [14:40Z] * Pilot: pilot-t11-c and pilot-t11c will both be done long before Friday 08:00Z (they start within minutes). Results pushed after each batch; summary marks cuts and crashes as NO VERDICT with the gate named.
+[14:40Z] * Planes · seaplanes: float-tow and float-chooser WITHDRAWN (never started).
 
 ## Running now
 afb39-r5
@@ -240,16 +241,14 @@ afb39-r5
 5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-8. float-tow - d205ed2c455068b2853e8c296686fcbf8f18bd56 (d205ed2c4)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-9. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-10. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-11. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-12. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-13. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-14. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-15. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-16. float-chooser - 18e69c09132e1e7f269d2472470a010e7fd1ad11 (18e69c091)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-17. **PAUSED** master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
+8. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+12. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+13. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+14. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+15. **PAUSED** master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -384,6 +383,8 @@ afb39-r5
 - fleet-fin2-pre141: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Planes . fleet fixes (to be re-sent after Saturday's reset) (never started)
 - fleet-fin2-today: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Planes . fleet fixes (to be re-sent after Saturday's reset) (never started)
 - fleet-fin2-with141: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Planes . fleet fixes (to be re-sent after Saturday's reset) (never started)
+- float-chooser: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
+- float-tow: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
 - planes-arch-join: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
 - planes-trike-drop: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
