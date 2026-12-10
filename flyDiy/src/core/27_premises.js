@@ -3324,6 +3324,11 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // (WS-131) a slipway's deck is its surface - concrete or planks, PAVED to the wheels - over every authored polygon
     .concat(shelves.filter(sh => sh.kind === 'slip' && sh.poly && isFinite(+sh.surface)).map((sh, k) => ({ poly: sh.poly, bbox: polyBBox(sh.poly), surface: +sh.surface, z: 1e3, i: 2e6 + k, slip: sh.id })))
     .sort((a, b) => (a.z - b.z) || (a.i - b.i));
+  // (AFB39, 10 Dec) A PAVED STRIP AND A PAVED ROAD FEEL PAVED, as they are drawn, over an area of priority 0 or less. The page draws every strip and
+  // road over every area, the wheels asked the areas first: the user's sand round Pacific Airfield made its asphalt runway and taxiway
+  // SAND (a Cessna at full power stood still on them), the dirt round the Forest Air Club its asphalt gravel. An area raised to z 1 or
+  // more still answers first (a core, a slab, a pad laid on purpose); a grass or gravel strip, a gravel or track road are as they were
+  const feltOver = r => r.surface === SURFACE.PAVED;
   // THE MATERIALS (v8, contract v1.9): a PBR set projected on the ground inside a polygon, its contour
   // fading over `fade` metres (half in, half out) into what lies under it, composited in priority order
   // THE PAVED POLYGONS (v1.16): a material polygon with a `look` (a pavement class) instead of a set is an
@@ -4100,7 +4105,9 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
       const L = F.toLocal(x, z);
       const G = gsCells.get(gsKey(Math.floor(L[0] / GS_C), Math.floor(L[1] / GS_C)));   // (G614: the cell's own lists, the same order)
       if (!G) return -1;
-      for (let n = G.S.length - 1; n >= 0; n--) { const s = surf[G.S[n]]; if (inBB(s.bbox, L[0], L[1]) && inPoly(s.poly, L[0], L[1])) return s.surface; }
+      for (let n = G.S.length - 1; n >= 0; n--) { const s = surf[G.S[n]]; if (!inBB(s.bbox, L[0], L[1]) || !inPoly(s.poly, L[0], L[1])) continue;
+        if (s.z <= 0) for (let k = 0; k < G.R.length; k++) { const i = G.R[k]; if (feltOver(roadObjs[i]) && inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
+        return s.surface; }
       for (let n = 0; n < G.R.length; n++) { const i = G.R[n]; if (inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface; }
       return -1;
     },
@@ -4117,7 +4124,9 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // (G614) the linear scans the indexes replaced - the reference GATE PREMRASTER holds them to
     surfaceAtScan(x, z) {
       const L = F.toLocal(x, z);
-      for (let i = surf.length - 1; i >= 0; i--) { const s = surf[i]; if (inBB(s.bbox, L[0], L[1]) && inPoly(s.poly, L[0], L[1])) return s.surface; }
+      for (let i = surf.length - 1; i >= 0; i--) { const s = surf[i]; if (!inBB(s.bbox, L[0], L[1]) || !inPoly(s.poly, L[0], L[1])) continue;
+        if (s.z <= 0) for (let k = 0; k < roadObjs.length; k++) if (feltOver(roadObjs[k]) && inBB(roadBB[k], L[0], L[1]) && roadDist(roadObjs[k], L[0], L[1]) <= roadObjs[k].w / 2) return roadObjs[k].surface;
+        return s.surface; }
       for (let i = 0; i < roadObjs.length; i++) if (inBB(roadBB[i], L[0], L[1]) && roadDist(roadObjs[i], L[0], L[1]) <= roadObjs[i].w / 2) return roadObjs[i].surface;
       return -1;
     },
