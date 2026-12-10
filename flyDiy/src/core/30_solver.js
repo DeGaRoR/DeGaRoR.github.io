@@ -639,6 +639,47 @@ function makeSim(def, world) {
     for (const C of clusters) if (!C.off) { const r0 = ufFind(C.idx[0]); for (const i of C.idx) { const x = ufFind(i); if (x !== r0) ufP[x] = r0; } }
     return ufFind;
   }
+  // DMG-SETTLE-2 (10 Dec, * Deform): A WING ON ITS BACK LIES ON ITS TOP. 61_gen_frame's `su`: a spar node's height under the
+  // drawn top, along the wing's normal u there (the cross of the way to the other spar's node `sc` and to the next station
+  // `sq`, its sign the built pose's: up). Where u points DOWN the ground meets p + su u, not p; right way up nothing changes,
+  // to the bit. The push at that point is shared by the three nodes u is read off (its virtual work: momentum kept, and
+  // turning the panel over costs what lifting it does). SUH the height in use: 0 on every other node, and for good (to the
+  // reset) once no station of its own piece is left to read u off
+  const SUN = []; for (let i = 0; i < n; i++) if (def.nodes[i].su > 0 && def.nodes[i].sq && def.nodes[i].sq.length) SUN.push(i);
+  const SUH = new Float64Array(n), SUC = new Int32Array(n), SUQ = new Int32Array(n), SUG = new Float64Array(n);
+  const _su = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // u, the two ways c and s, 1 / |c x s| signed
+  function supRefs(fd) {
+    for (const i of SUN) {
+      const nd = def.nodes[i];
+      if (fd === null) SUH[i] = nd.su; else if (SUH[i] === 0) continue;
+      const q = fd === null ? nd.sq[0] : fd(nd.sc) !== fd(i) ? undefined : fd(SUQ[i]) === fd(i) ? SUQ[i] : nd.sq.find(k => fd(k) === fd(i));
+      if (q === undefined) { SUH[i] = 0; continue; }
+      const a = nd.p, b = def.nodes[nd.sc].p, c = def.nodes[q].p;
+      SUC[i] = nd.sc; SUQ[i] = q;
+      SUG[i] = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) >= 0 ? 1 : -1;
+    }
+  }
+  // the top's height under the node (m, >= 0): 0 right way up
+  function supDrop(i) {
+    const i3 = i*3, c3 = SUC[i]*3, s3 = SUQ[i]*3, o = _su;
+    const cx = p[c3] - p[i3], cy = p[c3+1] - p[i3+1], cz = p[c3+2] - p[i3+2], sx = p[s3] - p[i3], sy = p[s3+1] - p[i3+1], sz = p[s3+2] - p[i3+2];
+    const x = cy * sz - cz * sy, y = cz * sx - cx * sz, z = cx * sy - cy * sx;
+    if (!(y * SUG[i] < 0)) return 0;
+    const N = Math.sqrt(x*x + y*y + z*z); if (N < 1e-3) return 0;   // (the three folded into a line: no normal to read)
+    const g = SUG[i] / N;
+    o[0] = x * g; o[1] = y * g; o[2] = z * g; o[3] = cx; o[4] = cy; o[5] = cz; o[6] = sx; o[7] = sy; o[8] = sz; o[9] = g;
+    return -SUH[i] * o[1];
+  }
+  // the push Fn along the ground's normal at the top's point, less the share f[i] already took whole: onto c, s and back off i
+  function supPush(i, Fn, nx, ny, nz) {
+    const o = _su, w = nx * o[0] + ny * o[1] + nz * o[2], k = Fn * SUH[i] * o[9];
+    const qx = k * (nx - w * o[0]), qy = k * (ny - w * o[1]), qz = k * (nz - w * o[2]);
+    const ax = o[7] * qz - o[8] * qy, ay = o[8] * qx - o[6] * qz, az = o[6] * qy - o[7] * qx;   // s x q
+    const bx = qy * o[5] - qz * o[4], by = qz * o[3] - qx * o[5], bz = qx * o[4] - qy * o[3];   // q x c
+    const i3 = i*3, c3 = SUC[i]*3, s3 = SUQ[i]*3;
+    f[c3] += ax; f[c3+1] += ay; f[c3+2] += az; f[s3] += bx; f[s3+1] += by; f[s3+2] += bz;
+    f[i3] -= ax + bx; f[i3+1] -= ay + by; f[i3+2] -= az + bz;
+  }
   const _cr = new Int32Array(8), _cs = new Float64Array(8);
   let brkDepth = 0;
   function compEvent() {
@@ -673,6 +714,7 @@ function makeSim(def, world) {
       DMG.stripsSplit++;
     }
     aicHash = NaN;                                   // the induction's control points move with the weights
+    if (SUN.length) supRefs(fd);                     // DMG-SETTLE-2: the wing's normal, read on the node's own piece
     if (COV) tieEvent(fd);                           // G2040 (DMG-FABRIC): the covering across a parting
     if (typeof WB !== 'undefined' && WB && HYDRO.wetCut) HYDRO.wetCut(WB, fd, orphan);   // G1898.5: the wet body over the break
   }
@@ -3090,6 +3132,7 @@ function makeSim(def, world) {
     // A Jodel's wing that came off rested on its lower caps, its drawn covering 12 cm over the ground; flight never
     // reaches the ground with these nodes, and the law (K, C, friction) is unchanged
     for (let i = 0; i < n; i++) rC[i] = r[i] - (def.nodes[i].so || 0);
+    supRefs(null);                                   // DMG-SETTLE-2: every spar node's top, whole again
     // PC6-OLEO: the telescopic tail strut starts at its STATIC stroke (the charge's: the wheel up its axis by sSt from the
     // drawn, fully extended place) - the rest pose is the parked one; airborne, the gas extends it to the drawing
     if (TELE !== null) {
@@ -4764,10 +4807,10 @@ function makeSim(def, world) {
       let gy, tcE = 0, kE = -1, cam = false;
       if (coneLive) {
         const dx = p[i3] - gcx[i], dz = p[i3+2] - gcz[i];
-        const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
+        const c = p[i3+1] - rC[i] - SUH[i] - gcy[i] - GROUND_CONE_EPS;
         if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; continue; }
         gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
-      } else if (hbLive && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
+      } else if (hbLive && p[i3+1] - rC[i] - SUH[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
         out.gndSkipped++; continue;
       } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive) out.gndSampled++; }
       if (envLive && (kE = ENVK[i]) >= 0 && ENVL[kE]) {   // ROUGH GROUND: the tandem cam off the frame's profile
@@ -4781,7 +4824,8 @@ function makeSim(def, world) {
       let FnT = null;
       if (SKI !== null && SKI.of[i] >= 0) { FnT = skiGround(SKI.C[SKI.of[i]], i, i3, gy, dt); if (!(FnT > 0)) continue; }
       else skiSoft = false;
-      const pen = FnT !== null ? 1 : gy + (GR !== null && GW[i] ? rC[i] - GR.lift * GH[i] : rC[i]) - p[i3+1];   // RETRACT-1: the plane rises with the wheel
+      const top = SUH[i] !== 0 && FnT === null && p[i3+1] - rC[i] - gy < SUH[i] ? supDrop(i) : 0;   // DMG-SETTLE-2: a wing on its back
+      const pen = FnT !== null ? 1 : gy + (GR !== null && GW[i] ? rC[i] - GR.lift * GH[i] : rC[i]) + top - p[i3+1];   // RETRACT-1: the plane rises with the wheel
       if (pen <= 0) continue;
       if (NOSE_G[i]) noseGnd |= NOSE_G[i];           // G1470: the nose on the ground - the prop has struck it (LAZAIR-TWIN: whose)
       // TOW-LAUNCH: the terrain's normal (n = (-gx, 1, -gz)/|.|); exactly flat -> the old lines, bit for bit
@@ -4816,6 +4860,7 @@ function makeSim(def, world) {
       if (out.gndDump) out.gndPitch -= (p[i3] - out.gndCgx) * Fn;
 
       if (Fn < 0) Fn = 0;
+      if (top > 0 && Fn > 0) supPush(i, Fn, snx, sny, snz);
       if (flat) {
       f[i3+1] += Fn;
       if (tcE !== 0) { f[i3] -= Fn * tcE * ENVO[kE*7+2]; f[i3+2] -= Fn * tcE * ENVO[kE*7+3]; }   // ROUGH GROUND: the stone pushes back by its angle
@@ -5395,6 +5440,7 @@ function makeSim(def, world) {
            guard: () => VG, fault: () => VG.fault,
            // G1820: the strips as the aero pass flies them (dead, and each one's weights: the build's or a split's)
            damageStrips: () => ({ dead: stripDead, w: SW }),
+           contactTop: i => (SUH[i] !== 0 ? supDrop(i) : 0),   // DMG-SETTLE-2: how far under a node its wing's top is (m; 0 right way up) - the gates' reader
            // G1822: the SUPPORT limiters ({ a, b, k, c, L0, path }; closed while their nodes are nearer than L0)
            damageSupp: () => SUP,
            // G2040 (DMG-FABRIC): the cover ties - a, b (the nodes), Ls (the slack length), k, Fy (strength / tear-out), eu (the

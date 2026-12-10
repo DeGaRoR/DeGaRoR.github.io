@@ -42,8 +42,8 @@ function runCase(key, c, opt) {
       const t = sim.t;
       for (let i = 0; i < sim.n; i++) {
         if (wheel[i]) continue;
-        if (sim.p[i * 3 + 1] - sim.r[i] <= elev + 0.005) contacts.push(sim.p[i * 3], sim.p[i * 3 + 2], t, i);
-        if (sim.p[i * 3 + 1] - (sim.r[i] - so[i]) < elev) touch.push(sim.p[i * 3], sim.p[i * 3 + 2], t, i);
+        if (sim.p[i * 3 + 1] - sim.r[i] - sim.contactTop(i) <= elev + 0.005) contacts.push(sim.p[i * 3], sim.p[i * 3 + 2], t, i);
+        if (sim.p[i * 3 + 1] - (sim.r[i] - so[i]) - sim.contactTop(i) < elev) touch.push(sim.p[i * 3], sim.p[i * 3 + 2], t, i);
       }
       const g = sim.cgPos(); cg.push(g[0], g[2], t);
       if (E.length) { let x = 0, z = 0; for (const i of E) { x += sim.p[i * 3]; z += sim.p[i * 3 + 2]; } hubs.push(x / E.length, z / E.length); }

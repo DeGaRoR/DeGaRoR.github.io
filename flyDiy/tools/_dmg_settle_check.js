@@ -7,7 +7,8 @@
 // rides it (the inherited binding, the nodes' frames in the world: tools/_dmg_wall_study.js's 'inh'), at rest:
 //   1. THE PHYSICS: every detached piece (a set of nodes no live member or cluster joins to the core - the solver's own
 //      rule) has its lowest node ON the ground: its contact sphere's bottom (y - (r - so), 30_solver's rC; G2044's `so`
-//      the node's standoff outside its drawn surface; a wheel's less its tyre's static deflection, at most 5 cm - G661) at
+//      the node's standoff outside its drawn surface; a spar node of a wing on its back less its height under the wing's top,
+//      30_solver's contactTop - DMG-SETTLE-2; a wheel's less its tyre's static deflection, at most 5 cm - G661) at
 //      most X_UP over the ground (1 cm: a node in its ground spring sits AT or under it - r = 0 on every node but a
 //      wheel's), at most X_DN under it (6 cm: the ground spring's static sag
 //      with a whole 800 kg wreck on one 10 kg node, 1.5e4 x 10 N/m: 5.2 cm);
@@ -110,7 +111,7 @@ if (argv[0] === '--build') {
         const pc = D.pc || new Int32Array(n), pcs = new Map();
         for (let i = 0; i < n; i++) { let o = pcs.get(pc[i]); if (!o) pcs.set(pc[i], o = { ids: [], node: Infinity, nodeAt: -1, cover: Infinity, coverSec: null, any: Infinity, anySec: null, free: Infinity, v: 0, M: 0 });
           // (a wheel stands on its LOADED tyre: 30_solver's rC carries its static deflection, at most 5 cm - G661)
-          o.ids.push(i); const y = sim.p[i * 3 + 1] - (sim.r[i] - so(i)) - ELEV - (wheel.has(i) ? Math.min(0.05, Math.max(0, sim.p[i * 3 + 1] - sim.r[i] - ELEV)) : 0);
+          o.ids.push(i); const y = sim.p[i * 3 + 1] - (sim.r[i] - so(i)) - sim.contactTop(i) - ELEV - (wheel.has(i) ? Math.min(0.05, Math.max(0, sim.p[i * 3 + 1] - sim.r[i] - ELEV)) : 0);
           if (y < o.node) { o.node = y; o.nodeAt = i; }
           o.v = Math.max(o.v, Math.hypot(sim.v[i * 3], sim.v[i * 3 + 1], sim.v[i * 3 + 2])); o.M += sim.m[i]; }
         recs.forEach((R, gi) => { const g = P.groups[gi], ix = R.idx0 || R.idx;
