@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 13:32Z
+# WORKER-2 status, 2026-12-10 13:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T13:23:39Z:; CW_m: exit 0; CW_nn: exit 0; CW_p9: exit 0; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; J16_m: RUNNING; J16_p9: RUNNING; NEED_tile: RUNNING; TILE: RUNNING
-- **a0-162**, started 13:22Z: BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; STORY PASS; SAVE PASS; BENCH PASS; BENCHREPORT PASS; AIDS PASS; BUILD FAIL (1)
+- **a0-162**, started 13:22Z: BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; STORY PASS; SAVE PASS; BENCH PASS; BENCHREPORT PASS; AIDS PASS; BUILD FAIL (1); UISMOKE PASS
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -16,7 +16,10 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pilot-t4rest** (Pilot): in /workspace/wt-b2 right after perf-blocks-4's last alone run (ROUNDTRIP on the parent, running now); built, no time limit; an early push when GH_HOME_p9 and GH_HOME_m end, then every 20 min.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 - bench-sweep (Planes · seaplanes): side job in wt-m5, nice 19, waits for plaintufts4 part 4 to end, then runs (hours); push every 40 min to claude/ci-results-bench-sweep
-- a0-162 (A0 Assist, urgent 14:30Z): side job in wt-freight; built commit -> claude/ci-results-a0-162-built; 13 gates one at a time
+- a0-162 (A0 Assist, urgent 14:30Z): side job in wt-freight; built commit 848483c98 -> claude/ci-results-a0-162-built; 13 gates one at a time
+- a0-162-fc (A0 Assist, urgent): FRAMECOST on 848483c98 as ws181b-3's mine, compared with ws181b-3's master.json; right after a0-162
+- fleet-dry: first try ENDED BAD 13:32Z (flight stuck "loading", a page call >150 s; pushed). RETRY queued right after a0-162-fc (the landing has the memory first); first try kept in first-try/
+- CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
