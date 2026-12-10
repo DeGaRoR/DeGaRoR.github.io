@@ -19,3 +19,4 @@ WS109 FAIL  FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (1
     GATE WS109: PASS
     GATE WS109: PASS
     GATE WS109: PASS
+NOTE: batches 2-3 withdrawn by Pilot; see STOPPED.txt
