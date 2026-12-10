@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T02:36:58Z)
+# WORKER-3 status (2026-12-10T02:37:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -99,6 +99,7 @@ Alive. This worker cannot message sessions back: this file and the result branch
 
 [02:36Z] A0 REDS: JOB reds-d56-3 (d56dcfafc, 3 commands, partial push after each) queued after afb39-taxi and Pilot's b3-x/b3-m pair (arrival order; A0 can move it). A Pilot taxi job arriving meanwhile will be slotted between its commands as asked.
 [02:36Z] A0 REDS relays A0's call (10 Dec): any * Pilot job and any afb39 job from * World · map reds goes ahead of reds-d56-3; a running command finishes first, then theirs, then reds-d56-3 resumes at its next command. Applied: such jobs are inserted ahead of reds-d56-3 in my queue.
+[02:37Z] * Garage: JOB garage-livery10-pack (3ee806f57; gates, then each red/no-verdict alone at d56dcfafc, then uniform_count master 2dcaafae0 and pack; push after each part) queued last, after reds-d56-3 (arrival order; only A0 can move it). garage-instant-sit has not reached me.
 
 ## Running now
 afb39-taxi
@@ -107,7 +108,8 @@ afb39-taxi
 1. pilot-thu2-b3-x - 956768327ab64990c52ae8abc573a8a9ca9adb72 (956768327)
 2. pilot-thu2-b3-m - 03e8b05d2e02bc9145c36e056303f32002072aeb (03e8b05d2)
 3. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-4. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+4. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
