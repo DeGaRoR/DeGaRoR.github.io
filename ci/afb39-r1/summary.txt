@@ -73,3 +73,24 @@
   [spawn error] ETIMEDOUT after 1800000 ms
   (exit code null)
   GATE STRIPGROUND: PASS
+## step 6/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=TAXICLEAR,LINEUP,TAKEOFF,DESTTO   [exit 1]
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  GATE TAKEOFF: FAIL
+  FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  GATE TAXICLEAR: FAIL (2)
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing 0.02 m (item tw_s_summit/station at (335.0, -7868.3) in TAXI, t 5 s), crashed false)
+  GATE TAXICLEAR: FAIL (1)
+  GATE TAXICLEAR: PASS
+  GATE TAXICLEAR: PASS
+  FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 351 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 0.90 m, 7.87 deg
+  GATE LINEUP: FAIL (6)
+  GATE DESTTO: PASS
+    FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI
+  GATE DESTTO: FAIL
+  GATE DESTTO: PASS

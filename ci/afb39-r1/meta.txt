@@ -16,3 +16,4 @@ note: the container restarted during step 3; steps before it are kept as they ra
 step 3 exit: 1 01:08:15
 step 4 exit: 1 01:11:19
 step 5 exit: 1 01:47:38
+step 6 exit: 1 02:22:13
