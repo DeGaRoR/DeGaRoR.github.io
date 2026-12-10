@@ -94,3 +94,57 @@
     FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI
   GATE DESTTO: FAIL
   GATE DESTTO: PASS
+## step 7/7: [ -f /tmp/claude-0/s/289104190658/scratchpad/ci/afb39-r1/.cooks_ok ] || { echo 'SKIPPED: the cooks (step 1) failed - nothing run on a half-cooked tree'; exit 3; }; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --verbose --no-build --only=CONTACT,TERRAINMATCH,PREMRASTER,PARKED   [exit 1]
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+    FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43170, mean -0.3, p5 -10.1, p95 8 mm)
+    FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (867 of 234768 <= 749)
+    FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2196 of 162318 <= 1977)
+    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 212923 <= 20)
+    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+    FAIL tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:dirt rim -34.0/34.7, apron:grass rim -36.5/37.0, apron:grass -1.4/-0.0)
+  GATE CONTACT: FAIL
+    FAIL gamer w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 60) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined 
+    FAIL gamer xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 40) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7)]  (worst at 861.6,-702.7 on apron:dirt)
+    FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+    FAIL gamer nv_strip overrun start: |drawn - terrainH| p95 6.8 mm (<= 8), worst 45.3 (<= 30) off 28 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10058.9,-11752.1 on apron:grass)
+    FAIL gamer tw_ski stand: |drawn - terrainH| p95 6.5 mm (<= 5), worst 20.7 (<= 30) off 0 creased / stepped points  (worst at 317.8,-7850.4 on apron:grass)
+    FAIL gamer tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 5), worst 9.9 (<= 30) off 30 creased / stepped points  (worst at 255.2,-7711.7 on strip:grass)
+    FAIL gamer tw_ski lane: |drawn - terrainH| p95 9.0 mm (<= 5), worst 21.1 (<= 30) off 2 creased / stepped points  (worst at 332,-7859.8 on apron:dirt)
+    FAIL gamer w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 30) off 6 creased / stepped points  (worst at -5455.5,-13284.2 on apron:dirt)
+    FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+    FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL gamer w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 30) off 0 creased / stepped points  (worst at -8264.6,-18859.1 on apron:sand)
+    FAIL gamer w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 30) off 0 creased / stepped points  (worst at -8697.9,-19473.3 on apron:sand)
+    FAIL gamer w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 30) off 0 creased / stepped points  (worst at -8130.4,-18516.7 on apron:sand rim)
+    FAIL gamer w23 strip: |drawn - terrainH| p95 7.4 mm (<= 5), worst -12.9 (<= 30) off 40 creased / stepped points  (worst at -1613.9,-7912.5 on apron:concrete)
+    FAIL the drawn ground under every wheel within 11 mm of terrainH  (worst 42.2 mm, tw_ski cessna on apron:dirt rim)
+    FAIL potato w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 60) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined
+    FAIL potato xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 40) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7)]  (worst at 861.6,-702.7 on apron:dirt)
+    FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+    FAIL potato nv_strip overrun start: |drawn - terrainH| p95 6.8 mm (<= 8), worst 45.3 (<= 30) off 28 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10058.9,-11752.1 on apron:grass)
+    FAIL potato tw_ski stand: |drawn - terrainH| p95 6.5 mm (<= 5), worst 20.7 (<= 30) off 0 creased / stepped points  (worst at 317.8,-7850.4 on apron:grass)
+    FAIL potato tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 5), worst 9.9 (<= 30) off 30 creased / stepped points  (worst at 255.2,-7711.7 on strip:grass)
+    FAIL potato tw_ski lane: |drawn - terrainH| p95 9.0 mm (<= 5), worst 21.1 (<= 30) off 2 creased / stepped points  (worst at 332,-7859.8 on apron:dirt)
+    FAIL potato w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 30) off 6 creased / stepped points  (worst at -5455.5,-13284.2 on apron:dirt)
+    FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+    FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL potato w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 30) off 0 creased / stepped points  (worst at -8264.6,-18859.1 on apron:sand)
+    FAIL potato w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 30) off 0 creased / stepped points  (worst at -8697.9,-19473.3 on apron:sand)
+    FAIL potato w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 30) off 0 creased / stepped points  (worst at -8130.4,-18516.7 on apron:sand rim)
+    FAIL potato w23 strip: |drawn - terrainH| p95 7.4 mm (<= 5), worst -12.9 (<= 30) off 40 creased / stepped points  (worst at -1613.9,-7912.5 on apron:concrete)
+    FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
+    FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3970470 (patch 449648, pavement 3512630, tier 8192))
+    FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4197092 (patch 431712, pavement 3757188, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4747510 (patch 1226688, pavement 3512630, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 5029428 (patch 1264048, pavement 3757188, tier 8192))
+  GATE TERRAINMATCH: FAIL
+  FAIL the raster against the analytic ground, 175341 points: p50 0.000 mm, p99 2.88 mm, p99.9 22.2 mm, worst 96.4 mm (micro w6:micro)
+  GATE PREMRASTER: FAIL
+    ! 7 o260 off a flatten seats on its wheels on ground of 12 % at most (along / across) — -1570.08,-7933.61: -3.3 % / 13.1 %
+  GATE PARKED: FAIL (1)
