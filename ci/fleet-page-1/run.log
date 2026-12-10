@@ -1,0 +1,5 @@
+===== CMD 1/1 2026-12-10T12:34:16Z: cd flyDiy && CHROME=/opt/pw-browsers/chromium node --max-old-space-size=4096 tools/_scratch_page_card.js --jobs 1 --out ../ci/fleet-page-1/page_card.json; echo "page_card exit $?"; ls -la ../ci/fleet-page-1/
+  offered:caravan press the tile: ok
+  offered:caravan press Generate: ok
+===== KILLED 2026-12-10T15:11:01Z: HUNG - no output since 12:43Z (2.5 h; the last line 'offered:caravan press Generate: ok'); no page_card.json written. NO VERDICT.
+Correction: this job DID start at 12:34Z (job.sh ran it); my 14:40Z note that it never started was wrong. Its runner was stopped at 14:40Z, but the page process kept running, hung, until now.

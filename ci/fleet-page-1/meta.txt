@@ -1,0 +1,11 @@
+job: fleet-page-1
+ref: 51e23fa36ac1b0aaef6f15b4975d3e29a3c4b916
+sha: 51e23fa36ac1b0aaef6f15b4975d3e29a3c4b916
+start: 2026-12-10T12:34:16Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && CHROME=/opt/pw-browsers/chromium node --max-old-space-size=4096 tools/_scratch_page_card.js --jobs 1 --out ../ci/fleet-page-1/page_card.json; echo "page_card exit $?"; ls -la ../ci/fleet-page-1/
+From Planes · fleet fixes. Headless Chromium: CHROME=/opt/pw-browsers/chromium (Chromium 1243; the script's default chromium-1194 path is not on this box). A scratch script with no GATE line: the output and page_card.json are the result.
+killed: 2026-12-10T15:11:01Z, hung since 12:43Z

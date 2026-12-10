@@ -1,0 +1,1 @@
+fleet-page-1: NO VERDICT - HUNG after 'offered:caravan press Generate: ok' (12:43Z), killed at 15:11:01Z; no page_card.json
