@@ -639,12 +639,15 @@
         // G1521: the plain ground re-keys the ground's programs (and fetches the sets the first time a step wants them) - live
         // both ways (G1531: leaving plain once drew no ground - three's cached program met a plain compile's uniforms; the
         // ground hook now hands every state the same uniforms, render_world; GATE SPLAT holds it)
+        const plain0 = !!(sp.plain && sp.plain());
         if (sp.plain) sp.plain(S.ground === 'plain');
         // TERRAIN STEP 1: the v2 program is the splat's strip 'v2s0' - in on 'v2', out on every other step (the strips the rest set are kept)
         // (TERRAIN STEP 2: 'v2s1' on 'v2b', 'v2s2' on 'v2c' the same way - one v2 strip at most)
         if (sp.strip) { const was = sp.strip(), want = S.ground === 'v2' ? 'v2s0' : S.ground === 'v2b' ? 'v2s1' : S.ground === 'v2c' ? 'v2s2' : null;
           const next = was.filter(x => !/^v2s\d+$/.test(x)).concat(want ? [want] : []);
           if (next.slice().sort().join() !== was.slice().sort().join()) sp.strip(next); }
+        // PLAIN-TUFTS: the grass wears the ground as drawn (render_world groundMeanAt) - planted again when the plain ground comes or goes
+        if (sp.plain && !!sp.plain() !== plain0 && W.TREE_FILL) for (const k of ['grass', 'lawn']) { const r = W.TREE_FILL[k] && W.TREE_FILL[k](); if (r && r.replant) r.replant(); }
         applied.ground = S.ground; } }
     if (W.WORLD && W.WORLD.ground && applied.terrain !== S.terrain) {
       const g = W.WORLD.ground, far = g.farLod && g.farLod(), ring = g.ringLod && g.ringLod();
