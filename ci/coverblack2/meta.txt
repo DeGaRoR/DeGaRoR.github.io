@@ -1,0 +1,6 @@
+job: coverblack2 (World · rocks & ground; urgent hotfix) - side worktrees /workspace/wtfix (ref/built), /workspace/wt-cbm (master)
+ref: c1f012ff0a0912d272556d477056a29bd366cf97 (claude/cover-black; parents e47af4d413800082440a24332f00639dfcf0c638 4a43929842ac09348ec73ac257f7c6b7a547ca5f)
+master: 4a43929842ac09348ec73ac257f7c6b7a547ca5f
+claude/ci-results-coverblack1(-built): not on origin at 2026-12-10T09:16:40Z, so every part runs here
+CHROME=/opt/pw-browsers/chromium (headless, no GPU)
+start: 2026-12-10T09:16:40Z
