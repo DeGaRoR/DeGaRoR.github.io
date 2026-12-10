@@ -368,6 +368,28 @@ total              0.1 s
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T02:42:18Z
 ===== 8/14 PHONEFX (branch, built commit b66373e4b)
+=== PHONEFX ===
+PASS the phone profile (the studio room)
+PASS the studio baked the panes their own reflections (STUDIO.glassDome 0.5, GLASS_DOME 0.5; a texture apart from the room's)
+PASS the Cub stands with its panes (8 glass materials)
+PASS every pane mirrors the glass bake (material.envMap)
+PASS the metals and the skin keep the room's (179 materials; the PHONE-1b look)
+PASS a restored context re-bakes the glass's reflections too, and the panes take the new one (canvas true, restores 0 -> 1, new texture true)
+PASS PROFILE fx is few on the phone
+PASS the dust is made on its few tier (few, 24 puffs)
+PASS the render scale is the laptop preset's (laptop 0.5; the user's 10 Dec) while profile.js scale is null
+PASS ?studioglass=0: no glass bake, the panes on the room's reflections (the look before)
+PASS ?fx=full: the dust on the preset's tier (phone)
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: PASS
+
+──────── summary ────────
+PHONEFX   PASS   239.7 s
+total            239.7 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T02:46:21Z
 ===== 9/14 PHONEBENCH (branch, built commit b66373e4b)
 === PHONEBENCH ===
 PASS 1 no ?phonebench: state off
@@ -425,3 +447,4 @@ total            173.1 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T02:45:36Z
+===== 11/14 GARAGERES (branch, built commit b66373e4b)
