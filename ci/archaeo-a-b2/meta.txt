@@ -1,0 +1,13 @@
+job archaeo-a-b2
+ref d2118eaaaaab067e449b0e956742b8c1d999dcc3 -> d2118eaaaaab067e449b0e956742b8c1d999dcc3
+start 2026-12-10T11:24:26Z
+nproc 4
+build 0
+cwd /workspace/wt-job-archaeo-a-b2
+cmd:
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ULTRALIGHT,TOW,GLIDE,SOAR,SAILPLANE,UNIFY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ARCHETYPES,NACELLE,HUB,LIGHTWING,RODROW,WATERTANK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINGFLEX,BETA,DESIGN,NEWPLANE,NEWPLANE-BUILDS,PLANELISTS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MEDIA,STOL,TECH,TANKMOUNT,MONOWHEEL,DESIGNCHECK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LOAD,FLEX,BENCH,CARDS,PLANEFICHE,ENGINELESS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINCH,TRAILER,GEOPARITY,JOINPARITY,DERIVED ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2

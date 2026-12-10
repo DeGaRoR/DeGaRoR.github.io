@@ -1,0 +1,25 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-10T11:24:26Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ULTRALIGHT,TOW,GLIDE,SOAR,SAILPLANE,UNIFY ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+GATE UNIFY: FAIL
+GATE UNIFY: PASS
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
+GATE UNIFY: FAIL
+GATE UNIFY: PASS
+GATE ULTRALIGHT: PASS
+GATE SAILPLANE: PASS
+[spawn error] ETIMEDOUT after 1800000 ms
+GATE SOAR: PASS
+
+# parsed table (ID STATUS | first failing line)
+GLIDE PASS
+UNIFY FAIL (2/4 shards: FAIL FAIL) | FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+ULTRALIGHT PASS
+SAILPLANE PASS
+TOW CUT | [spawn error] ETIMEDOUT after 1800000 ms
+SOAR PASS
+BATTERY: FAIL — never deliver red.
