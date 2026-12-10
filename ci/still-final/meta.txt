@@ -1,0 +1,6 @@
+job: still-final (World, ahead of everything; side worktree, beside the queue's pilot-thu2-b-x)
+ref: d7d59410e9fdf8fe9185834b30d205ff393ff30b (claude/still-rocks)
+built commit: b66373e4bb2463a0343b6accafd328867fd5fb07 (parent d7d59410e9fdf8fe9185834b30d205ff393ff30b), pushed as the tip of claude/ci-results-still-built
+origin/master: d56dcfafcf42e709241b632a65d136eeb8316d73; merge-base: d56dcfafcf42e709241b632a65d136eeb8316d73
+start: 2026-12-10T02:41:46Z; nproc 4; node v22.23.5
+gates: one per run_gates call (--verbose --jobs=1, --max-old-space-size=8192), BUILT and COMMITHYGIENE first, then two side by side (the box also runs pilot-thu2-b-x with 3 jobs); a push after each; a FAIL is re-run on master d56dcfafc (../wt-m5): <GATE>.master-d56dcfafc.log
