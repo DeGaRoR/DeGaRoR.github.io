@@ -11,3 +11,4 @@ cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=MEDIA,STOL,TECH,TANKMOUNT,MONOWHEEL,DESIGNCHECK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=LOAD,FLEX,BENCH,CARDS,PLANEFICHE,ENGINELESS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
 cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINCH,TRAILER,GEOPARITY,JOINPARITY,DERIVED ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+end 2026-12-10T14:51:25Z
