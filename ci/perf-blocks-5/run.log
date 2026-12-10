@@ -67,3 +67,13 @@ total            760.1 s
 wall             613.4 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+COVERBLOCKS does not exist on cfb9c1f46 (not registered in its run_gates.js): no parent run
+perf-blocks-5: tip c88819b98 (built, uncommitted): node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COVER,COVERGROW,COVERBLOCKS (exit 1)
+tip  GATE COVER: PASS
+tip  GATE COVERGROW: PASS
+tip  GATE COVERBLOCKS: FAIL (1)
+
+failing lines (tip), whole:
+  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without)
+
+== parent_COVERBLOCKS.log: the same gate on cfb9c1f46 (parent; built)

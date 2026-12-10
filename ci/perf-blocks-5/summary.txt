@@ -5,3 +5,5 @@ tip  GATE COVERBLOCKS: FAIL (1)
 
 failing lines (tip), whole:
   FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without)
+
+== parent_COVERBLOCKS.log: the same gate on cfb9c1f46 (parent; built)
