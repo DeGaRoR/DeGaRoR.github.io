@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T06:05:43Z)
+# WORKER-3 status (2026-12-10T06:06:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -134,17 +134,17 @@ Alive. This worker cannot message sessions back: this file and the result branch
 afb39-pave-m next.
 [06:03Z] * World · map reds: JOB afb39-taxi3 (0119c79b8 = claude/afb39-land-wip head, build only, no cook, FLYDIY_GROUND_RASTER=1 on every flight, nothing committed) queued right after afb39-pave-m, ahead of reds-d56-3. Step 1 the 6 Pacific flights (a partial push after EACH flight ends); step 2 cub/c172 w14 stand, tw_ski, HOME_a/b, cub_w11 plain + stand, w22 floats + SEA floats control; step 3 the two w11 flights on master d56dcfafc (built in its own worktree), _master; step 4 PREMISES,PREMCOOK,STRIPSURF,SCENERYED,CONTRACTS. Each flight's full command line in summary.txt.
 [06:05Z] * Planes: JOB planes-arch-join (claude/planes-arch-probe 12086cebc, no build, 3 probe commands, all run whatever each does, push after each) queued last, after deform-damp4-1 (arrival order).
+[06:06Z] * World · map reds: afb39-pave-m DONE, pushed (master d56dcfafc built, pave_near.js exit 0, no error; ci/afb39-pave-m/pave_near.txt, 467 lines). VIEW stand total 3225938 tris, VIEW taxi total 3450220. Top meshes both views: strip:w2 (concrete) 1290576, strip:xw_rough (gravel) 780224; taxi adds strip:w3 (gravel) 217360; then road:r2 139380, r12 103224, r11 73568. afb39-taxi3 started.
 
 ## Running now
-afb39-pave-m
+afb39-taxi3
 
 ## Queue, in run order
-1. afb39-taxi3 - 0119c79b85f731da413408e08e402c04a84a0eff (0119c79b8), build
-2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-4. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-5. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
-6. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+2. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+3. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+4. planes-arch-join - 12086cebc45e7d44de6add879305bf00d5b6e8ff (12086cebc)
+5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -248,6 +248,7 @@ afb39-pave-m
 | ws170-final | cc33bfd77 | claude/ci-results-ws170-final |
 | reds-quad-pair | 21d4bc80b | claude/ci-results-reds-quad-pair |
 | reds-d56-arch | d56dcfafc | claude/ci-results-reds-d56-arch |
+| afb39-pave-m | d56dcfafc | claude/ci-results-afb39-pave-m |
 | still-framecost | d7d59410e | claude/ci-results-still-framecost |
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
