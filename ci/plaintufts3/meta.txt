@@ -4,3 +4,4 @@ master: 39d7275788c4e118bf0ac14a9f0b9c7911f417cf
 CHROME=/opt/pw-browsers/chromium (headless, no GPU)
 load: other jobs share the 4 cores (glloss3/4 gates, perf-grow-3, the queue); the two FRAMECOST runs are one after the other, never together
 start: 2026-12-10T08:53:17Z
+end: 2026-12-10T09:15:49Z

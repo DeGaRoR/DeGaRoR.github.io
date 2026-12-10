@@ -1,5 +1,9 @@
 BUILT PASS
 COMMITHYGIENE PASS
-FRAMECOST FAIL  FAIL cessna: the page booted, rolled out and rendered its views  (exit null: )
 GFX PASS
 GREENGRASS PASS
+FRAMECOST, both sides (full logs: framecost.ref.log, framecost.master.log):
+ref (a1bfef9ff):
+  FRAMECOST FAIL  FAIL cessna: the page booted, rolled out and rendered its views  (exit null: )
+master (39d727578):
+  FRAMECOST FAIL  FAIL cub: the page booted, rolled out and rendered its views  (exit null:   (framecost: 120 more warm frames for both cover rings to go idle)

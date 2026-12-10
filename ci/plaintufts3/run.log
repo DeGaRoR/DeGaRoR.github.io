@@ -242,3 +242,31 @@ total            718.6 s
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-10T09:06:17Z
+===== 3/3 2026-12-10T09:06:21Z FRAMECOST on master 39d727578 (/workspace/wt-freight, after the ref run)
+master side at 39d727578
+=== FRAMECOST ===
+GATE FRAMECOST
+  ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+  ok   S3 source: at most two side sheds, never HOME's twice
+  ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+  ok   S3 source: nothing of it runs in the frame loop
+  ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+  FAIL cub: the page booted, rolled out and rendered its views  (exit null:   (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+)
+  FAIL cessna: the page booted, rolled out and rendered its views  (exit null: )
+  FAIL SELF-TEST: the injections ran
+  ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  wall 566.7 s
+  HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
+GATE FRAMECOST: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+FRAMECOST FAIL   566.8 s
+total            566.8 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-10T09:15:49Z
