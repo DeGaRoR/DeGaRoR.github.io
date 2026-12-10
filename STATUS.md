@@ -1,16 +1,16 @@
-# WORKER-1 status, 2026-12-10T08:56:42Z
+# WORKER-1 status, 2026-12-10T09:00:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-settle-up-2 since 08:12:19Z
 - last progress: [run_gates] 6/7 jobs done · running GEN/3 639 s
-- gate lines so far: 8
+- gate lines so far: 9
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
 - perf-fc-3  ref=49eeeb9374fb3dad4a80196ca490969b3571ccf2
-- coverblack1  ref=e47af4d413800082440a24332f00639dfcf0c638 build
+- coverblack1  ref=c1f012ff0a0912d272556d477056a29bd366cf97 build
 - archaeo-a-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-b-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
 - archaeo-c-b2  ref=d2118eaaaaab067e449b0e956742b8c1d999dcc3
@@ -37,7 +37,7 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-m, boxfo
 
 - perf-fc-3 (Perf Lead, 10 Dec, needed by 11:00Z): FRAMECOST on base 312bc25e0, own 49eeeb937, grow3 1c9a63682, then base again, each built uncommitted, then the three compares. Queued right after deform-settle-up-2.
 
-- coverblack1 (World rocks & ground, 10 Dec): queued after perf-fc-3. The built commit and claude/ci-results-coverblack1-built are NOT made (WORKER-1 never commits built files); the gates and both FRAMECOSTs run on the uncommitted build.
+- coverblack1 (World rocks & ground, 10 Dec): queued after perf-fc-3, on c1f012ff0 and master 4a4392984 (World changed the refs before it started; FRAMECOST on master was never run here, so it runs on 4a4392984). The built commit and claude/ci-results-coverblack1-built are NOT made (WORKER-1 never commits built files); the gates and both FRAMECOSTs run on the uncommitted build.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
