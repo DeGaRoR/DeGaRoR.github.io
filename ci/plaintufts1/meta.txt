@@ -1,0 +1,5 @@
+job: plaintufts1 (World · rocks & ground; side worktree, needed by 06:50)
+ref: 839687dcd0107a597a1839e8c99306b689dd94cf (claude/plain-tufts)
+built commit: 57c1726e084dde91f25d69131359e0da8e4ae540 (parent 839687dcd0107a597a1839e8c99306b689dd94cf), the tip of claude/ci-results-plaintufts1-built
+start: 2026-12-10T04:47:53Z
+a gate whose own GATE line says FAIL is re-run on master 172211c1cb4413816f86779a1aeb89b4db7fbe1b in /workspace/wt-m6 (--no-build): <GATE>.master-172211c1c.log
