@@ -67,6 +67,9 @@ lr=L(raw)[...,None]; ROCK=DARK*grey*np.clip(lr/blur(lr,64),.45,1.6)          # t
 # THE YELLOWISH SCANS KEEP THEIR OWN PICTURE (the user, 10 Dec: "by fully repainting you lose the baked lighting"): every one but the grey pack.
 # Their yellow partly out (KEEP: the saturation and the light left, a pale scan no lighter than `mean`), the cliffs' greenery painted over, shaded by the scan's own light
 KEEP=dict(sat=.5,light=.85,mean=.085); GREEN=ss(.2,.6,sat)[...,None]*np.ones(3)
+# THE GROUND'S SHADE ON THE GREY ONES (the user, 10 Dec: "a dark gradient, dark to transparent on top, to emulate the AO of the ground, only on
+# the grey ones"): the light left at the foot, full again at `top` of the rock's height. The game buries them by 0.45 of it: the shade starts at that line (`foot`)
+AO=dict(light=.3,foot=.42,top=.9)
 def bake(col,T):
     own=col['name']!='rocks'
     t=load(glob.glob(TEX+(tx.get(col['name']) or col['name']+'_*base*'))[0]);H,Wd,_=t.shape
@@ -74,7 +77,7 @@ def bake(col,T):
     sl=L(t)[...,None];shade=np.clip(sl/np.maximum(blur(sl,32),1e-3),.5,1.7)
     lit=np.clip(sl/sl.mean(),.25,1.15); base=(sl+(t-sl)*KEEP['sat'])*min(KEEP['light'],KEEP['mean']/sl.mean()); mask=np.zeros((H,Wd,1))
     for si in range(len(col['subjects'])):
-        pos,nr,uv,idx=dec(col,si)
+        pos,nr,uv,idx=dec(col,si); bb=col['subjects'][si]['bb']
         for tr in idx:
             x,y=uv[tr,0]*Wd,uv[tr,1]*H;A=(x[1]-x[0])*(y[2]-y[0])-(x[2]-x[0])*(y[1]-y[0])
             if abs(A)<1e-9: continue
@@ -88,7 +91,7 @@ def bake(col,T):
             B=np.stack([b0[ok],b1[ok],b2[ok]],1);p=B@pos[tr]*sz/T;n=B@nr[tr];n/=np.linalg.norm(n,axis=1)[:,None]
             w=np.abs(n)**6;w/=w.sum(1)[:,None];o=si*.31
             s3=lambda X:samp(X,p[:,[2,1]]*[1,-1]+o)*w[:,:1]+samp(X,p[:,[0,2]]+.37+o)*w[:,1:2]+samp(X,p[:,[0,1]]*[1,-1]+.71+o)*w[:,2:]
-            up=ss(.35,.9,n[:,1])[:,None];c=s3(G) if own else s3(ROCK)*(1-up)+s3(G)*up
+            up=ss(.35,.9,n[:,1])[:,None];c=s3(G) if own else (s3(ROCK)*(1-up)+s3(G)*up)*(AO['light']+(1-AO['light'])*ss(AO['foot'],AO['top'],(B@pos[tr][:,1]-bb[1])/(bb[4]-bb[1])))[:,None]
             iy=gy[ok].astype(int);ix=gx[ok].astype(int);out[iy,ix]=c;mask[iy,ix]=s3(GREEN)[:,:1]*up;got[iy,ix]|=inn[ok]
     filled=out.sum(-1)>0
     if own: return t,np.clip(base*(1-mask)+out*lit*mask,0,1)

@@ -174,16 +174,16 @@
 
   const pow2 = v => (v & (v - 1)) === 0 && v > 0;
 
-  // THE SCATTERED ROCKS IN THE CLIFFS' TEXTURE (WS-218, the user 10 Dec; a trial: ?rockcliff=1). The same models on the same unwrap, each
+  // THE SCATTERED ROCKS IN THE CLIFFS' TEXTURE (WS-218, the user 10 Dec: "rocks look good, get them in"; ?rockcliff=0 = the scans as they were). The same models on the same unwrap, each
   // with a second picture: the cliffs' own photo and colour correction painted on it (tools/rock_cliff_bake.py prints this table).
-  // The far marks (rock_map.js) are baked from the material's map, so they follow. Off: no extra picture is fetched
-  const ROCK_CLIFF = typeof location !== 'undefined' && /[?&]rockcliff=1/.test(location.search) ? {
+  // The far marks (rock_map.js) are baked from the material's map, so they follow
+  const ROCK_CLIFF = typeof location !== 'undefined' && !/[?&]rockcliff=0/.test(location.search) ? {
     coast_land_rocks_02: 'coast_land_rocks_02_cliff.4aa4848b.jpg',
     coast_land_rocks_03: 'coast_land_rocks_03_cliff.c25b1787.jpg',
     coast_land_rocks_04: 'coast_land_rocks_04_cliff.778bfe5a.jpg',
     coast_rocks_03: 'coast_rocks_03_cliff.fd9f4910.jpg',
     coast_rocks_05: 'coast_rocks_05_cliff.a3ebb3d3.jpg',
-    rocks: 'rocks_cliff.5683fc0f.jpg',
+    rocks: 'rocks_cliff.8106fdd0.jpg',
     sand_rocks_small_01: 'sand_rocks_small_01_cliff.8cf704e4.jpg',
   } : null;
   const rockCliff = col => { const u = ROCK_CLIFF && col.kind === 'rock' && ROCK_CLIFF[col.name];
