@@ -1,0 +1,1 @@
+DROPPED at 03:02:22Z at Pilot's request (that version will not land); stopped while running batch 1 (UNIFY,WS109,TAXICLEAR). Its rows so far are in run.log; no verdict from it counts.

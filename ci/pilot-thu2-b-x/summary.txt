@@ -1,0 +1,1 @@
+NOTE: DROPPED by its sender (Pilot) while batch 1 ran; see DROPPED.txt. The rows below are partial and do not count.
