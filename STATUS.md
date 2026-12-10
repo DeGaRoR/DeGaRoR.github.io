@@ -1,27 +1,33 @@
-# WORKER-2 status, 2026-12-09 19:50Z
+# WORKER-2 status, 2026-12-10 00:05Z
 
 Jobs run one at a time on one 4-core box; every job runs at an explicit SHA. The same file is at ci/worker2-status/STATUS.md.
+The container restarted at about 23:50Z on 9 Dec; a0-h133b-m was re-run from the start (no verdict had been lost).
 
 ## Running
-- **a0-h133b** (f5dc4f720, A0 Assist), started 18:30Z.
-  - Step 1 of 3 (the phone and garage gates) is pushed.
-  - Now on step 2: the 8 flight gates on the branch, 19 shards.
-  - Step 3 is the master side, at 5802d55cc in ../wt-m133.
+- **a0-h133b-m** (master 5802d55cc in ../wt-m133, A0 Assist): the master side of a0-h133b, the 8 gates other than PHONETAP
+  (PHONETAP is not a gate id on master). 4 batches of 2, a push after each, to claude/ci-results-a0-h133b under
+  ci/a0-h133b-m/. Re-started 23:52Z; batch 1 (DESTTO, ALTIPORT) is running.
 
 ## Queued, in order
 | # | job | SHA | from | what |
 |---|---|---|---|---|
-| 1 | a0-h139d | 825aadf39 + master 5802d55cc | A0 Assist | 13 DMG gates on the branch (run_gates builds), then 9 on master in ../wt-m139 |
-| 2 | pavlod-b | eedf761c0 | World · airfields | build; STRIPWORKER, STRIPINC |
-| 3 | pilot-thu-b-x2 | 67aef0d42 | Pilot | build; UNIFY,WS109,TAXICLEAR, then SLOPE,PILOTMATRIX,STOL (replaces pilot-thu-b-x, which never started) |
-| 4 | pilot-thu-b-m | 4126e8726 | Pilot | no build; the same two batches |
-| 5 | garage-phone-4-jp | c0d7d94ff | Garage · phone UI | no build; JOINPARITY, COMMITHYGIENE |
-| 6 | baseline master-node-e2795-sk2of3 | e27956091 | A0 | the remaining batches b01 to b07 |
+| 1 | pavlod-b | eedf761c0 | World · airfields | build; STRIPWORKER, STRIPINC |
+| 2 | **pilot-thu2-b-x** | 956768327 (claude/pilot-thu2-x) | Pilot | no build; --verbose --jobs=3: UNIFY,WS109,TAXICLEAR, then SLOPE,PILOTMATRIX,STOL. A "(started)" push to claude/ci-results-pilot-thu2-b-x lands as soon as it starts. Dropped if claude/ci-results-pilot-thu2-b3-x (WORKER-3) exists by then. |
+| 3 | **pilot-thu2-b-m** | 03e8b05d2 (claude/pilot-thu2-m) | Pilot | the same two batches; the same rule against claude/ci-results-pilot-thu2-b3-m |
+| 4 | garage-phone-4-jp | c0d7d94ff | Garage · phone UI | no build; JOINPARITY, COMMITHYGIENE |
+| 5 | baseline master-node-e2795-sk2of3 | e27956091 | A0 | the remaining batches b01 to b07 |
 
-Expected starts: #1 at about 21:00 to 21:30Z, then #3 and #4 at about 23:00Z to 01:00Z. A0 Assist's DMG jobs are long.
+Expected starts: pavlod-b about 00:45Z; pilot-thu2-b-x about 01:00 to 01:30Z; pilot-thu2-b-m about 02:00 to 03:00Z.
 
 ## Dropped by their senders
-allowables-1 and shell-omega-base (moved to WORKER-3); archaeo-b-m (moved to WORKER-1); deform-dmgdamp-r2, dmginst-r2, dmgwreck-r2 and deform-master-slice; piers-a-5 (withdrawn); shell-omega-base-w2 and chinook-dash-1-w2 (superseded); pilot-thu-b-x (replaced by b-x2).
+allowables-1 and shell-omega-base (moved to WORKER-3); archaeo-b-m (moved to WORKER-1); deform-dmgdamp-r2, dmginst-r2, dmgwreck-r2 and deform-master-slice; piers-a-5 (withdrawn); shell-omega-base-w2 and chinook-dash-1-w2 (superseded); pilot-thu-b-x, **pilot-thu-b-x2 (67aef0d42) and pilot-thu-b-m (4126e8726)** (replaced by the pilot-thu2 pair; neither ever started); ws170-boot-v (no longer needed).
+
+## Pushed since 19:50Z on 9 Dec
+| job | result |
+|---|---|
+| a0-h139d | branch 825aadf39 against master 5802d55cc: the branch fixes DMGDAMP and ENGTORQUE; DMGFABRIC newly FAILS on the branch ("metal t25: damage OFF - the base's bits (b69605a3d5ca), no tie store"); DMGCLUSTERS, DMGSCAR, DMGSETTLE, TREECRASH, DMGDETERMINISM FAIL on both; DMGWRECK, DMGFPS, HULL, JOIN, WINCH PASS |
+| ws170-boot | 141dc51a5: COVERBOOT PASS, NOCONES PASS (its page half ran: this box has a headless Chromium) |
+| ws170-build2 | the built commit 5f866edfd (parent 141dc51a5) IS the branch tip; BUILT PASS |
 
 ## Pushed since 19:45Z on 8 Dec (branch claude/ci-results-<id>)
 | job | result |
