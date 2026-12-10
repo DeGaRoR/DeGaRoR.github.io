@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 11:48Z
+# WORKER-2 status, 2026-12-10 11:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -11,6 +11,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
 - **plaintufts4 part 4** (World · rocks & ground): the cub/cessna FRAMECOST counts, one at a time, after perf-blocks-4, with no new queue job beside.
+- **fleet-hand** (Planes · fleet fixes): in /workspace/wt-m139 right after perf-blocks-4's alone runs (by 12:45Z at the latest), needed by 13:30Z; the queue stays held for it and then for plaintufts4's counts.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
