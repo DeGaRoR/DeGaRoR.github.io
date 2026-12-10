@@ -1,0 +1,36 @@
+== record
+spec.controls.rudder.chord: 0.44672560644532583 -> 0.4529284522435215
+spec.tail.Sv: 1.507622129968726 -> 1.4869752760388797
+spec.tail.vChord: 0.8726764510948722 -> 0.8607251651223412
+def: "627ffadc13f082a1" -> "a47b7f25ae809033"
+fly: "fed48f8473cb6051" -> "93e2bf3ce7fea1a2"
+draw: "d73fd2d056cd79e6" -> "2c9cba40a0131d22"
+check: "a38608b300dc7dcb" -> "5d19a0ca722b0378"
+checkWords: "pass Vref 102.23 km/h, Vs0 78.64, TO 407 m" -> "pass Vref 102.22 km/h, Vs0 78.63, TO 407 m"
+lap: {"hash":"ce46eef8e81c9351","phases":10,"t":371.8,"liftRun":296.75285324235244,"ldgRun":215,"outcome":"completed"} -> {"hash":"a4b23a830985f56f","phases":10,"t":371.75,"liftRun":296.30896359758896,"ldgRun":215,"outcome":"completed"}
+the rest untouched: true
+wrote metal into /workspace/wt-reds-23-rec/flyDiy/tools/fixtures/stol_baseline.json.gz
+== joindiff
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module 'flyDiy/tools/flight_core.js'
+Require stack:
+- /workspace/wt-reds-23-rec/flyDiy/tools/_diag/stol_joindiff.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (/workspace/wt-reds-23-rec/flyDiy/tools/_diag/stol_joindiff.js:4:9)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/workspace/wt-reds-23-rec/flyDiy/tools/_diag/stol_joindiff.js' ]
+}
+
+Node.js v22.23.5
+== gate

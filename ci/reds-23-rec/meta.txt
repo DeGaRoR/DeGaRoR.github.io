@@ -1,0 +1,8 @@
+job: reds-23-rec
+ref: c787badd5a1ad1322b5ac190b4d513a415c20981
+sha: c787badd5a1ad1322b5ac190b4d513a415c20981
+start: 2026-12-10T13:49:55Z
+nproc: 4
+node: v22.23.5
+cmd: bash flyDiy/tools/_diag/stol23_cloud.sh
+out: claude/ci-results-reds-23-rec (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
