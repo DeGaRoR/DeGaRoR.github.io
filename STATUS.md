@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-10 14:05Z
+# WORKER-2 status, 2026-12-10 14:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fleet-page-1**, started 11:48Z
 - **perf-blocks-4 steps 3-4**, started 11:48Z
 - **pilot-t4rest**, started 12:34Z: partial, 2026-12-10T14:03:52Z:; CW_m: exit 0; CW_nn: exit 0; CW_p9: exit 0; GH_HOME_m: exit 0; GH_HOME_p9: exit 0; GH_w3_m: exit 0; GH_w3_p9: exit 0; J16_m: exit 0; J16_p9: exit 0; NEED_joined: exit 0; NEED_tile: exit 0; TF_nn_dc3: RUNNING; TF_nn_jodel: exit 0
-- **reds-certkeys-fri**, started 13:45Z: PARTIAL at 2026-12-10T13:55:25Z (still running); KEYS lines: 0; MOVED lines: 0; lines with ERROR: 1
+- **reds-certkeys-fri**, started 13:45Z: PARTIAL at 2026-12-10T14:05:30Z (still running); KEYS lines: 0; MOVED lines: 0; lines with ERROR: 1
+- **a0-163a**, started 14:08Z
 
 ## Waiting beside the queue (side worktrees)
 - **perf-blocks-4 steps 3-4** (Perf Lead): PAVEMENT 3+3 and ROUNDTRIP 1+1 alone (--jobs=1), when my side jobs and the running queue job are done (no new queue job starts then), by 13:00Z at the latest.
@@ -24,6 +25,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - ORDER until Fri 10:00 (A0 Integration): 1 Assist landings + Perf Lead ROUNDTRIP/DMGSCAR (cover fix) 2 reds-certkeys-fri 3 Pilot's taxi-4 set (~17:00Z, next after the running job) 4 the rest as queued; bench-sweep and the baseline after taxi-4
 - garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
 - a0-ventral (A0 Assist): CANCELLED by its sender before it started; nothing run, nothing pushed. Keeping a slot free for tonight's landing job (~16:00Z)
+- a0-163a (A0 Assist, tonight's landing, by 15:30Z): side job in wt-gis; built -> claude/ci-results-a0-163a-built; BUILT COMMITHYGIENE BUILD STOL + _arch_check --only=none; a red re-run on master 848483c98 in wt-m5
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
