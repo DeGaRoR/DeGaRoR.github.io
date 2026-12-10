@@ -49,9 +49,20 @@ GATE OPENORDER [shard 3/4]: 36 rows
   FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
   FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
 GATE OPENORDER: FAIL (2)
+=== CMD 2026-12-10T19:11:51Z: P=$PWD; R=$(grep -oE '^GATE [A-Z0-9-]+: (FAIL|CUT)' ci/garage-open-order-2/step1_gates.log | awk '{print $2}' | tr -d : | sort -u | paste -sd,); echo "reds in step 1: ${R:-none}"; [ -z "$R" ] && exit 0; [ -d /workspace/wt-goo2-master ] || git worktree add -f --detach /workspace/wt-goo2-master 848483c98b768e7bb9a05489ab4470e2d185d9bb >/dev/null 2>&1; git -C /workspace/wt-goo2-master checkout -q -f --detach 848483c98b768e7bb9a05489ab4470e2d185d9bb; cd /workspace/wt-goo2-master/flyDiy && echo "master tree $(git rev-parse HEAD)" && node tools/run_gates.js --no-build --jobs=2 --verbose --only=$R 2>&1 | tee $P/ci/garage-open-order-2/master_reds.log; cd $P && git worktree remove --force /workspace/wt-goo2-master; git worktree prune; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh garage-open-order-2
+  FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
+GATE BUILD: FAIL (1)
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
 
 # parsed table (ID STATUS | first failing line)
-BUILD FAIL (1) | FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
+BUILD FAIL (2/2 shards: FAIL (1) FAIL (1)) | FAIL   every stock design loads exactly as its preset applied (chinook: finVentralLand)
 COMMITHYGIENE PASS
 NACLAG PASS
 JOIN PASS
@@ -61,7 +72,7 @@ JOINPARITY FAIL | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1
 BENCH PASS
 COOL PASS
 DESIGN PASS
-ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
+ENGCONFIG FAIL (2/2 shards: FAIL FAIL) | FAIL  quad level: never wings-level on the downwind
 BUILT PASS
 OPENORDER FAIL (direct) 3 rows (the engine layer's clearing taken out)
 OPENORDER FAIL (direct) (3) | FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
@@ -74,3 +85,5 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-10T18:10:28Z
 === CMD exit=0 2026-12-10T18:30:51Z
 === CMD exit=0 2026-12-10T18:52:56Z
+=== CMD exit=0 2026-12-10T19:11:51Z
+BATTERY: FAIL — never deliver red.
