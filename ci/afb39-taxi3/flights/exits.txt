@@ -1,2 +1,3 @@
 cub_w20_a exit 0
 jodel_w20_a exit 0
+cub_w20_b exit 0
