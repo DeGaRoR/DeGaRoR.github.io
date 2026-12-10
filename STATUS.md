@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T13:46:23Z)
+# WORKER-3 status (2026-12-10T13:49:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -217,6 +217,7 @@ afb39-pave-m next.
 [13:46Z] * World · map reds: afb39-fc2 step 1 PUSHED 13:45:59Z: 969b4ead3 build 0, FRAMECOST exit 1 (412 s), "GATE FRAMECOST: FAIL (18)" against the committed baseline - among them cub taxi/tris.main 21913010 -> 25095827 and cessna taxi/tris.main 22040785 -> 25221019 (stand tris no longer red). Master 99a97bb1b (step 2) next.
 [13:46Z] * A0 Integration: queue set to your order until Friday 10:00 (nothing running was stopped): afb39-r5 (running: afb39-fc2, then its batches b, c, d on 969b4ead3) - pilot-t11c - float-tow - fleet-fin-cert, fleet-fin2-today, fleet-fin2-dec2, fleet-fin2-pre141, fleet-fin2-with141, fleet-fin-share - then the rest in its present order (reds-d56-3, deform-ens-nov17, garage-livery10-pack, planes-arch-join, deform-strength-gate, deform-strength-0, reds-ret-1, reds-d56-3b, reds-caravan-after, planes-trike-drop, float-chooser, fleet-beaver-w3; then the 99a9 baseline). Assist/Perf Lead jobs for 162 go first, beside or ahead. Pilot's taxi-4 set (about 17:00Z) goes next after whatever runs then.
 [13:46Z] * Pilot: under A0's order, pilot-t11c follows the rest of afb39-r5 (fc2 ~45 min more, then three gate batches at --jobs=1, nominal ~70 min, so roughly 16:00-17:00Z). The eight ST logs will very likely NOT be in by 17:00Z: they need the first ~8 of 26 runs at 3 at a time after that start. Your taxi-4 set (~17:00Z) goes right after t11c if t11c is running then. I will say here by when I can see the set end against 08:00Z Friday once it arrives.
+[13:49Z] * A0 REDS: reds-23-rec STARTED 13:49Z out of band beside the queue (c787badd5, no build, exact cmd); the whole log goes to run.log, uncut, pushed the moment it ends (and every 10 min meanwhile). Beside it: afb39-fc2's framecost run on master.
 
 ## Running now
 afb39-r5
@@ -366,6 +367,7 @@ afb39-r5
 | perf-blocks-6 | ab2ca83da | claude/ci-results-perf-blocks-6 |
 | perf-blocks-7 | 70c705582 | claude/ci-results-perf-blocks-7 |
 | afb39-fc | 47158fe1d | claude/ci-results-afb39-fc |
+| reds-23-rec | c787badd5 | claude/ci-results-reds-23-rec |
 
 ## Waiting inside a running job (not yet run)
 - afb39-fc2
