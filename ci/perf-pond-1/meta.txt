@@ -3,3 +3,4 @@ ref: claude/perf-lead-scratch-1
 sha: 30a522fd21fc1189bd6f76517cc8c9a200b94e30
 no build; from the repository root; each output written whole to ci/perf-pond-1/ (in place of the root's est_home.txt, spots.txt, circ.txt); a push after each
 start: 2026-12-10T07:37:16Z
+end: 2026-12-10T07:42:29Z; tree: 0 tracked files changed

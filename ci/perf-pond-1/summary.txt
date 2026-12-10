@@ -1,3 +1,4 @@
 1 est_home.txt exit 0 (13 s; readers, no GATE line)
 2 spots.txt exit 0 (9 s; readers, no GATE line)
   spots.json copied from flyDiy/tools/_pl/spots.json (82676 bytes)
+3 circ.txt exit 0 (285 s; readers, no GATE line)
