@@ -1,1 +1,349 @@
 $ node tools/_tdline_check.js --show --trace --only=jodel   (2026-12-10T06:33:59Z, limit 1800 s)
+    A jodel 5 0.0 s  e 0  cr 5.0  s -300.6  thr 0.50 de 0.04 dr -0.02 br 0.0 0.00  tw 0 -1
+    A jodel 5 0.5 s  e -0  cr 5.0  s -300.5  thr 0.50 de 0.30 dr 0.34 br 0.0 0.00  tw 0 10
+    A jodel 5 1.0 s  e -1  cr 5.0  s -300.3  thr 0.50 de 0.30 dr 0.44 br 0.0 0.00  tw 0 13
+    A jodel 5 1.5 s  e -2  cr 5.0  s -299.8  thr 0.50 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 5 2.0 s  e -5  cr 5.0  s -299.1  thr 0.50 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 5 2.5 s  e -8  cr 4.9  s -298.2  thr 0.50 de 0.30 dr 0.40 br 0.0 0.00  tw 0 13
+    A jodel 5 3.0 s  e -10  cr 4.7  s -297.1  thr 0.57 de 0.30 dr 0.23 br 0.0 0.00  tw 0 8
+    A jodel 5 3.5 s  e -12  cr 4.5  s -295.7  thr 0.56 de 0.30 dr 0.08 br 0.0 0.00  tw 0 3
+    A jodel 5 4.0 s  e -12  cr 4.1  s -294.1  thr 0.53 de 0.30 dr -0.03 br 0.0 0.00  tw 0 -1
+    A jodel 5 4.5 s  e -12  cr 3.7  s -292.2  thr 0.49 de 0.30 dr -0.07 br 0.0 0.00  tw 0 -3
+    A jodel 5 5.0 s  e -10  cr 3.3  s -290.2  thr 0.43 de 0.30 dr -0.07 br 0.0 0.00  tw 0 -3
+    A jodel 5 5.5 s  e -9  cr 2.9  s -287.9  thr 0.36 de 0.30 dr -0.06 br 0.0 0.00  tw 0 -3
+    A jodel 5 6.0 s  e -8  cr 2.6  s -285.5  thr 0.30 de 0.30 dr -0.04 br 0.0 0.00  tw 0 -2
+    A jodel 5 6.5 s  e -6  cr 2.2  s -283.0  thr 0.23 de 0.30 dr -0.03 br 0.0 0.00  tw 0 -2
+    A jodel 5 7.0 s  e -6  cr 1.9  s -280.3  thr 0.17 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A jodel 5 7.5 s  e -5  cr 1.7  s -277.7  thr 0.12 de 0.30 dr -0.01 br 0.0 0.00  tw 0 -1
+    A jodel 5 8.0 s  e -4  cr 1.5  s -275.0  thr 0.08 de 0.30 dr -0.01 br 0.0 0.00  tw 0 -1
+  ok   A jodel from 5 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.40 m, -4.0 deg, 8 s, STOP)
+  ok   A jodel from 5 m right: no damage
+    A jodel -12 0.0 s  e 0  cr -12.0  s -300.6  thr 0.50 de 0.04 dr -0.02 br 0.0 0.00  tw 0 -1
+    A jodel -12 0.5 s  e 0  cr -12.0  s -300.5  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -14
+    A jodel -12 1.0 s  e 1  cr -12.0  s -300.3  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -14
+    A jodel -12 1.5 s  e 3  cr -12.0  s -299.8  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -14
+    A jodel -12 2.0 s  e 5  cr -12.0  s -299.1  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -14
+    A jodel -12 2.5 s  e 8  cr -11.9  s -298.2  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -14
+    A jodel -12 3.0 s  e 12  cr -11.7  s -297.1  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -15
+    A jodel -12 3.5 s  e 17  cr -11.4  s -295.8  thr 0.50 de 0.30 dr -0.45 br 0.0 0.00  tw 0 -15
+    A jodel -12 4.0 s  e 22  cr -11.0  s -294.3  thr 0.50 de 0.30 dr -0.42 br 0.0 0.00  tw 0 -15
+    A jodel -12 4.5 s  e 27  cr -10.3  s -292.7  thr 0.47 de 0.30 dr -0.14 br 0.0 0.00  tw 0 -7
+    A jodel -12 5.0 s  e 28  cr -9.4  s -290.9  thr 0.43 de 0.30 dr 0.11 br 0.0 0.00  tw 0 2
+    A jodel -12 5.5 s  e 26  cr -8.4  s -289.0  thr 0.39 de 0.30 dr 0.20 br 0.0 0.00  tw 0 5
+    A jodel -12 6.0 s  e 23  cr -7.4  s -287.0  thr 0.33 de 0.30 dr 0.20 br 0.0 0.00  tw 0 5
+    A jodel -12 6.5 s  e 20  cr -6.5  s -284.8  thr 0.28 de 0.30 dr 0.18 br 0.0 0.00  tw 0 5
+    A jodel -12 7.0 s  e 18  cr -5.7  s -282.4  thr 0.23 de 0.30 dr 0.16 br 0.0 0.00  tw 0 4
+    A jodel -12 7.5 s  e 16  cr -4.9  s -280.0  thr 0.18 de 0.30 dr 0.15 br 0.0 0.00  tw 0 4
+    A jodel -12 8.0 s  e 14  cr -4.2  s -277.4  thr 0.13 de 0.30 dr 0.14 br 0.0 0.00  tw 0 3
+    A jodel -12 8.5 s  e 12  cr -3.6  s -274.9  thr 0.09 de 0.30 dr 0.13 br 0.0 0.00  tw 0 3
+    A jodel -12 9.0 s  e 10  cr -3.1  s -272.3  thr 0.06 de 0.30 dr 0.11 br 0.0 0.00  tw 0 3
+    A jodel -12 9.5 s  e 9  cr -2.6  s -269.8  thr 0.03 de 0.30 dr 0.10 br 0.0 0.00  tw 0 2
+    A jodel -12 10.0 s  e 8  cr -2.2  s -267.2  thr 0.01 de 0.30 dr 0.09 br 0.0 0.00  tw 0 2
+    A jodel -12 10.5 s  e 7  cr -1.9  s -264.7  thr 0.00 de 0.30 dr 0.08 br 0.0 0.00  tw 0 2
+    A jodel -12 11.0 s  e 6  cr -1.7  s -262.2  thr 0.00 de 0.30 dr 0.07 br 0.0 0.00  tw 0 1
+    A jodel -12 11.5 s  e 5  cr -1.4  s -259.8  thr 0.00 de 0.30 dr 0.06 br 0.0 0.00  tw 0 1
+    A jodel -12 12.0 s  e 4  cr -1.2  s -257.4  thr 0.00 de 0.30 dr 0.06 br 0.0 0.00  tw 0 1
+  ok   A jodel from 12 m left: lined up within 2.5 m and 5 deg inside 60 s  (-1.12 m, 4.0 deg, 12 s, STOP)
+  ok   A jodel from 12 m left: no damage
+    A jodel 23 0.0 s  e -0  cr 23.0  s -300.6  thr 0.50 de 0.04 dr -0.02 br 0.0 0.00  tw 0 -1
+    A jodel 23 0.5 s  e -0  cr 23.0  s -300.5  thr 0.50 de 0.30 dr 0.34 br 0.0 0.00  tw 0 10
+    A jodel 23 1.0 s  e -1  cr 23.0  s -300.3  thr 0.50 de 0.30 dr 0.44 br 0.0 0.00  tw 0 13
+    A jodel 23 1.5 s  e -2  cr 23.0  s -299.8  thr 0.50 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 23 2.0 s  e -5  cr 23.0  s -299.1  thr 0.50 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 23 2.5 s  e -8  cr 22.9  s -298.2  thr 0.50 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 23 3.0 s  e -11  cr 22.7  s -297.1  thr 0.50 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 23 3.5 s  e -16  cr 22.5  s -295.8  thr 0.50 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 23 4.0 s  e -21  cr 22.0  s -294.3  thr 0.49 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 23 4.5 s  e -27  cr 21.4  s -292.7  thr 0.47 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 23 5.0 s  e -33  cr 20.5  s -290.9  thr 0.42 de 0.30 dr 0.45 br 0.0 0.00  tw 0 14
+    A jodel 23 5.5 s  e -40  cr 19.3  s -289.2  thr 0.37 de 0.30 dr 0.34 br 0.0 0.00  tw 0 12
+    A jodel 23 6.0 s  e -43  cr 17.8  s -287.5  thr 0.32 de 0.30 dr -0.02 br 0.0 0.00  tw 0 1
+    A jodel 23 6.5 s  e -42  cr 16.1  s -285.7  thr 0.27 de 0.30 dr -0.20 br 0.0 0.00  tw 0 -6
+    A jodel 23 7.0 s  e -38  cr 14.5  s -283.9  thr 0.22 de 0.30 dr -0.21 br 0.0 0.00  tw 0 -7
+    A jodel 23 7.5 s  e -35  cr 12.9  s -281.8  thr 0.17 de 0.30 dr -0.18 br 0.0 0.00  tw 0 -6
+    A jodel 23 8.0 s  e -31  cr 11.4  s -279.6  thr 0.12 de 0.30 dr -0.16 br 0.0 0.00  tw 0 -5
+    A jodel 23 8.5 s  e -29  cr 10.1  s -277.4  thr 0.08 de 0.30 dr -0.15 br 0.0 0.00  tw 0 -5
+    A jodel 23 9.0 s  e -26  cr 8.8  s -275.0  thr 0.04 de 0.30 dr -0.15 br 0.0 0.00  tw 0 -5
+    A jodel 23 9.5 s  e -23  cr 7.7  s -272.7  thr 0.01 de 0.30 dr -0.14 br 0.0 0.00  tw 0 -5
+    A jodel 23 10.0 s  e -20  cr 6.8  s -270.3  thr 0.00 de 0.30 dr -0.13 br 0.0 0.00  tw 0 -4
+    A jodel 23 10.5 s  e -18  cr 5.9  s -267.9  thr 0.00 de 0.30 dr -0.12 br 0.0 0.00  tw 0 -4
+    A jodel 23 11.0 s  e -16  cr 5.2  s -265.5  thr 0.00 de 0.30 dr -0.11 br 0.0 0.00  tw 0 -4
+    A jodel 23 11.5 s  e -14  cr 4.5  s -263.1  thr 0.00 de 0.30 dr -0.10 br 0.0 0.00  tw 0 -3
+    A jodel 23 12.0 s  e -12  cr 3.9  s -260.8  thr 0.00 de 0.30 dr -0.08 br 0.0 0.00  tw 0 -3
+    A jodel 23 12.5 s  e -11  cr 3.5  s -258.5  thr 0.00 de 0.30 dr -0.07 br 0.0 0.00  tw 0 -3
+    A jodel 23 13.0 s  e -9  cr 3.0  s -256.2  thr 0.01 de 0.30 dr -0.06 br 0.0 0.00  tw 0 -2
+    A jodel 23 13.5 s  e -8  cr 2.7  s -253.9  thr 0.01 de 0.30 dr -0.05 br 0.0 0.00  tw 0 -2
+    A jodel 23 14.0 s  e -7  cr 2.4  s -251.6  thr 0.02 de 0.30 dr -0.04 br 0.0 0.00  tw 0 -2
+    A jodel 23 14.5 s  e -6  cr 2.1  s -249.4  thr 0.03 de 0.30 dr -0.04 br 0.0 0.00  tw 0 -2
+    A jodel 23 15.0 s  e -6  cr 1.8  s -247.2  thr 0.04 de 0.30 dr -0.03 br 0.0 0.00  tw 0 -1
+    A jodel 23 15.5 s  e -5  cr 1.6  s -245.0  thr 0.05 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+    A jodel 23 16.0 s  e -4  cr 1.5  s -242.8  thr 0.06 de 0.30 dr -0.02 br 0.0 0.00  tw 0 -1
+  ok   A jodel from 23 m right: lined up within 2.5 m and 5 deg inside 60 s  (1.37 m, -4.0 deg, 16 s, STOP)
+  ok   A jodel from 23 m right: no damage
+  ok   A jodel from 23 m right: the intercept it asks is 15 deg at least  (look 21 m, 48.0 deg)
+    B jodel HOME 0 0.0 s  e 179  cr -0.0  s -580.6  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B jodel HOME 0 0.5 s  e 179  cr -0.0  s -580.6  thr 0.28 de 0.00 dr 0.61 br 0.0 1.00  tw 0 18
+    B jodel HOME 0 1.0 s  e 179  cr -0.0  s -580.6  thr 0.36 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel HOME 0 1.5 s  e 179  cr -0.0  s -580.6  thr 0.44 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel HOME 0 2.0 s  e 179  cr -0.0  s -580.6  thr 0.51 de 0.00 dr 1.00 br 0.0 1.00  tw 0 36
+    B jodel HOME 0 2.5 s  e 173  cr -0.0  s -580.7  thr 0.58 de 0.00 dr 1.00 br 0.0 0.23  tw 1 76
+    B jodel HOME 0 3.0 s  e 158  cr -0.1  s -581.0  thr 0.47 de 0.00 dr 1.00 br 0.0 -0.80  tw 1 85
+    B jodel HOME 0 3.5 s  e 144  cr -0.1  s -581.1  thr 0.32 de 0.00 dr 1.00 br 0.0 -0.23  tw 1 79
+    B jodel HOME 0 4.0 s  e 132  cr -0.1  s -581.2  thr 0.17 de 0.00 dr 1.00 br 0.0 -0.31  tw 1 84
+    B jodel HOME 0 4.5 s  e 121  cr -0.1  s -581.3  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.16  tw 1 89
+    B jodel HOME 0 5.0 s  e 111  cr -0.2  s -581.4  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.10  tw 1 89
+    B jodel HOME 0 5.5 s  e 101  cr -0.2  s -581.5  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.08  tw 1 89
+    B jodel HOME 0 6.0 s  e 91  cr -0.1  s -581.5  thr 0.18 de 0.00 dr 1.00 br 0.0 -0.05  tw 1 88
+    B jodel HOME 0 6.5 s  e 80  cr -0.1  s -581.6  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.06  tw 1 86
+    B jodel HOME 0 7.0 s  e 70  cr 0.0  s -581.7  thr 0.18 de 0.00 dr 1.00 br 0.0 -0.07  tw 1 83
+    B jodel HOME 0 7.5 s  e 61  cr 0.1  s -581.7  thr 0.19 de 0.00 dr 1.00 br 0.0 -0.03  tw 1 79
+    B jodel HOME 0 8.0 s  e 50  cr 0.3  s -581.6  thr 0.18 de 0.00 dr 1.00 br 0.0 -0.10  tw 1 77
+    B jodel HOME 0 8.5 s  e 40  cr 0.5  s -581.6  thr 0.17 de 0.00 dr 1.00 br 0.0 -0.04  tw 1 77
+    B jodel HOME 0 9.0 s  e 30  cr 0.7  s -581.5  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.08  tw 1 77
+    B jodel HOME 0 9.5 s  e 22  cr 0.8  s -581.4  thr 0.00 de 0.00 dr 0.84 br 0.3 0.07  tw 1 77
+    B jodel HOME 0 10.0 s  e 18  cr 0.8  s -581.3  thr 0.16 de 0.00 dr 0.69 br 0.0 0.42  tw 1 77
+    B jodel HOME 0 10.5 s  e 15  cr 0.8  s -581.3  thr 0.23 de 0.00 dr 0.60 br 0.0 0.41  tw 1 77
+    B jodel HOME 0 11.0 s  e 13  cr 0.9  s -581.2  thr 0.31 de 0.00 dr 0.49 br 0.0 0.22  tw 1 77
+    B jodel w3 1 0.0 s  e -178  cr 0.0  s -135.1  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B jodel w3 1 0.5 s  e -178  cr 0.0  s -135.2  thr 0.20 de 0.00 dr -0.61 br 0.0 -1.00  tw 0 -18
+    B jodel w3 1 1.0 s  e -178  cr 0.0  s -135.2  thr 0.28 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w3 1 1.5 s  e -178  cr 0.0  s -135.2  thr 0.35 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w3 1 2.0 s  e -178  cr 0.0  s -135.2  thr 0.43 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w3 1 2.5 s  e -178  cr 0.0  s -135.2  thr 0.50 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w3 1 3.0 s  e -178  cr 0.0  s -135.2  thr 0.58 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -39
+    B jodel w3 1 3.5 s  e -174  cr 0.0  s -135.2  thr 0.65 de 0.00 dr -1.00 br 0.0 -0.44  tw 1 -77
+    B jodel w3 1 4.0 s  e -162  cr 0.1  s -135.5  thr 0.61 de 0.00 dr -1.00 br 0.0 0.44  tw 1 -73
+    B jodel w3 1 4.5 s  e -147  cr 0.0  s -135.8  thr 0.46 de 0.00 dr -1.00 br 0.0 0.68  tw 1 -75
+    B jodel w3 1 5.0 s  e -134  cr -0.0  s -136.0  thr 0.31 de 0.00 dr -1.00 br 0.0 0.26  tw 1 -77
+    B jodel w3 1 5.5 s  e -123  cr -0.1  s -136.2  thr 0.16 de 0.00 dr -1.00 br 0.0 0.16  tw 1 -76
+    B jodel w3 1 6.0 s  e -113  cr -0.3  s -136.3  thr 0.15 de 0.00 dr -1.00 br 0.0 0.11  tw 1 -76
+    B jodel w3 1 6.5 s  e -102  cr -0.4  s -136.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.09  tw 1 -76
+    B jodel w3 1 7.0 s  e -92  cr -0.6  s -136.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.12  tw 1 -76
+    B jodel w3 1 7.5 s  e -82  cr -0.8  s -136.6  thr 0.16 de 0.00 dr -1.00 br 0.0 -0.00  tw 1 -77
+    B jodel w3 1 8.0 s  e -73  cr -0.9  s -136.6  thr 0.24 de 0.00 dr -1.00 br 0.0 0.02  tw 1 -77
+    B jodel w3 1 8.5 s  e -62  cr -1.1  s -136.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.09  tw 1 -77
+    B jodel w3 1 9.0 s  e -52  cr -1.3  s -136.6  thr 0.21 de 0.00 dr -1.00 br 0.0 0.03  tw 1 -77
+    B jodel w3 1 9.5 s  e -42  cr -1.5  s -136.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -77
+    B jodel w3 1 10.0 s  e -32  cr -1.6  s -136.5  thr 0.20 de 0.00 dr -1.00 br 0.0 0.01  tw 1 -79
+    B jodel w3 1 10.5 s  e -23  cr -1.8  s -136.4  thr 0.00 de 0.00 dr -0.90 br 0.3 0.07  tw 1 -78
+    B jodel w3 1 11.0 s  e -18  cr -1.8  s -136.3  thr 0.00 de 0.00 dr -0.70 br 0.0 -0.35  tw 1 -77
+    B jodel w3 1 11.5 s  e -15  cr -1.8  s -136.2  thr 0.22 de 0.00 dr -0.59 br 0.0 -0.32  tw 1 -77
+    B jodel w3 1 12.0 s  e -12  cr -1.9  s -136.2  thr 0.25 de 0.00 dr -0.48 br 0.0 -0.25  tw 1 -76
+    B jodel w15 2 0.0 s  e 178  cr -0.0  s -207.1  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B jodel w15 2 0.5 s  e 178  cr -0.0  s -207.1  thr 0.34 de 0.00 dr 0.61 br 0.0 1.00  tw 0 18
+    B jodel w15 2 1.0 s  e 178  cr -0.0  s -207.1  thr 0.42 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel w15 2 1.5 s  e 178  cr -0.0  s -207.1  thr 0.50 de 0.00 dr 1.00 br 0.0 1.00  tw 0 34
+    B jodel w15 2 2.0 s  e 176  cr -0.0  s -207.1  thr 0.57 de 0.00 dr 1.00 br 0.0 0.80  tw 1 78
+    B jodel w15 2 2.5 s  e 166  cr -0.1  s -207.3  thr 0.59 de 0.00 dr 1.00 br 0.0 -0.33  tw 1 77
+    B jodel w15 2 3.0 s  e 151  cr -0.1  s -207.5  thr 0.44 de 0.00 dr 1.00 br 0.0 -0.68  tw 1 89
+    B jodel w15 2 3.5 s  e 141  cr -0.1  s -207.6  thr 0.39 de 0.00 dr 1.00 br 0.0 0.16  tw 1 74
+    B jodel w15 2 4.0 s  e 129  cr -0.1  s -207.8  thr 0.31 de 0.00 dr 1.00 br 0.0 -0.31  tw 1 78
+    B jodel w15 2 4.5 s  e 118  cr 0.0  s -207.9  thr 0.16 de 0.00 dr 1.00 br 0.0 -0.17  tw 1 78
+    B jodel w15 2 5.0 s  e 108  cr 0.2  s -208.1  thr 0.20 de 0.00 dr 1.00 br 0.0 0.05  tw 1 77
+    B jodel w15 2 5.5 s  e 99  cr 0.3  s -208.2  thr 0.27 de 0.00 dr 1.00 br 0.0 -0.01  tw 1 77
+    B jodel w15 2 6.0 s  e 89  cr 0.5  s -208.3  thr 0.20 de 0.00 dr 1.00 br 0.0 -0.09  tw 1 77
+    B jodel w15 2 6.5 s  e 79  cr 0.6  s -208.3  thr 0.23 de 0.00 dr 1.00 br 0.0 0.02  tw 1 77
+    B jodel w15 2 7.0 s  e 69  cr 0.8  s -208.3  thr 0.26 de 0.00 dr 1.00 br 0.0 -0.10  tw 1 77
+    B jodel w15 2 7.5 s  e 60  cr 1.0  s -208.3  thr 0.24 de 0.00 dr 1.00 br 0.0 0.03  tw 1 77
+    B jodel w15 2 8.0 s  e 50  cr 1.2  s -208.3  thr 0.29 de 0.00 dr 1.00 br 0.0 -0.07  tw 1 77
+    B jodel w15 2 8.5 s  e 40  cr 1.3  s -208.2  thr 0.23 de 0.00 dr 1.00 br 0.0 -0.05  tw 1 76
+    B jodel w15 2 9.0 s  e 30  cr 1.5  s -208.1  thr 0.30 de 0.00 dr 1.00 br 0.0 0.02  tw 1 76
+    B jodel w15 2 9.5 s  e 21  cr 1.6  s -208.0  thr 0.00 de 0.00 dr 0.83 br 0.3 -0.03  tw 1 77
+    B jodel w15 2 10.0 s  e 17  cr 1.7  s -207.9  thr 0.16 de 0.00 dr 0.68 br 0.0 0.40  tw 1 77
+    B jodel w15 2 10.5 s  e 15  cr 1.7  s -207.9  thr 0.23 de 0.00 dr 0.57 br 0.0 0.33  tw 1 77
+    B jodel HOME 3 0.0 s  e -178  cr 0.0  s -580.6  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B jodel HOME 3 0.5 s  e -178  cr 0.0  s -580.6  thr 0.28 de 0.00 dr -0.61 br 0.0 -1.00  tw 0 -18
+    B jodel HOME 3 1.0 s  e -177  cr 0.0  s -580.6  thr 0.35 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 3 1.5 s  e -177  cr 0.0  s -580.6  thr 0.43 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 3 2.0 s  e -177  cr 0.0  s -580.6  thr 0.50 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 3 2.5 s  e -177  cr 0.0  s -580.6  thr 0.58 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 3 3.0 s  e -177  cr 0.0  s -580.6  thr 0.65 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 3 3.5 s  e -177  cr 0.0  s -580.6  thr 0.73 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 3 4.0 s  e -177  cr 0.0  s -580.6  thr 0.75 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -33
+    B jodel HOME 3 4.5 s  e -177  cr 0.0  s -580.7  thr 0.75 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -33
+    B jodel HOME 3 5.0 s  e -174  cr 0.0  s -580.7  thr 0.75 de 0.00 dr -1.00 br 0.0 -0.73  tw 1 -78
+    B jodel HOME 3 5.5 s  e -165  cr 0.1  s -580.9  thr 0.74 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -75
+    B jodel HOME 3 6.0 s  e -153  cr 0.1  s -581.2  thr 0.59 de 0.00 dr -1.00 br 0.0 0.37  tw 1 -74
+    B jodel HOME 3 6.5 s  e -141  cr -0.0  s -581.4  thr 0.44 de 0.00 dr -1.00 br 0.0 0.21  tw 1 -74
+    B jodel HOME 3 7.0 s  e -131  cr -0.1  s -581.6  thr 0.29 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -72
+    B jodel HOME 3 7.5 s  e -121  cr -0.3  s -581.8  thr 0.32 de 0.00 dr -1.00 br 0.0 0.02  tw 1 -70
+    B jodel HOME 3 8.0 s  e -111  cr -0.5  s -582.0  thr 0.34 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -68
+    B jodel HOME 3 8.5 s  e -101  cr -0.8  s -582.2  thr 0.19 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -67
+    B jodel HOME 3 9.0 s  e -91  cr -1.1  s -582.3  thr 0.23 de 0.00 dr -1.00 br 0.0 0.02  tw 1 -67
+    B jodel HOME 3 9.5 s  e -81  cr -1.4  s -582.3  thr 0.22 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -67
+    B jodel HOME 3 10.0 s  e -71  cr -1.7  s -582.3  thr 0.18 de 0.00 dr -1.00 br 0.0 0.04  tw 1 -68
+    B jodel HOME 3 10.5 s  e -61  cr -2.0  s -582.3  thr 0.24 de 0.00 dr -1.00 br 0.0 0.06  tw 1 -68
+    B jodel HOME 3 11.0 s  e -51  cr -2.3  s -582.2  thr 0.15 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -69
+    B jodel HOME 3 11.5 s  e -41  cr -2.5  s -582.0  thr 0.15 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -71
+    B jodel HOME 3 12.0 s  e -30  cr -2.7  s -581.9  thr 0.15 de 0.00 dr -1.00 br 0.0 0.11  tw 1 -75
+    B jodel HOME 3 12.5 s  e -21  cr -2.9  s -581.8  thr 0.00 de 0.00 dr -0.82 br 0.3 0.06  tw 1 -80
+    B jodel HOME 3 13.0 s  e -17  cr -2.9  s -581.7  thr 0.00 de 0.00 dr -0.65 br 0.0 -0.29  tw 1 -77
+    B jodel HOME 3 13.5 s  e -13  cr -3.0  s -581.7  thr 0.21 de 0.00 dr -0.53 br 0.0 -0.20  tw 1 -76
+    B jodel w3 4 0.0 s  e 177  cr -0.0  s -135.2  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B jodel w3 4 0.5 s  e 177  cr -0.0  s -135.2  thr 0.20 de 0.00 dr 0.61 br 0.0 1.00  tw 0 18
+    B jodel w3 4 1.0 s  e 177  cr -0.0  s -135.2  thr 0.28 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel w3 4 1.5 s  e 177  cr -0.0  s -135.2  thr 0.35 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel w3 4 2.0 s  e 177  cr -0.0  s -135.2  thr 0.43 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel w3 4 2.5 s  e 176  cr -0.0  s -135.2  thr 0.50 de 0.00 dr 1.00 br 0.0 0.80  tw 1 53
+    B jodel w3 4 3.0 s  e 171  cr -0.1  s -135.3  thr 0.58 de 0.00 dr 1.00 br 0.0 0.22  tw 1 77
+    B jodel w3 4 3.5 s  e 157  cr -0.1  s -135.5  thr 0.47 de 0.00 dr 1.00 br 0.0 -0.63  tw 1 79
+    B jodel w3 4 4.0 s  e 142  cr -0.1  s -135.7  thr 0.32 de 0.00 dr 1.00 br 0.0 -0.60  tw 1 84
+    B jodel w3 4 4.5 s  e 128  cr -0.2  s -135.8  thr 0.17 de 0.00 dr 1.00 br 0.0 1.00  tw 0 39
+    B jodel w3 4 5.0 s  e 121  cr -0.1  s -135.9  thr 0.21 de 0.00 dr 1.00 br 0.0 0.22  tw 1 77
+    B jodel w3 4 5.5 s  e 111  cr 0.0  s -136.0  thr 0.22 de 0.00 dr 1.00 br 0.0 -0.18  tw 1 79
+    B jodel w3 4 6.0 s  e 99  cr 0.1  s -136.1  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.27  tw 1 87
+    B jodel w3 4 6.5 s  e 88  cr 0.2  s -136.2  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.14  tw 1 79
+    B jodel w3 4 7.0 s  e 79  cr 0.3  s -136.2  thr 0.18 de 0.00 dr 1.00 br 0.0 0.04  tw 1 77
+    B jodel w3 4 7.5 s  e 68  cr 0.5  s -136.3  thr 0.16 de 0.00 dr 1.00 br 0.0 -0.17  tw 1 76
+    B jodel w3 4 8.0 s  e 57  cr 0.7  s -136.2  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.11  tw 1 77
+    B jodel w3 4 8.5 s  e 47  cr 0.9  s -136.2  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.06  tw 1 77
+    B jodel w3 4 9.0 s  e 37  cr 1.1  s -136.1  thr 0.17 de 0.00 dr 1.00 br 0.0 -0.05  tw 1 76
+    B jodel w3 4 9.5 s  e 27  cr 1.2  s -136.0  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.05  tw 1 77
+    B jodel w3 4 10.0 s  e 20  cr 1.3  s -135.9  thr 0.00 de 0.00 dr 0.78 br 0.3 0.20  tw 1 77
+    B jodel w3 4 10.5 s  e 17  cr 1.3  s -135.9  thr 0.19 de 0.00 dr 0.66 br 0.0 0.45  tw 1 77
+    B jodel w3 4 11.0 s  e 14  cr 1.4  s -135.8  thr 0.00 de 0.00 dr 0.54 br 0.0 0.21  tw 1 77
+    B jodel w15 5 0.0 s  e -176  cr 0.0  s -207.1  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B jodel w15 5 0.5 s  e -176  cr 0.0  s -207.1  thr 0.38 de 0.00 dr -0.61 br 0.0 -1.00  tw 0 -18
+    B jodel w15 5 1.0 s  e -176  cr 0.0  s -207.1  thr 0.46 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w15 5 1.5 s  e -176  cr 0.0  s -207.1  thr 0.53 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w15 5 2.0 s  e -176  cr 0.0  s -207.1  thr 0.61 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -33
+    B jodel w15 5 2.5 s  e -175  cr 0.0  s -207.1  thr 0.68 de 0.00 dr -1.00 br 0.0 -0.80  tw 1 -76
+    B jodel w15 5 3.0 s  e -167  cr 0.1  s -207.3  thr 0.75 de 0.00 dr -1.00 br 0.0 -0.00  tw 1 -77
+    B jodel w15 5 3.5 s  e -154  cr 0.1  s -207.5  thr 0.60 de 0.00 dr -1.00 br 0.0 0.50  tw 1 -77
+    B jodel w15 5 4.0 s  e -141  cr 0.0  s -207.7  thr 0.45 de 0.00 dr -1.00 br 0.0 0.31  tw 1 -77
+    B jodel w15 5 4.5 s  e -130  cr -0.0  s -207.9  thr 0.30 de 0.00 dr -1.00 br 0.0 0.11  tw 1 -77
+    B jodel w15 5 5.0 s  e -121  cr -0.1  s -208.1  thr 0.32 de 0.00 dr -1.00 br 0.0 -0.02  tw 1 -76
+    B jodel w15 5 5.5 s  e -111  cr -0.3  s -208.2  thr 0.39 de 0.00 dr -1.00 br 0.0 0.01  tw 1 -75
+    B jodel w15 5 6.0 s  e -101  cr -0.4  s -208.3  thr 0.34 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -77
+    B jodel w15 5 6.5 s  e -91  cr -0.6  s -208.4  thr 0.33 de 0.00 dr -1.00 br 0.0 0.11  tw 1 -76
+    B jodel w15 5 7.0 s  e -82  cr -0.8  s -208.5  thr 0.29 de 0.00 dr -1.00 br 0.0 -0.21  tw 1 -77
+    B jodel w15 5 7.5 s  e -75  cr -0.9  s -208.5  thr 0.36 de 0.00 dr -1.00 br 0.0 -0.31  tw 1 -77
+    B jodel w15 5 8.0 s  e -67  cr -1.0  s -208.5  thr 0.44 de 0.00 dr -1.00 br 0.0 -0.16  tw 1 -77
+    B jodel w15 5 8.5 s  e -58  cr -1.2  s -208.5  thr 0.51 de 0.00 dr -1.00 br 0.0 0.04  tw 1 -77
+    B jodel w15 5 9.0 s  e -47  cr -1.4  s -208.4  thr 0.38 de 0.00 dr -1.00 br 0.0 0.11  tw 1 -77
+    B jodel w15 5 9.5 s  e -37  cr -1.6  s -208.4  thr 0.23 de 0.00 dr -1.00 br 0.0 0.10  tw 1 -76
+    B jodel w15 5 10.0 s  e -27  cr -1.7  s -208.3  thr 0.17 de 0.00 dr -1.00 br 0.0 -0.01  tw 1 -77
+    B jodel w15 5 10.5 s  e -21  cr -1.8  s -208.2  thr 0.00 de 0.00 dr -0.83 br 0.0 -0.48  tw 1 -76
+    B jodel w15 5 11.0 s  e -20  cr -1.8  s -208.2  thr 0.22 de 0.00 dr -0.79 br 0.0 -0.80  tw 1 -76
+    B jodel w15 5 11.5 s  e -21  cr -1.8  s -208.2  thr 0.29 de 0.00 dr -0.80 br 0.0 -0.80  tw 1 -76
+    B jodel w15 5 12.0 s  e -21  cr -1.8  s -208.2  thr 0.37 de 0.00 dr -0.80 br 0.0 -0.80  tw 1 -76
+    B jodel w15 5 12.5 s  e -20  cr -1.8  s -208.2  thr 0.44 de 0.00 dr -0.79 br 0.0 -0.80  tw 1 -76
+    B jodel w15 5 13.0 s  e -20  cr -1.8  s -208.2  thr 0.52 de 0.00 dr -0.78 br 0.0 -0.80  tw 1 -76
+    B jodel w15 5 13.5 s  e -19  cr -1.8  s -208.1  thr 0.59 de 0.00 dr -0.73 br 0.0 -0.65  tw 1 -76
+    B jodel w15 5 14.0 s  e -15  cr -1.9  s -208.1  thr 0.00 de 0.00 dr -0.60 br 0.0 -0.21  tw 1 -79
+    B jodel w15 5 14.5 s  e -12  cr -1.9  s -208.0  thr 0.53 de 0.00 dr -0.46 br 0.0 -0.14  tw 1 -73
+    B jodel HOME 6 0.0 s  e 176  cr -0.0  s -580.6  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B jodel HOME 6 0.5 s  e 176  cr -0.0  s -580.6  thr 0.28 de 0.00 dr 0.61 br 0.0 1.00  tw 0 18
+    B jodel HOME 6 1.0 s  e 176  cr -0.0  s -580.6  thr 0.36 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel HOME 6 1.5 s  e 176  cr -0.0  s -580.6  thr 0.44 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel HOME 6 2.0 s  e 176  cr -0.0  s -580.7  thr 0.51 de 0.00 dr 1.00 br 0.0 1.00  tw 0 36
+    B jodel HOME 6 2.5 s  e 170  cr -0.1  s -580.7  thr 0.58 de 0.00 dr 1.00 br 0.0 0.23  tw 1 76
+    B jodel HOME 6 3.0 s  e 155  cr -0.1  s -581.0  thr 0.47 de 0.00 dr 1.00 br 0.0 -0.80  tw 1 85
+    B jodel HOME 6 3.5 s  e 142  cr -0.1  s -581.1  thr 0.32 de 0.00 dr 1.00 br 0.0 -0.17  tw 1 79
+    B jodel HOME 6 4.0 s  e 130  cr -0.1  s -581.3  thr 0.17 de 0.00 dr 1.00 br 0.0 -0.30  tw 1 83
+    B jodel HOME 6 4.5 s  e 119  cr -0.1  s -581.4  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.16  tw 1 87
+    B jodel HOME 6 5.0 s  e 108  cr -0.1  s -581.4  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.10  tw 1 87
+    B jodel HOME 6 5.5 s  e 98  cr -0.1  s -581.5  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.07  tw 1 87
+    B jodel HOME 6 6.0 s  e 88  cr -0.0  s -581.6  thr 0.17 de 0.00 dr 1.00 br 0.0 -0.06  tw 1 86
+    B jodel HOME 6 6.5 s  e 78  cr 0.1  s -581.6  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.06  tw 1 83
+    B jodel HOME 6 7.0 s  e 68  cr 0.2  s -581.7  thr 0.17 de 0.00 dr 1.00 br 0.0 -0.07  tw 1 80
+    B jodel HOME 6 7.5 s  e 58  cr 0.4  s -581.7  thr 0.20 de 0.00 dr 1.00 br 0.0 -0.03  tw 1 77
+    B jodel HOME 6 8.0 s  e 48  cr 0.5  s -581.6  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.08  tw 1 77
+    B jodel HOME 6 8.5 s  e 38  cr 0.7  s -581.6  thr 0.20 de 0.00 dr 1.00 br 0.0 -0.05  tw 1 77
+    B jodel HOME 6 9.0 s  e 28  cr 0.9  s -581.4  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.06  tw 1 77
+    B jodel HOME 6 9.5 s  e 20  cr 1.0  s -581.3  thr 0.00 de 0.00 dr 0.80 br 0.3 0.19  tw 1 77
+    B jodel HOME 6 10.0 s  e 17  cr 1.0  s -581.3  thr 0.18 de 0.00 dr 0.67 br 0.0 0.44  tw 1 77
+    B jodel HOME 6 10.5 s  e 15  cr 1.0  s -581.3  thr 0.25 de 0.00 dr 0.57 br 0.0 0.37  tw 1 77
+    B jodel HOME 6 11.0 s  e 12  cr 1.1  s -581.2  thr 0.33 de 0.00 dr 0.46 br 0.0 0.15  tw 1 77
+    B jodel w3 7 0.0 s  e -175  cr 0.0  s -135.2  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B jodel w3 7 0.5 s  e -175  cr 0.0  s -135.2  thr 0.20 de 0.00 dr -0.61 br 0.0 -1.00  tw 0 -18
+    B jodel w3 7 1.0 s  e -175  cr 0.0  s -135.2  thr 0.28 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w3 7 1.5 s  e -175  cr 0.0  s -135.2  thr 0.35 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w3 7 2.0 s  e -175  cr 0.0  s -135.2  thr 0.43 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w3 7 2.5 s  e -175  cr 0.0  s -135.2  thr 0.50 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel w3 7 3.0 s  e -175  cr 0.0  s -135.2  thr 0.58 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -33
+    B jodel w3 7 3.5 s  e -171  cr 0.1  s -135.2  thr 0.65 de 0.00 dr -1.00 br 0.0 -0.44  tw 1 -78
+    B jodel w3 7 4.0 s  e -159  cr 0.1  s -135.5  thr 0.62 de 0.00 dr -1.00 br 0.0 0.41  tw 1 -72
+    B jodel w3 7 4.5 s  e -144  cr 0.0  s -135.9  thr 0.47 de 0.00 dr -1.00 br 0.0 0.71  tw 1 -75
+    B jodel w3 7 5.0 s  e -131  cr -0.1  s -136.0  thr 0.32 de 0.00 dr -1.00 br 0.0 0.27  tw 1 -77
+    B jodel w3 7 5.5 s  e -120  cr -0.2  s -136.2  thr 0.17 de 0.00 dr -1.00 br 0.0 0.23  tw 1 -77
+    B jodel w3 7 6.0 s  e -109  cr -0.3  s -136.4  thr 0.15 de 0.00 dr -1.00 br 0.0 0.10  tw 1 -77
+    B jodel w3 7 6.5 s  e -99  cr -0.5  s -136.5  thr 0.15 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -77
+    B jodel w3 7 7.0 s  e -89  cr -0.6  s -136.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.20  tw 1 -76
+    B jodel w3 7 7.5 s  e -79  cr -0.8  s -136.6  thr 0.19 de 0.00 dr -1.00 br 0.0 -0.08  tw 1 -77
+    B jodel w3 7 8.0 s  e -69  cr -1.0  s -136.6  thr 0.22 de 0.00 dr -1.00 br 0.0 0.09  tw 1 -77
+    B jodel w3 7 8.5 s  e -59  cr -1.2  s -136.6  thr 0.15 de 0.00 dr -1.00 br 0.0 0.06  tw 1 -77
+    B jodel w3 7 9.0 s  e -49  cr -1.4  s -136.6  thr 0.23 de 0.00 dr -1.00 br 0.0 0.05  tw 1 -77
+    B jodel w3 7 9.5 s  e -39  cr -1.5  s -136.5  thr 0.17 de 0.00 dr -1.00 br 0.0 0.04  tw 1 -77
+    B jodel w3 7 10.0 s  e -29  cr -1.7  s -136.4  thr 0.22 de 0.00 dr -1.00 br 0.0 -0.02  tw 1 -77
+    B jodel w3 7 10.5 s  e -21  cr -1.8  s -136.3  thr 0.00 de 0.00 dr -0.82 br 0.3 -0.05  tw 1 -77
+    B jodel w3 7 11.0 s  e -17  cr -1.8  s -136.3  thr 0.16 de 0.00 dr -0.67 br 0.0 -0.41  tw 1 -77
+    B jodel w3 7 11.5 s  e -14  cr -1.9  s -136.2  thr 0.24 de 0.00 dr -0.55 br 0.0 -0.23  tw 1 -76
+    B jodel w3 7 12.0 s  e -12  cr -1.9  s -136.2  thr 0.27 de 0.00 dr -0.45 br 0.0 -0.29  tw 1 -76
+    B jodel w15 8 0.0 s  e 175  cr -0.1  s -207.1  thr 0.34 de 0.00 dr 0.02 br 0.0 1.00  tw 0 1
+    B jodel w15 8 0.5 s  e 175  cr -0.1  s -207.1  thr 0.34 de 0.00 dr 0.61 br 0.0 1.00  tw 0 18
+    B jodel w15 8 1.0 s  e 175  cr -0.1  s -207.1  thr 0.41 de 0.00 dr 1.00 br 0.0 1.00  tw 0 29
+    B jodel w15 8 1.5 s  e 175  cr -0.1  s -207.1  thr 0.49 de 0.00 dr 1.00 br 0.0 1.00  tw 0 34
+    B jodel w15 8 2.0 s  e 174  cr -0.1  s -207.1  thr 0.56 de 0.00 dr 1.00 br 0.0 0.80  tw 1 75
+    B jodel w15 8 2.5 s  e 165  cr -0.1  s -207.3  thr 0.61 de 0.00 dr 1.00 br 0.0 -0.21  tw 1 79
+    B jodel w15 8 3.0 s  e 150  cr -0.1  s -207.4  thr 0.46 de 0.00 dr 1.00 br 0.0 -0.68  tw 1 88
+    B jodel w15 8 3.5 s  e 139  cr -0.1  s -207.6  thr 0.37 de 0.00 dr 1.00 br 0.0 0.04  tw 1 75
+    B jodel w15 8 4.0 s  e 127  cr -0.1  s -207.8  thr 0.27 de 0.00 dr 1.00 br 0.0 -0.27  tw 1 77
+    B jodel w15 8 4.5 s  e 116  cr 0.0  s -207.9  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.09  tw 1 78
+    B jodel w15 8 5.0 s  e 107  cr 0.2  s -208.0  thr 0.22 de 0.00 dr 1.00 br 0.0 0.03  tw 1 77
+    B jodel w15 8 5.5 s  e 97  cr 0.3  s -208.1  thr 0.28 de 0.00 dr 1.00 br 0.0 -0.06  tw 1 77
+    B jodel w15 8 6.0 s  e 87  cr 0.5  s -208.2  thr 0.19 de 0.00 dr 1.00 br 0.0 -0.02  tw 1 77
+    B jodel w15 8 6.5 s  e 78  cr 0.7  s -208.3  thr 0.26 de 0.00 dr 1.00 br 0.0 0.02  tw 1 77
+    B jodel w15 8 7.0 s  e 67  cr 0.8  s -208.3  thr 0.23 de 0.00 dr 1.00 br 0.0 -0.13  tw 1 77
+    B jodel w15 8 7.5 s  e 58  cr 1.0  s -208.3  thr 0.24 de 0.00 dr 1.00 br 0.0 0.04  tw 1 77
+    B jodel w15 8 8.0 s  e 48  cr 1.2  s -208.2  thr 0.29 de 0.00 dr 1.00 br 0.0 -0.07  tw 1 77
+    B jodel w15 8 8.5 s  e 38  cr 1.4  s -208.1  thr 0.15 de 0.00 dr 1.00 br 0.0 -0.06  tw 1 76
+    B jodel w15 8 9.0 s  e 30  cr 1.5  s -208.0  thr 0.23 de 0.00 dr 1.00 br 0.0 0.13  tw 1 77
+    B jodel w15 8 9.5 s  e 22  cr 1.6  s -207.9  thr 0.00 de 0.00 dr 0.85 br 0.3 0.12  tw 1 77
+    B jodel w15 8 10.0 s  e 18  cr 1.7  s -207.9  thr 0.15 de 0.00 dr 0.69 br 0.0 0.41  tw 1 77
+    B jodel w15 8 10.5 s  e 15  cr 1.7  s -207.8  thr 0.23 de 0.00 dr 0.58 br 0.0 0.33  tw 1 77
+    B jodel w15 8 11.0 s  e 12  cr 1.7  s -207.8  thr 0.24 de 0.00 dr 0.45 br 0.0 0.12  tw 1 77
+    B jodel HOME 9 0.0 s  e -175  cr 0.1  s -580.6  thr 0.34 de 0.00 dr -0.02 br 0.0 -1.00  tw 0 -1
+    B jodel HOME 9 0.5 s  e -175  cr 0.1  s -580.6  thr 0.27 de 0.00 dr -0.61 br 0.0 -1.00  tw 0 -18
+    B jodel HOME 9 1.0 s  e -174  cr 0.1  s -580.6  thr 0.34 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 9 1.5 s  e -174  cr 0.1  s -580.6  thr 0.42 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 9 2.0 s  e -174  cr 0.1  s -580.6  thr 0.50 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 9 2.5 s  e -174  cr 0.1  s -580.6  thr 0.57 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 9 3.0 s  e -174  cr 0.1  s -580.6  thr 0.64 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 9 3.5 s  e -174  cr 0.1  s -580.6  thr 0.72 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -29
+    B jodel HOME 9 4.0 s  e -174  cr 0.1  s -580.6  thr 0.75 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -33
+    B jodel HOME 9 4.5 s  e -174  cr 0.1  s -580.7  thr 0.75 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -33
+    B jodel HOME 9 5.0 s  e -173  cr 0.1  s -580.7  thr 0.75 de 0.00 dr -1.00 br 0.0 -1.00  tw 0 -33
+    B jodel HOME 9 5.5 s  e -170  cr 0.1  s -580.7  thr 0.75 de 0.00 dr -1.00 br 0.0 -0.67  tw 1 -78
+    B jodel HOME 9 6.0 s  e -161  cr 0.1  s -580.9  thr 0.73 de 0.00 dr -1.00 br 0.0 0.12  tw 1 -74
+    B jodel HOME 9 6.5 s  e -149  cr 0.1  s -581.2  thr 0.58 de 0.00 dr -1.00 br 0.0 0.35  tw 1 -73
+    B jodel HOME 9 7.0 s  e -137  cr -0.0  s -581.4  thr 0.43 de 0.00 dr -1.00 br 0.0 0.20  tw 1 -73
+    B jodel HOME 9 7.5 s  e -127  cr -0.2  s -581.7  thr 0.28 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -72
+    B jodel HOME 9 8.0 s  e -117  cr -0.3  s -581.9  thr 0.31 de 0.00 dr -1.00 br 0.0 0.03  tw 1 -70
+    B jodel HOME 9 8.5 s  e -107  cr -0.6  s -582.0  thr 0.31 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -68
+    B jodel HOME 9 9.0 s  e -97  cr -0.9  s -582.2  thr 0.16 de 0.00 dr -1.00 br 0.0 0.06  tw 1 -68
+    B jodel HOME 9 9.5 s  e -87  cr -1.2  s -582.2  thr 0.24 de 0.00 dr -1.00 br 0.0 0.03  tw 1 -68
+    B jodel HOME 9 10.0 s  e -77  cr -1.5  s -582.3  thr 0.19 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -68
+    B jodel HOME 9 10.5 s  e -67  cr -1.8  s -582.3  thr 0.19 de 0.00 dr -1.00 br 0.0 0.03  tw 1 -68
+    B jodel HOME 9 11.0 s  e -57  cr -2.1  s -582.2  thr 0.22 de 0.00 dr -1.00 br 0.0 0.07  tw 1 -68
+    B jodel HOME 9 11.5 s  e -47  cr -2.4  s -582.1  thr 0.15 de 0.00 dr -1.00 br 0.0 0.08  tw 1 -69
+    B jodel HOME 9 12.0 s  e -37  cr -2.6  s -581.9  thr 0.15 de 0.00 dr -1.00 br 0.0 0.09  tw 1 -72
+    B jodel HOME 9 12.5 s  e -26  cr -2.8  s -581.8  thr 0.15 de 0.00 dr -1.00 br 0.0 0.12  tw 1 -76
+    B jodel HOME 9 13.0 s  e -19  cr -2.9  s -581.7  thr 0.00 de 0.00 dr -0.74 br 0.3 -0.20  tw 1 -76
+    B jodel HOME 9 13.5 s  e -15  cr -2.9  s -581.6  thr 0.16 de 0.00 dr -0.60 br 0.0 -0.31  tw 1 -77
+    B jodel HOME 9 14.0 s  e -12  cr -2.9  s -581.6  thr 0.00 de 0.00 dr -0.47 br 0.0 -0.12  tw 1 -78
+       B jodel HOME right: round in 11.2 s, 1.1 m
+       B jodel w3 left: round in 12.2 s, 2.2 m
+       B jodel w15 right: round in 11.0 s, 1.9 m
+       B jodel HOME left: round in 13.8 s, 3.2 m
+       B jodel w3 right: round in 11.3 s, 1.6 m
+       B jodel w15 left: round in 14.6 s, 2.1 m
+       B jodel HOME right: round in 11.1 s, 1.2 m
+       B jodel w3 left: round in 12.1 s, 2.2 m
+       B jodel w15 right: round in 11.0 s, 1.9 m
+       B jodel HOME left: round in 14.1 s, 3.2 m
+  ok   B jodel: 10 of 10 turns on the spot, within 6.0 m of where it stood  (10 of 10; worst 3.2 m; left 5/5, right 5/5)
+  ok   B jodel: no damage in the turns
+  ok   B jodel: both ways round were flown
+GATE TDLINE: PASS
+===== EXIT 0 2026-12-10T06:40:36Z

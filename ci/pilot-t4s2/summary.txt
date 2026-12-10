@@ -2,4 +2,5 @@ dc3 PASS
 pc6 PASS
 spitfire PASS
 cub PASS
-jodel RUNNING
+jodel PASS
+stearman RUNNING
