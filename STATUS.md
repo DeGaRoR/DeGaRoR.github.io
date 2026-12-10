@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T06:55:09Z)
+# WORKER-3 status (2026-12-10T07:01:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -150,6 +150,12 @@ afb39-pave-m next.
   - c172_w20_b: still never departs ("not lined up with a run ahead (914 m, 34.6 m off)" x3, taxi-lost at 957 s, 51.2 m from the stand).
   Pacific tally on 0119c79b8: 2 at the stand (cub_b, jodel_b 1.3 m), cub_a 32.6 m, jodel_a 368.3 m (taxi-timeout), both c172 never take off. Step 2 (9 flights) running.
 [06:55Z] * World · map reds: afb39-taxi3 step 2: cub_w14_stand and c172_w14_stand both stop at once, exit 1, {"error":"--taxi-in: w14 has no stand"}. Kept as results (logs pushed); the rest of step 2 goes on.
+[07:01Z] * World · map reds: afb39-taxi3 step 2 pushed.
+  - cub_tw_ski / cub_HOME_a / cub_HOME_b: at the stand, 2.0 / 1.1 / 1.1 m.
+  - cub_w11: rejected-takeoff at 11.1 s ("will not reach Vr: 0.77 m/s^2 needs 78 m more, 127 m left"), as in afb39-taxi.
+  - cub_w11_stand, cub_w14_stand, c172_w14_stand: exit 1 at once, "--taxi-in: w11/w14 has no stand".
+  - cub_w22_floats AND the cub_SEA_floats control: both rejected-takeoff at 40 s, "stuck on the hump at V=0.0 ... cannot push the hull onto the step" - same at SEA, so not w22-specific.
+  Step 3 (the two w11 flights on master d56dcfafc) running; cub_w11_stand_master will likely hit the same "no stand" error.
 
 ## Running now
 afb39-taxi3
