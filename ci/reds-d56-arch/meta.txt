@@ -10,3 +10,5 @@ step 1 exit: 1 04:54:09
 out: claude/ci-results-reds-d56-arch (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=ls4
 step 2 exit: 1 04:55:05
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=caravan
+step 3 exit: 1 05:00:04

@@ -6,3 +6,7 @@
              98.6 s  in-the-water  under the water at t=99 s — the flight is over
     1 archetypes flown, 0 skipped with reasons (the backlog above)
   GATE ARCHETYPES: FAIL (1)
+## step 3/5: cd flyDiy && node --max-old-space-size=4096 tools/_arch_check.js --only=caravan   [exit 1]
+             516 s  go-around  unstabilised approach at 16 m: 17 m off the centreline (attempt 2)
+    1 archetypes flown, 0 skipped with reasons (the backlog above)
+  GATE ARCHETYPES: FAIL (2)
