@@ -235,3 +235,14 @@ wall            2082.8 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ##### step 1 exit: 1
+##### step 2/3: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=$(($(nproc)-1)) --only=ROUNDTRIP,MISSIONFEAS
+[run_gates] 0/2 jobs done · running ROUNDTRIP 30 s, MISSIONFEAS 30 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 60 s, MISSIONFEAS 60 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 90 s, MISSIONFEAS 90 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 120 s, MISSIONFEAS 120 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 150 s, MISSIONFEAS 150 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 180 s, MISSIONFEAS 180 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 210 s, MISSIONFEAS 210 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 240 s, MISSIONFEAS 240 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 270 s, MISSIONFEAS 270 s
+[run_gates] 0/2 jobs done · running ROUNDTRIP 300 s, MISSIONFEAS 300 s
