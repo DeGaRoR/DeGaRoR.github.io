@@ -18,6 +18,20 @@ GATE CITYCOOK: PASS
 GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
 GATE NAMES: PASS
 GATE BUILT: PASS
+=== CMD 2026-12-10T05:09:07Z: [ -f ci/afb39-r3/STOPPED.txt ] && { echo "skipped: step 1 stopped ($(cat ci/afb39-r3/STOPPED.txt))"; exit 0; }; cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=CONTRACTS,SCENERYED,STORAGE,GAMEPREM,STAGES,WORLD,SITE,STAND,FLEET ; echo '=== _storage_check.js --selftest'; node tools/_storage_check.js --selftest; echo "=== _storage_check exit=$?" ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh afb39-r3
+GATE STAND
+GATE STAND: PASS
+GATE FLEET: PASS
+GATE SITE: PASS
+  ! 20b ...and with Metlakatla put back under 2500 ms (3163 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (1)
+GATE GAMEPREM: PASS
+GATE STORAGE: PASS
+GATE CONTRACTS: PASS
+GATE STAGES
+GATE STAGES: PASS
+GATE WORLD: PASS
+GATE STORAGE selftest: PASS (14 of 14 caught)
 
 # parsed table (ID STATUS | first failing line)
 MAPBAKE PASS
@@ -30,6 +44,17 @@ TOWNKIT PASS
 CITYCOOK PASS
 NAMES PASS
 BUILT PASS
+STAND PASS
+FLEET PASS
+SITE PASS
+SCENERYED FAIL (1) | ! 20b ...and with Metlakatla put back under 2500 ms (3163 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GAMEPREM PASS
+STORAGE PASS
+CONTRACTS PASS
+STAGES PASS
+WORLD PASS
 === CMD exit=0 2026-12-10T04:37:13Z
 === CMD exit=0 2026-12-10T05:00:27Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T05:09:07Z
 BATTERY: FAIL — never deliver red.
