@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-10 11:36Z
+# WORKER-2 status, 2026-12-10 11:37Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **pilot-t4p9**, started 09:28Z: STEP 1, the short strips (no verdict of their own; one line per take-off, as printed):; STEP 2, TDLINE per plane (from its own GATE line):
 - **perf-blocks-4**, started 10:11Z: COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 p
 - **plaintufts4**, started 11:02Z: BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS
 - **fleet-power-node**, started 11:36Z
@@ -48,6 +47,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | petrel-load | 10:02 | end | _scratch_petrel_load.js exit 0 (a scratch script, no GATE line); complete: JOB END petrelload seen |
 | fleet-cards-3 step 1 | 10:17 | end |  |
 | fleet-beaver-rest | 09:34 | end | _scratch_beaver_rest.js exit 0 (a scratch script, no GATE line) |
+| pilot-t4p9 | 11:36 | end | STEP 1, the short strips (no verdict of their own; one line per take-off, as printed):; STEP 2, TDLINE per plane (from its own GATE line): |
 | ws181b-2 | 09:28 | end | build: a5107cf75 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST SKIPPED  (World · water: to be asked for on the final tree) |
 | glloss4 | 10:14 | end | GLLOSS FAIL (1); BUILT PASS; COMMITHYGIENE PASS; PAGERIG PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; CARDS FAIL; BETA FAIL; UISMOKE PASS; STORAGE PASS |
 | coverblack2 | 09:55 | end | BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; STAND PASS; COVER: FAIL (11); COVER: PASS; FRAMECOST FAIL  FAIL cub: the page booted, rolled out and rendered its views  (exit null: ); FRAMECOST FAIL  FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) |
