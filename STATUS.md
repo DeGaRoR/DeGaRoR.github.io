@@ -21,10 +21,11 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - garage-cert-reload (A0 REDS for Garage): side job in wt-freight right after reds-certkeys-fri (pages up to 8 GB); push after 'first reload' and at the end; limit 90 min
 - perf-blocks-9 (Perf Lead, cover fix; by 16:15Z): ROUNDTRIP + DMGSCAR (60 min) side by side in wt-gis on cb137a265; push after each
 - ORDER (A0 Integration, ~14:40Z; credits until Sat 18:00Z): run ONLY (1) Assist + Perf Lead landing jobs (2) Pilot's taxi-4 set on 276b2d919 (3) Garage, rocks & ground, Planes' Archaeopteryx tow fix for Friday. Everything else PAUSED (kept, not started).
-- PAUSED (runners kept in the scratchpad, restartable): bench-sweep, fleet-cards-4, fleet-glass-roles, fleet-page-1, fleet-page-1b, fleet-save-2, fleet-stand-2, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
+- PAUSED (runners kept in the scratchpad, restartable): bench-sweep, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
 - garage-instant-sit-4, garage-open-order-red: CANCELLED by Garage before they started (instant-sit-4 was held, nothing run)
 - pilot-t11-b (Pilot, taxi-4 set, final; needed Fri 08:00Z): side job in wt-b2, starts when perf-blocks-9 and garage-cert-reload end; 3 batches, push after each
 - plaintufts4 part 4 (rocks & ground): after pilot-t11-b
+- fleet-page-1, fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started (fleet-page-1's 11:48Z START was only the runner line; it stayed held)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -33,6 +34,12 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| fleet-glass-roles 14:40:33 |  | dropped |  |
+| fleet-cards-4 14:40:33 |  | dropped |  |
+| fleet-save-2 14:40:33 |  | dropped |  |
+| fleet-stand-2 14:40:33 |  | dropped |  |
+| fleet-page-1b 14:40:33 |  | dropped |  |
+| fleet-page-1 14:40:33 |  | dropped |  |
 | garage-open-order-red 14:40:23 |  | dropped |  |
 | garage-instant-sit-4 14:40:23 |  | dropped |  |
 | a0-163a | 14:22 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; STOL PASS; _arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0 |
