@@ -27,3 +27,5 @@ GATE PREMCOOK
   FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
 GATE PREMCOOK: FAIL
 GATE PARKED: PASS
+
+## STOPPED at 14:40:59Z after afb39-fc2 step 4: map reds and A0 paused Pacific to save credits. Batches b, c, d (PREMISES..MAPBAKE, TAKEOFF..DESTTO, CONTACT..STAGES on 969b4ead3) never ran.
