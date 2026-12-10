@@ -1,0 +1,13 @@
+C172-alike (rule tail) w20 {"wind":{"base":[2,0,3.4],"gust":0,"refH":10}} · normal
+  TAXI@0 STOP@323.4 HOLD@323.4 DEPART@325.4 TAXI@325.5 STOP@657.5 HOLD@657.5 DEPART@659.5 TAXI@659.5 STOP@991.6 HOLD@991.6 DEPART@993.6 TAXI@993.6
+  control reversals /min (da dr de): taxi 0.1 0.6 0
+  taxi in: NOT TAKEN, 34.4 m from the stand
+  ! 323.4s taxi-timeout: the route took 323 s — stopping where it is
+  ! 325.5s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again
+  ! 600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky
+  ! 657.5s taxi-timeout: the route took 332 s — stopping where it is
+  ! 659.5s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again
+  ! 991.6s taxi-timeout: the route took 332 s — stopping where it is
+  ! 993.6s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again
+  gave-up at 1200 s (1924 s wall)
+{"key":"c172","name":"C172-alike","from":"w20","to":"w20","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":{"wind":{"base":[2,0,3.4],"gust":0,"refH":10}},"day":"2026-06-21 10:00:00 AKDT","outcome":"gave-up","phase":"TAXI","t":1200,"phases":["TAXI@0","STOP@323.4","HOLD@323.4","DEPART@325.4","TAXI@325.5","STOP@657.5","HOLD@657.5","DEPART@659.5","TAXI@659.5","STOP@991.6","HOLD@991.6","DEPART@993.6","TAXI@993.6"],"goArounds":0,"verdicts":["323.4s taxi-timeout: the route took 323 s — stopping where it is","325.5s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again","600s gave-up: still in TAXI at t=600 s — out of patience, not out of sky","657.5s taxi-timeout: the route took 332 s — stopping where it is","659.5s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again","991.6s taxi-timeout: the route took 332 s — stopping where it is","993.6s replan: not lined up with a run ahead (480 m, 34.6 m off) — planning the departure again"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":{"went":false,"off":34.4},"stab":null,"landing":null,"activity":{"taxi":{"s":1200,"da":0.1,"dr":0.6,"de":0}},"rollout":null,"Vs":25.1,"VsLanding":20.7,"VAppr":26.9,"appr":null,"dep":null,"circuit":null,"mass":996,"sheet":{"Vs":24.4,"Vs0":20.73,"Vref":26.94,"Vrot":24.8,"Vx":30.1,"Vy":34.6,"Vbg":36.72,"Vms":27.91,"Vcruise":53.6,"climbMax":4.01,"sinkMin":2.8,"LDbest":11.49,"TORun":309,"LDGrun":219.49,"mass":995.62},"tecs":true,"path":true,"wall":1924,"csv":"/tmp/claude-0/s/289104190658/scratchpad/ci/afb39-taxi3/flights/c172_w20_a.csv"}
