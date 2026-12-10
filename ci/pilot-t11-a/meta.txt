@@ -1,0 +1,9 @@
+job pilot-t11-a
+ref 276b2d919859f97d6105413b5a2f234b347ca781 -> 276b2d919859f97d6105413b5a2f234b347ca781
+start 2026-12-10T14:51:56Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pilot-t11-a
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=3 --only=LINEUP,TAKEOFF ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-a
+cd flyDiy && D=$(mktemp -d) && export D && printf '%s\n' '_tour_check.js 0/4' '_destto_check.js 1/3' '_destto_check.js 2/3' '_tour_check.js 1/4' '_tour_check.js 2/4' '_destto_check.js 0/3' '_tour_check.js 3/4' | xargs -P 3 -L 1 sh -c 'f=$D/$0.$(echo $1 | tr / _).log; node --max-old-space-size=4096 tools/$0 --shard=$1 --show > $f 2>&1; echo "SHARD-EXIT $0 $1 $?" >> $f'; for f in $D/*.log; do echo "##### $(basename $f)"; cat $f; done ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-a

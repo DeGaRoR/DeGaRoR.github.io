@@ -1,0 +1,54 @@
+=== CMD 2026-12-10T14:51:56Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=3 --only=LINEUP,TAKEOFF ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-a
+[run_gates] 0/2 jobs done · running TAKEOFF 30 s, LINEUP 30 s
+[run_gates] 0/2 jobs done · running TAKEOFF 60 s, LINEUP 60 s
+[run_gates] 0/2 jobs done · running TAKEOFF 90 s, LINEUP 90 s
+[run_gates] 0/2 jobs done · running TAKEOFF 120 s, LINEUP 120 s
+[run_gates] 0/2 jobs done · running TAKEOFF 150 s, LINEUP 150 s
+[run_gates] 0/2 jobs done · running TAKEOFF 180 s, LINEUP 180 s
+[run_gates] 0/2 jobs done · running TAKEOFF 210 s, LINEUP 210 s
+[run_gates] 0/2 jobs done · running TAKEOFF 240 s, LINEUP 240 s
+[run_gates] 0/2 jobs done · running TAKEOFF 270 s, LINEUP 270 s
+[run_gates] 0/2 jobs done · running TAKEOFF 300 s, LINEUP 300 s
+[run_gates] 0/2 jobs done · running TAKEOFF 330 s, LINEUP 330 s
+[run_gates] 0/2 jobs done · running TAKEOFF 360 s, LINEUP 360 s
+[run_gates] 0/2 jobs done · running TAKEOFF 390 s, LINEUP 390 s
+[run_gates] 0/2 jobs done · running TAKEOFF 420 s, LINEUP 420 s
+[run_gates] 0/2 jobs done · running TAKEOFF 450 s, LINEUP 450 s
+[run_gates] 0/2 jobs done · running TAKEOFF 480 s, LINEUP 480 s
+[run_gates] 0/2 jobs done · running TAKEOFF 511 s, LINEUP 510 s
+[run_gates] 0/2 jobs done · running TAKEOFF 541 s, LINEUP 541 s
+[run_gates] 0/2 jobs done · running TAKEOFF 571 s, LINEUP 571 s
+[run_gates] 0/2 jobs done · running TAKEOFF 601 s, LINEUP 601 s
+[run_gates] 0/2 jobs done · running TAKEOFF 631 s, LINEUP 631 s
+[run_gates] 0/2 jobs done · running TAKEOFF 661 s, LINEUP 661 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 40.9 s CPU, 40.8 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 19.7 s; max |cross| 1.9 m, past an end -5.6 m, off the surface 5.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 5.5 s, -5.6 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 1/2 jobs done · running LINEUP 691 s
+[run_gates] 1/2 jobs done · running LINEUP 721 s
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 244 s
+GATE LINEUP: FAIL (3)
+(exit code 1)
+
+──────── summary ────────
+TAKEOFF   FAIL   676.5 s
+LINEUP    FAIL   738.5 s
+total           1415.0 s
+wall             738.5 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.

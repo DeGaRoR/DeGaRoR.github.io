@@ -1,0 +1,13 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-10T14:51:56Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=3 --only=LINEUP,TAKEOFF ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh pilot-t11-a
+  FAIL turn-around (cub, East Point): never off the strip — 5.5 s, -5.6 m past an end
+GATE TAKEOFF: FAIL
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 244 s
+GATE LINEUP: FAIL (3)
+
+# parsed table (ID STATUS | first failing line)
+TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 5.5 s, -5.6 m past an end
+LINEUP FAIL (3) | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+BATTERY: FAIL — never deliver red.
