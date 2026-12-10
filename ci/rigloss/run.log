@@ -62,3 +62,16 @@ total              1.1 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-10T08:40:20Z
+===== 3/3 2026-12-10T08:40:22Z BUILT
+=== BUILT ===
+fresh build b7e53ed515b8 (490 named inputs) in /tmp/flydiy-built-AOukuH
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 28edc6d5f6's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS    11.3 s
+total             11.3 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-10T08:40:34Z
