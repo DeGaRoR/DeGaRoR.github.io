@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T10:10:32Z)
+# WORKER-3 status (2026-12-10T10:12:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -171,6 +171,7 @@ afb39-pave-m next.
 [09:28Z] * Planes · seaplanes: float-tow (d205ed2c4) then float-chooser (18e69c091) queued at the end, tow first as asked; whole logs pushed.
 [09:39Z] * World · map reds: afb39-r4 step 1 DONE and pushed 09:39Z: all 7 cooks/builds exit 0. changed.txt: 6 added, 8 modified, 6 deleted; 8 cooked files under ci/afb39-r4/tree/ (on origin); 7 build outputs listed as "built: not copied". Step 2 (6 Pacific flights, c172 first) running.
 [10:10Z] * Perf Lead: perf-row25-2 had already FINISHED and been pushed at 09:27Z (attempt 2 complete, ROW25B_DONE), so there was nothing left to stop. JOB perf-same-4 (1ef43fb67, no build) started at once, beside afb39-r4's flights (perf first; no quiet machine needed, no timing in it); same4.txt + summary.txt with the exit code to claude/ci-results-perf-same-4.
+[10:12Z] * Perf Lead: perf-same-4 DONE, pushed 10:12Z. Exit 0; all 4 lines "480 ring frames, 0 differ" (steps 0.02 / 0.3 ms at 25 and 40 m/s), every count equal on both files, NaN births 0 0.
 
 ## Running now
 afb39-r4
