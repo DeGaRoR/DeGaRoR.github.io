@@ -1,12 +1,4 @@
-08:16:39 (seen within 5 s) ROUND 1 grow load 1.60
-08:19:04 (seen within 5 s) ROUND 1 grow3 load 1.39
-08:21:15 (seen within 5 s) ROUND 1 m152 load 1.22
-08:23:05 (seen within 5 s) ROUND 2 grow3 load 1.17
-08:24:51 (seen within 5 s) ROUND 2 m152 load 1.12
-08:26:36 (seen within 5 s) ROUND 2 grow load 1.08
-08:28:16 (seen within 5 s) ROUND 3 m152 load 1.12
-08:29:51 (seen within 5 s) ROUND 3 grow load 1.13
-08:31:37 (seen within 5 s) ROUND 3 grow3 load 1.08
-08:33:12 (seen within 5 s) ROUND 4 grow load 1.10
-08:34:44 (seen within 5 s) ROUND 4 grow3 load 1.28
-08:36:25 (seen within 5 s) ROUND 4 m152 load 1.17
+08:42:23 (seen within 5 s) ROUND 1 grow load 1.68
+08:45:29 (seen within 5 s) ROUND 1 grow3 load 1.03
+08:48:30 (seen within 5 s) ROUND 1 m152 load 0.97
+08:51:30 (seen within 5 s) ROUND 2 grow3 load 1.39

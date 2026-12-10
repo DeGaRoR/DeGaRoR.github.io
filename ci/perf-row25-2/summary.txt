@@ -1,1 +1,2 @@
-perf-row25-2 attempt 1: CUT by a container restart at ~08:38Z (12 runs complete, round 5's first had started; no ROW25B_DONE, no comparison). Kept as row25b_cut1.txt. The new container has a different CPU (2.10 GHz vs 2.30 GHz), so the full row is being run again from round 1; do not mix the two attempts' timings.
+row25b start: 2026-12-10T08:16:39Z
+row25b start: 2026-12-10T08:42:23Z

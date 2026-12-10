@@ -9,3 +9,12 @@ node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pl_wrap2.sh
 out: claude/ci-results-perf-row25-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 note: attempt 1 (08:16:27Z, Intel Xeon @ 2.30GHz) was CUT by a container restart at ~08:38Z after 12 complete runs + round 5's first started (row25b_cut1.txt, rounds_clock_cut1.txt, others_cut1.txt). The restarted container is a different CPU (Intel Xeon @ 2.10GHz), so the whole row is run again from round 1, alone.
+attempt 2 (after the restart) cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
+held: Pilot's pilot-taxi4-c-x paused between its batch 2 and batch 3
+job: perf-row25-2
+ref: 3a26480aaea9c52d8d914930fdd96e2d486d2128
+sha: 3a26480aaea9c52d8d914930fdd96e2d486d2128
+start: 2026-12-10T08:42:23Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pl_wrap2.sh
