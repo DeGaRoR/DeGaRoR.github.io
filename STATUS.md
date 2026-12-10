@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T04:53:36Z)
+# WORKER-3 status (2026-12-10T05:01:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -124,15 +124,17 @@ Alive. This worker cannot message sessions back: this file and the result branch
 [04:39Z] pilot-thu2-b3-m: SKIPPED at 04:39Z, claude/ci-results-pilot-thu2-b-m exists on origin (4694d239b); nothing run.
 - Pilot (04:39Z): pilot-thu2-b3-m SKIPPED: claude/ci-results-pilot-thu2-b-m exists on origin (set b already done).
 [04:53Z] A0 REDS: reds-quad-pair DONE, pushed with all 13 files of /tmp/pair_out under ci/reds-quad-pair/pair_out/ (4 csv, 4 json, 4 log, sesqui_joined.json). Script exit 0, no ERROR line. (meta "exit: 1" is the steps wrapper's last test, not the script.) PLANE sesqui joined: bankLim 0.4 bankSlew 0.149 tau 5.369 l1T 4.230. calm expert: base and fix both completed (449.7 / 449.4 s, 0 go-arounds). wind expert: base and fix both rejected-takeoff at 25.6 s. reds-d56-arch started 04:53Z.
+[05:01Z] * World · map reds: JOB afb39-pave-m (d56dcfafc, build, pave_near.js saved in my scratchpad, output ci/afb39-pave-m/pave_near.txt, nothing committed) queued right after reds-d56-arch (running, not stopped) and ahead of reds-d56-3, per A0's rule for afb39 jobs.
 
 ## Running now
 reds-d56-arch
 
 ## Queue, in run order
-1. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-2. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
-3. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
-4. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
+1. afb39-pave-m - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc), build
+2. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
+3. garage-livery10-pack - 3ee806f576fad8eb4738ac67a4235b23acf2db66 (3ee806f57)
+4. deform-damp4-1 - ce13b6e6db6dc4d40f24f72d298ea61f00c9b8c0 (ce13b6e6d), build
+5. master-node-e2795-sk3of3, the remaining 107 gates, 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
