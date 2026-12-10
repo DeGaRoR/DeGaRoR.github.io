@@ -1445,3 +1445,219 @@ total           1100.8 s
 wall             960.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-10T14:21:21Z
+=== CMD 2026-12-10T14:21:21Z: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=WINCH,TRAILER,GEOPARITY,JOINPARITY,DERIVED ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh archaeo-a-b2
+[run_gates] 0/5 jobs done · running DERIVED 30 s, WINCH 30 s
+[run_gates] 0/5 jobs done · running DERIVED 60 s, WINCH 60 s
+[run_gates] 0/5 jobs done · running DERIVED 90 s, WINCH 90 s
+[run_gates] 0/5 jobs done · running DERIVED 120 s, WINCH 120 s
+[run_gates] 0/5 jobs done · running DERIVED 150 s, WINCH 150 s
+[run_gates] 0/5 jobs done · running DERIVED 180 s, WINCH 180 s
+[run_gates] 0/5 jobs done · running DERIVED 210 s, WINCH 210 s
+[run_gates] 0/5 jobs done · running DERIVED 240 s, WINCH 240 s
+[run_gates] 0/5 jobs done · running DERIVED 270 s, WINCH 270 s
+[run_gates] 0/5 jobs done · running DERIVED 300 s, WINCH 300 s
+[run_gates] 0/5 jobs done · running DERIVED 330 s, WINCH 330 s
+[run_gates] 0/5 jobs done · running DERIVED 360 s, WINCH 360 s
+[run_gates] 1/5 jobs done · running DERIVED 390 s, TRAILER 19 s
+[run_gates] 1/5 jobs done · running DERIVED 420 s, TRAILER 49 s
+[run_gates] 1/5 jobs done · running DERIVED 450 s, TRAILER 79 s
+[run_gates] 1/5 jobs done · running DERIVED 480 s, TRAILER 109 s
+[run_gates] 1/5 jobs done · running DERIVED 510 s, TRAILER 139 s
+[run_gates] 1/5 jobs done · running DERIVED 541 s, TRAILER 169 s
+[run_gates] 1/5 jobs done · running DERIVED 571 s, TRAILER 199 s
+[run_gates] 1/5 jobs done · running DERIVED 601 s, TRAILER 229 s
+[run_gates] 1/5 jobs done · running DERIVED 631 s, TRAILER 259 s
+[run_gates] 1/5 jobs done · running DERIVED 661 s, TRAILER 289 s
+[run_gates] 1/5 jobs done · running DERIVED 691 s, TRAILER 319 s
+=== TRAILER ===
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 251 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 208 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 2588 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 189 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 89 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 16 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.3 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: PASS
+=== WINCH ===
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+[run_gates] 2/5 jobs done · running DERIVED 721 s, JOINPARITY 7 s
+[run_gates] 2/5 jobs done · running DERIVED 751 s, JOINPARITY 37 s
+[run_gates] 2/5 jobs done · running DERIVED 781 s, JOINPARITY 67 s
+[run_gates] 2/5 jobs done · running DERIVED 811 s, JOINPARITY 97 s
+[run_gates] 2/5 jobs done · running DERIVED 841 s, JOINPARITY 127 s
+[run_gates] 3/5 jobs done · running DERIVED 871 s, GEOPARITY 19 s
+[run_gates] 3/5 jobs done · running DERIVED 901 s, GEOPARITY 50 s
+[run_gates] 4/5 jobs done · running DERIVED 931 s
+[run_gates] 4/5 jobs done · running DERIVED 961 s
+[run_gates] 4/5 jobs done · running DERIVED 991 s
+[run_gates] 4/5 jobs done · running DERIVED 1021 s
+[run_gates] 4/5 jobs done · running DERIVED 1051 s
+[run_gates] 4/5 jobs done · running DERIVED 1081 s
+[run_gates] 4/5 jobs done · running DERIVED 1111 s
+[run_gates] 4/5 jobs done · running DERIVED 1141 s
+[run_gates] 4/5 jobs done · running DERIVED 1171 s
+[run_gates] 4/5 jobs done · running DERIVED 1201 s
+[run_gates] 4/5 jobs done · running DERIVED 1231 s
+[run_gates] 4/5 jobs done · running DERIVED 1261 s
+[run_gates] 4/5 jobs done · running DERIVED 1291 s
+[run_gates] 4/5 jobs done · running DERIVED 1321 s
+[run_gates] 4/5 jobs done · running DERIVED 1351 s
+[run_gates] 4/5 jobs done · running DERIVED 1381 s
+[run_gates] 4/5 jobs done · running DERIVED 1411 s
+[run_gates] 4/5 jobs done · running DERIVED 1441 s
+[run_gates] 4/5 jobs done · running DERIVED 1471 s
+[run_gates] 4/5 jobs done · running DERIVED 1501 s
+[run_gates] 4/5 jobs done · running DERIVED 1531 s
+[run_gates] 4/5 jobs done · running DERIVED 1561 s
+[run_gates] 4/5 jobs done · running DERIVED 1592 s
+[run_gates] 4/5 jobs done · running DERIVED 1622 s
+[run_gates] 4/5 jobs done · running DERIVED 1652 s
+[run_gates] 4/5 jobs done · running DERIVED 1682 s
+[run_gates] 4/5 jobs done · running DERIVED 1712 s
+[run_gates] 4/5 jobs done · running DERIVED 1742 s
+[run_gates] 4/5 jobs done · running DERIVED 1772 s
+=== DERIVED ===
+GATE DERIVED: 42 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (244 s)
+  list:2 not loaded in the page (the spec on the stand did not change): a fresh boot
+  == list:2 Jodel D112  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (382 s)
+  list:8 not loaded in the page (the spec on the stand did not change): a fresh boot
+  == list:8 Chinook  (boot)  derived reads on: none
+     called in one plain build: derived 0, over 1
+     the stand   objects 431/431  same  layers that read every row: on [access], off [crew access]
+     wgSpan     -> 24.2     objects 431/431  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 431/431  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 431/431  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 431/431  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (583 s)
+  list:9 not loaded in the page (the spec on the stand did not change): a fresh boot
+  == list:9 Stearman-alike  (boot)  derived reads on: none
+     neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (339 s)
+  list:10 not loaded in the page (the spec on the stand did not change): a fresh boot
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== GEOPARITY ===
+GEOPARITY - every flown strip against the drawn sheet at its station
+  tolerance: mean |dx| 0.05 m (fin 0.05), mean |dh| 0.03 m, worst |dx| 0.15 m, worst |dh| 0.05 m
+  ok     cub: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.046/+0.157
+  ok     cub: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.184
+  ok     jodel: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+  ok     cessna: the surfaces - fin 1.49 m2 (rudder 0.45), stab 3.18 m2 (elevator 0.47): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.015/-0.008 stab +0.018/-0.000 fin +0.299/+0.160
+  FAIL   cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326  <- fin mean dx +0.059; fin worst dx +0.192
+           wing @0.99  dx +0.003 dh -0.001 dc +0.013 | flown x 1.01 h 1.24 c 1.63 | drawn le 0.60 te 2.22 h 1.25
+           wing @1.82  dx +0.003 dh -0.001 dc +0.012 | flown x 1.01 h 1.28 c 1.63 | drawn le 0.60 te 2.22 h 1.28
+           wing @2.28  dx +0.003 dh -0.001 dc +0.012 | flown x 1.01 h 1.30 c 1.63 | drawn le 0.60 te 2.22 h 1.30
+           wing @2.44  dx +0.003 dh -0.001 dc +0.012 | flown x 1.01 h 1.31 c 1.63 | drawn le 0.60 te 2.22 h 1.31
+           wing @2.89  dx +0.010 dh -0.001 dc +0.013 | flown x 1.03 h 1.33 c 1.57 | drawn le 0.63 te 2.18 h 1.33
+           wing @3.55  dx +0.021 dh -0.001 dc +0.014 | flown x 1.06 h 1.35 c 1.45 | drawn le 0.68 te 2.12 h 1.35
+           wing @4.31  dx +0.034 dh -0.001 dc +0.015 | flown x 1.10 h 1.39 c 1.32 | drawn le 0.74 te 2.05 h 1.39
+           wing @5.14  dx +0.049 dh -0.000 dc +0.017 | flown x 1.14 h 1.42 c 1.18 | drawn le 0.80 te 1.97 h 1.42
+           wing @0.00  MISSING
+           stab @0.24  dx +0.060 dh -0.000 dc -0.198 | flown x 5.35 h 1.00 c 1.02 | drawn le 4.98 te 6.20 h 1.00
+           stab @0.51  dx +0.026 dh -0.000 dc -0.134 | flown x 5.36 h 1.00 c 0.98 | drawn le 5.05 te 6.17 h 1.00
+           stab @0.78  dx +0.008 dh -0.000 dc -0.092 | flown x 5.37 h 1.00 c 0.95 | drawn le 5.10 te 6.14 h 1.00
+           stab @1.04  dx -0.010 dh -0.000 dc -0.051 | flown x 5.37 h 1.00 c 0.91 | drawn le 5.14 te 6.11 h 1.00
+           stab @1.31  dx -0.029 dh -0.000 dc -0.009 | flown x 5.38 h 1.00 c 0.88 | drawn le 5.19 te 6.08 h 1.00
+           stab @1.58  dx -0.049 dh -0.000 dc +0.034 | flown x 5.39 h 1.00 c 0.84 | drawn le 5.24 te 6.05 h 1.00
+           stab @0.00  MISSING
+           fin  @1.24  dx +0.192 dh +0.000 dc -0.326 | flown x 5.45 h 0.00 c 1.11 | drawn le 4.90 te 6.34 h 0.00
+           fin  @1.72  dx +0.003 dh +0.000 dc -0.019 | flown x 5.71 h 0.00 c 1.03 | drawn le 5.44 te 6.49 h 0.00
+           fin  @2.20  dx -0.016 dh +0.000 dc +0.061 | flown x 5.96 h 0.00 c 0.96 | drawn le 5.75 te 6.64 h 0.00
+  ok     floats: the surfaces - fin 1.55 m2 (rudder 0.55), stab 2.65 m2 (elevator 0.27): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.030/+0.007 stab +0.026/+0.000 fin +0.174/+0.232
+  ok     floats: wing mean +0.031/-0.003 worst +0.075/-0.005 chord +0.015 | stab mean -0.006/+0.000 worst -0.086/+0.000 chord -0.192 | fin mean -0.034/+0.000 worst -0.074/+0.000 chord +0.274
+  ok     twinFloats: the surfaces - fin 1.71 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/-0.000 fin +0.034/+0.091
+  ok     twinFloats: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/-0.000 worst +0.124/-0.000 chord -0.154 | fin mean +0.011/+0.000 worst +0.042/+0.000 chord -0.167
+  ok     mosquito2: the surfaces - fin 0.93 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.003/-0.001 stab +0.066/+0.000 fin -0.042/+0.111
+  ok     mosquito2: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.011 | stab mean +0.015/+0.000 worst +0.135/+0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.051/+0.000 chord +0.158
+  ok     mosquito3: the surfaces - fin 1.43 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.054/+0.124
+  ok     mosquito3: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.003/+0.000 worst -0.058/+0.000 chord -0.173
+  ok     cub boom +0.8: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.045/+0.158
+  ok     cub boom +0.8: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.055/+0.000 chord +0.186
+  ok     cub boom -0.6: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.048/+0.157
+  ok     cub boom -0.6: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.183
+  ok     cub fin swept 25: the surfaces - fin 0.99 m2 (rudder 0.60), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin +0.011/+0.156
+  ok     cub fin swept 25: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.057/+0.000 chord +0.189
+  ok     cub turtledeck: the surfaces - fin 0.94 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.007/+0.002 stab +0.066/+0.000 fin -0.044/+0.111
+  ok     cub turtledeck: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/+0.000 worst +0.134/+0.000 chord -0.350 | fin mean -0.006/+0.000 worst -0.051/+0.000 chord +0.160
+  ok     mosquito boom 3.6: the surfaces - fin 1.44 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.064/+0.123
+  ok     mosquito boom 3.6: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean +0.001/+0.000 worst +0.059/+0.000 chord -0.197
+  ok     mosquito boom 6.0: the surfaces - fin 1.42 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.055/+0.127
+  ok     mosquito boom 6.0: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.059/+0.000 chord +0.168
+  ok     jodel fin upright: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel fin upright: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           join errors: prop: through the wing (24 of 288 points) / prop: through the wing (24 of 288 points)
+  ok     twin rod inclined: the surfaces - fin 1.74 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/+0.002 fin +0.036/+0.082
+  ok     twin rod inclined: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/+0.002 worst +0.124/+0.002 chord -0.154 | fin mean +0.010/+0.000 worst +0.041/+0.000 chord -0.213
+SELF-TEST
+  ok     cub, fin moved 0.5 m aft after the join: the doctored build goes RED (fin mean dx +0.480; fin worst dx +0.515)
+  ok     cub, stab raised 0.15 m after the join: the doctored build goes RED (stab mean dh +0.175; stab worst dh +0.175)
+
+GEOPARITY: 31/32 ok, 1 FAIL
+GATE GEOPARITY: FAIL
+(exit code 1)
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+FAIL no tool flies a validated build raw: _beta_check.js, _garagetaps_check.js, _muddeposit_check.js, _precise_check.js, _qscut_check.js, _tutorlock_check.js, _unify_check.js, large_hangar_shot.js, large_hangar_store_shot.js
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+GATE JOINPARITY: 4 FAIL
+(exit code 1)
+
+──────── summary ────────
+TRAILER   PASS   342.6 s
+WINCH     PASS   371.3 s
+DERIVED   FAIL  1800.7 s
+GEOPARITY FAIL    52.8 s
+JOINPARITY FAIL   137.5 s
+total           2704.9 s
+wall            1800.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
