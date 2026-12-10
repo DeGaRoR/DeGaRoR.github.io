@@ -251,6 +251,29 @@
   // blur thinned a 4 cm leg's mud by a third. [1 2 1] / 4 twice an axis = [1 4 6 4 1] / 16 (one pass left a full-to-empty
   // step at 0.5 a cell). An empty cell next to the skin takes its neighbours' value, so the trilinear read at a fragment on
   // the skin sees the skin's. box: [i0, j0, k0, i1, j1, k1], the dirty cells (all when absent) -> G.cov (Float32, N x 4)
+  // ONLY WHERE THERE CAN BE ANY (PERF-LEAD, 10 Dec 2026; the user's log of 9 Dec: at HOME's take-off rolls one frame in four or five, every
+  // 0.25 s, took 22 ms more - this blur, over the whole box the dust had touched, most of it air). A cell further than the kernel's reach (2 cells
+  // an axis) from an airframe cell is 0 in every pass, so the passes walk the runs of cells along x that are within it (G._runs, made once a
+  // grid: flat [i0, i1] pairs, G._row the pairs' start by row). The numbers are the ones the whole box gave, to the bit (GATE DEPOSITCOST)
+  function runsOf(G) {
+    const nx = G.nx, ny = G.ny, nz = G.nz, S = nx * ny; let m = new Uint8Array(G.N), o = new Uint8Array(G.N);
+    for (let c = 0; c < G.N; c++) m[c] = G.occ[c] === 1 ? 1 : 0;
+    for (const [st, n, at] of [[1, nx, c => c % nx], [nx, ny, c => Math.floor(c / nx) % ny], [S, nz, c => Math.floor(c / S)]]) {
+      o.fill(0);
+      for (let c = 0; c < G.N; c++) if (m[c]) { const p = at(c); for (let d = Math.max(-2, -p), e = Math.min(2, n - 1 - p); d <= e; d++) o[c + d * st] = 1; }
+      const t = m; m = o; o = t;
+    }
+    const row = new Int32Array(ny * nz + 1), R = []; let cells = 0;
+    for (let r = 0; r < ny * nz; r++) { row[r] = R.length; for (let i = 0; i < nx; i++) if (m[r * nx + i]) { const i0 = i; while (i + 1 < nx && m[r * nx + i + 1]) i++; R.push(i0, i); cells += i - i0 + 1; } }
+    row[ny * nz] = R.length; G._row = row; G._runs = Int32Array.from(R); G.runCells = cells;
+  }
+  // eachRun(G, i0, j0, k0, i1, j1, k1, f): f(c0, c1, i, j, k) for every run of cells the cover can reach inside the box (c0 and c1 both in it)
+  function eachRun(G, i0, j0, k0, i1, j1, k1, f) {
+    if (!G._runs) runsOf(G);
+    const nx = G.nx, ny = G.ny, row = G._row, R = G._runs;
+    for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) { const r = k * ny + j;
+      for (let q = row[r], e = row[r + 1]; q < e; q += 2) { const a = R[q] > i0 ? R[q] : i0, b = R[q + 1] < i1 ? R[q + 1] : i1; if (a <= b) f(r * nx + a, r * nx + b, a, j, k); } }
+  }
   function smooth(G, box) {
     const nx = G.nx, ny = G.ny, nz = G.nz, N4 = G.N * 4, F = 7;   // (a cell: the 4 mud covers, the dust film's, the wetness, the weight)
     if (!G.cov) { G.cov = new Float32Array(N4); G.cov2 = new Float32Array(G.N * 2); G._t = new Float32Array(G.N * F); G._u = new Float32Array(G.N * F); box = null; }
@@ -258,28 +281,33 @@
     const B = box ? [Math.max(0, box[0] - 2), Math.max(0, box[1] - 2), Math.max(0, box[2] - 2), Math.min(nx - 1, box[3] + 2), Math.min(ny - 1, box[4] + 2), Math.min(nz - 1, box[5] + 2)]
                   : [0, 0, 0, nx - 1, ny - 1, nz - 1];
     if (B[3] < B[0]) return G.cov;
-    const A = G.cov, A2 = G.cov2, T = G._t, U = G._u, D0 = K.D0;
+    const A = G.cov, A2 = G.cov2, T = G._t, U = G._u, D0 = K.D0, dep = G.dep, dust = G.dust, wet = G.wet, occ = G.occ;
     const lo = [Math.max(0, B[0] - 2), Math.max(0, B[1] - 2), Math.max(0, B[2] - 2)], hi = [Math.min(nx - 1, B[3] + 2), Math.min(ny - 1, B[4] + 2), Math.min(nz - 1, B[5] + 2)];
-    for (let k = lo[2]; k <= hi[2]; k++) for (let j = lo[1]; j <= hi[1]; j++) for (let i = lo[0]; i <= hi[0]; i++) {
-      const c = (k * ny + j) * nx + i, q = c * 4, t = c * F, w = G.occ[c] === 1 ? 1 : 0;
-      for (let b = 0; b < 4; b++) T[t + b] = w ? 1 - Math.exp(-G.dep[q + b] / D0) : 0;
-      T[t + 4] = w ? 1 - Math.exp(-G.dust[c] / K.D0d) : 0; T[t + 5] = w ? G.wet[c] : 0;
-      T[t + 6] = w;
-    }
-    const pass = (src, dst, ax) => {
-      const st = ax === 0 ? F : ax === 1 ? nx * F : nx * ny * F, n = ax === 0 ? nx : ax === 1 ? ny : nz;
-      for (let k = lo[2]; k <= hi[2]; k++) for (let j = lo[1]; j <= hi[1]; j++) for (let i = lo[0]; i <= hi[0]; i++) {
-        const t = ((k * ny + j) * nx + i) * F, at = ax === 0 ? i : ax === 1 ? j : k;
-        const tm = at > (ax === 0 ? lo[0] : ax === 1 ? lo[1] : lo[2]) ? t - st : t, tp = at < (ax === 0 ? hi[0] : ax === 1 ? hi[1] : hi[2]) ? t + st : t;
-        for (let b = 0; b < F; b++) dst[t + b] = 0.25 * src[tm + b] + 0.5 * src[t + b] + 0.25 * src[tp + b];
+    eachRun(G, lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], (c0, c1) => {
+      for (let c = c0, q = c0 * 4, t = c0 * F; c <= c1; c++, q += 4, t += F) {
+        if (occ[c] !== 1) { T[t] = T[t + 1] = T[t + 2] = T[t + 3] = T[t + 4] = T[t + 5] = T[t + 6] = 0; continue; }
+        T[t] = dep[q] ? 1 - Math.exp(-dep[q] / D0) : 0; T[t + 1] = dep[q + 1] ? 1 - Math.exp(-dep[q + 1] / D0) : 0; T[t + 2] = dep[q + 2] ? 1 - Math.exp(-dep[q + 2] / D0) : 0; T[t + 3] = dep[q + 3] ? 1 - Math.exp(-dep[q + 3] / D0) : 0;
+        T[t + 4] = dust[c] ? 1 - Math.exp(-dust[c] / K.D0d) : 0; T[t + 5] = wet[c]; T[t + 6] = 1;
       }
+    });
+    const line = (src, dst, t0, t1, dm, dp) => { for (let t = t0; t < t1; t++) dst[t] = 0.25 * src[t + dm] + 0.5 * src[t] + 0.25 * src[t + dp]; };   // (one run, its cells' 7 numbers in a row)
+    const pass = (src, dst, ax) => {
+      const st = ax === 0 ? F : ax === 1 ? nx * F : nx * ny * F;
+      eachRun(G, lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], (c0, c1, i, j, k) => {
+        let a = c0 * F, b = (c1 + 1) * F;
+        if (ax) { const at = ax === 1 ? j : k; line(src, dst, a, b, at > lo[ax] ? -st : 0, at < hi[ax] ? st : 0); return; }
+        // along x the box's own two ends read themselves
+        if (i === lo[0]) { line(src, dst, a, a + F, 0, i < hi[0] ? F : 0); a += F; }
+        if (a < b && i + c1 - c0 === hi[0]) { b -= F; line(src, dst, b, b + F, -F, 0); }
+        if (a < b) line(src, dst, a, b, -F, F);
+      });
     };
     pass(T, U, 0); pass(U, T, 1); pass(T, U, 2); pass(U, T, 0); pass(T, U, 1); pass(U, T, 2);
-    for (let k = B[2]; k <= B[5]; k++) for (let j = B[1]; j <= B[4]; j++) for (let i = B[0]; i <= B[3]; i++) {
-      const c = (k * ny + j) * nx + i, q = c * 4, t = c * F, w = T[t + 6];
-      if (w > 0.02) { for (let b = 0; b < 4; b++) A[q + b] = Math.min(1, T[t + b] / w); A2[c * 2] = Math.min(1, T[t + 4] / w); A2[c * 2 + 1] = Math.min(1, T[t + 5] / w); }
-      else { A[q] = A[q + 1] = A[q + 2] = A[q + 3] = 0; A2[c * 2] = A2[c * 2 + 1] = 0; }
-    }
+    eachRun(G, B[0], B[1], B[2], B[3], B[4], B[5], (c0, c1) => {
+      for (let c = c0, q = c0 * 4, t = c0 * F; c <= c1; c++, q += 4, t += F) { const w = T[t + 6];
+        if (w > 0.02) { for (let b = 0; b < 4; b++) A[q + b] = Math.min(1, T[t + b] / w); A2[c * 2] = Math.min(1, T[t + 4] / w); A2[c * 2 + 1] = Math.min(1, T[t + 5] / w); }
+        else { A[q] = A[q + 1] = A[q + 2] = A[q + 3] = 0; A2[c * 2] = A2[c * 2 + 1] = 0; } }
+    });
     G.covVer = G.ver;
     return A;
   }
@@ -421,7 +449,7 @@
     return o;
   }
 
-  const GROUND_DEPOSIT = { K, SP, PBR, DEF, RAIN, rainStep, BINS, make, march, deposit, collide, dustRays, filmAt, smooth, sample, sample2, look, spatter, erode, mudAt, pbrAt, wash, clear, total, bytes };
+  const GROUND_DEPOSIT = { K, SP, PBR, DEF, RAIN, rainStep, BINS, make, march, deposit, collide, dustRays, filmAt, smooth, eachRun, sample, sample2, look, spatter, erode, mudAt, pbrAt, wash, clear, total, bytes };
   if (typeof window !== 'undefined') window.GROUND_DEPOSIT = GROUND_DEPOSIT;
   if (typeof module !== 'undefined' && module.exports) module.exports = GROUND_DEPOSIT;
 })();
