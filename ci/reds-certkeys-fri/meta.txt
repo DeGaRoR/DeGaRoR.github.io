@@ -1,0 +1,4 @@
+job: reds-certkeys-fri (A0 REDS) - beside the queue, in /workspace/ck: a 'git clone --shared' of the repo, sparse (cone: flyDiy/ only), so the script's temporary worktrees are flyDiy-only too (2.1 GB instead of 3.8 GB each; the disk had 7.8 GB free). cert_keys.js reads only flyDiy/.
+ref: 0bbf58d32f7103914f4803e3d7e4f6691a7bcd53 (parent 99a97bb1be8134d12355da5dd168d708c3c15c42)
+cmd: bash flyDiy/tools/_diag/cert_keys_run.sh 99a97bb1be8134d12355da5dd168d708c3c15c42 engine=3afb003c6bfbbfee6700317800b8e5e94204e9bf fin=b0c289c045dca73dd8fde9704f498a223cb4f361 pilot=276b2d919859f97d6105413b5a2f234b347ca781   (cwd = the clone's root)
+start: 2026-12-10T13:45:24Z; disk free 14G; MemAvailable 11 GB
