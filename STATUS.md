@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T06:43:49Z)
+# WORKER-3 status (2026-12-10T06:54:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -145,6 +145,10 @@ afb39-pave-m next.
   - c172_w20_a: still never departs: taxi-timeout + "not lined up with a run ahead (480 m, 34.6 m off)" x3, gave-up at 1200 s, 34.4 m from the stand.
   c172_w20_b and jodel_w20_b running.
 [06:43Z] * Pilot: JOB pilot-taxi4-c-x (claude/pilot-taxi4-x ddb189203, no build; TAILWHEEL,ALTIPORT,SKISARDENT / ROUNDTRIP,MISSIONFEAS / ARCHETYPES, same runner line as pilot-thu2-c-m, push after each) queued NEXT, right after afb39-taxi3 (running; itself an afb39 job, its Pacific step about done, then 9 + 2 flights and 5 gates, est. 2-3 h). Cuts/crashes reported as NO VERDICT, named.
+[06:54Z] * World · map reds: afb39-taxi3 Pacific flights complete (all 6 exit 0, step 1 pushed):
+  - jodel_w20_b: taxi-in 1597 m, reaches the stand: stopped 1.3 m from it (was 368 m).
+  - c172_w20_b: still never departs ("not lined up with a run ahead (914 m, 34.6 m off)" x3, taxi-lost at 957 s, 51.2 m from the stand).
+  Pacific tally on 0119c79b8: 2 at the stand (cub_b, jodel_b 1.3 m), cub_a 32.6 m, jodel_a 368.3 m (taxi-timeout), both c172 never take off. Step 2 (9 flights) running.
 
 ## Running now
 afb39-taxi3
