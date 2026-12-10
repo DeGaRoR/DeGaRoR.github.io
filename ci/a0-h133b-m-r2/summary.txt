@@ -5,6 +5,14 @@ DMGTYRE FAIL  FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the
     FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
     FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
     GATE DMGTYRE: FAIL (5)
+LINEUP FAIL  FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+    GATE LINEUP: FAIL (6)
 SKISARDENT FAIL  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
     GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
     FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
@@ -14,6 +22,15 @@ SKISARDENT FAIL  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the st
 TAILWHEEL FAIL  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
     FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
     GATE TAILWHEEL: FAIL (1)
+TAXICLEAR FAIL  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    GATE TAXICLEAR: FAIL (1)
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+    GATE TAXICLEAR: FAIL (1)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+    GATE TAXICLEAR: FAIL (2)
+    GATE TAXICLEAR: PASS
 UNIFY FAIL  FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
     FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
     GATE UNIFY: FAIL
@@ -46,3 +63,21 @@ SKISARDENT FAIL  FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the st
 TAILWHEEL FAIL  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
     FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
     GATE TAILWHEEL: FAIL (1)
+== master-5802d55cc-4.log
+LINEUP FAIL  FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+    GATE LINEUP: FAIL (6)
+TAXICLEAR FAIL  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+    GATE TAXICLEAR: FAIL (1)
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+    GATE TAXICLEAR: FAIL (1)
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+    FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+    GATE TAXICLEAR: FAIL (2)
+    GATE TAXICLEAR: PASS

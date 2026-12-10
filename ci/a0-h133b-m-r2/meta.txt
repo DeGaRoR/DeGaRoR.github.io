@@ -13,3 +13,4 @@ note: the master side of a0-h133b. Its step 3 never ran: PHONETAP is not a gate 
 restart: the first try (one command, 8 gates) was killed by a container restart at ~23:50Z after ~10 min with no verdict (DESTTO still running); re-run from the start in 4 batches.
 resume: a second container restart at ~00:41Z killed the run after batch 1 (DESTTO, ALTIPORT; pushed in ci/a0-h133b-m/, 175fbd9e3) as batch 2 began. This job runs batches 2-4 (UNIFY,DMGTYRE | SKISARDENT,TAILWHEEL | LINEUP,TAXICLEAR) on master 5802d55cc.
 2nd try of batches 2-4 (00:41Z) stopped at ~01:00Z for World's urgent ws170-five (nothing pushed from it); this run starts batch 2 again.
+end: 2026-12-10T02:18:49Z
