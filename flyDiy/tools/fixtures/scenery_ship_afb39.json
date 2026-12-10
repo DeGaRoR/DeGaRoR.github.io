@@ -148,8 +148,8 @@
   },
   "tw_ski": {
    "stand": {
-    "x": 313.83,
-    "z": -7841.94,
+    "x": 313,
+    "z": -7847,
     "hdg": null
    }
   },
@@ -189,6 +189,6 @@
    ]
   }
  },
- "fieldPatchesWhy": "r57, r58, r59, r62: life none (the editor's own row) - the game runs a solid car that never gives way up and down every road whose record sets no traffic, and stands speed signs by it: along Pacific Airfield's taxiway (r59) and its service road (r58), 1.3 m from the Glider Field's edge (r62), and to 6 m from Skyline's way out (r57). No point moves. HOME: flat, as on master, where the save has micro chaos 0.05 (which also gives a 17 cm crown and a ramp at each end) - the user, 10 Dec via A0: 'Leave the home runway flat. I did it indeed, but I think it's not a great idea for now, as we are still testing a lot'. r39: master's crossing with r_taxi_e, landed after the save was made (mapreds-jd49x). tw_ski: the stand, which the save does not draw, 4 m toward the strip - the user's moved groomer garage stood 0.89 m from a parked aeroplane. w20: Pacific Airfield's stand and its two ways out, along the taxiway the user drew (r59); the save has none",
+ "fieldPatchesWhy": "r57, r58, r59, r62: life none (the editor's own row) - the game runs a solid car that never gives way up and down every road whose record sets no traffic, and stands speed signs by it: along Pacific Airfield's taxiway (r59) and its service road (r58), 1.3 m from the Glider Field's edge (r62), and to 6 m from Skyline's way out (r57). No point moves. HOME: flat, as on master, where the save has micro chaos 0.05 (which also gives a 17 cm crown and a ramp at each end) - the user, 10 Dec via A0: 'Leave the home runway flat. I did it indeed, but I think it's not a great idea for now, as we are still testing a lot'. r39: master's crossing with r_taxi_e, landed after the save was made (mapreds-jd49x). tw_ski: the stand, which the save does not draw, 4 m off master's, still on the grass - the user's moved groomer garage stood 0.89 m from an aeroplane parked there. w20: Pacific Airfield's stand and its two ways out, along the taxiway the user drew (r59); the save has none",
  "kept": "m_turn_r39 (master's, landed after the save); every stage entry, which a save never carries"
 }
