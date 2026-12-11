@@ -8405,6 +8405,7 @@
     // launched with "Start from: On the water" stood on HOME's asphalt apron): the roll-out's own choice, ON THE WATER, puts
     // any floating build (an amphibian too) on the water lane, as it says ("the base's water lane"); floats always did
     if (sim.hydro && (wet(from) || gearNow === 'floats' || (START_WATER && gearNow === 'amphibian'))) {
+      lastStart = null;   // the water lane has no land taxi, including after a previous land start
       // (WATER-START: an amphibian put on the water by the player's choice takes the NEAREST water lane to its field; floats as before)
       const near = (START_WATER && gearNow === 'amphibian' && !wet(from) && Array.isArray(from.spawn)) ? world.aerodromes.filter(wet).filter(a => Array.isArray(a.spawn))
         .sort((p, q) => Math.hypot(p.spawn[0] - from.spawn[0], p.spawn[1] - from.spawn[1]) - Math.hypot(q.spawn[0] - from.spawn[0], q.spawn[1] - from.spawn[1]))[0] : null;
@@ -8502,10 +8503,14 @@
     return { stand: null, why: 'lineup' };
   }
   let lastStart = null, skipAir = false;
+  // Only a land start records lastStart. An amphibian must also be on its wheels.
+  function skipStartAllowed(S) {
+    return !!(S && sim && (!sim.hydro || sim.wheelsOnGround() > 0));
+  }
   function placeLinedUp() {
     const S = lastStart;
     // the classic and test pilots cannot say where their taxi ends: no line-up for them
-    if (!S || !S.stand || sim.hydro || typeof placeAtLineup !== 'function' || typeof placeAtStand !== 'function'
+    if (!skipStartAllowed(S) || !S.stand || typeof placeAtLineup !== 'function' || typeof placeAtStand !== 'function'
         || !ap || typeof ap.lineupPose !== 'function') return false;
     // the question is asked on the stand, of a pilot planning from there (the taxi's own start)
     sim.reset(0); if (typeof sim.stance === 'function') sim.stance();
@@ -8531,7 +8536,7 @@
   function skipAble() {
     const S = lastStart;
     if (inGarage || rollHold || flightOver || !S || !S.taxi || S.skipped || skipAir) return false;
-    if (!sim || sim.hydro || !ap || typeof ap.lineupPose !== 'function') return false;
+    if (!skipStartAllowed(S) || !ap || typeof ap.lineupPose !== 'function') return false;
     // on the pilot, before the hold (at HOLD it is lined up already; past it, rolling); by hand, on the wheels
     if (started && !manual && !SKIP_PHASES.includes(ap.phase)) return false;
     return sim.wheelsOnGround() > 0;
@@ -8544,7 +8549,7 @@
       const cg = sim.cgPos();
       if (cg[1] - groundH(cg[0], cg[2]) > 1.0) skipAir = true;
     }
-    b.hidden = inGarage || !lastStart || !lastStart.taxi || !!(sim && sim.hydro) || !ap || typeof ap.lineupPose !== 'function';
+    b.hidden = inGarage || !skipStartAllowed(lastStart) || !lastStart.taxi || !ap || typeof ap.lineupPose !== 'function';
     b.disabled = !skipAble();
     b.title = b.disabled
       ? (skipAir ? 'airborne: there is no taxi left to skip' : 'lined up already, or rolling')
