@@ -162,6 +162,14 @@ const stand = cfg => { L.set(cfg || null); L.standNow(); return L.items(); };
   stand(null);
   verdict(L.trafficOf(road) > 0 && L.trafficOf(taxi) === 0 && L.trafficOf(Object.assign({}, road, { traffic: 2 })) === 0,
     'traffic on a road left without (' + L.trafficOf(road).toFixed(2) + '/km), none on a taxiway, the record\'s own where it gave one');
+  const traffic = value => L.trafficOf(Object.assign({}, road, { traffic: value }));
+  const automatic = 0.8 * SL.DEF.traffic;
+  const omitted = Object.assign({}, road);
+  delete omitted.traffic;
+  verdict(traffic(-1) === 0, 'traffic -1 opts out of automatic traffic');
+  verdict(traffic(0) === automatic, 'traffic 0 keeps the automatic rate');
+  verdict(L.trafficOf(omitted) === automatic, 'missing traffic keeps the automatic rate');
+  verdict(traffic(5) === 0, 'traffic 5 is supplied by the authored road, with no automatic traffic');
   L.set({ on: false }); verdict(L.trafficOf(road) === 0, 'life off: no traffic of its own');
 }
 

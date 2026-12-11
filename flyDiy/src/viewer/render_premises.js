@@ -2131,7 +2131,7 @@ function make(THREE, scene, world, rec0, opts) {
   // car follows a graded road's own profile. Deterministic from the road's id: the same cars, the same
   // way round, at every boot. Rebuilt when the road's line, width or count changes.
   const TRAFFIC = new Map();       // road id -> { key, cars: [{ grp, key, s, dir, v, v0, K }], pr, w, L }
-  const trafficOf = rd => (rd.traffic > 0 ? rd.traffic : (LIFE ? LIFE.trafficOf(rd) : 0));   // the record's, else the life's (SCENERY LIFE)
+  const trafficOf = rd => (rd.traffic < 0 ? 0 : rd.traffic > 0 ? rd.traffic : (LIFE ? LIFE.trafficOf(rd) : 0));   // the record's, else the life's (SCENERY LIFE)
   const trafficKey = rd => JSON.stringify([rd.pts, rd.w, trafficOf(rd)]);
   const trafficMenu = () => {
     const HG = window.HOUSE_GEN, VG = window.VILLAGE_GEN, PR = propReg();

@@ -1092,6 +1092,7 @@ function make(THREE, host) {
   function built() { if (!owed) ADD = true; }
   // TRAFFIC on a road the record left without: vehicles a km (taxiways, tracks and the short stubs excluded)
   function trafficOf(rd) {
+    if (rd && rd.traffic < 0) return 0;
     if (!cfg.on || !(cfg.traffic > 0) || !rd || rd.traffic > 0) return 0;
     const re = entryOf('roads', rd.id), rl = re ? mergeLife(cfg, re.life) : cfg; if (!rl.on || !(rl.traffic > 0)) return 0;
     if ((rd.w || 4) >= 13 || rd.cls === 'track' || /taxi/i.test(String(rd.id))) return 0;

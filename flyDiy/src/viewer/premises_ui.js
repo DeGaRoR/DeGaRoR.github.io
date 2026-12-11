@@ -1596,7 +1596,7 @@ function mount(host, ctx) {
       // (whichever takes more poles, and never the verge a guardrail already has)
       rows.select(insp, 'power line', [['auto', 'poles and cable'], ['off', 'none']], () => e.poles || 'auto', v => ed(x => { x.poles = v === 'auto' ? undefined : v; }, 'power line of ' + id));
       // PROTO TRAFFIC (G432): vehicles per km running up and down this road
-      rows.slider(insp, 'traffic (per km)', 0, 20, 1, () => e.traffic || 0, v => ed(x => { x.traffic = v || undefined; }, 'traffic of ' + id, 'traffic'), v => v ? v.toFixed(0) + ' / km' : 'none');
+      rows.slider(insp, 'traffic (per km)', -1, 20, 1, () => e.traffic || 0, v => ed(x => { x.traffic = v || undefined; }, 'traffic of ' + id, 'traffic'), v => v < 0 ? 'none' : v === 0 ? 'automatic' : v.toFixed(0) + ' / km');
       const np = (R.plots ? R.plots() : []).filter(p => p.road === id).length;
       rows.note(insp, e.pts.length + ' points · ' + np + ' plot' + (np === 1 ? '' : 's') + ' front on it');
     } else if (layer === 'zones') {
