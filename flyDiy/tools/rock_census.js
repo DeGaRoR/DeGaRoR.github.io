@@ -1,0 +1,237 @@
+#!/usr/bin/env node
+// C3 Step 2a. Run from the repository root:
+// bash D:/Dev/flydiy-notes/cpu_token.sh run CODEX -- node --max-old-space-size=6144 flyDiy/tools/rock_census.js
+// Uses the same Node page harness as ROCKMAP, with a stub graphics context. No browser or GPU.
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const { performance } = require('node:perf_hooks');
+const { openPage } = require('./_page_node.js');
+const { TREE_HITS } = require('./flight_core.js');
+const { worldPack } = require('./island_node.js');
+
+const CELL = 32;
+const MIN_EXPOSED = 0.30;
+const RADII = [100, 150, 200, 400];
+const HOME = { name: 'HOME 13/31 parking stand', x: -152.07, z: 617.56 };
+const RING_FILE = 'src/viewer/cover_ring.js';
+
+function replaceOnce(source, marker, value) {
+  const pos = source.indexOf(marker);
+  assert(pos >= 0 && source.indexOf(marker, pos + marker.length) < 0, 'Census source marker changed: ' + marker);
+  return source.slice(0, pos) + value + source.slice(pos + marker.length);
+}
+
+// Use the real cell generator up to its mesh-building phase. The hook records accepted
+// rocks after the regular filters and ring split. Other plant rows use separate streams.
+function instrumentRing(source) {
+  const begin = source.indexOf('    function* cellGen(cx, cz) {');
+  const end = source.indexOf('      if (cell.hits.length && world.treeHits)', begin);
+  assert(begin >= 0 && end > begin, 'Cannot locate the cellGen placement phase');
+  let cell = source.slice(begin, end);
+  cell = replaceOnce(cell, 'const G = subGrid(x0, z0, C);',
+    'const G = census ? subGridNow(x0, z0, C) : subGrid(x0, z0, C);');
+  cell = replaceOnce(cell, 'cell.making = true; cellNew(cell);',
+    'if (census) { census.mix = centreMix; if (!centreMix) return; } else { cell.making = true; cellNew(cell); }');
+  cell = replaceOnce(cell, 'if (G.lawn > 0 && !ROCKS)', 'if (!census && G.lawn > 0 && !ROCKS)');
+  cell = replaceOnce(cell, 'for (const c of speciesOf()) {',
+    'for (const c of speciesOf()) { if (census && c.kind !== "rock") continue;');
+  cell = replaceOnce(cell, 'let it = items.get(p);',
+    'if (census) { census.keep(p, x, y, z, s, yaw, census.burial); return; } let it = items.get(p);');
+  cell = replaceOnce(cell, 'if (made) { STAT.by[c.name]',
+    'if (made && !census) { STAT.by[c.name]');
+  source = source.slice(0, begin) + cell + '      if (census) return;\n' + source.slice(end);
+  const burial = `const yy = y - p.h0 * s * (floats ? (row.poolBury === undefined ? 0.06 : row.poolBury)
+                                          : (row.bury !== undefined ? row.bury : (place.bury === undefined ? 0.45 : place.bury)));`;
+  source = replaceOnce(source, burial, `const bury = floats ? (row.poolBury === undefined ? 0.06 : row.poolBury)
+                                          : (row.bury !== undefined ? row.bury : (place.bury === undefined ? 0.45 : place.bury));
+        if (census) census.burial = bury;
+        const yy = y - p.h0 * s * bury;`);
+  const entry = '    const { scene, world, camera, treeBuild, treeList, LEAF, BIO, GF } = ctx;';
+  source = replaceOnce(source, entry, entry + '\n    let census = null;');
+  return replaceOnce(source, '      update, root, plantNear,', `
+      update, root, plantNear,
+      censusMix(cx, cz) {
+        const x = (cx + 0.5) * S.cell, z = (cz + 0.5) * S.cell;
+        const code = ctx.codeAt(x, z, hsh(Math.round(x * 3.7), Math.round(z * 5.3)));
+        return BIO.mixHere(code, x, z);
+      },
+      censusCell(cx, cz, keep) {
+        const hadHold = BIO.held;
+        if (!hadHold) BIO.hold(true);
+        census = { keep, mix: null, burial: null };
+        try {
+          for (const step of cellGen(cx, cz)) { /* drain the placement slices synchronously */ }
+          return census.mix;
+        } finally {
+          census = null;
+          if (!hadHold) BIO.hold(false);
+        }
+      },`);
+}
+
+async function boot() {
+  const file = path.join(__dirname, '..', RING_FILE);
+  const source = instrumentRing(fs.readFileSync(file, 'utf8'));
+  const page = await openPage({
+    quiet: true,
+    query: 'gfx=gamer',
+    hooks: {
+      afterScript(name, p) {
+        if (name !== RING_FILE) return;
+        // Only this Node process gets the census hooks. Preserve the lexical object
+        // the later game scripts read and replace its factory before any rings exist.
+        vm.runInContext('Object.assign(COVER_RING, (() => {\n' + source + '\nreturn COVER_RING; })());',
+          p.ctx, { filename: file + ':census' });
+      }
+    }
+  });
+  const w = page.win;
+  try {
+    assert(await page.until(() => w.BOOT && w.BOOT.state === 'gone', 900000), 'Jolene menu did not finish booting');
+    const start = w.document.getElementById('bGo');
+    assert(start, 'The launch button is missing');
+    start.click();
+    assert(await page.until(() => {
+      const flight = w.FLIGHT_PROBE && w.TREE_FILL;
+      const trips = w.FLYDIY_TRIPS;
+      const trip = trips && trips[trips.length - 1];
+      return trip && trip.kind === 'rollout' && trip.done && w.BOOT.state === 'gone' &&
+        flight && flight.cover() && flight.rockLayer() && flight.treeState() === 'ready';
+    }, 900000), 'Jolene did not start with the real rock assets');
+    const world = w.FLIGHT_PROBE.world();
+    assert.equal(world.island && world.island.id, 'jolene');
+    assert(world.premises && world.premises.overlay, 'Shipped premises were not composed');
+    const rings = [w.TREE_FILL.cover(), w.TREE_FILL.rockLayer()];
+    const defaults = w.COVER_RING.KINDS('full', { rocks: 1, rockNew: false });
+    rings[1].set({ ...defaults.rocks, on: true });
+    rings[0].set({ ...defaults.ring, rockSplit: rings[1].get().rockSplit });
+    assert.equal(rings[1].get().rockSplit, 0.6);
+    for (const ring of rings) {
+      const settings = ring.get();
+      assert.equal(settings.cell, CELL);
+      assert(settings.on && !ring.alp && settings.rocksK === 1 && !settings.rockNew);
+    }
+    const pack = require('../src/core/trees_pack.json');
+    const rockSpecies = pack.collections.filter(c => c.kind === 'rock');
+    for (const ring of rings) {
+      const loaded = new Map(ring.rockProtos().map(row => [row.c.name, row.P.length]));
+      for (const species of rockSpecies) {
+        assert.equal(loaded.get(species.name), species.subjects.length, 'Incomplete geometry for ' + species.name);
+      }
+    }
+    return { page, rings, biomes: w.TREE_FILL.biomes() };
+  } catch (error) {
+    page.close();
+    if (page.errors.length) console.error(page.errors.slice(-8).join('\n'));
+    throw error;
+  }
+}
+
+function replay(rings, cx, cz) {
+  const rocks = [];
+  let mix;
+  const start = performance.now();
+  for (const ring of rings) {
+    const picked = ring.censusCell(cx, cz, (p, x, y, z, scale, yaw, burial) => {
+      assert(Number.isFinite(burial), 'Rock emitted without its burial fraction');
+      if (p.h0 * scale * (1 - burial) < MIN_EXPOSED) return;
+      assert(p.bb, 'Qualifying rock has no bounding box: ' + p.key);
+      const cylinders = TREE_HITS.lying(p.bb, scale, false, x, z, y, yaw).length;
+      rocks.push({ x, z, cylinders });
+    });
+    if (mix === undefined) mix = picked;
+    else assert.equal(picked, mix, 'Ring centre mixes differ');
+  }
+  return { cx, cz, mix, rocks, ms: performance.now() - start };
+}
+
+function findPeaks(rings, biomes) {
+  const island = worldPack().islands.find(entry => entry.id === 'jolene');
+  const { x0, z0, x1, z1 } = island.files.header.json.bounds;
+  const peaks = new Map([['shingle', null], ['subalpine', null]]);
+  const searched = { shingle: 0, subalpine: 0 };
+  const cellRange = (lo, hi) => [Math.ceil(lo / CELL - 0.5), Math.floor(hi / CELL - 0.5)];
+  const [minX, maxX] = cellRange(x0, x1);
+  const [minZ, maxZ] = cellRange(z0, z1);
+  biomes.hold(true);
+  try {
+    for (let cz = minZ; cz <= maxZ; cz++) {
+      for (let cx = minX; cx <= maxX; cx++) {
+        const mix = rings[0].censusMix(cx, cz);
+        if (!peaks.has(mix)) continue;
+        searched[mix]++;
+        const row = replay(rings, cx, cz);
+        assert.equal(row.mix, mix, 'Search and replay disagree about the centre mix');
+        const best = peaks.get(mix);
+        if (!best || row.rocks.length > best.rocks.length) peaks.set(mix, row);
+      }
+    }
+  } finally {
+    biomes.hold(false);
+  }
+  console.log('Search used every 32 m cell centre inside the shipped Jolene DEM bounds.');
+  console.log('Replayed candidate cells: ' + JSON.stringify(searched) + '. Ties go to lowest cz, then lowest cx.');
+  return Array.from(peaks, ([name, row]) => {
+    assert(row && row.rocks.length, 'No qualifying rocks in the searched ' + name + ' cells');
+    return { name: 'Densest ' + name, x: (row.cx + 0.5) * CELL, z: (row.cz + 0.5) * CELL };
+  });
+}
+
+function census(rings, place) {
+  const rows = [];
+  const totals = RADII.map(m => ({ m, qualifying: 0, cylinders: 0 }));
+  const r = RADII.at(-1);
+  console.log('\n' + place.name + ' · x=' + place.x + ', z=' + place.z);
+  console.log('cx,cz,biome,qualifying_in_cell,cylinders_in_cell,replay_ms');
+  for (let cz = Math.floor((place.z - r) / CELL); cz <= Math.floor((place.z + r) / CELL); cz++) {
+    for (let cx = Math.floor((place.x - r) / CELL); cx <= Math.floor((place.x + r) / CELL); cx++) {
+      const dx = Math.max(0, cx * CELL - place.x, place.x - (cx + 1) * CELL);
+      const dz = Math.max(0, cz * CELL - place.z, place.z - (cz + 1) * CELL);
+      if (dx * dx + dz * dz > r * r) continue;
+      const row = replay(rings, cx, cz);
+      let cylinders = 0;
+      for (const rock of row.rocks) {
+        cylinders += rock.cylinders;
+        const d2 = (rock.x - place.x) ** 2 + (rock.z - place.z) ** 2;
+        for (const total of totals) {
+          if (d2 > total.m ** 2) continue;
+          total.qualifying++;
+          total.cylinders += rock.cylinders;
+        }
+      }
+      const result = { cx, cz, qualifying: row.rocks.length, cylinders, ms: row.ms };
+      rows.push(result);
+      console.log([cx, cz, row.mix || '', result.qualifying, cylinders, row.ms.toFixed(3)].join(','));
+    }
+  }
+  const centre = rows.find(row => row.cx === Math.floor(place.x / CELL) && row.cz === Math.floor(place.z / CELL));
+  const times = rows.map(row => row.ms).sort((a, b) => a - b);
+  const summary = {
+    ...place, centre, cells: rows.length, totals,
+    meanMs: times.reduce((a, b) => a + b, 0) / times.length,
+    p95Ms: times[Math.ceil(times.length * 0.95) - 1],
+    maxMs: times.at(-1)
+  };
+  console.log('SUMMARY ' + JSON.stringify(summary));
+}
+
+async function main() {
+  const { page, rings, biomes } = await boot();
+  try {
+    console.log('Classic, amount x1, both 32 m rings, exposed height >= 0.30 m.');
+    console.log('Timing includes both cold cell-grid replays and cylinder generation with rock assets already loaded.');
+    console.log('Circle totals use rock centres. Cylinders use the existing TREE_HITS.lying shape.');
+    for (const place of [HOME, ...findPeaks(rings, biomes)]) census(rings, place);
+  } finally {
+    page.close();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

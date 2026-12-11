@@ -58,4 +58,22 @@ Sources: [per-piece pavement rejection](flyDiy/src/viewer/cover_ring.js#L897), [
 
 ## Verification status
 
-GitHub confirmed the reference was current `master`. The ROCKS gate was requested through `cpu_token.sh` with `--only=ROCKS --jobs=2`. Both available Bash launchers failed before the queue started: the Windows Bash launcher returned `Bash/E_ACCESSDENIED`, and Git Bash failed creating its MSYS named object with `0xC0000022`. The gate and the headless placement replay could not run. No browser, build, game code or Step 2 changes.
+GitHub confirmed the reference was current `master`. The ROCKS gate was requested through `cpu_token.sh` with `--only=ROCKS --jobs=2`. Both available Bash launchers failed before the queue started. The Windows Bash launcher returned `Bash/E_ACCESSDENIED`, and Git Bash failed creating its MSYS named object with `0xC0000022`.
+
+## Step 2a · Jolene census
+
+[The census script](flyDiy/tools/rock_census.js) uses the Node page harness to load the shipped world, premises, and rock assets. It replays the rock-placement phase of both rings' `cellGen` and `placeRocks` with Classic placement and rock amount ×1. The script captures each accepted rock after the normal placement filters and 0.60 m visual split. It applies the 0.30 m exposed-height threshold using that row's own burial, then counts the cylinders from `TREE_HITS.lying`.
+
+The script searches every 32 m cell centre within the shipped DEM bounds for the shingle and subalpine peaks. Density is the number of qualifying rocks in the cell. It breaks ties by lowest cell z, then lowest cell x. For each of the three positions, it prints every cell intersecting the 400 m circle and totals at 100, 150, 200 and 400 m using the rocks' horizontal centre positions. Replay times include both cold cell-grid evaluations and cylinder generation with the assets already loaded. They exclude boot, drawing and the physics step.
+
+| Census position | Cell rocks / cylinders | ≤100 m | ≤150 m | ≤200 m | ≤400 m | Replay time per cell |
+| --- | --- | --- | --- | --- | --- | --- |
+| HOME 13/31 parking stand | Pending | Pending | Pending | Pending | Pending | Pending |
+| Densest shingle cell | Pending | Pending | Pending | Pending | Pending | Pending |
+| Densest subalpine cell | Pending | Pending | Pending | Pending | Pending | Pending |
+
+Both launchers again failed before the queue could start the Jolene replay. A synthetic placement check passed for the two ring partitions, the default burial, row-specific burial on both sides of the threshold, and repeatability. The Jolene counts and timings require the queued run below. The per-biome ceilings above are static bounds.
+
+```bash
+bash D:/Dev/flydiy-notes/cpu_token.sh run CODEX -- node --max-old-space-size=6144 flyDiy/tools/rock_census.js
+```
