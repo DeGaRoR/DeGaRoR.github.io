@@ -1,0 +1,10 @@
+job: afb39-r7
+ref: 294ed93c909f99134ecec76eb0ec5eeedf264e15
+sha: 294ed93c909f99134ecec76eb0ec5eeedf264e15
+start: 2026-12-12T22:40:45Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/r7.sh
+out: claude/ci-results-afb39-r7 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
