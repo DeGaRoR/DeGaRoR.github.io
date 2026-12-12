@@ -6,17 +6,15 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-sat-edges**, started 18:09Z: CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
 
 ## Waiting beside the queue (side worktrees)
+- BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
 - CORRECTION ws181b-3: my 13:01Z report quoted the wrong compare file (an old evidence file). The real framecost.compare.txt: no draw/mesh/material count moved on cub or cessna; the FAIL rows are the same 20 on both sides; only memory moved (heapUsed -0.5 MiB, rss +-20 MiB)
 - perf-blocks-9 (Perf Lead, cover fix) DONE 14:55Z on cb137a265: ROUNDTRIP FAIL (3), DMGSCAR FAIL (2 of 111); these stand for a0-163 (left out there)
-- ORDER (A0 Integration, ~14:40Z; credits until Sat 18:00Z): run ONLY (1) Assist + Perf Lead landing jobs (2) Pilot's taxi-4 set on 276b2d919 (3) Garage, rocks & ground, Planes' Archaeopteryx tow fix for Friday. Everything else PAUSED (kept, not started).
-- PAUSED (runners kept in the scratchpad, restartable): bench-sweep, float-listed, master-node-99a9-sk2of3, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
 - garage-instant-sit-4, garage-open-order-red: CANCELLED by Garage before they started (instant-sit-4 was held, nothing run)
-- pilot-t11-b (Pilot, taxi-4 set, final; needed Fri 08:00Z): side job in wt-b2, starts when perf-blocks-9, garage-cert-reload and a0-163 end; 3 batches, push after each
 - fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started.
 - CORRECTION fleet-page-1: it HAD started at 12:34Z (my 14:40Z note was wrong). It hung after 12:43Z ("offered:caravan press Generate: ok", no page_card.json); killed at 15:11Z and pushed as NO VERDICT
-- pilot-t11-b: now after a0-163-fc2 and a0-163-rt
-- plaintufts5 (World · rocks & ground, needed Fri 07:00Z): side job in wt-m133 (+wtfix for master 46388ff18): build -> claude/ci-results-plaintufts5-built, 15 gates --jobs=2 now beside Pilot's set, then the 4 censuses each ALONE after pilot-t11-b; push after every part. plaintufts4 part 4 (old ref) DROPPED, superseded
+- PAUSED (kept, restartable): bench-sweep, float-listed, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
+- QUEUE (A0 REDS, after the credit reset): reds-sat-edges (CARDS, SIMWORKER-EDGES alone) -> reds-24-cards -> master-node-37dd-sk2of3 (151 gates, 8 batches; replaces master-node-99a9, dropped)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
