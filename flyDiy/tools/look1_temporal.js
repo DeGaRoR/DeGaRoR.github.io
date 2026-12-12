@@ -357,6 +357,7 @@ const PAGE_RIG = `window.LT = (() => {
     // slow (1); per case the toggles that name the pass: the fix off (S.depthRP 0) = as it was; on; the mist off; the history off.
     const DEG = Math.PI / 180, fast = +opt('ghost-deg', 3), CASES = (opt('ghost-cases', 'dusk,drizzle')).split(',');
     const VARS = opt('ghost-vars', '') === 'all' ? [['asis', { rp: 0 }], ['fix', { rp: 1 }], ['nomist', { rp: 0, mist: 0 }], ['nohist', { rp: 0, hist: 0 }], ['fix_nohist', { rp: 1, hist: 0 }]]
+      : opt('ghost-vars', '') === 'sel3' ? [['asis', { rp: 1, sel: 0 }], ['fix', { rp: 1, sel: 1 }], ['asis2', { rp: 1, sel: 0 }]]   // WS-304: A-B-A - what the page did on its own between A and B (the far forest streaming in) is what A and A2 differ by
       : opt('ghost-vars', '') === 'sel' ? [['asis', { rp: 1, sel: 0 }], ['fix', { rp: 1, sel: 1 }]]   // WS-304: the old depth pick / the new, the WS-149 read on in both
       : [['asis', { rp: 0 }], ['fix', { rp: 1 }]];   // (--ghost-vars all: the toggles that named the pass - the 05:00-05:43 runs: the history changes nothing, the mist off has no ghost)
     const MIST_ON = '{ pool: 0.7, wisp: 0.7, oro: 0 }', MIST_OFF = '{ pool: 0, wisp: 0, oro: 0 }';
@@ -396,7 +397,7 @@ const PAGE_RIG = `window.LT = (() => {
           const pose = { x: p.x, y: p.y, z: p.z, yaw: p.yaw - (12 * dd * DEG) / 2, pitch: p.pitch };
           let g; try { g = await J(`LT.ghost(${JSON.stringify(pose)}, ${dd * DEG})`); } catch (e) { log(`ghost ${cs} ${vn} ${sp}: FAILED ${String(e.message).slice(0, 160)}`); C.rows[vn + '_' + sp] = { err: String(e.message).slice(0, 300) }; save(); continue; }   // (05:13: one call past 150 s ended the run)
           if (!g.jpgM) { log(`ghost ${cs} ${vn} ${sp}: NO FRAMES ${JSON.stringify(g).slice(0, 300)}`); C.rows[vn + '_' + sp] = g; continue; }
-          if (sp === 'fast' && (vn === 'asis' || vn === 'fix')) { wr(`ghost_${cs}_${vn}_moving.jpg`, g.jpgM); wr(`ghost_${cs}_${vn}_still.jpg`, g.jpgS); wr(`ghost_${cs}_${vn}_diff.png`, g.heat); }
+          if (sp === 'fast' && (vn === 'asis' || vn === 'fix' || vn === 'asis2')) { wr(`ghost_${cs}_${vn}_moving.jpg`, g.jpgM); wr(`ghost_${cs}_${vn}_still.jpg`, g.jpgS); wr(`ghost_${cs}_${vn}_diff.png`, g.heat); }
           delete g.jpgM; delete g.jpgS; delete g.heat; C.rows[vn + '_' + sp] = g;
           log(`ghost ${cs} ${vn} ${sp} (${dd} deg/frame): ${g.ghostPx} px (far sky ${g.farShare} % over, silhouette ${g.silPx} px, objects ${g.objPct} %, profile by 16 px ${JSON.stringify(g.profile16.slice(0, 12))}, miss ${(+g.yawMiss).toExponential(1)})`);
         }
