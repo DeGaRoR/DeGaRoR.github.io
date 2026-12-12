@@ -3,8 +3,10 @@ GATE OPENORDER [shard 0/4]: 36 rows
 GATE OPENORDER: FAIL (3)
 GATE OPENORDER [shard 1/4]: 36 rows
 GATE OPENORDER: FAIL (3)
+GATE OPENORDER [shard 2/4]: 36 rows
+GATE OPENORDER: FAIL (1)
 
-# every FAIL row (6)
+# every FAIL row (7)
 FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
     drawn.eng.lo.1: -1.2244 | -1.0724
     drawn.eng.hi.1: 1.2756 | 1.4276
@@ -29,3 +31,8 @@ FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country
     drawn.eng.lo.1: -0.8369 | -1.0409
     drawn.eng.hi.1: 0.7631 | 0.5591
     spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
+FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+    errors.0: "prop: through the rod boom (18 mm of blade past it)" | absent
+    drawn.eng.lo.1: -0.4578 | -0.3888
+    drawn.eng.hi.1: 1.1322 | 1.2012
+    spec.engines.0.y: 0.9753572155608696 | 1.0443572155608698

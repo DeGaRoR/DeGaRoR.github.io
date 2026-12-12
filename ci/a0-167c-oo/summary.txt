@@ -21,6 +21,22 @@ FAIL 1 Piper Cub: the same after the page's own and after Jodel D112 - spec 1, e
 FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
 FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
 FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+=== CMD 2026-12-12T20:44:20Z: cd flyDiy && { s=$(date +%s); timeout 2400 node --max-old-space-size=8192 tools/_openorder_check.js --shard=2/4 --verbose > ../ci/a0-167c-oo/shard2.log 2>&1; e=$?; echo "shard 2/4 exit $e after $(( $(date +%s) - s )) s" | tee -a ../ci/a0-167c-oo/shard2.log ../ci/a0-167c-oo/shards.txt; grep -E '^(GATE|SHARD)' ../ci/a0-167c-oo/shard2.log; cd .. && cat ci/a0-167c-oo/shard[0-3].log > ci/a0-167c-oo/all_shards.log && node /tmp/claude-0/s/347597138356/scratchpad/q/d1_a0-167c-oo.rows.js ci/a0-167c-oo/all_shards.log > ci/a0-167c-oo/rows.txt; cat ci/a0-167c-oo/rows.txt; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-167c-oo >/dev/null 2>&1; exit $e; }
+GATE OPENORDER [shard 2/4]: 36 rows
+GATE OPENORDER: FAIL (1)
+GATE OPENORDER [shard 0/4]: 36 rows
+GATE OPENORDER: FAIL (3)
+GATE OPENORDER [shard 1/4]: 36 rows
+GATE OPENORDER: FAIL (3)
+GATE OPENORDER [shard 2/4]: 36 rows
+GATE OPENORDER: FAIL (1)
+FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+FAIL 1 Piper Cub: the same after the page's own and after Jodel D112 - spec 1, errors 0, notes 0, drawn 0 differ
+FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
 
 # parsed table (ID STATUS | first failing line)
 OPENORDER FAIL (direct) (3)
@@ -28,5 +44,10 @@ OPENORDER FAIL (direct) (3)
 OPENORDER FAIL (direct) (3)
 OPENORDER FAIL (direct) (3)
 OPENORDER FAIL (direct) (3)
+OPENORDER FAIL (direct) (1)
+OPENORDER FAIL (direct) (3)
+OPENORDER FAIL (direct) (3)
+OPENORDER FAIL (direct) (1)
 === CMD exit=0 2026-12-12T20:05:24Z
 === CMD exit=1 2026-12-12T20:25:59Z
+=== CMD exit=1 2026-12-12T20:44:20Z
