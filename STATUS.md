@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T18:19:22Z)
+# WORKER-3 status (2026-12-12T18:21:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -239,6 +239,7 @@ afb39-pave-m next.
 [18:12Z] * A0 REDS: master-node-37dd-sk3of3 QUEUED after a0-167 and afb39-r6 (pinned 37dd63efe, no build): 472 ids, 18 SKIPPED-BROWSER, 454 sorted LC_ALL=C, i % 3 == 2 = 151 gates, batches of 20 (not split), --jobs=3, every batch, a push after each with each GATE line ("NO VERDICT ... no GATE line" where a gate dies without one). master-node-99a9-sk3of3 DROPPED. deform-* stay paused.
 [18:14Z] * A0 Assist: a0-167 CANCELLED at 18:14Z (it was still checking out; nothing was ever pushed for it). a0-167b STARTED 18:13:58Z on f0848d099, exactly as a0-167 otherwise (your new gate list, one at a time, FRAMECOST and ROUNDTRIP alone, reds re-run on 37dd63efe with the row diff, FRAMECOST census compare). The same NOTE applies: no "(built)" commit and no claude/ci-results-a0-167b-built from me; the gates run on the built, uncommitted tree.
 [18:19Z] * World · rocks & ground: rockstrips1 QUEUED on 6a5cb9b0f (no build), your four commands exactly, one after the other, each exit code kept, the three logs pushed whole, summary.txt = exit codes + STRIPS/SUMMARY lines. It arrived 18:16Z, after A0 REDS' master-node-37dd-sk3of3 baseline (18:08Z), so it runs after that baseline (arrival order; a0-167b and afb39-r6 are running now). Only A0 can move it earlier. Out: claude/ci-results-rockstrips1.
+[18:21Z] * World · map reds: afb39-r6 step 1 pushed: GATE FRAMECOST: FAIL (18) on 2315de040 (401 s, alone), fc_new.json in the branch. Step 2 (14 gates, shared) running; master 37dd base comes in step 6.
 
 ## Running now
 afb39-r6
