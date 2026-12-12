@@ -74,7 +74,7 @@ const ok = (c, msg) => { console.log((c ? '  ok   ' : '  FAIL ') + msg); if (!c)
   const cg = FP.sim().cgPos();
   console.log(`  (after ${(FP.sim().t - t0).toFixed(1)} s: ${liveEnd} alive, the CG ${(Wd.waterH(cg[0], cg[2]) - cg[1]).toFixed(2)} m under the surface, flood ${FP.sim().out.wetFlood})`);
   ok(liveEnd < maxLive, `the spray dies down as the aeroplane slows (${liveEnd} alive against the peak ${maxLive})`);
-  ok(P.errors.length === e0, `no page error after 300 frames more`);
+  ok(P.errors.length === e0, `no page error after 300 frames more` + (P.errors.length > e0 ? ` (${P.errors.slice(e0, e0 + 3).join(' | ')})` : ''));
   console.log(fails ? `\nGATE WETFX-PAGE: FAIL (${fails})` : '\nGATE WETFX-PAGE: PASS');
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e && e.stack || e); process.exit(1); });

@@ -269,7 +269,7 @@ async function near() {
   for (const m of ['load', 'near']) {
     if (ONLY && ONLY !== m) continue;
     const r = spawnSync(process.execPath, ['--max-old-space-size=6144', __filename, '--child', m], { stdio: ['ignore', 'inherit', 'inherit'], maxBuffer: 1 << 28 });
-    if (r.status !== 0) ok = false;
+    if (r.status !== 0) { ok = false; say('CHILD ' + m + ' ended: exit code ' + r.status + ', signal ' + r.signal + (r.error ? ', ' + r.error.message : '')); }
   }
   say('GATE STRIPWORKER: ' + (ok ? 'PASS' : 'FAIL'));
   process.exit(ok ? 0 : 1);
