@@ -16514,6 +16514,13 @@
     for (const k of ['rpm', 'rpmEng', 'thrustPer']) { const a = o[k]; if (a && a.length) for (let i = 0; i < a.length; i++) a[i] = 0; }
   }
   function enterGarage() {
+    const drive = driveOn();
+    if (drive) {
+      drive.leave();
+      userPaused = false;
+      window.FLYDIY_HELD = false;
+      document.body.classList.remove('driveMode');
+    }
     wreckSunkShow();                   // WS-174: a sunk wreck's aeroplane stands again in the shed
     crowdStop(false);                  // G2970: the stand's passengers seated, the start that waited on them dropped
     sceneClear();                      // WS-258: the scene's cargo stays outside
@@ -19230,6 +19237,13 @@
     return sw.spd > 0.02 ? sw.base : null;
   };
   $('bPause').onclick = e => {
+    const drive = driveOn();
+    if (drive) {
+      gmHold(!drive.paused);
+      e.target.textContent = drive.paused ? 'Run' : 'Pause';
+      e.target.classList.toggle('on', drive.paused);
+      return;
+    }
     running = !running;
     userPaused = !running;   // G650: the player's pause (FLYDIY_HELD, the world's clocks)
     e.target.textContent = running ? 'Pause' : 'Run';
@@ -22358,7 +22372,8 @@
     if (!gmPanel) return;
     if (on && gmPanel.hidden) {
       gmAsk = false;
-      gmHeld = gmFlying() && running;   // a flight paused here is resumed here; one the player had paused stays paused
+      const drive = driveOn();
+      gmHeld = drive ? !drive.paused && !userPaused : gmFlying() && running;
       if (gmHeld) gmHold(true);
       gmRender(); gmPanel.hidden = false; gmPlace();
       if (gmBtn) gmBtn.setAttribute('aria-expanded', 'true');
@@ -22368,7 +22383,7 @@
       gmPanel.hidden = true; gmAsk = false; gmPageDrop(); gmPageK = null; gmPanel.classList.remove('page');
       if (gmBtn) gmBtn.setAttribute('aria-expanded', 'false');
       if (gmOpener) gmOpener.setAttribute('aria-expanded', 'false');
-      if (gmHeld && !running && !inGarage) gmHold(false);
+      if (gmHeld && !inGarage) gmHold(false);
       gmHeld = false;
     }
   }
@@ -23768,6 +23783,12 @@
     }
     const sceneSample = FR && FR.sceneDetail && FR.sceneDetail.begin();
     poseModel();
+    const carDrive = driveOn(), skin = window.AEROSKIN;
+    const carRoot = carDrive && carDrive.liveryRoot && carDrive.liveryRoot();
+    if (carRoot && skin && skin.aeroSetCraft) {
+      carRoot.updateWorldMatrix(true, false);
+      skin.aeroSetCraft(THREE, carRoot.matrixWorld, { lateral: 'x', along: 'z', up: 'y', aft: true });
+    }
     if (sceneSample) FR.sceneDetail.lap(0);
     // G1002 (A6-GROUND): the tyres' contact shadows, on this frame's pose (contact_shadow.js)
     if (typeof CONTACT_SHADOW !== 'undefined') contactShadows();
@@ -25251,7 +25272,7 @@
       const src = C.carFromGarage(window), def = vehicleDef(src.sheet, src.tune), rig = src.buildRig(THREE, def), wheels = {};
       def.wheels.forEach((w, i) => { wheels[w.id] = rig.wheels[i]; rig.g.remove(rig.wheels[i]); });
       const mesh = rig.g.children[0]; rig.g.remove(mesh);
-      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, name: src.name };
+      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, name: src.name, liverySpec: genSpec };
     } catch (e) { console.warn('flyDiy: the car on the stand cannot drive -', e && e.message); return null; }
   };
   const DRIVE = { busy: false,
@@ -25269,7 +25290,10 @@
         window.FLYDIY_LAZY(['cars_car', 'cars_lods', 'vehicle', 'vehicle_drive', 'vehicle_island', 'drive_mode'])
           .then(() => window.DRIVE_MODE.enter(Object.assign({ THREE, scene, world, at, to }, car || {}, o && o.loop ? { loop: true } : {})))
           .then(() => {
-            DRIVE.busy = false; running = false; started = false;
+            DRIVE.busy = false; running = false; started = false; userPaused = false;
+            window.FLYDIY_HELD = false;
+            if (car && car.liverySpec && window.AEROSKIN && window.AEROSKIN.aeroApplySpecDecals)
+              window.AEROSKIN.aeroApplySpecDecals(THREE, car.liverySpec);
             if (craft && craft.parent) craft.parent.remove(craft);
             document.body.classList.add('driveMode');
             flCamMode('chase');
@@ -25282,8 +25306,8 @@
       };
       if (inGarage && !car && carBuild()) {
         window.FLYDIY_LAZY(['vehicle', 'car_sheet_core'])
-          .then(() => { car = window.FLYDIY_GARAGE_CAR(); if (!car) throw new Error('the car on the stand could not be measured'); DRIVE.car = car; rollOut(go); })
-          .catch(e => { DRIVE.busy = false; DRIVE.car = null; alert('This car cannot drive yet: ' + ((e && e.message) || e)); fail(e); });
+          .then(() => { car = window.FLYDIY_GARAGE_CAR(); if (!car) throw new Error('the car on the stand could not be measured'); rollOut(go); })
+          .catch(e => { DRIVE.busy = false; alert('This car cannot drive yet: ' + ((e && e.message) || e)); fail(e); });
         return P;
       }
       if (inGarage) rollOut(go); else go();
@@ -25301,10 +25325,8 @@
     // the menu's row: its words say which way it goes
     menu() {
       if (!window.FLYDIY_MENU) return;
-      const on = !!driveOn();
-      const nm = DRIVE.car && carBuild() ? DRIVE.car.name : 'the pickup';
-      window.FLYDIY_MENU.add({ k: 'drive', label: on ? 'Back to the aeroplane' : 'Drive ' + nm, when: () => !inGarage || on,
-        act: () => { window.FLYDIY_MENU.close(); if (driveOn()) DRIVE.leave(); else DRIVE.enter(); }, before: 'contracts' });
+      window.FLYDIY_MENU.add({ k: 'drive', label: 'Back to the aeroplane', when: () => !!driveOn(),
+        act: () => { window.FLYDIY_MENU.close(); DRIVE.leave(); }, before: 'contracts' });
     } };
   if (typeof window !== 'undefined') window.DRIVE = DRIVE;
   DRIVE.menu();
