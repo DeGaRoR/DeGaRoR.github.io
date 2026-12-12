@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-12T23:21:10Z
+# WORKER-1 status, 2026-12-12T23:22:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - master-node-37dd-sk1of3 since 22:29:29Z
-- last progress: [run_gates] 3/22 jobs done · running DMGSCAR 829 s
+- last progress: [run_gates] 3/22 jobs done · running DMGSCAR 889 s
 - gate lines so far: 19
 - STATUS.md is refreshed at every job start and end
 
@@ -16,6 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-167c-c  ref=747576a5010d1e0bba21ed0a1b1f91ce6a682e94
 - deform-twist-tc  ref=ecd7c12d840523d0d1260f05dd3fac1f54b2547f
 - deform-twist-scarself  ref=ecd7c12d840523d0d1260f05dd3fac1f54b2547f
 - mist2  ref=4dc085b17e0bc66f1f50c15552a9541adc0c10a4
@@ -71,6 +72,8 @@ a0-167c-b, a0-167c-oo, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-
 - 12 Dec ~22:15Z: a0-167c-b (A0 Assist): JOIN SPECFIX GEOPARITY NACLAG COOL DESIGN BENCH ENGCONFIG JOINPARITY CARDS one at a time on claude/a0-cand-167c-built 747576a50 (no build); a red gate runs again on master 37dd63efe built uncommitted in a side worktree, with the FAIL rows by check name; summary pushed after each gate; out claude/ci-results-a0-167c-b. It goes next: master-node-37dd-sk1of3 pauses at the end of batch 1 (pushed) and resumes at batch 2 after it. mist2 (World, replaces mist1, which is withdrawn and never ran): claude/mist-edges 4dc085b17 (built, no build), CLOUD CLOUDGHOST CLOUDSOFT GFX BUILT COMMITHYGIENE FRAMECOST one at a time, then FRAMECOST on master 37dd63efe, out claude/ci-results-mist2; queued after the two deform-twist jobs, ahead of plaintufts6.
 
 - 12 Dec ~22:40Z: garage-pusher-master (Garage): master 37dd63efe with _tiprow_proof.js taken from 85376df97 (uncommitted), plane 21 then reload, plane 18 then reload, one at a time, out claude/ci-results-garage-pusher-master. queued at the end. WITHDRAWN by World · rocks & ground (never started, nothing pushed): plaintufts6 (served by plaintufts7 on WORKER-2) and rockstrips2 (duplicates rockstrips1 on WORKER-3).
+
+- 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. It starts when master-node-37dd batch 2 ends (its last gate is still running; a kill now would lose the batch), which then pauses and resumes at batch 3.
 
 - mist1 (World, 12 Dec): 9d0213f6e, built in the working tree but the built commit and claude/ci-results-mist1-built are NOT made (WORKER-1 never commits built files); 7 gates one at a time (CLOUDSOFT with its full log), then FRAMECOST on master 37dd63efe and the reds by row. Queued after master-node-37dd-sk1of3.
 - the Planes jobs paused for credits (float-rows, petrel-book, tail-env) stay paused until Planes or A0 says to run them; they are kept in the queue.
