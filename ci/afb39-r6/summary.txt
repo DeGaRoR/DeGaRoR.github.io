@@ -1,0 +1,7 @@
+afb39-r6: new 2315de040 (built in its worktree, nothing committed); master 37dd63efe (built in /workspace/wt-r6m)
+framecost new exit: 1 (401 s, 18:21:02)
+
+one line per GATE verdict:
+GATE FRAMECOST: FAIL (18)   [2315de040]
+
+failing rows:
