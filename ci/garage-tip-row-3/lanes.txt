@@ -1,0 +1,5 @@
+A1_fresh: EXIT 0 (fresh)
+A2_reload_fresh: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json)
+A3_row_fresh_1.6: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json 1.6)
+A4_row_fresh_1.75: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json 1.75)
+lane A ended
