@@ -20354,6 +20354,11 @@
   // a pick in either is re-read from its keeper by both, which is all "live both ways" takes
   function flyOpenSet(k) { flyOpenSet1(k); flSetupBuild(); if (flPageHook) flPageHook(); }
   function flyOpenSet1(k) {
+    if (k === 'graphics' && !flCensus && window.GFX && window.GFX.screen) {
+      flyOpenSet1(null);
+      window.GFX.screen.open();
+      return;
+    }
     const fly = $('flFly'), body = $('flFlyBody'), head = $('flFlyHead');
     if (!fly) return;
     // G760: an OLD ITEM'S NAME opens the item that holds it now, with its section unfolded (and kept so)
@@ -22262,7 +22267,6 @@
   const gmAt = () => (gmOpener && gmVis(gmOpener) ? gmOpener : gmBtn);
   const GM_ADD = [];   // {k, label, sec, when, act, page, before}
   const GM_PAGES = {   // the menu's own pages: the rail's two items, mounted as they are
-    graphics: { label: 'Graphics', page: b => FL_BUILD.graphics(b) },
     sound: { label: 'Sound', page: b => FL_SEC_BUILD.sound(b) },
   };
   const GM_H = { row: flRow, pills: flPills, range: flRange, toggle: flToggle, note: flNote, select: flSelect, field: flField,
@@ -22273,7 +22277,7 @@
   // what else holds the screen (its own Esc closes it first, or it owns the keys): then Esc and Tab are not ours
   const gmBusy = () => {
     const B = document.body.classList;
-    return SHOT.on || !!rollAnimSkip || B.contains('premOpen') || B.contains('shot') || !!$('welcome') || gmVis($('stIntro')) ||
+    return !!(window.GFX && window.GFX.screen && window.GFX.screen.isOpen()) || SHOT.on || !!rollAnimSkip || B.contains('premOpen') || B.contains('shot') || !!$('welcome') || gmVis($('stIntro')) ||
       (!inGarage && !!flyOpen) || gmVis($('edFly')) || gmVis($('edShelf')) || gmVis($('hsStore')) || gmVis($('bpDesk')) ||
       !!(window.INPUT_PANEL && window.INPUT_PANEL.isOpen && window.INPUT_PANEL.isOpen()) ||
       !!(window.FREIGHT_LOAD && window.FREIGHT_LOAD.isOpen && window.FREIGHT_LOAD.isOpen()) ||
@@ -22402,6 +22406,7 @@
     }
   }
   function gmAct(k) {
+    if (k === 'graphics' && window.GFX && window.GFX.screen) return window.GFX.screen.open();
     if (k === 'resume') return gmOpen(false);
     if (k === 'shed') { gmOpen(false); const b = $('bHangar2'); if (b) b.click(); return; }
     if (k === 'contracts' || k === 'map') { gmOpen(false); if (!gmMap(k === 'contracts' ? 'contracts' : null)) gmTab(); return; }
