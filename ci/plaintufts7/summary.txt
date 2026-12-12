@@ -15,3 +15,7 @@ PART 2 gates on d82de8db5 (--jobs=2, as given):
   STAND PASS
   SWAY PASS
   WORLDRENDER PASS
+PART 3 censuses (each alone, nothing beside; from the repo root: node flyDiy/tools/_framecost_check.js --census <plane> > <name>.json):
+PART 3 compares (node flyDiy/tools/_framecost_check.js --compare <plane>_master.json <plane>_ref.json, the built commit's tool; a = master 37dd63efe, b = the built commit):
+  cub (cub_compare.txt, EXIT 1): every count that differs:
+  cessna (cessna_compare.txt, EXIT 1): every count that differs:

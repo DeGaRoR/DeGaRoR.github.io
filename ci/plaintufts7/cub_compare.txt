@@ -1,0 +1,13 @@
+  FAIL Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/227682572163/scratchpad/out-plaintufts7/cub_master.json'
+    at Object.readFileSync (node:fs:440:20)
+    at load (/workspace/wt-m133/flyDiy/tools/_framecost_check.js:1323:38)
+    at Array.map (<anonymous>)
+    at main (/workspace/wt-m133/flyDiy/tools/_framecost_check.js:1324:93)
+    at Object.<anonymous> (/workspace/wt-m133/flyDiy/tools/_framecost_check.js:1457:147)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+GATE FRAMECOST: FAIL
+===== EXIT 1 2026-12-12T22:59:44Z
