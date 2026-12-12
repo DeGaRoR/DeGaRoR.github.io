@@ -2,3 +2,6 @@
   only on 167c:
   only on master:
   on both (same check):
+  (added by hand: UISMOKE prints no FAIL rows; both sides THROW the same Error, test_ui_smoke.js:1509:52)
+    167c and master: "Error: the graphics rail built sections , declared gfx.perf,gfx.light,gfx.terrain,gfx.water,gfx.sky,gfx.post,gfx.town,gfx.ui"
+    every other line of the two logs is the same once numbers are masked (only the worktree path in the stack differs)
