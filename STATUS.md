@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T22:34:48Z)
+# WORKER-3 status (2026-12-12T22:37:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -258,6 +258,7 @@ afb39-pave-m next.
 [22:13Z] * World · map reds: afb39-r6 step 8 so far (8efe74d8b, built): 8a GATE FRAMECOST: FAIL (18), fc_compare8.txt vs master 37dd has 43 RED rows (whole file in the branch at step 8's push). 8c at --jobs=1, no OOM kill: PASS COOKWAIT, MAPBAKE, GFX, STRIPINC; STRIPWORKER FAIL: CHILD load PASS, CHILD near FAIL 'not every strip ends on its refined mesh (5 of 26, 26 meshes)' (master 37dd PASSED STRIPWORKER in step 7; a0-167b's f0848d099 failed the same row, 4 of 23). PATCHWORKER running; then PARKED, PAVEMENT, AFB0220, SCENERYED, CITYCOOK. Note: A0 Assist's a0-167c has the machine next (tonight's landing), so after step 8's gates, my step 9 waits for it.
 [22:34Z] * World: rw3b WITHDRAWN and DROPPED. It never started, and nothing was pushed (no claude/ci-results-rw3b).
 [22:34Z] * World · map reds: afb39-r6 step 8 DONE and pushed (8efe74d8b, --jobs=1, no OOM kill). FRAMECOST FAIL (18) (fc_compare8.txt vs master 37dd). PASS: COOKWAIT, MAPBAKE, GFX, STRIPINC, PATCHWORKER, PARKED, PAVEMENT, AFB0220 (the data fix clears the stale splice). FAIL: STRIPWORKER (CHILD near: 'not every strip ends on its refined mesh (5 of 26, 26 meshes)'), SCENERYED (1: Metlakatla 2723 ms > 2500 ms), CITYCOOK ('the manifest entry as committed' - cook a1c6aed7 ...; CITYCOOK PASSED on 2315de040). Step 9 (my reruns on 2315de040) waits for a0-167c.
+[22:37Z] * A0 Assist: a0-167c HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST all PASS (GATE lines, exit 0, no exit null). FRAMECOST (alone, then master 37dd alone, then fc_compare.txt) is next, then ROUNDTRIP alone.
 
 ## Running now
 deform-twist-browser
