@@ -21,8 +21,10 @@
 //   5. at the end of the loading every held strip stands COARSE (its vertices the unrefined builder's count), or has landed;
 //   6. every one LANDS (none lost, none built refined on the page's thread), one a task, and the landed strip is EQUAL to
 //      the inline build, byte for byte (the same comparison as 2, made after the landings: nothing of the gate's is timed);
-//   7. the END STATE: one mesh a strip, UNMERGED, each on its refined vertices; the longest landing task on this machine's
-//      clock is printed (a report: the bar is the box's).
+//   7. the END STATE: one mesh a strip, UNMERGED, each on its refined vertices - or, far off under the far-strips row (gfx
+//      'pavlod' not 'full'), on its coarse form HOLDING the refined one; the longest landing task on this machine's
+//      clock is printed (a report: the bar is the box's);
+//   7b. the far strips set 'full' live (every strip as if the aeroplane came near): every one back on its refined vertices.
 //   node tools/_stripworker_check.js            the verdict (two page processes one after the other, ~5 min)
 //   node tools/_stripworker_check.js --only load|near       one of them
 'use strict';
@@ -246,11 +248,29 @@ async function near() {
   chk(TAPS.length === S.asked, 'the tap saw ' + TAPS.length + ' refined strips, ' + S.asked + ' were asked');
   // ---- 7. the end state: one mesh a strip, unmerged, refined
   const end = stoodNow(); let merged = 0; W.WORLD.scene.traverse(o => { if (o.name === 'pavement:merged') merged++; });
-  let refined = 0; for (const t of TAPS) { const m = end.get(t.id); if (m && m.geometry.attributes.position.count === t.verts) refined++; }
+  // (* World, 12 Dec - runway-fast-2's red: 'far strips' coarse by default stood 19 of Jolene's 23 strips on their coarse form, by
+  // design) a strip far off under the far-strip row (gfx 'pavlod' not 'full': render_world STRIPLOD) may stand on its COARSE form, but
+  // only while it HOLDS its refined form (its stripLod.near on the landed vertices) - and 7b puts the row to 'full', every strip as if
+  // the aeroplane came near it, and every one must stand back on its refined vertices. The old row (all refined) is 7b's.
+  const LOD = W.FLYDIY_STRIPLOD || null, drawnRefined = () => { const e = stoodNow(); let n = 0; for (const t of TAPS) { const m = e.get(t.id); if (m && m.geometry.attributes.position.count === t.verts) n++; } return n; };
+  let refined = 0, held = 0;
+  for (const t of TAPS) { const m = end.get(t.id); if (!m) continue; const L = m.userData.stripLod;
+    if (m.geometry.attributes.position.count === t.verts) refined++;
+    else if (L && L.far && m.geometry === L.far && L.near && L.near.attributes.position.count === t.verts) held++; }
   const lmax = LANDS.reduce((a, l) => Math.max(a, l.ms), 0), lsum = LANDS.reduce((a, l) => a + l.ms, 0);
-  say('7. the end state: ' + end.size + ' strip meshes, ' + merged + ' merged, ' + refined + ' on their refined vertices; ' + LANDS.length + ' landings, ' + Math.round(lsum) + ' ms in all, the longest ' + lmax.toFixed(1) + ' ms (' + (LANDS.slice().sort((a, b) => b.ms - a.ms)[0] || {}).id + ') on this machine');
+  say('7. the end state: ' + end.size + ' strip meshes, ' + merged + ' merged, ' + refined + ' on their refined vertices, ' + held + ' far off on their coarse form holding the refined one (far strips ' + (LOD ? LOD.mode : '?') + '); ' + LANDS.length + ' landings, ' + Math.round(lsum) + ' ms in all, the longest ' + lmax.toFixed(1) + ' ms (' + (LANDS.slice().sort((a, b) => b.ms - a.ms)[0] || {}).id + ') on this machine');
   chk(merged === 0, merged + ' merged strip meshes under near-first');
-  chk(end.size === S.asked && refined === S.asked, 'not every strip ends on its refined mesh (' + refined + ' of ' + S.asked + ', ' + end.size + ' meshes)');
+  chk(!held || (LOD && LOD.mode !== 'full'), held + ' strips stand coarse with the far strips full');
+  chk(end.size === S.asked && refined + held === S.asked, 'not every strip ends on its refined mesh, or far off on its coarse form holding it (' + refined + ' + ' + held + ' of ' + S.asked + ', ' + end.size + ' meshes)');
+  // ---- 7b. the far strips set 'full' (live, nothing reloads): every strip back on its refined vertices
+  if (chk(!!(W.GFX && W.GFX.set && LOD), 'no GFX.set or FLYDIY_STRIPLOD to put the far strips full')) {
+    const was = W.GFX.get().pavlod;
+    W.GFX.set('pavlod', 'full'); await P.until(() => LOD.coarse === 0, 120000);
+    const back = drawnRefined();
+    say('7b. the far strips set full (from ' + was + '): ' + back + ' of ' + S.asked + ' on their refined vertices, ' + LOD.coarse + ' still coarse');
+    chk(back === S.asked && LOD.coarse === 0, 'with the far strips full (every strip as if approached) ' + back + ' of ' + S.asked + ' stand on their refined vertices');
+    W.GFX.set('pavlod', was);
+  }
   const st = W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : {};
   chk(st.kept === 0, 'the worker copied ' + st.kept + ' arrays instead of transferring them');
   const errs = warnsOf(P);
