@@ -6539,6 +6539,13 @@ function procureOnSaveCert(doc, slot, spec, ledger) {
   // built: it signs, it does not withdraw
   if (A.factory && !A.anchored) return Object.assign(procureAnchor(doc, slot, spec), { modified: false, bill: null, why: 'signed on the garage\'s aeroplane' });
   if (!A.fp || fp === A.fp) return { ok: true, doc, modified: !!A.modified, bill: null, why: A.fp ? 'the same aeroplane (a repaint is not a change)' : 'no certificate to withdraw' };
+  // TIP-ROW (WS-274): SIGNED WITH A TIP ROW WIDER THAN ITS ROOT, SAVED WITH IT WRITTEN BACK TO THE ROOT (or the other way): the
+  // same wing flies (66b certTipKeys) - re-signed, nothing withdrawn, nothing billed
+  if (typeof certTipKeys === 'function' && certTipKeys(spec).has(A.fp)) {
+    const d = prClone(doc), R = d.career.airframes[slot];
+    R.fp = fp;
+    return { ok: true, doc: d, modified: !!R.modified, bill: null, why: 're-signed: the tip row as the wing flies it (WS-274)' };
+  }
   // WEAR-PRICE M4: SIGNED WHILE THE AGE HASHED (a used airframe bought PRICE-CAL step 2 -> WEAR-PRICE: its spec carried
   // the listing's `aging`, and the structure group hashed it). The same aeroplane if the old rule, on this spec with the
   // listing's age and some listing's hours (50 h steps, 150-2 950: 76_ procureUsedListing), gives the stored fingerprint:
