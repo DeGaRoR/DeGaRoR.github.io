@@ -1,10 +1,3 @@
-=== CMD 2026-12-12T18:52:40Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d0b_garage-tip-row-3.sh
-/tmp/claude-0/s/347597138356/scratchpad/q/d0b_garage-tip-row-3.sh: line 9:  5983 Killed                  timeout 1800 node --max-old-space-size=8192 tools/_tiprow_proof.js $O "$@" > $O/$nm.log 2>&1
-C2_reload_plane_26: EXIT 137 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_26.json)
-/tmp/claude-0/s/347597138356/scratchpad/q/d0b_garage-tip-row-3.sh: line 9:  5986 Killed                  timeout 1800 node --max-old-space-size=8192 tools/_tiprow_proof.js $O "$@" > $O/$nm.log 2>&1
-E2_reload_plane_21: EXIT 137 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_21.json)
-E3_reload_plane_21_old: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_21_old.json)
-C3_reload_plane_26_old: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_26_old.json)
-D3_reload_plane_18_old: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_18_old.json)
-D2_reload_plane_18: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_18.json)
-=== CMD exit=0 2026-12-12T18:57:54Z
+=== CMD 2026-12-12T18:58:34Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d0c_garage-tip-row-3.sh
+C2_reload_plane_26: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_26.json)
+E2_reload_plane_21: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_21.json)
