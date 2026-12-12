@@ -1147,7 +1147,10 @@ function benchInit(api) {
     return n;
   }
   // the other way: a row whose own fingerprint is the live one again stands again
-  function unsupersede(fp, L, M) {
+  // (TIP-ROW: the live plane the dirty hook read, for the tip row's aliases - set by the hook just before the call)
+  let tipLive = null;
+  function unsupersede(fp) {
+    const L = tipLive && tipLive[0], M = tipLive && tipLive[1];
     let n = 0;
     for (const id in results) {
       const r = results[id];
@@ -1200,7 +1203,8 @@ function benchInit(api) {
       let L = null; try { L = liveSpec(); } catch (e) { L = null; }
       const M = L ? benchMajor(L.spec, L.D) : null;
       if (!M) return;                               // cannot say: keep
-      const back = unsupersede(M.fp, L, M);         // the change undone: what was measured on it stands again
+      tipLive = [L, M];
+      const back = unsupersede(M.fp);               // the change undone: what was measured on it stands again
       // TIP-ROW: the tip row written back to the chord it flies (or asked wider again) is no change: re-stamped
       let re = 0;
       for (const id of Object.keys(results)) if (id !== 'flight' && settled(id) && tipSame(L, M, results[id].fp)) { results[id] = Object.assign({}, results[id], { fp: M.fp, groups: M.groups }); re++; }
