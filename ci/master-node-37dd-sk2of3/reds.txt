@@ -229,3 +229,38 @@ GATE SKINMAT: FAIL
 (exit code 1)
 === FAIL ( Caravan-alike: the circuit completes — null)
 === GATE ( ARCHETYPES: PASS)
+=== TAXICLEAR ( FAIL FAIL 1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2))
+--- shard 0/4 (1099.6 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 6.33 m (billboard ob:tw_g_launch), driven 2.09 m (prop tw_s_summit/pilothut#bin_metal2))
+GATE TAXICLEAR: FAIL (2)
+(exit code 1)
+--- shard 1/4 (61.4 s) ---
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.6, -7868.6) in TAXI, t 5 s), crashed false)
+GATE TAXICLEAR: FAIL (1)
+(exit code 1)
+--- shard 2/4 (399.8 s) ---
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: the altiport (280 m) too short for it from where it lines up - the take-off rejected, said, and stopped on the strip  (no rejection said | LINEUP>STOP>HOLD>ROLL>LIFTOFF, stopped -135.8 m along / -0.6 m across the strip (len 280))
+  FAIL 11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: touched nothing  (0 node contacts, 0 trunk hits, crashed true)
+GATE TAXICLEAR: FAIL (2)
+(exit code 1)
+--- shard 3/4 (48.4 s) ---
+GATE TAXICLEAR: PASS
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== GATE ( ARCHETYPES: PASS)
+=== TOW ( THREW (no GATE line) ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms)
+FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== UISMOKE ( FAIL GATE UISMOKE: FAIL)
+GATE UISMOKE: FAIL
+(exit code 1)
+=== GATE ( ARCHETYPES: PASS)
