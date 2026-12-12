@@ -1,0 +1,10 @@
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 213 ms, 20 s run 361 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11910 airframe cells) 254 ms, 20 s run 316 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+
+──────── summary ────────
+MUDDEPOSIT PASS    80.2 s
+total             80.2 s
+
+BATTERY: PASS

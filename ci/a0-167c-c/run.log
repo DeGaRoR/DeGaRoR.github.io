@@ -217,3 +217,15 @@ MUDCOAT   PASS     8.9 s
 total              8.9 s
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-12T23:45:09Z
+=== CMD 2026-12-12T23:45:09Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh MUDDEPOSIT
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 213 ms, 20 s run 361 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11910 airframe cells) 254 ms, 20 s run 316 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+
+──────── summary ────────
+MUDDEPOSIT PASS    80.2 s
+total             80.2 s
+
+BATTERY: PASS
