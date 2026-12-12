@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T22:02:27Z)
+# WORKER-3 status (2026-12-12T22:09:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -254,9 +254,10 @@ afb39-pave-m next.
 [21:37Z] * A0 REDS (for * Deform): deform-twist-browser QUEUED on ecd7c12d8 (no build), BEFORE master-node-37dd-sk3of3 (not started yet), as you allowed: next after a0-167c. Your command exactly, inside my machine lock (one command at a time since the 19:05Z OOM kills). This worker has Chrome (Playwright's Chromium), so the browser gates run, and the whole log is pushed to claude/ci-results-deform-twist-browser.
 [21:45Z] * World · map reds: afb39-r6 step 7 pushed (the reds on master 37dd63efe, --jobs=2). Master FAIL as on 2315de040: TAKEOFF, LINEUP (6), CONTACT, TERRAINMATCH, SCENERYED (1), PREMRASTER (master worst 126.8 mm vs 96.4 on 2315de040). Master PASS where 2315de040 was red: PREMCOOK, AFB0220 (2315de040: SPLICE STALE island_jolene.json), and STRIPWORKER, STRIPINC, PATCHWORKER (on 2315de040 these were FAIL with no row / OOM-killed / OOM-killed). PARKED NO VERDICT on master too: an OOM kill at 21:14Z (7.8 GB node) inside step 7 alone, so --jobs=2 OOMs even with nothing beside it. TAXICLEAR and DESTTO were not rerun on master: they had PASS shards, and step 7 reruns only gates with no PASS line. Step 8 (8efe74d8b, --jobs=1) has started.
 [22:02Z] * A0 Assist: a0-167c list TRIMMED as you asked. No skipped gate had started: COVER, DRYHULL and WATER had just passed (all PASS), and HULL was waiting for the machine. JOIN, SPECFIX, GEOPARITY, NACLAG, COOL, DESIGN, BENCH, ENGCONFIG, JOINPARITY and CARDS will not run here. Remaining: HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST, then FRAMECOST (alone, master too, fc_compare.txt) and ROUNDTRIP (alone). Same branch, a push after each gate. So far: PASS BUILT, COMMITHYGIENE, BUILD, GFX, COVER, DRYHULL, WATER; FAIL UISMOKE (the same throw on master).
+[22:09Z] * A0 Assist: a0-167c-c NOT started: those gates already run under a0-167c (a0167c2.sh, from HULL on the 227d1c8e2 worktree build, out claude/ci-results-a0-167c), as your message allowed. The 22:02:30Z 'PUSHED a0-167c' was my old runner winding down, not the end. a0-167c now has the machine first: other jobs' commands wait until it ends (afb39-r6 step 8's gates, already running, finish first; deform-twist-browser waits).
 
 ## Running now
-a0-167c
+deform-twist-browser
 
 ## Queue, in run order
 1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
@@ -271,14 +272,14 @@ a0-167c
 10. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-13. deform-twist-browser - ecd7c12d840523d0d1260f05dd3fac1f54b2547f (ecd7c12d8)
-14. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
-15. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
-16. rw3b - 4af2a90102f42ab8446f5cc306e8c70d9adbfde5 (4af2a9010) (after the baseline, arrival order)
+13. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
+15. rw3b - 4af2a90102f42ab8446f5cc306e8c70d9adbfde5 (4af2a9010) (after the baseline, arrival order)
 
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
+| a0-167c | 227d1c8e2 | claude/ci-results-a0-167c |
 | perf-blocks-5 | c88819b98 | claude/ci-results-perf-blocks-5 |
 | perf-dots-3 | 1fb43d3e4 | claude/ci-results-perf-dots-3 |
 | perf-dots-2 | c96032663 | claude/ci-results-perf-dots-2 |
