@@ -1,4 +1,44 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-12T18:20:51Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d0_garage-tip-row-3.sh
+BUILD PASS (direct)
+COMMITHYGIENE PASS (direct)
+JOIN PASS (direct)
+WINGROWS PASS (direct)
+TIPROW PASS (direct)
+BENCH FAIL (direct)
+CERTGATES PASS (direct)
+PROCURE PASS (direct)
+BUILT PASS (direct)
+=== CMD exit=0 2026-12-12T18:51:44Z
 
-# parsed table (ID STATUS | first failing line)
+# lanes A-E ran one at a time (each proof asks up to 8 GB; this machine has 15 GB), F beside them, G after both; each proof line capped at 30 min. One log per line, the json files beside them.
+A1_fresh: EXIT 0 (fresh)
+A2_reload_fresh: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json)
+A3_row_fresh_1.6: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json 1.6)
+A4_row_fresh_1.75: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json 1.75)
+lane A ended
+B0 master_first.json 95446 bytes
+B1_reload_master_first: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/master_first.json)
+B2_row_master_first_1.75_0.1: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/master_first.json 1.75 0.1)
+lane B ended
+C1_plane_26: EXIT 0 (plane 26)
+C2_reload_plane_C1_plane_26: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_C1_plane_26.json)
+C3_reload_plane_C2_reload_plane_C1_plane_26_old: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_C2_reload_plane_C1_plane_26_old.json)
+lane C ended
+D1_plane_18: EXIT 0 (plane 18)
+D2_reload_plane_D1_plane_18: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_D1_plane_18.json)
+D3_reload_plane_D2_reload_plane_D1_plane_18_old: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_D2_reload_plane_D1_plane_18_old.json)
+lane D ended
+E1_plane_21: EXIT 0 (plane 21)
+E2_reload_plane_E1_plane_21: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_E1_plane_21.json)
+E3_reload_plane_E2_reload_plane_E1_plane_21_old: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_E2_reload_plane_E1_plane_21_old.json)
+lane E ended
+# F:
+GATE BUILD: PASS
+GATE COMMITHYGIENE: PASS
+GATE JOIN: PASS
+GATE WINGROWS: PASS
+GATE TIPROW: PASS
+GATE BENCH: FAIL
+GATE CERTGATES: PASS
+GATE PROCURE: PASS
+GATE BUILT: PASS
+# G: ENV: tools/_openorder_check.js is not in this commit (85376df97); G not run

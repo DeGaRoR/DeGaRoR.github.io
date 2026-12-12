@@ -21,3 +21,14 @@ E2_reload_plane_E1_plane_21: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/c
 E3_reload_plane_E2_reload_plane_E1_plane_21_old: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_E2_reload_plane_E1_plane_21_old.json)
 lane E ended
 ENV: tools/_openorder_check.js is not in this commit (85376df97); G not run
+GATE BUILD: PASS
+GATE COMMITHYGIENE: PASS
+GATE JOIN: PASS
+GATE WINGROWS: PASS
+GATE TIPROW: PASS
+GATE BENCH: FAIL
+GATE CERTGATES: PASS
+GATE PROCURE: PASS
+GATE BUILT: PASS
+ENV: tools/_openorder_check.js is not in this commit (85376df97); G not run
+=== CMD exit=0 2026-12-12T18:51:44Z
