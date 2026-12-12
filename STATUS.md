@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-12 18:31Z
+# WORKER-2 status, 2026-12-12 19:25Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **master-node-37dd-sk2of3**, started 18:31Z
+- **master-node-37dd-sk2of3**, started 18:31Z: ACCEPT PASS; AIDS PASS; ANIMOTION PASS; ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; ATMO PASS; AUDIOENG PASS; BAY PASS; BENCHREPORT PASS; BIPLANE PASS; BOOMBOX PASS; BRAKEDRAW PASS; BUILD PASS; CABINLAMP PASS; CARDDRAG PASS
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -15,15 +15,17 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - CORRECTION fleet-page-1: it HAD started at 12:34Z (my 14:40Z note was wrong). It hung after 12:43Z ("offered:caravan press Generate: ok", no page_card.json); killed at 15:11Z and pushed as NO VERDICT
 - PAUSED (kept, restartable): bench-sweep, float-listed, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
 - QUEUE (A0 REDS, after the credit reset): reds-sat-edges (CARDS, SIMWORKER-EDGES alone) -> reds-24-cards -> master-node-37dd-sk2of3 (151 gates, 8 batches; replaces master-node-99a9, dropped)
+- rw3 (World): queued after master-node-37dd-sk2of3 (jobs in the order received); STRIPWORKER,GFX,COMMITHYGIENE + a lone re-run of a STRIPWORKER child with no CHILD line
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | rw3 | 4af2a9010 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| reds-24-cards | 18:31 | end | CARDS PASS; COMMITHYGIENE PASS |
+| reds-24-cards | 18:31 | end |  |
 | reds-sat-edges | 18:31 | end |  |
 | master-node-99a9-sk2of3 | 18:09 | dropped |  |
 | plaintufts5 | 18:09 | stopped | PART 1 build: 491de31e9 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json) |
