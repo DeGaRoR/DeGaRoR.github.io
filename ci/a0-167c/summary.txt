@@ -3,3 +3,4 @@ a0-167c on 227d1c8e2 + its build (node flyDiy/tools/build.js, exit 0), NOT commi
 167c    GATE BUILT: PASS
 167c    GATE COMMITHYGIENE: PASS
 167c    GATE BUILD: PASS
+167c    GATE GFX: PASS
