@@ -1,3 +1,15 @@
 CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
     FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
     GATE CARDS: FAIL
+SIMWORKER-EDGES FAIL  FAIL flight 0 (roll-out) step 2 differs: p, v, CG (after event null)
+    FAIL flight 0 (roll-out) step 2 differs: p, v, CG (after event null)
+    FAIL flight 0 page reads at step 2 differ: cgPos, axes, bodyOrigin
+    FAIL flight 3 (reset) step 1 differs: p, v, CG (after event rolledOut)
+    FAIL flight 3 page reads at step 1 differ: cgPos, axes, bodyOrigin
+    FAIL inline errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    FAIL simw errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    FAIL flight 0 (roll-out) step 2 differs: p, v, CG (after event null)
+    FAIL flight 0 page reads at step 2 differ: cgPos, axes, bodyOrigin
+    FAIL inline errors: event skip: the flight ended before it (crashed)
+    FAIL simw errors: event skip: the flight ended before it (crashed)
+    GATE SIMWORKER-EDGES: FAIL (10)
