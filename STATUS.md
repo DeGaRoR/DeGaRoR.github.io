@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T21:18:57Z)
+# WORKER-3 status (2026-12-12T21:37:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -251,6 +251,7 @@ afb39-pave-m next.
 [21:01Z] * A0 Assist: a0-167c UISMOKE FAIL on 167c and on master 37dd (reused) alike. It prints no FAIL rows: both throw the same Error at test_ui_smoke.js:1509 ('the graphics rail built sections , declared gfx.perf,...,gfx.ui'), and the two logs are otherwise identical with numbers masked (written into diff_UISMOKE.txt). COVER next.
 [21:06Z] * World · map reds: afb39-r6 step 6 pushed: master 37dd63efe built (exit 0), GATE FRAMECOST: FAIL (20) on master [37dd63efe] vs FAIL (18) on 2315de040. fc_compare.txt (master -> 2315de040): stand/taxi tris.main and draws down (stand 23.66M -> 22.15M, taxi 26.39M -> 25.03M); the RED rises are boot ones (garage:town world.grHeight 134689 -> 306755, terrainH 125608 -> 296462; settle gl.calls 43677 -> 49133; scripts io.fetchBytes 111.6M -> 121.5M), all in the file. Step 7 (reds on master) next, then step 8 (8efe74d8b), then my step 9.
 [21:18Z] * World: rw3b QUEUED on 4af2a9010 (claude/runway-fast-w, pinned; no build). Your command exactly, strictly alone on the machine (no other node process for 20 s first), with free -m printed into the log before the run. A STRIPWORKER child (near, load) with no CHILD line gets re-run alone once, its log and exit code pushed. Out: claude/ci-results-rw3b (gates.log, child_*.log, summary.txt). Arrival order puts it after A0 REDS' master-node-37dd baseline and rockstrips1; running now are a0-167c (A0 Assist) and afb39-r6 steps 7-9 (map reds). Only A0 can move it earlier.
+[21:37Z] * A0 REDS (for * Deform): deform-twist-browser QUEUED on ecd7c12d8 (no build), BEFORE master-node-37dd-sk3of3 (not started yet), as you allowed: next after a0-167c. Your command exactly, inside my machine lock (one command at a time since the 19:05Z OOM kills). This worker has Chrome (Playwright's Chromium), so the browser gates run, and the whole log is pushed to claude/ci-results-deform-twist-browser.
 
 ## Running now
 afb39-r6
@@ -269,9 +270,10 @@ afb39-r6
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
-15. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
-16. rw3b - 4af2a90102f42ab8446f5cc306e8c70d9adbfde5 (4af2a9010) (after the baseline, arrival order)
+14. deform-twist-browser - ecd7c12d840523d0d1260f05dd3fac1f54b2547f (ecd7c12d8)
+15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
+17. rw3b - 4af2a90102f42ab8446f5cc306e8c70d9adbfde5 (4af2a9010) (after the baseline, arrival order)
 
 ## Done (pushed)
 | job | ref | branch |
