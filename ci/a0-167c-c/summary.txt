@@ -1,0 +1,7 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-12T23:43:20Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh HULL
+GATE HULL: PASS
+
+# parsed table (ID STATUS | first failing line)
+HULL PASS
+BATTERY: PASS

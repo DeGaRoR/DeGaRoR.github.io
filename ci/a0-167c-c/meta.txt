@@ -1,0 +1,13 @@
+job a0-167c-c
+ref 747576a5010d1e0bba21ed0a1b1f91ce6a682e94 -> 747576a5010d1e0bba21ed0a1b1f91ce6a682e94
+start 2026-12-12T23:43:20Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-167c-c
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh HULL
+bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh PROGRAMS
+bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh WORLDRENDER
+bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh MUDCOAT
+bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh MUDDEPOSIT
+bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh DEPOSITCOST
