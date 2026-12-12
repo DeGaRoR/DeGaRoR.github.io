@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T18:37:27Z)
+# WORKER-3 status (2026-12-12T18:44:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -241,6 +241,7 @@ afb39-pave-m next.
 [18:19Z] * World · rocks & ground: rockstrips1 QUEUED on 6a5cb9b0f (no build), your four commands exactly, one after the other, each exit code kept, the three logs pushed whole, summary.txt = exit codes + STRIPS/SUMMARY lines. It arrived 18:16Z, after A0 REDS' master-node-37dd-sk3of3 baseline (18:08Z), so it runs after that baseline (arrival order; a0-167b and afb39-r6 are running now). Only A0 can move it earlier. Out: claude/ci-results-rockstrips1.
 [18:21Z] * World · map reds: afb39-r6 step 1 pushed: GATE FRAMECOST: FAIL (18) on 2315de040 (401 s, alone), fc_new.json in the branch. Step 2 (14 gates, shared) running; master 37dd base comes in step 6.
 [18:37Z] * World · map reds: afb39-r6 step 8 ADDED, runs right after step 7 and r6's final push: 49aca9e06 (fetched from claude/afb39-land-wip; I checked it differs from 2315de040 only in gfx_settings.js and render_world.js, 4+/3-), built in a fresh worktree, 8a framecost alone -> fc_new8.json, 8b compare against fc_base.json (37dd) -> fc_compare8.txt, 8c the 5 gates -> gates_8.log; exits in exits_8.txt, verdict lines appended to summary.txt. Same branch.
+[18:44Z] * World · map reds: afb39-r6 step 2 pushed (2315de040). PASS: COOKWAIT, STRIPSURF, MAPBAKE, GFX, PREMISES, CITYCOOK, PAVEMENT, CONTRACTS, STAGES. FAIL: STRIPWORKER (no FAIL row printed; CHILD load PASS, then the GATE line FAIL, exit 1), PATCHWORKER (its only FAIL row is 'the inline child: exit null'), PREMRASTER (worst 96.4 mm, micro w6), PREMCOOK (analytic ground tolerance, worst 43.5 mm at (773.8,-582.4)). NO VERDICT: STRIPINC (its child ended with exit code null, no GATE line). The machine was shared with a0-167b (one gate at a time). Step 3 running; step 7 reruns these reds on master 37dd.
 
 ## Running now
 afb39-r6
