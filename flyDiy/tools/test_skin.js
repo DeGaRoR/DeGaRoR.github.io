@@ -218,8 +218,8 @@ chk(cmax < 1e-6, 'cantilever gen deltas non-zero at zero load');
 {
   const as = require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'viewer', 'aeroskin.js'), 'utf8').replace(/\r/g, '');
   const a = as.indexOf('function aeroWx()'), b = as.indexOf('// the lite tier\'s two cuts');
-  const run = (search, phone) => {
-    const ev = [], window = { location: { search }, PROFILE: { name: phone ? 'phone' : 'desktop' }, localStorage: { getItem: () => null },
+  const run = (search, phone, stored) => {
+    const ev = [], window = { location: { search }, PROFILE: { name: phone ? 'phone' : 'desktop' }, localStorage: { getItem: k => k === 'flydiy.gfx' && stored ? JSON.stringify(stored) : null },
       FLIGHT_REC: { event: (k, d, v) => ev.push(k + ':' + v) } };
     const f = new Function('window', 'AEROWX', as.slice(a, b) + '\nreturn { lite: aeroLite(), wx: !!aeroWx() };');
     return Object.assign(f(window, {}), { ev });
@@ -232,6 +232,8 @@ chk(cmax < 1e-6, 'cantilever gen deltas non-zero at zero load');
     chk(sw(run('?x=1&planemat=balanced', false), false, false, 'balanced'), 'C18: ?planemat=balanced is not the full skin without the weathering');
     chk(sw(run('?planemat=full', true), false, true, 'full'), 'C18: ?planemat=full does not keep the full skin on a phone');
     chk(sw(run('?planemat=bogus', false), false, true, 'full'), 'C18: an unknown ?planemat value changed the skin');
+    chk(sw(run('', false, { planeMat: 'simple' }), true, true, 'lite') && sw(run('', false, { planeMat: 'balanced' }), false, false, 'balanced') && sw(run('', true, { planeMat: 'full' }), false, true, 'full')
+      && sw(run('', true, { planeMat: 'auto' }), true, true, 'lite') && sw(run('?planemat=full', false, { planeMat: 'simple' }), false, true, 'full'), 'C18: the graphics menu\'s aircraft detail row (simple / balanced / full / auto) does not reach the skin, or ?planemat= does not win over it');
   }
 }
 console.log(why.join('\n'));

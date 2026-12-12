@@ -177,7 +177,9 @@
   // THE SCATTERED ROCKS IN THE CLIFFS' TEXTURE (WS-218, the user 10 Dec: "rocks look good, get them in"; ?rockcliff=0 = the scans as they were). The same models on the same unwrap, each
   // with a second picture: the cliffs' own photo and colour correction painted on it (tools/rock_cliff_bake.py prints this table).
   // The far marks (rock_map.js) are baked from the material's map, so they follow
-  const ROCK_CLIFF = typeof location !== 'undefined' && !/[?&]rockcliff=0/.test(location.search) ? {
+  // (the graphics menu's 'rock texture' row, 12 Dec: 'scans' keeps the old pictures; ?rockcliff=0 / 1 a rig over the row)
+  const ROCK_CLIFF = typeof location !== 'undefined' && !/[?&]rockcliff=0/.test(location.search) && (/[?&]rockcliff=1/.test(location.search) || (() => {
+    try { const g = JSON.parse(localStorage.getItem('flydiy.gfx') || 'null'); return !(g && g.rockTex === 'scans'); } catch (e) { return true; } })()) ? {
     coast_land_rocks_02: 'coast_land_rocks_02_cliff.4aa4848b.jpg',
     coast_land_rocks_03: 'coast_land_rocks_03_cliff.c25b1787.jpg',
     coast_land_rocks_04: 'coast_land_rocks_04_cliff.778bfe5a.jpg',

@@ -2075,6 +2075,10 @@ function aeroPlaneMat() {
   try {
     const q = (typeof window !== 'undefined' && window.location && window.location.search) || '', m = /[?&]planemat=(full|balanced|lite)(&|$)/.exec(q);
     if (m) AERO_PM_V = m[1];
+    else {   // the graphics menu's row (gfx_settings.js planeMat; auto = as before)
+      const g = JSON.parse((window.localStorage && window.localStorage.getItem('flydiy.gfx')) || 'null');
+      const r = g && g.planeMat; AERO_PM_V = r === 'full' || r === 'balanced' ? r : r === 'simple' ? 'lite' : null;
+    }
   } catch (e) {}
   return AERO_PM_V;
 }

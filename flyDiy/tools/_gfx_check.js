@@ -508,6 +508,20 @@ console.log('GATE GFX');
   ok(hl.calls.msaa.length === 0 && hg.calls.msaa.length === 0 && hp.calls.msaa.length === 0, 'USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA');
   hl.w.GFX.set('preset', 'gamer');
   ok(hl.calls.msaa.length === 0 && hl.w.FLYDIY_AA.tier() === 'msaa', 'USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap');
+  // PLANE-MAT + ROCK-CLIFF (the user 12 Dec: "have option in the graphics menu for those"): the aircraft detail and the rock
+  // texture rows - free, defaults auto / cliff, a change RELOADS (the materials are made once a load), never under their rigs
+  { const hm = hook(''); const d = hm.w.GFX.get();
+    hm.w.GFX.set('planeMat', 'balanced'); const r1 = hm.calls.reload;
+    const hr = hook(''); hr.w.GFX.set('rockTex', 'scans'); const r2 = hr.calls.reload;
+    const hq = hook('?planemat=lite&rockcliff=1'); hq.w.GFX.set('planeMat', 'simple'); hq.w.GFX.set('rockTex', 'scans'); const r3 = hq.calls.reload;
+    const ho = hook(''); ho.w.GFX.set('fps', 60); const r4 = ho.calls.reload;
+    const pg = hm.w.GFX.screen && hm.w.GFX.screen.pages ? hm.w.GFX.screen.pages() : null;
+    const opt = k => hm.w.GFX.OPTIONS.find(o => o.k === k) || {};
+    ok(d.planeMat === 'auto' && d.rockTex === 'cliff' && opt('planeMat').free && opt('planeMat').reload && opt('rockTex').free && opt('rockTex').reload
+      && opt('planeMat').steps.map(x => x.v).join() === 'auto,full,balanced,simple' && opt('rockTex').steps.map(x => x.v).join() === 'cliff,scans'
+      && r1 === 1 && r2 === 1 && r3 === 0 && r4 === 0 && hm.w.GFX.get().preset === d.preset,
+      'PLANE-MAT + ROCK-CLIFF: aircraft detail (auto / full / balanced / simple) and rock texture (cliff / scans) rows, free, a change reloads (' + [r1, r2] + '), not under ?planemat= / ?rockcliff= (' + r3 + '), not for another row (' + r4 + ')');
+  }
   // G1526 (A0, train 32: the 'town' row's default becomes 'all'): potato, laptop and the software rung never build Metlakatla
   // (the row is set live: a saved 'town' does not reload into the menu on train 31 - S has no 'town' key when the pref is read;
   // reported to A0 for G1408)
