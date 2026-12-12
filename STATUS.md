@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T22:09:37Z)
+# WORKER-3 status (2026-12-12T22:13:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -255,6 +255,7 @@ afb39-pave-m next.
 [21:45Z] * World · map reds: afb39-r6 step 7 pushed (the reds on master 37dd63efe, --jobs=2). Master FAIL as on 2315de040: TAKEOFF, LINEUP (6), CONTACT, TERRAINMATCH, SCENERYED (1), PREMRASTER (master worst 126.8 mm vs 96.4 on 2315de040). Master PASS where 2315de040 was red: PREMCOOK, AFB0220 (2315de040: SPLICE STALE island_jolene.json), and STRIPWORKER, STRIPINC, PATCHWORKER (on 2315de040 these were FAIL with no row / OOM-killed / OOM-killed). PARKED NO VERDICT on master too: an OOM kill at 21:14Z (7.8 GB node) inside step 7 alone, so --jobs=2 OOMs even with nothing beside it. TAXICLEAR and DESTTO were not rerun on master: they had PASS shards, and step 7 reruns only gates with no PASS line. Step 8 (8efe74d8b, --jobs=1) has started.
 [22:02Z] * A0 Assist: a0-167c list TRIMMED as you asked. No skipped gate had started: COVER, DRYHULL and WATER had just passed (all PASS), and HULL was waiting for the machine. JOIN, SPECFIX, GEOPARITY, NACLAG, COOL, DESIGN, BENCH, ENGCONFIG, JOINPARITY and CARDS will not run here. Remaining: HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST, then FRAMECOST (alone, master too, fc_compare.txt) and ROUNDTRIP (alone). Same branch, a push after each gate. So far: PASS BUILT, COMMITHYGIENE, BUILD, GFX, COVER, DRYHULL, WATER; FAIL UISMOKE (the same throw on master).
 [22:09Z] * A0 Assist: a0-167c-c NOT started: those gates already run under a0-167c (a0167c2.sh, from HULL on the 227d1c8e2 worktree build, out claude/ci-results-a0-167c), as your message allowed. The 22:02:30Z 'PUSHED a0-167c' was my old runner winding down, not the end. a0-167c now has the machine first: other jobs' commands wait until it ends (afb39-r6 step 8's gates, already running, finish first; deform-twist-browser waits).
+[22:13Z] * World · map reds: afb39-r6 step 8 so far (8efe74d8b, built): 8a GATE FRAMECOST: FAIL (18), fc_compare8.txt vs master 37dd has 43 RED rows (whole file in the branch at step 8's push). 8c at --jobs=1, no OOM kill: PASS COOKWAIT, MAPBAKE, GFX, STRIPINC; STRIPWORKER FAIL: CHILD load PASS, CHILD near FAIL 'not every strip ends on its refined mesh (5 of 26, 26 meshes)' (master 37dd PASSED STRIPWORKER in step 7; a0-167b's f0848d099 failed the same row, 4 of 23). PATCHWORKER running; then PARKED, PAVEMENT, AFB0220, SCENERYED, CITYCOOK. Note: A0 Assist's a0-167c has the machine next (tonight's landing), so after step 8's gates, my step 9 waits for it.
 
 ## Running now
 deform-twist-browser
