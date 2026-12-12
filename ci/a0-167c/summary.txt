@@ -10,6 +10,7 @@ master  GATE UISMOKE: FAIL
 167c    GATE DRYHULL: PASS
 167c    GATE WATER: PASS
 167c    GATE HULL: PASS
+167c    GATE PROGRAMS: PASS
 
 == UISMOKE: 167c 'GATE UISMOKE: FAIL' / master 'GATE UISMOKE: FAIL' - FAIL rows by check name (numbers ignored for matching)
   only on 167c:
