@@ -10,6 +10,7 @@ master  GATE UISMOKE: FAIL
 167b    GATE PAVEXACT: PASS
 167b    GATE STRIPWORKER: FAIL
 master  GATE STRIPWORKER: FAIL
+167b    GATE PATCHWORKER: PASS
 
 == STRIPWORKER: 167b 'GATE STRIPWORKER: FAIL' / master 'GATE STRIPWORKER: FAIL' - FAIL rows by check name (numbers ignored for matching)
   only on 167b:

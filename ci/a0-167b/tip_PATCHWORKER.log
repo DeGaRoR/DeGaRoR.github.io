@@ -1,0 +1,23 @@
+##### 167b PATCHWORKER (try 1, shared): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=PATCHWORKER
+=== PATCHWORKER ===
+0. the worker's queue, four asks posted at once: strip:1, patchf:0, patchf:2, matmapf:5, pavef:4, strip:3, strip:2
+GATE PATCHWORKER - build d6dd4542c365; the worker child: {"on":true,"seq":2,"asked":3495,"used":3495,"here":0,"batches":110,"workerMs":11583.682482999968,"waitMs":38.89999999996468,"why":"asked","matmap":"worker","matMs":1856} | the house worker {"kept":0}
+  the roads and the aprons (?roadw=1): {"on":true,"seq":250,"epoch":1,"asked":250,"used":250,"here":0,"missed":0,"workerMs":13240.721059999894,"waitMs":0,"why":"asked"} | the worker {}
+  the material map (bytes hashed, slots, bounds): inline {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} | worker {"sum":2792287941,"on":1,"n":1024,"slots":["pebble","mud",null,null],"bounds":{"x0":-714.32,"z0":-2403.6,"x1":972.05,"z1":600.9}} (made worker, 1856 ms in the worker)
+  family           meshes    vertices   triangles   digest inline      digest worker
+  far terrain          16      571428     1078272   9513a7ea6217add6   9513a7ea6217add6
+  pave                 15      383804      738802   81560708c99878c8   81560708c99878c8
+  pavement             23     1108116     2195798   6192525c527cd7b6   6192525c527cd7b6
+  poles               233      437764      807944   13f0796df5964394   13f0796df5964394
+  premises:patch     1143     5608377    10240688   2c0571d5d66a8dd5   2c0571d5d66a8dd5
+  rail                101     2570286      856762   40ef54663e0920a1   40ef54663e0920a1
+  road                 49     2232542     1789136   b70440d066ccbc38   b70440d066ccbc38
+  the world step by family, the page's thread, node ms (inline -> worker): patch 23155 -> 8162, strips 22529 -> 21123, roads 19117 -> 7021, paved 2143 -> 47, other 20550 -> 22852
+GATE PATCHWORKER: PASS
+
+──────── summary ────────
+PATCHWORKER PASS   452.8 s
+total            452.8 s
+
+BATTERY: PASS
+##### 167b PATCHWORKER exit 0 (453 s, 19:05:32)
