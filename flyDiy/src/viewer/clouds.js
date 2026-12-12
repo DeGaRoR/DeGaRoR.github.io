@@ -68,7 +68,7 @@ var CLOUDS = (function () {
     uLogFar: { value: 1 }, uDZ: { value: null }, uGlob: { value: null }, uLayerA: { value: new Float32Array(12) }, uProfA: { value: new Float32Array(12) }, uDriftA: { value: new Float32Array(12) },
     uSun: { value: null }, uSunCol: { value: null }, uMoon: { value: null }, uMoonCol: { value: null },
     uAmbTop: { value: null }, uAmbBot: { value: null }, uScale: { value: 1 }, uSteps: { value: null }, uFrame: { value: 0 },
-    uDials: { value: null }, uCloudTex: { value: null }, uKeyTex: { value: null }, uTexel: { value: null }, uUp: { value: 1 }, uPM: { value: 0 },
+    uDials: { value: null }, uCloudTex: { value: null }, uKeyTex: { value: null }, uTexel: { value: null }, uUp: { value: 1 }, uPM: { value: 0 }, uKSel: { value: 1 },
     uShadowK: { value: null }, uDials2: { value: null }, uDepthK: { value: 1 }, uEye: { value: null }, uShape: { value: null },
     uRain: { value: null }, uRainW: { value: null },   // RAIN step 1c: (the day's rain or 0, the density dial, steps, reach m) / (wind x / vFall, wind z / vFall, the sky light, 0)
   };
@@ -596,16 +596,20 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // (gl_FragDepth from the march's key, in the renderer's logarithmic convention): the skin's samples
   // reject it, the sky's take it, the resolve blends - the edge is anti-aliased like any other. One draw
   // in the pass, no second resolve (the 7 ms of G425 was a draw into the target AFTER its resolve).
-  const COMP_FRAG = () => `varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM; uniform mat4 uInvProj, uCamMat;
+  const COMP_FRAG = () => `varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM, uKSel; uniform mat4 uInvProj, uCamMat;
     ${DZ_GLSL}
     ${RP_GLSL}
     float dist(float dz) { return dzW1(dz); }
     void main() {
       // the cloud's depth: the key (the transmittance-weighted mean distance along this pixel's ray) as the
       // renderer's log depth - log2(1 + w) / log2(far + 1), w the view-axis distance
-      { vec2 ndc = vUv * 2.0 - 1.0; vec4 v = uInvProj * vec4(ndc, 1.0, 1.0); vec3 dv = normalize(v.xyz / v.w);
-        float w = max(0.0, texture2D(uKeyTex, vUv).r * 1000.0 * (-dv.z));
-        gl_FragDepth = wDz(w); }
+      // WS-304 (the user 12 Dec: a dashed outline of a mountain's peak hidden in the clouds, and a thin line inset from the screen's
+      // edge on a fast turn): THE DEPTH FOLLOWS THE COLOUR. The upsample below takes the colour from the march texels whose key
+      // agrees with this pixel's own depth, but the depth was the NEAREST texel's key - at a half-res edge the other side's half the
+      // time. A pixel on the hidden peak took the sky's far key: the cloud over it was rejected by the mountain, the bare rock showed
+      // (the dots). A pixel off the screen last frame (sky, the strip a turn brings in) took a crown's key: its whole-marched mist
+      // passed in front of the crown (the line). The key is now the one of the texel the colour leans on most (kSel below)
+      float kSel = texture2D(uKeyTex, vUv).r;
       vec4 c;
       if (uUp < 0.5) { c = texture2D(uCloudTex, vUv); if (uPM > 0.5) c.rgb /= max(c.a, 1e-4); }
       else {
@@ -615,7 +619,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
         // (WS-149: the pixel's depth where its ray was last frame - the march's keys are, so the two agree on where a crown is)
         vec2 ndcP = vUv * 2.0 - 1.0; vec4 vP = uInvProj * vec4(ndcP, 1.0, 1.0); vec3 dvP = normalize(vP.xyz / vP.w);
         float dm = dist(rpDepth(normalize(mat3(uCamMat) * dvP), dvP, vUv));
-        vec4 acc = vec4(0.0); float wsum = 0.0; vec4 lin = vec4(0.0); float lsum = 0.0;
+        vec4 acc = vec4(0.0); float wsum = 0.0; vec4 lin = vec4(0.0); float lsum = 0.0, wTop = -1.0, kTop = kSel;
         for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
           vec2 o = vec2(float(i), float(j));
           vec2 uv = b + o * uTexel;
@@ -625,10 +629,16 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
           float dk = texture2D(uKeyTex, uv).r * 1000.0;
           float w = tw / (0.02 + uDepthK * abs(dm - dk) / max(dm, dk));
           acc += s * w; wsum += w; lin += s * tw; lsum += tw;
+          if (w > wTop) { wTop = w; kTop = dk * 0.001; }
         }
         c = wsum > 1e-4 ? acc / wsum : lin / max(lsum, 1e-4);
+        if (wsum > 1e-4 && uDepthK > 0.0 && uKSel > 0.5) kSel = kTop;   // (the plain bilinear fallback, equal weights (depthK 0) and ?cldsel=0: the nearest key as before)
         c.rgb /= max(c.a, 1e-4);
       }
+      // the cloud's depth: the chosen key (the distance its texel saw) as the renderer's depth - wDz(w), w the view-axis distance
+      { vec2 ndc = vUv * 2.0 - 1.0; vec4 v = uInvProj * vec4(ndc, 1.0, 1.0); vec3 dv = normalize(v.xyz / v.w);
+        float w = max(0.0, kSel * 1000.0 * (-dv.z));
+        gl_FragDepth = wDz(w); }
       if (uDepthK < -0.5) { gl_FragColor = vec4(c.aaa, 1.0); return; }   // a debug view: the alpha as grey
       if (c.a < 0.002) discard;
       gl_FragColor = vec4(c.rgb, 1.0);
@@ -757,7 +767,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     else { uni.uAtmoAP = { value: new Float32Array(4) }; uni.uApK = { value: new Float32Array([1, 0]) }; }
     uni.uMT = uMT; uni.uMJ = uMJ; uni.uRP = uRP; uni.uPrevD = uPrevD;
     marchMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / march' }, uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: marchFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
-    compMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite' }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD }, vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG(), depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending });
+    compMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / composite' }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD }, vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG(), depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending });
     compMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat); compMesh.frustumCulled = false; compMesh.renderOrder = 1e6; compMesh.visible = false; compMesh.name = 'cloudComposite';
     shadowMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / shadow map' }, uniforms: Object.assign({}, U), vertexShader: QUAD_VERT, fragmentShader: shadowFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false });
     shadowRT = (typeof ATMO !== 'undefined' && ATMO.G && ATMO.G.rtAP) ? ATMO.G.rtAP : null;   // the tile lives in the atlas (the flag stays off without it)
@@ -789,6 +799,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // (S.depthRP: live, a rig's A/B in one page)
   let rpN = 0, rpW = 0, rpH = 0; const rpEye = [0, 0, 0];
   S.depthRP = 1; try { if (new URLSearchParams(location.search).get('cldrp') === '0') S.depthRP = 0; } catch (e) {}
+  // WS-304 (COMP_FRAG kSel): the composite's depth from the texel its colour leans on; ?cldsel=0 (or S.depthSel 0, live) the nearest texel's, as before - the A/B
+  S.depthSel = 1; try { if (new URLSearchParams(location.search).get('cldsel') === '0') S.depthSel = 0; } catch (e) {}
   // THE HISTORY: two half-res targets ping-ponged, the previous frame's matrix (relative to its eye: world coordinates in a float lose the sub-texel), eye, drift and unit.
   let histMat = null, hN = 0, hI = 0, hW = 0, hH = 0, hFrame = 0, hScale = 1; const hRT = [null, null], hEye = [0, 0, 0], hDrift = [0, 0], hDriftM = [0, 0];
   // WS-056 (histResolve): ?fmrep=0 the mist reprojected by deck 0's drift as before; ?fmtw=<0..1> the current frame's weight on a mist
@@ -1243,7 +1255,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     if (hist && S.tSub) uMJ.value.set((halton((hFrame % 16) + 1, 2) - 0.5) / w, (halton((hFrame % 16) + 1, 3) - 0.5) / h); else uMJ.value.set(0, 0);
     U.uLogFar.value = Math.log2(camera.far + 1);
     U.uDZ.value.set(r.capabilities && r.capabilities.reversedDepthBuffer ? 1 : 0, camera.near, camera.far);
-    U.uUp.value = (S.upsample && k < 1) ? 1 : 0; U.uDepthK.value = S.depthK;
+    U.uUp.value = (S.upsample && k < 1) ? 1 : 0; U.uDepthK.value = S.depthK; U.uKSel.value = S.depthSel ? 1 : 0;
     r.getClearColor(_cc); const prevCA = r.getClearAlpha();
     let q = tBegin('bind'); r.setRenderTarget(rt); r.setClearColor(0x000000, 0); r.clear(true, false, false); tEnd(q);
     q = tBegin('pass'); quad.material = marchMat; r.render(fsScene, fsCam); tEnd(q);
