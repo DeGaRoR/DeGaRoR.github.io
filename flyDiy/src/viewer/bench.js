@@ -969,12 +969,12 @@ const BENCH_FP_SCHEME = 'f3';
 // the rule's functions: the page's core globals, else (node: the gates require this file) the built core's
 let benchRuleCore = null;
 function benchRule() {
-  if (typeof certMajorOf === 'function' && typeof certStrip === 'function') return { certMajorOf, certStrip };
+  if (typeof certMajorOf === 'function' && typeof certStrip === 'function') return { certMajorOf, certStrip, certTipKeys: typeof certTipKeys === 'function' ? certTipKeys : null };
   if (benchRuleCore) return benchRuleCore;
   try {
     if (typeof require === 'function' && typeof __dirname === 'string') {
       const C = require(require('path').join(__dirname, '..', '..', 'tools', 'flight_core.js'));
-      if (C && C.certMajorOf) benchRuleCore = { certMajorOf: C.certMajorOf, certStrip: C.certStrip };
+      if (C && C.certMajorOf) benchRuleCore = { certMajorOf: C.certMajorOf, certStrip: C.certStrip, certTipKeys: C.certTipKeys || null };
     }
   } catch (e) {}
   return benchRuleCore;
@@ -1066,6 +1066,23 @@ function benchInit(api) {
     try { const L = liveSpec(); return L ? benchMajor(L.spec, L.D) : null; } catch (e) { return null; }
   }
   function fpNow() { const M = majorNow(); return M ? M.fp : null; }
+  // TIP-ROW (WS-274): the keys this aeroplane also holds - the same wing with its tip row anywhere from the root to wider
+  // (66b certTipKeys, through the page's own strip), memoised on the live key. A result stamped under one of them is THIS
+  // aeroplane: re-stamped, never outdated
+  let tipMemo = null;
+  function tipSet(L, M) {
+    if (!L || !M) return new Set();
+    if (tipMemo && tipMemo.fp === M.fp) return tipMemo.set;
+    let set = new Set();
+    try {
+      const R = benchRule(), D = L.D || null;
+      if (R && R.certTipKeys) set = R.certTipKeys(L.spec, s => { const c = benchStripCosmetic(s, D); return c ? R.certStrip(c) : null; },
+                                                  D ? [D.wgChordTip, D.w2ChordTip].filter(v => v != null) : []);
+    } catch (e) { set = new Set(); }
+    tipMemo = { fp: M.fp, set };
+    return set;
+  }
+  const tipSame = (L, M, fp) => !!fp && !!M && fp !== M.fp && tipSet(L, M).has(fp);
 
   // ---- the certificate ---------------------------------------------------
   // `stale` is a result the build outgrew: it stays on its row, struck
@@ -1130,12 +1147,12 @@ function benchInit(api) {
     return n;
   }
   // the other way: a row whose own fingerprint is the live one again stands again
-  function unsupersede(fp) {
+  function unsupersede(fp, L, M) {
     let n = 0;
     for (const id in results) {
       const r = results[id];
-      if (!r || !r.stale || !r.fp || r.fp !== fp) continue;
-      const k = Object.assign({}, r); delete k.stale; delete k.was; delete k.why;
+      if (!r || !r.stale || !r.fp || (r.fp !== fp && !tipSame(L, M, r.fp))) continue;
+      const k = Object.assign({}, r, r.fp !== fp && M ? { fp: M.fp, groups: M.groups } : {}); delete k.stale; delete k.was; delete k.why;
       results[id] = k; n++;
     }
     if (n && !anyStale()) withdrawnNote = '';
@@ -1180,9 +1197,14 @@ function benchInit(api) {
       dirtyT = null;
       if (busy || live || flown || away()) return;
       if (!idle()) { dirtyT = setTimeout(fire, 400); return; }   // a screen up: after it (the roll-out's own sync ends away)
-      const M = majorNow();
+      let L = null; try { L = liveSpec(); } catch (e) { L = null; }
+      const M = L ? benchMajor(L.spec, L.D) : null;
       if (!M) return;                               // cannot say: keep
-      const back = unsupersede(M.fp);               // the change undone: what was measured on it stands again
+      const back = unsupersede(M.fp, L, M);         // the change undone: what was measured on it stands again
+      // TIP-ROW: the tip row written back to the chord it flies (or asked wider again) is no change: re-stamped
+      let re = 0;
+      for (const id of Object.keys(results)) if (id !== 'flight' && settled(id) && tipSame(L, M, results[id].fp)) { results[id] = Object.assign({}, results[id], { fp: M.fp, groups: M.groups }); re++; }
+      if (re && !back) persist();
       const moved = Object.keys(results).filter(id => id !== 'flight' && settled(id) && results[id].fp !== M.fp);
       if (moved.length) {
         supersede(changeLine(results[moved[0]].groups, M.groups), moved);   // (outdated, named: the press runs it - no re-run)
@@ -1242,11 +1264,13 @@ function benchInit(api) {
         const r = results[id];
         if (!r) continue;
         if (r.stale) {                                  // a superseded row (f3) whose aeroplane is on the stand again
-          if (r.fps === BENCH_FP_SCHEME && r.fp === M.fp) { const k = Object.assign({}, r); delete k.stale; delete k.was; delete k.why; results[id] = k; }
+          if (r.fps === BENCH_FP_SCHEME && (r.fp === M.fp || tipSame(L, M, r.fp))) { const k = Object.assign({}, r, { fp: M.fp, groups: M.groups }); delete k.stale; delete k.was; delete k.why; results[id] = k; }
           continue;
         }
         if (r.fps === BENCH_FP_SCHEME && r.fp) {
-          if (r.fp === M.fp) { if (r.sv !== SV || r.pv !== PV) results[id] = Object.assign({}, r, { older: { sv: r.sv == null ? null : r.sv, pv: r.pv == null ? null : r.pv } }); continue; }
+          // (TIP-ROW: a stamp of this same wing with its tip row elsewhere from the root up is this aeroplane: re-stamped)
+          if (r.fp === M.fp || tipSame(L, M, r.fp)) { const b = r.fp === M.fp ? r : Object.assign({}, r, { fp: M.fp, groups: M.groups, tipWas: r.fp });
+            results[id] = r.sv !== SV || r.pv !== PV ? Object.assign({}, b, { older: { sv: r.sv == null ? null : r.sv, pv: r.pv == null ? null : r.pv } }) : b; continue; }
           if (id === 'flight') continue;
           results[id] = Object.assign({}, r, { stale: true, was: r.verdict || '', why: changeLine(r.groups, M.groups) });
           continue;
@@ -1643,7 +1667,7 @@ function benchInit(api) {
     try {
       const L = liveSpec(); if (!L) return [];
       const M = benchMajor(L.spec, L.D); if (!M) return [];
-      if (!aliasMemo || aliasMemo.fp !== M.fp) aliasMemo = { fp: M.fp, list: Array.from(benchF2Set(L.spec, L.D)) };
+      if (!aliasMemo || aliasMemo.fp !== M.fp) aliasMemo = { fp: M.fp, list: Array.from(benchF2Set(L.spec, L.D)).concat(Array.from(tipSet(L, M))) };   // (+ TIP-ROW's)
       return aliasMemo.list;
     } catch (e) { return []; }
   };

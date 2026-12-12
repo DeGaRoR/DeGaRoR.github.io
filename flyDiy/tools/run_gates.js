@@ -904,6 +904,7 @@ const GATES = [
   // flap span, up/down), the layer draws the station and root heights inside the flown envelope; a 400-build sweep, the
   // validated builds bit-identical in flight, the rows' ends through the page chain headless, a self-test. ~8 s.
   { id: 'WINGROWS', file: '_wingrows_check.js', tier: 'core', wall: 15 },
+  { id: 'TIPROW', file: '_tiprow_check.js', tier: 'core', wall: 60 },   // WS-274: the tip row's write-back never outdates a certificate
   // G2640: THE DESIGN CHECK (64b_gen_design.js, genShakedown's `design`, the bench check's rows): no FAIL on the
   // validated five; doctored designs fail on their own row with a fix; fin / dihedral / tail-arm sweeps point the right
   // way; data + determinism + the bench renders it; the shell boom against the drawn shell. ~140 s. DESIGNSIM (full): the predicted spiral root against the sim
