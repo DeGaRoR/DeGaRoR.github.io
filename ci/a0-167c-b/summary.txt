@@ -23,6 +23,11 @@ GATE BENCH: PASS
   FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 GATE ENGCONFIG: FAIL
+=== CMD 2026-12-12T22:23:16Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh JOINPARITY
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+GATE JOINPARITY: 3 FAIL
 
 # parsed table (ID STATUS | first failing line)
 JOIN PASS
@@ -33,6 +38,7 @@ COOL PASS
 DESIGN PASS
 BENCH PASS
 ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
+JOINPARITY FAIL | FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
 BATTERY: PASS
 === CMD exit=0 2026-12-12T22:03:14Z
 BATTERY: PASS
@@ -47,4 +53,6 @@ BATTERY: PASS
 === CMD exit=0 2026-12-12T22:10:36Z
 BATTERY: PASS
 === CMD exit=0 2026-12-12T22:12:07Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-12T22:23:16Z
 BATTERY: FAIL — never deliver red.

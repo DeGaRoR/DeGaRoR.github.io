@@ -8,3 +8,5 @@ BENCH: branch exit 0, 89 s | BENCH PASS 88.0 s | GATE BENCH: PASS
 ENGCONFIG: branch exit 1, 318 s | ENGCONFIG FAIL 318.1 s | GATE ENGCONFIG: FAIL
 master 37dd63efe96692bd189d68e2703d9680c03cead2 built in /workspace/wt-job-a0-167c-b-master (uncommitted): exit 0; git status: 0 changed
 ENGCONFIG: master exit 1, 330 s | ENGCONFIG FAIL 329.9 s | GATE ENGCONFIG: FAIL
+JOINPARITY: branch exit 1, 156 s | JOINPARITY FAIL 155.7 s | GATE JOINPARITY: 3 FAIL
+JOINPARITY: master exit 1, 196 s | JOINPARITY FAIL 195.9 s | GATE JOINPARITY: 3 FAIL
