@@ -35,3 +35,77 @@
 ##### 167c ROUNDTRIP exit 1 (921 s, 23:03:21)
 ##### master ROUNDTRIP (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=ROUNDTRIP
 ##### master ROUNDTRIP exit 1 (893 s, 23:18:14)
+a0-167c on 227d1c8e2 + its build (node flyDiy/tools/build.js, exit 0), NOT committed: WORKER-3 does not push regenerated built files, so no claude/ci-results-a0-167c-built (see NOTE.txt). Master = 37dd63efe (committed build). One gate at a time, --jobs=1 --verbose, heap 8192; FRAMECOST and ROUNDTRIP alone on the box.
+
+167c    GATE BUILT: PASS
+167c    GATE COMMITHYGIENE: PASS
+167c    GATE BUILD: PASS
+167c    GATE GFX: PASS
+167c    GATE UISMOKE: FAIL
+master  GATE UISMOKE: FAIL
+167c    GATE COVER: PASS
+167c    GATE DRYHULL: PASS
+167c    GATE WATER: PASS
+167c    GATE HULL: PASS
+167c    GATE PROGRAMS: PASS
+167c    GATE WORLDRENDER: PASS
+167c    GATE MUDCOAT: PASS
+167c    GATE MUDDEPOSIT: PASS
+167c    GATE DEPOSITCOST: PASS
+167c    GATE FRAMECOST: FAIL (20)
+master  GATE FRAMECOST: FAIL (20)
+167c    GATE ROUNDTRIP: FAIL (12)
+master  GATE ROUNDTRIP: FAIL (12)
+
+== FRAMECOST: 167c 'GATE FRAMECOST: FAIL (20)' / master 'GATE FRAMECOST: FAIL (20)' - FAIL rows by check name (numbers ignored for matching)
+  only on 167c:
+  only on master:
+  on both (same check):
+    = FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    = FAIL cub taxi/tris.main rose 21913010 -> 26387506 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    = FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    = FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    = FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    = FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    = FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    = FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    = FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    = FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    = FAIL cessna stand/tris.main rose 22822489 -> 23795438 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    = FAIL cessna taxi/tris.main rose 22040785 -> 26512670 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    = FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    = FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    = FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    = FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    = FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    = FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    = FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    = FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  every count that differs, master -> 167c: fc_compare.txt
+
+== ROUNDTRIP: 167c 'GATE ROUNDTRIP: FAIL (12)' / master 'GATE ROUNDTRIP: FAIL (12)' - FAIL rows by check name (numbers ignored for matching)
+  only on 167c:
+  only on master:
+  on both (same check):
+    = FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    167c:   FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7822.662366000004,"readyWaitFrames":2})
+    master: FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7153.543525999994,"readyWaitFrames":2})
+    = FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+    167c:   FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7547.125547999982,"readyWaitFrames":2})
+    master: FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7153.543525999994,"readyWaitFrames":2})
+    = FAIL every graphics option that does not reload is on the setup screen  (anti-aliasing, render scale, forest density, forest detail, shadows, forest floor, sun glare, wind sway, draw distance, ground blend, terrain detail, mist, rain, bloom, look, lens, sun rays, auto exposure, mown grass, far strips, ground cover, grass, bushes & ferns, sticks & logs, rock amount, flowers, rock style, fallen wood, cover distance, town detail, guardrails, power lines, controls strip, water, reflections, compositing, tone curve, exposure)
+    = FAIL the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)  (present none; missing from the rail forest mist, rock texture, aircraft detail, towns, colour management)
+    = FAIL a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged false)
+    = FAIL G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":false,"boot":"loading","fly":false,"pulse":false}, 60 frames on {"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
+    = FAIL LIVE: a pick on the setup screen shows in the rail  ({"row":"anti-aliasing","gfx":"msaa"})
+    = FAIL touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
+    = FAIL a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran ; gl.calls 28958, draws.total 2780, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 25287)
+    = FAIL after the lift, nothing links (30 frames)  (links 131, gl.calls 237174, draws.total 25110, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80850; new programs:  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  lambert,highp,srgb-linear,false,,uv,false,false,false,false, |  lambert,highp,srgb-linear,false,,uv,false,false,false,false, | pavement physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  25,26,highp,srgb-linear,false,,false,false,false,false,false |  27,28,highp,srgb-linear,false,,false,false,false,false,false |  11,12,highp,srgb-linear,false,,false,false,false,false,false |  17,29,highp,srgb-linear,false,,false,false,false,false,false | water physical,STANDARD,,PHYSICAL,,W_HULL,,highp,srgb-linear,306,1 | water physical,STANDARD,,PHYSICAL,,W_HULL,,highp,srgb-linear,306,1 |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false | M_Branch.009 physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false | M_Bark.009 physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  points,highp,srgb-linear,false,,false,false,false,false,fals |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  basic,highp,srgb-linear,false,,false,false,false,false,false |  physical,STANDARD,,highp,srgb-linear,306,1024,false,false,fa | matlib:arr physical,STANDARD,,USE_UV,,highp,srgb-linear,306,1024,false,)
+
+== UISMOKE: 167c 'GATE UISMOKE: FAIL' / master 'GATE UISMOKE: FAIL' - FAIL rows by check name (numbers ignored for matching)
+  only on 167c:
+  only on master:
+  on both (same check):
+  (added by hand: UISMOKE prints no FAIL rows; both sides THROW the same Error, test_ui_smoke.js:1509:52)
+    167c and master: "Error: the graphics rail built sections , declared gfx.perf,gfx.light,gfx.terrain,gfx.water,gfx.sky,gfx.post,gfx.town,gfx.ui"
+    every other line of the two logs is the same once numbers are masked (only the worktree path in the stack differs)
