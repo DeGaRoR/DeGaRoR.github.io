@@ -212,6 +212,28 @@ chk(cmax < 1e-6, 'cantilever gen deltas non-zero at zero load');
   chk(/m\.userData\.crumbR != null \? m\.userData\.crumbR : m\.geometry\.boundingSphere\.radius/.test(app), 'G576: the roll-out\'s crumb rule does not read a merged crumb\'s radius');
 }
 
+// C18 (the user 12 Dec): the plane skin's test switch ?planemat=full|balanced|lite - run on the switch's own source with a
+// fake page: without it the desktop is full and the phone lite (as before); lite on a desktop compiles the phone's tier;
+// balanced keeps the full skin and drops only the weathering; full wins on a phone; the flight log hears which
+{
+  const as = require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'viewer', 'aeroskin.js'), 'utf8').replace(/\r/g, '');
+  const a = as.indexOf('function aeroWx()'), b = as.indexOf('// the lite tier\'s two cuts');
+  const run = (search, phone) => {
+    const ev = [], window = { location: { search }, PROFILE: { name: phone ? 'phone' : 'desktop' }, localStorage: { getItem: () => null },
+      FLIGHT_REC: { event: (k, d, v) => ev.push(k + ':' + v) } };
+    const f = new Function('window', 'AEROWX', as.slice(a, b) + '\nreturn { lite: aeroLite(), wx: !!aeroWx() };');
+    return Object.assign(f(window, {}), { ev });
+  };
+  const sw = (r, lite, wx, e) => r.lite === lite && r.wx === wx && r.ev.join() === 'phmat:' + e;
+  chk(a > 0 && b > a, 'C18: the switch\'s source (aeroWx .. aeroLite) not found in aeroskin.js');
+  if (a > 0 && b > a) {
+    chk(sw(run('', false), false, true, 'full') && sw(run('', true), true, true, 'lite'), 'C18: without ?planemat the desktop is not full or the phone not lite (the default moved)');
+    chk(sw(run('?planemat=lite', false), true, true, 'lite'), 'C18: ?planemat=lite on a desktop does not compile the phone tier');
+    chk(sw(run('?x=1&planemat=balanced', false), false, false, 'balanced'), 'C18: ?planemat=balanced is not the full skin without the weathering');
+    chk(sw(run('?planemat=full', true), false, true, 'full'), 'C18: ?planemat=full does not keep the full skin on a phone');
+    chk(sw(run('?planemat=bogus', false), false, true, 'full'), 'C18: an unknown ?planemat value changed the skin');
+  }
+}
 console.log(why.join('\n'));
 console.log(ok ? 'GATE SKIN: PASS' : 'GATE SKIN: FAIL');
 process.exit(ok ? 0 : 1);
