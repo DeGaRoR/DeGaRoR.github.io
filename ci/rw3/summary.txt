@@ -13,3 +13,5 @@ STRIPWORKER FAIL  FAIL with the far strips full (every strip as if approached) 4
     GATE STRIPWORKER: FAIL
 
 STRIPWORKER children:
+STRIPWORKER child load: CHILD load: PASS in step 1 - no re-run
+STRIPWORKER child near: CHILD near: FAIL in step 1 - no re-run

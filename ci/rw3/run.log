@@ -237,3 +237,7 @@ total            523.4 s
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-12T22:51:29Z
+===== CMD 2/2 2026-12-12T22:51:32Z: bash /tmp/claude-0/s/227682572163/scratchpad/rw3_cmd2.sh
+STRIPWORKER child load: CHILD load: PASS in step 1 - no re-run
+STRIPWORKER child near: CHILD near: FAIL in step 1 - no re-run
+===== EXIT 0 2026-12-12T22:51:32Z
