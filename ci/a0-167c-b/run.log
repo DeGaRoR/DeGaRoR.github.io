@@ -506,3 +506,15 @@ COOL      PASS   163.0 s
 total            163.0 s
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-12T22:10:18Z
+=== CMD 2026-12-12T22:10:18Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh DESIGN
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+
+──────── summary ────────
+DESIGN    PASS    16.0 s
+total             16.0 s
+
+BATTERY: PASS
