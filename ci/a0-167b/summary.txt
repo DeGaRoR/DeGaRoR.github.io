@@ -22,3 +22,5 @@ master  GATE STRIPWORKER: FAIL
   only on 167b:
   only on master:
   on both (same check):
+
+STOPPED 19:22:24Z at A0 Assist's request: STRIPINC killed while running (NO VERDICT); the gates after it were not run. Replaced by a0-167c.
