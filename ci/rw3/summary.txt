@@ -1,0 +1,15 @@
+COMMITHYGIENE PASS
+GFX PASS
+STRIPWORKER FAIL  FAIL with the far strips full (every strip as if approached) 4 of 23 stand on their refined vertices
+    GATE STRIPWORKER
+    FAIL with the far strips full (every strip as if approached) 4 of 23 stand on their refined vertices
+    GATE STRIPWORKER: FAIL
+== gates.log
+COMMITHYGIENE PASS
+GFX PASS
+STRIPWORKER FAIL  FAIL with the far strips full (every strip as if approached) 4 of 23 stand on their refined vertices
+    GATE STRIPWORKER
+    FAIL with the far strips full (every strip as if approached) 4 of 23 stand on their refined vertices
+    GATE STRIPWORKER: FAIL
+
+STRIPWORKER children:
