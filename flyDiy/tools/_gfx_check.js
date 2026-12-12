@@ -148,15 +148,18 @@ console.log('GATE GFX');
      'picking a preset again rewrites every option');
   ok(w.WORLD.sun.castShadow === true && w.rig.shadowMap === 4096 && w.TREE_FILL.get() === 200 && w.FLYDIY_AA.tier() === 'full',
      'ultra: the sun casts again, 4096 map, 200, smoothest');
+  // RE-PINNED 12 Dec (NO-SKY, the user 12 Dec: the alps lighting "very old sandbox, to be properly retired"): the 'lighting'
+  // row left the menu; a stored or set 'alps' is IGNORED - off an island the rig stays on the world's golden hour, the
+  // shadow choice untouched (was: the row change re-asserted the shadows over the alps row's own)
   G.set('lighting', 'alps');
-  ok(w.rig.row === 'alps' && w.rig.shadowMap === 4096, 'a lighting row change re-asserts the shadow choice over the row’s own');
+  ok(w.rig.row === 'sunset' && w.rig.shadowMap === 4096, 'a retired lighting value changes nothing: the rig stays sunset, the shadow choice stands');
   // 2. the pref round-trips
   const w2 = boot(store);
   const t = w2.GFX.get();
-  ok(t.preset === 'custom' && t.lighting === 'alps' && t.shadows === 'ultra' && t.density === 200,
+  ok(t.shadows === 'ultra' && t.density === 200,   // (NO-SKY 12 Dec: the lighting no longer part of the saved choice)
      'the saved choice is the choice at the next boot (' + JSON.stringify(t) + ')');
   w2.GFX.onWorld();
-  ok(w2.rig.row === 'alps' && w2.TREE_FILL.get() === 200 && w2.FLYDIY_AA.tier() === 'full', 'and it is applied to the handles at that boot');
+  ok(w2.rig.row === 'sunset' && w2.TREE_FILL.get() === 200 && w2.FLYDIY_AA.tier() === 'full', 'and it is applied to the handles at that boot');
 }
 // 6. the restart contract is stated
 {
@@ -174,7 +177,8 @@ console.log('GATE GFX');
   // RE-PINNED 7 Dec (PERF-LEAD, WS-249, the user 7 Dec: "remove the ambient occlusion option from the graphic options, it fails"): 'ao' left OPTIONS by the user's ruling - 31 now; no other row moved
   const BASE = ['fps', 'aa', 'scale', 'density', 'bands', 'shadows', 'canopy', 'glare', 'sway', 'drawDist', 'ground', 'terrain',
                 'mist', 'clouds', 'bloom', 'look', 'lens', 'rays', 'eye', 'cover', 'scenery', 'town', 'rails', 'poles',
-                'water', 'mirror', 'lighting', 'compositing', 'tone', 'exposure', 'colour'];
+                'water', 'mirror', 'compositing', 'tone', 'exposure', 'colour'];
+  // RE-PINNED 12 Dec (NO-SKY, the user 12 Dec): 'lighting' (sunset / afternoon, the alps bench's sky) left OPTIONS by the user's ruling - 30 now
   const w = boot({});
   w.FLYDIY_WORLDS = [{ id: 'none', name: 'the analytic world' }, { id: 'jolene', name: 'Jolene' }]; w.FLYDIY_WORLD = 'jolene';
   w.STORAGE = { line: () => 'build x', checkServer: () => Promise.resolve(), measure: () => Promise.resolve(), refresh() {} };
