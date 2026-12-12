@@ -5,13 +5,19 @@ GATE JOIN: PASS
 GATE SPECFIX: PASS
 === CMD 2026-12-12T22:04:59Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh GEOPARITY
 GATE GEOPARITY: PASS
+=== CMD 2026-12-12T22:05:48Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh NACLAG
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
 
 # parsed table (ID STATUS | first failing line)
 JOIN PASS
 SPECFIX PASS
 GEOPARITY PASS
+NACLAG PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-12T22:03:14Z
 BATTERY: PASS
 === CMD exit=0 2026-12-12T22:04:59Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-12T22:05:48Z
 BATTERY: PASS
