@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-12 22:42Z
+# WORKER-2 status, 2026-12-12 22:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **plaintufts7**, started 22:34Z: PART 1 build: d82de8db5 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); PART 2 gates: waiting for the queue (master-node-37dd-sk2of3, rw3: jobs in the order received)
-- **rw3**, started 22:42Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -26,7 +25,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| master-node-37dd-sk2of3 | 22:42 | end | ACCEPT PASS; AIDS PASS; ANIMOTION PASS; ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; ATMO PASS; AUDIOENG PASS; BAY PASS; BENCHREPORT PASS; BIPLANE PASS; BOOMBOX PASS; BRAKEDRAW PASS; BUILD PASS; CABINLAMP PASS; CARDDRAG PASS |
+| rw3 | 22:51 | end | COMMITHYGIENE PASS; GFX PASS; STRIPWORKER FAIL  FAIL with the far strips full (every strip as if approached) 4 of 23 stand on their refined vertices; COMMITHYGIENE PASS; GFX PASS; STRIPWORKER FAIL  FAIL with the far strips full (every strip as if approached) 4 of 23 stand on their refined vertices; STRIPWORKER children:; STRIPWORKER child load: CHILD load: PASS in step 1 - no re-run; STRIPWORKER child near: CHILD near: FAIL in step 1 - no re-run |
+| master-node-37dd-sk2of3 | 22:42 | end |  |
 | reds-24-cards | 18:31 | end |  |
 | reds-sat-edges | 18:31 | end |  |
 | master-node-99a9-sk2of3 | 18:09 | dropped |  |
