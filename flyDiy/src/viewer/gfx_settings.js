@@ -206,7 +206,7 @@
     // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec, the w15 bench: the strips' ribbons 5.4 M triangles at the taxi). A FREE row, no preset
     // sets it; 'coarse' draws a strip past ~900 m on its unrefined rows (render_world STRIPLOD), live - nothing reloads. The strip
     // you stand on and the wheels never change. 'auto' by default (AFB39, A0 10 Dec): the same, only past the distance where it
-    // cannot be seen (2.5 km, further when the view is zoomed in)
+    // cannot be seen (5 km, further when the view is zoomed in)
     { k: 'pavlod', label: 'far strips', free: true, def: 'auto', steps: [
         { v: 'auto',   label: 'auto', why: 'full relief wherever you could see it; only strips kilometres away are drawn simpler' },
         { v: 'full',   label: 'full', why: 'every strip’s surface at its full relief at any distance' },

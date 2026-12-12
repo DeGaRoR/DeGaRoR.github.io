@@ -8669,12 +8669,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // far - hyst. The near strip and the wheels never change (the wheels read world.terrainH, never a mesh). A coarse form whose
   // attributes are not the refined one's is refused (counted, the strip stays refined). Live: window.FLYDIY_STRIPLOD.
   // (AFB39, A0 10 Dec 2026: Jolene's 26 strips are 10.4 M triangles refined, 5.0 M of them new with map rev 39, nearly all kilometres off)
-  // 'auto', the DEFAULT: coarse only where it cannot be seen - past STRIPLOD.auto metres, and further in a view that shows more
+  // 'auto', the DEFAULT: coarse only where it cannot be seen - past STRIPLOD.auto metres (5 km: AFB39's pixel count on the GPU, 12 Dec, found
+  // ~45 pixels of a 5120x1440 frame changed by more than 6 levels at 2.5 km from 1 km up, none to the eye; A0's rule: any, then 4-5 km), and further in a view that shows more
   // of it (a narrower field of view, a taller canvas: STRIPLOD.k, the pixels a metre gets against refPx's 1440 rows at 46 deg; never
   // nearer). 'coarse' keeps its 900 m, 'full' draws every strip refined as before. The coarse form is picked out of the refined
   // one as the strip is stood (PAVEMENT.stripCoarse: no ground read, nothing to build in flight), and a strip goes coarse only
   // once its refined form is on the GPU: coming back to it sends nothing that 'full' would not have sent already
-  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, near: 900, auto: 2500, refPx: 1440 / (2 * Math.tan(46 * Math.PI / 360)), k: 1, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full',
+  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, near: 900, auto: 5000, refPx: 1440 / (2 * Math.tan(46 * Math.PI / 360)), k: 1, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full',
     lazy: !(typeof location !== 'undefined' && /[?&]pavlazy=0(?:&|$)/.test(location.search || '')) };
   if (typeof window !== 'undefined') window.FLYDIY_STRIPLOD = STRIPLOD;
   const stripLodAdd = (pm, a, sd, raw) => {
