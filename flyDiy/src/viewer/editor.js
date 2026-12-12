@@ -2768,6 +2768,11 @@ function editorInit(api) {
   let flyHost = null;
   const railOn = k => { const rail = $('edRail'); if (rail) for (const b of rail.children) b.classList.toggle('on', b.dataset.f === k); };
   function openFly(k) {
+    if (k === 'graphics' && window.GFX && window.GFX.screen) {
+      openFly(null);
+      window.GFX.screen.open();
+      return;
+    }
     const pg = flyHost, fly = $('edFly'), body = pg ? pg.body : $('edFlyBody'), head = $('edFlyHead');
     if (!fly && !pg) return;
     returnRows();
@@ -2787,7 +2792,6 @@ function editorInit(api) {
     if (t.k === 'camera') buildCamera(body);
     if (t.k === 'display') buildDisplayTop(body);   // EDITOR-WINS 1c: the views and the blueprint view, off the top bar
     if (t.k === 'controls') buildControls(body);
-    if (t.k === 'graphics') buildGraphics(body);   // GFX, in its seven folds (G760)
     if (t.k === 'audio' && window.AUDIO) window.AUDIO.mount(body, Object.assign(railRows(), { refresh: () => openFly('audio') }));   // G1600
     // THE SKY (G760): the day panel with the weather (2026-09-20), the clouds panel, the shed's light rows
     // borrowed into their own fold, the map - each a fold, remembered with the flight rail's
@@ -2852,31 +2856,6 @@ function editorInit(api) {
   // can be checked without rolling out.
   // G286: GRAPHICS - gfx_settings.js's menu in this rail's own rows and
   // pills; a pick rebuilds the flyout so the pills show the new state (GFX)
-  function buildGraphics(body) {
-    if (!window.GFX) return;
-    const row = (host, label) => {
-      const r = document.createElement('div'); r.className = 'r';
-      const k = document.createElement('span'); k.className = 'k'; k.textContent = label;
-      r.appendChild(k); host.appendChild(r); return r;
-    };
-    const pills = (host, list, isOn, pick) => {
-      const w = document.createElement('div'); w.className = 'edCam';
-      for (const o of list) {
-        const b = document.createElement('button');
-        b.className = 'pill' + (isOn(o) ? ' on' : '');
-        b.textContent = o.label; if (o.title) b.title = o.title;
-        if (o.why) b.disabled = true; else b.onclick = () => pick(o);
-        w.appendChild(b);
-      }
-      host.appendChild(w); return w;
-    };
-    const note = (host, txt) => {
-      const n = document.createElement('div'); n.className = 'note'; n.textContent = txt;
-      host.appendChild(n); return n;
-    };
-    window.GFX.mount(body, { row, pills, note, refresh: () => openFly('graphics'),
-                             section: (h, key, title, sub) => edSection(h, key, title, sub) });
-  }
   // G760: THE FOLDS, the flight rail's (app.js flSection) in this rail's words: a head that is a button, the
   // body built only when unfolded, the state in the SAME pref (flydiy.flSec: fold the post-fx here and it is
   // folded in flight), read through on every open because both rails write it. A fold reopens the flyout in

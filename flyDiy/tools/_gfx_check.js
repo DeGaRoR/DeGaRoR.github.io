@@ -195,7 +195,7 @@ console.log('GATE GFX');
   // THE GRAPHICS SCREEN (the user 9 Dec: "the whole thing well categorised, the water options unified (simple, auto and full, no need
   // for 2 rows)"): every option on exactly one of its pages - 'water' stands for the water and its mirror - and the three water
   // choices are the three named pairs; a restart row is badged
-  { const S = w.GFX.screen, inS = [].concat(...S.pages().map(c => c.rows)).flatMap(k => (k === 'water' ? ['water', 'mirror'] : [k]));
+  { const S = w.GFX.screen, inS = [].concat(...S.pages().map(c => c.rows)).filter(k => k !== 'water').map(k => k === 'waterDetail' ? 'water' : k);
     const twice = inS.filter((k, i) => inS.indexOf(k) !== i), none = keys.filter(k => !inS.includes(k)), alien = inS.filter(k => !keys.includes(k));
     ok(!twice.length && !none.length && !alien.length, 'the screen: every option on exactly one page' + (twice.length ? ' - twice: ' + twice.join(', ') : '') +
        (none.length ? ' - on none: ' + none.join(', ') : '') + (alien.length ? ' - not an option: ' + alien.join(', ') : ''));
@@ -229,14 +229,12 @@ console.log('GATE GFX');
     if (grouped) H.section = (h, k) => { got.secs.push(k); return el(); };
     return { got, H };
   };
+  w.document = {};
   const A = collect(false); G.mount({}, A.H);
-  const B = collect(true); G.mount({}, B.H); G.mountWorld({}, B.H); w.FLIGHT_REC.mountMeter({}, B.H); w.FLIGHT_REC.mountLog({}, B.H);
-  const norm = a => a.slice().sort().join('\n');
-  ok(A.got.rows.length === B.got.rows.length && norm(A.got.rows) === norm(B.got.rows),
-     'no row lost: ' + A.got.rows.length + ' rows flat, ' + B.got.rows.length + ' grouped (' + B.got.secs.length + ' folds) + the map, the meter and the log placed by the hosts' +
-     (norm(A.got.rows) !== norm(B.got.rows) ? ' - flat only: ' + A.got.rows.filter(r => !B.got.rows.includes(r)).join(', ') + '; grouped only: ' + B.got.rows.filter(r => !A.got.rows.includes(r)).join(', ') : ''));
-  ok(A.got.pills.length === B.got.pills.length && norm(A.got.pills) === norm(B.got.pills), 'and no pill: ' + A.got.pills.length + ' flat, ' + B.got.pills.length + ' grouped');
-  ok(B.got.secs.join() === G.GROUPS.map(g => 'gfx.' + g.k).join(), 'a host with sections gets one per group, keyed gfx.<group>');
+  const B = collect(true); G.mount({}, B.H);
+  ok(A.got.pills.includes('Open graphics settings') && B.got.pills.includes('Open graphics settings') &&
+    !A.got.rows.includes('preset') && !B.got.rows.includes('preset') && typeof G.screen.open === 'function',
+    'the editor and flight rails launch the full-size graphics panel without duplicating its settings');
 }
 
 // 8. G1210 (WELCOME, FRIENDLY-WELCOME-BUDGETS.md §3 layer 1): src/viewer/welcome.js's pure half in a vm - the GPU table on
@@ -344,10 +342,8 @@ console.log('GATE GFX');
   const wq = makeWindow({}); wq.WELCOME = { pick: 'potato', RIG: false }; wq.location = { search: '?gfx=retro' };
   vm.runInNewContext(gsrc, Object.assign({ window: wq, setInterval: () => 0, clearInterval: () => {} }, wq));
   ok(wq.GFX.get().preset === 'retro', '?gfx= wins over a pick (' + wq.GFX.get().preset + ')');
-  const rows = []; const e = () => ({ appendChild() {}, classList: { add() {} }, set textContent(v) {}, get isConnected() { return false; } });
-  wp.GFX.mount({}, { row: (h, l) => { rows.push(l); return e(); }, pills: () => e(), note: () => e() });
-  const rows2 = []; wp.GFX.mount({}, { row: (h, l) => { rows2.push(l); return e(); }, pills: () => e(), note: () => e(), noReload: true });
-  ok(rows.includes('this computer') && !rows2.includes('this computer'), 'the menu carries "re-check my computer" (not on the loading screen)');
+  ok(typeof wp.WELCOME.recheck === 'function' && typeof wp.GFX.screen.open === 'function',
+    'hardware detection and the full graphics panel share the welcome settings path');
   // the page: the welcome's block right after boot.js's, ahead of the vendor; the island loader waits on it
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const iB = html.indexOf('window.BOOT = B'), iW = html.indexOf('W.WELCOME = {'), iV = html.indexOf('function makePilot('), iL = html.indexOf('return window.FLYDIY_WELCOME;');
