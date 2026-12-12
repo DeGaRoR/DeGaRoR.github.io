@@ -1,0 +1,8 @@
+job garage-tip-row-3
+ref 85376df9750f8ee404ec0146e609eb41751711f1 -> 85376df9750f8ee404ec0146e609eb41751711f1
+start 2026-12-12T18:20:51Z
+nproc 4
+build 0
+cwd /workspace/wt-job-garage-tip-row-3
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d0_garage-tip-row-3.sh
