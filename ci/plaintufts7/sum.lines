@@ -21,3 +21,14 @@ PART 3 censuses (each alone, nothing beside; from the repo root: node flyDiy/too
   cub_master.json (37dd63efe, --census cub): exit 0, 24345 bytes, ended 2026-12-12T23:08:10Z; OOM kills during it: 0
   cessna_ref.json (d82de8db5, --census cessna): exit 0, 23787 bytes, ended 2026-12-12T23:11:31Z; OOM kills during it: 0
   cessna_master.json (37dd63efe, --census cessna): exit 0, 23789 bytes, ended 2026-12-12T23:14:52Z; OOM kills during it: 0
+PART 3 compares (node flyDiy/tools/_framecost_check.js --compare <plane>_master.json <plane>_ref.json, the built commit's tool; a = master 37dd63efe, b = the built commit):
+  cub (cub_compare.txt, EXIT 0): every count that differs:
+    cub memory after rollout (MiB, a -> b):heapUsed 1134.6 -> 1143.6
+    cub memory after rollout (MiB, a -> b): rss 4218 -> 4243
+    cub memory after end (MiB, a -> b):heapUsed 871.4 -> 871
+    cub memory after end (MiB, a -> b): rss 4719.3 -> 4745.4
+  cessna (cessna_compare.txt, EXIT 0): every count that differs:
+    cessna memory after rollout (MiB, a -> b):heapUsed 1223.3 -> 1227
+    cessna memory after rollout (MiB, a -> b): rss 4423.1 -> 4309.4
+    cessna memory after end (MiB, a -> b):heapUsed 936.1 -> 936.3
+    cessna memory after end (MiB, a -> b): rss 4688.2 -> 4559.9
