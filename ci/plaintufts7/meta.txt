@@ -4,3 +4,4 @@ CHROME=/opt/pw-browsers/chromium (headless, software GL)
 start: 2026-12-12T22:34:24Z
 built commit: d82de8db51eb534fa394311ee5ebc15524f31c39 (parent ac63e4258792b0443436245549b3a7fb58d29b4a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; tip of claude/ci-results-plaintufts7-built (d82de8db5)
 end: 2026-12-12T22:59:47Z
+cub_ref start 2026-12-12T23:01:17Z: MemAvailable 15 GB, cgroup usage 2274 MiB of 13674, load 0.39 1.29 1.95; beside: 

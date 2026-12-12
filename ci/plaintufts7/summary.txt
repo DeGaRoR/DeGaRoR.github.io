@@ -15,7 +15,6 @@ PART 2 gates on d82de8db5 (--jobs=2, as given):
   STAND PASS
   SWAY PASS
   WORLDRENDER PASS
+PART 3 (re-run 2026-12-12T23:01:17Z): the first attempt at 22:59Z failed instantly - the box restart changed the memory cgroup path, so the script's memory-report line hit an arithmetic error and aborted each census call before it ran; nothing was measured. Re-run alone with the right path.
 PART 3 censuses (each alone, nothing beside; from the repo root: node flyDiy/tools/_framecost_check.js --census <plane> > <name>.json):
-PART 3 compares (node flyDiy/tools/_framecost_check.js --compare <plane>_master.json <plane>_ref.json, the built commit's tool; a = master 37dd63efe, b = the built commit):
-  cub (cub_compare.txt, EXIT 1): every count that differs:
-  cessna (cessna_compare.txt, EXIT 1): every count that differs:
+  cub_ref.json (d82de8db5, --census cub): exit 0, 24340 bytes, ended 2026-12-12T23:04:15Z; OOM kills during it: 0
