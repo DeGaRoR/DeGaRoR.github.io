@@ -1,4 +1,35 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-12T18:58:34Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d0c_garage-tip-row-3.sh
+=== CMD exit=0 2026-12-12T19:03:11Z
 
-# parsed table (ID STATUS | first failing line)
+# CORRECTION (WORKER-1): the six reloads below ran side by side; two of them were killed for memory (exit 137, logs in killed_oom/) and ran again ONE AT A TIME:
+C2_reload_plane_26: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_26.json)
+E2_reload_plane_21: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_21.json)
+# the side-by-side re-run of the reloads (the first run's C-E reloads had wrong file names, logs in bad_first_reloads/):
+E3_reload_plane_21_old: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_21_old.json)
+C3_reload_plane_26_old: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_26_old.json)
+D3_reload_plane_18_old: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_18_old.json)
+D2_reload_plane_18: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_18.json)
+
+# the first run (run_first.log): lanes A, B and the planes
+A1_fresh: EXIT 0 (fresh)
+A2_reload_fresh: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json)
+A3_row_fresh_1.6: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json 1.6)
+A4_row_fresh_1.75: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json 1.75)
+lane A ended
+B0 master_first.json 95446 bytes
+B1_reload_master_first: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/master_first.json)
+B2_row_master_first_1.75_0.1: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/master_first.json 1.75 0.1)
+lane B ended
+C1_plane_26: EXIT 0 (plane 26)
+D1_plane_18: EXIT 0 (plane 18)
+E1_plane_21: EXIT 0 (plane 21)
+# F:
+GATE BUILD: PASS
+GATE COMMITHYGIENE: PASS
+GATE JOIN: PASS
+GATE WINGROWS: PASS
+GATE TIPROW: PASS
+GATE BENCH: FAIL
+GATE CERTGATES: PASS
+GATE PROCURE: PASS
+GATE BUILT: PASS
+# G: ENV: tools/_openorder_check.js is not in this commit (85376df97); G not run
