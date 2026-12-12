@@ -13,6 +13,7 @@ master  GATE UISMOKE: FAIL
 167c    GATE PROGRAMS: PASS
 167c    GATE WORLDRENDER: PASS
 167c    GATE MUDCOAT: PASS
+167c    GATE MUDDEPOSIT: PASS
 
 == UISMOKE: 167c 'GATE UISMOKE: FAIL' / master 'GATE UISMOKE: FAIL' - FAIL rows by check name (numbers ignored for matching)
   only on 167c:
