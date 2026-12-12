@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-12T19:21:44Z
+# WORKER-1 status, 2026-12-12T19:32:54Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- garage-tip-row-3 since 18:58:17Z
+- a0-167c-oo since 19:32:49Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -16,6 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- master-node-37dd-sk1of3  ref=37dd63efe96692bd189d68e2703d9680c03cead2
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
