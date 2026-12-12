@@ -15,3 +15,7 @@ D1_plane_18: EXIT 0 (plane 18)
 D2_reload_plane_D1_plane_18: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_D1_plane_18.json)
 D3_reload_plane_D2_reload_plane_D1_plane_18_old: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_D2_reload_plane_D1_plane_18_old.json)
 lane D ended
+E1_plane_21: EXIT 0 (plane 21)
+E2_reload_plane_E1_plane_21: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_E1_plane_21.json)
+E3_reload_plane_E2_reload_plane_E1_plane_21_old: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_E2_reload_plane_E1_plane_21_old.json)
+lane E ended
