@@ -10949,6 +10949,8 @@
     // ending a wreck may follow - a crash, a break-up, a diverged sim, a damaged aeroplane, a crash verdict - takes the corner
     const wreckEnd = outcome === 'crashed' || outcome === 'broke-up' || outcome === 'sim-diverged' || (flDmgOn() && (!!dmgWhy || !!(flDmg && flDmg.crashed)));   // (T41b, the user: 'no more cards in the middle of the screen, ever' - a diverged sim takes the corner with damage off too)
     el.classList.toggle('wreck', wreckEnd); el.classList.remove('min');
+    const keep = $('bArrivalKeep');
+    if (keep) keep.hidden = flightOver || wreckEnd || (PHONE_FLY && outcome === 'landed-out');
     // PREM-S2 (G2230, gp4 / GQ5): a crash, a give-up or a stop out in a field moved nothing - the airframe stands where it
     // departed from; "bring it home" is offered (free, instant: the hangar it last left, else the main hangar)
     const bb = $('bBring');
@@ -18325,11 +18327,23 @@
     }
     started = true;
   };
-  // THE ARRIVAL CARD'S OWN TWO BUTTONS (the flight rebaseline). They belong
-  // to the FLIGHT, which is why they are on the card and not on the top row —
-  // and neither of them is a way OUT of the screen, because `Fly on` and
-  // `The shed` up there already are.
-  //
+  function keepFlyingAfterArrival() {
+    if (inGarage || flightOver) return;
+    $('arrCard').hidden = true;
+    gmHold(false);
+    if (ap.phase !== 'STOPPED') return;
+    if (flNextLeg && !(ap.report && ap.report.outcome === 'landed-out')) {
+      arrivalShown = false;
+      flNextLeg();   // continue from the current stop on the same simulation
+    } else {
+      setManual(true, 'arrival');   // a landing out can depart by hand from where it stopped
+    }
+  }
+  if ($('bArrivalKeep')) $('bArrivalKeep').onclick = keepFlyingAfterArrival;
+  if ($('bArrivalHangar')) $('bArrivalHangar').onclick = () => {
+    const shed = $('bHangar2');
+    if (shed) shed.click();
+  };
   // `Log the flight` does not do the logging: logFlight() has written the row
   // the moment the aeroplane stopped, since G65, and a button that claimed to
   // write it would be claiming something untrue. It is the door TO the book —
