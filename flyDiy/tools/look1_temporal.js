@@ -20,6 +20,9 @@
 //   --ghost: WS-149, the silhouette ghost on a fast turn (the trees' edge at dusk, a ridge in drizzle; the forest mist live):
 //        the trailing band's width in px, the fix off / on / the mist off / the history off (--ghost-deg <deg a frame, 3>,
 //        --ghost-cases dusk,drizzle). The moving and still frames as JPEGs. GATE CLOUDGHOST reads the JSON.
+//        WS-304 (12 Dec): --ghost-vars sel = the composite's depth from the nearest texel (old) / from the texel its colour leans on
+//        (new), both with the WS-149 read on; --ghost-cases evening = the user's Showcase evening (17:00 midsummer, scattered cumulus)
+//        looking at the highest ridge, the clouds behind it (the dashed outline of a hidden peak; the turn's edge strip: stripPx)
 //
 //   --cap <s> (default 600): the HARD CAP: at this age the rig exits, closing its own Chrome and server (a run hung for 76 min on 5 Nov
 //        holding the GPU lock: a page call that never answered). A single page call over 150 s is a failure too.
@@ -354,6 +357,7 @@ const PAGE_RIG = `window.LT = (() => {
     // slow (1); per case the toggles that name the pass: the fix off (S.depthRP 0) = as it was; on; the mist off; the history off.
     const DEG = Math.PI / 180, fast = +opt('ghost-deg', 3), CASES = (opt('ghost-cases', 'dusk,drizzle')).split(',');
     const VARS = opt('ghost-vars', '') === 'all' ? [['asis', { rp: 0 }], ['fix', { rp: 1 }], ['nomist', { rp: 0, mist: 0 }], ['nohist', { rp: 0, hist: 0 }], ['fix_nohist', { rp: 1, hist: 0 }]]
+      : opt('ghost-vars', '') === 'sel' ? [['asis', { rp: 1, sel: 0 }], ['fix', { rp: 1, sel: 1 }]]   // WS-304: the old depth pick / the new, the WS-149 read on in both
       : [['asis', { rp: 0 }], ['fix', { rp: 1 }]];   // (--ghost-vars all: the toggles that named the pass - the 05:00-05:43 runs: the history changes nothing, the mist off has no ghost)
     const MIST_ON = '{ pool: 0.7, wisp: 0.7, oro: 0 }', MIST_OFF = '{ pool: 0, wisp: 0, oro: 0 }';
     R.ghost = {};
@@ -372,7 +376,8 @@ const PAGE_RIG = `window.LT = (() => {
       } else {
         const dz = await J(`(() => { const P = WEATHER_PLAN; for (const B of P.BLOCKS) { const j0 = SOLAR.jdn(2026, +B.day1.slice(0, 2), +B.day1.slice(3, 5)); const i = (B.days || []).findIndex(D => D.id === 'grey-drizzle'); if (i >= 0) { const c = SOLAR.civil(j0 + i); return c.y + '-' + String(c.m).padStart(2, '0') + '-' + String(c.d).padStart(2, '0'); } } return null; })()`);
         if (!dz) { log('ghost: no grey-drizzle day in the plan'); continue; }
-        await ev(`(DAY_CLOCK.set({ plan: { id: 'season' }, date: '${dz}', localHours: 12, rate: 0 }), 1)`); await ev(FRAMES(30)); await sleep(1500);
+        if (cs === 'evening') await ev(`(DAY_CLOCK.set({ date: '2026-06-21', localHours: 17, rate: 0, cloudCover: 0.45, cloudType: 'cu' }), 1)`);   // WS-304: the Showcase evening (weather_ui.js 'showcase'), its ridge as drizzle's
+        else await ev(`(DAY_CLOCK.set({ plan: { id: 'season' }, date: '${dz}', localHours: 12, rate: 0 }), 1)`); await ev(FRAMES(30)); await sleep(1500);
         // the ridge: from the stand's spot, 20 m up, the bearing whose terrain stands highest under 11 deg, 0.8-9 km out
         p = await J(`(() => { const cg = FLIGHT_PROBE.camGet().target, W = FLIGHT_PROBE.world(), g = Math.max(0, W.terrainH(cg[0], cg[2])), ey = g + 20; let best = null;
           for (let a = 0; a < 360; a += 4) { const s = Math.sin(a * Math.PI / 180), c = -Math.cos(a * Math.PI / 180); let m = -1;
@@ -384,7 +389,7 @@ const PAGE_RIG = `window.LT = (() => {
       if (!p) { log('ghost: no spot for ' + cs); continue; }
       const C = R.ghost[cs] = { eye: p, sunDeg: await ev('Math.asin(DAY_CLOCK.day().sun[1]) * 180 / Math.PI'), rain: await ev('DAY_CLOCK.day().rain || 0'), mistLive: null, rows: {} };
       for (const [vn, v] of VARS) {
-        await ev(`(CLOUDS.S.depthRP = ${v.rp}, CLOUDS.S.temporal = ${v.hist === 0 ? 0 : 1}, FMIST.S.force = ${v.mist === 0 ? MIST_OFF : MIST_ON}, 1)`);
+        await ev(`(CLOUDS.S.depthRP = ${v.rp}, CLOUDS.S.depthSel = ${v.sel === 0 ? 0 : 1}, CLOUDS.S.temporal = ${v.hist === 0 ? 0 : 1}, FMIST.S.force = ${v.mist === 0 ? MIST_OFF : MIST_ON}, 1)`);
         await ev(FRAMES(20));
         if (C.mistLive == null && v.mist !== 0) C.mistLive = await ev('(ATMO.apUniforms.uMist.value[35] || 0)');
         for (const [sp, dd] of [['fast', fast], ['slow', 1], ['hold', 0]]) {   // hold: no turn, the same 36 frames apart - what changes on its own (the rain falling, the mist drifting): the baseline a lag is read against
@@ -397,7 +402,7 @@ const PAGE_RIG = `window.LT = (() => {
         }
         save();
       }
-      await ev(`(CLOUDS.S.depthRP = 1, CLOUDS.S.temporal = 1, FMIST.S.force = null, 1)`);
+      await ev(`(CLOUDS.S.depthRP = 1, CLOUDS.S.depthSel = 1, CLOUDS.S.temporal = 1, FMIST.S.force = null, 1)`);
     }
   } else if (flag('stills')) {
     const G = { date: '2026-06-22', utc: 4.6 * 3600, rate: 0, cloudCover: 0, cloudType: 'cu' };
