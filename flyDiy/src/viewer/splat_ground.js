@@ -1254,7 +1254,7 @@ const SPLAT_GROUND = (() => {
     // GROUND-COST G2075: THE STRIPS - parts of the ground's program cut at COMPILE time (#define GS_<NAME>), a measuring tool
     // (tools/perf/ground_cost.js): ?gstrip=vote4,nohex,... at the load or api.strip([...]) live (the programs re-key: a cold
     // compile each). Empty by default: no define, the key unchanged - the production programs are the same text.
-    const GS_OK = /^(flat|nohex|notri|nocoast|norecol|nosrgb|nonrm|nograde|nopools|nobank|noibl|nostack|hexfar|cand4|nrmcut|notrond|trlite|trdbg|v2s0)$/;   // (notrond / trlite: R1's text out / its lite text - the box's bisect)
+    const GS_OK = /^(flat|nohex|notri|nocoast|norecol|nosrgb|nonrm|nograde|nopools|nobank|noibl|nostack|hexfar|cand4|nrmcut|notrond|trlite|trdbg|v2s0|v2s1|v2s2)$/;   // (notrond / trlite: R1's text out / its lite text - the box's bisect)
     let strips = [];
     try { const m = /[?&]gstrip=([^&]*)/.exec(location.search); if (m) strips = decodeURIComponent(m[1]).split(',').filter(x => GS_OK.test(x)); } catch (e) {}
     // WS-216 GROUND v2 (ground_v2.js): the stage drawn in place of the splat's text - ?ground=v2s<N> at the load, or the strip
@@ -1450,7 +1450,14 @@ const SPLAT_GROUND = (() => {
       if (g.hue) c = G.hueTurn(c, g.hue * Math.PI / 180);
       gradeCache.set(k, c); return c;
     };
-    if (V2) { v2Fill = () => V2.fill(U, R, LIB, gradedMean, SPLAT_TEX_SETS, BANK, BANK_SLOT); v2Fill(); }
+    // S0.1 (8 Dec): the B set's MEAN SHARE under the fields' mask - mixK (as meanAt reads it) averaged over a 48 x 48 grid of
+    // a 6 km square, cached per mix row: the colour table's A | B pair is the area's mean, as the splat draws it on average
+    const shareCache = new Map();
+    const shareOf = m => { const mx = m.mix || [30, 3, 0, 0], key = mx.join(','); let v = shareCache.get(key); if (v !== undefined) return v;
+      let sum = 0, n = 0; const P = Math.round(mx[0] * 6), b = 0.52 - mx[2], sh = mx[1] * 2;
+      for (let j = 0; j < 48; j++) for (let i = 0; i < 48; i++) { sum += G.mixK(-3000 + i * 125 + 31, -3000 + j * 125 + 17, P, b, sh); n++; }
+      v = n ? sum / n : 0.5; shareCache.set(key, v); return v; };
+    if (V2) { v2Fill = () => V2.fill(U, R, LIB, gradedMean, SPLAT_TEX_SETS, BANK, BANK_SLOT, shareOf); v2Fill(); }
     const imageryAt = (x, z) => {   // the island's albedo, linear, bilinear between its cells' centres
       const M = isla && isla.grid && isla.grid.meta, A = isla && isla.albedo; if (!M || !A) return null;
       const fx = (x - M.x0) / M.cell - 0.5, fz = (z - M.z0) / M.cell - 0.5, i = Math.floor(fx), j = Math.floor(fz), tx = fx - i, tz = fz - j;
@@ -1505,7 +1512,7 @@ const SPLAT_GROUND = (() => {
       // the sets a type blends and where its near sets give way to the far one (GRAPHICS 'ground blend', PERF 2026-09-23):
       // from / to 0 = the recipe's detailFrom / detailTo. 'lean far' pulls the fade in to 100-400 m: with one far set,
       // the screenshots at 30 / 100 / 300 m showed no difference from the recipe's 150-900 m, and 1-2 ms more came back
-      blend: (near, far, from, to) => { U.uSNearN.value = near; U.uSFarN.value = far; BLEND.from = from || 0; BLEND.to = to || 0;
+      blend: (near, far, from, to) => { U.uSNearN.value = near; U.uSFarN.value = far; BLEND.from = from || 0; BLEND.to = to || 0; if (v2Fill) v2Fill();   // (S0.1: v2's table follows the blend's depth)
         { const l = near < 1.5 && far < 1.5; if (l !== lean) { lean = l; if (api.onInspect) api.onInspect(); } }   // (G2075: the lean program re-keys)
         const K = R.knobs; U.uSDist.value.x = BLEND.from || K.detailFrom; U.uSDist.value.y = BLEND.to || K.detailTo; return [near, far, U.uSDist.value.x, U.uSDist.value.y]; },
       code: i => R.codes[i] ? JSON.parse(JSON.stringify(R.codes[i])) : null,
@@ -1540,7 +1547,8 @@ const SPLAT_GROUND = (() => {
       state: () => JSON.parse(JSON.stringify({ codes: R.codes, knobs: R.knobs, grade: R.grade, on: R.on })),
     };
     return { uniforms: U, glslCommon: glslCommon(false), glslCommonFull: glslCommon(true), glslMap: glslMap(), glslNormal: glslNormal(), glslRough: glslRough(), api,
-      v2Common: V2 ? V2.glslCommon(0) : '', v2Map: V2 ? V2.glslMap(0) : '' };   // WS-216 (S0 the only stage yet)
+      get v2Common() { return V2 ? V2.glslCommon(Math.max(0, v2Stage()), G) : ''; },   // WS-216: the stage drawn (S0.1 | S0.2 - the host keys ':v2s<N>')
+      v2Map: V2 ? V2.glslMap(0) : '' };
   }
   return { make, oneCode, oneCodeSteps };
 })();

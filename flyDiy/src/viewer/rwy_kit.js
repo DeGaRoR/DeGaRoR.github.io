@@ -79,7 +79,13 @@
     bands: 5, fullKt: 15, hangKt: 1.5,                                    // the wind's reading
     droopFull: 4, droopLimp: 88,                                          // deg: the throat's droop full / limp
     swingHz: 0.6, swingDamp: 0.45,                                        // the heading's swing
-    flutter: 0.09, flutterHz: 0.9, flutterHzPerMs: 0.11, flutterWave: 2.4, // m at the tail at full wind; Hz; Hz per m/s; m
+    // THE FLAP (LOOK-1, THE USER 2 Dec: "the windsock has no flapping movement with the wind, feels very artificial"): the
+    // ripple was 9 cm at the tail, x ~0.55 in a steady wind - 5 cm on a 0.9 m throat, nothing to see. A real sock in 10-20 kt
+    // runs a ripple down the cloth, SNAPS its tail and hunts a few degrees about the wind, all of it harder in a gust:
+    flutter: 0.26, flutterHz: 0.9, flutterHzPerMs: 0.11, flutterWave: 2.4, // m at the tail at full wind; Hz; Hz per m/s; m
+    whip: 0.16, whipHz: 1.5, whipHzPerMs: 0.13,                           // the tail's snap over its last third: m (lateral; 0.6 of it up), Hz, Hz per m/s
+    hunt: 0.035, huntHz: [0.29, 0.71],                                    // rad: the whole sock hunting about the wind (2 deg), two incommensurate rates
+    gustK: 0.5,                                                           // the flap's gain in a gust: x (0.75 + gustK x gust)
     limpFlat: 0.28, folds: 5, foldDepth: 0.12,                            // a limp section: its thickness share, its folds
     mastH: 6.0, mastR: [0.045, 0.07], padW: 0.9, padH: 0.18, hingeH: 0.8,  // the mast (m)
     yoke: 0.32, ringTube: 0.022, headDrop: 0.18,                          // the ring's centre: out from the mast, down from the head
@@ -174,7 +180,13 @@
     const hx = Math.cos(st.yaw), hz = Math.sin(st.yaw);            // the heading (downwind)
     const px = -hz, pz = hx;                                       // across it, horizontal
     const d0 = (S.droopLimp + (S.droopFull - S.droopLimp) * Math.pow(f, 0.7)) * Math.PI / 180;
-    const amp = S.flutter * f * (0.35 + 0.65 * Math.min(1, st.gust + 0.3)), fr = S.flutterHz + S.flutterHzPerMs * st.V;
+    // the flap's gain: any filled sock flaps (a limp one barely), harder in a gust; its phase is the MAST's place in the world
+    // (st.head never moves - the ring swings with the heading), so a sock's flap is its own and continuous in time
+    if (st.ph == null) { const hh = Math.sin(st.head[0] * 12.9898 + st.head[2] * 78.233) * 43758.5453; st.ph = (hh - Math.floor(hh)) * 2 * Math.PI; }
+    const gk = f > 0 ? (0.35 + 0.65 * f) * (0.75 + S.gustK * Math.min(1, st.gust)) : 0;
+    const amp = S.flutter * gk, fr = S.flutterHz + S.flutterHzPerMs * st.V;
+    const wAmp = S.whip * gk, wr = S.whipHz + S.whipHzPerMs * st.V;
+    const hunt = S.hunt * gk * Math.min(1, st.V / 8) * (Math.sin(2 * Math.PI * S.huntHz[0] * t + st.ph) + 0.6 * Math.sin(2 * Math.PI * S.huntHz[1] * t + 1.7 * st.ph));
     let cx = st.ring[0], cy = st.ring[1], cz = st.ring[2];
     const o = off || 0;
     for (let i = 0; i <= N; i++) {
@@ -185,9 +197,13 @@
       let dx = hx * Math.cos(ph), dy = -Math.sin(ph), dz = hz * Math.cos(ph);
       if (i > 0) { const ds = L / N; cx += dx * ds; cy += dy * ds; cz += dz * ds; }
       else { dx = hx; dy = 0; dz = hz; }   // (the throat: square to the heading, held by the ring)
-      // the ripple: across (and a third of it up), growing toward the tail
-      const wv = amp * u * u * Math.sin(2 * Math.PI * (fr * t - s / S.flutterWave) + st.ring[0] * 0.37);
-      const rx = cx + px * wv, ry = cy + wv * 0.33 * Math.cos(ph), rz = cz + pz * wv;
+      // the ripple: across (and a third of it up), growing toward the tail; the hunt: the whole length swung about the ring
+      // (s x the angle: the throat stays in its ring); the tail's snap over the last third, across and (0.6 of it) up
+      const tl = u <= 0.6 ? 0 : (u - 0.6) / 0.4, tw = tl * tl * (3 - 2 * tl);
+      const wv = amp * u * u * Math.sin(2 * Math.PI * (fr * t - s / S.flutterWave) + st.ph) + s * hunt
+               + wAmp * tw * Math.sin(2 * Math.PI * wr * t - u * 3 + 1.3 * st.ph);
+      const wu = wv * 0.33 + wAmp * 0.6 * tw * Math.sin(2 * Math.PI * wr * 1.13 * t + 2.1 * st.ph);
+      const rx = cx + px * wv, ry = cy + wu * Math.cos(ph), rz = cz + pz * wv;
       // the section's frame: e1 across (horizontal), e2 = d x e1
       const e1x = px, e1y = 0, e1z = pz;
       const e2x = dy * e1z - dz * e1y, e2y = dz * e1x - dx * e1z, e2z = dx * e1y - dy * e1x;

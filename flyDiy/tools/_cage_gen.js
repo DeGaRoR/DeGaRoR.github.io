@@ -7971,13 +7971,18 @@ function cageInterior(m, S) {
     let yTop = -1e9;
     for (const p of base) yTop = Math.max(yTop, p[1]);
     const cen = [0, (yB + yTop) / 2];
+    // (9 Dec, the stock Chinook's own file: a panel whose sides stand 3.4 cm under a 3.5 cm lip. Inset by the whole lip
+    // from its bottom and its top, the border crossed itself and the face plate folded - the box's 60 cm2 of 314 wound
+    // backwards. The in-plane inset is held under half the sides' height; on a panel whose sides stand over twice the
+    // lip - every other build - it is the lip, byte for byte. The forward lip's depth is the lip still)
+    const lipIn = Math.min(lip, 0.48 * Math.max(1e-4, Math.min(bL[1] - yB, bR[1] - yB)));
     const O1 = O.map((p, i) => {
       const a = O[Math.max(0, i - 1)], b = O[Math.min(NX - 1, i + 1)];
       let nx = -(b[1] - a[1]), ny = b[0] - a[0];
       const l = Math.hypot(nx, ny) || 1;
       nx /= l; ny /= l;
       if (nx * (cen[0] - p[0]) + ny * (cen[1] - p[1]) < 0) { nx = -nx; ny = -ny; }
-      return [p[0] + nx * lip, p[1] + ny * lip, p[2]];
+      return [p[0] + nx * lipIn, p[1] + ny * lipIn, p[2]];
     });
     // (the arch's leg-top sample sits a hair under the glareshield's corner,
     // so the forward edge runs straight up to it; the inset contour there is
@@ -7993,7 +7998,31 @@ function cageInterior(m, S) {
         O1[i] = [O[i][0] - sl * lip, O[i][1], O[i][2]];
         O1[NX - 1 - i] = [O[NX - 1 - i][0] - sr * lip, O[NX - 1 - i][1], O[NX - 1 - i][2]];
       }
+      // (9 Dec, the stock Chinook's own file: a shallow panel - 3.4 cm from the plate's bottom chord to the corner, under
+      // its 3.5 cm lip - packs the legs' samples into those 3.4 cm, and the glareshield's inset contour, a lip under the
+      // corner, ran BELOW the leg's top samples: each half of the lip path went down, back up and down again, the face
+      // plate's ladder rungs crossed and the plate folded over itself (12 strips wound backwards, 11 cm2). The inset
+      // stands no lower than the leg's top sample, each side; where it already does - a panel deeper than its lip -
+      // nothing moves)
+      if (NSL >= 2) {
+        const yL = O1[NSL - 2][1], yR = O1[NX - NSL + 1][1];
+        for (let i = NSL; i < NSL + NL; i++) {
+          const yS = O[i][0] > 0 === O[0][0] > 0 ? yL : yR;
+          if (O1[i][1] < yS) O1[i][1] = yS;
+        }
+      }
       O1[NSL - 1] = O1[NSL].slice(); O1[NSL + NL] = O1[NSL + NL - 1].slice();
+    }
+    // (9 Dec, the same Chinook's BOX: its bottom corners' arcs, a corner radius under the lip, inset up past the side's
+    // lowest samples - again a half of the lip path that climbs on its way down, and the face plate's rungs crossed: 20
+    // of its 300 cm2 wound backwards. The face plate's ladder runs each half from the crown down to the bottom chord, so
+    // each half of the inset contour descends: no sample above the one before it. A contour that already descends -
+    // every panel deeper than its lip - is untouched, byte for byte)
+    {
+      let iTop = 0;
+      O1.forEach((p, i) => { if (p[1] > O1[iTop][1]) iTop = i; });
+      for (let i = iTop - 1; i >= 0; i--) if (O1[i][1] > O1[i + 1][1]) O1[i][1] = O1[i + 1][1];
+      for (let i = iTop + 1; i < NX; i++) if (O1[i][1] > O1[i - 1][1]) O1[i][1] = O1[i - 1][1];
     }
     const O2 = O1.map(p => [p[0], p[1], ARCH ? p[2] + lip : zF]);   // forward lip
     // CLOSED SOLID as CONSISTENT GRIDS (user diagnosis: the old side

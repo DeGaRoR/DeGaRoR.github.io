@@ -84,6 +84,22 @@ const check = (ok, label, extra) => {
   return ok;
 };
 
+// THE STOCK CHINOOK IS ITS FILE (8 Dec, * Planes · fleet fixes): _cage_page5's 'chinook' preset and build say they are
+// builds/chinook_2026-09-21_corrected.json "verbatim"; they had stayed the 21 Sep copy (305 rows behind: no struts, the
+// 0.12 m rod) and the Chinook-alike broke its rod's root bay at rest. Held equal here, so a file that moves on fails
+// this row until the stock is re-imported (any equal copy passes). 10 Dec: a row AT its absent value (_cage_gen
+// CAGE_DEFAULT_ABSENT, what a save leaves out) is read as absent on both sides; at any other value it still has to match
+{
+  const PG = global.window && global.window.CAGE_PAGE;
+  const file = JSON.parse(require('fs').readFileSync(path.join(T, '..', 'builds/chinook_2026-09-21_corrected.json'), 'utf8'));
+  const sp = file.spec || file, pre = Object.assign({}, PG && PG.presets && PG.presets.chinook); delete pre._base;
+  const bld = {}; for (const k of Object.keys(sp)) if (k !== 'cage') bld[k] = sp[k];
+  const AB = global.window.CAGE2.CAGE_DEFAULT_ABSENT, val = (o, k) => (k in AB && o[k] === AB[k] ? undefined : JSON.stringify(o[k]));
+  const diff = Object.keys(Object.assign({}, pre, sp.cage)).filter(k => val(pre, k) !== val(sp.cage, k));
+  check(!!PG && diff.length === 0 && JSON.stringify(PG.builds && PG.builds.chinook) === JSON.stringify(bld),
+        "the stock 'chinook' is its file, verbatim (cage and build)", diff.length + ' cage rows differ: ' + diff.slice(0, 8).join(', '));
+}
+
 // ---------------------------------------------------------------------------
 // the checks, as named functions over data — so --selftest can feed each one
 // a doctored input and prove it can go red

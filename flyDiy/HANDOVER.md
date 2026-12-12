@@ -321678,6 +321678,75 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
   SwiftShader Chrome) and compose.js (the file's spec kept, the game's plaque + log; refuses if the flight's fp moves).
 - Gates (tree eca8e13c2): BENCH, NACELLE, ULTRALIGHT, COMMITHYGIENE, LIVERY, SKINMAT - all PASS. No build: the file is not
   in the bundle.
+### WS-252 - THE BATTERY PLACED BY HAND (Instruments: station, height, side)
+- spec.systems.battPlace = { st, y, x }, each key only when its row is set; absent = the firewall's lower pair, as before.
+  The core (60_gen_spec genBattPlace) snaps st to the nearest ring 0..n-2 and bills the battery on that ring's four nodes
+  (bilinear weights; parts.battAt records it); the starter cable's feed runs from that ring; clampSpec normalises the key.
+  The frame's rings have one home now (genRingXs / genRingST / genRingCabSub; 61_gen_frame uses them unchanged).
+- The garage: three slider rows under the battery tiles (_cage_panel.js). _cage_eng.js battDraw draws the case, strap and
+  terminals on the billed ring inside its section (ring 0 on the firewall's forward face; the bay's own box off once
+  placed); _cage_join.js calls it once the datum is measured.
+- GATE BATTPLACE (tools/_battplace_check.js, new, tier full): billed where drawn, every ring inside its section, ring 0 on
+  the firewall. GATE JOINPARITY check 6: judged on the Super Petrel (lead battery and starter; its unplaced node = page
+  holds, 9.16e-16): placed by hand at { st 0.45, y 0.5, x 0.4 } the rows ride node's load chain, the battery is billed on
+  the same ring and role on both paths, and node = page at the gate's TOL 1e-9. The metal Cessna's placed line is a
+  REPORT only: its unplaced build already differs (node 0 8.48475 vs 8.47722 kg, check 1, master's own red), so a
+  placement spread over those masses can never match at TOL.
+- Gates (cloud green-b 0467d219a, green-b2 4082cdf76): BATTPLACE, POD, CONTRACTS, BUILT, COMMITHYGIENE PASS; ENGCONFIG,
+  BENCH and JOINPARITY = master's lines (JOINPARITY's 4: metal Cessna and twin float node = page, the metal Cessna's
+  engine nodes, the raw-tool census), the Petrel's three check 6 lines PASS.
+
+
+### GARAGE-PHONE-1 - THE PHONE GARAGE TAPPED WITH A REAL FINGER (* Garage · phone UI, 7-8 Dec; WS-239's touch half)
+- GATE PHONETAP (tools/_phonetap_check.js, core, ~2.5 min, a browser run = 2 CPU tokens): the phone garage (375x812,
+  touch) on the T-RUEX and the Cub through the COMMON RIG (tools/page_rig.js: metrics + touch + seed; SwiftShader, no GPU
+  slot), tapped with CDP Input.dispatchTouchEvent - the browser makes the click a finger makes, so a preventDefault, a
+  capture or a cover that eats it shows (GARAGETAPS hand-dispatches: its "every control acts" half). Rows: the sheet's
+  tabs; the views (Design hidden outside the new-plane flow: reported); a Finish control changes the aeroplane (P, the
+  spec - the livery lives there - or its own lit); a knob dragged in Wear and Shape; EDITOR_SET_VIEW x4; the top bar; the
+  floating cards in portrait AND landscape; no page exception; no shader program that fails to compile. --sweep (every
+  control, a report), --only cards, --no-cards.
+- PHONE BUG 1 (A0 / * Garage 7 Dec): --ws-left stays the desktop's 320 px on a phone while its view starts at 0. The
+  music's now-playing line (#musicNow) sat at calc(var(--ws-left) + 22px): off the screen over the tab bar in portrait.
+  The update pill (#updNow) sat at bottom:128 over the sheet's rows in portrait and over the sheet in landscape. Both now
+  sit in the VIEW's box through phone.css's tokens (--ph-vw / --ph-vh: the box #c is sized from), so they follow the
+  divider and a turn of the phone: phone.css #musicNow (!important over music.js's inline place), update_now.js's phone
+  rule. The bench's run / award cards already had theirs (phone.css G3060, on the sheet). A place taken in px at show
+  time went stale on a turn (the first try: the line off the top in landscape) - tokens, not a rect, for what stays up.
+- PHONE BUG 3 (found by the gate on master 267dcba17, 9 Dec): the BUG PILL (bug_pill.js #bugPill, style.css left:12
+  bottom:12, z 9985) stood on the phone's tab bar in portrait and ate every tap on the PARTS tab. phone.css stands it at
+  the view's foot (the same tokens), without !important so a pill the player dragged stays put (card_drag writes left/top
+  inline). The update pill is lifted to 40 px over the view's foot so it never covers the bug pill or the music line; the
+  cards row now fails a card on another card in the view.
+- PHONE BUG 2: since RAIN 10 (d3e9860d8) the GLASS program failed to compile on the phone's lite tier ("'aeroRainD' :
+  undeclared identifier"): aeroskin.js's glass chunk read the rain values the weather prelude declares, and aeroLite()
+  injects no prelude - no canopy / window glass drawn on a phone. #ifdef AEROWX_NL (the prelude's own define) round the
+  block. Red on master for both builds (the shaders row), green here.
+- Tool traps (also in flydiy-notes/lanes/GARAGE.md "The phone"): judge a tap by STATE (#edPartName rewrites 400+ nodes on
+  any tap); a CLOSED <details> keeps its rows laid out (getBoundingClientRect says visible, checkVisibility says no);
+  scrollIntoView left #edProps at 0 - scroll the scroller as a swipe does; re-find a control by its label at each tap (a
+  tap rebuilds the panel); update_now.js hides its pill on a headless UA (?update=1 shows it).
+
+### GARAGE-PHONE-2 - THE ONE-TAP PHONE BENCH (* Garage · phone UI, 9 Dec; A0 8 Dec: the phone's render scale, no GPU slot)
+- The user (via A0, 8 Dec): "On the phone, we have to check the performance for the resolution. On PC, never by default."
+  The box's GPU says nothing about a phone, so the PHONE measures itself. src/viewer/phone_bench.js (build list after
+  phone.js): without ?phonebench= it only sets window.PHONE_BENCH {state:'off'} - nothing runs, nothing is drawn.
+- THE URL: <site>/flyDiy/?profile=phone&testflight=1&phonebench=1 - the test flight boots; once it flies (mode-fly, the
+  cover gone, FLIGHT_PROBE.sim().t rising) the bench waits 5 s, then turns the frame cap off (FLYDIY_PACE 'off': a 30 cap
+  reads 33 ms at every scale) and the automatic scale off, and holds the render scale at 1, 0.75, 0.5 and 1 again (the
+  second 1 reads a phone that heats up), each 4 s settle + 20 s measure: the rendered frames' intervals (rAF; median,
+  p90, p99, fps, % over 33 / 50 ms), the AA buffer, and the page's work per drawn frame. Then everything is put back
+  (scale, auto, cap - also when a phase throws) and a card shows the table with Share (the share sheet, a .json file),
+  Save (a download) and Close; 48 px buttons. ?phonebench=quick = 4 s phases; &pbms=<ms> any length (the gate).
+- The work per frame: the loop hands it to FLYDIY_PACE.end(workMs, ..., held) every frame, but the pace keeps it
+  (state().workMs) only in 'auto' - with the cap off it reads 0. The bench wraps PACE.end for a phase (held frames
+  skipped) and puts it back. Work well under the interval = the GPU is the wall (the scale helps); work near it = the CPU.
+- GATE PHONEBENCH (tools/_phonebench_check.js, core, < 1 s, vm): no flag = nothing; the stats; a quick run waits for the
+  flight, flies 1/.75/.5/1, cap and auto off during and the player's own back after, the work read off end (not the held
+  frames, not the off cap's 0) and end put back, the log's fields, the card's three buttons; a thrown phase restores all.
+- Seen end to end on the box (page_rig, SwiftShader, 375x812 dpr 2, quick): 4.6 fps at 1, 6.7 at 0.75, 10.8 at 0.5,
+  4.5 at 1 again - the software GPU, not a phone; the log and the card work. The phone default scale is proposed from
+  the user's numbers (a phone-only row in profile.js if it goes below 1; no PC preset defaults below 1).
 
 ### JOINPARITY-GARAGE ready-1 (9 Dec, * Garage / EDITOR-WINS): JOINPARITY section 5 loses the Garage lane's four tools
 
@@ -321696,3 +321765,121 @@ The user's OK 6 Dec via A0: left = menu, hangar switch, plane name (kept); top r
 - Gates (tree 2nd commit): QSCUT PASS, COMMITHYGIENE PASS. JOINPARITY: section 5 no longer names these four; still
   red on section 1 (metal Cessna, twin floats: REDS's) and on five other tools in section 5 (large_hangar_shot,
   _beta_check, _muddeposit_check, _tutorlock_check, _unify_check).
+
+### 9 Dec 17:00 - the bench batch (A0 Assist): gates NOT re-run on the merged tree
+
+The 17:00 batch (hotfix 123, 124, 125, 128, 133, 138, 139, 143, 147, 148 on master c5dbb1c98) landed on a cut slice: the box had no time for the full one before the 17:30 bench build, and the cloud workers returned nothing after 11:45. Run on the merged tree: BUILT, COMMITHYGIENE, JOINPARITY, TUTORLOCK, STORAGE, STORY, UISMOKE, the phone gates (PHONETAP, UISMOKE-PHONE, UISMOKE-PHONEFLY, PHONEFX, GARAGETAPS, BUGPILL, CARDDRAG), SCENES, CHARS, PHONEBENCH, DASH, DMGDAMP, PAVEMENT, PAVEXACT, STRIPINC, RWYKIT, BATTPLACE, GFX, CONTRACTS.
+NOT re-run on the merged tree (each rests on its lane's own branch table) - REDS runs them first after 20:00: ARCHETYPES, DMGFABRIC and ENGCONFIG (corrected 9 Dec evening: first listed as run, but that slice died before they finished); FRAMECOST (never run on the ladder tree before its push: 10 new rows against 4059b3de4, owner Perf Lead, no re-pin); the deform crash slice beyond DMGDAMP (DMGSCAR, TREECRASH, DMGCLUSTERS, DMGSETTLE, DMGWRECK, DMGDETERMINISM, ENGTORQUE); the pavement world gates (CONTACT, TERRAINMATCH, STRIPWORKER, RWYLIGHTS, WORLD, MICRO); the Chinook rows INTERIORCUT, COWL, PLANELISTS, HANGAR, CREWSYM, TANKMOUNT, RODROW, WS109; LOAD, LIVERY*, SKINMAT, BENCH; PAGERIG.
+Dropped to Thursday (A0): 122 spitfire-derived-1 (DERIVED never ran here) and 134 pilot-taxi-1 (its DESTTO/LINEUP/TAXICLEAR/TAILWHEEL table is on a 7 Dec base) - both reverted in the stack. 126 world-bench-1: held on FRAMECOST's cub garage:restore rows (0 -> 908 draws), rocks & ground's 126-2 pending.
+17:24 correction: 133 garage-phone-2 was ALSO reverted - GATE GFX red on the merged tree (src/viewer/phone_bench.js a device test outside welcome.js; master green); Thursday, with the phone bench's device test moved into welcome.js or declared. Final batch: 123, 124, 125, 128, 138, 139, 143, 147, 148.
+
+
+### GARAGE-PHONE-3 - the phone bench again, GFX green (9 Dec)
+garage-phone-2 was reverted at 17:24 (GATE GFX: "no device test outside welcome.js ... phone_bench.js 1 > 0"). The bench's log
+read navigator.userAgent itself; it now records welcome.js's own reading (W.WELCOME.env.ua), so welcome.js stays the one
+device test and GFX's list is untouched. Same bench, same URL: ?profile=phone&testflight=1&phonebench=1.
+TRAP: any new log or record that wants the browser's name takes it from W.WELCOME.env, never from navigator - GFX counts
+navigator.userAgent / userAgentData / location.host(name) / pointer:coarse / innerWidth< in every src file.
+
+### 9 Dec evening - hotfix 149, world-bench-3 (* World, rocks & ground): the ground cover options, and a SPARSER DEFAULT on test
+
+New graphics rows under terrain & vegetation: one amount per kind (grass, bushes & ferns, sticks & logs, rock amount, flowers), cover distance, rock style and fallen wood (classic / new, both start on classic), and three cheaper ground steps (textured, quick+, quick).
+THE DEFAULT PLANTING CHANGED: x1 is density-1 (cover_ring.js CUT: sticks x0.35, grass x0.7, flowers x0.5 of the planting before). The nearest rows to the old amounts are sticks x3, grass x1.5, flowers x2; ?covercut=0 plants the old amounts.
+STATUS OF THAT DEFAULT: accepted by the user for this test only (A0, 9 Dec evening), to be judged in the game. It is NOT the user's final word: they set the defaults after testing. Do not cite it as an approved look, and do not build further cuts on it.
+Also in it: the eye is placed at the roll-out's cut (app.js), so the forest no longer builds chunks round the shed's camera (the +5 parked draws of world-bench-2); a cover cell is built over several frames (cover-split-1).
+
+### 10 Dec - hotfix 150, dmgdamp-undo-1 (* Deform): hotfix 139's solver change is taken out
+
+139 (dmgdamp-2, the twist hold in src/core/30_solver.js) landed on 9 Dec although its DMGFABRIC run on the merged tree had
+died unfinished. REDS' A/B on 2d9accb9d: with it, DMGFABRIC's 4 metal digests and DMGSCAR's metal rows "4L the live trail"
+and "2J 30 m/s into a trunk, 2.5 m out" go red. The cause is not known yet.
+Only the solver change goes. 139's correction to tools/_dmgdamp_check.js (the propeller's moments off) stays, so GATE
+DMGDAMP is RED AGAIN BY DESIGN: the twist hold's off-axis torque is back and the fix is owed by Deform. Never re-pin it.
+TRAP: dmgdamp-1 and dmgdamp-2 are already in master's history; merging them again brings nothing back. The new fix comes as
+a new ready with new commits.
+
+## WS-170 RE-LAND - THE TREE SWAY AND THE WINDSOCK AGAIN (* World, 6 Dec 2026; brought onto master e0427c1d8 on 10 Dec as claude/tree-sway-4 and tested there, then onto f1a3dfa03 as claude/tree-sway-5)
+Hotfix 37's tree-sway (LOOK-1, c5e66d2e6; see its entry above) was reverted on master (b1d0e6c27 / 78ca97073, 3 Dec) while the beta's black far trees were chased; the user then read the black trees as a loaded first visit, not the sway. Re-landed as a git revert of b1d0e6c27 on top of WS-171 (the species held hidden till its sheet is good), rebuilt. The sway changes the vegetation programs' text: ONE recompile per program on the first visit after the update (the shader cache keys change), measured on the headed first-visit run.
+WS-170 FIRST VISITS (10 Dec 01:00, RTX 3080, gamer, sway on, fresh Chrome profile, headed; cc33bfd77 against ace6565cf = e0427c1d8's game; in the order run: sway 1 / master 1 / master 2 / sway 2): garage up 49.5 / 46.0 / 46.1 / 45.5 s; Go to flying 107.4 / 103.2 / 103.8 / 101.6 s; worst freeze 3272 / 3083 / 3054 / 3027 ms; worst at the Cub's roll-out (105 s on 3 Dec) 714 / 601 / 601 / 568 ms; programs 544 / 543 / 544 / 544; wait on programs 4756 / 4790 / 4914 / 4709 ms. 61 sheets a run, none bad, held or retried; no cones, no exceptions.
+SWAY 1 was slower by about 3.5 s to the garage and 4 s to the world; sway 2 matches master. A0 accepted it as a one-time cost (10 Dec). CAVEAT: a fresh profile does not empty the NVIDIA driver's own shader cache, and this box ran the same sway code around 3 Dec, so a player's cold compile after the update may be longer than sway 1.
+The film (30 kt, a tree 60 m off, the near band swept across it): one smooth wave, no step at the mesh / impostor change. FRAMECOST: 190 counters, none different from master (both fail the same 20 rows). The windsock at 10 kt barely moves in 1.6 s of game time; at 25 kt its tail ripples and snaps.
+
+### 10 Dec - hotfix 152, perf-lead-mist-1 (* Perf Lead): the first visit on potato and retro takes the cloud-pass mist
+
+forest_mist.js picks its method before gfx_settings.js runs, from its own list of cloudless presets. Potato and retro took
+clouds on 4 Dec and stayed on that list, so a FIRST visit compiled the surface veil into 130 garage programs (9 Dec, RTX
+3080, cold, retro: garage up 62 s with the veil, 46.5 s with the cloud pass). The list (CLOUDLESS) is laptop alone now.
+TRAP: a preset whose clouds row changes must change CLOUDLESS too; GATE FMIST holds the two together, preset by preset.
+
+## ROCKS STAND STILL, THE MOWN GRASS IS ULTRA'S ALONE, 0 PHONE FLIES AT 50 % (* World, 10 Dec 2026, claude/still-rocks on d56dcfafc, then claude/still-rocks-2 on 172211c1c)
+The user on the tree sway live (hotfix 151): it "looks right now", but the rocks sway too. TWO paths gave a rigid thing the wind: the cover ring's rocks and debris (cover_ring.js protosOf -> trees.js fadeHook) and the rocks, logs and stumps a premises places (treeBuild -> hookLeaf). Both now read trees.js U_WIND_STILL, a wind that is always 0: hookLeaf by the collection's kind (RIGID_KINDS: rock, debris, cliff), the ring's plain copies by userData.still, set BEFORE fadeHook.
+IT IS A UNIFORM, NOT A VARIANT: the same shader text and the same cache keys, so no program more to compile. TRAP: a variant here needs a key of its own (a leaf hook's default key is its function's text, the same for a rock and a bark), or the first one compiled is everybody's. GATE SWAY 5 and GATE COVER 6s hold it, each with a deliberate break.
+MOWN GRASS (the user: "get rid of the dense mown grass, we said none of it apart from ultra"): the pref's pv 13 puts a saved pick back to 'auto' once (the row is free, so the ladder's change never reached it). 'auto' is off everywhere but ON the ultra preset: a custom mix built on ultra had it through LAWN_OF[S.build]. The row stays in the menu, and a pick made from now on is kept.
+0 PHONE (the user: "keep 50% resolution on the phone setting, and only for this one please"): the laptop preset's scale 1 -> 0.5; a player ON it takes it at pv 13, a custom mix keeps its own, presets 1 to 5 stay at 100 %. The garage is still drawn at 1. Restated with the user's words: GFX, GARAGERES, PHONEFX, PHONETRIP.
+
+### 10 Dec - hotfix 156, deposit-cost-1 (* Perf Lead): the mud and dust on the aeroplane blurred only near the airframe
+
+ground_deposit.js smooth() walked the whole box the dust had touched, mostly air, every 0.25 s of a ground roll. It now walks
+the runs of cells within the kernel's reach (2 cells an axis) of an airframe cell (eachRun; G._runs, made once a grid). Same
+numbers to the bit: GATE DEPOSITCOST, and one muddy aeroplane in one page through both blurs, 0 of 3,607,344 numbers differ.
+In the game (RTX 3080, stock gamer, HOME's take-off, two boots a side): one update 13.9 and 14.8 ms before, 3.6 and 3.6 after.
+NOT A FRAME RATE FIX: the count of slow frames did not move (over 50 ms: 157 and 236 of 1,585 before, 208 and 189 after).
+TRAP: the runs come from G.occ once; a change that rewrites occ on a living grid must drop G._runs.
+
+## A LOST GRAPHICS CARD IN THE FLIGHT LOG (GL-LOSS 1, * World, 10 Dec 2026)
+Map reds saw it and forced it: a WebGL context lost and given back in flight leaves a world with holes (no near ground, no clouds, buildings without walls), no error, no failed program. The log had the two events; it now says where the player was, the preset and the browser's reason, writes them to the store at once (a dying tab may not live its 5 s), carries them in the header (glLoss), and the NEXT session's header names the loss before it (glLoss.before, localStorage flydiy.gl.lost): a player reloads after a loss, then saves the log. tools/analyze_log.js prints THE GRAPHICS CARD LOST. GATE GLLOSS.
+WHY THE WORLD DOES NOT COME BACK: three uploads again what it still holds, and the world gave its copies back: GPU_ONLY_GEO (assets.js: the far terrain, the premises' ground, the town's merges), house_tarr.js's texture arrays, and every render target drawn once (the clouds' noise, the bakes). Only the island's textures (render_world.js gpuOnly) and the phone's studio (GATE CTXRESTORE) are made again.
+
+## THE BLACK WORLD AFTER A COVER CHANGE (COVER-BLACK, * World rocks & ground, 10 Dec 2026, hotfix 160)
+Ground cover changed in flight from lean to full (so Current to Gamer or Ultra) threw on every frame, and the world went black or stayed on the old picture until a reload.
+CAUSE: a cover batch (cover_ring.js `batchFor`) holds the shapes whose shadow class (`castOf`) matched WHEN IT WAS MADE; lean and full have other shadow limits, so a plant asked an old batch for a shape it never had.
+FIX: `set()` now frees the batches right after the replant when one of `CAST_KEYS` (castMinH, castMinDebris, castMinShrub) moves, and the next planting makes them again.
+TRAP: a new dial read by `castOf` must go into `CAST_KEYS` and into the planting list.
+THE GUARD: a shape a batch does not hold is left out, counted in `stat().noShape` and said once in the console; it should stay 0.
+GATE COVER row 20: every change of rung against a ring that began there, a half-planted cell, a crash scar, ten changes without a leak, and the fault put back. No count in FRAMECOST moved.
+
+## THE PROPELLER HINTS SAID COARSER WHERE FINER HELPS (prop-advice-1, * Planes · seaplanes, 10 Dec 2026)
+Four hints told a player short of climb or stuck at the hump to fit "a coarser propeller", which makes both worse: the bench's
+water take-off (benchHydroVerdict), its "Cannot fly a circuit" issue and fix, and the plaque's climb row. They now say "a finer
+propeller pitch", the name of the row (propeller, pitch). Text only, no number or bar moved. CHECKED ON THE MODEL FIRST
+(genShakedown, cruise / standard / climb / seaplane pitch): Cub climb 2.43 / 2.95 / 3.38 / 3.99 m/s, take-off 197 / 158 / 134 / 107 m;
+C172R 3.00 / 3.64 / 4.14 / 4.86, 490 / 407 / 355 / 290; Jodel 2.50 / 3.06 / 3.48 / 4.07, 211 / 176 / 154 / 127. At the hump: the Cub
+on the clicked floats sticks at the standard pitch and is off the water in 28.5 s on the seaplane one (one run each).
+
+## A LOST GRAPHICS CARD IS NEVER HIDDEN (GL-LOSS 2, * World, 10 Dec 2026)
+welcome.js took its "stopped drawing" message away when the context came back, over the world with holes (GL-LOSS 1 above says why it has them). It STAYS now: the flight paused (#bPause's own click), the draw held (FLYDIY_UI_HOLD), one button "Reload the game" (UPDATE_NOW.saveAll first) and a quiet link one preset lighter. Only the phone's garage (the studio, no world built) is made whole and still loses the message (glComesBack).
+It shows at the LOSS, so a context never given back has the same message and button. Lost again within 15 minutes of a loss in the same tab, after a reload (sessionStorage flydiy.gl.at): the lighter preset is the button, "reload as it is" the link. Lost while the world loads: the hold is pressed again twice a second, so the flight that begins under the message is paused.
+WHAT A RELOAD KEEPS: the aeroplane on the bench, saved to a card or not (flydiy.wip); the career (written at every change; nothing moves in it while flying, so the aeroplane is where the flight departed from). The flight itself is gone.
+page_rig.js: a run that loses the context throws at its next grab, says so at close() and ends with exit code 4; a restore does not clear it. A probe that loses it on purpose passes allowLoss: true. GATES GLLOSS (2a-2t, 3a-3c), PAGERIG (8a-8e).
+The message stands over every layer (z-index 2147483647), and app.js's storyTutorGuard lets #welcome through: in a career's tutorial the guard held the click on its button (seen on the card, 10 Dec).
+THE LOG OF A LOSS: "save the log" in the message, or after the reload the graphics panel's "flight log", "previous session" (the store is written at the loss; the LAST session before this one only, so save it before a second reload).
+TRAP: anything new that frees its CPU copy after upload, or is drawn once into a target, is one more thing a restore does not bring back; do not let the message go away for a page that has any.
+
+## HOTFIX 163 (10 Dec 2026): THE GROUND COVER AT SPEED, GATE STOL's RECORD, GATE BUILD
+COVER (perf-lead-cover-1 cb137a265, * Perf Lead with rocks & ground; src/viewer/cover_ring.js only). A block is rebuilt only for plants that can show, and keeps its buffers (a quarter of spare room: gamer 31 -> 40 MB, current 7 -> 10 MB, accepted by A0). Each plant has its own birth, so plants that come late at take-off speed grow in (0.8 s) instead of standing whole.
+MEASURED on the 3080 before the last births fix, two boots a side: w15's approach on gamer, mean 40.1 / 40.2 -> 38.2 / 37.5 ms, frames over 50 ms 144 / 154 -> 101 / 89. HOME: no gain. Current on w15: no difference seen.
+NEW GATES COVERGROW, COVERBLOCKS (about 5 min). COVER rows 2 and 19 ask for whole blocks (`wait` 0); FADES 4 and STAND 4 read the instances a kept buffer holds. OLDER, the same before: the square patch of tall grass at w15's shore.
+FRAMECOST against 848483c98: the same 20 red rows; stand/tris.main +2,371 (+0.01 %), taxi/tris.main -66,285, both builds. NOT EXPLAINED, cub only, boot rows catch timers: garage:frames/three.renders 133 -> 169 (draws 9150 -> 9184). The next landing's FRAMECOST says whether they come back.
+STOL (reds-23-1): the metal Cessna's record re-taken after hotfix 80's fin repair. BUILD (planes-ventral-absent-1): the stock Chinook leaves finVentralLand out at 0, as a save does. Both gates green.
+TRAP: FRAMECOST and ROUNDTRIP take up to 10 GB; beside other jobs on a 14 GB cloud machine their pages are killed and the gate prints "exit null" with FEWER red rows. That is no result: run it again alone.
+
+## HOTFIX 164 (12 Dec 2026): THE FLIGHT LOG NAMES THE CULPRIT - THE CENSUS AND THE GRAPHICS MEMORY
+LOG-CENSUS (A0, flight_recorder.js; the user 12 Dec: "update the logging method"). Every 10 s, one whole frame's draws are counted per owner (program_id.js ownersOf, else the named parents) and per pass (the render target: screen, mirror, AA target...). The shadow pass is counted apart. Each owner gets its geometry and texture bytes. One 'census' event: main [pass, owner, draws, tris, geoKB, texKB], passes, shadow, tot, mem, progs. ?reccensus=0 turns it off.
+GPU-MEMORY (Codex C19, codex/gpu-memory 6c221d4c9, WS-321). The GL calls that create, upload and delete textures, buffers and renderbuffers are tracked: estimated live WebGL bytes by kind and by known owner, the peak, and the 20 largest live textures and targets. One 'gpumem' event every 10 s, at a garage/world switch and at a setting change. ?recmem=0 turns it off. These are the requested allocations, not the figure Windows reports.
+GATES: FLIGHTREC (3 CENSUS rows + 10 memory rows), BUILT, BUGPILL, COMMITHYGIENE, GFX, BOOT, GLLOSS, ROLLANIM, SHEDSHADOW green. Landed by A0 directly, on the user's order ("build and land yourself the 2 logging updates right now").
+NOTE: the memory tracker wraps the hot binds (bindTexture, bindBuffer, activeTexture, bindVertexArray). Its cost is not measured yet. If a log shows the recorder's own cost up, compare a run with ?recmem=0.
+
+## HOTFIX 165 (12 Dec 2026): NO SKY TEXTURES, THE CAR FIXES, THE ARRIVAL CARD, ONE GRAPHICS SCREEN
+NO-SKY (claude/ready/no-sky-1, the user 12 Dec: "get rid of the sky textures, right now"; the alps lighting "very old sandbox, to be properly retired"): media/tex/sky base + gain deleted, hangar gradeTextures off, the alps env branch and buildAlpsEnv gone, the lighting row retired (the rig is sunset, island on the island; a stored value changes nothing). GFX re-pinned with its reason.
+C8 (Codex, codex/garage-drive 9fa0b02, WS-303/317/318/308): the driven car carries its livery through the normal projector in the car's frame; Pause follows the car's own state; the way back to the shed drops the drive rig (driveToShed) so a plane rolls out next, not the car with its registration; the "Drive the pickup" menu row retired. OPEN: the pilot missing across reloads (needs an affected saved profile).
+C12 (Codex, codex/arrival-actions 74e4484, WS-307): the arrival card's Keep flying (continue from the stop, or hand flying after a landing out) and Back to the hangar (the pause menu's own shed action).
+C10 (Codex, codex/graphics-screen c99a4d4, WS-297): the narrow settings column retired; the garage, the flight rail and the pause menu open the full-screen Graphics. Merge: the Water page keeps Water, Water detail and Mirror, without the retired lighting row.
+A0 FIXES ON THE MERGE: the car livery block moved after SHADOW_NEAR.aim (G1080 holds the aim right after poseModel); the drive's cleanup in driveToShed (G1490 holds no block ahead of the flown model's rest); DRIVE-TRIP CAR-SWITCH reads driveToShed.
+GATES (35 run): green apart from CARDS (S1 #gfxScreen), TOW (the altiport row times out), SIMWORKER-PLACE (12) and WETFX-PAGE (1) - each red the same on master 5f38498b8, run side by side - and SIMWORKER-EDGES (10, the same inline/simw divergence; not re-run on master). Landed by A0 on the user's order ("try landing its changes if they're OK, right now").
+
+## HOTFIX 166 (12 Dec 2026): THE AIRCRAFT DETAIL ROW AND THE CLIFF ROCKS
+PLANE-MAT (Codex C18's study, the user 12 Dec: "ok, do that" + "have option in the graphics menu for those"): aeroskin.js aeroPlaneMat - the plane skin's level once a load, on any profile: full / balanced (no weathering) / lite (the phone tier). Graphics row "aircraft detail" (Display): auto (as before: full on a PC, simple on the phone) / full / balanced / simple; ?planemat=full|balanced|lite a rig over it. The flight log's phmat event says lite / balanced / full.
+ROCK-CLIFF (WS-218, claude/rock-cliff-1, the user 10 Dec: "rocks look good, get them in"): the 7 scattered rock scans get a second picture with the cliffs' photo painted on (tools/rock_cliff_bake.py); the rock map's far marks follow at load. Graphics row "rock texture" (Ground): cliff (default) / scans; ?rockcliff=0|1 a rig over it. Not yet judged in the game by the user.
+Both rows are free (no preset sets them) and RELOAD on a change (gfx_settings.js BOOT_MAT), never under their rigs.
+GATES: SKIN (+6 rows, a broken balanced is caught), GFX (+1 row), ROCKS, ROCKMAP, COVER, PROGRAMS, ASSETS, LIGHT, BOOT, BUILT, COMMITHYGIENE green; DMGSCAR 2 of 111 (the wheels-only drops) red the same on master c2d1b7081.
+NEXT (the user 12 Dec): the ground under the rocks becomes a proper rock-cover map, a biome alpha-splatted like the cliffs, then the far map re-baked to match (RESUME-SATURDAY section 7).

@@ -802,68 +802,15 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     }
     return AXLE_PRE;
   };
-  const SHP = GEN_SHAPES[fu.shape] || GEN_SHAPES.straight;
   const cabRear = cab.noseGap + cab.len;
   const boxRear = fu.boxRear;                 // cabin + cargo bay: full section
-  const xs = [0, cab.noseGap, cabRear];
-  // G3504 (DC3-BUILD, 2026-10-23): A LONG CABIN HAS FRAMES ALONG IT. The cabin box was always one bay, ring 1 to ring 2,
-  // which the 2.6 m cabin.len ceiling kept short; a DC-3's is 9 m, and its wing and mains then sat inside a single
-  // bay (DC3-STUDY §3: the full size broke at the cabin's aft frame 0.14 s after spawn). A cabin longer than
-  // GEN_RULES.cabBayMax gets evenly spaced full-section rings between its front and rear, so no bay is longer than
-  // that; the cabin's rear ring is then iCabR (2 on every cabin inside the old ceiling: today's lattice, to the bit).
-  const nCabSub = (R.cabBayMax > 0 && cab.len > R.cabBayMax + 1e-6) ? Math.ceil(cab.len / R.cabBayMax - 1e-9) - 1 : 0;
-  for (let k = nCabSub; k >= 1; k--) xs.splice(2, 0, cab.noseGap + cab.len * k / (nCabSub + 1));
-  const iCabR = 2 + nCabSub;
-  if (boxRear > cabRear + 1e-6) xs.push(boxRear);
-  for (let i = 1; i <= fu.tailBays; i++)
-    xs.push(boxRear + (fu.tailArm - boxRear) * i / fu.tailBays);
-  // G54.1: when the join measured the boom PROFILE, the aft stations take
-  // their section from it, row-interpolated by the same normalised t — the
-  // built boom's own heights, section by section, instead of the family
-  // exponent. The user's prescription verbatim: mains fixed, tailwheel
-  // measured, "adjust the height of every section of the boom".
-  const PROF = Array.isArray(fu.profile) && fu.profile.length >= 2
-             ? fu.profile : null;
-  const profAt = t0 => {
-    let a = PROF[0], b = PROF[PROF.length - 1];
-    if (t0 <= a.t) b = PROF[1];
-    else if (t0 >= b.t) a = PROF[PROF.length - 2];
-    else for (let i = 1; i < PROF.length; i++)
-      if (PROF[i].t >= t0) { b = PROF[i]; a = PROF[i - 1]; break; }
-    const u = Math.max(0, Math.min(1,
-      (t0 - a.t) / Math.max(1e-6, b.t - a.t)));
-    return { w: a.w + (b.w - a.w) * u, yb: a.yb + (b.yb - a.yb) * u,
-             yt: a.yt + (b.yt - a.yt) * u };
-  };
-  const ST = xs.map(x => {
-    if (x <= boxRear) {
-      // G54.3: the ring AT the box end takes the measured profile's first
-      // row when there is one — the built belly can already be sweeping up
-      // at the passenger pillar, and the full-box default dipped below it
-      // (user: "still one fitting issue around the passenger pillar").
-      if (PROF && x >= boxRear - 1e-6) {
-        const p = profAt(0);
-        return { x, w: p.w, yb: p.yb, yt: p.yt };
-      }
-      // firewall is slightly narrower and lower than the cabin (cowl line)
-      const u = x / Math.max(1e-6, cab.noseGap);
-      const f = x < cab.noseGap ? u : 1;
-      // ring 0 is the firewall: its top is the COWL DECK, well below the cabin
-      // roof, and the step between them is the windscreen (see 63_gen_skin.js)
-      const deck = fu.cowlDeck;
-      return { x, w: cab.halfW * (0.92 + 0.08 * f), yb: -0.02 * f,
-               yt: cab.h * (deck + (1 - deck) * f) };
-    }
-    const t0 = (x - boxRear) / Math.max(1e-6, fu.tailArm - boxRear);
-    if (PROF) { const p = profAt(t0); return { x, w: p.w, yb: p.yb, yt: p.yt }; }
-    // the SHAPE FAMILY is the profile of the aft taper: an exponent on the
-    // station fraction, so width, floor and deck all narrow together but on a
-    // straight, late (waisted) or early (pod-and-boom) curve. See GEN_SHAPES.
-    const t = SHP.taper === 1 ? t0 : CORE_MATH.pow(t0, SHP.taper);
-    return { x, w: cab.halfW + (fu.tailW - cab.halfW) * t,
-             yb: -0.02 + (fu.tailBot + 0.02) * t,
-             yt: cab.h + (fu.tailTop - cab.h) * t };
-  });
+  // the stations: genRingXs (60_gen_spec.js, WS-252 - one home, the systems resolve reads the same rings). G3504
+  // (DC3-BUILD): a cabin longer than GEN_RULES.cabBayMax gets evenly spaced full-section rings between its front and
+  // rear; the cabin's rear ring is then 2 + their count (2 on every cabin inside the old ceiling: today's lattice).
+  const xs = genRingXs(S);
+  const nCabSub = genRingCabSub(S), iCabR = 2 + nCabSub;
+  // each ring's section: genRingST (60_gen_spec.js, WS-252), the measured profile or the shape family's taper
+  const ST = genRingST(S, xs);
 
   const F = ST.map((s, i) => {
     const [BL, BR] = NM(s.x, s.yb, s.w, `S${i}B`);
@@ -4433,6 +4380,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // hide inside `outfit`. Dropped items (an electric instrument on a build
   // with no battery) bill nothing: they are not fitted.
   const SYS = genSystemsResolve(S);
+  let battAt = null;                                // WS-252: the hand-placed battery's billed centre (parts.battAt)
   const halfOn = (a, b, kg) => { if (kg > 0) { pt(a, 0.5 * kg); pt(b, 0.5 * kg); } };
   const engPair = (EL >= 0 && ER >= 0) ? [EL, ER] : [F[0].BL, F[0].BR];
   sec('panel');
@@ -4442,7 +4390,16 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   for (const r of SYS.rows) {
     if (r.group !== 'elec') continue;
     spend(r.price);
-    if (r.key.startsWith('battery:')) halfOn(F[0].BL, F[0].BR, r.kg);
+    if (r.key.startsWith('battery:')) {
+      // WS-252: a battery placed by hand is billed on its ring's four nodes - floor / deck by y, L / R by x (genBattPlace);
+      // absent, the firewall ring's lower pair, the line it always was
+      const BP = genBattPlace(S), Fb = BP && F[BP.i];
+      if (Fb) {
+        const q = [[Fb.BL, BP.wB * BP.wL], [Fb.BR, BP.wB * BP.wR], [Fb.TL, BP.wT * BP.wL], [Fb.TR, BP.wT * BP.wR]];
+        for (const [n, w] of q) pt(n, w * r.kg);
+        battAt = { ring: BP.i, role: BP.role, kg: r.kg, at: [0, 1, 2].map(k => q.reduce((a, [n, w]) => a + w * P[n][k], 0)) };
+      } else halfOn(F[0].BL, F[0].BR, r.kg);
+    }
     else if (r.key === 'harness') halfOn(F[0].TL, F[0].TR, r.kg);
     else halfOn(engPair[0], engPair[1], r.kg);
   }
@@ -4813,6 +4770,9 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     bracing: useStrut ? (w.crankAt > 0 ? 'strut + boxed outer' : 'strut')
                       : 'cantilever box', strutOffset, trike,
     ledger, outfitKg,
+    // WS-252: the hand-placed battery as billed ({ring, role, kg, at: [x, y, z] the nodes' weighted centre}); the key
+    // only with spec.systems.battPlace
+    ...(battAt ? { battAt } : {}),
     // the gear row split as billed: each node's kilos to the nearer of the mains and the third wheel, a float's or a
     // hull's nodes to the floats; [kg, centroid x] each (a record: no mass moves)
     gearKg: (() => { if (!gearDm) return null;

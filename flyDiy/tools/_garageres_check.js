@@ -17,6 +17,8 @@
 // the pick is 0.5 / 0.67 / 0.85, the flight at the pick (0.85, then 0.5 picked in flight), the way back at 1. One row added:
 // the laptop preset itself carries the user's full scale (1) at boot. NEGATIVE-VERIFIED again (8 Dec, the box): with app.js's
 // GARAGE_FULL false the 4 garage rows fail (draw scale 0.5 / 0.67 / 0.85 / 0.5), the flight rows pass.
+// RESTATED 10 Dec (the user: "keep 50% resolution on the phone setting, and only for this one please"): the laptop preset (0 Phone)
+// carries 0.5 again, so the boot row says 0.5 and one garage row is added: the garage at 1 on the preset's OWN 0.5, nothing picked.
 // Usage: node --max-old-space-size=8192 tools/_garageres_check.js     (several minutes; exit 1 on a failure)
 'use strict';
 const V_MAX = 900000;
@@ -43,7 +45,8 @@ const rep = W => (W.FLYDIY_AA && W.FLYDIY_AA.report ? W.FLYDIY_AA.report() : nul
     ok(!inShed(W) && !!A && A.drawScale === want && g.scale === want, 'the flight draws at the picked scale ' + what + ' (draw scale ' + (A && A.drawScale) + ', the GFX scale ' + g.scale + ' on ' + g.preset + ', buffer ' + (A && A.buf) + ')');
   };
   ok(W.PROFILE && W.PROFILE.name === 'desktop' && W.GFX.get().preset === 'laptop', 'the desktop page on the laptop preset (' + (W.PROFILE && W.PROFILE.name) + ', ' + W.GFX.get().preset + ')');
-  ok(W.GFX.get().scale === 1, 'the laptop preset carries the user\'s full render scale (USER 4 Dec; the GFX scale ' + W.GFX.get().scale + ')');
+  ok(W.GFX.get().scale === 0.5, 'the laptop preset (0 Phone) carries the user\'s 50 % (USER 10 Dec; the GFX scale ' + W.GFX.get().scale + ')');
+  await garage('at boot, on the preset\'s own 50 %');
   W.GFX.set('scale', 0.5);
   await garage('at boot, the player\'s 50 % picked');
   for (const s of [0.67, 0.85]) { W.GFX.set('scale', s); await garage('after the player picked ' + s + ' in it'); }

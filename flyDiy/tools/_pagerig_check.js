@@ -131,7 +131,26 @@ const fakeGrab = async (draw) => {
 const u = spawnSync(process.execPath, [path.join(__dirname, 'page_rig.js')], { encoding: 'utf8', timeout: 20000 });
 ok(u.status === 2 && /usage: node tools\/page_rig\.js --views/.test(u.stderr), '5 the CLI without arguments: usage, exit 2');
 
+// 8 GL-LOSS (10 Dec): a lost graphics context fails the run. The page's two scripts on a fake window, then the rig's own code path
+{ const vm = require('vm'), L = {}, cv = { id: 'c' }, said = []; let lostNow = false;
+  const w = { addEventListener: (k, f, cap) => { (L[k] = L[k] || []).push(f); }, performance: { now: () => 1234.4 }, console: { error: m => said.push(m) } }; w.window = w; vm.createContext(w);
+  vm.runInContext(P.LOSS_HOOK, w); w.FLYDIY_RENDERER = { domElement: cv, getContext: () => ({ isContextLost: () => lostNow }) };
+  const read = () => vm.runInContext(P.LOSS_READ, w), fire = (k, t) => L[k].forEach(f => f({ target: t, statusMessage: 'x' }));
+  const a = read(); fire('webglcontextlost', { id: 'other' }); const b = read(); lostNow = true; const c = read(); lostNow = false;
+  fire('webglcontextlost', cv); fire('webglcontextrestored', cv); const d = read();
+  ok(a === null && b === null && c && c.now && d && !d.now && d.events.length === 2 && d.events[0].t === 1234 && said.length === 2, '8a a loss is read while it lasts AND after the restore; another canvas is not the game\'s');
+  ok(SRC.indexOf("{ source: LOSS_HOOK }") > 0 && SRC.indexOf("{ source: LOSS_HOOK }") < SRC.indexOf("cmd('Page.navigate'"), '8b listened for from before the page loads');
+  const g = SRC.slice(SRC.indexOf('  rig.grab = async (go) => {'), SRC.indexOf('  rig.close = async () => {')), lc = SRC.slice(SRC.indexOf('  rig.lossCheck = async'), SRC.indexOf('  rig.grab = async (go) => {'));
+  ok((g.match(/await rig\.lossCheck\(\);/g) || []).length === 2 && g.lastIndexOf('await rig.lossCheck();') > g.lastIndexOf("PAGE_RIG.grab("), '8c a grab checks before the frame and after its read-back, before the picture is handed over');
+  global.__t8 = (async () => { const mk = allow => { const rig = { J: async () => mk.v }; new Function('rig', 'o', 'log', 'LOSS_READ', lc)(rig, { allowLoss: allow }, () => {}, ''); return rig; };
+    const t = async r => { try { return { v: await r.lossCheck() }; } catch (e) { return { e }; } };
+    mk.v = null; const r = mk(false), r0 = await t(r); mk.v = { now: false, events: [1] }; const r1 = await t(r); mk.v = null; const r2 = await t(r); mk.v = { now: true, events: [] }; const r3 = await t(mk(true));
+    ok(r0.v === null && r1.e && r1.e.stop && /graphics context was lost/.test(r1.e.message) && r2.e && r3.v && r3.v.now, '8d a clean run passes; a loss throws, and keeps throwing after a page reload; allowLoss (a probe that loses it on purpose) only reports'); })();
+  const x = spawnSync(process.execPath, ['-e', "process.on('exit', c => { if (!c) process.exitCode = 4; }); process.exit(0)"]), y = spawnSync(process.execPath, ['-e', "process.on('exit', c => { if (!c) process.exitCode = 4; }); process.exit(3)"]);
+  ok(x.status === 4 && y.status === 3 && /FAILED: THE GRAPHICS CONTEXT WAS LOST[\s\S]{0,120}process\.on\('exit', c => \{ if \(!c\) process\.exitCode = 4; \}\)/.test(SRC), '8e a caller that ends with exit(0) after a loss leaves 4; its own failure code stands'); }
+
 (async () => {
+  await global.__t8;
   { const { r, out, aa } = await fakeGrab(true), i = r && r.info;
     ok(i && i.w === 4 && i.h === 10 && i.frame === 7 && aa === 1 && out[0] === 240 && out[3] === 255 && out[9 * 4 * 4] === 10 && i.topMean === 240 && i.botMean === 10 && !i.blank && /^[A-Za-z0-9+/=]+$/.test(r.data),
       '4i the grab hook on a fake page: rows flipped upright, alpha opaque, top/bottom means, not blank ' + JSON.stringify(i));

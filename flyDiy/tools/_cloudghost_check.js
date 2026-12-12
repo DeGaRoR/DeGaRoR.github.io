@@ -42,5 +42,7 @@ yes(/get\('cldrp'\) === '0'\) S\.depthRP = 0/.test(cj), '?cldrp=0: as it was');
 //    * Perf Lead (8 Dec 19:00): the source rows of section 1 are the real guard. The rows are in tools/retired/README.md; the
 //    record stays where it is, so they can come back with a fresh box measure.
 console.log('2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)');
-console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS') + ' (' + (checks - fails) + '/' + checks + ')');
+// (REDS 8 Dec: the verdict line is bare - run_gates reads it whole, so 'PASS (12/12)' scored FAIL since the gate was born, fee037db5)
+console.log((checks - fails) + '/' + checks + ' checks');
+console.log('GATE CLOUDGHOST: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

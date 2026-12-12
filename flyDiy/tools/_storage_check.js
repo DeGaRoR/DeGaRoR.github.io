@@ -240,6 +240,12 @@ function run(mut) {
   const code = s => s.replace(/\/\/[^\n]*/g, '');
   ok(/storeFloorFollows\(name\)/.test(code(app)) && /loaded: \(name, spec\) => \{[^}]*storeFloorFollows\(name\)/.test(code(app)), 'a slot loaded onto the stand goes onto the floor (api.loaded)');
   ok(/isNew && typeof playerFloorSync === 'function'\) d = playerFloorSync\(d, info\.saved\)/.test(code(app)), 'a NEW save puts the saved build on the floor (a re-save leaves it where it stands)');
+  // WS-255 (9 Dec, walk 5): the load behind a "work on" is deferred (LOAD-WAIT) - the floor is read when it lands, never at once
+  { const sm = (code(app).match(/function storeMove\(name, to, late\) \{[\s\S]*?\n  \}\n/) || [''])[0];
+    ok(sm && !/return \{ ok: W\.kind === 'floor', why: W\.kind === 'floor' \? '' : 'the load did not reach the stand'/.test(sm) && /pending: true, where: playerStoreWhere\(pre\.doc, name\), swapped: pre\.swapped/.test(sm) &&
+       /Date\.now\(\) - t0 > 10000\) \{ if \(late\) try \{ late\(\{ ok: false, why: 'the load did not reach the stand'/.test(sm) && /move: \(n, to, late\) => storeMove\(n, to, late\)/.test(code(app)) &&
+       /const r = A\.move\(name, to, r2 => \{[\s\S]{0,200}if \(!r2 \|\| !r2\.ok\) ST\.msg = /.test(code(ui)),
+       '"work on": the floor is read when the deferred load lands (no "did not reach the stand" at the click; said after 10 s if it never does), and Storage hears the end'); }
   ok(/function storeFly\(name\)[\s\S]{0,1600}rollOut\(\(\) => \{ started = true; \}, true\)/.test(code(app)), 'Fly goes through the garage\'s own roll-out (rollOut), no launcher of its own');
   ok(/ssNow && ssNow\.start === 'lineup'/.test(code(app)) && /placeLinedUp\(\)/.test(code(app)), 'applyRoute: an inside start is lined up (placeLinedUp: the pilot\'s pose, by the wind)');
   ok(/ss && ss\.start !== 'door'\) \{ trip\.anim = 'away'/.test(code(app)), 'rollAnim: no door shot from inside / the apron (cut)');

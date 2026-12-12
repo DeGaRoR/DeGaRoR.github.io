@@ -46,6 +46,7 @@ var CLIMATE_LINK = (function () {
   // WRITING IT FROM OUTSIDE DOES NOT STICK: frame() fills it every frame, which
   // is the point. To move the trees, move the WIND - CLIMATE_LINK.setWind().
   let uWind = null;
+  const SWAY_PERIOD = 2 * Math.PI;   // the phase's wrap: one period of the one sway law (trees.js SWAY_DECL)
   function uniform(THREE) {
     if (!uWind && THREE) uWind = { value: new THREE.Vector4(0, 0, 0, 0) };
     return uWind;
@@ -94,8 +95,10 @@ var CLIMATE_LINK = (function () {
       }
       // THE PHASE IS INTEGRATED, never `t * rate`: the rate itself changes with
       // the wind, and a product would jump the whole forest the moment it did.
-      pub.cam[2] += Math.hypot(pub.cam[0], pub.cam[1]) * S.swayK * dt;
-      if (pub.cam[2] > 1e6) pub.cam[2] -= 1e6;                 // keep the float honest
+      // WRAPPED AT ONE PERIOD (LOOK-1, the user 2 Dec: "the sway movement of the trees jumps"): the shaders read it only as
+      // sin(phase + the tree's), so mod 2 pi changes nothing on screen and keeps the float exact; it wrapped at 1e6, which is
+      // not a multiple of 2 pi (a jump of the whole forest at the wrap), and a float32 phase near 1e5 steps by 0.008 rad
+      pub.cam[2] = (pub.cam[2] + Math.hypot(pub.cam[0], pub.cam[1]) * S.swayK * dt) % SWAY_PERIOD;
     }
     // the one uniform every leaf, tuft and card reads (trees.js publishes it)
     const TW = W.TREE_WIND;

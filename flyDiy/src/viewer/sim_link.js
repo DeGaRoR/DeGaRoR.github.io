@@ -274,7 +274,7 @@ const SIM_LINK = (() => {
       if (m.kind === 'probe') { st.probe = m; return; }
       // G1096: a rig's placement done in the worker (its snapshot came just before): mirrored now - a paused page
       // runs no frame to do it - and the rig's promise answered
-      if (m.kind === 'placed') { const r = placeWait.get(m.id); placeWait.delete(m.id); if (flight && flight.live && flight.view) mirror(Infinity); if (r) r(m.cg); return; }
+      if (m.kind === 'placed') { const r = placeWait.get(m.id); placeWait.delete(m.id); if (flight && flight.live && flight.view) mirror(Infinity); if (r) r(m.p ? { cg: m.cg, p: m.p } : m.cg); return; }
       if (!flight) { if (m.kind === 'snap' && host) post({ cmd: 'release', buf: m.buf }, [m.buf]); return; }
       if (m.kind === 'ready') { onReady(m); return; }
       if (m.kind === 'snap') {
@@ -722,7 +722,7 @@ const SIM_LINK = (() => {
       if (!F || F.inline || !F.live || !host) return null;
       const id = ++placeSeq;
       st.placed = (st.placed || 0) + 1;
-      return new Promise(res => { placeWait.set(id, res); post({ cmd: 'place', id, at: o.at || null, by: o.by || null, zeroV: !!o.zeroV, dv: o.dv || null }); });
+      return new Promise(res => { placeWait.set(id, res); post({ cmd: 'place', id, at: o.at || null, by: o.by || null, zeroV: !!o.zeroV, dv: o.dv || null, turn: +o.turn || 0, pose: o.pose || null, withP: !!o.withP }); });
     }
     // the worker's readings for the recorder and rollout_perf (one object, rewritten: nothing allocated a frame)
     // G3322 (FLIGHTREC-DETAIL): `ctl` - the page sim's OWN ctl object (the one this link mirrors the worker's published ctl

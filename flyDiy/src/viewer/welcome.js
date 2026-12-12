@@ -45,7 +45,7 @@
   if (!W) return;
   const KEY = 'flydiy.welcome';
   const ORDER = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];   // GATE GFX holds it to Object.keys(GFX.PRESETS)
-  const LABEL = { laptop: 'laptop', potato: 'potato', retro: '5 years ago', current: 'current', gamer: 'gamer', ultra: 'ultra' };
+  const LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
   const WHY = {
     laptop: 'integrated graphics (Intel HD / UHD, AMD Radeon Graphics), a phone: the lightest picture',
     potato: 'an older or entry-level card (GTX 600-900, GT / MX), Intel Iris Xe: the light picture',
@@ -77,7 +77,15 @@
   // llvmpipe / softpipe: Mesa's; Microsoft's Basic Render Driver). The game's 'software' rung keys on this answer
   // (gfx_settings.js SOFT); on any other name it is false and nothing of the rung exists
   const isSoftware = raw => /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(String(raw || ''));
+  // LADDER-1 (the user 9 Dec ~02:00, via A0: "Ok with the default suggestions" on PERF-LEAD's ladder page): A LAPTOP PART ONE
+  // RUNG LOWER than its desktop name - NVIDIA calls it "... Laptop GPU" (an RTX 4070 Laptop is power-limited, well below a
+  // desktop 3080: current, not gamer). The integrated rung is the floor; a software renderer is left as the table says
   const gpuClass = raw => {
+    const t = gpuTable(raw);
+    if (!isSoftware(raw) && /\bLaptop GPU\b/i.test(cleanGpu(raw)) && rank(t.cls) > 0) return { cls: ORDER[rank(t.cls) - 1], why: t.why + ', a laptop part: one rung lower', table: t.cls };
+    return t;
+  };
+  const gpuTable = raw => {
     const s = cleanGpu(raw);
     let m;
     if (!s) return { cls: 'current', why: 'the card did not say its name' };
@@ -116,9 +124,16 @@
   // ---- THE MEMORY CLASS: the cap the device's memory puts on the preset ------------------------------------------
   // env { mobile, mem } -> { cls, why }. deviceMemory is rounded and capped at 8 by the browsers; absent (Firefox,
   // Safari) it says nothing, and a desktop is not capped on nothing
+  // LADDER-1 (A0 9 Dec, the 1060 bench): THE CARD'S OWN MEMORY where its name says it ("GeForce GTX 1060 3GB") - the browser
+  // gives no VRAM figure. Housekeeping's census: retro's textures ~2.1 GB at most, laptop / potato ~1.1 GB, so 2 GB or less caps
+  // at potato and 3 GB at retro; 4 GB or more, or a name without it, caps nothing. env.gpu is the raw name (decide's env)
+  const vramGB = raw => { const m = /\b(\d{1,2})\s?GB\b/i.exec(cleanGpu(raw)); return m ? +m[1] : 0; };
   const memClass = env => {
     if (env.mobile) return { cls: 'potato', why: 'a phone or tablet: a few hundred MB a tab' };
     if (env.mem > 0 && env.mem <= 4) return { cls: 'potato', why: env.mem + ' GB of memory or less' };
+    const v = vramGB(env.gpu);
+    if (v > 0 && v <= 2) return { cls: 'potato', why: 'the card has ' + v + ' GB of its own memory' };
+    if (v === 3) return { cls: 'retro', why: 'the card has 3 GB of its own memory' };
     return { cls: 'gamer', why: env.mem > 0 ? (env.mem >= 8 ? '8 GB of memory or more' : env.mem + ' GB of memory') : 'the browser does not say its memory' };
   };
 
@@ -604,20 +619,58 @@
   });
 
   // ---- THE LOST CONTEXT -----------------------------------------------------------------------------------------
+  // GL-LOSS (10 Dec, map reds): A RESTORED CONTEXT DOES NOT BRING THE WORLD BACK. The browser gives the context back after a moment
+  // and three uploads what it still holds, but the world gave its CPU copies back once uploaded (assets.js GPU_ONLY_GEO,
+  // house_tarr.js, the bakes drawn once): no near ground, no clouds, buildings without walls - and this message used to go away
+  // over it. It STAYS now, the flight held and the broken world not drawn under it, until the player reloads. One page is made
+  // whole: the phone's garage, the studio with no world behind it (GATE CTXRESTORE, WS-051) - there it goes as before.
+  const glComesBack = () => { try { return !!(W.PROFILE && W.PROFILE.is('room', 'studio') && !W.WORLD); } catch (e) { return false; } };
+  const inFlight = () => { try { const h = W.FLYDIY_HOLDS && W.FLYDIY_HOLDS(); return !!(h && !h.inGarage); } catch (e) { return false; } };
+  const loading = () => { try { return !!(W.BOOT && W.BOOT.state !== 'gone'); } catch (e) { return false; } };
+  // A SECOND LOSS SOON AFTER THE RELOAD (A0): the same reload again would only go round, so the lighter preset is then the button.
+  // The tab remembers its last loss (sessionStorage outlives a reload), read once here: two losses of one page are not a reload
+  const GLAGAIN = 'flydiy.gl.at', AGAIN_MS = 15 * 60e3;
+  let lostAt0 = 0; try { lostAt0 = +W.sessionStorage.getItem(GLAGAIN) || 0; } catch (e) {}
+  let holdT = null;
+  // the flight held as the player's own Pause holds it (back_guard.js's way): nothing flies on, or crashes, under the message
+  const holdGame = () => {
+    try { const b = W.document.getElementById('bPause'); if (b && !b.hidden && !b.classList.contains('on')) b.click(); } catch (e) {}
+    try { if (W.FLYDIY_UI_HOLD) W.FLYDIY_UI_HOLD(true); } catch (e) {}
+  };
+  // the reload keeps the aeroplane on the bench, saved or not (garage.js's autosave, written now: the Update pill's own door)
+  const reloadGame = preset => {
+    try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
+    if (preset) { try { const u = new URL(W.location.href); u.searchParams.set('gfx', preset); W.location.href = u.toString(); return; } catch (e) {} }
+    W.location.reload();
+  };
   const lostMsg = () => {
-    if (W.document.getElementById('welcome')) return;
+    const back = glComesBack();
+    const again2 = lostAt0 > 0 && Date.now() - lostAt0 < AGAIN_MS;
+    try { W.sessionStorage.setItem(GLAGAIN, String(Date.now())); } catch (e) {}
+    // held again twice a second: lost while the world loads, the flight begins later, under the message
+    if (!back) { holdGame(); if (!holdT && W.setInterval) holdT = W.setInterval(holdGame, 500); }
+    if (W.document.getElementById('welcome') && !W.FLIGHT_PROBE) return;   // a start screen, nothing built yet
     const { card } = open();
-    const cur = (W.GFX && W.GFX.get && W.GFX.get().preset) || '';
+    // over EVERY layer: Tim's band, the Contracts pill and the HUD's round buttons (2147482xxx) stood on it and took the press
+    try { W.document.getElementById('welcome').style.zIndex = '2147483647'; } catch (e) {}
+    const g = (W.GFX && W.GFX.get && W.GFX.get()) || {}, at = ORDER.indexOf(ORDER.indexOf(g.preset) >= 0 ? g.preset : g.build), lighter = at > 0 ? ORDER[at - 1] : null;
     card.appendChild(el('h1', null, 'The graphics card stopped drawing'));
-    card.appendChild(el('p', null, 'The browser lost the game’s WebGL context. It usually means the graphics card ran out of memory' +
-      (cur && cur !== 'potato' ? ' on the ' + (LABEL[cur] || cur) + ' preset.' : '.') + ' The potato preset asks the least of it.'));
+    card.appendChild(el('p', null, 'The browser took the graphics card away from the game. This can happen when its memory runs out. The world cannot be drawn any more: reload the game to go on.'));
+    card.appendChild(el('p', null, inFlight() && !loading() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane and your progress are saved.'));
+    if (again2 && lighter) card.appendChild(el('p', null, 'It happened again soon after a reload. Lighter graphics (' + (LABEL[lighter] || lighter) + ') use less of the card’s memory.'));
     const foot = el('div', 'wfoot');
-    const pot = el('button', 'wplay', 'Reload on potato'); pot.type = 'button';
-    pot.onclick = () => { try { const u = new URL(W.location.href); u.searchParams.set('gfx', 'potato'); W.location.href = u.toString(); } catch (e) { W.location.reload(); } };
-    const again = el('button', 'wlink', 'reload as it is'); again.type = 'button';
-    again.onclick = () => W.location.reload();
-    foot.appendChild(pot); foot.appendChild(again);
+    foot.style.flexWrap = 'wrap';   // each button's words on one line; a narrow screen puts the link under the button
+    const button = (cls, text, preset) => { const b = el('button', cls, text); b.type = 'button'; b.style.whiteSpace = 'nowrap'; b.onclick = () => reloadGame(preset); foot.appendChild(b); return b; };
+    const main = again2 && lighter ? button('wplay', 'Reload on lighter graphics', lighter) : button('wplay', 'Reload the game', null);
+    if (lighter) { if (again2) button('wlink', 'reload as it is', null); else button('wlink', 'reload on lighter graphics', lighter); }
+    // the flight log of this session, now: the message covers the bug button. It is in the browser's store too (written at the
+    // loss): after the reload the graphics panel's "flight log", "previous session" saves the same one
+    if (W.FLIGHT_REC && W.FLIGHT_REC.save) {
+      const s = button('wlink wlog', 'save the log', null), bad = () => { s.textContent = 'the log could not be saved'; };
+      s.onclick = () => { try { W.FLIGHT_REC.save().then(r => { if (r) s.textContent = 'log saved'; else bad(); }, bad); } catch (e) { bad(); } };
+    }
     card.appendChild(foot);
+    try { main.focus(); } catch (e) {}
   };
   const isGameCanvas = t => !!(t && t.isConnected && (t.id === 'c' || (W.FLYDIY_RENDERER && W.FLYDIY_RENDERER.domElement === t)));
 
@@ -642,7 +695,7 @@
   if (W.addEventListener) {
     W.addEventListener('webglcontextlost', e => { if (!API.RIG && isGameCanvas(e.target)) lostMsg(); }, true);
     W.addEventListener('webglcontextrestored', e => {
-      if (!isGameCanvas(e.target)) return;
+      if (!isGameCanvas(e.target) || !glComesBack()) return;   // GL-LOSS: the world is not whole again, the message stays
       const o = W.document.getElementById('welcome'); if (o && /stopped drawing/.test(o.textContent)) o.remove();
     }, true);
   }
