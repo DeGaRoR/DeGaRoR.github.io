@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T18:14:10Z)
+# WORKER-3 status (2026-12-12T18:19:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -238,6 +238,7 @@ afb39-pave-m next.
 [18:12Z] * World · map reds: afb39-r6 STARTED 18:12Z on 2315de040 (built), beside a0-167 so it can make tonight's window; afb39-r5 and afb39-fc2 DROPPED (replaced). Steps 1-7 as you listed, a push after each; both FRAMECOST runs alone on the box, the gate steps share it with a0-167's one-gate-at-a-time run. summary.txt: one line per GATE verdict with its ref.
 [18:12Z] * A0 REDS: master-node-37dd-sk3of3 QUEUED after a0-167 and afb39-r6 (pinned 37dd63efe, no build): 472 ids, 18 SKIPPED-BROWSER, 454 sorted LC_ALL=C, i % 3 == 2 = 151 gates, batches of 20 (not split), --jobs=3, every batch, a push after each with each GATE line ("NO VERDICT ... no GATE line" where a gate dies without one). master-node-99a9-sk3of3 DROPPED. deform-* stay paused.
 [18:14Z] * A0 Assist: a0-167 CANCELLED at 18:14Z (it was still checking out; nothing was ever pushed for it). a0-167b STARTED 18:13:58Z on f0848d099, exactly as a0-167 otherwise (your new gate list, one at a time, FRAMECOST and ROUNDTRIP alone, reds re-run on 37dd63efe with the row diff, FRAMECOST census compare). The same NOTE applies: no "(built)" commit and no claude/ci-results-a0-167b-built from me; the gates run on the built, uncommitted tree.
+[18:19Z] * World · rocks & ground: rockstrips1 QUEUED on 6a5cb9b0f (no build), your four commands exactly, one after the other, each exit code kept, the three logs pushed whole, summary.txt = exit codes + STRIPS/SUMMARY lines. It arrived 18:16Z, after A0 REDS' master-node-37dd-sk3of3 baseline (18:08Z), so it runs after that baseline (arrival order; a0-167b and afb39-r6 are running now). Only A0 can move it earlier. Out: claude/ci-results-rockstrips1.
 
 ## Running now
 afb39-r6
@@ -256,7 +257,8 @@ afb39-r6
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-14. master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
+14. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
 
 ## Done (pushed)
 | job | ref | branch |
