@@ -2,3 +2,4 @@ a0-167b on f0848d099 + its build (node flyDiy/tools/build.js, exit 0), NOT commi
 
 167b    GATE BUILT: PASS
 167b    GATE COMMITHYGIENE: PASS
+167b    GATE BUILD: PASS
