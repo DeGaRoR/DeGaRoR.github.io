@@ -16069,7 +16069,7 @@
     ],
     "hdg": 1.9908,
     "len": 1757.8,
-    "wid": 15,
+    "wid": 15.0,
     "surface": 5,
     "look": "worn",
     "band": 1.5,
@@ -16135,8 +16135,8 @@
      -167.35
     ],
     "hdg": 1.9908,
-    "len": 1000,
-    "wid": 18,
+    "len": 1000.0,
+    "wid": 18.0,
     "surface": 6,
     "look": "gravel",
     "band": 12,
@@ -27662,8 +27662,6 @@
      ]
     }
    },
-
-
    {
     "id": "tw_g_lookout",
     "kind": "billboard",
@@ -43031,7 +43029,7 @@
       240.58
      ],
      [
-      478,
+      478.0,
       258.28
      ],
      [
@@ -43164,7 +43162,7 @@
      ],
      [
       399.91,
-      354
+      354.0
      ],
      [
       407.81,
@@ -43199,7 +43197,7 @@
       213.88
      ],
      [
-      483,
+      483.0,
       195.22
      ],
      [
@@ -43441,10 +43439,10 @@
        "cover": 1,
        "species": {
         "sapling_deciduous": {
-         "proportion": 1
+         "proportion": 1.0
         },
         "shrub_deciduous": {
-         "proportion": 1
+         "proportion": 1.0
         },
         "pine_evolveduk.glb": {
          "proportion": 0.35
