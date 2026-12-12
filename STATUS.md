@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-12T19:04:50Z
+# WORKER-1 status, 2026-12-12T19:12:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -60,7 +60,7 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-b2, arch
 
 - garage-open-order-2 (Garage, for A0, due Fri 10:00 CET): 538637143, no build, no code change; 12 gates, the mutant, the 4 OPENORDER parts one at a time (8 GB each), then the step-1 reds on master 848483c98. Queued after pilot-t11-td.
 
-- 12 Dec, credits reset: a0-167b-oo (A0 Assist; replaces a0-167-oo, cancelled before it started): OPENORDER on claude/ci-results-a0-167b-built, its 4 shards one at a time, every FAIL row listed and flagged against the expected list; queued as soon as WORKER-3 pushes that branch. Then master-node-37dd-sk1of3 (A0 REDS for A0): 37dd63efe, no build, 154 gates of third 1 (460 node gates, 12 SKIPPED-BROWSER), 8 batches of 20, a push after each. Other REDS / deform / Planes jobs stay PAUSED.
+- 12 Dec, credits reset: a0-167b-oo (A0 Assist; replaces a0-167-oo, cancelled before it started): OPENORDER on claude/a0-cand-167b-built (A0 Assist correction 19:10Z: the box pushes the built commit, WORKER-3 does not; I wait for it and do not build), its 4 shards one at a time, every FAIL row listed and flagged against the expected list; queued as soon as that branch appears (checked every minute until about 20:27Z). Then master-node-37dd-sk1of3 (A0 REDS for A0): 37dd63efe, no build, 154 gates of third 1 (460 node gates, 12 SKIPPED-BROWSER), 8 batches of 20, a push after each. Other REDS / deform / Planes jobs stay PAUSED.
 
 - mist1 (World, 12 Dec): 9d0213f6e, built in the working tree but the built commit and claude/ci-results-mist1-built are NOT made (WORKER-1 never commits built files); 7 gates one at a time (CLOUDSOFT with its full log), then FRAMECOST on master 37dd63efe and the reds by row. Queued after master-node-37dd-sk1of3.
 - the Planes jobs paused for credits (float-rows, petrel-book, tail-env) stay paused until Planes or A0 says to run them; they are kept in the queue.
