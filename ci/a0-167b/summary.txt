@@ -7,6 +7,7 @@ a0-167b on f0848d099 + its build (node flyDiy/tools/build.js, exit 0), NOT commi
 167b    GATE UISMOKE: FAIL
 master  GATE UISMOKE: FAIL
 167b    GATE PAVEMENT: PASS
+167b    GATE PAVEXACT: PASS
 
 == UISMOKE: 167b 'GATE UISMOKE: FAIL' / master 'GATE UISMOKE: FAIL' - FAIL rows by check name (numbers ignored for matching)
   only on 167b:
