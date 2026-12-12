@@ -16,7 +16,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - PAUSED (kept, restartable): bench-sweep, float-listed, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
 - master-node-37dd-sk2of3 DONE 22:42Z: 151 gates = 128 PASS, 20 FAIL, 3 THREW (DERIVED, TOW: cut at run_gates 30 min; REFBLOCK: TypeError); 19 SKIPPED-BROWSER. reds-sat-edges and reds-24-cards done.
 - rw3 (World): queued after master-node-37dd-sk2of3 (jobs in the order received); STRIPWORKER,GFX,COMMITHYGIENE + a lone re-run of a STRIPWORKER child with no CHILD line
-- plaintufts7 (World · rocks & ground): part 1 (build, push claude/ci-results-plaintufts7-built) now in wt-m133; parts 2-3 (15 gates --jobs=2; 4 censuses + 2 compares, nothing beside) after master-node-37dd and rw3, with the queue held meanwhile
+- plaintufts7 (World · rocks & ground): part 1 built d82de8db5 pushed; part 2 all 15 gates PASS, pushed; part 3 first try failed instantly (box restart changed the memory cgroup path, nothing measured) - re-running alone since 23:01Z (4 censuses + 2 compares), queue held
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
