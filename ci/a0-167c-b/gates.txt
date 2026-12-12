@@ -5,3 +5,6 @@ NACLAG: branch exit 0, 101 s | NACLAG PASS 101.1 s | GATE NACLAG: PASS
 COOL: branch exit 0, 163 s | COOL PASS 163.0 s | GATE COOL: PASS
 DESIGN: branch exit 0, 16 s | DESIGN PASS 16.0 s | GATE DESIGN: PASS
 BENCH: branch exit 0, 89 s | BENCH PASS 88.0 s | GATE BENCH: PASS
+ENGCONFIG: branch exit 1, 318 s | ENGCONFIG FAIL 318.1 s | GATE ENGCONFIG: FAIL
+master 37dd63efe96692bd189d68e2703d9680c03cead2 built in /workspace/wt-job-a0-167c-b-master (uncommitted): exit 0; git status: 0 changed
+ENGCONFIG: master exit 1, 330 s | ENGCONFIG FAIL 329.9 s | GATE ENGCONFIG: FAIL

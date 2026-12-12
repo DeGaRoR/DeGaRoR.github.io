@@ -14,6 +14,15 @@ GATE COOL: PASS
 GATE DESIGN: PASS
 === CMD 2026-12-12T22:10:36Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh BENCH
 GATE BENCH: PASS
+=== CMD 2026-12-12T22:12:07Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh ENGCONFIG
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
 
 # parsed table (ID STATUS | first failing line)
 JOIN PASS
@@ -23,6 +32,7 @@ NACLAG PASS
 COOL PASS
 DESIGN PASS
 BENCH PASS
+ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
 BATTERY: PASS
 === CMD exit=0 2026-12-12T22:03:14Z
 BATTERY: PASS
@@ -36,3 +46,5 @@ BATTERY: PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-12T22:10:36Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-12T22:12:07Z
+BATTERY: FAIL — never deliver red.
