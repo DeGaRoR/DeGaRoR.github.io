@@ -1,0 +1,4 @@
+CARDS NO VERDICT (no GATE line in log: still running)
+DMGGLASS NO VERDICT (no GATE line in log: still running)
+DMGDETERMINISM NO VERDICT (no GATE line in log: still running)
+DMGCERTCOST NO VERDICT (no GATE line in log: still running)
