@@ -14,7 +14,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started.
 - CORRECTION fleet-page-1: it HAD started at 12:34Z (my 14:40Z note was wrong). It hung after 12:43Z ("offered:caravan press Generate: ok", no page_card.json); killed at 15:11Z and pushed as NO VERDICT
 - PAUSED (kept, restartable): bench-sweep, float-listed, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
-- QUEUE (A0 REDS, after the credit reset): reds-sat-edges (CARDS, SIMWORKER-EDGES alone) -> reds-24-cards -> master-node-37dd-sk2of3 (151 gates, 8 batches; replaces master-node-99a9, dropped)
+- master-node-37dd-sk2of3 DONE 22:42Z: 151 gates = 128 PASS, 20 FAIL, 3 THREW (DERIVED, TOW: cut at run_gates 30 min; REFBLOCK: TypeError); 19 SKIPPED-BROWSER. reds-sat-edges and reds-24-cards done.
 - rw3 (World): queued after master-node-37dd-sk2of3 (jobs in the order received); STRIPWORKER,GFX,COMMITHYGIENE + a lone re-run of a STRIPWORKER child with no CHILD line
 - plaintufts7 (World · rocks & ground): part 1 (build, push claude/ci-results-plaintufts7-built) now in wt-m133; parts 2-3 (15 gates --jobs=2; 4 censuses + 2 compares, nothing beside) after master-node-37dd and rw3, with the queue held meanwhile
 
