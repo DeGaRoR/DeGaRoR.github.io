@@ -1,0 +1,10 @@
+job: a0-167b
+ref: f0848d099f7bcc7996dfbfe70d5b40ef7aa2a356
+sha: f0848d099f7bcc7996dfbfe70d5b40ef7aa2a356
+start: 2026-12-12T18:14:18Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/a0167b.sh
+out: claude/ci-results-a0-167b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

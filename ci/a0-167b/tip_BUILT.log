@@ -1,0 +1,16 @@
+##### 167b BUILT (try 1, shared): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=BUILT
+=== BUILT ===
+fresh build d6dd4542c365 (490 named inputs) in /tmp/flydiy-built-nZeWVk
+  the working tree's outputs = the fresh build (7 files)
+  HEAD f0848d099f's committed index.html, dev.html, sw.js, version.json differ from the fresh build
+  the outputs were last committed in 24ece82b4 "hotfix 167 - open-order-1 (f4608b1c7, Garage, WS-273): no leftover engine, the drawn tail's limits, "
+  build inputs moved since 24ece82b4: 6 committed (flyDiy/src/viewer/app.js, flyDiy/src/viewer/gfx_settings.js, flyDiy/src/viewer/pavement.js, flyDiy/src/viewer/render_premises.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     3.4 s
+total              3.4 s
+
+BATTERY: PASS
+##### 167b BUILT exit 0 (393 s, 18:21:12)

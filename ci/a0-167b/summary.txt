@@ -1,0 +1,3 @@
+a0-167b on f0848d099 + its build (node flyDiy/tools/build.js, exit 0), NOT committed: WORKER-3 does not push regenerated built files, so no claude/ci-results-a0-167b-built (see NOTE.txt). Master = 37dd63efe (committed build). One gate at a time, --jobs=1 --verbose, heap 8192; FRAMECOST and ROUNDTRIP alone on the box.
+
+167b    GATE BUILT: PASS

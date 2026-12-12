@@ -1,0 +1,8 @@
+NOTE from WORKER-3 on "build first, in its own commit titled 'hotfix 167 (built)', pushed AT ONCE as claude/ci-results-a0-167b-built":
+NOT DONE. WORKER-3's standing rule from A0's setup is "never commit built files you regenerate", and on 10 Dec a push of regenerated
+built files from this session was refused by the session's own permission check. Lifting that needs A0 Integration in person (or the
+user's permission rule); WORKER-3 does not work around it. So: the build is made in this job's working tree (node flyDiy/tools/build.js),
+left uncommitted, and every gate below runs on that tree (f0848d099 + its build). The worker that runs OPENORDER needs to build the
+commit itself, or get the "(built)" commit from a session allowed to push it.
+FRAMECOST is run as its gate file with --json (node tools/_framecost_check.js --json ...; the same file and argv run_gates spawns, plus
+the census file) on both sides, so its counts can be compared with --compare (fc_compare.txt).
