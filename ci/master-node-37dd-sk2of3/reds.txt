@@ -1,0 +1,24 @@
+REDS: failing rows of every gate not PASS, from run.log (full output in run.log)
+=== ARCHETYPES ( FAIL FAIL Caravan-alike: the circuit completes — null)
+--- shard 0/4 (911.6 s) ---
+GATE ARCHETYPES: PASS
+--- shard 1/4 (1096.5 s) ---
+GATE ARCHETYPES: PASS
+--- shard 2/4 (1340.1 s) ---
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+(exit code 1)
+--- shard 3/4 (1414.2 s) ---
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+(exit code 1)
+=== GATE ( ARCHETYPES: PASS)
+=== GATE ( ARCHETYPES: PASS)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
