@@ -505,6 +505,11 @@ console.log('GATE GFX');
   // G1531: both ways LIVE, no reload (the root fix: render_world's ground hook, the same uniforms in every state - GATE SPLAT)
   ok(hp.calls.reload === 0 && hp.calls.plain[hp.calls.plain.length - 1] === false && hp.calls.glass.transmission === 0.9, '...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)');
   { const h2 = hook('?gfx=gamer'); h2.w.GFX.set('ground', 'plain'); h2.w.GFX.set('ground', 'lean'); ok(h2.calls.reload === 0 && h2.calls.plain.slice(-2).join() === 'true,false', '...textured -> plain -> textured, live both ways'); }
+  // PLAIN-TUFTS (10 Dec): the grass and the lawn wear the ground as drawn - planted again when the plain ground comes or goes, and only then
+  { const h3 = hook('?gfx=gamer'), N = { grass: 0, lawn: 0 }, T = h3.w.TREE_FILL = Object.assign({}, h3.w.TREE_FILL), seen = [];
+    for (const k of ['grass', 'lawn']) { const r = Object.assign({}, T[k] && T[k](), { replant: () => { N[k]++; } }); T[k] = () => r; }
+    for (const g of ['plain', 'plain', 'lean', 'v2', 'full', 'plain']) { h3.w.GFX.set('ground', g); seen.push(N.grass + '/' + N.lawn); }
+    ok(seen.join(' ') === '1/1 1/1 2/2 2/2 2/2 3/3', 'PLAIN-TUFTS: the grass and the lawn are planted again as the plain ground comes or goes, on no other ground step (plain, plain, lean, quick, full, plain: ' + seen.join(' ') + ')'); }
   ok(hl.calls.msaa.length === 0 && hg.calls.msaa.length === 0 && hp.calls.msaa.length === 0, 'USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA');
   hl.w.GFX.set('preset', 'gamer');
   ok(hl.calls.msaa.length === 0 && hl.w.FLYDIY_AA.tier() === 'msaa', 'USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap');
