@@ -1,7 +1,26 @@
 afb39-r6: new 2315de040 (built in its worktree, nothing committed); master 37dd63efe (built in /workspace/wt-r6m)
 framecost new exit: 1 (401 s, 18:21:02)
+step 2 gates exit: 1 (18:43:42)
 
 one line per GATE verdict:
+GATE COOKWAIT: PASS   [2315de040]
+GATE STRIPSURF: PASS   [2315de040]
+GATE MAPBAKE: PASS   [2315de040]
+GATE GFX: PASS   [2315de040]
+GATE STRIPWORKER: FAIL   [2315de040]
+GATE PATCHWORKER: FAIL   [2315de040]
+GATE PREMISES: PASS   [2315de040]
+GATE PREMRASTER: FAIL   [2315de040]
+GATE PREMCOOK: FAIL   [2315de040]
+GATE CITYCOOK: PASS   [2315de040]
+GATE PAVEMENT: PASS   [2315de040]
+GATE CONTRACTS: PASS   [2315de040]
+GATE STAGES: PASS   [2315de040]
 GATE FRAMECOST: FAIL (18)   [2315de040]
 
 failing rows:
+== gates_2.log
+(exit code null)
+  FAIL the inline child: exit null 
+FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.98 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
