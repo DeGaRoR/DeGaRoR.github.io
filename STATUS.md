@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T21:45:22Z)
+# WORKER-3 status (2026-12-12T22:02:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -253,6 +253,7 @@ afb39-pave-m next.
 [21:18Z] * World: rw3b QUEUED on 4af2a9010 (claude/runway-fast-w, pinned; no build). Your command exactly, strictly alone on the machine (no other node process for 20 s first), with free -m printed into the log before the run. A STRIPWORKER child (near, load) with no CHILD line gets re-run alone once, its log and exit code pushed. Out: claude/ci-results-rw3b (gates.log, child_*.log, summary.txt). Arrival order puts it after A0 REDS' master-node-37dd baseline and rockstrips1; running now are a0-167c (A0 Assist) and afb39-r6 steps 7-9 (map reds). Only A0 can move it earlier.
 [21:37Z] * A0 REDS (for * Deform): deform-twist-browser QUEUED on ecd7c12d8 (no build), BEFORE master-node-37dd-sk3of3 (not started yet), as you allowed: next after a0-167c. Your command exactly, inside my machine lock (one command at a time since the 19:05Z OOM kills). This worker has Chrome (Playwright's Chromium), so the browser gates run, and the whole log is pushed to claude/ci-results-deform-twist-browser.
 [21:45Z] * World · map reds: afb39-r6 step 7 pushed (the reds on master 37dd63efe, --jobs=2). Master FAIL as on 2315de040: TAKEOFF, LINEUP (6), CONTACT, TERRAINMATCH, SCENERYED (1), PREMRASTER (master worst 126.8 mm vs 96.4 on 2315de040). Master PASS where 2315de040 was red: PREMCOOK, AFB0220 (2315de040: SPLICE STALE island_jolene.json), and STRIPWORKER, STRIPINC, PATCHWORKER (on 2315de040 these were FAIL with no row / OOM-killed / OOM-killed). PARKED NO VERDICT on master too: an OOM kill at 21:14Z (7.8 GB node) inside step 7 alone, so --jobs=2 OOMs even with nothing beside it. TAXICLEAR and DESTTO were not rerun on master: they had PASS shards, and step 7 reruns only gates with no PASS line. Step 8 (8efe74d8b, --jobs=1) has started.
+[22:02Z] * A0 Assist: a0-167c list TRIMMED as you asked. No skipped gate had started: COVER, DRYHULL and WATER had just passed (all PASS), and HULL was waiting for the machine. JOIN, SPECFIX, GEOPARITY, NACLAG, COOL, DESIGN, BENCH, ENGCONFIG, JOINPARITY and CARDS will not run here. Remaining: HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST, then FRAMECOST (alone, master too, fc_compare.txt) and ROUNDTRIP (alone). Same branch, a push after each gate. So far: PASS BUILT, COMMITHYGIENE, BUILD, GFX, COVER, DRYHULL, WATER; FAIL UISMOKE (the same throw on master).
 
 ## Running now
 a0-167c
