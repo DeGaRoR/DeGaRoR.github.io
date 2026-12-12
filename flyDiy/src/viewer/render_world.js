@@ -8663,7 +8663,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec: the w15 bench - 'pavement / runways and aprons' 5.4 M triangles in 9 draws, 10-16 ms
   // of a 36-42 ms frame at the taxi). A strip's ribbon is refined for its bumps (rows to STRIP_MICRO.REFINE_MIN along,
   // REFINE_MIN_V across) and drawn so at any distance - three.js culls by the frustum only. Graphics > terrain > 'far strips'
-  // (gfx_settings 'pavlod', a FREE row, default 'full' = today, nothing swapped and nothing built): 'coarse' draws a strip
+  // (gfx_settings 'pavlod', a FREE row; 'coarse' by default since 10 Dec, 'full' = nothing swapped and nothing built): 'coarse' draws a strip
   // whose box is past STRIPLOD.far metres from the eye on the COARSE form (the same builder, its refinement off - NEAR FIRST's
   // coarse strip: 47 k vertices for all of Jolene against 2.1 M), built once when first wanted, swapped back inside
   // far - hyst. The near strip and the wheels never change (the wheels read world.terrainH, never a mesh). A coarse form whose
@@ -9538,6 +9538,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (ATMO_ON && typeof FMIST !== 'undefined' && FMIST.ON) FMIST.update(day, camera.position, world, typeof SOIL_WET !== 'undefined' ? SOIL_WET.at(day) : null);   // FOREST-MIST (?fmist only)
     // THE CLOUDS every frame (C1/C4): the drift, the eye (the probe's and the in-cloud slab's), the shadow's scalars - not gated on the sun's move below
     if (ATMO_ON && typeof CLOUDS !== 'undefined' && CLOUDS.ready) { CLOUDS.S.inShed = false; CLOUDS.update(day, camera, world); }
+    try { if (PAV && PAV.roadLodTick) PAV.roadLodTick(camera.position, !(typeof window !== 'undefined' && window.GFX && window.GFX.get && window.GFX.get().pavlod === 'full')); } catch (e) { PAV.ROADLOD.err = String(e && e.message || e); PAV.ROADLOD.set.forEach(L => { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); }); PAV.ROADLOD.set.clear(); }   // ROAD-FAR-LOD
     try { stripLodApply(camera.position); } catch (e) { if (STRIPLOD) { STRIPLOD.err = String(e && e.message || e); STRIPLOD.meshes.forEach(pm => { const L = pm.userData.stripLod; if (L && pm.geometry !== L.near) pm.geometry = L.near; L.no = true; }); } }   // PAV-FAR-LOD: the far strips' form (gfx 'pavlod'; 'full' touches nothing)
     if (rigCur.manual) return;                                                          // the hand-placed sun: the LIGHT stops following the almanac; the weather does not
     // A clock cut (Codex, NIGHTVISIBILITY) or a P switch (G2620, the pre-exposure) must not fade yesterday's cube under
