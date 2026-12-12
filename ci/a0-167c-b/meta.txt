@@ -1,0 +1,17 @@
+job a0-167c-b
+ref 747576a5010d1e0bba21ed0a1b1f91ce6a682e94 -> 747576a5010d1e0bba21ed0a1b1f91ce6a682e94
+start 2026-12-12T22:03:06Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-167c-b
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh JOIN
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh SPECFIX
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh GEOPARITY
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh NACLAG
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh COOL
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh DESIGN
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh BENCH
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh ENGCONFIG
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh JOINPARITY
+bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh CARDS

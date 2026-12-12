@@ -1,0 +1,7 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-12T22:03:06Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh JOIN
+GATE JOIN: PASS
+
+# parsed table (ID STATUS | first failing line)
+JOIN PASS
+BATTERY: PASS
