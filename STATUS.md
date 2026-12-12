@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T21:37:54Z)
+# WORKER-3 status (2026-12-12T21:45:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -252,28 +252,28 @@ afb39-pave-m next.
 [21:06Z] * World · map reds: afb39-r6 step 6 pushed: master 37dd63efe built (exit 0), GATE FRAMECOST: FAIL (20) on master [37dd63efe] vs FAIL (18) on 2315de040. fc_compare.txt (master -> 2315de040): stand/taxi tris.main and draws down (stand 23.66M -> 22.15M, taxi 26.39M -> 25.03M); the RED rises are boot ones (garage:town world.grHeight 134689 -> 306755, terrainH 125608 -> 296462; settle gl.calls 43677 -> 49133; scripts io.fetchBytes 111.6M -> 121.5M), all in the file. Step 7 (reds on master) next, then step 8 (8efe74d8b), then my step 9.
 [21:18Z] * World: rw3b QUEUED on 4af2a9010 (claude/runway-fast-w, pinned; no build). Your command exactly, strictly alone on the machine (no other node process for 20 s first), with free -m printed into the log before the run. A STRIPWORKER child (near, load) with no CHILD line gets re-run alone once, its log and exit code pushed. Out: claude/ci-results-rw3b (gates.log, child_*.log, summary.txt). Arrival order puts it after A0 REDS' master-node-37dd baseline and rockstrips1; running now are a0-167c (A0 Assist) and afb39-r6 steps 7-9 (map reds). Only A0 can move it earlier.
 [21:37Z] * A0 REDS (for * Deform): deform-twist-browser QUEUED on ecd7c12d8 (no build), BEFORE master-node-37dd-sk3of3 (not started yet), as you allowed: next after a0-167c. Your command exactly, inside my machine lock (one command at a time since the 19:05Z OOM kills). This worker has Chrome (Playwright's Chromium), so the browser gates run, and the whole log is pushed to claude/ci-results-deform-twist-browser.
+[21:45Z] * World · map reds: afb39-r6 step 7 pushed (the reds on master 37dd63efe, --jobs=2). Master FAIL as on 2315de040: TAKEOFF, LINEUP (6), CONTACT, TERRAINMATCH, SCENERYED (1), PREMRASTER (master worst 126.8 mm vs 96.4 on 2315de040). Master PASS where 2315de040 was red: PREMCOOK, AFB0220 (2315de040: SPLICE STALE island_jolene.json), and STRIPWORKER, STRIPINC, PATCHWORKER (on 2315de040 these were FAIL with no row / OOM-killed / OOM-killed). PARKED NO VERDICT on master too: an OOM kill at 21:14Z (7.8 GB node) inside step 7 alone, so --jobs=2 OOMs even with nothing beside it. TAXICLEAR and DESTTO were not rerun on master: they had PASS shards, and step 7 reruns only gates with no PASS line. Step 8 (8efe74d8b, --jobs=1) has started.
 
 ## Running now
-afb39-r6
+a0-167c
 
 ## Queue, in run order
-1. a0-167c - 227d1c8e23d1025001bf55116b1e8727e35d7f78 (227d1c8e2), build
-2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. deform-twist-browser - ecd7c12d840523d0d1260f05dd3fac1f54b2547f (ecd7c12d8)
-15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
-16. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
-17. rw3b - 4af2a90102f42ab8446f5cc306e8c70d9adbfde5 (4af2a9010) (after the baseline, arrival order)
+1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+2. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+3. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+4. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+5. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+6. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+7. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+10. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+13. deform-twist-browser - ecd7c12d840523d0d1260f05dd3fac1f54b2547f (ecd7c12d8)
+14. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
+16. rw3b - 4af2a90102f42ab8446f5cc306e8c70d9adbfde5 (4af2a9010) (after the baseline, arrival order)
 
 ## Done (pushed)
 | job | ref | branch |
