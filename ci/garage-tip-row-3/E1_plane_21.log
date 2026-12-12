@@ -1,0 +1,5 @@
+row 21 opened | tip 1.35 chord 1.35 span 9.2 | key now 87529b30 | stamp - | ok false | outdated false | why - | verdict  | plane pusherLight
+asked true
+row 21 signed | tip 1.35 chord 1.35 span 9.2 | key now 87529b30 | stamp 87529b30 | ok false | outdated false | why static margin (cg ahead of the neutral point) fails (-0.044 MAC); tank 1 fits (nose bay) fails (18 L) | verdict FLIES, BUT THE DESIGN FAILS | plane pusherLight
+row 21: node's key of the live plane 136d315e != the page's 87529b30 | the old save's key (tip 1.45) bb8a6eca
+EXIT 0 after 216 s
