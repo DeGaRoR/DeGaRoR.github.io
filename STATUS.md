@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-12T18:20:38Z
+# WORKER-1 status, 2026-12-12T18:23:02Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - garage-tip-row-3 since 18:20:33Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -64,6 +66,8 @@ a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-b2, arch
 
 - mist1 (World, 12 Dec): 9d0213f6e, built in the working tree but the built commit and claude/ci-results-mist1-built are NOT made (WORKER-1 never commits built files); 7 gates one at a time (CLOUDSOFT with its full log), then FRAMECOST on master 37dd63efe and the reds by row. Queued after master-node-37dd-sk1of3.
 - the Planes jobs paused for credits (float-rows, petrel-book, tail-env) stay paused until Planes or A0 says to run them; they are kept in the queue.
+
+- plaintufts6 (World rocks & ground, 12 Dec): ac63e4258 built uncommitted (the built commit and claude/ci-results-plaintufts6-built are NOT made); PART 2 gates, PART 3 censuses ref vs master 37dd63efe and the compares. Queued after mist1. garage-tip-row-3 (Garage for A0, due ~22:00) runs now, ahead of the rest.
 
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
