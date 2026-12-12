@@ -465,5 +465,27 @@ function session(script) {
     '  the F8 panel and the flyout\'s `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)');
 }
 
+// ---- LOG-CENSUS (A0 12 Dec): every 10 s one frame's draws per owner, the shadow pass apart, bytes counted once ----------
+{
+  const R = FR.make({ now: () => clock.t, frames: 1024, chunk: 256 });
+  const tex = { isTexture: true, image: { width: 256, height: 256 }, generateMipmaps: false };
+  const geo = n => ({ index: null, attributes: { position: { count: n, array: new Float32Array(n * 3) } }, drawRange: { start: 0, count: Infinity } });
+  const gA = geo(3000), gB = geo(300), mA = { map: tex }, mB = {};
+  const oA = { isMesh: true, name: 'runway', parent: null }, oB = { isMesh: true, isInstancedMesh: true, count: 10, name: 'house7', parent: { name: 'town', parent: null } };
+  const rend = { info: { render: { calls: 0, triangles: 0 }, memory: { geometries: 2, textures: 1 }, programs: [] }, getContext: () => null,
+    renderBufferDirect() {}, shadowMap: { render() { rend.renderBufferDirect(null, null, gB, mB, oB, null); } },
+    render() { this.shadowMap.render(); this.renderBufferDirect(null, null, gA, mA, oA, null); this.renderBufferDirect(null, null, gA, mA, oA, null); this.renderBufferDirect(null, null, gB, mB, oB, null); } };
+  R.attach(rend, { frame(P) { P.garage = false; P.running = true; P.held = false; P.manual = false; P.cam = 'chase'; P.phase = 'CLIMB'; P.spd = 40; P.vs = 0; P.agl = 100; flightFields(P); } });
+  let ts = 90000;
+  for (let i = 0; i < 4; i++) { ts += (i === 1 ? 2000 : 11000); clock.t = ts; R.begin(ts, { steps: 1 }); rend.render('scene', 'cam'); clock.t += 1; R.end(true, null); }
+  const C = R.events.filter(e => e[1] === 'census');
+  const d = C.length ? C[0][3] : null, run = d && d.main.find(r => r[0] === 'runway'), town = d && d.main.find(r => r[0] === 'town/house'), sh = d && d.shadow.find(r => r[0] === 'town/house');
+  verdict(C.length === 2, `CENSUS one event per 10 s, not per frame (${C.length} for 4 frames over 35 s, two within 2 s)`);
+  verdict(!!run && run[1] === 2 && run[2] === 2000 && run[3] === 35 && run[4] === 256,
+    `CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ${JSON.stringify(run)}; want 2 draws, 2000 tris, 35 KB, 256 KB)`);
+  verdict(!!town && town[2] === 1000 && !!sh && sh[1] === 1 && sh[2] === 1000 && d.tot.draws === 3 && d.tot.shDraws === 1,
+    `CENSUS instances multiply the triangles; the shadow pass counted apart (town ${JSON.stringify(town)}, shadow ${JSON.stringify(sh)}, tot ${d && JSON.stringify(d.tot)})`);
+}
+
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

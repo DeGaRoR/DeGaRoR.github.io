@@ -633,6 +633,65 @@
           sm.render = function (a, b, c) { const PID = rec.pid; push(S.shadow); if (PID) PID.inShadow++; try { return origS.call(this, a, b, c); } finally { if (PID) PID.inShadow--; pop(); } };
         }
       } catch (e) {}
+      // LOG-CENSUS (A0 12 Dec, the user: "update the logging method"): WHOSE ARE THE DRAWS. Every 10 s one whole frame's draws
+      // are counted per owner (program_id.js ownersOf - the material's owner, as the program rows name it; else the object's
+      // named parents), the shadow pass apart, with the geometry and texture bytes those draws hold (each counted once per
+      // census). One 'census' event: { main: [[owner, draws, triangles, geoKB, texKB]] (the top 24 by triangles), shadow:
+      // [[owner, draws, triangles]] (the top 12), tot: {...}, mem: renderer.info.memory, progs }. ?reccensus=0 turns it off.
+      // The cost: one Map add a draw on the census frame only (no GL call, no scene walk).
+      try {
+        const rbd = renderer.renderBufferDirect, sm2 = renderer.shadowMap;
+        if (!/[?&]reccensus=0(?:&|$)/.test(q) && typeof rbd === 'function') {
+          const OWN = W.PROGRAMS && W.PROGRAMS.ownersOf, keyOf = new WeakMap();
+          const TEXK = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap', 'alphaMap', 'bumpMap', 'displacementMap', 'lightMap', 'envMap'];
+          let cen = null, cenAt = -1e9, inSh = 0;
+          const nameOf = o => {
+            let k = keyOf.get(o); if (k) return k;
+            let s = '', p = o, d = 0; while (p && d++ < 4) { if (p.name) s = s ? p.name + '/' + s : p.name; p = p.parent; }
+            k = (s || o.type || '?').replace(/[#_ :.-]?\d+(?=\/|$)/g, ''); keyOf.set(o, k); return k;
+          };
+          const texBytes = t => {
+            if (!t || !t.isTexture || cen.tex.has(t)) return 0; cen.tex.add(t);
+            if (t.mipmaps && t.mipmaps.length && t.mipmaps[0].data) { let b = 0; for (const m of t.mipmaps) b += m.data ? m.data.byteLength : 0; return b; }
+            const im = t.image || {}, w = im.width || im.videoWidth || 0, h = im.height || im.videoHeight || 0, dpt = im.depth || 1;
+            return w * h * dpt * 4 * (t.generateMipmaps ? 1.33 : 1);
+          };
+          const flush = () => {
+            const top = (m, n, f) => Array.from(m.entries()).sort((a, b) => b[1][1] - a[1][1]).slice(0, n).map(([k, v]) => [k].concat(f(v)));
+            const M = renderer.info && renderer.info.memory;
+            event('census', cen.t0, null, { main: top(cen.main, 24, v => [v[0], Math.round(v[1]), Math.round(v[2] / 1024), Math.round(v[3] / 1024)]),
+              shadow: top(cen.sh, 12, v => [v[0], Math.round(v[1])]),
+              tot: { draws: cen.d, tris: Math.round(cen.tr), shDraws: cen.sd, shTris: Math.round(cen.st), geoMB: +(cen.gb / 1048576).toFixed(1), texMB: +(cen.tb / 1048576).toFixed(1) },
+              mem: M ? { geometries: M.geometries, textures: M.textures } : null, progs: renderer.info && renderer.info.programs ? renderer.info.programs.length : null });
+            cen = null;
+          };
+          renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
+            try {
+              if (cen && cen.f !== fi) flush();
+              if (!cen && open && clock() - cenAt >= 10000) { cenAt = clock(); cen = { f: fi, t0: cenAt, main: new Map(), sh: new Map(), geo: new Set(), tex: new Set(), d: 0, tr: 0, sd: 0, st: 0, gb: 0, tb: 0 }; }
+              if (cen && geometry && object) {
+                const g = geometry, pos = g.attributes && g.attributes.position;
+                let n = g.index ? g.index.count : (pos ? pos.count : 0);
+                if (group) n = Math.min(n, group.count); if (g.drawRange) n = Math.min(n, g.drawRange.count);
+                const inst = object.isInstancedMesh ? object.count : (g.isInstancedBufferGeometry ? (isFinite(g.instanceCount) ? g.instanceCount : 1) : 1);
+                const tr = object.isMesh || object.isSkinnedMesh ? n / 3 * inst : 0;
+                const ow = (OWN && material && OWN(material)[0]) || nameOf(object);
+                if (inSh) { const r = cen.sh.get(ow) || [0, 0]; r[0]++; r[1] += tr; cen.sh.set(ow, r); cen.sd++; cen.st += tr; }
+                else {
+                  const r = cen.main.get(ow) || [0, 0, 0, 0]; r[0]++; r[1] += tr; cen.d++; cen.tr += tr;
+                  if (!cen.geo.has(g)) { cen.geo.add(g); let b = g.index && g.index.array ? g.index.array.byteLength : 0; for (const k in g.attributes) { const a = g.attributes[k]; b += a && a.array ? a.array.byteLength : 0; } r[2] += b; cen.gb += b; }
+                  if (material) { let b = 0; for (const k of TEXK) b += texBytes(material[k]);
+                    const U = material.uniforms; if (U) for (const k in U) { const v = U[k] && U[k].value; if (v && v.isTexture) b += texBytes(v); }
+                    r[3] += b; cen.tb += b; }
+                  cen.main.set(ow, r);
+                }
+              }
+            } catch (e) { cen = null; }
+            return rbd.apply(this, arguments);
+          };
+          if (sm2 && typeof sm2.render === 'function') { const o2 = sm2.render; sm2.render = function () { inSh++; try { return o2.apply(this, arguments); } finally { inSh--; } }; }
+        }
+      } catch (e) {}
       try {
         const gl = renderer.getContext ? renderer.getContext() : null;
         if (gl && typeof gl.linkProgram === 'function' && !renderer.isWebGPURenderer) wrapGL(gl);
