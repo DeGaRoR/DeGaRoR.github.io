@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-12T21:37:58Z
+# WORKER-1 status, 2026-12-12T21:40:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - master-node-37dd-sk1of3 since 21:16:14Z
-- last progress: [run_gates] 19/20 jobs done · running APSMOOTH 497 s
+- last progress: [run_gates] 19/20 jobs done · running APSMOOTH 677 s
 - gate lines so far: 15
 - STATUS.md is refreshed at every job start and end
 
