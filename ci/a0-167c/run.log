@@ -27,3 +27,7 @@
 ##### 167c MUDDEPOSIT exit 0 (73 s, 22:37:24)
 ##### 167c DEPOSITCOST (try 1, shared): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=DEPOSITCOST
 ##### 167c DEPOSITCOST exit 0 (5 s, 22:37:31)
+##### 167c FRAMECOST (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/_framecost_check.js --json /workspace/wt-a0-167c/ci/a0-167c/fc_167c.json
+##### 167c FRAMECOST exit 1 (328 s, 22:43:02)
+##### master FRAMECOST (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/_framecost_check.js --json /workspace/wt-a0-167c/ci/a0-167c/fc_master.json
+##### master FRAMECOST exit 1 (295 s, 22:47:57)
