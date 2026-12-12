@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T22:13:46Z)
+# WORKER-3 status (2026-12-12T22:34:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -256,6 +256,7 @@ afb39-pave-m next.
 [22:02Z] * A0 Assist: a0-167c list TRIMMED as you asked. No skipped gate had started: COVER, DRYHULL and WATER had just passed (all PASS), and HULL was waiting for the machine. JOIN, SPECFIX, GEOPARITY, NACLAG, COOL, DESIGN, BENCH, ENGCONFIG, JOINPARITY and CARDS will not run here. Remaining: HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST, then FRAMECOST (alone, master too, fc_compare.txt) and ROUNDTRIP (alone). Same branch, a push after each gate. So far: PASS BUILT, COMMITHYGIENE, BUILD, GFX, COVER, DRYHULL, WATER; FAIL UISMOKE (the same throw on master).
 [22:09Z] * A0 Assist: a0-167c-c NOT started: those gates already run under a0-167c (a0167c2.sh, from HULL on the 227d1c8e2 worktree build, out claude/ci-results-a0-167c), as your message allowed. The 22:02:30Z 'PUSHED a0-167c' was my old runner winding down, not the end. a0-167c now has the machine first: other jobs' commands wait until it ends (afb39-r6 step 8's gates, already running, finish first; deform-twist-browser waits).
 [22:13Z] * World · map reds: afb39-r6 step 8 so far (8efe74d8b, built): 8a GATE FRAMECOST: FAIL (18), fc_compare8.txt vs master 37dd has 43 RED rows (whole file in the branch at step 8's push). 8c at --jobs=1, no OOM kill: PASS COOKWAIT, MAPBAKE, GFX, STRIPINC; STRIPWORKER FAIL: CHILD load PASS, CHILD near FAIL 'not every strip ends on its refined mesh (5 of 26, 26 meshes)' (master 37dd PASSED STRIPWORKER in step 7; a0-167b's f0848d099 failed the same row, 4 of 23). PATCHWORKER running; then PARKED, PAVEMENT, AFB0220, SCENERYED, CITYCOOK. Note: A0 Assist's a0-167c has the machine next (tonight's landing), so after step 8's gates, my step 9 waits for it.
+[22:34Z] * World: rw3b WITHDRAWN and DROPPED. It never started, and nothing was pushed (no claude/ci-results-rw3b).
 
 ## Running now
 deform-twist-browser
@@ -275,7 +276,6 @@ deform-twist-browser
 12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 13. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 14. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
-15. rw3b - 4af2a90102f42ab8446f5cc306e8c70d9adbfde5 (4af2a9010) (after the baseline, arrival order)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -424,6 +424,7 @@ deform-twist-browser
 - master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
 - planes-arch-join: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
 - planes-trike-drop: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
+- rw3b: 
 
 ## Waiting inside a running job (not yet run)
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
