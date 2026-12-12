@@ -7,3 +7,7 @@ B0 master_first.json 95446 bytes
 B1_reload_master_first: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/master_first.json)
 B2_row_master_first_1.75_0.1: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/master_first.json 1.75 0.1)
 lane B ended
+C1_plane_26: EXIT 0 (plane 26)
+C2_reload_plane_C1_plane_26: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_C1_plane_26.json)
+C3_reload_plane_C2_reload_plane_C1_plane_26_old: EXIT 1 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/plane_C2_reload_plane_C1_plane_26_old.json)
+lane C ended

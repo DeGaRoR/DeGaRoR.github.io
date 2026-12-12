@@ -1,0 +1,5 @@
+row 26 opened | tip 1.7 chord 1.7 span 10.7 | key now c019d7d0 | stamp - | ok false | outdated false | why - | verdict  | plane Client Cub
+asked true
+row 26 signed | tip 1.7 chord 1.7 span 10.7 | key now c019d7d0 | stamp c019d7d0 | ok true | outdated false | why - | verdict FLIES A CIRCUIT | plane Client Cub
+row 26: node's key of the live plane 13535054 != the page's c019d7d0 | the old save's key (tip 1.75) d3982b6a
+EXIT 0 after 242 s
