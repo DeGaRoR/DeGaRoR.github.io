@@ -321883,3 +321883,7 @@ ROCK-CLIFF (WS-218, claude/rock-cliff-1, the user 10 Dec: "rocks look good, get 
 Both rows are free (no preset sets them) and RELOAD on a change (gfx_settings.js BOOT_MAT), never under their rigs.
 GATES: SKIN (+6 rows, a broken balanced is caught), GFX (+1 row), ROCKS, ROCKMAP, COVER, PROGRAMS, ASSETS, LIGHT, BOOT, BUILT, COMMITHYGIENE green; DMGSCAR 2 of 111 (the wheels-only drops) red the same on master c2d1b7081.
 NEXT (the user 12 Dec): the ground under the rocks becomes a proper rock-cover map, a biome alpha-splatted like the cliffs, then the far map re-baked to match (RESUME-SATURDAY section 7).
+
+## WS-188 (12 Dec 2026): THE PETREL SKIPS TO ITS LINE-UP ON LAND
+Codex C2 (codex/skip-amphibian 128f41bdf, app.js skipStartAllowed): a float or hull build may skip to the line-up when it stands on its wheels (sim.wheelsOnGround() > 0); on a water start the button stays hidden, and a water lane clears lastStart. Pilot adds the worker's half (sim_host.js lineup): its old "sim.hydro" refusal put the Petrel back on its stand while the page lined it up, so placeCheck dropped the flight to the page's own physics; place() already sends every water start (floats or a wet field) to its lane before lineup, so only a land start reaches it.
+GATES: see the ready claude/ready/ws188-skip-1 (BUILT, COMMITHYGIENE, SIMWORKER-PLACE, SIMWORKER-FLOAT, DESTTO, STORAGE, TOW, WINCH, LINEUP, by name against master 37dd63efe).
