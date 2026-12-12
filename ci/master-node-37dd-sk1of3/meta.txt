@@ -1,0 +1,16 @@
+job master-node-37dd-sk1of3
+ref 37dd63efe96692bd189d68e2703d9680c03cead2 -> 37dd63efe96692bd189d68e2703d9680c03cead2
+start 2026-12-12T20:03:52Z
+nproc 4
+build 0
+cwd /workspace/wt-job-master-node-37dd-sk1of3
+cmd:
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=AA,AFB0220,ANIMALS,APSMOOTH,ASSETS,AUDIO,BATTPLACE,BENCH,BETA,BLDLIGHT,BOOT,BUGBATCH,BUILT,CAGEFIT,CARS,CGBAND,CITYHOST,CLOCK,CLOUDGHOST,CONTACT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COOL,COVERBOOT,COWL,CREWSYM,DASH,DEPOSITCOST,DESIGN,DESTTO,DMGCOMPOSITE,DMGDRIVE,DMGFLOATTO,DMGHEAL,DMGINTEGRITY,DMGNOSE,DMGPAGEW,DMGSCAR,DMGSKIN,DMGUPLOAD,DMGWRECK,DRAGROWS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=DUST,ELEC,ENGCONFIG,ENGINE,ENGMESH,FARSLOTS,FIT,FLEET,FLIGHTQ,FLOATKIT,FLOATSCLASSIC,FMIST,FRAMES,GARAGEBUGS,GARAGERES,GE,GEN,GEOPARITY,GLIDE,GRASSSIDES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=GROUNDLIB,HANGAR,HINGE,HONEST,HOUSE,HULL,HYDRO,HYPOT,INPUT,INTERIORCUT,JOIN,KNIFE,LAWN,LIGHT,LINKFLEX,LIVERYREACH,LIVERYTEXT,LODS,MASS,METKIT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=MISSIONLIVE,MIXLEAD,MUDCOAT,MUDLADDER,NAMES,NEWPLANE,NIGHTVISIBILITY,OBSTFRAME,PACKINPUTS,PARKED,PATCHBOUNDS,PAVEMENT,PETRELTRIM,PHONELAND,PILLAR,PILOTCANFLY,PILOTS,PLANELISTS,PLOTQUERY,POSEBACK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=PRECISE,PREMRASTER,PROFILE,PROPFIT,QSCUT,RADIALDIV,REALBAND,REF,RETRACT,RODROW,ROOMMERGE,ROUTE,RWYKIT,SAILPLANE,SCENERY,SCENES,SETTLE,SHEETWORKER,SIMWORKER,SIMWORKER-PAGE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=SITE,SKIS,SKISFLY,SNOWFLY,SOFTGROUND,SPITFIX,STAND,STICKERFIT,STOREDRAW,STORYPACK,STRIPINC,STRUT,SURF,TAILWHEEL,TANKMOUNT,TECH,TOTEM,TOWNKIT,TREECRASH,TREES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=TUTORWALK,UISMOKE-PHONE,UNIFY,VIEW,WATERDAMP,WEARPRICE,WEATHERPLAN,WETFX-PAGE,WINCH,WINGROWS,WINGSTRUCT,WORKBENCH,WORLDRENDER,WS156 ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+resumed 2026-12-12T21:16:15Z (container restart)

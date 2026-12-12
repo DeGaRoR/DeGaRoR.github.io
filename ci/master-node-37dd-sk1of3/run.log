@@ -1,0 +1,308 @@
+=== CMD 2026-12-12T20:03:52Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=AA,AFB0220,ANIMALS,APSMOOTH,ASSETS,AUDIO,BATTPLACE,BENCH,BETA,BLDLIGHT,BOOT,BUGBATCH,BUILT,CAGEFIT,CARS,CGBAND,CITYHOST,CLOCK,CLOUDGHOST,CONTACT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 1/20 jobs done · running BETA 30 s, AFB0220 30 s, AUDIO 0 s
+[run_gates] 1/20 jobs done · running BETA 60 s, AFB0220 60 s, AUDIO 30 s
+=== RESUMED 2026-12-12T21:16:15Z after a container restart (finished commands kept, the cut one runs again)
+=== CMD 2026-12-12T21:16:15Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=AA,AFB0220,ANIMALS,APSMOOTH,ASSETS,AUDIO,BATTPLACE,BENCH,BETA,BLDLIGHT,BOOT,BUGBATCH,BUILT,CAGEFIT,CARS,CGBAND,CITYHOST,CLOCK,CLOUDGHOST,CONTACT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 0/20 jobs done · running BATTPLACE 30 s, BETA 30 s, AFB0220 30 s
+[run_gates] 1/20 jobs done · running BETA 60 s, AFB0220 60 s, AUDIO 26 s
+[run_gates] 1/20 jobs done · running BETA 90 s, AFB0220 90 s, AUDIO 56 s
+[run_gates] 1/20 jobs done · running BETA 120 s, AFB0220 120 s, AUDIO 86 s
+[run_gates] 1/20 jobs done · running BETA 150 s, AFB0220 150 s, AUDIO 117 s
+[run_gates] 1/20 jobs done · running BETA 180 s, AFB0220 180 s, AUDIO 147 s
+[run_gates] 1/20 jobs done · running BETA 210 s, AFB0220 210 s, AUDIO 177 s
+[run_gates] 1/20 jobs done · running BETA 240 s, AFB0220 240 s, AUDIO 207 s
+[run_gates] 1/20 jobs done · running BETA 270 s, AFB0220 270 s, AUDIO 237 s
+[run_gates] 1/20 jobs done · running BETA 300 s, AFB0220 300 s, AUDIO 267 s
+[run_gates] 1/20 jobs done · running BETA 330 s, AFB0220 330 s, AUDIO 297 s
+[run_gates] 2/20 jobs done · running BETA 360 s, AFB0220 360 s, BENCH 28 s
+[run_gates] 2/20 jobs done · running BETA 390 s, AFB0220 390 s, BENCH 58 s
+[run_gates] 2/20 jobs done · running BETA 420 s, AFB0220 420 s, BENCH 88 s
+[run_gates] 4/20 jobs done · running AFB0220 450 s, BUGBATCH 10 s, CLOCK 7 s
+[run_gates] 6/20 jobs done · running AFB0220 480 s, BUGBATCH 40 s, ASSETS 6 s
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOUDGHOST ===
+2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)
+12/12 checks
+GATE CLOUDGHOST: PASS
+=== BOOT ===
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+=== CARS ===
+13 props (5 levels), 1 car(s)
+GATE CARS: PASS
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== BATTPLACE ===
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+[run_gates] 14/20 jobs done · running AFB0220 510 s, CONTACT 10 s, BLDLIGHT 5 s
+[run_gates] 16/20 jobs done · running AFB0220 540 s, CONTACT 40 s, BUILT 1 s
+[run_gates] 17/20 jobs done · running AFB0220 570 s, CONTACT 70 s
+[run_gates] 18/20 jobs done · running CONTACT 100 s
+[run_gates] 18/20 jobs done · running CONTACT 130 s
+[run_gates] 18/20 jobs done · running CONTACT 160 s
+[run_gates] 18/20 jobs done · running CONTACT 191 s
+[run_gates] 18/20 jobs done · running CONTACT 221 s
+[run_gates] 18/20 jobs done · running CONTACT 251 s
+[run_gates] 18/20 jobs done · running CONTACT 281 s
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 340409, mean 0, p5 -3, p95 3 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 219278, mean 0.2, p5 -5.8, p95 8 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 103776, mean 0, p5 0, p95 0 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+  ok   Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 34452, mean -0.4, p5 -9.3, p95 5.4 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (879 of 197546 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2209 of 119176 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (180 of 2021910 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (297 of 758466 <= 384)
+  ok   Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (7821 of 1137593 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 29957 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 272817 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 45007 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (11 of 19793 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 340 pavement meshes, 3985 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2383 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (854 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.2/-1.4, apron:grass 1.6/-1.1, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/-0.0, apron:grass 0.5/-0.0, apron:grass -1.3/-0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+=== ASSETS ===
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3
+  (31.7 s)
+GATE ASSETS: PASS
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (36 rows)
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+BETA the beta boot (?beta=1)
+  ok   BETA: the garage booted in beta and the probe ran
+  ok   BETA: the page is the beta (?beta=1 / flydiy.beta)
+  ok   BETA: the mode menu holds only Sandbox and Settings (story, career, garage-only, mission editor hidden)  (["sandbox","settings"])
+  ok   BETA: the plane list (Fleet, New Plane's real planes) is exactly official_planes.json's rows, in its order  (list [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111] / file [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111])
+  ok   BETA: the Fleet displays the authored order  (list:1,list:2,list:8,list:9,list:10,list:12,list:25,list:41,list:47,list:50,list:53,list:54,list:61,list:85,list:97,list:6,list:13,list:17,list:18,list:21,list:22,list:23,list:27,list:26,list:57,list:58,list:102,list:103,list:104,list:105,list:106,list:107,list:108,list:109,list:110,list:111)
+  ok   BETA: Risen is displayed as work in progress
+  ok   BETA: the candidates picker is empty (no planes in progress)  (candidates 0)
+  ok   BETA: New Plane's official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)  (pool 0, isBeta true)
+  ok   BETA: a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+  ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths (the lists' own keys)  (36 rows)
+  ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists (thumb and hero)  ({"key":"design:cub","data":true,"hero":true,"changed":true,"bytes":5331,"note":"picture taken - the lists show it now"})
+BETA the normal page (no flag)
+  ok   BETA: the normal garage booted and the probe ran
+  ok   BETA: the normal page is not the beta
+  ok   BETA: the normal mode menu keeps its other rows  (["career","careerSkip","sandbox","garage","missions","settings"])
+  ok   the full list includes reproductions, originals and WIP  (["reproduction","original","story","wip"])
+  ok   the full list starts with the same official roster and categorizes extra rows as WIP
+  ok   BETA: the normal page offers the candidates and the official pool  (candidates 19, pool 3)
+  ok   BETA (normal): a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+BETA leaving it (?beta=0, the flag remembered)
+  ok   BETA: the ?beta=0 garage booted and the probe ran
+  ok   BETA: ?beta=0 is the normal game and clears the remembered flag  (beta false, flydiy.beta null)
+  ok   BETA: ...with the player lists and the candidates  (["reproduction","original","story","wip"], candidates 19)
+GATE BETA: FAIL
+(exit code 1)
+=== CAGEFIT ===
+
+cageSpec(CAGE_PARAMS) identity: maxDev 0.000000 (step 0 v49)
+GATE CAGEFIT: PASS
+=== BUGBATCH ===
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== CGBAND ===
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
+[run_gates] 19/20 jobs done · running APSMOOTH 17 s
+[run_gates] 19/20 jobs done · running APSMOOTH 47 s
+[run_gates] 19/20 jobs done · running APSMOOTH 77 s
+[run_gates] 19/20 jobs done · running APSMOOTH 107 s
+[run_gates] 19/20 jobs done · running APSMOOTH 137 s
+[run_gates] 19/20 jobs done · running APSMOOTH 167 s
+[run_gates] 19/20 jobs done · running APSMOOTH 197 s
+[run_gates] 19/20 jobs done · running APSMOOTH 227 s
+[run_gates] 19/20 jobs done · running APSMOOTH 257 s
+[run_gates] 19/20 jobs done · running APSMOOTH 287 s
+[run_gates] 19/20 jobs done · running APSMOOTH 317 s
+[run_gates] 19/20 jobs done · running APSMOOTH 347 s
+[run_gates] 19/20 jobs done · running APSMOOTH 377 s
+[run_gates] 19/20 jobs done · running APSMOOTH 407 s
+[run_gates] 19/20 jobs done · running APSMOOTH 437 s
+[run_gates] 19/20 jobs done · running APSMOOTH 467 s
+[run_gates] 19/20 jobs done · running APSMOOTH 497 s
+[run_gates] 19/20 jobs done · running APSMOOTH 527 s
+[run_gates] 19/20 jobs done · running APSMOOTH 557 s
+[run_gates] 19/20 jobs done · running APSMOOTH 587 s
+[run_gates] 19/20 jobs done · running APSMOOTH 617 s
+[run_gates] 19/20 jobs done · running APSMOOTH 647 s
+[run_gates] 19/20 jobs done · running APSMOOTH 677 s
+[run_gates] 19/20 jobs done · running APSMOOTH 707 s
+[run_gates] 19/20 jobs done · running APSMOOTH 737 s
+[run_gates] 19/20 jobs done · running APSMOOTH 767 s
+[run_gates] 19/20 jobs done · running APSMOOTH 797 s
+[run_gates] 19/20 jobs done · running APSMOOTH 827 s
+[run_gates] 19/20 jobs done · running APSMOOTH 858 s
+[run_gates] 19/20 jobs done · running APSMOOTH 888 s
+[run_gates] 19/20 jobs done · running APSMOOTH 918 s
+[run_gates] 19/20 jobs done · running APSMOOTH 948 s
+[run_gates] 19/20 jobs done · running APSMOOTH 978 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1008 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1038 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1068 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1098 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1128 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1158 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1188 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1218 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1248 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1278 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1308 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1338 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1368 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1398 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1428 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1458 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1488 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1518 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1548 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1578 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1608 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1638 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1668 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1698 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1728 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1758 s
+[run_gates] 19/20 jobs done · running APSMOOTH 1788 s
+=== APSMOOTH ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== BLDLIGHT ===
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+=== CITYHOST ===
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  95 checks (16.2 s)
+GATE CITYHOST: PASS
+=== AFB0220 ===
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 280 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 37dd63efe9's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+AA        PASS     0.0 s
+AUDIO     PASS   298.9 s
+CLOCK     PASS    15.1 s
+CLOUDGHOST PASS     0.0 s
+BOOT      PASS     0.0 s
+CARS      PASS     0.2 s
+ANIMALS   PASS     2.3 s
+BATTPLACE PASS    33.6 s
+CONTACT   FAIL   293.9 s
+ASSETS    PASS    31.8 s
+BETA      FAIL   443.6 s
+CAGEFIT   PASS     0.1 s
+BUGBATCH  PASS    57.1 s
+BENCH     PASS   107.7 s
+CGBAND    PASS    15.2 s
+APSMOOTH  FAIL  1800.0 s
+BLDLIGHT  PASS     7.0 s
+CITYHOST  PASS    26.3 s
+AFB0220   PASS   578.2 s
+BUILT     PASS     2.6 s
+total           3713.6 s
+wall            2593.9 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
