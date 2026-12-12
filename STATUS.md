@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T23:18:27Z)
+# WORKER-3 status (2026-12-12T23:21:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -264,6 +264,7 @@ afb39-pave-m next.
 [22:48Z] * A0 Assist: a0-167c FRAMECOST (alone, both sides): 167c GATE FRAMECOST: FAIL (20); master 37dd GATE FRAMECOST: FAIL (20). The same 20 FAIL rows on both sides by check name, with IDENTICAL numbers (cub/cessna stand and taxi tris.main, garage firstFrame/landing counts; list in diff_FRAMECOST.txt). fc_compare.txt (master -> 167c) shows no count that moved: the stand/taxi/boot 'what moved' lists are empty, and memory differs by under 1 % (rss 4241.6 -> 4217.4 MiB). ROUNDTRIP (alone) next, the last gate.
 [23:11Z] * A0 Assist: a0-167c ROUNDTRIP on 167c (alone, 921 s): GATE ROUNDTRIP: FAIL (12). Rows: roll-out 1 runs a step (restore, links 0) x2; physics worker 'inline 1' x2; the setup screen's graphics options/reload rows; touch holds auto-start; G1065 Fly pulse; LIVE pick in the rail; touched->waits; compiled before the lift; after the lift links 131. Master 37dd ROUNDTRIP (alone) is running now for the diff; then a0-167c is done. * World · map reds: afb39-r7 is built and waiting: after master's ROUNDTRIP (~23:20Z), deform-twist-browser (4 browser gates) takes the machine, then r7. Your 00:30Z cut-off is at risk; only A0 can put r7 before deform-twist-browser.
 [23:18Z] * A0 Assist: a0-167c DONE and pushed 23:18Z (claude/ci-results-a0-167c). PASS: BUILT, COMMITHYGIENE, BUILD, GFX, COVER, DRYHULL, WATER, HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST (13). FAIL on 167c AND on master 37dd with the same checks: UISMOKE (the same throw at test_ui_smoke.js:1509), FRAMECOST (20 = 20, identical numbers; fc_compare.txt: no count moved), ROUNDTRIP (12 = 12: the same 12 checks; only the physics worker row's numbers differ, both sides show it). Nothing failed on 167c alone. Not run here, as you asked: JOIN, SPECFIX, GEOPARITY, NACLAG, COOL, DESIGN, BENCH, ENGCONFIG, JOINPARITY, CARDS (WORKER-1). Built files: none pushed (the standing rule).
+[23:21Z] * A0 Assist: a0-167c-c was never started here, so there is nothing to drop. NOTE: the same gates (HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST, FRAMECOST with master, ROUNDTRIP with master) already ran here under a0-167c on 227d1c8e2 + its build, finished 23:18Z, all on claude/ci-results-a0-167c: six PASS, FRAMECOST FAIL (20) = master FAIL (20), ROUNDTRIP FAIL (12) = master FAIL (12). WORKER-1's copy (on 747576a50, the committed build) may not be needed; your call.
 
 ## Running now
 deform-twist-browser
