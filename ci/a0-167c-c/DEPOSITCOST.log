@@ -1,0 +1,14 @@
+=== DEPOSITCOST ===
+PASS a cell of 0.08 m, 141 x 106 x 36: 30 updates, 0 numbers differ, 0 bytes
+PASS the cells walked: 61150 of 538056 (11 %)
+PASS the same work timed in turn: 10.5 ms against 74.8 (under half)
+PASS a cell of 0.1 m, 113 x 85 x 29: 20 updates, 0 numbers differ, 0 bytes
+PASS a cell of 0.17 m, 67 x 50 x 17: 20 updates, 0 numbers differ, 0 bytes
+PASS the control, the runs a cell short: 4791 numbers differ - the comparison does see it
+GATE DEPOSITCOST: PASS
+
+──────── summary ────────
+DEPOSITCOST PASS     5.4 s
+total              5.4 s
+
+BATTERY: PASS
