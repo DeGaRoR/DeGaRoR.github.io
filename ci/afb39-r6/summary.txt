@@ -180,3 +180,5 @@ failing rows (step 8):
   FAIL not every strip ends on its refined mesh (5 of 26, 26 meshes)
   ! 20b ...and with Metlakatla put back under 2500 ms (2723 ms, 442 plots; 3.95 s before G3081 on the flight world)
   FAIL the manifest entry as committed (inputs fixture f4733eb6, record ffbbc346, places c8edbe4a, kitPack 2e8c3968, kitTable cb87d05b, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)
+
+== step 9 (my addition): DROPPED before it started; superseded by step 8 (8efe74d8b, --jobs=1). DESTTO shard 1/3 of step 5 stays NO VERDICT (ETIMEDOUT).
