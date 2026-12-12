@@ -1,0 +1,42 @@
+// WS-279 (rock hitbox): the solver's step time with many rock cylinder sets - node, no browser, no page.
+// node tools/rock_contact_cost.js [rocksPerCell=288]   (a 640 m square of 32 m cell sets, 3 cylinders a rock; none / far = a
+// 40 m lane clear round the track / wings = rocks from 1.6 m off the centreline, 0.30-0.75 m tall: under the wings)
+'use strict';
+const path = require('path'); const ROOT = path.join(__dirname, '..');
+const C = require(path.join(ROOT, 'tools', 'flight_core.js'));
+const W0 = C.makeWorld(0, {}); const STRIP = W0.aerodromes.find(a => a.id === 'HOME') || W0.aerodromes[0];
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const PER = +(process.argv[2] || 288), CYL = 3;   // rocks per 32 m cell (shingle ceiling), cylinders per rock
+function run(mode, plane) {
+  const TH = C.TREE_HITS.make();
+  const W = Object.assign({}, W0, { terrainH: () => 0, obstacles: C.OBSTACLES.make(), trees: [], treesNear: (x, z, q) => { q.length = 0; return q; }, treeHits: TH });
+  const def = plane(), sim = C.makeSim(def, W);
+  sim.reset(0); C.placeAtAerodrome(sim, Object.assign({}, STRIP, { elev: 0, spawnElev: 0 }));
+  for (let f = 0; f < 120; f++) sim.step(1 / 60);
+  const fx = Math.cos(STRIP.hdg), fz = Math.sin(STRIP.hdg), c0 = sim.cgPos().slice();
+  let nRock = 0, nSet = 0;
+  if (mode !== 'none') {
+    const lane = mode === 'far' ? 20 : 1.6;   // half width kept clear of rocks round the track
+    for (let a = -10; a < 10; a++) for (let b = -10; b < 10; b++) {
+      const A = [];
+      for (let i = 0; i < PER; i++) {
+        const u = (a + rnd()) * 32, w = (b + rnd()) * 32;          // u along the track, w across
+        if (Math.abs(w) < lane) continue;
+        const x = c0[0] + fx * u - fz * w, z = c0[2] + fz * u + fx * w, r = 0.2 + rnd() * 0.3, top = 0.3 + rnd() * 0.45, yaw = rnd() * 6.28;
+        for (let k = 0; k < CYL; k++) { const q = (k - 1) * r; A.push(x + Math.cos(yaw) * q, z + Math.sin(yaw) * q, 0, r, top); }
+        nRock++;
+      }
+      TH.set('rock:' + a + ',' + b, A); nSet++;
+    }
+  }
+  sim.ctl.thr = 0.45;
+  const N = 900, t0 = process.hrtime.bigint();
+  for (let f = 0; f < N; f++) sim.step(1 / 60);
+  const ms = Number(process.hrtime.bigint() - t0) / 1e6 / N;
+  const c = sim.cgPos(), along = (c[0] - c0[0]) * fx + (c[2] - c0[2]) * fz, v = sim.cgVel();
+  // a set swapped (one cell in, one out) with all the others live
+  const t1 = process.hrtime.bigint(); for (let i = 0; i < 50; i++) { const k = 'rock:0,0', S = TH.get(k); if (S) { TH.drop(k); TH.set(k, S); } }
+  const swap = Number(process.hrtime.bigint() - t1) / 1e6 / 50;
+  return { mode, rocks: nRock, sets: nSet, cyl: TH.count, msPerStep: +ms.toFixed(4), along: +along.toFixed(1), v: +Math.hypot(v[0], v[2]).toFixed(1), hits: sim.trunkHits(), bad: !!sim.stats().bad, swapMs: +swap.toFixed(3) };
+}
+for (const [name, plane] of [['gen', C.buildGen]]) for (let rep = 0; rep < 2; rep++) for (const m of ['none', 'far', 'wings']) console.log(name, JSON.stringify(run(m, plane)));
