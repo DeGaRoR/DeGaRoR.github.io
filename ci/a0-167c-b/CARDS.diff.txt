@@ -1,0 +1,7 @@
+# CARDS: FAIL rows by check name: branch 1, master 1
+## on both (1)
+- S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host)
+    branch: FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+    master: FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+## on the branch only (0)
+## on master only (0)

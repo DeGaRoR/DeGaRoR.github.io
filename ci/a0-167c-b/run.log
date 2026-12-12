@@ -886,3 +886,24 @@ BATTERY: FAIL — never deliver red.
     master: FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 ## on the branch only (0)
 ## on master only (0)
+=== CMD exit=1 2026-12-12T22:29:10Z
+=== CMD 2026-12-12T22:29:10Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh CARDS
+=== CARDS ===
+FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+           src/viewer/gfx_settings.js:1075 #gfxScreen (a full-screen host (inset 0) centring its child)
+55 ok, 1 red
+GATE CARDS: FAIL
+(exit code 1)
+
+──────── summary ────────
+CARDS     FAIL     2.2 s
+total              2.2 s
+
+BATTERY: FAIL — never deliver red.
+# CARDS: FAIL rows by check name: branch 1, master 1
+## on both (1)
+- S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host)
+    branch: FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+    master: FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+## on the branch only (0)
+## on master only (0)
