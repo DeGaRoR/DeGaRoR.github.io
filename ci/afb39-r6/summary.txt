@@ -157,3 +157,26 @@ FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
   ! 20b ...and with Metlakatla put back under 2500 ms (3145 ms, 444 plots; 3.95 s before G3081 on the flight world)
 FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
 (exit code null)
+
+== step 8: 8efe74d8b (built in a fresh worktree, nothing committed)
+worktree exit: 0
+build exit: 0
+8a framecost exit: 1 (337 s)
+8b compare exit: 0
+8c gates exit: 2 (22:34:31)
+GATE FRAMECOST: FAIL (18)   [8efe74d8b]
+GATE COOKWAIT: PASS   [8efe74d8b]
+GATE MAPBAKE: PASS   [8efe74d8b]
+GATE GFX: PASS   [8efe74d8b]
+GATE STRIPWORKER: FAIL   [8efe74d8b]
+GATE STRIPINC: PASS   [8efe74d8b]
+GATE PATCHWORKER: PASS   [8efe74d8b]
+GATE SCENERYED: FAIL (1)   [8efe74d8b]
+GATE CITYCOOK: FAIL   [8efe74d8b]
+GATE PARKED: PASS   [8efe74d8b]
+GATE PAVEMENT: PASS   [8efe74d8b]
+GATE AFB0220: PASS   [8efe74d8b]
+failing rows (step 8):
+  FAIL not every strip ends on its refined mesh (5 of 26, 26 meshes)
+  ! 20b ...and with Metlakatla put back under 2500 ms (2723 ms, 442 plots; 3.95 s before G3081 on the flight world)
+  FAIL the manifest entry as committed (inputs fixture f4733eb6, record ffbbc346, places c8edbe4a, kitPack 2e8c3968, kitTable cb87d05b, cook a1c6aed7, means 6623a4a6, lotKit 078a44c2)

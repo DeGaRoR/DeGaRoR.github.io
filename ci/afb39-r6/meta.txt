@@ -10,3 +10,8 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/r6.sh
 out: claude/ci-results-afb39-r6 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 exit: 0
 end: 2026-12-12T21:45:13Z
+step 8 start: 2026-12-12T21:45:28Z ref 8efe74d8b88b92508c1cb5225bdfcab6b27358f8 (git fetch origin claude/afb39-land-wip), built in /workspace/wt-r6-8
+8a: node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json <out>/fc_new8.json > <out>/framecost_new8.txt 2>&1 (alone on the box)
+8b: node flyDiy/tools/_framecost_check.js --compare <out>/fc_base.json <out>/fc_new8.json > <out>/fc_compare8.txt
+8c: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPWORKER,STRIPINC,PATCHWORKER,PARKED,GFX,PAVEMENT,AFB0220,SCENERYED,MAPBAKE,CITYCOOK,COOKWAIT > <out>/gates_8.log
+step 8 end: 2026-12-12T22:34:31Z

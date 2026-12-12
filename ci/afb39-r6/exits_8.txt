@@ -1,0 +1,5 @@
+worktree exit: 0
+build exit: 0
+8a framecost exit: 1 (337 s)
+8b compare exit: 0
+8c gates exit: 2 (22:34:31)
