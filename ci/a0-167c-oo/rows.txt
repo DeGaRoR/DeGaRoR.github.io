@@ -1,0 +1,17 @@
+# GATE lines so far
+GATE OPENORDER [shard 0/4]: 36 rows
+GATE OPENORDER: FAIL (3)
+
+# every FAIL row (3)
+FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    drawn.eng.lo.1: -1.2244 | -1.0724
+    drawn.eng.hi.1: 1.2756 | 1.4276
+    spec.engines.0.y: 0.49235242281886465 | 0.6443524228188646
+FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+    errors.0: "prop: through the body (3 points), through the rod boom (48 mm of blade past it)" | absent
+    drawn.eng.lo.1: 0.0844 | 0.2364
+    drawn.eng.hi.1: 1.282 | 1.434
+    spec.engines.0.y: 1.0448844903082217 | 1.1968844903082219
+    spec.tail.stabH: 0.05160263796725616 | 0.05160263796725608
+FAIL 1 Piper Cub: the same after the page's own and after Jodel D112 - spec 1, errors 0, notes 0, drawn 0 differ
+    spec.cage.wgChordTip: 1.75 | 1.7

@@ -1,0 +1,6 @@
+a0-167c-oo, second run (WORKER-1's correction).
+The first run (cut_jobs1/) called run_gates --jobs=1 --only=OPENORDER. In this tree --jobs=1 "sorts nothing and
+shards nothing", so OPENORDER ran its 36 rows in ONE process and was cut by the runner at 1800 s after 32 rows,
+with no verdict and no FAIL lines (5 rows logged "1 errors": 8, 61, 97, 13, 21).
+This run calls the gate file itself, one shard at a time: node --max-old-space-size=8192 tools/_openorder_check.js
+--shard=i/4 --verbose (i = 0..3), 2400 s each, a push after each shard. rows.txt is over every shard log so far.
