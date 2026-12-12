@@ -184,6 +184,31 @@ PLOTQUERY PASS
 POSEBACK PASS
 PREMCOOK PASS
 PRICE PASS
+PROGRAMS PASS
+PROPS PASS
+QSPARITY PASS
+RAIN PASS
+REALREFS PASS
+REFBLOCK THREW (no GATE line)  THROW: TypeError: Cannot read properties of null (reading 'tris')
+ROCKMAP PASS
+ROLLANIM FAIL  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+    GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+    FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+    GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+ROUGHWHEEL PASS
+ROUTES PASS
+RWYLIGHTS PASS
+SAVE PASS
+SCENERYED PASS
+SEAPLANE PASS
+SHADOWSKY PASS
+SIMDIVERGE PASS
+SIMWORKER-FLOAT PASS
+SINKVIS PASS
+SKINMAT FAIL  FAIL aeroskin does not read the weathering module lazily (a bench without it must run)
+    FAIL aeroskin does not read the weathering module lazily (a bench without it must run)
+    GATE SKINMAT: FAIL
+SKISEL PASS
 BETA SKIPPED-BROWSER
 CARDS SKIPPED-BROWSER
 CLOUDSOFT SKIPPED-BROWSER

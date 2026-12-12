@@ -2293,3 +2293,196 @@ wall             938.5 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-12T21:31:06Z
+===== CMD 6/8 2026-12-12T21:31:08Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=PROGRAMS,PROPS,QSPARITY,RAIN,REALREFS,REFBLOCK,ROCKMAP,ROLLANIM,ROUGHWHEEL,ROUTES,RWYLIGHTS,SAVE,SCENERYED,SEAPLANE,SHADOWSKY,SIMDIVERGE,SIMWORKER-FLOAT,SINKVIS,SKINMAT,SKISEL
+[run_gates] 0/20 jobs done · running ROCKMAP 30 s
+[run_gates] 0/20 jobs done · running ROCKMAP 60 s
+[run_gates] 0/20 jobs done · running ROCKMAP 90 s
+[run_gates] 0/20 jobs done · running ROCKMAP 120 s
+[run_gates] 0/20 jobs done · running ROCKMAP 150 s
+[run_gates] 0/20 jobs done · running ROCKMAP 180 s
+[run_gates] 1/20 jobs done · running SKISEL 29 s, SEAPLANE 29 s
+[run_gates] 1/20 jobs done · running SKISEL 59 s, SEAPLANE 59 s
+[run_gates] 1/20 jobs done · running SKISEL 89 s, SEAPLANE 89 s
+[run_gates] 1/20 jobs done · running SKISEL 119 s, SEAPLANE 119 s
+[run_gates] 1/20 jobs done · running SKISEL 149 s, SEAPLANE 149 s
+[run_gates] 2/20 jobs done · running SKISEL 179 s, ROUGHWHEEL 18 s
+[run_gates] 2/20 jobs done · running SKISEL 209 s, ROUGHWHEEL 48 s
+[run_gates] 2/20 jobs done · running SKISEL 239 s, ROUGHWHEEL 78 s
+[run_gates] 3/20 jobs done · running SKISEL 269 s, ROLLANIM 28 s
+=== RAIN ===
+  ok    12a the streaks are made on a day that rains somewhere (while it is still dry here), never on a dry day
+  ok    12b linked off the frame (compileAsync), hidden until the link lands - no draw links it in the frame
+GATE RAIN: PASS
+=== PROPS ===
+  ok   levels: 76 for 40 hangar props (6 under the ladder's floor), each under 0.7 of the one above, the full prop's records, in media/geo/props_lod/
+props 124, parts 241, 822061 verts, 862323 tris, 205 unique textures
+GATE PROPS: PASS
+[run_gates] 12/20 jobs done · running SKISEL 299 s, SCENERYED 1 s
+[run_gates] 12/20 jobs done · running SKISEL 329 s, SCENERYED 31 s
+[run_gates] 16/20 jobs done · running SKISEL 359 s
+[run_gates] 16/20 jobs done · running SKISEL 389 s
+[run_gates] 16/20 jobs done · running SKISEL 419 s
+=== SKISEL ===
+GATE SKISEL: PASS
+=== PROGRAMS ===
+  ok   10 aa_resolve.js marks its six passes
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+(exit code 1)
+=== REALREFS ===
+  selftest red on a plane on a missing reference: PLANES.x: ref nope is no REFS row
+  note: 14 references still without their trail (url, date read, quality per source): cub d112 c172r c172f pa18f petrel chinook dc3 ruckus camel tigermoth stearman skymaster carboncub
+GATE REALREFS: PASS
+=== SHADOWSKY ===
+  ok   6 G1359.1: inject() binds the SHARED near uniforms over three's clone (the cascade's matrix is live in every program)
+  ok   6 G1359.1: the flown bake binds them (FB_HOOK -> ATMO.inject -> SHADOW_NEAR.inject)
+GATE SHADOWSKY: PASS
+=== RWYLIGHTS ===
+  the procedural world: 274 lights on 8 strips - 274 elevated, 0 flush, 0 left out
+  153 checks
+GATE RWYLIGHTS: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+  FAIL aeroskin does not read the weathering module lazily (a bench without it must run)
+GATE SKINMAT: FAIL
+(exit code 1)
+[run_gates] 17/20 jobs done · running SIMDIVERGE 3 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 33 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 63 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 93 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 123 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 153 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 183 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 213 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 243 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 273 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 303 s
+[run_gates] 17/20 jobs done · running SIMDIVERGE 333 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 10 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 40 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 70 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 100 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 130 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 160 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 190 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 220 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 250 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 280 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 310 s
+[run_gates] 18/20 jobs done · running SIMWORKER-FLOAT 340 s
+[run_gates] 19/20 jobs done · running QSPARITY 11 s
+=== QSPARITY ===
+  info quickshot at the garage's subdivision (level 2, what the player sees): 119 / 175 (table 133); 50 row(s) move by more than half their tolerance: line.side.top.nose.cowl fore.offset -0.013, line.side.top.nose.cowl aft.offset -0.017, line.side.top.nose.windscreen base.offset -0.036, line.side.top.nose.windscreen base.worst -0.167, line.side.top.nose.windscreen base.straight -0.045, line.side.top.nose.windscreen base.kink -15.698, line.side.top.nose.windscreen base.slope -8.121, line.top.side.fore.cabin.kink -3.479 ...
+  info quickshot through the load door (the join's clamps, level 0): 133 / 175 (table 133); 0 row(s) move by more than half their tolerance
+GATE QSPARITY: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+=== SIMWORKER-FLOAT ===
+  (superseded readies refused: 1; flights begun: 2)
+PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages held over 1 -> 2 flights, 1 refused (>= 1)
+GATE SIMWORKER-FLOAT: PASS
+=== REFBLOCK ===
+ok   table -> desk -> table, the PC-6 as fitted: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 tilted 4.8 deg: every pixel at the same metres (worst 3.1e-15 m)
+  ok   table -> desk -> table, the PC-6 stretched 3 % down the sheet: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 mirrored: every pixel at the same metres (worst 8.3e-17 m)
+  ok   table -> desk -> table, the PC-6 turned a quarter more: every pixel at the same metres (worst 8.9e-16 m)
+  ok   desk -> table: 360 sheet pixels over every turn and mirror map where the desk maps them (worst 4.0e-15 m)
+  ok   a view's paper is its extent, straight in its own metres at any cut angle (worst 0.10 mm)
+  ok   the fixture's three views each have a table projection
+  ok   the side view's origin is its nose, mid-height (0.0e+0,0.0e+0)
+  ok   the side view's tail is the desk's own length aft (6.9840 vs 6.9840 m)
+  ok   the front view's hub stands as high over its ground as the side view's origin (0.6888 vs 0.6888 m)
+  ok   the nudge moves the drawing by its metres (0.037000, -0.052000)
+  ok   a figure typed: a number, a decimal comma, nothing
+  ok   a range, and its middle
+  ok   words are kept as typed
+  ok   a new figure takes the form's unit and says who typed it
+  ok   an emptied box takes the figure away (partial, never a guess)
+  ok   the PC-6's basic operating mass answers for its empty mass
+  ok   an edited figure keeps its own unit and source
+  ok   the plaque: a figure matched is a match
+  ok   the plaque: 5 % long is red on a length (2 % plain, 5 % amber)
+  ok   the plaque: the empty mass read off its alias (the basic operating mass)
+  ok   the plaque: a figure the comparison has no number for is left out
+  ok   the plaque: feet and knots converted, a range matched inside, words never compared
+  ok   the plaque: an unknown unit is left out, never guessed
+  ok   the plaque: no reference, no rows
+  ok   collect in the mount's frame reads the parked aeroplane as the one at rest (worst 9.4e-16 m)
+[stderr]
+/workspace/wt/flyDiy/tools/_ref_block_check.js:189
+    ok(n > 3 && same(Array.from(sl.tris), Array.from(whole.tris)) && same(Array.from(sl.parts), Array.from(whole.parts)) &&
+                                   ^
+
+TypeError: Cannot read properties of null (reading 'tris')
+    at run (/workspace/wt/flyDiy/tools/_ref_block_check.js:189:36)
+    at Object.<anonymous> (/workspace/wt/flyDiy/tools/_ref_block_check.js:228:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+=== SCENERYED ===
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (4.4 s)
+  316 checks
+GATE SCENERYED: PASS
+=== SINKVIS ===
+(2 s)
+GATE SINKVIS: PASS
+=== ROUGHWHEEL ===
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 9214 us a frame
+  (80 s)
+GATE ROUGHWHEEL: PASS
+=== ROCKMAP ===
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.08 ms (max 19.5), total 1760 ms, instances 55485]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 5551, rocks 5, renders 2, sprites 45, last plan 1.53 ms]
+GATE ROCKMAP: PASS
+=== SEAPLANE ===
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+=== ROUTES ===
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+
+──────── summary ────────
+RAIN      PASS     0.3 s
+PROPS     PASS     0.6 s
+SKISEL    PASS   446.3 s
+PROGRAMS  PASS     4.0 s
+ROLLANIM  FAIL    39.6 s
+REALREFS  PASS     2.0 s
+SHADOWSKY PASS     0.1 s
+RWYLIGHTS PASS     6.3 s
+SKINMAT   FAIL     2.8 s
+QSPARITY  PASS    15.3 s
+SAVE      PASS     0.9 s
+SIMDIVERGE PASS   353.3 s
+SIMWORKER-FLOAT PASS   359.4 s
+REFBLOCK  FAIL     0.2 s
+SCENERYED PASS    44.0 s
+SINKVIS   PASS     2.6 s
+ROUGHWHEEL PASS    80.5 s
+ROCKMAP   PASS   181.1 s
+SEAPLANE  PASS   161.1 s
+ROUTES    PASS     0.5 s
+total           1700.9 s
+wall            1355.4 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-12T21:53:44Z

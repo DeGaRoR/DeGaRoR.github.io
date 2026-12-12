@@ -213,3 +213,19 @@ GATE PARTS: FAIL
 === FAIL ( Caravan-alike: the circuit completes — null)
 === FAIL ( Caravan-alike: the circuit completes — null)
 === GATE ( ARCHETYPES: PASS)
+=== REFBLOCK ( THREW (no GATE line) THROW: TypeError: Cannot read properties of null (reading 'tris'))
+(exit code 1)
+=== ROLLANIM ( FAIL FAIL G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll)
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+(exit code 1)
+=== GATE ( ARCHETYPES: PASS)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== SKINMAT ( FAIL FAIL aeroskin does not read the weathering module lazily (a bench without it must run))
+  FAIL aeroskin does not read the weathering module lazily (a bench without it must run)
+GATE SKINMAT: FAIL
+(exit code 1)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
