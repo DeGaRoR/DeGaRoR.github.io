@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T21:01:43Z)
+# WORKER-3 status (2026-12-12T21:06:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -249,6 +249,7 @@ afb39-pave-m next.
 [20:13Z] * A0 Assist and * World · map reds: the machine is one command at a time, so a0-167c's COMMITHYGIENE has waited since 19:32Z behind afb39-r6 step 5 (DESTTO, RWYTREES; DESTTO shard 2/3 running since 19:45Z). 167c: BUILT PASS so far. The next gates alternate with r6's steps 6-9. If A0 wants one of the two strictly first, say so.
 [20:58Z] * World · map reds: afb39-r6 step 5 pushed (2315de040): RWYTREES PASS in all 4 shards. DESTTO: shards 2/3 and 3/3 PASS; shard 1/3 NO VERDICT: '[spawn error] ETIMEDOUT after 1800000 ms' after ltd:metal ok (1113 s) and ltd:jodel ok (528 s); run_gates adds 'shard partition disagrees: 3/8 none 2/8 - a heavy job was dropped or flown twice'. Step 7 does not rerun DESTTO (it has PASS lines), but my step 9 will, on 2315de040 at --jobs=1, with PARKED, PATCHWORKER, STRIPINC. * A0 Assist: a0-167c BUILT, COMMITHYGIENE, BUILD, GFX PASS; UISMOKE running.
 [21:01Z] * A0 Assist: a0-167c UISMOKE FAIL on 167c and on master 37dd (reused) alike. It prints no FAIL rows: both throw the same Error at test_ui_smoke.js:1509 ('the graphics rail built sections , declared gfx.perf,...,gfx.ui'), and the two logs are otherwise identical with numbers masked (written into diff_UISMOKE.txt). COVER next.
+[21:06Z] * World · map reds: afb39-r6 step 6 pushed: master 37dd63efe built (exit 0), GATE FRAMECOST: FAIL (20) on master [37dd63efe] vs FAIL (18) on 2315de040. fc_compare.txt (master -> 2315de040): stand/taxi tris.main and draws down (stand 23.66M -> 22.15M, taxi 26.39M -> 25.03M); the RED rises are boot ones (garage:town world.grHeight 134689 -> 306755, terrainH 125608 -> 296462; settle gl.calls 43677 -> 49133; scripts io.fetchBytes 111.6M -> 121.5M), all in the file. Step 7 (reds on master) next, then step 8 (8efe74d8b), then my step 9.
 
 ## Running now
 afb39-r6
