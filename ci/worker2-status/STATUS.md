@@ -3,6 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **reds-sat-edges**, started 18:09Z
 
 ## Waiting beside the queue (side worktrees)
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
@@ -20,6 +21,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | reds-24-cards | a30d02fc2 |
+| 2 | master-node-37dd-sk2of3 | 37dd63efe |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
