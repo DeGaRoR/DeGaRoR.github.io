@@ -4,3 +4,10 @@ a0-167c on 227d1c8e2 + its build (node flyDiy/tools/build.js, exit 0), NOT commi
 167c    GATE COMMITHYGIENE: PASS
 167c    GATE BUILD: PASS
 167c    GATE GFX: PASS
+167c    GATE UISMOKE: FAIL
+master  GATE UISMOKE: FAIL
+
+== UISMOKE: 167c 'GATE UISMOKE: FAIL' / master 'GATE UISMOKE: FAIL' - FAIL rows by check name (numbers ignored for matching)
+  only on 167c:
+  only on master:
+  on both (same check):
