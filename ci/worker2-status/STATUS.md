@@ -1,10 +1,8 @@
-# WORKER-2 status, 2026-12-10 17:16Z
+# WORKER-2 status, 2026-12-12 18:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **pilot-t11-b**, started 15:33Z
-- **plaintufts5**, started 17:16Z
 
 ## Waiting beside the queue (side worktrees)
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
@@ -26,6 +24,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| master-node-99a9-sk2of3 | 18:09 | dropped |  |
+| plaintufts5 | 18:09 | stopped | PART 1 build: 491de31e9 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json) |
+| pilot-t11-b | 18:09 | stopped |  |
 | a0-163-rt | 15:33 | end | ROUNDTRIP FAIL (4)  (EXIT 1); exit null lines: 0 |
 | a0-163-fc2 | 15:15 | end | FRAMECOST FAIL (20)  (EXIT 1) |
 | a0-163 | 15:10 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; FRAMECOST FAIL (3)  (EXIT 1); COVER PASS; COVERGROW PASS; COVERBLOCKS PASS; FADES PASS; STAND PASS; GREENGRASS PASS; PROGRAMS PASS; WORLDRENDER PASS; STOL PASS |
