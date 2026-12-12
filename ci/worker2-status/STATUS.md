@@ -3,7 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-sat-edges**, started 18:09Z
+- **reds-sat-edges**, started 18:09Z: CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
 
 ## Waiting beside the queue (side worktrees)
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
