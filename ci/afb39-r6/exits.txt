@@ -4,3 +4,5 @@ step 3 gates exit: 1 (19:00:14)
 step 4 gates exit: 1 (19:40:29)
 step 5 gates exit: 1 (20:57:45)
 master 37dd63efe build exit: 0
+framecost base exit: 1 (294 s, 21:06:19)
+compare exit: 0
