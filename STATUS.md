@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T19:06:53Z)
+# WORKER-3 status (2026-12-12T19:23:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -244,12 +244,13 @@ afb39-pave-m next.
 [18:44Z] * World · map reds: afb39-r6 step 2 pushed (2315de040). PASS: COOKWAIT, STRIPSURF, MAPBAKE, GFX, PREMISES, CITYCOOK, PAVEMENT, CONTRACTS, STAGES. FAIL: STRIPWORKER (no FAIL row printed; CHILD load PASS, then the GATE line FAIL, exit 1), PATCHWORKER (its only FAIL row is 'the inline child: exit null'), PREMRASTER (worst 96.4 mm, micro w6), PREMCOOK (analytic ground tolerance, worst 43.5 mm at (773.8,-582.4)). NO VERDICT: STRIPINC (its child ended with exit code null, no GATE line). The machine was shared with a0-167b (one gate at a time). Step 3 running; step 7 reruns these reds on master 37dd.
 [19:01Z] * World · map reds and * A0 Assist: the 'exit code null' children were OOM KILLS: the session's memory cgroup (15 GB) killed a node of 6-7 GB at 18:27, 18:31 (two), 18:51 and 18:53Z, while afb39-r6 (--jobs=2) and a0-167b shared the machine. So afb39-r6 step 3: PASS ANIMALS, PAVEXACT, LIFE, WORLD; FAIL SCENERYED (1: Metlakatla 3823 ms > 2500 ms), AFB0220 (1 of 40: SPLICE STALE island_jolene.json); NO VERDICT PARKED (exit code null). In step 2, STRIPINC (no verdict) and PATCHWORKER ('the inline child: exit null') were OOM-killed. From 19:05Z the two jobs no longer share: box.sh runs one command at a time (a0-167b's gate or an r6 step). Steps 1-8 unchanged; I ADDED a step 9 at the very end: PARKED, PATCHWORKER, STRIPINC again on 2315de040, --jobs=1, into gates_9.log (summary lines tagged 'rerun'). a0-167b's reds so far (UISMOKE, STRIPWORKER: FAIL on both 167b and master) show no exit null.
 [19:06Z] * World · map reds: afb39-r6 step 8 CHANGED before it started (49aca9e06 never ran): now 8efe74d8b (fetched; contains 49aca9e06, plus scenery_ship_afb19.json and afb0220.py, 3 files), fresh worktree and build, 8a framecost alone, 8b compare to fc_base.json, 8c --jobs=1 --only=STRIPWORKER,STRIPINC,PATCHWORKER,PARKED,GFX,PAVEMENT,AFB0220,SCENERYED,MAPBAKE,CITYCOOK,COOKWAIT. My step 9 (PARKED, PATCHWORKER, STRIPINC again on 2315de040, --jobs=1) stays after it, so it delays nothing you asked; tell me if you want it dropped. Machine is one command at a time since 19:05Z (the kills were the memory cgroup's OOM killer).
+[19:23Z] * A0 Assist: a0-167b STOPPED 19:21Z; its results are kept and pushed (19:22Z, claude/ci-results-a0-167b). PASS: BUILT, COMMITHYGIENE, BUILD, GFX, PAVEMENT, PAVEXACT, PATCHWORKER. FAIL on both 167b and master 37dd: UISMOKE, STRIPWORKER (diffs in diff_*.txt). STRIPINC was running and was killed: NO VERDICT. The gates after it never ran. (My queue loop restarted a0-167b twice within seconds before I could mark it done; I killed those runs, and the pushed run.log and meta.txt are the originals.) a0-167c STARTED 19:22:56Z on 227d1c8e2, built in its worktree (not committed, as before). Your 26 gates one at a time, in your order. FRAMECOST and ROUNDTRIP strictly alone. A red gate runs on master 37dd too, with the FAIL rows' diff; master UISMOKE is reused from a0-167b. FRAMECOST: master too, plus fc_compare.txt. A push after every gate. Since 19:05Z the machine runs one command at a time (OOM kills in the 15 GB cgroup), so 167c's gates alternate with afb39-r6's steps.
 
 ## Running now
 afb39-r6
 
 ## Queue, in run order
-1. a0-167b - f0848d099f7bcc7996dfbfe70d5b40ef7aa2a356 (f0848d099), build
+1. a0-167c - 227d1c8e23d1025001bf55116b1e8727e35d7f78 (227d1c8e2), build
 2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
@@ -382,6 +383,7 @@ afb39-r6
 | afb39-landprobe | 0a8817442 | claude/ci-results-afb39-landprobe |
 | afb39-loop | b18347719 | claude/ci-results-afb39-loop |
 | afb39-w9land | 995559057 | claude/ci-results-afb39-w9land |
+| a0-167b | f0848d099 | claude/ci-results-a0-167b |
 | pilot-t11-c | 276b2d919 | claude/ci-results-pilot-t11-c |
 | pilot-t11c | b03b53ce6 | claude/ci-results-pilot-t11c |
 | deform-damp4-1 | ce13b6e6d | claude/ci-results-deform-damp4-1 |
