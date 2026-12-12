@@ -8,6 +8,14 @@ a0-167b on f0848d099 + its build (node flyDiy/tools/build.js, exit 0), NOT commi
 master  GATE UISMOKE: FAIL
 167b    GATE PAVEMENT: PASS
 167b    GATE PAVEXACT: PASS
+167b    GATE STRIPWORKER: FAIL
+master  GATE STRIPWORKER: FAIL
+
+== STRIPWORKER: 167b 'GATE STRIPWORKER: FAIL' / master 'GATE STRIPWORKER: FAIL' - FAIL rows by check name (numbers ignored for matching)
+  only on 167b:
+    FAIL not every strip ends on its refined mesh (4 of 23, 23 meshes)
+  only on master:
+  on both (same check):
 
 == UISMOKE: 167b 'GATE UISMOKE: FAIL' / master 'GATE UISMOKE: FAIL' - FAIL rows by check name (numbers ignored for matching)
   only on 167b:
