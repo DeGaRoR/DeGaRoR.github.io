@@ -8675,14 +8675,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // one as the strip is stood (PAVEMENT.stripCoarse: no ground read, nothing to build in flight), and a strip goes coarse only
   // once its refined form is on the GPU: coming back to it sends nothing that 'full' would not have sent already
   var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, near: 900, auto: 2500, refPx: 1440 / (2 * Math.tan(46 * Math.PI / 360)), k: 1, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full',
-    lazy: typeof location !== 'undefined' && /[?&]pavlazy=1(?:&|$)/.test(location.search || '') };
+    lazy: !(typeof location !== 'undefined' && /[?&]pavlazy=0(?:&|$)/.test(location.search || '')) };
   if (typeof window !== 'undefined') window.FLYDIY_STRIPLOD = STRIPLOD;
   const stripLodAdd = (pm, a, sd, raw) => {
     const L = pm.userData.stripLod = { a, sd, near: pm.geometry, raw: raw || null, far: null, no: false, up: false }, p = L.near.attributes.position, cb = p.onUploadCallback;
     p.onUploadCallback = function () { L.up = true; if (cb) cb.call(this); };
     STRIPLOD.meshes.add(pm);
-    // (?pavlazy=1, a TEST switch, A0 10 Dec: the memory on a small card) a strip far from the aeroplane as it is stood starts coarse: its
-    // refined form waits in the page's memory and is sent to the GPU the first time the strip is near
+    // THE DEFAULT since AFB39 (A0 12 Dec, the user told: map rev 39 sent ~250 MB more to the card; ?pavlazy=0 = the old way): a strip
+    // further than 'auto' from the stand as it is stood starts coarse, its refined form waits in the page's memory and goes to the GPU
+    // the first time the strip is near (one upload then: its cost measured, A0's limit 50 ms)
     if (STRIPLOD.lazy && raw && typeof window !== 'undefined' && window.GFX && window.GFX.get().pavlod === 'auto') {
       let at = null; try { at = window.FLYDIY_TOWN_AT ? window.FLYDIY_TOWN_AT() : null; } catch (e) { at = null; }
       if (at && isFinite(at[0]) && isFinite(at[2]) && stripBoxDist(a, at[0], at[2]) > STRIPLOD.auto) { L.far = stripLodCoarse(L); if (L.far) { pm.geometry = L.far; STRIPLOD.coarse++; } else L.no = true; }
