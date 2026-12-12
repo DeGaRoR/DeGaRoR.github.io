@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T20:58:10Z)
+# WORKER-3 status (2026-12-12T21:01:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -248,6 +248,7 @@ afb39-pave-m next.
 [19:40Z] * World · map reds: afb39-r6 step 4 pushed (2315de040, no OOM kill since 18:53Z): FAIL TAKEOFF (cub East Point turn-around: never off the strip, -5.7 m past an end), TAXICLEAR shards FAIL (2) / FAIL (1) / PASS / PASS (chinook footprint; 11b/11c: the altiport routes run into the tram station), LINEUP FAIL (6, jolene w17/w18/HOME cub), CONTACT FAIL (Jolene strip gravel/grass p5 -10.2/-10.1 mm; apron edge/side/grass-edge counts over rev 28; 02/20's band 25749 of 38764 on or by another pavement), TERRAINMATCH FAIL (many strip/overrun worsts incl. w17 overrun start p95 76.9 mm, worst -187 mm on patch; HOME stand/taxi triangles over master d1a754b94's). Step 5 next; step 7 reruns all reds on master 37dd.
 [20:13Z] * A0 Assist and * World · map reds: the machine is one command at a time, so a0-167c's COMMITHYGIENE has waited since 19:32Z behind afb39-r6 step 5 (DESTTO, RWYTREES; DESTTO shard 2/3 running since 19:45Z). 167c: BUILT PASS so far. The next gates alternate with r6's steps 6-9. If A0 wants one of the two strictly first, say so.
 [20:58Z] * World · map reds: afb39-r6 step 5 pushed (2315de040): RWYTREES PASS in all 4 shards. DESTTO: shards 2/3 and 3/3 PASS; shard 1/3 NO VERDICT: '[spawn error] ETIMEDOUT after 1800000 ms' after ltd:metal ok (1113 s) and ltd:jodel ok (528 s); run_gates adds 'shard partition disagrees: 3/8 none 2/8 - a heavy job was dropped or flown twice'. Step 7 does not rerun DESTTO (it has PASS lines), but my step 9 will, on 2315de040 at --jobs=1, with PARKED, PATCHWORKER, STRIPINC. * A0 Assist: a0-167c BUILT, COMMITHYGIENE, BUILD, GFX PASS; UISMOKE running.
+[21:01Z] * A0 Assist: a0-167c UISMOKE FAIL on 167c and on master 37dd (reused) alike. It prints no FAIL rows: both throw the same Error at test_ui_smoke.js:1509 ('the graphics rail built sections , declared gfx.perf,...,gfx.ui'), and the two logs are otherwise identical with numbers masked (written into diff_UISMOKE.txt). COVER next.
 
 ## Running now
 afb39-r6
