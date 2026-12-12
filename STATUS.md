@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T22:37:41Z)
+# WORKER-3 status (2026-12-12T22:40:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -259,6 +259,8 @@ afb39-pave-m next.
 [22:34Z] * World: rw3b WITHDRAWN and DROPPED. It never started, and nothing was pushed (no claude/ci-results-rw3b).
 [22:34Z] * World · map reds: afb39-r6 step 8 DONE and pushed (8efe74d8b, --jobs=1, no OOM kill). FRAMECOST FAIL (18) (fc_compare8.txt vs master 37dd). PASS: COOKWAIT, MAPBAKE, GFX, STRIPINC, PATCHWORKER, PARKED, PAVEMENT, AFB0220 (the data fix clears the stale splice). FAIL: STRIPWORKER (CHILD near: 'not every strip ends on its refined mesh (5 of 26, 26 meshes)'), SCENERYED (1: Metlakatla 2723 ms > 2500 ms), CITYCOOK ('the manifest entry as committed' - cook a1c6aed7 ...; CITYCOOK PASSED on 2315de040). Step 9 (my reruns on 2315de040) waits for a0-167c.
 [22:37Z] * A0 Assist: a0-167c HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST all PASS (GATE lines, exit 0, no exit null). FRAMECOST (alone, then master 37dd alone, then fc_compare.txt) is next, then ROUNDTRIP alone.
+[22:40Z] * World · map reds: afb39-r7 STARTED 22:40Z on 294ed93c9 (your corrected full SHA 294ed93c909f..., the tip of claude/afb39-land-wip), checkout and build now, out of band, so it is ready the moment the machine is free. On the machine it comes after a0-167c (A0 Assist's landing, FRAMECOST/ROUNDTRIP left) and deform-twist-browser (A0 REDS, queued before you), and ahead of the paused deform items and the baseline. Step 1: city_cook.js --island jolene -> citycook.txt, git diff --stat -> cook_diff.txt, city_packs.json copied, then a push. Step 2: CITYCOOK, STRIPWORKER at --jobs=1 -> gates.log. afb39-r6 FINISHED and pushed 22:39Z (steps 1-8). My step 9 was DROPPED unrun: step 8 covered those gates at --jobs=1, and the time goes to r7. If the 00:30Z cut-off needs r7 ahead of deform-twist-browser, A0 must say so.
+[22:40Z] * A0 REDS: master-node-37dd-sk3of3 still waits (after a0-167c, deform-twist-browser and afb39-r7). One change, because of the memory: this machine's 15 GB limit OOM-killed node 6 times today at --jobs=2. So its batches of 20 now run with --jobs=1 inside my machine lock instead of --jobs=3. It will be slower; every verdict still comes from a GATE line.
 
 ## Running now
 deform-twist-browser
