@@ -10,3 +10,100 @@ remote: Create a pull request for 'claude/ci-results-plaintufts7-built' on GitHu
 remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-plaintufts7-built        
 remote: 
 built commit: d82de8db51eb534fa394311ee5ebc15524f31c39 (parent ac63e4258792b0443436245549b3a7fb58d29b4a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; tip of claude/ci-results-plaintufts7-built (d82de8db5)
+===== 2 2026-12-12T22:51:39Z node flyDiy/tools/run_gates.js --only=BUILT,COMMITHYGIENE,COVER,COVERBOOT,COVERIDLE,COVERBLOCKS,COVERGROW,FADES,GFX,GREENGRASS,LAWN,SPLAT,STAND,SWAY,WORLDRENDER --jobs=2 (the command as given, from the repo root)
+tools/flight_core.js (5186.5 KB), index.html (20781.7 KB), dev.html (151.2 KB), career_core.2a5ef748.js (684.4 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 0410a18055fb (490 named inputs), 2023 ms
+[run_gates] 0/15 jobs done · running COVERBOOT 30 s
+[run_gates] 0/15 jobs done · running COVERBOOT 60 s
+[run_gates] 0/15 jobs done · running COVERBOOT 90 s
+[run_gates] 0/15 jobs done · running COVERBOOT 120 s
+[run_gates] 0/15 jobs done · running COVERBOOT 150 s
+[run_gates] 0/15 jobs done · running COVERBOOT 180 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3355 m (dense band 2500 m), near parts' worst wait 7 frames / 27 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 5/15 jobs done · running COVER 10 s, COVERGROW 4 s
+=== COVER ===
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+[run_gates] 6/15 jobs done · running COVERGROW 34 s, COVERBLOCKS 14 s
+[run_gates] 6/15 jobs done · running COVERGROW 64 s, COVERBLOCKS 44 s
+=== COVERGROW ===
+  ok   25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (3 shrank)
+GATE COVERGROW: PASS
+[run_gates] 7/15 jobs done · running COVERBLOCKS 74 s, GREENGRASS 26 s
+[run_gates] 13/15 jobs done · running COVERBLOCKS 104 s, COMMITHYGIENE 0 s
+[run_gates] 14/15 jobs done · running COVERBLOCKS 134 s
+[run_gates] 14/15 jobs done · running COVERBLOCKS 164 s
+[run_gates] 14/15 jobs done · running COVERBLOCKS 194 s
+[run_gates] 14/15 jobs done · running COVERBLOCKS 224 s
+=== COVERBLOCKS ===
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (56884 drawn, 0 without, 108 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (1427 of 56884)
+GATE COVERBLOCKS: PASS
+=== GREENGRASS ===
+  ok   12g cover lean on plain: the imagery is green, more tufts  (60753 tufts, green / red 1.85)
+  ok   12h off plain the two rungs read the same ground  (15220 tufts, green / red 0.83; green sets 60753 / 60753)
+GATE GREENGRASS: PASS
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== FADES ===
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== SPLAT ===
+PASS render_world splices v2's text in the splat's place (common, map under the apron skip; no normal / roughness splice)
+4. (--gpu not asked: the sampler census on Jolene and the fxc probe need Chrome; node tools/_splat_check.js --gpu)
+GATE SPLAT: PASS
+=== COMMITHYGIENE ===
+note: 34 commit(s) since origin/master (merge-base 46388ff18)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25189 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD d82de8db51's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+SWAY      PASS     0.1 s
+WORLDRENDER PASS     6.1 s
+GFX       PASS     0.5 s
+COVER     PASS    25.9 s
+COVERGROW PASS    68.1 s
+COVERBLOCKS PASS   243.0 s
+GREENGRASS PASS    30.9 s
+LAWN      PASS    17.9 s
+STAND     PASS     0.1 s
+FADES     PASS     0.4 s
+SPLAT     PASS     4.0 s
+COMMITHYGIENE PASS     1.3 s
+COVERBOOT PASS   199.7 s
+BUILT     PASS     2.7 s
+total            600.7 s
+wall             469.2 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-12T22:59:30Z

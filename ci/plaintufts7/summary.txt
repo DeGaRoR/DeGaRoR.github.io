@@ -1,1 +1,17 @@
 PART 1 build: d82de8db5 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json)
+PART 2 gates on d82de8db5 (--jobs=2, as given):
+  BUILT PASS
+  COMMITHYGIENE PASS
+  COVER PASS
+  COVERBOOT PASS
+  COVERIDLE PASS
+  COVERBLOCKS PASS
+  COVERGROW PASS
+  FADES PASS
+  GFX PASS
+  GREENGRASS PASS
+  LAWN PASS
+  SPLAT PASS
+  STAND PASS
+  SWAY PASS
+  WORLDRENDER PASS
