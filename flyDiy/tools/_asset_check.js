@@ -63,7 +63,6 @@ const ALLOW = {
   },
   // images over 4096 px per directory: 2 files
   huge: {
-    "media/tex/sky": 2,
   },
   // JPEG normal maps per directory: 166 files
   jpgNormal: {
