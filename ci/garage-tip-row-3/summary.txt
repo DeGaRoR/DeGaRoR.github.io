@@ -1,0 +1,4 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-12T18:58:34Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d0c_garage-tip-row-3.sh
+
+# parsed table (ID STATUS | first failing line)

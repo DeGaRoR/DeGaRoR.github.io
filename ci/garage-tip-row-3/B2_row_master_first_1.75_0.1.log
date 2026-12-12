@@ -1,0 +1,3 @@
+loaded master_first.json | tip 1.7 chord 1.7 span 10.7 | key now c019d7d0 | stamp c019d7d0 | ok true | outdated false | why - | verdict FLIES A CIRCUIT | plane Piper Cub
+tip asked 1.75, span +0.1 | tip 1.7 chord 1.7 span 10.799999999999999 | key now 584c38c2 | stamp c019d7d0 | ok true | outdated true | why the wing or the structure changed | verdict FLIES A CIRCUIT | plane Piper Cub
+EXIT 0 after 170 s
