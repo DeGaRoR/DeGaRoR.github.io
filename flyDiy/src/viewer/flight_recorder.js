@@ -105,6 +105,218 @@
   const FEW_DRAWS = 60;
   const FREEZE_MS = 250;              // PACE's own line for a stall (app.js): a frame this long is a freeze, kept and flagged
 
+  // Requested storage, in bytes. Drivers may add padding, private copies and swap-chain storage.
+  function trackMemory(gl, renderer) {
+    const live = new Map(), textures = new Map(), buffers = new Map(), elements = new Map();
+    const arrays = new WeakMap();
+    const totals = { textures: 0, buffers: 0, targets: 0 };
+    let unit = 0x84C0, vao = null, rb = null, peak = 0;
+    const cube = 0x8513, array2D = 0x8C1A, element = 0x8893;
+    const sized = new Map();
+    const sizes = {
+      1: [0x8229, 0x8F94, 0x8231, 0x8232, 0x8D48],
+      2: [0x822B, 0x8F95, 0x8237, 0x8238, 0x822D, 0x8233, 0x8234, 0x8056, 0x8057, 0x8D62, 0x81A5],
+      3: [0x8051, 0x8C41, 0x8F96, 0x8D8F, 0x8D7D, 0x81A6],
+      4: [0x8058, 0x8C43, 0x8F97, 0x8D8E, 0x8D7C, 0x822F, 0x8239, 0x823A, 0x822E, 0x8235, 0x8236, 0x8059, 0x906F, 0x8C3A, 0x8C3D, 0x88F0, 0x8CAC, 0x84F9],
+      6: [0x881B, 0x8D89, 0x8D77],
+      8: [0x881A, 0x8D88, 0x8D76, 0x8230, 0x823B, 0x823C, 0x8CAD],
+      12: [0x8815, 0x8D83, 0x8D71],
+      16: [0x8814, 0x8D82, 0x8D70],
+    };
+    for (const bytes in sizes) for (const f of sizes[bytes]) sized.set(f, Number(bytes));
+    const blocks = new Map();
+    for (const f of [0x83F0, 0x83F1, 0x8C4C, 0x8C4D, 0x8D64, 0x9270, 0x9271, 0x9274, 0x9275, 0x9276, 0x9277, 0x8DBB, 0x8DBC]) blocks.set(f, [4, 4, 8]);
+    for (const f of [0x83F2, 0x83F3, 0x8C4E, 0x8C4F, 0x9272, 0x9273, 0x9278, 0x9279, 0x8DBD, 0x8DBE, 0x8E8C, 0x8E8D, 0x8E8E, 0x8E8F]) blocks.set(f, [4, 4, 16]);
+    [[4,4],[5,4],[5,5],[6,5],[6,6],[8,5],[8,6],[8,8],[10,5],[10,6],[10,8],[10,10],[12,10],[12,12]].forEach(([w,h], i) => {
+      blocks.set(0x93B0 + i, [w, h, 16]); blocks.set(0x93D0 + i, [w, h, 16]);
+    });
+    function storageBytes(f, w, h, d, type) {
+      const block = blocks.get(f);
+      if (block) return Math.ceil(w / block[0]) * Math.ceil(h / block[1]) * d * block[2];
+      if (f >= 0x8C00 && f <= 0x8C03) {
+        const two = f % 2; return Math.max(w, two ? 16 : 8) * Math.max(h, 8) * d * (two ? 2 : 4) / 8;
+      }
+      const channels = { 6403: 1, 6406: 1, 6409: 1, 6402: 1, 6410: 2, 33319: 2, 6407: 3, 6408: 4, 36244: 1, 33320: 2, 36248: 3, 36249: 4 };
+      const scalar = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5124: 4, 5125: 4, 5126: 4, 5131: 2, 36193: 2 };
+      const packed = { 32819: 2, 32820: 2, 33635: 2, 33640: 4, 34042: 4, 35899: 4, 35902: 4, 36269: 8 };
+      const bpp = sized.get(f) || packed[type] || channels[f] * (type == null ? 1 : scalar[type]);
+      return bpp ? w * h * d * bpp : null;
+    }
+    function amount(data, offset = 0, length) {
+      if (typeof data === 'number') return data;
+      if (!data) return 0;
+      const bpe = data.BYTES_PER_ELEMENT || 1;
+      return length ? length * bpe : Math.max(0, data.byteLength - offset * bpe);
+    }
+    function wrap(name, after) {
+      const call = gl[name];
+      if (typeof call !== 'function') return;
+      gl[name] = function () {
+        const result = call.apply(this, arguments);
+        try { after(arguments, result); } catch (e) {}
+        return result;
+      };
+    }
+    function record(key, kind) {
+      if (!key) return null;
+      let r = live.get(key);
+      if (!r) { r = { kind, bytes: 0, owner: 'unowned', levels: new Map() }; live.set(key, r); }
+      return r;
+    }
+    function resize(r, bytes) {
+      totals[r.kind] += bytes - r.bytes;
+      r.bytes = bytes;
+      peak = Math.max(peak, totals.textures + totals.buffers + totals.targets);
+    }
+    function drop(key) {
+      const r = live.get(key);
+      if (r) { resize(r, 0); live.delete(key); }
+    }
+    function level(r, face, n, w, h, d, f, type, bytes) {
+      const key = face + ':' + n, old = r.levels.get(key);
+      r.levels.set(key, { face, n, w, h, d, f, type, bytes });
+      resize(r, r.bytes + (bytes || 0) - (old ? old.bytes || 0 : 0));
+    }
+    const binding = t => unit * 65536 + (t >= 0x8515 && t <= 0x851A ? cube : t);
+    const tex = t => record(textures.get(binding(t)), 'textures');
+    const buf = t => t === element ? elements.get(vao) : buffers.get(t);
+    function image(a, dim, compressed, copy) {
+      const [t, n, f] = a, r = tex(t);
+      if (!r) return;
+      const source = dim === 2 && !compressed && !copy && a.length === 6 ? a[5] : null;
+      const w = copy ? a[5] : source ? (source.videoWidth || source.naturalWidth || source.width) : a[3];
+      const h = copy ? a[6] : source ? (source.videoHeight || source.naturalHeight || source.height) : a[4];
+      const d = dim === 3 ? a[5] : 1;
+      const type = compressed || copy ? undefined : source ? a[4] : a[dim === 3 ? 8 : 7];
+      const dataIndex = dim === 3 ? 7 : 6;
+      const bytes = compressed ? amount(a[dataIndex], a[dataIndex + 1], a[dataIndex + 2]) : storageBytes(f, w, h, d, type);
+      level(r, t, n, w, h, d, f, type, bytes);
+    }
+    function mipChain(r, first, count, sameDepth, face = first.face) {
+      let { w, h, d } = first;
+      for (let n = first.n + 1; n < first.n + count; n++) {
+        w = Math.max(1, Math.floor(w / 2)); h = Math.max(1, Math.floor(h / 2));
+        if (!sameDepth) d = Math.max(1, Math.floor(d / 2));
+        level(r, face, n, w, h, d, first.f, first.type, storageBytes(first.f, w, h, d, first.type));
+      }
+    }
+    function immutable(a, dim) {
+      const [t, count, f, w, h] = a, r = tex(t), d = dim === 3 ? a[5] : 1;
+      if (!r) return;
+      r.immutable = true;
+      const faces = t === cube ? [0x8515, 0x8516, 0x8517, 0x8518, 0x8519, 0x851A] : [t];
+      for (const face of faces) {
+        level(r, face, 0, w, h, d, f, undefined, storageBytes(f, w, h, d));
+        mipChain(r, r.levels.get(face + ':0'), count, t === array2D);
+      }
+    }
+    function target(key) {
+      const r = record(key, 'textures');
+      if (!r || r.kind === 'targets') return;
+      totals.textures -= r.bytes; totals.targets += r.bytes; r.kind = 'targets';
+    }
+    wrap('createTexture', (a, key) => record(key, 'textures'));
+    wrap('activeTexture', a => { unit = a[0]; });
+    wrap('bindTexture', a => { textures.set(binding(a[0]), a[1]); });
+    wrap('texImage2D', a => image(a, 2, false, false));
+    wrap('texImage3D', a => image(a, 3, false, false));
+    wrap('copyTexImage2D', a => image(a, 2, false, true));
+    wrap('compressedTexImage2D', a => image(a, 2, true, false));
+    wrap('compressedTexImage3D', a => image(a, 3, true, false));
+    wrap('texStorage2D', a => immutable(a, 2));
+    wrap('texStorage3D', a => immutable(a, 3));
+    wrap('texParameteri', a => {
+      if (a[1] !== 0x813C && a[1] !== 0x813D) return;
+      const r = tex(a[0]);
+      if (r) { if (a[1] === 0x813C) r.base = a[2]; else r.max = a[2]; }
+    });
+    wrap('generateMipmap', a => {
+      const t = a[0], r = tex(t);
+      if (!r || r.immutable) return;
+      for (const l of r.levels.values()) {
+        if (l.n !== (r.base || 0)) continue;
+        const dim = Math.max(l.w, l.h, t === array2D ? 1 : l.d);
+        const limit = r.max == null ? Infinity : r.max - l.n + 1;
+        mipChain(r, l, Math.min(limit, 1 + Math.floor(Math.log2(dim))), t === array2D);
+      }
+    });
+    wrap('deleteTexture', a => {
+      drop(a[0]); for (const [k, v] of textures) if (v === a[0]) textures.delete(k);
+    });
+    wrap('createBuffer', (a, key) => record(key, 'buffers'));
+    wrap('bindVertexArray', a => { vao = a[0]; });
+    wrap('deleteVertexArray', a => { elements.delete(a[0]); if (vao === a[0]) vao = null; });
+    wrap('bindBuffer', a => { if (a[0] === element) elements.set(vao, a[1]); else buffers.set(a[0], a[1]); });
+    wrap('bufferData', a => {
+      const r = record(buf(a[0]), 'buffers');
+      if (!r) return;
+      resize(r, amount(a[1], a[3], a[4]));
+      if (a[1] && typeof a[1] === 'object') arrays.set(a[1], r);
+    });
+    wrap('deleteBuffer', a => {
+      drop(a[0]);
+      for (const [k, v] of buffers) if (v === a[0]) buffers.delete(k);
+      for (const [k, v] of elements) if (v === a[0]) elements.delete(k);
+    });
+    wrap('createRenderbuffer', (a, key) => record(key, 'targets'));
+    wrap('bindRenderbuffer', a => { rb = a[1]; });
+    function renderbuffer(samples, f, w, h) {
+      const r = record(rb, 'targets');
+      if (r) level(r, 0, 0, w, h, 1, f, undefined, Math.max(1, samples) * storageBytes(f, w, h, 1));
+    }
+    wrap('renderbufferStorage', a => renderbuffer(1, a[1], a[2], a[3]));
+    wrap('renderbufferStorageMultisample', a => renderbuffer(a[1], a[2], a[3], a[4]));
+    wrap('deleteRenderbuffer', a => { drop(a[0]); if (rb === a[0]) rb = null; });
+    wrap('framebufferTexture2D', a => target(a[3]));
+    wrap('framebufferTextureLayer', a => target(a[2]));
+    const props = renderer.properties;
+    const own = (r, owner) => { if (r && r.owner === 'unowned') r.owner = owner; };
+    const ownTex = (t, owner) => {
+      if (props && t && t.isTexture) own(live.get(props.get(t).__webglTexture), owner);
+    };
+    function attributeDraw(geometry, material) {
+      const ownersOf = W.PROGRAMS && W.PROGRAMS.ownersOf;
+      const owner = ownersOf && material && ownersOf(material)[0];
+      if (!owner) return;
+      for (const key in material) ownTex(material[key], owner);
+      for (const key in material.uniforms) {
+        const value = material.uniforms[key].value;
+        if (Array.isArray(value)) for (const t of value) ownTex(t, owner);
+        else ownTex(value, owner);
+      }
+      const ownAttr = a => { if (a) own(arrays.get(a.isInterleavedBufferAttribute ? a.data.array : a.array), owner); };
+      if (geometry) {
+        ownAttr(geometry.index);
+        for (const key in geometry.attributes) ownAttr(geometry.attributes[key]);
+      }
+    }
+    function snapshot(reason) {
+      const owners = new Map(), top = [];
+      let unknownLevels = 0;
+      for (const r of live.values()) {
+        for (const l of r.levels.values()) if (l.bytes == null) unknownLevels++;
+        if (!r.bytes) continue;
+        owners.set(r.owner, (owners.get(r.owner) || 0) + r.bytes);
+        if (r.kind !== 'buffers') {
+          let first;
+          for (const l of r.levels.values()) if (!first || l.n < first.n) first = l;
+          if (first) top.push({ kind: r.kind, bytes: r.bytes, width: first.w, height: first.h, depth: first.d,
+            format: '0x' + first.f.toString(16), owner: r.owner });
+        }
+      }
+      top.sort((a, b) => b.bytes - a.bytes);
+      return { reason, live: Object.assign({}, totals), peak, owners: Object.fromEntries(owners), top: top.slice(0, 20), unknownLevels };
+    }
+    function reset() {
+      live.clear(); textures.clear(); buffers.clear(); elements.clear();
+      totals.textures = totals.buffers = totals.targets = 0;
+      unit = 0x84C0; vao = rb = null;
+    }
+    if (renderer.domElement && renderer.domElement.addEventListener) renderer.domElement.addEventListener('webglcontextlost', reset);
+    return { snapshot, attributeDraw };
+  }
+
+
   function make(opt) {
     opt = opt || {};
     const N = opt.frames || 65536;                  // a power of two, a multiple of CHUNK
@@ -236,9 +448,14 @@
              share: 4, req: 0, subF: 0, open: 0, nest: 0, rogue: 0, rogueF: -1e9 },   // PERF-1 P1: the arbitration (gpuMay, below)
     };
 
+    let memory = null, wasGarage;
+    function memoryEvent(reason) {
+      if (memory) event('gpumem', null, null, memory.snapshot(reason));
+    }
     function event(kind, t, ms, detail) {
       if (events.length >= EV_CAP) { events.splice(0, 1000); evDropped += 1000; evSaved = Math.max(0, evSaved - 1000); }
       events.push([Math.round((t == null ? clock() : t) * 100) / 100, kind, ms == null ? null : Math.round(ms * 100) / 100, detail == null ? null : detail]);
+      if (kind === 'gfx' || kind === 'hwstep') memoryEvent('setting');
     }
 
     // ---- the frame's clock --------------------------------------------------------------------------------
@@ -350,6 +567,11 @@
       if (rec.gpu.foreignF >= fi - 1) fl |= F.gpuForeign;
       const P = probeOut;
       if (rec.probe) { try { rec.probe(P, cg); } catch (e) { rec.probe = null; event('err', t, null, 'probe: ' + String(e && e.message || e)); } }
+      if (memory && rendered && P.garage !== wasGarage) {
+        const known = wasGarage !== undefined;
+        wasGarage = P.garage;
+        if (known) memoryEvent(P.garage ? 'garage' : 'world');
+      }
       if (P.garage) fl |= F.garage; if (P.running) fl |= F.running; if (P.held) fl |= F.held; if (P.manual) fl |= F.manual;
       if (rendered && !P.garage && calls < FEW_DRAWS && !(W.BOOT && W.BOOT.state !== 'gone')) fl |= F.fewDraws;
       if (unshown) { fl |= F.notShown; unshown = false; }
@@ -671,6 +893,7 @@
             try {
               if (cen && cen.f !== fi) flush();
               if (!cen && open && clock() - cenAt >= 10000) { cenAt = clock(); cen = { f: fi, t0: cenAt, main: new Map(), sh: new Map(), pass: new Map(), geo: new Set(), tex: new Set(), d: 0, tr: 0, sd: 0, st: 0, gb: 0, tb: 0 }; }
+              if (cen && memory) memory.attributeDraw(geometry, material);
               if (cen && geometry && object) {
                 const g = geometry, pos = g.attributes && g.attributes.position;
                 let n = g.index ? g.index.count : (pos ? pos.count : 0);
@@ -699,7 +922,13 @@
       } catch (e) {}
       try {
         const gl = renderer.getContext ? renderer.getContext() : null;
-        if (gl && typeof gl.linkProgram === 'function' && !renderer.isWebGPURenderer) wrapGL(gl);
+        if (gl && typeof gl.linkProgram === 'function' && !renderer.isWebGPURenderer) {
+          wrapGL(gl);
+          if (!/[?&]recmem=0(?:&|$)/.test(q)) {
+            memory = trackMemory(gl, renderer);
+            if (W.setInterval) W.setInterval(() => memoryEvent('interval'), 10000);
+          }
+        }
       } catch (e) {}
       return api;
     }

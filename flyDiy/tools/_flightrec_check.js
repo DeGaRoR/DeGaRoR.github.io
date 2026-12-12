@@ -129,6 +129,53 @@ const FR = require(SRC);
 const An = require(path.join(__dirname, 'analyze_log.js'));
 const FDl = require(path.join(__dirname, 'frame_dist.js')).line;
 const W = global.window;
+
+// GPU memory accounting uses only the allocator's inputs. The fake deliberately has no resource queries.
+{
+  const { gl } = fakeGL();
+  for (const key of ['bindTexture', 'texImage2D', 'compressedTexImage2D', 'deleteTexture', 'generateMipmap',
+    'bindBuffer', 'bufferData', 'deleteBuffer', 'bindRenderbuffer', 'renderbufferStorageMultisample',
+    'deleteRenderbuffer', 'framebufferTexture2D']) gl[key] = () => {};
+  for (const key of ['createTexture', 'createBuffer', 'createRenderbuffer']) gl[key] = () => ({});
+  const r = FR.make({ frames: 32, now: () => 10 });
+  r.attach(fakeRenderer(null, { gl }).renderer);
+  const snap = () => {
+    r.event('gfx', null, null, 'test');
+    const row = r.eventsSince().find(x => x[1] === 'gpumem');
+    return row ? row[3] : { live: {}, owners: {}, top: [] };
+  };
+  const tx = gl.createTexture(), tex = 0x0DE1, rgba = 0x8058;
+  gl.bindTexture(tex, tx);
+  gl.texImage2D(tex, 0, rgba, 8, 8, 0, 0x1908, 0x1401, null);
+  verdict(snap().live.textures === 256, 'gpu memory: texture upload allocates');
+  gl.texImage2D(tex, 0, rgba, 4, 4, 0, 0x1908, 0x1401, null);
+  verdict(snap().live.textures === 64, 'gpu memory: re-upload replaces a level');
+  gl.generateMipmap(tex);
+  verdict(snap().live.textures === 84, 'gpu memory: mipmaps count each level once');
+  gl.framebufferTexture2D(0x8D40, 0x8CE0, tex, tx, 0);
+  const tgt = snap();
+  verdict(tgt.live.textures === 0 && tgt.live.targets === 84 && tgt.top[0].kind === 'targets',
+    'gpu memory: framebuffer texture moves to the target column');
+  gl.deleteTexture(tx);
+  verdict(snap().live.targets === 0, 'gpu memory: texture deletion frees target storage');
+  gl.bindTexture(tex, gl.createTexture());
+  gl.compressedTexImage2D(tex, 0, 0x83F3, 8, 4, 0, new Uint8Array(64), 16, 32);
+  verdict(snap().live.textures === 32, 'gpu memory: compressed upload uses its specified byte count');
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(0x8892, buffer);
+  gl.bufferData(0x8892, new Float32Array(32), 0x88E4, 4, 8);
+  verdict(snap().live.buffers === 32, 'gpu memory: buffer upload counts the element range');
+  gl.deleteBuffer(buffer);
+  verdict(snap().live.buffers === 0, 'gpu memory: buffer deletion frees storage');
+  const rb = gl.createRenderbuffer();
+  gl.bindRenderbuffer(0x8D41, rb);
+  gl.renderbufferStorageMultisample(0x8D41, 4, rgba, 16, 8);
+  const msaa = snap();
+  verdict(msaa.live.targets === 2048 && msaa.peak === 2080 && msaa.owners.unowned === 2080,
+    'gpu memory: MSAA allocates per sample and updates the peak and unowned bytes');
+  gl.deleteRenderbuffer(rb);
+  verdict(snap().live.targets === 0 && snap().peak === 2080, 'gpu memory: renderbuffer deletion preserves the peak');
+}
 verdict(W.FLIGHT_REC === FR && typeof FR.make === 'function', 'the module publishes window.FLIGHT_REC');
 const S = FR.rec.S, SL = FR.SLOTS;
 
