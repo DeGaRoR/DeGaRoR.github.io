@@ -3,6 +3,7 @@ framecost new exit: 1 (401 s, 18:21:02)
 step 2 gates exit: 1 (18:43:42)
 step 3 gates exit: 1 (19:00:14)
 step 4 gates exit: 1 (19:40:29)
+step 5 gates exit: 1 (20:57:45)
 
 one line per GATE verdict:
 GATE COOKWAIT: PASS   [2315de040]
@@ -32,6 +33,12 @@ GATE TAXICLEAR: PASS   [2315de040]
 GATE LINEUP: FAIL (6)   [2315de040]
 GATE CONTACT: FAIL   [2315de040]
 GATE TERRAINMATCH: FAIL   [2315de040]
+GATE DESTTO: PASS   [2315de040]
+GATE DESTTO: PASS   [2315de040]
+GATE RWYTREES: PASS   [2315de040]
+GATE RWYTREES: PASS   [2315de040]
+GATE RWYTREES: PASS   [2315de040]
+GATE RWYTREES: PASS   [2315de040]
 GATE FRAMECOST: FAIL (18)   [2315de040]
 
 failing rows:
@@ -98,3 +105,6 @@ FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+== gates_5.log
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
