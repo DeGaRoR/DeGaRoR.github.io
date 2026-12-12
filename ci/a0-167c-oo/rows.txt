@@ -1,8 +1,10 @@
 # GATE lines so far
 GATE OPENORDER [shard 0/4]: 36 rows
 GATE OPENORDER: FAIL (3)
+GATE OPENORDER [shard 1/4]: 36 rows
+GATE OPENORDER: FAIL (3)
 
-# every FAIL row (3)
+# every FAIL row (6)
 FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
     drawn.eng.lo.1: -1.2244 | -1.0724
     drawn.eng.hi.1: 1.2756 | 1.4276
@@ -15,3 +17,15 @@ FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, err
     spec.tail.stabH: 0.05160263796725616 | 0.05160263796725608
 FAIL 1 Piper Cub: the same after the page's own and after Jodel D112 - spec 1, errors 0, notes 0, drawn 0 differ
     spec.cage.wgChordTip: 1.75 | 1.7
+FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    drawn.eng.lo.1: -0.596 | -0.508
+    drawn.eng.hi.1: 0.354 | 0.442
+    spec.engines.0.y: 0.3102214293918418 | 0.39822142939184174
+FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+    drawn.eng.lo.1: -0.5393 | -0.7433
+    drawn.eng.hi.1: 0.8281 | 0.6241
+    spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
+FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+    drawn.eng.lo.1: -0.8369 | -1.0409
+    drawn.eng.hi.1: 0.7631 | 0.5591
+    spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
