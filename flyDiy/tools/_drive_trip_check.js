@@ -270,6 +270,35 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const hooks = { loop: /driveOn\(\); if \(DM\) DM\.frame\(pc\.steps\)/, target: /target\.fromArray\(driveOn\(\)\.target\(\)\)/, camera: /DMc\.tailAxis\(\)/,
     hud: /if \(DM\) \{ DM\.hud\(\); return; \}/, map: /DMm\.drawOnMap\(/, trip: /if \(DM\) return DM\.trip\(\)/, picker: /DM\.setDest\(id\); flRender\(\)/,
     pause: /DM\.paused = !!on/, restart: /DM\.restart\(\); return;/, refill: /FLYDIY_DEST_REFILL = /, entry: /DRIVE_Q\) setTimeout\(\(\) => DRIVE\.enter\(\)/ };
+  // Exercise the pause menu against the drive's actual state: the plane solver is held even while the car moves.
+  const getFunction = name => {
+    const start = APP.indexOf('  function ' + name + '(');
+    const end = APP.indexOf('\n  }', start);
+    return APP.slice(start, end + 4);
+  };
+  const pauseMenu = new Function(getFunction('gmHold') + getFunction('gmOpen') + `
+    let gmPanel = { hidden: true, querySelector: () => null, classList: { remove() {} } };
+    let gmHeld, gmAsk, gmPageK, gmBtn, gmOpener, inGarage = false, running = false, userPaused = false;
+    const gmRender = () => {}, gmPlace = () => {}, gmPageDrop = () => {};
+    const drive = { paused: false };
+    const gmFlying = () => true, driveOn = () => drive;
+    gmOpen(true); const held = drive.paused;
+    gmOpen(false); const resumed = !drive.paused;
+    drive.paused = userPaused = true;
+    gmOpen(true); gmOpen(false);
+    return held && resumed && drive.paused && !running;
+  `)();
+  row('CAR-PAUSE', pauseMenu, 'menu holds the moving car, resumes it, and preserves a prior pause');
+  const driveSrc = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8');
+  row('CAR-SWITCH', /drive\.leave\(\)/.test(getFunction('enterGarage')) &&
+    /garageScene\(\)\.add\(craft\)/.test(getFunction('enterGarage')) &&
+    /rig = carCtx = sheet = def = car = D = null/.test(driveSrc) &&
+    /aeroApplySpecDecals\(THREE, genSpec\)/.test(getFunction('setAircraft')),
+    'return to the garage drops the drive rig, puts the aircraft and crew back in the shed, and uses the selected aircraft decals');
+  row('CAR-LIVERY', /liveryRoot: ctx\.liverySpec \? ctx\.mesh/.test(driveSrc) &&
+    /aeroSetCraft\(THREE, carRoot\.matrixWorld/.test(APP),
+    'the normal decal projector uses the moving car mesh in the garage axes');
+
   const miss = Object.keys(hooks).filter(k => !hooks[k].test(APP));
   const core = B.MANIFEST.core.some(n => /vehicle|drive_mode|cars?[_/]/i.test(n));
   if (!/body\.driveMode #flNotice, body\.driveMode #bSkip/.test(fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'flight.css'), 'utf8'))) miss.push('css (the aeroplane\'s verbs off while driving)');
