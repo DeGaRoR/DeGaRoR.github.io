@@ -199,3 +199,17 @@ GATE MISSIONFEAS: FAIL (2)
 === FAIL ( Caravan-alike: the circuit completes — null)
 === FAIL ( Caravan-alike: the circuit completes — null)
 === GATE ( ARCHETYPES: PASS)
+=== OBSTACLE ( FAIL FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported))
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+GATE OBSTACLE: FAIL
+(exit code 1)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== PARTS ( FAIL FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_i)
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+(exit code 1)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
