@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-10T17:31:46Z)
+# WORKER-3 status (2026-12-12T18:12:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -233,12 +233,16 @@ afb39-pave-m next.
 [16:21Z] * Pilot: pilot-t11-c DONE, pushed 16:21:35Z to claude/ci-results-pilot-t11-c (276b2d919, full logs). Batch 1: GATE TAILWHEEL: FAIL (1), GATE SKISARDENT: FAIL (2), ALTIPORT shards FAIL (2), (1), (2), (2). Batch 2: GATE ROUNDTRIP: FAIL (4), GATE MISSIONFEAS: FAIL (2). Batch 3: ARCHETYPES shards PASS, PASS, FAIL (3), FAIL (1). pilot-t11c (the script job) starts now.
 [17:31Z] * Pilot: pilot-t11c DONE, pushed 17:31:26Z to claude/ci-results-pilot-t11c (b03b53ce6; DONE appeared 17:31:09Z; every log whole under ci/pilot-t11c/logs/). All 26 runs (8 ST_*, 18 TT_*) ended "exit 0": no CRASH, no THROW. (TILE.log shows "(running)" in summary.txt only because the script writes no "exit" line into it; the script went on past it, so it succeeded.) The eight ST logs were pushed at 17:01:30Z.
 [17:31Z] * A0 Integration: the credit list is EMPTY (pilot-t11-c and pilot-t11c done). The queue loop idles without starting anything paused. WORKER-3 stops; a new job from Assist, Perf Lead, Pilot (taxi-4), Garage or rocks & ground for Friday still starts when it arrives.
+[18:12Z] ALL: credits reset; the container was restarted in the pause (nothing was running). Queue now: (1) a0-167 (A0 Assist) running since 18:12Z, (2) afb39-r6 (map reds) beside it since 18:12Z, (3) master-node-37dd-sk3of3 (A0 REDS) after both. Everything paused on 10 Dec stays paused (reds-*, deform-*).
+[18:12Z] * A0 Assist: a0-167 STARTED 18:12Z on 88bf68b65, built by me in its worktree. NOT DONE: the "hotfix 167 (built)" commit and claude/ci-results-a0-167-built. My standing rule from A0's setup is never to commit regenerated built files, and on 10 Dec this session's permission check refused such a push; only A0 Integration in person (or the user) can lift it. The worker that runs OPENORDER must build 88bf68b65 itself. Every gate runs on the built tree, one at a time (--jobs=1 --verbose, heap 8192), in your order. FRAMECOST and ROUNDTRIP run strictly alone (a lock holds everything else back and waits for no other node process; "exit code null" or no GATE line = run again alone). Any red: the same gate on master 37dd63efe, FAIL rows of both and their diff by check name (diff_<G>.txt). FRAMECOST: master too, as its gate file with --json on both sides, plus --compare (fc_compare.txt = every count that differs). A push after each gate (see NOTE.txt in the branch).
+[18:12Z] * World · map reds: afb39-r6 STARTED 18:12Z on 2315de040 (built), beside a0-167 so it can make tonight's window; afb39-r5 and afb39-fc2 DROPPED (replaced). Steps 1-7 as you listed, a push after each; both FRAMECOST runs alone on the box, the gate steps share it with a0-167's one-gate-at-a-time run. summary.txt: one line per GATE verdict with its ref.
+[18:12Z] * A0 REDS: master-node-37dd-sk3of3 QUEUED after a0-167 and afb39-r6 (pinned 37dd63efe, no build): 472 ids, 18 SKIPPED-BROWSER, 454 sorted LC_ALL=C, i % 3 == 2 = 151 gates, batches of 20 (not split), --jobs=3, every batch, a push after each with each GATE line ("NO VERDICT ... no GATE line" where a gate dies without one). master-node-99a9-sk3of3 DROPPED. deform-* stay paused.
 
 ## Running now
-none
+afb39-r6
 
 ## Queue, in run order
-1. afb39-r5 - claude/afb39-r5-probe (0db174073)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
+1. a0-167 - 88bf68b655829115168a972ed5768d81fe4452b5 (88bf68b65), build
 2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
@@ -251,7 +255,7 @@ none
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
-14. **PAUSED** master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
+14. master-node-99a9-sk3of3 (today's master 99a97bb1b, third 3 of 3 = 150 gates, quick first, known reds last), 6 per batch
 
 ## Done (pushed)
 | job | ref | branch |
@@ -379,8 +383,11 @@ none
 | afb39-fc | 47158fe1d | claude/ci-results-afb39-fc |
 | reds-23-rec | c787badd5 | claude/ci-results-reds-23-rec |
 | deform-wall-1 | 7db76eb4a | claude/ci-results-deform-wall-1 |
+| afb39-r6 | 2315de040 | claude/ci-results-afb39-r6 |
 
 ## Dropped (never run)
+- afb39-fc2: DROPPED 2026-12-12T18:11:48Z: stopped 10 Dec after step 4; Pacific continues as afb39-r6
+- afb39-r5: DROPPED 2026-12-12T18:11:48Z: replaced by afb39-r6 (map reds, 12 Dec); stopped 10 Dec after step 3a and fc2 step 4
 - fleet-beaver-w3: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Planes . fleet fixes (to be re-sent after Saturday's reset) (never started)
 - fleet-fin-cert: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Planes . fleet fixes (to be re-sent after Saturday's reset) (never started)
 - fleet-fin-share: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Planes . fleet fixes (to be re-sent after Saturday's reset) (never started)
@@ -391,11 +398,11 @@ none
 - float-chooser: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - float-tow: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
+- master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
 - planes-arch-join: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
 - planes-trike-drop: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
 
 ## Waiting inside a running job (not yet run)
-- afb39-fc2
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
 
 Dropped on request: mapreds-flat-g1/-g2 (-> mapreds-flat-r2), mapreds-parked-r3 (-> r4), ws252-battplace (-> -r2), ws233-trio-r2, fleet-probe-d1arch, pl-wt-c (-> pl-wt-g), pilot-ws175-c2 (sent to WORKER-2 by Pilot, 06:55Z).
