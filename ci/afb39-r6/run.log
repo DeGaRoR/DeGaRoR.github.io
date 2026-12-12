@@ -754,3 +754,211 @@ wall            1357.1 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### step 3: cd /workspace/wt-afb39-r6 && node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=PAVEXACT,AFB0220,ANIMALS,LIFE,WORLD,SCENERYED,PARKED
+[run_gates] 0/7 jobs done · running PARKED 30 s, AFB0220 30 s
+[run_gates] 0/7 jobs done · running PARKED 60 s, AFB0220 60 s
+[run_gates] 0/7 jobs done · running PARKED 90 s, AFB0220 90 s
+[run_gates] 0/7 jobs done · running PARKED 120 s, AFB0220 120 s
+[run_gates] 0/7 jobs done · running PARKED 150 s, AFB0220 150 s
+[run_gates] 0/7 jobs done · running PARKED 180 s, AFB0220 180 s
+[run_gates] 0/7 jobs done · running PARKED 210 s, AFB0220 210 s
+[run_gates] 0/7 jobs done · running PARKED 240 s, AFB0220 240 s
+[run_gates] 0/7 jobs done · running PARKED 270 s, AFB0220 270 s
+[run_gates] 0/7 jobs done · running PARKED 300 s, AFB0220 300 s
+[run_gates] 0/7 jobs done · running PARKED 330 s, AFB0220 330 s
+[run_gates] 0/7 jobs done · running PARKED 360 s, AFB0220 360 s
+[run_gates] 0/7 jobs done · running PARKED 390 s, AFB0220 390 s
+[run_gates] 0/7 jobs done · running PARKED 420 s, AFB0220 420 s
+[run_gates] 1/7 jobs done · running AFB0220 450 s, PAVEXACT 9 s
+[run_gates] 1/7 jobs done · running AFB0220 480 s, PAVEXACT 39 s
+[run_gates] 1/7 jobs done · running AFB0220 510 s, PAVEXACT 69 s
+[run_gates] 1/7 jobs done · running AFB0220 540 s, PAVEXACT 99 s
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+[run_gates] 3/7 jobs done · running PAVEXACT 129 s, SCENERYED 27 s
+[run_gates] 3/7 jobs done · running PAVEXACT 159 s, SCENERYED 57 s
+[run_gates] 5/7 jobs done · running PAVEXACT 189 s, WORLD 15 s
+[run_gates] 6/7 jobs done · running PAVEXACT 219 s
+[run_gates] 6/7 jobs done · running PAVEXACT 249 s
+[run_gates] 6/7 jobs done · running PAVEXACT 279 s
+[run_gates] 6/7 jobs done · running PAVEXACT 309 s
+[run_gates] 6/7 jobs done · running PAVEXACT 339 s
+[run_gates] 6/7 jobs done · running PAVEXACT 369 s
+[run_gates] 6/7 jobs done · running PAVEXACT 399 s
+[run_gates] 6/7 jobs done · running PAVEXACT 430 s
+[run_gates] 6/7 jobs done · running PAVEXACT 460 s
+[run_gates] 6/7 jobs done · running PAVEXACT 490 s
+[run_gates] 6/7 jobs done · running PAVEXACT 520 s
+=== PAVEXACT ===
+GATE PAVEXACT - build 94898251b0c6; old: polygon bound false, height reuse false | new: true, true
+  family           meshes    vertices   triangles   digest old         digest new
+  far terrain          16      571428     1078272   ef161d34a2df4d04   ef161d34a2df4d04
+  pave                 16      688484     1336164   bd934413f95a8884   bd934413f95a8884
+  pavement             26     1264773     2507370   89fad5ee423b8d32   89fad5ee423b8d32
+  poles               219      413196      762520   c85d3bbd390ba96b   c85d3bbd390ba96b
+  premises:patch     1241     6402480    11689136   9076965b28fb97dd   9076965b28fb97dd
+  rail                 93     2347068      782356   bd8e15c05f87f911   bd8e15c05f87f911
+  road                 49     2363311     4571856   608b5ad566803a00   608b5ad566803a00
+  the world step by family, node ms (old -> new): strips 52833 -> 44019, patch 32454 -> 27184, roads 25559 -> 22615, paved 8696 -> 7037, other 23187 -> 22334
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506701,"enabled":false} / {"checks":17506644,"rejected":12628553,"exact":4878148,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 694 -> 754, during the strips 694 -> 754, typed arrays 2708 -> 2708
+GATE PAVEXACT: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 148 ms; 25000 cover / surface / tree samples 120 ms (the walk 13973 ms); the drag's edit 76 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 118 ms, traffic changed 65 ms, a point dragged 36 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 218 ms (editor + the composition a rebuild runs); road keys 36 ms for 130 roads
+     15 the user's scenery_user_jolene_afb39.json shipped: 130 roads in the save; the removals the save makes and the user has not confirmed (kept): m_turn_r39
+     16 the lone road's patch (the town off): 2905 -> 1990 chunks of 64 m (1.00 M fewer 2 m samples); 575 of 1215 segments lone
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 187 ms, with the town 3823 ms; load 267, select 25, roadDrag 199, areaDrag 181, siteDrag 188, objectDrag 0, traffic 151, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (9.3 s)
+  ! 20b ...and with Metlakatla put back under 2500 ms (3823 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (94898251b0c6): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 323338 tris under the Cub, 323338 under the metal Cessna; geometry f2b028710f5cb143 / f2b028710f5cb143, atlas d2b0981b81811951 / d2b0981b81811951 (52 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas 0999cb77178e82e5 / 0999cb77178e82e5 (43 s)
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+=== AFB0220 ===
+1. the splice
+  FAIL the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: STALE: island_jolene.json - run tools/afb0220_splice.py)
+2. the runways
+  ok   w2 is the central band: 15 m wide, band 1.5 m, falloff 8 m - the manifest's fieldPatch is the fixture's
+  ok   the rough lane runs beside it, parallel, 0.75 m between their boxes, on the east (v -17.25)
+  ok   the lane is 1000 m (u 330-1330), inside the band's length, its ends clear of 13/31 and the turnaround
+  ok   its bumps are on: micro chaos 0.55 (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look gravel, surface 6 GRAVEL, pav.wet 0 - the user 29 Nov: "plain bumpy gravel")
+  ok   the manifest's fieldPatch is the fixture's lane (look, surface, pav) - a re-ship of the user's save keeps the gravel
+  ok   the clean concrete core is 3.05-4.97 m across (3-5 m, the user's) at 340 stations, a paved polygon (its crisp chipped edge)
+  ok   the rest of the old band crumbles: 48 dirt segments 19.7-20.3 m across inside the 15 m band (its torn edge over the band's own)
+  ok   issues() names neither w2 nor any xw_ entry (0 issues on the record)
+  ok   the band is one straight strip 1757.8 m long (the spot landing, the drag race): no terraform of the part on it
+3. the clearances
+  ok   no object on the band or the lane (1 m margin): 79 objects
+  ok   nothing over 0.5 m tall within 18 m of the centreline (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare)
+  ok   10 objects past the strip's ends, every one a young tree on the turnaround 28 m+ off the extended centreline, 5.5 m at most (5.2 m the tallest)
+4. the assets
+  ok   39 props, every key a baked prop (12 keys)
+  ok   1 generated prop(s) in the record (gen:winch): every key one the page builds, its generator on disk
+  ok   every prop over 2 000 triangles has its LODs (the _l1.. rungs)
+  ok   40 tree-system pieces, every key the tree pack's and of its role's kind (21 ground pieces: fallen trees, stumps, the lodge, boulders)
+  ok   every species the vegetation areas plant is a tree-pack collection (4 areas)
+  ok   no tree is a prop: every tree, log and stump goes through the tree system
+  ok   2 poles, every one a trunk too (`trunk: true`, TREE_HITS.pole: the beams meet it - the nodes alone miss a 0.3 m pole)
+5. the ground (the island composed in node)
+  ok   the lane's centreline lies on the band's at its five profile points (-0 / 0 / 0 / -0 / 0 mm)
+  ok   the lane is dry along its centreline; the band is dry but 9 station(s) at its north end (LOOKS 2's declared pond: u 1525-1735)
+  ok   every prop stands on dry ground (39)
+  ok   the beaver lodge stands in the DEM's own pond, back beside the band now its grade stops 8 m out (u 1440)
+6. the props collide (their own triangles, 0.5 m columns, an OBSTACLES registry)
+  ok   39 props registered from 12 shapes: a point at mid-height inside each is pushed out
+  ok   a point 2 m clear of each prop's box touches nothing
+7. the ground pieces collide (TREE_HITS.lying, the game's own registration)
+  ok   21 ground pieces as 223 cylinders: each is hit at its middle
+  ok   a point 1 m past each piece's end, or 0.3 m over its top, is clear
+  ok   a fallen tree lies along its length: xw_t_blow5 14.3 m of chain in 32 cylinders (a trunk's upright cylinder would be a post at its middle)
+8. the solver meets them (the stock build, a flat world at 28 m)
+  ok   with nothing there the aeroplane rolls through the place (85.6 m)
+  ok   taxied at a fallen trunk lying across its track (TREE_HITS): 32472 contacts (beam-trunk + node-obstacle), stopped (the CG to 35.8 m of 40)
+  ok   taxied at the slide's boulder group (TREE_HITS): 644 contacts (beam-trunk + node-obstacle), stopped (the CG to 37.0 m of 40), 2 members broken, a crash (a fus member broke)
+  ok   taxied at the trailer camp's crashed car (OBSTACLES, its own 0.5 m columns): 22 contacts (beam-trunk + node-obstacle), stopped (the CG to 39.7 m of 40), 1 members broken, a crash (a fus member broke)
+     (the pole as a prop alone: 14 contacts, the CG to 47.9 m)
+  ok   taxied with its wing past the dead power line's pole, 3.5 m off the track: 3224 contacts, the aeroplane slews round it, the CG 3.6 m past its line - as a prop alone 14 contacts and 7.9 m past (free: 45.6)
+9. the cost (static: what the part draws; FRAMECOST measures the frame on a GPU)
+     props 39 (12 keys, 133738 triangles at full detail, 20 instanced batches); tree-system pieces 40 (60183 triangles; the ground pieces 9 cells, 18 batches)
+  ok   the part's full-detail triangles 193921 <= 260 000 (the record's budget 400 000; every heavy prop drops to its LODs past its band)
+  ok   its batches 38 <= 90, its prop keys 12 <= 20 (a few strong pieces, repeated: drums, tyres, fences, poles instanced)
+  ok   the planting: 20.3 ha of scrub and wood, ~2926 trees by density - the forest fill's own instanced rungs and impostors, not a draw each
+  ok   the island composes in 7.9 s in node with the part (the premises cook carries it in play)
+10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)
+  ok   the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED; the CG 0.34 m across, 52 m along from xw_rough's centre - ON xw_rough; none crashed, 0 members broken)
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.61 m, 279 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 1 failed
+GATE AFB0220: FAIL (1 of 40)
+(exit code 1)
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+PASS 2 masts stood (a settlement and a field)
+PASS every mast 25 m off the apron
+PASS every mast out of the runway's funnel (150 m either side, 150 m past the ends)
+PASS the masts 700 m apart (300 m between a field mast and a settlement mast)
+PASS life off: nothing stands
+PASS people at 0: none of it
+PASS clutter at 0: none of it
+PASS rubbish at 0: none of it
+PASS antennas at 0: none of it
+PASS small at 0: none of it
+PASS more clutter asked, more stood (11 -> 32)
+PASS one stream a law: switching the clutter and the rubbish off moves no antenna
+PASS traffic on a road left without (0.80/km), none on a taxiway, the record's own where it gave one
+PASS life off: no traffic of its own
+PASS a zone with `life: false`: nothing stands in it (0)
+PASS a quiet zone (people only): only people in it (people)
+PASS switching the field's mast off moves no other mast
+PASS the field's mast: stood by default (1), none with the site's `antennas: 0` (0) or the runway's `life: false` (0, 0 in its box)
+PASS a road with `cars: 0, traffic: 0`: no car parked on it, no traffic
+PASS the overrides gone, the life is back
+PASS houses landing one at a time: 4 parts stood, no whole stand (0), the whole stand's items (54 vs 54)
+PASS a house taken down takes its part (54 -> 50), the rest the whole stand's without it
+PASS an eye in the street draws 25 items (2 draws)
+PASS in a handful of draws (2; the scans have no bytes here, the pieces are one or two)
+PASS nothing drawn past its last distance (25 drawn, 20 past their cut)
+PASS an eye 50 km off draws nothing (0)
+PASS a shorter draw distance draws less (25 -> 10)
+PASS dispose takes the life out of the scene
+PASS the premises renderer makes the life
+PASS its tick ticks it
+PASS each house keeps its generator's report (HOUSES[].built)
+PASS the traffic asks it for a road the record left without
+PASS a rebuild hands it the record's life block
+PASS a house landing stands its own life part (TOWN-200: LIFE.built, not a whole re-stand)
+PASS the world editor has the LIFE section: its tab, the palette drawer's dispatch to lifeRows, and its rows (on / off, draw distance, a slider a kind)
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 1247 ms (1.25 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+ANIMALS   PASS     2.6 s
+PAVEXACT  PASS   548.9 s
+SCENERYED FAIL    72.1 s
+PARKED    FAIL   441.3 s
+AFB0220   FAIL   540.9 s
+LIFE      PASS     0.3 s
+WORLD     PASS    24.6 s
+total           1630.7 s
+wall             990.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
