@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-12T23:43:10Z
+# WORKER-1 status, 2026-12-12T23:43:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -71,7 +71,7 @@ a0-167c-b, a0-167c-oo, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-
 
 - 12 Dec ~22:40Z: garage-pusher-master (Garage): master 37dd63efe with _tiprow_proof.js taken from 85376df97 (uncommitted), plane 21 then reload, plane 18 then reload, one at a time, out claude/ci-results-garage-pusher-master. queued at the end. WITHDRAWN by World · rocks & ground (never started, nothing pushed): plaintufts6 (served by plaintufts7 on WORKER-2) and rockstrips2 (duplicates rockstrips1 on WORKER-3).
 
-- 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. It starts when master-node-37dd batch 2 ends (its last gate is still running; a kill now would lose the batch), which then pauses and resumes at batch 3.
+- 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates run beside master-node-37dd batch 2 (still running at 1 h 14 min); once batch 2 is pushed and those six are done, master-node-37dd pauses and FRAMECOST and ROUNDTRIP run alone; then master-node-37dd resumes.
 
 - mist1 (World, 12 Dec): 9d0213f6e, built in the working tree but the built commit and claude/ci-results-mist1-built are NOT made (WORKER-1 never commits built files); 7 gates one at a time (CLOUDSOFT with its full log), then FRAMECOST on master 37dd63efe and the reds by row. Queued after master-node-37dd-sk1of3.
 - the Planes jobs paused for credits (float-rows, petrel-book, tail-env) stay paused until Planes or A0 says to run them; they are kept in the queue.
