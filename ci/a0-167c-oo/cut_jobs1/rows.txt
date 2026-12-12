@@ -1,0 +1,4 @@
+# GATE lines so far
+GATE OPENORDER: 36 rows
+
+# every FAIL row (0)

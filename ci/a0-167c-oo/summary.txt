@@ -1,3 +1,15 @@
-OPENORDER CUT | [spawn error] ETIMEDOUT after 1800000 ms
-BATTERY: FAIL — never deliver red.
-=== CMD exit=1 2026-12-12T20:03:30Z
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-12T20:05:24Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1d_a0-167c-oo.restore.sh
+=== CMD 2026-12-12T20:05:24Z: cd flyDiy && { s=$(date +%s); timeout 2400 node --max-old-space-size=8192 tools/_openorder_check.js --shard=0/4 --verbose > ../ci/a0-167c-oo/shard0.log 2>&1; e=$?; echo "shard 0/4 exit $e after $(( $(date +%s) - s )) s" | tee -a ../ci/a0-167c-oo/shard0.log ../ci/a0-167c-oo/shards.txt; grep -E '^(GATE|SHARD)' ../ci/a0-167c-oo/shard0.log; cd .. && cat ci/a0-167c-oo/shard[0-3].log > ci/a0-167c-oo/all_shards.log && node /tmp/claude-0/s/347597138356/scratchpad/q/d1_a0-167c-oo.rows.js ci/a0-167c-oo/all_shards.log > ci/a0-167c-oo/rows.txt; cat ci/a0-167c-oo/rows.txt; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh a0-167c-oo >/dev/null 2>&1; exit $e; }
+GATE OPENORDER [shard 0/4]: 36 rows
+GATE OPENORDER: FAIL (3)
+GATE OPENORDER [shard 0/4]: 36 rows
+GATE OPENORDER: FAIL (3)
+FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+FAIL 1 Piper Cub: the same after the page's own and after Jodel D112 - spec 1, errors 0, notes 0, drawn 0 differ
+
+# parsed table (ID STATUS | first failing line)
+OPENORDER FAIL (direct) (3)
+OPENORDER FAIL (direct) (3)
+=== CMD exit=0 2026-12-12T20:05:24Z
