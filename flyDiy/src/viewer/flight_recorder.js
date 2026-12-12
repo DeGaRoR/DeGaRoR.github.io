@@ -636,7 +636,8 @@
       // LOG-CENSUS (A0 12 Dec, the user: "update the logging method"): WHOSE ARE THE DRAWS. Every 10 s one whole frame's draws
       // are counted per owner (program_id.js ownersOf - the material's owner, as the program rows name it; else the object's
       // named parents), the shadow pass apart, with the geometry and texture bytes those draws hold (each counted once per
-      // census). One 'census' event: { main: [[owner, draws, triangles, geoKB, texKB]] (the top 24 by triangles), shadow:
+      // census). One 'census' event: { main: [[pass, owner, draws, triangles, geoKB, texKB]] (the top 30 by triangles; pass = the
+      // render target: 'screen', its texture's name, else 'rt WxH'), passes: { pass: [draws, triangles, w, h, msaa] }, shadow:
       // [[owner, draws, triangles]] (the top 12), tot: {...}, mem: renderer.info.memory, progs }. ?reccensus=0 turns it off.
       // The cost: one Map add a draw on the census frame only (no GL call, no scene walk).
       try {
@@ -659,7 +660,8 @@
           const flush = () => {
             const top = (m, n, f) => Array.from(m.entries()).sort((a, b) => b[1][1] - a[1][1]).slice(0, n).map(([k, v]) => [k].concat(f(v)));
             const M = renderer.info && renderer.info.memory;
-            event('census', cen.t0, null, { main: top(cen.main, 24, v => [v[0], Math.round(v[1]), Math.round(v[2] / 1024), Math.round(v[3] / 1024)]),
+            event('census', cen.t0, null, { main: top(cen.main, 30, v => [v[0], Math.round(v[1]), Math.round(v[2] / 1024), Math.round(v[3] / 1024)]).map(r => r[0].split(' | ').concat(r.slice(1))),
+              passes: Object.fromEntries(Array.from(cen.pass.entries()).map(([k, v]) => [k, [v[0], Math.round(v[1]), v[2], v[3], v[4]]])),
               shadow: top(cen.sh, 12, v => [v[0], Math.round(v[1])]),
               tot: { draws: cen.d, tris: Math.round(cen.tr), shDraws: cen.sd, shTris: Math.round(cen.st), geoMB: +(cen.gb / 1048576).toFixed(1), texMB: +(cen.tb / 1048576).toFixed(1) },
               mem: M ? { geometries: M.geometries, textures: M.textures } : null, progs: renderer.info && renderer.info.programs ? renderer.info.programs.length : null });
@@ -668,7 +670,7 @@
           renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
             try {
               if (cen && cen.f !== fi) flush();
-              if (!cen && open && clock() - cenAt >= 10000) { cenAt = clock(); cen = { f: fi, t0: cenAt, main: new Map(), sh: new Map(), geo: new Set(), tex: new Set(), d: 0, tr: 0, sd: 0, st: 0, gb: 0, tb: 0 }; }
+              if (!cen && open && clock() - cenAt >= 10000) { cenAt = clock(); cen = { f: fi, t0: cenAt, main: new Map(), sh: new Map(), pass: new Map(), geo: new Set(), tex: new Set(), d: 0, tr: 0, sd: 0, st: 0, gb: 0, tb: 0 }; }
               if (cen && geometry && object) {
                 const g = geometry, pos = g.attributes && g.attributes.position;
                 let n = g.index ? g.index.count : (pos ? pos.count : 0);
@@ -678,12 +680,15 @@
                 const ow = (OWN && material && OWN(material)[0]) || nameOf(object);
                 if (inSh) { const r = cen.sh.get(ow) || [0, 0]; r[0]++; r[1] += tr; cen.sh.set(ow, r); cen.sd++; cen.st += tr; }
                 else {
-                  const r = cen.main.get(ow) || [0, 0, 0, 0]; r[0]++; r[1] += tr; cen.d++; cen.tr += tr;
+                  const rt = renderer.getRenderTarget ? renderer.getRenderTarget() : null;
+                  const pn = !rt ? 'screen' : ((rt.texture && rt.texture.name) || 'rt ' + rt.width + 'x' + rt.height);
+                  const pr = cen.pass.get(pn) || [0, 0, rt ? rt.width : 0, rt ? rt.height : 0, rt ? (rt.samples || 0) : 0]; pr[0]++; pr[1] += tr; cen.pass.set(pn, pr);
+                  const mk = pn + ' | ' + ow, r = cen.main.get(mk) || [0, 0, 0, 0]; r[0]++; r[1] += tr; cen.d++; cen.tr += tr;
                   if (!cen.geo.has(g)) { cen.geo.add(g); let b = g.index && g.index.array ? g.index.array.byteLength : 0; for (const k in g.attributes) { const a = g.attributes[k]; b += a && a.array ? a.array.byteLength : 0; } r[2] += b; cen.gb += b; }
                   if (material) { let b = 0; for (const k of TEXK) b += texBytes(material[k]);
                     const U = material.uniforms; if (U) for (const k in U) { const v = U[k] && U[k].value; if (v && v.isTexture) b += texBytes(v); }
                     r[3] += b; cen.tb += b; }
-                  cen.main.set(ow, r);
+                  cen.main.set(mk, r);
                 }
               }
             } catch (e) { cen = null; }

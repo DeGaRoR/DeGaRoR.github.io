@@ -472,19 +472,20 @@ function session(script) {
   const geo = n => ({ index: null, attributes: { position: { count: n, array: new Float32Array(n * 3) } }, drawRange: { start: 0, count: Infinity } });
   const gA = geo(3000), gB = geo(300), mA = { map: tex }, mB = {};
   const oA = { isMesh: true, name: 'runway', parent: null }, oB = { isMesh: true, isInstancedMesh: true, count: 10, name: 'house7', parent: { name: 'town', parent: null } };
-  const rend = { info: { render: { calls: 0, triangles: 0 }, memory: { geometries: 2, textures: 1 }, programs: [] }, getContext: () => null,
+  let RT = null;
+  const rend = { getRenderTarget: () => RT, info: { render: { calls: 0, triangles: 0 }, memory: { geometries: 2, textures: 1 }, programs: [] }, getContext: () => null,
     renderBufferDirect() {}, shadowMap: { render() { rend.renderBufferDirect(null, null, gB, mB, oB, null); } },
-    render() { this.shadowMap.render(); this.renderBufferDirect(null, null, gA, mA, oA, null); this.renderBufferDirect(null, null, gA, mA, oA, null); this.renderBufferDirect(null, null, gB, mB, oB, null); } };
+    render() { this.shadowMap.render(); this.renderBufferDirect(null, null, gA, mA, oA, null); this.renderBufferDirect(null, null, gA, mA, oA, null); RT = { width: 512, height: 256, samples: 0, texture: { name: 'water mirror' } }; this.renderBufferDirect(null, null, gB, mB, oB, null); RT = null; } };
   R.attach(rend, { frame(P) { P.garage = false; P.running = true; P.held = false; P.manual = false; P.cam = 'chase'; P.phase = 'CLIMB'; P.spd = 40; P.vs = 0; P.agl = 100; flightFields(P); } });
   let ts = 90000;
   for (let i = 0; i < 4; i++) { ts += (i === 1 ? 2000 : 11000); clock.t = ts; R.begin(ts, { steps: 1 }); rend.render('scene', 'cam'); clock.t += 1; R.end(true, null); }
   const C = R.events.filter(e => e[1] === 'census');
-  const d = C.length ? C[0][3] : null, run = d && d.main.find(r => r[0] === 'runway'), town = d && d.main.find(r => r[0] === 'town/house'), sh = d && d.shadow.find(r => r[0] === 'town/house');
+  const d = C.length ? C[0][3] : null, run = d && d.main.find(r => r[0] === 'screen' && r[1] === 'runway'), town = d && d.main.find(r => r[0] === 'water mirror' && r[1] === 'town/house'), sh = d && d.shadow.find(r => r[0] === 'town/house');
   verdict(C.length === 2, `CENSUS one event per 10 s, not per frame (${C.length} for 4 frames over 35 s, two within 2 s)`);
-  verdict(!!run && run[1] === 2 && run[2] === 2000 && run[3] === 35 && run[4] === 256,
+  verdict(!!run && run[2] === 2 && run[3] === 2000 && run[4] === 35 && run[5] === 256,
     `CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ${JSON.stringify(run)}; want 2 draws, 2000 tris, 35 KB, 256 KB)`);
-  verdict(!!town && town[2] === 1000 && !!sh && sh[1] === 1 && sh[2] === 1000 && d.tot.draws === 3 && d.tot.shDraws === 1,
-    `CENSUS instances multiply the triangles; the shadow pass counted apart (town ${JSON.stringify(town)}, shadow ${JSON.stringify(sh)}, tot ${d && JSON.stringify(d.tot)})`);
+  verdict(!!town && town[3] === 1000 && d.passes['water mirror'] && d.passes['water mirror'][0] === 1 && d.passes['water mirror'][2] === 512 && d.passes.screen[0] === 2 && !!sh && sh[1] === 1 && sh[2] === 1000 && d.tot.draws === 3 && d.tot.shDraws === 1,
+    `CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes ${d && JSON.stringify(d.passes)}, town ${JSON.stringify(town)}, shadow ${JSON.stringify(sh)}, tot ${d && JSON.stringify(d.tot)})`);
 }
 
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));
