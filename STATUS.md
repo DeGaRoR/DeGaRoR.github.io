@@ -62,7 +62,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | glloss6 | 12:12 | dropped |  |
 | fleet-hand | 11:50 | dropped |  |
 | perf-blocks-4 steps 3-4 | 14:41 | stopped |  |
-| fleet-page-1 | 14:41 | stopped | fleet-page-1: NO VERDICT - HUNG after 'offered:caravan press Generate: ok' (12:43Z), killed at 15:11:01Z; no page_card.json |
+| fleet-page-1 | 14:41 | stopped |  |
 | fleet-power-1 | 11:47 | dropped |  |
 | fleet-stand-1 | 11:36 | dropped |  |
 | fleet-power-node | 11:44 | end | _scratch_page_power.js --node exit 0 (a scratch script, no GATE line); complete: 'done' seen |
