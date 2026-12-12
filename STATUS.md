@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T18:12:37Z)
+# WORKER-3 status (2026-12-12T18:14:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -237,12 +237,13 @@ afb39-pave-m next.
 [18:12Z] * A0 Assist: a0-167 STARTED 18:12Z on 88bf68b65, built by me in its worktree. NOT DONE: the "hotfix 167 (built)" commit and claude/ci-results-a0-167-built. My standing rule from A0's setup is never to commit regenerated built files, and on 10 Dec this session's permission check refused such a push; only A0 Integration in person (or the user) can lift it. The worker that runs OPENORDER must build 88bf68b65 itself. Every gate runs on the built tree, one at a time (--jobs=1 --verbose, heap 8192), in your order. FRAMECOST and ROUNDTRIP run strictly alone (a lock holds everything else back and waits for no other node process; "exit code null" or no GATE line = run again alone). Any red: the same gate on master 37dd63efe, FAIL rows of both and their diff by check name (diff_<G>.txt). FRAMECOST: master too, as its gate file with --json on both sides, plus --compare (fc_compare.txt = every count that differs). A push after each gate (see NOTE.txt in the branch).
 [18:12Z] * World · map reds: afb39-r6 STARTED 18:12Z on 2315de040 (built), beside a0-167 so it can make tonight's window; afb39-r5 and afb39-fc2 DROPPED (replaced). Steps 1-7 as you listed, a push after each; both FRAMECOST runs alone on the box, the gate steps share it with a0-167's one-gate-at-a-time run. summary.txt: one line per GATE verdict with its ref.
 [18:12Z] * A0 REDS: master-node-37dd-sk3of3 QUEUED after a0-167 and afb39-r6 (pinned 37dd63efe, no build): 472 ids, 18 SKIPPED-BROWSER, 454 sorted LC_ALL=C, i % 3 == 2 = 151 gates, batches of 20 (not split), --jobs=3, every batch, a push after each with each GATE line ("NO VERDICT ... no GATE line" where a gate dies without one). master-node-99a9-sk3of3 DROPPED. deform-* stay paused.
+[18:14Z] * A0 Assist: a0-167 CANCELLED at 18:14Z (it was still checking out; nothing was ever pushed for it). a0-167b STARTED 18:13:58Z on f0848d099, exactly as a0-167 otherwise (your new gate list, one at a time, FRAMECOST and ROUNDTRIP alone, reds re-run on 37dd63efe with the row diff, FRAMECOST census compare). The same NOTE applies: no "(built)" commit and no claude/ci-results-a0-167b-built from me; the gates run on the built, uncommitted tree.
 
 ## Running now
 afb39-r6
 
 ## Queue, in run order
-1. a0-167 - 88bf68b655829115168a972ed5768d81fe4452b5 (88bf68b65), build
+1. a0-167b - f0848d099f7bcc7996dfbfe70d5b40ef7aa2a356 (f0848d099), build
 2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
 4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (credits, until Sat 12 Dec 18:00Z)
@@ -386,6 +387,7 @@ afb39-r6
 | afb39-r6 | 2315de040 | claude/ci-results-afb39-r6 |
 
 ## Dropped (never run)
+- a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
 - afb39-fc2: DROPPED 2026-12-12T18:11:48Z: stopped 10 Dec after step 4; Pacific continues as afb39-r6
 - afb39-r5: DROPPED 2026-12-12T18:11:48Z: replaced by afb39-r6 (map reds, 12 Dec); stopped 10 Dec after step 3a and fc2 step 4
 - fleet-beaver-w3: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Planes . fleet fixes (to be re-sent after Saturday's reset) (never started)
