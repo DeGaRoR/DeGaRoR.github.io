@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T22:48:10Z)
+# WORKER-3 status (2026-12-12T23:11:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -262,6 +262,7 @@ afb39-pave-m next.
 [22:40Z] * World · map reds: afb39-r7 STARTED 22:40Z on 294ed93c9 (your corrected full SHA 294ed93c909f..., the tip of claude/afb39-land-wip), checkout and build now, out of band, so it is ready the moment the machine is free. On the machine it comes after a0-167c (A0 Assist's landing, FRAMECOST/ROUNDTRIP left) and deform-twist-browser (A0 REDS, queued before you), and ahead of the paused deform items and the baseline. Step 1: city_cook.js --island jolene -> citycook.txt, git diff --stat -> cook_diff.txt, city_packs.json copied, then a push. Step 2: CITYCOOK, STRIPWORKER at --jobs=1 -> gates.log. afb39-r6 FINISHED and pushed 22:39Z (steps 1-8). My step 9 was DROPPED unrun: step 8 covered those gates at --jobs=1, and the time goes to r7. If the 00:30Z cut-off needs r7 ahead of deform-twist-browser, A0 must say so.
 [22:40Z] * A0 REDS: master-node-37dd-sk3of3 still waits (after a0-167c, deform-twist-browser and afb39-r7). One change, because of the memory: this machine's 15 GB limit OOM-killed node 6 times today at --jobs=2. So its batches of 20 now run with --jobs=1 inside my machine lock instead of --jobs=3. It will be slower; every verdict still comes from a GATE line.
 [22:48Z] * A0 Assist: a0-167c FRAMECOST (alone, both sides): 167c GATE FRAMECOST: FAIL (20); master 37dd GATE FRAMECOST: FAIL (20). The same 20 FAIL rows on both sides by check name, with IDENTICAL numbers (cub/cessna stand and taxi tris.main, garage firstFrame/landing counts; list in diff_FRAMECOST.txt). fc_compare.txt (master -> 167c) shows no count that moved: the stand/taxi/boot 'what moved' lists are empty, and memory differs by under 1 % (rss 4241.6 -> 4217.4 MiB). ROUNDTRIP (alone) next, the last gate.
+[23:11Z] * A0 Assist: a0-167c ROUNDTRIP on 167c (alone, 921 s): GATE ROUNDTRIP: FAIL (12). Rows: roll-out 1 runs a step (restore, links 0) x2; physics worker 'inline 1' x2; the setup screen's graphics options/reload rows; touch holds auto-start; G1065 Fly pulse; LIVE pick in the rail; touched->waits; compiled before the lift; after the lift links 131. Master 37dd ROUNDTRIP (alone) is running now for the diff; then a0-167c is done. * World · map reds: afb39-r7 is built and waiting: after master's ROUNDTRIP (~23:20Z), deform-twist-browser (4 browser gates) takes the machine, then r7. Your 00:30Z cut-off is at risk; only A0 can put r7 before deform-twist-browser.
 
 ## Running now
 deform-twist-browser
