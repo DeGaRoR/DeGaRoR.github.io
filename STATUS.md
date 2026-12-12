@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-12 18:09Z
+# WORKER-2 status, 2026-12-12 18:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-sat-edges**, started 18:09Z: CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -25,6 +24,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-sat-edges | 18:31 | end | CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:; SIMWORKER-EDGES FAIL  FAIL flight 0 (roll-out) step 2 differs: p, v, CG (after event null) |
 | master-node-99a9-sk2of3 | 18:09 | dropped |  |
 | plaintufts5 | 18:09 | stopped | PART 1 build: 491de31e9 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json) |
 | pilot-t11-b | 18:09 | stopped |  |
