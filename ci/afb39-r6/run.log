@@ -1798,3 +1798,4 @@ wall            4632.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### framecost base: cd /workspace/wt-r6m && node --max-old-space-size=6000 flyDiy/tools/_framecost_check.js --json ci/afb39-r6/fc_base.json (alone)
+##### step 7: cd /workspace/wt-r6m && node flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=PREMCOOK,PREMRASTER,PATCHWORKER,STRIPWORKER,STRIPINC,AFB0220,SCENERYED,PARKED,TAKEOFF,LINEUP,CONTACT,TERRAINMATCH
