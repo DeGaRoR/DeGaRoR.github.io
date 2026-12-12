@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-12 19:25Z
+# WORKER-2 status, 2026-12-12 22:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **master-node-37dd-sk2of3**, started 18:31Z: ACCEPT PASS; AIDS PASS; ANIMOTION PASS; ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; ATMO PASS; AUDIOENG PASS; BAY PASS; BENCHREPORT PASS; BIPLANE PASS; BOOMBOX PASS; BRAKEDRAW PASS; BUILD PASS; CABINLAMP PASS; CARDDRAG PASS
+- **plaintufts7**, started 22:34Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -16,6 +17,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - PAUSED (kept, restartable): bench-sweep, float-listed, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
 - QUEUE (A0 REDS, after the credit reset): reds-sat-edges (CARDS, SIMWORKER-EDGES alone) -> reds-24-cards -> master-node-37dd-sk2of3 (151 gates, 8 batches; replaces master-node-99a9, dropped)
 - rw3 (World): queued after master-node-37dd-sk2of3 (jobs in the order received); STRIPWORKER,GFX,COMMITHYGIENE + a lone re-run of a STRIPWORKER child with no CHILD line
+- plaintufts7 (World · rocks & ground): part 1 (build, push claude/ci-results-plaintufts7-built) now in wt-m133; parts 2-3 (15 gates --jobs=2; 4 censuses + 2 compares, nothing beside) after master-node-37dd and rw3, with the queue held meanwhile
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
