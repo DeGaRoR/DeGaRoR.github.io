@@ -18,3 +18,4 @@ PART 2 gates on d82de8db5 (--jobs=2, as given):
 PART 3 (re-run 2026-12-12T23:01:17Z): the first attempt at 22:59Z failed instantly - the box restart changed the memory cgroup path, so the script's memory-report line hit an arithmetic error and aborted each census call before it ran; nothing was measured. Re-run alone with the right path.
 PART 3 censuses (each alone, nothing beside; from the repo root: node flyDiy/tools/_framecost_check.js --census <plane> > <name>.json):
   cub_ref.json (d82de8db5, --census cub): exit 0, 24340 bytes, ended 2026-12-12T23:04:15Z; OOM kills during it: 0
+  cub_master.json (37dd63efe, --census cub): exit 0, 24345 bytes, ended 2026-12-12T23:08:10Z; OOM kills during it: 0
