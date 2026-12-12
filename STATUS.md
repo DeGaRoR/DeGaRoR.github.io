@@ -1,16 +1,14 @@
-# WORKER-1 status, 2026-12-12T21:20:54Z
+# WORKER-1 status, 2026-12-12T21:37:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - master-node-37dd-sk1of3 since 21:16:14Z
-- last progress: [run_gates] 1/20 jobs done · running BETA 270 s, AFB0220 270 s, AUDIO 237 s
-- gate lines so far: 0
+- last progress: [run_gates] 19/20 jobs done · running APSMOOTH 497 s
+- gate lines so far: 15
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
-- deform-taxi-0  ref=3de9f0a94653330f2cca51451ca3444c38f5610d build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-ens-d56  ref=ea7d9ce8482b52d0cb5a956e854403f1d10680bf build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-d56-1  ref=4a43929842ac09348ec73ac257f7c6b7a547ca5f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -18,6 +16,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-twist-tc  ref=ecd7c12d840523d0d1260f05dd3fac1f54b2547f
+- deform-twist-scarself  ref=ecd7c12d840523d0d1260f05dd3fac1f54b2547f
 - mist1  ref=9d0213f6e3ef0dc44a06bfccbd49f7c508b33999 build
 - plaintufts6  ref=ac63e4258792b0443436245549b3a7fb58d29b4a build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -65,6 +65,8 @@ a0-167c-oo, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archae
 - garage-open-order-2 (Garage, for A0, due Fri 10:00 CET): 538637143, no build, no code change; 12 gates, the mutant, the 4 OPENORDER parts one at a time (8 GB each), then the step-1 reds on master 848483c98. Queued after pilot-t11-td.
 
 - 12 Dec, credits reset: a0-167c-oo (A0 Assist; replaces a0-167-oo and a0-167b-oo, neither started): OPENORDER on claude/a0-cand-167c-built ('hotfix 167 (built)' on 227d1c8e2, pushed from the box; I wait for it and do not build), out claude/ci-results-a0-167c-oo, its 4 shards one at a time (first run 19:33-20:03Z used --jobs=1, which shards nothing in this tree: all 36 rows in one process, cut at 1800 s after 32 rows, no verdict; kept in cut_jobs1/; re-running from 20:05Z as the gate file with --shard=i/4, master-node-37dd paused 90 s into batch 1 to let it go first), every FAIL row listed and flagged against the expected list; queued as soon as that branch appears (checked every minute until about 20:51Z). Then master-node-37dd-sk1of3 (A0 REDS for A0): 37dd63efe, no build, 154 gates of third 1 (460 node gates, 12 SKIPPED-BROWSER), 8 batches of 20, a push after each. Other REDS / deform / Planes jobs stay PAUSED.
+
+- 12 Dec 21:2xZ, A0 REDS for Deform (twist fix): deform-twist-tc (TREECRASH --jobs=2) and deform-twist-scarself (_dmg_scar_check.js --selftest) on ecd7c12d8 (WS-292 twist fix (built)), no build, whole logs; queued right after master-node-37dd-sk1of3, ahead of mist1 and plaintufts6. Dropped at REDS word: deform-taxi-0 and deform-ens-d56 (never started); other deform-* jobs stay paused.
 
 - mist1 (World, 12 Dec): 9d0213f6e, built in the working tree but the built commit and claude/ci-results-mist1-built are NOT made (WORKER-1 never commits built files); 7 gates one at a time (CLOUDSOFT with its full log), then FRAMECOST on master 37dd63efe and the reds by row. Queued after master-node-37dd-sk1of3.
 - the Planes jobs paused for credits (float-rows, petrel-book, tail-env) stay paused until Planes or A0 says to run them; they are kept in the queue.
