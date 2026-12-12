@@ -9395,7 +9395,7 @@
   // window.FLYDIY_GD: the rigs' and the gates' handle - get(), build(), roll({ scen, T }) a canned mud or dust run in the
   // page (the node mud_roll's loop on the aeroplane's own wheels), clear(), the costs.
   const GDX = { G: null, key: null, parkT: 0, mudT: 0, tMud: null, tFw: null, bMud: null, bFw: null, upT: 0, washT: 0, ver: -1,
-                lit: null, rainW: 0, ms: 0, msGrid: 0, msUp: 0, hits: 0, force: null };
+                lit: null, rainW: 0, ms: 0, msGrid: 0, msUp: 0, hits: 0, force: null, shed: false };
   const gdU = () => (window.AEROSKIN && window.AEROSKIN.aeroSharedU ? window.AEROSKIN.aeroSharedU(THREE) : null);
   function gdCell() {
     const G = window.GFX && window.GFX.get ? window.GFX.get() : null, t = (G && (G.build || G.preset)) || 'gamer';
@@ -9455,6 +9455,14 @@
     GDX.G = null; GDX.tMud = GDX.tFw = GDX.bMud = GDX.bFw = null; GDX.lit = null;
     if (U && U.tGdMud) { U.tGdMud.value = null; U.tGdFw.value = null; }
   }
+  // every cell clean again, on the grid and in the textures (nothing to do on a grid that never held any)
+  function gdWipe() {
+    const G = GDX.G;
+    if (!G || !(GDX.lit || G.dirty[3] >= G.dirty[0])) return;
+    GROUND_DEPOSIT.clear(G); GDX.lit = null;
+    G.dirty[0] = G.dirty[1] = G.dirty[2] = 0; G.dirty[3] = G.nx - 1; G.dirty[4] = G.ny - 1; G.dirty[5] = G.nz - 1;
+    gdUpload(); GDX.lit = null;
+  }
   // the dirty box smoothed and the bytes written (the box's z slabs, two cells either side: the blur's reach)
   function gdUpload() {
     const G = GDX.G, d = G.dirty, t0 = performance.now();
@@ -9478,7 +9486,11 @@
   function gdFrame(dt) {
     const U = gdU();
     if (!U || !U.uGdDim || typeof GROUND_DEPOSIT === 'undefined') return;
+    // the shed washes it, once a visit (the user, 10 Dec: the mud and the dust of the last flight were back on the next roll-out -
+    // an aeroplane nobody changed keeps its def, and only a new def started clean)
+    if (inGarage && !GDX.shed) { GDX.shed = true; mudCoat = 0; GDX.rainW = 0; gdWipe(); }
     if (inGarage || !sim || !def) { U.uGdDim.value.w = 0; return; }
+    GDX.shed = false;
     const t0 = performance.now();
     if (def !== GDX.key) { GDX.key = def; gdDispose(); GDX.parkT = GDX.mudT = 0; GDX.rainW = 0; }
     const v = sim.cgVel ? sim.cgVel() : [0, 0, 0], V = Math.hypot(v[0], v[1], v[2]);
@@ -9561,7 +9573,7 @@
     return { hits, mass: G.mass, dustMass: G.dustMass, coat: GROUND_DEPOSIT.total(G), ms: Math.round(performance.now() - t0), grid: [G.nx, G.ny, G.nz], msGrid: Math.round(GDX.msGrid) };
   }
   if (typeof window !== 'undefined') window.FLYDIY_GD = { get: () => GDX, build: () => gdBuild(), roll: o => gdRoll(o),
-    clear: () => { if (GDX.G) { GROUND_DEPOSIT.clear(GDX.G); GDX.lit = null; GDX.G.dirty[0] = 0; GDX.G.dirty[1] = 0; GDX.G.dirty[2] = 0; GDX.G.dirty[3] = GDX.G.nx - 1; GDX.G.dirty[4] = GDX.G.ny - 1; GDX.G.dirty[5] = GDX.G.nz - 1; gdUpload(); } },
+    clear: () => gdWipe(),
     rain: w => { GDX.rainW = Math.max(0, Math.min(1, +w || 0)); return GDX.rainW; },
     force: v => { GDX.force = v == null ? null : +v; return GDX.force; } };
   function syncFloats() {
