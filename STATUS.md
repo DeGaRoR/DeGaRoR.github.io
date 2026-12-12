@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-12T22:02:53Z
+# WORKER-1 status, 2026-12-12T22:02:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -66,6 +66,8 @@ a0-167c-oo, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archae
 - 12 Dec, credits reset: a0-167c-oo (A0 Assist; replaces a0-167-oo and a0-167b-oo, neither started): OPENORDER on claude/a0-cand-167c-built ('hotfix 167 (built)' on 227d1c8e2, pushed from the box; I wait for it and do not build), out claude/ci-results-a0-167c-oo, its 4 shards one at a time (first run 19:33-20:03Z used --jobs=1, which shards nothing in this tree: all 36 rows in one process, cut at 1800 s after 32 rows, no verdict; kept in cut_jobs1/; re-running from 20:05Z as the gate file with --shard=i/4, master-node-37dd paused 90 s into batch 1 to let it go first), every FAIL row listed and flagged against the expected list; queued as soon as that branch appears (checked every minute until about 20:51Z). Then master-node-37dd-sk1of3 (A0 REDS for A0): 37dd63efe, no build, 154 gates of third 1 (460 node gates, 12 SKIPPED-BROWSER), 8 batches of 20, a push after each. Other REDS / deform / Planes jobs stay PAUSED.
 
 - 12 Dec 21:2xZ, A0 REDS for Deform (twist fix): deform-twist-tc (TREECRASH --jobs=2) and deform-twist-scarself (_dmg_scar_check.js --selftest) on ecd7c12d8 (WS-292 twist fix (built)), no build, whole logs; queued right after master-node-37dd-sk1of3, ahead of mist1 and plaintufts6. Dropped at REDS word: deform-taxi-0 and deform-ens-d56 (never started); other deform-* jobs stay paused.
+
+- 12 Dec ~22:15Z: a0-167c-b (A0 Assist): JOIN SPECFIX GEOPARITY NACLAG COOL DESIGN BENCH ENGCONFIG JOINPARITY CARDS one at a time on claude/a0-cand-167c-built 747576a50 (no build); a red gate runs again on master 37dd63efe built uncommitted in a side worktree, with the FAIL rows by check name; summary pushed after each gate; out claude/ci-results-a0-167c-b. It goes next: master-node-37dd-sk1of3 pauses at the end of batch 1 (pushed) and resumes at batch 2 after it. mist2 (World, replaces mist1, which is withdrawn and never ran): claude/mist-edges 4dc085b17 (built, no build), CLOUD CLOUDGHOST CLOUDSOFT GFX BUILT COMMITHYGIENE FRAMECOST one at a time, then FRAMECOST on master 37dd63efe, out claude/ci-results-mist2; queued after the two deform-twist jobs, ahead of plaintufts6.
 
 - mist1 (World, 12 Dec): 9d0213f6e, built in the working tree but the built commit and claude/ci-results-mist1-built are NOT made (WORKER-1 never commits built files); 7 gates one at a time (CLOUDSOFT with its full log), then FRAMECOST on master 37dd63efe and the reds by row. Queued after master-node-37dd-sk1of3.
 - the Planes jobs paused for credits (float-rows, petrel-book, tail-env) stay paused until Planes or A0 says to run them; they are kept in the queue.
