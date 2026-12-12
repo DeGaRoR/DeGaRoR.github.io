@@ -1,0 +1,8 @@
+=== DMGCERTCOST ===
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: PASS
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 14.8 s); drop6 0 (9 events, 11.7 s); stump 0 (25 events, 13.9 s)
+DMGGLASS wall: 133 s
+GATE DMGGLASS: PASS
