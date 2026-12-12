@@ -273,3 +273,21 @@ JOIN      PASS     5.7 s
 total              5.7 s
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-12T22:03:14Z
+=== CMD 2026-12-12T22:03:14Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh SPECFIX
+=== SPECFIX ===
+-- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+-- the five validated builds --
+-- the corpus (offsets, the envelope, the nulls) --
+-- every offset lands exactly once --
+-- B8 / B9 / B13 --
+-- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+  (joins: 89.6 s)
+
+GATE SPECFIX: PASS
+
+──────── summary ────────
+SPECFIX   PASS   101.6 s
+total            101.6 s
+
+BATTERY: PASS
