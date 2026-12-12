@@ -2062,7 +2062,26 @@ let AERO_DEC = null;
 // materials on the weather-less program under the same key.
 // ...and a page may switch it OFF for one load (window.AEROWX_OFF, the bench's
 // ?nowx) — the program key is the hook's source, so the choice is per LOAD
-function aeroWx() { return (typeof AEROWX !== 'undefined' && !(typeof window !== 'undefined' && window.AEROWX_OFF)) ? AEROWX : null; }
+function aeroWx() { return (typeof AEROWX !== 'undefined' && !(typeof window !== 'undefined' && window.AEROWX_OFF) && aeroPlaneMat() !== 'balanced') ? AEROWX : null; }
+// C18 (the user 12 Dec: "ok, do that" - the plane shader study's test switch): ?planemat=full|balanced|lite, for ONE load,
+// on any profile. lite = the phone's tier below (no weathering, no large-scale field, no structure grammar); balanced = the
+// full skin without the weathering (the study's first rung, the phone's 109 -> 60 ms); full = the full skin, the phone too.
+// Without it every profile compiles exactly as before (the desktop full, the phone lite). Decided once, like the tier: the
+// hooks' source is the program key. The flight log's 'phmat' event says which skin the load compiled.
+let AERO_PM_V;
+function aeroPlaneMat() {
+  if (AERO_PM_V !== undefined) return AERO_PM_V;
+  AERO_PM_V = null;
+  try {
+    const q = (typeof window !== 'undefined' && window.location && window.location.search) || '', m = /[?&]planemat=(full|balanced|lite)(&|$)/.exec(q);
+    if (m) AERO_PM_V = m[1];
+    else {   // the graphics menu's row (gfx_settings.js planeMat; auto = as before)
+      const g = JSON.parse((window.localStorage && window.localStorage.getItem('flydiy.gfx')) || 'null');
+      const r = g && g.planeMat; AERO_PM_V = r === 'full' || r === 'balanced' ? r : r === 'simple' ? 'lite' : null;
+    }
+  } catch (e) {}
+  return AERO_PM_V;
+}
 // PHONE-EDIT-PERF (B, the user 2 Nov: "for the phone ... the materials will be the things hitting it ... disabling the most
 // costly ones"): THE PHONE'S MATERIAL TIER. Measured on the user's S20 FE (Adreno 650, the Twin busher on floats, the studio):
 // the full skin 9.2 fps; the weathering compiled out 16.7; + the large-scale field (aeroField: 3 x 4-octave musgrave a
@@ -2075,13 +2094,14 @@ function aeroLite() {
   if (AERO_LITE_V !== null) return AERO_LITE_V;
   AERO_LITE_V = false;
   try {
-    const W = typeof window !== 'undefined' ? window : null;
-    if (W && W.PROFILE && W.PROFILE.name === 'phone') {
+    const W = typeof window !== 'undefined' ? window : null, pm = aeroPlaneMat();
+    if (pm) AERO_LITE_V = pm === 'lite';   // C18: the test switch wins on any profile
+    else if (W && W.PROFILE && W.PROFILE.name === 'phone') {
       const q = (W.location && W.location.search) || '', m = /[?&]phmat=(full|lite)(&|$)/.exec(q);
       const pref = (() => { try { return W.localStorage && W.localStorage.getItem('flydiy.phoneMat'); } catch (e) { return null; } })();
       AERO_LITE_V = m ? m[1] === 'lite' : pref !== 'full';
     }
-    if (W) { W.AERO_LITE = AERO_LITE_V; if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('phmat', null, AERO_LITE_V ? 'lite' : 'full'); }
+    if (W) { W.AERO_LITE = AERO_LITE_V; if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('phmat', null, AERO_LITE_V ? 'lite' : pm === 'balanced' ? 'balanced' : 'full'); }
   } catch (e) {}
   return AERO_LITE_V;
 }

@@ -232,6 +232,20 @@
     { k: 'rockLook', label: 'rock style', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },
         { v: 'new', label: 'new', why: 'about 0.4 as many, in clusters that fade out at their edges (big rocks in the middle, small at the rim), half as bright - near and on the far ground' } ] },
+    // ROCK-CLIFF (WS-218, the user 12 Dec: "have option in the graphics menu for those"): the scattered rocks' picture - the
+    // cliffs' photo painted on each rock (trees.js ROCK_CLIFF) or the scans as they were. Chosen when the rocks' materials
+    // are made, so a change RELOADS the page; ?rockcliff=0 / 1 a rig over the row
+    { k: 'rockTex', label: 'rock texture', free: true, reload: true, def: 'cliff', steps: [
+        { v: 'cliff', label: 'cliff', why: 'the cliffs’ rock photo and colour painted on each rock (the far marks follow) - RELOADS the page' },
+        { v: 'scans', label: 'scans', why: 'the rocks’ own scanned pictures, as before 12 Dec - RELOADS the page' } ] },
+    // PLANE-MAT (C18, the user 12 Dec: "have option in the graphics menu for those"): the aircraft skin's level, compiled
+    // once a load (aeroskin.js aeroPlaneMat: the hooks' source is the program key), so a change RELOADS the page;
+    // ?planemat= a rig over the row. auto = as before: the full skin on a PC, the phone's lite tier on the phone
+    { k: 'planeMat', label: 'aircraft detail', free: true, reload: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: 'full on a computer, simple on the phone (as before) - RELOADS the page' },
+        { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
+        { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
+        { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -287,9 +301,8 @@
         // "If it ever gets good enough, it becomes default again"
         { v: 'auto',     label: 'auto', why: 'the reflection over the water, captured every frame; it switches off over land and fades out from 500 to 900 m up (the default on gamer and ultra)' },
         { v: 'live',     label: 'on', why: 'the reflection captured every frame wherever you are - never switched by the game (a second scene draw at 0.4 of the frame each way)' } ] },
-    { k: 'lighting', label: 'lighting', steps: [
-        { v: 'sunset', label: 'sunset', why: 'the world’s golden hour' },
-        { v: 'alps',   label: 'afternoon', why: 'the bench’s afternoon sky, the light the trees were judged in' } ] },
+    // (NO-SKY, the user 12 Dec: the 'lighting' row - sunset / afternoon, the alps bench's sky - RETIRED: "very old sandbox,
+    //  to be properly retired"; an island boots in its own rig, anywhere else the world's golden hour)
     // THE COLOUR ROWS (W0.5a, the user: "can we play with that with sliders?").
     // The tone curve and the exposure are live on the renderer; colour
     // management is decided when a colour is MADE, so that row stores the
@@ -533,6 +546,7 @@
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
   const budget = () => Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
+  const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
   const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   // which preset the current options ARE, or 'custom'
   const presetOf = () => {
@@ -711,7 +725,7 @@
     // the preset says (the user, 2026-09-14: "boot that on the alps HDR for now")
     // (the loader's ISLAND_BOOT, not FLIGHT_PROBE: onWorld() runs before the probe exists)
     const onIsland = !!W.ISLAND_BOOT;
-    const lighting = onIsland ? 'island' : S.lighting;
+    const lighting = onIsland ? 'island' : 'sunset';   // NO-SKY 12 Dec: the row retired, the stored value ignored
     if (rig && applied.lighting !== lighting) {
       rig.row(lighting);
       // the row carries its own shadow / floor numbers: re-assert ours
@@ -722,6 +736,10 @@
   };
   // the rows decided when the page is built: reload when what is saved and what runs differ (set() for one row, the screen's Apply for several)
   const reloadCheck = ks => {
+    // the aircraft skin (planeMat) and the rocks' picture (rockTex) are decided when their materials are made: reload when
+    // the row and what this load built differ (BOOT_MAT), never under a ?planemat= / ?rockcliff= rig
+    if (ks.some(k => k === 'planeMat' || k === 'rockTex') && W.location && (BOOT_MAT.planeMat !== S.planeMat && !/[?&]planemat=/.test(W.location.search || '') ||
+        BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
     // colour management is decided at construction: store the choice for the
     // page's loader (flydiy.cm) and reload when it differs from what runs
     if (W.THREE && W.THREE.ColorManagement) {
@@ -778,9 +796,9 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist'] },
-    { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'lighting', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'debrisLook', 'lawn', 'pavlod'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist', 'planeMat'] },
+    { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -790,22 +808,6 @@
   ];
   const OPT = {}; for (const o of OPTIONS) OPT[o.k] = o;
 
-  // ---- the menu, in the host's own words ---------------------------------
-  // helpers: { row(host, label) -> element, pills(host, list, isOn, pick), note(host, text) [, section(host, key, title, sub)
-  // -> the section's body, or null while it is folded] [, refresh()] }. WITH H.section (G760, both rails) the menu is the
-  // seven GROUPS above and the preset heads `performance`; the map row (mountWorld), the fps meter and the flight log
-  // (FLIGHT_REC.mountMeter / mountLog) are the hosts' to place - the flight rail puts them in SKY & WORLD, VIEW and DEV.
-  // WITHOUT it the menu is the one flat list it was (every row, the map and the recorder's rows included).
-  // G1995: a pick in the menu is the player's own choice (S.own, saved): the runtime step-down (HW below) never fights it
-  const pickFor = H => (k, v) => { if (k !== 'fps') S.own = true; set(k, v); if (H.refresh) H.refresh(); if (k !== 'fps' && typeof W.FLYDIY_SETTLE === 'function') W.FLYDIY_SETTLE(k); };
-  // B8 (G1024): `reload` - the options a change of which RELOADS the page (town, colour management); a host that asks
-  // H.noReload (the loading screen's setup: a reload there would throw the load away) mounts the menu without them
-  const optionRow = (host, H, o, pick) => {
-    if (o.reload && H.noReload) return;
-    H.row(host, o.label);
-    H.pills(host, o.steps.map(s => ({ label: s.label, value: s.v, title: s.why })),
-      x => x.value === S[o.k], x => pick(o.k, x.value));
-  };
   // THE WORLD (G434): the map the game boots on - the page's loader published the list and its
   // choice (build.js: ?world=, else this pref, else Jolene); picking another stores it and reloads
   const mountWorld = (body, H) => {
@@ -818,54 +820,23 @@
     return true;
   };
   const mount = (body, H) => {
-    // G640: a picked row that re-keys programs gets the loading screen (app.js FLYDIY_SETTLE: the compile
-    // counted under the overlay, never a frozen frame); the frame rate row is not a picture's
-    const pick = pickFor(H);
-    const grouped = typeof H.section === 'function';
-    // THE GRAPHICS SCREEN (the user 9 Dec): its door, first in both rails' menus - the long list below stays until the user rules on the screen
-    if (W.document) { H.row(body, 'graphics screen');
-      H.pills(body, [{ label: 'open the graphics settings', value: 'screen', title: 'the rungs 0-5, every option by category, Apply when ready' }],
-        () => false, () => SCR.open({ noReload: !!H.noReload, after: H.refresh })); }
-    if (!grouped) mountWorld(body, H);
-    // the performance group carries the preset, the options, the frame's readout and the storage line
-    const perf = grouped ? H.section(body, 'gfx.perf', GROUPS[0].label, GROUPS[0].sub) : body;
-    let readout = null;
-    if (perf) {
-      H.row(perf, 'preset');
-      H.pills(perf, Object.keys(PRESETS).concat(['custom']).map(p => ({
-          label: PRESET_LABEL[p] || p, value: p, title: PRESET_WHY[p] || 'your own mix of the options below',
-          why: p === 'custom' && S.preset !== 'custom' ? 'change any option below' : undefined })),
-        o => o.value === S.preset, o => pick('preset', o.value));
-      // G1210 (WELCOME): the welcome screen again, in place - this computer's card, threads, memory and screen, the
-      // suggestion from them; Play applies the preset picked there (live, like the pills above). Not on the loading screen
-      if (W.WELCOME && W.WELCOME.recheck && !H.noReload) {
-        H.row(perf, 'this computer');
-        H.pills(perf, [{ label: 're-check my computer', value: 'recheck', title: 'detect the graphics card and the memory again and suggest a preset (the lower of the two)' }],
-          () => false, () => W.WELCOME.recheck().then(p => { if (p && PRESETS[p]) pick('preset', p); }));
-      }
-      // G1995: the step-down's word - what it measured, what it lowered, and the way back (a pick: the player's from then on)
-      { const L = HW.last(); if (L && PRESETS[L.from] && L.to === S.preset) { H.row(perf, 'measured');
-          H.note(perf, HW.words(L));
-          H.pills(perf, [{ label: 'back to ' + (PRESET_LABEL[L.from] || L.from), value: L.from, title: 'your pick from now on: the automatic step-down will not lower it again' }]
-              .concat(L.reload && !H.noReload ? [{ label: 'reload to build lighter', value: '__reload', title: 'the lighter build (' + L.reload.join(', ') + ') applies at the next load' }] : []),
-            () => false, o => { if (o.value === '__reload') { try { W.location.reload(); } catch (e) {} } else pick('preset', o.value); }); } }
-      if (grouped) { for (const k of GROUPS[0].rows) optionRow(perf, H, OPT[k], pick); }
-      else for (const o of OPTIONS) optionRow(perf, H, o, pick);
-      readout = H.note(perf, frameText());
+    // The editor, flight and loading rails launch the same settings panel.
+    if (W.document) {
+      H.row(body, 'graphics screen');
+      H.pills(body, [{ label: 'Open graphics settings', value: 'screen' }],
+        () => false, () => SCR.open({ noReload: !!H.noReload, after: H.refresh }));
     }
-    if (grouped) for (const g of GROUPS.slice(1)) {
-      const b = H.section(body, 'gfx.' + g.k, g.label, g.sub);
-      if (b) for (const k of g.rows) optionRow(b, H, OPT[k], pick);
+    if (typeof H.section !== 'function') mountWorld(body, H);
+    const tail = body;
+    const readout = H.note(tail, frameText());
+    const L = HW.last();
+    if (L && PRESETS[L.from] && L.to === S.preset) {
+      H.row(tail, 'measured');
+      H.note(tail, HW.words(L));
+      if (L.reload && !H.noReload) H.pills(tail, [{ label: 'reload to build lighter', value: 'reload' }],
+        () => false, () => W.location.reload());
     }
-    // G620: THE FPS METER and THE FLIGHT LOG (flight_recorder.js): the meter's switch, the log's download
-    if (!grouped && W.FLIGHT_REC && W.FLIGHT_REC.mount) W.FLIGHT_REC.mount(body, H);
-    const tail = perf || (grouped ? null : body);
-    if (tail) H.note(tail, 'Everything takes effect at once; nothing needs a restart. Changing the ' +
-                 'anti-aliasing reallocates the frame (a blink), a new density re-streams the ' +
-                 'forest around you (about ten seconds), and shadows off or on recompiles the ' +
-                 'lit surfaces (a short hitch). The tone curve and the exposure are live; ' +
-                 'colour management and the towns row reload the page. The F8 panel is the developer’s: every ' +
-                 'dial, nothing saved.');
+    if (typeof H.section !== 'function' && W.FLIGHT_REC && W.FLIGHT_REC.mount) W.FLIGHT_REC.mount(body, H);
     // THE STORAGE LINE (LOADING S4, the user: "a clear button from the interface
     // to refresh caches manually, and show the version numbers local and server
     // side"): the build this page runs, the server's (version.json, no-store),
@@ -1052,7 +1023,7 @@
   // One overlay over whatever page shows (garage or flight): the six rungs across the top, the categories down the left, each option
   // as its name and its choices. A pick only changes the PENDING set (nothing recompiles, nothing re-streams); Apply commits them all
   // at once (setMany: one save, one apply, one settle screen, one reload check). The rows that need a restart wear a badge, and Apply
-  // says "apply and restart" when one of them changed. The rails' long menu (mount) is unchanged under it.
+  // says "apply and restart" when one of them changed. The rails launch this panel.
   const RUNG = { laptop: ['0', 'Phone', 'phones, Intel HD / UHD, AMD integrated'], potato: ['1', 'Laptop', 'Iris Xe, GTX 600-900, GT / MX'],
                  retro: ['2', 'Retro', 'GTX 1060, RX 580 class'], current: ['3', 'Current', 'RTX 3060 class'],
                  gamer: ['4', 'Gamer', 'RTX 3080 class'], ultra: ['5', 'Ultra', 'everything at its maximum'] };
@@ -1064,10 +1035,10 @@
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist', 'planeMat'] },
     { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'canopy', 'sway'] },
-    { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare', 'lighting'] },
-    { k: 'water',   label: 'Water', rows: ['water'] },
+    { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
+    { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
     { k: 'town',    label: 'Towns', rows: ['town', 'scenery', 'rails', 'poles'] },
     { k: 'colour',  label: 'Colour', rows: ['tone', 'exposure', 'compositing', 'colour'] },
@@ -1080,11 +1051,13 @@
   const SCREEN_LABEL = { aa: 'anti-aliasing', ground: 'ground textures', bands: 'forest detail', fps: 'frame rate', eye: 'auto exposure' };
   // the restart a row needs: 'always' (the page is rebuilt), 'on' (only turning it on), or none
   const restartOf = k => (k === 'fmist' ? 'on' : OPT[k] && OPT[k].reload ? 'always' : null);
-  const needsRestart = (k, v) => { const r = restartOf(k); if (!r) return false;
+  const needsRestart = (k, v) => {
     if (k === 'fmist') return v === 'on' && !!(W.FMIST && !W.FMIST.ON);
+    if (k === 'clouds') return !!(W.FMIST && W.FMIST.ON && W.FMIST.automatic &&
+      W.FMIST.methodForClouds(v) !== (W.FMIST.A ? 'a' : 'c'));
     if (k === 'colour') return W.THREE && W.THREE.ColorManagement ? (v === 'managed') !== !!W.THREE.ColorManagement.enabled : true;
     if (k === 'town') return !W.FLYDIY_TOWN || (v === 'all') !== !!W.FLYDIY_TOWN.all;
-    return true; };
+    return !!restartOf(k); };
   // several rows at once: one save, one apply, one reload check (and the caller's one settle screen)
   const setMany = vals => {
     const ks = Object.keys(vals).filter(k => k === 'preset' || OPT[k]);
@@ -1154,10 +1127,16 @@
     const el = (tag, cls, txt) => { const e = D().createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
     const keys = () => OPTIONS.map(o => o.k);
     const changed = () => keys().filter(k => P[k] !== S[k]);
-    const help = t => { const h = root && root.querySelector('.gsHelp'); if (h) h.textContent = t || ''; };
+    const help = t => { const h = root && root.querySelector('.gsHelp'); if (h) h.textContent = t || frameText(); };
     const close = () => { if (!root) return; root.remove(); root = null; D().removeEventListener('keydown', onKey, true); };
     const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
-    const pickPreset = p => { const f = P.fps; Object.assign(P, PRESETS[p]); if (!S.fpsOwn) P.fps = FPS_OF(p); else P.fps = f; draw(); };
+    const pickPreset = p => {
+      for (const [k, v] of Object.entries(PRESETS[p])) {
+        if (!opts.noReload || !needsRestart(k, v)) P[k] = v;
+      }
+      if (!S.fpsOwn) P.fps = FPS_OF(p);
+      draw();
+    };
     const rowFor = (host, k) => {
       if (k === 'water') {
         const cur = waterOf(P), was = waterOf(S);
@@ -1169,6 +1148,7 @@
         if (cur === 'custom') { const b = el('button', 'on', 'custom'); b.disabled = true; b.title = 'your own mix (the mirror on everywhere): pick one of the three to replace it'; seg.appendChild(b); }
         r.appendChild(n); r.appendChild(seg); host.appendChild(r); return;
       }
+      if (k === 'waterDetail') k = 'water';
       const o = OPT[k]; if (!o) return;
       const r = el('div', 'gsRow'), n = el('div', 'gsName' + (P[k] !== S[k] ? ' ch' : ''), SCREEN_LABEL[k] || o.label);
       const rs = restartOf(k);
@@ -1176,7 +1156,7 @@
       const seg = el('div', 'gsSeg');
       for (const st of o.steps) {
         const b = el('button', P[k] === st.v ? 'on' : '', st.label); b.type = 'button';
-        const locked = opts.noReload && rs && needsRestart(k, st.v) && st.v !== S[k];
+        const locked = opts.noReload && needsRestart(k, st.v) && st.v !== S[k];
         if (locked) { b.disabled = true; b.title = 'needs a restart: change it from the garage or the flight menu'; }
         b.onmouseenter = b.onfocus = () => help((SCREEN_LABEL[k] || o.label) + ' · ' + st.label + ': ' + st.why);
         b.onclick = () => { P[k] = st.v; draw(); };
@@ -1235,10 +1215,27 @@
       const head = el('div', 'gsHead'); head.appendChild(el('h2', null, 'Graphics'));
       if (W.WELCOME && W.WELCOME.recheck && !opts.noReload) { const b = el('button', 'gsBtn', 'Detect my computer'); b.type = 'button';
         b.title = 'read the graphics card and the memory again and pick the suggested rung'; b.onclick = () => W.WELCOME.recheck().then(p => { if (p && PRESETS[p] && root) pickPreset(p); }); head.appendChild(b); }
+      const measured = HW.last();
+      if (measured && measured.to === S.preset && PRESETS[measured.from]) {
+        const back = el('button', 'gsBtn', 'Back to ' + PRESET_LABEL[measured.from]);
+        back.type = 'button'; back.title = HW.words(measured); back.onclick = () => pickPreset(measured.from);
+        head.appendChild(back);
+      }
       const x = el('button', 'gsX', '×'); x.type = 'button'; x.title = 'close without applying (Esc)'; x.onclick = close; head.appendChild(x);
       pan.appendChild(head); pan.appendChild(el('div', 'gsRungs'));
       const body = el('div', 'gsBody'); body.appendChild(el('nav', 'gsNav')); body.appendChild(el('div', 'gsRows')); pan.appendChild(body);
-      const foot = el('div', 'gsFoot'); foot.appendChild(el('div', 'gsHelp'));
+      const foot = el('div', 'gsFoot');
+      const showReadout = el('div', 'gsHelp', frameText());
+      foot.appendChild(showReadout);
+      if (W.STORAGE && !opts.noReload) {
+        const refresh = el('button', 'gsBtn', 'Refresh caches');
+        const tip = () => { refresh.title = W.STORAGE.line(); };
+        refresh.type = 'button'; refresh.onclick = () => W.STORAGE.refresh();
+        tip();
+        W.STORAGE.checkServer().then(tip);
+        W.STORAGE.measure().then(tip);
+        foot.appendChild(refresh);
+      }
       const rs = el('button', 'gsBtn gsReset', 'Undo changes'); rs.type = 'button'; rs.onclick = () => { for (const k of keys()) P[k] = S[k]; draw(); };
       const cl = el('button', 'gsBtn', 'Close'); cl.type = 'button'; cl.onclick = close;
       const ap = el('button', 'gsBtn pri', 'Apply'); ap.type = 'button'; ap.onclick = applyNow;

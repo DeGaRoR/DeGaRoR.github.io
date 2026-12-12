@@ -1577,6 +1577,10 @@ function gradeUniforms(mat, uu) {
 // The two source pictures, decoded once and kept. Unlike the baked set there
 // is only ever ONE panorama in memory, however many hours the game offers.
 function gradeTextures() {
+  // NO-SKY (the user 12 Dec: "get rid of the sky textures, right now"): the 8192x4096 alps panorama and its gain map are
+  // RETIRED - never loaded; the room hangs the baked material until the physical sky (applyDay) takes the sphere
+  return false;
+  // eslint-disable-next-line no-unreachable
   if (gradeReady) return true;
   if (!SKY_GRADE || typeof Image === 'undefined' || !THREE.ShaderMaterial) return false;
   // ONE SKY (SKY S5, 2026-09-14): under the physical atmosphere the shed sees
