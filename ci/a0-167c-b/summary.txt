@@ -1,38 +1,3 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-12T22:03:06Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh JOIN
-GATE JOIN: PASS
-=== CMD 2026-12-12T22:03:14Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh SPECFIX
-GATE SPECFIX: PASS
-=== CMD 2026-12-12T22:04:59Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh GEOPARITY
-GATE GEOPARITY: PASS
-=== CMD 2026-12-12T22:05:48Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh NACLAG
-GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
-GATE NACLAG: PASS
-=== CMD 2026-12-12T22:07:33Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh COOL
-GATE COOL: PASS
-=== CMD 2026-12-12T22:10:18Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh DESIGN
-GATE DESIGN: PASS
-=== CMD 2026-12-12T22:10:36Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh BENCH
-GATE BENCH: PASS
-=== CMD 2026-12-12T22:12:07Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh ENGCONFIG
-  FAIL  quad level: never wings-level on the downwind
-  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
-  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
-  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
-  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
-  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
-  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
-GATE ENGCONFIG: FAIL
-=== CMD 2026-12-12T22:23:16Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh JOINPARITY
-FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
-FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
-FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
-GATE JOINPARITY: 3 FAIL
-=== CMD 2026-12-12T22:29:10Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.gate.sh CARDS
-FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
-GATE CARDS: FAIL
-
-# parsed table (ID STATUS | first failing line)
 JOIN PASS
 SPECFIX PASS
 GEOPARITY PASS
@@ -62,3 +27,72 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-12T22:29:10Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-12T22:29:17Z
+
+JOIN: branch exit 0, 6 s | JOIN PASS 5.7 s | GATE JOIN: PASS
+SPECFIX: branch exit 0, 102 s | SPECFIX PASS 101.6 s | GATE SPECFIX: PASS
+GEOPARITY: branch exit 0, 47 s | GEOPARITY PASS 46.9 s | GATE GEOPARITY: PASS
+NACLAG: branch exit 0, 101 s | NACLAG PASS 101.1 s | GATE NACLAG: PASS
+COOL: branch exit 0, 163 s | COOL PASS 163.0 s | GATE COOL: PASS
+DESIGN: branch exit 0, 16 s | DESIGN PASS 16.0 s | GATE DESIGN: PASS
+BENCH: branch exit 0, 89 s | BENCH PASS 88.0 s | GATE BENCH: PASS
+ENGCONFIG: branch exit 1, 318 s | ENGCONFIG FAIL 318.1 s | GATE ENGCONFIG: FAIL
+master 37dd63efe96692bd189d68e2703d9680c03cead2 built in /workspace/wt-job-a0-167c-b-master (uncommitted): exit 0; git status: 0 changed
+ENGCONFIG: master exit 1, 330 s | ENGCONFIG FAIL 329.9 s | GATE ENGCONFIG: FAIL
+JOINPARITY: branch exit 1, 156 s | JOINPARITY FAIL 155.7 s | GATE JOINPARITY: 3 FAIL
+JOINPARITY: master exit 1, 196 s | JOINPARITY FAIL 195.9 s | GATE JOINPARITY: 3 FAIL
+CARDS: branch exit 1, 2 s | CARDS FAIL 2.2 s | GATE CARDS: FAIL
+CARDS: master exit 1, 3 s | CARDS FAIL 2.2 s | GATE CARDS: FAIL
+
+# CARDS: FAIL rows by check name: branch 1, master 1
+## on both (1)
+- S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host)
+    branch: FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+    master: FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+## on the branch only (0)
+## on master only (0)
+
+# ENGCONFIG: FAIL rows by check name: branch 7, master 7
+## on both (7)
+- quad level
+    branch: FAIL  quad level: never wings-level on the downwind
+    master: FAIL  quad level: never wings-level on the downwind
+- quad cut 0
+    branch: FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    master: FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+- quad cut 2
+    branch: FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    master: FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+- pushpull  pushPull, 2 x io360_mccauley, 1039 kg
+    branch: FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    master: FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+- trimotor  tri, 3 x rotax912_warp, 827 kg
+    branch: FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    master: FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+- four      quad, 4 x rotax912_warp, 939 kg
+    branch: FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    master: FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+- the cards
+    branch: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+    master: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+## on the branch only (0)
+## on master only (0)
+
+# JOINPARITY: FAIL rows by check name: branch 4, master 4
+## on both (4)
+- below means the game's aeroplane moved
+    branch: (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+    master: (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+- metal Cessna     node = page
+    branch: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+    master: FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+- twin floatplane  node = page
+    branch: FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+    master: FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+- metal Cessna
+    branch: FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+    master: FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+## on the branch only (0)
+## on master only (0)
+
+NOTE (WORKER-1): CARDS is a browser gate (it launches one in its own file); it ran anyway because the job named it. The master tree was built uncommitted in a side worktree, removed after the job.
