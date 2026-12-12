@@ -290,7 +290,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   `)();
   row('CAR-PAUSE', pauseMenu, 'menu holds the moving car, resumes it, and preserves a prior pause');
   const driveSrc = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'drive_mode.js'), 'utf8');
-  row('CAR-SWITCH', /drive\.leave\(\)/.test(getFunction('enterGarage')) &&
+  row('CAR-SWITCH', /drive\.leave\(\)/.test(getFunction('driveToShed')) && /if \(drive\) driveToShed\(drive\);/.test(getFunction('enterGarage')) &&   // (hotfix 165: the leave moved to driveToShed - G1490 holds no block ahead of the rest)
     /garageScene\(\)\.add\(craft\)/.test(getFunction('enterGarage')) &&
     /rig = carCtx = sheet = def = car = D = null/.test(driveSrc) &&
     /aeroApplySpecDecals\(THREE, genSpec\)/.test(getFunction('setAircraft')),

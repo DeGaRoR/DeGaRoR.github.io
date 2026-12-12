@@ -16515,14 +16515,17 @@
     o.thrust = 0; o.wash = 0; o.hydroWet = 0; o.submerged = false;
     for (const k of ['rpm', 'rpmEng', 'thrustPer']) { const a = o[k]; if (a && a.length) for (let i = 0; i < a.length; i++) a[i] = 0; }
   }
+  // WS-317 (Codex C8): the way back from a drive drops the drive rig, so the shed restores the aeroplane (a function of its
+  // own: G1490 reads enterGarage's opening statements and holds no block before the flown model's rest)
+  function driveToShed(drive) {
+    drive.leave();
+    userPaused = false;
+    window.FLYDIY_HELD = false;
+    document.body.classList.remove('driveMode');
+  }
   function enterGarage() {
     const drive = driveOn();
-    if (drive) {
-      drive.leave();
-      userPaused = false;
-      window.FLYDIY_HELD = false;
-      document.body.classList.remove('driveMode');
-    }
+    if (drive) driveToShed(drive);
     wreckSunkShow();                   // WS-174: a sunk wreck's aeroplane stands again in the shed
     crowdStop(false);                  // G2970: the stand's passengers seated, the start that waited on them dropped
     sceneClear();                      // WS-258: the scene's cargo stays outside
@@ -23802,12 +23805,6 @@
     }
     const sceneSample = FR && FR.sceneDetail && FR.sceneDetail.begin();
     poseModel();
-    const carDrive = driveOn(), skin = window.AEROSKIN;
-    const carRoot = carDrive && carDrive.liveryRoot && carDrive.liveryRoot();
-    if (carRoot && skin && skin.aeroSetCraft) {
-      carRoot.updateWorldMatrix(true, false);
-      skin.aeroSetCraft(THREE, carRoot.matrixWorld, { lateral: 'x', along: 'z', up: 'y', aft: true });
-    }
     if (sceneSample) FR.sceneDetail.lap(0);
     // G1002 (A6-GROUND): the tyres' contact shadows, on this frame's pose (contact_shadow.js)
     if (typeof CONTACT_SHADOW !== 'undefined') contactShadows();
@@ -23815,6 +23812,13 @@
     // frame before's - and on the camera under the free camera / the editor): shadow_near.js aim()
     if (!inGarage && window.SHADOW_NEAR && SHADOW_NEAR.aim) SHADOW_NEAR.aim();
     if (sceneSample) FR.sceneDetail.lap(1);
+    // WS-303 (Codex C8): the driven car's livery projector in the car's frame (after the near maps' aim - G1080 holds the aim right after poseModel)
+    const carDrive = driveOn(), skin = window.AEROSKIN;
+    const carRoot = carDrive && carDrive.liveryRoot && carDrive.liveryRoot();
+    if (carRoot && skin && skin.aeroSetCraft) {
+      carRoot.updateWorldMatrix(true, false);
+      skin.aeroSetCraft(THREE, carRoot.matrixWorld, { lateral: 'x', along: 'z', up: 'y', aft: true });
+    }
     if (scarMesh) groundScars();                    // G2359 (DMG-SCAR): the crash's scar, once an event (T41b: after the near maps' aim - G1080 holds the aim right after poseModel)
     if (!inGarage) glassMarks();                    // G3623 (DMG-GLASS): the impact marks on the glazing, once an event (after poseModel: uCraftInv is this frame's)
     // G3878 (the user, 29 Oct: "the broken windscreen shows in the garage after restoring"): the marks are SHARED
