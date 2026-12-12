@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-12T20:05:14Z
+# WORKER-1 status, 2026-12-12T20:05:19Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,7 +63,7 @@ a0-167c-oo, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archae
 
 - garage-open-order-2 (Garage, for A0, due Fri 10:00 CET): 538637143, no build, no code change; 12 gates, the mutant, the 4 OPENORDER parts one at a time (8 GB each), then the step-1 reds on master 848483c98. Queued after pilot-t11-td.
 
-- 12 Dec, credits reset: a0-167c-oo (A0 Assist; replaces a0-167-oo and a0-167b-oo, neither started): OPENORDER on claude/a0-cand-167c-built ('hotfix 167 (built)' on 227d1c8e2, pushed from the box; I wait for it and do not build), out claude/ci-results-a0-167c-oo, its 4 shards one at a time, every FAIL row listed and flagged against the expected list; queued as soon as that branch appears (checked every minute until about 20:51Z). Then master-node-37dd-sk1of3 (A0 REDS for A0): 37dd63efe, no build, 154 gates of third 1 (460 node gates, 12 SKIPPED-BROWSER), 8 batches of 20, a push after each. Other REDS / deform / Planes jobs stay PAUSED.
+- 12 Dec, credits reset: a0-167c-oo (A0 Assist; replaces a0-167-oo and a0-167b-oo, neither started): OPENORDER on claude/a0-cand-167c-built ('hotfix 167 (built)' on 227d1c8e2, pushed from the box; I wait for it and do not build), out claude/ci-results-a0-167c-oo, its 4 shards one at a time (first run 19:33-20:03Z used --jobs=1, which shards nothing in this tree: all 36 rows in one process, cut at 1800 s after 32 rows, no verdict; kept in cut_jobs1/; re-running from 20:05Z as the gate file with --shard=i/4, master-node-37dd paused 90 s into batch 1 to let it go first), every FAIL row listed and flagged against the expected list; queued as soon as that branch appears (checked every minute until about 20:51Z). Then master-node-37dd-sk1of3 (A0 REDS for A0): 37dd63efe, no build, 154 gates of third 1 (460 node gates, 12 SKIPPED-BROWSER), 8 batches of 20, a push after each. Other REDS / deform / Planes jobs stay PAUSED.
 
 - mist1 (World, 12 Dec): 9d0213f6e, built in the working tree but the built commit and claude/ci-results-mist1-built are NOT made (WORKER-1 never commits built files); 7 gates one at a time (CLOUDSOFT with its full log), then FRAMECOST on master 37dd63efe and the reds by row. Queued after master-node-37dd-sk1of3.
 - the Planes jobs paused for credits (float-rows, petrel-book, tail-env) stay paused until Planes or A0 says to run them; they are kept in the queue.
