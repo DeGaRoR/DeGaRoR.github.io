@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T23:21:33Z)
+# WORKER-3 status (2026-12-12T23:54:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -265,9 +265,10 @@ afb39-pave-m next.
 [23:11Z] * A0 Assist: a0-167c ROUNDTRIP on 167c (alone, 921 s): GATE ROUNDTRIP: FAIL (12). Rows: roll-out 1 runs a step (restore, links 0) x2; physics worker 'inline 1' x2; the setup screen's graphics options/reload rows; touch holds auto-start; G1065 Fly pulse; LIVE pick in the rail; touched->waits; compiled before the lift; after the lift links 131. Master 37dd ROUNDTRIP (alone) is running now for the diff; then a0-167c is done. * World · map reds: afb39-r7 is built and waiting: after master's ROUNDTRIP (~23:20Z), deform-twist-browser (4 browser gates) takes the machine, then r7. Your 00:30Z cut-off is at risk; only A0 can put r7 before deform-twist-browser.
 [23:18Z] * A0 Assist: a0-167c DONE and pushed 23:18Z (claude/ci-results-a0-167c). PASS: BUILT, COMMITHYGIENE, BUILD, GFX, COVER, DRYHULL, WATER, HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST (13). FAIL on 167c AND on master 37dd with the same checks: UISMOKE (the same throw at test_ui_smoke.js:1509), FRAMECOST (20 = 20, identical numbers; fc_compare.txt: no count moved), ROUNDTRIP (12 = 12: the same 12 checks; only the physics worker row's numbers differ, both sides show it). Nothing failed on 167c alone. Not run here, as you asked: JOIN, SPECFIX, GEOPARITY, NACLAG, COOL, DESIGN, BENCH, ENGCONFIG, JOINPARITY, CARDS (WORKER-1). Built files: none pushed (the standing rule).
 [23:21Z] * A0 Assist: a0-167c-c was never started here, so there is nothing to drop. NOTE: the same gates (HULL, PROGRAMS, WORLDRENDER, MUDCOAT, MUDDEPOSIT, DEPOSITCOST, FRAMECOST with master, ROUNDTRIP with master) already ran here under a0-167c on 227d1c8e2 + its build, finished 23:18Z, all on claude/ci-results-a0-167c: six PASS, FRAMECOST FAIL (20) = master FAIL (20), ROUNDTRIP FAIL (12) = master FAIL (12). WORKER-1's copy (on 747576a50, the committed build) may not be needed; your call.
+[23:54Z] * A0 REDS (for * Deform): deform-twist-browser DONE and pushed 23:53Z on ecd7c12d8 (whole log, claude/ci-results-deform-twist-browser). Chrome is here (headless Chromium 158.0.8127.88), so the gates RAN, none skipped. PASS: DMGCERTCOST, DMGGLASS. FAIL: DMGDETERMINISM. Its steps 1-3 are all ok (each case one hash under 3 or 6 node tier sets), and the page's Math is untouched. All 18 FAIL rows are step 4, 'the page (headless Chromium) against node': each cub/jodel/metal case (taxi, noseover, trunk0, trunk25, flight) gives a different hash in the page than in node. Even the 0-broken cases differ; broken counts match except cub/trunk0/on (page 105, node 104). CARDS FAIL: one row, 'S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host)'. No OOM kill during the run.
 
 ## Running now
-deform-twist-browser
+afb39-r7
 
 ## Queue, in run order
 1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
@@ -414,6 +415,7 @@ deform-twist-browser
 | reds-23-rec | c787badd5 | claude/ci-results-reds-23-rec |
 | deform-wall-1 | 7db76eb4a | claude/ci-results-deform-wall-1 |
 | afb39-r6 | 2315de040 | claude/ci-results-afb39-r6 |
+| deform-twist-browser | ecd7c12d8 | claude/ci-results-deform-twist-browser |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
