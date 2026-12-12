@@ -3,3 +3,7 @@ A2_reload_fresh: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip
 A3_row_fresh_1.6: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json 1.6)
 A4_row_fresh_1.75: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/fresh.json 1.75)
 lane A ended
+B0 master_first.json 95446 bytes
+B1_reload_master_first: EXIT 0 (reload /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/master_first.json)
+B2_row_master_first_1.75_0.1: EXIT 0 (row /workspace/wt-job-garage-tip-row-3/ci/garage-tip-row-3/master_first.json 1.75 0.1)
+lane B ended
