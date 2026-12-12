@@ -6,3 +6,75 @@ GATE DMGCERTCOST: PASS
          reported: noseover 0 (1 events, 14.8 s); drop6 0 (9 events, 11.7 s); stump 0 (25 events, 13.9 s)
 DMGGLASS wall: 133 s
 GATE DMGGLASS: PASS
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 c85923af95dfcbcf)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan 351cc2e8ab9df67cb9d3ca5d, ignition 351cc2e8ab9df67cb9d3ca5d
+  ok    metal: the certificate under turbofan 5d49b46b43d8fc3ba228b82d, ignition 5d49b46b43d8fc3ba228b82d
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.4 J, one hash 89d80d17594e1788 under 3 tier sets
+  ok    cub/trunk0/on: 104 broken, 26535 J, one hash 5efbd7e4dbf72ad9 under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13766.6 J, one hash 75e60fbc611b188b under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash e00dd797df7e752e under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash f223d3aeaf5aa2de under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash f6b60c4e1a327f2a under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash 5f855cacb81f8d5a under 3 tier sets
+  ok    jodel/trunk0/on: 136 broken, 15806.6 J, one hash d54248bb6b58594d under 6 tier sets
+  ok    jodel/trunk25/on: 71 broken, 4352.8 J, one hash 6ca220acab6f5c0b under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 404c051e4f00231c under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash 138c41daefcaaeba under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 6ec69bf2d4ae134f under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3549.7 J, one hash ad8b377a6df18542 under 3 tier sets
+  ok    metal/trunk0/on: 172 broken, 42078.3 J, one hash efa5d0de47472d67 under 6 tier sets
+  ok    metal/trunk25/on: 47 broken, 19023.3 J, one hash f9058570b7ad0aa4 under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash e035cf9370f67e04 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash e4dd940cf2b23e62 under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  ok    the census: 608 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), none stray
+  ok    the parity script in node: the Jodel's centreline d54248bb6b58594d = the library's d54248bb6b58594d
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+  FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 833a309bcf41f50c (0 broken, 0.0 J) - node f6b60c4e1a327f2a (0)
+  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 a19bf9d7141842e9 (17 broken, 730.7 J) - node 5f855cacb81f8d5a (17)
+  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 5ea484078ace3f87 (136 broken, 15806.4 J) - node d54248bb6b58594d (136)
+  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1a16ac0a61c437e7 (71 broken, 4352.8 J) - node 6ca220acab6f5c0b (71)
+  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 cd988f05868d5e1e (0 broken, 0.0 J) - node 404c051e4f00231c (0)
+  FAIL  jodel/flight/off: Chromium 158.0.8127.88 b4a0d52093a40cc4 (0 broken, 0.0 J) - node 138c41daefcaaeba (0)
+  FAIL  metal/taxi/on: Chromium 158.0.8127.88 f5faebb790671c03 (0 broken, 0.0 J) - node 6ec69bf2d4ae134f (0)
+  FAIL  metal/noseover/on: Chromium 158.0.8127.88 a2ffd6a70af96c4d (15 broken, 3507.1 J) - node ad8b377a6df18542 (15)
+  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 6955932a1afdb05e (172 broken, 42089.0 J) - node efa5d0de47472d67 (172)
+  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 edf2ae39ad274111 (47 broken, 19023.3 J) - node f9058570b7ad0aa4 (47)
+  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 dd383001ccc95e12 (0 broken, 0.0 J) - node e035cf9370f67e04 (0)
+  FAIL  metal/flight/off: Chromium 158.0.8127.88 f27013a573d87095 (0 broken, 0.0 J) - node e4dd940cf2b23e62 (0)
+  REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  28/47 checks, 1606 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+=== CARDS ===
+FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+           src/viewer/gfx_settings.js:1075 #gfxScreen (a full-screen host (inset 0) centring its child)
+55 ok, 1 red
+GATE CARDS: FAIL
+(exit code 1)
+
+──────── summary ────────
+DMGCERTCOST PASS   365.7 s
+DMGGLASS  PASS   132.7 s
+DMGDETERMINISM FAIL  1605.7 s
+CARDS     FAIL     2.8 s
+total           2106.9 s
+
+BATTERY: FAIL — never deliver red.
+/tmp/claude-0/s/289104190658/scratchpad/box.sh: line 9: syntax error near unexpected token `)'
+/tmp/claude-0/s/289104190658/scratchpad/box.sh: line 9: `1)); fi; sleep 10; done; echo "[box] alone from $(date -u +%T)"; "$@"; rc=$?; echo "[box] alone end $(date -u +%T)"; exit $rc' _ "$@"'
