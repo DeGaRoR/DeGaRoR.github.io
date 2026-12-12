@@ -5,8 +5,10 @@ GATE OPENORDER [shard 1/4]: 36 rows
 GATE OPENORDER: FAIL (3)
 GATE OPENORDER [shard 2/4]: 36 rows
 GATE OPENORDER: FAIL (1)
+GATE OPENORDER [shard 3/4]: 36 rows
+GATE OPENORDER: FAIL (2)
 
-# every FAIL row (7)
+# every FAIL row (9)
 FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
     drawn.eng.lo.1: -1.2244 | -1.0724
     drawn.eng.hi.1: 1.2756 | 1.4276
@@ -36,3 +38,13 @@ FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, er
     drawn.eng.lo.1: -0.4578 | -0.3888
     drawn.eng.hi.1: 1.1322 | 1.2012
     spec.engines.0.y: 0.9753572155608696 | 1.0443572155608698
+FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+    errors.0: absent | "prop: through the body (3 points), through the rod boom (59 mm of blade past it)"
+    drawn.eng.lo.1: 0.1605 | 0.0825
+    drawn.eng.hi.1: 1.3581 | 1.2801
+    spec.engines.0.y: 1.1148844903082218 | 1.0368844903082217
+FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+    drawn.eng.lo.1: 0.1353 | 0.0493
+    drawn.eng.hi.1: 1.1887 | 1.1027
+    spec.engines.0.y: 1.2532839796185022 | 1.1672839796185022
+    spec.engines.1.y: 1.2532839796185022 | 1.1672839796185022
