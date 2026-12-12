@@ -333,7 +333,10 @@ function makeSim(def, world) {
   // yaw spin lost 4.3e-3 of L in 10 s in vacuum). The turns stay as they are - the tube's own torsion spring, its torque
   // and its limit - and the impulse left over (_twL, the sum of m r x e over the cluster's bays) is given back by the
   // WHOLE cluster, turned as one rigid body about its centroid: no bay twists and no section bends by it. (Turning each
-  // ring off the axis instead, hotfix 139, bent the shell: the metal's fuselage parted in both trunk crashes.)
+  // ring off the axis instead, hotfix 139, bent the shell.) The metal's fuselage parts at the tail post in both 30 m/s
+  // trunk crashes with this give too, but through its CERTIFICATE, not the crash: the flown cases lose the torque, so the
+  // rear fuselage is billed lower (the tail post's compression 1.89 -> 0.83 kN, the S2 door frame's tension 2.41 -> 1.39);
+  // in the crash itself the give adds about 1 J (* Deform, 12 Dec: the certificate and the crash crossed, give on / off).
   const _twL = [0, 0, 0];
   function twistTurn(r, c, a, phi, dt, Cm) {
     let tx = 0, ty = 0, tz = 0;
