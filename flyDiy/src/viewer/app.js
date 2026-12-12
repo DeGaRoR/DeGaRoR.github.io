@@ -10949,6 +10949,8 @@
     // ending a wreck may follow - a crash, a break-up, a diverged sim, a damaged aeroplane, a crash verdict - takes the corner
     const wreckEnd = outcome === 'crashed' || outcome === 'broke-up' || outcome === 'sim-diverged' || (flDmgOn() && (!!dmgWhy || !!(flDmg && flDmg.crashed)));   // (T41b, the user: 'no more cards in the middle of the screen, ever' - a diverged sim takes the corner with damage off too)
     el.classList.toggle('wreck', wreckEnd); el.classList.remove('min');
+    const keep = $('bArrivalKeep');
+    if (keep) keep.hidden = flightOver || wreckEnd || (PHONE_FLY && outcome === 'landed-out');
     // PREM-S2 (G2230, gp4 / GQ5): a crash, a give-up or a stop out in a field moved nothing - the airframe stands where it
     // departed from; "bring it home" is offered (free, instant: the hangar it last left, else the main hangar)
     const bb = $('bBring');
@@ -12942,6 +12944,7 @@
     // GAME MENU is the player's way out - its pill and its panel (resume, the options, "Skip the tutorial", the main menu) are
     // never held; before this the menu's skip row could only be reached by FLYDIY_MENU.act, never by a click
     if (t.closest('#gmMenu, #gmPanel')) return;
+    if (t.closest('#welcome')) return;   // GL-LOSS (10 Dec): the lost graphics card's message is never held - its button is the only way on
     // (the shared card drag, card_drag.js FLYDIY_DRAG - the user's rule of 25 Oct: every in-game card draggable: a press
     // or a double-click on a card's handle moves the card, never a control in it; its clicks stay held)
     if ((ev.type === 'pointerdown' || ev.type === 'dblclick') && t.closest('.cdHandle') && !t.closest('button, a, input, select, textarea, label, [data-nodrag]')) return;
@@ -16512,7 +16515,17 @@
     o.thrust = 0; o.wash = 0; o.hydroWet = 0; o.submerged = false;
     for (const k of ['rpm', 'rpmEng', 'thrustPer']) { const a = o[k]; if (a && a.length) for (let i = 0; i < a.length; i++) a[i] = 0; }
   }
+  // WS-317 (Codex C8): the way back from a drive drops the drive rig, so the shed restores the aeroplane (a function of its
+  // own: G1490 reads enterGarage's opening statements and holds no block before the flown model's rest)
+  function driveToShed(drive) {
+    drive.leave();
+    userPaused = false;
+    window.FLYDIY_HELD = false;
+    document.body.classList.remove('driveMode');
+  }
   function enterGarage() {
+    const drive = driveOn();
+    if (drive) driveToShed(drive);
     wreckSunkShow();                   // WS-174: a sunk wreck's aeroplane stands again in the shed
     crowdStop(false);                  // G2970: the stand's passengers seated, the start that waited on them dropped
     sceneClear();                      // WS-258: the scene's cargo stays outside
@@ -18324,11 +18337,23 @@
     }
     started = true;
   };
-  // THE ARRIVAL CARD'S OWN TWO BUTTONS (the flight rebaseline). They belong
-  // to the FLIGHT, which is why they are on the card and not on the top row —
-  // and neither of them is a way OUT of the screen, because `Fly on` and
-  // `The shed` up there already are.
-  //
+  function keepFlyingAfterArrival() {
+    if (inGarage || flightOver) return;
+    $('arrCard').hidden = true;
+    gmHold(false);
+    if (ap.phase !== 'STOPPED') return;
+    if (flNextLeg && !(ap.report && ap.report.outcome === 'landed-out')) {
+      arrivalShown = false;
+      flNextLeg();   // continue from the current stop on the same simulation
+    } else {
+      setManual(true, 'arrival');   // a landing out can depart by hand from where it stopped
+    }
+  }
+  if ($('bArrivalKeep')) $('bArrivalKeep').onclick = keepFlyingAfterArrival;
+  if ($('bArrivalHangar')) $('bArrivalHangar').onclick = () => {
+    const shed = $('bHangar2');
+    if (shed) shed.click();
+  };
   // `Log the flight` does not do the logging: logFlight() has written the row
   // the moment the aeroplane stopped, since G65, and a button that claimed to
   // write it would be claiming something untrue. It is the door TO the book —
@@ -19229,6 +19254,13 @@
     return sw.spd > 0.02 ? sw.base : null;
   };
   $('bPause').onclick = e => {
+    const drive = driveOn();
+    if (drive) {
+      gmHold(!drive.paused);
+      e.target.textContent = drive.paused ? 'Run' : 'Pause';
+      e.target.classList.toggle('on', drive.paused);
+      return;
+    }
     running = !running;
     userPaused = !running;   // G650: the player's pause (FLYDIY_HELD, the world's clocks)
     e.target.textContent = running ? 'Pause' : 'Run';
@@ -20325,6 +20357,11 @@
   // a pick in either is re-read from its keeper by both, which is all "live both ways" takes
   function flyOpenSet(k) { flyOpenSet1(k); flSetupBuild(); if (flPageHook) flPageHook(); }
   function flyOpenSet1(k) {
+    if (k === 'graphics' && !flCensus && window.GFX && window.GFX.screen) {
+      flyOpenSet1(null);
+      window.GFX.screen.open();
+      return;
+    }
     const fly = $('flFly'), body = $('flFlyBody'), head = $('flFlyHead');
     if (!fly) return;
     // G760: an OLD ITEM'S NAME opens the item that holds it now, with its section unfolded (and kept so)
@@ -22233,7 +22270,6 @@
   const gmAt = () => (gmOpener && gmVis(gmOpener) ? gmOpener : gmBtn);
   const GM_ADD = [];   // {k, label, sec, when, act, page, before}
   const GM_PAGES = {   // the menu's own pages: the rail's two items, mounted as they are
-    graphics: { label: 'Graphics', page: b => FL_BUILD.graphics(b) },
     sound: { label: 'Sound', page: b => FL_SEC_BUILD.sound(b) },
   };
   const GM_H = { row: flRow, pills: flPills, range: flRange, toggle: flToggle, note: flNote, select: flSelect, field: flField,
@@ -22244,7 +22280,7 @@
   // what else holds the screen (its own Esc closes it first, or it owns the keys): then Esc and Tab are not ours
   const gmBusy = () => {
     const B = document.body.classList;
-    return SHOT.on || !!rollAnimSkip || B.contains('premOpen') || B.contains('shot') || !!$('welcome') || gmVis($('stIntro')) ||
+    return !!(window.GFX && window.GFX.screen && window.GFX.screen.isOpen()) || SHOT.on || !!rollAnimSkip || B.contains('premOpen') || B.contains('shot') || !!$('welcome') || gmVis($('stIntro')) ||
       (!inGarage && !!flyOpen) || gmVis($('edFly')) || gmVis($('edShelf')) || gmVis($('hsStore')) || gmVis($('bpDesk')) ||
       !!(window.INPUT_PANEL && window.INPUT_PANEL.isOpen && window.INPUT_PANEL.isOpen()) ||
       !!(window.FREIGHT_LOAD && window.FREIGHT_LOAD.isOpen && window.FREIGHT_LOAD.isOpen()) ||
@@ -22357,7 +22393,8 @@
     if (!gmPanel) return;
     if (on && gmPanel.hidden) {
       gmAsk = false;
-      gmHeld = gmFlying() && running;   // a flight paused here is resumed here; one the player had paused stays paused
+      const drive = driveOn();
+      gmHeld = drive ? !drive.paused && !userPaused : gmFlying() && running;
       if (gmHeld) gmHold(true);
       gmRender(); gmPanel.hidden = false; gmPlace();
       if (gmBtn) gmBtn.setAttribute('aria-expanded', 'true');
@@ -22367,11 +22404,12 @@
       gmPanel.hidden = true; gmAsk = false; gmPageDrop(); gmPageK = null; gmPanel.classList.remove('page');
       if (gmBtn) gmBtn.setAttribute('aria-expanded', 'false');
       if (gmOpener) gmOpener.setAttribute('aria-expanded', 'false');
-      if (gmHeld && !running && !inGarage) gmHold(false);
+      if (gmHeld && !inGarage) gmHold(false);
       gmHeld = false;
     }
   }
   function gmAct(k) {
+    if (k === 'graphics' && window.GFX && window.GFX.screen) return window.GFX.screen.open();
     if (k === 'resume') return gmOpen(false);
     if (k === 'shed') { gmOpen(false); const b = $('bHangar2'); if (b) b.click(); return; }
     if (k === 'contracts' || k === 'map') { gmOpen(false); if (!gmMap(k === 'contracts' ? 'contracts' : null)) gmTab(); return; }
@@ -23774,6 +23812,13 @@
     // frame before's - and on the camera under the free camera / the editor): shadow_near.js aim()
     if (!inGarage && window.SHADOW_NEAR && SHADOW_NEAR.aim) SHADOW_NEAR.aim();
     if (sceneSample) FR.sceneDetail.lap(1);
+    // WS-303 (Codex C8): the driven car's livery projector in the car's frame (after the near maps' aim - G1080 holds the aim right after poseModel)
+    const carDrive = driveOn(), skin = window.AEROSKIN;
+    const carRoot = carDrive && carDrive.liveryRoot && carDrive.liveryRoot();
+    if (carRoot && skin && skin.aeroSetCraft) {
+      carRoot.updateWorldMatrix(true, false);
+      skin.aeroSetCraft(THREE, carRoot.matrixWorld, { lateral: 'x', along: 'z', up: 'y', aft: true });
+    }
     if (scarMesh) groundScars();                    // G2359 (DMG-SCAR): the crash's scar, once an event (T41b: after the near maps' aim - G1080 holds the aim right after poseModel)
     if (!inGarage) glassMarks();                    // G3623 (DMG-GLASS): the impact marks on the glazing, once an event (after poseModel: uCraftInv is this frame's)
     // G3878 (the user, 29 Oct: "the broken windscreen shows in the garage after restoring"): the marks are SHARED
@@ -25252,7 +25297,7 @@
       const src = C.carFromGarage(window), def = vehicleDef(src.sheet, src.tune), rig = src.buildRig(THREE, def), wheels = {};
       def.wheels.forEach((w, i) => { wheels[w.id] = rig.wheels[i]; rig.g.remove(rig.wheels[i]); });
       const mesh = rig.g.children[0]; rig.g.remove(mesh);
-      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, name: src.name };
+      return { sheet: Object.assign({}, src.sheet, { tune: src.tune }), mesh, wheels, name: src.name, liverySpec: genSpec };
     } catch (e) { console.warn('flyDiy: the car on the stand cannot drive -', e && e.message); return null; }
   };
   const DRIVE = { busy: false,
@@ -25270,7 +25315,10 @@
         window.FLYDIY_LAZY(['cars_car', 'cars_lods', 'vehicle', 'vehicle_drive', 'vehicle_island', 'drive_mode'])
           .then(() => window.DRIVE_MODE.enter(Object.assign({ THREE, scene, world, at, to }, car || {}, o && o.loop ? { loop: true } : {})))
           .then(() => {
-            DRIVE.busy = false; running = false; started = false;
+            DRIVE.busy = false; running = false; started = false; userPaused = false;
+            window.FLYDIY_HELD = false;
+            if (car && car.liverySpec && window.AEROSKIN && window.AEROSKIN.aeroApplySpecDecals)
+              window.AEROSKIN.aeroApplySpecDecals(THREE, car.liverySpec);
             if (craft && craft.parent) craft.parent.remove(craft);
             document.body.classList.add('driveMode');
             flCamMode('chase');
@@ -25283,8 +25331,8 @@
       };
       if (inGarage && !car && carBuild()) {
         window.FLYDIY_LAZY(['vehicle', 'car_sheet_core'])
-          .then(() => { car = window.FLYDIY_GARAGE_CAR(); if (!car) throw new Error('the car on the stand could not be measured'); DRIVE.car = car; rollOut(go); })
-          .catch(e => { DRIVE.busy = false; DRIVE.car = null; alert('This car cannot drive yet: ' + ((e && e.message) || e)); fail(e); });
+          .then(() => { car = window.FLYDIY_GARAGE_CAR(); if (!car) throw new Error('the car on the stand could not be measured'); rollOut(go); })
+          .catch(e => { DRIVE.busy = false; alert('This car cannot drive yet: ' + ((e && e.message) || e)); fail(e); });
         return P;
       }
       if (inGarage) rollOut(go); else go();
@@ -25302,10 +25350,8 @@
     // the menu's row: its words say which way it goes
     menu() {
       if (!window.FLYDIY_MENU) return;
-      const on = !!driveOn();
-      const nm = DRIVE.car && carBuild() ? DRIVE.car.name : 'the pickup';
-      window.FLYDIY_MENU.add({ k: 'drive', label: on ? 'Back to the aeroplane' : 'Drive ' + nm, when: () => !inGarage || on,
-        act: () => { window.FLYDIY_MENU.close(); if (driveOn()) DRIVE.leave(); else DRIVE.enter(); }, before: 'contracts' });
+      window.FLYDIY_MENU.add({ k: 'drive', label: 'Back to the aeroplane', when: () => !!driveOn(),
+        act: () => { window.FLYDIY_MENU.close(); DRIVE.leave(); }, before: 'contracts' });
     } };
   if (typeof window !== 'undefined') window.DRIVE = DRIVE;
   DRIVE.menu();

@@ -1128,7 +1128,7 @@ var COVER_RING = (() => {
       const C = S.cell, x0 = cx * C, z0 = cz * C;
       const R = rng((hsh(cx, cz) * 4294967295) >>> 0);
       const cell = { n: 0, parts: new Map(), inst: [], by: {}, cx, cz, dTier, born, field: true };
-      cells.set(cellKey(cx, cz), cell); markBlock(cx, cz);
+      cellNew(cell);
       const lawnTake = !!(ctx.lawnOn && ctx.lawnOn()), lawnTall = ctx.lawnTall ? +ctx.lawnTall() || 0 : 0;   // GRASS-CARDS: the mown ground is the lawn's while it is on (keep x (1 - cut) below)
       const c = speciesOf()[0], P = c ? protosOf(c) : [];
       if (!P.length || !BIO) { STAT.lastMs = performance.now() - t0; return cell; }
@@ -1228,7 +1228,7 @@ var COVER_RING = (() => {
         for (let i = 0; i < k; i++) { const o = i * 7, s = it.xs[o + 3], a = it.xs[o + 4], co = Math.cos(a) * s, si = Math.sin(a) * s, e = i * 16;
           mm[e] = co; mm[e + 2] = -si; mm[e + 5] = s; mm[e + 8] = si; mm[e + 10] = co; mm[e + 12] = it.xs[o]; mm[e + 13] = it.xs[o + 1]; mm[e + 14] = it.xs[o + 2]; mm[e + 15] = 1;
           if (s > smax) smax = s; if (it.xs[o + 1] < yLo) yLo = it.xs[o + 1]; if (it.xs[o + 1] > yHi) yHi = it.xs[o + 1]; }
-        for (const part of it.p.parts) cell.parts.set(part, { n: k, mats: mm, col: new Float32Array(it.col), rand: new Float32Array(it.rand), cast: false, kind: 'cover', cell, smax });
+        for (const part of it.p.parts) cell.parts.set(part, { n: k, mats: mm, col: new Float32Array(it.col), rand: new Float32Array(it.rand), cast: false, kind: 'cover', cell, smax, born: null });
         cell.n += k; cell.by[c.name] = (cell.by[c.name] || 0) + k; STAT.by[c.name] = (STAT.by[c.name] || 0) + k;
       }
       if (!isFinite(yLo)) { yLo = yHi = G.hAt(x0 + C / 2, z0 + C / 2); }
@@ -1249,7 +1249,7 @@ var COVER_RING = (() => {
       const t0 = performance.now();
       const C = S.cell, x0 = cx * C, z0 = cz * C;
       const cell = { n: 0, parts: new Map(), inst: [], by: {}, cx, cz, dTier, born, field: true };
-      cells.set(cellKey(cx, cz), cell); markBlock(cx, cz);
+      cellNew(cell);
       const c = speciesOf()[0], P0 = c ? protosOf(c) : [];
       if (!P0.length || !BIO) { STAT.lastMs = performance.now() - t0; return cell; }
       for (const p of P0) for (const q of p.parts) if (LEAF.fadeOwn) LEAF.fadeOwn(q.mat, FSET);
@@ -1415,17 +1415,17 @@ var COVER_RING = (() => {
     }
 
     // ---- one cell -------------------------------------------------------------------
-    function buildCell(cx, cz, dTier, born) {
-      if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return buildCell(cx, cz, dTier, born); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
-      if (LAWN) return buildLawn(cx, cz, dTier || 0, born);
-      if (FIELD) return buildField(cx, cz, dTier || 0, born);
+    // (was: the cell this one replaces, a tier's upgrade; now: never wait for the fade - plantNear's eye is not the camera's yet)
+    function buildCell(cx, cz, dTier, born, was, now) {
+      if (BIO && BIO.hold && !BIO.held) { BIO.hold(true); try { return buildCell(cx, cz, dTier, born, was, now); } finally { BIO.hold(false); } }   // the biomes' knobs once a pass (28c hold)
+      if (FIELD) { const cell = LAWN ? buildLawn(cx, cz, dTier || 0, born) : buildField(cx, cz, dTier || 0, born); cellDone(cell, was, now); return cell; }
       const g = cellGen(cx, cz); let r; do r = g.next(); while (!r.done); return r.value;
     }
     // A CELL OVER FRAMES (cover-split-1): the cover's cell as a generator - it pauses after each species, before the edge and the
     // water bands and between the cell's prototypes as they go into the batches, and update() resumes it on the next frame's budget.
     // The planting is the same to the instance: every draw is the cell's own seeded stream (R, each species' rs0) in the same order,
     // and the cell holds its square (cells.set) from its first step, so it is neither queued twice nor dropped unseen (dropCell
-    // ends a cell in the making). Its blocks are marked again at the end: a block rebuilt mid-cell shows the rest when it is done.
+    // ends a cell in the making). Its block takes it when it is whole (cellDone): a block rebuilt mid-cell leaves it out, births included.
     function* cellGen(cx, cz) {
       let t0 = performance.now();
       STAT.building = cx + ',' + cz;
@@ -1437,8 +1437,8 @@ var COVER_RING = (() => {
       const centreMix = G.mix[G.at(x0 + C / 2, z0 + C / 2)];
       // THE CELL HOLDS ITS INSTANCES, NOT MESHES (PERF 2026-09-23): the block it falls in (below) draws them
       const cell = { n: 0, parts: new Map(), inst: [], by: {}, cx, cz, hits: [], hitKey: null };   // inst: [batch, id, ...] - the batched instances (G585)   // by: this cell's tally per species (STAT.by is the live sum)
-      cells.set(cellKey(cx, cz), cell); markBlock(cx, cz);
-      if (!centreMix && !G.lawn && !G.nShore) { STAT.lastMs = performance.now() - t0; return cell; }
+      cell.making = true; cellNew(cell);
+      if (!centreMix && !G.lawn && !G.nShore) { cellDone(cell); STAT.lastMs = performance.now() - t0; return cell; }
       const M = BIO.mixOf(centreMix) || { species: {}, forest: {} }, F = M.forest || {};   // a cell of plots alone ('lawn' stands for a mix) plants its lawn and nothing else
       const items = new Map();   // proto -> { pos: [], col: [] | null }
       // the instance record: x y z s yaw tx tz - tx/tz the ground's slope under a rock that `tilt`s to it (0 0 = upright)
@@ -1646,19 +1646,23 @@ var COVER_RING = (() => {
               cell.inst.push(bm, id);
             }
           }
-        } else for (const part of it.p.parts) cell.parts.set(part, { n, mats, col, rand, cast, kind: it.p.kind, cell });
+        } else for (const part of it.p.parts) cell.parts.set(part, { n, mats, col, rand, cast, kind: it.p.kind, cell, born: null });
         cell.n += n;
       }
       if (cell.dead) return cell;   // (dropped while it was being made: dropCell took what it had)
-      markBlock(cx, cz);   // (cover-split-1: a block rebuilt while the cell was in the making shows the rest now)
+      cellDone(cell);   // (COVER-BLOCKS: the cell is whole - its block takes it now; a block rebuilt meanwhile left it out)
       STAT.built++; STAT.lastMs = performance.now() - t0; STAT.maxMs = Math.max(STAT.maxMs, STAT.lastMs); STAT.sumMs = (STAT.sumMs || 0) + STAT.lastMs; STAT.building = null;   // (sumMs: the mean plant time, ground_cost rows)
       if (ROCKS && STAT.lastMs > ALP.worstMs) ALP.worstMs = STAT.lastMs;
       return cell;
     }
-    function dropCell(key) {
+    // how: undefined = its block is rebuilt without it (a scar, a shed's floor, a replant); 'far' = past Rdrop, where the fade already
+    // hides it: the block keeps its copy until it is next rebuilt, or goes when its last cell has gone; 'swap' = a finer tier replaces it
+    // in the same breath (buildCell's `was`: cellDone says whether the block must be rebuilt)
+    function dropCell(key, how) {
       const cell = cells.get(key); if (!cell) return;
       if (pend && pend.key === key) { const g = pend.g; pend = null; cell.dead = true; try { g.return(); } catch (e) {} }   // (cover-split-1: a cell in the making ends here)
-      markBlock(cell.cx, cell.cz);
+      const b = blockAt(cell.cx, cell.cz); b.live--; const waited = cell.waited = waiting.delete(cell);
+      if (how === undefined || (how === 'far' && (b.live <= 0 || !S.wait))) b.dirty = true; else if (how === 'far' && cell.parts.size && !waited) b.stale = true;
       for (let k = 0; k < cell.inst.length; k += 2) { batchVis(cell.inst[k], cell.inst[k + 1], false); cell.inst[k].deleteInstance(cell.inst[k + 1]); }   // the batched ones go now (past Rdrop: out of reach)
       cell.inst.length = 0;
       for (const k in cell.by) { STAT.by[k] -= cell.by[k]; if (STAT.by[k] <= 0) delete STAT.by[k]; }   // the tally is LIVE (it ran up for the page's life before L4)
@@ -1696,14 +1700,66 @@ var COVER_RING = (() => {
       }
     }
     const blockOf = (cx, cz) => Math.floor(cx / B) + ',' + Math.floor(cz / B);
-    function markBlock(cx, cz) {
+    // COVER-BLOCKS (PERF-LEAD 10 Dec, with rocks & ground; the user's 3080 log of 9 Dec: the `cover` slot at 18-22 ms a frame over 5 m/s
+    // below 40 m, more than half of it the rebuilds below, which no budget held). What marked a block: a cell coming, a cell going, a
+    // cover cell's first step AND its last, an empty cell. What marks it now (cellDone, dropCell): a cell that brings plants which can
+    // show. The rebuild itself writes the instances once, sorted, into the mesh's own buffers (it was: copied, sorted into a second
+    // set, copied back, in new meshes), and is on the ring's budget; the plants and their order in the buffers are the same.
+    function blockAt(cx, cz) {
       const k = blockOf(cx, cz); let b = blocks.get(k);
-      if (!b) { b = { key: k, bx: Math.floor(cx / B), bz: Math.floor(cz / B), group: new THREE.Group(), meshes: [], box: null, dirty: true }; root.add(b.group); blocks.set(k, b); }
-      b.dirty = true;
+      if (!b) { b = { key: k, bx: Math.floor(cx / B), bz: Math.floor(cz / B), group: new THREE.Group(), meshes: [], by: new Map(), box: null, dirty: false, live: 0, stale: false }; root.add(b.group); blocks.set(k, b); }
+      return b;
     }
-    function buildBlock(b) {
-      for (const m of b.meshes) { b.group.remove(m); m.geometry.dispose(); if (m.dispose) m.dispose(); }   // the wrapper and the instance buffers; the prototype's own are shared
-      b.meshes = []; b.dirty = false;
+    function markBlock(cx, cz) { blockAt(cx, cz).dirty = true; }
+    // a scar or a shed's floor: a block that still draws cells dropped past the reach cannot be asked whether they stood there
+    function markStale() { for (const b of blocks.values()) if (b.stale) b.dirty = true; }
+    function cellNew(cell) { cells.set(cellKey(cell.cx, cell.cz), cell); blockAt(cell.cx, cell.cz).live++; }
+    // THE CELLS THAT WAIT: planted at the ring's rim, where the fade still hides every plant of theirs; the block is rebuilt when the
+    // nearest of them comes within the reach (and WAIT_S of the eye's travel), with every other cell that came meanwhile. Only
+    // while the ring shows: the pre-grow's cells (hidden, on a descent) go into their blocks at once, as before
+    // (S.wait 0: no cell waits and a far one's going rebuilds its block, as before - the gates that compare whole blocks, a rig's A/B)
+    const waiting = new Set(), WAIT_S = 0.25; if (S.wait === undefined) S.wait = 1;
+    const boxD2 = (x, ex, ey, ez) => { const dx = Math.max(x[0] - ex, 0, ex - x[3]), dy = Math.max(x[1] - ey, 0, ey - x[4]), dz = Math.max(x[2] - ez, 0, ez - x[5]); return dx * dx + dy * dy + dz * dz; };
+    const reachShown = () => S.reach * (FIELD && S.sizeFade > 0 ? Math.max(1, S.sizeMax) : 1);
+    const dueCell = cell => { const e = camera.position, r = reachShown() + 1 + Math.hypot(EYE.vx, EYE.vz) * WAIT_S; return !cell.box || boxD2(cell.box, e.x, e.y, e.z) < r * r; };
+    // THE GROW OF WHAT COMES LATE (COVER-BLOCKS; the user, 10 Dec, at take-off speed: "the patches just appear, without growing"). A plant's
+    // birth is the rebuild that first DRAWS it. Two ways it was older than that, and the plant stood whole in its first frame: a finer tier's
+    // added plants took the birth of the cell they were added to (on time the fade hides them, late it does not); and a cell that waited
+    // past the reach. The tiers nest in the stream's order, so one walk of both lists tells the plants that stood (their births kept,
+    // a rebuilt block restarts nothing) from the added ones (NaN: buildBlock stamps them). One walk a species: its parts share their
+    // places (mats), so they share their births
+    function keepBirths(cell, was) {
+      if (was.born === undefined) return;   // (never drawn: the whole cell is born at its block's rebuild)
+      let last = null, added = false;
+      for (const [part, d] of cell.parts) {
+        if (last && last.mats === d.mats) { d.born = last.born; continue; }
+        const o = was.parts.get(part), n = d.n, m = o ? o.n : 0, b = d.born = new Float32Array(n), R = d.rand, M = d.mats, R0 = o && o.rand, M0 = o && o.mats, B0 = o && o.born, w = was.born; let j = 0;
+        for (let i = 0; i < n; i++) if (j < m && R0[j] === R[i] && M0[j * 16 + 12] === M[i * 16 + 12] && M0[j * 16 + 14] === M[i * 16 + 14]) { b[i] = B0 ? B0[j] : w; j++; } else { b[i] = NaN; added = true; }
+        last = d;
+      }
+      cell.added = added || !!was.added;   // (swapped again before its block was rebuilt: the first swap's plants still have no birth)
+    }
+    // a whole cell: does its block change? (an empty one brings nothing; a finer tier with no more plants than the one it replaces is
+    // the same plants, the tiers nest). A cell that does not go in now is born now, as the rebuild would have said
+    function cellDone(cell, was, at) {
+      cell.making = false;
+      if (was) { if (was.waited || was.born === undefined) cell.born = undefined; else if (!at) keepBirths(cell, was); }   // (never drawn: born when it is; plantNear's finer cells, before the reveal, stand whole as they did)
+      const same = cell.n === (was ? was.n : 0) && (!cell.n || (!SCR.n && !was.waited));   // (waited: the block never took the one it replaces)
+      if (!same && (at || !S.wait || cell.born !== undefined || !root.visible || dueCell(cell))) { markBlock(cell.cx, cell.cz); return; }
+      if (same && was && was.born === undefined) return;   // (its block is still to be rebuilt: born there)
+      if (cell.born === undefined) cell.born = root.visible ? now() : -1e9;
+      if (!same) waiting.add(cell);
+    }
+    // the block's wrapper and its instance buffers let go. The prototype's attributes and index are SHARED by every block: three's
+    // dispose frees each buffer the geometry names, so they were uploaded again at the next draw of every rebuilt block. They are taken
+    // out of the wrapper first; `all` (a replant: the prototypes themselves may go) frees them too
+    function freeMesh(b, m, all) {
+      b.group.remove(m); const g = m.geometry;
+      if (!all) { g.index = null; for (const k of Object.keys(g.attributes)) if (k !== 'aRand' && k !== 'aBorn') delete g.attributes[k]; }
+      g.dispose(); if (m.dispose) m.dispose();
+    }
+    function buildBlock(b, all) {
+      b.dirty = false; b.stale = false;
       const parts = new Map(); let box = null, live = 0;
       b.instCells = []; b.instVis = null;   // the cells whose batched instances this block switches with its reach (update) - cells, not
                                             // ids: a dropped cell's ids are handed to the next instances made
@@ -1711,6 +1767,10 @@ var COVER_RING = (() => {
       for (let dz = 0; dz < B; dz++) for (let dx = 0; dx < B; dx++) {
         const cell = cells.get(cellKey(b.bx * B + dx, b.bz * B + dz)); if (!cell) continue;
         live++;
+        if (cell.making) continue;   // (cover-split-1's cell in the making: it comes whole, cellDone)
+        // (a cell that waited and comes when the fade could already show it was never drawn: it is born now)
+        if (waiting.delete(cell) && cell.box && boxD2(cell.box, ex, camera.position.y, ez) < reachShown() ** 2) cell.born = undefined;
+        if (cell.added) { const v = root.visible ? t : -1e9; let was = null; cell.added = false; for (const d of cell.parts.values()) { const b = d.born; if (!b || b === was) continue; was = b; for (let i = 0; i < b.length; i++) if (b[i] !== b[i]) b[i] = v; } }   // (read from the parts: a scar may have cut them since)
         // the first block that holds a cell is the moment it can be seen: its birth for the grow (a cell planted
         // while the ring is hidden - the pre-grow - is old by the time the fade lets it show, and does not grow)
         if (cell.born === undefined) {
@@ -1727,19 +1787,32 @@ var COVER_RING = (() => {
         for (const [part, d] of cell.parts) { let a = parts.get(part); if (!a) parts.set(part, a = []); a.push(d); }
       }
       b.box = box;
-      if (!live) { root.remove(b.group); blocks.delete(b.key); return; }
-      if (!box) return;
+      const old = b.by; b.by = new Map(); b.meshes = [];
+      if (!live || !box) { for (const m of old.values()) freeMesh(b, m, all); if (!live) { root.remove(b.group); blocks.delete(b.key); } return; }
       const sph = new THREE.Sphere(new THREE.Vector3((box[0] + box[3]) / 2, (box[1] + box[4]) / 2, (box[2] + box[5]) / 2),
                                    Math.hypot(box[3] - box[0], box[4] - box[1], box[5] - box[2]) / 2 + 8);
       for (const [part, list] of parts) {
         let n = 0; for (const d of list) n += d.n; if (!n) continue;
-        // (made EMPTY and given its buffer: three's constructor writes an identity matrix into every instance, all of
-        // them overwritten on the next line - most of a rebuilt block's cost at the stand's 66 000 tufts; G603)
-        const m = new THREE.InstancedMesh(part.geo, part.mat, 0);
-        m.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(n * 16), 16); m.count = n;
-        const hasCol = list.some(d => d.col), col = hasCol ? new Float32Array(n * 3).fill(1) : null, rand = new Float32Array(n), born = new Float32Array(n);
-        let o = 0, smax = 0;
-        for (const d of list) { m.instanceMatrix.array.set(d.mats, o * 16); if (d.col) col.set(d.col, o * 3); rand.set(d.rand, o); born.fill(d.cell.born, o, o + d.n); o += d.n; if (d.smax > smax) smax = d.smax; }
+        // THE MESH IS KEPT while its buffers have the room (COVER-BLOCKS): a quarter more than the block needed, given back under a quarter
+        // full. (made EMPTY and given its buffer: three's constructor writes an identity matrix into every instance; G603)
+        const hasCol = list.some(d => d.col);
+        let m = old.get(part);
+        if (m && (m.userData.cap < n || m.userData.cap > 4 * n + 256 || !!m.instanceColor !== hasCol)) m = null;
+        const kept = !!m;
+        if (kept) old.delete(part);
+        else {
+          const cap = Math.ceil(n * 1.25), ia = (k, N) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * k), N); a.setUsage(THREE.DynamicDrawUsage); return a; };
+          m = new THREE.InstancedMesh(part.geo, part.mat, 0);
+          m.instanceMatrix = ia(16, 16); if (hasCol) m.instanceColor = ia(3, 3);
+          // the prototype's buffers shared, the instanced aRand per mesh: a thin geometry wrapper
+          const geo = part.geo, g2 = new THREE.BufferGeometry(); g2.index = geo.index; for (const k in geo.attributes) g2.setAttribute(k, geo.attributes[k]);
+          g2.setAttribute('aRand', ia(1, 1));
+          g2.setAttribute('aBorn', ia(1, 1));   // G670: each instance its cell's birth (trees.js FADE_VS)
+          m.geometry = g2; m.userData.cap = cap;
+        }
+        m.count = n; m.visible = true;
+        const M1 = m.instanceMatrix.array, C1 = hasCol ? m.instanceColor.array : null, R1 = m.geometry.attributes.aRand.array, B1 = m.geometry.attributes.aBorn.array;
+        let smax = 0; for (const d of list) if (d.smax > smax) smax = d.smax;
         // THE COUNT TRUNCATION (GRASS-DENSE G2561; GRASS-STUDY §4.3.1): an instance is drawn while the fade's keep x (1 + band)
         // is over its aRand, so the block's instances are put in order of aRand (a counting sort into BINS) and each frame
         // submits only the prefix the block's NEAREST point can show (update: mesh.count) - the ones left out are those the
@@ -1751,34 +1824,35 @@ var COVER_RING = (() => {
         // still casts, and leaving it out would move a shadow; the tufts never cast)
         if (S.trunc && !list[0].cast && part.mat.userData && part.mat.userData.fade) {
           const NB = 32, cnt = new Uint32Array(NB + 1);
-          for (let i = 0; i < n; i++) cnt[Math.min(NB - 1, (rand[i] * NB) | 0) + 1]++;
+          for (const d of list) { const r = d.rand; for (let i = 0; i < d.n; i++) cnt[Math.min(NB - 1, (r[i] * NB) | 0) + 1]++; }
           for (let b2 = 1; b2 <= NB; b2++) cnt[b2] += cnt[b2 - 1];
           bins = Uint32Array.from(cnt);   // bins[b] = the instances with aRand under b / NB
-          const pos = Uint32Array.from(cnt), M0 = m.instanceMatrix.array, M1 = new Float32Array(n * 16), C1 = col ? new Float32Array(n * 3) : null, R1 = new Float32Array(n), B1 = new Float32Array(n);
-          for (let i = 0; i < n; i++) { const b2 = Math.min(NB - 1, (rand[i] * NB) | 0), j = pos[b2]++;
-            for (let q = 0; q < 16; q++) M1[j * 16 + q] = M0[i * 16 + q];
-            if (C1) { C1[j * 3] = col[i * 3]; C1[j * 3 + 1] = col[i * 3 + 1]; C1[j * 3 + 2] = col[i * 3 + 2]; }
-            R1[j] = rand[i]; B1[j] = born[i]; }
-          m.instanceMatrix.array.set(M1); if (C1) col.set(C1); rand.set(R1); born.set(B1);
-        }
+          // each instance written ONCE, at its sorted place: the cells in order, each cell's in order (the order it always had)
+          for (const d of list) { const r = d.rand, M0 = d.mats, C0 = d.col, bo = d.cell.born, bA = d.born;
+            for (let i = 0; i < d.n; i++) { const j = cnt[Math.min(NB - 1, (r[i] * NB) | 0)]++, a = i * 16, o = j * 16;
+              M1[o] = M0[a]; M1[o + 1] = M0[a + 1]; M1[o + 2] = M0[a + 2]; M1[o + 3] = M0[a + 3]; M1[o + 4] = M0[a + 4]; M1[o + 5] = M0[a + 5]; M1[o + 6] = M0[a + 6]; M1[o + 7] = M0[a + 7];
+              M1[o + 8] = M0[a + 8]; M1[o + 9] = M0[a + 9]; M1[o + 10] = M0[a + 10]; M1[o + 11] = M0[a + 11]; M1[o + 12] = M0[a + 12]; M1[o + 13] = M0[a + 13]; M1[o + 14] = M0[a + 14]; M1[o + 15] = M0[a + 15];
+              if (C1) { const e = i * 3, f = j * 3; if (C0) { C1[f] = C0[e]; C1[f + 1] = C0[e + 1]; C1[f + 2] = C0[e + 2]; } else C1[f] = C1[f + 1] = C1[f + 2] = 1; }
+              R1[j] = r[i]; B1[j] = bA ? bA[i] : bo; } }
+        } else { let o = 0;
+          for (const d of list) { M1.set(d.mats, o * 16); if (C1) { if (d.col) C1.set(d.col, o * 3); else C1.fill(1, o * 3, (o + d.n) * 3); } R1.set(d.rand, o); if (d.born) B1.set(d.born, o); else B1.fill(d.cell.born, o, o + d.n); o += d.n; } }
+        STAT.merged = (STAT.merged || 0) + n;   // (the instances written by the rebuilds: the check's count)
+        // what was written is what is sent (a new mesh sends its buffers whole, at its first draw)
+        for (const a of [m.instanceMatrix, m.instanceColor, m.geometry.attributes.aRand, m.geometry.attributes.aBorn]) if (a) { if (kept) { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); } a.needsUpdate = true; }
         m.userData.bins = bins; m.userData.n = n; m.userData.smax = smax;
-        if (col) m.instanceColor = new THREE.InstancedBufferAttribute(col, 3);
-        // the prototype's buffers shared, the instanced aRand per mesh: a thin geometry wrapper
-        const geo = part.geo, g2 = new THREE.BufferGeometry(); g2.index = geo.index; for (const k in geo.attributes) g2.setAttribute(k, geo.attributes[k]);
-        g2.setAttribute('aRand', new THREE.InstancedBufferAttribute(rand, 1));
-        g2.setAttribute('aBorn', new THREE.InstancedBufferAttribute(born, 1));   // G670: each instance its cell's birth (trees.js FADE_VS)
         // the block's own sphere (the instances hold world positions, the mesh stands at the origin),
         // on the geometry AND the object: r186 culls an InstancedMesh on its own, and would union the
         // geometry's at every instance otherwise
-        g2.boundingSphere = sph; m.geometry = g2; m.boundingSphere = sph;
+        m.geometry.boundingSphere = sph; m.boundingSphere = sph;
         m.frustumCulled = true; m.matrixAutoUpdate = false;   // at the origin, for ever
         m.renderOrder = -1;   // occluders before the ground (render_world.js ORDER_NOTE)
         m.castShadow = list[0].cast; m.receiveShadow = true;
         m.userData.coverKind = list[0].kind;   // cover / shrub / rock / debris: the instruments' read (PERF 2026-09-23)
         if (LAWN) m.userData.lawn = true;      // GRASS-CARDS: the lawn's draws apart (the cost rig, tools/perf/lawn_rig.js)
-        m.instanceMatrix.needsUpdate = true;
-        b.group.add(m); b.meshes.push(m);
+        if (!kept) b.group.add(m);
+        b.by.set(part, m); b.meshes.push(m);
       }
+      for (const m of old.values()) freeMesh(b, m, all);   // (a part the block no longer draws, or one that outgrew its buffers)
     }
 
     // ---- G2358 (DMG-SCAR): THE SCAR'S CULL ----------------------------------------------
@@ -1807,6 +1881,7 @@ var COVER_RING = (() => {
       SCR.bx = SCR.n && typeof scarBoxes === 'function' ? scarBoxes(SCR.prims) : null;
       let cut = 0, cells0 = 0, dropped = 0;
       // the cells under the scar before: planted again whole (or under the new scar, by push)
+      markStale();
       if (was) for (const [k, cell] of [...cells]) if (cellIn(cell, was)) { dropCell(k); dropped++; }
       if (SCR.n) for (const cell of cells.values()) {
         if (!cellIn(cell, SCR.boxS)) continue;
@@ -1822,13 +1897,13 @@ var COVER_RING = (() => {
             for (let i = 0; i < d.n; i++) if (!scarCut(d.kind, d.mats[i * 16 + 12], d.mats[i * 16 + 14])) keep.push(i);
             c = { n: keep.length, cut: d.n - keep.length };
             if (c.cut) {
-              c.mats = new Float32Array(c.n * 16); c.rand = new Float32Array(c.n); c.col = d.col ? new Float32Array(c.n * 3) : null;
-              keep.forEach((i, j) => { c.mats.set(d.mats.subarray(i * 16, i * 16 + 16), j * 16); c.rand[j] = d.rand[i]; if (c.col) { c.col[j * 3] = d.col[i * 3]; c.col[j * 3 + 1] = d.col[i * 3 + 1]; c.col[j * 3 + 2] = d.col[i * 3 + 2]; } });
+              c.mats = new Float32Array(c.n * 16); c.rand = new Float32Array(c.n); c.born = d.born ? new Float32Array(c.n) : undefined; c.col = d.col ? new Float32Array(c.n * 3) : null;
+              keep.forEach((i, j) => { c.mats.set(d.mats.subarray(i * 16, i * 16 + 16), j * 16); c.rand[j] = d.rand[i]; if (c.born) c.born[j] = d.born[i]; if (c.col) { c.col[j * 3] = d.col[i * 3]; c.col[j * 3 + 1] = d.col[i * 3 + 1]; c.col[j * 3 + 2] = d.col[i * 3 + 2]; } });
               cut += c.cut; cell.n -= c.cut;
             }
             done.set(d.mats, c);
           }
-          if (c.cut) { d.n = c.n; d.mats = c.mats; d.rand = c.rand; d.col = c.col; }
+          if (c.cut) { d.n = c.n; d.mats = c.mats; d.rand = c.rand; d.col = c.col; d.born = c.born; }
         }
         // the batched shrubs and debris: their instances deleted (a block's reach switch no longer meets them)
         let gone = null;
@@ -1929,10 +2004,11 @@ var COVER_RING = (() => {
         const up = [];
         for (const cell of cells.values()) if (cell.dTier > 0) { const d = nearOf(cell); if (d < cell.dTier) up.push([d, cell]); }
         up.sort((a, b) => a[0] - b[0]); STAT.tierUp = up.length;
-        for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz)); buildCell(cell.cx, cell.cz, tierFor(d), born); }
+        for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz), 'swap'); buildCell(cell.cx, cell.cz, tierFor(d), born, cell); }
       }
       STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
-      for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop) dropCell(k); }
+      for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop) dropCell(k, 'far'); }
+      for (const cell of waiting) if (!S.wait || !root.visible || dueCell(cell)) { waiting.delete(cell); markBlock(cell.cx, cell.cz); }
       // A CELL PAST THE REACH DRAWS NOTHING (PERF 2026-09-23): the fade collapses every instance whose
       // 3D distance to the eye is past `reach` (trees.js FADE_VS), so a cell whose NEAREST point is past
       // it is only vertex work, a draw and a shadow draw - in flight most of the ring (at 120 m AGL the
@@ -1941,8 +2017,16 @@ var COVER_RING = (() => {
       { const ey = camera.position.y, R2r = S.reach * S.reach, dist2 = b => { const x = b.box; if (!x) return 0;
           const dx = Math.max(x[0] - ex, 0, ex - x[3]), dy = Math.max(x[1] - ey, 0, ey - x[4]), dz = Math.max(x[2] - ez, 0, ez - x[5]); return dx * dx + dy * dy + dz * dz; };
         const dirty = []; for (const b of blocks.values()) if (b.dirty) dirty.push(b);
-        if (dirty.length) { const tb = performance.now(); dirty.sort((a, b) => dist2(a) - dist2(b)); for (const b of dirty.slice(0, S.blockBudget)) { buildBlock(b); STAT.blockN++; } STAT.blockMs += performance.now() - tb; }   // (blockN / blockMs: update()'s report)
-        STAT.dirty = Math.max(0, dirty.length - S.blockBudget);   // G1119: the blocks still to rebuild after this frame (0: the ring is idle)
+        // the nearest first (by the block's square: a new block has no box yet), at most blockBudget a frame as ever: a block the eye can see is
+        // never put off for its ms (10 Dec: one a frame left the lawn's cards out at 20 m/s), one past the reach waits for the ring's budget
+        if (dirty.length) { const tb = performance.now(), W = B * C, R2s = reachP * reachP;
+          const sq = b => { const dx = Math.max(0, Math.abs((b.bx + 0.5) * W - ex) - W / 2), dz = Math.max(0, Math.abs((b.bz + 0.5) * W - ez) - W / 2); return dx * dx + dz * dz; };
+          // (a block with no cell left goes now, whatever the budget: behind a fast eye they are the farthest, and would wait for ever with their buffers)
+          for (let i = dirty.length - 1; i >= 0; i--) if (dirty[i].live <= 0) { buildBlock(dirty[i]); dirty.splice(i, 1); }
+          for (const b of dirty) b.sq = sq(b); dirty.sort((a, b) => a.sq - b.sq);
+          for (const b of dirty) { if (STAT.blockN >= S.blockBudget || (STAT.blockN && b.sq >= R2s && performance.now() - tb >= budget)) break; buildBlock(b); STAT.blockN++; }
+          const ms = performance.now() - tb; STAT.blockMs += ms; STAT.rebuilt = (STAT.rebuilt || 0) + STAT.blockN; }   // (blockN / blockMs: update()'s report)
+        STAT.dirty = Math.max(0, dirty.length - STAT.blockN); STAT.waiting = waiting.size;   // G1119: the blocks still to rebuild after this frame (0: the ring is idle)
         let shown = 0, draws = 0, sub = 0, all = 0;
         const band = bandNow(), href = S.hRef / Math.max(1e-6, fieldH0), sizeK = FIELD ? S.sizeFade : 0;
         for (const b of blocks.values()) { const d2 = b.box ? dist2(b) : 0, v = !!b.box && d2 < R2r * (sizeK > 0 ? Math.max(1, S.sizeMax) ** 2 : 1); if (b.group.visible !== v) b.group.visible = v;
@@ -2005,8 +2089,8 @@ var COVER_RING = (() => {
       for (const [, cx, cz, tier, have] of want) {
         if (performance.now() - t0 > ms) return { built, done: false };
         if (!have && cells.size >= S.maxCells) break;
-        let born; if (have) { born = have.born; dropCell(cellKey(cx, cz)); }
-        buildCell(cx, cz, tier, born); built++;
+        let born; if (have) { born = have.born; dropCell(cellKey(cx, cz), 'swap'); }
+        buildCell(cx, cz, tier, born, have, true); built++;
       }
       return { built, done: true };
     }
@@ -2029,7 +2113,7 @@ var COVER_RING = (() => {
       lakeMargin: () => (FIELD ? Math.max(0, +S.lakeMargin || 0) : 0.3),   // G2572: render_world okAt reads it (both rings), no copy a call
       field: FIELD, lawn: LAWN, alp: ALP_ON, alpStat: () => Object.assign({ cells: cells.size }, ALP),
       fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(),   // (16 Nov) the instrument: what the field plants at a point, and why
-      replant: () => { FA.clear(); SGC.clear(); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b); growing.length = 0; },
+      replant: () => { FA.clear(); SGC.clear(); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
       // WORLD-RAIL-VEG: a shaped species re-built (the world editor's alpine shrub rows moved its pack row's place - size, aspect,
       // bend, lean, tilt, upright - or its cut, tint.alpha): its prototypes dropped (geometry and material; the picture is kept),
       // the ring replanted. A shaped card is a per-block InstancedMesh (kind cover, never batched), so nothing else holds them
@@ -2042,7 +2126,7 @@ var COVER_RING = (() => {
         return Object.assign({}, CARD_DEF); },   // the shaped cards' defaults where a species' place says nothing
       // SHED-FLOOR: only the cells a box touches (a shed stood or came down: render_world floorsChanged) - dropped, so the
       // ring plants them again on its budget, nearest first, with what the land test now says
-      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear();   // (perf-lead-30: the kept samples too - the box's answers moved)
+      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear(); markStale();   // (perf-lead-30: the kept samples too - the box's answers moved)
         for (const [k, cell] of [...cells]) { const ax = cell.cx * C, az = cell.cz * C; if (ax <= x1 && ax + C >= x0 && az <= z1 && az + C >= z0) { dropCell(k); n++; } }
         return n; },
       rockPlan,                                                           // the rock map's read (above)

@@ -119,12 +119,15 @@ ok(ia.all.length > 100 && JSON.stringify(ia.all) === JSON.stringify(ib.all) && r
 { const kinds = new Set(); Bt.CR.root.traverse(o => { if (o.isBatchedMesh) kinds.add(o.userData.coverKind); });
   const inst = new Set(); Bt.CR.root.traverse(o => { if (o.isInstancedMesh) inst.add(o.userData.coverKind); });
   ok(kinds.has('rock') && kinds.has('debris') && kinds.has('shrub') && !kinds.has('cover') && !inst.has('shrub') && inst.has('cover'), '1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block'); }
+// COVER-BLOCKS (10 Dec): a block takes a cell at the rim only once the fade could show it, so a block no longer HOLDS every live cell. The two
+// comparisons of whole blocks (2, 19) ask for them whole (the ring's `wait` 0); what the waiting ring SHOWS is GATE COVERBLOCKS's
+const whole = W => { W.CR.set({ wait: 0 }); for (let i = 0; i < 2000; i++) { W.CR.update(); const s = W.CR.stat(); if (!s.waiting && !s.dirty && !s.queued && !s.pending) break; } return W; };
 // 2 - the eye steps 150 m: the cells behind it are kept (to reach + 2 cells) but their blocks pass the fade's reach
-{ for (const W of [A, Bt]) { W.camera.position.set(150, 3, 60); W.camera.updateMatrixWorld(); for (let i = 0; i < 4; i++) W.CR.update(); }
+{ for (const W of [A, Bt]) { whole(W); W.camera.position.set(150, 3, 60); W.camera.updateMatrixWorld(); for (let i = 0; i < 4; i++) W.CR.update(); }
   const sa = instanced(A), sb = batchedRecs(Bt);
   ok(sa.shown.length > 0 && sa.shown.length < sa.all.length && JSON.stringify(sa.all) === JSON.stringify(sb.all) && JSON.stringify(sa.shown) === JSON.stringify(sb.shown),
      '2 the eye moves: the same instances kept, the same within reach (a block past the fade\'s reach draws nothing, batched or not)', sa.shown.length + ' of ' + sa.all.length);
-  for (const W of [A, Bt]) { W.camera.position.set(0, 3, 0); W.camera.updateMatrixWorld(); for (let i = 0; i < 4; i++) W.CR.update(); } }
+  for (const W of [A, Bt]) { W.CR.set({ wait: 1 }); W.camera.position.set(0, 3, 0); W.camera.updateMatrixWorld(); for (let i = 0; i < 4; i++) W.CR.update(); } }
 // 3
 { const da = draws(A), db = draws(Bt);
   const k = (d, s) => (d[s] || 0) + (d[s + ':shadow'] || 0);
@@ -790,7 +793,7 @@ function exclRing() {
 // an update) it must give the very instances the whole build gives - every rock, stick, shrub and card, matrix, colour and fade
 // threshold - in the instanced path and in the batches, and it must have taken many updates (else the budget never split a cell).
 { let s = null, sb = null, wa = null, wb = null;   // (wa / wb: the whole build planted fresh beside it - A and Bt carry checks 2 and 5's eye moves, A the cells kept behind a 150 m step)
-  try { s = ring(false, true); sb = ring(true, true); wa = ring(false); wb = ring(true); } catch (e) { ok(false, '19 the ring plants on a tiny budget', (e && e.message || String(e)).slice(0, 200)); }
+  try { s = ring(false, true); sb = ring(true, true); wa = ring(false); wb = ring(true); for (const W of [s, sb, wa, wb]) whole(W); } catch (e) { ok(false, '19 the ring plants on a tiny budget', (e && e.message || String(e)).slice(0, 200)); }
   if (s && sb && wa && wb) {
     const a1 = instanced(wa).all, a2 = instanced(s).all, b1 = batchedRecs(wb).all, b2 = batchedRecs(sb).all, c1 = instanced(wb).all, c2 = instanced(sb).all;
     const cells = wa.CR.stat().built, up = s.CR.splitUpdates, same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
