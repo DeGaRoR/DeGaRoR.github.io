@@ -264,3 +264,32 @@ FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, he
 GATE UISMOKE: FAIL
 (exit code 1)
 === GATE ( ARCHETYPES: PASS)
+=== WINGFLEX ( FAIL FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %) [NEW])
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX: FAIL (1)
+(exit code 1)
+WS109     FAIL   841.9 s  [4 shards]
+WINGFLEX  FAIL   541.9 s
+BATTERY: FAIL — never deliver red.
+=== GATE ( ARCHETYPES: PASS)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== GATE ( ARCHETYPES: PASS)
+=== WS109 ( FAIL FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim (119 m))
+--- shard 0/4 (368.9 s) ---
+  FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (119 m)
+GATE WS109: FAIL (1)
+(exit code 1)
+--- shard 1/4 (841.9 s) ---
+GATE WS109: PASS
+--- shard 2/4 (604.8 s) ---
+GATE WS109: PASS
+--- shard 3/4 (397.7 s) ---
+GATE WS109: PASS
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== GATE ( ARCHETYPES: PASS)
+=== GATE ( ARCHETYPES: PASS)
+=== GATE ( ARCHETYPES: PASS)

@@ -240,6 +240,26 @@ TUTORLOCK PASS
 UISMOKE FAIL  GATE UISMOKE: FAIL
     GATE UISMOKE: FAIL
 ULTRALIGHT PASS
+VEHICLE PASS
+WATER PASS
+WATERTANK PASS
+WEATHER PASS
+WETFX PASS
+WILGAGEAR PASS
+WINGFLEX FAIL  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+    GATE WINGFLEX: FAIL (1)
+WINGSPLIT PASS
+WIRES PASS
+WORLDRAIL PASS
+WS109 FAIL  FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (119 m)
+    FAIL 1 chinook:w2:student:w2 touched within -30..80 m of the aim  (119 m)
+    GATE WS109: FAIL (1)
+    GATE WS109: PASS
+    GATE WS109: PASS
+    GATE WS109: PASS
 BETA SKIPPED-BROWSER
 CARDS SKIPPED-BROWSER
 CLOUDSOFT SKIPPED-BROWSER
