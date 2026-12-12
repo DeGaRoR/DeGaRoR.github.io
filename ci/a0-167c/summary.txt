@@ -8,6 +8,7 @@ a0-167c on 227d1c8e2 + its build (node flyDiy/tools/build.js, exit 0), NOT commi
 master  GATE UISMOKE: FAIL
 167c    GATE COVER: PASS
 167c    GATE DRYHULL: PASS
+167c    GATE WATER: PASS
 
 == UISMOKE: 167c 'GATE UISMOKE: FAIL' / master 'GATE UISMOKE: FAIL' - FAIL rows by check name (numbers ignored for matching)
   only on 167c:
