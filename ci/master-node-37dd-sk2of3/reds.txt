@@ -144,3 +144,58 @@ GATE FRAMECOST: FAIL (20)
 === FAIL ( Caravan-alike: the circuit completes — null)
 === FAIL ( Caravan-alike: the circuit completes — null)
 === GATE ( ARCHETYPES: PASS)
+=== HOTHIGH ( FAIL FAIL and the heavier fuel costs a few metres of sea-level run, no more (158 -> 155 m))
+  FAIL and the heavier fuel costs a few metres of sea-level run, no more (158 -> 155 m)
+GATE HH-GEN: PASS
+GATE HOTHIGH: FAIL
+(exit code 1)
+LINEUP    FAIL   282.4 s
+MEDIA     FAIL     1.8 s
+MISSIONFEAS FAIL   445.8 s
+HOTHIGH   FAIL   137.6 s
+BATTERY: FAIL — never deliver red.
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== GATE ( ARCHETYPES: PASS)
+=== LINEUP ( FAIL FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s)
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== MEDIA ( FAIL FAIL orphan: media/tex/trees/coast_land_rocks_02_cliff.4aa4848b.jpg is referenced by no manifest — a baker's prune is broken, or the file was dropped in by hand)
+  FAIL orphan: media/tex/trees/coast_land_rocks_02_cliff.4aa4848b.jpg is referenced by no manifest — a baker's prune is broken, or the file was dropped in by hand
+  FAIL orphan: media/tex/trees/coast_land_rocks_03_cliff.c25b1787.jpg is referenced by no manifest — a baker's prune is broken, or the file was dropped in by hand
+  FAIL orphan: media/tex/trees/coast_land_rocks_04_cliff.778bfe5a.jpg is referenced by no manifest — a baker's prune is broken, or the file was dropped in by hand
+  FAIL orphan: media/tex/trees/coast_rocks_03_cliff.fd9f4910.jpg is referenced by no manifest — a baker's prune is broken, or the file was dropped in by hand
+  FAIL orphan: media/tex/trees/coast_rocks_05_cliff.a3ebb3d3.jpg is referenced by no manifest — a baker's prune is broken, or the file was dropped in by hand
+  FAIL orphan: media/tex/trees/rocks_cliff.0e12606d.jpg is referenced by no manifest — a baker's prune is broken, or the file was dropped in by hand
+  FAIL orphan: media/tex/trees/sand_rocks_small_01_cliff.8cf704e4.jpg is referenced by no manifest — a baker's prune is broken, or the file was dropped in by hand
+GATE MEDIA: FAIL
+(exit code 1)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
+=== MISSIONFEAS ( FAIL FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME) (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED))
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== FAIL ( Caravan-alike: the circuit completes — null)
+=== GATE ( ARCHETYPES: PASS)
