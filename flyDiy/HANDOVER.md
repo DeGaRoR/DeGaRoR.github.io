@@ -321837,3 +321837,49 @@ FIX: `set()` now frees the batches right after the replant when one of `CAST_KEY
 TRAP: a new dial read by `castOf` must go into `CAST_KEYS` and into the planting list.
 THE GUARD: a shape a batch does not hold is left out, counted in `stat().noShape` and said once in the console; it should stay 0.
 GATE COVER row 20: every change of rung against a ring that began there, a half-planted cell, a crash scar, ten changes without a leak, and the fault put back. No count in FRAMECOST moved.
+
+## THE PROPELLER HINTS SAID COARSER WHERE FINER HELPS (prop-advice-1, * Planes · seaplanes, 10 Dec 2026)
+Four hints told a player short of climb or stuck at the hump to fit "a coarser propeller", which makes both worse: the bench's
+water take-off (benchHydroVerdict), its "Cannot fly a circuit" issue and fix, and the plaque's climb row. They now say "a finer
+propeller pitch", the name of the row (propeller, pitch). Text only, no number or bar moved. CHECKED ON THE MODEL FIRST
+(genShakedown, cruise / standard / climb / seaplane pitch): Cub climb 2.43 / 2.95 / 3.38 / 3.99 m/s, take-off 197 / 158 / 134 / 107 m;
+C172R 3.00 / 3.64 / 4.14 / 4.86, 490 / 407 / 355 / 290; Jodel 2.50 / 3.06 / 3.48 / 4.07, 211 / 176 / 154 / 127. At the hump: the Cub
+on the clicked floats sticks at the standard pitch and is off the water in 28.5 s on the seaplane one (one run each).
+
+## A LOST GRAPHICS CARD IS NEVER HIDDEN (GL-LOSS 2, * World, 10 Dec 2026)
+welcome.js took its "stopped drawing" message away when the context came back, over the world with holes (GL-LOSS 1 above says why it has them). It STAYS now: the flight paused (#bPause's own click), the draw held (FLYDIY_UI_HOLD), one button "Reload the game" (UPDATE_NOW.saveAll first) and a quiet link one preset lighter. Only the phone's garage (the studio, no world built) is made whole and still loses the message (glComesBack).
+It shows at the LOSS, so a context never given back has the same message and button. Lost again within 15 minutes of a loss in the same tab, after a reload (sessionStorage flydiy.gl.at): the lighter preset is the button, "reload as it is" the link. Lost while the world loads: the hold is pressed again twice a second, so the flight that begins under the message is paused.
+WHAT A RELOAD KEEPS: the aeroplane on the bench, saved to a card or not (flydiy.wip); the career (written at every change; nothing moves in it while flying, so the aeroplane is where the flight departed from). The flight itself is gone.
+page_rig.js: a run that loses the context throws at its next grab, says so at close() and ends with exit code 4; a restore does not clear it. A probe that loses it on purpose passes allowLoss: true. GATES GLLOSS (2a-2t, 3a-3c), PAGERIG (8a-8e).
+The message stands over every layer (z-index 2147483647), and app.js's storyTutorGuard lets #welcome through: in a career's tutorial the guard held the click on its button (seen on the card, 10 Dec).
+THE LOG OF A LOSS: "save the log" in the message, or after the reload the graphics panel's "flight log", "previous session" (the store is written at the loss; the LAST session before this one only, so save it before a second reload).
+TRAP: anything new that frees its CPU copy after upload, or is drawn once into a target, is one more thing a restore does not bring back; do not let the message go away for a page that has any.
+
+## HOTFIX 163 (10 Dec 2026): THE GROUND COVER AT SPEED, GATE STOL's RECORD, GATE BUILD
+COVER (perf-lead-cover-1 cb137a265, * Perf Lead with rocks & ground; src/viewer/cover_ring.js only). A block is rebuilt only for plants that can show, and keeps its buffers (a quarter of spare room: gamer 31 -> 40 MB, current 7 -> 10 MB, accepted by A0). Each plant has its own birth, so plants that come late at take-off speed grow in (0.8 s) instead of standing whole.
+MEASURED on the 3080 before the last births fix, two boots a side: w15's approach on gamer, mean 40.1 / 40.2 -> 38.2 / 37.5 ms, frames over 50 ms 144 / 154 -> 101 / 89. HOME: no gain. Current on w15: no difference seen.
+NEW GATES COVERGROW, COVERBLOCKS (about 5 min). COVER rows 2 and 19 ask for whole blocks (`wait` 0); FADES 4 and STAND 4 read the instances a kept buffer holds. OLDER, the same before: the square patch of tall grass at w15's shore.
+FRAMECOST against 848483c98: the same 20 red rows; stand/tris.main +2,371 (+0.01 %), taxi/tris.main -66,285, both builds. NOT EXPLAINED, cub only, boot rows catch timers: garage:frames/three.renders 133 -> 169 (draws 9150 -> 9184). The next landing's FRAMECOST says whether they come back.
+STOL (reds-23-1): the metal Cessna's record re-taken after hotfix 80's fin repair. BUILD (planes-ventral-absent-1): the stock Chinook leaves finVentralLand out at 0, as a save does. Both gates green.
+TRAP: FRAMECOST and ROUNDTRIP take up to 10 GB; beside other jobs on a 14 GB cloud machine their pages are killed and the gate prints "exit null" with FEWER red rows. That is no result: run it again alone.
+
+## HOTFIX 164 (12 Dec 2026): THE FLIGHT LOG NAMES THE CULPRIT - THE CENSUS AND THE GRAPHICS MEMORY
+LOG-CENSUS (A0, flight_recorder.js; the user 12 Dec: "update the logging method"). Every 10 s, one whole frame's draws are counted per owner (program_id.js ownersOf, else the named parents) and per pass (the render target: screen, mirror, AA target...). The shadow pass is counted apart. Each owner gets its geometry and texture bytes. One 'census' event: main [pass, owner, draws, tris, geoKB, texKB], passes, shadow, tot, mem, progs. ?reccensus=0 turns it off.
+GPU-MEMORY (Codex C19, codex/gpu-memory 6c221d4c9, WS-321). The GL calls that create, upload and delete textures, buffers and renderbuffers are tracked: estimated live WebGL bytes by kind and by known owner, the peak, and the 20 largest live textures and targets. One 'gpumem' event every 10 s, at a garage/world switch and at a setting change. ?recmem=0 turns it off. These are the requested allocations, not the figure Windows reports.
+GATES: FLIGHTREC (3 CENSUS rows + 10 memory rows), BUILT, BUGPILL, COMMITHYGIENE, GFX, BOOT, GLLOSS, ROLLANIM, SHEDSHADOW green. Landed by A0 directly, on the user's order ("build and land yourself the 2 logging updates right now").
+NOTE: the memory tracker wraps the hot binds (bindTexture, bindBuffer, activeTexture, bindVertexArray). Its cost is not measured yet. If a log shows the recorder's own cost up, compare a run with ?recmem=0.
+
+## HOTFIX 165 (12 Dec 2026): NO SKY TEXTURES, THE CAR FIXES, THE ARRIVAL CARD, ONE GRAPHICS SCREEN
+NO-SKY (claude/ready/no-sky-1, the user 12 Dec: "get rid of the sky textures, right now"; the alps lighting "very old sandbox, to be properly retired"): media/tex/sky base + gain deleted, hangar gradeTextures off, the alps env branch and buildAlpsEnv gone, the lighting row retired (the rig is sunset, island on the island; a stored value changes nothing). GFX re-pinned with its reason.
+C8 (Codex, codex/garage-drive 9fa0b02, WS-303/317/318/308): the driven car carries its livery through the normal projector in the car's frame; Pause follows the car's own state; the way back to the shed drops the drive rig (driveToShed) so a plane rolls out next, not the car with its registration; the "Drive the pickup" menu row retired. OPEN: the pilot missing across reloads (needs an affected saved profile).
+C12 (Codex, codex/arrival-actions 74e4484, WS-307): the arrival card's Keep flying (continue from the stop, or hand flying after a landing out) and Back to the hangar (the pause menu's own shed action).
+C10 (Codex, codex/graphics-screen c99a4d4, WS-297): the narrow settings column retired; the garage, the flight rail and the pause menu open the full-screen Graphics. Merge: the Water page keeps Water, Water detail and Mirror, without the retired lighting row.
+A0 FIXES ON THE MERGE: the car livery block moved after SHADOW_NEAR.aim (G1080 holds the aim right after poseModel); the drive's cleanup in driveToShed (G1490 holds no block ahead of the flown model's rest); DRIVE-TRIP CAR-SWITCH reads driveToShed.
+GATES (35 run): green apart from CARDS (S1 #gfxScreen), TOW (the altiport row times out), SIMWORKER-PLACE (12) and WETFX-PAGE (1) - each red the same on master 5f38498b8, run side by side - and SIMWORKER-EDGES (10, the same inline/simw divergence; not re-run on master). Landed by A0 on the user's order ("try landing its changes if they're OK, right now").
+
+## HOTFIX 166 (12 Dec 2026): THE AIRCRAFT DETAIL ROW AND THE CLIFF ROCKS
+PLANE-MAT (Codex C18's study, the user 12 Dec: "ok, do that" + "have option in the graphics menu for those"): aeroskin.js aeroPlaneMat - the plane skin's level once a load, on any profile: full / balanced (no weathering) / lite (the phone tier). Graphics row "aircraft detail" (Display): auto (as before: full on a PC, simple on the phone) / full / balanced / simple; ?planemat=full|balanced|lite a rig over it. The flight log's phmat event says lite / balanced / full.
+ROCK-CLIFF (WS-218, claude/rock-cliff-1, the user 10 Dec: "rocks look good, get them in"): the 7 scattered rock scans get a second picture with the cliffs' photo painted on (tools/rock_cliff_bake.py); the rock map's far marks follow at load. Graphics row "rock texture" (Ground): cliff (default) / scans; ?rockcliff=0|1 a rig over it. Not yet judged in the game by the user.
+Both rows are free (no preset sets them) and RELOAD on a change (gfx_settings.js BOOT_MAT), never under their rigs.
+GATES: SKIN (+6 rows, a broken balanced is caught), GFX (+1 row), ROCKS, ROCKMAP, COVER, PROGRAMS, ASSETS, LIGHT, BOOT, BUILT, COMMITHYGIENE green; DMGSCAR 2 of 111 (the wheels-only drops) red the same on master c2d1b7081.
+NEXT (the user 12 Dec): the ground under the rocks becomes a proper rock-cover map, a biome alpha-splatted like the cliffs, then the far map re-baked to match (RESUME-SATURDAY section 7).

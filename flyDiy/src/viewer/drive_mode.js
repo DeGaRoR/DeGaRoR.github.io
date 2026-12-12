@@ -225,7 +225,7 @@
       }
     }
     if (!sh) { if (!stockSheet) { const r = await fetch(SHEET_URL); if (!r.ok) throw new Error('the car sheet: ' + r.status); stockSheet = await r.json(); } sh = stockSheet; }
-    const next = sh === stockSheet ? null : { mesh: ctx.mesh || null, meshMatrix: ctx.meshMatrix || null, wheels: ctx.wheels || null };
+    const next = sh === stockSheet ? null : { mesh: ctx.mesh || null, meshMatrix: ctx.meshMatrix || null, wheels: ctx.wheels || null, liveryRoot: ctx.liverySpec ? ctx.mesh : null };
     if (sh === sheet && (next ? !!carCtx && carCtx.mesh === next.mesh : !carCtx)) return;   // the same car: its def and rig stand
     if (rig && rig.g.parent) rig.g.parent.remove(rig.g);
     rig = null; sheet = sh; carCtx = next; def = vehicleDef(sheet);
@@ -300,9 +300,12 @@
     DM.from = P.id; DM.to = null;
     poseRig();
   }
+  DM.liveryRoot = () => DM.on && carCtx && carCtx.liveryRoot;
   DM.leave = function () {
     if (rig && rig.g.parent) rig.g.parent.remove(rig.g);
-    DM.on = false; hudRestore();
+    rig = carCtx = sheet = def = car = D = null;
+    DM.on = false; DM.paused = false; DM.loop = null;
+    hudRestore();
   };
   DM.restart = function () { const to = DM.to; place(start, to); DM.setDest(to); };
   DM.setDest = function (id) {

@@ -129,6 +129,53 @@ const FR = require(SRC);
 const An = require(path.join(__dirname, 'analyze_log.js'));
 const FDl = require(path.join(__dirname, 'frame_dist.js')).line;
 const W = global.window;
+
+// GPU memory accounting uses only the allocator's inputs. The fake deliberately has no resource queries.
+{
+  const { gl } = fakeGL();
+  for (const key of ['bindTexture', 'texImage2D', 'compressedTexImage2D', 'deleteTexture', 'generateMipmap',
+    'bindBuffer', 'bufferData', 'deleteBuffer', 'bindRenderbuffer', 'renderbufferStorageMultisample',
+    'deleteRenderbuffer', 'framebufferTexture2D']) gl[key] = () => {};
+  for (const key of ['createTexture', 'createBuffer', 'createRenderbuffer']) gl[key] = () => ({});
+  const r = FR.make({ frames: 32, now: () => 10 });
+  r.attach(fakeRenderer(null, { gl }).renderer);
+  const snap = () => {
+    r.event('gfx', null, null, 'test');
+    const row = r.eventsSince().find(x => x[1] === 'gpumem');
+    return row ? row[3] : { live: {}, owners: {}, top: [] };
+  };
+  const tx = gl.createTexture(), tex = 0x0DE1, rgba = 0x8058;
+  gl.bindTexture(tex, tx);
+  gl.texImage2D(tex, 0, rgba, 8, 8, 0, 0x1908, 0x1401, null);
+  verdict(snap().live.textures === 256, 'gpu memory: texture upload allocates');
+  gl.texImage2D(tex, 0, rgba, 4, 4, 0, 0x1908, 0x1401, null);
+  verdict(snap().live.textures === 64, 'gpu memory: re-upload replaces a level');
+  gl.generateMipmap(tex);
+  verdict(snap().live.textures === 84, 'gpu memory: mipmaps count each level once');
+  gl.framebufferTexture2D(0x8D40, 0x8CE0, tex, tx, 0);
+  const tgt = snap();
+  verdict(tgt.live.textures === 0 && tgt.live.targets === 84 && tgt.top[0].kind === 'targets',
+    'gpu memory: framebuffer texture moves to the target column');
+  gl.deleteTexture(tx);
+  verdict(snap().live.targets === 0, 'gpu memory: texture deletion frees target storage');
+  gl.bindTexture(tex, gl.createTexture());
+  gl.compressedTexImage2D(tex, 0, 0x83F3, 8, 4, 0, new Uint8Array(64), 16, 32);
+  verdict(snap().live.textures === 32, 'gpu memory: compressed upload uses its specified byte count');
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(0x8892, buffer);
+  gl.bufferData(0x8892, new Float32Array(32), 0x88E4, 4, 8);
+  verdict(snap().live.buffers === 32, 'gpu memory: buffer upload counts the element range');
+  gl.deleteBuffer(buffer);
+  verdict(snap().live.buffers === 0, 'gpu memory: buffer deletion frees storage');
+  const rb = gl.createRenderbuffer();
+  gl.bindRenderbuffer(0x8D41, rb);
+  gl.renderbufferStorageMultisample(0x8D41, 4, rgba, 16, 8);
+  const msaa = snap();
+  verdict(msaa.live.targets === 2048 && msaa.peak === 2080 && msaa.owners.unowned === 2080,
+    'gpu memory: MSAA allocates per sample and updates the peak and unowned bytes');
+  gl.deleteRenderbuffer(rb);
+  verdict(snap().live.targets === 0 && snap().peak === 2080, 'gpu memory: renderbuffer deletion preserves the peak');
+}
 verdict(W.FLIGHT_REC === FR && typeof FR.make === 'function', 'the module publishes window.FLIGHT_REC');
 const S = FR.rec.S, SL = FR.SLOTS;
 
@@ -463,6 +510,29 @@ function session(script) {
   verdict(/FLIGHT_REC\.mount\(body, H\)/.test(gfx) && /FLIGHT_REC\.event\('gfx'/.test(gfx) && /PC\.freezes/.test(gfx), '  gfx_settings.js: the meter and the log\'s rows mounted, a setting an event, the freezes in the readout');
   verdict(/FLIGHT_REC\.stats\(2000\)/.test(dev) && /function flFpsText\(\)/.test(app) && !/flFps\.n\+\+/.test(app),
     '  the F8 panel and the flyout\'s `frame rate` read rendered frames (no count of hud() calls or rAF callbacks)');
+}
+
+// ---- LOG-CENSUS (A0 12 Dec): every 10 s one frame's draws per owner, the shadow pass apart, bytes counted once ----------
+{
+  const R = FR.make({ now: () => clock.t, frames: 1024, chunk: 256 });
+  const tex = { isTexture: true, image: { width: 256, height: 256 }, generateMipmaps: false };
+  const geo = n => ({ index: null, attributes: { position: { count: n, array: new Float32Array(n * 3) } }, drawRange: { start: 0, count: Infinity } });
+  const gA = geo(3000), gB = geo(300), mA = { map: tex }, mB = {};
+  const oA = { isMesh: true, name: 'runway', parent: null }, oB = { isMesh: true, isInstancedMesh: true, count: 10, name: 'house7', parent: { name: 'town', parent: null } };
+  let RT = null;
+  const rend = { getRenderTarget: () => RT, info: { render: { calls: 0, triangles: 0 }, memory: { geometries: 2, textures: 1 }, programs: [] }, getContext: () => null,
+    renderBufferDirect() {}, shadowMap: { render() { rend.renderBufferDirect(null, null, gB, mB, oB, null); } },
+    render() { this.shadowMap.render(); this.renderBufferDirect(null, null, gA, mA, oA, null); this.renderBufferDirect(null, null, gA, mA, oA, null); RT = { width: 512, height: 256, samples: 0, texture: { name: 'water mirror' } }; this.renderBufferDirect(null, null, gB, mB, oB, null); RT = null; } };
+  R.attach(rend, { frame(P) { P.garage = false; P.running = true; P.held = false; P.manual = false; P.cam = 'chase'; P.phase = 'CLIMB'; P.spd = 40; P.vs = 0; P.agl = 100; flightFields(P); } });
+  let ts = 90000;
+  for (let i = 0; i < 4; i++) { ts += (i === 1 ? 2000 : 11000); clock.t = ts; R.begin(ts, { steps: 1 }); rend.render('scene', 'cam'); clock.t += 1; R.end(true, null); }
+  const C = R.events.filter(e => e[1] === 'census');
+  const d = C.length ? C[0][3] : null, run = d && d.main.find(r => r[0] === 'screen' && r[1] === 'runway'), town = d && d.main.find(r => r[0] === 'water mirror' && r[1] === 'town/house'), sh = d && d.shadow.find(r => r[0] === 'town/house');
+  verdict(C.length === 2, `CENSUS one event per 10 s, not per frame (${C.length} for 4 frames over 35 s, two within 2 s)`);
+  verdict(!!run && run[2] === 2 && run[3] === 2000 && run[4] === 35 && run[5] === 256,
+    `CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ${JSON.stringify(run)}; want 2 draws, 2000 tris, 35 KB, 256 KB)`);
+  verdict(!!town && town[3] === 1000 && d.passes['water mirror'] && d.passes['water mirror'][0] === 1 && d.passes['water mirror'][2] === 512 && d.passes.screen[0] === 2 && !!sh && sh[1] === 1 && sh[2] === 1000 && d.tot.draws === 3 && d.tot.shDraws === 1,
+    `CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes ${d && JSON.stringify(d.passes)}, town ${JSON.stringify(town)}, shadow ${JSON.stringify(sh)}, tot ${d && JSON.stringify(d.tot)})`);
 }
 
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));

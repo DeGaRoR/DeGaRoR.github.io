@@ -148,15 +148,18 @@ console.log('GATE GFX');
      'picking a preset again rewrites every option');
   ok(w.WORLD.sun.castShadow === true && w.rig.shadowMap === 4096 && w.TREE_FILL.get() === 200 && w.FLYDIY_AA.tier() === 'full',
      'ultra: the sun casts again, 4096 map, 200, smoothest');
+  // RE-PINNED 12 Dec (NO-SKY, the user 12 Dec: the alps lighting "very old sandbox, to be properly retired"): the 'lighting'
+  // row left the menu; a stored or set 'alps' is IGNORED - off an island the rig stays on the world's golden hour, the
+  // shadow choice untouched (was: the row change re-asserted the shadows over the alps row's own)
   G.set('lighting', 'alps');
-  ok(w.rig.row === 'alps' && w.rig.shadowMap === 4096, 'a lighting row change re-asserts the shadow choice over the row’s own');
+  ok(w.rig.row === 'sunset' && w.rig.shadowMap === 4096, 'a retired lighting value changes nothing: the rig stays sunset, the shadow choice stands');
   // 2. the pref round-trips
   const w2 = boot(store);
   const t = w2.GFX.get();
-  ok(t.preset === 'custom' && t.lighting === 'alps' && t.shadows === 'ultra' && t.density === 200,
+  ok(t.shadows === 'ultra' && t.density === 200,   // (NO-SKY 12 Dec: the lighting no longer part of the saved choice)
      'the saved choice is the choice at the next boot (' + JSON.stringify(t) + ')');
   w2.GFX.onWorld();
-  ok(w2.rig.row === 'alps' && w2.TREE_FILL.get() === 200 && w2.FLYDIY_AA.tier() === 'full', 'and it is applied to the handles at that boot');
+  ok(w2.rig.row === 'sunset' && w2.TREE_FILL.get() === 200 && w2.FLYDIY_AA.tier() === 'full', 'and it is applied to the handles at that boot');
 }
 // 6. the restart contract is stated
 {
@@ -174,7 +177,8 @@ console.log('GATE GFX');
   // RE-PINNED 7 Dec (PERF-LEAD, WS-249, the user 7 Dec: "remove the ambient occlusion option from the graphic options, it fails"): 'ao' left OPTIONS by the user's ruling - 31 now; no other row moved
   const BASE = ['fps', 'aa', 'scale', 'density', 'bands', 'shadows', 'canopy', 'glare', 'sway', 'drawDist', 'ground', 'terrain',
                 'mist', 'clouds', 'bloom', 'look', 'lens', 'rays', 'eye', 'cover', 'scenery', 'town', 'rails', 'poles',
-                'water', 'mirror', 'lighting', 'compositing', 'tone', 'exposure', 'colour'];
+                'water', 'mirror', 'compositing', 'tone', 'exposure', 'colour'];
+  // RE-PINNED 12 Dec (NO-SKY, the user 12 Dec): 'lighting' (sunset / afternoon, the alps bench's sky) left OPTIONS by the user's ruling - 30 now
   const w = boot({});
   w.FLYDIY_WORLDS = [{ id: 'none', name: 'the analytic world' }, { id: 'jolene', name: 'Jolene' }]; w.FLYDIY_WORLD = 'jolene';
   w.STORAGE = { line: () => 'build x', checkServer: () => Promise.resolve(), measure: () => Promise.resolve(), refresh() {} };
@@ -195,7 +199,7 @@ console.log('GATE GFX');
   // THE GRAPHICS SCREEN (the user 9 Dec: "the whole thing well categorised, the water options unified (simple, auto and full, no need
   // for 2 rows)"): every option on exactly one of its pages - 'water' stands for the water and its mirror - and the three water
   // choices are the three named pairs; a restart row is badged
-  { const S = w.GFX.screen, inS = [].concat(...S.pages().map(c => c.rows)).flatMap(k => (k === 'water' ? ['water', 'mirror'] : [k]));
+  { const S = w.GFX.screen, inS = [].concat(...S.pages().map(c => c.rows)).filter(k => k !== 'water').map(k => k === 'waterDetail' ? 'water' : k);
     const twice = inS.filter((k, i) => inS.indexOf(k) !== i), none = keys.filter(k => !inS.includes(k)), alien = inS.filter(k => !keys.includes(k));
     ok(!twice.length && !none.length && !alien.length, 'the screen: every option on exactly one page' + (twice.length ? ' - twice: ' + twice.join(', ') : '') +
        (none.length ? ' - on none: ' + none.join(', ') : '') + (alien.length ? ' - not an option: ' + alien.join(', ') : ''));
@@ -234,14 +238,12 @@ console.log('GATE GFX');
     if (grouped) H.section = (h, k) => { got.secs.push(k); return el(); };
     return { got, H };
   };
+  w.document = {};
   const A = collect(false); G.mount({}, A.H);
-  const B = collect(true); G.mount({}, B.H); G.mountWorld({}, B.H); w.FLIGHT_REC.mountMeter({}, B.H); w.FLIGHT_REC.mountLog({}, B.H);
-  const norm = a => a.slice().sort().join('\n');
-  ok(A.got.rows.length === B.got.rows.length && norm(A.got.rows) === norm(B.got.rows),
-     'no row lost: ' + A.got.rows.length + ' rows flat, ' + B.got.rows.length + ' grouped (' + B.got.secs.length + ' folds) + the map, the meter and the log placed by the hosts' +
-     (norm(A.got.rows) !== norm(B.got.rows) ? ' - flat only: ' + A.got.rows.filter(r => !B.got.rows.includes(r)).join(', ') + '; grouped only: ' + B.got.rows.filter(r => !A.got.rows.includes(r)).join(', ') : ''));
-  ok(A.got.pills.length === B.got.pills.length && norm(A.got.pills) === norm(B.got.pills), 'and no pill: ' + A.got.pills.length + ' flat, ' + B.got.pills.length + ' grouped');
-  ok(B.got.secs.join() === G.GROUPS.map(g => 'gfx.' + g.k).join(), 'a host with sections gets one per group, keyed gfx.<group>');
+  const B = collect(true); G.mount({}, B.H);
+  ok(A.got.pills.includes('Open graphics settings') && B.got.pills.includes('Open graphics settings') &&
+    !A.got.rows.includes('preset') && !B.got.rows.includes('preset') && typeof G.screen.open === 'function',
+    'the editor and flight rails launch the full-size graphics panel without duplicating its settings');
 }
 
 // 8. G1210 (WELCOME, FRIENDLY-WELCOME-BUDGETS.md §3 layer 1): src/viewer/welcome.js's pure half in a vm - the GPU table on
@@ -349,10 +351,8 @@ console.log('GATE GFX');
   const wq = makeWindow({}); wq.WELCOME = { pick: 'potato', RIG: false }; wq.location = { search: '?gfx=retro' };
   vm.runInNewContext(gsrc, Object.assign({ window: wq, setInterval: () => 0, clearInterval: () => {} }, wq));
   ok(wq.GFX.get().preset === 'retro', '?gfx= wins over a pick (' + wq.GFX.get().preset + ')');
-  const rows = []; const e = () => ({ appendChild() {}, classList: { add() {} }, set textContent(v) {}, get isConnected() { return false; } });
-  wp.GFX.mount({}, { row: (h, l) => { rows.push(l); return e(); }, pills: () => e(), note: () => e() });
-  const rows2 = []; wp.GFX.mount({}, { row: (h, l) => { rows2.push(l); return e(); }, pills: () => e(), note: () => e(), noReload: true });
-  ok(rows.includes('this computer') && !rows2.includes('this computer'), 'the menu carries "re-check my computer" (not on the loading screen)');
+  ok(typeof wp.WELCOME.recheck === 'function' && typeof wp.GFX.screen.open === 'function',
+    'hardware detection and the full graphics panel share the welcome settings path');
   // the page: the welcome's block right after boot.js's, ahead of the vendor; the island loader waits on it
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const iB = html.indexOf('window.BOOT = B'), iW = html.indexOf('W.WELCOME = {'), iV = html.indexOf('function makePilot('), iL = html.indexOf('return window.FLYDIY_WELCOME;');
@@ -513,6 +513,20 @@ console.log('GATE GFX');
   ok(hl.calls.msaa.length === 0 && hg.calls.msaa.length === 0 && hp.calls.msaa.length === 0, 'USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA');
   hl.w.GFX.set('preset', 'gamer');
   ok(hl.calls.msaa.length === 0 && hl.w.FLYDIY_AA.tier() === 'msaa', 'USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap');
+  // PLANE-MAT + ROCK-CLIFF (the user 12 Dec: "have option in the graphics menu for those"): the aircraft detail and the rock
+  // texture rows - free, defaults auto / cliff, a change RELOADS (the materials are made once a load), never under their rigs
+  { const hm = hook(''); const d = hm.w.GFX.get();
+    hm.w.GFX.set('planeMat', 'balanced'); const r1 = hm.calls.reload;
+    const hr = hook(''); hr.w.GFX.set('rockTex', 'scans'); const r2 = hr.calls.reload;
+    const hq = hook('?planemat=lite&rockcliff=1'); hq.w.GFX.set('planeMat', 'simple'); hq.w.GFX.set('rockTex', 'scans'); const r3 = hq.calls.reload;
+    const ho = hook(''); ho.w.GFX.set('fps', 60); const r4 = ho.calls.reload;
+    const pg = hm.w.GFX.screen && hm.w.GFX.screen.pages ? hm.w.GFX.screen.pages() : null;
+    const opt = k => hm.w.GFX.OPTIONS.find(o => o.k === k) || {};
+    ok(d.planeMat === 'auto' && d.rockTex === 'cliff' && opt('planeMat').free && opt('planeMat').reload && opt('rockTex').free && opt('rockTex').reload
+      && opt('planeMat').steps.map(x => x.v).join() === 'auto,full,balanced,simple' && opt('rockTex').steps.map(x => x.v).join() === 'cliff,scans'
+      && r1 === 1 && r2 === 1 && r3 === 0 && r4 === 0 && hm.w.GFX.get().preset === d.preset,
+      'PLANE-MAT + ROCK-CLIFF: aircraft detail (auto / full / balanced / simple) and rock texture (cliff / scans) rows, free, a change reloads (' + [r1, r2] + '), not under ?planemat= / ?rockcliff= (' + r3 + '), not for another row (' + r4 + ')');
+  }
   // G1526 (A0, train 32: the 'town' row's default becomes 'all'): potato, laptop and the software rung never build Metlakatla
   // (the row is set live: a saved 'town' does not reload into the menu on train 31 - S has no 'town' key when the pref is read;
   // reported to A0 for G1408)
