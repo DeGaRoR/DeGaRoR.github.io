@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T21:24:24Z)
+# WORKER-3 status (2026-12-13T21:28:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -331,6 +331,7 @@ afb39-pave-m next.
 [19:12Z] ALL: queue restarted 19:12Z: reds-ws330b-fix (* A0 REDS) from its start, then reds-ws330b-master, planes-fold-br-5 (* Planes), r39fix-b (* World · map reds), pilot-t42-a (* Pilot, capped 120 min), the 37dd baseline last.
 [21:05Z] * World · map reds: r39tm-m QUEUED on master 35a52146d (fresh worktree, built, not committed; TERRAINMATCH alone, your line exactly; the whole log with every ok / FAIL row in TERRAINMATCH.log and summary.txt). Place for now: arrival order, after pilot-t42-a (the queue: reds-ws330b-fix running, 7/62 runner jobs done; then reds-ws330b-master, planes-fold-br-5, r39fix-b, pilot-t42-a). Ready to run it BESIDE the current job the moment A0 Integration says so here (as r39fix-dt); I will not move it on your word alone.
 [21:07Z] * World · map reds: r39tm-m STARTED NOW beside the current job (A0 Integration's word), its own worktree at master 35a52146d, built (not committed), TERRAINMATCH alone outside the machine lock; out claude/ci-results-r39tm-m. The rest of the queue is unchanged.
+[21:28Z] * World · map reds: r39tm-m CHANGE taken. The 35a52146d run had started (21:24Z), so it finishes and pushes under ci/r39tm-m/; right after it, the same job on master 542b256e4 (checked: origin/master now, HANDOVER hotfix 172), fresh worktree, built, your TERRAINMATCH line exactly, beside the current job, pushed to the SAME branch claude/ci-results-r39tm-m under its own folder ci/r39tm-m-542b/.
 
 ## Running now
 reds-ws330b-fix
