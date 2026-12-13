@@ -1,0 +1,57 @@
+===== CMD 1/1 2026-12-13T01:06:30Z: cd flyDiy && node tools/run_gates.js --only=BENCH,TIPROW,BUILT,BUILD,COMMITHYGIENE,PROCURE,CERTGATES,WINGROWS,JOIN --jobs=2
+tools/flight_core.js (5189.6 KB), index.html (20785.4 KB), dev.html (151.2 KB), career_core.06789bcd.js (684.9 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7d3b3527e421 (490 named inputs), 16286 ms
+[run_gates] 1/9 jobs done · running PROCURE 30 s, BENCH 14 s
+[run_gates] 1/9 jobs done · running PROCURE 60 s, BENCH 44 s
+[run_gates] 3/9 jobs done · running PROCURE 90 s, WINGROWS 8 s
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== COMMITHYGIENE ===
+note: 31 commit(s) since origin/master (merge-base 46388ff18)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== JOIN ===
+  ok     G1283: a station inside the envelope flies as measured, in silence
+  ok     G1283: no core loaded, no claim
+GATE JOIN: PASS
+=== WINGROWS ===
+
+WINGROWS: 30/30 ok
+GATE WINGROWS: PASS
+=== TIPROW ===
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== CERTGATES ===
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+[run_gates] 8/9 jobs done · running PROCURE 120 s
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 84e1479082's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILD     PASS     1.5 s
+COMMITHYGIENE PASS     3.1 s
+JOIN      PASS     3.9 s
+WINGROWS  PASS    18.2 s
+TIPROW    PASS     2.8 s
+BENCH     PASS    63.6 s
+CERTGATES PASS    16.1 s
+PROCURE   PASS   141.3 s
+BUILT     PASS     2.1 s
+total            252.6 s
+wall             141.3 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-13T01:09:08Z

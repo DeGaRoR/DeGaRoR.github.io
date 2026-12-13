@@ -1,0 +1,10 @@
+job: garage-tip-row-4
+ref: 84e1479082215ff920d9329760bace7a46c63a7a
+sha: 84e1479082215ff920d9329760bace7a46c63a7a
+start: 2026-12-13T01:06:30Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --only=BENCH,TIPROW,BUILT,BUILD,COMMITHYGIENE,PROCURE,CERTGATES,WINGROWS,JOIN --jobs=2
+end: 2026-12-13T01:09:08Z
