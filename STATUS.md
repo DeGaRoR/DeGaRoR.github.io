@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-13T21:03:37Z
+# WORKER-1 status, 2026-12-13T21:08:48Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- pilot-needk-7 since 19:27:16Z
-- last progress: 
-- gate lines so far: 0
+- deform-ws333-card since (laneZ
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -16,6 +14,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-needk-7  ref=488501b374e30cafd1ced39cef9b81f00e978639 build
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2  PAUSED (A0 Integration, credits until Sat 18:00Z)
