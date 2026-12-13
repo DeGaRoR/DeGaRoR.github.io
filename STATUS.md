@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-13T07:41:59Z
+# WORKER-1 status, 2026-12-13T08:02:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - master-node-37dd-sk1of3 since 04:44:10Z
-- last progress: [run_gates] 0/17 jobs done · running WINCH 30 s, UNIFY/0 30 s, UNIFY/1 30 s
-- gate lines so far: 149
+- last progress: [run_gates] 15/17 jobs done · running WETFX-PAGE 192 s
+- gate lines so far: 160
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
