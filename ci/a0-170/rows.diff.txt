@@ -1,0 +1,8 @@
+6c6
+< ok   cub: the page booted, rolled out and rendered its views  (garage 408.7 s, roll-out 83.6 s, total 607.8 s wall; 554 programs; page errors 290)
+---
+> ok   cub: the page booted, rolled out and rendered its views  (garage 412.8 s, roll-out 90.8 s, total 612.1 s wall; 554 programs; page errors 290)
+13c13
+< ok   cessna: the page booted, rolled out and rendered its views  (garage 429.2 s, roll-out 147.7 s, total 615.7 s wall; 563 programs; page errors 232)
+---
+> ok   cessna: the page booted, rolled out and rendered its views  (garage 436.6 s, roll-out 136.7 s, total 612.6 s wall; 563 programs; page errors 232)
