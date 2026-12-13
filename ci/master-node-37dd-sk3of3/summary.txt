@@ -40,7 +40,7 @@ DEPOSITCOST NO VERDICT (no GATE line in log: still running)
 DESIGN NO VERDICT (no GATE line in log: still running)
 DESTTO NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 0 GATE line(s): -
 DMGCOMPOSITE NO VERDICT (no GATE line in log: still running)
-DMGDRIVE NO VERDICT (no GATE line in log: still running)
+DMGDRIVE PASS
 DMGFLOATTO NO VERDICT (no GATE line in log: still running)
 DMGHEAL NO VERDICT (no GATE line in log: still running)
 DMGINTEGRITY PASS

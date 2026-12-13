@@ -282,3 +282,7 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
   ok    cub Fly again (damage on): every part back, nothing hidden or removed
 [spawn error] ETIMEDOUT after 1800000 ms
 (exit code null)
+=== DMGDRIVE ===
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
