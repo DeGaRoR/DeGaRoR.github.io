@@ -432,7 +432,7 @@ const GATES = [
   // builds); a taxi into a trunk dents, a 30 m/s flight into one crashes with a wing broken; reset heals. Three builds at once.
   // G1833 (DMG-D2a): flown on THE CERTIFICATE's limits (the game's, with the layer on): the load test clean to its limit and
   // held at its ultimate, the pull read to the limit; `--physics` flies D1a's physics limits as before
-  { id: 'TREECRASH', file: '_treecrash_check.js', tier: 'core', weight: 3, wall: 1300 },   // (G2354: + the 30 m/s ensembles)
+  { id: 'TREECRASH', file: '_treecrash_check.js', tier: 'core', weight: 3, shards: 3, wall: 1300 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // (G2354: + the 30 m/s ensembles)
   // G1810-G1817 (DMG-D1a MEMBERS): the seams and the break groups (closed sets, in the generator and in the solver), Euler on
   // the tube members, the seam rules, spruce's ragged break, the kink floor, nothing armed parked, and the break order on
   // the bench to destruction and in the trunk flights (the first group to let go is a fitting's). Three builds at once
@@ -512,7 +512,7 @@ const GATES = [
   // DMG-D4b: what the GPU holds after a wreck is what the CPU holds (the page in node, the worker: crash -> the shed ->
   // roll-out; every drawn buffer of the flown model shadowed off the GL, GPU copy = CPU array; damage off: no extra upload).
   // The hybrid bake's folds are not made in node (no GPU bake): their heal upload is box-proved, not gated here
-  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
+  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, shards: 3, wall: 900 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
   // GATE DMGCRASHUI (DMG-D4b, train 41): after a crash the crew is never drawn outside the wreck, a damaged aeroplane is not
   // certified (sim.damage().structural, the same inline and under the worker), and the card names it - worker and inline
   { id: 'DMGCRASHUI', file: '_dmg_crash_ui_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 10.4 min a core run for a narrow check; the nightly --all runs it
