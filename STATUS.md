@@ -39,6 +39,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
 - reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
 - deform-ws333-cards-card then -master (A0 REDS for Deform): CARDS --jobs=1 on 76b7d9967, then 35a52146d, queued 20:37Z after reds-28b-uismoke
+- a0-173-fc (A0 Assist, landing): FRAMECOST, CITYHOST, HOUSEWORKER (direct), each alone, branch dcdbcb465 then master 542b256e4; queue held; starts when pilot-needk-5 ends (~22:00Z)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
