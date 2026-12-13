@@ -18,3 +18,4 @@ PLANEFICHE: branch exit 0, 27 s, beside master-node-37dd/beside master-node-37dd
 DRIVE-TRIP: branch exit 1, 113 s, beside master-node-37dd/beside master-node-37dd | DRIVE-TRIP FAIL 113.1 s | GATE DRIVE-TRIP: FAIL
 master side: 628b13aad591db88d1d8a10184a020d4ff0a0484 (live master, a built commit, no build) in a side worktree, build id "build":"e7b36222eab4"
 DRIVE-TRIP: master exit 1, 110 s, beside master-node-37dd/beside master-node-37dd | DRIVE-TRIP FAIL 109.8 s | GATE DRIVE-TRIP: FAIL
+TRAILER: branch exit 0, 260 s, beside master-node-37dd/beside master-node-37dd | TRAILER PASS 260.0 s | GATE TRAILER: PASS
