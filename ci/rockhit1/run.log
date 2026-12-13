@@ -934,3 +934,8 @@ census cub_ref on 3990b3f1e, alone: start 2026-12-13T13:14:44Z
   (framecost: 120 more warm frames for both cover rings to go idle)
   (framecost: 81 more warm frames for both cover rings to go idle)
 ===== EXIT 0 2026-12-13T13:24:40Z
+===== CMD 5/10 2026-12-13T13:24:43Z: echo "census cessna_ref on $(git -C /workspace/wt rev-parse --short HEAD), alone: start $(date -u +%FT%TZ)" && cd /workspace/wt && node flyDiy/tools/_framecost_check.js --census cessna > /workspace/wt/ci/rockhit1/cessna_ref.json
+census cessna_ref on 3990b3f1e, alone: start 2026-12-13T13:24:43Z
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 81 more warm frames for both cover rings to go idle)
+===== EXIT 0 2026-12-13T13:35:15Z
