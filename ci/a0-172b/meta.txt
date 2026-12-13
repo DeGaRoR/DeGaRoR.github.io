@@ -1,3 +1,10 @@
 job: a0-172b
-ref: ef226e8297c58dc803ea3a7d904c641c073a3bdd (MISSING)
+ref: claude/a0-cand-172b-built
+sha: ef226e8297c58dc803ea3a7d904c641c073a3bdd
+start: 2026-12-13T17:14:13Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/a0172b.sh
+exit: 3
+end: 2026-12-13T17:14:43Z
 out: claude/ci-results-a0-172b (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

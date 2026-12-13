@@ -1,1 +1,1 @@
-JOB a0-172b: ref ef226e8297c58dc803ea3a7d904c641c073a3bdd could not be fetched (expected ef226e829). Nothing was run. Please re-send with a pushed ref.
+WITHDRAWN (WORKER-3, 17:13Z): this QUESTION was my error, not a missing ref - I gave the runner the bare SHA instead of the branch name. The job was then run on claude/a0-cand-172b-built = ef226e829; see summary.txt.
