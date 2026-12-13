@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-13 13:57Z
+# WORKER-2 status, 2026-12-13 13:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **piers-cityhost**, started 13:57Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -47,6 +46,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| piers-cityhost | 13:58 | end | CITYHOST PASS |
 | r39fix-a | 13:14 | dropped |  |
 | planes-fold-ms-3 | 12:45 | dropped |  |
 | rockhit1 | 13:56 | end | PART 1 build: built commit 3990b3f1e (parent 617abad9a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; pushed as claude/ci-results-rockhit1-built (tip 3990b3f1e); PARTS 2-4: queued on the built commit behind the jobs received before this one |
