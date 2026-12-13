@@ -40,10 +40,10 @@ if (!g) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
 const grids = g.userData.pavGrids;
 verdict(Array.isArray(grids) && grids.length === 2, 'the merged mesh carries its two parts\' grids (' + (grids ? grids.length : 'none') + ')');
 const L = P.roadLod(THREE, g);
-verdict(!!L && L.ch.length > 4 && L.far.length > 0 && L.far.length < L.full.length,
-  '1. roadLod takes it: ' + (L ? L.ch.length + ' chunks, far index ' + L.far.length / 3 + ' of ' + L.full.length / 3 + ' triangles' : 'refused'));
+// (Assist 13 Dec: +15.7 MB held while the roads are FULL) registered at the merge, NOTHING built until the LOD first turns on
+verdict(!!L && L.far === null && L.ch === null && L.fullAttr === g.index, '1. roadLod registers it and holds no far index while off (' + (L ? 'far ' + L.far + ', chunks ' + L.ch : 'refused') + ')');
 if (!L) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
-const fullIdx = g.index, N = L.full.length;
+const fullIdx = g.index, N = g.index.array.length;
 
 const tri = (A, k) => { const a = A[k], b = A[k + 1], c = A[k + 2]; return a + ',' + b + ',' + c; };
 const drawn = () => { const I = g.index.array, n = Math.min(g.drawRange.count, g.index.count), s = new Set(); for (let k = 0; k + 2 < n; k += 3) if (I[k] || I[k + 1] || I[k + 2]) s.add(tri(I, k)); return s; };
@@ -51,11 +51,13 @@ const nearOf = (eye, D) => L.ch.filter(c => Math.hypot(eye.x - c.x, eye.y - c.y,
 
 // ---- 2. full
 P.roadLodTick({ x: 0, y: 30, z: 0 }, false, R.near);
-verdict(g.index === fullIdx && !(g.drawRange.count < N), '2. full: the mesh\'s own index (' + N / 3 + ' triangles), its draw range whole');
+verdict(g.index === fullIdx && !(g.drawRange.count < N) && L.far === null, '2. full: the mesh\'s own index (' + N / 3 + ' triangles), its draw range whole, still no far index built');
 
 // ---- 3. coarse: far off, then on a road
 const far = { x: 20000, y: 30, z: 20000 };
 P.roadLodTick(far, true, R.near);
+verdict(!!L.ch && L.ch.length > 4 && L.far.length > 0 && L.far.length < L.full.length && L.full === fullIdx.array,
+  '1b. the first tick that turns it on builds it: ' + (L.ch ? L.ch.length + ' chunks, far index ' + L.far.length / 3 + ' of ' + L.full.length / 3 + ' triangles' : 'not built'));
 { const s = drawn(), want = new Set(); for (let k = 0; k < L.far.length; k += 3) want.add(tri(L.far, k));
   let miss = 0; for (const t of want) if (!s.has(t)) miss++;
   const empty = L.ch.filter(c => c.f1 <= c.f0).length;
