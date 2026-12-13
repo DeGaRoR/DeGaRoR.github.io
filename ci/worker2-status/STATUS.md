@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 08:30Z
+# WORKER-2 status, 2026-12-13 08:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -26,11 +26,13 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-170 DONE (A0 Assist): part 1 the 9 gates the same both sides (8 PASS; UISMOKE FAIL both, stops after MAP); FRAMECOST FAIL (18) both sides, the same 18 FAIL rows word for word, only the 2 timing ok rows differ; compare: only memory moved
 - deform-tw2-browser-fix then -master (A0 REDS for Deform): CARDS,DMGGLASS,DMGDETERMINISM,DMGCERTCOST --jobs=1 on 6c0519ecf, then 628b13aad; Chrome for Testing 158.0.8127.88; queued 05:35Z after reds-628-uismoke
 - rockhit1 (World · rocks & ground, WS-279): part 1 build in wt-m133 now, push claude/ci-results-rockhit1-built; parts 2-4 (17 gates, strips, cost, 4 censuses + 2 compares) queued on the built commit behind the earlier jobs
+- planes-fold-ms-3 (Planes): DMGUPLOAD,TREECRASH,DMGGLASS --jobs=1 on master ec985f9ae, queued 08:39Z after rockhit1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | rockhit1 | 3990b3f1e |
+| 2 | planes-fold-ms-3 | ec985f9ae |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
