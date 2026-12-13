@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-13 22:01Z
+# WORKER-2 status, 2026-12-13 22:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-173-fc**, started 21:47Z: waiting for the queue's running job (pilot-needk-5, capped at 22:00Z) to end: 2026-12-13T21:47:18Z
+- **a0-173-fc**, started 21:47Z: FRAMECOST:; CITYHOST:
 - **pilot-needk-6**, started 22:00Z
 
 ## Waiting beside the queue (side worktrees)
@@ -40,6 +40,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
 - deform-ws333-cards-card then -master (A0 REDS for Deform): CARDS --jobs=1 on 76b7d9967, then 35a52146d, queued 20:37Z after reds-28b-uismoke
 - a0-173-fc (A0 Assist, landing): FRAMECOST, CITYHOST, HOUSEWORKER (direct), each alone, branch dcdbcb465 then master 542b256e4; queue held; starts when pilot-needk-5 ends (~22:00Z)
+- deform-bundle-keys (A0 REDS): cert_keys_run.sh 35a52146d bundle=b4a37fa35 from /workspace/ck, beside the queue, starts when a0-173-fc ends (that job asked to run alone)
+- deform-bundle-browser then -master (A0 REDS): 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -48,6 +50,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 2 | reds-28b-uismoke | 7247c76a2 |
 | 3 | deform-ws333-cards-card | 76b7d9967 |
 | 4 | deform-ws333-cards-master | 35a52146d |
+| 5 | deform-bundle-browser | e423a2e02 |
+| 6 | deform-bundle-browser-master | 16d298b1b |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
