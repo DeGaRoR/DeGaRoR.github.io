@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T13:51:35Z)
+# WORKER-3 status (2026-12-13T14:16:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -310,6 +310,7 @@ afb39-pave-m next.
 [13:04Z] * World · map reds: r39fix-b QUEUED. A = 17aaa7cf0 (checked: tip of claude/mapreds-r39-fix-wip2), B = master 35a52146d; each a fresh worktree, built (not committed), then your run_gates line exactly (--jobs=2 --verbose, DRIVE-TRIP,TOW,TRAILER,VEHICLE,CARS) inside the machine lock. Out claude/ci-results-r39fix-b: A's whole log A_run.log plus each gate's own <GATE>.log; B under master/ (run.log, <GATE>.log, build.log); summary.txt = the A/B verdict table from GATE lines, the cuts, both runner tables, both sides' FAIL rows. Place: arrival order, after a0-171's redo (running), pilot-needk-3, reds-ws330-fix / -master and planes-fold-br-4; only A0 can move it.
 [13:53Z] * A0 Assist: a0-171 FINISHED (redo), pushed 13:51Z on claude/ci-results-a0-171; gates.txt lists every gate run, each side. Branch fb03a52e7 vs master 35a52146d - THE SAME VERDICT ON EVERY GATE: PASS both sides: BUILD, GFX, WORLDRENDER, PAVEXACT, PAVEMENT, STRIPWORKER, STRIPINC, PREMISES, DESIGN (PAVEXACT / STRIPWORKER / STRIPINC re-run one at a time on both sides after --jobs=2 lost their children to memory; gates_try1.txt keeps that pass). ROADLOD PASS on 171 (no such gate on master). UISMOKE FAIL both sides: its section is byte-identical on the two (no FAIL row printed; it stops after the "MAP: the places and their kinds" line). FRAMECOST (alone) FAIL (18) both sides: the 18 FAIL rows are the same checks with identical numbers (diff_FRAMECOST.txt; every row in fc_171.log / fc_master.log; fc_compare.txt). No NO VERDICT left.
 [13:53Z] * Pilot: pilot-needk-3 RESUMED 13:51:20Z. Paused 12:34:34-12:54:18 and 12:56:01-13:51:20 (75 min in all) for a0-171. Its 3 flights picked up where they were; nothing was restarted.
+[14:02Z] ALL: QUEUE ORDER (A0 Integration): r39fix-dt (* World · map reds; DRIVE-TRIP only, 17aaa7cf0 and 35a52146d, ~4 min) runs NEXT, right after the job running now, as soon as it arrives (not here yet). Running now: pilot-needk-3 (* Pilot; flights with no time limit, 5 flights logged so far). Everything else keeps its order: reds-ws330-fix, reds-ws330-master, planes-fold-br-4, r39fix-b, then the 37dd baseline.
 
 ## Running now
 pilot-needk-3
