@@ -5,3 +5,5 @@ OBSTFRAME branch (--jobs=2): exit 0, 1 s | OBSTFRAME PASS 1.4 s | GATE OBSTFRAME
 OBSTFRAME master (--jobs=2): exit 0, 2 s | OBSTFRAME PASS 1.4 s | GATE OBSTFRAME: PASS
 SIMWORKER-FLOAT branch (--jobs=2): exit 0, 546 s | SIMWORKER-FLOAT PASS 546.0 s | GATE SIMWORKER-FLOAT: PASS
 SIMWORKER-FLOAT master (--jobs=2): exit 0, 537 s | SIMWORKER-FLOAT PASS 536.6 s | GATE SIMWORKER-FLOAT: PASS
+WATERRAMP branch (--jobs=2): exit 0, 79 s | WATERRAMP PASS 78.7 s | GATE WATERRAMP: PASS (an earlier OOM flag here was false: it matched "room" and "killed" in ok rows; the pattern was fixed)
+WATERRAMP master (--jobs=2): exit 0, 77 s | WATERRAMP PASS 76.8 s | GATE WATERRAMP: PASS | SIGKILL/OOM seen (exit 0; 2 line(s)): NOT a verdict
