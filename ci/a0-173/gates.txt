@@ -13,3 +13,5 @@ TARR branch (--jobs=2): exit 0, 2 s | TARR PASS 1.2 s | GATE TARR: PASS
 TARR master (--jobs=2): exit 0, 1 s | TARR PASS 1.2 s | GATE TARR: PASS
 PREMISES branch (--jobs=2): exit 0, 80 s | PREMISES PASS 79.7 s | GATE PREMISES: PASS
 PREMISES master (--jobs=2): exit 0, 79 s | PREMISES PASS 79.2 s | GATE PREMISES: PASS
+HOUSE branch (--jobs=2): exit 0, 35 s | HOUSE PASS 35.4 s | GATE HOUSE: PASS
+HOUSE master (--jobs=2): exit 0, 35 s | HOUSE PASS 35.3 s | GATE HOUSE: PASS

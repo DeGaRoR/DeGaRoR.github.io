@@ -1,0 +1,11 @@
+[run_gates] 0/1 jobs done · running HOUSE 30 s
+=== HOUSE ===
+signs: 12 on posts, 240 stands / spots; the nearest s74/i1 18.0 m from w20 apron:46:15
+GATE HOUSE: PASS
+
+──────── summary ────────
+HOUSE     PASS    35.4 s
+total             35.4 s
+wall              35.4 s  (jobs 2)
+
+BATTERY: PASS
