@@ -1,5 +1,5 @@
 PART 1 build: built commit 3990b3f1e (parent 617abad9a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; pushed as claude/ci-results-rockhit1-built (tip 3990b3f1e)
-Step exits (run.log): 1 0 0 0 0 0 0 0  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
+Step exits (run.log): 1 0 0 0 0 0 0 0 0  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
 PART 2 gates on the built commit (run_gates --jobs=2, as given):
   BUILT PASS
   COMMITHYGIENE PASS
@@ -66,3 +66,12 @@ PART 4 census cub_ref.json: 24375 bytes
 PART 4 census cessna_ref.json: 23736 bytes
 PART 4 census cub_master.json: 24374 bytes
 PART 4 census cessna_master.json: 23736 bytes
+PART 4 compare cub (a = master ec985f9ae, b = the built commit): every count that differs:
+    cub memory after rollout (MiB, a -> b):heapUsed 1155 -> 1146.6
+    cub memory after rollout (MiB, a -> b): arrayBuffers 3110.8 -> 3110.9
+    cub memory after rollout (MiB, a -> b): external 3177.9 -> 3178
+    cub memory after rollout (MiB, a -> b): rss 4562 -> 4561
+    cub memory after end (MiB, a -> b):heapUsed 884.2 -> 884.4
+    cub memory after end (MiB, a -> b): arrayBuffers 3309.9 -> 3298.4
+    cub memory after end (MiB, a -> b): external 3377 -> 3365.5
+    cub memory after end (MiB, a -> b): rss 4952.6 -> 4783.5

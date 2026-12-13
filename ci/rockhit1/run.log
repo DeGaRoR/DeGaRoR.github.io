@@ -958,3 +958,5 @@ census cessna_master on ec985f9ae, alone: start 2026-12-13T13:46:29Z
   (framecost: 120 more warm frames for both cover rings to go idle)
   (framecost: 81 more warm frames for both cover rings to go idle)
 ===== EXIT 0 2026-12-13T13:56:47Z
+===== CMD 9/10 2026-12-13T13:56:50Z: node flyDiy/tools/_framecost_check.js --compare /workspace/wt/ci/rockhit1/cub_master.json /workspace/wt/ci/rockhit1/cub_ref.json > /workspace/wt/ci/rockhit1/cub_compare.txt
+===== EXIT 0 2026-12-13T13:56:50Z
