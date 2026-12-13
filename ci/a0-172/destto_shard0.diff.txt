@@ -1,4 +1,7 @@
 # DESTTO shard 0/3: rows by name (the time dropped)
 ## on both
+air:cub: ok
+air:metal: ok
+ltd:cub: ok
 ## branch only
 ## base only

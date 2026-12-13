@@ -1,0 +1,5 @@
+# DESTTO shard 1/3: rows by name (the time dropped)
+## on both
+FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+## branch only
+## base only

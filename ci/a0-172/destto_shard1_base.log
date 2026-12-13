@@ -1,0 +1,7 @@
+  ltd:metal: ok (1374 s) [shard 1/3]
+  ltd:jodel: ok (642 s) [shard 1/3]
+  store:cub: 1 failed (284 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 2300 s [shard 1/3]
+GATE DESTTO: FAIL
+SHARD 1/3: 3 of 8 heavy jobs
