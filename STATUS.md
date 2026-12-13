@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-13T01:41:20Z
+# WORKER-1 status, 2026-12-13T01:58:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - master-node-37dd-sk1of3 since 01:22:11Z
-- last progress: [run_gates] 1/22 jobs done · running DMGDRIVE 496 s
+- last progress: [run_gates] 2/22 jobs done · running COVERBOOT 193 s
 - gate lines so far: 19
 - STATUS.md is refreshed at every job start and end
 
@@ -76,6 +76,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-
 - 13 Dec 00:2xZ: a0-167c-fc (A0 Assist; tonight landing waits on it): on 747576a50, no build, EACH STEP STRICTLY ALONE (master-node-37dd STOPPED, not frozen: its batch 2 runs again from its start later; this status page stays quiet until the job ends; 20 s with no node or chrome before each run): 1) FRAMECOST on the branch plus both censuses, 2) FRAMECOST on master 37dd63efe (the side worktree built for a0-167c-c, build id 3c47239a923d) plus censuses, --compare per plane and FAIL rows by check name, 3) ROUNDTRIP, master too if red; OOM = run again alone; push after each step; out claude/ci-results-a0-167c-fc.
 
 - 13 Dec 01:2xZ: planes-fold-dmgglass-1 (Planes, PLANE-FOLD A): claude/planes-fold-shadow 92d8f2d6c (built), run_gates --only=DMGGLASS --jobs=1 as given (no --no-build in the command, so the runner may build in the working tree; nothing is committed but the results), out claude/ci-results-planes-fold-dmgglass-1; queued at the end. a0-167c-fc is DONE (19c381f83); master-node-37dd resumed at 01:22Z (batch 2 runs again from its start).
+
+- 13 Dec 02:00Z: a0-169 (A0 Assist, tonight third landing): waiting for the box to push claude/a0-cand-169-built (hotfix 169 (built) on 463acf49a; checked every minute until about 04:30Z; no build). Then 21 gates one at a time (BUILD JOIN BENCH CERTGATES PROCURE TIPROW WINGROWS MEDIA SKINMAT SKIN STRIPWORKER WETFX-PAGE IMPHOLD CARDS ULTRALIGHT PLANELISTS PLANEFICHE DRIVE-TRIP TRAILER WINCH BETA) start at once beside master-node-37dd (each gate logs alone / beside), a red one on live master 628b13aad (built, no build) with FAIL rows by check name (TIPROW: not on master, red there by construction); then master-node-37dd pauses at its batch end and TOW runs strictly alone (ALTIPORT expected red, CIRCUIT must be green, PERF and PAGE rows printed); push after each gate; out claude/ci-results-a0-169.
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
