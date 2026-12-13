@@ -1,5 +1,5 @@
 PART 1 build: built commit 3990b3f1e (parent 617abad9a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; pushed as claude/ci-results-rockhit1-built (tip 3990b3f1e)
-Step exits (run.log): 1 0  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
+Step exits (run.log): 1 0 0  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
 PART 2 gates on the built commit (run_gates --jobs=2, as given):
   BUILT PASS
   COMMITHYGIENE PASS
@@ -19,6 +19,7 @@ PART 2 gates on the built commit (run_gates --jobs=2, as given):
      FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (599 ms against 194 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
   TAXICLEAR FAIL (1); PASS; PASS
      FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+     [spawn error] ETIMEDOUT after 1800000 ms
      FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
   UNIFY FAIL; FAIL; FAIL; FAIL
      FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
@@ -30,6 +31,34 @@ PART 2 gates on the built commit (run_gates --jobs=2, as given):
   DRIVE-TRIP FAIL
      FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
   PILOTMATRIX FAIL (6 regressed)
+     REGRESSED cub:HOME:x2: verdict true -> warn
+     REGRESSED cub:HOME:x4: verdict warn -> false
+     REGRESSED cub:HOME:x4: swing 15 -> 25.1
+     REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+     REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+     REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
   TREECRASH NO VERDICT (no GATE line, or not run yet)
+     [spawn error] ETIMEDOUT after 1800000 ms
 PART 3 STRIPS line(s) (strips.log):
   STRIPS {"cells":11720,"qualifying":74445,"inside":{"pavement":0,"stand":0,"way":0},"near":{"pavement":287,"stand":9,"way":2},"byField":{"HOME":0,"w3":0,"mn_strip":0,"nv_strip":0,"tw_ski":0,"w5":0,"w6":0,"w7":0,"w4":0,"w8":0,"w1":0,"w9":0,"w12":0,"w14":0,"w17":0,"w20":0,"w23":0},"ms":102279}
+PART 3 cost.log, every line:
+  gen {"mode":"none","lane":0,"rocks":0,"sets":0,"cyl":0,"msPerStep":7.4615,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.016}
+  gen {"mode":"far","lane":20,"rocks":107961,"sets":400,"cyl":323883,"msPerStep":6.6612,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.096}
+  gen {"mode":"beside","lane":5.8,"rocks":113174,"sets":400,"cyl":339522,"msPerStep":9.5899,"along":63,"v":0.6,"hits":13434,"bad":false,"swapMs":0.101}
+  gen {"mode":"beside2","lane":7.5,"rocks":112485,"sets":400,"cyl":337455,"msPerStep":10.9576,"along":67.9,"v":0.4,"hits":20957,"bad":false,"swapMs":0.097}
+  gen {"mode":"wings","lane":1.6,"rocks":114626,"sets":400,"cyl":343878,"msPerStep":28.3426,"along":62.8,"v":8.1,"hits":24138,"bad":false,"swapMs":0.094}
+  gen {"mode":"none","lane":0,"rocks":0,"sets":0,"cyl":0,"msPerStep":10.3657,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0}
+  gen {"mode":"far","lane":20,"rocks":108061,"sets":400,"cyl":324183,"msPerStep":11.3993,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.06}
+  gen {"mode":"beside","lane":5.8,"rocks":113156,"sets":400,"cyl":339468,"msPerStep":17.7851,"along":66.9,"v":0.5,"hits":34794,"bad":false,"swapMs":0.088}
+  gen {"mode":"beside2","lane":7.5,"rocks":112514,"sets":400,"cyl":337542,"msPerStep":14.5672,"along":70.8,"v":5.4,"hits":6093,"bad":false,"swapMs":0.09}
+  gen {"mode":"wings","lane":1.6,"rocks":114631,"sets":400,"cyl":343893,"msPerStep":33.9146,"along":23.3,"v":0,"hits":444631,"bad":false,"swapMs":0.187}
+  gen {"mode":"none","lane":0,"rocks":0,"sets":0,"cyl":0,"msPerStep":6.9138,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.003}
+  gen {"mode":"far","lane":20,"rocks":22525,"sets":400,"cyl":67575,"msPerStep":7.9394,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.026}
+  gen {"mode":"beside","lane":5.8,"rocks":23574,"sets":400,"cyl":70722,"msPerStep":7.5759,"along":72.7,"v":8.9,"hits":4980,"bad":false,"swapMs":0.051}
+  gen {"mode":"beside2","lane":7.5,"rocks":23438,"sets":400,"cyl":70314,"msPerStep":12.38,"along":71.9,"v":4.8,"hits":4797,"bad":false,"swapMs":0.154}
+  gen {"mode":"wings","lane":1.6,"rocks":23903,"sets":400,"cyl":71709,"msPerStep":16.4621,"along":36.5,"v":0.1,"hits":18832,"bad":false,"swapMs":0.064}
+  gen {"mode":"none","lane":0,"rocks":0,"sets":0,"cyl":0,"msPerStep":11.3971,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0}
+  gen {"mode":"far","lane":20,"rocks":22546,"sets":400,"cyl":67638,"msPerStep":11.7462,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.055}
+  gen {"mode":"beside","lane":5.8,"rocks":23563,"sets":400,"cyl":70689,"msPerStep":14.9373,"along":62.5,"v":0.3,"hits":38637,"bad":false,"swapMs":0.069}
+  gen {"mode":"beside2","lane":7.5,"rocks":23430,"sets":400,"cyl":70290,"msPerStep":13.8013,"along":71.1,"v":6.4,"hits":1698,"bad":false,"swapMs":0.034}
+  gen {"mode":"wings","lane":1.6,"rocks":23899,"sets":400,"cyl":71697,"msPerStep":18.4811,"along":57.7,"v":0.8,"hits":24262,"bad":false,"swapMs":0.059}

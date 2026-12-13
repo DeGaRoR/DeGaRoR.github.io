@@ -921,3 +921,5 @@ BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-13T12:59:50Z
 ===== CMD 2/10 2026-12-13T12:59:55Z: cd flyDiy && node --max-old-space-size=6144 tools/rock_census.js --strips > /workspace/wt/ci/rockhit1/strips.log
 ===== EXIT 0 2026-12-13T13:10:01Z
+===== CMD 3/10 2026-12-13T13:10:04Z: cd flyDiy && node tools/rock_contact_cost.js > /workspace/wt/ci/rockhit1/cost.log && node tools/rock_contact_cost.js 60 >> /workspace/wt/ci/rockhit1/cost.log
+===== EXIT 0 2026-12-13T13:14:42Z
