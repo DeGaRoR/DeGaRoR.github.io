@@ -952,6 +952,73 @@ try {
   ok(false, 'G1283 block threw: ' + e.message);
 }
 
+// TAIL-ENV (10 Dec): THE TAIL'S LINES ARE THE RESOLVER'S VERDICT, key by key, on a small and a big aeroplane, with the tail
+// stated as drawn and not. A line the resolver does not bear out makes the bench say CANNOT MEASURE THIS BUILD: the stock
+// Super Petrel's 0.235 fin was refused so from 13 Nov (the join read the taper's floor without the drawn tail's).
+// The keys are compared where both sides give the SAME answer on "big" (these two planes ask and fly the same side of 18 m).
+// HOW big is decided still differs and is not checked here: the join by the span asked, the core (genBig) by the span flown.
+try {
+  const { cageTailCuts } = require('./_cage_join.js');
+  const at = { hSpan: S => S.tail.hSpan, hChord: S => S.tail.hChord, vHeight: S => S.tail.vHeight, vChord: S => S.tail.vChord,
+               hTaper: S => S.tail.hTaper, vTaper: S => S.tail.vTaper,
+               elevChord: S => S.controls.elevator.chord, rudChord: S => S.controls.rudder.chord };
+  const small = C.GEN_TAIL_ENVELOPE, lims = k => [...small[k], ...(small.big[k] || []), ...(/Taper/.test(k) ? [small.drawnTaperLo] : [])];
+  // TAIL-MSG (12 Dec): a cut is worth saying only if the value is FLOWN - the aeroplane BUILT with the key at the two
+  // ends of its envelope (both inside, neither cut) must differ somewhere (nodes, beams, strips, parameters, parts).
+  // A stab's chord on a conventional tail does not: its truss and strips take Sh / hSpan (the LS4-alike's 0.355 m)
+  const put = { hSpan: (S, v) => { S.tail.hSpan = v; }, hChord: (S, v) => { S.tail.hChord = v; }, vHeight: (S, v) => { S.tail.vHeight = v; },
+                vChord: (S, v) => { S.tail.vChord = v; }, hTaper: (S, v) => { S.tail.hTaper = v; }, vTaper: (S, v) => { S.tail.vTaper = v; },
+                elevChord: (S, v) => { S.controls.elevator.chord = v; }, rudChord: (S, v) => { S.controls.rudder.chord = v; } };
+  const cl = x => JSON.parse(JSON.stringify(x)), finite = (k, v) => typeof v === 'number' && !isFinite(v) ? String(v) : v;
+  const built = S => { const d = C.buildGen(C.genMigrateSpec(cl(S))); return ['nodes', 'beams', 'strips', 'params', 'parts'].map(k => JSON.stringify(d[k], finite)).join('|'); };
+  const fliesAt = (S, k, r) => { const a = cl(S), b = cl(S); put[k](a, r[0]); put[k](b, r[1]); return built(a) !== built(b); };
+  const fliesMemo = new Map();
+  let n = 0, agree = 0;
+  for (const big of [0, 1]) for (const drawn of [0, 1]) for (const k of Object.keys(at)) {
+    const Pk = Object.assign({}, P, big ? { wgSpan: 24, wgChord: 2.4, wgChordTip: 1.8 } : {}, drawn ? { tailDrawn: 1 } : {});
+    const env = C.genTailEnv(big, drawn)[k], key = big + '/' + drawn + '/' + k;
+    if (!fliesMemo.has(key)) fliesMemo.set(key, fliesAt(cageJoinSpec(Pk, M, T), k, env));   // (the JOINED spec: the build resolves it, so what is derived from the key - the fin's rake - follows it)
+    for (const v of [...new Set(lims(k).flatMap(x => [x - 0.01, x, x + 0.01]).concat(/Taper/.test(k) ? [0.235] : []))]) {
+      const Mk = Object.assign({}, M, { [k]: v });
+      const said = cageTailCuts(Pk, Mk, C).some(l => l.includes('the drawn ' + k + ' '));
+      const flown = at[k](resolveSpec(cageJoinSpec(Pk, Mk, T)).spec), cut = Math.abs(flown - v) > 1e-9, worth = cut && fliesMemo.get(key);
+      n++; if (said === worth) agree++;
+      else console.log(`         ${big ? 'big' : 'small'}${drawn ? ', as drawn' : ''}: ${k} ${v}: said ${said}, the resolver flies ${flown}, the built aeroplane ${fliesMemo.get(key) ? 'uses' : 'does not use'} it`);
+    }
+  }
+  ok(agree === n, `TAIL-ENV: the join says a tail value is cut exactly where the resolver cuts it AND the built aeroplane uses it (${agree}/${n} probes, 8 keys)`);
+  ok(fliesMemo.get('0/0/hChord') === false && fliesMemo.get('0/0/hSpan') === true,
+     'TAIL-MSG: on a conventional tail the stab chord changes nothing built, its span does (the control: the proof can see a change)');
+  // the layouts that DO read the stored chords: a V without its panel area (its strips, its parked shape), twin booms
+  // (where the fin stands); a V WITH its area takes the chord as Svt over the span and is not said
+  { const MV = Object.assign({}, M, { tailCant: 35 }), SV = cageJoinSpec(P, MV, T);
+    ok(fliesAt(SV, 'hChord', small.hChord) && cageTailCuts(P, Object.assign({}, MV, { hChord: 0.30 }), C).some(l => /drawn hChord 0.300/.test(l)),
+       'TAIL-MSG: a V without its panel area flies its stored chord, and a cut one is still said');
+    const MVA = Object.assign({}, MV, { Svt: 2.2 });
+    ok(!fliesAt(cageJoinSpec(P, MVA, T), 'hChord', small.hChord) && !cageTailCuts(P, Object.assign({}, MVA, { hChord: 0.30 }), C).length,
+       'TAIL-MSG: a V with its panel area does not use the stored chord, and nothing is said');
+    const MB = Object.assign({}, M, { boomX: 1.2, boomLen: 3.2 }), SB = cageJoinSpec(P, MB, T);
+    ok(fliesAt(SB, 'vChord', small.vChord) && cageTailCuts(P, Object.assign({}, MB, { vChord: 0.30 }), C).some(l => /drawn vChord 0.300/.test(l)),
+       'TAIL-MSG: twin booms stand the fin by its stored chord, and a cut one is still said'); }
+  const fin = drawn => cageTailCuts(Object.assign({}, P, { tailDrawn: drawn }), Object.assign({}, M, { vTaper: 0.235 }), C);
+  ok(fin(1).length === 0, 'TAIL-ENV: a 0.235 fin stated as drawn (the Super Petrel) is measured, no line');
+  ok(fin(0).length === 1 && /vTaper 0.235/.test(fin(0)[0]), 'TAIL-ENV: the same fin on a tail not stated as drawn is still refused');
+  ok(cageTailCuts(P, Object.assign({}, M, { vTaper: 0.1 }), null).length === 0, 'TAIL-ENV: no core loaded, no claim');
+  // TAIL-MSG: EVERY OFFICIAL PLANE as the game loads it (the bench refuses on any of these lines): each tail line must
+  // name a value the built aeroplane uses - the key at the two ends of the envelope the line quotes builds two planes
+  { const fs = require('fs'), path = require('path'), LB = require('./_load_build.js'), R = path.join(__dirname, '..');
+    const rows = JSON.parse(fs.readFileSync(path.join(R, 'builds/lists/official_planes.json'), 'utf8')).rows;
+    const list = JSON.parse(fs.readFileSync(path.join(R, 'builds/lists/plane_lists.json'), 'utf8')).planes;
+    let lines = 0; const idle = [];
+    for (const n of rows) { const row = list.find(p => p.n === n); if (!row || !row.file) continue;
+      let g; try { g = LB.loadBuild(row.file); } catch (e) { idle.push(n + ' did not load: ' + e.message.slice(0, 80)); continue; }
+      for (const l of (g.errors || [])) { const m = /^tail: the drawn (\w+) [\d.]+m? is outside the flown envelope ([\d.]+)–([\d.]+)/.exec(l); if (!m || !put[m[1]]) continue;
+        lines++; if (!fliesAt(g.spec, m[1], [+m[2], +m[3]])) idle.push(n + ' ' + row.name + ': ' + m[1]); } }
+    ok(idle.length === 0, `TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (${lines} lines${idle.length ? '; NOT: ' + idle.join(' | ') : ''})`); }
+} catch (e) {
+  ok(false, 'TAIL-ENV block threw: ' + e.message);
+}
+
 // THE VERDICT CONTRACT (G67.1): this checker joins the battery, and the
 // runner requires BOTH signals — the line and the exit code.
 if (fails) console.log('\n  ' + fails + ' check(s) failed');

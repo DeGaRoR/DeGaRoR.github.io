@@ -6045,6 +6045,15 @@ const GEN_TAIL_ENVELOPE = {
   // (REAL-CANON, A0 13 Nov: PETREL-LS's floor, 0.15, holds only for a tail stated `drawn` - its card's tailDrawn row)
   drawnTaperLo: 0.15,
 };
+// TAIL-ENV (10 Dec): THE LIMITS OF ONE TAIL - a big aeroplane's or not, stated `drawn` or not - key by key. clampSpec cuts by
+// it and the garage's join SAYS the cut by it: the join kept its own reading without the drawn floor, so the bench refused to
+// measure the stock Super Petrel ("the drawn vTaper 0.235 ... flies clamped") while 0.235 flew as drawn. GATE JOIN
+function genTailEnv(big, drawn) {
+  const E = Object.assign({}, GEN_TAIL_ENVELOPE, big ? GEN_TAIL_ENVELOPE.big : null);
+  if (drawn) for (const k of ['hTaper', 'vTaper']) E[k] = [GEN_TAIL_ENVELOPE.drawnTaperLo, E[k][1]];
+  delete E.big; delete E.drawnTaperLo;
+  return E;
+}
 
 // THE FIELD REGISTRY (SPEC-FIXPOINT G1550-G1559, the 2026-10-04 review's E3).
 // A field's default, its clamp, the way resolveSpec treats it and whether the
@@ -6792,9 +6801,9 @@ function clampSpec(spec) {
   if (S.tail.tipH != null && !GEN_TIPS[S.tail.tipH]) S.tail.tipH = null;
   // REAL-CANON (A0 13 Nov): `drawn` - PETREL-LS's drawn-tail rules - is stated (1) or absent, never false
   if (S.tail.drawn) S.tail.drawn = 1; else delete S.tail.drawn;
-  const tapLo = S.tail.drawn ? GEN_TAIL_ENVELOPE.drawnTaperLo : GEN_TAIL_ENVELOPE.hTaper[0];
-  S.tail.hTaper = genClamp(S.tail.hTaper == null ? 1 : S.tail.hTaper, tapLo, GEN_TAIL_ENVELOPE.hTaper[1]);
-  S.tail.vTaper = genClamp(S.tail.vTaper == null ? 1 : S.tail.vTaper, tapLo, GEN_TAIL_ENVELOPE.vTaper[1]);
+  const tEnv = genTailEnv(false, S.tail.drawn);   // TAIL-ENV (no taper or control chord of its own in `big`)
+  S.tail.hTaper = genClamp(S.tail.hTaper == null ? 1 : S.tail.hTaper, ...tEnv.hTaper);
+  S.tail.vTaper = genClamp(S.tail.vTaper == null ? 1 : S.tail.vTaper, ...tEnv.vTaper);
   if (!['conventional', 'v', 'twinBoom'].includes(S.tail.type)) S.tail.type = 'conventional';
   S.tail.boomX = genClampN(S.tail.boomX, 0.3, 4.0);
   S.tail.boomLen = genClampN(S.tail.boomLen, 0.5, 8.0);
