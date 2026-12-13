@@ -1,0 +1,6 @@
+job: planes-fold-bs-2
+ref: ee2c978cb4de51e8ac76a758bc2398a843d2ac1d (ee2c978cb)
+where: side worktree /workspace/wt-b2, beside the held queue (A0 Integration's ask); replaces planes-fold-bs-1 (dropped from the queue, same run)
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_dmg_upload_check.js > ci/planes-fold-bs-2/dmgupload.log; no time cap
+started: 2026-12-13T23:08:00Z
+node: v22.23.5
