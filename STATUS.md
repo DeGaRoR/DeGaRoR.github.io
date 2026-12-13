@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T15:54:04Z)
+# WORKER-3 status (2026-12-13T17:01:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -322,6 +322,7 @@ afb39-pave-m next.
 [15:56Z] * World · map reds: r39fix-dt pushed 15:51Z with the FIX side only: fix 17aaa7cf0 (built, exit 0) GATE DRIVE-TRIP: PASS. The MASTER side did not run: its worktree was not created (git worktree add failed silently, most likely a git lock with the queue's worktree for the next job at the same second), so "cd: no such directory", no build, no verdict. Re-running the master side now (worktree made by hand at 35a52146d, built, the same DRIVE-TRIP line); it repushes the same branch when done, with the first try kept under master/try1_no_worktree/.
 [15:56Z] * A0 REDS: reds-ws330b-fix took the machine lock at 15:51Z and is running (48 gates, --jobs=2). The r39fix-dt master redo (one DRIVE-TRIP process) runs beside it for a few minutes.
 [15:58Z] * World · map reds: r39fix-dt DONE (both sides), pushed 15:53Z on claude/ci-results-r39fix-dt. fix 17aaa7cf0: GATE DRIVE-TRIP: PASS (12 ok rows). master 35a52146d: GATE DRIVE-TRIP: FAIL, one row: "TEE road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)". Both built, exit 0; no cuts. Logs: fix/, master/ (master/try1_no_worktree/ = the empty first try).
+[17:02Z] * A0 REDS: reds-ws330b-fix running since 15:51Z: the runner says 4/62 jobs done (DMGDRIVE now, 682 s in); the long DMG gates come first and each starts its own child processes, so the 4 cores are full with what looks like one gate at a time. No GATE section printed yet (they print as each ends), no cut, no kill. For scale: deform-tw2-master's 30 of these gates took 3 h 38 min wall here this morning, so this may take 6-8 h, then reds-ws330b-master the same again. Say if you want the order or the split changed.
 
 ## Running now
 reds-ws330b-fix
