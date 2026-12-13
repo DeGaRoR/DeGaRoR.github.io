@@ -1,0 +1,36 @@
+=== CMD 2026-12-13T10:54:47Z: mkdir -p ci/planes-tail-sweep-1 && (while sleep 1800; do [ -f ci/planes-tail-sweep-1/tail_sweep.log ] && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh planes-tail-sweep-1 >/dev/null 2>&1; done) > /dev/null 2>&1 & echo $! > /tmp/claude-0/s/347597138356/scratchpad/q/k0.pushloop.pid; echo "push loop started"
+push loop started
+=== CMD exit=0 2026-12-13T10:54:47Z
+=== CMD 2026-12-13T10:54:47Z: cd flyDiy && node --max-old-space-size=4096 tools/_diag/tail_sweep.js . > ../ci/planes-tail-sweep-1/tail_sweep.log 2>&1; e=$?; cd .. && cp flyDiy/tools/_diag/tail_sweep.json ci/planes-tail-sweep-1/tail_sweep.json 2>/dev/null; echo "tail_sweep exit $e, json $(wc -c < ci/planes-tail-sweep-1/tail_sweep.json 2>/dev/null || echo none) bytes"; tail -n 30 ci/planes-tail-sweep-1/tail_sweep.log; exit $e
+tail_sweep exit 0, json 40574 bytes
+pittsAlike aerobatic biplane: skip (tube/)
+sesqui sesquiplane: skip (tube/)
+jodel Jodel-alike: skip (wood/)
+c172 C172-alike [metal/, tail A 20.11 mm2]: pull 4.32 g tail 0.61 fit 0.47 swing 0.15 (0); elev@VA 48.91 tail 1.07 fit 0.86 swing 0.52 (11)  <-- FLAG
+chinook Chinook-alike: skip (tube/)
+caravan Caravan-alike [metal/, tail A 24.1 mm2]: pull 3.93 g tail 0.68 fit 0.68 swing 0.15 (0); elev@VA 43.4 tail 0.89 fit 0.89 swing 0.4 (14)  <-- FLAG
+rv RV-alike [metal/, tail A 19.78 mm2]: pull 3.8 g tail 0.29 fit 0.26 swing 0.04 (0); elev@VA 42.85 tail 0.25 fit 0.24 swing 0.12 (0)
+spitfire Spitfire-alike (WIP) [metal/, tail A 23.77 mm2]: pull 3.88 g tail 9.29 fit 9.29 swing 4.51 (230); elev@VA 55.6 tail 6.01 fit 6.01 swing 2.34 (61)  <-- FLAG
+roadster Boat-tail roadster (car, WIP): skip (wood/)
+savannah Savannah-alike [metal/, tail A 19.78 mm2]: pull 3.88 g tail 0.18 fit 0.11 swing 0.02 (0); elev@VA 37.42 tail 0.23 fit 0.14 swing 0.08 (0)
+ul1 Single-seat ultralight: skip (tube/)
+floatplane Twin-582 floatplane: skip (tube/)
+pusherPod Pod-and-boom pusher: skip (tube/)
+motorglider Motorglider [composite/, tail A 12.9 mm2]: pull 3.88 g tail 0.14 fit 0.14 swing 0 (0); elev@VA 31.85 tail 0.28 fit 0.17 swing 0.13 (0)
+radial Radial tourer [metal/, tail A 19.78 mm2]: pull 3.99 g tail 0.15 fit 0.09 swing 0.02 (0); elev@VA 43.19 tail 0.23 fit 0.11 swing 0.12 (0)
+etrainer Electric trainer [composite/, tail A 13.37 mm2]: pull 3.29 g tail 0.23 fit 0.23 swing 0.04 (0); elev@VA 39.88 tail 0.27 fit 0.27 swing 0.15 (1)  <-- FLAG
+ttail T-tail tourer [metal/, tail A 19.78 mm2]: pull 4.05 g tail 0.28 fit 0.28 swing 0.03 (0); elev@VA 45.41 tail 0.41 fit 0.34 swing 0.15 (0)
+vtail V-tail tourer [metal/, tail A null mm2]: pull 3.87 g tail 0 fit 0 swing 0 (0); elev@VA 48.38 tail 0 fit 0 swing 0 (0)
+mw5 Whittaker-alike: skip (tube/)
+archaeopteryx Archaeopteryx-alike [composite/, tail A 3.66 mm2]: pull 2.78 g tail 1.7 fit 1.7 swing 0.68 (72); elev@VA 22.57 tail 0.75 fit 0.75 swing 0.3 (8)  <-- FLAG
+ls4 LS4-alike [composite/, tail A 23.71 mm2]: pull 4.41 g tail 0.77 fit 0.77 swing 0.28 (11); elev@VA 49.18 tail 0.6 fit 0.6 swing 0.23 (5)  <-- FLAG
+da62 DA62-alike [composite/, tail A 23.86 mm2]: pull 3.92 g tail 0.24 fit 0.24 swing 0.09 (0); elev@VA 45.84 tail 0.39 fit 0.33 swing 0.23 (1)  <-- FLAG
+twinBush Twin bush hauler [metal/, tail A 28.21 mm2]: pull 4 g tail 0.77 fit 0.63 swing 0.25 (4); elev@VA 42.6 tail 0.57 fit 0.54 swing 0.27 (5)  <-- FLAG
+skymaster Skymaster-alike [metal/, tail A 21.16 mm2]: pull 3.84 g tail 2.44 fit 1.02 swing 0.85 (19); elev@VA 55.02 tail 1.41 fit 0.39 swing 0.61 (27)  <-- FLAG
+p38 P-38-alike [metal/, tail A 19.78 mm2]: pull 4.59 g tail 1.85 fit 0.79 swing 0.66 (28); elev@VA 42.77 tail 1.38 fit 0.4 swing 0.66 (18)  <-- FLAG
+pushPull Push-pull starter [metal/, tail A 20.97 mm2]: pull 4.06 g tail 1.33 fit 0.45 swing 0.35 (14); elev@VA 52.28 tail 1.26 fit 0.31 swing 0.61 (14)  <-- FLAG
+trimotor Trimotor [metal/, tail A 19.78 mm2]: pull 4.04 g tail 0.5 fit 0.39 swing 0.09 (0); elev@VA 46.88 tail 0.61 fit 0.61 swing 0.24 (7)  <-- FLAG
+fourEngine Four-engine starter [metal/, tail A 20.37 mm2]: pull 3.93 g tail 0.5 fit 0.4 swing 0.08 (0); elev@VA 50.05 tail 0.66 fit 0.66 swing 0.29 (4)  <-- FLAG
+beaver Beaver-alike [metal/, tail A 23.9 mm2]: pull 3.96 g tail 0.32 fit 0.23 swing 0.06 (0); elev@VA 45.68 tail 0.6 fit 0.36 swing 0.25 (3)  <-- FLAG
+SWEEP: 126 cards, 69 stressed-skin tails, 58 flagged: 12 DC-3-alike; 54 Ruckus Back-Country; 50 Cessna 172; 61 Electric trainer; 4 Cessna 172 floats (career); 40 Test copy: B-CESS, the aluminium C172 (2026-09-26); 6 Twin busher floats 4b; 18 mosquito; 23 B-ITES; 85 Archaeopteryx-alike; 95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY); 96 Test copy: flying boat on the launch trailer (GATE TRAILER); 3 Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA); 30 Test copy: composite Jodel; 33 Test copy: Twin busher 2; 34 Test copy: Twin busher 3; 51 Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them); 42 Test copy: Super Petrel V0; 57 PC-6 Turbo Porter; 58 PC-6 on Wiplines; 91 Test copy: 172R on Wipline 2350, land prop (retiring with c172rf); 64 Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA); 65 Test copy: four-engine starter; 66 Test copy: push-pull starter; 67 Test copy: trimotor starter; 70 Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA); 72 Test copy: DC-3, Oct study; 73 Test copy: DC-3 study; 74 Test copy: DC-3 study, full size; 75 Test copy: Mosquito repro; 76 Test copy: Mosquito repro 1; 77 Test copy: Mosquito repro 2; 78 Test copy: Mosquito repro 3; 81 Test copy: Spitfire WIP card; 88 Test copy: Super Petrel V4.1, the test set; 89 Test copy: Ruckus, round struts and jury; 97 LS4-alike; 99 Test copy: Cessna 172 with the STOL kit; 102 Beaver; 106 Spitfire (WIP); 108 Garage Touring Prototype; 109 PA-28 Cherokee; 110 Pipistrel Starter; 113 Cessna STOL; c172 C172-alike; caravan Caravan-alike; spitfire Spitfire-alike (WIP); etrainer Electric trainer; archaeopteryx Archaeopteryx-alike; ls4 LS4-alike; da62 DA62-alike; twinBush Twin bush hauler; skymaster Skymaster-alike; p38 P-38-alike; pushPull Push-pull starter; trimotor Trimotor; fourEngine Four-engine starter; beaver Beaver-alike
+=== CMD exit=0 2026-12-13T11:21:57Z

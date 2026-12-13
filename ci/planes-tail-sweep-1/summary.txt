@@ -1,0 +1,5 @@
+=== CMD exit=0 2026-12-13T10:54:47Z
+=== CMD exit=0 2026-12-13T11:21:57Z
+
+planes-tail-sweep-1 (Planes, WS-329 for A0): 11538fe9a (scratch, not for master), no build, node --max-old-space-size=4096 tools/_diag/tail_sweep.js . as given, one core; tail_sweep.log = its whole output (one line a card), tail_sweep.json = the file the probe wrote at flyDiy/tools/_diag/tail_sweep.json, committed here beside this summary (only under ci/, nothing else committed).
+lines in the log: 127; json: 40574 bytes

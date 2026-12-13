@@ -1,0 +1,127 @@
+1 Piper Cub: skip (tube/)
+2 Jodel D112: skip (wood/)
+8 Chinook: skip (tube/)
+9 Stearman-alike: skip (tube/)
+10 Tiger Moth-alike: skip (wood/)
+11 Camel-alike: skip (wood/)
+12 DC-3-alike [metal/, tail A 234.64 mm2]: pull 3.81 g tail 0.5 fit 0.34 swing 0.06 (0); elev@VA 63.72 tail 0.54 fit 0.45 swing 0.21 (1)  <-- FLAG
+25 PA-18 on floats: skip (tube/)
+41 Super Petrel LS: skip (tube/)
+53 Ruckus Solo 103 [composite/, tail A 12.9 mm2]: pull 3.13 g tail 0.26 fit 0.26 swing 0.05 (0); elev@VA 24.24 tail 0.25 fit 0.13 swing 0.08 (0)
+54 Ruckus Back-Country [composite/, tail A 12.9 mm2]: pull 3.7 g tail 0.54 fit 0.54 swing 0.15 (1); elev@VA 26.97 tail 0.41 fit 0.3 swing 0.12 (0)  <-- FLAG
+47 Carbon Cub SS: skip (metal/)
+50 Cessna 172 [metal/, tail A 20.62 mm2]: pull 4.15 g tail 0.94 fit 0.75 swing 0.26 (7); elev@VA 51.48 tail 1.55 fit 1.16 swing 0.72 (17)  <-- FLAG
+61 Electric trainer [composite/, tail A 22.63 mm2]: pull 4.15 g tail 0.44 fit 0.44 swing 0.22 (2); elev@VA 48.68 tail 0.44 fit 0.44 swing 0.21 (3)  <-- FLAG
+4 Cessna 172 floats (career) [metal/, tail A 19.78 mm2]: pull 3.89 g tail 0.42 fit 0.38 swing 0.09 (0); elev@VA 48.57 tail 0.6 fit 0.45 swing 0.35 (2)  <-- FLAG
+7 Rufus: skip (tube/)
+26 Client Cub: skip (tube/)
+40 Test copy: B-CESS, the aluminium C172 (2026-09-26) [metal/, tail A 19.78 mm2]: pull 3.91 g tail 0.36 fit 0.32 swing 0.04 (0); elev@VA 43.76 tail 0.47 fit 0.33 swing 0.27 (2)  <-- FLAG
+6 Twin busher floats 4b [metal/, tail A 19.78 mm2]: pull 4.64 g tail 0.8 fit 0.38 swing 0.18 (4); elev@VA 48.74 tail 1.23 fit 0.88 swing 0.6 (10)  <-- FLAG
+13 STOL Cub: skip (tube/)
+17 ugly bi: skip (wood/)
+18 mosquito [composite/, tail A 13.59 mm2]: pull 4.51 g tail 0.86 fit 0.62 swing 0.23 (5); elev@VA 44.47 tail 0.9 fit 0.9 swing 0.5 (6)  <-- FLAG
+21 pusherLight: skip (tube/)
+22 twinBoomFail: skip (tube/)
+23 B-ITES [metal/, tail A 19.78 mm2]: pull 3.8 g tail 0.71 fit 0.57 swing 0.24 (3); elev@VA 42.92 tail 0.45 fit 0.42 swing 0.16 (4)  <-- FLAG
+27 Ultralight twin on floats: skip (tube/)
+24 Pawnee: skip (tube/)
+38 sailPlane [composite/, tail A 12.9 mm2]: pull 2.07 g tail 0.31 fit 0.2 swing 0.11 (0); elev@VA 31.49 tail 0.28 fit 0.2 swing 0.14 (0)
+52 Cessna 172 on floats (draft): ERROR ENOENT: no such file or directory, open '/workspace/wt-job-planes-tail-sweep-1/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+48 Piper Cub, J-3 chord: skip (tube/)
+49 PA-18 floats, PA-18 chord: skip (tube/)
+85 Archaeopteryx-alike [composite/, tail A 3.66 mm2]: pull 2.78 g tail 1.7 fit 1.7 swing 0.68 (72); elev@VA 22.57 tail 0.75 fit 0.75 swing 0.3 (8)  <-- FLAG
+90 Jodel D112, the D.112 wing (jodel_geo): skip (wood/)
+92 Test copy: Cub with the heads out (GATE COOL): skip (tube/)
+93 Test copy: Carbon Cub SS with the pod (GATE SKIS): skip (metal/)
+94 Test copy: Carbon Cub SS on skis (GATE SKIS): skip (metal/)
+95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY) [metal/, tail A 25.24 mm2]: pull 3.92 g tail 1.01 fit 1.01 swing 0.25 (6); elev@VA 43.01 tail 1.27 fit 1.27 swing 0.65 (18)  <-- FLAG
+96 Test copy: flying boat on the launch trailer (GATE TRAILER) [metal/, tail A 19.78 mm2]: pull 3.96 g tail 1.5 fit 1.09 swing 0.56 (5); elev@VA 47.59 tail 1.13 fit 0.86 swing 0.48 (13)  <-- FLAG
+3 Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA) [metal/, tail A 19.98 mm2]: pull 4.3 g tail 0.6 fit 0.46 swing 0.14 (0); elev@VA 48.47 tail 1.07 fit 0.91 swing 0.47 (8)  <-- FLAG
+14 Test copy: Cub with the STOL kit: skip (tube/)
+16 Test copy: Cub with the drawn rear window: skip (tube/)
+19 Test copy: Birdman (the Chinook as first saved): skip (tube/)
+20 Test copy: twin ultralight (the red twin): skip (tube/)
+28 Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27): skip (tube/)
+29 Test copy: twin boom: skip (tube/)
+30 Test copy: composite Jodel [composite/, tail A 22.63 mm2]: pull 3.96 g tail 0.32 fit 0.31 swing 0.18 (2); elev@VA 36.99 tail 0.61 fit 0.54 swing 0.28 (5)  <-- FLAG
+33 Test copy: Twin busher 2 [metal/, tail A 19.78 mm2]: pull 3.89 g tail 2.88 fit 1.14 swing 0.68 (11); elev@VA 45.77 tail 2.11 fit 0.87 swing 0.95 (25)  <-- FLAG
+34 Test copy: Twin busher 3 [metal/, tail A 19.78 mm2]: pull 4.03 g tail 0.69 fit 0.34 swing 0.13 (0); elev@VA 47.43 tail 1.13 fit 0.89 swing 0.54 (11)  <-- FLAG
+51 Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them) [metal/, tail A 21 mm2]: pull 4.15 g tail 0.88 fit 0.76 swing 0.38 (3); elev@VA 51.95 tail 1.11 fit 0.98 swing 0.62 (7)  <-- FLAG
+42 Test copy: Super Petrel V0 [composite/, tail A 12.9 mm2]: pull 4 g tail 1 fit 0.67 swing 0.26 (3); elev@VA 38.29 tail 1 fit 0.54 swing 0.43 (14)  <-- FLAG
+31 Test copy: flydiy-build 3: skip (tube/)
+57 PC-6 Turbo Porter [metal/, tail A 26.79 mm2]: pull 3.95 g tail 0.97 fit 0.97 swing 0.29 (6); elev@VA 46.3 tail 1.39 fit 1.39 swing 0.78 (15)  <-- FLAG
+58 PC-6 on Wiplines [metal/, tail A 33.92 mm2]: pull 4.1 g tail 0.92 fit 0.92 swing 0.31 (4); elev@VA 51.59 tail 1.47 fit 1.47 swing 0.88 (23)  <-- FLAG
+91 Test copy: 172R on Wipline 2350, land prop (retiring with c172rf) [metal/, tail A 20.98 mm2]: pull 4.05 g tail 1.05 fit 0.91 swing 0.43 (7); elev@VA 51.89 tail 1.13 fit 0.98 swing 0.62 (6)  <-- FLAG
+62 Test copy: bench fixture: skip (wood/)
+64 Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA) [metal/, tail A 19.96 mm2]: pull 3.83 g tail 0.42 fit 0.39 swing 0.08 (0); elev@VA 49.17 tail 0.63 fit 0.47 swing 0.39 (2)  <-- FLAG
+65 Test copy: four-engine starter [metal/, tail A 20.27 mm2]: pull 4.08 g tail 0.5 fit 0.39 swing 0.05 (0); elev@VA 49.67 tail 0.66 fit 0.66 swing 0.28 (3)  <-- FLAG
+66 Test copy: push-pull starter [metal/, tail A 20.96 mm2]: pull 4.25 g tail 1.34 fit 0.47 swing 0.34 (12); elev@VA 52.26 tail 1.27 fit 0.31 swing 0.61 (15)  <-- FLAG
+67 Test copy: trimotor starter [metal/, tail A 19.78 mm2]: pull 3.81 g tail 0.48 fit 0.38 swing 0.09 (0); elev@VA 46.63 tail 0.61 fit 0.61 swing 0.27 (9)  <-- FLAG
+69 Test copy: stock, v9 (Sep): skip (wood/)
+70 Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA) [metal/, tail A 19.78 mm2]: pull 3.88 g tail 0.37 fit 0.32 swing 0.04 (0); elev@VA 44.2 tail 0.48 fit 0.35 swing 0.28 (2)  <-- FLAG
+72 Test copy: DC-3, Oct study [metal/, tail A 259.39 mm2]: pull 3.94 g tail 0.45 fit 0.29 swing 0.05 (0); elev@VA 61.26 tail 0.4 fit 0.4 swing 0.15 (1)  <-- FLAG
+73 Test copy: DC-3 study [metal/, tail A 73.18 mm2]: pull 4.18 g tail 0.47 fit 0.34 swing 0.06 (0); elev@VA 74.13 tail 0.91 fit 0.91 swing 0.44 (4)  <-- FLAG
+74 Test copy: DC-3 study, full size [metal/, tail A 100.61 mm2]: pull 4.2 g tail 0.47 fit 0.44 swing 0.13 (0); elev@VA 75.07 tail 2.24 fit 2.24 swing 0.86 (22)  <-- FLAG
+75 Test copy: Mosquito repro [composite/, tail A 13.59 mm2]: pull 4.56 g tail 0.87 fit 0.63 swing 0.23 (5); elev@VA 44.47 tail 0.9 fit 0.9 swing 0.5 (5)  <-- FLAG
+76 Test copy: Mosquito repro 1 [composite/, tail A 13.58 mm2]: pull 4.65 g tail 0.76 fit 0.55 swing 0.14 (0); elev@VA 44.46 tail 0.94 fit 0.82 swing 0.52 (6)  <-- FLAG
+77 Test copy: Mosquito repro 2 [composite/, tail A 12.9 mm2]: pull 4.06 g tail 0.37 fit 0.3 swing 0.08 (0); elev@VA 32.91 tail 0.36 fit 0.34 swing 0.18 (2)  <-- FLAG
+78 Test copy: Mosquito repro 3 [composite/, tail A 12.9 mm2]: pull 3.94 g tail 0.3 fit 0.25 swing 0.07 (0); elev@VA 34.49 tail 0.35 fit 0.34 swing 0.17 (1)  <-- FLAG
+79 Test copy: Rufus as found (Oct 18): skip (tube/)
+80 Test copy: Rufus repro (before its certificate): skip (tube/)
+81 Test copy: Spitfire WIP card [metal/, tail A 22.78 mm2]: pull 4.01 g tail 10.9 fit 10.9 swing 5.67 (165); elev@VA 52.78 tail 5.9 fit 5.9 swing 3.84 (70)  <-- FLAG
+83 Test copy: Tiger Moth, earlier card: skip (wood/)
+88 Test copy: Super Petrel V4.1, the test set [composite/, tail A 12.9 mm2]: pull 3.84 g tail 0.42 fit 0.42 swing 0.05 (0); elev@VA 39.74 tail 0.7 fit 0.63 swing 0.21 (13)  <-- FLAG
+89 Test copy: Ruckus, round struts and jury [composite/, tail A 12.9 mm2]: pull 3.8 g tail 0.42 fit 0.2 swing 0.06 (0); elev@VA 24.3 tail 0.56 fit 0.29 swing 0.19 (2)  <-- FLAG
+84 Test copy: Cub, garage-lag save: skip (tube/)
+97 LS4-alike [composite/, tail A 23.71 mm2]: pull 4.41 g tail 0.77 fit 0.77 swing 0.28 (11); elev@VA 49.18 tail 0.6 fit 0.6 swing 0.23 (5)  <-- FLAG
+98 Test copy: light metal Cessna with the STOL kit [metal/, tail A 19.78 mm2]: pull 3.81 g tail 0.33 fit 0.26 swing 0.04 (0); elev@VA 36.27 tail 0.33 fit 0.26 swing 0.11 (0)
+99 Test copy: Cessna 172 with the STOL kit [metal/, tail A 20.64 mm2]: pull 3.96 g tail 0.49 fit 0.43 swing 0.13 (0); elev@VA 42.39 tail 0.95 fit 0.81 swing 0.45 (7)  <-- FLAG
+100 Test copy: the user's Lazair (Nov 24) [composite/, tail A 4.19 mm2]: pull 3.01 g tail 0.25 fit 0.15 swing 0.08 (0); elev@VA 26.19 tail 0.15 fit 0.12 swing 0.07 (0)
+101 Test copy: the user's Minimax (Nov 24): skip (wood/)
+102 Beaver [metal/, tail A 24.68 mm2]: pull 3.89 g tail 0.9 fit 0.7 swing 0.25 (3); elev@VA 47.29 tail 1.53 fit 0.71 swing 0.54 (5)  <-- FLAG
+103 Christen Eagle: skip (tube/)
+104 Lazair: skip (tube/)
+105 Mini-Max: skip (wood/)
+106 Spitfire (WIP) [metal/, tail A 35.64 mm2]: pull 6.13 g tail 0.57 fit 0.34 swing 0.11 (0); elev@VA 82.26 tail 1.35 fit 0.69 swing 0.78 (10)  <-- FLAG
+107 Chinook STOL: skip (tube/)
+108 Garage Touring Prototype [composite/, tail A 27.04 mm2]: pull 4.01 g tail 0.24 fit 0.24 swing 0.02 (0); elev@VA 46.87 tail 0.44 fit 0.44 swing 0.18 (1)  <-- FLAG
+109 PA-28 Cherokee [metal/, tail A 19.78 mm2]: pull 3.83 g tail 0.76 fit 0.45 swing 0.3 (4); elev@VA 50.4 tail 0.88 fit 0.51 swing 0.32 (8)  <-- FLAG
+110 Pipistrel Starter [composite/, tail A 22.63 mm2]: pull 3.97 g tail 0.23 fit 0.23 swing 0.08 (0); elev@VA 36.81 tail 0.43 fit 0.4 swing 0.17 (2)  <-- FLAG
+111 Risen [composite/, tail A null mm2]: pull 3.89 g tail 0 fit 0 swing 0 (0); elev@VA 47.22 tail 0 fit 0 swing 0 (0)
+112 Test copy: Chinook reference: skip (tube/)
+113 Cessna STOL [metal/, tail A 21.06 mm2]: pull 3.83 g tail 0.73 fit 0.58 swing 0.17 (1); elev@VA 42.37 tail 1.24 fit 1.05 swing 0.62 (13)  <-- FLAG
+cub Cub-alike: skip (tube/)
+pietenpol Air Camper-alike: skip (wood/)
+tigermoth Tiger Moth-alike: skip (wood/)
+stearman Stearman-alike: skip (tube/)
+camel Camel-alike: skip (wood/)
+pittsAlike aerobatic biplane: skip (tube/)
+sesqui sesquiplane: skip (tube/)
+jodel Jodel-alike: skip (wood/)
+c172 C172-alike [metal/, tail A 20.11 mm2]: pull 4.32 g tail 0.61 fit 0.47 swing 0.15 (0); elev@VA 48.91 tail 1.07 fit 0.86 swing 0.52 (11)  <-- FLAG
+chinook Chinook-alike: skip (tube/)
+caravan Caravan-alike [metal/, tail A 24.1 mm2]: pull 3.93 g tail 0.68 fit 0.68 swing 0.15 (0); elev@VA 43.4 tail 0.89 fit 0.89 swing 0.4 (14)  <-- FLAG
+rv RV-alike [metal/, tail A 19.78 mm2]: pull 3.8 g tail 0.29 fit 0.26 swing 0.04 (0); elev@VA 42.85 tail 0.25 fit 0.24 swing 0.12 (0)
+spitfire Spitfire-alike (WIP) [metal/, tail A 23.77 mm2]: pull 3.88 g tail 9.29 fit 9.29 swing 4.51 (230); elev@VA 55.6 tail 6.01 fit 6.01 swing 2.34 (61)  <-- FLAG
+roadster Boat-tail roadster (car, WIP): skip (wood/)
+savannah Savannah-alike [metal/, tail A 19.78 mm2]: pull 3.88 g tail 0.18 fit 0.11 swing 0.02 (0); elev@VA 37.42 tail 0.23 fit 0.14 swing 0.08 (0)
+ul1 Single-seat ultralight: skip (tube/)
+floatplane Twin-582 floatplane: skip (tube/)
+pusherPod Pod-and-boom pusher: skip (tube/)
+motorglider Motorglider [composite/, tail A 12.9 mm2]: pull 3.88 g tail 0.14 fit 0.14 swing 0 (0); elev@VA 31.85 tail 0.28 fit 0.17 swing 0.13 (0)
+radial Radial tourer [metal/, tail A 19.78 mm2]: pull 3.99 g tail 0.15 fit 0.09 swing 0.02 (0); elev@VA 43.19 tail 0.23 fit 0.11 swing 0.12 (0)
+etrainer Electric trainer [composite/, tail A 13.37 mm2]: pull 3.29 g tail 0.23 fit 0.23 swing 0.04 (0); elev@VA 39.88 tail 0.27 fit 0.27 swing 0.15 (1)  <-- FLAG
+ttail T-tail tourer [metal/, tail A 19.78 mm2]: pull 4.05 g tail 0.28 fit 0.28 swing 0.03 (0); elev@VA 45.41 tail 0.41 fit 0.34 swing 0.15 (0)
+vtail V-tail tourer [metal/, tail A null mm2]: pull 3.87 g tail 0 fit 0 swing 0 (0); elev@VA 48.38 tail 0 fit 0 swing 0 (0)
+mw5 Whittaker-alike: skip (tube/)
+archaeopteryx Archaeopteryx-alike [composite/, tail A 3.66 mm2]: pull 2.78 g tail 1.7 fit 1.7 swing 0.68 (72); elev@VA 22.57 tail 0.75 fit 0.75 swing 0.3 (8)  <-- FLAG
+ls4 LS4-alike [composite/, tail A 23.71 mm2]: pull 4.41 g tail 0.77 fit 0.77 swing 0.28 (11); elev@VA 49.18 tail 0.6 fit 0.6 swing 0.23 (5)  <-- FLAG
+da62 DA62-alike [composite/, tail A 23.86 mm2]: pull 3.92 g tail 0.24 fit 0.24 swing 0.09 (0); elev@VA 45.84 tail 0.39 fit 0.33 swing 0.23 (1)  <-- FLAG
+twinBush Twin bush hauler [metal/, tail A 28.21 mm2]: pull 4 g tail 0.77 fit 0.63 swing 0.25 (4); elev@VA 42.6 tail 0.57 fit 0.54 swing 0.27 (5)  <-- FLAG
+skymaster Skymaster-alike [metal/, tail A 21.16 mm2]: pull 3.84 g tail 2.44 fit 1.02 swing 0.85 (19); elev@VA 55.02 tail 1.41 fit 0.39 swing 0.61 (27)  <-- FLAG
+p38 P-38-alike [metal/, tail A 19.78 mm2]: pull 4.59 g tail 1.85 fit 0.79 swing 0.66 (28); elev@VA 42.77 tail 1.38 fit 0.4 swing 0.66 (18)  <-- FLAG
+pushPull Push-pull starter [metal/, tail A 20.97 mm2]: pull 4.06 g tail 1.33 fit 0.45 swing 0.35 (14); elev@VA 52.28 tail 1.26 fit 0.31 swing 0.61 (14)  <-- FLAG
+trimotor Trimotor [metal/, tail A 19.78 mm2]: pull 4.04 g tail 0.5 fit 0.39 swing 0.09 (0); elev@VA 46.88 tail 0.61 fit 0.61 swing 0.24 (7)  <-- FLAG
+fourEngine Four-engine starter [metal/, tail A 20.37 mm2]: pull 3.93 g tail 0.5 fit 0.4 swing 0.08 (0); elev@VA 50.05 tail 0.66 fit 0.66 swing 0.29 (4)  <-- FLAG
+beaver Beaver-alike [metal/, tail A 23.9 mm2]: pull 3.96 g tail 0.32 fit 0.23 swing 0.06 (0); elev@VA 45.68 tail 0.6 fit 0.36 swing 0.25 (3)  <-- FLAG
+SWEEP: 126 cards, 69 stressed-skin tails, 58 flagged: 12 DC-3-alike; 54 Ruckus Back-Country; 50 Cessna 172; 61 Electric trainer; 4 Cessna 172 floats (career); 40 Test copy: B-CESS, the aluminium C172 (2026-09-26); 6 Twin busher floats 4b; 18 mosquito; 23 B-ITES; 85 Archaeopteryx-alike; 95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY); 96 Test copy: flying boat on the launch trailer (GATE TRAILER); 3 Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA); 30 Test copy: composite Jodel; 33 Test copy: Twin busher 2; 34 Test copy: Twin busher 3; 51 Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them); 42 Test copy: Super Petrel V0; 57 PC-6 Turbo Porter; 58 PC-6 on Wiplines; 91 Test copy: 172R on Wipline 2350, land prop (retiring with c172rf); 64 Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA); 65 Test copy: four-engine starter; 66 Test copy: push-pull starter; 67 Test copy: trimotor starter; 70 Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA); 72 Test copy: DC-3, Oct study; 73 Test copy: DC-3 study; 74 Test copy: DC-3 study, full size; 75 Test copy: Mosquito repro; 76 Test copy: Mosquito repro 1; 77 Test copy: Mosquito repro 2; 78 Test copy: Mosquito repro 3; 81 Test copy: Spitfire WIP card; 88 Test copy: Super Petrel V4.1, the test set; 89 Test copy: Ruckus, round struts and jury; 97 LS4-alike; 99 Test copy: Cessna 172 with the STOL kit; 102 Beaver; 106 Spitfire (WIP); 108 Garage Touring Prototype; 109 PA-28 Cherokee; 110 Pipistrel Starter; 113 Cessna STOL; c172 C172-alike; caravan Caravan-alike; spitfire Spitfire-alike (WIP); etrainer Electric trainer; archaeopteryx Archaeopteryx-alike; ls4 LS4-alike; da62 DA62-alike; twinBush Twin bush hauler; skymaster Skymaster-alike; p38 P-38-alike; pushPull Push-pull starter; trimotor Trimotor; fourEngine Four-engine starter; beaver Beaver-alike

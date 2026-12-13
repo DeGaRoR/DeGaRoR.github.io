@@ -1,0 +1,10 @@
+job planes-tail-sweep-1
+ref 11538fe9ab2077fe9c1dc63f8783f062c6cbe936 -> 11538fe9ab2077fe9c1dc63f8783f062c6cbe936
+start 2026-12-13T10:54:47Z
+nproc 4
+build 0
+cwd /workspace/wt-job-planes-tail-sweep-1
+cmd:
+mkdir -p ci/planes-tail-sweep-1 && (while sleep 1800; do [ -f ci/planes-tail-sweep-1/tail_sweep.log ] && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh planes-tail-sweep-1 >/dev/null 2>&1; done) > /dev/null 2>&1 & echo $! > /tmp/claude-0/s/347597138356/scratchpad/q/k0.pushloop.pid; echo "push loop started"
+cd flyDiy && node --max-old-space-size=4096 tools/_diag/tail_sweep.js . > ../ci/planes-tail-sweep-1/tail_sweep.log 2>&1; e=$?; cd .. && cp flyDiy/tools/_diag/tail_sweep.json ci/planes-tail-sweep-1/tail_sweep.json 2>/dev/null; echo "tail_sweep exit $e, json $(wc -c < ci/planes-tail-sweep-1/tail_sweep.json 2>/dev/null || echo none) bytes"; tail -n 30 ci/planes-tail-sweep-1/tail_sweep.log; exit $e
+end 2026-12-13T11:21:57Z

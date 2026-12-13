@@ -1,0 +1,2285 @@
+[
+ {
+  "n": 1,
+  "name": "Piper Cub",
+  "file": "builds/cub_2026-09-20_corrected.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 2,
+  "name": "Jodel D112",
+  "file": "builds/jodel_2026-09-20_corrected.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 8,
+  "name": "Chinook",
+  "file": "builds/player/chinook_modified_2026-12-04.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 9,
+  "name": "Stearman-alike",
+  "file": "builds/candidates/stearman_2026-10.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 10,
+  "name": "Tiger Moth-alike",
+  "file": "builds/candidates/tigermoth_2026-10.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 11,
+  "name": "Camel-alike",
+  "file": "builds/candidates/camel_2026-10.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 12,
+  "name": "DC-3-alike",
+  "file": "builds/candidates/dc3_2026-10.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 234.64,
+  "mass": 0,
+  "pull": {
+   "nz": 3.81,
+   "reached": true,
+   "tail": 0.5,
+   "fit": 0.34,
+   "swing": 0.06,
+   "nSwing": 0,
+   "frames": 34
+  },
+  "elev": {
+   "VA": 63.72,
+   "tail": 0.54,
+   "fit": 0.45,
+   "swing": 0.21,
+   "nSwing": 1,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 25,
+  "name": "PA-18 on floats",
+  "file": "builds/pa18_floats_2026-10-23.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 41,
+  "name": "Super Petrel LS",
+  "file": "builds/candidates/superpetrel_V4_2.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 53,
+  "name": "Ruckus Solo 103",
+  "file": "builds/candidates/ruckus_std_2026-11-09.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 3.13,
+   "reached": false,
+   "tail": 0.26,
+   "fit": 0.26,
+   "swing": 0.05,
+   "nSwing": 0,
+   "frames": 360
+  },
+  "elev": {
+   "VA": 24.24,
+   "tail": 0.25,
+   "fit": 0.13,
+   "swing": 0.08,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": 54,
+  "name": "Ruckus Back-Country",
+  "file": "builds/candidates/ruckus_2026-11-09.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 3.7,
+   "reached": false,
+   "tail": 0.54,
+   "fit": 0.54,
+   "swing": 0.15,
+   "nSwing": 1,
+   "frames": 360
+  },
+  "elev": {
+   "VA": 26.97,
+   "tail": 0.41,
+   "fit": 0.3,
+   "swing": 0.12,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 47,
+  "name": "Carbon Cub SS",
+  "file": "builds/candidates/carbon_cub_ss.json",
+  "stab": "metal/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 50,
+  "name": "Cessna 172",
+  "file": "builds/cessna172r_2026-11-08.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 20.62,
+  "mass": 0,
+  "pull": {
+   "nz": 4.15,
+   "reached": true,
+   "tail": 0.94,
+   "fit": 0.75,
+   "swing": 0.26,
+   "nSwing": 7,
+   "frames": 23
+  },
+  "elev": {
+   "VA": 51.48,
+   "tail": 1.55,
+   "fit": 1.16,
+   "swing": 0.72,
+   "nSwing": 17,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 61,
+  "name": "Electric trainer",
+  "file": "builds/candidates/electric_trainer.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 22.63,
+  "mass": 0,
+  "pull": {
+   "nz": 4.15,
+   "reached": true,
+   "tail": 0.44,
+   "fit": 0.44,
+   "swing": 0.22,
+   "nSwing": 2,
+   "frames": 33
+  },
+  "elev": {
+   "VA": 48.68,
+   "tail": 0.44,
+   "fit": 0.44,
+   "swing": 0.21,
+   "nSwing": 3,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 4,
+  "name": "Cessna 172 floats (career)",
+  "file": "bugReports/cessnaFloatsWOrks.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.89,
+   "reached": true,
+   "tail": 0.42,
+   "fit": 0.38,
+   "swing": 0.09,
+   "nSwing": 0,
+   "frames": 34
+  },
+  "elev": {
+   "VA": 48.57,
+   "tail": 0.6,
+   "fit": 0.45,
+   "swing": 0.35,
+   "nSwing": 2,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 7,
+  "name": "Rufus",
+  "file": "builds/rufus_2026-10-18_certified.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 26,
+  "name": "Client Cub",
+  "file": "builds/cub_2026-09-20.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 40,
+  "name": "Test copy: B-CESS, the aluminium C172 (2026-09-26)",
+  "file": "tools/fixtures/test_copies/cessnaMetal (1).json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.91,
+   "reached": true,
+   "tail": 0.36,
+   "fit": 0.32,
+   "swing": 0.04,
+   "nSwing": 0,
+   "frames": 33
+  },
+  "elev": {
+   "VA": 43.76,
+   "tail": 0.47,
+   "fit": 0.33,
+   "swing": 0.27,
+   "nSwing": 2,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 6,
+  "name": "Twin busher floats 4b",
+  "file": "builds/candidates/Twin_busher_floats_4b.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 4.64,
+   "reached": true,
+   "tail": 0.8,
+   "fit": 0.38,
+   "swing": 0.18,
+   "nSwing": 4,
+   "frames": 22
+  },
+  "elev": {
+   "VA": 48.74,
+   "tail": 1.23,
+   "fit": 0.88,
+   "swing": 0.6,
+   "nSwing": 10,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 13,
+  "name": "STOL Cub",
+  "file": "builds/candidates/stol_cub_showcase.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 17,
+  "name": "ugly bi",
+  "file": "builds/candidates/ugly_bi.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 18,
+  "name": "mosquito",
+  "file": "builds/candidates/mosquito.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 13.59,
+  "mass": 0,
+  "pull": {
+   "nz": 4.51,
+   "reached": true,
+   "tail": 0.86,
+   "fit": 0.62,
+   "swing": 0.23,
+   "nSwing": 5,
+   "frames": 26
+  },
+  "elev": {
+   "VA": 44.47,
+   "tail": 0.9,
+   "fit": 0.9,
+   "swing": 0.5,
+   "nSwing": 6,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 21,
+  "name": "pusherLight",
+  "file": "builds/candidates/build_v8_pusher_2026-09-11.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 22,
+  "name": "twinBoomFail",
+  "file": "builds/candidates/flydiy-build (4).json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 23,
+  "name": "B-ITES",
+  "file": "builds/candidates/B-ITES.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.8,
+   "reached": true,
+   "tail": 0.71,
+   "fit": 0.57,
+   "swing": 0.24,
+   "nSwing": 3,
+   "frames": 27
+  },
+  "elev": {
+   "VA": 42.92,
+   "tail": 0.45,
+   "fit": 0.42,
+   "swing": 0.16,
+   "nSwing": 4,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 27,
+  "name": "Ultralight twin on floats",
+  "file": "builds/candidates/build_v7_ultralight_2026-09-05_floats.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 24,
+  "name": "Pawnee",
+  "file": "builds/candidates/pawnee (1).json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 38,
+  "name": "sailPlane",
+  "file": "builds/candidates/sailPlane.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 2.07,
+   "reached": false,
+   "tail": 0.31,
+   "fit": 0.2,
+   "swing": 0.11,
+   "nSwing": 0,
+   "frames": 360
+  },
+  "elev": {
+   "VA": 31.49,
+   "tail": 0.28,
+   "fit": 0.2,
+   "swing": 0.14,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": 52,
+  "name": "Cessna 172 on floats (draft)",
+  "file": "builds/cessna172r_floats_2026-11-08.json",
+  "error": "ENOENT: no such file or directory, open '/workspace/wt-job-planes-tail-sweep-1/flyDiy/builds/cessna172r_floats_2026-11-08.json'"
+ },
+ {
+  "n": 48,
+  "name": "Piper Cub, J-3 chord",
+  "file": "builds/candidates/cub_chord160.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 49,
+  "name": "PA-18 floats, PA-18 chord",
+  "file": "builds/candidates/pa18_floats_chord160.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 85,
+  "name": "Archaeopteryx-alike",
+  "file": "builds/archaeopteryx_2026-11-10.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 3.66,
+  "mass": 0,
+  "pull": {
+   "nz": 2.78,
+   "reached": false,
+   "tail": 1.7,
+   "fit": 1.7,
+   "swing": 0.68,
+   "nSwing": 72,
+   "frames": 360
+  },
+  "elev": {
+   "VA": 22.57,
+   "tail": 0.75,
+   "fit": 0.75,
+   "swing": 0.3,
+   "nSwing": 8,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 90,
+  "name": "Jodel D112, the D.112 wing (jodel_geo)",
+  "file": "builds/candidates/jodel_geo.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 92,
+  "name": "Test copy: Cub with the heads out (GATE COOL)",
+  "file": "tools/fixtures/test_copies/cool_heads_out_cub.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 93,
+  "name": "Test copy: Carbon Cub SS with the pod (GATE SKIS)",
+  "file": "tools/fixtures/test_copies/carbon_cub_ss_pod.json",
+  "stab": "metal/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 94,
+  "name": "Test copy: Carbon Cub SS on skis (GATE SKIS)",
+  "file": "tools/fixtures/test_copies/carbon_cub_ss_skis.json",
+  "stab": "metal/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 95,
+  "name": "Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)",
+  "file": "tools/fixtures/test_copies/pc6_skis.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 25.24,
+  "mass": 0,
+  "pull": {
+   "nz": 3.92,
+   "reached": true,
+   "tail": 1.01,
+   "fit": 1.01,
+   "swing": 0.25,
+   "nSwing": 6,
+   "frames": 28
+  },
+  "elev": {
+   "VA": 43.01,
+   "tail": 1.27,
+   "fit": 1.27,
+   "swing": 0.65,
+   "nSwing": 18,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 96,
+  "name": "Test copy: flying boat on the launch trailer (GATE TRAILER)",
+  "file": "tools/fixtures/test_copies/trailer_hull_classic_pylon.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.96,
+   "reached": true,
+   "tail": 1.5,
+   "fit": 1.09,
+   "swing": 0.56,
+   "nSwing": 5,
+   "frames": 29
+  },
+  "elev": {
+   "VA": 47.59,
+   "tail": 1.13,
+   "fit": 0.86,
+   "swing": 0.48,
+   "nSwing": 13,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 3,
+  "name": "Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)",
+  "file": "tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.98,
+  "mass": 0,
+  "pull": {
+   "nz": 4.3,
+   "reached": true,
+   "tail": 0.6,
+   "fit": 0.46,
+   "swing": 0.14,
+   "nSwing": 0,
+   "frames": 25
+  },
+  "elev": {
+   "VA": 48.47,
+   "tail": 1.07,
+   "fit": 0.91,
+   "swing": 0.47,
+   "nSwing": 8,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 14,
+  "name": "Test copy: Cub with the STOL kit",
+  "file": "tools/fixtures/test_copies/stol_cub_kit.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 16,
+  "name": "Test copy: Cub with the drawn rear window",
+  "file": "tools/fixtures/test_copies/cub_quadwin_2026-10.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 19,
+  "name": "Test copy: Birdman (the Chinook as first saved)",
+  "file": "tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 20,
+  "name": "Test copy: twin ultralight (the red twin)",
+  "file": "tools/fixtures/test_copies/build_v7_twin_2026-09-04.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 28,
+  "name": "Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)",
+  "file": "tools/fixtures/build_v7_ultralight_2026-09-05.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 29,
+  "name": "Test copy: twin boom",
+  "file": "tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 30,
+  "name": "Test copy: composite Jodel",
+  "file": "tools/fixtures/test_copies/composite_jodel_2026-10-07.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 22.63,
+  "mass": 0,
+  "pull": {
+   "nz": 3.96,
+   "reached": true,
+   "tail": 0.32,
+   "fit": 0.31,
+   "swing": 0.18,
+   "nSwing": 2,
+   "frames": 30
+  },
+  "elev": {
+   "VA": 36.99,
+   "tail": 0.61,
+   "fit": 0.54,
+   "swing": 0.28,
+   "nSwing": 5,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 33,
+  "name": "Test copy: Twin busher 2",
+  "file": "tools/fixtures/test_copies/Twin_busher_floats_2.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.89,
+   "reached": true,
+   "tail": 2.88,
+   "fit": 1.14,
+   "swing": 0.68,
+   "nSwing": 11,
+   "frames": 47
+  },
+  "elev": {
+   "VA": 45.77,
+   "tail": 2.11,
+   "fit": 0.87,
+   "swing": 0.95,
+   "nSwing": 25,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 34,
+  "name": "Test copy: Twin busher 3",
+  "file": "tools/fixtures/test_copies/Twin_busher_floats_3.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 4.03,
+   "reached": true,
+   "tail": 0.69,
+   "fit": 0.34,
+   "swing": 0.13,
+   "nSwing": 0,
+   "frames": 22
+  },
+  "elev": {
+   "VA": 47.43,
+   "tail": 1.13,
+   "fit": 0.89,
+   "swing": 0.54,
+   "nSwing": 11,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 51,
+  "name": "Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)",
+  "file": "tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 21,
+  "mass": 0,
+  "pull": {
+   "nz": 4.15,
+   "reached": true,
+   "tail": 0.88,
+   "fit": 0.76,
+   "swing": 0.38,
+   "nSwing": 3,
+   "frames": 36
+  },
+  "elev": {
+   "VA": 51.95,
+   "tail": 1.11,
+   "fit": 0.98,
+   "swing": 0.62,
+   "nSwing": 7,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 42,
+  "name": "Test copy: Super Petrel V0",
+  "file": "tools/fixtures/test_copies/superpetrel_V0.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 4,
+   "reached": true,
+   "tail": 1,
+   "fit": 0.67,
+   "swing": 0.26,
+   "nSwing": 3,
+   "frames": 31
+  },
+  "elev": {
+   "VA": 38.29,
+   "tail": 1,
+   "fit": 0.54,
+   "swing": 0.43,
+   "nSwing": 14,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 31,
+  "name": "Test copy: flydiy-build 3",
+  "file": "tools/fixtures/test_copies/flydiy-build (3).json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 57,
+  "name": "PC-6 Turbo Porter",
+  "file": "builds/candidates/pc6_drafting_2026-11-11.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 26.79,
+  "mass": 0,
+  "pull": {
+   "nz": 3.95,
+   "reached": true,
+   "tail": 0.97,
+   "fit": 0.97,
+   "swing": 0.29,
+   "nSwing": 6,
+   "frames": 27
+  },
+  "elev": {
+   "VA": 46.3,
+   "tail": 1.39,
+   "fit": 1.39,
+   "swing": 0.78,
+   "nSwing": 15,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 58,
+  "name": "PC-6 on Wiplines",
+  "file": "builds/candidates/pc6_floats_2026-11-13.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 33.92,
+  "mass": 0,
+  "pull": {
+   "nz": 4.1,
+   "reached": true,
+   "tail": 0.92,
+   "fit": 0.92,
+   "swing": 0.31,
+   "nSwing": 4,
+   "frames": 30
+  },
+  "elev": {
+   "VA": 51.59,
+   "tail": 1.47,
+   "fit": 1.47,
+   "swing": 0.88,
+   "nSwing": 23,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 91,
+  "name": "Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)",
+  "file": "tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 20.98,
+  "mass": 0,
+  "pull": {
+   "nz": 4.05,
+   "reached": true,
+   "tail": 1.05,
+   "fit": 0.91,
+   "swing": 0.43,
+   "nSwing": 7,
+   "frames": 36
+  },
+  "elev": {
+   "VA": 51.89,
+   "tail": 1.13,
+   "fit": 0.98,
+   "swing": 0.62,
+   "nSwing": 6,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 62,
+  "name": "Test copy: bench fixture",
+  "file": "tools/fixtures/test_copies/_bench_fixture_build.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 64,
+  "name": "Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)",
+  "file": "tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.96,
+  "mass": 0,
+  "pull": {
+   "nz": 3.83,
+   "reached": true,
+   "tail": 0.42,
+   "fit": 0.39,
+   "swing": 0.08,
+   "nSwing": 0,
+   "frames": 33
+  },
+  "elev": {
+   "VA": 49.17,
+   "tail": 0.63,
+   "fit": 0.47,
+   "swing": 0.39,
+   "nSwing": 2,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 65,
+  "name": "Test copy: four-engine starter",
+  "file": "tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 20.27,
+  "mass": 0,
+  "pull": {
+   "nz": 4.08,
+   "reached": true,
+   "tail": 0.5,
+   "fit": 0.39,
+   "swing": 0.05,
+   "nSwing": 0,
+   "frames": 54
+  },
+  "elev": {
+   "VA": 49.67,
+   "tail": 0.66,
+   "fit": 0.66,
+   "swing": 0.28,
+   "nSwing": 3,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 66,
+  "name": "Test copy: push-pull starter",
+  "file": "tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 20.96,
+  "mass": 0,
+  "pull": {
+   "nz": 4.25,
+   "reached": true,
+   "tail": 1.34,
+   "fit": 0.47,
+   "swing": 0.34,
+   "nSwing": 12,
+   "frames": 29
+  },
+  "elev": {
+   "VA": 52.26,
+   "tail": 1.27,
+   "fit": 0.31,
+   "swing": 0.61,
+   "nSwing": 15,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 67,
+  "name": "Test copy: trimotor starter",
+  "file": "tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.81,
+   "reached": true,
+   "tail": 0.48,
+   "fit": 0.38,
+   "swing": 0.09,
+   "nSwing": 0,
+   "frames": 61
+  },
+  "elev": {
+   "VA": 46.63,
+   "tail": 0.61,
+   "fit": 0.61,
+   "swing": 0.27,
+   "nSwing": 9,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 69,
+  "name": "Test copy: stock, v9 (Sep)",
+  "file": "tools/fixtures/test_copies/build_v9_stock_2026-09-15.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 70,
+  "name": "Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA)",
+  "file": "tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.88,
+   "reached": true,
+   "tail": 0.37,
+   "fit": 0.32,
+   "swing": 0.04,
+   "nSwing": 0,
+   "frames": 33
+  },
+  "elev": {
+   "VA": 44.2,
+   "tail": 0.48,
+   "fit": 0.35,
+   "swing": 0.28,
+   "nSwing": 2,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 72,
+  "name": "Test copy: DC-3, Oct study",
+  "file": "tools/fixtures/test_copies/dc3_2026-10.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 259.39,
+  "mass": 0,
+  "pull": {
+   "nz": 3.94,
+   "reached": true,
+   "tail": 0.45,
+   "fit": 0.29,
+   "swing": 0.05,
+   "nSwing": 0,
+   "frames": 39
+  },
+  "elev": {
+   "VA": 61.26,
+   "tail": 0.4,
+   "fit": 0.4,
+   "swing": 0.15,
+   "nSwing": 1,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 73,
+  "name": "Test copy: DC-3 study",
+  "file": "tools/fixtures/test_copies/dc3_study_2026-10-23.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 73.18,
+  "mass": 0,
+  "pull": {
+   "nz": 4.18,
+   "reached": true,
+   "tail": 0.47,
+   "fit": 0.34,
+   "swing": 0.06,
+   "nSwing": 0,
+   "frames": 56
+  },
+  "elev": {
+   "VA": 74.13,
+   "tail": 0.91,
+   "fit": 0.91,
+   "swing": 0.44,
+   "nSwing": 4,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 74,
+  "name": "Test copy: DC-3 study, full size",
+  "file": "tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 100.61,
+  "mass": 0,
+  "pull": {
+   "nz": 4.2,
+   "reached": true,
+   "tail": 0.47,
+   "fit": 0.44,
+   "swing": 0.13,
+   "nSwing": 0,
+   "frames": 25
+  },
+  "elev": {
+   "VA": 75.07,
+   "tail": 2.24,
+   "fit": 2.24,
+   "swing": 0.86,
+   "nSwing": 22,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 75,
+  "name": "Test copy: Mosquito repro",
+  "file": "tools/fixtures/test_copies/mosquito.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 13.59,
+  "mass": 0,
+  "pull": {
+   "nz": 4.56,
+   "reached": true,
+   "tail": 0.87,
+   "fit": 0.63,
+   "swing": 0.23,
+   "nSwing": 5,
+   "frames": 26
+  },
+  "elev": {
+   "VA": 44.47,
+   "tail": 0.9,
+   "fit": 0.9,
+   "swing": 0.5,
+   "nSwing": 5,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 76,
+  "name": "Test copy: Mosquito repro 1",
+  "file": "tools/fixtures/test_copies/mosquito_1.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 13.58,
+  "mass": 0,
+  "pull": {
+   "nz": 4.65,
+   "reached": true,
+   "tail": 0.76,
+   "fit": 0.55,
+   "swing": 0.14,
+   "nSwing": 0,
+   "frames": 26
+  },
+  "elev": {
+   "VA": 44.46,
+   "tail": 0.94,
+   "fit": 0.82,
+   "swing": 0.52,
+   "nSwing": 6,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 77,
+  "name": "Test copy: Mosquito repro 2",
+  "file": "tools/fixtures/test_copies/mosquito_2.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 4.06,
+   "reached": true,
+   "tail": 0.37,
+   "fit": 0.3,
+   "swing": 0.08,
+   "nSwing": 0,
+   "frames": 31
+  },
+  "elev": {
+   "VA": 32.91,
+   "tail": 0.36,
+   "fit": 0.34,
+   "swing": 0.18,
+   "nSwing": 2,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 78,
+  "name": "Test copy: Mosquito repro 3",
+  "file": "tools/fixtures/test_copies/mosquito_3.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 3.94,
+   "reached": true,
+   "tail": 0.3,
+   "fit": 0.25,
+   "swing": 0.07,
+   "nSwing": 0,
+   "frames": 27
+  },
+  "elev": {
+   "VA": 34.49,
+   "tail": 0.35,
+   "fit": 0.34,
+   "swing": 0.17,
+   "nSwing": 1,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 79,
+  "name": "Test copy: Rufus as found (Oct 18)",
+  "file": "tools/fixtures/test_copies/rufus_2026-10-18.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 80,
+  "name": "Test copy: Rufus repro (before its certificate)",
+  "file": "tools/fixtures/test_copies/rufus_2026-10-18_certified.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 81,
+  "name": "Test copy: Spitfire WIP card",
+  "file": "tools/fixtures/test_copies/spitfire_wip_2026-10.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 22.78,
+  "mass": 0,
+  "pull": {
+   "nz": 4.01,
+   "reached": true,
+   "tail": 10.9,
+   "fit": 10.9,
+   "swing": 5.67,
+   "nSwing": 165,
+   "frames": 195
+  },
+  "elev": {
+   "VA": 52.78,
+   "tail": 5.9,
+   "fit": 5.9,
+   "swing": 3.84,
+   "nSwing": 70,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 83,
+  "name": "Test copy: Tiger Moth, earlier card",
+  "file": "tools/fixtures/test_copies/tigermoth_2026-10.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 88,
+  "name": "Test copy: Super Petrel V4.1, the test set",
+  "file": "tools/fixtures/test_copies/superpetrel_V4_1.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 3.84,
+   "reached": true,
+   "tail": 0.42,
+   "fit": 0.42,
+   "swing": 0.05,
+   "nSwing": 0,
+   "frames": 61
+  },
+  "elev": {
+   "VA": 39.74,
+   "tail": 0.7,
+   "fit": 0.63,
+   "swing": 0.21,
+   "nSwing": 13,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 89,
+  "name": "Test copy: Ruckus, round struts and jury",
+  "file": "tools/fixtures/test_copies/ruckus_struts_2026-11-10.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 3.8,
+   "reached": true,
+   "tail": 0.42,
+   "fit": 0.2,
+   "swing": 0.06,
+   "nSwing": 0,
+   "frames": 32
+  },
+  "elev": {
+   "VA": 24.3,
+   "tail": 0.56,
+   "fit": 0.29,
+   "swing": 0.19,
+   "nSwing": 2,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 84,
+  "name": "Test copy: Cub, garage-lag save",
+  "file": "tools/fixtures/test_copies/garage_lag_cub_wip.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 97,
+  "name": "LS4-alike",
+  "file": "builds/candidates/ls4_2026-11.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 23.71,
+  "mass": 0,
+  "pull": {
+   "nz": 4.41,
+   "reached": false,
+   "tail": 0.77,
+   "fit": 0.77,
+   "swing": 0.28,
+   "nSwing": 11,
+   "frames": 360
+  },
+  "elev": {
+   "VA": 49.18,
+   "tail": 0.6,
+   "fit": 0.6,
+   "swing": 0.23,
+   "nSwing": 5,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 98,
+  "name": "Test copy: light metal Cessna with the STOL kit",
+  "file": "tools/fixtures/test_copies/cessna172_stol_kit.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.81,
+   "reached": true,
+   "tail": 0.33,
+   "fit": 0.26,
+   "swing": 0.04,
+   "nSwing": 0,
+   "frames": 41
+  },
+  "elev": {
+   "VA": 36.27,
+   "tail": 0.33,
+   "fit": 0.26,
+   "swing": 0.11,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": 99,
+  "name": "Test copy: Cessna 172 with the STOL kit",
+  "file": "tools/fixtures/test_copies/cessna172r_stol_kit.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 20.64,
+  "mass": 0,
+  "pull": {
+   "nz": 3.96,
+   "reached": true,
+   "tail": 0.49,
+   "fit": 0.43,
+   "swing": 0.13,
+   "nSwing": 0,
+   "frames": 29
+  },
+  "elev": {
+   "VA": 42.39,
+   "tail": 0.95,
+   "fit": 0.81,
+   "swing": 0.45,
+   "nSwing": 7,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 100,
+  "name": "Test copy: the user's Lazair (Nov 24)",
+  "file": "tools/fixtures/test_copies/lazair_user_2026-11-24.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 4.19,
+  "mass": 0,
+  "pull": {
+   "nz": 3.01,
+   "reached": true,
+   "tail": 0.25,
+   "fit": 0.15,
+   "swing": 0.08,
+   "nSwing": 0,
+   "frames": 42
+  },
+  "elev": {
+   "VA": 26.19,
+   "tail": 0.15,
+   "fit": 0.12,
+   "swing": 0.07,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": 101,
+  "name": "Test copy: the user's Minimax (Nov 24)",
+  "file": "tools/fixtures/test_copies/minimax_derived_2026-11-24.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 102,
+  "name": "Beaver",
+  "file": "builds/player/beaver_2026-12-04.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 24.68,
+  "mass": 0,
+  "pull": {
+   "nz": 3.89,
+   "reached": true,
+   "tail": 0.9,
+   "fit": 0.7,
+   "swing": 0.25,
+   "nSwing": 3,
+   "frames": 27
+  },
+  "elev": {
+   "VA": 47.29,
+   "tail": 1.53,
+   "fit": 0.71,
+   "swing": 0.54,
+   "nSwing": 5,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 103,
+  "name": "Christen Eagle",
+  "file": "builds/player/christen_eagle_2026-12-04.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 104,
+  "name": "Lazair",
+  "file": "builds/player/lazair_2026-12-04.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 105,
+  "name": "Mini-Max",
+  "file": "builds/player/minimax_2026-12-04.json",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 106,
+  "name": "Spitfire (WIP)",
+  "file": "builds/player/spitfire_wip_2026-12-04.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 35.64,
+  "mass": 0,
+  "pull": {
+   "nz": 6.13,
+   "reached": true,
+   "tail": 0.57,
+   "fit": 0.34,
+   "swing": 0.11,
+   "nSwing": 0,
+   "frames": 26
+  },
+  "elev": {
+   "VA": 82.26,
+   "tail": 1.35,
+   "fit": 0.69,
+   "swing": 0.78,
+   "nSwing": 10,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 107,
+  "name": "Chinook STOL",
+  "file": "builds/player/chinook_stol_2026-12-04.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 108,
+  "name": "Garage Touring Prototype",
+  "file": "builds/player/garage_touring_prototype_2026-12-04.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 27.04,
+  "mass": 0,
+  "pull": {
+   "nz": 4.01,
+   "reached": true,
+   "tail": 0.24,
+   "fit": 0.24,
+   "swing": 0.02,
+   "nSwing": 0,
+   "frames": 55
+  },
+  "elev": {
+   "VA": 46.87,
+   "tail": 0.44,
+   "fit": 0.44,
+   "swing": 0.18,
+   "nSwing": 1,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 109,
+  "name": "PA-28 Cherokee",
+  "file": "builds/player/pa28_cherokee_2026-12-04.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.83,
+   "reached": true,
+   "tail": 0.76,
+   "fit": 0.45,
+   "swing": 0.3,
+   "nSwing": 4,
+   "frames": 30
+  },
+  "elev": {
+   "VA": 50.4,
+   "tail": 0.88,
+   "fit": 0.51,
+   "swing": 0.32,
+   "nSwing": 8,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 110,
+  "name": "Pipistrel Starter",
+  "file": "builds/player/pipistrel_starter_2026-12-04.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 22.63,
+  "mass": 0,
+  "pull": {
+   "nz": 3.97,
+   "reached": true,
+   "tail": 0.23,
+   "fit": 0.23,
+   "swing": 0.08,
+   "nSwing": 0,
+   "frames": 22
+  },
+  "elev": {
+   "VA": 36.81,
+   "tail": 0.43,
+   "fit": 0.4,
+   "swing": 0.17,
+   "nSwing": 2,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": 111,
+  "name": "Risen",
+  "file": "builds/player/risen_2026-12-04.json",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": null,
+  "mass": 0,
+  "pull": {
+   "nz": 3.89,
+   "reached": true,
+   "tail": 0,
+   "fit": 0,
+   "swing": 0,
+   "nSwing": 0,
+   "frames": 12
+  },
+  "elev": {
+   "VA": 47.22,
+   "tail": 0,
+   "fit": 0,
+   "swing": 0,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": 112,
+  "name": "Test copy: Chinook reference",
+  "file": "builds/chinook_2026-09-21_corrected.json",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": 113,
+  "name": "Cessna STOL",
+  "file": "builds/cessna_stol_2026-12-07.json",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 21.06,
+  "mass": 0,
+  "pull": {
+   "nz": 3.83,
+   "reached": true,
+   "tail": 0.73,
+   "fit": 0.58,
+   "swing": 0.17,
+   "nSwing": 1,
+   "frames": 27
+  },
+  "elev": {
+   "VA": 42.37,
+   "tail": 1.24,
+   "fit": 1.05,
+   "swing": 0.62,
+   "nSwing": 13,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "cub",
+  "name": "Cub-alike",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "pietenpol",
+  "name": "Air Camper-alike",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "tigermoth",
+  "name": "Tiger Moth-alike",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "stearman",
+  "name": "Stearman-alike",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "camel",
+  "name": "Camel-alike",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "pittsAlike",
+  "name": "aerobatic biplane",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "sesqui",
+  "name": "sesquiplane",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "jodel",
+  "name": "Jodel-alike",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "c172",
+  "name": "C172-alike",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 20.11,
+  "mass": 0,
+  "pull": {
+   "nz": 4.32,
+   "reached": true,
+   "tail": 0.61,
+   "fit": 0.47,
+   "swing": 0.15,
+   "nSwing": 0,
+   "frames": 25
+  },
+  "elev": {
+   "VA": 48.91,
+   "tail": 1.07,
+   "fit": 0.86,
+   "swing": 0.52,
+   "nSwing": 11,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "chinook",
+  "name": "Chinook-alike",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "caravan",
+  "name": "Caravan-alike",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 24.1,
+  "mass": 0,
+  "pull": {
+   "nz": 3.93,
+   "reached": true,
+   "tail": 0.68,
+   "fit": 0.68,
+   "swing": 0.15,
+   "nSwing": 0,
+   "frames": 31
+  },
+  "elev": {
+   "VA": 43.4,
+   "tail": 0.89,
+   "fit": 0.89,
+   "swing": 0.4,
+   "nSwing": 14,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "rv",
+  "name": "RV-alike",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.8,
+   "reached": true,
+   "tail": 0.29,
+   "fit": 0.26,
+   "swing": 0.04,
+   "nSwing": 0,
+   "frames": 60
+  },
+  "elev": {
+   "VA": 42.85,
+   "tail": 0.25,
+   "fit": 0.24,
+   "swing": 0.12,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": "spitfire",
+  "name": "Spitfire-alike (WIP)",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 23.77,
+  "mass": 0,
+  "pull": {
+   "nz": 3.88,
+   "reached": true,
+   "tail": 9.29,
+   "fit": 9.29,
+   "swing": 4.51,
+   "nSwing": 230,
+   "frames": 287
+  },
+  "elev": {
+   "VA": 55.6,
+   "tail": 6.01,
+   "fit": 6.01,
+   "swing": 2.34,
+   "nSwing": 61,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "roadster",
+  "name": "Boat-tail roadster (car, WIP)",
+  "stab": "wood/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "savannah",
+  "name": "Savannah-alike",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.88,
+   "reached": true,
+   "tail": 0.18,
+   "fit": 0.11,
+   "swing": 0.02,
+   "nSwing": 0,
+   "frames": 33
+  },
+  "elev": {
+   "VA": 37.42,
+   "tail": 0.23,
+   "fit": 0.14,
+   "swing": 0.08,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": "ul1",
+  "name": "Single-seat ultralight",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "floatplane",
+  "name": "Twin-582 floatplane",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "pusherPod",
+  "name": "Pod-and-boom pusher",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "motorglider",
+  "name": "Motorglider",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 12.9,
+  "mass": 0,
+  "pull": {
+   "nz": 3.88,
+   "reached": true,
+   "tail": 0.14,
+   "fit": 0.14,
+   "swing": 0,
+   "nSwing": 0,
+   "frames": 2
+  },
+  "elev": {
+   "VA": 31.85,
+   "tail": 0.28,
+   "fit": 0.17,
+   "swing": 0.13,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": "radial",
+  "name": "Radial tourer",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 3.99,
+   "reached": true,
+   "tail": 0.15,
+   "fit": 0.09,
+   "swing": 0.02,
+   "nSwing": 0,
+   "frames": 32
+  },
+  "elev": {
+   "VA": 43.19,
+   "tail": 0.23,
+   "fit": 0.11,
+   "swing": 0.12,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": "etrainer",
+  "name": "Electric trainer",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 13.37,
+  "mass": 0,
+  "pull": {
+   "nz": 3.29,
+   "reached": false,
+   "tail": 0.23,
+   "fit": 0.23,
+   "swing": 0.04,
+   "nSwing": 0,
+   "frames": 360
+  },
+  "elev": {
+   "VA": 39.88,
+   "tail": 0.27,
+   "fit": 0.27,
+   "swing": 0.15,
+   "nSwing": 1,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "ttail",
+  "name": "T-tail tourer",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 4.05,
+   "reached": true,
+   "tail": 0.28,
+   "fit": 0.28,
+   "swing": 0.03,
+   "nSwing": 0,
+   "frames": 61
+  },
+  "elev": {
+   "VA": 45.41,
+   "tail": 0.41,
+   "fit": 0.34,
+   "swing": 0.15,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": "vtail",
+  "name": "V-tail tourer",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": null,
+  "mass": 0,
+  "pull": {
+   "nz": 3.87,
+   "reached": true,
+   "tail": 0,
+   "fit": 0,
+   "swing": 0,
+   "nSwing": 0,
+   "frames": 26
+  },
+  "elev": {
+   "VA": 48.38,
+   "tail": 0,
+   "fit": 0,
+   "swing": 0,
+   "nSwing": 0,
+   "bad": false
+  },
+  "flag": false
+ },
+ {
+  "n": "mw5",
+  "name": "Whittaker-alike",
+  "stab": "tube/",
+  "tailSec": null,
+  "skip": "not a stressed-skin tail row"
+ },
+ {
+  "n": "archaeopteryx",
+  "name": "Archaeopteryx-alike",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 3.66,
+  "mass": 0,
+  "pull": {
+   "nz": 2.78,
+   "reached": false,
+   "tail": 1.7,
+   "fit": 1.7,
+   "swing": 0.68,
+   "nSwing": 72,
+   "frames": 360
+  },
+  "elev": {
+   "VA": 22.57,
+   "tail": 0.75,
+   "fit": 0.75,
+   "swing": 0.3,
+   "nSwing": 8,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "ls4",
+  "name": "LS4-alike",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 23.71,
+  "mass": 0,
+  "pull": {
+   "nz": 4.41,
+   "reached": false,
+   "tail": 0.77,
+   "fit": 0.77,
+   "swing": 0.28,
+   "nSwing": 11,
+   "frames": 360
+  },
+  "elev": {
+   "VA": 49.18,
+   "tail": 0.6,
+   "fit": 0.6,
+   "swing": 0.23,
+   "nSwing": 5,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "da62",
+  "name": "DA62-alike",
+  "stab": "composite/",
+  "tailSec": 0.1,
+  "tailA": 23.86,
+  "mass": 0,
+  "pull": {
+   "nz": 3.92,
+   "reached": true,
+   "tail": 0.24,
+   "fit": 0.24,
+   "swing": 0.09,
+   "nSwing": 0,
+   "frames": 59
+  },
+  "elev": {
+   "VA": 45.84,
+   "tail": 0.39,
+   "fit": 0.33,
+   "swing": 0.23,
+   "nSwing": 1,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "twinBush",
+  "name": "Twin bush hauler",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 28.21,
+  "mass": 0,
+  "pull": {
+   "nz": 4,
+   "reached": true,
+   "tail": 0.77,
+   "fit": 0.63,
+   "swing": 0.25,
+   "nSwing": 4,
+   "frames": 34
+  },
+  "elev": {
+   "VA": 42.6,
+   "tail": 0.57,
+   "fit": 0.54,
+   "swing": 0.27,
+   "nSwing": 5,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "skymaster",
+  "name": "Skymaster-alike",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 21.16,
+  "mass": 0,
+  "pull": {
+   "nz": 3.84,
+   "reached": true,
+   "tail": 2.44,
+   "fit": 1.02,
+   "swing": 0.85,
+   "nSwing": 19,
+   "frames": 34
+  },
+  "elev": {
+   "VA": 55.02,
+   "tail": 1.41,
+   "fit": 0.39,
+   "swing": 0.61,
+   "nSwing": 27,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "p38",
+  "name": "P-38-alike",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 4.59,
+   "reached": true,
+   "tail": 1.85,
+   "fit": 0.79,
+   "swing": 0.66,
+   "nSwing": 28,
+   "frames": 54
+  },
+  "elev": {
+   "VA": 42.77,
+   "tail": 1.38,
+   "fit": 0.4,
+   "swing": 0.66,
+   "nSwing": 18,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "pushPull",
+  "name": "Push-pull starter",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 20.97,
+  "mass": 0,
+  "pull": {
+   "nz": 4.06,
+   "reached": true,
+   "tail": 1.33,
+   "fit": 0.45,
+   "swing": 0.35,
+   "nSwing": 14,
+   "frames": 29
+  },
+  "elev": {
+   "VA": 52.28,
+   "tail": 1.26,
+   "fit": 0.31,
+   "swing": 0.61,
+   "nSwing": 14,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "trimotor",
+  "name": "Trimotor",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 19.78,
+  "mass": 0,
+  "pull": {
+   "nz": 4.04,
+   "reached": true,
+   "tail": 0.5,
+   "fit": 0.39,
+   "swing": 0.09,
+   "nSwing": 0,
+   "frames": 62
+  },
+  "elev": {
+   "VA": 46.88,
+   "tail": 0.61,
+   "fit": 0.61,
+   "swing": 0.24,
+   "nSwing": 7,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "fourEngine",
+  "name": "Four-engine starter",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 20.37,
+  "mass": 0,
+  "pull": {
+   "nz": 3.93,
+   "reached": true,
+   "tail": 0.5,
+   "fit": 0.4,
+   "swing": 0.08,
+   "nSwing": 0,
+   "frames": 55
+  },
+  "elev": {
+   "VA": 50.05,
+   "tail": 0.66,
+   "fit": 0.66,
+   "swing": 0.29,
+   "nSwing": 4,
+   "bad": false
+  },
+  "flag": true
+ },
+ {
+  "n": "beaver",
+  "name": "Beaver-alike",
+  "stab": "metal/",
+  "tailSec": 0.1,
+  "tailA": 23.9,
+  "mass": 0,
+  "pull": {
+   "nz": 3.96,
+   "reached": true,
+   "tail": 0.32,
+   "fit": 0.23,
+   "swing": 0.06,
+   "nSwing": 0,
+   "frames": 33
+  },
+  "elev": {
+   "VA": 45.68,
+   "tail": 0.6,
+   "fit": 0.36,
+   "swing": 0.25,
+   "nSwing": 3,
+   "bad": false
+  },
+  "flag": true
+ }
+]
