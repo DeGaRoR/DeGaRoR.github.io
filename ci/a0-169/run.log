@@ -710,3 +710,14 @@ CERTGATES PASS    22.9 s
 total             22.9 s
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-13T02:31:06Z
+=== CMD 2026-12-13T02:31:06Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PROCURE
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+
+──────── summary ────────
+PROCURE   PASS   211.5 s
+total            211.5 s
+
+BATTERY: PASS

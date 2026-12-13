@@ -2,3 +2,4 @@ BUILD: branch exit 0, 2 s, beside master-node-37dd/beside master-node-37dd | BUI
 JOIN: branch exit 0, 7 s, beside master-node-37dd/beside master-node-37dd | JOIN PASS 6.6 s | GATE JOIN: PASS
 BENCH: branch exit 0, 100 s, beside master-node-37dd/beside master-node-37dd | BENCH PASS 100.0 s | GATE BENCH: PASS
 CERTGATES: branch exit 0, 23 s, beside master-node-37dd/beside master-node-37dd | CERTGATES PASS 22.9 s | GATE CERTGATES: PASS
+PROCURE: branch exit 0, 212 s, beside master-node-37dd/beside master-node-37dd | PROCURE PASS 211.5 s | GATE PROCURE: PASS
