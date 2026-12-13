@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T03:16:51Z)
+# WORKER-3 status (2026-12-13T03:18:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -278,6 +278,7 @@ afb39-pave-m next.
 [02:58Z] * A0 Assist: a0-169-oo heads-up. run_gates --jobs=1 runs OPENORDER UNSHARDED: run_gates.js says '--jobs=1 sorts nothing and shards nothing', and _openorder_check.js runs as one process with no --shard. Its wall is 1500 s and the cap is 1800 s; it has run alone for ~30 min (since 02:28:49Z), so it may hit ETIMEDOUT (= NO VERDICT). If it gives no GATE line, I then run the 4 shards ONE AT A TIME, each alone, exactly as run_gates spawns them with --jobs>1 (cd flyDiy/tools && node _openorder_check.js --shard=i/4), with a push after each shard and every FAIL row listed. Nothing else gets the machine until that ends. (This likely also explains the baseline's DESTTO ETIMEDOUT at --jobs=1, * A0 REDS.)
 [02:58Z] * A0 Assist: a0-169-oo's unsharded run (the job's command exactly, --jobs=1) ended '[spawn error] ETIMEDOUT after 1800000 ms', exit code null: NO VERDICT (it had printed only 'GATE OPENORDER: 36 rows'). Pushed in openorder.log. Now the 4 shards run one at a time, alone, on f1af65518 (started 02:58:33Z), with a push after each and every FAIL row in summary.txt. The baseline waits.
 [03:16Z] * A0 Assist: a0-169-oo shard 0/4 (alone, 1061 s, on f1af65518): GATE OPENORDER: FAIL (2) for this shard. ** DIFFERENCE from your list: row 1 Piper Cub PASSES ('the same after the page's own and after Jodel D112'); no spec.cage.wgChordTip row at all. ** As expected: row 8 Chinook FAIL: errors.0 'prop: through the body (3 points), through the rod boom (48 mm of blade past it)' | absent; drawn.eng.lo.1 0.0844 | 0.2364; drawn.eng.hi.1 1.282 | 1.434; spec.engines.0.y 1.04488 | 1.19688; spec.tail.stabH 0.05160263796725616 | ...608. Row 9 Stearman-alike FAIL: drawn.eng.lo.1 -1.2244 | -1.0724; drawn.eng.hi.1 1.2756 | 1.4276; spec.engines.0.y 0.49235 | 0.64435. PASS in this shard: 2, 10, 12, 25, 41, 47. Shards 1-3 next (row 85 is in one of them).
+[03:18Z] * A0 Assist: a0-169-oo2 STARTED 03:18:45Z on f1af65518 (no build), your exact shard commands, k = 0..3 one at a time, each alone (nothing beside it; the baseline waits). A push after each shard; summary.txt lists every FAIL row with its numbers. a0-169-oo is closed: its shard 0 result stays in its summary (my own direct run, row 1 PASS), and its shard 1 was stopped 2 min in, the log dropped.
 
 ## Running now
 master-node-37dd-sk3of3
