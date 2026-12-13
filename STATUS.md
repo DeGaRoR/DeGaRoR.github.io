@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-13 01:27Z
+# WORKER-2 status, 2026-12-13 01:38Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-tiprow-keys**, started 01:26Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -19,7 +18,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - plaintufts7 DONE (claude/ci-results-plaintufts7): built d82de8db5; 15 gates PASS; part 3 re-run 23:01-23:15Z after a failed first try (cgroup path changed by the box restart): 4 censuses exit 0, no OOM; both compares exit 0, only memory moved
 - garage-tip-row-4 DONE (Garage): all 9 gates PASS on 84e147908
 - garage-pusher-master DONE (Garage): on master 37dd63efe the pusherLight (row 21) reload moves its key 87529b30 -> 998fe71f (outdated: the engine or the propeller changed); the mosquito (row 18) control stays 7a46f1c7; all 5 steps exit 0
-- reds-tiprow-keys (A0 REDS): cert_keys_run.sh 37dd63efe tiprow=0a92fbefb from /workspace/ck at 0bbf58d32, running alone since 01:27Z (queue held)
+- reds-tiprow-keys DONE (A0 REDS): KEYS tiprow: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft, file absent at 37dd63efe); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7; CERTKEYS DONE, exit 0
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -28,6 +27,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-tiprow-keys | 01:38 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
 | garage-pusher-master | 01:26 | end | garage-pusher-master on master 37dd63efe, _tiprow_proof.js from 85376df97. The tool's real usage takes an <out dir> first:; Each step, its exit code and its key lines:; Files in proof/: plane_18.json plane_18_old.json plane_21.json plane_21_old.json |
 | garage-tip-row-4 | 01:09 | end |  |
 | plaintufts7-p3 | 23:14 | end |  |
