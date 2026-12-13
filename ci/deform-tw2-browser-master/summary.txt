@@ -1,0 +1,13 @@
+CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+    FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:
+    GATE CARDS: FAIL
+DMGCERTCOST FAIL  FAIL 1. 21.0 s in node (ceiling 18 s; the uncut 23.7 s; the target ~5 s: 16.0 s over) - static 2.2, settle 2.2, drop 1.0, dropLevel 0.7, dropOne 0.5, drop473 0.5, taxiRough 9.6, ground 0.5, flown 1.0, flownElev 0.9, flownRud 0.6, flownElevF 1.1
+    GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+    FAIL 1. 21.0 s in node (ceiling 18 s; the uncut 23.7 s; the target ~5 s: 16.0 s over) - static 2.2, settle 2.2, drop 1.0, dropLevel 0.7, dropOne 0.5, drop473 0.5, taxiRough 9.6, ground 0.5, flown 1.0, flownElev 0.9, flownRud 0.6, flownElevF 1.1
+    FAIL 1. 37.3 s in node (ceiling 32 s; the uncut 47.8 s; the target ~5 s: 32.3 s over) - static 3.9, settle 4.4, drop 1.4, dropLevel 1.9, dropOne 1.0, drop473 1.2, taxiRough 16.5, ground 0.4, flown 1.4, flownElev 1.8, flownRud 1.0, flownElevF 2.3
+    FAIL 1. 43.1 s in node (ceiling 30 s; the uncut 57.7 s; the target ~5 s: 38.1 s over) - static 2.4, settle 5.1, drop 1.4, dropNoseUp 1.1, dropOne 1.2, drop473 1.7, taxiRough 20.3, ground 0.7, flown 1.9, flownElev 2.7, flownRud 1.5, flownElevF 2.8
+    FAIL 1. 64.7 s in node (ceiling 42 s; the uncut 115.2 s; the target ~5 s: 59.7 s over) - static 2.3, settle 10.3, drop 4.6, bow 3.0, dropStep 3.8, dropOne 3.8, dropDriftR 4.1, dropDriftL 4.3, drop473 3.5, wWeave 11.2, ground 0.9, flown 2.9, flownElev 3.8, flownRud 2.1, flownElevF 3.9
+    FAIL 1. 126.3 s in node (ceiling 70 s; the uncut 208.3 s; the target ~5 s: 121.3 s over) - static 16.4, settle 15.6, drop 7.4, bow 4.6, dropStep 6.4, dropOne 6.9, dropDriftR 6.9, dropDriftL 6.6, drop473 6.6, wWeave 21.5, ground 5.3, flown 5.3, flownElev 6.0, flownRud 3.0, flownElevF 7.9
+    GATE DMGCERTCOST: FAIL
+DMGDETERMINISM NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+DMGGLASS PASS
