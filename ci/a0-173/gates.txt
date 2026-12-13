@@ -1,3 +1,5 @@
 master side: 542b256e43fab834f68e6e473b696d882c3a9549 (hotfix 172, "build":"8628876b4250") in a side worktree, no build
 PIERS branch (--jobs=2): exit 0, 6 s | PIERS PASS 5.7 s | GATE PIERS: PASS
 PIERS master: not run - the gate is not in 542b256e4's run_gates (new in hotfix 173)
+OBSTFRAME branch (--jobs=2): exit 0, 1 s | OBSTFRAME PASS 1.4 s | GATE OBSTFRAME: PASS
+OBSTFRAME master (--jobs=2): exit 0, 2 s | OBSTFRAME PASS 1.4 s | GATE OBSTFRAME: PASS

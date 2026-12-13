@@ -1,0 +1,10 @@
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+OBSTFRAME PASS     1.4 s
+total              1.4 s
+wall               1.4 s  (jobs 2)
+
+BATTERY: PASS
