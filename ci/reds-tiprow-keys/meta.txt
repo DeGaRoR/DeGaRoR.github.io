@@ -2,3 +2,4 @@ job: reds-tiprow-keys (A0 REDS) - beside the queue, in /workspace/ck: a 'git clo
 ref: 0bbf58d32f7103914f4803e3d7e4f6691a7bcd53 (parent 99a97bb1be8134d12355da5dd168d708c3c15c42)
 cmd: bash flyDiy/tools/_diag/cert_keys_run.sh 37dd63efe96692bd189d68e2703d9680c03cead2 tiprow=0a92fbefb5f8c5054d35d1b8f37bddb12e84e526   (cwd = the clone's root)
 start: 2026-12-13T01:27:06Z; disk free 13G; MemAvailable 15 GB
+end: 2026-12-13T01:38:08Z

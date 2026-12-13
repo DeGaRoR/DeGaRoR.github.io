@@ -1,6 +1,7 @@
-PARTIAL at 2026-12-13T01:37:06Z (still running)
-KEYS lines: 0
+complete: CERTKEYS DONE seen ===== EXIT 0
+KEYS lines: 1
 MOVED lines: 0
 lines with ERROR: 1
 == before 37dd63efe96692bd189d68e2703d9680c03cead2
 == tiprow 0a92fbefb5f8c5054d35d1b8f37bddb12e84e526
+CERTKEYS DONE

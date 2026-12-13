@@ -45,3 +45,9 @@ $ bash flyDiy/tools/_diag/cert_keys_run.sh 37dd63efe96692bd189d68e2703d9680c03ce
 113 Cessna STOL: eadcd4dc (11 s)
 DUMP 43 planes, 1 errors, PHYSICS_V 10
 == tiprow 0a92fbefb5f8c5054d35d1b8f37bddb12e84e526
+113 Cessna STOL: eadcd4dc (12 s)
+DUMP 43 planes, 1 errors, PHYSICS_V 10
+  ?     52 Cessna 172 on floats (draft): ENOENT: no such file or directory, open '/tmp/tmp.OqSzPxxCTZ/37dd63efe96692bd189d68e2703d9680c03cead2/flyDiy/builds/cessna172r_floats_2026-11-08.json'
+KEYS tiprow: 42 the same, 0 moved, 1 unread; PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7
+CERTKEYS DONE
+===== EXIT 0 2026-12-13T01:38:05Z
