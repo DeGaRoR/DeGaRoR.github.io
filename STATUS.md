@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-13T01:22:22Z
+# WORKER-1 status, 2026-12-13T01:22:38Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -20,6 +20,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - deform-twist-scarself  ref=ecd7c12d840523d0d1260f05dd3fac1f54b2547f
 - mist2  ref=4dc085b17e0bc66f1f50c15552a9541adc0c10a4
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
+- planes-fold-dmgglass-1  ref=92d8f2d6cf332c4647eaea67d2bf4b3fa20ea17f
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -73,6 +74,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-
 - 12 Dec ~22:40Z: garage-pusher-master (Garage): master 37dd63efe with _tiprow_proof.js taken from 85376df97 (uncommitted), plane 21 then reload, plane 18 then reload, one at a time, out claude/ci-results-garage-pusher-master. queued at the end. WITHDRAWN by World · rocks & ground (never started, nothing pushed): plaintufts6 (served by plaintufts7 on WORKER-2) and rockstrips2 (duplicates rockstrips1 on WORKER-3).
 
 - 13 Dec 00:2xZ: a0-167c-fc (A0 Assist; tonight landing waits on it): on 747576a50, no build, EACH STEP STRICTLY ALONE (master-node-37dd STOPPED, not frozen: its batch 2 runs again from its start later; this status page stays quiet until the job ends; 20 s with no node or chrome before each run): 1) FRAMECOST on the branch plus both censuses, 2) FRAMECOST on master 37dd63efe (the side worktree built for a0-167c-c, build id 3c47239a923d) plus censuses, --compare per plane and FAIL rows by check name, 3) ROUNDTRIP, master too if red; OOM = run again alone; push after each step; out claude/ci-results-a0-167c-fc.
+
+- 13 Dec 01:2xZ: planes-fold-dmgglass-1 (Planes, PLANE-FOLD A): claude/planes-fold-shadow 92d8f2d6c (built), run_gates --only=DMGGLASS --jobs=1 as given (no --no-build in the command, so the runner may build in the working tree; nothing is committed but the results), out claude/ci-results-planes-fold-dmgglass-1; queued at the end. a0-167c-fc is DONE (19c381f83); master-node-37dd resumed at 01:22Z (batch 2 runs again from its start).
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
