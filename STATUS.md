@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-13T21:48:30Z
+# WORKER-1 status, 2026-12-13T21:49:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-173 since (laneZ
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -122,5 +124,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-h124t, a0-h126n, 
 - 13 Dec 17:47Z: a0-172 (A0 Assist) FINISHED, claude/ci-results-a0-172 a1b7f8273 (summary.txt rebuilt: the generic one had overwritten it). BUILD PASS both; SKIP-AMPHIB PASS (not in base); LINEUP FAIL(6) both, the same rows; SIMWORKER-PLACE FAIL(12) both, the same rows; SIMWORKER-FLOAT, STORAGE, WINCH PASS both. TOW alone 3 of 3: only ALTIPORT FAIL, CIRCUIT motorglider and archaeopteryx ok, PERF 8.769/10.595 ms. DESTTO 6 of 6: shard 0 PASS/PASS, shard 1 FAIL/FAIL (the same row: store:cub outside took off, no crash), shard 2 PASS/PASS. No FAIL row on the branch only. Then the queue: pilot-needk-4 started 17:47Z.
 - 13 Dec 19:27Z: pilot-needk-4 (Pilot) DONE, claude/ci-results-pilot-needk-4 76851a4d6: base_cub, p13_cub, p13_cub_mtow, base_cub_mtow 14 JSON lines each, every one exit 0 (none cut by FCAP), DONE written; 1 h 40 min wall (the fourth flight waited for a slot). pilot-needk-7 started 19:27Z.
 - 13 Dec 20:25Z: A0 REDS's deform-ws333-card (76b7d9967, 60 gates) and deform-ws333-master (35a52146d, 59 gates: no PROPCLEAR, absent there) RECEIVED: every named gate checked present on its side; no build; the given list run in 6 run_gates calls of 10 (same flags), pushed after each, card first then master back to back. They start when Pilot's pilot-needk-7 is down to its last flight (its first three end at the 4500 s cap ~20:42Z), so the card side has ONE Pilot flight process beside it (noted in its meta); the Deform/World/Garage/Planes jobs wait until both are done. Out: claude/ci-results-deform-ws333-card and -master.
+- 13 Dec 21:48Z: A0 Assist's a0-173 (hotfix 173, claude/a0-cand-173b-built dcdbcb465, build 3454a7320f57 checked; master 542b256e4 build 8628876b4250) RECEIVED and STARTED FIRST: one gate a call, branch then master, FAIL rows by check name; (a) 20 gates --jobs=2, (b) CITYCOOK and TAXICLEAR alone --jobs=1 (TAXICLEAR's 4 shards directly if cut); SIGKILL/OOM recorded, not a verdict. PIERS is absent on 542b256e4: branch only. Out claude/ci-results-a0-173, pushed after each gate. To start it, deform-ws333-card (A0 REDS) was STOPPED 35 min into its call 1 (it starts late: a 25 min wait bug of mine); that call reruns after a0-173, then deform-ws333-master. Pilot's pilot-needk-7 last flight (cap ~21:58Z) runs beside part (a).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
