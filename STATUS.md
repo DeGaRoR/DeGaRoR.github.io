@@ -34,7 +34,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-28-uismoke and reds-35a5-uismoke DONE: GFX, COMMITHYGIENE PASS; UISMOKE FAIL both at the map pin again - on 241542b5b the 30 names match, but place 16 Cove Land is a strip, the pin says airfield (uismoke_diagnosis2.txt). reds-ws330-browser-fix running, -master next
 - r39fix-a2 DONE (World · map reds, 17aaa7cf0): PASS MAPBAKE, PAVEMENT, PREMISES, STRIPINC, TOWNKIT; FAIL CONTACT (the 6 Jolene rows as on master 628b13aad), SCENERYED (1: 20b Metlakatla compose 4985 ms > 2500 ms); 0 OOM kills; gates/<GATE>.log on claude/ci-results-r39fix-a
 - a0-171-s DONE (A0 Assist): STRIPWORKER, PAVEXACT, STRIPINC all PASS on branch fb03a52e7 and on master 35a52146d, each alone, 0 OOM kills (cgroup peak 12.3 GB, STRIPINC master); the same rows both sides
-- pilot-needk-5 then pilot-needk-6 (Pilot, scratch, capped): at 488501b37 (built), FCAP=4500 + a 90-min cap on each run; queued 16:55Z after r39fix-a2
+- pilot-needk-5 DONE (Pilot): capped at 90 min; base_pc6, p13_pc6, p13_pc6_mtow 4 flights each (FCAP exit 124), base_pc6_mtow 0; pilot-needk-6 held behind a0-173-fc
 - planes-fold-bs-1 (Planes): _dmg_upload_check.js directly with node (no cap) on ee2c978cb, queued 18:51Z after pilot-needk-6
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
 - reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
@@ -52,7 +52,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| pilot-needk-5 | 22:00 | end |  |
+| pilot-needk-5 | 22:00 | end | note (WORKER-2, 2026-12-13T22:01:17Z): the 5400 s cap stopped the script at 22:00:34Z, but base_pc6_mtow's flight (under 'timeout', its own process group) kept flying until I stopped it at 22:01Z; it had written 0 flight lines. The cap script now stops every descendant (tested). |
 | r39fix-a2 | 20:30 | end |  |
 | reds-ws330-browser-master | 20:13 | end |  |
 | reds-ws330-browser-fix | 19:25 | end |  |
