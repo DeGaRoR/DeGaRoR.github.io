@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-13T09:19:07Z
+# WORKER-1 status, 2026-12-13T09:19:53Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-tw2-fix since 09:19:02Z
-- last progress: [run_gates] 5/6 jobs done · running LOAD 649 s
+- last progress: [run_gates] 0/6 jobs done · running DMGCLUSTERS 30 s
 - gate lines so far: 7
 - STATUS.md is refreshed at every job start and end
 
@@ -92,6 +92,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-h124t, a0-h126n, a0-h127,
 - 13 Dec 08:4xZ: a0-170b (A0 Assist): claude/a0-cand-170b-built 3ae014ca2 (hotfix 170 joint tree, build 711d0ca2fa09), no build, branch only: GATE TOW has shards: 3 but run_gates --jobs=1 shards nothing in this tree, so the three shards run as node tools/_tow_check.js --shard=i/3, one at a time, each strictly alone (this page quiet meanwhile); every TOW row printed, ALTIPORT expected the only FAIL; finished only when all 3 shard verdicts are written; out claude/ci-results-a0-170b. It goes FIRST: deform-tw2-fix pauses at the end of its current call of six gates and resumes after.
 
 - 13 Dec 08:4xZ: planes-fold-dmgglass-2 DROPPED (Planes: superseded by planes-fold-br-3 on WORKER-3; never started, nothing pushed; -1 was dropped earlier).
+
+- 13 Dec 09:19Z: a0-170b DONE (d536e898b): TOW in 3 shards, each alone: shard 0 FAIL (ALTIPORT the only FAIL row), shards 1 and 2 PASS; CIRCUIT motorglider and archaeopteryx ok, PERF ok (8.816 / 11.136 ms), PAGE ok; partition 2+2+1 = 5 of 5. deform-tw2-fix resumed at its 2nd call.
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
