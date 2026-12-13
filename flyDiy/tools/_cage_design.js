@@ -2776,7 +2776,13 @@ const ARCHETYPES = [
                     wgDx: 0.40,      // wings forward over the short fuselage (CG 25 % MAC, margin 21 %)
                     wgParaH: 0.35, w2Span: 6.5, w2Chord: 1.15, w2ChordTip: 1.15,
                     w2Pos: 2, w2Stagger: 0.30, wgAilOn: 1, w2AilOn: 1,
-                    bpInter: 1, bpWires: 1, bpCabane: 0 } } },
+                    bpInter: 1, bpWires: 1, bpCabane: 0,
+                    // WS-335 (13 Dec): THE MAINS UNDER THE CG THAT FLIES. The wings went forward (wgDx) but the mains kept the tail
+                    // layout's default station (s1Z 2.00), 0.19 m AFT of the CG: the biplane stood on its nose at every spawn
+                    // (pitch 6 -> -33 deg in 0.5 s, brake on or off; the disc 0.65 m in the ground). 2.40 puts them 0.20 m ahead,
+                    // the CG 20 deg aft of the axle in the three-point attitude (a taildragger's 16-25; the Beaver 22, the Cub 25):
+                    // it rests on its tail at 5 deg, the disc 0.22 m clear; margin 0.258 -> 0.267, Vs / climb / cruise the same
+                    s1Z: 2.40 } } },
   { key: 'sesqui', kind: 'fiction', name: 'sesquiplane', note: 'a short lower plane under a ' +
       'long upper one, leaning struts, wires',
     sel: { class: 'eab', role: 'touring', seatLayout: 0, paxCount: 1,
@@ -3706,7 +3712,13 @@ const ARCHETYPES = [
             // SEA-OFF (SEAPLANES-LAND 8 Nov, RETRACT-ROBUST X3): the 337's gear is the RETRACT-LAB's - off, the card is
             // master's to the row (fixed gear, master's mains and floor); on (node, the rigs, ?retract=lab) the gear above
             labCage: { gearRetract: 1, gearFold: 3, gearShort: 0.3, gearShortNose: 0.3,
-                       s1X: 0.43, s1Z: 1.7, s1R: 0.17, floorY: -0.25 },
+                       // WS-335 (13 Dec): the mains 0.55 m AFT (s1Z 1.7 -> 1.15). At 1.7 they stood 0.36 m AHEAD of the CG: a
+                       // tricycle that sat on its tail (8 deg nose-up), the pusher's disc 3 cm in the ground. At 1.15 the nose wheel
+                       // carries 12 % of the weight (a tricycle's 5-20), the pose level, the discs 0.18 / 0.23 m clear; margin
+                       // 0.148 -> 0.131 (the gear's own mass), Vs / climb / cruise the same. (The lab is on in the player's garage
+                       // since SEA-ON 10 Nov, so this IS the player's gear; ?retract=off keeps master's fixed mains: level, the discs
+                       // 0.15 / 0.30 m clear, the nose wheel at 22 % - measured, left as it is.)
+                       s1X: 0.43, s1Z: 1.15, s1R: 0.17, floorY: -0.25 },
             spec: { finish: { decals: { m1On: 1, m1Pat: 0, m1A: 0x1b3a5c,
                                         m1B: 0xefe6cf, m1D: 0x1b3a5c } } } } },
   { key: 'p38', kind: 'recreation', name: 'P-38-alike', note: 'a puller a boom, ' +
