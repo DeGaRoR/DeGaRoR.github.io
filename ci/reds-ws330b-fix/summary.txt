@@ -259,3 +259,23 @@
 [run_gates] 8/62 jobs done · running DMGCRASHUI 1067 s
 [run_gates] 8/62 jobs done · running DMGCRASHUI 1097 s
 [run_gates] 8/62 jobs done · running DMGCRASHUI 1127 s
+[run_gates] 9/62 jobs done · running DMGLOOK 22 s
+[run_gates] 10/62 jobs done · running DMGPLOUGH 5 s
+[run_gates] 10/62 jobs done · running DMGPLOUGH 35 s
+[run_gates] 10/62 jobs done · running DMGPLOUGH 65 s
+[run_gates] 10/62 jobs done · running DMGPLOUGH 95 s
+[run_gates] 10/62 jobs done · running DMGPLOUGH 125 s
+[run_gates] 10/62 jobs done · running DMGPLOUGH 155 s
+[run_gates] 10/62 jobs done · running DMGPLOUGH 186 s
+[run_gates] 11/62 jobs done · running TAILCAP 13 s, TOW/0 13 s
+[run_gates] 11/62 jobs done · running TAILCAP 43 s, TOW/0 43 s
+[run_gates] 11/62 jobs done · running TAILCAP 73 s, TOW/0 73 s
+[run_gates] 11/62 jobs done · running TAILCAP 103 s, TOW/0 103 s
+[run_gates] 11/62 jobs done · running TAILCAP 134 s, TOW/0 134 s
+[run_gates] 11/62 jobs done · running TAILCAP 164 s, TOW/0 164 s
+[run_gates] 11/62 jobs done · running TAILCAP 194 s, TOW/0 194 s
+[run_gates] 11/62 jobs done · running TAILCAP 224 s, TOW/0 224 s
+[run_gates] 11/62 jobs done · running TAILCAP 254 s, TOW/0 254 s
+[run_gates] 11/62 jobs done · running TAILCAP 284 s, TOW/0 284 s
+[run_gates] 12/62 jobs done · running TOW/0 314 s, TOW/1 30 s
+[run_gates] 12/62 jobs done · running TOW/0 344 s, TOW/1 60 s
