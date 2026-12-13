@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-13T04:44:16Z
+# WORKER-1 status, 2026-12-13T04:44:36Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -82,6 +82,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-h124t, a0-h126n, a0-h127, a0-h133a
 - 13 Dec 02:2xZ: mist2 WITHDRAWN by World (never started; its master side 37dd63efe no longer accepted after hotfix 168). mist3 (World) in its place: claude/mist-edges-2 0a72a51be (WS-304 on master 628b13aad, built, no build), CLOUD CLOUDGHOST CLOUDSOFT GFX BUILT COMMITHYGIENE FRAMECOST one at a time with whole logs, then FRAMECOST on master 628b13aad (built), FRAMECOST reds by check name on both / branch only / master only; one run; out claude/ci-results-mist3.
 
 - 13 Dec 02:3xZ: planes-fold-dmgglass-2 (Planes) REPLACES planes-fold-dmgglass-1 (dropped, never started): e861f4bd9 (on master 628b13aad), run_gates --only=DMGGLASS --jobs=1 as given, out claude/ci-results-planes-fold-dmgglass-2; at the end of the queue. a0-169 started 02:28Z on f1af65518 (hotfix 169 (built) on 463acf49a).
+
+- 13 Dec 04:44Z: a0-169 DONE (e88a4c848): 19 of 22 PASS; DRIVE-TRIP and BETA red with the same row on master 628b13aad; TOW (alone) red on ALTIPORT only, both CIRCUIT rows green, PERF and PAGE ok; master TOW red on CIRCUIT archaeopteryx and cut at 1800 s on ALTIPORT (second try stopped: a timer, not memory). master-node-37dd resumed at batch 3.
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
