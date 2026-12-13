@@ -559,3 +559,555 @@ wall             140.9 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-13T05:31:11Z
 ===== part 1 branch end; MemAvailable 14 GB, cgroup 1914 of 13674 MiB, OOM kills so far 0, load 4.95 3.39 2.54
+===== part 1 master ec985f9ae start 2026-12-13T05:31:14Z; MemAvailable 14 GB, cgroup 1914 of 13674 MiB, OOM kills so far 0, load 4.71 3.37 2.53
+=== UISMOKE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altiport), Cannery Runway (strip), Old Community Runway (strip), New Community Runway (strip), Mountainside Strip (altiport), Hiking Strip (strip), Cabin Strip (strip), Cabin Lake (seaplane), Ardent Altiport (altiport), Cove Land (strip), Cove Sea (seaplane), Cabin Lake Meadow (strip), The Ridge (strip), Bear Hilltop (strip), Forest Air Club (airfield), Plateau Wild Strip (strip), Top of the World Strip (altiport), Barely A Strip (strip), Sand Bar (strip), High Lake (seaplane), Pacific Airfield (airfield), Pacific Airfield Gravel (strip), Long Lake (seaplane), Glider Field (strip)
+GATE UISMOKE: FAIL
+(exit code 1)
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+tree meshes: 153 chunks | trunks 1600 cones 5048 blobs 20707
+cull check: 53110 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/102 chunks on (furthest 1448 m) | impostor 47/51 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 309 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 7 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3352 m (dense band 2500 m), near parts' worst wait 18 frames / 79 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 28 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin and uses smooth AA
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: gamer smooth, dense forest)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5: retro uses soft AA (4x), 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts
+  ok   one option changed under a preset makes it custom
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   a retired lighting value changes nothing: the rig stays sunset, the shadow choice stands
+  ok   the saved choice is the choice at the next boot ({"preset":"ultra","build":"ultra","pv":14,"fps":"auto","fpsOwn":false,"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"fmist":"on","rain":"auto","lawn":"auto","pavlod":"auto","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"rockLook":"classic","rockTex":"cliff","planeMat":"auto","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (30 of 45)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, auto by default, full and coarse still there, set by no preset (PAV-FAR-LOD, AFB39)
+  ok   ...a 'full' saved at pv 13 was the old default and takes auto (auto), a saved coarse stays (coarse), a 'full' picked from pv 14 on stays (full)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   the editor and flight rails launch the full-size graphics panel without duplicating its settings
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 36 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   hardware detection and the full graphics panel share the welcome settings path
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:453, render_world.js:1476, hangar.js:866, app.js:288, aa_resolve.js:419)
+  ok   retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop, potato and retro draw plain ground
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa msaa); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   PLANE-MAT + ROCK-CLIFF: aircraft detail (auto / full / balanced / simple) and rock texture (cliff / scans) rows, free, a change reloads (1,1), not under ?planemat= / ?rockcliff= (0), not for another row (0)
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   the rows: no Continue (no career saved), New career LIVE (G2740), Sandbox, Garage only disabled, Settings naming the preset
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmxleoo5f named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmxleoo5l), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: the menu again, nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 4/9 jobs done · running COVER 22 s, GRASSSIDES 7 s
+[run_gates] 5/9 jobs done · running COVER 52 s, GREENGRASS 9 s
+=== COVER ===
+GATE COVER
+  ok   1 every rock, debris and shrub instance of the instanced path is in a batch, with its geometry, matrix, colour and threshold  (19776 instances; 19776 batched)
+  ok   1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block
+  ok   2 the eye moves: the same instances kept, the same within reach (a block past the fade's reach draws nothing, batched or not)  (21527 of 21939)
+  ok   3 the batched kinds draw once per batch and pass at most  (rock 81 -> 5, debris 18 -> 2, shrub 66 -> 6 (main + shadow, 9 batches))
+  ok   3 the tufts draw as before  (cover 9)
+  ok   4 no rock or debris under castMinH (0.35 m: the user world look, 2026-10-03; 0.5 since G585) casts, in either path  (99 casters)
+  ok   4 no debris under castMinDebris (1.0 m, DEBRIS-SHADOW: the user's "no shadows on small ones") casts, in either path  (0 small debris casting)
+  ok   5 the eye leaves and comes back: the same instances, the same shown, no instance left over  (22248 / 20188 away / 19776 back, 19776 live)
+  ok   5 a batch is visible exactly when one of its instances is (and none after the dial goes back to per-block)  (9 batches)
+  ok   6 the batched fade takes its threshold from the colour's alpha, after the attribute it stands in for  (3 programs)
+  ok   6 the instanced fade programs still read aRand (the batch path is compiled out there)  (5 programs)
+  ok   6 a batched leaf and an instanced one sway by the one law, on the tree's foot in the world (its batch's / instance's matrix), never on a draw index  (2 + 2 programs)
+  ok   6s in a wind the rocks and the debris stand still and the shrubs and the tufts sway, instanced and batched  (instanced {"still":114,"sway":95,"badRigid":0,"badPlant":0,"none":0}, batched {"still":5,"sway":20,"badRigid":0,"badPlant":0,"none":0})
+  ok   6s' (the detector: a ring that does not say its rocks are rigid is caught)  (5 swaying rock / debris draws)
+  ok   7 the truncated blocks hold the same tufts as the untruncated (a permutation)  (7872 tufts)
+  ok   7 every tuft left out of a draw is one the fade collapses from this eye (the picture to the pixel)  (3468 left out of 16 meshes, 0 that would draw)
+  ok   8a the reed is cut into 2 tufts of 3 of its own cards, each card unbent, the tuft moved whole to its foot  (2 of 2 tufts)
+  ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (9935 cut, median 0.301; 945 wild, median 0.325)
+  ok   8c each tuft wears the ground's drawn colour (x match over the tinted texel)  (91206 tufts)
+  ok   8h the darkest tuft: a tuft coloured by dark ground is lifted toward the floor and never past it  (ground at most 0.0577 -> 0.0705..0.0720 (floor 0.1), 91206 tufts)
+  ok   8d tiered planting: the far eye holds a prefix of the stream, the near eye only adds to it  (5619 at 60 m -> 76491 at 2 m (planted fresh from 2 m: 91206))
+  ok   8d ...and what DRAWS is the same picture as a ring planted fresh from there  (22060 drawn both ways)
+  ok   8e the field's truncation leaves out only tufts its own fade (and size fade) collapses  (14468 left out, 0 that would draw)
+  ok   8f the root gradient: the reed reads the field's uRoot (0.6 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID since the 17 Nov review), the vertex law in the program with the field keyed by colour  (x 0.6 -> 0.5 -> 0.6, 9 of 9 others right, key weight 1.000)
+  ok   8g a lake-coded bank grows grass (the nearest land code), a sea-coded band none  (2555 tufts on the lake band, 0 on the sea band)
+  ok   9 FOREST-EDGE: past the outward trees (R 10 m) the bushes stand from 5 to 13 m out, the weeds from 13 to 16 m out, nothing with the band off, the cell's other species untouched  (805 bushes in x 47.0..55.0, 197 weeds in x 44.0..47.0; tufts 120344 / 120344 off)
+  ok   10a the biomes' knobs: the editor's over the shipped, back by null, the dials apart  (subH0 420 -> 300 -> 420, edgeMin 0.72)
+  ok   10b the split: the ground's live knobs reach the planters, the editor's own over them  (shipped 6, live split 12, editor 6)
+  ok   10c the edge field re-lays on a cell / tile / margin move, and only then  (cell 6: 2304 reads, d 10.00; another knob 0 reads; cell 2: 20736 reads, d 10.00)
+  ok   10d the cover ring's reshape: a shaped species' cards re-built from its row (cut, tilt), the same instances, every other species as it was  (196608 -> 196608 cards, cut 0.3 -> 0.12, top 0.820 -> 0.933, tufts 117888 / 117888, shapes [alp])
+  ok   11 THE ALPINE GROUND: a rock row's exposed keeps its rocks on the ridge and drops most on the flat; exposed 0 keeps both alike  (exposed 0: ridge 1827, flat 1845 | exposed 0.85: ridge 1113, flat 380)
+  ok   12 THE WATER PLANTS: the lily pads stand on the lake, 1-14 m out from the drawn line within their depth, at the water's level - none on the land  (3996 pads, x 61.0..74.0, y 0.000..0.000)
+  ok   12b THE WATER PLANTS ARE DRAWN: the pad's float quad is two triangles facing the sky, with its picture's uv  (tris 2, uv 4, up true, area 1.00 m2)
+  ok   13 THE ROCKS’ OWN RING: it plants the rocks at least rockSplit m tall (no debris), the cover ring the smaller ones - together exactly the cover ring’s rocks alone  (alone 2737 | small 1411 + big 1326, twice 0, lost 0, extra 0, debris 351 / 0)
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+  ok   14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more), each landed cell’s big rocks are ONE hit set dropped with the cell; ?alprocks=0 neither  (rocks low 169 / high 2016 / high off 169; hit sets 76 (5134 cylinders), after replant 0, off 0)
+  ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  ok   15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept  (24 cells replanted, 6513 plants over the box, the worst root 0.000 m off)
+  ok   16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground  (48 shapes, 320 cards, 0 cropped, the highest foot 0.000 m)
+  ok   16b WS-118 every shaped species' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut  (6 pictures (alp_greyred_round 512x458, alp_greyred_tall 492x512, alp_vaccinium 256x176, alp_elliottia_tall 243x258, alp_elliottia_low 266x158, alp_cassiope 256x127))
+  ok   16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts  (4 species)
+  ok   16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush's normals out of its dome (side with side), vol 0 is the card's own - and back to the default exactly  (default vol 1; vol 1: corr at least 0.96; vol 0: |corr| at most 0.35, up at least 0.71; back to 1 the same true)
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1824 updates)
+  ok   19b nothing is left in the making and the same cells live  (live 192 / 192)
+  ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
+  ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  ok   18b sliders: KINDS at x1 is the rung's own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off
+  ok   18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes  (rocks 7872 -> 3840, plan 1025 -> 500, sticks 4224 -> 4224, bushes 3840 -> 3840)
+  ok   18b sliders: bushes x0 plants no shrub, the same rocks and sticks  (bushes 3840 -> 0, rocks 7872 -> 7872)
+  ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock half as bright  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  ok   18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks' ring and the rock map follow the rocks' row
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+  ok   20 cover-black: the two rungs move a shadow limit, and each draws when the page begins on it  (19776 / 7828 instances, 12 / 12 batches; moved: castMinH, castMinShrub)
+  ok   20a cover lean -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> off -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> full -> lean -> off -> full -> lean -> full: the ring that began there, and it draws  (the same)
+  ok   20b cover lean -> full with a cell half planted  (cell 2147450879)
+  ok   20b cover full -> lean with a cell half planted  (cell 2147450879)
+  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":1.2331869999907212})
+  ok   20d ten changes leak nothing: the old batches freed, the memory of the second change  (132 made, 120 freed, 12 live; 16 geometries, 2 textures -> 16 geometries, 2 textures)
+  ok   20e every preset's cover is a rung held above  (laptop off, potato off, retro off, current lean, gamer full, ultra full; a limit moves at once: current -> gamer, current -> ultra, gamer -> current, ultra -> current)
+  ok   20f the dials castOf reads are the ones that remake the batches  (castMinDebris, castMinH, castMinShrub / castMinDebris, castMinH, castMinShrub)
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+[stderr]
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+=== GRASSSIDES ===
+GATE GRASSSIDES
+  ok   1 the default law is 'sides' (train 44, the user: grass on the sides and the grass runway); 'today' stays a dial
+  ok   1 under 'today': HOME bare on its surface and across its 40 m band, the grass strip's surface bare (G665), no cut / surf in the answer  (HOME +30 m kill 1, tw_ski surface kill 1)
+  ok   2 the pave half (rocks, debris, trees) answers the same under both laws  (168 probes)
+  ok   3 'sides': HOME bare on its surface and its drawn side (0 m)  (at -930 m along: surface 1, +0.0 m 1)
+  ok   3 'sides': cut grass across the 40 m band and the 1.5 m mow band past it  (+30 m cut 1, +40.5 m cut 1)
+  ok   3 'sides': wild past the blend  (+44.5 m cut 0)
+  ok   3 'sides': the grass strip's running surface is cut grass (surf 1)  (tw_ski kill 0 surf 1)
+  ok   3 'sides': the grass strip's trail - its wheel lanes nearly bare, its middle thinned, cut grass beside  (tw_ski lane 0.85, middle 0.17, 5 m out 0)
+  ok   3 'sides': past the narrow drawn track (trackW 2.7 m) the trail strip grows the wild grass  (tw_ski 2.85 m off the centreline (on its 6 m surface): cut 0 surf 0)
+  ok   3 'sides': a soft (gravel) strip's torn edge lets the grass in past 0.3 m (wild since GRASS TO THE EDGE, 7)  (w3 +1 m kill 0 cut 1)
+  ok   3 'sides' with stripGrass 0: the grass strip's surface bare again (G665's answer)
+  ok   4 the dials: an unknown law and key refused, a negative clamped to 0, a number read
+  ok   4 back to GRASS_SIDES_DEF
+  ok   5a world.setGrassSides sets and reads the premises law
+  ok   5b a margin point's wheels' ground follows the law: given way under hard 1, the strip's gravel under hard 0  (surface 0 -> 5)
+  ok   5c a world made with opts.grassSides (the worker's, sim_link worldMsg) takes the page's law first
+  ok   5d the worker gets it: sim_link WORLD_FNS + worldMsg, sim_host SIM_HOST_WORLD_FNS
+  ok   5e the editor's grass rows set the law through the world (gsSet), never PREMISES_GEN alone
+  ok   6 the page (no process): hard stays the default unless window.FLYDIY_GRASS_HARD is set  (1 / 0 / 0)
+  ok   7a the defaults: softBandK 0, mowBand 1.5 m (the user's refinement: a narrow TALL cut band, then the wild grass)  (softBandK 0, mowBand 1.5)
+  ok   7b Cabin Strip (gravel, its own band 4 m): wild grass 3 m and 4 m past the edge (past mowBand 1.5 + the 1 m blend) - no cut, no kill  (+3 m cut 0 kill 0, +4 m cut 0)
+  ok   7f 1 m past a soft strip the cut is TALL (the field draws it at tallH); HOME's lawn is not  (+1 m cut 1 tall 1, HOME +20 m tall 0)
+  ok   7c HOME (old concrete): its 40 m band stays cut  (+20 m cut 1)
+  ok   7d softBandK 1 puts the strip's own cut band back; mowBand 3 m cuts a slight band and no further  (+3.5 m cut 1 (K 1), +2 m 1 / +4.5 m 0 (mowBand 3))
+  ok   7e look only: past the edge the surface is never the strip's (the wheels read the ground)
+  ok   8 town plots: the lawn by default (townLawn 1); townLawn 0 none on 92 %), the street verge keeps its cut grass (1863 points), townLawn 1 the lawn back (99 %)  (22713 points on 120 plots)
+GATE GRASSSIDES: PASS
+[run_gates] 6/9 jobs done · running GREENGRASS 39 s, BUILD 1 s
+=== GREENGRASS ===
+GATE GREENGRASS
+  ok   1a greenOf exported, the dial on by default (green 1, greenDens 0.8)
+  ok   1b lush and grass read green  (lush 1, grass 0.876)
+  ok   1c dry, dirt, mud, grass-rock, forest floor, rocks, leaves, beach, snow: not green  (beach 0, rocksA 0, rocksB 0, mud 0, leaves 0, cliff 0, rocksG 0, rockyA 0, rockyB 0, grassRock 0, forestAir 0, snowAir 0, pebble 0, dry 0, dirt 0)
+  ok   2a a bare type on green ground grows tufts  (186501)
+  ok   2b ...and none with green 0 (today's field)  (0)
+  ok   3 a bare type on brown (dry) ground: none  (0)
+  ok   4 a sparse row on green ground: more tufts with the dial  (81596 -> 186501)
+  ok   5a a runway (kill 1): bare, green round it  (179591 tufts, 0 on the runway)
+  ok   5b mud (SURFACE 12): bare whatever the colour  (182650 tufts)
+  ok   5b snow (SURFACE 9): bare whatever the colour  (182650 tufts)
+  ok   5c the sea code (0) on green-drawn ground: none  (158970 tufts)
+  ok   6 a bare type grows the meadow row (h 0.3); 60753 instances, mean scale 0.0032
+  ok   7a feather 0 (today): the grass stops at the class edge  (past the edge 0)
+  ok   7b feather 1: it runs into the next node and no further, the meadow itself unchanged  (524 tufts over 30.5-34 m, 0 past 36 m, meadow 30813 -> 30813)
+  ok   7c ...never onto a runway (kill 1) on the edge
+  ok   8 fieldAt: meadow wild, bare brown nothing, runway killed  ([["wild",12],["no row, not green",0],["kill",0]])
+  ok   9a texGrass 0 (today): a bare type on brown ground grows none, whatever is drawn  (0)
+  ok   9b texGrass 1: grass on rocks+grass, none on dirt, a half blend about half  (8844 / 0 / 4433)
+  ok   10a the weeds band: denser and taller (x weedsD 1.3, weedsH 1.8)  (515 -> 616 tufts (x1.20), mean scale x1.66)
+  ok   10b away from the edge nothing moves  (18767 / 18767)
+  ok   10c no edgeD, or ?forestedge=0: today's field exactly  (76078 / 76078 / 76078)
+  ok   10d fieldAt reports the band (weed 1 at 4.5 m out, 0 at 20 m)  ([[1,15.6,0.54],[0,12,0.3]])
+  ok   11 a TALL cut stands at tallH (0.4 m), a lawn at the shortest grass (minH 0.3 m, the user: "no grass should be smaller than 30 cm")  (lawn h 0.3, tall h 0.4)
+  ok   11b minH 0: the lawn back at cutH (0.08 m)  (h 0.08)
+GATE GREENGRASS: PASS
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== BUILD ===
+ok     the shelf published window.GARAGE_SPEC
+  ok     the shelf has an update door
+  ok     the stock spec carries derived nulls (78)
+  ok     the envelope is tagged flydiy-build
+  ok     the envelope stamps the spec version
+  ok     the envelope carries the plaque and the logbook beside the spec
+  ok     ...and NOT inside it — a result is not a design decision
+  ok     every derived null comes back a null, same paths
+  ok     P -> cageToSpec -> cageFromSpec is identity
+  ok     ...and the layer keys ride through, not just the cage ones
+  ok     there are stock designs to check (6)
+  ok     every stock design loads exactly as its preset applied
+  ok     negative: the un-baked preset keys alone do NOT reproduce it
+  ok     the shelf lists all 6 of them
+  ok     the page declares at least one full build
+  ok     cessna 172: the build declares sections, never a cage
+  ok     piper cub: the build declares sections, never a cage
+  ok     jodel D112: the build declares sections, never a cage
+  ok     chinook: the build declares sections, never a cage
+  ok     every declared build is a listed stock design
+  ok     cessna 172: its engine rides through (a65_sensenich74)
+  ok     cessna 172: its wing rides through
+  ok     cessna 172: its paint and registration ride through
+  ok     cessna 172: its finish rides through
+  ok     piper cub: its engine rides through (a65_sensenich74)
+  ok     piper cub: its wing rides through
+  ok     piper cub: its paint and registration ride through
+  ok     piper cub: its finish rides through
+  ok     jodel D112: its engine rides through (a65_sensenich74)
+  ok     jodel D112: its wing rides through
+  ok     jodel D112: its paint and registration ride through
+  ok     jodel D112: its finish rides through
+  ok     chinook: its engine rides through (rotax582_ivo)
+  ok     chinook: its wing rides through
+  ok     chinook: its paint and registration ride through
+  ok     chinook: its finish rides through
+  ok     a partial sectioned file keeps the controls IT carried
+  ok     ...and its propeller
+  ok     ...and its systems
+  ok     ...and its bracing
+  ok     ...and its sectioned name and registration
+  ok     ...and the cage it actually carried
+  ok     a pre-G3 flat spec still lifts into sections
+  ok     ...carrying its name
+  ok     a cage-only file loads as a whole spec, not a fragment
+  ok     ...still carrying its cage
+  ok     ...with the derived fields still null, not frozen
+  ok     the name and registration survive a build
+  ok     ...and the paint you chose
+  ok     ...and the prop, the cowl and the fuel
+  ok     ...and the wing placement, which merges INSIDE the wing the join rewrote
+  ok     while the joined rows land: span is the editor's
+  ok     ...and the measured gear
+  ok     ...and the shape rides along
+  ok     explodeD never reaches the spec
+  ok     ...while a real deviation still does
+  ok     ...and an older file carrying one cannot set it either
+  ok     the unnamed working build saves with no slot name
+  ok     ...and takes the name once you give it one
+  ok     the named slot is written
+  ok     and the shelf lists it
+  ok     saving stamps the logbook stub with a build date
+  ok     the factory finish is null — a spec that says nothing gets the aeroplane its construction implies
+  ok     a spec from before the field normalises to the factory finish
+  ok     a finish rides through normalise verbatim — aeroskin.js owns which names and ranges are real, not this level
+  ok     clampSpec nulls a truthy non-object finish, the way it does the cage
+  ok     ...and leaves a real one alone
+  ok     the join writes the finish onto the build
+  ok     ...and writes the NULL, so paint can be stripped off again
+  ok     ...and says nothing at all when nothing measured it
+  ok     a changed tint is the new one
+  ok     ...and a section whose override was cleared is GONE
+  ok     ...and so is a wear that went back to zero
+  ok     and stripping the aeroplane back to the factory finish sticks
+  ok     applySpec applies the finish on every load, guarded only against a null spec
+  ok     ...and NOT only when the file happens to carry one
+  ok     both halves are published on window.CAGE_UI
+  ok     there are vintage fixtures to load (2)
+  ok     vintage build_flat_pre-v3.json loads and lands on v10
+  ok     vintage build_v7_ultralight_2026-09-05.json loads and lands on v10
+  ok     the fat build_v7_ultralight_2026-09-05.json re-saves without the aeroplane changing
+  ok     and the re-save of build_v7_ultralight_2026-09-05.json carries every row (725 of 725)
+  ok     the default aeroplane bakes to EVERY row it knows (689 keys) — a default that moves cannot move a saved design
+  ok     G3511: the opening rows are absent from a closed build (0 present) and ALL written once one section opens (12 of 12)
+  ok     G3515: the rear-pilot row is absent at 0 and written at 1
+  ok     ...cage rows and layer rows at their values, the view keys out
+  ok     deviating one layer key changes that value and adds no key
+  ok     a slim (older) file still loads: what it names it fixes, what it predates takes the default
+  ok     the migrator table carries exactly v5->v6 (the wing stations), v6->v7 (the energy vessels), v7->v8 (the rod taper), v8->v9 (the boom loft) and v9->v10 (the construction tile)
+  ok     v9->v10: an absent tile on an alloy spec becomes the alloy tile
+  ok     v9->v10: a chosen tile is kept over the spec's material
+  ok     v9->v10: no material at all -> the steel tube tile (the default aeroplane)
+  ok     v9->v10: a save with no cage is left alone
+  ok     v7->v8: a rod save carries its taper into boomLen (2.99 -> 4.45)
+  ok     v7->v8: a lofted taper is left alone
+  ok     v7->v8: twin booms are left alone
+  ok     v7->v8: absent keys read as the cage defaults (4.584)
+  ok     v8->v9: a lofted twin boom's diameter and taper become its four sizes (0.2/0.3 -> 0.1/0.15)
+  ok     v8->v9: a rod twin boom stays round
+  ok     v8->v9: a save without the pair is left alone
+  ok     sense: a counter-rotating pair keeps both hands through resolveSpec
+  ok     sense: absent reads as +1
+  ok     sense: anything but -1 is +1
+  ok     a v3 spec walks 3 then 4, in order
+  ok     ...and lands stamped v10
+  ok     ...and a migrator saw the RAW old shape (its rename took)
+  ok     a current spec walks nothing
+  ok     an old vintage is stamped current even with an empty table
+  ok     a FUTURE spec keeps its claim — this build does not lie about understanding it
+  ok     the plaque setter stores the certificate
+  ok     the certificate rides in the envelope, beside the spec, sheets and all
+  ok     loading hands the certificate to the bench, exactly once
+  ok     ...and only AFTER the loaded spec was applied — the storm is over
+  ok     a build saved without a certificate loads with none
+  ok     G116/G213: naming the surface default out loud changes nothing
+  ok     G213: a saved "wood" wing reads as fabric over wood
+  ok     G116: a carbon wing moves the wing ledger
+  ok     G116: the fuselage and the tail (its own construction named) moved by an order less than the wing (the gauge follows the gross)
+  ok     L2a: a silent tail follows the chosen carbon wing; a named one keeps its own
+  ok     G116: a stiffer (carbon) wing relieves the bracing - it does not grow and falls by at most 10 % of its mass (25.341 -> 23.999 kg)
+  ok     G116: the engines did not move
+  ok     G116: the gear re-rig is an order smaller than the wing change
+  ok     G116: a carbon fin moves the tail ledger
+  ok     G116: ...and the wing's and the fuselage's by an order less (the gauge)
+  ok     G116: an unknown material falls back to the aeroplane's own
+  ok     G116: the price moves the way the material table says
+  ok     G117: the same members exist either way
+  ok     G117: fuselage members move only by the aeroplane-level rescale
+  ok     G117: the wing members split into structure (material) and bracing (aeroplane) and nothing else — 56/8/0
+  ok     G117: the wing k moves by exactly the material table's own ratio
+  ok     G117: the damping follows the same material
+  ok     G117: naming the global changes no member at all
+  ok     writing pax:0 explicitly is the same aeroplane as not writing it
+  ok     pax 9 in a two-seater loads exactly one passenger, not nine (80.8 kg)
+  ok     a passenger weighs 80 kg (80.8)
+  ok     a passenger does not move the CG — the seat rows are collapsing onto one frame again, which is what made a full cabin load like a solo one (moved 102 mm)
+  ok     side4: three passengers weigh 240 kg (242.1)
+  ok     side4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     tandem4: three passengers weigh 240 kg (238.5)
+  ok     tandem4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     measured seat stations change where people sit, not how much they weigh (-0.9 kg)
+  ok     billing the people at their seats instead of the cabin pillars moves the CG FORWARD by their lever: expected 74 mm, got 78 mm — a pillar is not a chair
+  ok     the seat lever is arithmetic the builder can check: expected +92 mm, got +98 mm
+  ok     a malformed seatsX is ignored — the pillar rule stands
+  ok     single still builds with 1 aboard (437.2 kg, cg 0.7124)
+  ok     tandem2 still builds with 2 aboard (540.7 kg, cg 0.8438)
+  ok     side2 still builds with 2 aboard (549.5 kg, cg 0.7331)
+  ok     cabin.seats 6 on a side2 resolves to six seats (6)
+  ok     two filled seats weigh 160 kg wherever they are (161.2 / 161.4)
+  ok     the same two passengers in different seats are a different balance: expected +95 mm, got +97 mm
+  ok     the loading numbers are read off the occupancy list (occupants 3, crew 1, pax 2)
+  ok     the pilot is aboard whatever the list says — a seat 0 in the first place is ignored
+  ok     a list longer than the seats is cut to the seats (6)
+  ok     a malformed occupancy list reads as "the first N seats", never as a jump
+  ok     pilots + pax without a list is the first N seats, exactly as before
+  ok     the logbook counts its flights (built 2026-12-13 · 2 flights · 0.25 h)
+  ok     and ACCRUES them: 294 + 600 s is 0.25 h (built 2026-12-13 · 2 flights · 0.25 h)
+  ok     the arrival's own clock is on its row
+  ok     the landing run rides the row
+  ok     a refused flight is still a row
+  ok     a row from before the clock is still a flight (built 2026-12-13 · 3 flights · 0.25 h)
+  ok     ...and does not poison the total to NaN (built 2026-12-13 · 3 flights · 0.25 h)
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+[run_gates] 8/9 jobs done · running DESIGN 26 s
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+
+──────── summary ────────
+UISMOKE   FAIL     4.0 s
+WORLDRENDER PASS    19.2 s
+GFX       PASS     0.9 s
+COVER     PASS    80.7 s
+GRASSSIDES PASS    27.8 s
+GREENGRASS PASS    61.2 s
+CARDS     PASS     7.2 s
+BUILD     PASS     4.8 s
+DESIGN    PASS    34.0 s
+total            239.8 s
+wall             127.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-13T05:33:22Z
+===== part 1 master end; MemAvailable 14 GB, cgroup 2005 of 13674 MiB, OOM kills so far 0, load 5.42 4.03 2.88
