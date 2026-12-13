@@ -6,3 +6,10 @@ GATE OPENORDER: 36 rows
 (exit code null)
 
 EVERY FAIL row:
+
+== shard 0/4 (direct, alone): ##### shard 0/4 exit 1
+GATE OPENORDER [shard 0/4]: 36 rows
+GATE OPENORDER: FAIL (2)
+FAIL rows:
+18:  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+22:  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
