@@ -1,0 +1,4 @@
+== SKIP-AMPHIB: 172b 'GATE SKIP-AMPHIB: PASS' / master 'no verdict' - FAIL rows by check name (numbers masked)
+  only on 172b:
+  only on master:
+  on both (same check):

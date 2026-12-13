@@ -1,0 +1,21 @@
+##### 172b SKIP-AMPHIB (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=SKIP-AMPHIB (17:17:29)
+=== SKIP-AMPHIB ===
+== LAND: builds/candidates/superpetrel_V4_2.json at HOME (go ok), the button pressed on the taxi
+  before: phase TAXI, wheels 3, hydro true, button hidden false disabled false; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":1,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 1 SHOWN: the button on the stand - hidden false, disabled false (phase TAXI, 3 wheels down)
+  after:  phase ROLL, moved 709.8 m; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":2,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+  later:  phase ROLL, t 15.0 s; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":2,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 2 SKIPPED: the aeroplane went from the stand to the line-up, 709.8 m (> 20)
+PASS 3 WORKER KEPT IT: live true/true, flights dropped to the page 0, placement true, strays 0
+PASS 4 LINED UP: phase ROLL after the skip, ROLL 600 frames on (t 5.0 -> 15.0 s, 104.2 m)
+== WATER: builds/candidates/superpetrel_V4_2.json at SEA (go ok)
+  phase ROLL -> ROLL, wheels 2, button hidden true/true; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":1,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 5 WATER: the button hidden on the water (true, true), the worker flies it (live true)
+GATE SKIP-AMPHIB: PASS
+
+──────── summary ────────
+SKIP-AMPHIB PASS   802.0 s
+total            802.0 s
+
+BATTERY: PASS
+##### 172b SKIP-AMPHIB exit 0 (17:30:51)
