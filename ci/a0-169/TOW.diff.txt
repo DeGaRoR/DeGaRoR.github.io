@@ -1,0 +1,6 @@
+# TOW: FAIL rows by check name: branch 1, master 1
+## on both (0)
+## on the branch only (1)
+- FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+## on master only (1)
+- FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)

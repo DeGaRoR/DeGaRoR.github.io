@@ -22,3 +22,10 @@ TRAILER: branch exit 0, 260 s, beside master-node-37dd/beside master-node-37dd |
 WINCH: branch exit 0, 307 s, beside master-node-37dd/beside master-node-37dd | WINCH PASS 306.9 s | GATE WINCH: PASS
 BETA: branch exit 1, 470 s, beside master-node-37dd/beside master-node-37dd | BETA FAIL 469.6 s | GATE BETA: FAIL
 BETA: master exit 1, 445 s, beside master-node-37dd/beside master-node-37dd | BETA FAIL 444.3 s | GATE BETA: FAIL
+  alone: no node or chrome for 20 s (waited 20 s) before branch TOW 03:43:11
+TOW: branch exit 1, 1492 s, alone/alone | TOW FAIL 1492.1 s | GATE TOW: FAIL
+  alone: no node or chrome for 20 s (waited 21 s) before master TOW 04:08:24
+TOW master: exit 1, exit null or no GATE line: run again alone (first try kept as TOW.master.try1.log)
+  alone: no node or chrome for 20 s (waited 20 s) before master TOW again 04:38:44
+TOW master: the second try was STOPPED by WORKER-1 at 04:43:59: the first try's missing GATE line was not memory but the runner's 1800 s timer on ALTIPORT (the old behaviour hotfix 169 removes; the archaeopteryx CIRCUIT row is red on master), so a second try would repeat it; TOW.master.log = the first try
+TOW: master exit 137, 315 s, alone/alone | TOW FAIL 1800.2 s | 
