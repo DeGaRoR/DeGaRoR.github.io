@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-13 21:47Z
+# WORKER-2 status, 2026-12-13 22:00Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **pilot-needk-5**, started 20:30Z
 - **a0-173-fc**, started 21:47Z: waiting for the queue's running job (pilot-needk-5, capped at 22:00Z) to end: 2026-12-13T21:47:18Z
 
 ## Waiting beside the queue (side worktrees)
@@ -53,7 +52,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| r39fix-a2 | 20:30 | end | CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm); MAPBAKE PASS; PAVEMENT PASS; PREMISES PASS; SCENERYED FAIL  GATE SCENERYED: FAIL (1); STRIPINC PASS; TOWNKIT PASS; each gate's own section of run.log is in gates/<GATE>.log (7 files) |
+| pilot-needk-5 | 22:00 | end |  |
+| r39fix-a2 | 20:30 | end |  |
 | reds-ws330-browser-master | 20:13 | end |  |
 | reds-ws330-browser-fix | 19:25 | end |  |
 | reds-35a5-uismoke | 18:37 | end |  |
