@@ -10,3 +10,4 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/a0168.sh
 out: claude/ci-results-a0-168 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 exit: 0
 end: 2026-12-13T01:43:37Z
+note 2026-12-13T01:44:05Z: the summary listed '168 GATE BUILT: FAIL' twice; it was written twice for the one run (tip_BUILT.log has one GATE line), and I removed the copy.
