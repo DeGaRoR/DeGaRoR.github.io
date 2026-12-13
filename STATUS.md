@@ -33,6 +33,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - pilot-needk-2 STOPPED at Pilot's request 16:10Z (131 min, no DONE): logs pushed as they stood (base_jodel, p13_jodel, p13_jodel_mtow)
 - reds-28-uismoke, reds-35a5-uismoke, reds-ws330-browser-fix, reds-ws330-browser-master (A0 REDS): queued 12:57Z after planes-fold-ms-4, in that order; Chromium version in each summary.txt
 - r39fix-a CHANGED (World · map reds): the c4f4e5e3d version dropped before it started; now r39fix-a2 = build + 7 gates on 17aaa7cf0, out claude/ci-results-r39fix-a, queued after the four REDS jobs
+- a0-171-s (A0 Assist, landing): STRIPWORKER, PAVEXACT, STRIPINC one at a time alone, branch fb03a52e7 then master 35a52146d; queue held; starts when planes-fold-ms-4 ends (before the REDS jobs)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
