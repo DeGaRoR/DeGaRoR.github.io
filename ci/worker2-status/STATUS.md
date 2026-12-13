@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-12 23:15Z
+# WORKER-2 status, 2026-12-13 01:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **garage-tip-row-4**, started 01:06Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -16,6 +17,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - master-node-37dd-sk2of3 DONE 22:42Z: 151 gates = 128 PASS, 20 FAIL, 3 THREW (DERIVED, TOW: cut at run_gates 30 min; REFBLOCK: TypeError); 19 SKIPPED-BROWSER. reds-sat-edges and reds-24-cards done.
 - rw3 (World): queued after master-node-37dd-sk2of3 (jobs in the order received); STRIPWORKER,GFX,COMMITHYGIENE + a lone re-run of a STRIPWORKER child with no CHILD line
 - plaintufts7 DONE (claude/ci-results-plaintufts7): built d82de8db5; 15 gates PASS; part 3 re-run 23:01-23:15Z after a failed first try (cgroup path changed by the box restart): 4 censuses exit 0, no OOM; both compares exit 0, only memory moved
+- garage-tip-row-4 (Garage): 9 gates --jobs=2 on 84e147908, queued 01:06Z; WORKER-1's garage-pusher-master message never arrived here, so it is not run (noted in its summary.txt)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
