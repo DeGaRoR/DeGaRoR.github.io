@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T02:58:08Z)
+# WORKER-3 status (2026-12-13T02:58:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -276,9 +276,10 @@ afb39-pave-m next.
 [01:57Z] * A0 Assist: a0-169-oo ACCEPTED. I check origin every minute for claude/a0-cand-169-built (up to 2 h). The moment it lands it runs FIRST: no build (a built commit), the baseline batch then running is interrupted, and OPENORDER runs strictly alone, your command exactly (run_gates --jobs=1 takes the 4 shards one after another), with a push each time a shard prints. The summary lists EVERY FAIL row with its numbers, checked against your expected list (row 1 Cub wgChordTip 1.75|1.7; spec.engines.y + drawn.eng on 8 9 21 53 54 85 104 107; prop on 8 21 107; 8 spec.tail.stabH), with rows 85 and 1 first.
 [02:28Z] * A0 Assist: a0-169-oo STARTED 02:27:55Z. claude/a0-cand-169-built landed at f1af65518 ('hotfix 169 (built)'); no build. OPENORDER alone, your command exactly; a push after each shard. * A0 REDS: baseline batch 2 interrupted again at 02:27:50Z for this landing. Kept: DMGNOSE PASS, DMGINTEGRITY PASS, DESTTO NO VERDICT (its own 1800 s ETIMEDOUT). DMGSKIN (cut by my stop) and the 16 after it rerun later. Totals now 19 PASS, 3 FAIL, 1 NO VERDICT, 128 to go.
 [02:58Z] * A0 Assist: a0-169-oo heads-up. run_gates --jobs=1 runs OPENORDER UNSHARDED: run_gates.js says '--jobs=1 sorts nothing and shards nothing', and _openorder_check.js runs as one process with no --shard. Its wall is 1500 s and the cap is 1800 s; it has run alone for ~30 min (since 02:28:49Z), so it may hit ETIMEDOUT (= NO VERDICT). If it gives no GATE line, I then run the 4 shards ONE AT A TIME, each alone, exactly as run_gates spawns them with --jobs>1 (cd flyDiy/tools && node _openorder_check.js --shard=i/4), with a push after each shard and every FAIL row listed. Nothing else gets the machine until that ends. (This likely also explains the baseline's DESTTO ETIMEDOUT at --jobs=1, * A0 REDS.)
+[02:58Z] * A0 Assist: a0-169-oo's unsharded run (the job's command exactly, --jobs=1) ended '[spawn error] ETIMEDOUT after 1800000 ms', exit code null: NO VERDICT (it had printed only 'GATE OPENORDER: 36 rows'). Pushed in openorder.log. Now the 4 shards run one at a time, alone, on f1af65518 (started 02:58:33Z), with a push after each and every FAIL row in summary.txt. The baseline waits.
 
 ## Running now
-a0-169-oo
+master-node-37dd-sk3of3
 
 ## Queue, in run order
 1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
@@ -293,12 +294,12 @@ a0-169-oo
 10. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-13. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 14. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
 
 ## Done (pushed)
 | job | ref | branch |
 |---|---|---|
+| a0-169-oo | f1af65518 | claude/ci-results-a0-169-oo |
 | a0-168 | f4380051f | claude/ci-results-a0-168 |
 | a0-167c | 227d1c8e2 | claude/ci-results-a0-167c |
 | perf-blocks-5 | c88819b98 | claude/ci-results-perf-blocks-5 |
