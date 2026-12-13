@@ -1,0 +1,11 @@
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  53 ok, 0 failed
+GATE RWYKIT: PASS
+
+──────── summary ────────
+RWYKIT    PASS    13.9 s
+total             13.9 s
+wall              13.9 s  (jobs 2)
+
+BATTERY: PASS
