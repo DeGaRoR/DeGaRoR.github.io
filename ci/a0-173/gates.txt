@@ -9,3 +9,5 @@ WATERRAMP branch (--jobs=2): exit 0, 79 s | WATERRAMP PASS 78.7 s | GATE WATERRA
 WATERRAMP master (--jobs=2): exit 0, 77 s | WATERRAMP PASS 76.8 s | GATE WATERRAMP: PASS | SIGKILL/OOM seen (exit 0; 2 line(s)): NOT a verdict
 HITBOX branch (--jobs=2): exit 0, 344 s | HITBOX PASS 344.2 s | GATE HITBOX: PASS
 HITBOX master (--jobs=2): exit 0, 344 s | HITBOX PASS 343.5 s | GATE HITBOX: PASS
+TARR branch (--jobs=2): exit 0, 2 s | TARR PASS 1.2 s | GATE TARR: PASS
+TARR master (--jobs=2): exit 0, 1 s | TARR PASS 1.2 s | GATE TARR: PASS

@@ -1,0 +1,10 @@
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+
+──────── summary ────────
+TARR      PASS     1.2 s
+total              1.2 s
+wall               1.2 s  (jobs 2)
+
+BATTERY: PASS
