@@ -370,7 +370,7 @@ var COVER_RING = (() => {
     const FSET = (FIELD || ROCKS) && LEAF.fadeSet ? LEAF.fadeSet() : null;
     const S = ROCKS
       ? { on: true, cell: 32, reach: 380, near: 140, taper: 0.5, aglFull: 200, aglOff: 450, aglPre: 520, preBudgetMs: 1, density: 2, shrubs: 0, rocks: 1, rockSplit: 0.45,
-          rockSkin: 1, hitMin: 0.5, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
+          rockSkin: 1, hitUp: 0.30, farBush: 0, budgetMs: 2, maxCells: 1000, blockBudget: 2, debrisKinds: 4, castMinH: 0.35, castMinDebris: 1.0, batch: true, lead: 4, grow: 0.8, growNear: 140, trunc: 1 }
       : FIELD
       ? { on: true, cell: 16, reach: 90, near: 15, taper: 1, aglFull: 27, aglOff: 90, density: 1, shrubs: 0, rocks: 0, budgetMs: 3, maxCells: 1400, blockBudget: 4, debrisKinds: 4, castMinH: 99, batch: false,
           aglPre: 150, preBudgetMs: 2, lead: 4, grow: 0.8, growNear: 60,
@@ -832,6 +832,46 @@ var COVER_RING = (() => {
     // one stream ran through the cell and a rock refused or kept moved every rock after it, so the map's cheaper lattice could not
     // plant the ring's rocks. Now a rock is the same wherever it is read from; `K` (the rock map's rockMapK) tests only every K-th
     // candidate - the rest never cost a test. The ring's rocks were re-drawn once by this (the same rules, the same density)
+    // WS-279 THE ROCKS KEEP OFF THE PARKING, THE WAYS OUT AND THE PAVING, BY THEIR WHOLE FOOTPRINT (the census, rock_census.js
+    // --strips, 13 Dec: of 63,196 rocks standing 0.30 m or more round 16 fields, ~10 lay on w3's unpaved stand pad, 2 on its way out,
+    // 2 reached over a road - their CENTRES were clear of the pavement law below, their footprints were not; with the rocks solid,
+    // the parked aeroplane would start inside one). A rock is dropped when its footprint (r0 x s: half its widest extent) reaches a
+    // stand pad (17 m round the stand: the 22 x 26 m pad's half diagonal), a way out (6.5 m each side of the stand -> taxiOut /
+    // taxiOut1 line) or any pavement (the premises' pavedNear with that reach, G1003's question for a loose thing). The rock map's
+    // sprites follow (it shares this function). The list is the premises' own sites, rebuilt when the runways change (the editor)
+    const KO_STAND = 17, KO_WAY = 6.5;
+    let KO = null, KOsrc = null;
+    function keepOffList() {
+      const PM = world.premises, O = PM && (PM.runways ? PM : PM.overlay);
+      if (!O || !O.runways) return null;
+      if (KO && KOsrc === O.runways) return KO;
+      const sites = [];
+      for (const r of O.runways) { const st = r && r.site; if (!st) continue;
+        const stands = [], ways = [], way = (s0, w) => { if (s0 && Array.isArray(w) && w.length) ways.push([[s0.x, s0.z]].concat(w)); };
+        if (st.stand) { stands.push(st.stand); way(st.stand, st.taxiOut); way(st.stand, st.taxiOut1); }
+        for (const p of st.plots || []) if (p && p.stand) { stands.push(p.stand); way(p.stand, p.taxiOut); }
+        if (!stands.length) continue;
+        let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+        for (const s of stands) { x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); z0 = Math.min(z0, s.z); z1 = Math.max(z1, s.z); }
+        for (const W of ways) for (const q of W) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); z0 = Math.min(z0, q[1]); z1 = Math.max(z1, q[1]); }
+        sites.push({ x0: x0 - KO_STAND, x1: x1 + KO_STAND, z0: z0 - KO_STAND, z1: z1 + KO_STAND, stands, ways }); }
+      KOsrc = O.runways; KO = { sites, paved: typeof O.pavedNear === 'function' ? O.pavedNear.bind(O) : (PM.overlay && PM.overlay.pavedNear ? PM.overlay.pavedNear.bind(PM.overlay) : null) };
+      return KO;
+    }
+    const segDist = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz; let t = L2 > 0 ? ((x - a[0]) * dx + (z - a[1]) * dz) / L2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz); };
+    // the sites near a cell (its box grown by the largest footprint), null when none: most cells ask nothing per rock
+    function keepOffNear(K, x0, z0, C) {
+      let out = null; const m = 16;
+      for (const S2 of K.sites) if (S2.x1 > x0 - m && S2.x0 < x0 + C + m && S2.z1 > z0 - m && S2.z0 < z0 + C + m) (out || (out = [])).push(S2);
+      return out;
+    }
+    function keptOff(K, near, x, z, R) {
+      if (near) for (const S2 of near) {
+        for (const s of S2.stands) if (Math.hypot(x - s.x, z - s.z) < KO_STAND + R) return true;
+        for (const W of S2.ways) for (let q = 1; q < W.length; q++) if (segDist(x, z, W[q - 1], W[q]) < KO_WAY + R) return true;
+      }
+      return !!(K.paved && K.paved(x, z, R));
+    }
     function placeRocks(c, row, F, G, centreMix, cx, cz, C, emit, K) {
       const place = c.place || {};
       const P = protosOf(c); if (!P.length) return 0;
@@ -848,6 +888,7 @@ var COVER_RING = (() => {
       const n = Math.round(perA * C * C); let made = 0;
       const NEW = c.kind === 'rock' && S.rockNew > 0;   // ROCKS-NEW (above clusterW): the clusters, the falloff, 50 % darker
       const NEWD = c.kind === 'debris' && S.debrisNew > 0 && !!ctx.edgeD;   // DEBRIS-NEW (above DEBRIS_TREE_CODES): by the trees (inert without the edge field)
+      const KOk = c.kind === 'rock' ? keepOffList() : null, KOn = KOk ? keepOffNear(KOk, x0, z0, C) : null;   // WS-279 (above keepOffList)
       for (let i = 0; i < n; i++) {
         if (K > 1 && i % K) continue;
         const Rq = rng(mix32((rs0 + Math.imul(i + 1, 0x9E3779B1)) >>> 0));
@@ -914,6 +955,7 @@ var COVER_RING = (() => {
         const p = draw(P, r2);
         const y = world.terrainH(x, z);
         const s = (row.size !== undefined ? row.size : (place.size || 1)) * Math.exp((Rq() * 2 - 1) * (place.sizeVar === undefined ? 0.35 : place.sizeVar)) * (NEW ? 0.7 + 0.6 * cw : 1) * (NEWD ? 0.6 + 0.4 * tw : 1);
+        if (KOk && keptOff(KOk, KOn, x, z, (p.r0 || 1) * s)) continue;   // WS-279: its whole footprint off the stands, the ways out, the paving
         const yaw = r3 * Math.PI * 2;
         // a rock's row may say how deep it sits (`bury`, a fraction of its height; the shore's lie deeper)
         const yy = y - p.h0 * s * (floats ? (row.poolBury === undefined ? 0.06 : row.poolBury)
@@ -1487,9 +1529,15 @@ var COVER_RING = (() => {
             if (band) continue;   // (the lake shore's band: its tufts, flowers and bushes; the stones stay the centre's)
             // (the split with the rocks' own ring: that ring keeps the big rocks, this one the small - by the rock's height in metres)
             const split = c.kind === 'rock' && (ROCKS || S.rockSplit > 0) ? S.rockSplit : 0;
-            const made = placeRocks(c, row, F, G, centreMix, cx, cz, C, !split ? push : (p, x, y, z, s, yaw, col, tx, tz) => { if (((p.h0 || 1) * s >= split) === ROCKS) { push(p, x, y, z, s, yaw, col, tx, tz);
-              // the obstacle (the alpine rocks): a big rock of the rocks' own ring is a chain of low trunk-law cylinders, its drawn foot to its top
-              if (ROCKS && ALP_ON && p.bb && (p.h0 || 1) * s >= S.hitMin && typeof TREE_HITS !== 'undefined') { const L = TREE_HITS.lying(p.bb, s, false, x, z, y, yaw); if (L) for (const q of L) cell.hits.push(q[0], q[1], q[2], q[3], q[4]); } } });
+            // WS-279 THE ROCKS ARE SOLID (the user, train 5: "important"; was the alpine lab's ?alprocks=1 alone, big rocks of this ring):
+            // a rock standing hitUp m or more out of the ground (its drawn top over the ground at its foot: the model's height x its scale,
+            // less what its row buries) is a chain of low trunk-law cylinders, its drawn foot to its top (TREE_HITS.lying: the solver meets
+            // it as it meets a trunk), in BOTH rings - each keeps its own rocks by the split, so none is registered twice. The census proved
+            // the cost (rock_contact_cost.js: 108k rocks in 400 live sets away from the aeroplane cost nothing measurable a step) and
+            // placeRocks keeps every footprint off the stands, the ways out and the paving (keepOffList)
+            const hitUp = S.hitUp === undefined ? 0.30 : S.hitUp, hitR = c.kind === 'rock' && hitUp > 0 && typeof TREE_HITS !== 'undefined';
+            const made = placeRocks(c, row, F, G, centreMix, cx, cz, C, !split && !hitR ? push : (p, x, y, z, s, yaw, col, tx, tz) => { if (!split || ((p.h0 || 1) * s >= split) === ROCKS) { push(p, x, y, z, s, yaw, col, tx, tz);
+              if (hitR && p.bb && y + (p.h0 || 1) * s - world.terrainH(x, z) >= hitUp) { const L = TREE_HITS.lying(p.bb, s, false, x, z, y, yaw); if (L) for (const q of L) cell.hits.push(q[0], q[1], q[2], q[3], q[4]); } } });
             if (made) { STAT.by[c.name] = (STAT.by[c.name] || 0) + made; cell.by[c.name] = (cell.by[c.name] || 0) + made; }
             continue;
           }
@@ -1607,7 +1655,7 @@ var COVER_RING = (() => {
           }
         }
       }
-      if (cell.hits.length && world.treeHits) { cell.hitKey = 'alprocks:' + cellKey(cx, cz); world.treeHits.set(cell.hitKey, cell.hits); ALP.sets++; ALP.ops++; ALP.hits += cell.hits.length / 5; }   // (one op to the sim worker, sim_link)
+      if (cell.hits.length && world.treeHits) { cell.hitKey = (ROCKS ? 'rocks:' : 'rocks0:') + cellKey(cx, cz); world.treeHits.set(cell.hitKey, cell.hits); ALP.sets++; ALP.ops++; ALP.hits += cell.hits.length / 5; }   // (one op to the sim worker, sim_link)
       { const y0 = performance.now(); yield; t0 += performance.now() - y0; }
       if (!ROCKS && ctx.edgeD && BIO.edgeOn) edgeBand(G, x0, z0, C, push, cell);   // FOREST-EDGE: the bushes and weeds on the open side of an edge
       if (!ROCKS && ctx.lakeSD && ctx.waterY && S.water !== false) waterBand(G, x0, z0, C, push, cell);   // THE WATER PLANTS: the lily pads on the shallow lake
