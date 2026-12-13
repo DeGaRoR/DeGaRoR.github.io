@@ -49,11 +49,13 @@
 //
 // THREE SHARDS (REDS 13 Dec, A0: the gate hit run_gates' 1800 s wall on the box AND in the cloud, on both sides of
 // Planes' fold and Deform's twist - 900-2054 s for the six builds 3 at once, then 218-434 s of ensembles: a timeout is
-// not a verdict). run_gates spawns it as `--shard=i/3` (tools/_shard.js); twelve heavy jobs dealt round-robin, every
-// shard calling take() in the same order: the six builds (keys in L.BUILDS order), then the six ensemble rows. Shard 0:
-// Cub, Cessna floats, cub/trunk0, jodel/trunk25; shard 1: Jodel, twin floatplane, cub/trunk25, metal/trunk0; shard 2:
-// metal Cessna, Super Petrel, jodel/trunk0, metal/trunk25. Every check prints once, in its shard; no check changed.
-// --write-ref runs unsharded (one file holds every row). Each build's own seconds are said with its name.
+// not a verdict). run_gates spawns it as `--shard=i/3` (tools/_shard.js); eighteen heavy jobs dealt round-robin, every
+// shard calling take() in the same order: each build's two halves (keys in L.BUILDS order; half a = 1-2, the table and
+// what it was built for; half b = 3-6, the trunk runs, reset and the water - the Super Petrel whole took 1117 s on the
+// box, 2054 s the six 3 at once in the cloud), then the six ensemble rows. Shard 0: Cub a, Jodel b, floats a, twin b,
+// cub/trunk0, jodel/trunk25; shard 1: Cub b, metal a, floats b, Petrel a, cub/trunk25, metal/trunk0; shard 2: Jodel a,
+// metal b, twin a, Petrel b, jodel/trunk0, metal/trunk25. Every check prints once, in its shard; no check changed.
+// --write-ref runs unsharded (one file holds every row). Each half's own seconds are said with its build's name.
 'use strict';
 const path = require('path');
 const argv = process.argv.slice(2);
@@ -66,8 +68,12 @@ const SH = require('./_shard.js');   // (REDS 13 Dec: three shards - the header)
 
 // ---- a child: one build's numbers, JSON on its last line ----
 if (argv[0] === '--build') {
-  const k = argv[1], C = L.core(), out = { key: k };
+  // (REDS 13 Dec: `--part a` = 1-2, the table and what it was built for; `--part b` = 3-6, the trunk runs, reset and the
+  // water; no --part = both. Each half is its own heavy job - the Super Petrel whole took 1117 s, past half the wall alone)
+  const ip = argv.indexOf('--part'), part = ip >= 0 ? argv[ip + 1] : 'ab', A = part.includes('a'), B = part.includes('b');
+  const k = argv[1], C = L.core(), out = { key: k, part };
   const def = L.defOf(k), g = def.params.gen, Vs = g.Vs;
+  if (A) {
   out.table = { n: def.beams.length, noA: def.beams.filter(b => !(b.A > 0)).length, noMat: def.beams.filter(b => !b.mat || !C.GEN_CRASH[b.mat]).length,
     mats: [...new Set(def.beams.map(b => b.mat))] };
   // (each under the PROBE: nothing yields and every member's peak force over its yield is read per substep - the very
@@ -88,7 +94,8 @@ if (argv[0] === '--build') {
     return { sink, yields: yld(rp.peak), crashed: rp.dmg.crashed, nz: rp.gMax, peak: rp.peak, finite: rp.finite }; });
   const ciP = L.circuit(k, { probe: true });
   out.circuit = { outcome: ciP.outcome, t: ciP.t, yields: yld(ciP.peak), crashed: ciP.dmg.crashed, nzMax: ciP.nzMax, peak: ciP.peak, finite: ciP.finite };
-  if (!/floats/i.test(k)) {
+  }   // (part a)
+  if (B && !/floats/i.test(k)) {
     const KE = r => r.trace.reduce((m, x) => Math.max(m, x.ke || 0), 0);
     const tx = L.atTrunk(k, { D: 4, V: 3, thr: 0, secs: 8 });
     out.taxi = { dmg: tx.dmg, reach: tx.reach, end: tx.end, finite: tx.finite, eng: tx.eng,
@@ -107,7 +114,7 @@ if (argv[0] === '--build') {
                         ['SEVERE: 180 km/h, 10 m/s, 60 deg nose-in', { V: 180 / 3.6, sink: 10, pitch: 60, severe: true }, 'wet']],
                   twinFloats: [['a float nose-in (90 km/h, 5 m/s, 20 deg)', { V: 90 / 3.6, sink: 5, pitch: 20 }, 'floats'],
                                ['SEVERE: 150 km/h, 10 m/s, 60 deg nose-in', { V: 150 / 3.6, sink: 10, pitch: 60, severe: true }, 'floats']] };
-  if (WATER[k]) out.water = WATER[k].map(([lab, o, kind]) => {
+  if (B && WATER[k]) out.water =WATER[k].map(([lab, o, kind]) => {
     if (kind === 'wet' && !(C.HYDRO && typeof C.HYDRO.wetBuild === 'function')) return { lab, skip: true };
     const r = L.waterCase(k, Object.assign({ secs: 4 }, o)), p = L.waterCase(k, Object.assign({ secs: 4, probe: true }, o)).peak;
     return { lab, severe: !!o.severe, peak: p, dmg: r.dmg, holed: r.holed, slam: r.slamKPa, finite: r.finite, yieldedCls: r.yieldedCls };
@@ -124,20 +131,25 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
 (async () => {
   const { spawn } = require('child_process');
   if (SH.S && argv.includes('--write-ref')) { console.error('--write-ref runs unsharded (the reference file holds every row)'); process.exit(2); }
-  const all = Object.keys(L.BUILDS), keys = all.filter(() => SH.take()), t0 = Date.now();   // heavy jobs 1-6: the builds
-  const run = k => new Promise(res => {
-    const c = spawn(process.execPath, [__filename, '--build', k].concat(PHYS ? ['--physics'] : []), { stdio: ['ignore', 'pipe', 'pipe'] }), tk = Date.now();
+  const all = Object.keys(L.BUILDS), jobs = [], t0 = Date.now();
+  for (const k of all) for (const p of ['a', 'b']) if (SH.take()) jobs.push([k, p]);   // heavy jobs 1-12: each build's two halves
+  const keys = all.filter(k => jobs.some(j => j[0] === k));
+  const run = (k, p) => new Promise(res => {
+    const c = spawn(process.execPath, [__filename, '--build', k, '--part', p].concat(PHYS ? ['--physics'] : []), { stdio: ['ignore', 'pipe', 'pipe'] }), tk = Date.now();
     let so = '', se = ''; c.stdout.on('data', d => { so += d; }); c.stderr.on('data', d => { se += d; });
     c.on('close', () => { const l = so.split('\n').reverse().find(x => x.indexOf('RESULT ') === 0); const r = l ? JSON.parse(l.slice(7)) : { key: k, err: se.slice(-800) }; r.secs = (Date.now() - tk) / 1000; res(r); });
   });
   // at most 3 at once (each is one core)
-  const R = {}; const q = keys.slice();
-  await Promise.all([0, 1, 2].map(async () => { while (q.length) { const k = q.shift(); R[k] = await run(k); } }));
-  console.log('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + keys.length + (SH.S ? ' of ' + all.length : '') + ' builds' + SH.tag + '; ' + (PHYS ? 'the members\' physics limits (--physics)' : 'the certificate\'s limits (DMG-D2a, 66_gen_cert.js)') + ')');
+  const R = {}; const q = jobs.slice();
+  await Promise.all([0, 1, 2].map(async () => { while (q.length) { const [k, p] = q.shift(); R[k + ':' + p] = await run(k, p); } }));
+  console.log('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + jobs.length + (SH.S ? ' of ' + 2 * all.length : '') + ' build halves of ' + keys.length + ' builds' + SH.tag + '; ' + (PHYS ? 'the members\' physics limits (--physics)' : 'the certificate\'s limits (DMG-D2a, 66_gen_cert.js)') + ')');
   for (const k of keys) {
-    const r = R[k], lab = L.BUILDS[k].label;
-    console.log(lab + ' (' + r.secs.toFixed(0) + ' s):');
-    if (r.err) { yes(false, 'the child ran: ' + r.err); continue; }
+    const ra = R[k + ':a'], rb = R[k + ':b'], lab = L.BUILDS[k].label;
+    console.log(lab + ' (' + [ra && 'a ' + ra.secs.toFixed(0) + ' s', rb && 'b ' + rb.secs.toFixed(0) + ' s'].filter(Boolean).join(', ') + '):');
+    for (const [half, r] of [['a', ra], ['b', rb]]) {   // (each half where its shard ran it)
+    if (!r) continue;
+    if (r.err) { yes(false, 'the child ran (' + half + '): ' + r.err); continue; }
+    if (half === 'a') {
     console.log('1. the table');
     yes(r.table.noA === 0 && r.table.noMat === 0, r.table.n + ' members, every one with a section and a GEN_CRASH material (' + r.table.mats.join(', ') + ')');
     console.log('2. nothing yields in what it was built for (the margin: the worst member\'s peak force over its yield)');
@@ -147,6 +159,7 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
     else yes(r.pull.nzMax >= 3.8 && r.pull.yields === 0 && r.pull.finite, 'a flown pull from ' + r.pull.V0.toFixed(0) + ' m/s to ' + f2(r.pull.nzMax) + ' g (held ' + f2(r.pull.held) + ' s over 3.7): nothing yields; the worst member ' + pk(r.pull.peak));
     for (const d of r.drop) yes(d.yields === 0 && !d.crashed && d.finite, 'a drop at ' + f2(d.sink) + ' m/s (' + f2(d.sink / 0.3048) + ' ft/s' + (d === r.drop[0] ? ', FAR 23.473' : ', its cap') + '): ' + f2(d.nz) + ' g, nothing yields; the worst member ' + pk(d.peak));
     yes(r.circuit.yields === 0 && !r.circuit.crashed && r.circuit.finite, 'a circuit with the pilot (' + r.circuit.outcome + ', ' + r.circuit.t.toFixed(0) + ' s, ' + f2(r.circuit.nzMax) + ' g at the most): nothing yields; the worst member ' + pk(r.circuit.peak));
+    continue; }   // (half a)
     if (!r.taxi) { console.log('   (a floatplane: the trunk runs are the land builds\')'); continue; }
     console.log('3. a taxi into a trunk, a wingtip brush');
     const tx = r.taxi;
@@ -168,9 +181,10 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
     }
     console.log('5. reset heals');
     yes(r.reset.same && r.reset.crashedBefore, 'after a crash, reset() and the same taxi: the fresh sim\'s bits (' + r.reset.a + ' / ' + r.reset.b + ')');
+    }   // (the halves)
   }
   for (const k of keys) {
-    const r = R[k]; if (!r || !r.water) continue;
+    const r = R[k + ':b']; if (!r || r.err || !r.water) continue;
     console.log('6. the water - ' + L.BUILDS[k].label);
     for (const w of r.water) {
       if (w.skip) { console.log('  --    ' + w.lab + ': needs GEAR-WATER 2\'s wet body (32_hydro.js wetBuild), not in this core - skipped'); continue; }
@@ -192,7 +206,7 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
     const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tcens-')), te = Date.now();
     console.log('7. the 30 m/s crash as an ensemble of ' + N + ' (the start nudged by up to ' + L.ENS_AMP + ' m; a regression = the distribution moves, Mann-Whitney p < ' + L.ENS_P + ')');
     for (const k of ['cub', 'jodel', 'metal']) for (const id of ['trunk0', 'trunk25']) {
-      if (!SH.take()) continue;   // heavy jobs 7-12: the ensemble rows
+      if (!SH.take()) continue;   // heavy jobs 13-18: the ensemble rows
       let E; try { E = await L.ensemble(k, id, { n: N, jobs: 3, certDir }); } catch (e) { yes(false, k + ' ' + id + ': the ensemble ran - ' + e.message); continue; }
       const tag = k + '/' + id, M = E.members;
       out.rows[tag] = { stats: E.stats, members: M.map(m => ({ seed: m.seed, hash: m.hash, broken: m.broken, pieces: m.pieces, work: +m.work.toFixed(1), mountOff: m.mountOff, cowlOff: m.cowlOff })) };
