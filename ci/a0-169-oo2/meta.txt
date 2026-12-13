@@ -7,3 +7,4 @@ build: none (a built commit), worktree /workspace/wt-a0-169-oo (the same commit,
 cmd (k = 0 1 2 3, one at a time, each alone): cd flyDiy && timeout 2400 node --max-old-space-size=8192 tools/_openorder_check.js --shard=$k/4 --verbose > ../ci/a0-169-oo2/shard$k.log 2>&1
 shard 0 exit 1 (1113 s, 03:37:18)
 out: claude/ci-results-a0-169-oo2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+shard 1 exit 1 (1006 s, 03:54:06)
