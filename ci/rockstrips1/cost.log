@@ -1,0 +1,12 @@
+gen {"mode":"none","rocks":0,"sets":0,"cyl":0,"msPerStep":4.9237,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.003}
+gen {"mode":"far","rocks":107961,"sets":400,"cyl":323883,"msPerStep":3.9217,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.042}
+gen {"mode":"wings","rocks":114640,"sets":400,"cyl":343920,"msPerStep":9.9295,"along":23.4,"v":0,"hits":832575,"bad":false,"swapMs":0.067}
+gen {"mode":"none","rocks":0,"sets":0,"cyl":0,"msPerStep":6.1964,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0}
+gen {"mode":"far","rocks":107972,"sets":400,"cyl":323916,"msPerStep":6.0688,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.036}
+gen {"mode":"wings","rocks":114631,"sets":400,"cyl":343893,"msPerStep":14.7525,"along":19.1,"v":0,"hits":103952,"bad":false,"swapMs":0.062}
+gen {"mode":"none","rocks":0,"sets":0,"cyl":0,"msPerStep":3.6907,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.002}
+gen {"mode":"far","rocks":22525,"sets":400,"cyl":67575,"msPerStep":3.8398,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.023}
+gen {"mode":"wings","rocks":23894,"sets":400,"cyl":71682,"msPerStep":9.6328,"along":24.8,"v":0,"hits":427700,"bad":false,"swapMs":0.021}
+gen {"mode":"none","rocks":0,"sets":0,"cyl":0,"msPerStep":6.2123,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0}
+gen {"mode":"far","rocks":22540,"sets":400,"cyl":67620,"msPerStep":6.1398,"along":72.7,"v":9.3,"hits":0,"bad":false,"swapMs":0.058}
+gen {"mode":"wings","rocks":23885,"sets":400,"cyl":71655,"msPerStep":10.4694,"along":67.5,"v":7.5,"hits":13704,"bad":false,"swapMs":0.027}

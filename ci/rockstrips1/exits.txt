@@ -1,0 +1,4 @@
+rock_census.js --strips exit 0
+rock_contact_cost.js exit 0
+rock_contact_cost.js 60 exit 0
+rock_census.js exit 0

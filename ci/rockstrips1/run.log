@@ -1,0 +1,15 @@
+rockstrips1 on 6a5cb9b0f (no build)
+rock_census.js --strips exit 0
+rock_contact_cost.js exit 0
+rock_contact_cost.js 60 exit 0
+rock_census.js exit 0
+
+== strips.log: STRIPS / SUMMARY lines
+STRIPS {"cells":9159,"qualifying":63196,"inside":{"pavement":2,"stand":9,"way":2},"near":{"pavement":303,"stand":9,"way":5},"byField":{"HOME":0,"w3":13,"mn_strip":0,"nv_strip":0,"tw_ski":0,"w5":0,"w6":0,"w7":0,"w4":0,"w8":0,"w1":0,"w9":0,"w12":0,"w13":0,"w14":0,"w17":0},"ms":35584}
+
+== cost.log: STRIPS / SUMMARY lines
+
+== census.log: STRIPS / SUMMARY lines
+SUMMARY {"name":"HOME 13/31 parking stand","x":-152.07,"z":617.56,"centre":{"cx":-5,"cz":19,"qualifying":0,"cylinders":0,"ms":2.9720170000218786},"cells":543,"totals":[{"m":100,"qualifying":27,"cylinders":64},{"m":150,"qualifying":90,"cylinders":225},{"m":200,"qualifying":157,"cylinders":388},{"m":400,"qualifying":1087,"cylinders":2733}],"meanMs":2.8501278103128143,"p95Ms":5.480557999981102,"maxMs":7.184583999973256}
+SUMMARY {"name":"Densest shingle","x":-4336,"z":-4912,"centre":{"cx":-136,"cz":-154,"qualifying":91,"cylinders":279,"ms":2.8626819999772124},"cells":535,"totals":[{"m":100,"qualifying":548,"cylinders":1703},{"m":150,"qualifying":1218,"cylinders":3728},{"m":200,"qualifying":1526,"cylinders":4646},{"m":400,"qualifying":2926,"cylinders":8527}],"meanMs":1.3696903364482622,"p95Ms":4.811136999982409,"maxMs":5.651918999967165}
+SUMMARY {"name":"Densest subalpine","x":624,"z":-7888,"centre":{"cx":19,"cz":-247,"qualifying":184,"cylinders":516,"ms":6.4166909999912605},"cells":535,"totals":[{"m":100,"qualifying":4307,"cylinders":11830},{"m":150,"qualifying":8510,"cylinders":23508},{"m":200,"qualifying":14331,"cylinders":39678},{"m":400,"qualifying":43767,"cylinders":121326}],"meanMs":3.8439224093450695,"p95Ms":6.160739000013564,"maxMs":9.745150999980979}
