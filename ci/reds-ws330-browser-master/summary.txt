@@ -1,0 +1,14 @@
+CARDS PASS
+DMGCERTCOST FAIL  FAIL 1. 24.9 s in node (ceiling 18 s; the uncut 26.9 s; the target ~5 s: 19.9 s over) - static 2.7, settle 2.7, drop 1.0, dropLevel 0.5, dropOne 0.8, drop473 0.5, taxiRough 11.4, ground 0.7, flown 1.5, flownElev 1.3, flownRud 0.5, flownElevF 1.2
+    GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+    FAIL 1. 24.9 s in node (ceiling 18 s; the uncut 26.9 s; the target ~5 s: 19.9 s over) - static 2.7, settle 2.7, drop 1.0, dropLevel 0.5, dropOne 0.8, drop473 0.5, taxiRough 11.4, ground 0.7, flown 1.5, flownElev 1.3, flownRud 0.5, flownElevF 1.2
+    FAIL 1. 42.0 s in node (ceiling 32 s; the uncut 60.4 s; the target ~5 s: 37.0 s over) - static 3.3, settle 4.7, drop 2.5, dropLevel 1.2, dropOne 1.1, drop473 1.3, taxiRough 19.1, ground 0.4, flown 2.3, flownElev 2.3, flownRud 1.3, flownElevF 2.6
+    FAIL 1. 51.8 s in node (ceiling 30 s; the uncut 66.1 s; the target ~5 s: 46.8 s over) - static 3.1, settle 5.4, drop 2.5, dropNoseUp 2.1, dropOne 1.6, drop473 1.7, taxiRough 23.7, ground 1.0, flown 2.8, flownElev 3.1, flownRud 1.3, flownElevF 3.3
+    FAIL 1. 76.7 s in node (ceiling 42 s; the uncut 135.1 s; the target ~5 s: 71.7 s over) - static 3.1, settle 12.7, drop 5.4, bow 3.8, dropStep 5.6, dropOne 3.8, dropDriftR 4.3, dropDriftL 4.1, drop473 5.0, wWeave 13.9, ground 0.8, flown 2.8, flownElev 4.4, flownRud 2.0, flownElevF 5.0
+    FAIL 1. 54.6 s in node (ceiling 48 s; the uncut 84.6 s; the target ~5 s: 49.6 s over) - static 7.9, settle 7.5, drop 3.1, bow 1.6, dropStep 2.4, dropOne 2.5, dropDriftR 3.2, dropDriftL 3.2, drop473 4.3, wWeave 9.7, ground 0.7, flown 2.5, flownElev 2.1, flownRud 1.2, flownElevF 2.6
+    FAIL 1. 139.5 s in node (ceiling 70 s; the uncut 216.0 s; the target ~5 s: 134.5 s over) - static 19.7, settle 15.9, drop 9.1, bow 5.7, dropStep 6.9, dropOne 7.4, dropDriftR 7.2, dropDriftL 8.1, drop473 7.1, wWeave 19.5, ground 6.6, flown 8.7, flownElev 6.3, flownRud 3.9, flownElevF 7.3
+    GATE DMGCERTCOST: FAIL
+DMGDETERMINISM NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+DMGGLASS PASS
+
+Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root)
