@@ -2966,7 +2966,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // lift ends, the centre, and none further apart than GAP). Colours, marks and edges are per pixel off aPav (linear across),
   // so they do not change. Looked at again when the eye has moved `move` metres. The wheels read terrainH, never a mesh.
   // Graphics > terrain > 'far strips and roads' (pavlod): 'full' puts the full index back.
-  const ROADLOD = { near: 450, move: 40, every: 250, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
+  // UNDER THE FAR-STRIP LAW (A0 12 Dec, after Pacific's hotfix 168): the roads ride the strips' row - 'full' none, 'coarse' past
+  // `near` (450 m), 'auto' (the default) past `auto` x the view's factor (render_world STRIPLOD.k: further in a narrower view or
+  // a taller canvas, never nearer); `auto` stands at 450 m until the pixel test (old against new from the ground, 300 m and 1 km
+  // up, HOME and a town) says otherwise. `dist`: the distance the last compose used
+  const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 250, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
   function roadLod(THREE, g) {
     const G = g.userData.pavGrids; if (!G || !g.index) return null;
     const I = g.index.array, P = g.attributes.position.array, A = g.attributes.aPav.array, ch = [], far = [];
@@ -2992,18 +2996,19 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     return L;
   }
   let roadLodT = -1e9;
-  function roadLodTick(eye, on) {
+  function roadLodTick(eye, on, dist) {
     if (!ROADLOD.set.size) return;
+    const D = dist > 0 ? dist : ROADLOD.near, moved = Math.abs(D - ROADLOD.dist) > 1;
     const now = performance.now(); if (now - roadLodT < ROADLOD.every) return; roadLodT = now;
     for (const L of ROADLOD.set) {
       if (!on) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } continue; }
-      if (L.on && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
+      if (L.on && !moved && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
       // THE LAYOUT: every chunk's far triangles in their own place, the near chunks' full triangles after them. A chunk that comes near
       // has its far place zeroed (no triangle), one that leaves has it back - so a move sends those places and the near part alone
       // (the far roads, ~10 MB, stay on the card), and nothing at all when no chunk changed side
       L.x = eye.x; L.y = eye.y; L.z = eye.z;
       const flip = []; let n = 0;
-      for (const c of L.ch) { const v = Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < ROADLOD.near; if (v !== c.n) { c.n = v; flip.push(c); } if (v) n += c.e - c.s; }
+      for (const c of L.ch) { const v = Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < D; if (v !== c.n) { c.n = v; flip.push(c); } if (v) n += c.e - c.s; }
       const F = L.far.length, all = !L.attr || L.attr.array.length < F + n;
       if (all) { L.attr = new L.THREE.BufferAttribute(new Uint32Array(F + Math.max(ROADLOD.room, Math.ceil(n * 1.5))), 1); if (L.THREE.DynamicDrawUsage) L.attr.setUsage(L.THREE.DynamicDrawUsage); L.attr.array.set(L.far); }
       const O = L.attr.array, send = (at, k) => { if (!all && k && L.attr.addUpdateRange) L.attr.addUpdateRange(at, k); ROADLOD.sent += k; };
@@ -3012,6 +3017,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
       ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3; ROADLOD.ms = Math.max(ROADLOD.ms, performance.now() - now);
     }
+    if (on) ROADLOD.dist = D;
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
