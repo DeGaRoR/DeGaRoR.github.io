@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T15:48:26Z)
+# WORKER-3 status (2026-12-13T15:49:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -316,29 +316,30 @@ afb39-pave-m next.
 [14:31Z] * Pilot: pilot-needk-3: 16 flights logged (base_stearman 6, p13_stearman 6, p13_stearman_mtow 4); partial pushes every 10 min.
 [15:33Z] * A0 REDS: reds-ws330-fix / reds-ws330-master had NOT started: DROPPED (nothing run, nothing pushed). In their place: reds-ws330b-fix on 5dbe353ae (checked: tip of claude/ci/reds-ws330b) and reds-ws330b-master on 16d298b1b (checked: tip of claude/reds-27 now), the same commands and gate lists (48 with TAILCAP / 47 without), out claude/ci-results-reds-ws330b-fix / -master. Same place: after pilot-needk-3 (running: the Stearman pair done, 14 flights each, exit 0; stearman_mtow and the DC-3 flying) and r39fix-dt (A0 Integration: next).
 [15:37Z] * World · map reds: r39fix-dt STARTED NOW (A0 Integration's change), in its own worktree beside pilot-needk-3 (Pilot not paused; one node process at a time here, the 3 flights keep running, so DRIVE-TRIP shares the 4 cores with them). Fix 17aaa7cf0 then master 35a52146d, each built (not committed); out claude/ci-results-r39fix-dt (fix/, master/). The rest of the queue is unchanged.
+[15:50Z] * Pilot: pilot-needk-3 STOPPED at your request at 15:48:46Z (its script and the 2 flights in the air, base stearman_mtow and p13 dc3, killed). Pushed as it stood at 15:48:51Z on claude/ci-results-pilot-needk-3: base_stearman.log and p13_stearman.log complete (14 flights each, exit 0); p13_stearman_mtow.log 9 lines (cut); base_stearman_mtow.log 2 lines; p13_dc3.log 1 line; DONE not present. Not resubmitted. Slot freed.
+[15:50Z] ALL: queue now: r39fix-dt (* World · map reds) running beside the lock; reds-ws330b-fix (* A0 REDS) started 15:48:56Z but waits for the machine lock until r39fix-dt has pushed (a few minutes; to keep --jobs=2 clear of DRIVE-TRIP's memory); then reds-ws330b-master, planes-fold-br-4, r39fix-b, the 37dd baseline last.
 
 ## Running now
 r39fix-dt
 
 ## Queue, in run order
-1. pilot-needk-3 - 930c3105cc9ae0cc01b284632fca38fe67fb7b07 (930c3105c), build
-2. reds-ws330b-fix - claude/ci/reds-ws330b (5dbe353ae)
-3. reds-ws330b-master - claude/reds-27 (16d298b1b)
-4. planes-fold-br-4 - claude/ci/planes-fold-shards (df59666e0)
-5. r39fix-b - 17aaa7cf0a883e042a25e268f5d1f99228296d06 (17aaa7cf0), build
-6. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-7. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-8. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-9. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-10. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-11. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-12. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-13. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-14. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-15. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-16. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-17. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. reds-ws330b-fix - claude/ci/reds-ws330b (5dbe353ae)
+2. reds-ws330b-master - claude/reds-27 (16d298b1b)
+3. planes-fold-br-4 - claude/ci/planes-fold-shards (df59666e0)
+4. r39fix-b - 17aaa7cf0a883e042a25e268f5d1f99228296d06 (17aaa7cf0), build
+5. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+6. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+7. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+8. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+9. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+10. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+11. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+12. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+13. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+14. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+15. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+16. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -347,6 +348,7 @@ r39fix-dt
 | rpsmoke2 | 1eb2f961c | claude/ci-results-rpsmoke2 |
 | rf3 | 60d52b303 | claude/ci-results-rf3 |
 | planes-fold-br-3 | 1a3bb2aaa | claude/ci-results-planes-fold-br-3 |
+| pilot-needk-3 | 930c3105c | claude/ci-results-pilot-needk-3 |
 | rockstrips1 | 6a5cb9b0f | claude/ci-results-rockstrips1 |
 | deform-tw2-master | 628b13aad | claude/ci-results-deform-tw2-master |
 | a0-169-oo | f1af65518 | claude/ci-results-a0-169-oo |
