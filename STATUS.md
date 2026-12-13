@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 16:56Z
+# WORKER-2 status, 2026-12-13 16:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -28,7 +28,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - deform-tw2-browser-fix and -master DONE (Chrome for Testing 158.0.8127.88): DMGDETERMINISM NO VERDICT on both (ETIMEDOUT 1800 s, 5 ok 0 FAIL before the cut); DMGCERTCOST FAIL 5 both; CARDS FAIL 1 both; DMGGLASS PASS both
 - rockhit1 DONE (World · rocks & ground): built 3990b3f1e; gates FAIL COVER, COVERGROW, ROCKMAP, OBSTACLE, HITBOX, TAXICLEAR, UNIFY, DRIVE-TRIP (TEE), PILOTMATRIX (6 regressed); TREECRASH NO VERDICT (ETIMEDOUT); 7 PASS; strips, cost, 4 censuses done, compares: only memory moved
 - planes-fold-ms-3 DROPPED (never started; replaced by planes-fold-ms-4)
-- planes-fold-ms-4 (Planes): _dmg_upload_check.js then _treecrash_check.js directly with node (no cap) on 35a52146d, queued 12:45Z after pilot-needk-2 starts
+- planes-fold-ms-4 DONE (Planes): GATE DMGUPLOAD: PASS; GATE TREECRASH: FAIL (3 rows: the load test, cub/trunk25 and metal/trunk0 against the reference), both run to their verdict (no cap)
 - piers-cityhost DONE (World · piers): GATE CITYHOST: PASS on branch 15d2e390c and PASS on master 628b13aad, no FAIL row
 - pilot-needk-2 STOPPED at Pilot's request 16:10Z (131 min, no DONE): logs pushed as they stood (base_jodel, p13_jodel, p13_jodel_mtow)
 - reds-28-uismoke, reds-35a5-uismoke, reds-ws330-browser-fix, reds-ws330-browser-master (A0 REDS): queued 12:57Z after planes-fold-ms-4, in that order; Chromium version in each summary.txt
