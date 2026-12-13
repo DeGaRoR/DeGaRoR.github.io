@@ -947,3 +947,23 @@ GATE TREECRASH: FAIL
 SHARD 2/3: 8 of 24 heavy jobs
 (exit code 1)
 [run_gates] 44/62 jobs done · running DMGTYRE 10 s
+[run_gates] 44/62 jobs done · running DMGTYRE 40 s
+[run_gates] 44/62 jobs done · running DMGTYRE 70 s
+[run_gates] 44/62 jobs done · running DMGTYRE 100 s
+[run_gates] 44/62 jobs done · running DMGTYRE 130 s
+[run_gates] 44/62 jobs done · running DMGTYRE 160 s
+[run_gates] 44/62 jobs done · running DMGTYRE 190 s
+[run_gates] 45/62 jobs done · running DMGFPS 1 s
+[run_gates] 45/62 jobs done · running DMGFPS 31 s
+[run_gates] 45/62 jobs done · running DMGFPS 61 s
+[run_gates] 45/62 jobs done · running DMGFPS 91 s
+[run_gates] 45/62 jobs done · running DMGFPS 121 s
+[run_gates] 45/62 jobs done · running DMGFPS 151 s
+[run_gates] 46/62 jobs done · running DMGSETTLE 23 s
+[run_gates] 46/62 jobs done · running DMGSETTLE 53 s
+[run_gates] 46/62 jobs done · running DMGSETTLE 83 s
+[run_gates] 47/62 jobs done · running DMGUPLOAD/0 24 s
+[run_gates] 47/62 jobs done · running DMGUPLOAD/0 54 s
+[run_gates] 47/62 jobs done · running DMGUPLOAD/0 84 s
+[run_gates] 47/62 jobs done · running DMGUPLOAD/0 114 s
+[run_gates] 47/62 jobs done · running DMGUPLOAD/0 144 s
