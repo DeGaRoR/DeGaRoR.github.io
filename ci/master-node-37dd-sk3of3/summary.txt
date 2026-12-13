@@ -47,7 +47,7 @@ DMGINTEGRITY PASS
 DMGNOSE PASS
 DMGPAGEW NO VERDICT (no GATE line in log: still running)
 DMGSCAR NO VERDICT (no GATE line in log: still running)
-DMGSKIN NO VERDICT (no GATE line in log: still running)
+DMGSKIN PASS
 DMGUPLOAD NO VERDICT (no GATE line in log: still running)
 DMGWRECK NO VERDICT (no GATE line in log: still running)
 DRAGROWS NO VERDICT (no GATE line in log: still running)
