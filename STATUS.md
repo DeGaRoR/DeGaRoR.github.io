@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-13 23:08Z
+# WORKER-2 status, 2026-12-13 23:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-173-fc**, started 21:47Z: FRAMECOST:; CITYHOST:
+- **a0-173-fc**, started 21:47Z: FRAMECOST:; CITYHOST:; HOUSEWORKER:
 - **pilot-needk-6**, started 22:00Z
 - **planes-fold-bs-2**, started 23:07Z: running since 23:08:00Z
 
@@ -58,6 +58,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-173-fc HOUSEWORKER master | 23:20 | stopped |  |
 | planes-fold-bs-1 | 23:07 | dropped |  |
 | pilot-needk-5 | 22:00 | end | note (WORKER-2, 2026-12-13T22:01:17Z): the 5400 s cap stopped the script at 22:00:34Z, but base_pc6_mtow's flight (under 'timeout', its own process group) kept flying until I stopped it at 22:01Z; it had written 0 flight lines. The cap script now stops every descendant (tested). |
 | r39fix-a2 | 20:30 | end |  |
