@@ -13,8 +13,8 @@ master  GATE SIMWORKER-PLACE: FAIL (12)
 master  GATE SIMWORKER-FLOAT: PASS
 172b    GATE STORAGE: PASS
 master  GATE STORAGE: PASS
-172b    NO VERDICT WINCH (no GATE line)
-master  NO VERDICT WINCH (no GATE line)
+172b    GATE WINCH: PASS
+master  GATE WINCH: PASS
 
 == LINEUP: 172b 'GATE LINEUP: FAIL (6)' / master 'GATE LINEUP: FAIL (6)' - FAIL rows by check name (numbers masked)
   only on 172b:
