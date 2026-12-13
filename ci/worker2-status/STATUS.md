@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-13 01:38Z
+# WORKER-2 status, 2026-12-13 02:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **tailmsg-1**, started 02:36Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -12,17 +13,20 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - garage-instant-sit-4, garage-open-order-red: CANCELLED by Garage before they started (instant-sit-4 was held, nothing run)
 - fleet-page-1b, fleet-stand-2, fleet-save-2, fleet-cards-4, fleet-glass-roles: WITHDRAWN by Planes · fleet fixes, none had started.
 - CORRECTION fleet-page-1: it HAD started at 12:34Z (my 14:40Z note was wrong). It hung after 12:43Z ("offered:caravan press Generate: ok", no page_card.json); killed at 15:11Z and pushed as NO VERDICT
-- PAUSED (kept, restartable): bench-sweep, float-listed, petrel-load-7, petrel-nominal, reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2, refusals
+- PAUSED (kept, restartable): reds-21-derived, reds-bootlift, reds-certkeys-7dec, reds-d56-2, reds-jp-cap, reds-page-2
+- WITHDRAWN by Planes · seaplanes (13 Dec): bench-sweep, float-listed, petrel-load-7, petrel-nominal, refusals
 - master-node-37dd-sk2of3 DONE 22:42Z: 151 gates = 128 PASS, 20 FAIL, 3 THREW (DERIVED, TOW: cut at run_gates 30 min; REFBLOCK: TypeError); 19 SKIPPED-BROWSER. reds-sat-edges and reds-24-cards done.
 - rw3 (World): queued after master-node-37dd-sk2of3 (jobs in the order received); STRIPWORKER,GFX,COMMITHYGIENE + a lone re-run of a STRIPWORKER child with no CHILD line
 - plaintufts7 DONE (claude/ci-results-plaintufts7): built d82de8db5; 15 gates PASS; part 3 re-run 23:01-23:15Z after a failed first try (cgroup path changed by the box restart): 4 censuses exit 0, no OOM; both compares exit 0, only memory moved
 - garage-tip-row-4 DONE (Garage): all 9 gates PASS on 84e147908
 - garage-pusher-master DONE (Garage): on master 37dd63efe the pusherLight (row 21) reload moves its key 87529b30 -> 998fe71f (outdated: the engine or the propeller changed); the mosquito (row 18) control stays 7a46f1c7; all 5 steps exit 0
 - reds-tiprow-keys DONE (A0 REDS): KEYS tiprow: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft, file absent at 37dd63efe); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7; CERTKEYS DONE, exit 0
+- tailmsg-1 then tailmsg-master (Planes · seaplanes): 6 gates --jobs=2 on 869eace98, then on master 628b13aad; queued 02:36Z
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | tailmsg-master | 628b13aad |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
