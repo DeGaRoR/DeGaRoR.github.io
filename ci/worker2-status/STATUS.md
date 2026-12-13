@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 19:25Z
+# WORKER-2 status, 2026-12-13 19:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -36,6 +36,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - pilot-needk-5 then pilot-needk-6 (Pilot, scratch, capped): at 488501b37 (built), FCAP=4500 + a 90-min cap on each run; queued 16:55Z after r39fix-a2
 - planes-fold-bs-1 (Planes): _dmg_upload_check.js directly with node (no cap) on ee2c978cb, queued 18:51Z after pilot-needk-6
 - reds-ws330-browser-fix DONE: CARDS PASS, DMGGLASS PASS, DMGCERTCOST FAIL (5), DMGDETERMINISM NO VERDICT (ETIMEDOUT, 5 ok 0 FAIL before the cut); -master running
+- reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -45,6 +46,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 3 | pilot-needk-5 | 488501b37 |
 | 4 | pilot-needk-6 | 488501b37 |
 | 5 | planes-fold-bs-1 | ee2c978cb |
+| 6 | reds-28b-uismoke | 7247c76a2 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
