@@ -57,7 +57,16 @@ const PAGE = `(() => { if (window.__RP) return 1; const R = FLYDIY_RENDERER, gl 
       const u = new Uint8Array(await (await c.convertToBlob({ type: 'image/png' })).arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); } }; return 1; })()`;
 const BIG = 1e6;
 (async () => {
-  const rig = await require(path.join(REPO, 'flyDiy/tools/page_rig.js')).start({ size: opt('size', '5120x1440'), cap: CAP, headed: !SOFT, needGpu: !SOFT, soft: SOFT, repo: REPO, name: 'roadpix', q: 'gfx=gamer',
+  // (rpsmoke 13 Dec, WORKER-3: 'Chrome never opened its debugging port') the cloud worker runs as root in a container: Chrome
+  // needs --no-sandbox there, and CHROME may name Playwright's folder rather than the binary. No change on the box (Windows).
+  const pwChrome = d => { try { if (!fs.statSync(d).isDirectory()) return d; } catch (e) { return null; }
+    const c = [path.join(d, 'chrome-linux', 'chrome'), path.join(d, 'chrome-linux64', 'chrome')].concat(fs.readdirSync(d).filter(n => /^chromium/.test(n)).sort().reverse()
+      .map(n => path.join(d, n, 'chrome-linux', 'chrome'))); return c.find(p => fs.existsSync(p)) || null; };
+  if (process.env.CHROME) { const c = pwChrome(process.env.CHROME); if (c) process.env.CHROME = c; }
+  else if (fs.existsSync('/opt/pw-browsers')) { const c = pwChrome('/opt/pw-browsers'); if (c) process.env.CHROME = c; }
+  const CLOUD_ARGS = process.getuid && process.getuid() === 0 ? ['--no-sandbox', '--disable-dev-shm-usage'] : [];
+  log('chrome ' + (process.env.CHROME || '(page_rig default)') + (CLOUD_ARGS.length ? ' ' + CLOUD_ARGS.join(' ') : ''));
+  const rig = await require(path.join(REPO, 'flyDiy/tools/page_rig.js')).start({ args: CLOUD_ARGS, size: opt('size', '5120x1440'), cap: CAP, headed: !SOFT, needGpu: !SOFT, soft: SOFT, repo: REPO, name: 'roadpix', q: 'gfx=gamer',
     seed: { 'flydiy.wip': fs.readFileSync(path.join(REPO, 'flyDiy/builds/cessna172r_2026-11-08.json'), 'utf8') } });
   let bad = 0;
   try {
