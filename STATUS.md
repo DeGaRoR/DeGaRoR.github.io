@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-13 07:22Z
+# WORKER-2 status, 2026-12-13 07:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-170**, started 05:28Z: PART 1 branch dbd9cc3d6 (EXIT 1):; PART 1 master ec985f9ae (EXIT 1):; PART 1 FAIL rows by check name, numbers masked (< master only, > branch only; 'same' = the same FAIL rows both sides):; PART 2 FRAMECOST alone: waiting for the queue's running job to end (the queue is held) 2026-12-13T05:33:25Z
 - **reds-25-uismoke**, started 07:22Z
 
 ## Waiting beside the queue (side worktrees)
@@ -40,6 +39,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | job | ended | how | summary |
 |---|---|---|---|
 | rockhit1-part1 | 06:26 | end |  |
+| a0-170 | 07:43 | end | PART 1 branch dbd9cc3d6 (EXIT 1):; PART 1 master ec985f9ae (EXIT 1):; PART 1 FAIL rows by check name, numbers masked (< master only, > branch only; 'same' = the same FAIL rows both sides):; PART 2 FRAMECOST alone: waiting for the queue's running job to end (the queue is held) 2026-12-13T05:33:25Z; PART 2 rows diff (rows.diff.txt; < master ec985f9ae, > branch dbd9cc3d6; every row with its numbers):; PART 2 rows diff with numbers masked (rows that change pass/fail or wording):; PART 2 --compare (framecost.compare.txt, a = master, b = branch; EXIT 0): every count that differs:; FINISHED: both FRA |
 | tailmsg-master | 07:22 | end | ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; BENCH PASS; CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm); DESIGN PASS; FIN PASS; OPENORDER FAIL  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 3 shard(s): ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms] |
 | tailmsg-1 | 03:41 | end |  |
 | reds-tiprow-keys | 01:38 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
