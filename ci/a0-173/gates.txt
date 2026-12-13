@@ -27,3 +27,5 @@ BLDLIGHT branch (--jobs=2): exit 0, 6 s | BLDLIGHT PASS 6.2 s | GATE BLDLIGHT: P
 BLDLIGHT master (--jobs=2): exit 0, 7 s | BLDLIGHT PASS 6.4 s | GATE BLDLIGHT: PASS
 LODS branch (--jobs=2): exit 0, 49 s | LODS PASS 48.6 s | GATE LODS: PASS
 LODS master (--jobs=2): exit 0, 48 s | LODS PASS 48.8 s | GATE LODS: PASS
+MATLIB branch (--jobs=2): exit 0, 44 s | MATLIB PASS 44.3 s | GATE MATLIB: PASS
+MATLIB master (--jobs=2): exit 0, 44 s | MATLIB PASS 43.5 s | GATE MATLIB: PASS
