@@ -19,6 +19,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - plaintufts7 DONE (claude/ci-results-plaintufts7): built d82de8db5; 15 gates PASS; part 3 re-run 23:01-23:15Z after a failed first try (cgroup path changed by the box restart): 4 censuses exit 0, no OOM; both compares exit 0, only memory moved
 - garage-tip-row-4 DONE (Garage): all 9 gates PASS on 84e147908
 - garage-pusher-master (Garage): _tiprow_proof.js plane/reload 21 then 18 on master 37dd63efe, one at a time, queued 01:16Z
+- reds-tiprow-keys (A0 REDS): cert_keys_run.sh 37dd63efe tiprow=0a92fbefb from /workspace/ck at 0bbf58d32, waits for garage-pusher-master, then alone with the queue held
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
