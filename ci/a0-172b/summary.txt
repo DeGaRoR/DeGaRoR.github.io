@@ -17,6 +17,7 @@ master  GATE STORAGE: PASS
 master  GATE WINCH: PASS
 172b    GATE TOW: FAIL   (_tow_check.js --shard=0/3)
 172b    GATE TOW: PASS   (_tow_check.js --shard=1/3)
+172b    GATE TOW: PASS   (_tow_check.js --shard=2/3)
 
 == LINEUP: 172b 'GATE LINEUP: FAIL (6)' / master 'GATE LINEUP: FAIL (6)' - FAIL rows by check name (numbers masked)
   only on 172b:
@@ -61,3 +62,8 @@ SHARD 0/3: 2 of 5 heavy jobs
 ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1038 m left (compl
 GATE TOW: PASS
 SHARD 1/3: 2 of 5 heavy jobs
+
+== TOW shard 2/3 (172b): SHARD lines, FAIL rows, verdict (every row in tow_shard_2.log)
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 913 m in (399 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1303 m left (comp
+GATE TOW: PASS
+SHARD 2/3: 1 of 5 heavy jobs

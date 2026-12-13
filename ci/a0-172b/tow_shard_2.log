@@ -1,0 +1,5 @@
+##### 172b TOW shard 2/3 (alone): cd flyDiy && node --max-old-space-size=8192 tools/_tow_check.js --shard=2/3 (19:03:22)
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 913 m in (399 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1303 m left (completed)
+GATE TOW: PASS
+SHARD 2/3: 1 of 5 heavy jobs
+##### TOW shard 2 exit 0 (19:11:12)
