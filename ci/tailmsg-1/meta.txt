@@ -1,0 +1,10 @@
+job: tailmsg-1
+ref: 869eace98ac2f9f7ef4cb87d0a7471c5ed77c487
+sha: 869eace98ac2f9f7ef4cb87d0a7471c5ed77c487
+start: 2026-12-13T02:36:53Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --only=ARCHETYPES,OPENORDER,FIN,BENCH,CONTACT,DESIGN --jobs=2
+end: 2026-12-13T03:41:47Z
