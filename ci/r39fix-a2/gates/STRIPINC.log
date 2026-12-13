@@ -1,0 +1,8 @@
+=== STRIPINC ===
+GATE STRIPINC - build 711d0ca2fa09; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 26 strips stood in 19648 ms; the full repaint 81196 ms; 26 of 26 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 26510 ms; the full repaint 79041 ms; 26 of 26 strips the same
+GATE STRIPINC: PASS
+[run_gates] 2/7 jobs done · running CONTACT 702 s, PREMISES 4 s

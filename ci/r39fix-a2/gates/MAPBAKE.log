@@ -1,0 +1,112 @@
+=== MAPBAKE ===
+THE BYTES
+  ok   the picture re-bakes byte for byte (716581 B, media/map/jolene_map.bf910cae.png)
+  ok   the projection re-bakes byte for byte (media/map/jolene_proj.9e9ead42.json)
+  ok   map_pack.js names the picture by its content hash (bf910cae)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12090)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 391.7 x 12 m dirt, hdg 45.3 deg): 66 px for 32.6 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1400 x 150 m water, hdg 32.5 deg): 1588 px for 1458.3 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   the 32 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23)
+THE BUDGET
+  ok   the picture 700 KB <= 2048 KB
+  ok   the projection 113.8 KB <= 115 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.bf910cae.png, jolene_proj.9e9ead42.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 20 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (130 of 130, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (194 of 194, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  ok   its budget: 85.3 KB raw <= 86 KB, 23.0 KB gzipped <= 23 KB (sha8 7ff189fa)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(78.9 s)
+GATE MAPBAKE: PASS
+[run_gates] 1/7 jobs done · running STRIPINC 90 s, CONTACT 11 s
+[run_gates] 1/7 jobs done · running STRIPINC 120 s, CONTACT 41 s
+[run_gates] 1/7 jobs done · running STRIPINC 150 s, CONTACT 71 s
+[run_gates] 1/7 jobs done · running STRIPINC 180 s, CONTACT 101 s
+[run_gates] 1/7 jobs done · running STRIPINC 210 s, CONTACT 131 s
+[run_gates] 1/7 jobs done · running STRIPINC 240 s, CONTACT 161 s
+[run_gates] 1/7 jobs done · running STRIPINC 270 s, CONTACT 191 s
+[run_gates] 1/7 jobs done · running STRIPINC 300 s, CONTACT 221 s
+[run_gates] 1/7 jobs done · running STRIPINC 330 s, CONTACT 251 s
+[run_gates] 1/7 jobs done · running STRIPINC 360 s, CONTACT 281 s
+[run_gates] 1/7 jobs done · running STRIPINC 390 s, CONTACT 311 s
+[run_gates] 1/7 jobs done · running STRIPINC 420 s, CONTACT 341 s
+[run_gates] 1/7 jobs done · running STRIPINC 450 s, CONTACT 371 s
+[run_gates] 1/7 jobs done · running STRIPINC 480 s, CONTACT 401 s
+[run_gates] 1/7 jobs done · running STRIPINC 510 s, CONTACT 431 s
+[run_gates] 1/7 jobs done · running STRIPINC 541 s, CONTACT 461 s
+[run_gates] 1/7 jobs done · running STRIPINC 571 s, CONTACT 491 s
+[run_gates] 1/7 jobs done · running STRIPINC 601 s, CONTACT 521 s
+[run_gates] 1/7 jobs done · running STRIPINC 631 s, CONTACT 552 s
+[run_gates] 1/7 jobs done · running STRIPINC 661 s, CONTACT 582 s
+[run_gates] 1/7 jobs done · running STRIPINC 691 s, CONTACT 612 s
+[run_gates] 1/7 jobs done · running STRIPINC 721 s, CONTACT 642 s
+[run_gates] 1/7 jobs done · running STRIPINC 751 s, CONTACT 672 s

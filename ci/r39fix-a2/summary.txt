@@ -1,0 +1,16 @@
+CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+    FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43170, mean -0.3, p5 -10.1, p95 8 mm)
+    FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (867 of 234742 <= 749)
+    FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2196 of 162295 <= 1977)
+    FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 212923 <= 20)
+    FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+    GATE CONTACT: FAIL
+MAPBAKE PASS
+PAVEMENT PASS
+PREMISES PASS
+SCENERYED FAIL  GATE SCENERYED: FAIL (1)
+    GATE SCENERYED: FAIL (1)
+STRIPINC PASS
+TOWNKIT PASS
+each gate's own section of run.log is in gates/<GATE>.log (7 files)

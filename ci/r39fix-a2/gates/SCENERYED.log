@@ -1,0 +1,14 @@
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 272 ms; 25000 cover / surface / tree samples 296 ms (the walk 20476 ms); the drag's edit 213 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 172 ms, traffic changed 100 ms, a point dragged 52 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.4 ms (editor) vs 51 ms (editor + the composition a rebuild runs); road keys 65 ms for 130 roads
+     15 the user's scenery_user_jolene_afb39.json shipped: 130 roads in the save; the removals the save makes and the user has not confirmed (kept): m_turn_r39
+     16 the lone road's patch (the town off): 2905 -> 1990 chunks of 64 m (1.00 M fewer 2 m samples); 575 of 1215 segments lone
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 230 ms, with the town 4985 ms; load 327, select 32, roadDrag 277, areaDrag 246, siteDrag 300, objectDrag 0, traffic 256, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (9.7 s)
+  ! 20b ...and with Metlakatla put back under 2500 ms (4985 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+[run_gates] 5/7 jobs done · running TOWNKIT 49 s, PAVEMENT 4 s
