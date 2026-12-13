@@ -23,7 +23,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-tiprow-keys DONE (A0 REDS): KEYS tiprow: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft, file absent at 37dd63efe); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7; CERTKEYS DONE, exit 0
 - tailmsg-1 and tailmsg-master DONE: master 628b13aad has the same ARCHETYPES (4) and CONTACT (6) FAIL rows; OPENORDER: 3 FAIL rows on master, 9 on tail-msg-1 (6 only there: Piper Cub, Chinook, Stearman-alike, Ruckus Solo, Ruckus Back-Country, pusherLight); compare_with_tailmsg-1.txt on claude/ci-results-tailmsg-master
 - reds-25-uismoke then reds-628-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --jobs=1 --verbose on 43c0ada43, then master 628b13aad; queued 03:10Z behind tailmsg-master
-- a0-170 (A0 Assist, landing): part 1 done (9 gates the same both sides; UISMOKE FAIL both, stops after MAP); part 2 FRAMECOST alone since 07:22Z, branch then master, queue held
+- a0-170 DONE (A0 Assist): part 1 the 9 gates the same both sides (8 PASS; UISMOKE FAIL both, stops after MAP); FRAMECOST FAIL (18) both sides, the same 18 FAIL rows word for word, only the 2 timing ok rows differ; compare: only memory moved
 - deform-tw2-browser-fix then -master (A0 REDS for Deform): CARDS,DMGGLASS,DMGDETERMINISM,DMGCERTCOST --jobs=1 on 6c0519ecf, then 628b13aad; Chrome for Testing 158.0.8127.88; queued 05:35Z after reds-628-uismoke
 - rockhit1 (World · rocks & ground, WS-279): part 1 build in wt-m133 now, push claude/ci-results-rockhit1-built; parts 2-4 (17 gates, strips, cost, 4 censuses + 2 compares) queued on the built commit behind the earlier jobs
 
