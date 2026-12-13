@@ -1,0 +1,10 @@
+job a0-170b
+ref 3ae014ca2b3c234c586e18991db1752fec2b8d0c -> 3ae014ca2b3c234c586e18991db1752fec2b8d0c
+start 2026-12-13T08:53:07Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-170b
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/i0_a0-170b.shard.sh 0
+bash /tmp/claude-0/s/347597138356/scratchpad/q/i0_a0-170b.shard.sh 1
+bash /tmp/claude-0/s/347597138356/scratchpad/q/i0_a0-170b.shard.sh 2

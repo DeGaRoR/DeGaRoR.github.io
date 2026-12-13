@@ -1,0 +1,2 @@
+  alone: no node or chrome for 20 s (waited 20 s) before TOW shard 0/3 08:53:27
+TOW shard 0/3: exit 1, 529 s | GATE TOW: FAIL | SHARD 0/3: 2 of 5 heavy jobs

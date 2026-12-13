@@ -1,0 +1,7 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-13T08:53:07Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/i0_a0-170b.shard.sh 0
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+GATE TOW: FAIL
+
+# parsed table (ID STATUS | first failing line)
+TOW FAIL (direct)  | FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -
