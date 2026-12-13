@@ -1,0 +1,8 @@
+job: rf3
+ref: 60d52b303ade1424cfea90ded35d71b2b66ebf16
+sha: 60d52b303ade1424cfea90ded35d71b2b66ebf16
+start: 2026-12-13T09:54:18Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/rf3.sh
+out: claude/ci-results-rf3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
