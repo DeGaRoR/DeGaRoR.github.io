@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 20:30Z
+# WORKER-2 status, 2026-12-13 20:37Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -37,6 +37,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - planes-fold-bs-1 (Planes): _dmg_upload_check.js directly with node (no cap) on ee2c978cb, queued 18:51Z after pilot-needk-6
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
 - reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
+- deform-ws333-cards-card then -master (A0 REDS for Deform): CARDS --jobs=1 on 76b7d9967, then 35a52146d, queued 20:37Z after reds-28b-uismoke
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -44,6 +45,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 1 | pilot-needk-6 | 488501b37 |
 | 2 | planes-fold-bs-1 | ee2c978cb |
 | 3 | reds-28b-uismoke | 7247c76a2 |
+| 4 | deform-ws333-cards-card | 76b7d9967 |
+| 5 | deform-ws333-cards-master | 35a52146d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
