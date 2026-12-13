@@ -35,3 +35,11 @@ EVERY FAIL row (with its numbers):
          drawn.eng.hi.1: 0.7631 | 0.5591
          spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
 PASS rows: 17 13 6 97 61 50
+
+== shard 2/4: shard 2 exit 1 (963 s)
+GATE OPENORDER [shard 2/4]: 36 rows
+GATE OPENORDER: FAIL (1)
+SHARD 2/4: 1 of 4 heavy jobs
+EVERY FAIL row (with its numbers):
+  FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+PASS rows: 102 58 57 26 27 23 22 18
