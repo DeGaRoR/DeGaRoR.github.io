@@ -1,4 +1,15 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-13T11:22:23Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/j0_pilot-needk-1.run.sh
+pilot-needk-1 (Pilot): STOPPED at Pilot's request, 2026-12-13 16:10Z, NOT finished. Logs pushed as they stood.
+ref 930c3105c (SCRATCH); OUT=/tmp/needk1 PLANES=beaver_joined,beaver_tile,cub bash flyDiy/tools/_scratch_needk.sh
+History: ran 11:22Z-12:58Z, then FROZEN (SIGSTOP) from ~12:58Z while A0 Assist's a0-172 ran alone, then killed (SIGKILL) on Pilot's STOP. No run was resumed after the freeze.
+cub never started. base_beaver_tile.log is empty (its run had started, no row written).
 
-# parsed table (ID STATUS | first failing line)
+# result rows (JSON lines) per log
+TILE.log: 0 rows, cut (no exit line)
+base_beaver_joined.log: 14 rows, finished (exit 0)
+base_beaver_tile.log: 0 rows, cut (no exit line)
+p13_beaver_joined.log: 8 rows, cut (no exit line)
+p13_beaver_tile.log: 8 rows, cut (no exit line)
+
+# TILE.log
+tile: 965 kg 380 members, prop clearance 0.26336287172557804 | judge says design: pitch.sm=-0.267
+written

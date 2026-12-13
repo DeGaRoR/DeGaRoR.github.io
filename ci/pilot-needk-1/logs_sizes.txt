@@ -1,4 +1,9 @@
-106 /tmp/needk1/TILE.log
-3219 /tmp/needk1/base_beaver_joined.log
-2577 /tmp/needk1/p13_beaver_joined.log
-1710 /tmp/needk1/p13_beaver_tile.log
+-rw-r--r-- 1 root root  106 Dec 13 11:23 /tmp/needk1/TILE.log
+-rw-r--r-- 1 root root 4389 Dec 13 12:32 /tmp/needk1/base_beaver_joined.log
+-rw-r--r-- 1 root root    0 Dec 13 12:32 /tmp/needk1/base_beaver_tile.log
+-rw-r--r-- 1 root root 3160 Dec 13 12:32 /tmp/needk1/p13_beaver_joined.log
+-rw-r--r-- 1 root root 3231 Dec 13 12:43 /tmp/needk1/p13_beaver_tile.log
+
+/tmp/needk1/cores:
+total 5216
+-rw-r--r-- 1 root root 5339642 Dec 13 11:22 core_base.js
