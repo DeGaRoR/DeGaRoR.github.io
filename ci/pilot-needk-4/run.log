@@ -2,3 +2,10 @@
 tools/flight_core.js (5219.2 KB), index.html (20828.9 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f5387277d17f (490 named inputs), 2271 ms
 === build exit=0
 === CMD 2026-12-13T17:47:59Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/jn_needk.run.sh pilot-needk-4 /tmp/needk4 cub,cub_mtow
+script exit 0; DONE: yes
+base_cub.log: 14 JSON lines, exit 0
+base_cub_mtow.log: 14 JSON lines, exit 0
+p13_cub.log: 14 JSON lines, exit 0
+p13_cub_mtow.log: 14 JSON lines, exit 0
+run.log: 0 JSON lines, p13_cub_mtow.log: 14 JSON lines, exit 0
+=== CMD exit=0 2026-12-13T19:27:10Z

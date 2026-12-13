@@ -1,4 +1,9 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-13T17:47:59Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/jn_needk.run.sh pilot-needk-4 /tmp/needk4 cub,cub_mtow
+=== CMD exit=0 2026-12-13T19:27:10Z
 
-# parsed table (ID STATUS | first failing line)
+pilot-needk-4 (Pilot): claude/pilot-needk-cloud2 488501b37, built in the working tree (NOT committed), then OUT=/tmp/needk4 FCAP=4500 PLANES=cub,cub_mtow bash flyDiy/tools/_scratch_needk.sh as given (nproc-1 = 3 flight processes at a time, each killed at 4500 s); every .log copied here whole (one JSON line a flight; no verdict read; a log ending 'exit 124' was cut by FCAP).
+base_cub.log: 14 JSON lines, last line: exit 0
+base_cub_mtow.log: 14 JSON lines, last line: exit 0
+p13_cub.log: 14 JSON lines, last line: exit 0
+p13_cub_mtow.log: 14 JSON lines, last line: exit 0
+run.log: 0 JSON lines, last line: === CMD exit=0 2026-12-13T19:27:10Z
+DONE: yes
