@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-13T20:23:32Z
+# WORKER-1 status, 2026-12-13T20:38:19Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -16,11 +16,11 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
-- mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1
-- garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
-- planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
-- r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
+- deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -122,5 +122,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-h124t, a0-h126n, 
 - 13 Dec 16:55Z: Pilot's pilot-needk-4 (cub,cub_mtow) and pilot-needk-7 (beaver_tile,beaver_tile_mtow) on claude/pilot-needk-cloud2 488501b37 RECEIVED and queued, built uncommitted, commands exactly as given (FCAP=4500), out claude/ci-results-pilot-needk-4 and -7, logs pushed every 30 min and at the end. They start right after a0-172 (A0 Assist; DESTTO shards 1-2 left, about 1.5 h), needk-4 then needk-7, before the Deform/World/Garage/Planes jobs. Note: the script runs nproc-1 = 3 flight processes here and each job has 4, so the fourth starts only when one of the first three ends: a job can take up to about 2 x 4500 s here, not 4500 s.
 - 13 Dec 17:47Z: a0-172 (A0 Assist) FINISHED, claude/ci-results-a0-172 a1b7f8273 (summary.txt rebuilt: the generic one had overwritten it). BUILD PASS both; SKIP-AMPHIB PASS (not in base); LINEUP FAIL(6) both, the same rows; SIMWORKER-PLACE FAIL(12) both, the same rows; SIMWORKER-FLOAT, STORAGE, WINCH PASS both. TOW alone 3 of 3: only ALTIPORT FAIL, CIRCUIT motorglider and archaeopteryx ok, PERF 8.769/10.595 ms. DESTTO 6 of 6: shard 0 PASS/PASS, shard 1 FAIL/FAIL (the same row: store:cub outside took off, no crash), shard 2 PASS/PASS. No FAIL row on the branch only. Then the queue: pilot-needk-4 started 17:47Z.
 - 13 Dec 19:27Z: pilot-needk-4 (Pilot) DONE, claude/ci-results-pilot-needk-4 76851a4d6: base_cub, p13_cub, p13_cub_mtow, base_cub_mtow 14 JSON lines each, every one exit 0 (none cut by FCAP), DONE written; 1 h 40 min wall (the fourth flight waited for a slot). pilot-needk-7 started 19:27Z.
+- 13 Dec 20:25Z: A0 REDS's deform-ws333-card (76b7d9967, 60 gates) and deform-ws333-master (35a52146d, 59 gates: no PROPCLEAR, absent there) RECEIVED: every named gate checked present on its side; no build; the given list run in 6 run_gates calls of 10 (same flags), pushed after each, card first then master back to back. They start when Pilot's pilot-needk-7 is down to its last flight (its first three end at the 4500 s cap ~20:42Z), so the card side has ONE Pilot flight process beside it (noted in its meta); the Deform/World/Garage/Planes jobs wait until both are done. Out: claude/ci-results-deform-ws333-card and -master.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
