@@ -4,3 +4,6 @@ WORLDRENDER: branch exit 0, 10 s | WORLDRENDER PASS 9.7 s | GATE WORLDRENDER: PA
 MUDCOAT: branch exit 0, 9 s | MUDCOAT PASS 8.9 s | GATE MUDCOAT: PASS
 MUDDEPOSIT: branch exit 0, 80 s | MUDDEPOSIT PASS 80.2 s | GATE MUDDEPOSIT: PASS
 DEPOSITCOST: branch exit 0, 6 s | DEPOSITCOST PASS 5.4 s | GATE DEPOSITCOST: PASS
+FRAMECOST: branch exit 1, 296 s | FRAMECOST FAIL 296.8 s | GATE FRAMECOST: FAIL (20)
+master 37dd63efe96692bd189d68e2703d9680c03cead2 built in a side worktree (uncommitted): exit 0, 0 files changed, build id 3c47239a923d (branch build id 56f6ac2d96c9)
+FRAMECOST: master run STOPPED at 00:20Z (A0 Assist moved FRAMECOST and ROUNDTRIP to a0-167c-fc, strictly alone); the branch FRAMECOST above ran beside a FROZEN (SIGSTOP) master-node-37dd, so take a0-167c-fc's numbers

@@ -1,9 +1,49 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-12T23:43:20Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh HULL
+GATE HULL: PASS
+=== CMD 2026-12-12T23:44:37Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh PROGRAMS
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+=== CMD 2026-12-12T23:44:45Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh WORLDRENDER
+GATE WORLDRENDER: PASS
+=== CMD 2026-12-12T23:44:57Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh MUDCOAT
+GATE MUDCOAT: PASS
+=== CMD 2026-12-12T23:45:09Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh MUDDEPOSIT
+GATE MUDDEPOSIT: PASS
+=== CMD 2026-12-12T23:46:31Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh DEPOSITCOST
+GATE DEPOSITCOST: PASS
+=== CMD 2026-12-13T00:13:31Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/f0_a0-167c-c.gate.sh FRAMECOST
+GATE FRAMECOST
+  FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/tris.main rose 21913010 -> 26387506 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna stand/tris.main rose 22822489 -> 23795438 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/tris.main rose 22040785 -> 26512670 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (20)
+
+# parsed table (ID STATUS | first failing line)
 HULL PASS
 PROGRAMS PASS
 WORLDRENDER PASS
 MUDCOAT PASS
 MUDDEPOSIT PASS
 DEPOSITCOST PASS
+FRAMECOST FAIL (20) | FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
 BATTERY: PASS
 === CMD exit=0 2026-12-12T23:44:37Z
 BATTERY: PASS
@@ -16,3 +56,4 @@ BATTERY: PASS
 === CMD exit=0 2026-12-12T23:46:31Z
 BATTERY: PASS
 === CMD exit=0 2026-12-12T23:46:39Z
+BATTERY: FAIL — never deliver red.
