@@ -3,8 +3,8 @@ every gate run, each side (verdicts from GATE lines only). Each gate alone on th
 master  GATE BUILD: PASS
 172b    GATE SKIP-AMPHIB: PASS
 master  NO VERDICT SKIP-AMPHIB (no GATE line)
-172b    NO VERDICT LINEUP (no GATE line)
-master  NO VERDICT LINEUP (no GATE line)
+172b    GATE LINEUP: FAIL (6)
+master  GATE LINEUP: FAIL (6)
 172b    NO VERDICT SIMWORKER-PLACE (no GATE line)
 master  NO VERDICT SIMWORKER-PLACE (no GATE line)
 172b    NO VERDICT SIMWORKER-FLOAT (no GATE line)
