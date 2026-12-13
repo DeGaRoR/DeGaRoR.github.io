@@ -1,3 +1,4 @@
 step 1 city_cook.js --island jolene exit: 0 (23:54:08)
 step 1 git diff --stat exit: 0
 step 1 copy city_packs.json exit: 0
+step 2 gates exit: 0 (00:05:07)
