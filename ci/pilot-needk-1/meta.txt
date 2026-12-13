@@ -1,0 +1,8 @@
+job pilot-needk-1
+ref 930c3105cc9ae0cc01b284632fca38fe67fb7b07 -> 930c3105cc9ae0cc01b284632fca38fe67fb7b07
+start 2026-12-13T11:22:21Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-needk-1
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/j0_pilot-needk-1.run.sh
