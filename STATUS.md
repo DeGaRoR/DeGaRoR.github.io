@@ -3,6 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **deform-tw2-browser-master**, started 08:30Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -29,13 +30,12 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | deform-tw2-browser-master | 628b13aad |
-| 2 | rockhit1 | 3990b3f1e |
+| 1 | rockhit1 | 3990b3f1e |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| deform-tw2-browser-fix | 08:30 | end | CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:; DMGCERTCOST FAIL  FAIL 1. 19.2 s in node (ceiling 18 s; the uncut 22.9 s; the target ~5 s: 14.2 s over) - static 2.2, settle 2.6, drop 0.7, dropLevel 0.4, dropOne 0.4, drop473 0.5, taxiRough 8.3, ground 0.4, flown 0.9, flownElev 1.1, flownRud 0.7, flownElevF 0.9; DMGDETERMINISM NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; DMGGLASS PASS |
+| deform-tw2-browser-fix | 08:30 | end |  |
 | reds-628-uismoke | 07:43 | end |  |
 | reds-25-uismoke | 07:43 | end |  |
 | rockhit1-part1 | 06:26 | end |  |
