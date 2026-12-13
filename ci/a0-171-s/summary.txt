@@ -10,3 +10,7 @@ STRIPWORKER:
        CHILD load: PASS
        CHILD near: PASS
   FAIL/CHILD rows by check name (numbers masked): the same both sides
+PAVEXACT:
+  branch fb03a52e7: PASS
+     exit 0; rows: 0 ok, 0 FAIL, 0 CHILD; OOM kills during it: 0; MemAvailable start 15528 MiB, lowest 8875 MiB; cgroup peak 9902 MiB; ended 2026-12-13T17:55:05Z
+     every row (branch):
