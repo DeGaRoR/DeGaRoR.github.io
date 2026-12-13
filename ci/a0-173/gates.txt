@@ -23,3 +23,5 @@ COOKWAIT branch (--jobs=2): exit 0, 0 s | COOKWAIT PASS 0.0 s | GATE COOKWAIT: P
 COOKWAIT master (--jobs=2): exit 0, 0 s | COOKWAIT PASS 0.0 s | GATE COOKWAIT: PASS
 MAPBAKE branch (--jobs=2): exit 0, 39 s | MAPBAKE PASS 38.8 s | GATE MAPBAKE: PASS
 MAPBAKE master (--jobs=2): exit 0, 38 s | MAPBAKE PASS 38.2 s | GATE MAPBAKE: PASS
+BLDLIGHT branch (--jobs=2): exit 0, 6 s | BLDLIGHT PASS 6.2 s | GATE BLDLIGHT: PASS
+BLDLIGHT master (--jobs=2): exit 0, 7 s | BLDLIGHT PASS 6.4 s | GATE BLDLIGHT: PASS
