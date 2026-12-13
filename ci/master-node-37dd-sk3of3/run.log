@@ -286,3 +286,17 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
   --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
   162/162 checks
 GATE DMGDRIVE: PASS
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 236 s, 6377 MB
+  the page: {"br":103,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.2,"len":0.049,"rest":0.03,"tri":15410},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.2,"len":0.049,"rest":0.03,"tri":418},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.5,"len":0.048,"rest":0.029,"tri":4308},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-46,"len":0.035,"rest":0.021,"tri":1594},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.4,"len":0.019,"rest":0.01,"tri":922},{"rec":11,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-50,"len":0.04,"rest":0.026,"tri":902}]}
+  the cut-through at the end: {"recs":50,"copies":10995,"clipped":9430,"meshes":51,"bad":0,"built":59,"refills":582}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":0,"why":{"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0},"cageMs":526.4,"cageMax":4.8,"secs":7,"win":2}
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
+GATE DMGPAGEW: FAIL
+(exit code 1)
+=== DMGWRECK ===
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  153/153 checks
+GATE DMGWRECK: PASS

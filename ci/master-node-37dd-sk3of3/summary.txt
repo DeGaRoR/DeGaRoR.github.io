@@ -45,11 +45,12 @@ DMGFLOATTO NO VERDICT (no GATE line in log: still running)
 DMGHEAL NO VERDICT (no GATE line in log: still running)
 DMGINTEGRITY PASS
 DMGNOSE PASS
-DMGPAGEW NO VERDICT (no GATE line in log: still running)
+DMGPAGEW FAIL (GATE DMGPAGEW: FAIL)
+    FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
 DMGSCAR NO VERDICT (no GATE line in log: still running)
 DMGSKIN PASS
 DMGUPLOAD NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 0 GATE line(s): -
-DMGWRECK NO VERDICT (no GATE line in log: still running)
+DMGWRECK PASS
 DRAGROWS NO VERDICT (no GATE line in log: still running)
 DUST NO VERDICT (no GATE line in log: still running)
 ELEC NO VERDICT (no GATE line in log: still running)
