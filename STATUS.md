@@ -3,6 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **reds-628-uismoke**, started 07:43Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -29,10 +30,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | reds-628-uismoke | 628b13aad |
-| 2 | deform-tw2-browser-fix | 6c0519ecf |
-| 3 | deform-tw2-browser-master | 628b13aad |
-| 4 | rockhit1 | 3990b3f1e |
+| 1 | deform-tw2-browser-fix | 6c0519ecf |
+| 2 | deform-tw2-browser-master | 628b13aad |
+| 3 | rockhit1 | 3990b3f1e |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
