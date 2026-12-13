@@ -1,6 +1,6 @@
 a0-173 (A0 Assist): hotfix 173 = ws190-piers-1 a9628e929 + mapreds-r39-fix-1 17aaa7cf0 on master 542b256e4 (hotfix 172). Branch claude/a0-cand-173b-built dcdbcb465 (built + re-cooked on the box, build 3454a7320f57), master 542b256e4 (built); no build anywhere. node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose, one gate a call, branch then master. (a) --jobs=2: 20 gates. (b) ALONE --jobs=1 (20 s with no running node or chrome first): CITYCOOK, TAXICLEAR (its 4 shards directly, each alone, if the run hits the 1800 s cap). FAIL rows by check name in G.diff.txt. A SIGKILL/OOM is recorded and is NOT a verdict.
 
-NOT FINISHED: no verdict yet for: DRIVE-TRIP/branch DRIVE-TRIP/master PREMCOOK/branch PREMCOOK/master OBSTACLE/branch OBSTACLE/master CITYCOOK/branch CITYCOOK/master TAXICLEAR/branch TAXICLEAR/master
+NOT FINISHED: no verdict yet for: PREMCOOK/branch PREMCOOK/master OBSTACLE/branch OBSTACLE/master CITYCOOK/branch CITYCOOK/master TAXICLEAR/branch TAXICLEAR/master
 
 # gates.txt (every gate run)
 master side: 542b256e43fab834f68e6e473b696d882c3a9549 (hotfix 172, "build":"8628876b4250") in a side worktree, no build
@@ -38,3 +38,12 @@ RWYKIT branch (--jobs=2): exit 0, 14 s | RWYKIT PASS 13.9 s | GATE RWYKIT: PASS
 RWYKIT master (--jobs=2): exit 0, 14 s | RWYKIT PASS 13.5 s | GATE RWYKIT: PASS
 MEDIA branch (--jobs=2): exit 0, 2 s | MEDIA PASS 1.5 s | GATE MEDIA: PASS
 MEDIA master (--jobs=2): exit 0, 1 s | MEDIA PASS 1.5 s | GATE MEDIA: PASS
+DRIVE-TRIP branch (--jobs=2): exit 0, 109 s | DRIVE-TRIP PASS 109.4 s | GATE DRIVE-TRIP: PASS
+DRIVE-TRIP master (--jobs=2): exit 1, 108 s | DRIVE-TRIP FAIL 108.3 s | GATE DRIVE-TRIP: FAIL
+
+## DRIVE-TRIP.diff.txt
+# DRIVE-TRIP: FAIL rows by check name: branch 0, master 1
+## on both (0)
+## on the branch only (0)
+## on master only (1)
+- FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)

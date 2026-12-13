@@ -1,0 +1,5 @@
+# DRIVE-TRIP: FAIL rows by check name: branch 0, master 1
+## on both (0)
+## on the branch only (0)
+## on master only (1)
+- FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
