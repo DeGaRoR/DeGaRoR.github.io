@@ -1164,3 +1164,14 @@ MEDIA     PASS     1.6 s
 total              1.6 s
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-13T02:35:20Z
+=== CMD 2026-12-13T02:35:20Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh SKINMAT
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+
+──────── summary ────────
+SKINMAT   PASS     3.6 s
+total              3.6 s
+
+BATTERY: PASS
