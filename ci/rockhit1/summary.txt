@@ -1,5 +1,5 @@
 PART 1 build: built commit 3990b3f1e (parent 617abad9a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; pushed as claude/ci-results-rockhit1-built (tip 3990b3f1e)
-Step exits (run.log): 1 0 0 0 0  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
+Step exits (run.log): 1 0 0 0 0 0  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
 PART 2 gates on the built commit (run_gates --jobs=2, as given):
   BUILT PASS
   COMMITHYGIENE PASS
