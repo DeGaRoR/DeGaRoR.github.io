@@ -7,3 +7,5 @@ SIMWORKER-FLOAT branch (--jobs=2): exit 0, 546 s | SIMWORKER-FLOAT PASS 546.0 s 
 SIMWORKER-FLOAT master (--jobs=2): exit 0, 537 s | SIMWORKER-FLOAT PASS 536.6 s | GATE SIMWORKER-FLOAT: PASS
 WATERRAMP branch (--jobs=2): exit 0, 79 s | WATERRAMP PASS 78.7 s | GATE WATERRAMP: PASS (an earlier OOM flag here was false: it matched "room" and "killed" in ok rows; the pattern was fixed)
 WATERRAMP master (--jobs=2): exit 0, 77 s | WATERRAMP PASS 76.8 s | GATE WATERRAMP: PASS | SIGKILL/OOM seen (exit 0; 2 line(s)): NOT a verdict
+HITBOX branch (--jobs=2): exit 0, 344 s | HITBOX PASS 344.2 s | GATE HITBOX: PASS
+HITBOX master (--jobs=2): exit 0, 344 s | HITBOX PASS 343.5 s | GATE HITBOX: PASS
