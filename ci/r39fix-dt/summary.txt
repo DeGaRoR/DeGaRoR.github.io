@@ -1,0 +1,10 @@
+r39fix-dt: fix = 17aaa7cf0 (claude/mapreds-r39-fix-wip2), master = 35a52146d; both built after checkout, not committed. DRIVE-TRIP alone, --jobs=1 --verbose. Verdicts from GATE lines only.
+
+fix:    GATE DRIVE-TRIP: PASS
+master: 
+
+cuts:
+
+FAIL rows, fix:
+
+FAIL rows, master:
