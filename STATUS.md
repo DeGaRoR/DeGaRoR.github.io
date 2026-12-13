@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-13T17:47:36Z
+# WORKER-1 status, 2026-12-13T17:48:36Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-needk-4 since 17:47:31Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -119,5 +121,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-h124t, a0-h126n, 
 
 - 13 Dec 16:10Z: pilot-needk-1 (Pilot) STOPPED at Pilot's request (it was frozen since 12:45Z for a0-172) and its slot freed; logs as they stood on claude/ci-results-pilot-needk-1 8abc65310 (base_beaver_joined 14 rows, finished; p13_beaver_joined 8 and p13_beaver_tile 8, cut; base_beaver_tile empty; cub never started; summary.txt says so). Pilot's capped replacement jobs: none received yet. a0-172 (A0 Assist) still running: TOW 3 of 3 written (only ALTIPORT FAIL; CIRCUIT archaeopteryx ok), DESTTO shard 0 PASS on both, shards 1-2 running.
 - 13 Dec 16:55Z: Pilot's pilot-needk-4 (cub,cub_mtow) and pilot-needk-7 (beaver_tile,beaver_tile_mtow) on claude/pilot-needk-cloud2 488501b37 RECEIVED and queued, built uncommitted, commands exactly as given (FCAP=4500), out claude/ci-results-pilot-needk-4 and -7, logs pushed every 30 min and at the end. They start right after a0-172 (A0 Assist; DESTTO shards 1-2 left, about 1.5 h), needk-4 then needk-7, before the Deform/World/Garage/Planes jobs. Note: the script runs nproc-1 = 3 flight processes here and each job has 4, so the fourth starts only when one of the first three ends: a job can take up to about 2 x 4500 s here, not 4500 s.
+- 13 Dec 17:47Z: a0-172 (A0 Assist) FINISHED, claude/ci-results-a0-172 a1b7f8273 (summary.txt rebuilt: the generic one had overwritten it). BUILD PASS both; SKIP-AMPHIB PASS (not in base); LINEUP FAIL(6) both, the same rows; SIMWORKER-PLACE FAIL(12) both, the same rows; SIMWORKER-FLOAT, STORAGE, WINCH PASS both. TOW alone 3 of 3: only ALTIPORT FAIL, CIRCUIT motorglider and archaeopteryx ok, PERF 8.769/10.595 ms. DESTTO 6 of 6: shard 0 PASS/PASS, shard 1 FAIL/FAIL (the same row: store:cub outside took off, no crash), shard 2 PASS/PASS. No FAIL row on the branch only. Then the queue: pilot-needk-4 started 17:47Z.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
