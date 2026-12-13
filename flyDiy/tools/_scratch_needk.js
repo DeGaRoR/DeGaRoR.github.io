@@ -10,13 +10,13 @@ const FILES={beaver_tile:'TILE',beaver_joined:'JOINED',cub:'builds/cub_2026-09-2
 const specOf=k=>{const f=FILES[k.replace(/_mtow$/,'')];if(f==='TILE')return JSON.parse(fs.readFileSync(T+'tile_spec.json','utf8'));
  if(f==='JOINED'){require(T+'pilot_trace.js').loadPanel();const g=require(T+'_cage_design.js'),q=g.ARCHETYPES.find(x=>x.key==='beaver'),z=g.designBake(q.sel,q.over);return require(T+'_load_build.js').gameSpecFull({v:z.v,birth:1,spec:z}).spec;}
  return LB.loadBuild(f).spec;};
-// MAX WEIGHT AS THE GAME LOADS IT (A0, 13 Dec): the seats filled, the baggage to its 60 kg, the bay's freight - the spec's own rows, never the structure's mass - up to the sheet's MTOW; the mass reached printed
-const mtowDef=spec=>{const d=C.buildGen(spec),m0=d.nodes.reduce((a,n)=>a+n.m,0),sh=C.machineSheet(d),mt=(sh&&sh.mass&&sh.mass.mtow)||(sh&&sh.mtow)||null;if(!mt){console.error('no MTOW on the sheet');return d;}
- const S2=JSON.parse(JSON.stringify(spec));S2.cabin=Object.assign({},S2.cabin,{pax:99,baggage:60});if(S2.cargo&&S2.cargo.len>0)S2.cargo=Object.assign({},S2.cargo,{kg:Math.max(0,mt-m0)});
- let d2=C.buildGen(S2),m2=d2.nodes.reduce((a,n)=>a+n.m,0);
- if(m2>mt&&S2.cargo&&S2.cargo.kg>0){S2.cargo.kg=Math.max(0,S2.cargo.kg-(m2-mt));d2=C.buildGen(S2);m2=d2.nodes.reduce((a,n)=>a+n.m,0);}
- if(m2>mt){S2.cabin.baggage=Math.max(0,60-(m2-mt));d2=C.buildGen(S2);m2=d2.nodes.reduce((a,n)=>a+n.m,0);}
- console.error('MTOW load: empty '+m0.toFixed(0)+' kg, loaded '+m2.toFixed(0)+' kg, MTOW '+mt+' (pax '+JSON.stringify(S2.cabin.pax)+', baggage '+S2.cabin.baggage+', cargo '+JSON.stringify(S2.cargo&&S2.cargo.kg)+')');return d2;};
+// MAX WEIGHT AS THE GAME LOADS IT (A0, 13 Dec; the MTOW is the card's designGross, the sheet's "max weight"): the seats filled, the baggage to its 60 kg, the bay's freight - the spec's own rows, never the structure's mass - up to the sheet's MTOW; the mass reached printed
+const mtowDef=spec=>{const d=C.buildGen(spec),M=x=>x.nodes.reduce((a,n)=>a+n.m,0),m0=M(d),mt=d.parts&&+d.parts.designGross>0?+d.parts.designGross:null;if(!mt){console.error('no designGross on the card');return d;}
+ const S2=JSON.parse(JSON.stringify(spec)),occ=Array(40).fill(1);S2.cabin=Object.assign({},S2.cabin,{pax:99,baggage:60,occupied:occ});const bay=!!(S2.cargo&&S2.cargo.len>0);if(bay)S2.cargo=Object.assign({},S2.cargo,{kg:Math.min(400,Math.max(0,mt-m0))});
+ let d2=C.buildGen(S2),m2=M(d2),k=39;
+ // over the MTOW: the freight comes off first, then the baggage, then a passenger at a time from the back (the 400 kg bay clamp is the spec's own, 60_gen_spec)
+ for(let it=0;it<60&&m2>mt+0.5;it++){const over=m2-mt;if(bay&&S2.cargo.kg>0)S2.cargo.kg=Math.max(0,S2.cargo.kg-over);else if(S2.cabin.baggage>0)S2.cabin.baggage=Math.max(0,S2.cabin.baggage-over);else{while(k>0&&!occ[k])k--;if(k<=0)break;occ[k]=0;S2.cabin.pax=Math.max(0,S2.cabin.pax-0);} d2=C.buildGen(S2);m2=M(d2);}
+ console.error('MTOW load: empty '+m0.toFixed(0)+' kg, loaded '+m2.toFixed(0)+' kg, MTOW '+mt.toFixed(0)+' (seats filled '+occ.slice(0,k+1).filter(Boolean).length+'/40 asked, baggage '+(+S2.cabin.baggage).toFixed(0)+', freight '+(bay?(+S2.cargo.kg).toFixed(0):'no bay')+')');return d2;};
 const planes=(process.argv[3]||Object.keys(FILES).join(',')).split(',');
 // [kts, dirDeg, field, s0 (fraction of the length from the centre), facing (+1 along hdg, -1 against), force take-off (+1 along, -1 against, 0 the site's)]
 const CASES=process.env.CASES?JSON.parse(process.env.CASES):[
