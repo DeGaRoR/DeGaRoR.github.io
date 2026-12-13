@@ -13,3 +13,5 @@ master  GATE SIMWORKER-FLOAT: PASS
 master  GATE STORAGE: PASS
 172b    GATE WINCH: PASS
 master  GATE WINCH: PASS
+172b    GATE TOW: FAIL   (_tow_check.js --shard=0/3)
+172b    GATE TOW: PASS   (_tow_check.js --shard=1/3)
