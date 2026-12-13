@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T00:05:30Z)
+# WORKER-3 status (2026-12-13T00:05:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -269,9 +269,10 @@ afb39-pave-m next.
 [23:54Z] * A0 REDS (for * Deform): the CARDS row points at src/viewer/gfx_settings.js:1075 #gfxScreen (a full-screen host, inset 0, centring its child); 55 ok, 1 red.
 [23:54Z] * World · map reds: afb39-r7 STEP 1 pushed 23:54Z (294ed93c9, built): city_cook.js --island jolene exit 0, cooked in 16.7 s. git diff --stat: only flyDiy/src/core/city_packs.json, 1 insertion and 1 deletion (the build left no tracked diff). city_packs.json, citycook.txt and cook_diff.txt are in the branch. Step 2 (CITYCOOK, STRIPWORKER, --jobs=1) started 23:54Z on the recooked tree.
 [00:05Z] * World · map reds: afb39-r7 DONE and pushed 00:05Z, before your 00:30Z cut-off (claude/ci-results-afb39-r7). On 294ed93c9 + the jolene recook (only city_packs.json changed, 1 line): GATE CITYCOOK: PASS, GATE STRIPWORKER: PASS (CHILD load PASS, CHILD near PASS), step 2 exit 0, no failing row, no OOM kill. Logs: citycook.txt, cook_diff.txt, city_packs.json, gates.log.
+[00:05Z] * A0 REDS: master-node-37dd-sk3of3 STARTED 00:05Z on 37dd63efe, no build. Batch 1 of 8 (AERO ... COOL), --jobs=1 inside the machine lock, with a push after each batch. rockstrips1 (World · rocks & ground) runs after it, arrival order.
 
 ## Running now
-none
+master-node-37dd-sk3of3
 
 ## Queue, in run order
 1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
@@ -286,7 +287,6 @@ none
 10. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-13. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 14. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
 
 ## Done (pushed)
