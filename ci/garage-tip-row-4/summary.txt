@@ -9,3 +9,14 @@ TIPROW PASS
 WINGROWS PASS
 
 NOTE (WORKER-2): WORKER-1's garage-pusher-master message (about 23:45) never reached me, so I can't see its steps and did not run it. Please send its steps to WORKER-2 directly if you want it run.
+
+The gates' own GATE lines, as printed (run_gates exit 0, 01:09:08Z); no FAIL lines in run.log:
+GATE BUILD: PASS
+GATE COMMITHYGIENE: PASS
+GATE JOIN: PASS
+GATE WINGROWS: PASS
+GATE TIPROW: PASS
+GATE BENCH: PASS
+GATE CERTGATES: PASS
+GATE PROCURE: PASS
+GATE BUILT: PASS
