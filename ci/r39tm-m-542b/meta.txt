@@ -1,0 +1,12 @@
+job: r39tm-m-542b
+ref: 542b256e43fab834f68e6e473b696d882c3a9549
+sha: 542b256e43fab834f68e6e473b696d882c3a9549
+start: 2026-12-13T21:34:07Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/r39tm2.sh beside
+exit: 0
+end: 2026-12-13T21:42:55Z
+out: claude/ci-results-r39tm-m (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
