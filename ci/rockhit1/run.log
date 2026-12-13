@@ -953,3 +953,8 @@ census cub_master on ec985f9ae, alone: start 2026-12-13T13:35:41Z
   (framecost: 120 more warm frames for both cover rings to go idle)
   (framecost: 81 more warm frames for both cover rings to go idle)
 ===== EXIT 0 2026-12-13T13:46:27Z
+===== CMD 8/10 2026-12-13T13:46:29Z: echo "census cessna_master on $(git -C /workspace/wtfix rev-parse --short HEAD), alone: start $(date -u +%FT%TZ)" && cd /workspace/wtfix && node flyDiy/tools/_framecost_check.js --census cessna > /workspace/wt/ci/rockhit1/cessna_master.json
+census cessna_master on ec985f9ae, alone: start 2026-12-13T13:46:29Z
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 81 more warm frames for both cover rings to go idle)
+===== EXIT 0 2026-12-13T13:56:47Z
