@@ -27,3 +27,65 @@ STRIPINC:
      every row (master):
   FAIL/CHILD rows by check name (numbers masked): the same both sides
 FINISHED 2026-12-13T18:36:29Z
+
+ADDED after the run: PAVEXACT and STRIPINC print a table / check lines, not ok/FAIL rows, so 'rows: 0' above means nothing was captured, not that nothing printed. Their whole output, both sides, and the diff (< master 35a52146d, > branch fb03a52e7):
+  PAVEXACT branch:
+     GATE PAVEXACT - build d47ac116aa79; old: polygon bound false, height reuse false | new: true, true
+       family           meshes    vertices   triangles   digest old         digest new
+       far terrain          16      571428     1078272   ef161d34a2df4d04   ef161d34a2df4d04
+       pave                 16      688484     1336164   bd934413f95a8884   bd934413f95a8884
+       pavement             26     1466810     2907772   804f900236957f17   804f900236957f17
+       poles               219      413196      762520   c85d3bbd390ba96b   c85d3bbd390ba96b
+       premises:patch     1241     6402480    11689136   9076965b28fb97dd   9076965b28fb97dd
+       rail                 93     2347068      782356   bd8e15c05f87f911   bd8e15c05f87f911
+       road                 49     2363311     4571856   608b5ad566803a00   608b5ad566803a00
+       the world step by family, node ms (old -> new): strips 83012 -> 70766, patch 51439 -> 40920, roads 34045 -> 35706, paved 14500 -> 11330, other 36768 -> 43720
+       the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506701,"enabled":false} / {"checks":17506644,"rejected":12628553,"exact":4878148,"enabled":true}
+       heap peak in the world step, MB (old -> new): JS heap 706 -> 817, during the strips 706 -> 817, typed arrays 2727 -> 2724
+     GATE PAVEXACT: PASS
+     
+  PAVEXACT master:
+     GATE PAVEXACT - build 711d0ca2fa09; old: polygon bound false, height reuse false | new: true, true
+       family           meshes    vertices   triangles   digest old         digest new
+       far terrain          16      571428     1078272   ef161d34a2df4d04   ef161d34a2df4d04
+       pave                 16      688484     1336164   bd934413f95a8884   bd934413f95a8884
+       pavement             26     1466810     2907772   804f900236957f17   804f900236957f17
+       poles               219      413196      762520   c85d3bbd390ba96b   c85d3bbd390ba96b
+       premises:patch     1241     6402480    11689136   9076965b28fb97dd   9076965b28fb97dd
+       rail                 93     2347068      782356   bd8e15c05f87f911   bd8e15c05f87f911
+       road                 49     2363311     4571856   608b5ad566803a00   608b5ad566803a00
+       the world step by family, node ms (old -> new): strips 88243 -> 71762, patch 47789 -> 47349, roads 33515 -> 34260, paved 14272 -> 10292, other 39459 -> 42318
+       the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506701,"enabled":false} / {"checks":17506644,"rejected":12628553,"exact":4878148,"enabled":true}
+       heap peak in the world step, MB (old -> new): JS heap 699 -> 750, during the strips 699 -> 750, typed arrays 2712 -> 2708
+     GATE PAVEXACT: PASS
+     
+  PAVEXACT diff:
+     < GATE PAVEXACT - build 711d0ca2fa09; old: polygon bound false, height reuse false | new: true, true
+     > GATE PAVEXACT - build d47ac116aa79; old: polygon bound false, height reuse false | new: true, true
+     <   the world step by family, node ms (old -> new): strips 88243 -> 71762, patch 47789 -> 47349, roads 33515 -> 34260, paved 14272 -> 10292, other 39459 -> 42318
+     >   the world step by family, node ms (old -> new): strips 83012 -> 70766, patch 51439 -> 40920, roads 34045 -> 35706, paved 14500 -> 11330, other 36768 -> 43720
+     <   heap peak in the world step, MB (old -> new): JS heap 699 -> 750, during the strips 699 -> 750, typed arrays 2712 -> 2708
+     >   heap peak in the world step, MB (old -> new): JS heap 706 -> 817, during the strips 706 -> 817, typed arrays 2727 -> 2724
+  STRIPINC branch:
+     GATE STRIPINC - build d47ac116aa79; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+       a strip's length (w2): the material map kept, the same as a full paint
+       a strip's length (w2): incremental yes, 3 of 26 strips stood in 20866 ms; the full repaint 81476 ms; 26 of 26 strips the same
+       a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+       a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 27542 ms; the full repaint 81914 ms; 26 of 26 strips the same
+     GATE STRIPINC: PASS
+     
+  STRIPINC master:
+     GATE STRIPINC - build 711d0ca2fa09; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+       a strip's length (w2): the material map kept, the same as a full paint
+       a strip's length (w2): incremental yes, 3 of 26 strips stood in 23801 ms; the full repaint 77087 ms; 26 of 26 strips the same
+       a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+       a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 24949 ms; the full repaint 82266 ms; 26 of 26 strips the same
+     GATE STRIPINC: PASS
+     
+  STRIPINC diff:
+     < GATE STRIPINC - build 711d0ca2fa09; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+     > GATE STRIPINC - build d47ac116aa79; 26 premises strips, 26 pavement meshes, 98 objects the strips stand, 0 merged at load
+     <   a strip's length (w2): incremental yes, 3 of 26 strips stood in 23801 ms; the full repaint 77087 ms; 26 of 26 strips the same
+     >   a strip's length (w2): incremental yes, 3 of 26 strips stood in 20866 ms; the full repaint 81476 ms; 26 of 26 strips the same
+     <   a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 24949 ms; the full repaint 82266 ms; 26 of 26 strips the same
+     >   a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 27542 ms; the full repaint 81914 ms; 26 of 26 strips the same
