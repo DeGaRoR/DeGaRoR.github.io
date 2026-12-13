@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-13 03:10Z
+# WORKER-2 status, 2026-12-13 04:40Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **tailmsg-1**, started 02:36Z
+- **tailmsg-master**, started 04:40Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -21,21 +21,21 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - garage-tip-row-4 DONE (Garage): all 9 gates PASS on 84e147908
 - garage-pusher-master DONE (Garage): on master 37dd63efe the pusherLight (row 21) reload moves its key 87529b30 -> 998fe71f (outdated: the engine or the propeller changed); the mosquito (row 18) control stays 7a46f1c7; all 5 steps exit 0
 - reds-tiprow-keys DONE (A0 REDS): KEYS tiprow: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft, file absent at 37dd63efe); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7; CERTKEYS DONE, exit 0
-- tailmsg-1 then tailmsg-master (Planes · seaplanes): 6 gates --jobs=2 on 869eace98, then on master 628b13aad; queued 02:36Z
+- tailmsg-1 DONE (FAIL: ARCHETYPES 4, CONTACT 6, OPENORDER 9; BENCH, DESIGN, FIN PASS). tailmsg-master: first run lost in a container restart (~04:35Z, 6 of 12 jobs done); full re-run started 04:40Z
 - reds-25-uismoke then reds-628-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --jobs=1 --verbose on 43c0ada43, then master 628b13aad; queued 03:10Z behind tailmsg-master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | tailmsg-master | 628b13aad |
-| 2 | reds-25-uismoke | 43c0ada43 |
-| 3 | reds-628-uismoke | 628b13aad |
+| 1 | reds-25-uismoke | 43c0ada43 |
+| 2 | reds-628-uismoke | 628b13aad |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| tailmsg-1 | 03:41 | end | ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; BENCH PASS; CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm); DESIGN PASS; FIN PASS; OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ |
 | reds-tiprow-keys | 01:38 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
-| garage-pusher-master | 01:26 | end | garage-pusher-master on master 37dd63efe, _tiprow_proof.js from 85376df97. The tool's real usage takes an <out dir> first:; Each step, its exit code and its key lines:; Files in proof/: plane_18.json plane_18_old.json plane_21.json plane_21_old.json |
+| garage-pusher-master | 01:26 | end |  |
 | garage-tip-row-4 | 01:09 | end |  |
 | plaintufts7-p3 | 23:14 | end |  |
 | rw3 | 22:51 | end |  |
