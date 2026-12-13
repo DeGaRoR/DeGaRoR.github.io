@@ -48,7 +48,7 @@ DMGNOSE PASS
 DMGPAGEW NO VERDICT (no GATE line in log: still running)
 DMGSCAR NO VERDICT (no GATE line in log: still running)
 DMGSKIN PASS
-DMGUPLOAD NO VERDICT (no GATE line in log: still running)
+DMGUPLOAD NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 0 GATE line(s): -
 DMGWRECK NO VERDICT (no GATE line in log: still running)
 DRAGROWS NO VERDICT (no GATE line in log: still running)
 DUST NO VERDICT (no GATE line in log: still running)
