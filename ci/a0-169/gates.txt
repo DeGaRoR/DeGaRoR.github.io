@@ -4,3 +4,4 @@ BENCH: branch exit 0, 100 s, beside master-node-37dd/beside master-node-37dd | B
 CERTGATES: branch exit 0, 23 s, beside master-node-37dd/beside master-node-37dd | CERTGATES PASS 22.9 s | GATE CERTGATES: PASS
 PROCURE: branch exit 0, 212 s, beside master-node-37dd/beside master-node-37dd | PROCURE PASS 211.5 s | GATE PROCURE: PASS
 TIPROW: branch exit 0, 5 s, beside master-node-37dd/beside master-node-37dd | TIPROW PASS 4.4 s | GATE TIPROW: PASS
+WINGROWS: branch exit 0, 26 s, beside master-node-37dd/beside master-node-37dd | WINGROWS PASS 26.4 s | GATE WINGROWS: PASS
