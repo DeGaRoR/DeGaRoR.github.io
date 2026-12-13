@@ -19,13 +19,15 @@ const TYPE = { beaver: 0.22 };
 // WS-335 (* Planes, A0 13 Dec): each checked on the game's own taxi rig first, then a fix or a reason of its own
 const PIN = {
   da62: { gap: -0.13, why: 'the wing engines\' discs (WS-335)' },
-  roadster: { gap: -0.20, why: 'WS-335' },
-  ls4: { gap: -0.30, why: 'which disc - WS-335' },
+  ls4: { gap: -0.30, why: 'folding prop not modelled, garage gap (A0) - WS-335' },
   caravan: { gap: -0.32, why: 'struck in the settle (separation) - WS-335' },
-  spitfire: { gap: -0.89, why: 'noses over under the brakes in this rig - WS-335' },
+  spitfire: { gap: -0.89, why: 'WIP card: its gear lands with the Spitfire match (REF_MATCH s10) - WS-335' },
   pittsAlike: { gap: -0.67, why: 'noses over under the brakes in this rig - WS-335' },
   skymaster: { gap: -0.03, why: 'the rear (pusher) disc, three-point - WS-335' },
 };
+// a CAR (CAR-1: it drives on the ground vehicle's physics, its drive disc is no propeller - * Planes / A0 13 Dec): out
+// of this row while its card says it is a car; a card no longer blocked as one comes back in
+const CARS = { roadster: /\bcar\b/i };
 const FLOATS = new Set(['floats', 'twinFloats']);   // (the validated floatplanes: on the water, not built here)
 let fails = 0;
 const row = (id, ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + id.padEnd(14) + ' ' + msg); if (!ok) fails++; };
@@ -37,6 +39,9 @@ const CARDS = [
 console.log('GATE PROPCLEAR: ' + CARDS.length + ' cards, each disc >= ' + MIN + ' m over the ground braked at rest');
 const seen = new Set();
 for (const cd of CARDS) {
+  if (CARS[cd.id]) { const a = DS.ARCHETYPES.find(x => x.key === cd.id), still = a && CARS[cd.id].test(a.blocked || '');
+    if (still) { console.log('  --   ' + cd.id.padEnd(14) + ' a car (CAR-1, no propeller): not this row'); continue; }
+    row(cd.id, false, 'no longer blocked as a car: drop it from CARS'); continue; }
   if (FLOATS.has(cd.id)) { console.log('  --   ' + cd.id.padEnd(14) + ' on floats (the water): not this row'); continue; }
   let def;
   try { def = cd.def(); } catch (e) { row(cd.id, false, 'did not build: ' + e.message); continue; }
