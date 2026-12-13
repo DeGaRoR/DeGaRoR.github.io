@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-13 20:13Z
+# WORKER-2 status, 2026-12-13 20:14Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **r39fix-a2**, started 20:14Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -34,18 +35,16 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-171-s DONE (A0 Assist): STRIPWORKER, PAVEXACT, STRIPINC all PASS on branch fb03a52e7 and on master 35a52146d, each alone, 0 OOM kills (cgroup peak 12.3 GB, STRIPINC master); the same rows both sides
 - pilot-needk-5 then pilot-needk-6 (Pilot, scratch, capped): at 488501b37 (built), FCAP=4500 + a 90-min cap on each run; queued 16:55Z after r39fix-a2
 - planes-fold-bs-1 (Planes): _dmg_upload_check.js directly with node (no cap) on ee2c978cb, queued 18:51Z after pilot-needk-6
-- reds-ws330-browser-fix DONE: CARDS PASS, DMGGLASS PASS, DMGCERTCOST FAIL (5), DMGDETERMINISM NO VERDICT (ETIMEDOUT, 5 ok 0 FAIL before the cut); -master running
+- reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
 - reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | r39fix-a | c4f4e5e3d |
-| 2 | r39fix-a2 | 17aaa7cf0 |
-| 3 | pilot-needk-5 | 488501b37 |
-| 4 | pilot-needk-6 | 488501b37 |
-| 5 | planes-fold-bs-1 | ee2c978cb |
-| 6 | reds-28b-uismoke | 7247c76a2 |
+| 1 | pilot-needk-5 | 488501b37 |
+| 2 | pilot-needk-6 | 488501b37 |
+| 3 | planes-fold-bs-1 | ee2c978cb |
+| 4 | reds-28b-uismoke | 7247c76a2 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
