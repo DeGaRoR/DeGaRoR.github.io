@@ -37,6 +37,29 @@ GATE DMGWRECK: PASS
 GATE DMGFLOATTO: PASS
 GATE DMGCOMPOSITE: PASS
 GATE DMGPOD: PASS
+=== CMD 2026-12-13T10:07:21Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGTYRE,STOL,FLEX,DMGWALL,DMGNOSE,DMGOCCUPANT; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, pusherPod fly, motorglider fly, radial fly, etrainer fly, ttail fly, vtail fly, mw5 fly, archaeopteryx fly, da62 fly, twinBush fly, skymaster fly, p38 fly, pushPull fly, trimotor fly, fourEngine fly, beaver fly
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+GATE STOL: FAIL
+GATE DMGNOSE: PASS
+  FAIL  metal nosein: the wall out past 1 mm 10.627 % <= 2 % (the base 0.34 %)
+  FAIL  metal nosein: past 1 cm 4275 of 847618 (<= 0.1 %)
+GATE DMGWALL: FAIL
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.778, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.779, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (5)
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+GATE DMGOCCUPANT: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
 
 # parsed table (ID STATUS | first failing line)
 DMGCERT PASS
@@ -57,8 +80,16 @@ DMGWRECK PASS
 DMGFLOATTO PASS
 DMGCOMPOSITE PASS
 DMGPOD PASS
+STOL FAIL | FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 fly, chinook fly, caravan fly, rv fly, spitfire fly, roadster fly, savannah fly, ul1 fly, floatplane fly, 
+DMGNOSE PASS
+DMGWALL FAIL | FAIL  metal nosein: the wall out past 1 mm 10.627 % <= 2 % (the base 0.34 %)
+DMGTYRE FAIL (5) | FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.778, 0.80-1.10; the kinematic bicycle 41.3 m)
+DMGOCCUPANT PASS
+FLEX PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-13T08:52:41Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-13T09:46:00Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-13T10:07:21Z
+BATTERY: FAIL — never deliver red.
