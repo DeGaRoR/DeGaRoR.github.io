@@ -602,6 +602,7 @@ const GATES = [
   // aeroGlass drawn in WebGL2 (headless Chromium, NOT RUN without it), the triggers on the Cub, the Jodel and the metal
   // Cessna (the taxi and FAR 23.473's drop unmarked, the 30 m/s centreline trunk marked). Three children at once
   { id: 'DMGGLASS', file: '_dmg_glass_check.js', tier: 'core', weight: 3, wall: 400 },
+  { id: 'TAILCAP', file: '_tailcap_check.js', tier: 'core', wall: 900 },   // WS-330 (* Planes 13 Dec): no stressed-skin tail member of a validated card capped by its own certificate (certStamp's silent cap hid 112 of the metal Cessna's 199)
   // G2373-G2377 (DMG-OCCUPANT): each occupant's band after a crash (src/core/34_occupant.js) - one of five words, the
   // criteria behind it in the gate's output only: the bands by case on the validated builds (the taxi and FAR 23.473's
   // drop Unharmed, the 30 m/s centreline severe), damage off = no record, the recorder only reads, the hop once, the
