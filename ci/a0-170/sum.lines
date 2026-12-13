@@ -31,3 +31,4 @@ PART 1 FAIL rows by check name, numbers masked (< master only, > branch only; 's
 PART 2 FRAMECOST alone: waiting for the queue's running job to end (the queue is held) 2026-12-13T05:33:25Z
   NOTE UISMOKE: FAIL on BOTH sides the same way, with no FAIL row printed: 8 check lines (the welcome .. the strapped load, then 'MAP: the places and their kinds: ...'), then 'GATE UISMOKE: FAIL (exit code 1)' at 3.2 s; the output of the two sides is identical (numbers masked: no difference). So 'same (0 FAIL rows)' above means it stops after the MAP line on both, not that it passed.
   branch dbd9cc3d6: FRAMECOST FAIL (18) (EXIT 1); rows.branch.txt: 23 ok, 18 FAIL; OOM kills during it: 0; after: MemAvailable 14 GB, cgroup 1624 of 13674 MiB, OOM kills so far 0, load 2.76 2.82 2.53
+  master ec985f9ae: FRAMECOST FAIL (18) (EXIT 1); rows.master.txt: 23 ok, 18 FAIL; OOM kills during it: 0; after: MemAvailable 15 GB, cgroup 1884 of 13674 MiB, OOM kills so far 0, load 2.07 2.72 2.70

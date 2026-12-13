@@ -1,0 +1,41 @@
+ok   S3 source: a side hangar is HOME's build - merged by material, its coarse rung and LOD (shedNodeAt), ~ the club shed's draws each
+ok   S3 source: at most two side sheds, never HOME's twice
+ok   S3 source: a shed is built again only when its place, dims, shell or dress change (nothing per frame)
+ok   S3 source: nothing of it runs in the frame loop
+ok   S3 source: no resident is drawn by the world's sheds (shut doors: premResidentsDrawn is FLEET-PROPS' to call)
+ok   cub: the page booted, rolled out and rendered its views  (garage 408.7 s, roll-out 83.6 s, total 607.8 s wall; 554 programs; page errors 290)
+ok   cub: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4.3 m off)
+ok   cub: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+ok   cub: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+ok   cub: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+ok   cub: no script, timer or frame of the page threw
+ok   cub: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+ok   cessna: the page booted, rolled out and rendered its views  (garage 429.2 s, roll-out 147.7 s, total 615.7 s wall; 563 programs; page errors 232)
+ok   cessna: both views measured (stand, taxi)  (taxi at 263.5 727.6 0.716 route 4 m off)
+ok   cessna: the scene is the page's - Jolene, its premises composed with Metlakatla cut, the ground raster on  (world jolene, premises true, 212 mk_ entries cut, raster true, depth reversed)
+ok   cessna: graphics gamer, shadows full  ({"preset":"gamer","shadows":"full"})
+ok   cessna: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  ({"n":4,"big":4,"heldAfterRollout":0,"classWeights":false,"rederived":4,"heldAfterRestore":4,"heldAfterReupload":0})
+ok   cessna: no script, timer or frame of the page threw
+ok   cessna: no draw samples a texture attached to the framebuffer it draws into (a feedback loop: GL_INVALID_OPERATION, nothing drawn - G1532)  (0 feedback draws, first [])
+ok   SELF-TEST a_onBeforeRender_x100 turns the gate red  (14 counters: cb.onBeforeRender 4 -> 104)
+ok   SELF-TEST b_uniformPerFrame_x1082 turns the gate red  (16 counters: bytes.uniforms 418488 -> 425896; gl.uniform1f 504 -> 522; gl.uniform3f 245.5 -> 277)
+ok   SELF-TEST c_matrixAutoUpdate_x15178 turns the gate red  (23 counters: three.updateMatrix 3925 -> 5907.5)
+FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+FAIL cessna taxi/tris.main rose 22040785 -> 25387990 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
