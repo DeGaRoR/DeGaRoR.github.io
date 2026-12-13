@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-13 16:57Z
+# WORKER-2 status, 2026-12-13 18:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-171-s**, started 16:45Z: waiting for the queue's running job to end (planes-fold-ms-4), then nothing beside: 2026-12-13T16:45:02Z
 - **reds-28-uismoke**, started 16:56Z
 
 ## Waiting beside the queue (side worktrees)
@@ -50,6 +49,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-171-s | 18:36 | end | STRIPWORKER:; PAVEXACT:; STRIPINC:; FINISHED 2026-12-13T18:36:29Z |
 | pilot-needk-2 | 16:10 | end |  |
 | planes-fold-ms-4 | 16:56 | end |  |
 | piers-cityhost | 13:58 | end |  |
