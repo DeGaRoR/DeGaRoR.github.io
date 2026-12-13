@@ -3,6 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **pilot-needk-5**, started 20:30Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -30,7 +31,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - piers-cityhost DONE (World · piers): GATE CITYHOST: PASS on branch 15d2e390c and PASS on master 628b13aad, no FAIL row
 - pilot-needk-2 STOPPED at Pilot's request 16:10Z (131 min, no DONE): logs pushed as they stood (base_jodel, p13_jodel, p13_jodel_mtow)
 - reds-28-uismoke and reds-35a5-uismoke DONE: GFX, COMMITHYGIENE PASS; UISMOKE FAIL both at the map pin again - on 241542b5b the 30 names match, but place 16 Cove Land is a strip, the pin says airfield (uismoke_diagnosis2.txt). reds-ws330-browser-fix running, -master next
-- r39fix-a CHANGED (World · map reds): the c4f4e5e3d version dropped before it started; now r39fix-a2 = build + 7 gates on 17aaa7cf0, out claude/ci-results-r39fix-a, queued after the four REDS jobs
+- r39fix-a2 DONE (World · map reds, 17aaa7cf0): PASS MAPBAKE, PAVEMENT, PREMISES, STRIPINC, TOWNKIT; FAIL CONTACT (the 6 Jolene rows as on master 628b13aad), SCENERYED (1: 20b Metlakatla compose 4985 ms > 2500 ms); 0 OOM kills; gates/<GATE>.log on claude/ci-results-r39fix-a
 - a0-171-s DONE (A0 Assist): STRIPWORKER, PAVEXACT, STRIPINC all PASS on branch fb03a52e7 and on master 35a52146d, each alone, 0 OOM kills (cgroup peak 12.3 GB, STRIPINC master); the same rows both sides
 - pilot-needk-5 then pilot-needk-6 (Pilot, scratch, capped): at 488501b37 (built), FCAP=4500 + a 90-min cap on each run; queued 16:55Z after r39fix-a2
 - planes-fold-bs-1 (Planes): _dmg_upload_check.js directly with node (no cap) on ee2c978cb, queued 18:51Z after pilot-needk-6
@@ -40,10 +41,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pilot-needk-5 | 488501b37 |
-| 2 | pilot-needk-6 | 488501b37 |
-| 3 | planes-fold-bs-1 | ee2c978cb |
-| 4 | reds-28b-uismoke | 7247c76a2 |
+| 1 | pilot-needk-6 | 488501b37 |
+| 2 | planes-fold-bs-1 | ee2c978cb |
+| 3 | reds-28b-uismoke | 7247c76a2 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
