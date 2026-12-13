@@ -25,3 +25,4 @@
 ##### 168 FRAMECOST (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/_framecost_check.js --json /workspace/wt-a0-168/ci/a0-168/fc_168.json
 ##### 168 FRAMECOST exit 1 (341 s, 01:38:09)
 ##### master FRAMECOST (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/_framecost_check.js --json /workspace/wt-a0-168/ci/a0-168/fc_master.json
+##### master FRAMECOST exit 1 (310 s, 01:43:19)
