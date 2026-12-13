@@ -13,3 +13,5 @@ GATE OPENORDER: FAIL (2)
 FAIL rows:
 18:  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
 22:  FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+
+== shards 1-3: NOT run here. A0 Assist sent a0-169-oo2 (its exact shard commands: cd flyDiy && timeout 2400 node --max-old-space-size=8192 tools/_openorder_check.js --shard=k/4 --verbose), so all 4 shards run there instead (claude/ci-results-a0-169-oo2). Shard 0 above ran as: cd flyDiy/tools && node _openorder_check.js --shard=0/4 (alone).
