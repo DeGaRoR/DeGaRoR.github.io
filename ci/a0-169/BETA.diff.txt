@@ -1,0 +1,7 @@
+# BETA: FAIL rows by check name: branch 1, master 1
+## on both (1)
+- BETA
+    branch: FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+    master: FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+## on the branch only (0)
+## on master only (0)

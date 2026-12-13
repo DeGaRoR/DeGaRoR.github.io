@@ -45,6 +45,11 @@ GATE DRIVE-TRIP: FAIL
 GATE TRAILER: PASS
 === CMD 2026-12-13T03:18:19Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh WINCH
 GATE WINCH: PASS
+=== CMD 2026-12-13T03:23:28Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh BETA
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+GATE BETA: FAIL
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+GATE BETA: FAIL
 
 # parsed table (ID STATUS | first failing line)
 BUILD PASS
@@ -67,6 +72,7 @@ PLANEFICHE PASS
 DRIVE-TRIP FAIL (2/2 shards: FAIL FAIL) | FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r
 TRAILER PASS
 WINCH PASS
+BETA FAIL (2/2 shards: FAIL FAIL) | FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
 BATTERY: PASS
 === CMD exit=0 2026-12-13T02:28:49Z
 BATTERY: PASS
@@ -107,3 +113,6 @@ BATTERY: FAIL — never deliver red.
 BATTERY: PASS
 === CMD exit=0 2026-12-13T03:18:19Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-13T03:23:28Z
+BATTERY: FAIL — never deliver red.
+BATTERY: FAIL — never deliver red.
