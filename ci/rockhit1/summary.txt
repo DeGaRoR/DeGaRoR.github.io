@@ -1,0 +1,2 @@
+PART 1 build: built commit 3990b3f1e (parent 617abad9a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; pushed as claude/ci-results-rockhit1-built (tip 3990b3f1e)
+PARTS 2-4: queued on the built commit behind the jobs received before this one
