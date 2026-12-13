@@ -16,3 +16,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   echo "census cessna_master on $(git -C /workspace/wtfix rev-parse --short HEAD), alone: start $(date -u +%FT%TZ)" && cd /workspace/wtfix && node flyDiy/tools/_framecost_check.js --census cessna > /workspace/wt/ci/rockhit1/cessna_master.json
   node flyDiy/tools/_framecost_check.js --compare /workspace/wt/ci/rockhit1/cub_master.json /workspace/wt/ci/rockhit1/cub_ref.json > /workspace/wt/ci/rockhit1/cub_compare.txt
   node flyDiy/tools/_framecost_check.js --compare /workspace/wt/ci/rockhit1/cessna_master.json /workspace/wt/ci/rockhit1/cessna_ref.json > /workspace/wt/ci/rockhit1/cessna_compare.txt
+end: 2026-12-13T13:56:53Z
