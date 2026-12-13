@@ -5,3 +5,5 @@ pilot-needk-3 node processes STOPPED 12:34:34: 27123 27128 27133
 ##### master exit 2 (12:42:45)
 ##### 171 FRAMECOST (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/_framecost_check.js --json /workspace/wt-a0-171/ci/a0-171/fc_171.json (12:42:47)
 ##### 171 FRAMECOST exit 1 (12:48:19)
+##### master FRAMECOST (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/_framecost_check.js --json /workspace/wt-a0-171/ci/a0-171/fc_master.json (12:48:21)
+##### master FRAMECOST exit 1 (12:54:10)
