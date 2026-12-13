@@ -1,0 +1,102 @@
+'use strict';
+// GATE ROADLOD - the far roads on fewer rows (ROAD-FAR-LOD, pavement.js ROADLOD), under the far-strip law's three steps
+// (gfx 'pavlod': 'full' none, 'coarse' past ROADLOD.near, 'auto' past ROADLOD.auto x the view's factor; A0 12 Dec, one law
+// with Pacific's far strips). Node only, no page: two roads built and merged as render_premises merges them, then
+//   1. THE GRIDS     the merged road carries its parts' grids (pavGrids) and roadLod takes it: chunks, a far index;
+//   2. FULL          'full' (on = false) draws the merged mesh's own index, every triangle, its draw range whole;
+//   3. COARSE        far from every road (20 km) the index is the far one alone: fewer triangles than full, none missing a
+//                    road (every chunk has its far triangles); on a road at 450 m the chunks within reach draw their full
+//                    triangles, exactly the full index's (as a set), the far places of those chunks empty;
+//   4. AUTO          a longer distance (the view's factor, here 2x) with the eye unmoved composes AT ONCE (no 40 m wait) and
+//                    takes in more chunks; ROADLOD.dist follows; back to 450 m gives the coarse step's index again;
+//   5. BACK TO FULL  'full' puts the mesh's own index and draw range back;
+//   6. THE WIRING    render_world ticks the roads from dayApply with the row's mode ('coarse'/'auto' on) and distance
+//                    (auto: ROADLOD.auto x STRIPLOD.k; coarse: ROADLOD.near); the row reads 'far strips and roads'.
+//   node tools/_roadlod_check.js
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+let fails = 0;
+const verdict = (ok, line) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line); return ok; };
+console.log('GATE ROADLOD');
+
+const THREE = require('../vendor/three.min.js');
+const P = require('../src/viewer/pavement.js');
+const CORE = require('./flight_core.js');
+const PG = CORE.PREMISES_GEN;
+const R = P.ROADLOD;
+// (13 Dec: a conflict resolved to the other side's export line dropped these three - render_premises' PAV.roadLod guard then
+// skipped the roads silently; a missing export is a red here, never a quiet no-op)
+if (!verdict(!!R && typeof P.roadLod === 'function' && typeof P.roadLodTick === 'function', 'pavement.js exports ROADLOD, roadLod and roadLodTick')) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
+R.every = 0;   // (the tick's 250 ms throttle: every tick here is wanted)
+
+// ---- 1. two roads, merged
+const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
+const mk = (pts, seed) => P.roadGeometry(THREE, { road: PG.polyRoad(pts, 6), w: 6, shoulderW: 3, cls: 'gravel', seed, heightAt: hAt, lift: 0.06, step: 3 });
+const parts = [mk([[-3000, -200], [-1500, -60], [0, 60], [1500, 220], [3000, 300]], 5), mk([[0, -3000], [80, -1000], [-40, 1000], [0, 3000]], 7)];
+const out = P.merge(THREE, parts.map(g => ({ geo: g, order: 0 })), null);
+const g = out.length ? out[0].geo : null;
+verdict(out.length === 1 && g && g.index, 'the two roads merge into one mesh (' + out.length + ' meshes)');
+if (!g) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
+const grids = g.userData.pavGrids;
+verdict(Array.isArray(grids) && grids.length === 2, 'the merged mesh carries its two parts\' grids (' + (grids ? grids.length : 'none') + ')');
+const L = P.roadLod(THREE, g);
+verdict(!!L && L.ch.length > 4 && L.far.length > 0 && L.far.length < L.full.length,
+  '1. roadLod takes it: ' + (L ? L.ch.length + ' chunks, far index ' + L.far.length / 3 + ' of ' + L.full.length / 3 + ' triangles' : 'refused'));
+if (!L) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
+const fullIdx = g.index, N = L.full.length;
+
+const tri = (A, k) => { const a = A[k], b = A[k + 1], c = A[k + 2]; return a + ',' + b + ',' + c; };
+const drawn = () => { const I = g.index.array, n = Math.min(g.drawRange.count, g.index.count), s = new Set(); for (let k = 0; k + 2 < n; k += 3) if (I[k] || I[k + 1] || I[k + 2]) s.add(tri(I, k)); return s; };
+const nearOf = (eye, D) => L.ch.filter(c => Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) - c.r < D);
+
+// ---- 2. full
+P.roadLodTick({ x: 0, y: 30, z: 0 }, false, R.near);
+verdict(g.index === fullIdx && !(g.drawRange.count < N), '2. full: the mesh\'s own index (' + N / 3 + ' triangles), its draw range whole');
+
+// ---- 3. coarse: far off, then on a road
+const far = { x: 20000, y: 30, z: 20000 };
+P.roadLodTick(far, true, R.near);
+{ const s = drawn(), want = new Set(); for (let k = 0; k < L.far.length; k += 3) want.add(tri(L.far, k));
+  let miss = 0; for (const t of want) if (!s.has(t)) miss++;
+  const empty = L.ch.filter(c => c.f1 <= c.f0).length;
+  verdict(g.index !== fullIdx && s.size === want.size && miss === 0 && empty === 0 && s.size < N / 3,
+    '3a. coarse, 20 km off: the far index alone, ' + s.size + ' of ' + N / 3 + ' triangles (' + miss + ' far triangles missing, ' + empty + ' chunks without far triangles)'); }
+const eye = { x: 0, y: 30, z: 0 };
+const c0 = R.composed;
+P.roadLodTick(eye, true, R.near);
+const near450 = nearOf(eye, R.near);
+const triOf = cs => { const s = new Set(); for (const c of cs) for (let k = c.s; k < c.e; k += 3) s.add(tri(L.full, k)); return s; };
+const farOf = cs => { const s = new Set(); for (const c of L.ch) if (!cs.includes(c)) for (let k = c.f0; k < c.f1; k += 3) s.add(tri(L.far, k)); return s; };
+const same = (a, b) => a.size === b.size && [...a].every(t => b.has(t));
+const at450 = drawn();
+{ const want = new Set([...triOf(near450), ...farOf(near450)]);
+  verdict(near450.length > 0 && near450.length < L.ch.length && R.composed > c0 && same(at450, want),
+    '3b. coarse on the crossing, 450 m: ' + near450.length + ' of ' + L.ch.length + ' chunks full, the rest far - ' + at450.size + ' triangles drawn, exactly the near chunks\' full ones and the others\' far ones (' + want.size + ')'); }
+
+// ---- 4. auto: a longer distance, the eye unmoved
+const c1 = R.composed, D2 = R.auto * 2;
+P.roadLodTick(eye, true, D2);
+const near2 = nearOf(eye, D2), at2 = drawn();
+verdict(R.composed > c1 && near2.length > near450.length && same(at2, new Set([...triOf(near2), ...farOf(near2)])) && Math.abs(R.dist - D2) < 1e-6,
+  '4a. auto, ' + D2 + ' m (the view\'s factor 2) with the eye unmoved: composed at once, ' + near2.length + ' chunks full (450 m: ' + near450.length + '), ROADLOD.dist ' + R.dist);
+P.roadLodTick(eye, true, R.near);
+verdict(same(drawn(), at450) && Math.abs(R.dist - R.near) < 1e-6, '4b. back to 450 m: the coarse step\'s index again (' + drawn().size + ' triangles)');
+{ const c2 = R.composed; P.roadLodTick({ x: 5, y: 30, z: 5 }, true, R.near);
+  verdict(R.composed === c2, '4c. a 7 m move at the same distance composes nothing (the 40 m wait)'); }
+
+// ---- 5. back to full
+P.roadLodTick(eye, false, R.near);
+verdict(g.index === fullIdx && !(g.drawRange.count < N), '5. full again: the mesh\'s own index and draw range');
+
+// ---- 6. the wiring (source)
+const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
+const gs = fs.readFileSync(path.join(ROOT, 'src/viewer/gfx_settings.js'), 'utf8');
+verdict(/PAV\.roadLodTick\(camera\.position, pm === 'coarse' \|\| pm === 'auto', pm === 'auto' \? RL\.auto \* \(\(STRIPLOD && STRIPLOD\.k\) \|\| 1\) : RL\.near\)/.test(rw),
+  '6a. render_world ticks the roads with the row: on for coarse and auto, auto at ROADLOD.auto x STRIPLOD.k, coarse at ROADLOD.near');
+{ const i = rw.indexOf('PAV.roadLodTick(camera.position'), d = rw.lastIndexOf('function dayApply()', i), e = rw.indexOf('stripLodApply(camera.position)', i);
+  verdict(i > 0 && d > 0 && e > i && rw.indexOf('\n  }', d) > i, '6b. ...from dayApply, before the strips\' apply'); }
+verdict(/k: 'pavlod', label: 'far strips and roads', free: true, def: 'auto'/.test(gs), "6c. the row reads 'far strips and roads', auto by default");
+verdict(R.near === 450 && R.auto >= 450, '6d. ROADLOD.near 450 m, ROADLOD.auto ' + R.auto + ' m (never nearer than coarse)');
+
+console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
+process.exit(fails ? 1 : 0);
