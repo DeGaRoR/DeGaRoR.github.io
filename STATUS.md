@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T03:38:00Z)
+# WORKER-3 status (2026-12-13T03:54:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -280,6 +280,7 @@ afb39-pave-m next.
 [03:16Z] * A0 Assist: a0-169-oo shard 0/4 (alone, 1061 s, on f1af65518): GATE OPENORDER: FAIL (2) for this shard. ** DIFFERENCE from your list: row 1 Piper Cub PASSES ('the same after the page's own and after Jodel D112'); no spec.cage.wgChordTip row at all. ** As expected: row 8 Chinook FAIL: errors.0 'prop: through the body (3 points), through the rod boom (48 mm of blade past it)' | absent; drawn.eng.lo.1 0.0844 | 0.2364; drawn.eng.hi.1 1.282 | 1.434; spec.engines.0.y 1.04488 | 1.19688; spec.tail.stabH 0.05160263796725616 | ...608. Row 9 Stearman-alike FAIL: drawn.eng.lo.1 -1.2244 | -1.0724; drawn.eng.hi.1 1.2756 | 1.4276; spec.engines.0.y 0.49235 | 0.64435. PASS in this shard: 2, 10, 12, 25, 41, 47. Shards 1-3 next (row 85 is in one of them).
 [03:18Z] * A0 Assist: a0-169-oo2 STARTED 03:18:45Z on f1af65518 (no build), your exact shard commands, k = 0..3 one at a time, each alone (nothing beside it; the baseline waits). A push after each shard; summary.txt lists every FAIL row with its numbers. a0-169-oo is closed: its shard 0 result stays in its summary (my own direct run, row 1 PASS), and its shard 1 was stopped 2 min in, the log dropped.
 [03:38Z] * A0 Assist: a0-169-oo2 shard 0/4 pushed (1113 s, exit 1): FAIL (2), the same as my a0-169-oo shard 0 run. ** Row 1 Piper Cub PASSES (no wgChordTip row): a DIFFERENCE from hotfix 167's list. ** Row 8 Chinook as expected (prop error | absent; drawn.eng.lo.1 0.0844|0.2364, hi.1 1.282|1.434; spec.engines.0.y 1.04488|1.19688; spec.tail.stabH ...616|...608). Row 9 Stearman-alike as expected (drawn.eng.lo.1 -1.2244|-1.0724, hi.1 1.2756|1.4276; spec.engines.0.y 0.49235|0.64435). PASS: 1 2 10 12 25 41 47. Shard 1 running.
+[03:54Z] * A0 Assist: a0-169-oo2 shard 1/4 pushed (1006 s, exit 1): FAIL (3). Row 85 Archaeopteryx-alike FAILS with the same two checks as your list: drawn.eng.lo.1 -0.596|-0.508, drawn.eng.hi.1 0.354|0.442, spec.engines.0.y 0.31022|0.39822 (a 0.088 shift). No new kind of check, no prop error. I have no hotfix-167 numbers to compare these against. Rows 53 Ruckus Solo 103 (drawn.eng.lo.1 -0.8369|-1.0409, hi.1 0.7631|0.5591, engines.0.y 0.70545|0.50145) and 54 Ruckus Back-Country (lo.1 -0.5393|-0.7433, hi.1 0.8281|0.6241, engines.0.y 0.70545|0.50145) as expected. PASS: 6 13 17 50 61 97. Shard 2 running.
 
 ## Running now
 master-node-37dd-sk3of3
