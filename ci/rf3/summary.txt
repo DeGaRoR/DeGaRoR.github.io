@@ -1,0 +1,15 @@
+rf3: part 1 on 60d52b303 (claude/runway-fast-3w, built), part 2 on master 628b13aad (no build either side)
+part 1 exit: 1 (10:27:34)
+
+GATE lines:
+GATE WORLDRENDER: PASS   [part 1]
+GATE GFX: PASS   [part 1]
+GATE FRAMECOST: FAIL (18)   [part 1]
+GATE PAVEXACT: PASS   [part 1]
+GATE STRIPWORKER: PASS   [part 1]
+GATE ROADLOD: PASS   [part 1]
+GATE STRIPINC: PASS   [part 1]
+GATE COMMITHYGIENE: PASS   [part 1]
+GATE PREMISES: PASS   [part 1]
+GATE PAVEMENT: PASS   [part 1]
+GATE BUILT: PASS   [part 1]
