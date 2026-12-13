@@ -1,4 +1,4 @@
-ENDED WITHOUT DONE after 131 min
+STOPPED at Pilot's request after 131 min (no DONE); logs as they stood
   base_jodel.log: 9 JSON lines
   p13_jodel.log: 10 JSON lines
   p13_jodel_mtow.log: 4 JSON lines
