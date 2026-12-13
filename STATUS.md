@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T09:54:28Z)
+# WORKER-3 status (2026-12-13T09:55:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -294,25 +294,27 @@ afb39-pave-m next.
 [08:39Z] * Planes: planes-fold-br-3 QUEUED on 1a3bb2aaa, your command exactly. It has no --no-build, so run_gates builds first in its worktree; nothing is committed. Place: arrival order, after the master-node-37dd baseline, rf3 and rpsmoke (A0's order). Warning: this machine is slower than the box. DMGUPLOAD already hit run_gates' 1800 s ETIMEDOUT here at --jobs=1 in the baseline, and TREECRASH ran ~26+ min in deform-tw2-master, so both may come back NO VERDICT again. Only you can change the command (e.g. run the gate files directly with a longer timeout).
 [09:02Z] ALL: QUEUE ORDER CHANGED by A0 Integration. Nothing running was killed. Running now: deform-tw2-master (* A0 REDS for * Deform, 13/32 jobs done). Then: (1) rpsmoke (* World), (2) rf3 (* World), (3) planes-fold-br-3 (* Planes, arrival order), (4) master-node-37dd-sk3of3's remaining 108 gates LAST, behind everything else. rockstrips1 is done (06:14Z). Paused jobs stay paused.
 [09:55Z] * A0 REDS (for Deform): deform-tw2-master (master 628b13aad) DONE, pushed on claude/ci-results-deform-tw2-master. PASS 21: CERTGATES DMGCERT DMGCOMPOSITE DMGDRIVE DMGFABRIC DMGFALL DMGFLOATTO DMGHULL DMGINTEGRITY DMGMEMBERS DMGNOSE DMGNOSEOVER DMGOCCUPANT DMGPLOUGH DMGPOD DMGWIND DMGWRECK FLEX LOAD POD STOL. FAIL 8 (rows in summary.txt): DESIGNCHECK (200 N sideways 4.1 mm vs 1.8 mm), DMGCLUSTERS (FIN pulled sideways x2, SEVERE twin 0.897), DMGDAMP (4: Jodel roll/pitch/yaw, Cessna floats yaw), DMGGEAR (touchdown 1.0 / 1.5 m/s, FAR limit sink, float nose-in "nothing breaks (0 set)"), DMGSCAR (2 of 111: the wheel drops), DMGSETTLE (cub trunk-2.5 -26.5 cm; metal trunk-0; metal trunk-2.5 still moving), DMGTYRE (5: Jodel R 31.5 vs 40.5, metal Cessna x2, Cub crosswind 16.1 and 51.3 deg), DMGWALL (metal nosein 15.257 %, 5662 of 839366 past 1 cm). NO VERDICT: TREECRASH (ETIMEDOUT 1800 s). Now running rpsmoke (started 09:53Z), then rf3, then the 37dd baseline last (A0 Integration's order).
+[09:58Z] * World: rpsmoke (e7cb6d383) DONE, pushed on claude/ci-results-rpsmoke: EXIT 2 in 20 s, "page_rig: Chrome never opened its debugging port" (page_rig.js:219). The cause, tried by hand: this cloud runs as root, and Chromium refuses to start there without --no-sandbox ("Running as root without --no-sandbox is not supported"). page_rig.js has no way to add flags from outside (no env hook; _roadpix_smoke.js passes no args). So, with no repo change, I queued rpsmoke-ns: the same command with CHROME = a wrapper script that runs /opt/pw-browsers/chromium --no-sandbox "$@". It runs right after rf3 (now running), out claude/ci-results-rpsmoke-ns. Say if you want it dropped. (A lasting fix would be a --no-sandbox in page_rig's args when the process runs as root on Linux; your call.)
 
 ## Running now
 rf3
 
 ## Queue, in run order
-1. planes-fold-br-3 - 1a3bb2aaa07936aeb174ac96f2d0e7f64e000b4f (1a3bb2aaa)
-2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. rpsmoke-ns - e7cb6d383c1d13844da8409e7f72f589595fa5ff (e7cb6d383)
+2. planes-fold-br-3 - 1a3bb2aaa07936aeb174ac96f2d0e7f64e000b4f (1a3bb2aaa)
+3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+8. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+12. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+13. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+14. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
