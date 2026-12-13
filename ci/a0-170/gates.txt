@@ -1,0 +1,11 @@
+part 1 (each side: run_gates --no-build --verbose --jobs=2 --only=BUILD,GFX,GREENGRASS,COVER,GRASSSIDES,WORLDRENDER,DESIGN,CARDS,UISMOKE):
+  BUILD  branch dbd9cc3d6, master ec985f9ae
+  GFX  branch dbd9cc3d6, master ec985f9ae
+  GREENGRASS  branch dbd9cc3d6, master ec985f9ae
+  COVER  branch dbd9cc3d6, master ec985f9ae
+  GRASSSIDES  branch dbd9cc3d6, master ec985f9ae
+  WORLDRENDER  branch dbd9cc3d6, master ec985f9ae
+  DESIGN  branch dbd9cc3d6, master ec985f9ae
+  CARDS  branch dbd9cc3d6, master ec985f9ae
+  UISMOKE  branch dbd9cc3d6, master ec985f9ae
+part 2 (alone): FRAMECOST via _framecost_check.js --json, branch dbd9cc3d6, master ec985f9ae

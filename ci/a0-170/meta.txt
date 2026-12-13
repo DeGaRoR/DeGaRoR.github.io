@@ -1,0 +1,6 @@
+job: a0-170 (A0 Assist): hotfix 170 = plain-tufts-1 d82de8db5 on master ec985f9ae (hotfix 169)
+branch: claude/a0-cand-170-built = dbd9cc3d69b94748a55b2607db9c263cfd005bef (built commit; no build run) in /workspace/wt-m5
+master: ec985f9aeeee278903d82db6a2289d7158924777 (hotfix 169, today's master) in /workspace/wt-b2
+part 1: node flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=BUILD,GFX,GREENGRASS,COVER,GRASSSIDES,WORLDRENDER,DESIGN,CARDS,UISMOKE, branch then master (one side at a time; beside the queue's tailmsg-master if it is still running)
+part 2: FRAMECOST alone (the queue held, nothing beside): node flyDiy/tools/_framecost_check.js --json <side>.json, branch then master
+CHROME=/opt/pw-browsers/chromium; start 2026-12-13T05:28:50Z; MemAvailable 14 GB, cgroup 1615 of 13674 MiB, OOM kills so far 0, load 2.63 2.22 2.07
