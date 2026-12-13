@@ -48,11 +48,19 @@ EVERY FAIL row (with its numbers):
          spec.engines.0.y: 0.9753572155608696 | 1.0443572155608698
 PASS rows: 102 58 57 26 27 23 22 18
 
-== shard 3/4: shard 3 exit 1 (868 s)
+== shard 3/4: shard 3 exit 1 (868 s, 04:24:42)
 GATE OPENORDER [shard 3/4]: 36 rows
 GATE OPENORDER: FAIL (2)
 SHARD 3/4: 1 of 4 heavy jobs
 EVERY FAIL row (with its numbers):
   FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+         errors.0: absent | "prop: through the body (3 points), through the rod boom (59 mm of blade past it)"
+         drawn.eng.lo.1: 0.1605 | 0.0825
+         drawn.eng.hi.1: 1.3581 | 1.2801
+         spec.engines.0.y: 1.1148844903082218 | 1.0368844903082217
   FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: 0.1353 | 0.0493
+         drawn.eng.hi.1: 1.1887 | 1.1027
+         spec.engines.0.y: 1.2532839796185022 | 1.1672839796185022
+         spec.engines.1.y: 1.2532839796185022 | 1.1672839796185022
 PASS rows: 111 110 109 108 106 105 103
