@@ -1,0 +1,24 @@
+ok   local: no script, timer or frame of the page threw
+ok   cold: no script, timer or frame of the page threw
+ok   warm: no script, timer or frame of the page threw
+ok   partial: no script, timer or frame of the page threw
+ok   local: the premises built (508 entries)
+ok   cold: every entry bit-identical to the page's own build (508 / 508)
+FAIL cold: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 138 whole walks)
+ok   cold: the town step makes no house generation call on the page's thread (0)
+ok   cold: the house worker ran (on)
+ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+ok   cold: the worker generated every entry (49 built, 0 from the cache)
+ok   warm: every entry bit-identical to the page's own build (508 / 508)
+FAIL warm: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+ok   warm: the town step makes no house generation call on the page's thread (0)
+ok   warm: the house worker ran (on)
+ok   warm: every array the worker sent was transferred, not copied (2979 buffers, 180.9 MB; 0 copied)
+ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+ok   partial: every entry bit-identical to the page's own build (508 / 508)
+FAIL partial: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+ok   partial: the town step makes no house generation call on the page's thread (0)
+ok   partial: the house worker ran (on)
+ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)

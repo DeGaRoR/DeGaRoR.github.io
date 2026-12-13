@@ -838,3 +838,65 @@ total             43.4 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-13T22:23:24Z
+===== HOUSEWORKER branch dcdbcb465 start 2026-12-13T22:23:29Z; MemAvailable 15513 MiB; beside 5 node/chrome
+GATE HOUSEWORKER
+  local: 508 entries, 837 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 63
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 508 entries, 844 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":21101,"composeMs":10330,"built":49,"hits":0,"misses":0,"genMs":8506,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 508 entries, 828 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":21176,"composeMs":10984,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2979,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 508 entries, 849 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"initMs":21416,"composeMs":10009,"built":16,"hits":33,"misses":0,"genMs":5136,"cache":true,"mb":155.3,"moved":4697,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 65
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+  ok   cold: every entry bit-identical to the page's own build (508 / 508)
+  FAIL cold: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 138 whole walks)
+  cold: garage:town 10305 ms wall here, 3 ms of it waiting on the worker (local: 18992 ms)
+  cold: garage:settle 1527 ms wall here, 1478 ms of it waiting on the worker (local: 1780 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  ok   warm: every entry bit-identical to the page's own build (508 / 508)
+  FAIL warm: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+  warm: garage:town 10113 ms wall here, 6 ms of it waiting on the worker (local: 18992 ms)
+  warm: garage:settle 176 ms wall here, 125 ms of it waiting on the worker (local: 1780 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2979 buffers, 180.9 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  ok   partial: every entry bit-identical to the page's own build (508 / 508)
+  FAIL partial: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+  partial: garage:town 11824 ms wall here, 2 ms of it waiting on the worker (local: 18992 ms)
+  partial: garage:settle 684 ms wall here, 612 ms of it waiting on the worker (local: 1780 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: FAIL (3)
+===== EXIT 1 2026-12-13T23:19:28Z
