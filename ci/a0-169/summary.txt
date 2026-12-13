@@ -3,10 +3,15 @@
 GATE BUILD: PASS
 === CMD 2026-12-13T02:28:49Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh JOIN
 GATE JOIN: PASS
+=== CMD 2026-12-13T02:28:58Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh BENCH
+GATE BENCH: PASS
 
 # parsed table (ID STATUS | first failing line)
 BUILD PASS
 JOIN PASS
+BENCH PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-13T02:28:49Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-13T02:28:58Z
 BATTERY: PASS
