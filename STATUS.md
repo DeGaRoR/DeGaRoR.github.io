@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-13 05:28Z
+# WORKER-2 status, 2026-12-13 05:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **tailmsg-master**, started 04:40Z
-- **a0-170**, started 05:28Z
+- **a0-170**, started 05:28Z: PART 1 branch dbd9cc3d6 (EXIT 1):; PART 1 master ec985f9ae (EXIT 1):; PART 1 FAIL rows by check name, numbers masked (< master only, > branch only; 'same' = the same FAIL rows both sides):
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -25,12 +25,15 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - tailmsg-1 DONE (FAIL: ARCHETYPES 4, CONTACT 6, OPENORDER 9; BENCH, DESIGN, FIN PASS). tailmsg-master: first run lost in a container restart (~04:35Z, 6 of 12 jobs done); full re-run started 04:40Z
 - reds-25-uismoke then reds-628-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --jobs=1 --verbose on 43c0ada43, then master 628b13aad; queued 03:10Z behind tailmsg-master
 - a0-170 (A0 Assist, landing): part 1 9 gates --jobs=2 branch dbd9cc3d6 then master ec985f9ae, beside the queue (started 05:28Z); part 2 FRAMECOST alone, branch then master, queue held for it
+- deform-tw2-browser-fix then -master (A0 REDS for Deform): CARDS,DMGGLASS,DMGDETERMINISM,DMGCERTCOST --jobs=1 on 6c0519ecf, then 628b13aad; Chrome for Testing 158.0.8127.88; queued 05:35Z after reds-628-uismoke
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | reds-25-uismoke | 43c0ada43 |
 | 2 | reds-628-uismoke | 628b13aad |
+| 3 | deform-tw2-browser-fix | 6c0519ecf |
+| 4 | deform-tw2-browser-master | 628b13aad |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
