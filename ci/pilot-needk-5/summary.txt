@@ -1,1 +1,2 @@
 
+note (WORKER-2, 2026-12-13T22:01:17Z): the 5400 s cap stopped the script at 22:00:34Z, but base_pc6_mtow's flight (under 'timeout', its own process group) kept flying until I stopped it at 22:01Z; it had written 0 flight lines. The cap script now stops every descendant (tested).
