@@ -1,3 +1,4 @@
 DMGUPLOAD NO VERDICT (no GATE line in log: still running)
-TREECRASH NO VERDICT (no GATE line in log: still running)
+TREECRASH NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 0 GATE line(s): -
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
 DMGGLASS NO VERDICT (no GATE line in log: still running)
