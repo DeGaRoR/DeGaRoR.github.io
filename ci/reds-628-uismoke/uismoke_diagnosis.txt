@@ -1,0 +1,6 @@
+UISMOKE diagnosis (WORKER-2, 2026-12-13T07:44:53Z): why UISMOKE prints no 'rail ...' or 'graphics ...' line on 43c0ada43 AND on master 628b13aad
+test_ui_smoke.js stops early, at line 182: the catch around require('./_map_smoke.js'). That catch prints the thrown message, then 'GATE UISMOKE: FAIL', and exits 1, so the later rail and graphics checks never run.
+The message it prints is the line starting 'MAP: the places and their kinds: ...'. It is the need() at _map_smoke.js:174-176, which pins the map's places to a list of 26 (names and kinds).
+Both trees list 30 places: the first 26, then 27 Pacific Airfield (airfield), 28 Pacific Airfield Gravel (strip), 29 Long Lake (seaplane), 30 Glider Field (strip).
+So the red comes from the pinned place list in _map_smoke.js versus the world's places, not from the browser and not from the fix: the same stop on both trees (and on hotfix 170 dbd9cc3d6 and master ec985f9ae in a0-170).
+Found by running 'node -r <process.exit stack hook> flyDiy/tools/test_ui_smoke.js' directly in a side worktree at each SHA; logs: direct.628b13aad.log, direct.43c0ada43.log. No code changed.
