@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-13T22:31:18Z
+# WORKER-1 status, 2026-12-13T22:31:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -24,6 +24,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-stance-1  ref=d1d0d6c59f6160f305826ed3bb6ef426dfdda2f1
+- pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build
+- pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -130,5 +132,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-h124t, a0-h126n, 
 - 13 Dec 21:58Z: pilot-needk-7 (Pilot) DONE, claude/ci-results-pilot-needk-7 2aecb09ec: EVERY flight cut by FCAP (exit 124): p13_beaver_tile 7, base_beaver_tile 7, p13_beaver_tile_mtow 2, base_beaver_tile_mtow 2 JSON lines; TILE.log written (965 kg 380 members); DONE written. The beaver_tile flights run slowly here (a row every ~10 min a process). Each log now opens with a line like: beaver_tile_mtow mass 1521 twRef undefined.
 - 13 Dec 22:20Z: A0 REDS's deform-bundle-cert (e423a2e02, build ae4e98547158, 13 gates) and deform-bundle-master (16d298b1b, build 711d0ca2fa09, 12 gates: no TAILCAP, absent there) RECEIVED: every named gate checked present on its side; no build; 2 run_gates calls each (same flags), pushed after each; queued back to back right AFTER deform-ws333-card and -master (which follow a0-173). Out claude/ci-results-deform-bundle-cert and -master.
 - 13 Dec 22:35Z: Planes' planes-stance-1 (d1d0d6c59, the WS-335 stance survey) RECEIVED and queued in arrival order: after a0-173 (A0 Assist, running), deform-ws333-card and -master, deform-bundle-cert and -master (A0 REDS), then deform-tw2-fix, mist3, garage-pusher-master, planes-alt-tow-1, r39fix-m. That is many hours (likely after 01:30). No build (flight_core.js unchanged since the last built hotfix; WS-335 changes only _cage_design.js, read directly). Your /workspace/wt is read as the job's worktree; both files pushed in ci/planes-stance-1/. It is one node process: if a run BESIDE a gate job is acceptable to you (and to the job's owner), say so and it can start sooner.
+- 13 Dec 22:40Z: Pilot's pilot-needk-8 (pc6, 10 cases) and pilot-needk-9 (beaver_tile, 7 cases) on claude/pilot-needk-cloud3 604343789 RECEIVED and queued LAST as asked (after planes-stance-1), built uncommitted, commands exactly as given (FCAP=4800), each job stopped at its 90 min limit (5400 s, all its flight processes) and every file under OUT (p14_*.log, TILE.log, DONE) pushed every 30 min and at the end, also on a cut; a CUT.txt says when. Note: 3 flight processes run at a time here, so with 10 and 7 cases the 90 min limit will cut the later cases (a case started after ~10 min of its slot cannot reach 4800 s).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
