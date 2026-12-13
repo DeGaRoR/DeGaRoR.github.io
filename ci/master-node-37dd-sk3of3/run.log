@@ -199,3 +199,36 @@ GATE BLDLIGHT: PASS
   E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.08 / near 0.08; kit ring far 0.08, ring idle 0.08
   95 checks (14.1 s)
 GATE CITYHOST: PASS
+=== AERO ===
+aerodromes: 12 total | 4 town fields | 3 backcountry
+aero: 11 checks, 0 failed
+GATE AERO: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 37dd63efe9's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+ATMOS     PASS     1.4 s
+CLOCK     PASS    12.2 s
+CLOUDGHOST PASS     0.0 s
+ALTIPORT  FAIL  2261.7 s
+BOOT      PASS     0.0 s
+CARS      PASS     0.2 s
+ASSETBUDGET PASS     1.5 s
+BACKGUARD PASS     0.0 s
+CONTACT   FAIL   257.9 s
+CAGEFIT   PASS     0.1 s
+BUGBATCH  PASS    45.1 s
+BENCHTIME FAIL    75.0 s
+CGBAND    PASS     2.1 s
+COOL      PASS   109.5 s
+APHONEST  PASS   208.0 s
+BEACON    PASS     0.1 s
+BLDLIGHT  PASS     6.0 s
+CITYHOST  PASS    24.2 s
+AERO      PASS     4.1 s
+BUILT     PASS     2.4 s
+total           3011.5 s
+
+BATTERY: FAIL — never deliver red.
