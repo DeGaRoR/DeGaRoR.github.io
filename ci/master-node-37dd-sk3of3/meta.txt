@@ -27,3 +27,11 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared node --max-old-s
 out: claude/ci-results-master-node-37dd-sk3of3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 exit: 1
 end: 2026-12-13T00:56:12Z
+job: master-node-37dd-sk3of3
+ref: 37dd63efe96692bd189d68e2703d9680c03cead2
+sha: 37dd63efe96692bd189d68e2703d9680c03cead2
+start: 2026-12-13T00:56:32Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=AERO,ALTIPORT,APHONEST,ASSETBUDGET,ATMOS,BACKGUARD,BEACON,BENCHTIME,BLDLIGHT,BOOT,BUGBATCH,BUILT,CAGEFIT,CARS,CGBAND,CITYHOST,CLOCK,CLOUDGHOST,CONTACT,COOL # one batch of 20, not split; jobs 1 in the machine lock since the OOM kills
+note 2026-12-13T00:57:07Z: batch 1's output had no '##### --only' header (my queue bug: a cmd that is not split gets none), so the summary read it all PENDING and the same batch started again at 00:56:18Z. I stopped that repeat within 2 minutes, cut its partial output from run.log, and added batch 1's header by hand. Batch 1's output itself is unchanged.

@@ -1,23 +1,26 @@
-AERO PENDING (not run yet)
-ALTIPORT PENDING (not run yet)
-APHONEST PENDING (not run yet)
-ASSETBUDGET PENDING (not run yet)
-ATMOS PENDING (not run yet)
-BACKGUARD PENDING (not run yet)
-BEACON PENDING (not run yet)
-BENCHTIME PENDING (not run yet)
-BLDLIGHT PENDING (not run yet)
-BOOT PENDING (not run yet)
-BUGBATCH PENDING (not run yet)
-BUILT PENDING (not run yet)
-CAGEFIT PENDING (not run yet)
-CARS PENDING (not run yet)
-CGBAND PENDING (not run yet)
-CITYHOST PENDING (not run yet)
-CLOCK PENDING (not run yet)
-CLOUDGHOST PENDING (not run yet)
-CONTACT PENDING (not run yet)
-COOL PENDING (not run yet)
+AERO PASS
+ALTIPORT FAIL (GATE ALTIPORT: FAIL (7))
+    FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+APHONEST PASS
+ASSETBUDGET PASS
+ATMOS PASS
+BACKGUARD PASS
+BEACON PASS
+BENCHTIME FAIL (GATE BENCHTIME: FAIL)
+    FAIL   jodel_2026-09-20_corrected: the bench check in 6121 ms (<= 6000)
+BLDLIGHT PASS
+BOOT PASS
+BUGBATCH PASS
+BUILT PASS
+CAGEFIT PASS
+CARS PASS
+CGBAND PASS
+CITYHOST PASS
+CLOCK PASS
+CLOUDGHOST PASS
+CONTACT FAIL (GATE CONTACT: FAIL)
+    FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 39212, mean -0.7, p5 -17, p95 11.8 mm)
+COOL PASS
 COVERBOOT PENDING (not run yet)
 COWL PENDING (not run yet)
 CREWSYM PENDING (not run yet)

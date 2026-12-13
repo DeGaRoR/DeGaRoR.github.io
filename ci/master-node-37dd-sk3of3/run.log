@@ -1,4 +1,5 @@
 ##### baseline master-node-37dd-sk3of3 on 37dd63efe: third 3 of 3, batches of 20 below
+##### node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=AERO,ALTIPORT,APHONEST,ASSETBUDGET,ATMOS,BACKGUARD,BEACON,BENCHTIME,BLDLIGHT,BOOT,BUGBATCH,BUILT,CAGEFIT,CARS,CGBAND,CITYHOST,CLOCK,CLOUDGHOST,CONTACT,COOL   (batch 1, 00:05:31-00:55:57Z; header added afterwards, see meta)
 === ATMOS ===
   ok   and clearing the weather restores the exact zero
 ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
