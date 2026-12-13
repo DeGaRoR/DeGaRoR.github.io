@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-13T08:22:04Z
+# WORKER-1 status, 2026-12-13T08:31:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-tw2-fix since 08:07:55Z
-- last progress: [run_gates] 0/6 jobs done · running DMGSCAR 811 s
+- last progress: [run_gates] 2/6 jobs done · running DMGCERT 96 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -19,6 +19,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
 - planes-fold-dmgglass-2  ref=e861f4bd9fa62c6077a13bc6a2cae2369e23ac50
+- piers-tc-master  ref=628b13aad591db88d1d8a10184a020d4ff0a0484
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -86,6 +87,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-h124t, a0-h126n, a0-h127, a0-h133a
 - 13 Dec 05:xxZ: deform-twist-tc and deform-twist-scarself WITHDRAWN by A0 REDS (never started; superseded by Deform merge onto master). In their place: deform-tw2-fix (A0 REDS for Deform, WS-292 twist fix on master 628b13aad): 6c0519ecf, no build, 30 gates (--jobs=2 --verbose, five calls of six, a push after each) then _dmg_scar_check.js --selftest, whole logs and every FAIL row; out claude/ci-results-deform-tw2-fix; right after master-node-37dd.
 
 - 13 Dec 08:07Z: master-node-37dd-sk1of3 DONE (55c3ac95d): 154 gates, 133 PASS, 21 FAIL (APSMOOTH BETA CONTACT DESTTO DMGPAGEW DMGSCAR DMGUPLOAD ENGCONFIG FLIGHTQ FRAMES PATCHBOUNDS PREMRASTER RADIALDIV REALBAND ROUTE SIMWORKER-PAGE STORYPACK TAILWHEEL TREECRASH UNIFY WETFX-PAGE), none cut. deform-tw2-fix started.
+
+- 13 Dec 08:2xZ: piers-tc-master (World · piers, WS-190 ready): master 628b13aad, run_gates --jobs=2 --only=TAXICLEAR --verbose as given, the full log and every FAIL row with its numbers, the verdict line in summary.txt; out claude/ci-results-piers-tc-master; at the end of the queue.
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
