@@ -669,3 +669,24 @@ Super Petrel:
 [run_gates] 21/32 jobs done · running LOAD 475 s, POD 99 s
 [run_gates] 21/32 jobs done · running LOAD 505 s, POD 129 s
 [run_gates] 21/32 jobs done · running LOAD 535 s, POD 159 s
+[run_gates] 21/32 jobs done · running LOAD 565 s, POD 189 s
+[run_gates] 22/32 jobs done · running LOAD 595 s, CERTGATES 16 s
+[run_gates] 24/32 jobs done · running DMGTYRE 15 s
+[run_gates] 24/32 jobs done · running DMGTYRE 45 s
+[run_gates] 24/32 jobs done · running DMGTYRE 75 s
+[run_gates] 24/32 jobs done · running DMGTYRE 105 s
+[run_gates] 24/32 jobs done · running DMGTYRE 135 s
+[run_gates] 24/32 jobs done · running DMGTYRE 165 s
+[run_gates] 24/32 jobs done · running DMGTYRE 195 s
+[run_gates] 24/32 jobs done · running DMGTYRE 225 s
+[run_gates] 25/32 jobs done · running DMGSETTLE 14 s
+[run_gates] 25/32 jobs done · running DMGSETTLE 44 s
+[run_gates] 25/32 jobs done · running DMGSETTLE 74 s
+[run_gates] 26/32 jobs done · running DMGFLOATTO 5 s
+[run_gates] 26/32 jobs done · running DMGFLOATTO 35 s
+[run_gates] 26/32 jobs done · running DMGFLOATTO 65 s
+[run_gates] 26/32 jobs done · running DMGFLOATTO 95 s
+[run_gates] 26/32 jobs done · running DMGFLOATTO 125 s
+[run_gates] 26/32 jobs done · running DMGFLOATTO 155 s
+[run_gates] 27/32 jobs done · running DMGCERT 15 s
+[run_gates] 27/32 jobs done · running DMGCERT 45 s
