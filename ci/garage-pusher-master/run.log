@@ -6,3 +6,6 @@ asked true
 row 21 signed | tip 1.35 chord 1.35 span 9.2 | key now 87529b30 | stamp 87529b30 | ok false | outdated false | why static margin (cg ahead of the neutral point) fails (-0.044 MAC); tank 1 fits (nose bay) fails (18 L) | verdict FLIES, BUT THE DESIGN FAILS | plane pusherLight
 row 21: node's key of the live plane 136d315e != the page's 87529b30 | the old save's key (tip 1.45) bb8a6eca
 ===== EXIT 0 2026-12-13T01:19:29Z
+===== CMD 3/5 2026-12-13T01:19:31Z: cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof reload /workspace/wt/ci/garage-pusher-master/proof/plane_21.json
+reload of plane_21.json | tip 1.35 chord 1.35 span 9.2 | key now 998fe71f | stamp 87529b30 | ok false | outdated true | why the engine or the propeller changed | verdict FLIES, BUT THE DESIGN FAILS | plane pusherLight
+===== EXIT 0 2026-12-13T01:21:09Z
