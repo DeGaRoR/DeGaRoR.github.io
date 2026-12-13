@@ -1,0 +1,9 @@
+FRAMECOST FAIL (2/2 shards: FAIL (20) FAIL (20)) | FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+ROUNDTRIP FAIL (2/2 shards: FAIL (12) FAIL (12)) | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-13T00:36:22Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-13T00:50:53Z
+BATTERY: FAIL — never deliver red.
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-13T01:22:01Z
