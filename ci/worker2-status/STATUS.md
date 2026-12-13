@@ -3,7 +3,6 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-628-uismoke**, started 07:43Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -37,7 +36,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| reds-25-uismoke | 07:43 | end | COMMITHYGIENE PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL |
+| reds-628-uismoke | 07:43 | end | COMMITHYGIENE PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL |
+| reds-25-uismoke | 07:43 | end |  |
 | rockhit1-part1 | 06:26 | end |  |
 | a0-170 | 07:43 | end | PART 1 branch dbd9cc3d6 (EXIT 1):; PART 1 master ec985f9ae (EXIT 1):; PART 1 FAIL rows by check name, numbers masked (< master only, > branch only; 'same' = the same FAIL rows both sides):; PART 2 FRAMECOST alone: waiting for the queue's running job to end (the queue is held) 2026-12-13T05:33:25Z; PART 2 rows diff (rows.diff.txt; < master ec985f9ae, > branch dbd9cc3d6; every row with its numbers):; PART 2 rows diff with numbers masked (rows that change pass/fail or wording):; PART 2 --compare (framecost.compare.txt, a = master, b = branch; EXIT 0): every count that differs:; FINISHED: both FRA |
 | tailmsg-master | 07:22 | end |  |
