@@ -9,3 +9,4 @@ MEDIA: branch exit 0, 1 s, beside master-node-37dd/beside master-node-37dd | MED
 SKINMAT: branch exit 0, 3 s, beside master-node-37dd/beside master-node-37dd | SKINMAT PASS 3.6 s | GATE SKINMAT: PASS
 SKIN: branch exit 0, 4 s, beside master-node-37dd/beside master-node-37dd | SKIN PASS 3.9 s | GATE SKIN: PASS
 STRIPWORKER: branch exit 0, 734 s, beside master-node-37dd/beside master-node-37dd | STRIPWORKER PASS 734.2 s | GATE STRIPWORKER: PASS
+WETFX-PAGE: branch exit 0, 415 s, beside master-node-37dd/beside master-node-37dd | WETFX-PAGE PASS 415.1 s | GATE WETFX-PAGE: PASS

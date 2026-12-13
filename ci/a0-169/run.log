@@ -1223,3 +1223,28 @@ STRIPWORKER PASS   734.2 s
 total            734.2 s
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-13T02:47:50Z
+=== CMD 2026-12-13T02:47:50Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh WETFX-PAGE
+=== WETFX-PAGE ===
+ok   the Cub carries the wet body's pool (shared, with its contact state)
+  ok   on the stand: the pool hidden, 0 particles alive
+  ok   on the stand: the interaction field off
+  ok   linked before any contact: the spray pool yes (1), the field step yes (1), the field derive yes (1)
+  (programs linked on the stand: 565)
+  ok   the ditch: up to 17 wet groups read by the page in 121 frames (2.02 s of sim)
+  ok   the splash and the plough: up to 1372 particles alive
+  ok   the pool shown 87 frames, the field on 87, 365 stamps
+  ok   the first contact drew with the warmed programs: the spray pool same (1 -> 1), the field step same (1 -> 1), the field derive same (1 -> 1)
+  (programs 565 -> 570 meanwhile, the world's: srgb,atmo.inject | srgb,atmo.inject|hlod:out | srgb,atmo.inject|hlod:out | srgb,atmo.inject | srgb,atmo.inject)
+  ok   no page error ()
+  (after 7.0 s: 58 alive, the CG 0.45 m under the surface, flood 0.09983746522619638)
+  ok   the spray dies down as the aeroplane slows (58 alive against the peak 1372)
+  ok   no page error after 300 frames more
+
+GATE WETFX-PAGE: PASS
+
+──────── summary ────────
+WETFX-PAGE PASS   415.1 s
+total            415.1 s
+
+BATTERY: PASS
