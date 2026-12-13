@@ -1,0 +1,11 @@
+job: tailmsg-master
+ref: 628b13aad591db88d1d8a10184a020d4ff0a0484
+sha: 628b13aad591db88d1d8a10184a020d4ff0a0484
+start: 2026-12-13T04:41:13Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --only=ARCHETYPES,OPENORDER,FIN,BENCH,CONTACT,DESIGN --jobs=2
+note: the first run (started 03:41:54Z, 6 of 12 gate jobs done, no GATE line yet) was lost when the cloud container restarted at about 04:35Z; this is a fresh full re-run. The lost partial log is not pushed (it holds no verdict).
+end: 2026-12-13T07:21:55Z

@@ -1,0 +1,691 @@
+===== CMD 1/1 2026-12-13T04:41:13Z: cd flyDiy && node tools/run_gates.js --only=ARCHETYPES,OPENORDER,FIN,BENCH,CONTACT,DESIGN --jobs=2
+tools/flight_core.js (5188.7 KB), index.html (20794.4 KB), dev.html (151.2 KB), career_core.73bd27b8.js (684.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e7b36222eab4 (490 named inputs), 19011 ms
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 30 s, ARCHETYPES/1 30 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 60 s, ARCHETYPES/1 60 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 90 s, ARCHETYPES/1 90 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 120 s, ARCHETYPES/1 120 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 150 s, ARCHETYPES/1 150 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 180 s, ARCHETYPES/1 180 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 210 s, ARCHETYPES/1 210 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 240 s, ARCHETYPES/1 240 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 270 s, ARCHETYPES/1 270 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 300 s, ARCHETYPES/1 300 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 330 s, ARCHETYPES/1 330 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 360 s, ARCHETYPES/1 360 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 390 s, ARCHETYPES/1 390 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 420 s, ARCHETYPES/1 420 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 450 s, ARCHETYPES/1 450 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 480 s, ARCHETYPES/1 480 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 510 s, ARCHETYPES/1 510 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 540 s, ARCHETYPES/1 540 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 570 s, ARCHETYPES/1 570 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 600 s, ARCHETYPES/1 600 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 630 s, ARCHETYPES/1 630 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 660 s, ARCHETYPES/1 660 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 691 s, ARCHETYPES/1 690 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 721 s, ARCHETYPES/1 721 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 751 s, ARCHETYPES/1 751 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 781 s, ARCHETYPES/1 781 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 811 s, ARCHETYPES/1 811 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 841 s, ARCHETYPES/1 841 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 871 s, ARCHETYPES/1 871 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 901 s, ARCHETYPES/1 901 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 931 s, ARCHETYPES/1 931 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 961 s, ARCHETYPES/1 961 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 991 s, ARCHETYPES/1 991 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1021 s, ARCHETYPES/1 1021 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1051 s, ARCHETYPES/1 1051 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1081 s, ARCHETYPES/1 1081 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1111 s, ARCHETYPES/1 1111 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1141 s, ARCHETYPES/1 1141 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1171 s, ARCHETYPES/1 1171 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1201 s, ARCHETYPES/1 1201 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1231 s, ARCHETYPES/1 1231 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1261 s, ARCHETYPES/1 1261 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1291 s, ARCHETYPES/1 1291 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1321 s, ARCHETYPES/1 1321 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1351 s, ARCHETYPES/1 1351 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1381 s, ARCHETYPES/1 1381 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1411 s, ARCHETYPES/1 1411 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1441 s, ARCHETYPES/1 1441 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1471 s, ARCHETYPES/1 1471 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1501 s, ARCHETYPES/1 1501 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1531 s, ARCHETYPES/1 1531 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1561 s, ARCHETYPES/1 1561 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1591 s, ARCHETYPES/1 1591 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1621 s, ARCHETYPES/1 1621 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1651 s, ARCHETYPES/1 1651 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1681 s, ARCHETYPES/1 1681 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1712 s, ARCHETYPES/1 1712 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1742 s, ARCHETYPES/1 1742 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1772 s, ARCHETYPES/1 1772 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1802 s, ARCHETYPES/1 1802 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1832 s, ARCHETYPES/1 1832 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1862 s, ARCHETYPES/1 1862 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1892 s, ARCHETYPES/1 1892 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1922 s, ARCHETYPES/1 1922 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1952 s, ARCHETYPES/1 1952 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 1982 s, ARCHETYPES/1 1982 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 2012 s, ARCHETYPES/1 2012 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 2042 s, ARCHETYPES/1 2042 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 2072 s, ARCHETYPES/1 2072 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 2102 s, ARCHETYPES/1 2102 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 2132 s, ARCHETYPES/1 2132 s
+[run_gates] 0/12 jobs done · running ARCHETYPES/0 2162 s, ARCHETYPES/1 2162 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2192 s, ARCHETYPES/2 7 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2222 s, ARCHETYPES/2 37 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2252 s, ARCHETYPES/2 67 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2282 s, ARCHETYPES/2 97 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2312 s, ARCHETYPES/2 127 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2342 s, ARCHETYPES/2 157 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2372 s, ARCHETYPES/2 187 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2402 s, ARCHETYPES/2 217 s
+[run_gates] 1/12 jobs done · running ARCHETYPES/1 2432 s, ARCHETYPES/2 247 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 277 s, ARCHETYPES/3 8 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 307 s, ARCHETYPES/3 38 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 337 s, ARCHETYPES/3 68 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 367 s, ARCHETYPES/3 98 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 397 s, ARCHETYPES/3 128 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 427 s, ARCHETYPES/3 158 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 457 s, ARCHETYPES/3 188 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 487 s, ARCHETYPES/3 218 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 517 s, ARCHETYPES/3 248 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 547 s, ARCHETYPES/3 278 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 577 s, ARCHETYPES/3 308 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 607 s, ARCHETYPES/3 339 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 637 s, ARCHETYPES/3 369 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 667 s, ARCHETYPES/3 399 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 697 s, ARCHETYPES/3 429 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 727 s, ARCHETYPES/3 459 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 757 s, ARCHETYPES/3 489 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 787 s, ARCHETYPES/3 519 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 817 s, ARCHETYPES/3 549 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 847 s, ARCHETYPES/3 579 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 877 s, ARCHETYPES/3 609 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 908 s, ARCHETYPES/3 639 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 938 s, ARCHETYPES/3 669 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 968 s, ARCHETYPES/3 699 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 998 s, ARCHETYPES/3 729 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1028 s, ARCHETYPES/3 759 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1058 s, ARCHETYPES/3 789 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1088 s, ARCHETYPES/3 819 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1118 s, ARCHETYPES/3 849 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1148 s, ARCHETYPES/3 879 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1178 s, ARCHETYPES/3 909 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1208 s, ARCHETYPES/3 939 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1238 s, ARCHETYPES/3 969 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1268 s, ARCHETYPES/3 999 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1298 s, ARCHETYPES/3 1029 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1328 s, ARCHETYPES/3 1059 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1358 s, ARCHETYPES/3 1089 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1388 s, ARCHETYPES/3 1119 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1418 s, ARCHETYPES/3 1149 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1448 s, ARCHETYPES/3 1179 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1478 s, ARCHETYPES/3 1209 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1508 s, ARCHETYPES/3 1239 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1538 s, ARCHETYPES/3 1269 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1568 s, ARCHETYPES/3 1299 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1598 s, ARCHETYPES/3 1329 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1628 s, ARCHETYPES/3 1359 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1658 s, ARCHETYPES/3 1389 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1688 s, ARCHETYPES/3 1419 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1718 s, ARCHETYPES/3 1450 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1748 s, ARCHETYPES/3 1480 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1778 s, ARCHETYPES/3 1510 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1808 s, ARCHETYPES/3 1540 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1838 s, ARCHETYPES/3 1570 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1868 s, ARCHETYPES/3 1600 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1898 s, ARCHETYPES/3 1630 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1928 s, ARCHETYPES/3 1660 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1958 s, ARCHETYPES/3 1690 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 1988 s, ARCHETYPES/3 1720 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2019 s, ARCHETYPES/3 1750 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2049 s, ARCHETYPES/3 1780 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2079 s, ARCHETYPES/3 1810 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2109 s, ARCHETYPES/3 1840 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2139 s, ARCHETYPES/3 1870 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2169 s, ARCHETYPES/3 1900 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2199 s, ARCHETYPES/3 1930 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2229 s, ARCHETYPES/3 1960 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2259 s, ARCHETYPES/3 1990 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2289 s, ARCHETYPES/3 2020 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2319 s, ARCHETYPES/3 2050 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2349 s, ARCHETYPES/3 2080 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2379 s, ARCHETYPES/3 2110 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2409 s, ARCHETYPES/3 2140 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2439 s, ARCHETYPES/3 2170 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2469 s, ARCHETYPES/3 2200 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2499 s, ARCHETYPES/3 2230 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2529 s, ARCHETYPES/3 2260 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2559 s, ARCHETYPES/3 2290 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2589 s, ARCHETYPES/3 2320 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2619 s, ARCHETYPES/3 2350 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2649 s, ARCHETYPES/3 2380 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2679 s, ARCHETYPES/3 2410 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2709 s, ARCHETYPES/3 2440 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2739 s, ARCHETYPES/3 2470 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2769 s, ARCHETYPES/3 2501 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2799 s, ARCHETYPES/3 2531 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2829 s, ARCHETYPES/3 2561 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2859 s, ARCHETYPES/3 2591 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2889 s, ARCHETYPES/3 2621 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2919 s, ARCHETYPES/3 2651 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2949 s, ARCHETYPES/3 2681 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 2979 s, ARCHETYPES/3 2711 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 3009 s, ARCHETYPES/3 2741 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 3039 s, ARCHETYPES/3 2771 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 3069 s, ARCHETYPES/3 2801 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 3100 s, ARCHETYPES/3 2831 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 3130 s, ARCHETYPES/3 2861 s
+[run_gates] 2/12 jobs done · running ARCHETYPES/2 3160 s, ARCHETYPES/3 2891 s
+[run_gates] 3/12 jobs done · running ARCHETYPES/2 3190 s, OPENORDER/0 1 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 31 s, OPENORDER/1 28 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 61 s, OPENORDER/1 59 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 92 s, OPENORDER/1 89 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 122 s, OPENORDER/1 119 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 152 s, OPENORDER/1 149 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 182 s, OPENORDER/1 179 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 212 s, OPENORDER/1 209 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 242 s, OPENORDER/1 239 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 272 s, OPENORDER/1 269 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 302 s, OPENORDER/1 299 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 332 s, OPENORDER/1 329 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 362 s, OPENORDER/1 359 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 392 s, OPENORDER/1 389 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 422 s, OPENORDER/1 419 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 452 s, OPENORDER/1 449 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 482 s, OPENORDER/1 479 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 512 s, OPENORDER/1 509 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 542 s, OPENORDER/1 539 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 572 s, OPENORDER/1 569 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 602 s, OPENORDER/1 599 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 632 s, OPENORDER/1 629 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 662 s, OPENORDER/1 659 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 692 s, OPENORDER/1 689 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 722 s, OPENORDER/1 719 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 752 s, OPENORDER/1 749 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 782 s, OPENORDER/1 779 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 812 s, OPENORDER/1 809 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 842 s, OPENORDER/1 839 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 872 s, OPENORDER/1 869 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 902 s, OPENORDER/1 899 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 932 s, OPENORDER/1 929 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 962 s, OPENORDER/1 959 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 992 s, OPENORDER/1 989 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1022 s, OPENORDER/1 1019 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1052 s, OPENORDER/1 1049 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1082 s, OPENORDER/1 1079 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1112 s, OPENORDER/1 1109 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1142 s, OPENORDER/1 1140 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1173 s, OPENORDER/1 1170 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1203 s, OPENORDER/1 1200 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1233 s, OPENORDER/1 1230 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1263 s, OPENORDER/1 1260 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1293 s, OPENORDER/1 1290 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1323 s, OPENORDER/1 1320 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1353 s, OPENORDER/1 1350 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1383 s, OPENORDER/1 1380 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1413 s, OPENORDER/1 1410 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1443 s, OPENORDER/1 1440 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1473 s, OPENORDER/1 1470 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1503 s, OPENORDER/1 1500 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1533 s, OPENORDER/1 1530 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1563 s, OPENORDER/1 1560 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1593 s, OPENORDER/1 1590 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1623 s, OPENORDER/1 1620 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1653 s, OPENORDER/1 1650 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1683 s, OPENORDER/1 1680 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1713 s, OPENORDER/1 1710 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1743 s, OPENORDER/1 1740 s
+[run_gates] 4/12 jobs done · running OPENORDER/0 1773 s, OPENORDER/1 1770 s
+[run_gates] 5/12 jobs done · running OPENORDER/1 1800 s, OPENORDER/2 3 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 33 s, OPENORDER/3 30 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 63 s, OPENORDER/3 60 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 93 s, OPENORDER/3 90 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 123 s, OPENORDER/3 120 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 153 s, OPENORDER/3 150 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 183 s, OPENORDER/3 180 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 213 s, OPENORDER/3 210 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 243 s, OPENORDER/3 240 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 273 s, OPENORDER/3 270 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 303 s, OPENORDER/3 300 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 333 s, OPENORDER/3 330 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 363 s, OPENORDER/3 360 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 393 s, OPENORDER/3 390 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 423 s, OPENORDER/3 420 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 453 s, OPENORDER/3 450 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 483 s, OPENORDER/3 480 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 513 s, OPENORDER/3 510 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 543 s, OPENORDER/3 540 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 573 s, OPENORDER/3 570 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 603 s, OPENORDER/3 600 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 633 s, OPENORDER/3 630 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 663 s, OPENORDER/3 660 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 693 s, OPENORDER/3 690 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 723 s, OPENORDER/3 720 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 753 s, OPENORDER/3 751 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 783 s, OPENORDER/3 781 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 813 s, OPENORDER/3 811 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 843 s, OPENORDER/3 841 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 873 s, OPENORDER/3 871 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 904 s, OPENORDER/3 901 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 934 s, OPENORDER/3 931 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 964 s, OPENORDER/3 961 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 994 s, OPENORDER/3 991 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1024 s, OPENORDER/3 1021 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1054 s, OPENORDER/3 1051 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1084 s, OPENORDER/3 1081 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1114 s, OPENORDER/3 1111 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1144 s, OPENORDER/3 1141 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1174 s, OPENORDER/3 1171 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1204 s, OPENORDER/3 1201 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1234 s, OPENORDER/3 1231 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1264 s, OPENORDER/3 1261 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1294 s, OPENORDER/3 1291 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1324 s, OPENORDER/3 1321 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1354 s, OPENORDER/3 1351 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1384 s, OPENORDER/3 1381 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1414 s, OPENORDER/3 1411 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1444 s, OPENORDER/3 1441 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1474 s, OPENORDER/3 1471 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1504 s, OPENORDER/3 1501 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1534 s, OPENORDER/3 1531 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1564 s, OPENORDER/3 1561 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1594 s, OPENORDER/3 1591 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1624 s, OPENORDER/3 1621 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1654 s, OPENORDER/3 1651 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 1684 s, OPENORDER/3 1681 s
+[run_gates] 7/12 jobs done · running OPENORDER/2 1714 s, BENCH 26 s
+[run_gates] 7/12 jobs done · running OPENORDER/2 1744 s, BENCH 56 s
+[run_gates] 7/12 jobs done · running OPENORDER/2 1774 s, BENCH 86 s
+[run_gates] 8/12 jobs done · running BENCH 116 s, CONTACT 4 s
+[run_gates] 8/12 jobs done · running BENCH 146 s, CONTACT 34 s
+[run_gates] 9/12 jobs done · running CONTACT 64 s, FIN 9 s
+[run_gates] 10/12 jobs done · running CONTACT 94 s, DESIGN 7 s
+[run_gates] 11/12 jobs done · running CONTACT 124 s
+[run_gates] 11/12 jobs done · running CONTACT 154 s
+[run_gates] 11/12 jobs done · running CONTACT 184 s
+[run_gates] 11/12 jobs done · running CONTACT 214 s
+[run_gates] 11/12 jobs done · running CONTACT 244 s
+[run_gates] 11/12 jobs done · running CONTACT 274 s
+[run_gates] 11/12 jobs done · running CONTACT 304 s
+[run_gates] 11/12 jobs done · running CONTACT 334 s
+[run_gates] 11/12 jobs done · running CONTACT 364 s
+[run_gates] 11/12 jobs done · running CONTACT 394 s
+[run_gates] 11/12 jobs done · running CONTACT 424 s
+[run_gates] 11/12 jobs done · running CONTACT 454 s
+[run_gates] 11/12 jobs done · running CONTACT 484 s
+[run_gates] 11/12 jobs done · running CONTACT 514 s
+[run_gates] 11/12 jobs done · running CONTACT 544 s
+[run_gates] 11/12 jobs done · running CONTACT 574 s
+[run_gates] 11/12 jobs done · running CONTACT 604 s
+[run_gates] 11/12 jobs done · running CONTACT 634 s
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 349479, mean 0, p5 -2.8, p95 2.9 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 382246, mean 0.4, p5 -6.8, p95 9.9 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 97492, mean 0, p5 0, p95 0 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43170, mean -0.3, p5 -10.1, p95 8 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (867 of 234742 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2196 of 162295 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (179 of 2089938 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (250 of 794236 <= 384)
+  ok   Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (7639 of 1191054 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 26498 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (6 of 244668 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 39793 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (11 of 30015 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 212923 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 351 pavement meshes, 4477 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2544 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (1155 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.3/-1.6, apron:grass 2.4/-2.0, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/0.0, apron:grass 0.4/0.1, apron:grass -1.4/0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   w20: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.8/-0.3, apron:concrete 0.9/-0.5, apron:concrete -0.5/-0.4)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+=== FIN ===
+§9: rod root on the saddle plate (6 verts, lift 10.5 mm), loft root on the skin (14 verts)
+§10: folds counted in 10 sheets (jodel fin 224, jodel stab 192, cub fin 224, cub stab 192, cessna fin 288, cessna stab 192, cessna floats fin 288, cessna floats stab 192, twin fin 192, twin stab 192 faces)
+GATE FIN: PASS
+=== OPENORDER ===
+--- shard 0/4 (1800.5 s) ---
+GATE OPENORDER [shard 0/4]: 36 rows
+  the page up, 476 s
+      1 Piper Cub after the page's own: 53 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 63 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 69 s, 1 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 75 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 96 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 129 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 75 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 243 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 73 s, 0 errors, 11 layers drawn
+  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Carbon Cub SS
+  PASS 41 Super Petrel LS: the same after PA-18 on floats and after Carbon Cub SS
+  PASS 25 PA-18 on floats: the same after DC-3-alike and after Super Petrel LS
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 1/4 (1800.3 s) ---
+GATE OPENORDER [shard 1/4]: 36 rows
+  the page up, 474 s
+     50 Cessna 172 after the page's own: 81 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 66 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 49 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 74 s, 1 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 100 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 87 s, 1 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 129 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 65 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 127 s, 0 errors, 14 layers drawn
+  PASS 17 ugly bi: the same after STOL Cub and after ugly bi
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.596 | -0.508
+         drawn.eng.hi.1: 0.354 | 0.442
+         spec.engines.0.y: 0.3102214293918418 | 0.39822142939184174
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 2/4 (1800.5 s) ---
+GATE OPENORDER [shard 2/4]: 36 rows
+  the page up, 409 s
+     18 mosquito after the page's own: 81 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 48 s, 1 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 57 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 63 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 82 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 62 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 88 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 215 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 71 s, 0 errors, 11 layers drawn
+  PASS 102 Beaver: the same after PC-6 on Wiplines and after Beaver
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Beaver
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after pusherLight and after B-ITES
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 3/4 (1685.3 s) ---
+GATE OPENORDER [shard 3/4]: 36 rows
+  the page up, 406 s
+    103 Christen Eagle after the page's own: 59 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 64 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 51 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 95 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 87 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 76 s, 0 errors, 12 layers drawn
+    109 PA-28 Cherokee after Garage Touring Prototype: 99 s, 0 errors, 12 layers drawn
+    110 Pipistrel Starter after PA-28 Cherokee: 63 s, 0 errors, 12 layers drawn
+    111 Risen after Pipistrel Starter: 73 s, 0 errors, 11 layers drawn
+  PASS 111 Risen: the same after Pipistrel Starter and after Risen
+  PASS 110 Pipistrel Starter: the same after PA-28 Cherokee and after Risen
+  PASS 109 PA-28 Cherokee: the same after Garage Touring Prototype and after Pipistrel Starter
+  PASS 108 Garage Touring Prototype: the same after Chinook STOL and after PA-28 Cherokee
+  FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+         errors.0: absent | "prop: through the body (3 points), through the rod boom (59 mm of blade past it)"
+         drawn.eng.lo.1: 0.1605 | 0.0825
+         drawn.eng.hi.1: 1.3581 | 1.2801
+         spec.engines.0.y: 1.1148844903082218 | 1.0368844903082217
+  PASS 106 Spitfire (WIP): the same after Mini-Max and after Chinook STOL
+  PASS 105 Mini-Max: the same after Lazair and after Spitfire (WIP)
+  FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: 0.1353 | 0.0493
+         drawn.eng.hi.1: 1.1887 | 1.1027
+         spec.engines.0.y: 1.2532839796185022 | 1.1672839796185022
+         spec.engines.1.y: 1.2532839796185022 | 1.1672839796185022
+  PASS 103 Christen Eagle: the same after the page's own and after Lazair
+  1685 s
+GATE OPENORDER: FAIL (2)
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(exit code 1)
+(shard partition disagrees: none none none 1/4 — a heavy job was dropped or flown twice)
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== ARCHETYPES ===
+--- shard 0/4 (2185.2 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 1/4 (2454.0 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 2/4 (3191.1 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 317.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.1/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 57.2/50 · LD 5.8/12 · TORun 121.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 54.4/50 · LD 7.0/12 · TORun 91.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (2919.4 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.4/50 · LD 9.5/12 · TORun 156.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.9/50 · LD 7.7/12 · TORun 119.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+  ok     LS4-alike: no NaN in flight
+  FAIL   LS4-alike: the circuit completes — capsized
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.0/8 · wingLoad 46.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+CONTACT   FAIL   648.2 s
+FIN       PASS    31.9 s
+OPENORDER FAIL  1800.5 s  [4 shards]
+BENCH     PASS   166.9 s
+DESIGN    PASS    29.5 s
+ARCHETYPES FAIL  3191.1 s  [4 shards]
+total           5868.1 s
+wall            9622.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-13T07:21:55Z
