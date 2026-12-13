@@ -23,6 +23,8 @@
 // D. OUT OF HOME, the Beaver, the GAME's own start (_tour_lib gameHost: the stand, the page's pilot, the game's day): it taxis out and
 //    takes off whole, the propeller clear of the ground. Braked at 0.6 from 8 m/s before a bend it went over on its nose at 59 s
 //    (TAIL-DOWN TAXI, 43_pilot.js).
+// E. THE JOINED BEAVER (the garage card's), The Ridge facing west, calm: its slow turn round, then it takes off or rejects whole
+//    (WS-333: the engine mount's numerical blow-up on taxi4-1 at 25 s; --only=beaverE flies E alone).
 // THE BEAVER is the one the new-aeroplane screen's tile makes (its choices > generate > the stance fit > the load door), built in a process
 // of its own: the screen's library loads its own garage panel.
 'use strict';
@@ -179,6 +181,32 @@ if ((!ONLY.length || ONLY.includes('beaver')) && SH.take()) {
   const r = caseD();
   check(r.ph === 'LIFTOFF' && !r.strike && r.run && !r.bad, 'D beaver out of HOME as the game starts it: it taxis out and takes off, the propeller clear, whole',
     r.ph + ' at ' + r.t.toFixed(0) + ' s, the nose ' + r.low.toFixed(1) + ' deg at its lowest' + (r.strike ? ', PROPELLER STRIKE' : '') + (r.run ? '' : ', the engine stopped') + (r.bad ? ', ' + r.bad : ''));
+}
+// E. THE JOINED BEAVER'S CIRCLE (13 Dec, taxi4-1's hold; WS-333): the garage card's Beaver (the 'beaver' archetype's bake, joined -
+//    1201 kg, T/W 0.45, not the tile's) from the middle of The Ridge (w12) facing west, calm, to HOME. Its turn round there is a long slow
+//    circle on the inside brake with the tail wheel broken out and the power ramping: on taxi4-1 the engine mount blew up numerically at
+//    25 s (members 117/118/125, 4.9x yield in 50 ms, nothing a taxi loads) where master's shorter turn lifted off at 109 s. It takes off
+//    (or rejects) whole within 240 s.
+function caseE() {
+  const W3 = IN.islandWorld('jolene', { premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null });
+  W3.setDay({ wind: { kts: 0, dirDeg: 0, gust: 0, refH: 10, breeze: 0 } });
+  require(path.join(T, 'pilot_trace.js')).loadPanel();
+  const G = require(path.join(T, '_cage_design.js')), q = G.ARCHETYPES.find(x => x.key === 'beaver'), z = G.designBake(q.sel, q.over);
+  const d0 = C.buildGen(J.gameSpecFull({ v: z.v, birth: 1, spec: z }).spec), def = Object.assign({}, d0, { params: Object.assign({}, d0.params, { damage: true }) });
+  const a = W3.aerodromes.find(x => x.id === 'w12'), b = W3.aerodromes.find(x => x.id === 'HOME');
+  const sim = C.makeSim(def, W3); sim.reset(0); if (sim.stance) sim.stance();
+  C.placeAtLineup(sim, a, { x: a.x, z: a.z, hdg: a.hdg + Math.PI }, W3, def.refs);
+  if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
+  for (let i = 0; i < 120; i++) { sim.ctl.brake = 1; sim.step(1 / 60); }
+  const ap = C.makePilot(sim, def, W3, { style: 'normal', profile: 'expert' }); ap.setRoute(a, b); ap.departFrom(a, b);
+  let t = 0;
+  for (; t < 240 * 60; t++) { ap.update(1 / 60); sim.step(1 / 60); if (crashed(sim) || ap.phase === 'LIFTOFF' || ap.phase === 'ABORT' || ap.phase === 'STOPPED') break; }
+  return { t: t / 60, ph: ap.phase, bad: dmg(sim) };
+}
+if ((!ONLY.length || ONLY.includes('beaver') || ONLY.includes('beaverE')) && SH.take()) {
+  const r = caseE();
+  check((r.ph === 'LIFTOFF' || r.ph === 'ABORT') && !r.bad, 'E the joined Beaver from the middle of The Ridge facing west (its turn round a slow circle): it takes off or rejects, whole, within 240 s',
+    r.ph + ' at ' + r.t.toFixed(0) + ' s' + (r.bad ? ', ' + r.bad : ''));
 }
 console.log('GATE TDLINE: ' + (nFail ? 'FAIL (' + nFail + ')' : 'PASS'));
 process.exit(nFail ? 1 : 0);
