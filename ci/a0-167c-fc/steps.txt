@@ -1,0 +1,7 @@
+step 1 (branch FRAMECOST)
+  alone: no node or chrome for 20 s (waited 20 s) before branch FRAMECOST 00:22:03
+FRAMECOST branch: exit 1, 291 s | FRAMECOST FAIL 290.4 s | GATE FRAMECOST: FAIL (20)
+  alone: no node or chrome for 20 s (waited 20 s) before census cub branch 00:27:14
+census cub branch: exit 0, 256 s, 24342 bytes
+  alone: no node or chrome for 20 s (waited 20 s) before census cessna branch 00:31:50
+census cessna branch: exit 0, 270 s, 23788 bytes
