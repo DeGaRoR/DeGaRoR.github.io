@@ -1,0 +1,8 @@
+a0-169-oo on f1af65518 (claude/a0-cand-169-built, committed build, no build), OPENORDER alone
+run_gates exit: 1
+
+GATE OPENORDER: 36 rows
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+EVERY FAIL row:

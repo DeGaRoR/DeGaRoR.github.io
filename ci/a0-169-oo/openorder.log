@@ -1,0 +1,46 @@
+[box] alone from 02:28:29
+=== OPENORDER ===
+GATE OPENORDER: 36 rows
+  the page up, 217 s
+      1 Piper Cub after the page's own: 24 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 31 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 32 s, 1 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 41 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 51 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 62 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 42 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 127 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 37 s, 0 errors, 11 layers drawn
+     50 Cessna 172 after Carbon Cub SS: 53 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 33 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 24 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 39 s, 1 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 51 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 41 s, 1 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 75 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 33 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 67 s, 0 errors, 14 layers drawn
+     18 mosquito after ugly bi: 51 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 28 s, 1 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 28 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 39 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 46 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 31 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 48 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 117 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 42 s, 0 errors, 11 layers drawn
+    103 Christen Eagle after Beaver: 45 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 38 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 25 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 53 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 41 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 41 s, 0 errors, 12 layers drawn
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+OPENORDER FAIL  1800.3 s
+total           1800.3 s
+
+BATTERY: FAIL — never deliver red.
+[box] alone end 02:58:30
