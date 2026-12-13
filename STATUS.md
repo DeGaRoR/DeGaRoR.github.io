@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-13T08:42:06Z
+# WORKER-1 status, 2026-12-13T08:52:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- deform-tw2-fix since 08:07:55Z
-- last progress: [run_gates] 3/6 jobs done · running DMGDAMP 19 s, LOAD 19 s
-- gate lines so far: 1
+- a0-170b since 08:52:50Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -16,7 +14,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- a0-170b  ref=3ae014ca2b3c234c586e18991db1752fec2b8d0c
+- deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
 - piers-tc-master  ref=628b13aad591db88d1d8a10184a020d4ff0a0484
