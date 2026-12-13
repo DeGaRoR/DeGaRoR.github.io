@@ -171,6 +171,29 @@ FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.
 GATE PREMRASTER: FAIL
 GATE SETTLE: PASS
 GATE SCENES: PASS
+=== CMD 2026-12-13T06:39:26Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=SITE,SKIS,SKISFLY,SNOWFLY,SOFTGROUND,SPITFIX,STAND,STICKERFIT,STOREDRAW,STORYPACK,STRIPINC,STRUT,SURF,TAILWHEEL,TANKMOUNT,TECH,TOTEM,TOWNKIT,TREECRASH,TREES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+GATE SOFTGROUND: PASS
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+GATE TOTEM: PASS
+GATE TREES: PASS
+[spawn error] ETIMEDOUT after 1800000 ms
+GATE SKIS: PASS
+GATE SKISFLY: PASS
+GATE STRIPINC: PASS
+GATE STAND: PASS
+GATE STICKERFIT: PASS
+GATE SURF: PASS
+GATE SPITFIX: PASS
+GATE STRUT: PASS
+GATE SITE: PASS
+GATE TOWNKIT: PASS
+GATE SNOWFLY: PASS
+GATE STOREDRAW: PASS
+  FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19)
+GATE STORYPACK: FAIL
+GATE TECH: PASS
+GATE TANKMOUNT: PASS
 
 # parsed table (ID STATUS | first failing line)
 AA PASS
@@ -293,6 +316,26 @@ REF PASS
 PREMRASTER FAIL | FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
 SETTLE PASS
 SCENES PASS
+SOFTGROUND PASS
+TAILWHEEL FAIL (1) | FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+TOTEM PASS
+TREES PASS
+TREECRASH CUT | [spawn error] ETIMEDOUT after 1800000 ms
+SKIS PASS
+SKISFLY PASS
+STRIPINC PASS
+STAND PASS
+STICKERFIT PASS
+SURF PASS
+SPITFIX PASS
+STRUT PASS
+SITE PASS
+TOWNKIT PASS
+SNOWFLY PASS
+STOREDRAW PASS
+STORYPACK FAIL | FAIL 13 EVERY aerodrome of the island is a place of some mission  (w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19)
+TECH PASS
+TANKMOUNT PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-12T21:59:31Z
 BATTERY: FAIL — never deliver red.
@@ -303,4 +346,6 @@ BATTERY: PASS
 === CMD exit=0 2026-12-13T05:19:24Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-13T05:29:17Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-13T06:39:26Z
 BATTERY: FAIL — never deliver red.
