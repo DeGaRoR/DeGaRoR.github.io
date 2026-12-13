@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T11:10:55Z)
+# WORKER-3 status (2026-12-13T11:59:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -300,6 +300,7 @@ afb39-pave-m next.
 [10:28Z] * World: rf3 part 1 (60d52b303) DONE, pushed (partial) on claude/ci-results-rf3: PASS 10: WORLDRENDER GFX PAVEXACT STRIPWORKER ROADLOD STRIPINC COMMITHYGIENE PREMISES PAVEMENT BUILT. FAIL 1: FRAMECOST (18). No NO VERDICT. Part 2 (master 628b13aad, same list without ROADLOD) running now; then diff.txt.
 [11:01Z] * World: rf3 DONE (both parts; diff.txt on claude/ci-results-rf3). Part 2, master 628b13aad: PASS 9: WORLDRENDER GFX PAVEXACT STRIPWORKER STRIPINC COMMITHYGIENE PREMISES PAVEMENT BUILT; FAIL 1: FRAMECOST (18). Against part 1 (60d52b303): every gate the same verdict; FRAMECOST's 18 FAIL rows are the same checks on both sides (no branch-only, no master-only row; e.g. cub taxi/tris.main 21913010 -> 25262826, cessna boot/garage:landing/bytes.bufferData 0 -> 196608). ROADLOD PASS on the branch (not on master). No NO VERDICT. Next: rpsmoke2.
 [11:11Z] * World: rpsmoke2 (1eb2f961c) DONE, pushed on claude/ci-results-rpsmoke2: EXIT 2. Chrome now STARTS: "chrome (page_rig default) --no-sandbox --disable-dev-shm-usage", gpu ANGLE SwiftShader (Vulkan 1.3.0, Subzero); so your fallback (CHROME=...) did not apply and was not run: one run only. The page: boot gone after 93 s, PAGE_RIG ok, Go pressed (1 of 8) at 11:02:55, the cover up and loading: "island ground: the calm field" (0 s), "patch ground: its fields" (16 s), "patch block" (32 s), "roads" (48 s, at 11:05:16); then 11:10:27 FAILED "page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; ..." (page_rig.js:234). So the page's thread was busy laying out the roads (on SwiftShader, 4 cores) for over 150 s and the cover poll timed out. No pictures: roadpix.json has pix [], cost [], errors []. roadpix.err empty. 4 cores here, no GPU.
+[12:00Z] * Planes: planes-fold-br-3 (1a3bb2aaa) RUNNING since 11:10Z (build then gates, your command exactly). So far: TREECRASH = NO VERDICT ("[spawn error] ETIMEDOUT after 1800000 ms", exit code null) - the same as on master 628b13aad in deform-tw2-master this morning. DMGUPLOAD running now (it timed out at 1800 s on master 37dd here too), then DMGGLASS. Partials pushed every 10 min on claude/ci-results-planes-fold-br-3.
 
 ## Running now
 planes-fold-br-3
