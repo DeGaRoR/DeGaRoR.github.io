@@ -16755,7 +16755,10 @@
         if (curKey !== 'gen' || !def || genCertKey(def) !== key) return;   // the build changed meanwhile: kept for its return
         def.cert = C;
         const ok = !!(sim && typeof sim.certStamp === 'function' && sim.certStamp(C));
-        certLast = { key, how, stamped: ok, ms: ms != null ? ms : C.ms ? C.ms.total : null, limit: C.limit, ult: C.ult };
+        // WS-331: the static cases the certificate could not solve are refused (66_gen_cert cert.unsolved) - said, never hidden
+        const uns = Array.isArray(C.unsolved) ? C.unsolved.slice() : [];
+        if (uns.length) console.warn('certificate: ' + uns.length + ' load case' + (uns.length > 1 ? 's' : '') + ' could not be solved and ' + (uns.length > 1 ? 'are' : 'is') + ' left out (' + uns.join(', ') + ')');
+        certLast = { key, how, stamped: ok, ms: ms != null ? ms : C.ms ? C.ms.total : null, limit: C.limit, ult: C.ult, unsolved: uns };
       };
       const hit = certCache.get(key);
       if (hit) { land(hit, 'cache'); return; }

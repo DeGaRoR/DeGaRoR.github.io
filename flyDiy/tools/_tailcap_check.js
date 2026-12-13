@@ -38,12 +38,12 @@ for (const cd of CARDS) {
   for (const bi of tail) { const b = def.beams[bi], R = CR[b.mat];
     const rT = 1.5 * K.m * c.Ft[bi] * (b.seam ? K.uFit : K.uMember) / ((R.tu || R.ty) * b.A), rC = b.tens ? 0 : 1.5 * K.m * c.Fc[bi] * K.uMember / (R.cy * b.A);
     if (rT > 1) capT++; if (rC > 1) capC++; const r = Math.max(rT, rC); if (r > mx) { mx = r; mxb = bi; } }
-  const refused = Array.isArray(c.dropped), pin = PIN[cd.id] || { n: 0, worst: 1 }, n = capT + capC;
+  const refused = Array.isArray(c.unsolved), pin = PIN[cd.id] || { n: 0, worst: 1 }, n = capT + capC;
   const gov = mxb >= 0 && c.names ? ' (' + mxb + ', ' + (c.names[Math.max((c.byT || [])[mxb] || 0, 0)] || '?') + '/' + (c.names[Math.max((c.byC || [])[mxb] || 0, 0)] || '?') + ')' : '';
   row(cd.id, refused && n <= pin.n && mx <= pin.worst,
     tail.length + ' stressed-skin tail members: capped ' + n + ' (tension ' + capT + ', compression ' + capC + '), worst ask ' + mx.toFixed(2) + 'x its section' + gov +
     (pin.n ? '; pinned ' + pin.n + ' at <= ' + pin.worst + ' (a conserved skin volume)' : '') +
-    (refused ? '; unconverged solves refused: ' + c.dropped.length + (c.dropped.length ? ' (' + c.dropped.slice(0, 6).join(', ') + (c.dropped.length > 6 ? ', ...' : '') + ')' : '')
+    (refused ? '; unconverged solves refused: ' + c.unsolved.length + (c.unsolved.length ? ' (' + c.unsolved.slice(0, 6).join(', ') + (c.unsolved.length > 6 ? ', ...' : '') + ')' : '')
              : '; the certificate BILLS its unconverged solves (no refused list: WS-331) - not judged'));
 }
 console.log('GATE TAILCAP: ' + (fails ? 'FAIL' : 'PASS'));

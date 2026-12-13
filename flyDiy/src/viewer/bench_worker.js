@@ -194,7 +194,7 @@ function* benchCertSteps(CORE, job) {
   const world = floats && typeof CORE.makeWorld === 'function' ? CORE.makeWorld() : null;
   const C = typeof CORE.genCertifySteps === 'function' ? yield* CORE.genCertifySteps(def, { world }) : CORE.genCertify(def, { world });
   return { kind: 'cert', seq: job.seq, key: C.key, nb: C.nb, Ft: C.Ft, Fc: C.Fc, limit: C.limit, ult: C.ult, neg: C.neg,
-           m: C.m, sink: C.sink, ms: C.ms };
+           m: C.m, sink: C.sink, ms: C.ms, unsolved: Array.isArray(C.unsolved) ? C.unsolved.slice() : [] };
 }
 function benchCertRun(CORE, job) {
   const g = benchCertSteps(CORE, job);
@@ -283,7 +283,8 @@ function certStoreGet(key, nb, ver) {
 function certStorePut(key, C, ver) {
   if (!C || !(C.Ft instanceof Float64Array) || !(C.Fc instanceof Float64Array) || !ver) return Promise.resolve(false);
   const rec = { key, v: ver.cert, phys: ver.phys, nb: C.nb, Ft: C.Ft.slice(), Fc: C.Fc.slice(), limit: C.limit, ult: C.ult, neg: C.neg,
-                m: C.m, sink: C.sink, ms: C.ms && C.ms.total != null ? { total: C.ms.total } : null, sum: 0, when: Date.now() };
+                m: C.m, sink: C.sink, ms: C.ms && C.ms.total != null ? { total: C.ms.total } : null, sum: 0, when: Date.now(),
+                unsolved: Array.isArray(C.unsolved) ? C.unsolved.slice() : [] };   // WS-331: the cases refused (66_gen_cert)
   rec.sum = certSum(rec.Ft, rec.Fc);
   return certIdb('readwrite', st => st.put(rec, key)).then(ok => {
     if (!ok) return false;
