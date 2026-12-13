@@ -28,3 +28,5 @@ PART 1 FAIL rows by check name, numbers masked (< master only, > branch only; 's
   DESIGN: same (0 FAIL rows branch, 0 master)
   CARDS: same (0 FAIL rows branch, 0 master)
   UISMOKE: same (0 FAIL rows branch, 0 master)
+PART 2 FRAMECOST alone: waiting for the queue's running job to end (the queue is held) 2026-12-13T05:33:25Z
+  NOTE UISMOKE: FAIL on BOTH sides the same way, with no FAIL row printed: 8 check lines (the welcome .. the strapped load, then 'MAP: the places and their kinds: ...'), then 'GATE UISMOKE: FAIL (exit code 1)' at 3.2 s; the output of the two sides is identical (numbers masked: no difference). So 'same (0 FAIL rows)' above means it stops after the MAP line on both, not that it passed.
