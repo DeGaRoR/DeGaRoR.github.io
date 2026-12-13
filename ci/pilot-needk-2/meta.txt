@@ -3,3 +3,5 @@ ref: claude/pilot-needk-cloud = 930c3105cc9ae0cc01b284632fca38fe67fb7b07, in /wo
 build: node flyDiy/tools/build.js (built output NOT committed)
 cmd: OUT=/tmp/claude-0/s/227682572163/scratchpad/out-pilot-needk-2/needk2 PLANES=jodel,jodel_mtow,pc6 bash flyDiy/tools/_scratch_needk.sh   (OUT is the scratchpad, not /tmp/needk2: the same files; JOBS = nproc-1 = 3)
 beside it: later queue jobs are not held for it (it can take hours); their timings share the box with it. start: 2026-12-13T13:59:21Z
+stopped at Pilot's request (the _mtow harness was replaced; the rest come back as capped jobs on a new ref) 2026-12-13T16:10:31Z
+end: 2026-12-13T16:10:36Z
