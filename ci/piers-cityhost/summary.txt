@@ -1,1 +1,6 @@
 CITYHOST PASS
+
+The two verdict lines:
+  branch 15d2e390c (claude/world-piers/ws190-wip): GATE CITYHOST: PASS  (exit 0, 40 s)
+  master 628b13aad:                               GATE CITYHOST: PASS  (exit 0, 40 s)
+  No FAIL row on either side.
