@@ -1,0 +1,6 @@
+UISMOKE diagnosis 2 (WORKER-2, 2026-12-13T18:38:03Z):
+UISMOKE still stops at the same need() in _map_smoke.js:174-176 (the places and their kinds), so it prints no 'rail ...' or 'graphics ...' line yet.
+On 241542b5b the 30 NAMES now match the pin exactly (checked one by one against src/core/01_names.js w3..w23).
+The KINDS differ at one place: number 16, Cove Land (NF.w10): the pin says 'airfield', the game lists it as 'strip' (MAP line: 'Cove Land (strip)').
+Master 35a52146d's old 26-entry pin has the same 'airfield' at place 16, so master fails on two counts (the 4 new places and Cove Land's kind); 241542b5b fixes the first.
+Kinds, pin (241542b5b) vs game, every place that differs: 16 airfield -> strip. Nothing else differs.
