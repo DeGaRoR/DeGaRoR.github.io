@@ -37,3 +37,5 @@ DRIVE-TRIP branch (--jobs=2): exit 0, 109 s | DRIVE-TRIP PASS 109.4 s | GATE DRI
 DRIVE-TRIP master (--jobs=2): exit 1, 108 s | DRIVE-TRIP FAIL 108.3 s | GATE DRIVE-TRIP: FAIL
 PREMCOOK branch (--jobs=2): exit 1, 525 s | PREMCOOK FAIL 525.1 s | GATE PREMCOOK: FAIL
 PREMCOOK master (--jobs=2): exit 1, 528 s | PREMCOOK FAIL 527.7 s | GATE PREMCOOK: FAIL
+OBSTACLE branch (--jobs=2): exit 1, 123 s | OBSTACLE FAIL 123.8 s | GATE OBSTACLE: FAIL
+OBSTACLE master (--jobs=2): exit 1, 122 s | OBSTACLE FAIL 121.6 s | GATE OBSTACLE: FAIL

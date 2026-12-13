@@ -1,0 +1,7 @@
+# OBSTACLE: FAIL rows by check name: branch 1, master 1
+## on both (1)
+- against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+    branch: FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+    master: FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+## on the branch only (0)
+## on master only (0)
