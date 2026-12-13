@@ -1,0 +1,22 @@
+# SIMWORKER-PLACE: FAIL rows by check name: branch 6, master 6
+## on both (6)
+- read "paused"
+    branch: FAIL read "paused": inline and simw differ in p, v, cg
+    master: FAIL read "paused": inline and simw differ in p, v, cg
+- read "paused+60"
+    branch: FAIL read "paused+60": inline and simw differ in p, v, cg
+    master: FAIL read "paused+60": inline and simw differ in p, v, cg
+- read "placed"
+    branch: FAIL read "placed": inline and simw differ in p, cg
+    master: FAIL read "placed": inline and simw differ in p, cg
+- read "placed+30"
+    branch: FAIL read "placed+30": inline and simw differ in p, cg
+    master: FAIL read "placed+30": inline and simw differ in p, cg
+- read "flown90"
+    branch: FAIL read "flown90": inline and simw differ in p, v, cg
+    master: FAIL read "flown90": inline and simw differ in p, v, cg
+- read "end"
+    branch: FAIL read "end": inline and simw differ in p, v, cg
+    master: FAIL read "end": inline and simw differ in p, v, cg
+## on the branch only (0)
+## on master only (0)
