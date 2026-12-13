@@ -26,6 +26,8 @@
 //      Under the far-strip rule's default (AFB39, 12 Dec: gfx pavlod 'auto', STRIPLOD.lazy) a strip past 0.9 x STRIPLOD.auto from
 //      the camera and the stand may end on its stripLod's COARSE form, its refined geometry kept at the tapped count for the
 //      approach (7b); any other coarse strip, or the stand's nearest strip coarse, is a red.
+//   7c. the far strips SET FULL live (ROAD-FAR-LOD, 13 Dec): with the world ticked as the flight's loop would (the page stands
+//      in the shed, where nothing ticks it), every strip is back on its refined vertices and none is coarse; the row put back.
 //   node tools/_stripworker_check.js            the verdict (two page processes one after the other, ~5 min)
 //   node tools/_stripworker_check.js --only load|near       one of them
 'use strict';
@@ -274,7 +276,21 @@ async function near() {
   say('7. the end state: ' + end.size + ' strip meshes, ' + merged + ' merged, ' + refined + ' on their refined vertices; ' + LANDS.length + ' landings, ' + Math.round(lsum) + ' ms in all, the longest ' + lmax.toFixed(1) + ' ms (' + (LANDS.slice().sort((a, b) => b.ms - a.ms)[0] || {}).id + ') on this machine');
   chk(merged === 0, merged + ' merged strip meshes under near-first');
   chk(end.size === S.asked && refined + held === S.asked, 'not every strip ends on its refined mesh (' + refined + ' of ' + S.asked + ', ' + held + ' held coarse by the far rule, ' + end.size + ' meshes)');
-  const st = W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : {};
+  // ---- 7c. the far strips set 'full' (live, nothing reloads): every strip back on its refined vertices (ROAD-FAR-LOD, World 13 Dec).
+  // The page stands in the shed, where nothing ticks the world (app.js: the loop's worldUpdate is the one door, shut there), and
+  // the swap rides worldUpdate's dayApply - so it is ticked here as the flight's loop would, over HOME at 30 m like GATE
+  // STRIPINC's day tick, STRIPLOD.t cleared so its 250 ms throttle lets each tick in. Without the tick 7201 frames went by and
+  // the strips stayed coarse (13 Dec): the row would read nothing
+  if (chk(!!(W.GFX && W.GFX.set && LOD && W.WORLD && W.WORLD.worldUpdate), 'no GFX.set, FLYDIY_STRIPLOD or WORLD.worldUpdate to put the far strips full')) {
+    const was = W.GFX.get().pavlod, sw0 = LOD.swaps, h = world.aerodromes.find(q => q.id === 'HOME') || { x: 0, z: 0 };
+    W.GFX.set('pavlod', 'full');
+    let ticks = 0; for (; ticks < 8 && LOD.coarse > 0; ticks++) { LOD.t = 0; try { W.WORLD.worldUpdate([h.x, 30, h.z]); } catch (e) { chk(false, 'the world tick threw: ' + (e && e.message)); break; } }
+    const now = stoodNow(); let back = 0; for (const t of TAPS) { const m = now.get(t.id); if (m && m.geometry.attributes.position.count === t.verts) back++; }
+    say('7c. the far strips set full (from ' + was + '): ' + back + ' of ' + S.asked + ' on their refined vertices, ' + LOD.coarse + ' still coarse (' + ticks + ' world ticks, ' + (LOD.swaps - sw0) + ' swaps back, mode ' + LOD.mode + ', err ' + (LOD.err || '-') + ')');
+    chk(back === S.asked && LOD.coarse === 0, 'with the far strips full (every strip as if approached) ' + back + ' of ' + S.asked + ' stand on their refined vertices');
+    W.GFX.set('pavlod', was);
+  }
+  const st =W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : {};
   chk(st.kept === 0, 'the worker copied ' + st.kept + ' arrays instead of transferring them');
   const errs = warnsOf(P);
   chk(!errs.length, 'the page warned: ' + errs.slice(0, 3).join(' | '));
