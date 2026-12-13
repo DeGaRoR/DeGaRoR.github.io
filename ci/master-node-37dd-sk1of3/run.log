@@ -2512,3 +2512,174 @@ total           5381.7 s
 wall            3693.8 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-13T07:41:03Z
+=== CMD 2026-12-13T07:41:03Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=TUTORWALK,UISMOKE-PHONE,UNIFY,VIEW,WATERDAMP,WEARPRICE,WEATHERPLAN,WETFX-PAGE,WINCH,WINGROWS,WINGSTRUCT,WORKBENCH,WORLDRENDER,WS156 ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 0/17 jobs done · running WINCH 30 s, UNIFY/0 30 s, UNIFY/1 30 s
+[run_gates] 0/17 jobs done · running WINCH 60 s, UNIFY/0 60 s, UNIFY/1 60 s
+[run_gates] 0/17 jobs done · running WINCH 90 s, UNIFY/0 90 s, UNIFY/1 90 s
+[run_gates] 0/17 jobs done · running WINCH 120 s, UNIFY/0 120 s, UNIFY/1 120 s
+[run_gates] 0/17 jobs done · running WINCH 150 s, UNIFY/0 150 s, UNIFY/1 150 s
+[run_gates] 0/17 jobs done · running WINCH 180 s, UNIFY/0 180 s, UNIFY/1 180 s
+[run_gates] 0/17 jobs done · running WINCH 210 s, UNIFY/0 210 s, UNIFY/1 210 s
+[run_gates] 0/17 jobs done · running WINCH 240 s, UNIFY/0 240 s, UNIFY/1 240 s
+[run_gates] 0/17 jobs done · running WINCH 270 s, UNIFY/0 270 s, UNIFY/1 270 s
+[run_gates] 0/17 jobs done · running WINCH 300 s, UNIFY/0 300 s, UNIFY/1 300 s
+[run_gates] 0/17 jobs done · running WINCH 330 s, UNIFY/0 330 s, UNIFY/1 330 s
+[run_gates] 1/17 jobs done · running UNIFY/0 360 s, UNIFY/1 360 s, UNIFY/2 10 s
+[run_gates] 1/17 jobs done · running UNIFY/0 390 s, UNIFY/1 390 s, UNIFY/2 40 s
+[run_gates] 1/17 jobs done · running UNIFY/0 420 s, UNIFY/1 420 s, UNIFY/2 70 s
+[run_gates] 1/17 jobs done · running UNIFY/0 450 s, UNIFY/1 450 s, UNIFY/2 100 s
+[run_gates] 1/17 jobs done · running UNIFY/0 480 s, UNIFY/1 480 s, UNIFY/2 130 s
+[run_gates] 1/17 jobs done · running UNIFY/0 510 s, UNIFY/1 510 s, UNIFY/2 160 s
+[run_gates] 1/17 jobs done · running UNIFY/0 541 s, UNIFY/1 540 s, UNIFY/2 190 s
+[run_gates] 1/17 jobs done · running UNIFY/0 571 s, UNIFY/1 571 s, UNIFY/2 220 s
+[run_gates] 1/17 jobs done · running UNIFY/0 601 s, UNIFY/1 601 s, UNIFY/2 250 s
+[run_gates] 1/17 jobs done · running UNIFY/0 631 s, UNIFY/1 631 s, UNIFY/2 280 s
+[run_gates] 1/17 jobs done · running UNIFY/0 661 s, UNIFY/1 661 s, UNIFY/2 310 s
+[run_gates] 2/17 jobs done · running UNIFY/0 691 s, UNIFY/1 691 s, UNIFY/3 18 s
+[run_gates] 3/17 jobs done · running UNIFY/0 721 s, UNIFY/3 48 s, TUTORWALK 22 s
+[run_gates] 4/17 jobs done · running UNIFY/0 751 s, UNIFY/3 78 s, UISMOKE-PHONE 7 s
+[run_gates] 5/17 jobs done · running UNIFY/0 781 s, UNIFY/3 108 s, WINGSTRUCT 7 s
+=== WEATHERPLAN ===
+  ok   the clouds panel in the career tells the decks and offers neither their rows nor another sky (clouds_ui.js, the guard TIME-CONTROLS left open)
+58 checks, 9.5 s
+GATE WEATHERPLAN: PASS
+[run_gates] 7/17 jobs done · running UNIFY/0 811 s, UNIFY/3 138 s, WINGROWS 16 s
+[run_gates] 8/17 jobs done · running UNIFY/0 841 s, UNIFY/3 168 s, WEARPRICE 13 s
+[run_gates] 11/17 jobs done · running UNIFY/0 871 s, UNIFY/3 198 s, WS156 0 s
+[run_gates] 13/17 jobs done · running UNIFY/0 901 s, UNIFY/3 228 s
+[run_gates] 13/17 jobs done · running UNIFY/0 931 s, UNIFY/3 258 s
+[run_gates] 13/17 jobs done · running UNIFY/0 961 s, UNIFY/3 288 s
+[run_gates] 13/17 jobs done · running UNIFY/0 991 s, UNIFY/3 318 s
+[run_gates] 13/17 jobs done · running UNIFY/0 1021 s, UNIFY/3 348 s
+[run_gates] 14/17 jobs done · running UNIFY/0 1051 s, WETFX-PAGE 12 s
+[run_gates] 14/17 jobs done · running UNIFY/0 1081 s, WETFX-PAGE 42 s
+=== UNIFY ===
+--- shard 0/4 (1110.7 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [short] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [short, STOL] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (698.5 s) ---
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.4 m off, sink 0.43, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: PASS
+--- shard 2/4 (322.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] FAULTS off-strip (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (366.1 s) ---
+ok   STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: PASS
+=== WINCH ===
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== UISMOKE-PHONE ===
+phone.css: 185 selectors, every one under html.phone (or hiding a phone-only element)
+STORAGE (phone): the view (inside 1/2, outside 1/6, long-term 1), a refusal with its reason, tap-then-column and a drop moved the aeroplanes (✓ Jodel inside 2); Fly off
+GATE UISMOKE-PHONE: PASS
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3357 m (dense band 2500 m), near parts' worst wait 10 frames / 40 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== WORKBENCH ===
+20 workbench row(s), 6 skill(s)
+GATE WORKBENCH: PASS
+=== WINGROWS ===
+
+WINGROWS: 30/30 ok
+GATE WINGROWS: PASS
+=== VIEW ===
+
+14 controls neutralised, 7 exempt, over 19 the editor shows
+GATE VIEW: PASS
+[run_gates] 15/17 jobs done · running WETFX-PAGE 72 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 102 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 132 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 162 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 192 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 222 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 252 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 282 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 312 s
+[run_gates] 15/17 jobs done · running WETFX-PAGE 342 s
+[run_gates] 16/17 jobs done · running WATERDAMP 11 s
+[run_gates] 16/17 jobs done · running WATERDAMP 41 s
+[run_gates] 16/17 jobs done · running WATERDAMP 71 s
+[run_gates] 16/17 jobs done · running WATERDAMP 101 s
+[run_gates] 16/17 jobs done · running WATERDAMP 131 s
+[run_gates] 16/17 jobs done · running WATERDAMP 161 s
+[run_gates] 16/17 jobs done · running WATERDAMP 191 s
+=== WATERDAMP ===
+(wall 204 s)
+
+GATE WATERDAMP: PASS
+=== WETFX-PAGE ===
+ok   the Cub carries the wet body's pool (shared, with its contact state)
+  ok   on the stand: the pool hidden, 0 particles alive
+  ok   on the stand: the interaction field off
+  ok   linked before any contact: the spray pool yes (1), the field step yes (1), the field derive yes (1)
+  (programs linked on the stand: 565)
+  ok   the ditch: up to 17 wet groups read by the page in 121 frames (2.02 s of sim)
+  ok   the splash and the plough: up to 1377 particles alive
+  ok   the pool shown 87 frames, the field on 87, 356 stamps
+  ok   the first contact drew with the warmed programs: the spray pool same (1 -> 1), the field step same (1 -> 1), the field derive same (1 -> 1)
+  (programs 565 -> 570 meanwhile, the world's: srgb,atmo.inject | srgb,atmo.inject|hlod:out | srgb,atmo.inject|hlod:out | srgb,atmo.inject | srgb,atmo.inject)
+  ok   no page error ()
+  (after 7.0 s: 58 alive, the CG 0.45 m under the surface, flood 0.09983746522619638)
+  ok   the spray dies down as the aeroplane slows (58 alive against the peak 1377)
+  FAIL no page error after 300 frames more
+
+GATE WETFX-PAGE: FAIL (1)
+(exit code 1)
+=== WINGSTRUCT ===
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== WS156 ===
+WS156: 24 of 24 checks hold
+GATE WS156: PASS
+=== TUTORWALK ===
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+14 checks, 0 failed
+GATE TUTORWALK: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+
+──────── summary ────────
+WEATHERPLAN PASS     9.6 s
+UNIFY     FAIL  1110.7 s  [4 shards]
+WINCH     PASS   350.3 s
+UISMOKE-PHONE PASS    30.2 s
+WORLDRENDER PASS     9.9 s
+WORKBENCH PASS     0.0 s
+WINGROWS  PASS    32.9 s
+VIEW      PASS     0.0 s
+WATERDAMP PASS   204.1 s
+WETFX-PAGE FAIL   361.8 s
+WINGSTRUCT PASS    11.4 s
+WS156     PASS     0.2 s
+TUTORWALK PASS    45.3 s
+WEARPRICE PASS    32.7 s
+total           2199.1 s
+wall            1604.7 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
