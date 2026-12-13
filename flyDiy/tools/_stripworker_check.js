@@ -23,6 +23,9 @@
 //      the inline build, byte for byte (the same comparison as 2, made after the landings: nothing of the gate's is timed);
 //   7. the END STATE: one mesh a strip, UNMERGED, each on its refined vertices; the longest landing task on this machine's
 //      clock is printed (a report: the bar is the box's).
+//      Under the far-strip rule's default (AFB39, 12 Dec: gfx pavlod 'auto', STRIPLOD.lazy) a strip past 0.9 x STRIPLOD.auto from
+//      the camera and the stand may end on its stripLod's COARSE form, its refined geometry kept at the tapped count for the
+//      approach (7b); any other coarse strip, or the stand's nearest strip coarse, is a red.
 //   node tools/_stripworker_check.js            the verdict (two page processes one after the other, ~5 min)
 //   node tools/_stripworker_check.js --only load|near       one of them
 'use strict';
@@ -246,11 +249,31 @@ async function near() {
   chk(TAPS.length === S.asked, 'the tap saw ' + TAPS.length + ' refined strips, ' + S.asked + ' were asked');
   // ---- 7. the end state: one mesh a strip, unmerged, refined
   const end = stoodNow(); let merged = 0; W.WORLD.scene.traverse(o => { if (o.name === 'pavement:merged') merged++; });
-  let refined = 0; for (const t of TAPS) { const m = end.get(t.id); if (m && m.geometry.attributes.position.count === t.verts) refined++; }
+  // AFB39 (12 Dec, A0's memory ruling): with the far-strip rule on its default (gfx pavlod 'auto', STRIPLOD.lazy) a strip
+  // past the far distance STANDS ON ITS COARSE FORM and keeps its refined one for the approach. It counts as ending right
+  // only when ALL hold: the rule is on, the mesh stands on its stripLod's coarse form, that stripLod keeps the refined
+  // geometry at the tapped vertex count, and the strip lies past the nearest distance either path may hold it coarse at
+  // (0.9 x STRIPLOD.auto: the apply's far - 10 % hysteresis with k >= 1; the load's lazy rule is > auto) from BOTH the camera
+  // and the stand. A coarse strip nearer than that, or one without its refined form, stays a red; the stand's strip
+  // (nearest) must be refined.
+  const LOD = W.FLYDIY_STRIPLOD, lodOn = !!(LOD && LOD.lazy && W.GFX && W.GFX.get && W.GFX.get().pavlod === 'auto');
+  const cam = W.WORLD && typeof W.WORLD.eye === 'function' ? W.WORLD.eye() : (W.WORLD && W.WORLD.camera ? W.WORLD.camera.position : null), at = W.FLYDIY_TOWN_AT ? W.FLYDIY_TOWN_AT() : null;
+  const boxD = (a, x, z) => { const c = Math.cos(a.hdg || 0), s = Math.sin(a.hdg || 0), dx = x - a.x, dz = z - a.z, u = dx * c + dz * s, v = dx * s - dz * c;
+    return Math.hypot(Math.max(0, Math.abs(u) - a.len / 2), Math.max(0, Math.abs(v) - a.wid / 2)); };
+  const distOf = a => Math.min(cam ? boxD(a, cam.x, cam.z) : Infinity, at && isFinite(at[0]) ? boxD(a, at[0], at[2]) : Infinity);
+  let refined = 0, held = 0, nearest = null; const heldBad = [];
+  for (const t of TAPS) { const m = end.get(t.id); if (!m) continue; const L = m.userData && m.userData.stripLod, d = L && L.a ? distOf(L.a) : NaN;
+    if (L && L.a && (!nearest || d < nearest.d)) nearest = { id: t.id, d, ref: m.geometry.attributes.position.count === t.verts };
+    if (m.geometry.attributes.position.count === t.verts) { refined++; continue; }
+    const ok = lodOn && L && L.far && m.geometry === L.far && L.near && L.near.attributes.position.count === t.verts && d > 0.9 * LOD.auto;
+    if (ok) held++; else heldBad.push(t.id + ' (' + (L && L.a ? Math.round(d) + ' m' : 'no stripLod') + (L && L.near ? ', refined kept ' + L.near.attributes.position.count + ' of ' + t.verts : '') + ')'); }
+  if (lodOn) say('7b. the far rule (pavlod auto, lazy; auto ' + LOD.auto + ' m, far ' + Math.round(LOD.far) + ' m): ' + held + ' strips held coarse past ' + Math.round(0.9 * LOD.auto) + ' m with their refined forms kept; the nearest, ' + (nearest ? nearest.id + ' at ' + Math.round(nearest.d) + ' m, ' + (nearest.ref ? 'refined' : 'COARSE') : 'none'));
+  chk(!heldBad.length, 'strips coarse at the end, not by the far rule: ' + heldBad.slice(0, 6).join(', '));
+  chk(!nearest || nearest.ref, 'the strip nearest the stand (' + (nearest && nearest.id) + ') does not end on its refined mesh');
   const lmax = LANDS.reduce((a, l) => Math.max(a, l.ms), 0), lsum = LANDS.reduce((a, l) => a + l.ms, 0);
   say('7. the end state: ' + end.size + ' strip meshes, ' + merged + ' merged, ' + refined + ' on their refined vertices; ' + LANDS.length + ' landings, ' + Math.round(lsum) + ' ms in all, the longest ' + lmax.toFixed(1) + ' ms (' + (LANDS.slice().sort((a, b) => b.ms - a.ms)[0] || {}).id + ') on this machine');
   chk(merged === 0, merged + ' merged strip meshes under near-first');
-  chk(end.size === S.asked && refined === S.asked, 'not every strip ends on its refined mesh (' + refined + ' of ' + S.asked + ', ' + end.size + ' meshes)');
+  chk(end.size === S.asked && refined + held === S.asked, 'not every strip ends on its refined mesh (' + refined + ' of ' + S.asked + ', ' + held + ' held coarse by the far rule, ' + end.size + ' meshes)');
   const st = W.HOUSE_WORKER && W.HOUSE_WORKER.stats ? W.HOUSE_WORKER.stats() : {};
   chk(st.kept === 0, 'the worker copied ' + st.kept + ' arrays instead of transferring them');
   const errs = warnsOf(P);
@@ -269,7 +292,7 @@ async function near() {
   for (const m of ['load', 'near']) {
     if (ONLY && ONLY !== m) continue;
     const r = spawnSync(process.execPath, ['--max-old-space-size=6144', __filename, '--child', m], { stdio: ['ignore', 'inherit', 'inherit'], maxBuffer: 1 << 28 });
-    if (r.status !== 0) ok = false;
+    if (r.status !== 0) { ok = false; say('CHILD ' + m + ' ended: exit code ' + r.status + ', signal ' + r.signal + (r.error ? ', ' + r.error.message : '')); }
   }
   say('GATE STRIPWORKER: ' + (ok ? 'PASS' : 'FAIL'));
   process.exit(ok ? 0 : 1);

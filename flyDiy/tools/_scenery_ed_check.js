@@ -516,10 +516,12 @@ if (plots.length) {
   //  bit for bit; the rev 26 extraction (scenery_user_r1_rev26.json) stays as history; 'strip 8' (w1) the user deleted)
   // (RE-PINNED 30 Nov, SCENERY-SHIP-23: the user's Jolene AFB (23) save joins their new road r50 to r1 at its node 94 (junction id
   //  j12) - r1 is AFB (23)'s now, bit for bit: the save the ship manifest names, row 15's)
-  const M28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb19.json'), 'utf8'));
+  // (AFB39, 10 Dec: the user re-drew r1's south end - it starts on Cedar Harbour's streets now - r1 is AFB (39)'s, bit for bit)
+  const M28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb39.json'), 'utf8'));
   const S28 = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', M28.save), 'utf8'));
   // (SCENERY-SHIP-30: a save made on an older island carries r1 without (23)'s join - the manifest's fieldPatches.r1 carries it, as row 15 reads it)
   const K = { road: Object.assign({}, (S28.premises || S28).layers.roads.find(r => r.id === 'r1'), (M28.fieldPatches || {}).r1 || {}), sha256: M28.sha256, save: null };
+  if (Array.isArray(K.road.nodes)) K.road.nodes = K.road.nodes.map(n => (n && (M28.renamesJunction || {})[n]) || n);   // (the manifest's junction renames, as row 15 reads them)
   const FX = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')), FL = (FX.premises || FX).layers;
   const shipped = FL.roads.find(r => r.id === 'r1');
   check(shipped && JSON.stringify(shipped) === JSON.stringify(K.road), '13 the shipped r1 is the user\'s save\'s r1 bit for bit (' + (K.road.pts || []).length + ' points, save sha256 ' + String(K.sha256).slice(0, 16) + ')');
@@ -627,10 +629,15 @@ if (plots.length) {
 //    (JOLENE-FOLD 25 Oct, the user: "my new scenery gets folded in right away": the manifest is scenery_ship_afb19.json, the
 //    Jolene AFB (19) save; rev 28's stays beside it as the record of that ship - row 13's r1 still reads it)
 {
-  const M = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb19.json'), 'utf8'));
+  // (AFB39, 10 Dec: the user's Jolene AFB (39) save ships - made on the shipped island, so every older patch and rename is IN it: its own
+  //  manifest, scenery_ship_afb39.json, names only what master changed since and what the landing moved, each with its why. afb19's stays:
+  //  GATE AFB0220 and MUDLADDER hold their parts to it. The save was made with the town ON: the town is compared too, entry by entry)
+  const M = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb39.json'), 'utf8'));
   const stxt = fs.readFileSync(path.join(TOOLS, 'fixtures', M.save), 'utf8');
   check(require('crypto').createHash('sha256').update(stxt).digest('hex') === M.sha256, '15 the save beside the manifest is the user\'s, byte for byte (' + M.sha256.slice(0, 16) + ')');
-  const A = PG.dropPlaces(PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec, ['mk_']).rec, B = PG.unwrap(stxt).rec;
+  const B = PG.unwrap(stxt).rec, A0 = PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec;
+  const townOn = (B.layers.zones || []).some(z => /^mk_/.test(String(z.id))), A = townOn ? A0 : PG.dropPlaces(A0, ['mk_']).rec;
+  check(townOn === !!M.town, '15 the manifest says whether the save carries the town (' + (townOn ? 'on: compared too' : 'off') + ')');
   // (SCENERY-SHIP-30, 1 Dec: a save made on an older island and MERGED on the shipped one - its new ids that the shipped record already
   //  held were renumbered: the manifest's `renames` (save id -> shipped id) and `renamesJunction` (a road node's token) put the save's
   //  entries under the ids they ship as, before anything is compared - every one of them still compared whole)
@@ -955,9 +962,14 @@ if (plots.length) {
   try { ed.cmd('point', { x: 6000, z: 6700 }); ed.cmd('point', { x: 6300, z: 6700 }); } catch (e) {}
   const n2 = ed.record().layers.runways.length;
   check(n1 === n0 + 1 && n2 === n1, '21 a strip drawn hands the tool back: two more clicks add no second strip (' + n0 + ' -> ' + n1 + ' -> ' + n2 + ')');
-  const FXr = PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec.layers.runways, near = [];
-  for (let i = 0; i < FXr.length; i++) for (let j = i + 1; j < FXr.length; j++) if (Math.hypot(FXr[i].c[0] - FXr[j].c[0], FXr[i].c[1] - FXr[j].c[1]) < 50) near.push(FXr[i].id + '/' + FXr[j].id);
-  check(!near.length, '21 no two shipped strips stand within 50 m of each other', near.join(' '));
+  const FXr = PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec.layers.runways;
+  // (AFB39, 10 Dec: ONE pair is side by side on purpose - Pacific Airfield's asphalt w20 and its gravel w21, the user's Jolene AFB (39) save:
+  //  parallel, 45 m centre to centre, their edges 1 m apart. Named by its two ids; every other pair keeps the 50 m, w20 and w21 too)
+  const PAIR = 'w20/w21', nearOf = L => { const o = []; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) if (Math.hypot(L[i].c[0] - L[j].c[0], L[i].c[1] - L[j].c[1]) < 50) o.push([L[i].id, L[j].id].sort().join('/')); return o.filter(p => p !== PAIR); };
+  const near = nearOf(FXr), w20 = FXr.find(r => r.id === 'w20');
+  check(!near.length, '21 no two shipped strips stand within 50 m of each other (' + PAIR + ' declared: side by side on purpose)', near.join(' '));
+  const third = w20 ? nearOf(FXr.concat([Object.assign({}, w20, { id: 'third', c: [w20.c[0] + 10, w20.c[1]] })])) : [];
+  check(third.includes('third/w20'), '21 (the control: a third strip placed on Pacific Airfield is refused)', third.join(' ') || 'nothing refused');
   ed.cmd('tool', { name: 'select' });
 }
 
