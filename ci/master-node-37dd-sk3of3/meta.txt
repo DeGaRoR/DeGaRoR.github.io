@@ -1,0 +1,27 @@
+split: all 472 gate ids in run_gates.js at 37dd63efe; dropped 18 that really launch a browser (listed as SKIPPED-BROWSER in skipped.txt and summary: the 15 of the e27956091 baseline + CLOUDSOFT, PHONETAP, NOCONES, which start page_rig.js); 454 left, sorted with LC_ALL=C (byte order), this worker runs index i % 3 == 2 (0-based); batches of 20, --jobs=3, every batch even when one fails. Pinned 37dd63efe (no build: the commit is built). Replaces master-node-99a9-sk3of3 (dropped, never started).
+DMGCERTCOST SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+DMGGLASS SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+DMGDETERMINISM SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+CARDS SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+FLOATDUP SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+SPLAT SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+GARAGEBUGS-PAGE SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+BETA SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+PRECISE SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+GARAGETAPS SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+SHEETWORKER SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+PILOTPAGE SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+SOFTGPU SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+PAGERIG SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+LAZY SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+CLOUDSOFT SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+PHONETAP SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+NOCONES SKIPPED-BROWSER (dropped before the 3-way split; all workers)
+job: master-node-37dd-sk3of3
+ref: 37dd63efe96692bd189d68e2703d9680c03cead2
+sha: 37dd63efe96692bd189d68e2703d9680c03cead2
+start: 2026-12-13T00:05:45Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=AERO,ALTIPORT,APHONEST,ASSETBUDGET,ATMOS,BACKGUARD,BEACON,BENCHTIME,BLDLIGHT,BOOT,BUGBATCH,BUILT,CAGEFIT,CARS,CGBAND,CITYHOST,CLOCK,CLOUDGHOST,CONTACT,COOL # one batch of 20, not split; jobs 1 in the machine lock since the OOM kills
+out: claude/ci-results-master-node-37dd-sk3of3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
