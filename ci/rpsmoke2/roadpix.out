@@ -1,0 +1,17 @@
+11:01:09 RUN 3c MASK (A0 13 Dec, set before the data): the road mask is a roads-only ID render from the same camera - the road meshes drawn in one flat colour (magenta, then green; unlit, no fog, no tone map; their own depth and polygon offsets), every other layer drawn as usual so occlusion holds; a road pixel = magenta vs green differ > 60 levels, at full OR at the step (the union). No horizon cut. The clouds are frozen in every picture (the drift day held, no history, no jitter); the ms run with them live. The 16 px border and the both-pairs rule stay.
+11:01:09 RUN 3c (A0 13 Dec, its own run, not stitched to run 3 or 3b). THE RULE, set before the data (A0): it is the test's original design, "a road pixel differing by more than 3 levels in BOTH A-B pairs" = not clean. A difference in one pair only is flicker; its count is logged beside the other ("either"), but it does not fail a view. The stricter "either" reading of run 3 was World's, not the design, so this is not a swap after the fact. Clean at 450 m x k on all 24 views (both pairs) = the follow-up auto = 450 may go to Assist, with the table and the ms (dt/work/gpu medians at the HOME stand and over the town). Any view not clean: report it and stop there; the default stays FULL.
+11:01:09 chrome (page_rig default) --no-sandbox --disable-dev-shm-usage
+[11:01:10] roadpix: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[11:01:10] roadpix: SEEDED localStorage before the load: flydiy.wip (a failure must be retried without the seed)
+[11:01:10] roadpix: load http://localhost:42051/flyDiy/index.html?gfx=gamer
+[11:02:44] roadpix: boot gone after 93 s
+[11:02:47] roadpix: PAGE_RIG ok
+[11:02:55] roadpix: Go pressed (1 of 8)
+[11:03:04] roadpix: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: island ground: the calm field"}
+[11:03:20] roadpix: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[11:04:56] roadpix: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+[11:05:16] roadpix: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads"}
+11:10:27 FAILED Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/workspace/wt-rpsmoke2/flyDiy/tools/page_rig.js:234:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)

@@ -1,0 +1,15 @@
+{
+ "when": "2026-12-13T11:01:09.669Z",
+ "repo": "/workspace/wt-rpsmoke2",
+ "sha": "1eb2f961c3dd8ae5e6efff7a8822bf965b38c646",
+ "pix": [],
+ "cost": [],
+ "steps": [
+  450,
+  600,
+  800,
+  1000,
+  1400
+ ],
+ "errors": []
+}

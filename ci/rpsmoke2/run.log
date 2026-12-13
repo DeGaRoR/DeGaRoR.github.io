@@ -1,0 +1,2 @@
+##### mkdir -p ci/rpsmoke2; RP_SURVEY=1 node flyDiy/tools/_roadpix_smoke.js --repo . --out ci/rpsmoke2 --soft --views 2 --size 1280x360 --cap 1500 > ci/rpsmoke2/roadpix.out 2> ci/rpsmoke2/roadpix.err; echo EXIT $?
+EXIT 2
