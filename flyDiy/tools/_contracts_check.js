@@ -248,7 +248,8 @@ function run(mut) {
   const FW = M.contractFieldsOf(RUNWAYS);
   ok(eq(Object.keys(F).sort(), Object.keys(FW).sort()) && Object.keys(FW).every(k => eq(F[k], FW[k])), 'CONTRACT_FIELDS is Jolene\'s record (16 runways through contractFieldsOf)');
   // (G3014: the user's rev 26 strips 10 and 11, w5 + w6, added to the career's fields at their word - 8 -> 10)
-  ok(Object.keys(F).length === 28, 'the 28 runways');   // (rev 27: w7; rev 28: w4 strip 9, w8 strip 13; save 17: w1 the Cabin Strip; CABIN-LAKE: cb_sea; OBSERVATORY-SITE: mt_strip; AFB-0220: xw_rough, 02/20's rough lane; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14, the evening's six strips; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
+  // (the user's Jolene AFB (39) save, 5 Dec, landed at their word 6 Dec: + w20 Pacific Airfield, w21 its gravel, w22 Long Lake, w23 Glider Field - 28 -> 32)
+  ok(Object.keys(F).length === 32, 'the 32 runways');   // (rev 27: w7; rev 28: w4 strip 9, w8 strip 13; save 17: w1 the Cabin Strip; CABIN-LAKE: cb_sea; OBSERVATORY-SITE: mt_strip; AFB-0220: xw_rough, 02/20's rough lane; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14, the evening's six strips; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
   for (const rw of RUNWAYS) for (const g of ['wheels', 'floats', 'amphibian', 'skis'])
     ok(M.contractGearOk(g, F[rw.id]) === CORE.stripAllows(g, rw).ok, 'the gear rule is stripAllows: ' + g + ' at ' + rw.id);
   for (const k of Object.keys(DS)) {
@@ -718,9 +719,15 @@ function run(mut) {
     const NG = M.CONTRACT_NIGHT;
     // the fields: lit = runwayLightStrips (a land strip), the record's VASI / PAPI
     const AW = RUNWAYS.map(rw => ({ kind: (CORE.stripSurface(rw) || {}).key === 'water' ? 'water' : 'strip', len: rw.len, wid: rw.wid, id: rw.id }));
-    const litIds = CORE.runwayLightStrips(AW).map(a => a.id);
+    // (AFB39, 10 Dec: and the runway kit's word, WS-138, as the game's own table reads it (73_contracts contractFieldsOf): the user's rev 39 is
+    //  the first record to switch lights off - 02/20, East Point Clearing, Plateau Wild Strip, Pacific's gravel - or leave them 'auto' on an
+    //  unlit class, Glider Field. The row read the strip's kind alone)
+    const kitLit = id => { const rw = RUNWAYS.find(q => q.id === id); return CORE.runwayKitOf(rw).lights; };
+    const litIds = CORE.runwayLightStrips(AW).map(a => a.id).filter(kitLit);
+    const offIds = RUNWAYS.filter(rw => rw.kit && rw.kit.lights === 'off').map(rw => rw.id);
+    ok(offIds.length > 0 && offIds.every(id => F[id] && F[id].lit === false && !F[id].glide), 'night: a strip whose lights the user switched off is unlit, with no glideslope lights (' + offIds.join(', ') + ')');
     ok(Object.keys(F).every(k => F[k].lit === litIds.includes(k)) && F.SEA.lit === false && F.mk_sea.lit === false && F.HOME.lit === true,
-       'night: every runway lit or unlit by 25_\'s runwayLightStrips (land strips lit, the two water lanes unlit)');
+       'night: every runway lit or unlit by 25_\'s runwayLightStrips and its kit (land strips lit unless the record says off; the water lanes unlit)');
     ok(F.HOME.glide === 'vasi' && F.w3.glide === 'papi' && !F.mn_strip.glide, 'night: Jolene AFB\'s VASI and Tamgas Hill\'s PAPI off the record');
     // the sample's night jobs (the default sky: the game's first day)
     const NJ = JOBS.filter(j => j.night);

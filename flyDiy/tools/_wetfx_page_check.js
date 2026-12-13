@@ -20,7 +20,13 @@ const ok = (c, msg) => { console.log((c ? '  ok   ' : '  FAIL ') + msg); if (!c)
   const { openPage } = require('./_page_node.js');
   const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, 'builds', 'cub_2026-09-20_corrected.json'), 'utf8') };
   const wk = process.env.WETFX_WORKER ? { workers: /sim_host|house_worker/, workerWaitMs: 900000 } : {};
-  const P = await openPage(Object.assign({ quiet: true, storage, query: process.env.PAGE_Q || '' }, wk));
+  // NO IMPOSTOR RE-BAKE IN NODE (REDS 12 Dec, A0's yes): the fake GL answers every readPixels with zeros (_fake_gl.js), so
+  // every impostor sheet judges EMPTY here - in a browser the readback is real. Since BAKE-RETRY (2702312f3, hotfix 39,
+  // 3 Dec) an EMPTY sheet is baked again 2 / 4 / 8 / 16 s later and shouts each time, inside this gate's window: red since
+  // then on that alone. The page's own switch holds the retry (the layer stays hidden); the retry is GATE IMPHOLD's (row 6
+  // and its retry rows). Every other page error still counts here.
+  const hooks = { beforeScript(name, P) { if (P.win.FLYDIY_BAKE_RETRY === undefined) P.win.FLYDIY_BAKE_RETRY = false; } };
+  const P = await openPage(Object.assign({ quiet: true, storage, hooks, query: process.env.PAGE_Q || '' }, wk));
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   W.document.getElementById('bGo').click();
@@ -74,7 +80,7 @@ const ok = (c, msg) => { console.log((c ? '  ok   ' : '  FAIL ') + msg); if (!c)
   const cg = FP.sim().cgPos();
   console.log(`  (after ${(FP.sim().t - t0).toFixed(1)} s: ${liveEnd} alive, the CG ${(Wd.waterH(cg[0], cg[2]) - cg[1]).toFixed(2)} m under the surface, flood ${FP.sim().out.wetFlood})`);
   ok(liveEnd < maxLive, `the spray dies down as the aeroplane slows (${liveEnd} alive against the peak ${maxLive})`);
-  ok(P.errors.length === e0, `no page error after 300 frames more`);
+  ok(P.errors.length === e0, `no page error after 300 frames more` + (P.errors.length > e0 ? ` (${P.errors.slice(e0, e0 + 3).join(' | ')})` : ''));
   console.log(fails ? `\nGATE WETFX-PAGE: FAIL (${fails})` : '\nGATE WETFX-PAGE: PASS');
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e && e.stack || e); process.exit(1); });

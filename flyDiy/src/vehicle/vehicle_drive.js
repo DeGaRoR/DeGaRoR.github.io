@@ -804,6 +804,7 @@ function makeDriver(car, G, tune) {
     c.steer = vdClamp(d / def.steer.dMax, -1, 1);
     if (!man) vehProfile(path, car.world);
     const sp = vehSpeedTarget(path, loc, Math.max(0, uT), T);
+    if (D.vMax != null && D.vMax < sp.v) { sp.v = D.vMax; sp.a = 0; }   // (WS-134: the tow driver's cap, tow.js makeTowDriver; absent on every other trip)
     const ped = vehPedals(car, dir, uT, sp.v, D.Sx, dt, T, sp.a);
     c.thr = ped.thr; c.brake = ped.brake;
     // the window runs out and the leg goes on: re-sample it from here
