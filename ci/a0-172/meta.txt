@@ -1,0 +1,20 @@
+job a0-172
+ref 413197a509d41961ff7bee9e7c8f23d1b122b6f7 -> 413197a509d41961ff7bee9e7c8f23d1b122b6f7
+start 2026-12-13T12:45:20Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-172
+cmd:
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 BUILD
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 SKIP-AMPHIB
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 LINEUP
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 SIMWORKER-PLACE
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 SIMWORKER-FLOAT
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 STORAGE
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 WINCH
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; tow 0
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; tow 1
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; tow 2
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; destto 0
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; destto 1
+source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; destto 2
