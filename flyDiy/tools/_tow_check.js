@@ -173,7 +173,7 @@ for (const key of ['motorglider', 'archaeopteryx']) {
   for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
   const ap = C.makePilot(sim, def, W); ap.setRoute(alt, aH);
   const hands = TW.makeTowHands(sim, { ground: alt.elev });
-  let lift = null, handed = null, bad = false;
+  let lift = null, handed = null, bad = false, still = 0, stuck = null;   // stuck: on its wheels, under 0.3 m/s for 5 s before the pilot has it - the row ends there with its verdict (12 Dec: a glider stopped by Skyline's bank ran out the 900 s and the gate's 30 minutes)
   for (let fr = 0; fr < 60 * 900; fr++) {
     const t = fr / 60, cg = sim.cgPos(), agl = cg[1] - W.terrainH(cg[0], cg[2]), V = Math.hypot(...sim.cgVel());
     if (t < 4) { const J = 400 / sim.totalM / 60; for (let i = 0; i < sim.n; i++) sim.impulse(i, fx * J * sim.m[i], 0, fz * J * sim.m[i]); }   // the push
@@ -183,10 +183,11 @@ for (const key of ['motorglider', 'archaeopteryx']) {
     sim.step(1 / 60);
     if (sim.stats().bad) { bad = true; break; }
     if (handed && ap.phase === 'STOPPED') break;
+    if (!handed && t > 8 && sim.wheelsOnGround() && V < 0.3) { if (++still >= 300) { stuck = { t, x: Math.hypot(cg[0] - x0, cg[2] - z0) }; break; } } else still = 0;
   }
   const Gd = ap.report.glider, Ld = ap.report.landing;
   const ok = !bad && lift && handed && Gd && Gd.field === aH.name && Ld && Ld.onStrip && Math.abs(Ld.offCentre) < 20 && Ld.stopLeft > 0 && ap.report.outcome === 'completed';
-  row('ALTIPORT', ok, 'pushed off Skyline Altiport: lift-off ' + (lift ? f(lift.t) + ' s, ' + f(lift.V) + ' m/s, ' + f(lift.x, 0) + ' m down the slope' : 'NONE') + '; to ' + (Gd ? Gd.field + ' (' + Gd.stages.map(q => q.stage + ' ' + q.h + ' m').join(', ') + ')' : '-') +
+  row('ALTIPORT', ok, 'pushed off Skyline Altiport: ' + (stuck ? 'STOPPED on its wheels ' + f(stuck.x, 0) + ' m down the slope at ' + f(stuck.t) + ' s; ' : '') + 'lift-off ' + (lift ? f(lift.t) + ' s, ' + f(lift.V) + ' m/s, ' + f(lift.x, 0) + ' m down the slope' : 'NONE') + '; to ' + (Gd ? Gd.field + ' (' + Gd.stages.map(q => q.stage + ' ' + q.h + ' m').join(', ') + ')' : '-') +
     '; ' + (Ld ? 'landed ' + (Ld.onStrip ? 'on the runway' : 'OFF it') + ' ' + f(Ld.tdIn, 0) + ' m in, ' + f(Math.abs(Ld.offCentre), 1) + ' m off the centreline, ' + f(Ld.stopLeft, 0) + ' m left' : 'NO LANDING') + ' (' + ap.report.outcome + ')');
 }
 // ---- PERF: the aeroplane's frame with the line and without ----

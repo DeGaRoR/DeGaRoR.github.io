@@ -62,6 +62,7 @@ const ALLOW = {
   '#dfBirth': 'editor.css: the birth overlay - a new aeroplane, the player opens it',
   '#npWrap': 'editor.css (NEW-PLANE): the full-screen new-aeroplane chooser - the NEW button opens it; its spinner is the one build',
   '#hsStore': "storage_ui.js (HANGAR-STORAGE G2690): the storage screen - the garage's 'storage' button opens it (beside 'load'); its .hsAsk is the Fly confirmation the player asks for, inside it",
+  '#gfxScreen': "gfx_settings.js (WS-297 ONE GRAPHICS SCREEN, the user 9 + 11 Dec; hotfix 165): the full-screen Graphics settings - opened only by the player's 'graphics' menu entry (app.js, editor.js: GFX.screen.open on k === 'graphics'); a settings document with its own Apply, never a result",
 };
 // the result cards S2 holds by name, and their entry keyframes
 const CARDS = ['#arrCard', '#bAward', '#bRun'];
