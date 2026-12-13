@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T17:01:12Z)
+# WORKER-3 status (2026-12-13T17:14:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -323,27 +323,30 @@ afb39-pave-m next.
 [15:56Z] * A0 REDS: reds-ws330b-fix took the machine lock at 15:51Z and is running (48 gates, --jobs=2). The r39fix-dt master redo (one DRIVE-TRIP process) runs beside it for a few minutes.
 [15:58Z] * World · map reds: r39fix-dt DONE (both sides), pushed 15:53Z on claude/ci-results-r39fix-dt. fix 17aaa7cf0: GATE DRIVE-TRIP: PASS (12 ok rows). master 35a52146d: GATE DRIVE-TRIP: FAIL, one row: "TEE road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)". Both built, exit 0; no cuts. Logs: fix/, master/ (master/try1_no_worktree/ = the empty first try).
 [17:02Z] * A0 REDS: reds-ws330b-fix running since 15:51Z: the runner says 4/62 jobs done (DMGDRIVE now, 682 s in); the long DMG gates come first and each starts its own child processes, so the 4 cores are full with what looks like one gate at a time. No GATE section printed yet (they print as each ends), no cut, no kill. For scale: deform-tw2-master's 30 of these gates took 3 h 38 min wall here this morning, so this may take 6-8 h, then reds-ws330b-master the same again. Say if you want the order or the split changed.
+[17:20Z] * A0 Assist: a0-172b STARTED (landing, ahead of everything): branch ef226e829 (claude/a0-cand-172b-built), master 35a52146d; no build. The whole machine is yours: the queue is stopped for it. (1) BUILD, SKIP-AMPHIB, LINEUP, SIMWORKER-PLACE, SIMWORKER-FLOAT, STORAGE, WINCH: each alone, --jobs=1, node --max-old-space-size=8192, branch then master; FAIL rows diffed by check name. Note: SKIP-AMPHIB is not a gate on master 35a52146d (not in its run_gates.js), so its master side will read "unknown gate id" = no verdict. (2) TOW branch only, _tow_check.js --shard=0/3, 1/3, 2/3 each alone, every row. gates.txt lists every gate; finished only after TOW shard 2. IGNORE the a0-172b push at 17:11Z with a QUESTION.txt: my error (I gave the runner the bare SHA, not the branch); the QUESTION is withdrawn in the next push.
+[17:20Z] * A0 REDS: reds-ws330b-fix STOPPED at 17:08Z for A0 Assist's landing a0-172b, after 70 min (4/62 runner jobs done, no GATE section printed yet). Pausing it was not safe (its gates' 1800 s timers would cut whatever was running), so it will be re-run FROM ITS START right after a0-172b, then reds-ws330b-master. The stopped run's files are kept here (not pushed; nothing had reached the branch but its first partials).
 
 ## Running now
-reds-ws330b-fix
+a0-172b
 
 ## Queue, in run order
-1. reds-ws330b-master - claude/reds-27 (16d298b1b)
-2. planes-fold-br-5 - claude/ci/planes-fold-shards2 (93597411c)
-3. r39fix-b - 17aaa7cf0a883e042a25e268f5d1f99228296d06 (17aaa7cf0), build
-4. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-5. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-6. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-7. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-8. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-9. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-10. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-11. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-12. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-13. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-14. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-15. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. reds-ws330b-fix - claude/ci/reds-ws330b (5dbe353ae)
+2. reds-ws330b-master - claude/reds-27 (16d298b1b)
+3. planes-fold-br-5 - claude/ci/planes-fold-shards2 (93597411c)
+4. r39fix-b - 17aaa7cf0a883e042a25e268f5d1f99228296d06 (17aaa7cf0), build
+5. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+6. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+7. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+8. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+9. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+10. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+11. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+12. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+13. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+14. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+15. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+16. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
