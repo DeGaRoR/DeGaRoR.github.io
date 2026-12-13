@@ -11,7 +11,8 @@
 //                    takes in more chunks; ROADLOD.dist follows; back to 450 m gives the coarse step's index again;
 //   5. BACK TO FULL  'full' puts the mesh's own index and draw range back;
 //   6. THE WIRING    render_world ticks the roads from dayApply with the row's mode ('coarse'/'auto' on) and distance
-//                    (auto: ROADLOD.auto x STRIPLOD.k; coarse: ROADLOD.near); the row reads 'far strips and roads'.
+//                    (auto: ROADLOD.auto x STRIPLOD.k; coarse: ROADLOD.near); the row reads 'far strips and roads'; auto = 450 m
+//                    (the user's GO 13 Dec), 'full' still a step of the row; an on tick reads no clock, its throttle counts frames.
 //   node tools/_roadlod_check.js
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -27,7 +28,8 @@ const R = P.ROADLOD;
 // (13 Dec: a conflict resolved to the other side's export line dropped these three - render_premises' PAV.roadLod guard then
 // skipped the roads silently; a missing export is a red here, never a quiet no-op)
 if (!verdict(!!R && typeof P.roadLod === 'function' && typeof P.roadLodTick === 'function', 'pavement.js exports ROADLOD, roadLod and roadLodTick')) { console.log('GATE ROADLOD: FAIL'); process.exit(1); }
-R.every = 0;   // (the tick's 250 ms throttle: every tick here is wanted)
+const EVERY0 = R.every, TIMING0 = R.timing;   // as shipped, read before the gate's own setting (6e, 6f)
+R.every = 0;   // (the tick's throttle: every tick here is wanted)
 
 // ---- 1. two roads, merged
 const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
@@ -98,7 +100,15 @@ verdict(/PAV\.roadLodTick\(camera\.position, pm === 'coarse' \|\| \(pm === 'auto
 { const i = rw.indexOf('PAV.roadLodTick(camera.position'), d = rw.lastIndexOf('function dayApply()', i), e = rw.indexOf('stripLodApply(camera.position)', i);
   verdict(i > 0 && d > 0 && e > i && rw.indexOf('\n  }', d) > i, '6b. ...from dayApply, before the strips\' apply'); }
 verdict(/k: 'pavlod', label: 'far strips and roads', free: true, def: 'auto'/.test(gs), "6c. the row reads 'far strips and roads', auto by default");
-verdict(R.near === 450 && R.auto >= 450, '6d. ROADLOD.near 450 m, ROADLOD.auto ' + R.auto + ' m (never nearer than coarse; Infinity = the roads full under auto until the pixel test passes, A0 13 Dec)');
+verdict(R.near === 450 && R.auto === 450 && /\{ v: 'full',\s+label: 'full'/.test(gs), '6d. ROADLOD.near 450 m, ROADLOD.auto ' + R.auto + ' m (THE USER 13 Dec via A0, "seem to look ok, do it": coarse past 450 m x the view\'s factor under auto, on every preset - the row is free, auto its default), and \'full\' still a step of the row');
+// 6e/6f (runway-fast-3-3): on by default now, a clock read a frame would slide FRAMECOST's virtual-clock boot (the 3 -> 49 worldCompile draws
+// of runway-fast-3-1, there from the off path): an on tick reads performance.now() never while timing is off, and the throttle counts frames
+{ const pn = performance.now, T = performance; let n = 0; T.now = function () { n++; return pn.call(T); };
+  try { R.every = EVERY0; R.timing = TIMING0; const c0 = R.composed; let ran = 0;
+    const L0 = [...R.set][0]; for (let i = 0; i < 2 * EVERY0 + 2; i++) { const x0 = L0.x; P.roadLodTick({ x: 2000 + 50 * i, y: 30, z: 60 }, true, R.near); if (L0.x !== x0) ran++; }   // a tick that ran takes the eye (L.x): 50 m a tick, past the 40 m wait
+    verdict(TIMING0 === false && n === 0, '6e. an on tick reads no clock (timing ' + TIMING0 + ', ' + n + ' performance.now() over ' + (2 * EVERY0 + 2) + ' ticks)');
+    verdict(EVERY0 >= 5 && ran >= 1 && ran <= 3, '6f. the throttle counts frames: every ' + EVERY0 + ' ticks, ' + ran + ' ticks ran of ' + (2 * EVERY0 + 2) + ' (the eye 50 m on each)'); }
+  finally { T.now = pn; R.every = 0; } }
 
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

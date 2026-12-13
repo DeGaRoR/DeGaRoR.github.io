@@ -2972,7 +2972,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // from the ground, 300 m and 1 km up, HOME and a town, clean twice) passes at 450 m x k (A0 13 Dec: run 2 read the right LOD
   // state but 1 of its 24 views ran before an edge artifact stopped it; nothing visible may change under 'auto' unproven).
   // `dist`: the distance the last compose used
-  const ROADLOD = { near: 450, auto: Infinity, dist: 450, move: 40, every: 250, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
+  const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 15, timing: false, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
   // roadLod: the mesh REGISTERED at the merge (cheap); its far index is built only the first time the LOD turns on (roadLodBuild),
   // so nothing is held while the roads are FULL (Assist 13 Dec: +15.7 MB arrayBuffers under 'auto' = FULL, the 1060's memory)
   function roadLod(THREE, g) {
@@ -3004,15 +3004,19 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     L.full = I; L.far = Uint32Array.from(far); L.ch = ch; ROADLOD.built = (ROADLOD.built || 0) + 1;
     return L;
   }
-  let roadLodT = -1e9;
+  let roadLodT = -1e9, roadLodF = 0;
   function roadLodTick(eye, on, dist) {
     if (!ROADLOD.set.size) return;
+    // (THE USER 13 Dec, via A0: "seem to look ok, do it" - run 3c's picture, the far dirt tracks thinner past 450 m, against run 3d's
+    // 2.2-2.5 ms of GPU on the 3080 at 5K: ROADLOD.auto = 450, the roads coarse past 450 m x the view's factor under 'auto' on every
+    // preset; 'full' stays in the menu.) THE THROTTLE COUNTS FRAMES (every: 15, ~250 ms at 60 fps), never the clock: on by default now,
+    // a performance.now() a frame would slide FRAMECOST's virtual-clock boot as the off path did (c4f35fb2e); ROADLOD.ms only when timing
     // OFF ('full', or 'auto' while ROADLOD.auto is Infinity): the full index back where it was composed, and nothing else - no clock
     // read, no throttle (FRAMECOST, Assist 13 Dec: a performance.now() a frame moved the node census's virtual clock and slid a
     // warm render from 'frames' into 'worldCompile', settle 22 renders shorter, the stand +23 draws - master's counts with this)
     if (!on) { for (const L of ROADLOD.set) if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } return; }
     const D = dist > 0 ? dist : ROADLOD.near, moved = Math.abs(D - ROADLOD.dist) > 1;
-    const now = performance.now(); if (now - roadLodT < ROADLOD.every) return; roadLodT = now;
+    roadLodF++; if (roadLodF - roadLodT < ROADLOD.every) return; roadLodT = roadLodF; const now = ROADLOD.timing ? performance.now() : 0;
     for (const L of ROADLOD.set) {
       if (!L.far) roadLodBuild(L);
       if (L.on && !moved && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
@@ -3028,7 +3032,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       for (const c of all ? L.ch : flip) { if (c.n) O.fill(0, c.f0, c.f1); else if (!all) O.set(L.far.subarray(c.f0, c.f1), c.f0); if (!all) send(c.f0, c.f1 - c.f0); }
       if (all || flip.length) { let w = F; for (const c of L.ch) if (c.n) { O.set(L.full.subarray(c.s, c.e), w); w += c.e - c.s; } L.w = w; send(F, w - F); L.attr.needsUpdate = true; ROADLOD.composed++; }
       if (L.g.index !== L.attr) L.g.setIndex(L.attr); L.g.setDrawRange(0, L.w); L.on = true;
-      ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3; ROADLOD.ms = Math.max(ROADLOD.ms, performance.now() - now);
+      ROADLOD.tris = L.w / 3; ROADLOD.full = L.full.length / 3; if (ROADLOD.timing) ROADLOD.ms = Math.max(ROADLOD.ms, performance.now() - now);
     }
     if (on) ROADLOD.dist = D;
   }
