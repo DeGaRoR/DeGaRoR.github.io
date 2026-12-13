@@ -1585,3 +1585,139 @@ total            897.1 s
 wall             335.8 s  (jobs 3)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-13T05:19:24Z
+=== CMD 2026-12-13T05:19:24Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=MISSIONLIVE,MIXLEAD,MUDCOAT,MUDLADDER,NAMES,NEWPLANE,NIGHTVISIBILITY,OBSTFRAME,PACKINPUTS,PARKED,PATCHBOUNDS,PAVEMENT,PETRELTRIM,PHONELAND,PILLAR,PILOTCANFLY,PILOTS,PLANELISTS,PLOTQUERY,POSEBACK ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 0/20 jobs done · running PARKED 30 s, PILLAR 30 s, MIXLEAD 30 s
+[run_gates] 1/20 jobs done · running PARKED 60 s, PILLAR 60 s, MUDLADDER 28 s
+[run_gates] 2/20 jobs done · running PARKED 90 s, PILLAR 90 s, PETRELTRIM 4 s
+[run_gates] 2/20 jobs done · running PARKED 120 s, PILLAR 120 s, PETRELTRIM 34 s
+[run_gates] 2/20 jobs done · running PARKED 150 s, PILLAR 150 s, PETRELTRIM 64 s
+[run_gates] 5/20 jobs done · running PARKED 180 s, PETRELTRIM 94 s, NAMES 14 s
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+
+[stderr]
+evalmachine.<anonymous>:48
+      FARLOD.slots = FSLOT ? { on: true, sentKB: 0, grows: 0, moved: 0, writes: 0 } : { on: false };
+      ^
+
+ReferenceError: FARLOD is not defined
+    at evalmachine.<anonymous>:48:7
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.<anonymous> (/workspace/wt-job-master-node-37dd-sk1of3/flyDiy/tools/_patchbounds_check.js:3:155)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.23.5
+(exit code 1)
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (1c546573968f)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+[run_gates] 11/20 jobs done · running PARKED 210 s, PILOTCANFLY 24 s, NEWPLANE 10 s
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -         -  land 216         -  land 216
+  (20.5 s)
+GATE PILOTCANFLY: PASS
+=== PHONELAND ===
+PASS a refused lock is silent, its reason kept (NotSupportedError)
+PASS a throwing lock is caught (boom)
+GATE PHONELAND: PASS
+[run_gates] 15/20 jobs done · running PARKED 240 s, NEWPLANE 40 s, OBSTFRAME 1 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== PILLAR ===
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+[run_gates] 18/20 jobs done · running PARKED 270 s
+[run_gates] 18/20 jobs done · running PARKED 300 s
+[run_gates] 18/20 jobs done · running PARKED 330 s
+[run_gates] 18/20 jobs done · running PARKED 360 s
+[run_gates] 18/20 jobs done · running PARKED 390 s
+[run_gates] 18/20 jobs done · running PARKED 420 s
+[run_gates] 18/20 jobs done · running PARKED 450 s
+[run_gates] 18/20 jobs done · running PARKED 480 s
+[run_gates] 19/20 jobs done · running POSEBACK 6 s
+[run_gates] 19/20 jobs done · running POSEBACK 36 s
+[run_gates] 19/20 jobs done · running POSEBACK 66 s
+=== POSEBACK ===
+  ok   the inline pair: drawn at 0.8, then asked 0.3 on the same pair -> 0.8 (held 1); a new pair at 0.3 -> 1.3
+  (86.4 s, 35 runs on 3 threads)
+GATE POSEBACK: PASS
+=== NEWPLANE ===
+  ok     random 20800#4: composed and built (sail pusher inline low trike, empty 233 kg)
+  67 ok, 0 failed, 47.3 s
+GATE NEWPLANE: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  266 checks
+GATE PARKED: PASS
+=== MUDCOAT ===
+(9 s)
+GATE MUDCOAT: PASS
+=== MUDLADDER ===
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (54 s, 57 checks)
+GATE MUDLADDER: PASS
+=== PAVEMENT ===
+PASS the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits 6.6 cm lower 3.2-3.8 m out (the lanes spread there), 0.00 um apart 9 m out; no rutBand: the same field to the bit
+PASS the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip
+GATE PAVEMENT: PASS
+=== PETRELTRIM ===
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== NAMES ===
+  selftest: 11 of 11 as they must be
+(15.8 s)
+GATE NAMES: PASS
+=== PILOTS ===
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+NIGHTVISIBILITY PASS     0.1 s
+PACKINPUTS PASS     0.1 s
+PLOTQUERY PASS     4.0 s
+PATCHBOUNDS FAIL     0.1 s
+MIXLEAD   PASS    31.9 s
+PILOTCANFLY PASS    27.3 s
+PHONELAND PASS     0.0 s
+PLANELISTS PASS     7.3 s
+PILLAR    PASS   157.0 s
+POSEBACK  PASS    86.8 s
+NEWPLANE  PASS    47.7 s
+PARKED    PASS   503.9 s
+MUDCOAT   PASS     8.8 s
+MUDLADDER PASS    54.3 s
+PAVEMENT  PASS    24.5 s
+PETRELTRIM PASS   113.4 s
+MISSIONLIVE PASS     1.1 s
+NAMES     PASS    15.8 s
+PILOTS    PASS     0.6 s
+OBSTFRAME PASS     1.8 s
+total           1086.5 s
+wall             590.7 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
