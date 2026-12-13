@@ -39,3 +39,7 @@ PREMCOOK branch (--jobs=2): exit 1, 525 s | PREMCOOK FAIL 525.1 s | GATE PREMCOO
 PREMCOOK master (--jobs=2): exit 1, 528 s | PREMCOOK FAIL 527.7 s | GATE PREMCOOK: FAIL
 OBSTACLE branch (--jobs=2): exit 1, 123 s | OBSTACLE FAIL 123.8 s | GATE OBSTACLE: FAIL
 OBSTACLE master (--jobs=2): exit 1, 122 s | OBSTACLE FAIL 121.6 s | GATE OBSTACLE: FAIL
+  alone: no running node or chrome for 20 s (waited 20 s) before CITYCOOK branch 23:00:31
+CITYCOOK branch (--jobs=1): exit 0, 18 s | CITYCOOK PASS 18.0 s | GATE CITYCOOK: PASS
+  alone: no running node or chrome for 20 s (waited 20 s) before CITYCOOK master 23:01:09
+CITYCOOK master (--jobs=1): exit 0, 18 s | CITYCOOK PASS 18.0 s | GATE CITYCOOK: PASS

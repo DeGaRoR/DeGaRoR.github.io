@@ -1,6 +1,6 @@
 a0-173 (A0 Assist): hotfix 173 = ws190-piers-1 a9628e929 + mapreds-r39-fix-1 17aaa7cf0 on master 542b256e4 (hotfix 172). Branch claude/a0-cand-173b-built dcdbcb465 (built + re-cooked on the box, build 3454a7320f57), master 542b256e4 (built); no build anywhere. node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose, one gate a call, branch then master. (a) --jobs=2: 20 gates. (b) ALONE --jobs=1 (20 s with no running node or chrome first): CITYCOOK, TAXICLEAR (its 4 shards directly, each alone, if the run hits the 1800 s cap). FAIL rows by check name in G.diff.txt. A SIGKILL/OOM is recorded and is NOT a verdict.
 
-NOT FINISHED: no verdict yet for: CITYCOOK/branch CITYCOOK/master TAXICLEAR/branch TAXICLEAR/master
+NOT FINISHED: no verdict yet for: TAXICLEAR/branch TAXICLEAR/master
 
 # gates.txt (every gate run)
 master side: 542b256e43fab834f68e6e473b696d882c3a9549 (hotfix 172, "build":"8628876b4250") in a side worktree, no build
@@ -44,6 +44,10 @@ PREMCOOK branch (--jobs=2): exit 1, 525 s | PREMCOOK FAIL 525.1 s | GATE PREMCOO
 PREMCOOK master (--jobs=2): exit 1, 528 s | PREMCOOK FAIL 527.7 s | GATE PREMCOOK: FAIL
 OBSTACLE branch (--jobs=2): exit 1, 123 s | OBSTACLE FAIL 123.8 s | GATE OBSTACLE: FAIL
 OBSTACLE master (--jobs=2): exit 1, 122 s | OBSTACLE FAIL 121.6 s | GATE OBSTACLE: FAIL
+  alone: no running node or chrome for 20 s (waited 20 s) before CITYCOOK branch 23:00:31
+CITYCOOK branch (--jobs=1): exit 0, 18 s | CITYCOOK PASS 18.0 s | GATE CITYCOOK: PASS
+  alone: no running node or chrome for 20 s (waited 20 s) before CITYCOOK master 23:01:09
+CITYCOOK master (--jobs=1): exit 0, 18 s | CITYCOOK PASS 18.0 s | GATE CITYCOOK: PASS
 
 ## DRIVE-TRIP.diff.txt
 # DRIVE-TRIP: FAIL rows by check name: branch 0, master 1
