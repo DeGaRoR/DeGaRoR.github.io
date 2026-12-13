@@ -1,0 +1,6 @@
+# DESTTO shard 2/3: rows by name (the time dropped)
+## on both
+ltd:floats: ok
+ltd:twinFloats: ok
+## branch only
+## base only

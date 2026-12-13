@@ -1,0 +1,5 @@
+  ltd:floats: ok (1062 s) [shard 2/3]
+  ltd:twinFloats: ok (665 s) [shard 2/3]
+DESTTO: 0 failure(s), 1728 s [shard 2/3]
+GATE DESTTO: PASS
+SHARD 2/3: 2 of 8 heavy jobs
