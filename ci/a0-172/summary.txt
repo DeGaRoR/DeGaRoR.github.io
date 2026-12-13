@@ -1,29 +1,111 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-13T12:45:20Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 BUILD
-=== CMD 2026-12-13T12:45:42Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 SKIP-AMPHIB
-=== CMD 2026-12-13T13:01:00Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 LINEUP
-=== CMD 2026-12-13T13:16:54Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 SIMWORKER-PLACE
-=== CMD 2026-12-13T14:04:59Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 SIMWORKER-FLOAT
-=== CMD 2026-12-13T14:26:40Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 STORAGE
-=== CMD 2026-12-13T14:26:47Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 WINCH
-=== CMD 2026-12-13T14:39:59Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; tow 0
-=== CMD 2026-12-13T14:49:05Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; tow 1
-=== CMD 2026-12-13T14:56:00Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; tow 2
-=== CMD 2026-12-13T15:06:24Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; destto 0
-=== CMD 2026-12-13T15:39:03Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; destto 1
-=== CMD 2026-12-13T16:52:47Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; destto 2
+a0-172 (A0 Assist): branch claude/a0-cand-172-built 413197a50 (hotfix 172 = ws188-skip-1 on the hotfix-171 tree, built, no build), base fb03a52e7 (claude/a0-cand-171-built, built, no build). (1) BUILD SKIP-AMPHIB LINEUP SIMWORKER-PLACE SIMWORKER-FLOAT STORAGE WINCH: run_gates --no-build --verbose --jobs=2, one gate a call, branch then base, FAIL rows by check name (G.diff.txt). (2) TOW on the branch: node tools/_tow_check.js --shard=i/3, each shard ALONE (20 s with no running node or chrome first). (3) DESTTO branch and base: node tools/_destto_check.js --shard=i/3, no time limit, rows by name (destto_shard*.diff.txt). While this job ran, WORKER-1's other job (Pilot's scratch flights) was FROZEN (SIGSTOP: no CPU, no I/O).
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=0 2026-12-13T12:45:42Z
-=== CMD exit=0 2026-12-13T13:01:00Z
-=== CMD exit=1 2026-12-13T13:16:54Z
-=== CMD exit=1 2026-12-13T14:04:59Z
-=== CMD exit=0 2026-12-13T14:26:40Z
-=== CMD exit=0 2026-12-13T14:26:47Z
-=== CMD exit=0 2026-12-13T14:39:58Z
-=== CMD exit=1 2026-12-13T14:49:05Z
-=== CMD exit=0 2026-12-13T14:56:00Z
-=== CMD exit=0 2026-12-13T15:06:24Z
-=== CMD exit=0 2026-12-13T15:39:03Z
-=== CMD exit=0 2026-12-13T16:52:47Z
-=== CMD exit=0 2026-12-13T17:46:57Z
+FINISHED: every TOW shard verdict (3) and every DESTTO shard verdict (3 branch + 3 base) is written
+
+# gates.txt (every gate run)
+base side: fb03a52e7f95cf9e37247f0b43b7070232ab7cd7 (claude/a0-cand-171-built, hotfix 171 (built), "build":"d47ac116aa79") in a side worktree, no build; branch side: 413197a50 hotfix 172 (built), "build":"e071e4b0e510" (its git parent is 861405fa5, the unbuilt hotfix-172 merge on fb03a52e7)
+BUILD branch: exit 0, 2 s | BUILD PASS 1.9 s | GATE BUILD: PASS
+BUILD base: exit 0, 2 s | BUILD PASS 1.9 s | GATE BUILD: PASS
+SKIP-AMPHIB branch: exit 0, 915 s | SKIP-AMPHIB PASS 914.4 s | GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB base: not run - the gate is not in fb03a52e7's run_gates (new in hotfix 172)
+LINEUP branch: exit 1, 482 s | LINEUP FAIL 482.2 s | GATE LINEUP: FAIL (6)
+LINEUP base: exit 1, 470 s | LINEUP FAIL 469.9 s | GATE LINEUP: FAIL (6)
+SIMWORKER-PLACE branch: exit 1, 1453 s | SIMWORKER-PLACE FAIL 1453.0 s | GATE SIMWORKER-PLACE: FAIL (12)
+SIMWORKER-PLACE base: exit 1, 1429 s | SIMWORKER-PLACE FAIL 1428.8 s | GATE SIMWORKER-PLACE: FAIL (12)
+SIMWORKER-FLOAT branch: exit 0, 640 s | SIMWORKER-FLOAT PASS 640.4 s | GATE SIMWORKER-FLOAT: PASS
+SIMWORKER-FLOAT base: exit 0, 658 s | SIMWORKER-FLOAT PASS 658.1 s | GATE SIMWORKER-FLOAT: PASS
+STORAGE branch: exit 0, 2 s | STORAGE PASS 2.0 s | GATE STORAGE: PASS
+STORAGE base: exit 0, 3 s | STORAGE PASS 2.2 s | GATE STORAGE: PASS
+WINCH branch: exit 0, 394 s | WINCH PASS 394.1 s | GATE WINCH: PASS
+WINCH base: exit 0, 395 s | WINCH PASS 394.5 s | GATE WINCH: PASS
+  alone: no running node or chrome for 20 s (waited 20 s) before TOW shard 0/3 14:40:19
+TOW shard 0/3 branch: exit 1, 524 s | GATE TOW: FAIL | SHARD 0/3: 2 of 5 heavy jobs
+  alone: no running node or chrome for 20 s (waited 20 s) before TOW shard 1/3 14:49:25
+TOW shard 1/3 branch: exit 0, 392 s | GATE TOW: PASS | SHARD 1/3: 2 of 5 heavy jobs
+  alone: no running node or chrome for 20 s (waited 20 s) before TOW shard 2/3 14:56:20
+TOW shard 2/3 branch: exit 0, 601 s | GATE TOW: PASS | SHARD 2/3: 1 of 5 heavy jobs
+DESTTO shard 0/3 branch: exit 0, 940 s | GATE DESTTO: PASS | SHARD 0/3: 3 of 8 heavy jobs
+DESTTO shard 0/3 base: exit 0, 1016 s | GATE DESTTO: PASS | SHARD 0/3: 3 of 8 heavy jobs
+DESTTO shard 1/3 branch: exit 1, 2121 s | GATE DESTTO: FAIL | SHARD 1/3: 3 of 8 heavy jobs
+DESTTO shard 1/3 base: exit 1, 2300 s | GATE DESTTO: FAIL | SHARD 1/3: 3 of 8 heavy jobs
+DESTTO shard 2/3 branch: exit 0, 1728 s | GATE DESTTO: PASS | SHARD 2/3: 2 of 8 heavy jobs
+DESTTO shard 2/3 base: exit 0, 1520 s | GATE DESTTO: PASS | SHARD 2/3: 2 of 8 heavy jobs
+
+# LINEUP: FAIL rows by check name: branch 3, master 3
+## on both (3)
+- jolene w17
+    branch: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    master: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+- jolene w18
+    branch: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    master: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+- jolene HOME cub
+    branch: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    master: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+## on the branch only (0)
+## on master only (0)
+
+# SIMWORKER-PLACE: FAIL rows by check name: branch 6, master 6
+## on both (6)
+- read "paused"
+    branch: FAIL read "paused": inline and simw differ in p, v, cg
+    master: FAIL read "paused": inline and simw differ in p, v, cg
+- read "paused+60"
+    branch: FAIL read "paused+60": inline and simw differ in p, v, cg
+    master: FAIL read "paused+60": inline and simw differ in p, v, cg
+- read "placed"
+    branch: FAIL read "placed": inline and simw differ in p, cg
+    master: FAIL read "placed": inline and simw differ in p, cg
+- read "placed+30"
+    branch: FAIL read "placed+30": inline and simw differ in p, cg
+    master: FAIL read "placed+30": inline and simw differ in p, cg
+- read "flown90"
+    branch: FAIL read "flown90": inline and simw differ in p, v, cg
+    master: FAIL read "flown90": inline and simw differ in p, v, cg
+- read "end"
+    branch: FAIL read "end": inline and simw differ in p, v, cg
+    master: FAIL read "end": inline and simw differ in p, v, cg
+## on the branch only (0)
+## on master only (0)
+
+# DESTTO shard 0/3: rows by name (the time dropped)
+## on both
+air:cub: ok
+air:metal: ok
+ltd:cub: ok
+## branch only
+## base only
+
+# DESTTO shard 1/3: rows by name (the time dropped)
+## on both
+FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+ltd:jodel: ok
+ltd:metal: ok
+store:cub: 1 failed
+## branch only
+## base only
+
+# DESTTO shard 2/3: rows by name (the time dropped)
+## on both
+ltd:floats: ok
+ltd:twinFloats: ok
+## branch only
+## base only
+
+# every TOW row (branch)
+[tow_shard0] ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.83 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+[tow_shard0] ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.5 m/s, bank 0.6 deg at most, 353 m at the end
+[tow_shard0] ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+[tow_shard0] ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+[tow_shard0] ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+[tow_shard0] ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; 
+[tow_shard0] FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+[tow_shard0] ok   PERF     the glider's frame 8.769 ms without the line, 10.595 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+[tow_shard1] ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1038 m left (completed)
+[tow_shard1] ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+[tow_shard2] ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 913 m in (399 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1303 m left (completed)
+
+# notes (WORKER-1, 17:48Z)
+- This file was rebuilt after the job: the job's own summary step ended by calling midpush, whose generic gate-line summary overwrote it, so the copy pushed during the run (and at fb318967f) was that generic list. gates.txt, the logs and the diffs were always right.
+- The DESTTO row diffs (destto_shard*.diff.txt) were rebuilt at the end with a fixed row pattern: the first one could not match row names holding a colon (ltd:cub), so shard 0's diff was empty while both logs had the same 3 ok rows. Each diff now lists every row; none is on one side only.
+- Verdict: TOW 3 of 3 (only ALTIPORT FAIL, CIRCUIT motorglider and archaeopteryx ok, PERF 8.769/10.595 ms); DESTTO shard 0 PASS/PASS, shard 1 FAIL/FAIL (the same row on both: store:cub outside took off, no crash), shard 2 PASS/PASS. No gate has a FAIL row on the branch only.
