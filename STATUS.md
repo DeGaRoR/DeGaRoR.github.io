@@ -24,7 +24,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - tailmsg-1 and tailmsg-master DONE: master 628b13aad has the same ARCHETYPES (4) and CONTACT (6) FAIL rows; OPENORDER: 3 FAIL rows on master, 9 on tail-msg-1 (6 only there: Piper Cub, Chinook, Stearman-alike, Ruckus Solo, Ruckus Back-Country, pusherLight); compare_with_tailmsg-1.txt on claude/ci-results-tailmsg-master
 - reds-25-uismoke and reds-628-uismoke DONE: GFX, COMMITHYGIENE PASS both; UISMOKE FAIL both the same way - _map_smoke.js pins 26 map places, both trees have 30, so it stops before any rail or graphics line (uismoke_diagnosis.txt on both branches)
 - a0-170 DONE (A0 Assist): part 1 the 9 gates the same both sides (8 PASS; UISMOKE FAIL both, stops after MAP); FRAMECOST FAIL (18) both sides, the same 18 FAIL rows word for word, only the 2 timing ok rows differ; compare: only memory moved
-- deform-tw2-browser-fix then -master (A0 REDS for Deform): CARDS,DMGGLASS,DMGDETERMINISM,DMGCERTCOST --jobs=1 on 6c0519ecf, then 628b13aad; Chrome for Testing 158.0.8127.88; queued 05:35Z after reds-628-uismoke
+- deform-tw2-browser-fix and -master DONE (Chrome for Testing 158.0.8127.88): DMGDETERMINISM NO VERDICT on both (ETIMEDOUT 1800 s, 5 ok 0 FAIL before the cut); DMGCERTCOST FAIL 5 both; CARDS FAIL 1 both; DMGGLASS PASS both
 - rockhit1 (World · rocks & ground, WS-279): part 1 build in wt-m133 now, push claude/ci-results-rockhit1-built; parts 2-4 (17 gates, strips, cost, 4 censuses + 2 compares) queued on the built commit behind the earlier jobs
 - planes-fold-ms-3 (Planes): DMGUPLOAD,TREECRASH,DMGGLASS --jobs=1 on master ec985f9ae, queued 08:39Z after rockhit1
 
