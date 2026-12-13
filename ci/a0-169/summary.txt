@@ -36,6 +36,11 @@ GATE PLANELISTS - 106 rows: reproduction 15, story 4, original 17, wip 9, next 3
 GATE PLANELISTS: PASS
 === CMD 2026-12-13T03:09:24Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PLANEFICHE
 GATE PLANEFICHE: PASS
+=== CMD 2026-12-13T03:09:53Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh DRIVE-TRIP
+FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
+GATE DRIVE-TRIP: FAIL
+FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
+GATE DRIVE-TRIP: FAIL
 
 # parsed table (ID STATUS | first failing line)
 BUILD PASS
@@ -55,6 +60,7 @@ CARDS PASS
 ULTRALIGHT PASS
 PLANELISTS PASS
 PLANEFICHE PASS
+DRIVE-TRIP FAIL (2/2 shards: FAIL FAIL) | FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r
 BATTERY: PASS
 === CMD exit=0 2026-12-13T02:28:49Z
 BATTERY: PASS
@@ -88,3 +94,6 @@ BATTERY: PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-13T03:09:24Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-13T03:09:53Z
+BATTERY: FAIL — never deliver red.
+BATTERY: FAIL — never deliver red.
