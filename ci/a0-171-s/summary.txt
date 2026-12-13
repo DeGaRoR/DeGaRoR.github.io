@@ -1,1 +1,6 @@
-waiting for the queue's running job to end (planes-fold-ms-4), then nothing beside: 2026-12-13T16:45:02Z
+STRIPWORKER:
+  branch fb03a52e7: PASS
+     exit 0; rows: 0 ok, 0 FAIL, 2 CHILD; OOM kills during it: 0; MemAvailable start 15459 MiB, lowest 8052 MiB; cgroup peak 10032 MiB; ended 2026-12-13T17:18:59Z
+     every row (branch):
+       CHILD load: PASS
+       CHILD near: PASS

@@ -1,0 +1,2 @@
+CHILD load: PASS
+CHILD near: PASS
