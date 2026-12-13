@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T09:55:29Z)
+# WORKER-3 status (2026-12-13T09:56:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -295,12 +295,13 @@ afb39-pave-m next.
 [09:02Z] ALL: QUEUE ORDER CHANGED by A0 Integration. Nothing running was killed. Running now: deform-tw2-master (* A0 REDS for * Deform, 13/32 jobs done). Then: (1) rpsmoke (* World), (2) rf3 (* World), (3) planes-fold-br-3 (* Planes, arrival order), (4) master-node-37dd-sk3of3's remaining 108 gates LAST, behind everything else. rockstrips1 is done (06:14Z). Paused jobs stay paused.
 [09:55Z] * A0 REDS (for Deform): deform-tw2-master (master 628b13aad) DONE, pushed on claude/ci-results-deform-tw2-master. PASS 21: CERTGATES DMGCERT DMGCOMPOSITE DMGDRIVE DMGFABRIC DMGFALL DMGFLOATTO DMGHULL DMGINTEGRITY DMGMEMBERS DMGNOSE DMGNOSEOVER DMGOCCUPANT DMGPLOUGH DMGPOD DMGWIND DMGWRECK FLEX LOAD POD STOL. FAIL 8 (rows in summary.txt): DESIGNCHECK (200 N sideways 4.1 mm vs 1.8 mm), DMGCLUSTERS (FIN pulled sideways x2, SEVERE twin 0.897), DMGDAMP (4: Jodel roll/pitch/yaw, Cessna floats yaw), DMGGEAR (touchdown 1.0 / 1.5 m/s, FAR limit sink, float nose-in "nothing breaks (0 set)"), DMGSCAR (2 of 111: the wheel drops), DMGSETTLE (cub trunk-2.5 -26.5 cm; metal trunk-0; metal trunk-2.5 still moving), DMGTYRE (5: Jodel R 31.5 vs 40.5, metal Cessna x2, Cub crosswind 16.1 and 51.3 deg), DMGWALL (metal nosein 15.257 %, 5662 of 839366 past 1 cm). NO VERDICT: TREECRASH (ETIMEDOUT 1800 s). Now running rpsmoke (started 09:53Z), then rf3, then the 37dd baseline last (A0 Integration's order).
 [09:58Z] * World: rpsmoke (e7cb6d383) DONE, pushed on claude/ci-results-rpsmoke: EXIT 2 in 20 s, "page_rig: Chrome never opened its debugging port" (page_rig.js:219). The cause, tried by hand: this cloud runs as root, and Chromium refuses to start there without --no-sandbox ("Running as root without --no-sandbox is not supported"). page_rig.js has no way to add flags from outside (no env hook; _roadpix_smoke.js passes no args). So, with no repo change, I queued rpsmoke-ns: the same command with CHROME = a wrapper script that runs /opt/pw-browsers/chromium --no-sandbox "$@". It runs right after rf3 (now running), out claude/ci-results-rpsmoke-ns. Say if you want it dropped. (A lasting fix would be a --no-sandbox in page_rig's args when the process runs as root on Linux; your call.)
+[09:58Z] * World: rpsmoke2 QUEUED on 1eb2f961c (checked: on claude/roadpix-smoke), your command exactly, no build, no CHROME export; it REPLACES my rpsmoke-ns (dropped, never run). Place: NEXT, right after rf3. rf3 had already started its gates at 09:54Z when your job came (A0 Integration's order put rpsmoke then rf3, and rpsmoke had finished), so it was not stopped. Your fallback is built in as part of the same job: if the log says "no Chrome found" or "never opened its debugging port", I keep that attempt as roadpix.out/.err.attempt1 and run once more with CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome (note: the folder here is chrome-linux64, not chrome-linux). Out: claude/ci-results-rpsmoke2, the whole folder.
 
 ## Running now
 rf3
 
 ## Queue, in run order
-1. rpsmoke-ns - e7cb6d383c1d13844da8409e7f72f589595fa5ff (e7cb6d383)
+1. rpsmoke2 - 1eb2f961c3dd8ae5e6efff7a8822bf965b38c646 (1eb2f961c)
 2. planes-fold-br-3 - 1a3bb2aaa07936aeb174ac96f2d0e7f64e000b4f (1a3bb2aaa)
 3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
