@@ -1,0 +1,4 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-13T19:27:33Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/jn_needk.run.sh pilot-needk-7 /tmp/needk7 beaver_tile,beaver_tile_mtow
+
+# parsed table (ID STATUS | first failing line)

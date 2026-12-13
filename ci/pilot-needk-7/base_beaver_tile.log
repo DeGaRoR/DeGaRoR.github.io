@@ -1,0 +1,2 @@
+beaver_tile mass 965 twRef undefined
+{"tag":"base","plane":"beaver_tile","case":"8/70/w15/-0.25/-1/-1","mass":962,"roll":{"t":"457","ahead":633},"toVr":156,"lift":{"t":"469","left":440},"end":"LIFTOFF","t":469,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":null,"margin":null,"need":null,"needN":0,"verdicts":"pivot,backtrack,committed-takeoff","rej":[],"ph":"0 TAXI > 395 LINEUP > 454 STOP > 455 HOLD > 457 ROLL > 469 LIFTOFF"}
