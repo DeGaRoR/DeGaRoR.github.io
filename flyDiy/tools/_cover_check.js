@@ -587,7 +587,7 @@ function alpRing(height, off, o) {
   const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
   const cols = [{ name: 'rocks', kind: 'rock', place: {} }];
   const built = new Map();
-  const RH = o.h || 1.2;   // the model's height (a 0.4 m one, buried 0.45, shows 0.22 m: under the law)
+  const RH = o.h || 1.2;   // the model's height (14b: a 0.2 m one stays under the law at any size)
   const treeList = () => cols.map(c => ({ key: c.name + '_m', col: c, sub: { bb: [-0.5, 0, -0.5, 0.5, RH, 0.5], h: RH } }));
   const treeBuild = (T, key) => { if (built.has(key)) return built.get(key); const g = new THREE.BoxGeometry(1, RH, 1); g.translate(0, RH / 2, 0);
     const b = { parts: [{ geo: g, mat: new THREE.MeshStandardMaterial({ map: t }) }] }; built.set(key, b); return b; };
@@ -614,8 +614,9 @@ function alpRing(height, off, o) {
   if (lo && hi && off) ok(hi.n > 2.5 * lo.n && off.n < 1.2 * lo.n && hi.sets > 0 && hi.cyl > hi.n * 0.5 && hi.after === 0 && off.sets > 0 && off.cyl > off.n * 0.5 && hi.alp === true && off.alp === false,
     '14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more); each landed cell’s rocks are ONE hit set dropped with the cell, WS-279: with or without ?alprocks',
     'rocks low ' + lo.n + ' / high ' + hi.n + ' / high off ' + off.n + '; hit sets ' + hi.sets + ' (' + hi.cyl + ' cylinders), after replant ' + hi.after + ', off ' + off.sets + ' (' + off.cyl + ' cylinders)'); }
-// 14b WS-279: a rock whose top stands under 0.30 m (a 0.4 m model buried 0.45) is no obstacle; the ones above are
-{ let low = null; try { low = alpRing(1000, true, { h: 0.4 }); } catch (e) { ok(false, '14b the low rocks plant', (e && e.message || String(e)).slice(0, 200)); }
+// 14b WS-279: a rock whose top stands under 0.30 m (a 0.2 m model buried 0.45: at most 0.2 x 1.42 (sizeVar) x 1.3 (the near
+// cells' grow) x 0.55 = 0.20 m out; a 0.4 m one reached 0.41 m and 17 of its 169 rocks were rightly solid) is no obstacle; the ones above are
+{ let low = null; try { low = alpRing(1000, true, { h: 0.2 }); } catch (e) { ok(false, '14b the low rocks plant', (e && e.message || String(e)).slice(0, 200)); }
   if (low) ok(low.n > 0 && low.sets === 0 && low.cyl === 0, '14b WS-279: a rock standing under 0.30 m out of the ground is no obstacle', 'rocks ' + low.n + ', hit sets ' + low.sets + ', cylinders ' + low.cyl); }
 // 14c WS-279 (rock_census.js --strips, 13 Dec: ~10 rocks on w3's stand pad, 2 on its way out, 2 over a road): with the premises there,
 // no rock's footprint (half its widest extent x its scale: 0.5 m x s here) reaches the stand's 17 m, its way out's 6.5 m or a pavement
