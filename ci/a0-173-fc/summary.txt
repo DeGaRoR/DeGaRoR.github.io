@@ -150,3 +150,6 @@ HOUSEWORKER:
        ok   partial: the house worker ran (on)
        ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
        ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+  NOTE (WORKER-2's error, 23:20Z): the master side's worktree wt-b2 was re-used at 23:07Z for planes-fold-bs-2 (A0 Integration asked for it beside), which checked it out at ee2c978cb. HOUSEWORKER master started 23:19Z on that wrong ref; it was stopped at 23:20Z (log kept as logs/HOUSEWORKER.master.WRONGREF-stopped.log, no verdict, ignore it).
+  The branch side above was alone until 23:07Z; planes-fold-bs-2 (DMGUPLOAD) ran beside it for its last 12 min, and the cgroup reached its limit (one OOM kill, victim not named in the log; the branch log shows no crashed page or child). Its 3 FAILs are the known G844 ob:af_park1 rows.
+  HOUSEWORKER master is re-run below at 542b256e4 in wt-m5, alone (after planes-fold-bs-2 ends), queue still held.

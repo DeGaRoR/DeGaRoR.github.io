@@ -900,3 +900,4 @@ GATE HOUSEWORKER
   ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
 GATE HOUSEWORKER: FAIL (3)
 ===== EXIT 1 2026-12-13T23:19:28Z
+===== HOUSEWORKER master ee2c978cb start 2026-12-13T23:19:34Z; MemAvailable 11687 MiB; beside 9 node/chrome
