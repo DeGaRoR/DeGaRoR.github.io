@@ -74,11 +74,11 @@ const at450 = drawn();
     '3b. coarse on the crossing, 450 m: ' + near450.length + ' of ' + L.ch.length + ' chunks full, the rest far - ' + at450.size + ' triangles drawn, exactly the near chunks\' full ones and the others\' far ones (' + want.size + ')'); }
 
 // ---- 4. auto: a longer distance, the eye unmoved
-const c1 = R.composed, D2 = R.auto * 2;
+const c1 = R.composed, D2 = R.near * 2;
 P.roadLodTick(eye, true, D2);
 const near2 = nearOf(eye, D2), at2 = drawn();
 verdict(R.composed > c1 && near2.length > near450.length && same(at2, new Set([...triOf(near2), ...farOf(near2)])) && Math.abs(R.dist - D2) < 1e-6,
-  '4a. auto, ' + D2 + ' m (the view\'s factor 2) with the eye unmoved: composed at once, ' + near2.length + ' chunks full (450 m: ' + near450.length + '), ROADLOD.dist ' + R.dist);
+  '4a. a longer distance, ' + D2 + ' m (auto\'s view factor 2 over 450 m) with the eye unmoved: composed at once, ' + near2.length + ' chunks full (450 m: ' + near450.length + '), ROADLOD.dist ' + R.dist);
 P.roadLodTick(eye, true, R.near);
 verdict(same(drawn(), at450) && Math.abs(R.dist - R.near) < 1e-6, '4b. back to 450 m: the coarse step\'s index again (' + drawn().size + ' triangles)');
 { const c2 = R.composed; P.roadLodTick({ x: 5, y: 30, z: 5 }, true, R.near);
@@ -91,12 +91,12 @@ verdict(g.index === fullIdx && !(g.drawRange.count < N), '5. full again: the mes
 // ---- 6. the wiring (source)
 const rw = fs.readFileSync(path.join(ROOT, 'src/viewer/render_world.js'), 'utf8');
 const gs = fs.readFileSync(path.join(ROOT, 'src/viewer/gfx_settings.js'), 'utf8');
-verdict(/PAV\.roadLodTick\(camera\.position, pm === 'coarse' \|\| pm === 'auto', pm === 'auto' \? RL\.auto \* \(\(STRIPLOD && STRIPLOD\.k\) \|\| 1\) : RL\.near\)/.test(rw),
-  '6a. render_world ticks the roads with the row: on for coarse and auto, auto at ROADLOD.auto x STRIPLOD.k, coarse at ROADLOD.near');
+verdict(/PAV\.roadLodTick\(camera\.position, pm === 'coarse' \|\| \(pm === 'auto' && isFinite\(RL\.auto\)\), pm === 'auto' \? RL\.auto \* \(\(STRIPLOD && STRIPLOD\.k\) \|\| 1\) : RL\.near\)/.test(rw),
+  '6a. render_world ticks the roads with the row: on for coarse, and for auto while ROADLOD.auto is finite (at ROADLOD.auto x STRIPLOD.k); coarse at ROADLOD.near');
 { const i = rw.indexOf('PAV.roadLodTick(camera.position'), d = rw.lastIndexOf('function dayApply()', i), e = rw.indexOf('stripLodApply(camera.position)', i);
   verdict(i > 0 && d > 0 && e > i && rw.indexOf('\n  }', d) > i, '6b. ...from dayApply, before the strips\' apply'); }
 verdict(/k: 'pavlod', label: 'far strips and roads', free: true, def: 'auto'/.test(gs), "6c. the row reads 'far strips and roads', auto by default");
-verdict(R.near === 450 && R.auto >= 450, '6d. ROADLOD.near 450 m, ROADLOD.auto ' + R.auto + ' m (never nearer than coarse)');
+verdict(R.near === 450 && R.auto >= 450, '6d. ROADLOD.near 450 m, ROADLOD.auto ' + R.auto + ' m (never nearer than coarse; Infinity = the roads full under auto until the pixel test passes, A0 13 Dec)');
 
 console.log('GATE ROADLOD: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

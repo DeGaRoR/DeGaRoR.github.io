@@ -2968,9 +2968,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // Graphics > terrain > 'far strips and roads' (pavlod): 'full' puts the full index back.
   // UNDER THE FAR-STRIP LAW (A0 12 Dec, after Pacific's hotfix 168): the roads ride the strips' row - 'full' none, 'coarse' past
   // `near` (450 m), 'auto' (the default) past `auto` x the view's factor (render_world STRIPLOD.k: further in a narrower view or
-  // a taller canvas, never nearer); `auto` stands at 450 m until the pixel test (old against new from the ground, 300 m and 1 km
-  // up, HOME and a town) says otherwise. `dist`: the distance the last compose used
-  const ROADLOD = { near: 450, auto: 450, dist: 450, move: 40, every: 250, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
+  // a taller canvas, never nearer). `auto` is Infinity - the roads FULL under the default - until the pixel test (old against new
+  // from the ground, 300 m and 1 km up, HOME and a town, clean twice) passes at 450 m x k (A0 13 Dec: run 2 read the right LOD
+  // state but 1 of its 24 views ran before an edge artifact stopped it; nothing visible may change under 'auto' unproven).
+  // `dist`: the distance the last compose used
+  const ROADLOD = { near: 450, auto: Infinity, dist: 450, move: 40, every: 250, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
   function roadLod(THREE, g) {
     const G = g.userData.pavGrids; if (!G || !g.index) return null;
     const I = g.index.array, P = g.attributes.position.array, A = g.attributes.aPav.array, ch = [], far = [];
