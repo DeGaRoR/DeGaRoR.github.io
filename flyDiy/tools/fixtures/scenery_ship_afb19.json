@@ -718,13 +718,15 @@
     "wet": 0.6
    },
    "micro": {
-    "chaos": 0.4,
-    "seed": 2
+    "chaos": 0.6,
+    "seed": 2,
+    "ruts": 0,
+    "puddles": 0.7
    },
    "approach": 0,
    "departure": 0,
    "papi": [
-    true,
+    false,
     false
    ]
   },

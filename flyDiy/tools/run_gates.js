@@ -326,6 +326,8 @@ const GATES = [
   // the studio's reflections (they came back black: every metal panel and pane of glass), and an edit still waiting out
   // the autosave's 400 ms is written when the page goes (pagehide / hidden), with a negative control (_ctxrestore_check.js)
   { id: 'CTXRESTORE', file: '_ctxrestore_check.js', tier: 'core', wall: 240 },
+  // GL-LOSS (* World, 10 Dec): a lost graphics card is never hidden - the flight log names it, the message stays until the player reloads (_glloss_check.js)
+  { id: 'GLLOSS', file: '_glloss_check.js', tier: 'core', wall: 5 },
   // MOBILE-LOOP 2 (WS-052 + WS-091): the phone's studio raises the panes' reflection alone, its particles are few (the dust's
   // few tier, no rain streaks, the spray halved), its render scale the preset's until the S20 times a step; the switches
   // (?studioglass ?fx ?pscale) and the desktop untouched. Three pages in node
@@ -623,6 +625,8 @@ const GATES = [
   { id: 'CUTFOLD', file: '_cutfold_check.js', tier: 'core' },   // the crash's cut folded into the base program (its copy links nothing), ON by default (perf-lead-20); ?cutfold=0 = the old copy, byte for byte
   // G585: the cover ring's rocks and debris as batches - the same instances, reach and thresholds, a draw per batch
   { id: 'COVER', file: '_cover_check.js', tier: 'core' },   // G585 the batches; G2561 the count truncation (the picture to the pixel); G2563 the grass field (tufts, lengths, colour, tiers)
+  { id: 'COVERGROW', file: '_covergrow_check.js', tier: 'core' },   // 10 Dec: plants that come late (a finer tier at take-off speed) grow in; a rebuilt block restarts no grow
+  { id: 'COVERBLOCKS', file: '_coverblocks_check.js', tier: 'core' },   // COVER-BLOCKS (10 Dec): what the flown cover rings draw is a fresh planting's, at 5 / 20 / 40 m/s and on a descent; no rebuild for a cell that leaves
   { id: 'WORLDRAIL', file: '_world_rail_check.js', tier: 'core' },   // WORLD-RAIL-VEG: the world editor's vegetation rows move their settings, the look keeps them
   { id: 'TREEPACKJS', file: '_treepackjs_check.js', tier: 'core' },   // MOUNTAIN-VEG 17 Nov: the page's trees_pack.js = the json's (tools/tree_pack_js.py)
   { id: 'GRASSSIDES', file: '_grass_sides_check.js', tier: 'core' },   // GRASS-DENSE G2565: the premises' grass laws by the runways ('today' unchanged, the pave half never moves, 'sides' cut / bare / wild)
@@ -917,6 +921,9 @@ const GATES = [
   // builds (tools/fixtures/join_parity_page.json, tools/join_parity_page.js), def to def to 1e-9; the file as written
   // differs; the chain is pure; a save is a fixed point; every loader of a validated build goes through it. ~40 s cold.
   { id: 'JOINPARITY', file: '_joinparity_check.js', tier: 'core', wall: 60 },
+  // OPEN-ORDER (REDS for seaplanes, 10 Dec): an aeroplane is the same whatever was open before it - the official list opened in
+  // order and in reverse in one page (the LS4 kept the last engine: refused after the Petrel, flown 2.2 kg heavier and its CG 12 mm forward after the Cub)
+  { id: 'OPENORDER', file: '_openorder_check.js', tier: 'full', shards: 4, wall: 1500 },
   // CREW-LOAD-BACKOFF (GPS-STALL, 2 Nov): a character that fails to load rebuilds the aeroplane ONCE (G1985's settle) and
   // then retries on a clock (2, 4 ... 60 s), not on every build - the old loop rebuilt it every ~280 ms in flight. The
   // page's crew + character layers headless, the user's Cub, an asset door that fails / lands late; a mutant self-test. ~20 s
@@ -1298,7 +1305,7 @@ const GATES = [
   // the ground paths and a 5 % surface in 'map' (core, ~1 min); under --all the fill's own trees in the page harness per
   // variant and the circuits flown in 'map' (~20 min). WEIGHT 4, THE WHOLE POOL: its page children (up to 6 GB heap each,
   // one at a time) beside ROUNDTRIP's page and an ARCHETYPES shard took a 15 GB cloud box out of memory (measured)
-  { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, wall: 1200 },
+  { id: 'RWYTREES', file: '_rwytrees_check.js', tier: 'core', weight: 4, shards: 4, wall: 1200 },   // (AFB39: shard 0 the core and the pages, 1-3 a circuit each - the whole met the 1 800 s limit on a cloud worker)
   { id: 'COVERBOOT', file: '_coverboot_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-152: the cover ring's boot block runs to its end (rockSync lost in L40F, 17 Nov)
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled

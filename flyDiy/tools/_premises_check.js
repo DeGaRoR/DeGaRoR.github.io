@@ -590,6 +590,23 @@ for (const fx of fixtures) {
     check(at(60, 0) && at(60, 0).set === 'y', '15 the lower shows where the higher is not');
     check(O.surfaceAt(...O.frame.toWorld(20, 0)) === 5 && O.surfaceAt(...O.frame.toWorld(70, 0)) === 6, '15 the surface priority decides the class where two overlap');
     check(PG.issues(PG.normalise({ seed: 1, layers: { material: [{ id: 'm', poly: [[0, 0], [10, 0], [10, 10], [0, 10]], set: '' }] } })).some(i => /no set/.test(i)), '15 a material without a set is an issue');
+    // (AFB39, 10 Dec) PAVED FEELS PAVED: the page draws a strip and a road over every area; the wheels asked the areas first, and the user's
+    // sand round Pacific Airfield made its asphalt sand (a Cessna at full power stood still). An asphalt strip and a paved road over a sand
+    // area of z 0 are PAVED, the sand beside them is SAND; an area raised to z 1 answers first; a gravel road there is the area's, as before
+    const sandRec = z => PG.normalise({ seed: 1, layers: { surface: [{ id: 'y', poly: [[-300, -300], [300, -300], [300, 300], [-300, 300]], surface: PG.SURFACE.SAND, z }],
+      runways: [{ id: 'q1', c: [0, 0], hdg: 0, len: 400, wid: 20, surface: PG.SURFACE.PAVED, look: 'asphalt' }],
+      roads: [{ id: 'q2', pts: [[-150, 60], [150, 60]], w: 8, cls: 'paved' }, { id: 'q3', pts: [[-150, 120], [150, 120]], w: 8, cls: 'gravel' }] } });
+    const felt = z => { const Q = PG.compose(sandRec(z), synth, { noPlace: true });
+      return [[0, 0], [0, 60], [0, 120], [0, 30]].map(q => { const w = Q.frame.toWorld(q[0], q[1]), a = Q.surfaceAt(w[0], w[1]); return a === Q.surfaceAtScan(w[0], w[1]) ? PG.surfaceName(a) : 'index / scan differ'; }).join(' '); };
+    const nm = k => PG.surfaceName(PG.SURFACE[k]), f0 = felt(0), f1 = felt(1);
+    check(f0 === [nm('PAVED'), nm('PAVED'), nm('SAND'), nm('SAND')].join(' '), '15 an asphalt strip and a paved road over a sand area feel paved (the strip, the road, a gravel road, the sand)', f0);
+    check(f1 === [nm('SAND'), nm('SAND'), nm('SAND'), nm('SAND')].join(' '), '15 ...an area raised to z 1 answers first', f1);
+    // ...and on Jolene as shipped: every paved strip rolls paved from end to end
+    { const J = PG.normalise(PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 'utf8')).rec), Q = PG.compose(J, synth, { noPlace: true }), off = []; let n = 0;
+      for (const r of J.layers.runways) if (+r.surface === PG.SURFACE.PAVED) { n++; const c = Math.cos(r.hdg), q = Math.sin(r.hdg); let b = 0;
+        for (let i = 1; i < 80; i++) for (const v of [-0.4, 0, 0.4]) { const u = (i / 80 - 0.5) * r.len, w = Q.frame.toWorld(r.c[0] + u * c - v * r.wid * q, r.c[1] + u * q + v * r.wid * c); if (Q.surfaceAt(w[0], w[1]) !== PG.SURFACE.PAVED) b++; }
+        if (b) off.push(r.id + ' ' + Math.round(b / 237 * 100) + ' %'); }
+      check(n >= 4 && !off.length, "15 Jolene's paved strips roll paved from end to end (" + n + ')', off.join(', ')); }
   }
   // 10c THE PROFILE (v8): a strip with a hump composes on its monotone spline (the centreline at the
   // profile to 5 cm, no overshoot past a control point), the pilot's limits answer - a 4 % hump in the
@@ -1674,8 +1691,9 @@ if (SELFTEST) {
     //  on a road the user's own save gives one)
     //  (JOLENE-FOLD: and the user's AFB (19) save - r31 given one, r46 drawn with one)
     //  (SCENERY-SHIP-23: and the user's AFB (23) save - r48, r49, r50 drawn with one; its AFB (24) export - r51-r54 too)
+    //  (AFB39: and the user's AFB (39) save - Pacific Airfield's r58-r60 and the Glider Field's r62 drawn with one)
     const MREN = JSON.parse(fs.readFileSync(path.join(TOOLS, 'fixtures', 'scenery_ship_afb19.json'), 'utf8')).renames || {};
-    const bedU = new Set(['scenery_user_jolene_rev28.json', 'scenery_user_jolene_afb19.json', 'scenery_user_jolene_afb23.json', 'scenery_user_jolene_afb24.json', 'scenery_user_jolene_afb30.json'].flatMap(f => PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', f), 'utf8')).rec.layers.roads.filter(r => r.bed).map(r => (f === 'scenery_user_jolene_afb30.json' && MREN[r.id]) || r.id)));   // (AFB (30), merged on (24): its ids as shipped - the manifest's renames)
+    const bedU = new Set(['scenery_user_jolene_rev28.json', 'scenery_user_jolene_afb19.json', 'scenery_user_jolene_afb23.json', 'scenery_user_jolene_afb24.json', 'scenery_user_jolene_afb30.json', 'scenery_user_jolene_afb39.json'].flatMap(f => PG.unwrap(fs.readFileSync(path.join(TOOLS, 'fixtures', f), 'utf8')).rec.layers.roads.filter(r => r.bed).map(r => (f === 'scenery_user_jolene_afb30.json' && MREN[r.id]) || r.id)));   // (AFB (30), merged on (24): its ids as shipped - the manifest's renames)
     check(J.layers.roads.every(r => !r.bed || bedU.has(r.id)), '21c a shipped road carries a bed only where the user gave it one (' + [...bedU].join(', ') + ')', J.layers.roads.filter(r => r.bed && !bedU.has(r.id)).map(r => r.id).join(' '));
   }
   // 21d METLAKATLA ONE GRID (G2954): its streets one component of shared-waypoint junctions; its connection points named;
@@ -1711,7 +1729,9 @@ if (SELFTEST) {
     //  sown along them move with them. Was 5a61e780db99fc4b, 398 plots. Re-taken again the same day: two of those joins were
     //  redundant junctions half a metre from the streets' own (mk_sc44 at mk_j100, mk_sc64 at mk_j119 - their overruns, which
     //  doubled the street back, out) and mk_r_walden's crossing on r1 went in a slot early - fixed; 037fdb092a92c16a, 399)
-    check(hp === '6cff23b2a640e5c8', '21d the junctions sow the same ' + JSON.parse(kp).length + ' plots as the town had without them (re-taken for the joins: TOW-LAUNCH 12 Nov)', hp);
+    // (AFB39, 10 Dec: re-taken as the rule above says - the user's rev 39 removes the streets mk_r_walden and mk_r_airport and re-draws r1's
+    //  south end; the plots sown along them go with them. Was 6cff23b2a640e5c8)
+    check(hp === '4496d3e7cc2ec736', '21d the junctions sow the same ' + JSON.parse(kp).length + ' plots as the town had without them (re-taken for the joins: TOW-LAUNCH 12 Nov)', hp);
     check(!PG.issues(J).some(t => /junction|roadside/.test(t)), '21d no junction issue', PG.issues(J).filter(t => /junction|roadside/.test(t)).slice(0, 3).join('; '));
   }
 }

@@ -8668,11 +8668,31 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // coarse strip: 47 k vertices for all of Jolene against 2.1 M), built once when first wanted, swapped back inside
   // far - hyst. The near strip and the wheels never change (the wheels read world.terrainH, never a mesh). A coarse form whose
   // attributes are not the refined one's is refused (counted, the strip stays refined). Live: window.FLYDIY_STRIPLOD.
-  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full' };
+  // (AFB39, A0 10 Dec 2026: Jolene's 26 strips are 10.4 M triangles refined, 5.0 M of them new with map rev 39, nearly all kilometres off)
+  // 'auto', the DEFAULT: coarse only where it cannot be seen - past STRIPLOD.auto metres (5 km: AFB39's pixel count on the GPU, 12 Dec, found
+  // ~45 pixels of a 5120x1440 frame changed by more than 6 levels at 2.5 km from 1 km up, none to the eye; A0's rule: any, then 4-5 km), and further in a view that shows more
+  // of it (a narrower field of view, a taller canvas: STRIPLOD.k, the pixels a metre gets against refPx's 1440 rows at 46 deg; never
+  // nearer). 'coarse' keeps its 900 m, 'full' draws every strip refined as before. The coarse form is picked out of the refined
+  // one as the strip is stood (PAVEMENT.stripCoarse: no ground read, nothing to build in flight), and a strip goes coarse only
+  // once its refined form is on the GPU: coming back to it sends nothing that 'full' would not have sent already
+  var STRIPLOD = { meshes: new Set(), far: 900, hyst: 80, near: 900, auto: 5000, refPx: 1440 / (2 * Math.tan(46 * Math.PI / 360)), k: 1, every: 250, t: 0, coarse: 0, built: 0, refused: 0, swaps: 0, mode: 'full',
+    lazy: !(typeof location !== 'undefined' && /[?&]pavlazy=0(?:&|$)/.test(location.search || '')) };
   if (typeof window !== 'undefined') window.FLYDIY_STRIPLOD = STRIPLOD;
-  const stripLodAdd = (pm, a, sd) => { pm.userData.stripLod = { a, sd, near: pm.geometry, far: null, no: false }; STRIPLOD.meshes.add(pm); };
+  const stripLodAdd = (pm, a, sd, raw) => {
+    const L = pm.userData.stripLod = { a, sd, near: pm.geometry, raw: raw || null, far: null, no: false, up: false }, p = L.near.attributes.position, cb = p.onUploadCallback;
+    p.onUploadCallback = function () { L.up = true; if (cb) cb.call(this); };
+    STRIPLOD.meshes.add(pm);
+    // THE DEFAULT since AFB39 (A0 12 Dec, the user told: map rev 39 sent ~250 MB more to the card; ?pavlazy=0 = the old way): a strip
+    // further than 'auto' from the stand as it is stood starts coarse, its refined form waits in the page's memory and goes to the GPU
+    // the first time the strip is near (one upload then: its cost measured, A0's limit 50 ms)
+    if (STRIPLOD.lazy && raw && typeof window !== 'undefined' && window.GFX && window.GFX.get().pavlod === 'auto') {
+      let at = null; try { at = window.FLYDIY_TOWN_AT ? window.FLYDIY_TOWN_AT() : null; } catch (e) { at = null; }
+      if (at && isFinite(at[0]) && isFinite(at[2]) && stripBoxDist(a, at[0], at[2]) > STRIPLOD.auto) { L.far = stripLodCoarse(L); if (L.far) { pm.geometry = L.far; STRIPLOD.coarse++; } else L.no = true; }
+    }
+  };
+  const stripLodUp = L => L.up || (L.up = L.near.attributes.position.array.length < L.near.attributes.position.count * 3);   // (its arrays given back after the upload: assets.js)
   const stripLodCoarse = L => {
-    const g = PAV.stripGeometry(THREE, Object.assign({}, L.sd, { refine: false, refineMin: 0, refineMinV: 0 })), N = L.near;
+    const g = L.raw || PAV.stripGeometry(THREE, Object.assign({}, L.sd, { refine: false, refineMin: 0, refineMinV: 0 })), N = L.near; L.raw = null;
     if (N.attributes.aPavId) {   // the table (G925): the near geometry's row on every vertex, aPavK and uv dropped as make() drops them
       const row = N.attributes.aPavId.getX(0);
       g.setAttribute('aPavId', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(row), 1));
@@ -8686,9 +8706,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   function stripLodApply(eye) {   // a declaration (hoisted) over a var: dayApply may run before the strips' stage stands
     if (!STRIPLOD) return;
     const G = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get() : null;
-    const on = !!(G && G.pavlod === 'coarse'); STRIPLOD.mode = on ? 'coarse' : 'full';
+    const mode = G && (G.pavlod === 'coarse' || G.pavlod === 'auto') ? G.pavlod : 'full', on = mode !== 'full'; STRIPLOD.mode = mode;
     if (!on && !STRIPLOD.coarse) { for (const pm of STRIPLOD.meshes) if (!pm.parent) STRIPLOD.meshes.delete(pm); return; }   // today: nothing swapped
     const now = performance.now(); if (now - STRIPLOD.t < STRIPLOD.every) return; STRIPLOD.t = now;
+    if (mode === 'auto') {
+      const H = (renderer && renderer.domElement && renderer.domElement.height) || 1080;
+      STRIPLOD.k = Math.max(1, H / (2 * Math.tan((camera.fov || 46) * Math.PI / 360)) / STRIPLOD.refPx);
+      STRIPLOD.far = STRIPLOD.auto * STRIPLOD.k; STRIPLOD.hyst = STRIPLOD.far * 0.1;
+    } else { STRIPLOD.far = STRIPLOD.near; STRIPLOD.hyst = 80; }
     let n = 0;
     for (const pm of STRIPLOD.meshes) {
       const L = pm.userData.stripLod;
@@ -8697,7 +8722,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       }
       const d = on ? stripBoxDist(L.a, eye.x, eye.z) : 0, isFar = pm.geometry === L.far && !!L.far;
       const want = on && (isFar ? d > STRIPLOD.far - STRIPLOD.hyst : d > STRIPLOD.far);
-      if (want && !isFar && !L.no) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
+      if (want && !isFar && !L.no && (STRIPLOD.lazy || stripLodUp(L))) { if (!L.far) { L.far = stripLodCoarse(L); if (!L.far) { L.no = true; continue; } } pm.geometry = L.far; STRIPLOD.swaps++; }
       else if (!want && isFar) { pm.geometry = L.near; STRIPLOD.swaps++; }
       if (pm.geometry === L.far && L.far) n++;
     }
@@ -8855,6 +8880,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           liftAt: SP.lift ? PAV.liftOver(premisesR.pavedAt, a.id) : null });   // G2115: no lift over another pavement
         const pgeo = coarse ? PAV.stripGeometry(THREE, Object.assign({}, sd, { refine: false, refineMin: 0, refineMinV: 0 })) : stripGeoOf(a, SP, sd);
         if (coarse) STRIPW.coarse++;
+        const farRaw = coarse || !PAV.stripCoarse ? null : PAV.stripCoarse(THREE, sd, pgeo);   // (AFB39: before make() drops what the table does not carry)
         const lib = pavLib(PAV.keysFor([RS.cls]));
         const marks = RS.marks === 'none' ? { rects: [], segs: [] } : PAV.marksOf(siteRunway(a), sitePaintStrip);
         // G664: the side is cut per pixel over every other strip's surface (the game's strips never had the
@@ -8868,7 +8894,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           micro: typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.glslRow ? STRIP_MICRO.glslRow(a.id) : null });   // DIRT-STRIP: a bumpy strip's puddles
         const pm = new THREE.Mesh(pgeo, pmat); pm.renderOrder = 1.99 + Math.min(19, rank) * 0.0005; pm.receiveShadow = true; pm.name = 'pavement:' + a.id; pm.userData.pavMat = true;
         scene.add(keep(pm));
-        if (!coarse) stripLodAdd(pm, a, sd);   // PAV-FAR-LOD: the far form on demand (gfx 'pavlod')
+        if (!coarse) stripLodAdd(pm, a, sd, farRaw);   // PAV-FAR-LOD: the far form (gfx 'pavlod')
         // (SNOW-MUD LADDER) a weather strip's rung drawn: its colour, its film and (bumpy) its worn relief follow the soil - wxGroundFrame
         if (LKp.wx) wxGroundAdd({ id: a.id, code: +LKp.surface, cls: RS.cls, part: (pgeo.userData && pgeo.userData.pavRow) || pmat, geo: pgeo });
         geo.dispose();
@@ -9640,49 +9666,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // the sun, not a tenth - under a Landsat albedo that is dark to begin with
   rigRows.island = Object.assign({}, rigRows.alps, { hemi: 0.55, hemiSky: 0xcfe0ff, hemiGnd: 0x3a3f30 });
   const rigCur = Object.assign({}, rigRows.sunset);
-  let alpsEnv = null, alpsState = null;
-  // the alps radiance, once: sRGB base / k * exp2(gain * gmax), the identity
-  // hangar_sky.js's grade shader uses, run on the CPU into a half-float
-  // equirect (see tools/_trees.html alpsBuild for the argument)
-  const buildAlpsEnv = done => {
-    // a bundle-scope const (hangar_sky.js, later in the bundle): reachable by
-    // name at call time, never as a window property
-    const G = (typeof HANGAR_SKY_GRADE !== 'undefined') ? HANGAR_SKY_GRADE
-            : ((typeof window !== 'undefined') && window.HANGAR_SKY_GRADE);
-    if (!G || !THREE.DataUtils || !THREE.PMREMGenerator) { alpsState = 'failed'; return; }
-    alpsState = 'loading';
-    const W = 2048, H = 1024, imgs = { base: new Image(), gain: new Image() };
-    let left = 2;
-    const go = () => {
-      if (--left) return;
-      try {
-        const c = document.createElement('canvas'); c.width = W; c.height = H;
-        const g2 = c.getContext('2d', { willReadFrequently: true });
-        g2.drawImage(imgs.base, 0, 0, W, H); const bd = g2.getImageData(0, 0, W, H).data;
-        g2.clearRect(0, 0, W, H);
-        g2.drawImage(imgs.gain, 0, 0, W, H); const gd = g2.getImageData(0, 0, W, H).data;
-        const half = THREE.DataUtils.toHalfFloat, out = new Uint16Array(W * H * 4);
-        const invK = 1 / G.k, gmax = G.gmax;
-        const s2l = v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-        for (let i = 0, n = W * H; i < n; i++) {
-          for (let ch = 0; ch < 3; ch++)
-            out[i * 4 + ch] = half(s2l(bd[i * 4 + ch] / 255) * invK * Math.pow(2, (gd[i * 4 + ch] / 255) * gmax));
-          out[i * 4 + 3] = half(1);
-        }
-        const t = new THREE.DataTexture(out, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
-        t.mapping = THREE.EquirectangularReflectionMapping;
-        t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
-        const pm = new THREE.PMREMGenerator(renderer);
-        alpsEnv = pm.fromEquirectangular(t).texture;
-        pm.dispose(); t.dispose();
-        alpsState = 'ready';
-      } catch (e) { alpsState = 'failed'; }
-      if (done) done();
-    };
-    imgs.base.onload = go; imgs.gain.onload = go;
-    imgs.base.onerror = imgs.gain.onerror = () => { alpsState = 'failed'; };
-    imgs.base.src = G.base; imgs.gain.src = G.gain;
-  };
+  const alpsState = 'retired';   // NO-SKY 12 Dec: the alps radiance (the 8192x4096 panorama, decoded on the CPU into a half-float equirect) retired
   const rigApply = () => {
     const R = rigCur, el = R.elev * Math.PI / 180, az = R.azim * Math.PI / 180;
     // the row's direction only when the rig is MANUAL (or the world has no day); otherwise the day's (dayApply)
@@ -9737,10 +9721,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (scene.fog) scene.fog.color.setHex(R.dome.haze);
     }
     if (probe) scene.environment = (interiorView && envIn) ? envIn : envMap;   // S5: the physical probe is the environment, whatever the row's `env` says (A6: the cabin's while the eye is inside)
-    else if (R.env === 'alps') {
-      if (alpsState === 'ready') scene.environment = alpsEnv;
-      else if (alpsState === null) buildAlpsEnv(() => { if (rigCur.env === 'alps' && alpsEnv) scene.environment = alpsEnv; });
-    } else scene.environment = envMap;
+    else scene.environment = envMap;   // NO-SKY 12 Dec: the alps radiance (8192x4096 panorama, decoded on the CPU) retired - a row's env 'alps' takes the world's own
   };
   const worldRig = {
     rows: () => Object.keys(rigRows),
