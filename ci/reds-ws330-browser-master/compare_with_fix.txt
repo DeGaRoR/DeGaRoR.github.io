@@ -1,0 +1,22 @@
+reds-ws330-browser: fix cfc20b28e vs master side 044e4e6c4, both on Google Chrome for Testing 158.0.8127.88, one after the other, --jobs=1
+GATES: fix | master
+  CARDS        PASS | PASS
+  DMGGLASS     PASS | PASS
+  DMGCERTCOST  FAIL (5) | FAIL (6): the same 6 cases; case 5 (ceiling 48 s) is 47.3 s ok on the fix and 54.6 s FAIL on master - timing on a shared box, every other case over its ceiling on both
+  DMGDETERMINISM  NO VERDICT (ETIMEDOUT 1800 s) | NO VERDICT (ETIMEDOUT 1800 s): both cut in section 2 after the same 5 ok rows, 0 FAIL rows
+DMGDETERMINISM rows, fix (<) vs master (>):
+  2c2
+  <   ok    tools/flight_core.js is the core src/core builds (body-sha256 b96ccd46c022890b)
+  ---
+  >   ok    tools/flight_core.js is the core src/core builds (body-sha256 f71d0a240b98d64d)
+  7c7
+  <   ok    metal: the certificate under turbofan a3280b503fbd3de17887fc36, ignition a3280b503fbd3de17887fc36
+  ---
+  >   ok    metal: the certificate under turbofan f9f1967de9429adf8ae78551, ignition f9f1967de9429adf8ae78551
+DMGCERTCOST time per case (s in node), fix | master | ceiling:
+  24.1 s in node|24.9 s in node (ceiling 18 s
+  39.5 s in node|42.0 s in node (ceiling 32 s
+  49.2 s in node|51.8 s in node (ceiling 30 s
+  76.9 s in node|76.7 s in node (ceiling 42 s
+  47.3 s in node|54.6 s in node (ceiling 48 s
+  147.4 s in node|139.5 s in node (ceiling 70 s
