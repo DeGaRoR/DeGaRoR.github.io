@@ -1,5 +1,6 @@
 base_stearman.log
 base_stearman_mtow.log
 cores
+p13_dc3.log
 p13_stearman.log
 p13_stearman_mtow.log
