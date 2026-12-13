@@ -54,3 +54,4 @@ node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=COVERBOOT,COWL,CREWSYM,DASH,DEPOSITCOST,DESIGN,DESTTO,DMGCOMPOSITE,DMGDRIVE,DMGFLOATTO,DMGHEAL,DMGINTEGRITY,DMGNOSE,DMGPAGEW,DMGSCAR,DMGSKIN,DMGUPLOAD,DMGWRECK,DRAGROWS,DUST # one batch of 20, not split; jobs 1 in the machine lock since the OOM kills
 exit: 143
 end: 2026-12-13T02:27:52Z
+note 2026-12-13T02:28:16Z: batch 2 INTERRUPTED at 02:27:50Z for A0 Assist's a0-169-oo. Kept: DESTTO (NO VERDICT: run_gates' own ETIMEDOUT after 1800000 ms, before my stop), DMGNOSE PASS, DMGINTEGRITY PASS. DMGSKIN was cut by my stop (no GATE line); its partial output is in interrupted_batch2b.log. DMGSKIN and the 16 gates after it go back to the queue.
