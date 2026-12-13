@@ -1,0 +1,16 @@
+##### 168 BUILT (try 1, shared): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=BUILT
+=== BUILT ===
+fresh build e7b36222eab4 (490 named inputs) in /tmp/flydiy-built-S4fzCs
+  the working tree's outputs = the fresh build (7 files)
+  HEAD f4380051fd's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json differ from the fresh build
+  the outputs were last committed in f4380051f "hotfix 168 - mapreds-r39-2 (c2e649e83, World - map reds, WS-209): Jolene map rev 39, Pacific Airfiel"
+  no build input changed since f4380051f: that commit's outputs are stale against its own sources (a stale "(built)" commit)
+GATE BUILT: FAIL (stale (built) commit f4380051f: index.html, dev.html, sw.js, tools/flight_core.js, version.json)
+(exit code 1)
+
+──────── summary ────────
+BUILT     FAIL     2.5 s
+total              2.5 s
+
+BATTERY: FAIL — never deliver red.
+##### 168 BUILT exit 1 (3 s, 01:19:34)
