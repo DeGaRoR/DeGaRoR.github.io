@@ -128,3 +128,15 @@ GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.htm
   cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
 [spawn error] ETIMEDOUT after 1800000 ms
 (exit code null)
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 15.3 s); drop6 0 (9 events, 11.7 s); stump 0 (24 events, 14.2 s)
+DMGGLASS wall: 152 s
+GATE DMGGLASS: PASS
+
+──────── summary ────────
+TREECRASH FAIL  1800.1 s
+DMGUPLOAD FAIL  1800.1 s
+DMGGLASS  PASS   151.6 s
+total           3751.8 s
+
+BATTERY: FAIL — never deliver red.
