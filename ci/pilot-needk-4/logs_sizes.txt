@@ -1,4 +1,4 @@
 4985 /tmp/needk4/base_cub.log
-3857 /tmp/needk4/base_cub_mtow.log
+5319 /tmp/needk4/base_cub_mtow.log
 5517 /tmp/needk4/p13_cub.log
 5945 /tmp/needk4/p13_cub_mtow.log
