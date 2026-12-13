@@ -5,3 +5,4 @@ CERTGATES: branch exit 0, 23 s, beside master-node-37dd/beside master-node-37dd 
 PROCURE: branch exit 0, 212 s, beside master-node-37dd/beside master-node-37dd | PROCURE PASS 211.5 s | GATE PROCURE: PASS
 TIPROW: branch exit 0, 5 s, beside master-node-37dd/beside master-node-37dd | TIPROW PASS 4.4 s | GATE TIPROW: PASS
 WINGROWS: branch exit 0, 26 s, beside master-node-37dd/beside master-node-37dd | WINGROWS PASS 26.4 s | GATE WINGROWS: PASS
+MEDIA: branch exit 0, 1 s, beside master-node-37dd/beside master-node-37dd | MEDIA PASS 1.6 s | GATE MEDIA: PASS
