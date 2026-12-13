@@ -11,14 +11,17 @@
 //   WEAK    a weak link of 1.2 kN: it breaks in the roll's snatch, said so - never a glider dragged past its link
 //   AUTOPILOT the hands up the line, then the game's pilot re-engaged 2 s after the release glides on (the page's handover)
 //   CIRCUIT the glider's circuit to a landing on the runway: the motorglider and the Archaeopteryx card, motors off
-//   ALTIPORT a push start down Skyline Altiport's slope, the glide to Jolene (7.6 km), the circuit, the landing
+//   ALTIPORT a push start down Skyline Altiport's slope, the glide to Jolene (7.6 km), the circuit, the landing - the pilot
+//            handed the glider ALT_DH m higher than the hand-over leaves it (map rev 39, below)
+//   ALTDIVERT the same push start at the hand-over as it is: Jolene out of reach, the pilot's divert, the landing there
 //   PERF    the line's cost a frame (the aeroplane's frame with it against without it)
 // ~2 min. node tools/_tow_check.js
 // THREE SHARDS (REDS 13 Dec, A0's ask: the whole gate was ~1790 s on the box and run_gates cut it at 1800 s - a timeout is
-// not a verdict). Five heavy jobs dealt round-robin by _shard.js take(), in the file's order, so every row prints in exactly
+// not a verdict). Six heavy jobs dealt round-robin by _shard.js take(), in the file's order, so every row prints in exactly
 // one shard: (1) LAUNCH GLIDE RELEASE WEAK AUTOPILOT TAKEUP PERF (PERF reads LAUNCH's hook) -> shard 0, (2) CIRCUIT
-// motorglider -> 1, (3) CIRCUIT archaeopteryx -> 2, (4) ALTIPORT -> 0, (5) PAGE -> 1. Box walls (12 Dec): 0 ~ 340 s, 1 ~ 460 s,
-// 2 ~ 1020 s. No --shard = every row in one process, as before.
+// motorglider -> 1, (3) CIRCUIT archaeopteryx -> 2, (4) ALTIPORT -> 0, (5) PAGE -> 1, (6) ALTDIVERT -> 2 (* Planes, 13 Dec: a
+// new row takes its own take() after the last, never inside a branch). Box walls (12 Dec): 0 ~ 340 s, 1 ~ 460 s, 2 ~ 1020 s
+// (+ ALTDIVERT's flight, ~5 min). No --shard = every row in one process, as before.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -173,7 +176,9 @@ for (const key of ['motorglider', 'archaeopteryx']) {
 //      head of Skyline Altiport's slope (696 m, 380 m of grass, ~10 %), pushed 400 N for 4 s, rolls down (the solver's
 //      own slope reaction, GATE SLOPE - tow.js slopePull, its stopgap, is gone), lifts off over the edge on the hands; the pilot from
 //      30 m with the route's To Jolene AFB 13/31 - 7.6 km at 12:1 - glides there, flies the circuit, lands ----
-if (SH.take()) {
+// THE PUSH START'S FLIGHT, shared by ALTIPORT and ALTDIVERT: pushed off Skyline, the hands to 30 m over the ground, then the
+// pilot from a hand-over raised dH m (the whole glider lifted, its velocity kept - the rows' setup, not the pilot's)
+function altFly(dH) {
   const def = DEF0, alt = W.aerodromes.find(a => a.id === 'tw_ski');
   const ux = Math.cos(alt.hdg), uz = Math.sin(alt.hdg), fx = -ux, fz = -uz, x0 = alt.x + ux * (alt.len / 2 - 120), z0 = alt.z + uz * (alt.len / 2 - 120);
   const sim = C.makeSim(def, W); sim.reset(0); C.placeAtLineup(sim, alt, { x: x0, z: z0, hdg: alt.hdg + Math.PI }, W, def.refs);
@@ -186,16 +191,27 @@ if (SH.take()) {
     const t = fr / 60, cg = sim.cgPos(), agl = cg[1] - W.terrainH(cg[0], cg[2]), V = Math.hypot(...sim.cgVel());
     if (t < 4) { const J = 400 / sim.totalM / 60; for (let i = 0; i < sim.n; i++) sim.impulse(i, fx * J * sim.m[i], 0, fz * J * sim.m[i]); }   // the push
     if (!lift && !sim.wheelsOnGround() && t > 1) lift = { t, V, x: Math.hypot(cg[0] - x0, cg[2] - z0) };
-    if (!handed && lift && agl > 30) { handed = { t }; ap.reEngage({ phase: 'CLIMB' }); }
+    if (!handed && lift && agl > 30) { handed = { t }; if (dH) for (let i = 0; i < sim.n; i++) sim.p[i * 3 + 1] += dH; ap.reEngage({ phase: 'CLIMB' }); }   // (dH: the hand-over raised, the speed as it was)
     if (handed) ap.update(1 / 60); else hands(null, 1 / 60);
     sim.step(1 / 60);
     if (sim.stats().bad) { bad = true; break; }
     if (handed && ap.phase === 'STOPPED') break;
     if (!handed && t > 8 && sim.wheelsOnGround() && V < 0.3) { if (++still >= 300) { stuck = { t, x: Math.hypot(cg[0] - x0, cg[2] - z0) }; break; } } else still = 0;
   }
-  const Gd = ap.report.glider, Ld = ap.report.landing;
+  return { def, sim, ap, lift, handed, bad, stuck, x0, z0, Gd: ap.report.glider, Ld: ap.report.landing };
+}
+// MAP REV 39 (Pacific, hotfix 168, 13 Dec - * Planes for A0): Skyline's slope moved. The push start still lifts off (23.4 s,
+// 16.2 m/s, 251 m down the slope) but its hand-over no longer reaches Jolene at the ratio flown: at the key check it is
+// 598 m over Jolene's aim at E 12 (Em 13.3), and the pilot rightly diverts to Glider Field. ALTIPORT keeps its verdict
+// (Jolene, the circuit, the landing) and its SETUP follows the terrain: the pilot is handed the glider ALT_DH m higher.
+// Measured on reds-26-1: +25 / +50 still divert (623 / 648 m over the aim); +80 reaches Jolene but straight in, no circuit
+// (1241 m past the aim); +110 the first full circuit (downwind 139 m, base 81, final 49; 1152 m left); 140 = that + 30 m
+// (downwind 169 m, landed 814 m in, 1100 m left). The hand-over as it is flies on as ALTDIVERT.
+const ALT_DH = 140;
+if (SH.take()) {
+  const { lift, handed, bad, stuck, ap, Gd, Ld } = altFly(ALT_DH);
   const ok = !bad && lift && handed && Gd && Gd.field === aH.name && Ld && Ld.onStrip && Math.abs(Ld.offCentre) < 20 && Ld.stopLeft > 0 && ap.report.outcome === 'completed';
-  row('ALTIPORT', ok, 'pushed off Skyline Altiport: ' + (stuck ? 'STOPPED on its wheels ' + f(stuck.x, 0) + ' m down the slope at ' + f(stuck.t) + ' s; ' : '') + 'lift-off ' + (lift ? f(lift.t) + ' s, ' + f(lift.V) + ' m/s, ' + f(lift.x, 0) + ' m down the slope' : 'NONE') + '; to ' + (Gd ? Gd.field + ' (' + Gd.stages.map(q => q.stage + ' ' + q.h + ' m').join(', ') + ')' : '-') +
+  row('ALTIPORT', ok, 'pushed off Skyline Altiport (handed ' + ALT_DH + ' m up): ' + (stuck ? 'STOPPED on its wheels ' + f(stuck.x, 0) + ' m down the slope at ' + f(stuck.t) + ' s; ' : '') + 'lift-off ' + (lift ? f(lift.t) + ' s, ' + f(lift.V) + ' m/s, ' + f(lift.x, 0) + ' m down the slope' : 'NONE') + '; to ' + (Gd ? Gd.field + ' (' + Gd.stages.map(q => q.stage + ' ' + q.h + ' m').join(', ') + ')' : '-') +
     '; ' + (Ld ? 'landed ' + (Ld.onStrip ? 'on the runway' : 'OFF it') + ' ' + f(Ld.tdIn, 0) + ' m in, ' + f(Math.abs(Ld.offCentre), 1) + ' m off the centreline, ' + f(Ld.stopLeft, 0) + ' m left' : 'NO LANDING') + ' (' + ap.report.outcome + ')');
 }
 // ---- PERF: the aeroplane's frame with the line and without ----
@@ -215,6 +231,18 @@ if (SH.take()) {   // heavy job 5 (light: the sources read)
   const miss = Object.keys(hooks).filter(k => !hooks[k]);
   row('PAGE', lazy.includes('src/vehicle/tow.js') && !B.MANIFEST.core.some(n => /tow|vehicle/.test(n)) && !miss.length,
     'tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: ' + (Object.keys(hooks).length - miss.length) + ' of ' + Object.keys(hooks).length + ' (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)' + (miss.length ? ' MISSING: ' + miss.join(', ') : ''));
+}
+// ---- ALTDIVERT (heavy job 6, A0 13 Dec): THE PUSH START AT THE HAND-OVER AS IT IS (map rev 39): Jolene out of reach at the
+//      ratio flown, the pilot says so and diverts to the field it reaches, flies that circuit and lands ON its runway,
+//      stopped before the end. RED until Pilot's landing fix: the motorglider (no airbrakes, no flaps) floats its final -
+//      measured 13 Dec, touchdown 302 m past the aim at 22.2 m/s (1.39 Vs), 132 m past Glider Field's end ----
+if (SH.take()) {
+  const { lift, handed, bad, stuck, ap, Gd, Ld } = altFly(0);
+  const dv = Gd && (Gd.stages || []).find(q => /^divert /.test(q.stage));
+  const ok = !bad && lift && handed && dv && Gd.field !== aH.name && Ld && Ld.onStrip && Math.abs(Ld.offCentre) < 20 && Ld.stopLeft > 0 && ap.report.outcome === 'completed';
+  row('ALTDIVERT', ok, 'pushed off Skyline Altiport (the hand-over as it is): ' + (stuck ? 'STOPPED on its wheels ' + f(stuck.x, 0) + ' m down the slope at ' + f(stuck.t) + ' s; ' : '') + 'lift-off ' + (lift ? f(lift.t) + ' s, ' + f(lift.V) + ' m/s' : 'NONE') +
+    '; ' + (dv ? 'diverted at ' + dv.h + ' m over ' + aH.name + "'s aim to " + Gd.field : 'NO DIVERT' + (Gd ? ' (to ' + Gd.field + ')' : '')) + ' (' + (Gd ? Gd.stages.map(q => q.stage + ' ' + q.h + ' m').join(', ') : '-') + ')' +
+    '; ' + (Ld ? 'landed ' + (Ld.onStrip ? 'on the runway' : 'OFF it') + ' ' + f(Ld.tdIn, 0) + ' m in, ' + f(Ld.pastAim, 0) + ' m past the aim at ' + f(Ld.V) + ' m/s, ' + f(Math.abs(Ld.offCentre), 1) + ' m off the centreline, ' + f(Ld.stopLeft, 0) + ' m left' : 'NO LANDING') + ' (' + ap.report.outcome + ')');
 }
 console.log('GATE TOW: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
