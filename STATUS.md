@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-13T13:13:43Z
+# WORKER-1 status, 2026-12-13T13:14:33Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -21,7 +21,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
-- r39fix-m  ref=628b13aad591db88d1d8a10184a020d4ff0a0484 build
+- r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -110,7 +110,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-h124t, a0-h126n, a0-h127,
 
 - 13 Dec 12:45Z: a0-172 (A0 Assist): branch claude/a0-cand-172-built 413197a50 (build e071e4b0e510), base fb03a52e7 (claude/a0-cand-171-built), no build. (1) BUILD SKIP-AMPHIB LINEUP SIMWORKER-PLACE SIMWORKER-FLOAT STORAGE WINCH --jobs=2 branch and base, FAIL rows by name (SKIP-AMPHIB is not in the base: branch only); (2) TOW shards 0-2 each alone; (3) DESTTO shards 0-2 branch and base, no time limit, rows by name; finished only with every TOW and DESTTO shard verdict; out claude/ci-results-a0-172. Runs NOW: pilot-needk-1 is FROZEN (SIGSTOP, no CPU, its flights kept) for the length of a0-172 and thaws after.
 
-- 13 Dec 12:5xZ: r39fix-m (World · map reds): master 628b13aad (exact SHA), built uncommitted in a fresh worktree, run_gates --no-build --jobs=2 --verbose on DRIVE-TRIP TOW TRAILER VEHICLE CARS PAVEMENT PREMISES SCENERYED STRIPINC CONTACT MAPBAKE TOWNKIT, each gate own log under gates/; out claude/ci-results-r39fix-m; at the end of the queue.
+- 13 Dec 12:5xZ: r39fix-m (World · map reds; changed before start): master 35a52146d (hotfix-170 HANDOVER, exact SHA), built uncommitted in a fresh worktree, run_gates --no-build --jobs=2 --verbose on PREMISES SCENERYED STRIPINC CONTACT MAPBAKE TOWNKIT (7), each gate own log under gates/; out claude/ci-results-r39fix-m; at the end of the queue.
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
