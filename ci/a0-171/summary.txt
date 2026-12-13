@@ -1,4 +1,82 @@
 a0-171 = hotfix 171 (runway-fast-3-1 60d52b303 on master 35a52146d): branch fb03a52e7 (built commit, BUILD ID d47ac116aa79), master 35a52146d (BUILD ID 711d0ca2fa09). No build: both committed. Verdicts from GATE lines only.
 
+171     GATE BUILD: PASS
+master  NO VERDICT BUILD (no GATE line)
+171     GATE GFX: PASS
+master  NO VERDICT GFX (no GATE line)
+171     GATE WORLDRENDER: PASS
+master  NO VERDICT WORLDRENDER (no GATE line)
+171     GATE PAVEXACT: FAIL
+master  NO VERDICT PAVEXACT (no GATE line)
+171     GATE PAVEMENT: PASS
+master  NO VERDICT PAVEMENT (no GATE line)
+171     GATE STRIPWORKER: FAIL
+master  NO VERDICT STRIPWORKER (no GATE line)
+171     NO VERDICT STRIPINC (no GATE line)
+master  NO VERDICT STRIPINC (no GATE line)
+171     GATE ROADLOD: PASS
+master  NO VERDICT ROADLOD (no GATE line)
+171     GATE PREMISES: PASS
+master  NO VERDICT PREMISES (no GATE line)
+171     GATE DESIGN: PASS
+master  NO VERDICT DESIGN (no GATE line)
+171     GATE UISMOKE: FAIL
+master  NO VERDICT UISMOKE (no GATE line)
+
+== BUILD - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== DESIGN - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== GFX - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== PAVEMENT - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== PAVEXACT - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+    FAIL the old child: exit null 
+  only on master:
+  on both (same check):
+
+== PREMISES - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== ROADLOD - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== STRIPINC - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== STRIPWORKER - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== UISMOKE - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
+
+== WORLDRENDER - FAIL rows by check name (numbers masked for matching)
+  only on 171:
+  only on master:
+  on both (same check):
 
 pilot-needk-3 node processes STOPPED 12:34:34: 27123 27128 27133 

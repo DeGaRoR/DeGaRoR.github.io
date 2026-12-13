@@ -3,3 +3,4 @@ pilot-needk-3 node processes STOPPED 12:34:34: 27123 27128 27133
 ##### 171 exit 1 (12:42:40)
 ##### master: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=BUILD,GFX,WORLDRENDER,PAVEXACT,PAVEMENT,STRIPWORKER,STRIPINC,ROADLOD,PREMISES,DESIGN,UISMOKE (12:42:45)
 ##### master exit 2 (12:42:45)
+##### 171 FRAMECOST (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/_framecost_check.js --json /workspace/wt-a0-171/ci/a0-171/fc_171.json (12:42:47)
