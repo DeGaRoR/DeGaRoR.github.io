@@ -29,6 +29,14 @@ GATE DMGSETTLE: FAIL
   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
 GATE DESIGNCHECK: FAIL
 GATE CERTGATES: PASS
+=== CMD 2026-12-13T09:46:00Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGWRECK,DMGPOD,DMGCOMPOSITE,DMGNOSEOVER,DMGFALL,DMGFLOATTO; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+GATE DMGFALL: PASS
+GATE DMGNOSEOVER: PASS
+GATE DMGWRECK: PASS
+GATE DMGFLOATTO: PASS
+GATE DMGCOMPOSITE: PASS
+GATE DMGPOD: PASS
 
 # parsed table (ID STATUS | first failing line)
 DMGCERT PASS
@@ -43,6 +51,14 @@ DMGINTEGRITY PASS
 DMGSETTLE FAIL | FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
 DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
 CERTGATES PASS
+DMGFALL PASS
+DMGNOSEOVER PASS
+DMGWRECK PASS
+DMGFLOATTO PASS
+DMGCOMPOSITE PASS
+DMGPOD PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-13T08:52:41Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-13T09:46:00Z
+BATTERY: PASS
