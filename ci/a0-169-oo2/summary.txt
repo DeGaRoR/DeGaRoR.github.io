@@ -1,10 +1,18 @@
 a0-169-oo2 on f1af65518 (claude/a0-cand-169-built, built commit, no build): OPENORDER's 4 shards run directly, one at a time, each alone
 
-== shard 0/4: shard 0 exit 1 (1113 s)
+== shard 0/4: shard 0 exit 1 (1113 s, 03:37:18)
 GATE OPENORDER [shard 0/4]: 36 rows
 GATE OPENORDER: FAIL (2)
 SHARD 0/4: 1 of 4 heavy jobs
 EVERY FAIL row (with its numbers):
   FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -1.2244 | -1.0724
+         drawn.eng.hi.1: 1.2756 | 1.4276
+         spec.engines.0.y: 0.49235242281886465 | 0.6443524228188646
   FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+         errors.0: "prop: through the body (3 points), through the rod boom (48 mm of blade past it)" | absent
+         drawn.eng.lo.1: 0.0844 | 0.2364
+         drawn.eng.hi.1: 1.282 | 1.434
+         spec.engines.0.y: 1.0448844903082217 | 1.1968844903082219
+         spec.tail.stabH: 0.05160263796725616 | 0.05160263796725608
 PASS rows: 47 41 25 12 10 2 1
