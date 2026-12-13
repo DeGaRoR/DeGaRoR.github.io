@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-13 22:00Z
+# WORKER-2 status, 2026-12-13 22:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **a0-173-fc**, started 21:47Z: waiting for the queue's running job (pilot-needk-5, capped at 22:00Z) to end: 2026-12-13T21:47:18Z
+- **pilot-needk-6**, started 22:00Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -43,11 +44,10 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pilot-needk-6 | 488501b37 |
-| 2 | planes-fold-bs-1 | ee2c978cb |
-| 3 | reds-28b-uismoke | 7247c76a2 |
-| 4 | deform-ws333-cards-card | 76b7d9967 |
-| 5 | deform-ws333-cards-master | 35a52146d |
+| 1 | planes-fold-bs-1 | ee2c978cb |
+| 2 | reds-28b-uismoke | 7247c76a2 |
+| 3 | deform-ws333-cards-card | 76b7d9967 |
+| 4 | deform-ws333-cards-master | 35a52146d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
