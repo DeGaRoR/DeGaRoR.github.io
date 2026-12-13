@@ -923,3 +923,14 @@ BATTERY: FAIL — never deliver red.
 ===== EXIT 0 2026-12-13T13:10:01Z
 ===== CMD 3/10 2026-12-13T13:10:04Z: cd flyDiy && node tools/rock_contact_cost.js > /workspace/wt/ci/rockhit1/cost.log && node tools/rock_contact_cost.js 60 >> /workspace/wt/ci/rockhit1/cost.log
 ===== EXIT 0 2026-12-13T13:14:42Z
+===== CMD 4/10 2026-12-13T13:14:44Z: echo "census cub_ref on $(git -C /workspace/wt rev-parse --short HEAD), alone: start $(date -u +%FT%TZ)" && cd /workspace/wt && node flyDiy/tools/_framecost_check.js --census cub > /workspace/wt/ci/rockhit1/cub_ref.json
+census cub_ref on 3990b3f1e, alone: start 2026-12-13T13:14:44Z
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 81 more warm frames for both cover rings to go idle)
+===== EXIT 0 2026-12-13T13:24:40Z
