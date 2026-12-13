@@ -45,11 +45,12 @@ const aH = W.aerodromes.find(a => a.id === 'HOME');
 const P0 = G.places['rwy:HOME:0'], P1 = G.places['rwy:HOME:1'];
 const dl = Math.hypot(P1.x - P0.x, P1.z - P0.z), dx = (P1.x - P0.x) / dl, dz = (P1.z - P0.z) / dl;
 
-// one launch: the glider lined up on runway 13's end, the car L0 ahead; opts: { L0, Vtow, weak, releaseAt (m), T (s), noLine }
+// one launch: the glider lined up on runway 13's end, the car L0 ahead; opts: { L0, Vtow (default the glider's own: tow.js towPlan), weak, releaseAt (m), T (s), noLine }
 const TAKEUP_V = 10;   // (m/s: the take-up and the run TAKEUP judges - the line taut, the wing runner's sprint, the roll on the wheel)
 function launch(o) {
-  o = Object.assign({ L0: 400, Vtow: 28, T: 150 }, o || {});
+  o = Object.assign({ L0: 400, T: 150 }, o || {});
   const def = o.key ? joinedDef(o.key) : DEF0;
+  const plan = TW.towPlan(def, C.machineSheet(def).Vs); if (o.Vtow) plan.v = o.Vtow; else o.Vtow = plan.v;   // (the page's: drive_mode.js towStart)
   const sim = C.makeSim(def, W); sim.reset(0);
   let hdg = Math.atan2(dz, dx);
   C.placeAtLineup(sim, aH, { x: P0.x, z: P0.z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60);
@@ -62,11 +63,12 @@ function launch(o) {
   car.place(hp[0] + dx * (o.L0 - 2 + rear), hp[1] + dz * (o.L0 - 2 + rear), Math.atan2(dz, dx)); for (let i = 0; i < 30; i++) car.step(1 / 60);
   const D = Dr.makeDriver(car, G, { vCruise: o.Vtow }); const a0 = D.setDest('rwy:HOME:1');
   const tow = o.noLine ? null : TW.makeTowLine(sim, car, { L0: o.L0, weak: o.weak, hook, groundAt: (x, z) => W.terrainH(x, z) });
-  const hands = TW.makeTowHands(sim, { ground: W.terrainH(hp[0], hp[1]) });
+  const drv = tow ? TW.makeTowDriver(D, tow, plan, sim) : null;
+  const hands = TW.makeTowHands(sim, { ground: W.terrainH(hp[0], hp[1]), maxPitch: plan.maxPitch, pull: plan.pull });
   const ap = o.pilot ? C.makePilot(sim, def, W) : null; if (ap) ap.setRoute(aH, aH);
   let handed = null;
   const R = { nose: -xA[0] * dx - xA[2] * dz, mass: sim.totalM, hook: hook.length, a0, lift: null, rel: null, relT: null, relH: null, relV: null, maxH: 0, bad: false, soft: 0,
-              after: [], ms: 0, n: 0, car, tow, D };
+              after: [], ms: 0, n: 0, car, tow, D, drv, Vtow: o.Vtow };
   const dt = 1 / 60;
   for (let fr = 0, t = 0; fr < o.T * 60; fr++, t = fr * dt) {
     if (tow) tow.before();
@@ -75,6 +77,7 @@ function launch(o) {
     if (handed) ap.update(dt); else hands(tow, dt);
     const a = process.hrtime.bigint(); sim.step(dt); R.ms += Number(process.hrtime.bigint() - a) / 1e6; R.n++;
     if (tow) tow.after(dt);
+    if (drv) drv.step(dt);
     D.step(dt); car.step(dt);
     if (sim.stats().bad) { R.bad = true; break; }
     const cg = sim.cgPos(), cv = sim.cgVel(), agl = cg[1] - W.terrainH(cg[0], cg[2]), Vg = Math.hypot(cv[0], cv[1], cv[2]);
