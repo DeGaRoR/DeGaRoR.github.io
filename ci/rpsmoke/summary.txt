@@ -1,0 +1,20 @@
+rpsmoke on e7cb6d383 (claude/roadpix-smoke), no build
+EXIT 2
+
+files:
+total 20
+drwxr-xr-x 2 root root 4096 Dec 13 09:53 .
+drwxr-xr-x 3 root root 4096 Dec 13 09:53 ..
+-rw-r--r-- 1 root root    0 Dec 13 09:53 roadpix.err
+-rw-r--r-- 1 root root  202 Dec 13 09:53 roadpix.json
+-rw-r--r-- 1 root root 1475 Dec 13 09:53 roadpix.out
+-rw-r--r-- 1 root root   69 Dec 13 09:53 summary.txt
+
+roadpix.out (tail):
+09:53:22 RUN 3c MASK (A0 13 Dec, set before the data): the road mask is a roads-only ID render from the same camera - the road meshes drawn in one flat colour (magenta, then green; unlit, no fog, no tone map; their own depth and polygon offsets), every other layer drawn as usual so occlusion holds; a road pixel = magenta vs green differ > 60 levels, at full OR at the step (the union). No horizon cut. The clouds are frozen in every picture (the drift day held, no history, no jitter); the ms run with them live. The 16 px border and the both-pairs rule stay.
+09:53:22 RUN 3c (A0 13 Dec, its own run, not stitched to run 3 or 3b). THE RULE, set before the data (A0): it is the test's original design, "a road pixel differing by more than 3 levels in BOTH A-B pairs" = not clean. A difference in one pair only is flicker; its count is logged beside the other ("either"), but it does not fail a view. The stricter "either" reading of run 3 was World's, not the design, so this is not a swap after the fact. Clean at 450 m x k on all 24 views (both pairs) = the follow-up auto = 450 may go to Assist, with the table and the ms (dt/work/gpu medians at the HOME stand and over the town). Any view not clean: report it and stop there; the default stays FULL.
+09:53:42 FAILED Error: page_rig: Chrome never opened its debugging port
+    at Object.start (/workspace/wt-rpsmoke/flyDiy/tools/page_rig.js:219:23)
+    at async /workspace/wt-rpsmoke/flyDiy/tools/_roadpix_smoke.js:60:15
+
+roadpix.err (tail):

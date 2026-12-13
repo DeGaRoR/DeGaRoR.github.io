@@ -1,0 +1,10 @@
+job: rpsmoke
+ref: e7cb6d383c1d13844da8409e7f72f589595fa5ff
+sha: e7cb6d383c1d13844da8409e7f72f589595fa5ff
+start: 2026-12-13T09:53:22Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/rpsmoke.sh
+exit: 0
+end: 2026-12-13T09:53:52Z
+out: claude/ci-results-rpsmoke (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
