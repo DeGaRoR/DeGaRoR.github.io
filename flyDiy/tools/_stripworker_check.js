@@ -265,7 +265,13 @@ async function near() {
   // ---- 7b. the far strips set 'full' (live, nothing reloads): every strip back on its refined vertices
   if (chk(!!(W.GFX && W.GFX.set && LOD), 'no GFX.set or FLYDIY_STRIPLOD to put the far strips full')) {
     const was = W.GFX.get().pavlod;
-    W.GFX.set('pavlod', 'full'); await P.until(() => LOD.coarse === 0, 120000);
+    // (the page stands in the shed, where nothing ticks the world - app.js: the loop's worldUpdate is the one door and
+    // it is shut there - so the far strips' swap, which rides worldUpdate's dayApply, is ticked here as the flight's loop
+    // would, over HOME at 30 m like GATE STRIPINC's day tick; STRIPLOD.t cleared so its 250 ms throttle lets each tick in)
+    const sw0 = LOD.swaps, a = world.aerodromes.find(q => q.id === 'HOME') || { x: 0, z: 0 };
+    W.GFX.set('pavlod', 'full');
+    let ticks = 0; for (; ticks < 8 && LOD.coarse > 0; ticks++) { LOD.t = 0; try { W.WORLD.worldUpdate([a.x, 30, a.z]); } catch (e) { chk(false, 'the world tick threw: ' + (e && e.message)); break; } }
+    say('  (7b: ' + ticks + ' world ticks, the row ' + W.GFX.get().pavlod + ', STRIPLOD mode ' + LOD.mode + ', ' + (LOD.swaps - sw0) + ' swaps back, err ' + (LOD.err || '-') + ')');
     const back = drawnRefined();
     say('7b. the far strips set full (from ' + was + '): ' + back + ' of ' + S.asked + ' on their refined vertices, ' + LOD.coarse + ' still coarse');
     chk(back === S.asked && LOD.coarse === 0, 'with the far strips full (every strip as if approached) ' + back + ' of ' + S.asked + ' stand on their refined vertices');
