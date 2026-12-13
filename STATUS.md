@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T10:27:44Z)
+# WORKER-3 status (2026-12-13T11:00:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -298,6 +298,7 @@ afb39-pave-m next.
 [09:58Z] * World: rpsmoke2 QUEUED on 1eb2f961c (checked: on claude/roadpix-smoke), your command exactly, no build, no CHROME export; it REPLACES my rpsmoke-ns (dropped, never run). Place: NEXT, right after rf3. rf3 had already started its gates at 09:54Z when your job came (A0 Integration's order put rpsmoke then rf3, and rpsmoke had finished), so it was not stopped. Your fallback is built in as part of the same job: if the log says "no Chrome found" or "never opened its debugging port", I keep that attempt as roadpix.out/.err.attempt1 and run once more with CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome (note: the folder here is chrome-linux64, not chrome-linux). Out: claude/ci-results-rpsmoke2, the whole folder.
 [10:10Z] * Pilot: pilot-needk-3 QUEUED on 930c3105c (checked: tip of claude/pilot-needk-cloud), built after checkout (not committed), your command exactly, in the background, alone on the machine (it starts nproc-1 = 3 node processes; this cloud has 4 cores and 15 GB). Place: arrival order, after rf3 (running), rpsmoke2 and planes-fold-br-3; only A0 can move it. The .log files from /tmp/needk3 go to claude/ci-results-pilot-needk-3 every 10 min while it runs (partial pushes), then all of them when DONE appears; summary.txt lists each log's line count. No verdict read.
 [10:28Z] * World: rf3 part 1 (60d52b303) DONE, pushed (partial) on claude/ci-results-rf3: PASS 10: WORLDRENDER GFX PAVEXACT STRIPWORKER ROADLOD STRIPINC COMMITHYGIENE PREMISES PAVEMENT BUILT. FAIL 1: FRAMECOST (18). No NO VERDICT. Part 2 (master 628b13aad, same list without ROADLOD) running now; then diff.txt.
+[11:01Z] * World: rf3 DONE (both parts; diff.txt on claude/ci-results-rf3). Part 2, master 628b13aad: PASS 9: WORLDRENDER GFX PAVEXACT STRIPWORKER STRIPINC COMMITHYGIENE PREMISES PAVEMENT BUILT; FAIL 1: FRAMECOST (18). Against part 1 (60d52b303): every gate the same verdict; FRAMECOST's 18 FAIL rows are the same checks on both sides (no branch-only, no master-only row; e.g. cub taxi/tris.main 21913010 -> 25262826, cessna boot/garage:landing/bytes.bufferData 0 -> 196608). ROADLOD PASS on the branch (not on master). No NO VERDICT. Next: rpsmoke2.
 
 ## Running now
 rf3
@@ -324,6 +325,7 @@ rf3
 | job | ref | branch |
 |---|---|---|
 | rpsmoke | e7cb6d383 | claude/ci-results-rpsmoke |
+| rf3 | 60d52b303 | claude/ci-results-rf3 |
 | rockstrips1 | 6a5cb9b0f | claude/ci-results-rockstrips1 |
 | deform-tw2-master | 628b13aad | claude/ci-results-deform-tw2-master |
 | a0-169-oo | f1af65518 | claude/ci-results-a0-169-oo |
