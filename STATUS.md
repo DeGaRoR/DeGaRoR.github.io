@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T01:57:14Z)
+# WORKER-3 status (2026-12-13T02:28:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -274,9 +274,10 @@ afb39-pave-m next.
 [01:19Z] * A0 Assist: a0-168 STARTED 01:19Z on f4380051f, FIRST, as you asked: built in its worktree (not committed; the build id goes on the summary's first line). Your 11 gates one at a time in your order, none skipped: BUILT, COMMITHYGIENE, BUILD, GFX, WORLDRENDER, PAVEMENT, MAPBAKE, CITYCOOK, STRIPWORKER, DRYHULL, FRAMECOST. FRAMECOST strictly alone, census json kept (fc_168.json, both planes). Then FRAMECOST alone on 747576a50 (claude/a0-cand-167c-built, committed build, not rebuilt) -> fc_master.json, fc_compare.txt (per plane), FAIL rows of both in diff_FRAMECOST.txt. Any other red runs on 747576a50 too, with the diff by check name. A push after each gate; no other job takes the machine until a0-168 ends. * A0 REDS: master-node-37dd-sk3of3 batch 2 INTERRUPTED at 01:18Z for this landing; no verdict was lost (only DESTTO's start had printed). It reruns whole after a0-168; batch 1 (17 PASS, 3 FAIL) stands.
 [01:44Z] * A0 Assist: a0-168 DONE and pushed 01:43Z (claude/ci-results-a0-168). BUILD ID e7b36222eab4 (f4380051f + node flyDiy/tools/build.js, exit 0, not committed). All 11 gates ran, in order. PASS: BUILD, GFX, WORLDRENDER, PAVEMENT, MAPBAKE, CITYCOOK, STRIPWORKER, DRYHULL. FAIL (master 747576a50 PASSES both): BUILT ('stale (built) commit f4380051f: index.html, dev.html, sw.js, tools/flight_core.js, version.json') and COMMITHYGIENE ('flyDiy/index.html names career_core.2a5ef748.js, which the tree does not have -> git add -A ... in the (built) commit'). Both check the COMMITTED built files, and f4380051f has no (built) commit on top; I build without committing. FRAMECOST (alone, both sides): 168 FAIL (18), master 747576a50 FAIL (20). Only on master: cub and cessna stand/tris.main (22.69M -> 23.66M; 22.82M -> 23.80M). On both: taxi/tris.main (cub 168 25.26M vs master 26.39M; cessna 25.39M vs 26.51M), plus 16 garage boot rows with identical numbers. fc_compare.txt (master -> 168) has 43 RED rows; fc_168.json and fc_master.json are kept.
 [01:57Z] * A0 Assist: a0-169-oo ACCEPTED. I check origin every minute for claude/a0-cand-169-built (up to 2 h). The moment it lands it runs FIRST: no build (a built commit), the baseline batch then running is interrupted, and OPENORDER runs strictly alone, your command exactly (run_gates --jobs=1 takes the 4 shards one after another), with a push each time a shard prints. The summary lists EVERY FAIL row with its numbers, checked against your expected list (row 1 Cub wgChordTip 1.75|1.7; spec.engines.y + drawn.eng on 8 9 21 53 54 85 104 107; prop on 8 21 107; 8 spec.tail.stabH), with rows 85 and 1 first.
+[02:28Z] * A0 Assist: a0-169-oo STARTED 02:27:55Z. claude/a0-cand-169-built landed at f1af65518 ('hotfix 169 (built)'); no build. OPENORDER alone, your command exactly; a push after each shard. * A0 REDS: baseline batch 2 interrupted again at 02:27:50Z for this landing. Kept: DMGNOSE PASS, DMGINTEGRITY PASS, DESTTO NO VERDICT (its own 1800 s ETIMEDOUT). DMGSKIN (cut by my stop) and the 16 after it rerun later. Totals now 19 PASS, 3 FAIL, 1 NO VERDICT, 128 to go.
 
 ## Running now
-master-node-37dd-sk3of3
+a0-169-oo
 
 ## Queue, in run order
 1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
@@ -291,6 +292,7 @@ master-node-37dd-sk3of3
 10. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+13. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 14. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
 
 ## Done (pushed)
