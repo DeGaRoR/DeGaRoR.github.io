@@ -1,0 +1,3 @@
+===== CMD 1/2 2026-12-13T08:30:17Z: echo "Chromium for these gates: $(/usr/bin/google-chrome --version) - /usr/bin/google-chrome is a wrapper that runs $(readlink -f /opt/pw-browsers/chromium) (with --no-sandbox as root); CHROME=${CHROME:-unset}, CHROME_BIN=${CHROME_BIN:-unset}"
+Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); CHROME=unset, CHROME_BIN=/usr/bin/google-chrome
+===== EXIT 0 2026-12-13T08:30:17Z
