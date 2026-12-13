@@ -231,7 +231,8 @@ function manifestFiles() {
              'blueprint_library.js',   // the blueprint library's sheets (G573.2, media/blueprints/)
              'map_pack.js',   // the island map's projection, its bake and the user's painting (G2250 / G2324, media/map/)
              'dust_atlas.js',   // DIRT-DUST V2 (11 Nov): the dust puff's six-way atlas (tools/dust_atlas_bake.js, media/tex/dust/)
-             'crack_sheet.js']   // CANOPY-CRACKS (12 Nov): the glazing's crack sheets (tools/crack_sheet_bake.js, media/tex/crack/)
+             'crack_sheet.js',   // CANOPY-CRACKS (12 Nov): the glazing's crack sheets (tools/crack_sheet_bake.js, media/tex/crack/)
+             'trees.js']   // ROCK-CLIFF (hotfix 166, WS-218): the rocks' cliff pictures, its table names them bare under media/tex/trees/ (tools/rock_cliff_bake.py prints it)
     .map(f => path.join(ROOT, 'src', 'viewer', f));
   const packs = JSON.parse(fs.readFileSync(
     path.join(ROOT, 'src', 'props', 'props_packs.json'), 'utf8'))
@@ -374,7 +375,7 @@ function manifestFiles() {
 const REF_RE = /media\/[A-Za-z0-9_\-./]+?\.(?:jpg|png|webp|bin|ktx2|mp3|ogg|json|woff2|woff|txt)/g;   // webp: LOADING S4's texture prep; ktx2: AS3's (G916); mp3: the sound (G1636); json: Radio Jolene's broadcast script (G1701); ogg: the story's opening (G3380); woff2/woff/txt: LIVERY-TEXT's faces and their licences
 
 // the manifests that name their files bare, under one media directory (the generated table: '<key>': '<file>')
-const BARE_DIRS = { '72_people_faces.js': 'media/people/', '72_people_bgs.js': 'media/people/' };
+const BARE_DIRS = { '72_people_faces.js': 'media/people/', '72_people_bgs.js': 'media/people/', 'trees.js': 'media/tex/trees/' };
 const BARE_RE = /'([A-Za-z0-9_\-.]+?\.(?:jpg|png|webp))'/g;
 
 function collectRefs(files) {
