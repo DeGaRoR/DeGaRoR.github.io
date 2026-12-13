@@ -12,6 +12,14 @@
 //   --fakebake=0  the page without the flown bake's fake (the gate as D4b left it: no fold in the node page)
 //   --only=cub|metal   --secs=S (sim seconds of the crash, default 5)
 //
+// THREE SHARDS (REDS 13 Dec, A0: 29.6 min a run, so the gate hit run_gates' 1800 s wall on the box AND in the cloud on both
+// sides of Planes' fold and Deform's twist - a timeout is not a verdict). run_gates spawns it as `--shard=i/3`
+// (tools/_shard.js): the seven page runs below are heavy jobs, dealt round-robin, every shard calling take() in the same
+// order - the mild staging of each build but the hard-staged Cub (the metal Cessna), the Cub's hard staging, the default
+// path of each build (the Cub, the metal Cessna), damage OFF, the Cub's Fly again damage on and OFF. Shard 0: metal mild,
+// metal bake off, Fly again OFF; shard 1: Cub hard, damage OFF; shard 2: Cub bake off, Fly again on. Every row prints
+// once, in its shard; no row changed. (--selftest is not sharded: its own row.)
+//
 // THE PAGE ITSELF IN NODE (tools/_page_node.js): dev.html?simw=1&damage=1 - the DEFAULT mode (the solver in a worker
 // thread), the real three.js r186 rendering into the RECORDING WebGL2, which is wrapped here: every buffer three uploads
 // (bufferData, bufferSubData, a range or whole) is SHADOWED byte for byte - the GPU's copy, as the driver would hold it.
@@ -37,6 +45,7 @@ const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json', metal: 'builds/cessna172r_2026-11-08.json' };
+const SH = require('./_shard.js');   // (REDS 13 Dec: three shards - the header)
 
 // ---- the GL shadow: the bytes of every buffer as three uploaded them ----
 // (a Proxy over the recording GL - its own Proxy has no set trap, a method cannot be replaced on it - handed to the page by
@@ -319,7 +328,7 @@ function parent() {
       all = all && red && made; }
     console.log('GATE DMGUPLOAD-SELFTEST: ' + (all ? 'PASS' : 'FAIL')); process.exit(all ? 0 : 1);
   }
-  say('GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)');
+  say('GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)' + SH.tag);
   let fails = [];
   const pf = arg('fault', '');   // (G2350: --fault=nomark|noowe|aswas on the gate's own runs - a fix's A/B; the gate's verdict then reads it)
   if (pf) say('  (fault ' + pf + ')');
@@ -328,12 +337,13 @@ function parent() {
   // a 0.5 m trunk: 90+ members, a break-up) is the Cub's crash for every row; the other builds keep the mild one)
   const hardCub = keys.includes('cub') && arg('hard', '1') !== '0';
   for (const k of keys) {
-    if (k === 'cub' && hardCub) { say('  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash'); continue; }
+    if (k === 'cub' && hardCub) { if (SH.first) say('  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash'); continue; }
+    if (!SH.take()) continue;   // a heavy job: the build's mild staging
     fails = fails.concat(judge(runStaged(k, pf, secs), say));
   }
   // (train 41: the mild staging above kept; on the train-39 physics - DRIVE2, WALL, TUNE - it broke the Cub only a little
   // (12 members). A breaking-up Cub is staged too, so the folds' heal is tested on a real wreck)
-  if (keys.includes('cub') && arg('hard', '1') !== '0') {
+  if (keys.includes('cub') && arg('hard', '1') !== '0' && SH.take()) {   // a heavy job: the Cub's hard staging
     say('  cub, THE HARD STAGING (' + JSON.stringify(STAGES.hard) + '): the wreck must break up (' + HARD_MIN + '+ members)');
     const R = runStaged('cub', pf, secs, undefined, STAGES.hard), f = judge(R, say), br = R.crash ? R.crash.br : 0;
     if (!(br >= HARD_MIN)) f.push('cub (hard): the hard staging broke ' + br + ' members, not a break-up (' + HARD_MIN + '+): it tests the mild case again');
@@ -344,15 +354,17 @@ function parent() {
   // the shed raised "GLBufferAttribute requires a manual bounding box" there - the shed's framing on skin_gpu.js's swapped
   // geometries). A spec row for the accepted cut, not a looser bound: the bake-on rows above stand as they were
   if (arg('bakeoff', '1') !== '0') for (const k of keys) {
+    if (!SH.take()) continue;   // a heavy job: the build's default path
     const st = k === 'cub' && hardCub ? Object.assign({}, STAGES.hard, { id: 'hard_bakeoff', bake: 0 }) : { id: 'mild_bakeoff', bake: 0 };
     say('  ' + k + ', THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):');
     fails = fails.concat(judge(runStaged(k, pf, secs, undefined, st), say).map(m => m + ' (bake off)'));
   }
-  fails = fails.concat(judge(runChild(keys[0], '', secs, false), say));   // (damage OFF: one build)
+  if (SH.take()) fails = fails.concat(judge(runChild(keys[0], '', secs, false), say));   // (damage OFF: one build; a heavy job)
   // (2026-10-08, the carried cowl - WALL's replay: a cowl knocked off, the card's Fly again, and the fresh aeroplane drew no
   // cowl): THE GAME'S RESET. Crash (the hard staging), Fly again (#bGo, fullReset), 90 frames: nothing removed, nothing
   // hidden that the fresh aeroplane drew, no hybrid member against its fold, the wreck layer idle - damage on AND off
   if (keys.includes('cub') && arg('retry', '1') !== '0') for (const dmg of [true, false]) {
+    if (!SH.take()) continue;   // a heavy job: the Cub's Fly again, damage on / OFF
     const R = runStaged('cub', pf, secs, dmg ? undefined : false, Object.assign({}, STAGES.hard, { id: 'retry', path: 'retry' })), f = [], bad = m => f.push('cub (Fly again, damage ' + (dmg ? 'on' : 'OFF') + '): ' + m);
     const T = R.retry;
     say('  cub FLY AGAIN after the crash (damage ' + (dmg ? 'on' : 'OFF') + '): the crash ' + JSON.stringify(R.crash) + '; removed triangles at the crash ' + (R.idxCrash ? R.idxCrash.length : '?') + ' meshes, after Fly again ' + JSON.stringify(R.idxRetry || null) +
