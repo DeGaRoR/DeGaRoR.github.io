@@ -3,3 +3,5 @@ PIERS branch (--jobs=2): exit 0, 6 s | PIERS PASS 5.7 s | GATE PIERS: PASS
 PIERS master: not run - the gate is not in 542b256e4's run_gates (new in hotfix 173)
 OBSTFRAME branch (--jobs=2): exit 0, 1 s | OBSTFRAME PASS 1.4 s | GATE OBSTFRAME: PASS
 OBSTFRAME master (--jobs=2): exit 0, 2 s | OBSTFRAME PASS 1.4 s | GATE OBSTFRAME: PASS
+SIMWORKER-FLOAT branch (--jobs=2): exit 0, 546 s | SIMWORKER-FLOAT PASS 546.0 s | GATE SIMWORKER-FLOAT: PASS
+SIMWORKER-FLOAT master (--jobs=2): exit 0, 537 s | SIMWORKER-FLOAT PASS 536.6 s | GATE SIMWORKER-FLOAT: PASS
