@@ -139,6 +139,8 @@ SCRUB = {'mode': 'new', 'density': 45, 'under': 4, 'cover': 1, 'species': dict({
     'pine_evolveduk.glb': {'proportion': 0.35}, 'dead_conifer': {'proportion': 0.05},
     'grass_reed': {'proportion': 0.4, 'density': 0.5, 'patch': 0, 'size': 0.75},
     'flower_fireweed': {'proportion': 1, 'density': 0.5, 'patch': 6}}, **DEBRIS_FLOOR)}
+# the east scrub as the user's AFB (39) save keeps it (12 Dec): the young fir taken out of it (the west scrub keeps it)
+SCRUB_EAST = dict(SCRUB, species={k: v for k, v in SCRUB['species'].items() if k != 'realistic_fir_trees_pack_lods_gameready.glb'})
 WOOD = {'mode': 'new', 'density': 190, 'under': 3, 'cover': 1, 'species': dict({
     'spruce_tree.glb': {'proportion': 1.0, 'dead': 0.06}, 'cedar_tree.glb': {'proportion': 0.45, 'dead': 0.04},
     'realistic_fir_trees_pack_lods_gameready.glb': {'proportion': 0.7}, 'pine_lampi.glb': {'proportion': 0.25},
@@ -212,7 +214,7 @@ for k, (u, rc) in enumerate([(640, 11.0), (1120, 9.0)]):
 # ---- 4. THE FOREST TAKING OVER: the tree system's planting, scrub first, then the wood ------------------------------
 # (from u 90: w2's own tie-down rings round its NE end stay clear of it - fleet_spots.js --cook)
 AREAS.append(area('east_scrub', band_poly(90, 1660, lambda u: -48.0 + wob(u / 300, 60, 5.0), lambda u: (-27.5 if LANE_U0 - 10 < u < LANE_U1 + 10 else -15.0) + wob(u / 150, 61, 1.5), step=20),
-                  cover={'code': None, 'veg': SCRUB}))
+                  cover={'code': None, 'veg': SCRUB_EAST}))
 AREAS.append(area('east_wood', band_poly(90, 1660, lambda u: -95.0 + wob(u / 280, 62, 6.0), lambda u: -48.0 + wob(u / 300, 60, 5.0), step=20),
                   cover={'code': None, 'veg': WOOD}))
 AREAS.append(area('west_scrub', band_poly(90, 1640, lambda u: 42.0 + wob(u / 260, 63, 5.0), lambda u: 58.0 + wob(u / 320, 64, 5.0), step=20),
@@ -288,8 +290,9 @@ LANE_C = P((LANE_U0 + LANE_U1) / 2, LANE_V)
 # after two passes), then held. Its falloff 6 m stops 2.25 m short of the band's centreline (10 m moved the band too)
 LANE_PROFILE = [[0, -1.085], [0.25, -0.936], [0.5, -0.804], [0.75, -0.699], [1, -0.615]]
 RUNWAYS = [{'id': PREFIX + 'rough', 'name': 'Jolene AFB 02R/20L', 'c': list(LANE_C), 'hdg': HDG, 'len': LANE_U1 - LANE_U0, 'wid': LANE_W,
-            'surface': 6, 'look': 'gravel', 'band': 1.5, 'pav': {'wet': 0}, 'crossfall': 0, 'disp': [0, 0], 'papi': [False, False],
-            'falloff': 6, 'site': None, 'pattern': None, 'profile': LANE_PROFILE, 'approach': None,
+            'surface': 6, 'look': 'gravel', 'band': 12, 'pav': {'wet': 0}, 'crossfall': 0, 'disp': [0, 0], 'papi': [False, False],
+            'falloff': 6, 'site': None, 'pattern': None, 'profile': LANE_PROFILE, 'approach': 1,
+            # band 12 (grass to 12 m off its edge, was 1.5) and approach 1 (landed over end 1): the user's AFB (39) save, 12 Dec
             'clear': {'side': 3, 'beyond': 10, 'taper': 0, 'bushes': True},
             # unmaintained: no windsock on its mast (the user's toppled one), no tie-down spots (the fleet's cook put them on the
             # heaved slabs) - the stage keys 27_premises stageAero reads off any runway entry
@@ -306,11 +309,14 @@ W2_PATCH = {'wid': BAND_W, 'band': 1.5, 'falloff': 8,
             # the old concrete at its worst: cracks everywhere, moss over it, patched, the paint nearly gone, damp
             'pav': {'rubberK': 0, 'laneW': 5, 'crackK': 1, 'mossK': 1, 'patchK': 0.3, 'paintAge': 1.2, 'wet': 0.6},
             # THE BUMPINESS (the user 16 Nov ~23:00, red marks on the Jolene Airstrips table: 02/20 two dots = chaos 0.4)
-            'micro': {'chaos': 0.4, 'seed': 2},
+            # the user's AFB (39) save (12 Dec): rougher, with puddles - chaos 0.4 -> 0.6, ruts 0, puddles 0.7
+            'micro': {'chaos': 0.6, 'seed': 2, 'ruts': 0, 'puddles': 0.7},
             # SCENERY-CLEANUP-3 (the user 1 Dec ~16:55: "airstrips with big trees should just be closed on that approach instead, I
             # forgot to do it"): the approach over end 1 is closed - trees 16 m tall 200 m out, 4.8 deg (the runway kit's survey,
             # ws138/steep_ends.json): 02/20 is ONE-WAY, landed over end 0 (its far obstacle a ridge 5 km out), left back over it,
             # away from the trees (`departure` 0), no glideslope lights over the closed end
-            'approach': 0, 'departure': 0, 'papi': [True, False]}
+            'approach': 0, 'departure': 0,
+            # the user's AFB (39) save (12 Dec): its PAPI off at both ends
+            'papi': [False, False]}
 
 PART = {'runways': RUNWAYS, 'areas': AREAS, 'objects': OBJ}
