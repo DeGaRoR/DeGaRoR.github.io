@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-13T02:26:46Z
+# WORKER-1 status, 2026-12-13T02:28:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- master-node-37dd-sk1of3 since 01:22:11Z
-- last progress: [run_gates] 4/22 jobs done · running DMGUPLOAD 668 s
-- gate lines so far: 19
+- a0-169 since (partZ
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -16,6 +14,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- master-node-37dd-sk1of3  ref=37dd63efe96692bd189d68e2703d9680c03cead2
 - deform-twist-tc  ref=ecd7c12d840523d0d1260f05dd3fac1f54b2547f
 - deform-twist-scarself  ref=ecd7c12d840523d0d1260f05dd3fac1f54b2547f
 - mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1
