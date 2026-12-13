@@ -1,0 +1,4 @@
+===== CMD 1/1 2026-12-13T13:59:02Z: cd flyDiy && (node --max-old-space-size=4096 tools/_dmg_upload_check.js > /workspace/wt/ci/planes-fold-ms-4/dmgupload.log 2>&1; echo "DMGUPLOAD exit $?"; node --max-old-space-size=4096 tools/_treecrash_check.js > /workspace/wt/ci/planes-fold-ms-4/treecrash.log 2>&1; echo "TREECRASH exit $?")
+DMGUPLOAD exit 0
+TREECRASH exit 1
+===== EXIT 0 2026-12-13T16:56:46Z

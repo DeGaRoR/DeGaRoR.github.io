@@ -1,0 +1,11 @@
+job: planes-fold-ms-4
+ref: 35a52146dd4aae16ca43bee663dbec2a07fba2a9
+sha: 35a52146dd4aae16ca43bee663dbec2a07fba2a9
+start: 2026-12-13T13:59:02Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && (node --max-old-space-size=4096 tools/_dmg_upload_check.js > /workspace/wt/ci/planes-fold-ms-4/dmgupload.log 2>&1; echo "DMGUPLOAD exit $?"; node --max-old-space-size=4096 tools/_treecrash_check.js > /workspace/wt/ci/planes-fold-ms-4/treecrash.log 2>&1; echo "TREECRASH exit $?")
+note: as sent, except the two logs go to ci/planes-fold-ms-4/ (not ../, the worktree root) so they are pushed; both gates run directly with node, no run_gates, no time cap
+end: 2026-12-13T16:56:46Z
