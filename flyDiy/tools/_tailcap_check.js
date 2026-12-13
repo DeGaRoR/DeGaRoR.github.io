@@ -16,10 +16,18 @@ const L = require('./_treecrash_lib.js'), C = L.core(), LB = require('./_load_bu
 const ROOT = path.join(__dirname, '..'), K = C.GEN_CERT, CR = C.GEN_CRASH, SM = C.GEN_SURF_MATERIALS;
 let fails = 0;
 const row = (id, ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + id.padEnd(14) + ' ' + msg); if (!ok) fails++; };
-// THE PIN (A0 13 Dec): the metal Cessna's one stab-root member (395, compression under the converged elevUpD) at 1.09 - the
-// skin's one volume is conserved (the bill pays for nothing more); a real 172R empennage is ~1.5 kg heavier than billed
-// (~23 kg against 16.1 skin + ~5.4 members), a mass change that would move every C172 flight: a later decision of its own
-const PIN = { metal: { n: 1, worst: 1.12 } };
+// THE PINS (A0 13 Dec, read on Deform's certificate bundle cb5ff71ac: the twist hold, the tail strut's hold, every unsolved case
+// refused and none billed). Every capped member is in COMPRESSION under the full elevator at V_D (elevUpD/elevDownD): the
+// skin's one volume is conserved (the bill pays for nothing more) and these members buckle (cy) under that case's ask.
+// - metal: three stab-root members, worst 395 at 1.09 (before the bundle: one, 1.09). A real 172R empennage is ~1.5 kg
+//   heavier than billed (~23 kg against 16.1 skin + ~5.4 members): a mass change that would move every C172 flight, a later
+//   decision of its own.
+// - floats: the same metal tail on floats, two members, worst 284 at 1.00.
+// - pc6: eleven members, worst 299 at 1.43, all solves converged once the tail strut held (before, 41 093x of billed
+//   unsolved solves hid it). The WS-330 FOLLOW-UP: the PC-6 is a validated TCDS card, so whether its tail gets the mass
+//   is the user's call (with the bundle summary); no rule change for one card.
+// A pin is the residual as it stands: the count may not grow and the worst may not pass its bound.
+const PIN = { metal: { n: 3, worst: 1.12 }, floats: { n: 2, worst: 1.05 }, pc6: { n: 11, worst: 1.45 } };
 const CARDS = [
   ...Object.keys(LB.VALIDATED).map(k => ({ id: k, def: () => L.defOf(k), floats: k === 'floats' || k === 'twinFloats' })),
   { id: 'archaeopteryx', def: () => { const a = DS.ARCHETYPES.find(x => x.key === 'archaeopteryx'), s0 = DS.designBake(a.sel, a.over);
