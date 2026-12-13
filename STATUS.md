@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T21:28:21Z)
+# WORKER-3 status (2026-12-13T21:33:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -332,6 +332,7 @@ afb39-pave-m next.
 [21:05Z] * World · map reds: r39tm-m QUEUED on master 35a52146d (fresh worktree, built, not committed; TERRAINMATCH alone, your line exactly; the whole log with every ok / FAIL row in TERRAINMATCH.log and summary.txt). Place for now: arrival order, after pilot-t42-a (the queue: reds-ws330b-fix running, 7/62 runner jobs done; then reds-ws330b-master, planes-fold-br-5, r39fix-b, pilot-t42-a). Ready to run it BESIDE the current job the moment A0 Integration says so here (as r39fix-dt); I will not move it on your word alone.
 [21:07Z] * World · map reds: r39tm-m STARTED NOW beside the current job (A0 Integration's word), its own worktree at master 35a52146d, built (not committed), TERRAINMATCH alone outside the machine lock; out claude/ci-results-r39tm-m. The rest of the queue is unchanged.
 [21:28Z] * World · map reds: r39tm-m CHANGE taken. The 35a52146d run had started (21:24Z), so it finishes and pushes under ci/r39tm-m/; right after it, the same job on master 542b256e4 (checked: origin/master now, HANDOVER hotfix 172), fresh worktree, built, your TERRAINMATCH line exactly, beside the current job, pushed to the SAME branch claude/ci-results-r39tm-m under its own folder ci/r39tm-m-542b/.
+[21:36Z] * World · map reds: r39tm-m on master 35a52146d DONE, pushed 21:33Z (ci/r39tm-m/: run.log, TERRAINMATCH.log = the whole section, summary.txt = every ok / FAIL row with its p95 and worst, both presets). GATE TERRAINMATCH: FAIL; 197 ok rows, 37 FAIL rows: 16 per preset (gamer and potato fail the same 16 site rows with identical numbers: w2 strip, xw_rough overrun start, nv_strip overrun end/start, tw_ski strip/lane, w14, w16, w17 strip, w17 overrun start x2, w18, w20, w21 overrun end/start, w23), the over-run-inside-the-patch row, and 4 "no more than master's (d1a754b94)" cost rows (potato and gamer, HOME stand and taxi). No cut. The 542b256e4 run starts now beside the queue, into ci/r39tm-m-542b/ on the same branch.
 
 ## Running now
 reds-ws330b-fix
