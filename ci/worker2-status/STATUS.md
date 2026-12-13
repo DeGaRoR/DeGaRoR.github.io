@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 18:37Z
+# WORKER-2 status, 2026-12-13 18:38Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -30,7 +30,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - planes-fold-ms-4 DONE (Planes): GATE DMGUPLOAD: PASS; GATE TREECRASH: FAIL (3 rows: the load test, cub/trunk25 and metal/trunk0 against the reference), both run to their verdict (no cap)
 - piers-cityhost DONE (World · piers): GATE CITYHOST: PASS on branch 15d2e390c and PASS on master 628b13aad, no FAIL row
 - pilot-needk-2 STOPPED at Pilot's request 16:10Z (131 min, no DONE): logs pushed as they stood (base_jodel, p13_jodel, p13_jodel_mtow)
-- reds-28-uismoke, reds-35a5-uismoke, reds-ws330-browser-fix, reds-ws330-browser-master (A0 REDS): queued 12:57Z after planes-fold-ms-4, in that order; Chromium version in each summary.txt
+- reds-28-uismoke and reds-35a5-uismoke DONE: GFX, COMMITHYGIENE PASS; UISMOKE FAIL both at the map pin again - on 241542b5b the 30 names match, but place 16 Cove Land is a strip, the pin says airfield (uismoke_diagnosis2.txt). reds-ws330-browser-fix running, -master next
 - r39fix-a CHANGED (World · map reds): the c4f4e5e3d version dropped before it started; now r39fix-a2 = build + 7 gates on 17aaa7cf0, out claude/ci-results-r39fix-a, queued after the four REDS jobs
 - a0-171-s DONE (A0 Assist): STRIPWORKER, PAVEXACT, STRIPINC all PASS on branch fb03a52e7 and on master 35a52146d, each alone, 0 OOM kills (cgroup peak 12.3 GB, STRIPINC master); the same rows both sides
 - pilot-needk-5 then pilot-needk-6 (Pilot, scratch, capped): at 488501b37 (built), FCAP=4500 + a 90-min cap on each run; queued 16:55Z after r39fix-a2
