@@ -1,0 +1,3 @@
+##### master: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --verbose --jobs=2 --only=BUILD,GFX,WORLDRENDER,PAVEXACT,PAVEMENT,STRIPWORKER,STRIPINC,ROADLOD,PREMISES,DESIGN,UISMOKE (12:42:45)
+run_gates: unknown gate id(s) in --only: ROADLOD
+##### master exit 2 (12:42:45)
