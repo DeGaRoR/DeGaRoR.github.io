@@ -1,0 +1,10 @@
+job: deform-tw2-browser-fix
+ref: 6c0519ecf6553cba6b515a5248f35a02175e69f6
+sha: 6c0519ecf6553cba6b515a5248f35a02175e69f6
+start: 2026-12-13T07:44:12Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  echo "Chromium for these gates: $(/usr/bin/google-chrome --version) - /usr/bin/google-chrome is a wrapper that runs $(readlink -f /opt/pw-browsers/chromium) (with --no-sandbox as root); CHROME=${CHROME:-unset}, CHROME_BIN=${CHROME_BIN:-unset}"
+  cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CARDS,DMGGLASS,DMGDETERMINISM,DMGCERTCOST
