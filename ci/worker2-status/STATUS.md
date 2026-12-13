@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 23:20Z
+# WORKER-2 status, 2026-12-13 23:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -41,7 +41,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
 - reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
 - deform-ws333-cards-card then -master (A0 REDS for Deform): CARDS --jobs=1 on 76b7d9967, then 35a52146d, queued 20:37Z after reds-28b-uismoke
-- a0-173-fc (A0 Assist, landing): FRAMECOST, CITYHOST, HOUSEWORKER (direct), each alone, branch dcdbcb465 then master 542b256e4; queue held; starts when pilot-needk-5 ends (~22:00Z)
+- a0-173-fc (A0 Assist): FRAMECOST + CITYHOST both sides done; HOUSEWORKER branch FAIL (3, the G844 ob:af_park1 rows; planes-fold-bs-2 overlapped its last 12 min, 1 OOM kill). HOUSEWORKER master ran on the WRONG ref (WORKER-2 reused wt-b2 for bs-2) and was stopped 23:20Z; re-run at 542b256e4 in wt-m5, alone, after bs-2 ends. Queue held till then; deform-bundle-keys starts after.
 - deform-bundle-keys (A0 REDS): cert_keys_run.sh 35a52146d bundle=b4a37fa35 from /workspace/ck, beside the queue, starts when a0-173-fc ends (that job asked to run alone)
 - deform-bundle-browser then -master (A0 REDS): 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
 
