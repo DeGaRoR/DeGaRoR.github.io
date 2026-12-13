@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-13 19:50Z
+# WORKER-2 status, 2026-12-13 20:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-ws330-browser-master**, started 19:25Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -51,7 +50,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| reds-ws330-browser-fix | 19:25 | end | CARDS PASS; DMGCERTCOST FAIL  FAIL 1. 24.1 s in node (ceiling 18 s; the uncut 27.0 s; the target ~5 s: 19.1 s over) - static 3.2, settle 2.9, drop 1.1, dropLevel 0.5, dropOne 0.6, drop473 0.8, taxiRough 10.2, ground 0.4, flown 0.8, flownElev 1.3, flownRud 0.6, flownElevF 1.6; DMGDETERMINISM NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; DMGGLASS PASS; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root) |
+| reds-ws330-browser-master | 20:13 | end | CARDS PASS; DMGCERTCOST FAIL  FAIL 1. 24.9 s in node (ceiling 18 s; the uncut 26.9 s; the target ~5 s: 19.9 s over) - static 2.7, settle 2.7, drop 1.0, dropLevel 0.5, dropOne 0.8, drop473 0.5, taxiRough 11.4, ground 0.7, flown 1.5, flownElev 1.3, flownRud 0.5, flownElevF 1.2; DMGDETERMINISM NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; DMGGLASS PASS; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root) |
+| reds-ws330-browser-fix | 19:25 | end |  |
 | reds-35a5-uismoke | 18:37 | end |  |
 | reds-28-uismoke | 18:36 | end |  |
 | a0-171-s | 18:36 | end | STRIPWORKER:; PAVEXACT:; STRIPINC:; FINISHED 2026-12-13T18:36:29Z; ADDED after the run: PAVEXACT and STRIPINC print a table / check lines, not ok/FAIL rows, so 'rows: 0' above means nothing was captured, not that nothing printed. Their whole output, both sides, and the diff (< master 35a52146d, > branch fb03a52e7): |
