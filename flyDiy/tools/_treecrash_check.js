@@ -46,6 +46,14 @@
 //      jodel/trunk0 19724 -> 17344 J; mount and cowl off unchanged (the user, 13 Nov: "more bending, less disintegrating")
 // Run: node tools/_treecrash_check.js [--ens N] [--write-ref]   (one final `GATE TREECRASH: PASS|FAIL`; the builds in
 // parallel child processes)
+//
+// THREE SHARDS (REDS 13 Dec, A0: the gate hit run_gates' 1800 s wall on the box AND in the cloud, on both sides of
+// Planes' fold and Deform's twist - 900-2054 s for the six builds 3 at once, then 218-434 s of ensembles: a timeout is
+// not a verdict). run_gates spawns it as `--shard=i/3` (tools/_shard.js); twelve heavy jobs dealt round-robin, every
+// shard calling take() in the same order: the six builds (keys in L.BUILDS order), then the six ensemble rows. Shard 0:
+// Cub, Cessna floats, cub/trunk0, jodel/trunk25; shard 1: Jodel, twin floatplane, cub/trunk25, metal/trunk0; shard 2:
+// metal Cessna, Super Petrel, jodel/trunk0, metal/trunk25. Every check prints once, in its shard; no check changed.
+// --write-ref runs unsharded (one file holds every row). Each build's own seconds are said with its name.
 'use strict';
 const path = require('path');
 const argv = process.argv.slice(2);
@@ -54,6 +62,7 @@ const argv = process.argv.slice(2);
 const PHYS = argv.includes('--physics');
 if (!PHYS) process.env.FLYDIY_CERT = '1';
 const L = require('./_treecrash_lib.js');
+const SH = require('./_shard.js');   // (REDS 13 Dec: three shards - the header)
 
 // ---- a child: one build's numbers, JSON on its last line ----
 if (argv[0] === '--build') {
@@ -114,19 +123,20 @@ const f2 = x => (x == null ? '-' : x.toFixed(2));
 const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.clsC + ', compression') + ')' : '-');
 (async () => {
   const { spawn } = require('child_process');
-  const keys = Object.keys(L.BUILDS), t0 = Date.now();
+  if (SH.S && argv.includes('--write-ref')) { console.error('--write-ref runs unsharded (the reference file holds every row)'); process.exit(2); }
+  const all = Object.keys(L.BUILDS), keys = all.filter(() => SH.take()), t0 = Date.now();   // heavy jobs 1-6: the builds
   const run = k => new Promise(res => {
-    const c = spawn(process.execPath, [__filename, '--build', k].concat(PHYS ? ['--physics'] : []), { stdio: ['ignore', 'pipe', 'pipe'] });
+    const c = spawn(process.execPath, [__filename, '--build', k].concat(PHYS ? ['--physics'] : []), { stdio: ['ignore', 'pipe', 'pipe'] }), tk = Date.now();
     let so = '', se = ''; c.stdout.on('data', d => { so += d; }); c.stderr.on('data', d => { se += d; });
-    c.on('close', () => { const l = so.split('\n').reverse().find(x => x.indexOf('RESULT ') === 0); res(l ? JSON.parse(l.slice(7)) : { key: k, err: se.slice(-800) }); });
+    c.on('close', () => { const l = so.split('\n').reverse().find(x => x.indexOf('RESULT ') === 0); const r = l ? JSON.parse(l.slice(7)) : { key: k, err: se.slice(-800) }; r.secs = (Date.now() - tk) / 1000; res(r); });
   });
   // at most 3 at once (each is one core)
   const R = {}; const q = keys.slice();
   await Promise.all([0, 1, 2].map(async () => { while (q.length) { const k = q.shift(); R[k] = await run(k); } }));
-  console.log('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + keys.length + ' builds; ' + (PHYS ? 'the members\' physics limits (--physics)' : 'the certificate\'s limits (DMG-D2a, 66_gen_cert.js)') + ')');
+  console.log('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + keys.length + (SH.S ? ' of ' + all.length : '') + ' builds' + SH.tag + '; ' + (PHYS ? 'the members\' physics limits (--physics)' : 'the certificate\'s limits (DMG-D2a, 66_gen_cert.js)') + ')');
   for (const k of keys) {
     const r = R[k], lab = L.BUILDS[k].label;
-    console.log(lab + ':');
+    console.log(lab + ' (' + r.secs.toFixed(0) + ' s):');
     if (r.err) { yes(false, 'the child ran: ' + r.err); continue; }
     console.log('1. the table');
     yes(r.table.noA === 0 && r.table.noMat === 0, r.table.n + ' members, every one with a section and a GEN_CRASH material (' + r.table.mats.join(', ') + ')');
@@ -182,6 +192,7 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
     const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tcens-')), te = Date.now();
     console.log('7. the 30 m/s crash as an ensemble of ' + N + ' (the start nudged by up to ' + L.ENS_AMP + ' m; a regression = the distribution moves, Mann-Whitney p < ' + L.ENS_P + ')');
     for (const k of ['cub', 'jodel', 'metal']) for (const id of ['trunk0', 'trunk25']) {
+      if (!SH.take()) continue;   // heavy jobs 7-12: the ensemble rows
       let E; try { E = await L.ensemble(k, id, { n: N, jobs: 3, certDir }); } catch (e) { yes(false, k + ' ' + id + ': the ensemble ran - ' + e.message); continue; }
       const tag = k + '/' + id, M = E.members;
       out.rows[tag] = { stats: E.stats, members: M.map(m => ({ seed: m.seed, hash: m.hash, broken: m.broken, pieces: m.pieces, work: +m.work.toFixed(1), mountOff: m.mountOff, cowlOff: m.cowlOff })) };
