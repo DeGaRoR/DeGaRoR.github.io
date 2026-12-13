@@ -1,0 +1,87 @@
+===== CMD 1/1 2026-12-13T18:37:27Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=DMGCERTCOST,DMGGLASS,DMGDETERMINISM,CARDS --verbose
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  FAIL 1. 24.1 s in node (ceiling 18 s; the uncut 27.0 s; the target ~5 s: 19.1 s over) - static 3.2, settle 2.9, drop 1.1, dropLevel 0.5, dropOne 0.6, drop473 0.8, taxiRough 10.2, ground 0.4, flown 0.8, flownElev 1.3, flownRud 0.6, flownElevF 1.6
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  FAIL 1. 39.5 s in node (ceiling 32 s; the uncut 59.4 s; the target ~5 s: 34.5 s over) - static 3.8, settle 5.5, drop 1.2, dropLevel 1.0, dropOne 1.1, drop473 1.3, taxiRough 17.9, ground 0.5, flown 2.3, flownElev 2.1, flownRud 1.0, flownElevF 1.7
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  FAIL 1. 49.2 s in node (ceiling 30 s; the uncut 71.5 s; the target ~5 s: 44.2 s over) - static 3.1, settle 4.9, drop 1.6, dropNoseUp 1.3, dropOne 1.9, drop473 1.6, taxiRough 24.4, ground 1.0, flown 1.8, flownElev 3.4, flownRud 1.9, flownElevF 2.3
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  FAIL 1. 76.9 s in node (ceiling 42 s; the uncut 126.4 s; the target ~5 s: 71.9 s over) - static 2.4, settle 11.6, drop 6.2, bow 4.3, dropStep 4.5, dropOne 5.0, dropDriftR 6.0, dropDriftL 5.9, drop473 5.0, wWeave 12.4, ground 0.9, flown 2.9, flownElev 3.6, flownRud 2.4, flownElevF 3.7
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  ok   1. 47.3 s in node (ceiling 48 s; the uncut 73.3 s; the target ~5 s: 42.3 s over) - static 7.6, settle 5.8, drop 3.4, bow 1.7, dropStep 2.6, dropOne 2.1, dropDriftR 2.9, dropDriftL 2.8, drop473 3.0, wWeave 7.0, ground 0.6, flown 2.7, flownElev 1.9, flownRud 1.2, flownElevF 2.0
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Super Petrel:
+  ok   1. 1789 frames stepped (budget 1790; the uncut certificate 3049)
+  FAIL 1. 147.4 s in node (ceiling 70 s; the uncut 208.0 s; the target ~5 s: 142.4 s over) - static 18.1, settle 18.2, drop 8.3, bow 4.2, dropStep 9.3, dropOne 9.8, dropDriftR 8.1, dropDriftL 9.2, drop473 6.9, wWeave 22.5, ground 6.5, flown 7.6, flownElev 7.5, flownRud 3.5, flownElevF 7.5
+  ok   2. the envelope against the uncut (computed): equal to the bit
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 7.2 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 17.3 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 2.2e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 10.2 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: FAIL
+(exit code 1)
+=== DMGGLASS ===
+GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, read from the crack sheet
+  ok   S       the source: the GLSL copy = GLSL_CRACK, the hook splices / calls / scatters, the uniforms (+ tCrack, uCrackMat), the manifest (+ crack_sheet.js), app.js (+ the sheet bound once it is in)
+  ok   U       the rules: thresholds, merge, never moved, MAX, pack; the mask off the sheet (reach, reveal 141 < 463 < 675 < 736 lit, star 0.15 -> 0.44 m, the core, a hairline, the far share, the glint, two looks, sheetOf)
+  ok   K       the sheets: crack_sheet.js is this bake (sig 7fa51e5aae47b33f), acrylic 388 KB, laminated 381 KB, each the bake byte for byte
+  ok   G       the mirror: GLSL_CRACK in WebGL2 (the acrylic sheet bound, mipmapped as the page does) vs crackJS on 40000 samples - |d| > 0.05 on 0 (0.00 %, under 0.5 %), worst 0.044; the crack where JS has it 2783 / 2785
+  ok   R       the page's material (the real aeroGlass, three r186): links; programs 1 -> 1 (the sheet bound) -> 1; the stand-in texel: a mark changes 0 px; the sheet bound, no mark: 0 px; a broken member's mark brightens 4516 px (>= 2000), darkens 0; a light one 1045 px; 5 cm off the plane 0 px changed, facing away 0, cleared 0
+  ok   B       from behind (the seat's side: a flown pane's triangles all face away from the cockpit eye): aeroGlass DoubleSide (2); no mark 0 px changed against the pane hidden (0: its back faces draw nothing); a broken member's mark brightens 4429 px (>= 1000), darkens 0
+  ok   N       smooth (no flat shading on a damaged part): the crack block and GLSL_CRACK write no normal (no normal =, geometryNormal, dFdx / dFdy, faceDirection); aeroGlass flatShading false; a curved pane (12 facets, its own smooth normals) under a light near the eye: steps at facet edges 0 unmarked, 0 with a mark (1946 px marked), against 6 with flatShading forced (the control, >= 6)
+  ok   T.cub   cub: panes drawnPane/pilotWindow/windshield, 1128 points, 55 members near; taxi 0 (0 events, 28.3 s); drop 0 (0 events, 5.6 s); fly0 4 [windshield 1, windshield 1, pilotWindow 1, pilotWindow 1] (84 events, 16.2 s); fly25 4 [windshield 1, pilotWindow 1, pilotWindow 1, drawnPane 1] (48 events, 13.7 s); fly0 again the same
+         reported: noseover 0 (22 events, 12.8 s); drop6 2 [pilotWindow 0.178, pilotWindow 0.169] (19 events, 11.1 s); stump 0 (56 events, 12.4 s)
+  ok   T.jodel jodel: panes pilotWindow/windshield, 1152 points, 35 members near; taxi 0 (0 events, 58.4 s); drop 0 (0 events, 12.6 s); fly0 4 [windshield 1, windshield 1, windshield 1, windshield 1] (62 events, 24.8 s); fly25 1 [pilotWindow 0.265] (35 events, 22.5 s); fly0 again the same
+         reported: noseover 0 (19 events, 23.0 s); drop6 0 (8 events, 22.1 s); stump 0 (7 events, 23.7 s)
+  ok   T.metal metal: panes drawnPane/windshield, 3222 points, 50 members near; taxi 0 (0 events, 68.1 s); drop 0 (0 events, 15.6 s); fly0 4 [windshield 1, windshield 1, drawnPane 1, drawnPane 1] (48 events, 33.1 s); fly25 4 [windshield 1, windshield 0.165, windshield 0.157, drawnPane 0.157] (81 events, 27.8 s); fly0 again the same
+         reported: noseover 0 (1 events, 35.5 s); drop6 0 (9 events, 27.3 s); stump 0 (15 events, 28.7 s)
+DMGGLASS wall: 280 s
+GATE DMGGLASS: PASS
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 b96ccd46c022890b)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan 5d631ec069910e23677e5e86, ignition 5d631ec069910e23677e5e86
+  ok    metal: the certificate under turbofan a3280b503fbd3de17887fc36, ignition a3280b503fbd3de17887fc36
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+
+──────── summary ────────
+DMGCERTCOST FAIL   787.2 s
+DMGGLASS  PASS   280.0 s
+DMGDETERMINISM FAIL  1800.1 s
+CARDS     PASS     3.9 s
+total           2871.2 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-13T19:25:18Z
