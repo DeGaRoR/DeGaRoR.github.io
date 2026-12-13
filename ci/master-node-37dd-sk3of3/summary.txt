@@ -32,12 +32,12 @@ CONTACT FAIL (GATE CONTACT: FAIL)
     FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (57 of 172994 <= 20)
     FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
 COOL PASS
-COVERBOOT NO VERDICT (no GATE line in log: still running)
-COWL NO VERDICT (no GATE line in log: still running)
-CREWSYM NO VERDICT (no GATE line in log: still running)
-DASH NO VERDICT (no GATE line in log: still running)
-DEPOSITCOST NO VERDICT (no GATE line in log: still running)
-DESIGN NO VERDICT (no GATE line in log: still running)
+COVERBOOT PASS
+COWL PASS
+CREWSYM PASS
+DASH PASS
+DEPOSITCOST PASS
+DESIGN PASS
 DESTTO NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 0 GATE line(s): -
 DMGCOMPOSITE PASS
 DMGDRIVE PASS
@@ -47,15 +47,17 @@ DMGINTEGRITY PASS
 DMGNOSE PASS
 DMGPAGEW FAIL (GATE DMGPAGEW: FAIL)
     FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
-DMGSCAR NO VERDICT (no GATE line in log: still running)
+DMGSCAR FAIL (GATE DMGSCAR: FAIL (2 of 111))
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 DMGSKIN PASS
 DMGUPLOAD NO VERDICT (ETIMEDOUT/killed: [spawn error] ETIMEDOUT after 1800000 ms); 0 GATE line(s): -
 DMGWRECK PASS
-DRAGROWS NO VERDICT (no GATE line in log: still running)
-DUST NO VERDICT (no GATE line in log: still running)
-ELEC NO VERDICT (no GATE line in log: still running)
+DRAGROWS PASS
+DUST PASS
+ELEC PASS
 ENGCONFIG NO VERDICT (no GATE line in log: still running)
-ENGINE NO VERDICT (no GATE line in log: still running)
+ENGINE PASS
 ENGMESH PENDING (not run yet)
 FARSLOTS PENDING (not run yet)
 FIT PENDING (not run yet)
