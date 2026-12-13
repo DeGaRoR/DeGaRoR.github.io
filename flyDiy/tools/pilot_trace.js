@@ -21,6 +21,8 @@
 // --day-wind kts,deg[,gust[,breeze]] (G700: a day's wind spec, as the page's weather card sets it) ·
 // --oat C · --qnh Pa · --style cautious|normal|brisk · --drawn-tail (the
 // headless tail build, as GATE ARCHETYPES flies it) · --max S (the clock) ·
+// --stand (start on the site's stand and taxi out; WITHOUT it a field with a stand starts its ROLL from that stand) ·
+// --taxi-in (after the landing, taxi back to the destination's stand as the game does at the aeroplane's own field) ·
 // --csv [file] (the 0.1 s trace: t, phase, agl, aglT, V, vs, pitch, bank, e,
 // xt, s, thr, de, dr, flap, offtrack, above, rem, onG, x, z) · --json file ·
 // --quiet (the JSON line only).
@@ -168,11 +170,21 @@ function runTrace(o) {
   const site = o.stand && typeof C.siteOf === 'function' ? C.siteOf(from.id) : null;
   if (site && site.stand) { if (typeof sim.stance === 'function') sim.stance(); C.placeAtStand(sim, from, site.stand); }
   else if (from.id !== 'HOME' || o.world) C.placeAtAerodrome(sim, from);
+  // AFB39 (10 Dec): --taxi-in stands where the GAME stands (app.js applyRoute, G700: the wheels seated on their ground), the toe
+  // brakes held while it settles. Without it Pacific's stand (3.7 % down, its declared height 22 cm up) dropped the C172 onto its
+  // own propeller: the engine stopped before the first metre. The older --stand runs keep their datum
+  const seatTI = !!(o.taxiIn && site && site.stand && typeof C.seatOnGround === 'function');
+  if (seatTI) { C.seatOnGround(sim, (x, z) => world.terrainH(x, z), def.refs); sim.ctl.brake = 1; }
   for (let i = 0; i < 600; i++) sim.step(1 / 60);
+  if (seatTI) sim.ctl.brake = 0;
   // the machine sheet (P0.4): the shakedown handed lazily (2 s, once), the ladder flag on request
   let shk = null;
   // G2085 (PILOT-PERSONA): --profile <name | JSON> - the personality the pilot flies (43 PILOT_PROFILES; 'expert' = none)
   const ap = C.makePilot(sim, def, world, { style: o.style || 'normal', profile: o.profile || undefined, seed: o.seed, shakedown: () => shk || (shk = C.genShakedown(def, { corners: false })) });
+  // AFB39 (10 Dec): the way back too - the game's own switch (app.js arriveSet: the field's own stand), before departFrom as there
+  const siteTo = o.taxiIn && typeof C.siteOf === 'function' ? C.siteOf(to.id) : null;
+  if (o.taxiIn && !(siteTo && siteTo.stand)) throw new Error('--taxi-in: ' + to.id + ' has no stand');
+  if (siteTo) ap.setArriveSite(to.id, null, null);
   if (site && site.stand) { ap.setRoute(from, to); ap.departFrom(from, to, site); }
   else if (from !== to || from.id !== 'HOME' || o.world) ap.setRoute(from, to);
   const A = def.params.ap, G = def.params.gen;
@@ -359,6 +371,8 @@ function runTrace(o) {
       signedP50: r1n(pctl(a.signed, 0.5)), flapT: a.fin.flapT ?? null, end: a.end })),
     track: { xtRms: PX.xt.length ? r1(rms(PX.xt)) : null, n: PX.xt.length },   // G2085: the circuit's cross-track rms on the straights (m)
     bounces: PX.td, pitchMax: r1(PX.pitchMax),
+    // AFB39: --taxi-in - where it stopped against the stand (m, the CG's), and whether the pilot took the way in at all
+    taxiIn: siteTo ? { went: rep.verdicts.some(x => x.code === 'taxi-in'), off: ap._m ? r1(Math.hypot(ap._m.x - siteTo.stand.x, ap._m.z - siteTo.stand.z)) : null } : null,
     // G2460 (PERSONA-2): the stabilised approach (43 PILOT_STAB) - the gate's height, the finals judged, the go-arounds
     // it called, the unstable final landed once committed (its reason) and the worst of each criterion as a fraction of
     // its limit (1 = on the limit: the margin the expert keeps)
@@ -409,6 +423,7 @@ function parseArgs(argv) {
     else if (a === '--core') o.core = nx();
     else if (a === '--world') o.world = nx();       // G434: an island (its premises composed)
     else if (a === '--stand') o.stand = true;       // G434: start on the site's stand, taxi out
+    else if (a === '--taxi-in') o.taxiIn = true;    // AFB39: and back to the destination's stand
     else if (a === '--drawn-tail') o.drawnTail = true;
     else if (a === '--csv') o.csv = (argv[i + 1] && !argv[i + 1].startsWith('--')) ? nx() : true;
     else if (a === '--json') o.json = nx();
@@ -444,6 +459,7 @@ if (require.main === module) {
     if (out.activity) console.log('  control reversals /min (da dr de): ' + Object.entries(out.activity).map(([g, a]) => g + ' ' + a.da + ' ' + a.dr + ' ' + a.de).join(' · '));
     if (out.rollout) console.log('  rollout: max heading ' + out.rollout.maxE + ' deg, ' + out.rollout.zeroX + ' reversals, rudder ' + out.rollout.maxDr + ' · ' + out.rollout.xtEnd + ' m off at the stop');
     if (out.stab) console.log('  stabilised approach: gate ' + out.stab.gateH + ' m, ' + out.stab.finals + ' final' + (out.stab.finals === 1 ? '' : 's') + ' judged, ' + out.stab.ga + ' go-around' + (out.stab.ga === 1 ? '' : 's') + (out.stab.committed ? ', COMMITTED UNSTABLE (' + out.stab.committed + ')' : '') + (out.stab.tolerated ? ', TOLERATED UNSTABLE (' + out.stab.tolerated + ')' : '') + ' · worst / limit ' + Object.entries(out.stab.worst).map(([k, v]) => k + ' ' + v).join(' '));
+    if (out.taxiIn) console.log('  taxi in: ' + (out.taxiIn.went ? 'stopped ' + out.taxiIn.off + ' m from the stand' : 'NOT TAKEN, ' + out.taxiIn.off + ' m from the stand'));
     for (const v of out.verdicts) console.log('  ! ' + v);
     console.log('  ' + out.outcome + ' at ' + out.t + ' s (' + out.wall + ' s wall)');
   }

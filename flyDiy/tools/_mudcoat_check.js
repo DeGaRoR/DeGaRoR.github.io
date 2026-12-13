@@ -175,6 +175,23 @@ function liveTerm(W, o) {
       'F the page throws the live pool at the grid, films it, writes the rain');
     yes(/if \(GDX\.parkT > 0\.5 \|\| GDX\.mudT > 1\.5\)/.test(a) && /if \(t === 'laptop' \|\| t === 'potato' \|\| t === 'phone'\) return 0;/.test(a),
       'F the grid is made parked (or after 1.5 s on mud), on retro and gamer only');
+    // THE SHED WASHES IT (the user, 10 Dec): the page's own gdUpload, gdWipe and gdFrame's head, run on a small plate
+    const cut = (from, to) => { const i = a.indexOf(from), j = i < 0 ? -1 : a.indexOf(to, i); return j < 0 ? null : a.slice(i, j); };
+    const wipe = cut('  function gdWipe() {', '  // the dirty box smoothed'), up = cut('  function gdUpload() {', '  function gdFrame(dt) {'), head = cut('  function gdFrame(dt) {', '    const v = sim.cgVel');
+    if (!wipe || !up || !head) yes(false, 'F the shed washes the aeroplane: gdWipe, gdUpload and gdFrame are where the page had them');
+    else {
+      const G = GD.make([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0], null, { h: 0.1 });
+      const P = new Function('GROUND_DEPOSIT', 'G', `let inGarage = false, sim = {}, def = {}, mudCoat = 0.7;
+        const GDX = { G, key: def, lit: null, ver: -1, rainW: 0.5, bMud: new Uint8Array(G.N * 4), bFw: new Uint8Array(G.N * 2), tMud: {}, tFw: {}, shed: false };
+        const U = { uGdDim: { value: { w: 2 } } }, gdU = () => U, gdDispose = () => { throw new Error('the grid was thrown away'); };
+        ${wipe}${up}${head} }
+        return { GDX, up: gdUpload, frame: g => { inGarage = g; gdFrame(1 / 60); }, coat: () => mudCoat };`)(GD, G);
+      const bytes = () => P.GDX.bMud.reduce((s, x) => s + x, 0) + P.GDX.bFw.reduce((s, x) => s + x, 0);
+      const soil = () => { for (let c = 0; c < G.N; c++) if (G.occ[c] === 1) { GD.deposit(G, c, 0, 0, 1, 0.5, 0); break; } };
+      soil(); P.up(); const b0 = bytes(); P.frame(false); const b1 = bytes(); P.frame(true); const b2 = bytes(), c2 = P.coat();
+      P.frame(false); soil(); P.up(); const b3 = bytes(); P.frame(true); const b4 = bytes();
+      yes(b0 > 0 && b1 === b0 && b2 === 0 && c2 === 0 && P.GDX.rainW === 0 && b3 > 0 && b4 === 0 && GD.total(G) === 0, 'F the shed washes the aeroplane, at every visit; a frame of flight does not', [b0, b1, b2, c2, b3, b4].join(' '));
+    }
   }
   return fail;
 }
@@ -196,6 +213,8 @@ if (SELF) {
   doctor('the bake freezes the term', () => {}, { src, fbSrc: fb.replace("sh.fragmentShader = '#define GD_OFF\\nuniform float uFbOut;", "sh.fragmentShader = 'uniform float uFbOut;") });
   doctor('the grid misses the parked meshes', () => {}, { src: src.replace('gat = FBk ? FBk(() => gdGather(U)) : gdGather(U);', 'gat = gdGather(U);') });
   doctor('the scuff keeps the term', () => {}, { src, scuffSrc: fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'skin_scuff.js'), 'utf8').replace('#define GD_OFF 1', '') });
+  doctor('the shed keeps the mud', () => {}, { src: src.replace('mudCoat = 0; GDX.rainW = 0; gdWipe(); }', 'mudCoat = 0; GDX.rainW = 0; }') });
+  doctor('the shed washes once only', () => {}, { src: src.replace('    GDX.shed = false;', '') });
   doctor('both muds drawn', () => {}, { src: src.replace('AEROWX.aeroWxSetMud(THREE, GDX.G ? 0 : mudCoat);', 'AEROWX.aeroWxSetMud(THREE, mudCoat);') });
   console.log('GATE MUDCOAT selftest: ' + (bad.length ? 'FAIL (' + bad.join(', ') + ' stayed green)' : 'PASS (every doctored law went red)'));
   process.exit(bad.length ? 1 : 0);

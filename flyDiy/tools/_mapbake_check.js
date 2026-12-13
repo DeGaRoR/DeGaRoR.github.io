@@ -115,7 +115,9 @@ function infraCheck(proj, rec, O, C) {
   // (SCENERY-SHIP-23, 30 Nov: 76 -> 78 KB raw, 20.5 -> 21 KB gzipped, re-pinned by name for the user's content - their Jolene AFB
   //  (23) save's three roads r48-r50, eight sites s44-s51 and six strips bring it to 77.3 / 20.9 KB; its AFB (24) export - w15, roads r51-r55,
   //  sites s49 / s52-s57 - to 82.4 / 22.2 KB: 83 / 22.5; its AFB (30) export merged on (24) - four strips, r56, six sites - 83.0 / 22.3 KB: 84 / 23)
-  ok(raw <= 84 * 1024 && gz <= 23 * 1024, 'its budget: ' + (raw / 1024).toFixed(1) + ' KB raw <= 84 KB, ' + (gz / 1024).toFixed(1) + ' KB gzipped <= 23 KB (sha8 ' + require('./_media_lib.js').sha8(Buffer.from(JSON.stringify(I))) + ')');
+  // (AFB39, 10 Dec, A0: 84 -> 86 KB raw, measured 85.3; gzipped unchanged, 23.0 of 23 - the user's rev 39 adds 4 strips, their roads and
+  //  sites: the content grew, the format didn't)
+  ok(raw <= 86 * 1024 && gz <= 23 * 1024, 'its budget: ' + (raw / 1024).toFixed(1) + ' KB raw <= 86 KB, ' + (gz / 1024).toFixed(1) + ' KB gzipped <= 23 KB (sha8 ' + require('./_media_lib.js').sha8(Buffer.from(JSON.stringify(I))) + ')');
   return W;
 }
 
@@ -144,13 +146,15 @@ function check(o) {
       rc.per[a.id] + ' px for ' + expect.toFixed(1) + ' px of true area');
   }
   // (G3014: the user's rev 26 / 27 strips w5, w6, w7 shipped - eleven; G3020 rev 28: w4 strip 9, w8 strip 13 - thirteen)
-  ok(proj.aerodromes.length === 28, 'the 28 runways are in the projection (' + proj.aerodromes.map(a => a.id).join(', ') + ')');   // (CABIN-LAKE: + cb_sea; OBSERVATORY-SITE: + mt_strip; AFB-0220: + xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
+  // (the user's Jolene AFB (39) save, 5 Dec, landed at their word 6 Dec: + w20 Pacific Airfield, w21 its gravel, w22 Long Lake, w23 Glider Field - 28 -> 32)
+  ok(proj.aerodromes.length === 32, 'the 32 runways are in the projection (' + proj.aerodromes.map(a => a.id).join(', ') + ')');   // (CABIN-LAKE: + cb_sea; OBSERVATORY-SITE: + mt_strip; AFB-0220: + xw_rough; SCENERY-SHIP-23, the user's Jolene AFB (23) save 30 Nov: + w9-w14; the user's AFB (24) export: + w15; the user's AFB (30) export, merged on (24): + w16-w19)
 
   console.log('THE BUDGET');
   ok(png.length <= 2 * 1024 * 1024, 'the picture ' + (png.length / 1024).toFixed(0) + ' KB <= 2048 KB');
   // (AFB-0220-B3, DIRT-STRIP integrating, A0 17 Nov: 96 -> 100 KB - the merged island's projection 96.2 KB: 02/20's 17th runway and its
   //  dressing, SKYLINE-RESORT's footpaths and resort, the vegetation rail together; a named growth for A0's ruling, as G3014's was)
-  ok(projBuf.length <= 110 * 1024, 'the projection ' + (projBuf.length / 1024).toFixed(1) + ' KB <= 110 KB');   // (G3014: 64 -> 96 KB, the user's accepted growth - see its budget above; AFB-0220-B3: 100; SCENERY-SHIP-23: 102 - the user's AFB (23) save, six strips + their roads and sites: 101.3 KB; its AFB (24) export, w15 + its roads and sites: 107.5 KB - 108; its AFB (30) export merged on (24), w16-w19 + r56 + six sites: 109.7 KB - 110)
+  // (AFB39, 10 Dec, A0: 110 -> 115 KB, measured 113.8 - the same 4 strips, their roads and sites)
+  ok(projBuf.length <= 115 * 1024, 'the projection ' + (projBuf.length / 1024).toFixed(1) + ' KB <= 115 KB');   // (G3014: 64 -> 96 KB, the user's accepted growth - see its budget above; AFB-0220-B3: 100; SCENERY-SHIP-23: 102 - the user's AFB (23) save, six strips + their roads and sites: 101.3 KB; its AFB (24) export, w15 + its roads and sites: 107.5 KB - 108; its AFB (30) export merged on (24), w16-w19 + r56 + six sites: 109.7 KB - 110)
   ok(img.w <= 4096 && img.h <= 4096 && img.w * img.h * 4 <= 32 * 1024 * 1024, 'phone-safe: ' + img.w + ' x ' + img.h + ' px, ' + (img.w * img.h * 4 / 1048576).toFixed(1) + ' MB decoded');
   ok(files.length === 3 && files.includes(path.basename(pack.img)) && files.includes(path.basename(pack.proj)) && pack.art && files.includes(path.basename(pack.art.img)),
     'media/map/ holds the three files the pack names (' + files.join(', ') + ')');
