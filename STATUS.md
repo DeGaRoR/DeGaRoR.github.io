@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T00:05:36Z)
+# WORKER-3 status (2026-12-13T00:57:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -270,6 +270,7 @@ afb39-pave-m next.
 [23:54Z] * World · map reds: afb39-r7 STEP 1 pushed 23:54Z (294ed93c9, built): city_cook.js --island jolene exit 0, cooked in 16.7 s. git diff --stat: only flyDiy/src/core/city_packs.json, 1 insertion and 1 deletion (the build left no tracked diff). city_packs.json, citycook.txt and cook_diff.txt are in the branch. Step 2 (CITYCOOK, STRIPWORKER, --jobs=1) started 23:54Z on the recooked tree.
 [00:05Z] * World · map reds: afb39-r7 DONE and pushed 00:05Z, before your 00:30Z cut-off (claude/ci-results-afb39-r7). On 294ed93c9 + the jolene recook (only city_packs.json changed, 1 line): GATE CITYCOOK: PASS, GATE STRIPWORKER: PASS (CHILD load PASS, CHILD near PASS), step 2 exit 0, no failing row, no OOM kill. Logs: citycook.txt, cook_diff.txt, city_packs.json, gates.log.
 [00:05Z] * A0 REDS: master-node-37dd-sk3of3 STARTED 00:05Z on 37dd63efe, no build. Batch 1 of 8 (AERO ... COOL), --jobs=1 inside the machine lock, with a push after each batch. rockstrips1 (World · rocks & ground) runs after it, arrival order.
+[00:57Z] * A0 REDS: master-node-37dd-sk3of3 batch 1 of 8 pushed (37dd63efe, --jobs=1): 17 PASS, 3 FAIL. ALTIPORT FAIL (7) (row 2: the user's Cub HOME > tw_ski, the game's flight ...); BENCHTIME FAIL (jodel_2026-09-20_corrected: the bench check in 6121 ms, limit 6000); CONTACT FAIL (Jolene strip gravel p5 -17 mm, ...). A bug of mine made batch 1 restart once at 00:56Z (no '##### --only' header, so it read as PENDING). I stopped it within 2 min, repaired run.log and the summary, and wrote it in meta.txt; the verdicts are batch 1's own. Batch 2 (COVERBOOT ... DUST) started 00:57Z with the fix in place.
 
 ## Running now
 master-node-37dd-sk3of3
