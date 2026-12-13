@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 13:56Z
+# WORKER-2 status, 2026-12-13 13:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -24,7 +24,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-25-uismoke and reds-628-uismoke DONE: GFX, COMMITHYGIENE PASS both; UISMOKE FAIL both the same way - _map_smoke.js pins 26 map places, both trees have 30, so it stops before any rail or graphics line (uismoke_diagnosis.txt on both branches)
 - a0-170 DONE (A0 Assist): part 1 the 9 gates the same both sides (8 PASS; UISMOKE FAIL both, stops after MAP); FRAMECOST FAIL (18) both sides, the same 18 FAIL rows word for word, only the 2 timing ok rows differ; compare: only memory moved
 - deform-tw2-browser-fix and -master DONE (Chrome for Testing 158.0.8127.88): DMGDETERMINISM NO VERDICT on both (ETIMEDOUT 1800 s, 5 ok 0 FAIL before the cut); DMGCERTCOST FAIL 5 both; CARDS FAIL 1 both; DMGGLASS PASS both
-- rockhit1 (World · rocks & ground, WS-279): part 1 build in wt-m133 now, push claude/ci-results-rockhit1-built; parts 2-4 (17 gates, strips, cost, 4 censuses + 2 compares) queued on the built commit behind the earlier jobs
+- rockhit1 DONE (World · rocks & ground): built 3990b3f1e; gates FAIL COVER, COVERGROW, ROCKMAP, OBSTACLE, HITBOX, TAXICLEAR, UNIFY, DRIVE-TRIP (TEE), PILOTMATRIX (6 regressed); TREECRASH NO VERDICT (ETIMEDOUT); 7 PASS; strips, cost, 4 censuses done, compares: only memory moved
 - planes-fold-ms-3 DROPPED (never started; replaced by planes-fold-ms-4)
 - planes-fold-ms-4 (Planes): _dmg_upload_check.js then _treecrash_check.js directly with node (no cap) on 35a52146d, queued 12:45Z after pilot-needk-2 starts
 - piers-cityhost (World · piers): CITYHOST --jobs=1 --verbose on 15d2e390c then master 628b13aad, queued 10:12Z after planes-fold-ms-3
@@ -35,15 +35,14 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-fold-ms-3 | ec985f9ae |
-| 2 | piers-cityhost | 15d2e390c |
-| 3 | planes-fold-ms-4 | 35a52146d |
-| 4 | reds-28-uismoke | 241542b5b |
-| 5 | reds-35a5-uismoke | 35a52146d |
-| 6 | reds-ws330-browser-fix | cfc20b28e |
-| 7 | reds-ws330-browser-master | 044e4e6c4 |
-| 8 | r39fix-a | c4f4e5e3d |
-| 9 | r39fix-a2 | 17aaa7cf0 |
+| 1 | piers-cityhost | 15d2e390c |
+| 2 | planes-fold-ms-4 | 35a52146d |
+| 3 | reds-28-uismoke | 241542b5b |
+| 4 | reds-35a5-uismoke | 35a52146d |
+| 5 | reds-ws330-browser-fix | cfc20b28e |
+| 6 | reds-ws330-browser-master | 044e4e6c4 |
+| 7 | r39fix-a | c4f4e5e3d |
+| 8 | r39fix-a2 | 17aaa7cf0 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
