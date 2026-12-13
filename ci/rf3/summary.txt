@@ -1,5 +1,7 @@
 rf3: part 1 on 60d52b303 (claude/runway-fast-3w, built), part 2 on master 628b13aad (no build either side)
 part 1 exit: 1 (10:27:34)
+part 2 worktree /workspace/wt-rf3m at 628b13aad
+part 2 exit: 1 (11:00:36)
 
 GATE lines:
 GATE WORLDRENDER: PASS   [part 1]
@@ -13,3 +15,41 @@ GATE COMMITHYGIENE: PASS   [part 1]
 GATE PREMISES: PASS   [part 1]
 GATE PAVEMENT: PASS   [part 1]
 GATE BUILT: PASS   [part 1]
+GATE WORLDRENDER: PASS   [part 2]
+GATE GFX: PASS   [part 2]
+GATE FRAMECOST: FAIL (18)   [part 2]
+GATE PAVEXACT: PASS   [part 2]
+GATE STRIPWORKER: PASS   [part 2]
+GATE STRIPINC: PASS   [part 2]
+GATE COMMITHYGIENE: PASS   [part 2]
+GATE PREMISES: PASS   [part 2]
+GATE PAVEMENT: PASS   [part 2]
+GATE BUILT: PASS   [part 2]
+
+FAIL rows by check name (numbers masked):
+== FRAMECOST: branch 'GATE FRAMECOST: FAIL (18)' / master 'GATE FRAMECOST: FAIL (18)'
+  branch only:
+  master only:
+  same check:
+    = FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    = FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    = FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    = FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    = FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    = FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    = FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    = FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    = FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    = FAIL cessna taxi/tris.main rose 22040785 -> 25387990 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    = FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    = FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    = FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    = FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    = FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    = FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    = FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    = FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+== ROADLOD: branch 'GATE ROADLOD: PASS' / master 'not on master'
+  branch only:
+  master only:
+  same check:
