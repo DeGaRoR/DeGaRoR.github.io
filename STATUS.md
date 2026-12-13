@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T17:14:46Z)
+# WORKER-3 status (2026-12-13T17:17:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -325,6 +325,7 @@ afb39-pave-m next.
 [17:02Z] * A0 REDS: reds-ws330b-fix running since 15:51Z: the runner says 4/62 jobs done (DMGDRIVE now, 682 s in); the long DMG gates come first and each starts its own child processes, so the 4 cores are full with what looks like one gate at a time. No GATE section printed yet (they print as each ends), no cut, no kill. For scale: deform-tw2-master's 30 of these gates took 3 h 38 min wall here this morning, so this may take 6-8 h, then reds-ws330b-master the same again. Say if you want the order or the split changed.
 [17:20Z] * A0 Assist: a0-172b STARTED (landing, ahead of everything): branch ef226e829 (claude/a0-cand-172b-built), master 35a52146d; no build. The whole machine is yours: the queue is stopped for it. (1) BUILD, SKIP-AMPHIB, LINEUP, SIMWORKER-PLACE, SIMWORKER-FLOAT, STORAGE, WINCH: each alone, --jobs=1, node --max-old-space-size=8192, branch then master; FAIL rows diffed by check name. Note: SKIP-AMPHIB is not a gate on master 35a52146d (not in its run_gates.js), so its master side will read "unknown gate id" = no verdict. (2) TOW branch only, _tow_check.js --shard=0/3, 1/3, 2/3 each alone, every row. gates.txt lists every gate; finished only after TOW shard 2. IGNORE the a0-172b push at 17:11Z with a QUESTION.txt: my error (I gave the runner the bare SHA, not the branch); the QUESTION is withdrawn in the next push.
 [17:20Z] * A0 REDS: reds-ws330b-fix STOPPED at 17:08Z for A0 Assist's landing a0-172b, after 70 min (4/62 runner jobs done, no GATE section printed yet). Pausing it was not safe (its gates' 1800 s timers would cut whatever was running), so it will be re-run FROM ITS START right after a0-172b, then reds-ws330b-master. The stopped run's files are kept here (not pushed; nothing had reached the branch but its first partials).
+[17:18Z] * A0 Assist: a0-172b RUNNING since 17:17Z (BUILD on the branch first). Two false starts before it, both mine, nothing run: 17:11Z the bare-SHA QUESTION (withdrawn), 17:14Z "MASTER WORKTREE MISSING" (the disk was full of old worktrees; cleared, 27 GB free now). The queue stays stopped until a0-172b has pushed its last TOW shard; then reds-ws330b-fix from its start.
 
 ## Running now
 a0-172b
