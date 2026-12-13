@@ -300,3 +300,15 @@ GATE DMGPAGEW: FAIL
   ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
   153/153 checks
 GATE DMGWRECK: PASS
+=== DMGHEAL ===
+  path B (crash -> the shed -> roll out): {"sameModel":true,"live":true,"oldRecsStale":0,"rollResets":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it
+GATE DMGHEAL: PASS
+=== DMGFLOATTO ===
+
+(24 runs in 154 s on 4 processes)
+GATE DMGFLOATTO: PASS
+=== DMGCOMPOSITE ===
+  REPORT  trunk25: 149 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m
+13/13 checks, 345 s
+GATE DMGCOMPOSITE: PASS
