@@ -56,6 +56,43 @@ GATE DRAGROWS: PASS
 GATE DEPOSITCOST: PASS
 GATE COVERBOOT: PASS
 GATE DASH: PASS
+=== CMD 2026-12-13T03:42:39Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=DUST,ELEC,ENGCONFIG,ENGINE,ENGMESH,FARSLOTS,FIT,FLEET,FLIGHTQ,FLOATKIT,FLOATSCLASSIC,FMIST,FRAMES,GARAGEBUGS,GARAGERES,GE,GEN,GEOPARITY,GLIDE,GRASSSIDES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+=== CMD 2026-12-13T04:44:11Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=DUST,ELEC,ENGCONFIG,ENGINE,ENGMESH,FARSLOTS,FIT,FLEET,FLIGHTQ,FLOATKIT,FLOATSCLASSIC,FMIST,FRAMES,GARAGEBUGS,GARAGERES,GE,GEN,GEOPARITY,GLIDE,GRASSSIDES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+GATE FMIST: PASS
+GATE FARSLOTS: PASS
+GATE GE: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+GATE FLIGHTQ: FAIL (1)
+GATE GARAGERES: PASS
+GATE GRASSSIDES: PASS
+GATE GARAGEBUGS: PASS
+GATE FIT: PASS
+FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+GATE FRAMES: FAIL (1)
+GATE ENGMESH: PASS
+GATE GEOPARITY: PASS
+GATE ENGINE: PASS
+GATE FLOATKIT: PASS
+GATE FLEET: PASS
+GATE DUST: PASS
+GATE FLOATSCLASSIC: PASS
+GATE ELEC: PASS
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
 
 # parsed table (ID STATUS | first failing line)
 AA PASS
@@ -98,6 +135,28 @@ DRAGROWS PASS
 DEPOSITCOST PASS
 COVERBOOT PASS
 DASH PASS
+FMIST PASS
+FARSLOTS PASS
+GE PASS
+GEN PASS
+GLIDE PASS
+FLIGHTQ FAIL (1) | FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+GARAGERES PASS
+GRASSSIDES PASS
+GARAGEBUGS PASS
+FIT PASS
+FRAMES FAIL (1) | FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+ENGMESH PASS
+GEOPARITY PASS
+ENGINE PASS
+FLOATKIT PASS
+FLEET PASS
+DUST PASS
+FLOATSCLASSIC PASS
+ELEC PASS
+ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-12T21:59:31Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-13T03:42:39Z
 BATTERY: FAIL — never deliver red.
