@@ -321925,3 +321925,10 @@ PROVED on the page (cloud garage-tip-row-3, tools/_tiprow_proof.js): a fresh Cub
 NEW GATE TIPROW (core, about 1 min): 11 wide-tip files both ways, every wider row hashed in full, the lapses, and the career's save. Red on master by construction (no certTipKeys).
 GATES (cloud garage-tip-row-4, 84e147908): BENCH, BUILD, BUILT, CERTGATES, COMMITHYGIENE, JOIN, PROCURE, TIPROW, WINGROWS green.
 OPEN, NOT THE TIP: a pusherLight (row 21) reload moves its key "the engine or the propeller changed" (87529b30 -> 998fe71f); whether master does it too is not yet known. NEXT: WS-274 step 2 (the key clean-up proposal), after the logs.
+
+## HOTFIX 169 (13 Dec 2026): THE ARCHAEOPTERYX WING AND TOW, THE REDS-24 PINS, THE CLIFF PICTURES, THE TIP ROW
+ON master 628b13aad (hotfix 168). Built f1af65518, build id the same as the cloud's.
+IN: planes-archaeo-2 fe67bd7eb (Planes; contains -1 whole: the wing wgDx 0.50 -> 0.30 and the tow; supersedes -1); reds-24-1 993f86294 (REDS, 4 gate files, no check weakened); h166-reds-1 f6c46ff62 (A0: MEDIA covers trees.js's cliff jpgs, SKINMAT allows C18's 'balanced' term); tip-row-1 0a92fbefb (Garage WS-274 step 1, certTipKeys; NEW GATE TIPROW). 90_node_exports.js: one module.exports line, both sides' names kept (genTailEnv and certTipKeys).
+GATES (cloud a0-169, WORKER-1): BUILD, JOIN, BENCH, CERTGATES, PROCURE, TIPROW, WINGROWS, MEDIA, SKINMAT, SKIN, STRIPWORKER, WETFX-PAGE, IMPHOLD, CARDS, ULTRALIGHT, PLANELISTS, PLANEFICHE, TRAILER, WINCH green; box BUILT + COMMITHYGIENE green on f1af65518 and on the final tree.
+REDS, by name against master 628b13aad in the same job: DRIVE-TRIP TEE (r58 onto r59, Pacific; on master since 168, map reds own it), BETA (rows 50 106 107 111 pictures older than their build file; on master too). TOW: ALTIPORT red only (expected, known); CIRCUIT archaeopteryx GREEN (red on master: released at 95 m, capsized), PERF and PAGE green. Master's TOW run hit the runner's 1800 s timer on ALTIPORT (the old behaviour this hotfix removes).
+OPENORDER (a0-169-oo2, 4 shards direct): rows 8 9 21 53 54 85 104 107 = hotfix 167's list less row 1 (wgChordTip now green). No new row.
