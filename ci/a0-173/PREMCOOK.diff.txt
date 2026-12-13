@@ -1,0 +1,7 @@
+# PREMCOOK: FAIL rows by check name: branch 1, master 1
+## on both (1)
+- ...and the analytic ground's within PREMRASTER's tolerances
+    branch: FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+    master: FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+## on the branch only (0)
+## on master only (0)
