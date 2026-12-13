@@ -19,3 +19,5 @@ TOW shard 0/3 branch: exit 1, 524 s | GATE TOW: FAIL | SHARD 0/3: 2 of 5 heavy j
 TOW shard 1/3 branch: exit 0, 392 s | GATE TOW: PASS | SHARD 1/3: 2 of 5 heavy jobs
   alone: no running node or chrome for 20 s (waited 20 s) before TOW shard 2/3 14:56:20
 TOW shard 2/3 branch: exit 0, 601 s | GATE TOW: PASS | SHARD 2/3: 1 of 5 heavy jobs
+DESTTO shard 0/3 branch: exit 0, 940 s | GATE DESTTO: PASS | SHARD 0/3: 3 of 8 heavy jobs
+DESTTO shard 0/3 base: exit 0, 1016 s | GATE DESTTO: PASS | SHARD 0/3: 3 of 8 heavy jobs
