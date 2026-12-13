@@ -24,6 +24,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-tiprow-keys DONE (A0 REDS): KEYS tiprow: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft, file absent at 37dd63efe); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7; CERTKEYS DONE, exit 0
 - tailmsg-1 DONE (FAIL: ARCHETYPES 4, CONTACT 6, OPENORDER 9; BENCH, DESIGN, FIN PASS). tailmsg-master: first run lost in a container restart (~04:35Z, 6 of 12 jobs done); full re-run started 04:40Z
 - reds-25-uismoke then reds-628-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --jobs=1 --verbose on 43c0ada43, then master 628b13aad; queued 03:10Z behind tailmsg-master
+- a0-170 (A0 Assist, landing): part 1 9 gates --jobs=2 branch dbd9cc3d6 then master ec985f9ae, beside the queue (started 05:28Z); part 2 FRAMECOST alone, branch then master, queue held for it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
