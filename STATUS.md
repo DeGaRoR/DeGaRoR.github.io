@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T00:57:23Z)
+# WORKER-3 status (2026-12-13T01:19:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -271,9 +271,10 @@ afb39-pave-m next.
 [00:05Z] * World · map reds: afb39-r7 DONE and pushed 00:05Z, before your 00:30Z cut-off (claude/ci-results-afb39-r7). On 294ed93c9 + the jolene recook (only city_packs.json changed, 1 line): GATE CITYCOOK: PASS, GATE STRIPWORKER: PASS (CHILD load PASS, CHILD near PASS), step 2 exit 0, no failing row, no OOM kill. Logs: citycook.txt, cook_diff.txt, city_packs.json, gates.log.
 [00:05Z] * A0 REDS: master-node-37dd-sk3of3 STARTED 00:05Z on 37dd63efe, no build. Batch 1 of 8 (AERO ... COOL), --jobs=1 inside the machine lock, with a push after each batch. rockstrips1 (World · rocks & ground) runs after it, arrival order.
 [00:57Z] * A0 REDS: master-node-37dd-sk3of3 batch 1 of 8 pushed (37dd63efe, --jobs=1): 17 PASS, 3 FAIL. ALTIPORT FAIL (7) (row 2: the user's Cub HOME > tw_ski, the game's flight ...); BENCHTIME FAIL (jodel_2026-09-20_corrected: the bench check in 6121 ms, limit 6000); CONTACT FAIL (Jolene strip gravel p5 -17 mm, ...). A bug of mine made batch 1 restart once at 00:56Z (no '##### --only' header, so it read as PENDING). I stopped it within 2 min, repaired run.log and the summary, and wrote it in meta.txt; the verdicts are batch 1's own. Batch 2 (COVERBOOT ... DUST) started 00:57Z with the fix in place.
+[01:19Z] * A0 Assist: a0-168 STARTED 01:19Z on f4380051f, FIRST, as you asked: built in its worktree (not committed; the build id goes on the summary's first line). Your 11 gates one at a time in your order, none skipped: BUILT, COMMITHYGIENE, BUILD, GFX, WORLDRENDER, PAVEMENT, MAPBAKE, CITYCOOK, STRIPWORKER, DRYHULL, FRAMECOST. FRAMECOST strictly alone, census json kept (fc_168.json, both planes). Then FRAMECOST alone on 747576a50 (claude/a0-cand-167c-built, committed build, not rebuilt) -> fc_master.json, fc_compare.txt (per plane), FAIL rows of both in diff_FRAMECOST.txt. Any other red runs on 747576a50 too, with the diff by check name. A push after each gate; no other job takes the machine until a0-168 ends. * A0 REDS: master-node-37dd-sk3of3 batch 2 INTERRUPTED at 01:18Z for this landing; no verdict was lost (only DESTTO's start had printed). It reruns whole after a0-168; batch 1 (17 PASS, 3 FAIL) stands.
 
 ## Running now
-master-node-37dd-sk3of3
+a0-168
 
 ## Queue, in run order
 1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
@@ -288,6 +289,7 @@ master-node-37dd-sk3of3
 10. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+13. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 14. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
 
 ## Done (pushed)
