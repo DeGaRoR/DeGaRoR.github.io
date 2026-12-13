@@ -9,3 +9,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   node flyDiy/tools/run_gates.js --jobs=1 --only=CITYHOST --verbose
   git checkout -q --detach 628b13aad591db88d1d8a10184a020d4ff0a0484 && git log -1 --format='master side at %h' && node flyDiy/tools/run_gates.js --jobs=1 --only=CITYHOST --verbose
 note: two sides in one job: CMD 1 = branch 15d2e390c (claude/world-piers/ws190-wip); CMD 2 = master 628b13aad591db88d1d8a10184a020d4ff0a0484 (git checkout --detach in the same worktree, untracked ci/ kept), the same command.
+end: 2026-12-13T13:58:44Z

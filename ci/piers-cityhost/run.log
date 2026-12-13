@@ -22,3 +22,28 @@ total             35.4 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-13T13:58:01Z
+===== CMD 2/2 2026-12-13T13:58:04Z: git checkout -q --detach 628b13aad591db88d1d8a10184a020d4ff0a0484 && git log -1 --format='master side at %h' && node flyDiy/tools/run_gates.js --jobs=1 --only=CITYHOST --verbose
+master side at 628b13aad
+tools/flight_core.js (5188.7 KB), index.html (20794.4 KB), dev.html (151.2 KB), career_core.73bd27b8.js (684.7 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e7b36222eab4 (490 named inputs), 2931 ms
+=== CITYHOST ===
+A the ring: 3000 items, 4000 frames, 1520 rebuilds, 99 items looked at a rebuild
+  the world: 33 archetypes, 496 kit table records; the cities: the fixture (13 cells, 496 kit rows, 992 props, 1101 KB raw, 5.88 x 20.66 km); the pack metlakatla v2 (13 cells, 439 kit rows, 3760 props, 1455 KB raw, 3.05 x 1.32 km) (1.6 s)
+  B the kit ring: 7380 frames; the full walk visits 496 houses a frame, the ring 0 from 4 km
+  C the census [the fixture]: 27 Object3Ds for 496 kit rows and 992 props in 13 cells (bound 86); far draws 13, far triangles 4960; built in 776 ms
+  D the visits [the fixture]: 682 far frames, 0 rows / props and 0 cells visited
+  F the switch [the fixture]: 7380 frames, 84 cell switches, up to 10 near cells and 17685 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  L the near lots [the fixture]: 27650 rows (26705 fence pieces, 91 old stretches, 854 worn grounds), 8 instanced meshes, up to 17246 rows drawn near (lotFar 400 m), 0 far
+  C the census [the pack metlakatla v2]: 149 Object3Ds for 439 kit rows and 3760 props in 13 cells (bound 378); far draws 13, far triangles 6424; built in 778 ms
+  D the visits [the pack metlakatla v2]: 1489 far frames, 0 rows / props and 0 cells visited
+  F the switch [the pack metlakatla v2]: 5098 frames, 96 cell switches, up to 13 near cells and 33210 rows + props visited in a frame (in / out 950 / 1050 m, then the dial 1950 / 2050 m; props 600 m)
+  L the near lots [the pack metlakatla v2]: 36032 rows (29498 fence pieces, 2031 old stretches, 4503 worn grounds), 27 instanced meshes, up to 32771 rows drawn near (lotFar 400 m), 0 far
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.12 / near 0.08; kit ring far 0.08, ring idle 0.08
+  95 checks (25.3 s)
+GATE CITYHOST: PASS
+
+──────── summary ────────
+CITYHOST  PASS    35.5 s
+total             35.5 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-13T13:58:44Z
