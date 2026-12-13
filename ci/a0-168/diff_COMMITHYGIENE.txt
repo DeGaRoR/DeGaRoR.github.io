@@ -1,0 +1,5 @@
+== COMMITHYGIENE: 168 'GATE COMMITHYGIENE: FAIL' / master 'GATE COMMITHYGIENE: PASS' - FAIL rows by check name (numbers ignored for matching)
+  only on 168:
+    FAIL flyDiy/index.html names career_core.2a5ef748.js, which the tree does not have  -> git add -A -- 'flyDiy/career_core.*.js' 'flyDiy/route_draw.*.js' in the (built) commit
+  only on master:
+  on both (same check):
