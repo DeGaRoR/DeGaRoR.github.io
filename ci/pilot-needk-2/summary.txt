@@ -1,0 +1,4 @@
+partial at 120 min, still running
+  base_jodel.log: 9 JSON lines
+  p13_jodel.log: 9 JSON lines
+  p13_jodel_mtow.log: 3 JSON lines
