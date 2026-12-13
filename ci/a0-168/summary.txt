@@ -11,6 +11,7 @@ master  GATE COMMITHYGIENE: PASS
 168    GATE MAPBAKE: PASS
 168    GATE CITYCOOK: PASS
 168    GATE STRIPWORKER: PASS
+168    GATE DRYHULL: PASS
 
 == BUILT: 168 'GATE BUILT: FAIL (stale (built) commit f4380051f: index.html, dev.html, sw.js, tools/flight_core.js, version.json)' / master 'GATE BUILT: PASS' - FAIL rows by check name (numbers ignored for matching)
   only on 168:
