@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: f71d0a240b98d64d
+// body-sha256: 9be3457b291b9afc
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -17688,8 +17688,56 @@ function makeSim(def, world) {
       if (nm !== null && nm[i]) { const s = m[i] / (dt * dt); clAcc(Cm, nm[i], i3, s * ex, s * ey, s * ez); }
     }
   }
+  // DMG-DAMP-3 (10 Dec 2026, * Deform): THE HOLD MAKES NO TORQUE. Two rings turned back about the bay's axis a by shares
+  // weighted by their moments ABOUT a cancel each other's angular impulse along a only: a ring whose inertia is not
+  // principal on a (a tapered shell: the centroids climb to the tail, the rings stay square to the fuselage line) takes
+  // I_c . a phi, off a too, and what is left of the two was a torque from nowhere every substep (GATE DMGDAMP: the Jodel's
+  // yaw spin lost 4.3e-3 of L in 10 s in vacuum). The turns stay as they are - the tube's own torsion spring, its torque
+  // and its limit - and the impulse left over (_twL, the sum of m r x e over the cluster's bays) is given back by the
+  // WHOLE cluster, turned as one rigid body about its centroid: no bay twists and no section bends by it. (Turning each
+  // ring off the axis instead, hotfix 139, bent the shell.) The metal's fuselage parts at the tail post in both 30 m/s
+  // trunk crashes with this give too, but through its CERTIFICATE, not the crash: the flown cases lose the torque, so the
+  // rear fuselage is billed lower (the tail post's compression 1.89 -> 0.83 kN, the S2 door frame's tension 2.41 -> 1.39);
+  // in the crash itself the give adds about 1 J (* Deform, 12 Dec: the certificate and the crash crossed, give on / off).
+  const _twL = [0, 0, 0];
+  function twistTurn(r, c, a, phi, dt, Cm) {
+    let tx = 0, ty = 0, tz = 0;
+    const s = CORE_MATH.sin(phi), [ax, ay, az] = a;
+    for (const i of r) {                             // I_c . a = sum m (|r|^2 a - (r . a) r)
+      const x = p[i*3] - c[0], y = p[i*3+1] - c[1], z = p[i*3+2] - c[2], rr = x*x + y*y + z*z, ra = x*ax + y*ay + z*az;
+      tx += m[i] * (rr * ax - ra * x); ty += m[i] * (rr * ay - ra * y); tz += m[i] * (rr * az - ra * z);
+    }
+    _twL[0] += s * tx; _twL[1] += s * ty; _twL[2] += s * tz;
+    rotateRing(r, c, a, phi, dt, Cm);
+  }
+  function twistGive(C, dt, Cm) {
+    const X = _twL[0], Y = _twL[1], Z = _twL[2];
+    if (X === 0 && Y === 0 && Z === 0) return;
+    let cx = 0, cy = 0, cz = 0, M = 0;
+    for (const i of C.idx) { const w = m[i]; cx += w * p[i*3]; cy += w * p[i*3+1]; cz += w * p[i*3+2]; M += w; }
+    cx /= M; cy /= M; cz /= M;
+    let xx = 0, xy = 0, xz = 0, yy = 0, yz = 0, zz = 0;
+    for (const i of C.idx) {
+      const x = p[i*3] - cx, y = p[i*3+1] - cy, z = p[i*3+2] - cz, w = m[i];
+      xx += w * (y*y + z*z); yy += w * (x*x + z*z); zz += w * (x*x + y*y); xy -= w * x * y; xz -= w * x * z; yz -= w * y * z;
+    }
+    const c00 = yy * zz - yz * yz, c01 = xz * yz - xy * zz, c02 = xy * yz - xz * yy;
+    const det = xx * c00 + xy * c01 + xz * c02, tr = xx + yy + zz;
+    if (!(det > 1e-9 * tr * tr * tr)) return;        // (a line of nodes: no moment about itself to give it back with)
+    const c11 = xx * zz - xz * xz, c12 = xy * xz - xx * yz, c22 = xx * yy - xy * xy;
+    const wx = -(c00 * X + c01 * Y + c02 * Z) / det, wy = -(c01 * X + c11 * Y + c12 * Z) / det, wz = -(c02 * X + c12 * Y + c22 * Z) / det;
+    const nm = Cm ? Cm.nm : null;
+    for (const i of C.idx) {
+      const i3 = i*3, x = p[i3] - cx, y = p[i3+1] - cy, z = p[i3+2] - cz;
+      const ex = wy * z - wz * y, ey = wz * x - wx * z, ez = wx * y - wy * x;
+      p[i3] += ex; p[i3+1] += ey; p[i3+2] += ez;
+      v[i3] += ex / dt; v[i3+1] += ey / dt; v[i3+2] += ez / dt;
+      if (nm !== null && nm[i]) { const s = m[i] / (dt * dt); clAcc(Cm, nm[i], i3, s * ex, s * ey, s * ez); }
+    }
+  }
   function twistHold(C, dt) {
     if (!C.twist) return;
+    _twL[0] = _twL[1] = _twL[2] = 0;
     // G1841 (DMG-D3): on a measured substep, each bay's torque (I_red phi / dt^2: the ring's angular impulse over the
     // substep) against the tube's torque limit; past it the tube tears at that bay
     const Cm = C.ms ? C : null, tw = Cm ? C.twL0 : null;
@@ -17707,18 +17755,19 @@ function makeSim(def, world) {
       if (Math.abs(phi) < 1e-9) continue;
       // split by inertia: the lighter ring turns more
       const s0 = g.I1 / Math.max(1e-9, g.I0 + g.I1), s1 = 1 - s0;
-      rotateRing(C.rings[k], g.c0, g.ax, phi * s0, dt, Cm);
-      rotateRing(C.rings[k + 1], g.c1, g.ax, -phi * s1, dt, Cm);
+      twistTurn(C.rings[k], g.c0, g.ax, phi * s0, dt, Cm);
+      twistTurn(C.rings[k + 1], g.c1, g.ax, -phi * s1, dt, Cm);
       if (tw) {
         const k0 = C.rk[k];
         if (C.rk[k + 1] === k0 + 1 && tw[k0] > 0) {
           const r = g.I0 * Math.abs(phi * s0) / (dt * dt) / tw[k0];
           if (r > C.twR) C.twR = r;
           if (r > C.twPk) C.twPk = r;
-          if (r >= 1 && !PEAK) { bayPart(clusters.indexOf(C), k0, r); return; }
+          if (r >= 1 && !PEAK) { twistGive(C, dt, Cm); bayPart(clusters.indexOf(C), k0, r); return; }
         }
       }
     }
+    twistGive(C, dt, Cm);
   }
   function clusterRest(C) {
     let cx = 0, cy = 0, cz = 0, M = 0;
@@ -59493,7 +59542,7 @@ const GEN_CERT_RING = /^flown(Elev|Rud)/;
 // tube's fitting break (~25 kN) is one AN5 bolt in single shear (25.6 kN, the AN bolt table as recalled). Kept apart
 // from GEN_CERT: the envelope (and its cache key, DMGCERTCOST's reference) does not depend on it.
 const GEN_CERT_FLOOR = { body: 0.5 };
-const GEN_CERT_V = 7;        // the certificate's own version (a cached answer is only valid for the rules that made it);
+const GEN_CERT_V = 8;        // the certificate's own version (a cached answer is only valid for the rules that made it);
                              // 2: G1835-G1836 (DMG-D2b) - the gear's cases, the ground and water loads, the flaps;
                              // 3: G1891 (DMG-CERTCOST) - the settle shared, a wheel landing's window 1.2 s (the same envelope);
                              // 4: G1826 (DMG-DRIVE) - the engine's torque, side and gyroscopic loads on its mount (23.361 / .363 / .371)
@@ -59501,6 +59550,7 @@ const GEN_CERT_V = 7;        // the certificate's own version (a cached answer i
                              // 5: G2014 (DMG-NOSE) - the nose's 9 g reacted at either corner (impactNoseL / R), the mount's mirror pairs alike
                              // 6: G2361-G2363 (DMG-MOUNTRIG) - the nose engine on a mount ring (new members), its tubes and its isolators each one kind
                              // 7: G2366 (DMG-BUNDLE-GREEN) - the whole airframe built symmetric (every member and its mirror one envelope)
+                             // 8: DMG-DAMP-3 (the user, 10 Dec 2026) - the flown cases' twist hold makes no torque (30_solver twistGive): the loads move
 
 // is the damage layer on for this def? (30_solver's own DMG_ON: params.damage, else the page's ?damage, else the
 // default) - the page asks before it spends a thread on a certificate
