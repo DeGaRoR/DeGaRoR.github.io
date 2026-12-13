@@ -1,0 +1,15 @@
+every gate run, each side (verdicts from GATE lines only). Each gate alone on the machine, --jobs=1, heap 8192.
+172b    GATE BUILD: PASS
+master  GATE BUILD: PASS
+172b    NO VERDICT SKIP-AMPHIB (no GATE line)
+master  NO VERDICT SKIP-AMPHIB (no GATE line)
+172b    NO VERDICT LINEUP (no GATE line)
+master  NO VERDICT LINEUP (no GATE line)
+172b    NO VERDICT SIMWORKER-PLACE (no GATE line)
+master  NO VERDICT SIMWORKER-PLACE (no GATE line)
+172b    NO VERDICT SIMWORKER-FLOAT (no GATE line)
+master  NO VERDICT SIMWORKER-FLOAT (no GATE line)
+172b    NO VERDICT STORAGE (no GATE line)
+master  NO VERDICT STORAGE (no GATE line)
+172b    NO VERDICT WINCH (no GATE line)
+master  NO VERDICT WINCH (no GATE line)
