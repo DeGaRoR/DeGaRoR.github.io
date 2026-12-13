@@ -1,0 +1,4 @@
+base_stearman.log
+cores
+p13_stearman.log
+p13_stearman_mtow.log
