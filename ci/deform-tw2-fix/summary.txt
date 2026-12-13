@@ -15,6 +15,20 @@ GATE DMGSCAR: FAIL (2 of 108)
   FAIL metal: no pod - the certificate (a0496465:477530) and 300 flown steps (29a5165f) are the base core's, to the bit
 GATE POD: FAIL
 GATE LOAD: PASS
+=== CMD 2026-12-13T08:52:41Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CERTGATES,DESIGNCHECK,DMGMEMBERS,DMGINTEGRITY,DMGSETTLE,DMGCLUSTERS; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+=== CMD 2026-12-13T09:19:02Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CERTGATES,DESIGNCHECK,DMGMEMBERS,DMGINTEGRITY,DMGSETTLE,DMGCLUSTERS; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+GATE DMGMEMBERS: PASS
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.894 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+GATE DMGCLUSTERS: FAIL
+GATE DMGINTEGRITY: PASS
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.3 cm; within +2 / -25)
+GATE DMGSETTLE: FAIL
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE CERTGATES: PASS
 
 # parsed table (ID STATUS | first failing line)
 DMGCERT PASS
@@ -23,4 +37,12 @@ DMGFABRIC PASS
 DMGSCAR FAIL (2 of 108) | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 POD FAIL | FAIL cub: no pod - the certificate (40e2bd89:379128) and 300 flown steps (5949104c) are the base core's, to the bit
 LOAD PASS
+DMGMEMBERS PASS
+DMGCLUSTERS FAIL | FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters
+DMGINTEGRITY PASS
+DMGSETTLE FAIL | FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+CERTGATES PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-13T08:52:41Z
 BATTERY: FAIL — never deliver red.
