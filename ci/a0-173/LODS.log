@@ -1,0 +1,15 @@
+[run_gates] 0/1 jobs done · running LODS 30 s
+=== LODS ===
+GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5
+  open structures, no closure rows: 19 (marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/landing float, marine/net pens, marine/net pens, large, marine/seaplane float, marine/seaplane ramp, marine/trestle pier, marine/trestle pier, long, marine/wharf deck, marine/wharf deck, small, sport/ball park, lit, sport/baseball diamond, sport/gravel pitch, sport/hard court, sport/running track, sport/soccer field, sport/soccer, turf, lit)
+  ledger (shipped today, held at its number): 2
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+
+──────── summary ────────
+LODS      PASS    48.6 s
+total             48.6 s
+wall              48.6 s  (jobs 2)
+
+BATTERY: PASS
