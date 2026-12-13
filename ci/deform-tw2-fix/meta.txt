@@ -1,0 +1,13 @@
+job deform-tw2-fix
+ref 6c0519ecf6553cba6b515a5248f35a02175e69f6 -> 6c0519ecf6553cba6b515a5248f35a02175e69f6
+start 2026-12-13T08:08:12Z
+nproc 4
+build 0
+cwd /workspace/wt-job-deform-tw2-fix
+cmd:
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGDAMP,DMGSCAR,DMGFABRIC,POD,DMGCERT,LOAD; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CERTGATES,DESIGNCHECK,DMGMEMBERS,DMGINTEGRITY,DMGSETTLE,DMGCLUSTERS; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGWRECK,DMGPOD,DMGCOMPOSITE,DMGNOSEOVER,DMGFALL,DMGFLOATTO; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGTYRE,STOL,FLEX,DMGWALL,DMGNOSE,DMGOCCUPANT; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGWIND,DMGDRIVE,DMGGEAR,DMGPLOUGH,DMGHULL,TREECRASH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-tw2-fix >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/_dmg_scar_check.js --selftest
