@@ -1,0 +1,1 @@
+{"tag":"base","plane":"stearman_mtow","case":"8/70/w15/-0.25/-1/-1","mass":1414,"roll":{"t":"275","ahead":713},"toVr":154,"lift":{"t":"288","left":537},"end":"LIFTOFF","t":288,"crashed":false,"breaks":0,"planned":null,"margin":null,"need":null,"needN":0,"verdicts":"pivot,backtrack","rej":[],"ph":"0 TAXI > 236 LINEUP > 272 STOP > 273 HOLD > 275 ROLL > 288 LIFTOFF"}
