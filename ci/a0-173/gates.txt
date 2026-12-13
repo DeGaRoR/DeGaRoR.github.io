@@ -21,3 +21,5 @@ PETRELTRIM branch (--jobs=2): exit 0, 120 s | PETRELTRIM PASS 119.5 s | GATE PET
 PETRELTRIM master (--jobs=2): exit 0, 118 s | PETRELTRIM PASS 118.8 s | GATE PETRELTRIM: PASS
 COOKWAIT branch (--jobs=2): exit 0, 0 s | COOKWAIT PASS 0.0 s | GATE COOKWAIT: PASS
 COOKWAIT master (--jobs=2): exit 0, 0 s | COOKWAIT PASS 0.0 s | GATE COOKWAIT: PASS
+MAPBAKE branch (--jobs=2): exit 0, 39 s | MAPBAKE PASS 38.8 s | GATE MAPBAKE: PASS
+MAPBAKE master (--jobs=2): exit 0, 38 s | MAPBAKE PASS 38.2 s | GATE MAPBAKE: PASS
