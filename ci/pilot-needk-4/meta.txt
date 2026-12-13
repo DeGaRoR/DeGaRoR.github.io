@@ -1,0 +1,8 @@
+job pilot-needk-4
+ref 488501b374e30cafd1ced39cef9b81f00e978639 -> 488501b374e30cafd1ced39cef9b81f00e978639
+start 2026-12-13T17:47:57Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-needk-4
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/jn_needk.run.sh pilot-needk-4 /tmp/needk4 cub,cub_mtow
