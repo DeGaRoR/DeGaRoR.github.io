@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-13T12:45:08Z
+# WORKER-1 status, 2026-12-13T12:45:12Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -104,6 +104,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-h124t, a0-h126n, a0-h127,
 - 13 Dec 11:22Z: planes-tail-sweep-1 DONE (0c220b040): SWEEP 126 cards, 69 stressed-skin tails, 58 flagged; one ERROR (list 52, its build file missing in the tree); tail_sweep.log and tail_sweep.json pushed. pilot-needk-1 started 11:22Z.
 
 - 13 Dec 11:3xZ: planes-alt-tow-1 (Planes): dd1305dd7, run_gates --only=TOW --jobs=3 (3 shards side by side) plus --verbose so every row and SHARD line is kept, out claude/ci-results-planes-alt-tow-1; at the end of the queue.
+
+- 13 Dec 12:45Z: a0-172 (A0 Assist): branch claude/a0-cand-172-built 413197a50 (build e071e4b0e510), base fb03a52e7 (claude/a0-cand-171-built), no build. (1) BUILD SKIP-AMPHIB LINEUP SIMWORKER-PLACE SIMWORKER-FLOAT STORAGE WINCH --jobs=2 branch and base, FAIL rows by name (SKIP-AMPHIB is not in the base: branch only); (2) TOW shards 0-2 each alone; (3) DESTTO shards 0-2 branch and base, no time limit, rows by name; finished only with every TOW and DESTTO shard verdict; out claude/ci-results-a0-172. Runs NOW: pilot-needk-1 is FROZEN (SIGSTOP, no CPU, its flights kept) for the length of a0-172 and thaws after.
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
