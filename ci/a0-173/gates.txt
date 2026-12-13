@@ -11,3 +11,5 @@ HITBOX branch (--jobs=2): exit 0, 344 s | HITBOX PASS 344.2 s | GATE HITBOX: PAS
 HITBOX master (--jobs=2): exit 0, 344 s | HITBOX PASS 343.5 s | GATE HITBOX: PASS
 TARR branch (--jobs=2): exit 0, 2 s | TARR PASS 1.2 s | GATE TARR: PASS
 TARR master (--jobs=2): exit 0, 1 s | TARR PASS 1.2 s | GATE TARR: PASS
+PREMISES branch (--jobs=2): exit 0, 80 s | PREMISES PASS 79.7 s | GATE PREMISES: PASS
+PREMISES master (--jobs=2): exit 0, 79 s | PREMISES PASS 79.2 s | GATE PREMISES: PASS
