@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-13T08:08:01Z
+# WORKER-1 status, 2026-12-13T08:08:09Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -82,6 +82,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-h124t, a0-h126n, a0-h127, a0-h133a
 - 13 Dec 04:44Z: a0-169 DONE (e88a4c848): 19 of 22 PASS; DRIVE-TRIP and BETA red with the same row on master 628b13aad; TOW (alone) red on ALTIPORT only, both CIRCUIT rows green, PERF and PAGE ok; master TOW red on CIRCUIT archaeopteryx and cut at 1800 s on ALTIPORT (second try stopped: a timer, not memory). master-node-37dd resumed at batch 3.
 
 - 13 Dec 05:xxZ: deform-twist-tc and deform-twist-scarself WITHDRAWN by A0 REDS (never started; superseded by Deform merge onto master). In their place: deform-tw2-fix (A0 REDS for Deform, WS-292 twist fix on master 628b13aad): 6c0519ecf, no build, 30 gates (--jobs=2 --verbose, five calls of six, a push after each) then _dmg_scar_check.js --selftest, whole logs and every FAIL row; out claude/ci-results-deform-tw2-fix; right after master-node-37dd.
+
+- 13 Dec 08:07Z: master-node-37dd-sk1of3 DONE (55c3ac95d): 154 gates, 133 PASS, 21 FAIL (APSMOOTH BETA CONTACT DESTTO DMGPAGEW DMGSCAR DMGUPLOAD ENGCONFIG FLIGHTQ FRAMES PATCHBOUNDS PREMRASTER RADIALDIV REALBAND ROUTE SIMWORKER-PAGE STORYPACK TAILWHEEL TREECRASH UNIFY WETFX-PAGE), none cut. deform-tw2-fix started.
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
