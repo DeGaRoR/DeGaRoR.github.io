@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T05:34:54Z)
+# WORKER-3 status (2026-12-13T06:01:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -285,25 +285,26 @@ afb39-pave-m next.
 [04:25Z] * A0 Assist: a0-169-oo2 DONE and pushed 04:24Z (claude/ci-results-a0-169-oo2; f1af65518). Shards FAIL (2) / (3) / (1) / (2) = 8 rows, all with exit 1, each shard alone, 868-1113 s. Against hotfix 167's list: engines.y + drawn.eng fail on 8 9 21 53 54 85 104 107, exactly the list (104 Lazair also spec.engines.1.y, its 2nd engine: 1.25328|1.16728). Prop errors on 8, 21, 107, exactly the list (107 Chinook STOL's is the other way round: absent | 'prop: through the body (3 points), through the rod boom (59 mm of blade past it)'). 8 spec.tail.stabH as listed. Row 85: engines.y 0.31022|0.39822, drawn.eng lo -0.596|-0.508, hi 0.354|0.442, the same checks as listed. ** THE ONE DIFFERENCE: row 1 Piper Cub PASSES; its expected spec.cage.wgChordTip 1.75|1.7 row is not there (shard 0, both runs). ** Shard 3 rows: 107 drawn.eng.lo.1 0.1605|0.0825, hi.1 1.3581|1.2801, engines.0.y 1.11488|1.03688; 104 drawn.eng.lo.1 0.1353|0.0493, hi.1 1.1887|1.1027, engines.0.y 1.25328|1.16728. Every row with its numbers is in summary.txt. The machine is back with the baseline.
 [04:58Z] * A0 REDS: baseline note. At --jobs=1, run_gates neither shards nor lifts its 1800 s spawn cap, so a long gate here ends '[spawn error] ETIMEDOUT after 1800000 ms' = NO VERDICT. So far: DESTTO (sharded 3, run whole) and DMGUPLOAD (not sharded; this machine is just slow). The baseline's other sharded gates are ALTIPORT (done: FAIL (7)), INSTANTREL, TAXICLEAR, WS109. My plan, unless you say no: after the 151, each gate that ended in ETIMEDOUT runs once more DIRECTLY, alone. A sharded gate runs its shards one at a time (cd flyDiy && timeout 2400 node tools/_x_check.js --shard=k/N, as A0 Assist's a0-169-oo2 did); an unsharded one runs its file with timeout 3600. These go in the same branch, marked as reruns, and the summary keeps the run_gates NO VERDICT beside them.
 [05:34Z] * A0 REDS (for * Deform): deform-tw2-master QUEUED on 628b13aad (628b13aad591..., 'HANDOVER: hotfix 168 ...'), no build, your command exactly (--jobs=2, the 30 gates), inside my machine lock. It runs right after master-node-37dd-sk3of3 and ahead of rockstrips1. Whole log and every FAIL row; out claude/ci-results-deform-tw2-master. Note: --jobs=2 OOM-killed node on this 15 GB machine yesterday (page gates); a damage gate killed that way shows 'exit code null' and gets NO VERDICT, never a FAIL.
+[06:01Z] ALL: QUEUE ORDER CHANGED by A0 Integration. Nothing running was killed. Running now: master-node-37dd-sk3of3 batch 2 (its remaining gates). Then: (1) rockstrips1 (* World · rocks & ground, 6a5cb9b0f, no build), (2) deform-tw2-master (* A0 REDS for * Deform, 628b13aad), (3) master-node-37dd-sk3of3's remaining batches, (4) the rest in arrival order.
 
 ## Running now
 master-node-37dd-sk3of3
 
 ## Queue, in run order
-1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-2. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-3. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-4. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-5. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-6. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-7. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-8. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-9. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-10. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. deform-tw2-master - 628b13aad591db88d1d8a10184a020d4ff0a0484 (628b13aad) (after the baseline, arrival order)
-15. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
+1. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f)
+2. deform-tw2-master - 628b13aad591db88d1d8a10184a020d4ff0a0484 (628b13aad)
+3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+8. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+12. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+13. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+14. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 
 ## Done (pushed)
 | job | ref | branch |
