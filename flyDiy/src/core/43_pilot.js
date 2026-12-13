@@ -593,6 +593,26 @@ function makePilot(sim, def, world, opts) {
     return A.aStop || 9.81 * ((row[0] ?? CRR) + (A.brakeMax || 0.3) * brkMu(row[1] ?? MU_BRAKE)) * 0.8 + 9.81 * gGrade;
   };
   const stopDist = v => v * v / (2 * Math.max(0.5, aStopOf())) + v * 1.0;
+  // NEED-K (Pilot, 13 Dec 2026, A0's yes to K = 1.5): THE RUN TO Vr IS THE SHEET'S ROLL, AT THIS FIELD. The planner's run was
+  // 1.15 x 0.85 x TORun x (gs/Vr)^2: TORun carries the air segment to 2.5 m (28-31 % of it), so the run asked was 1.28-2.25 x the
+  // run the roll used to Vr (the Stearman's 293 m for 130, its turn 52 s further back than it needed), and no slope. Now the
+  // sheet's own mean acceleration on its roll (64_gen_build: TOvun^2 / 2 TOroll, datum grass, level, its build air and mass),
+  // scaled to the field (the static thrust in this air at the field's height over this weight, the strip's rolling row) less
+  // g x the grade, and the run to the ground speed at Vr over it, x K. K = 1.5 covers the worst run measured to Vr (DC-3 at w2:
+  // x1.12) - the stop and the field's reserve stay on top. A0's guard: an acceleration left under a quarter of the level one
+  // (steep uphill, a weak aeroplane) is never a silent huge or negative run - the run at that floor, and `weak` said by the caller
+  // (DARE, the user 17 Nov: the hold does not decline; the roll's own law judges). A card without the split: the old term
+  const NEED_K = 1.5;
+  const rollToVr = (gs, grade, surfC, hF) => {
+    const vr = A.VRot || 18;
+    if (!(A.TOroll > 0 && A.TOvun > 0 && A.TOtw > 0) || typeof sim.thrustAt !== 'function') return { run: 1.15 * 0.85 * (A.TORun ?? 500) * (gs / vr) ** 2, old: true };
+    const row = (surfC != null && typeof GROUND_SURF === 'object' && GROUND_SURF[surfNow(surfC)]) || null, crr = row ? (row[0] ?? CRR) : CRR;
+    const tw = sim.thrustAt(0, 0, isFinite(hF) ? hF : undefined) / (Math.max(1, sim.totalM) * 9.81);
+    const a0s = A.TOvun * A.TOvun / (2 * A.TOroll);
+    const a0 = a0s * Math.max(0.02, 0.7 * tw - crr) / Math.max(0.02, 0.7 * A.TOtw - CRR);
+    const a = a0 - 9.81 * (grade || 0), weak = a <= 0.25 * a0;
+    return { run: NEED_K * gs * gs / (2 * Math.max(a, 0.25 * a0)), a0, a, weak };
+  };
   // G1936: THE SHORT FIELD'S STOP - the brakes to the short-field limit (ROLLOUT, below). MEASURED, not the friction
   // law: the user's Cub three-point from 19 m/s ran 152 m at the 0.3 brake and 128 m at full brake (0.84 x) - the
   // wing still carries the weight at that speed and the tyres have little to brake on; the friction law said 0.5 x
@@ -808,7 +828,7 @@ function makePilot(sim, def, world, opts) {
     ap.site = site;
     ap.atHold = (opts && opts.atHold) || null;
     ap.windRepicked = false;   // HOLD-WINDSOCK: a new departure reads the windsock again
-    ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
+    ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0; ap.needWeakSaid = false;
     ap.taxiOut = Array.isArray(siteOrTaxiOut) && siteOrTaxiOut.length ? siteOrTaxiOut
                : (site && site.taxiOut) || null;
     to = landable(from, to);
@@ -2257,7 +2277,15 @@ function makePilot(sim, def, world, opts) {
       // with 8 kt behind it the Beaver lined up at Plateau and Fishing Village and rejected both take-offs ('will not reach Vr', 148 m
       // more of 589 left), 187 and 115 m of strip unused behind it. (1.15: the 2 s acceleration filter still short at 7 s.) Not capped:
       // a strip too short for it is left from its end
-      const vr = A.VRot || 18, gs = Math.max(0, vr + ((sim.out && sim.out.windX) || 0) * t[0] + ((sim.out && sim.out.windZ) || 0) * t[1]), needRoll = 1.15 * 0.85 * (A.TORun ?? 500) * (gs / vr) ** 2 + stopDist(gs) + reserveOf();
+      // NEED-K (13 Dec): the run to Vr is rollToVr's (the sheet's roll at this field, x 1.5), its grade the run's own - the next 150 m
+      // from s (to the end if nearer, 40 m at least); the stop keeps the grade under the wheels
+      const vr = A.VRot || 18, gs = Math.max(0, vr + ((sim.out && sim.out.windX) || 0) * t[0] + ((sim.out && sim.out.windZ) || 0) * t[1]);
+      let grR = 0, hF;
+      if (world && typeof world.terrainH === 'function') { const Lr = Math.max(40, Math.min(150, from.len / 2 - s)); hF = groundH(x, z); grR = (groundH(x + t[0] * Lr, z + t[1] * Lr) - hF) / Lr; }
+      const rv = rollToVr(gs, grR, from.surface, hF);
+      if (rv.weak && !ap.needWeakSaid) { ap.needWeakSaid = true; say('takeoff-weak', 'the take-off run is uphill (' + (grR * 100).toFixed(1) + ' %) for what this aeroplane has: ' + rv.a.toFixed(2) + ' m/s^2 of ' + rv.a0.toFixed(2) + ' on the level - going, the roll judges'); }
+      const needRoll = rv.run + stopDist(gs) + reserveOf();
+      if (ap._needK) ap._needK.push({ s: Math.round(s), grade: +grR.toFixed(4), run: Math.round(rv.run), a0: rv.a0 && +rv.a0.toFixed(2), a: rv.a && +rv.a.toFixed(2), old: !!rv.old, stop: Math.round(stopDist(gs)), res: Math.round(reserveOf()), gs: +gs.toFixed(1) });
       const n = Math.max(Math.min(runNeeded(), 0.7 * (from.len || 1100)), needRoll); gGrade = g0; return n;
     };
     if (onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 &&
