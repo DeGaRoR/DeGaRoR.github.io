@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 10:13Z
+# WORKER-2 status, 2026-12-13 12:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -26,7 +26,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-170 DONE (A0 Assist): part 1 the 9 gates the same both sides (8 PASS; UISMOKE FAIL both, stops after MAP); FRAMECOST FAIL (18) both sides, the same 18 FAIL rows word for word, only the 2 timing ok rows differ; compare: only memory moved
 - deform-tw2-browser-fix and -master DONE (Chrome for Testing 158.0.8127.88): DMGDETERMINISM NO VERDICT on both (ETIMEDOUT 1800 s, 5 ok 0 FAIL before the cut); DMGCERTCOST FAIL 5 both; CARDS FAIL 1 both; DMGGLASS PASS both
 - rockhit1 (World · rocks & ground, WS-279): part 1 build in wt-m133 now, push claude/ci-results-rockhit1-built; parts 2-4 (17 gates, strips, cost, 4 censuses + 2 compares) queued on the built commit behind the earlier jobs
-- planes-fold-ms-3 (Planes): DMGUPLOAD,TREECRASH,DMGGLASS --jobs=1 on master ec985f9ae, queued 08:39Z after rockhit1
+- planes-fold-ms-3 DROPPED (never started; replaced by planes-fold-ms-4)
+- planes-fold-ms-4 (Planes): _dmg_upload_check.js then _treecrash_check.js directly with node (no cap) on 35a52146d, queued 12:45Z after pilot-needk-2 starts
 - piers-cityhost (World · piers): CITYHOST --jobs=1 --verbose on 15d2e390c then master 628b13aad, queued 10:12Z after planes-fold-ms-3
 - pilot-needk-2 (Pilot, scratch): _scratch_needk.sh jodel,jodel_mtow,pc6 at 930c3105c (built in wt-gis), after piers-cityhost, in the background with no time limit; later queue jobs not held for it
 
@@ -35,10 +36,12 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 |---|---|---|
 | 1 | planes-fold-ms-3 | ec985f9ae |
 | 2 | piers-cityhost | 15d2e390c |
+| 3 | planes-fold-ms-4 | 35a52146d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-fold-ms-3 | 12:45 | dropped |  |
 | deform-tw2-browser-master | 09:16 | end | CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:; DMGCERTCOST FAIL  FAIL 1. 21.0 s in node (ceiling 18 s; the uncut 23.7 s; the target ~5 s: 16.0 s over) - static 2.2, settle 2.2, drop 1.0, dropLevel 0.7, dropOne 0.5, drop473 0.5, taxiRough 9.6, ground 0.5, flown 1.0, flownElev 0.9, flownRud 0.6, flownElevF 1.1; DMGDETERMINISM NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; DMGGLASS PASS |
 | deform-tw2-browser-fix | 08:30 | end |  |
 | reds-628-uismoke | 07:43 | end |  |
