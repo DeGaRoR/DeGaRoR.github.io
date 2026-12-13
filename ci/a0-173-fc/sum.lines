@@ -119,3 +119,5 @@ FRAMECOST:
 CITYHOST:
   branch dcdbcb465: CITYHOST PASS  (exit 0, 42 s; OOM kills during it: 0; MemAvailable lowest 14271 MiB; cgroup peak 4668 MiB)
      rows: 0 ok, 0 other; every row:
+  master 542b256e4: CITYHOST PASS  (exit 0, 44 s; OOM kills during it: 0; MemAvailable lowest 14417 MiB; cgroup peak 4542 MiB)
+     rows: 0 ok, 0 other; every row:
