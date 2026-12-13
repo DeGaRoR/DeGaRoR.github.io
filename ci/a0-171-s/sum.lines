@@ -22,3 +22,7 @@ STRIPINC:
   branch fb03a52e7: PASS
      exit 0; rows: 0 ok, 0 FAIL, 0 CHILD; OOM kills during it: 0; MemAvailable start 15525 MiB, lowest 7376 MiB; cgroup peak 11929 MiB; ended 2026-12-13T18:23:33Z
      every row (branch):
+  master 35a52146d: PASS
+     exit 0; rows: 0 ok, 0 FAIL, 0 CHILD; OOM kills during it: 0; MemAvailable start 15518 MiB, lowest 7480 MiB; cgroup peak 12275 MiB; ended 2026-12-13T18:36:25Z
+     every row (master):
+  FAIL/CHILD rows by check name (numbers masked): the same both sides
