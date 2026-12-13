@@ -7,8 +7,8 @@ master  GATE BUILD: PASS
 master  NO VERDICT SKIP-AMPHIB (no GATE line)
 172b    GATE LINEUP: FAIL (6)
 master  GATE LINEUP: FAIL (6)
-172b    NO VERDICT SIMWORKER-PLACE (no GATE line)
-master  NO VERDICT SIMWORKER-PLACE (no GATE line)
+172b    GATE SIMWORKER-PLACE: FAIL (12)
+master  GATE SIMWORKER-PLACE: FAIL (12)
 172b    NO VERDICT SIMWORKER-FLOAT (no GATE line)
 master  NO VERDICT SIMWORKER-FLOAT (no GATE line)
 172b    NO VERDICT STORAGE (no GATE line)
@@ -26,6 +26,23 @@ master  NO VERDICT WINCH (no GATE line)
     = FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
     = FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
     = FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+
+== SIMWORKER-PLACE: 172b 'GATE SIMWORKER-PLACE: FAIL (12)' / master 'GATE SIMWORKER-PLACE: FAIL (12)' - FAIL rows by check name (numbers masked)
+  only on 172b:
+  only on master:
+  on both (same check):
+    = FAIL read "paused": inline and simw differ in p, v, cg
+    = FAIL read "paused+60": inline and simw differ in p, v, cg
+    = FAIL read "placed": inline and simw differ in p, cg
+    = FAIL read "placed+30": inline and simw differ in p, cg
+    = FAIL read "flown90": inline and simw differ in p, v, cg
+    = FAIL read "end": inline and simw differ in p, v, cg
+    = FAIL read "paused": inline and simw differ in p, v, cg
+    = FAIL read "paused+60": inline and simw differ in p, v, cg
+    = FAIL read "placed": inline and simw differ in p, cg
+    = FAIL read "placed+30": inline and simw differ in p, cg
+    = FAIL read "flown90": inline and simw differ in p, v, cg
+    = FAIL read "end": inline and simw differ in p, v, cg
 
 == SKIP-AMPHIB: 172b 'GATE SKIP-AMPHIB: PASS' / master 'no verdict' - FAIL rows by check name (numbers masked)
   only on 172b:

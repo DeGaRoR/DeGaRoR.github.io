@@ -1,0 +1,16 @@
+== SIMWORKER-PLACE: 172b 'GATE SIMWORKER-PLACE: FAIL (12)' / master 'GATE SIMWORKER-PLACE: FAIL (12)' - FAIL rows by check name (numbers masked)
+  only on 172b:
+  only on master:
+  on both (same check):
+    = FAIL read "paused": inline and simw differ in p, v, cg
+    = FAIL read "paused+60": inline and simw differ in p, v, cg
+    = FAIL read "placed": inline and simw differ in p, cg
+    = FAIL read "placed+30": inline and simw differ in p, cg
+    = FAIL read "flown90": inline and simw differ in p, v, cg
+    = FAIL read "end": inline and simw differ in p, v, cg
+    = FAIL read "paused": inline and simw differ in p, v, cg
+    = FAIL read "paused+60": inline and simw differ in p, v, cg
+    = FAIL read "placed": inline and simw differ in p, cg
+    = FAIL read "placed+30": inline and simw differ in p, cg
+    = FAIL read "flown90": inline and simw differ in p, v, cg
+    = FAIL read "end": inline and simw differ in p, v, cg
