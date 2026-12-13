@@ -1,0 +1,11 @@
+job: piers-cityhost
+ref: 15d2e390cce2f7d80c09cda2c5d609c5343acc8d
+sha: 15d2e390cce2f7d80c09cda2c5d609c5343acc8d
+start: 2026-12-13T13:57:21Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  node flyDiy/tools/run_gates.js --jobs=1 --only=CITYHOST --verbose
+  git checkout -q --detach 628b13aad591db88d1d8a10184a020d4ff0a0484 && git log -1 --format='master side at %h' && node flyDiy/tools/run_gates.js --jobs=1 --only=CITYHOST --verbose
+note: two sides in one job: CMD 1 = branch 15d2e390c (claude/world-piers/ws190-wip); CMD 2 = master 628b13aad591db88d1d8a10184a020d4ff0a0484 (git checkout --detach in the same worktree, untracked ci/ kept), the same command.
