@@ -56,6 +56,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-fold-bs-1 | 23:07 | dropped |  |
 | pilot-needk-5 | 22:00 | end | note (WORKER-2, 2026-12-13T22:01:17Z): the 5400 s cap stopped the script at 22:00:34Z, but base_pc6_mtow's flight (under 'timeout', its own process group) kept flying until I stopped it at 22:01Z; it had written 0 flight lines. The cap script now stops every descendant (tested). |
 | r39fix-a2 | 20:30 | end |  |
 | reds-ws330-browser-master | 20:13 | end |  |
