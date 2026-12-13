@@ -13,3 +13,4 @@ WETFX-PAGE: branch exit 0, 415 s, beside master-node-37dd/beside master-node-37d
 IMPHOLD: branch exit 0, 1 s, beside master-node-37dd/beside master-node-37dd | IMPHOLD PASS 0.0 s | GATE IMPHOLD: PASS
 CARDS: branch exit 0, 3 s, beside master-node-37dd/beside master-node-37dd | CARDS PASS 3.1 s | GATE CARDS: PASS
 ULTRALIGHT: branch exit 0, 857 s, beside master-node-37dd/beside master-node-37dd | ULTRALIGHT PASS 857.5 s | GATE ULTRALIGHT: PASS
+PLANELISTS: branch exit 0, 5 s, beside master-node-37dd/beside master-node-37dd | PLANELISTS PASS 5.7 s | GATE PLANELISTS: PASS
