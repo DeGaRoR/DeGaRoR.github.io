@@ -93,6 +93,27 @@ GATE ELEC: PASS
   FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 GATE ENGCONFIG: FAIL
+=== CMD 2026-12-13T05:13:46Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=GROUNDLIB,HANGAR,HINGE,HONEST,HOUSE,HULL,HYDRO,HYPOT,INPUT,INTERIORCUT,JOIN,KNIFE,LAWN,LIGHT,LINKFLEX,LIVERYREACH,LIVERYTEXT,LODS,MASS,METKIT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+GATE INPUT: PASS
+GATE HYPOT: PASS
+GATE HONEST: PASS
+GATE MASS: PASS
+GATE LAWN: PASS
+GATE GROUNDLIB: PASS
+GATE LIVERYREACH: PASS
+GATE LIVERYTEXT: PASS
+GATE LIGHT: PASS
+GATE HINGE: PASS
+GATE KNIFE: PASS
+GATE INTERIORCUT: PASS
+GATE JOIN: PASS
+GATE HOUSE: PASS
+GATE LODS: PASS
+GATE METKIT: PASS
+GATE HULL: PASS
+GATE HANGAR: PASS
+GATE HYDRO: PASS
+GATE LINKFLEX: PASS
 
 # parsed table (ID STATUS | first failing line)
 AA PASS
@@ -155,8 +176,30 @@ DUST PASS
 FLOATSCLASSIC PASS
 ELEC PASS
 ENGCONFIG FAIL | FAIL  quad level: never wings-level on the downwind
+INPUT PASS
+HYPOT PASS
+HONEST PASS
+MASS PASS
+LAWN PASS
+GROUNDLIB PASS
+LIVERYREACH PASS
+LIVERYTEXT PASS
+LIGHT PASS
+HINGE PASS
+KNIFE PASS
+INTERIORCUT PASS
+JOIN PASS
+HOUSE PASS
+LODS PASS
+METKIT PASS
+HULL PASS
+HANGAR PASS
+HYDRO PASS
+LINKFLEX PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-12T21:59:31Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-13T03:42:39Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-13T05:13:46Z
+BATTERY: PASS

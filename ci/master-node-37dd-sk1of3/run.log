@@ -1470,3 +1470,118 @@ total           2443.4 s
 wall            1773.0 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-13T05:13:46Z
+=== CMD 2026-12-13T05:13:46Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=GROUNDLIB,HANGAR,HINGE,HONEST,HOUSE,HULL,HYDRO,HYPOT,INPUT,INTERIORCUT,JOIN,KNIFE,LAWN,LIGHT,LINKFLEX,LIVERYREACH,LIVERYTEXT,LODS,MASS,METKIT ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 0/20 jobs done · running LINKFLEX 30 s, INPUT 30 s, HULL 30 s
+[run_gates] 0/20 jobs done · running LINKFLEX 60 s, INPUT 60 s, HULL 60 s
+[run_gates] 1/20 jobs done · running LINKFLEX 90 s, INPUT 90 s, INTERIORCUT 13 s
+[run_gates] 3/20 jobs done · running LINKFLEX 120 s, INPUT 120 s, HONEST 11 s
+[run_gates] 5/20 jobs done · running LINKFLEX 150 s, INPUT 150 s, LAWN 2 s
+=== INPUT ===
+  club/keys: bank held 39° (ArrowRight → right), pitch +9.0° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+215/215 checks
+GATE INPUT: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== HONEST ===
+  ok     plaque: the displayed stall IS the measured one
+  ok     plaque: Vs, VsFlap and VsRatio are one instrument (0.856 vs 0.862)
+GATE HONEST: PASS
+=== MASS ===
+-- the twin guard (B8) --
+  ok     twin: a second engine is clamped out until the mounts are real (1)
+GATE MASS: PASS
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== GROUNDLIB ===
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  66 sets (57 cooked), aliases: splat 22, pavement 35, lot 5, site 10; 3.3 s
+GATE GROUNDLIB: PASS
+=== LIVERYREACH ===
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+[run_gates] 11/20 jobs done · running LINKFLEX 180 s, HINGE 17 s, KNIFE 3 s
+[run_gates] 13/20 jobs done · running LINKFLEX 210 s, HINGE 47 s, HOUSE 11 s
+=== HINGE ===
+DOOR AXIS: 5 aeroplanes, every door on one hinge line a run (co-axial < 1 mm, on the skin, on its edge)
+  6 wings, every control surface hung and clear
+GATE HINGE: PASS
+=== KNIFE ===
+  ok     BUBBLE triangle stands 0.064 m out of its loop (row 0.05, the skin's own curve on top)
+  ok     BUBBLE triangle a row at 0 is the flat window
+GATE KNIFE: PASS
+=== INTERIORCUT ===
+  ok   list:8 Chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+  ok   stock chinook: the lining meets the drawn windows - 2 window sides, 1875 rays through the skin round them, 0 met bare skin
+GATE INTERIORCUT: PASS
+=== JOIN ===
+  ok     G1283: a station inside the envelope flies as measured, in silence
+  ok     G1283: no core loaded, no claim
+GATE JOIN: PASS
+=== HOUSE ===
+signs: 11 on posts, 204 stands / spots; the nearest s_club/clubhouse 19.1 m from HOME apron:46:195
+GATE HOUSE: PASS
+[run_gates] 15/20 jobs done · running LINKFLEX 240 s, LODS 17 s, METKIT 3 s
+[run_gates] 15/20 jobs done · running LINKFLEX 270 s, LODS 47 s, METKIT 33 s
+=== LODS ===
+    far town | HLOD.gain = 0.2
+    city pack | farGain = 0.2
+GATE LODS: PASS
+=== METKIT ===
+  G the host: 440 instances, 307 geometries, 36.8 MB, 434 looks, built in 639 ms; the obstacles: 429734 lod-1 triangles rasterised in 395 ms, 46892 cells of 1 m (45.4 s)
+  45 checks, 45.4 s
+GATE METKIT: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== HYDRO ===
+A0 sweep riverCells: 4824 >= 2924 >= 1953
+hydro: 528 reaches | 175.8 km | 365 lakes (28168 cells) | bake 508 ms | 14 checks, 0 failed
+GATE HYDRO: PASS
+[run_gates] 19/20 jobs done · running LINKFLEX 300 s
+[run_gates] 19/20 jobs done · running LINKFLEX 330 s
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+INPUT     PASS   150.8 s
+HYPOT     PASS     1.0 s
+HONEST    PASS    28.6 s
+MASS      PASS    11.0 s
+LAWN      PASS    28.4 s
+GROUNDLIB PASS     3.3 s
+LIVERYREACH PASS     0.0 s
+LIVERYTEXT PASS     0.2 s
+LIGHT     PASS     8.5 s
+HINGE     PASS    60.0 s
+KNIFE     PASS    16.1 s
+INTERIORCUT PASS    30.7 s
+JOIN      PASS     6.7 s
+HOUSE     PASS    37.3 s
+LODS      PASS    49.7 s
+METKIT    PASS    45.5 s
+HULL      PASS    76.9 s
+HANGAR    PASS     1.5 s
+HYDRO     PASS     5.1 s
+LINKFLEX  PASS   335.8 s
+total            897.1 s
+wall             335.8 s  (jobs 3)
+
+BATTERY: PASS
