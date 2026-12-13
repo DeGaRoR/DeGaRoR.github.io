@@ -2973,9 +2973,17 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // state but 1 of its 24 views ran before an edge artifact stopped it; nothing visible may change under 'auto' unproven).
   // `dist`: the distance the last compose used
   const ROADLOD = { near: 450, auto: Infinity, dist: 450, move: 40, every: 250, CH: 32, GAP: 1.6, room: 600000, set: new Set(), tris: 0, full: 0, composed: 0, sent: 0, ms: 0 };   // room: indices kept free for the near part; sent: indices sent since the load
+  // roadLod: the mesh REGISTERED at the merge (cheap); its far index is built only the first time the LOD turns on (roadLodBuild),
+  // so nothing is held while the roads are FULL (Assist 13 Dec: +15.7 MB arrayBuffers under 'auto' = FULL, the 1060's memory)
   function roadLod(THREE, g) {
-    const G = g.userData.pavGrids; if (!G || !g.index) return null;
-    const I = g.index.array, P = g.attributes.position.array, A = g.attributes.aPav.array, ch = [], far = [];
+    if (!g.userData.pavGrids || !g.index) return null;
+    const L = { THREE, g, fullAttr: g.index, full: null, far: null, ch: null, attr: null, on: false, x: 0, y: 0, z: 0 };
+    ROADLOD.set.add(L); g.addEventListener('dispose', () => ROADLOD.set.delete(L));
+    return L;
+  }
+  function roadLodBuild(L) {
+    const g = L.g, G = g.userData.pavGrids;
+    const I = L.fullAttr.array, P = g.attributes.position.array, A = g.attributes.aPav.array, ch = [], far = [];
     for (const q of G) {
       const m = q.rows - 1, n = q.cols - 1;
       // the vertex at station i, row j, read off the quads (a, b, a+1, a+1, b, b+1: i the station, b the next one)
@@ -2993,8 +3001,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         ch.push({ s: q.at + i0 * m * 6, e: q.at + i1 * m * 6, f0, f1: far.length, x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, r: Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 });
       }
     }
-    const L = { THREE, g, fullAttr: g.index, full: I, far: Uint32Array.from(far), ch, attr: null, on: false, x: 0, y: 0, z: 0 };
-    ROADLOD.set.add(L); g.addEventListener('dispose', () => ROADLOD.set.delete(L));
+    L.full = I; L.far = Uint32Array.from(far); L.ch = ch; ROADLOD.built = (ROADLOD.built || 0) + 1;
     return L;
   }
   let roadLodT = -1e9;
@@ -3007,6 +3014,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const D = dist > 0 ? dist : ROADLOD.near, moved = Math.abs(D - ROADLOD.dist) > 1;
     const now = performance.now(); if (now - roadLodT < ROADLOD.every) return; roadLodT = now;
     for (const L of ROADLOD.set) {
+      if (!L.far) roadLodBuild(L);
       if (L.on && !moved && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
       // THE LAYOUT: every chunk's far triangles in their own place, the near chunks' full triangles after them. A chunk that comes near
       // has its far place zeroed (no triangle), one that leaves has it back - so a move sends those places and the near part alone
