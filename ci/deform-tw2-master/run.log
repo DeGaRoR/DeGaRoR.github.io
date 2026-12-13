@@ -318,3 +318,23 @@
 [run_gates] 12/32 jobs done · running DMGFABRIC 30 s
 [run_gates] 12/32 jobs done · running DMGFABRIC 60 s
 [run_gates] 12/32 jobs done · running DMGFABRIC 90 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 17 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 47 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 77 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 107 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 137 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 167 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 197 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 227 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 257 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 287 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 317 s
+[run_gates] 13/32 jobs done · running DMGCOMPOSITE 347 s
+[run_gates] 14/32 jobs done · running STOL 25 s, DMGNOSEOVER 25 s
+[run_gates] 14/32 jobs done · running STOL 55 s, DMGNOSEOVER 55 s
+[run_gates] 14/32 jobs done · running STOL 85 s, DMGNOSEOVER 85 s
+[run_gates] 15/32 jobs done · running STOL 115 s, FLEX/0 24 s
+[run_gates] 15/32 jobs done · running STOL 145 s, FLEX/0 54 s
+[run_gates] 15/32 jobs done · running STOL 175 s, FLEX/0 84 s
+[run_gates] 15/32 jobs done · running STOL 205 s, FLEX/0 114 s
+[run_gates] 15/32 jobs done · running STOL 235 s, FLEX/0 144 s
