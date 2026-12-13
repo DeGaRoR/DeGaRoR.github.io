@@ -1,0 +1,23 @@
+deform-tw2-browser: fix 6c0519ecf vs master 628b13aad, both on Google Chrome for Testing 158.0.8127.88 (/opt/pw-browsers/chromium-1243), one after the other, --jobs=1
+GATES: fix | master
+  CARDS        FAIL (1: S1 no result card centred) | FAIL (the same row)
+  DMGGLASS     PASS | PASS
+  DMGCERTCOST  FAIL (5) | FAIL (5): the same rows, every case over its ceiling on both
+  DMGDETERMINISM  NO VERDICT (ETIMEDOUT at 1800 s) | NO VERDICT (ETIMEDOUT at 1800 s): both cut in section 2, after the same 5 ok rows and 0 FAIL rows
+DMGDETERMINISM rows, fix (<) vs master (>):
+  2c2
+  <   ok    tools/flight_core.js is the core src/core builds (body-sha256 7c1042c59d548ad8)
+  ---
+  >   ok    tools/flight_core.js is the core src/core builds (body-sha256 9826cce50fef6688)
+  6,7c6,7
+  <   ok    jodel: the certificate under turbofan 351cc2e8ab9df67cb9d3ca5d, ignition 351cc2e8ab9df67cb9d3ca5d
+  <   ok    metal: the certificate under turbofan 5d49b46b43d8fc3ba228b82d, ignition 5d49b46b43d8fc3ba228b82d
+  ---
+  >   ok    jodel: the certificate under turbofan 5d631ec069910e23677e5e86, ignition 5d631ec069910e23677e5e86
+  >   ok    metal: the certificate under turbofan f9f1967de9429adf8ae78551, ignition f9f1967de9429adf8ae78551
+DMGCERTCOST time per case, fix | master:
+  19.2 s in node (ceiling 18 s|21.0 s in node
+  36.4 s in node (ceiling 32 s|37.3 s in node
+  38.4 s in node (ceiling 30 s|43.1 s in node
+  59.6 s in node (ceiling 42 s|64.7 s in node
+  126.5 s in node (ceiling 70 s|126.3 s in node
