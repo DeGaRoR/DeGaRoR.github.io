@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-13T02:28:25Z
+# WORKER-1 status, 2026-12-13T02:40:06Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-169 since (partZ
+- last progress: 
+- gate lines so far: 11
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -19,7 +21,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - deform-twist-scarself  ref=ecd7c12d840523d0d1260f05dd3fac1f54b2547f
 - mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
-- planes-fold-dmgglass-1  ref=92d8f2d6cf332c4647eaea67d2bf4b3fa20ea17f
+- planes-fold-dmgglass-2  ref=e861f4bd9fa62c6077a13bc6a2cae2369e23ac50
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -79,6 +81,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-
 - 13 Dec 02:00Z: a0-169 (A0 Assist, tonight third landing): waiting for the box to push claude/a0-cand-169-built (hotfix 169 (built) on 463acf49a; checked every minute until about 04:30Z; no build). Then 21 gates one at a time (BUILD JOIN BENCH CERTGATES PROCURE TIPROW WINGROWS MEDIA SKINMAT SKIN STRIPWORKER WETFX-PAGE IMPHOLD CARDS ULTRALIGHT PLANELISTS PLANEFICHE DRIVE-TRIP TRAILER WINCH BETA) start at once beside master-node-37dd (each gate logs alone / beside), a red one on live master 628b13aad (built, no build) with FAIL rows by check name (TIPROW: not on master, red there by construction); then master-node-37dd pauses at its batch end and TOW runs strictly alone (ALTIPORT expected red, CIRCUIT must be green, PERF and PAGE rows printed); push after each gate; out claude/ci-results-a0-169.
 
 - 13 Dec 02:2xZ: mist2 WITHDRAWN by World (never started; its master side 37dd63efe no longer accepted after hotfix 168). mist3 (World) in its place: claude/mist-edges-2 0a72a51be (WS-304 on master 628b13aad, built, no build), CLOUD CLOUDGHOST CLOUDSOFT GFX BUILT COMMITHYGIENE FRAMECOST one at a time with whole logs, then FRAMECOST on master 628b13aad (built), FRAMECOST reds by check name on both / branch only / master only; one run; out claude/ci-results-mist3.
+
+- 13 Dec 02:3xZ: planes-fold-dmgglass-2 (Planes) REPLACES planes-fold-dmgglass-1 (dropped, never started): e861f4bd9 (on master 628b13aad), run_gates --only=DMGGLASS --jobs=1 as given, out claude/ci-results-planes-fold-dmgglass-2; at the end of the queue. a0-169 started 02:28Z on f1af65518 (hotfix 169 (built) on 463acf49a).
 
 - 12 Dec ~23:30Z: a0-167c-c (A0 Assist, moved from WORKER-3; tonight landing waits on it, so FIRST): HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST FRAMECOST ROUNDTRIP one at a time on claude/a0-cand-167c-built 747576a50 (no build), nothing else on the machine; again once on exit null or no GATE line; a red gate and FRAMECOST always on master 37dd63efe (built uncommitted in a side worktree, build id in summary) with FAIL rows by check name; FRAMECOST also both censuses and --compare master branch; push after each gate; out claude/ci-results-a0-167c-c. Started 23:43Z: the six light gates ran beside master-node-37dd batch 2 and all PASS (HULL PROGRAMS WORLDRENDER MUDCOAT MUDDEPOSIT DEPOSITCOST). 00:13Z: batch 2 still had up to an hour left, so master-node-37dd is FROZEN in place (SIGSTOP, no CPU, its work kept) while FRAMECOST and ROUNDTRIP run alone; it thaws right after (DESTTO, mid-run, may be cut by its timer on thaw).
 
