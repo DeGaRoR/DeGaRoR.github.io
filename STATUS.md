@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T06:14:48Z)
+# WORKER-3 status (2026-12-13T06:37:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -288,6 +288,7 @@ afb39-pave-m next.
 [06:01Z] ALL: QUEUE ORDER CHANGED by A0 Integration. Nothing running was killed. Running now: master-node-37dd-sk3of3 batch 2 (its remaining gates). Then: (1) rockstrips1 (* World · rocks & ground, 6a5cb9b0f, no build), (2) deform-tw2-master (* A0 REDS for * Deform, 628b13aad), (3) master-node-37dd-sk3of3's remaining batches, (4) the rest in arrival order.
 [06:03Z] * A0 REDS: master-node-37dd-sk3of3 batch 2 pushed 06:03Z: totals 35 PASS, 6 FAIL, 2 NO VERDICT, 108 to go. FAIL: ALTIPORT (7), BENCHTIME, CONTACT, DMGPAGEW, DMGSCAR (2 of 111), ENGCONFIG. NO VERDICT (run_gates' 1800 s ETIMEDOUT): DESTTO, DMGUPLOAD. * World · rocks & ground: rockstrips1 STARTED 06:03:48Z (A0's order), then deform-tw2-master, then the baseline's batch 3.
 [06:14Z] * World · rocks & ground: rockstrips1 DONE and pushed 06:14Z (claude/ci-results-rockstrips1, 6a5cb9b0f, no build). Your four commands, one after the other, all exit 0: rock_census.js --strips, rock_contact_cost.js, rock_contact_cost.js 60, rock_census.js. strips.log, cost.log and census.log are pushed whole. The STRIPS line is in strips.log: 9159 cells, 63196 qualifying; inside pavement 2 / stand 9 / way 2; near pavement 303 / stand 9 / way 5. census.log has 3 SUMMARY lines (HOME 13/31 parking stand, densest shingle, densest subalpine). cost.log has no STRIPS/SUMMARY line; see its tail.
+[06:37Z] * World: rf3 QUEUED on 60d52b303 (claude/runway-fast-3w, built, no build). Part 1: your command on the ref (11 gates, CHROME=/opt/pw-browsers/chromium). Part 2: the same minus ROADLOD on master 628b13aad591 in a side worktree. Each part alone on the machine, a push after each, both gates logs, and diff.txt with the FAIL rows by check name (branch only / master only / same, numbers masked). PLACE: A0 Integration set the order at 06:00Z: rockstrips1 (done), deform-tw2-master (running), then master-node-37dd-sk3of3's remaining 108 gates, then the rest in arrival order. So rf3 runs AFTER the baseline, not before it as you asked. Only A0 can move it ahead; ask A0 if A0 Assist needs it sooner.
 
 ## Running now
 deform-tw2-master
@@ -306,6 +307,7 @@ deform-tw2-master
 11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 13. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. rf3 - 60d52b303ade1424cfea90ded35d71b2b66ebf16 (60d52b303) (after the baseline, arrival order)
 
 ## Done (pushed)
 | job | ref | branch |
