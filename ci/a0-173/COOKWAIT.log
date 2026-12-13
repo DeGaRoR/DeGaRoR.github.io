@@ -1,0 +1,15 @@
+=== COOKWAIT ===
+ok   successful CDP response cancels deadline and keeps value
+  ok   CDP rejection preserves failure without pending deadline
+  ok   page exception preserves failure without pending deadline
+  ok   malformed response preserves failure without pending deadline
+  ok   synchronous transport throw preserves failure without pending deadline
+  ok   pending requests retain default/custom timeouts and fail as before
+GATE COOKWAIT: PASS
+
+──────── summary ────────
+COOKWAIT  PASS     0.0 s
+total              0.0 s
+wall               0.0 s  (jobs 2)
+
+BATTERY: PASS
