@@ -28,7 +28,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - rockhit1 DONE (World · rocks & ground): built 3990b3f1e; gates FAIL COVER, COVERGROW, ROCKMAP, OBSTACLE, HITBOX, TAXICLEAR, UNIFY, DRIVE-TRIP (TEE), PILOTMATRIX (6 regressed); TREECRASH NO VERDICT (ETIMEDOUT); 7 PASS; strips, cost, 4 censuses done, compares: only memory moved
 - planes-fold-ms-3 DROPPED (never started; replaced by planes-fold-ms-4)
 - planes-fold-ms-4 (Planes): _dmg_upload_check.js then _treecrash_check.js directly with node (no cap) on 35a52146d, queued 12:45Z after pilot-needk-2 starts
-- piers-cityhost (World · piers): CITYHOST --jobs=1 --verbose on 15d2e390c then master 628b13aad, queued 10:12Z after planes-fold-ms-3
+- piers-cityhost DONE (World · piers): GATE CITYHOST: PASS on branch 15d2e390c and PASS on master 628b13aad, no FAIL row
 - pilot-needk-2 (Pilot, scratch): _scratch_needk.sh jodel,jodel_mtow,pc6 at 930c3105c (built in wt-gis), after piers-cityhost, in the background with no time limit; later queue jobs not held for it
 - reds-28-uismoke, reds-35a5-uismoke, reds-ws330-browser-fix, reds-ws330-browser-master (A0 REDS): queued 12:57Z after planes-fold-ms-4, in that order; Chromium version in each summary.txt
 - r39fix-a CHANGED (World · map reds): the c4f4e5e3d version dropped before it started; now r39fix-a2 = build + 7 gates on 17aaa7cf0, out claude/ci-results-r39fix-a, queued after the four REDS jobs
