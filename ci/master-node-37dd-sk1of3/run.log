@@ -1721,3 +1721,337 @@ total           1086.5 s
 wall             590.7 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-13T05:29:17Z
+=== CMD 2026-12-13T05:29:17Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=PRECISE,PREMRASTER,PROFILE,PROPFIT,QSCUT,RADIALDIV,REALBAND,REF,RETRACT,RODROW,ROOMMERGE,ROUTE,RWYKIT,SAILPLANE,SCENERY,SCENES,SETTLE,SHEETWORKER,SIMWORKER,SIMWORKER-PAGE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 30 s, RADIALDIV 30 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 60 s, RADIALDIV 60 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 90 s, RADIALDIV 90 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 120 s, RADIALDIV 120 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 150 s, RADIALDIV 150 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 180 s, RADIALDIV 180 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 210 s, RADIALDIV 210 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 240 s, RADIALDIV 240 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 270 s, RADIALDIV 270 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 300 s, RADIALDIV 300 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 330 s, RADIALDIV 330 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 360 s, RADIALDIV 360 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 390 s, RADIALDIV 390 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 420 s, RADIALDIV 420 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 450 s, RADIALDIV 450 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 480 s, RADIALDIV 480 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 510 s, RADIALDIV 510 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 541 s, RADIALDIV 541 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 571 s, RADIALDIV 571 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 601 s, RADIALDIV 601 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 631 s, RADIALDIV 631 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 661 s, RADIALDIV 661 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 691 s, RADIALDIV 691 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 721 s, RADIALDIV 721 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 751 s, RADIALDIV 751 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 781 s, RADIALDIV 781 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 811 s, RADIALDIV 811 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 841 s, RADIALDIV 841 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 871 s, RADIALDIV 871 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 901 s, RADIALDIV 901 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 931 s, RADIALDIV 931 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 961 s, RADIALDIV 961 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 991 s, RADIALDIV 991 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 1021 s, RADIALDIV 1021 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 1051 s, RADIALDIV 1051 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 1081 s, RADIALDIV 1081 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 1111 s, RADIALDIV 1111 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 1141 s, RADIALDIV 1141 s
+[run_gates] 0/22 jobs done · running SIMWORKER-PAGE 1171 s, RADIALDIV 1171 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1201 s, RETRACT 22 s, RODROW 22 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1231 s, RETRACT 52 s, RODROW 52 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1261 s, RETRACT 82 s, RODROW 82 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1291 s, RETRACT 112 s, RODROW 112 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1321 s, RETRACT 142 s, RODROW 142 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1351 s, RETRACT 172 s, RODROW 172 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1381 s, RETRACT 202 s, RODROW 202 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1411 s, RETRACT 232 s, RODROW 232 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1441 s, RETRACT 263 s, RODROW 263 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1471 s, RETRACT 293 s, RODROW 293 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1501 s, RETRACT 323 s, RODROW 323 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1531 s, RETRACT 353 s, RODROW 353 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1561 s, RETRACT 383 s, RODROW 383 s
+[run_gates] 1/22 jobs done · running RADIALDIV 1592 s, RETRACT 413 s, RODROW 413 s
+[run_gates] 2/22 jobs done · running RADIALDIV 1622 s, RETRACT 443 s, SAILPLANE 27 s
+[run_gates] 3/22 jobs done · running RADIALDIV 1652 s, RETRACT 473 s, ROOMMERGE 10 s
+[run_gates] 3/22 jobs done · running RADIALDIV 1682 s, RETRACT 503 s, ROOMMERGE 40 s
+[run_gates] 3/22 jobs done · running RADIALDIV 1712 s, RETRACT 533 s, ROOMMERGE 70 s
+[run_gates] 3/22 jobs done · running RADIALDIV 1742 s, RETRACT 563 s, ROOMMERGE 100 s
+=== RADIALDIV ===
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+(exit code 1)
+=== RODROW ===
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+=== SAILPLANE ===
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[run_gates] 4/22 jobs done · running RETRACT 593 s, ROOMMERGE 130 s, SHEETWORKER 12 s
+[run_gates] 4/22 jobs done · running RETRACT 623 s, ROOMMERGE 160 s, SHEETWORKER 42 s
+[run_gates] 5/22 jobs done · running RETRACT 653 s, ROOMMERGE 190 s, PRECISE 26 s
+[run_gates] 5/22 jobs done · running RETRACT 683 s, ROOMMERGE 220 s, PRECISE 56 s
+[run_gates] 6/22 jobs done · running RETRACT 713 s, PRECISE 86 s, ROUTE/0 19 s
+[run_gates] 6/22 jobs done · running RETRACT 743 s, PRECISE 116 s, ROUTE/0 49 s
+[run_gates] 6/22 jobs done · running RETRACT 773 s, PRECISE 146 s, ROUTE/0 79 s
+[run_gates] 7/22 jobs done · running RETRACT 803 s, ROUTE/0 109 s, ROUTE/1 17 s
+[run_gates] 7/22 jobs done · running RETRACT 833 s, ROUTE/0 139 s, ROUTE/1 47 s
+[run_gates] 7/22 jobs done · running RETRACT 863 s, ROUTE/0 169 s, ROUTE/1 77 s
+[run_gates] 7/22 jobs done · running RETRACT 893 s, ROUTE/0 199 s, ROUTE/1 107 s
+[run_gates] 7/22 jobs done · running RETRACT 923 s, ROUTE/0 229 s, ROUTE/1 137 s
+[run_gates] 7/22 jobs done · running RETRACT 953 s, ROUTE/0 259 s, ROUTE/1 167 s
+[run_gates] 7/22 jobs done · running RETRACT 983 s, ROUTE/0 289 s, ROUTE/1 197 s
+[run_gates] 7/22 jobs done · running RETRACT 1013 s, ROUTE/0 319 s, ROUTE/1 227 s
+[run_gates] 7/22 jobs done · running RETRACT 1043 s, ROUTE/0 349 s, ROUTE/1 257 s
+[run_gates] 7/22 jobs done · running RETRACT 1073 s, ROUTE/0 379 s, ROUTE/1 287 s
+[run_gates] 7/22 jobs done · running RETRACT 1103 s, ROUTE/0 409 s, ROUTE/1 317 s
+[run_gates] 7/22 jobs done · running RETRACT 1133 s, ROUTE/0 439 s, ROUTE/1 347 s
+[run_gates] 7/22 jobs done · running RETRACT 1163 s, ROUTE/0 469 s, ROUTE/1 377 s
+[run_gates] 7/22 jobs done · running RETRACT 1193 s, ROUTE/0 499 s, ROUTE/1 407 s
+[run_gates] 7/22 jobs done · running RETRACT 1223 s, ROUTE/0 529 s, ROUTE/1 437 s
+[run_gates] 7/22 jobs done · running RETRACT 1253 s, ROUTE/0 559 s, ROUTE/1 467 s
+[run_gates] 7/22 jobs done · running RETRACT 1283 s, ROUTE/0 589 s, ROUTE/1 497 s
+[run_gates] 8/22 jobs done · running ROUTE/0 619 s, ROUTE/1 527 s, ROUTE/2 12 s
+[run_gates] 8/22 jobs done · running ROUTE/0 649 s, ROUTE/1 557 s, ROUTE/2 42 s
+[run_gates] 8/22 jobs done · running ROUTE/0 679 s, ROUTE/1 587 s, ROUTE/2 72 s
+[run_gates] 8/22 jobs done · running ROUTE/0 709 s, ROUTE/1 617 s, ROUTE/2 102 s
+[run_gates] 8/22 jobs done · running ROUTE/0 739 s, ROUTE/1 647 s, ROUTE/2 132 s
+[run_gates] 8/22 jobs done · running ROUTE/0 769 s, ROUTE/1 677 s, ROUTE/2 162 s
+[run_gates] 8/22 jobs done · running ROUTE/0 799 s, ROUTE/1 707 s, ROUTE/2 192 s
+[run_gates] 8/22 jobs done · running ROUTE/0 829 s, ROUTE/1 737 s, ROUTE/2 222 s
+[run_gates] 9/22 jobs done · running ROUTE/1 767 s, ROUTE/2 252 s, SIMWORKER 7 s
+[run_gates] 9/22 jobs done · running ROUTE/1 797 s, ROUTE/2 282 s, SIMWORKER 37 s
+[run_gates] 9/22 jobs done · running ROUTE/1 827 s, ROUTE/2 312 s, SIMWORKER 67 s
+[run_gates] 9/22 jobs done · running ROUTE/1 857 s, ROUTE/2 342 s, SIMWORKER 97 s
+[run_gates] 12/22 jobs done · running ROUTE/1 887 s, ROUTE/2 372 s, RWYKIT 8 s
+[run_gates] 15/22 jobs done · running ROUTE/1 917 s, ROUTE/2 402 s, PREMRASTER 20 s
+[run_gates] 15/22 jobs done · running ROUTE/1 948 s, ROUTE/2 432 s, PREMRASTER 50 s
+[run_gates] 15/22 jobs done · running ROUTE/1 978 s, ROUTE/2 462 s, PREMRASTER 80 s
+[run_gates] 18/22 jobs done · running ROUTE/2 492 s, PREMRASTER 110 s
+[run_gates] 18/22 jobs done · running ROUTE/2 523 s, PREMRASTER 140 s
+[run_gates] 18/22 jobs done · running ROUTE/2 553 s, PREMRASTER 170 s
+[run_gates] 18/22 jobs done · running ROUTE/2 583 s, PREMRASTER 200 s
+[run_gates] 18/22 jobs done · running ROUTE/2 613 s, PREMRASTER 230 s
+[run_gates] 19/22 jobs done · running ROUTE/2 643 s, REALBAND 15 s
+[run_gates] 19/22 jobs done · running ROUTE/2 673 s, REALBAND 45 s
+[run_gates] 20/22 jobs done · running REALBAND 76 s
+[run_gates] 20/22 jobs done · running REALBAND 106 s
+[run_gates] 20/22 jobs done · running REALBAND 136 s
+[run_gates] 20/22 jobs done · running REALBAND 166 s
+[run_gates] 20/22 jobs done · running REALBAND 196 s
+[run_gates] 20/22 jobs done · running REALBAND 226 s
+[run_gates] 21/22 jobs done · running PROFILE 4 s
+[run_gates] 21/22 jobs done · running PROFILE 34 s
+[run_gates] 21/22 jobs done · running PROFILE 64 s
+[run_gates] 21/22 jobs done · running PROFILE 94 s
+[run_gates] 21/22 jobs done · running PROFILE 124 s
+[run_gates] 21/22 jobs done · running PROFILE 154 s
+[run_gates] 21/22 jobs done · running PROFILE 184 s
+[run_gates] 21/22 jobs done · running PROFILE 214 s
+[run_gates] 21/22 jobs done · running PROFILE 245 s
+[run_gates] 21/22 jobs done · running PROFILE 275 s
+[run_gates] 21/22 jobs done · running PROFILE 305 s
+[run_gates] 21/22 jobs done · running PROFILE 335 s
+[run_gates] 21/22 jobs done · running PROFILE 365 s
+[run_gates] 21/22 jobs done · running PROFILE 395 s
+[run_gates] 21/22 jobs done · running PROFILE 425 s
+[run_gates] 21/22 jobs done · running PROFILE 455 s
+[run_gates] 21/22 jobs done · running PROFILE 485 s
+[run_gates] 21/22 jobs done · running PROFILE 515 s
+[run_gates] 21/22 jobs done · running PROFILE 545 s
+[run_gates] 21/22 jobs done · running PROFILE 575 s
+[run_gates] 21/22 jobs done · running PROFILE 605 s
+[run_gates] 21/22 jobs done · running PROFILE 635 s
+[run_gates] 21/22 jobs done · running PROFILE 665 s
+[run_gates] 21/22 jobs done · running PROFILE 695 s
+[run_gates] 21/22 jobs done · running PROFILE 725 s
+[run_gates] 21/22 jobs done · running PROFILE 755 s
+[run_gates] 21/22 jobs done · running PROFILE 785 s
+[run_gates] 21/22 jobs done · running PROFILE 815 s
+[run_gates] 21/22 jobs done · running PROFILE 845 s
+=== PROFILE ===
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 67.2 m (611 m before the threshold); the approach {"technique":"short","gs":0.105,"reqGs":0.122,"aimIn":10,"displaced":null}
+(848 s)
+GATE PROFILE: PASS
+=== ROUTE ===
+--- shard 0/3 (852.0 s) ---
+  persona:student: ok (297 s) [shard 0/3]
+ROUTE: 0 failure(s), 852 s [shard 0/3]
+GATE ROUTE: PASS
+--- shard 1/3 (985.4 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (352 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 985 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.44 m/s past); route 80-629 s, min 151 m agl, reversals 1.2/8.4
+  fly:dest-air: ok (335 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.4 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.6 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-631 s, min 149 m agl, reversals 103.1/87.2
+  persona:hamfist: ok (297 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 985 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (687.2 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.6
+  fly:metal: 2 failed (429 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (258 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+ROUTE: 2 failure(s), 687 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== SCENERY ===
+17 rows, 21 levels, 227967 L0 tris
+GATE SCENERY: PASS
+=== REALBAND ===
+selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 39.9428 -> 40.741656
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 81.1626 -> 86.1626
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 6.97288 -> 7.97288
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL dc3r moved, the core changed (3fce445188586285 -> 87c5ce51c6b071f0): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+  18 planes in 251 s
+GATE REALBAND: FAIL
+(exit code 1)
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  51 ok, 0 failed
+GATE RWYKIT: PASS
+=== PRECISE ===
+  ok   PRECISE: HARD LIMIT - a row whose range starts at 0 never takes a negative value (typed -5)  ({"k":"wsTopOff","v":0})
+  ok   PRECISE: HARD LIMIT - a row whose range starts above 0 never takes 0 (a zero span)  ({"k":"roofY","lo":0.4,"v":0.005})
+GATE PRECISE: PASS
+=== ROOMMERGE ===
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+=== QSCUT ===
+  ok   the section line: 4558 edges
+  ok   the side picture written (7967 bytes)
+GATE QSCUT: PASS
+=== SIMWORKER ===
+
+52 checks, 0 failed, 101.4 s
+GATE SIMWORKER: PASS
+=== SHEETWORKER ===
+  ok   the node page refuses an unasked Blob worker (the gates keep the old path)
+47/47 checks
+GATE SHEETWORKER: PASS
+=== SIMWORKER-PAGE ===
+== cub: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 617 ms (boot fetch 3491 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 257 s (roll-out 38 s, flight 42 s), simw 252 s (roll-out 40 s, flight 31 s); rss 4564 / 6226 MB
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+== cessna: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 573 ms (boot fetch 3431 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 352 s (roll-out 67 s, flight 83 s), simw 319 s (roll-out 66 s, flight 52 s); rss 4767 / 6276 MB
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+GATE SIMWORKER-PAGE: FAIL (4)
+(exit code 1)
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+=== PROPFIT ===
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== REF ===
+  pa28: 42 groups, 81561 verts, 89152 tris · span 10.546 m · length 7.154 m · height 2.726 m (measured, not checked) · minY -1.3983
+  13 presets, 12 with geometry, 7 spec doors held shut
+GATE REF: PASS
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+PASS and off by default (the analytic ground, the same bits)
+FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 15892 tiles baked (0.25 m 3953, 1 m 7375, 0.5 m 1494, 0.2222222222222222 m 2608, 0.8888888888888888 m 410, 0.4444444444444444 m 52), 62159 tiles the ground itself, 50.3 MB, 13600 evicted, 2.00 ms a tile
+PASS the ceiling bounds the raster's ground: 244 rectangles, 427306 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 60192 reads, 0 differ (22265 evicted, 2.07 MB held)
+PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (6391 evictions), is made 1 time(s) - the sweep alone makes 6495 tiles, with the stand's reads 6496
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 177 -> 38 ms, excludeAt 433 -> 27 ms (90 k points, 4 m round the stand)
+GATE PREMRASTER: FAIL
+(exit code 1)
+=== SETTLE ===
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 358 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+=== SCENES ===
+  ok   only ?scene=dock | apron wakes it (no scene: no path taken)
+33 checks, 0 failed
+GATE SCENES: PASS
+
+──────── summary ────────
+RADIALDIV FAIL  1759.4 s
+RODROW    PASS   415.3 s
+SAILPLANE PASS    47.4 s
+PROFILE   PASS   847.7 s
+ROUTE     FAIL   985.4 s  [3 shards]
+SCENERY   PASS     0.5 s
+REALBAND  FAIL   251.4 s
+RWYKIT    PASS    16.2 s
+PRECISE   PASS   159.5 s
+ROOMMERGE PASS   231.7 s
+QSCUT     PASS    16.6 s
+SIMWORKER PASS   101.8 s
+SHEETWORKER PASS    46.2 s
+SIMWORKER-PAGE FAIL  1178.9 s
+RETRACT   PASS  1301.3 s
+PROPFIT   PASS     1.4 s
+REF       PASS     0.9 s
+PREMRASTER FAIL   244.7 s
+SETTLE    PASS     5.0 s
+SCENES    PASS     0.2 s
+total           7611.5 s
+wall            4206.4 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.

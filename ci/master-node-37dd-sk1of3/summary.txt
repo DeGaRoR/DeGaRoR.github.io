@@ -134,6 +134,43 @@ GATE MISSIONLIVE: PASS
 GATE NAMES: PASS
 GATE PILOTS: PASS
 GATE OBSTFRAME: PASS
+=== CMD 2026-12-13T05:29:17Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=PRECISE,PREMRASTER,PROFILE,PROPFIT,QSCUT,RADIALDIV,REALBAND,REF,RETRACT,RODROW,ROOMMERGE,ROUTE,RWYKIT,SAILPLANE,SCENERY,SCENES,SETTLE,SHEETWORKER,SIMWORKER,SIMWORKER-PAGE ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+FAIL mosquito: FLIGHT airborne inside 300 s
+  FAIL mosquito_1: FLIGHT airborne inside 300 s
+  FAIL cub: HANDS OFF 20 s, the heading moved under 15 deg - -175.6
+GATE RADIALDIV: FAIL (3)
+GATE RODROW: PASS
+GATE SAILPLANE: PASS
+GATE PROFILE: PASS
+GATE ROUTE: PASS
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+GATE ROUTE: FAIL
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+GATE ROUTE: FAIL
+GATE SCENERY: PASS
+  FAIL dc3r moved, the core changed (3fce445188586285 -> 87c5ce51c6b071f0): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+  FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+GATE REALBAND: FAIL
+GATE RWYKIT - the runway kit (WS-138)
+GATE RWYKIT: PASS
+GATE PRECISE: PASS
+GATE ROOMMERGE: PASS
+GATE QSCUT: PASS
+GATE SIMWORKER: PASS
+GATE SHEETWORKER: PASS
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+GATE SIMWORKER-PAGE: FAIL (4)
+GATE RETRACT: PASS
+GATE PROPFIT: PASS
+GATE REF: PASS
+FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
+GATE PREMRASTER: FAIL
+GATE SETTLE: PASS
+GATE SCENES: PASS
 
 # parsed table (ID STATUS | first failing line)
 AA PASS
@@ -236,6 +273,26 @@ MISSIONLIVE PASS
 NAMES PASS
 PILOTS PASS
 OBSTFRAME PASS
+RADIALDIV FAIL (3) | FAIL mosquito: FLIGHT airborne inside 300 s
+RODROW PASS
+SAILPLANE PASS
+PROFILE PASS
+ROUTE FAIL (2/3 shards: FAIL FAIL) | FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+SCENERY PASS
+REALBAND FAIL | FAIL dc3r moved, the core changed (3fce445188586285 -> 87c5ce51c6b071f0): Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63658
+RWYKIT PASS
+PRECISE PASS
+ROOMMERGE PASS
+QSCUT PASS
+SIMWORKER PASS
+SHEETWORKER PASS
+SIMWORKER-PAGE FAIL (4) | FAIL step 2 differs: p, v, CG
+RETRACT PASS
+PROPFIT PASS
+REF PASS
+PREMRASTER FAIL | FAIL the raster against the analytic ground, 171441 points: p50 0.000 mm, p99 2.92 mm, p99.9 23.1 mm, worst 126.8 mm (micro w6:micro)
+SETTLE PASS
+SCENES PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-12T21:59:31Z
 BATTERY: FAIL — never deliver red.
@@ -244,4 +301,6 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=0 2026-12-13T05:13:46Z
 BATTERY: PASS
 === CMD exit=0 2026-12-13T05:19:24Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-13T05:29:17Z
 BATTERY: FAIL — never deliver red.
