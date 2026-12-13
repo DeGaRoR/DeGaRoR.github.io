@@ -3,3 +3,5 @@ BUILD branch: exit 0, 2 s | BUILD PASS 1.9 s | GATE BUILD: PASS
 BUILD base: exit 0, 2 s | BUILD PASS 1.9 s | GATE BUILD: PASS
 SKIP-AMPHIB branch: exit 0, 915 s | SKIP-AMPHIB PASS 914.4 s | GATE SKIP-AMPHIB: PASS
 SKIP-AMPHIB base: not run - the gate is not in fb03a52e7's run_gates (new in hotfix 172)
+LINEUP branch: exit 1, 482 s | LINEUP FAIL 482.2 s | GATE LINEUP: FAIL (6)
+LINEUP base: exit 1, 470 s | LINEUP FAIL 469.9 s | GATE LINEUP: FAIL (6)

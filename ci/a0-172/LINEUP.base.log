@@ -1,0 +1,31 @@
+[run_gates] 0/1 jobs done · running LINEUP 30 s
+[run_gates] 0/1 jobs done · running LINEUP 60 s
+[run_gates] 0/1 jobs done · running LINEUP 90 s
+[run_gates] 0/1 jobs done · running LINEUP 120 s
+[run_gates] 0/1 jobs done · running LINEUP 150 s
+[run_gates] 0/1 jobs done · running LINEUP 180 s
+[run_gates] 0/1 jobs done · running LINEUP 210 s
+[run_gates] 0/1 jobs done · running LINEUP 240 s
+[run_gates] 0/1 jobs done · running LINEUP 270 s
+[run_gates] 0/1 jobs done · running LINEUP 300 s
+[run_gates] 0/1 jobs done · running LINEUP 330 s
+[run_gates] 0/1 jobs done · running LINEUP 360 s
+[run_gates] 0/1 jobs done · running LINEUP 390 s
+[run_gates] 0/1 jobs done · running LINEUP 420 s
+[run_gates] 0/1 jobs done · running LINEUP 450 s
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+
+──────── summary ────────
+LINEUP    FAIL   469.9 s
+total            469.9 s
+wall             469.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

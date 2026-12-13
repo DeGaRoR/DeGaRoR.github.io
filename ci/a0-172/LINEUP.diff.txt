@@ -1,0 +1,13 @@
+# LINEUP: FAIL rows by check name: branch 3, master 3
+## on both (3)
+- jolene w17
+    branch: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    master: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+- jolene w18
+    branch: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    master: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+- jolene HOME cub
+    branch: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    master: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+## on the branch only (0)
+## on master only (0)

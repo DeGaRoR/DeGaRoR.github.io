@@ -1,6 +1,8 @@
 # verbatim: GATE lines and FAIL lines, in run order
 === CMD 2026-12-13T12:45:20Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 BUILD
 === CMD 2026-12-13T12:45:42Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 SKIP-AMPHIB
+=== CMD 2026-12-13T13:01:00Z: source /tmp/claude-0/s/347597138356/scratchpad/q/l0_a0-172.lib.sh; gate2 LINEUP
 
 # parsed table (ID STATUS | first failing line)
 === CMD exit=0 2026-12-13T12:45:42Z
+=== CMD exit=0 2026-12-13T13:01:00Z
