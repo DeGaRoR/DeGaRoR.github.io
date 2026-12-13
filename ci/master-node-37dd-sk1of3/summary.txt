@@ -27,6 +27,35 @@ GATE BLDLIGHT: PASS
 GATE CITYHOST: PASS
 GATE AFB0220: PASS
 GATE BUILT: PASS
+=== CMD 2026-12-13T01:22:11Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COOL,COVERBOOT,COWL,CREWSYM,DASH,DEPOSITCOST,DESIGN,DESTTO,DMGCOMPOSITE,DMGDRIVE,DMGFLOATTO,DMGHEAL,DMGINTEGRITY,DMGNOSE,DMGPAGEW,DMGSCAR,DMGSKIN,DMGUPLOAD,DMGWRECK,DRAGROWS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+GATE DESTTO: PASS
+[spawn error] ETIMEDOUT after 1800000 ms
+GATE DESTTO: PASS
+GATE DMGNOSE: PASS
+GATE DMGINTEGRITY: PASS
+GATE DMGSKIN: PASS
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)
+[spawn error] ETIMEDOUT after 1800000 ms
+GATE DMGDRIVE: PASS
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
+GATE DMGPAGEW: FAIL
+GATE DMGWRECK: PASS
+GATE DMGHEAL: PASS
+GATE DMGFLOATTO: PASS
+GATE DMGCOMPOSITE: PASS
+GATE DMGSCAR (670 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+GATE COWL: PASS
+GATE CREWSYM: PASS
+GATE COOL: PASS
+GATE DESIGN: PASS
+GATE DRAGROWS: PASS
+GATE DEPOSITCOST: PASS
+GATE COVERBOOT: PASS
+GATE DASH: PASS
 
 # parsed table (ID STATUS | first failing line)
 AA PASS
@@ -49,4 +78,26 @@ BLDLIGHT PASS
 CITYHOST PASS
 AFB0220 PASS
 BUILT PASS
+DESTTO CUT (0/2 shards: ) | [spawn error] ETIMEDOUT after 1800000 ms
+DMGNOSE PASS
+DMGINTEGRITY PASS
+DMGSKIN PASS
+DMGUPLOAD CUT | [spawn error] ETIMEDOUT after 1800000 ms
+DMGDRIVE PASS
+DMGPAGEW FAIL | FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
+DMGWRECK PASS
+DMGHEAL PASS
+DMGFLOATTO PASS
+DMGCOMPOSITE PASS
+DMGSCAR FAIL (2 of 111) | FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+COWL PASS
+CREWSYM PASS
+COOL PASS
+DESIGN PASS
+DRAGROWS PASS
+DEPOSITCOST PASS
+COVERBOOT PASS
+DASH PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=0 2026-12-12T21:59:31Z
 BATTERY: FAIL — never deliver red.

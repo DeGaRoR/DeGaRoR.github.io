@@ -14,3 +14,5 @@ node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --o
 node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=SITE,SKIS,SKISFLY,SNOWFLY,SOFTGROUND,SPITFIX,STAND,STICKERFIT,STOREDRAW,STORYPACK,STRIPINC,STRUT,SURF,TAILWHEEL,TANKMOUNT,TECH,TOTEM,TOWNKIT,TREECRASH,TREES ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
 node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=TUTORWALK,UISMOKE-PHONE,UNIFY,VIEW,WATERDAMP,WEARPRICE,WEATHERPLAN,WETFX-PAGE,WINCH,WINGROWS,WINGSTRUCT,WORKBENCH,WORLDRENDER,WS156 ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
 resumed 2026-12-12T21:16:15Z (container restart)
+resumed 2026-12-12T22:29:30Z (container restart)
+resumed 2026-12-13T01:22:11Z (container restart)

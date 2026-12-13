@@ -306,3 +306,826 @@ total           3713.6 s
 wall            2593.9 s  (jobs 3)
 
 BATTERY: FAIL — never deliver red.
+remote: 
+remote: Create a pull request for 'claude/ci-results-master-node-37dd-sk1of3' on GitHub by visiting:        
+remote:      https://github.com/DeGaRoR/DeGaRoR.github.io/pull/new/claude/ci-results-master-node-37dd-sk1of3        
+remote: 
+=== CMD exit=0 2026-12-12T21:59:31Z
+=== CMD-PREEMPTED 2026-12-12T21:59:31Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COOL,COVERBOOT,COWL,CREWSYM,DASH,DEPOSITCOST,DESIGN,DESTTO,DMGCOMPOSITE,DMGDRIVE,DMGFLOATTO,DMGHEAL,DMGINTEGRITY,DMGNOSE,DMGPAGEW,DMGSCAR,DMGSKIN,DMGUPLOAD,DMGWRECK,DRAGROWS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 0/22 jobs done · running DMGNOSE 30 s
+[run_gates] 0/22 jobs done · running DMGNOSE 60 s
+[run_gates] 0/22 jobs done · running DMGNOSE 90 s
+[run_gates] 0/22 jobs done · running DMGNOSE 120 s
+[run_gates] 0/22 jobs done · running DMGNOSE 150 s
+[run_gates] 0/22 jobs done · running DMGNOSE 180 s
+=== RESUMED 2026-12-12T22:29:30Z after a container restart (finished commands kept, the cut one runs again)
+=== CMD-PREEMPTED 2026-12-12T22:29:30Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COOL,COVERBOOT,COWL,CREWSYM,DASH,DEPOSITCOST,DESIGN,DESTTO,DMGCOMPOSITE,DMGDRIVE,DMGFLOATTO,DMGHEAL,DMGINTEGRITY,DMGNOSE,DMGPAGEW,DMGSCAR,DMGSKIN,DMGUPLOAD,DMGWRECK,DRAGROWS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 0/22 jobs done · running DMGNOSE 30 s
+[run_gates] 0/22 jobs done · running DMGNOSE 60 s
+[run_gates] 0/22 jobs done · running DMGNOSE 90 s
+[run_gates] 0/22 jobs done · running DMGNOSE 120 s
+[run_gates] 0/22 jobs done · running DMGNOSE 150 s
+[run_gates] 0/22 jobs done · running DMGNOSE 180 s
+[run_gates] 0/22 jobs done · running DMGNOSE 210 s
+[run_gates] 0/22 jobs done · running DMGNOSE 240 s
+[run_gates] 0/22 jobs done · running DMGNOSE 270 s
+[run_gates] 0/22 jobs done · running DMGNOSE 300 s
+[run_gates] 0/22 jobs done · running DMGNOSE 330 s
+[run_gates] 0/22 jobs done · running DMGNOSE 360 s
+[run_gates] 0/22 jobs done · running DMGNOSE 390 s
+[run_gates] 0/22 jobs done · running DMGNOSE 420 s
+[run_gates] 0/22 jobs done · running DMGNOSE 450 s
+[run_gates] 0/22 jobs done · running DMGNOSE 480 s
+[run_gates] 0/22 jobs done · running DMGNOSE 510 s
+[run_gates] 0/22 jobs done · running DMGNOSE 541 s
+[run_gates] 0/22 jobs done · running DMGNOSE 571 s
+[run_gates] 0/22 jobs done · running DMGNOSE 601 s
+[run_gates] 0/22 jobs done · running DMGNOSE 631 s
+[run_gates] 0/22 jobs done · running DMGNOSE 661 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 23 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 53 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 83 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 113 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 143 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 173 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 203 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 233 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 263 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 293 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 323 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 353 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 383 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 413 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 443 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 473 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 503 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 533 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 563 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 593 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 623 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 653 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 683 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 713 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 743 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 773 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 804 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 834 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 864 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 894 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 924 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 954 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 984 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1014 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1044 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1074 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1104 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1134 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1164 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1194 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1224 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1254 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1284 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1314 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1344 s
+[run_gates] 2/22 jobs done · running COVERBOOT 19 s
+[run_gates] 2/22 jobs done · running COVERBOOT 49 s
+[run_gates] 2/22 jobs done · running COVERBOOT 79 s
+[run_gates] 2/22 jobs done · running COVERBOOT 109 s
+[run_gates] 2/22 jobs done · running COVERBOOT 139 s
+[run_gates] 2/22 jobs done · running COVERBOOT 169 s
+[run_gates] 2/22 jobs done · running COVERBOOT 199 s
+[run_gates] 2/22 jobs done · running COVERBOOT 229 s
+[run_gates] 3/22 jobs done · running DMGSCAR 18 s
+[run_gates] 3/22 jobs done · running DMGSCAR 48 s
+[run_gates] 3/22 jobs done · running DMGSCAR 78 s
+[run_gates] 3/22 jobs done · running DMGSCAR 108 s
+[run_gates] 3/22 jobs done · running DMGSCAR 138 s
+[run_gates] 3/22 jobs done · running DMGSCAR 168 s
+[run_gates] 3/22 jobs done · running DMGSCAR 198 s
+[run_gates] 3/22 jobs done · running DMGSCAR 228 s
+[run_gates] 3/22 jobs done · running DMGSCAR 258 s
+[run_gates] 3/22 jobs done · running DMGSCAR 288 s
+[run_gates] 3/22 jobs done · running DMGSCAR 318 s
+[run_gates] 3/22 jobs done · running DMGSCAR 348 s
+[run_gates] 3/22 jobs done · running DMGSCAR 378 s
+[run_gates] 3/22 jobs done · running DMGSCAR 408 s
+[run_gates] 3/22 jobs done · running DMGSCAR 438 s
+[run_gates] 3/22 jobs done · running DMGSCAR 468 s
+[run_gates] 3/22 jobs done · running DMGSCAR 498 s
+[run_gates] 3/22 jobs done · running DMGSCAR 528 s
+[run_gates] 3/22 jobs done · running DMGSCAR 559 s
+[run_gates] 3/22 jobs done · running DMGSCAR 589 s
+[run_gates] 3/22 jobs done · running DMGSCAR 619 s
+[run_gates] 3/22 jobs done · running DMGSCAR 649 s
+[run_gates] 3/22 jobs done · running DMGSCAR 679 s
+[run_gates] 3/22 jobs done · running DMGSCAR 709 s
+[run_gates] 3/22 jobs done · running DMGSCAR 739 s
+[run_gates] 3/22 jobs done · running DMGSCAR 769 s
+[run_gates] 3/22 jobs done · running DMGSCAR 799 s
+[run_gates] 3/22 jobs done · running DMGSCAR 829 s
+[run_gates] 3/22 jobs done · running DMGSCAR 859 s
+[run_gates] 3/22 jobs done · running DMGSCAR 889 s
+[run_gates] 3/22 jobs done · running DMGSCAR 919 s
+[run_gates] 3/22 jobs done · running DMGSCAR 949 s
+[run_gates] 3/22 jobs done · running DMGSCAR 979 s
+[run_gates] 3/22 jobs done · running DMGSCAR 1009 s
+[run_gates] 3/22 jobs done · running DMGSCAR 1039 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 4 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 34 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 64 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 94 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 124 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 154 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 185 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 215 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 245 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 275 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 305 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 335 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 365 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 395 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 425 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 455 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 485 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 515 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 545 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 575 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 605 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 635 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 665 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 695 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 725 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 755 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 785 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 815 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 845 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 875 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 905 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 935 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 965 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 995 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1025 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1055 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1085 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1115 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1145 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1175 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1205 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1236 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1266 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1296 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1326 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1356 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1386 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1416 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1446 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1476 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1506 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1536 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1566 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1596 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1626 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1656 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1686 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1716 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1746 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1776 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 6 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 36 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 66 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 96 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 126 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 156 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 186 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 216 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 246 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 276 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 306 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 336 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 366 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 396 s
+[run_gates] 6/22 jobs done · running DESTTO/0 14 s, DESTTO/1 14 s, DESTTO/2 14 s
+[run_gates] 6/22 jobs done · running DESTTO/0 44 s, DESTTO/1 44 s, DESTTO/2 44 s
+[run_gates] 6/22 jobs done · running DESTTO/0 74 s, DESTTO/1 74 s, DESTTO/2 74 s
+[run_gates] 6/22 jobs done · running DESTTO/0 104 s, DESTTO/1 104 s, DESTTO/2 104 s
+[run_gates] 6/22 jobs done · running DESTTO/0 134 s, DESTTO/1 134 s, DESTTO/2 134 s
+[run_gates] 6/22 jobs done · running DESTTO/0 164 s, DESTTO/1 164 s, DESTTO/2 164 s
+[run_gates] 6/22 jobs done · running DESTTO/0 194 s, DESTTO/1 194 s, DESTTO/2 194 s
+[run_gates] 6/22 jobs done · running DESTTO/0 224 s, DESTTO/1 224 s, DESTTO/2 224 s
+[run_gates] 6/22 jobs done · running DESTTO/0 254 s, DESTTO/1 254 s, DESTTO/2 254 s
+[run_gates] 6/22 jobs done · running DESTTO/0 284 s, DESTTO/1 284 s, DESTTO/2 284 s
+[run_gates] 6/22 jobs done · running DESTTO/0 314 s, DESTTO/1 314 s, DESTTO/2 314 s
+[run_gates] 6/22 jobs done · running DESTTO/0 344 s, DESTTO/1 344 s, DESTTO/2 344 s
+[run_gates] 6/22 jobs done · running DESTTO/0 374 s, DESTTO/1 374 s, DESTTO/2 374 s
+[run_gates] 6/22 jobs done · running DESTTO/0 404 s, DESTTO/1 404 s, DESTTO/2 404 s
+[run_gates] 6/22 jobs done · running DESTTO/0 434 s, DESTTO/1 434 s, DESTTO/2 434 s
+[run_gates] 6/22 jobs done · running DESTTO/0 464 s, DESTTO/1 464 s, DESTTO/2 464 s
+[run_gates] 6/22 jobs done · running DESTTO/0 494 s, DESTTO/1 494 s, DESTTO/2 494 s
+[run_gates] 6/22 jobs done · running DESTTO/0 524 s, DESTTO/1 524 s, DESTTO/2 524 s
+[run_gates] 6/22 jobs done · running DESTTO/0 554 s, DESTTO/1 554 s, DESTTO/2 554 s
+[run_gates] 6/22 jobs done · running DESTTO/0 584 s, DESTTO/1 584 s, DESTTO/2 584 s
+[run_gates] 6/22 jobs done · running DESTTO/0 614 s, DESTTO/1 614 s, DESTTO/2 614 s
+[run_gates] 6/22 jobs done · running DESTTO/0 645 s, DESTTO/1 645 s, DESTTO/2 645 s
+[run_gates] 6/22 jobs done · running DESTTO/0 675 s, DESTTO/1 675 s, DESTTO/2 675 s
+=== PREEMPTED 2026-12-13T00:20Z: batch 2 stopped for a0-167c-fc (A0 Assist, strictly alone); it runs again from its start
+=== RESUMED 2026-12-13T01:22:11Z after a container restart (finished commands kept, the cut one runs again)
+=== CMD 2026-12-13T01:22:11Z: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=3 --only=COOL,COVERBOOT,COWL,CREWSYM,DASH,DEPOSITCOST,DESIGN,DESTTO,DMGCOMPOSITE,DMGDRIVE,DMGFLOATTO,DMGHEAL,DMGINTEGRITY,DMGNOSE,DMGPAGEW,DMGSCAR,DMGSKIN,DMGUPLOAD,DMGWRECK,DRAGROWS ; bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh master-node-37dd-sk1of3
+[run_gates] 0/22 jobs done · running DMGNOSE 30 s
+[run_gates] 0/22 jobs done · running DMGNOSE 60 s
+[run_gates] 0/22 jobs done · running DMGNOSE 90 s
+[run_gates] 0/22 jobs done · running DMGNOSE 120 s
+[run_gates] 0/22 jobs done · running DMGNOSE 150 s
+[run_gates] 0/22 jobs done · running DMGNOSE 180 s
+[run_gates] 0/22 jobs done · running DMGNOSE 210 s
+[run_gates] 0/22 jobs done · running DMGNOSE 240 s
+[run_gates] 0/22 jobs done · running DMGNOSE 270 s
+[run_gates] 0/22 jobs done · running DMGNOSE 300 s
+[run_gates] 0/22 jobs done · running DMGNOSE 330 s
+[run_gates] 0/22 jobs done · running DMGNOSE 360 s
+[run_gates] 0/22 jobs done · running DMGNOSE 390 s
+[run_gates] 0/22 jobs done · running DMGNOSE 420 s
+[run_gates] 0/22 jobs done · running DMGNOSE 450 s
+[run_gates] 0/22 jobs done · running DMGNOSE 480 s
+[run_gates] 0/22 jobs done · running DMGNOSE 510 s
+[run_gates] 0/22 jobs done · running DMGNOSE 541 s
+[run_gates] 0/22 jobs done · running DMGNOSE 571 s
+[run_gates] 0/22 jobs done · running DMGNOSE 601 s
+[run_gates] 0/22 jobs done · running DMGNOSE 631 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 16 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 46 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 76 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 106 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 136 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 166 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 196 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 226 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 256 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 286 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 316 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 346 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 376 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 406 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 436 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 466 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 496 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 526 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 556 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 586 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 616 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 646 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 676 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 706 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 736 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 767 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 797 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 827 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 857 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 887 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 917 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 947 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 977 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1007 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1037 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1067 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1097 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1127 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1157 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1187 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1217 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1247 s
+[run_gates] 1/22 jobs done · running DMGDRIVE 1277 s
+[run_gates] 2/22 jobs done · running COVERBOOT 13 s
+[run_gates] 2/22 jobs done · running COVERBOOT 43 s
+[run_gates] 2/22 jobs done · running COVERBOOT 73 s
+[run_gates] 2/22 jobs done · running COVERBOOT 103 s
+[run_gates] 2/22 jobs done · running COVERBOOT 133 s
+[run_gates] 2/22 jobs done · running COVERBOOT 163 s
+[run_gates] 2/22 jobs done · running COVERBOOT 193 s
+[run_gates] 2/22 jobs done · running COVERBOOT 224 s
+[run_gates] 3/22 jobs done · running DMGSCAR 25 s
+[run_gates] 3/22 jobs done · running DMGSCAR 55 s
+[run_gates] 3/22 jobs done · running DMGSCAR 85 s
+[run_gates] 3/22 jobs done · running DMGSCAR 115 s
+[run_gates] 3/22 jobs done · running DMGSCAR 145 s
+[run_gates] 3/22 jobs done · running DMGSCAR 175 s
+[run_gates] 3/22 jobs done · running DMGSCAR 205 s
+[run_gates] 3/22 jobs done · running DMGSCAR 235 s
+[run_gates] 3/22 jobs done · running DMGSCAR 265 s
+[run_gates] 3/22 jobs done · running DMGSCAR 295 s
+[run_gates] 3/22 jobs done · running DMGSCAR 326 s
+[run_gates] 3/22 jobs done · running DMGSCAR 356 s
+[run_gates] 3/22 jobs done · running DMGSCAR 386 s
+[run_gates] 3/22 jobs done · running DMGSCAR 416 s
+[run_gates] 3/22 jobs done · running DMGSCAR 446 s
+[run_gates] 3/22 jobs done · running DMGSCAR 476 s
+[run_gates] 3/22 jobs done · running DMGSCAR 506 s
+[run_gates] 3/22 jobs done · running DMGSCAR 536 s
+[run_gates] 3/22 jobs done · running DMGSCAR 566 s
+[run_gates] 3/22 jobs done · running DMGSCAR 596 s
+[run_gates] 3/22 jobs done · running DMGSCAR 626 s
+[run_gates] 3/22 jobs done · running DMGSCAR 656 s
+[run_gates] 3/22 jobs done · running DMGSCAR 686 s
+[run_gates] 3/22 jobs done · running DMGSCAR 716 s
+[run_gates] 3/22 jobs done · running DMGSCAR 746 s
+[run_gates] 3/22 jobs done · running DMGSCAR 776 s
+[run_gates] 3/22 jobs done · running DMGSCAR 806 s
+[run_gates] 3/22 jobs done · running DMGSCAR 836 s
+[run_gates] 3/22 jobs done · running DMGSCAR 866 s
+[run_gates] 3/22 jobs done · running DMGSCAR 896 s
+[run_gates] 3/22 jobs done · running DMGSCAR 926 s
+[run_gates] 3/22 jobs done · running DMGSCAR 956 s
+[run_gates] 3/22 jobs done · running DMGSCAR 986 s
+[run_gates] 3/22 jobs done · running DMGSCAR 1016 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 7 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 37 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 67 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 97 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 127 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 157 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 187 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 217 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 247 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 277 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 307 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 337 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 367 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 397 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 427 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 457 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 487 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 517 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 547 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 578 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 608 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 638 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 668 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 698 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 728 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 758 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 788 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 818 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 848 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 878 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 908 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 938 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 968 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 998 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1028 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1058 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1088 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1118 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1148 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1178 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1208 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1238 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1268 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1298 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1328 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1358 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1388 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1418 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1448 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1478 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1508 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1538 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1568 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1598 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1628 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1658 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1688 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1719 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1749 s
+[run_gates] 4/22 jobs done · running DMGUPLOAD 1779 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 9 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 39 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 69 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 99 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 129 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 159 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 189 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 219 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 249 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 279 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 309 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 339 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 369 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 399 s
+[run_gates] 5/22 jobs done · running DMGCOMPOSITE 429 s
+[run_gates] 6/22 jobs done · running DESTTO/0 27 s, DESTTO/1 27 s, DESTTO/2 27 s
+[run_gates] 6/22 jobs done · running DESTTO/0 57 s, DESTTO/1 57 s, DESTTO/2 57 s
+[run_gates] 6/22 jobs done · running DESTTO/0 87 s, DESTTO/1 87 s, DESTTO/2 87 s
+[run_gates] 6/22 jobs done · running DESTTO/0 117 s, DESTTO/1 117 s, DESTTO/2 117 s
+[run_gates] 6/22 jobs done · running DESTTO/0 147 s, DESTTO/1 147 s, DESTTO/2 147 s
+[run_gates] 6/22 jobs done · running DESTTO/0 177 s, DESTTO/1 177 s, DESTTO/2 177 s
+[run_gates] 6/22 jobs done · running DESTTO/0 207 s, DESTTO/1 207 s, DESTTO/2 207 s
+[run_gates] 6/22 jobs done · running DESTTO/0 237 s, DESTTO/1 237 s, DESTTO/2 237 s
+[run_gates] 6/22 jobs done · running DESTTO/0 267 s, DESTTO/1 267 s, DESTTO/2 267 s
+[run_gates] 6/22 jobs done · running DESTTO/0 297 s, DESTTO/1 297 s, DESTTO/2 297 s
+[run_gates] 6/22 jobs done · running DESTTO/0 327 s, DESTTO/1 327 s, DESTTO/2 327 s
+[run_gates] 6/22 jobs done · running DESTTO/0 357 s, DESTTO/1 357 s, DESTTO/2 357 s
+[run_gates] 6/22 jobs done · running DESTTO/0 387 s, DESTTO/1 387 s, DESTTO/2 387 s
+[run_gates] 6/22 jobs done · running DESTTO/0 417 s, DESTTO/1 417 s, DESTTO/2 417 s
+[run_gates] 6/22 jobs done · running DESTTO/0 447 s, DESTTO/1 447 s, DESTTO/2 447 s
+[run_gates] 6/22 jobs done · running DESTTO/0 477 s, DESTTO/1 477 s, DESTTO/2 477 s
+[run_gates] 6/22 jobs done · running DESTTO/0 507 s, DESTTO/1 507 s, DESTTO/2 507 s
+[run_gates] 6/22 jobs done · running DESTTO/0 537 s, DESTTO/1 537 s, DESTTO/2 537 s
+[run_gates] 6/22 jobs done · running DESTTO/0 567 s, DESTTO/1 567 s, DESTTO/2 567 s
+[run_gates] 6/22 jobs done · running DESTTO/0 598 s, DESTTO/1 598 s, DESTTO/2 598 s
+[run_gates] 6/22 jobs done · running DESTTO/0 628 s, DESTTO/1 628 s, DESTTO/2 628 s
+[run_gates] 6/22 jobs done · running DESTTO/0 658 s, DESTTO/1 658 s, DESTTO/2 658 s
+[run_gates] 6/22 jobs done · running DESTTO/0 688 s, DESTTO/1 688 s, DESTTO/2 688 s
+[run_gates] 6/22 jobs done · running DESTTO/0 718 s, DESTTO/1 718 s, DESTTO/2 718 s
+[run_gates] 6/22 jobs done · running DESTTO/0 748 s, DESTTO/1 748 s, DESTTO/2 748 s
+[run_gates] 6/22 jobs done · running DESTTO/0 778 s, DESTTO/1 778 s, DESTTO/2 778 s
+[run_gates] 6/22 jobs done · running DESTTO/0 808 s, DESTTO/1 808 s, DESTTO/2 808 s
+[run_gates] 6/22 jobs done · running DESTTO/0 838 s, DESTTO/1 838 s, DESTTO/2 838 s
+[run_gates] 6/22 jobs done · running DESTTO/0 868 s, DESTTO/1 868 s, DESTTO/2 868 s
+[run_gates] 7/22 jobs done · running DESTTO/1 898 s, DESTTO/2 898 s, COOL 13 s
+[run_gates] 7/22 jobs done · running DESTTO/1 928 s, DESTTO/2 928 s, COOL 43 s
+[run_gates] 7/22 jobs done · running DESTTO/1 958 s, DESTTO/2 958 s, COOL 73 s
+[run_gates] 7/22 jobs done · running DESTTO/1 988 s, DESTTO/2 988 s, COOL 103 s
+[run_gates] 7/22 jobs done · running DESTTO/1 1018 s, DESTTO/2 1018 s, COOL 133 s
+[run_gates] 8/22 jobs done · running DESTTO/1 1048 s, DESTTO/2 1048 s, CREWSYM 20 s
+[run_gates] 9/22 jobs done · running DESTTO/1 1078 s, DESTTO/2 1078 s, DRAGROWS 16 s
+[run_gates] 9/22 jobs done · running DESTTO/1 1108 s, DESTTO/2 1108 s, DRAGROWS 46 s
+[run_gates] 12/22 jobs done · running DESTTO/1 1138 s, DESTTO/2 1138 s, DESIGN 15 s
+[run_gates] 13/22 jobs done · running DESTTO/1 1168 s, DESTTO/2 1168 s, DASH 26 s
+[run_gates] 13/22 jobs done · running DESTTO/1 1198 s, DESTTO/2 1198 s, DASH 56 s
+[run_gates] 14/22 jobs done · running DESTTO/1 1228 s, DESTTO/2 1228 s
+[run_gates] 14/22 jobs done · running DESTTO/1 1258 s, DESTTO/2 1258 s
+[run_gates] 14/22 jobs done · running DESTTO/1 1288 s, DESTTO/2 1288 s
+[run_gates] 14/22 jobs done · running DESTTO/1 1318 s, DESTTO/2 1318 s
+[run_gates] 14/22 jobs done · running DESTTO/1 1348 s, DESTTO/2 1348 s
+[run_gates] 14/22 jobs done · running DESTTO/1 1378 s, DESTTO/2 1378 s
+[run_gates] 14/22 jobs done · running DESTTO/1 1408 s, DESTTO/2 1408 s
+[run_gates] 14/22 jobs done · running DESTTO/1 1438 s, DESTTO/2 1438 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1468 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1498 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1528 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1558 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1588 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1618 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1648 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1678 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1708 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1739 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1769 s
+[run_gates] 15/22 jobs done · running DESTTO/1 1799 s
+=== DESTTO ===
+--- shard 0/3 (884.7 s) ---
+ltd:cub: ok (434 s) [shard 0/3]
+  air:cub: ok (135 s) [shard 0/3]
+  air:metal: ok (305 s) [shard 0/3]
+DESTTO: 0 failure(s), 884 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (1800.1 s) ---
+ltd:metal: ok (1248 s) [shard 1/3]
+  ltd:jodel: ok (513 s) [shard 1/3]
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 2/3 (1462.4 s) ---
+ltd:floats: ok (820 s) [shard 2/3]
+  ltd:twinFloats: ok (642 s) [shard 2/3]
+DESTTO: 0 failure(s), 1462 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(shard partition disagrees: 3/8 none 2/8 — a heavy job was dropped or flown twice)
+=== DMGNOSE ===
+  --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3065 J, 18.0 kN), 0 broken
+  41/41 checks
+GATE DMGNOSE: PASS
+[run_gates] 16/22 jobs done · running DMGHEAL 29 s
+[run_gates] 16/22 jobs done · running DMGHEAL 59 s
+[run_gates] 16/22 jobs done · running DMGHEAL 89 s
+[run_gates] 16/22 jobs done · running DMGHEAL 119 s
+[run_gates] 16/22 jobs done · running DMGHEAL 149 s
+[run_gates] 16/22 jobs done · running DMGHEAL 179 s
+[run_gates] 16/22 jobs done · running DMGHEAL 209 s
+[run_gates] 16/22 jobs done · running DMGHEAL 239 s
+[run_gates] 17/22 jobs done · running DMGFLOATTO 14 s
+[run_gates] 17/22 jobs done · running DMGFLOATTO 44 s
+[run_gates] 17/22 jobs done · running DMGFLOATTO 74 s
+[run_gates] 17/22 jobs done · running DMGFLOATTO 104 s
+[run_gates] 17/22 jobs done · running DMGFLOATTO 134 s
+[run_gates] 17/22 jobs done · running DMGFLOATTO 164 s
+[run_gates] 17/22 jobs done · running DMGFLOATTO 194 s
+[run_gates] 18/22 jobs done · running DMGSKIN 5 s
+[run_gates] 18/22 jobs done · running DMGSKIN 35 s
+[run_gates] 18/22 jobs done · running DMGSKIN 65 s
+[run_gates] 18/22 jobs done · running DMGSKIN 95 s
+[run_gates] 18/22 jobs done · running DMGSKIN 125 s
+[run_gates] 19/22 jobs done · running DMGINTEGRITY 15 s
+[run_gates] 19/22 jobs done · running DMGINTEGRITY 46 s
+[run_gates] 19/22 jobs done · running DMGINTEGRITY 76 s
+[run_gates] 19/22 jobs done · running DMGINTEGRITY 106 s
+=== DMGINTEGRITY ===
+Broke up (the flight over at once): metal Cessna, a trunk at 30 m/s, the centreline: at 1.29 s (TPB); metal Cessna, a trunk at 30 m/s, the wing 2.5 m out: at 1.43 s (TPB); metal Cessna, a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): at 0.12 s (TPB); Cessna floats, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.15 s (TPB); twin floatplane, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.13 s (TPB)
+  64/64 checks
+GATE DMGINTEGRITY: PASS
+=== DMGSKIN ===
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== DMGUPLOAD ===
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out)
+  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash
+  metal: fresh - 603 drawn buffers checked, 0 stale; the crash {"br":134,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 603 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":18556,"subs":33592,"contexts":3}; drawn meshes by class {"mesh":89,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":160,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":527952,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":675,"worst":0,"shot":674}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":553,"fold":50})
+  metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub, THE HARD STAGING ({"id":"hard","V":30,"agl":1,"tr":0.5,"D":40}): the wreck must break up (80+ members)
+  cub: fresh - 556 drawn buffers checked, 0 stale; the crash {"br":80,"wreck":12,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 556 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":17786,"subs":31614,"contexts":3}; drawn meshes by class {"mesh":83,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":141,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":658,"worst":0,"shot":657}; after the crash - {"frames":657,"worst":0,"shot":656} (the shot’s wreck resets 0)
+  cub: fold buffers checked fresh 50, after 50 (by class {"mesh":506,"fold":50})
+  cub: the wreck objects at the crash {"twins":21,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  cub: fresh - 1776 drawn buffers checked, 0 stale; the crash {"br":80,"wreck":12,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1776 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19047,"subs":65501,"contexts":3}; drawn meshes by class {"mesh":258,"still":1}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  cub THE ROLL-OUT SHOT: fresh - {"frames":661,"worst":0,"shot":660}; after the crash - {"frames":660,"worst":0,"shot":659} (the shot’s wreck resets 0)
+  cub: the wreck objects at the crash {"twins":42,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  metal: fresh - 1922 drawn buffers checked, 0 stale; the crash {"br":134,"wreck":8,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1922 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19962,"subs":75386,"contexts":3}; drawn meshes by class {"mesh":279,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":675,"worst":0,"shot":674}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: the wreck objects at the crash {"twins":61,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub FLY AGAIN after the crash (damage on): the crash undefined; removed triangles at the crash ? meshes, after Fly again null; hidden fresh undefined / after ?; members against their fold null; the wreck layer idle
+  cub (Fly again, damage on): the run failed: child exit null SIGKILL
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== DMGDRIVE ===
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+[run_gates] 20/22 jobs done · running DMGPAGEW 13 s
+[run_gates] 20/22 jobs done · running DMGPAGEW 43 s
+[run_gates] 20/22 jobs done · running DMGPAGEW 73 s
+[run_gates] 20/22 jobs done · running DMGPAGEW 103 s
+[run_gates] 20/22 jobs done · running DMGPAGEW 133 s
+[run_gates] 20/22 jobs done · running DMGPAGEW 163 s
+[run_gates] 20/22 jobs done · running DMGPAGEW 193 s
+[run_gates] 20/22 jobs done · running DMGPAGEW 223 s
+[run_gates] 20/22 jobs done · running DMGPAGEW 253 s
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 267 s, 6418 MB
+  the page: {"br":103,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.2,"len":0.049,"rest":0.03,"tri":15410},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.2,"len":0.049,"rest":0.03,"tri":418},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.5,"len":0.048,"rest":0.029,"tri":4308},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-46,"len":0.035,"rest":0.021,"tri":1594},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.4,"len":0.019,"rest":0.01,"tri":922},{"rec":11,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-50,"len":0.04,"rest":0.026,"tri":902}]}
+  the cut-through at the end: {"recs":50,"copies":10995,"clipped":9430,"meshes":51,"bad":0,"built":59,"refills":582}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":0,"why":{"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0},"cageMs":526.4,"cageMax":4.8,"secs":7,"win":2}
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
+GATE DMGPAGEW: FAIL
+(exit code 1)
+[run_gates] 21/22 jobs done · running DMGWRECK 16 s
+[run_gates] 21/22 jobs done · running DMGWRECK 46 s
+[run_gates] 21/22 jobs done · running DMGWRECK 76 s
+[run_gates] 21/22 jobs done · running DMGWRECK 106 s
+[run_gates] 21/22 jobs done · running DMGWRECK 136 s
+[run_gates] 21/22 jobs done · running DMGWRECK 166 s
+=== DMGWRECK ===
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  153/153 checks
+GATE DMGWRECK: PASS
+=== DMGHEAL ===
+  path B (crash -> the shed -> roll out): {"sameModel":true,"live":true,"oldRecsStale":0,"rollResets":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it
+GATE DMGHEAL: PASS
+=== DMGFLOATTO ===
+
+(24 runs in 218 s on 4 processes)
+GATE DMGFLOATTO: PASS
+=== DMGCOMPOSITE ===
+  REPORT  trunk25: 149 broken, 0.7 kJ of member work, steel set 4, CRASHED (a wing member broke), back 0.00 m
+13/13 checks, 432 s
+GATE DMGCOMPOSITE: PASS
+=== DMGSCAR ===
+GATE DMGSCAR (670 s, 3 builds, the certificate stamped)
+the user's Cub:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    2 a severe drop onto the wheels at 6 m/s: a crash (a gear member broke) - it scars (0 craters, 1 gouges incl. the prop's slot)
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (fd720d2827f8)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (2bf032ffada8)
+  ok    2 30 m/s into a trunk, the centreline: a scar (3 craters, 3 gouges, 0 sweep; 39.3 m2 torn, 39.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 20 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (f3eace860e30)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 13 gouges, 1 sweep; 69.5 m2 torn, 199.1 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 18 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (ec157895a494)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (ef3ae83c71c2)
+  ok    2 a severe drop onto the wheels at 6 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (35bc28532039)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 11 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (ad67014974f5)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 6255 B of scar in 92 damage payloads (107926 B in all)
+  ok    4L the live trail: strokes on the page from 2.4333333333331795 s, the seal at 4.483333333333353 s (the first contact 2.4166666666665035 s); 116 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v2, 5 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 59.70 m2 (113.63 with the sweep), 401 B; 100 % of 4235 contact samples in it; record 288388 contacts, 715 frames, 2 seal(s), 3.759 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 20 primitives (3 craters, 3 gouges, 0 sweep), 39.32 m2 (39.32 with the sweep), 1335 B; 100 % of 15150 contact samples in it; record 1120538 contacts, 592 frames, 3 seal(s), 2.102 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 18 primitives (0 craters, 13 gouges incl. 1 prop slot, 1 sweep), 69.52 m2 (199.10 with the sweep), 2175 B; 100 % of 7261 contact samples in it; record 507211 contacts, 576 frames, 3 seal(s), 2.098 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v2, 5 primitives (0 craters, 1 gouges incl. 1 prop slot, 0 sweep), 55.21 m2 (55.21 with the sweep), 289 B; 100 % of 1324 contact samples in it; record 88412 contacts, 475 frames, 2 seal(s), 0.665 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 11 primitives (0 craters, 7 gouges, 1 sweep), 59.22 m2 (153.73 with the sweep), 865 B; 100 % of 2097 contact samples in it; record 145399 contacts, 638 frames, 2 seal(s), 0.823 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 8.453 / 8.203 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 37.2 m2 of hull) inside the grass's cull (59.7 m2, its 1 hull(s) with it) - 3760 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (14 piece(s), 11.1 m2 of hull) inside the grass's cull (39.3 m2, its 14 hull(s) with it) - 1191 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 15.3 m2 of hull) inside the grass's cull (69.5 m2, its 4 hull(s) with it) - 1583 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 8 skipping run(s) the reader saw (3, 4, 4, 5, 6, 3, 5, 3 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 86 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (4 piece(s), 34.1 m2 of hull) inside the grass's cull (55.2 m2, its 4 hull(s) with it) - 3486 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 17.6 m2 of hull) inside the grass's cull (59.2 m2, its 3 hull(s) with it) - 1831 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 32 slides in 19 chains (24 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 37.2 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 61 slides in 43 chains (30 joined), 6 blows over eBlow (5 stopped: craters; 1 on the way: the furrow's), 3 gouges, 14 hulls (the last seal); the wreck 14 piece(s), 11.1 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 40 slides in 16 chains (30 joined), 2 blows over eBlow (0 stopped: craters; 2 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 15.3 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 38 slides in 33 chains (10 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 34.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 19 slides in 15 chains (6 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 17.6 m2 of hull
+the Jodel:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (a65735313c3f)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (7 primitives)
+  ok    2 a nose-over at 4 m/s: 7 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (ae3b8ba33e56)
+  ok    2 30 m/s into a trunk, the centreline: a scar (2 craters, 6 gouges, 1 sweep; 42.6 m2 torn, 129.9 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 17 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (56b97bb19f7a)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 9 gouges, 1 sweep; 192.3 m2 torn, 951.9 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 14 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (01d9b8deb371)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (409ac586352a)
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (c623ae9659f2)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 12 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (15cffaa1b22e)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 6208 B of scar in 181 damage payloads (120427 B in all)
+  ok    4L the live trail: strokes on the page from 1.716666666666888 s, the seal at 4.766666666664913 s (the first contact 1.5166666666668567 s); 609 strokes, at most 9 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v3, 7 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 47.01 m2 (74.71 with the sweep), 487 B; 100 % of 7985 contact samples in it; record 457580 contacts, 715 frames, 3 seal(s), 3.696 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v2, 17 primitives (2 craters, 6 gouges, 1 sweep), 42.64 m2 (129.89 with the sweep), 1695 B; 100 % of 14737 contact samples in it; record 1457067 contacts, 631 frames, 2 seal(s), 2.711 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 14 primitives (0 craters, 9 gouges incl. 1 prop slot, 1 sweep), 192.35 m2 (951.93 with the sweep), 2067 B; 100 % of 13008 contact samples in it; record 948598 contacts, 630 frames, 3 seal(s), 3.236 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v3, 12 primitives (0 craters, 7 gouges, 1 sweep), 53.06 m2 (121.65 with the sweep), 862 B; 100 % of 9438 contact samples in it; record 586437 contacts, 656 frames, 3 seal(s), 1.372 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 15.493 / 15.345 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (3 piece(s), 29.1 m2 of hull) inside the grass's cull (47.0 m2, its 3 hull(s) with it) - 3013 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (8 piece(s), 12.6 m2 of hull) inside the grass's cull (42.6 m2, its 8 hull(s) with it) - 1366 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 24.2 m2 of hull) inside the grass's cull (192.3 m2, its 4 hull(s) with it) - 2521 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 13 skipping run(s) the reader saw (4, 3, 3, 6, 4, 6, 9, 4, 3, 3, 7, 10, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (4 piece(s), 29.1 m2 of hull) inside the grass's cull (53.1 m2, its 4 hull(s) with it) - 3000 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 10 skipping run(s) the reader saw (5, 5, 7, 7, 5, 5, 7, 5, 5, 7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 62 slides in 32 chains (44 joined), 1 blows over eBlow (1 stopped: craters; 0 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 29.1 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 84 slides in 47 chains (49 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 5 gouges, 8 hulls (the last seal); the wreck 8 piece(s), 12.6 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 38 slides in 16 chains (30 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 5 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 24.2 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 38 slides in 15 chains (34 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 29.1 m2 of hull
+the metal Cessna:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (a28d6ea7ef09)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (7a87332936a9)
+  ok    2 30 m/s into a trunk, the centreline: a scar (3 craters, 14 gouges, 1 sweep; 71.1 m2 torn, 318.4 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 30 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (6e53ff798fd1)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 8 gouges, 1 sweep; 177.7 m2 torn, 472.7 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 14 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (e38b705fb6c6)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (222b27b6d633)
+  ok    2 a severe drop onto the wheels at 6 m/s: 1 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (1b8543ac3033)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (abbba0606138)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 5009 B of scar in 157 damage payloads (123290 B in all)
+  ok    4L the live trail: strokes on the page from 1.26666666666658 s, the seal at 4.383333333331243 s (the first contact 1.3666666666665157 s); 298 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing; prop stoppage
+  REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 421 B; 100 % of 1350 contact samples in it; record 182151 contacts, 716 frames, 1 seal(s), 0.759 ms sealing; prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 30 primitives (3 craters, 14 gouges incl. 1 prop slot, 1 sweep), 71.06 m2 (318.43 with the sweep), 2546 B; 100 % of 21429 contact samples in it; record 2305408 contacts, 645 frames, 3 seal(s), 3.058 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 14 primitives (0 craters, 8 gouges incl. 1 prop slot, 1 sweep), 177.69 m2 (472.67 with the sweep), 1670 B; 100 % of 7219 contact samples in it; record 595054 contacts, 645 frames, 3 seal(s), 2.369 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; 0 % of 4 contact samples in it; record 501 contacts, 65 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v1, 1 primitives (0 craters, 0 gouges, 0 sweep), 29.38 m2 (29.38 with the sweep), 152 B; 100 % of 27 contact samples in it; record 3080 contacts, 166 frames, 1 seal(s), 0.338 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 5 primitives (0 craters, 1 gouges, 1 sweep), 49.73 m2 (373.67 with the sweep), 440 B; 100 % of 2553 contact samples in it; record 251953 contacts, 661 frames, 2 seal(s), 0.946 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 16.959 / 16.57 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 4.8 m2 of hull) inside the grass's cull (13.3 m2, its 1 hull(s) with it) - 497 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (12 piece(s), 19.4 m2 of hull) inside the grass's cull (71.1 m2, its 12 hull(s) with it) - 2059 points, none out
+  ok    2J 30 m/s into a trunk, the centreline: 1 skipping run(s) the reader saw (4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (5 piece(s), 30.3 m2 of hull) inside the grass's cull (177.7 m2, its 5 hull(s) with it) - 3110 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 11 skipping run(s) the reader saw (6, 4, 4, 4, 9, 5, 7, 3, 8, 4, 4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (1 piece(s), 15.1 m2 of hull) inside the grass's cull (29.4 m2, its 1 hull(s) with it) - 1568 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 27.8 m2 of hull) inside the grass's cull (49.7 m2, its 3 hull(s) with it) - 2852 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 1 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (2.14)
+  ok    2W the Cessna on floats nosed into the water at 35 m/s (crashed: an impact of 10 g, 4 breaks): 0 primitives - no decal, no cull
+  REPORT  a nose-over at 4 m/s: the join - 6 slides in 3 chains (6 joined), 3 blows over eBlow (3 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 4.8 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 80 slides in 59 chains (31 joined), 2 blows over eBlow (1 stopped: craters; 1 on the way: the furrow's), 8 gouges, 12 hulls (the last seal); the wreck 12 piece(s), 19.4 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 30 slides in 16 chains (20 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 30.3 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 3 slides in 2 chains (2 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 15.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 32 slides in 26 chains (12 joined), 1 blows over eBlow (0 stopped: craters; 1 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 27.8 m2 of hull
+the page (the cover ring and the decal on the real three, a fake WebGL2):
+  ok    6 the grass cull is exactly the footprint: 79 tufts gone of 188736, 72 shrubs and 8 debris (the sweep too); none outside, none left inside, the rocks all kept (3 cells, 6.1 ms)
+  ok    6 cells planted after the event plant none in it: the same instances as the cull left
+  ok    7 no program links in a crash: the decal parked and compiled with the scene, the scar laid and drawn, the cull done - links 7 -> 7, program keys 7 -> 7 (the same)
+  ok    7 every decal vertex on the ground (terrainH + 0.03 m on a hilly ground, worst 0.001 mm) and inside the footprint
+  REPORT  the decal: 13 primitives -> 4284 triangles, 2590 vertices, 146.5 KB of buffers, built in 10.53 ms; the first frame after the event uploads 97 buffers / textures (the decal's and the rebuilt blocks'), the next 13 (a steady frame before the crash: 13)
+  ok    7 a frame after the event uploads nothing more than a frame before the crash (13: the batches' own) - the decal's buffers and the rebuilt blocks went once (84)
+  ok    7L the live trail: 47 strokes laid over 1 frames on the decal's own program - links 7 -> 7, program keys the same; each frame uploads only its new strokes (at most 1269 floats of position); every vertex on the ground (0 off)
+  ok    7L the seal (or a reset) clears the trail: hidden, nothing drawn, no link
+  ok    5 reset restores: the decal's buffers freed and the mesh parked; the ring's cells under the scar planted again - the very instances before the crash (251712); no link
+  REPORT  the user's Cub, a nose-over at 4 m/s: culls 44 tufts, 16 shrubs, 3 debris (1 cells, 0.93 ms); the decal 472 triangles, 15.6 KB, 1.24 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, the centreline: culls 29 tufts, 12 shrubs, 2 debris (2 cells, 6.77 ms); the decal 1308 triangles, 42.3 KB, 3.42 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, 2.5 m out: culls 79 tufts, 72 shrubs, 8 debris (3 cells, 2.78 ms); the decal 4284 triangles, 146.5 KB, 10.2 ms
+  REPORT  the user's Cub, a severe drop onto the wheels at 6 m/s: culls 51 tufts, 4 shrubs, 1 debris (1 cells, 0.8 ms); the decal 60 triangles, 2.3 KB, 0.25 ms
+  REPORT  the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 63 tufts, 24 shrubs, 6 debris (2 cells, 6.95 ms); the decal 800 triangles, 33.3 KB, 2.87 ms
+  REPORT  the Jodel, a nose-over at 4 m/s: culls 42 tufts, 6 shrubs, 2 debris (1 cells, 0.99 ms); the decal 460 triangles, 15.2 KB, 0.92 ms
+  REPORT  the Jodel, 30 m/s into a trunk, the centreline: culls 40 tufts, 36 shrubs, 5 debris (2 cells, 6.93 ms); the decal 1964 triangles, 65.7 KB, 3.44 ms
+  REPORT  the Jodel, 30 m/s into a trunk, 2.5 m out: culls 186 tufts, 280 shrubs, 34 debris (3 cells, 7.82 ms); the decal 13572 triangles, 453.6 KB, 23.74 ms
+  REPORT  the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 47 tufts, 8 shrubs, 4 debris (2 cells, 1.19 ms); the decal 2464 triangles, 95.3 KB, 10.67 ms
+  REPORT  the metal Cessna, a nose-over at 4 m/s: culls 15 tufts, 0 shrubs, 1 debris (1 cells, 0.72 ms); the decal 1152 triangles, 36.4 KB, 2.2 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 68 tufts, 56 shrubs, 12 debris (3 cells, 6.65 ms); the decal 2832 triangles, 96.5 KB, 4.29 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 171 tufts, 142 shrubs, 19 debris (3 cells, 3.26 ms); the decal 4152 triangles, 140.5 KB, 10.68 ms
+  REPORT  the metal Cessna, a severe drop onto the wheels at 6 m/s: culls 25 tufts, 0 shrubs, 1 debris (1 cells, 0.49 ms); the decal 0 triangles, 0 KB, 0.01 ms
+  REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 43 tufts, 94 shrubs, 14 debris (2 cells, 6.14 ms); the decal 1050 triangles, 40.2 KB, 2.78 ms
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 45 %, worn asphalt (asphaltW) 45 %, the apron (concreteD) 49 % (alpha-weighted; 30 % or more), 0.4 m wide = 35.9 px at 14.979999999999999 m (10 or more)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 52 %, worn asphalt (asphaltW) 51 %, the apron (concreteD) 56 % (alpha-weighted; 30 % or more), 0.4 m wide = 46.3 px at 11.620000000000001 m (10 or more)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 57 %, worn asphalt (asphaltW) 56 %, the apron (concreteD) 61 % (alpha-weighted; 30 % or more), 2.14 m wide = 186.9 px at 15.399999999999999 m (10 or more)
+  ok    2 water: a slide from dry ground into the water - its scar stops at the shore (3 primitives, none over the water)
+  ok    2J the join: a node skipping 8 times along the ground (blows of 600 J, under eBlow 970 J) is ONE gouge of 8 slides (1 gouge(s) of 8, 0.69 m wide, 0.272 m deep), no crater (0)
+  ok    2J the join: skipping with blows of 1.5 kJ on the way and a 3 kJ one that stops: one gouge (1) and ONE crater where it stopped (1, r 0.56 m at x 36.75)
+  ok    2J a 3 kJ blow that stops alone: a crater (1), no gouge (0)
+  109/111 checks
+GATE DMGSCAR: FAIL (2 of 111)
+(exit code 1)
+=== COWL ===
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== CREWSYM ===
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== DRAGROWS ===
+  ok     4. an inline engine's body is whole (the Tiger Moth-alike)
+  ok     4. a measured cowl's body is whole (the Camel-alike: cooling by momentum)
+GATE DRAGROWS: PASS
+=== DEPOSITCOST ===
+PASS a cell of 0.17 m, 67 x 50 x 17: 20 updates, 0 numbers differ, 0 bytes
+PASS the control, the runs a cell short: 4791 numbers differ - the comparison does see it
+GATE DEPOSITCOST: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25189 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+
+──────── summary ────────
+DESTTO    FAIL  1800.1 s  [3 shards]
+DMGNOSE   PASS   644.8 s
+DMGINTEGRITY PASS   122.9 s
+DMGSKIN   PASS   139.9 s
+DMGUPLOAD FAIL  1800.0 s
+DMGDRIVE  PASS  1293.7 s
+DMGPAGEW  FAIL   267.2 s
+DMGWRECK  PASS   183.2 s
+DMGHEAL   PASS   255.0 s
+DMGFLOATTO PASS   218.7 s
+DMGCOMPOSITE PASS   432.0 s
+DMGSCAR   FAIL  1039.2 s
+COWL      PASS     0.6 s
+CREWSYM   PASS    33.5 s
+COOL      PASS   143.6 s
+DESIGN    PASS    18.9 s
+DRAGROWS  PASS    55.6 s
+DEPOSITCOST PASS     5.5 s
+COVERBOOT PASS   228.3 s
+DASH      PASS    74.1 s
+total           8756.8 s
+wall            8425.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
