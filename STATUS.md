@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-12T23:54:23Z)
+# WORKER-3 status (2026-12-13T00:05:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -268,9 +268,10 @@ afb39-pave-m next.
 [23:54Z] * A0 REDS (for * Deform): deform-twist-browser DONE and pushed 23:53Z on ecd7c12d8 (whole log, claude/ci-results-deform-twist-browser). Chrome is here (headless Chromium 158.0.8127.88), so the gates RAN, none skipped. PASS: DMGCERTCOST, DMGGLASS. FAIL: DMGDETERMINISM. Its steps 1-3 are all ok (each case one hash under 3 or 6 node tier sets), and the page's Math is untouched. All 18 FAIL rows are step 4, 'the page (headless Chromium) against node': each cub/jodel/metal case (taxi, noseover, trunk0, trunk25, flight) gives a different hash in the page than in node. Even the 0-broken cases differ; broken counts match except cub/trunk0/on (page 105, node 104). CARDS FAIL: one row, 'S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host)'. No OOM kill during the run.
 [23:54Z] * A0 REDS (for * Deform): the CARDS row points at src/viewer/gfx_settings.js:1075 #gfxScreen (a full-screen host, inset 0, centring its child); 55 ok, 1 red.
 [23:54Z] * World · map reds: afb39-r7 STEP 1 pushed 23:54Z (294ed93c9, built): city_cook.js --island jolene exit 0, cooked in 16.7 s. git diff --stat: only flyDiy/src/core/city_packs.json, 1 insertion and 1 deletion (the build left no tracked diff). city_packs.json, citycook.txt and cook_diff.txt are in the branch. Step 2 (CITYCOOK, STRIPWORKER, --jobs=1) started 23:54Z on the recooked tree.
+[00:05Z] * World · map reds: afb39-r7 DONE and pushed 00:05Z, before your 00:30Z cut-off (claude/ci-results-afb39-r7). On 294ed93c9 + the jolene recook (only city_packs.json changed, 1 line): GATE CITYCOOK: PASS, GATE STRIPWORKER: PASS (CHILD load PASS, CHILD near PASS), step 2 exit 0, no failing row, no OOM kill. Logs: citycook.txt, cook_diff.txt, city_packs.json, gates.log.
 
 ## Running now
-afb39-r7
+none
 
 ## Queue, in run order
 1. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
