@@ -17,12 +17,21 @@ EVERY FAIL row (with its numbers):
          spec.tail.stabH: 0.05160263796725616 | 0.05160263796725608
 PASS rows: 47 41 25 12 10 2 1
 
-== shard 1/4: shard 1 exit 1 (1006 s)
+== shard 1/4: shard 1 exit 1 (1006 s, 03:54:06)
 GATE OPENORDER [shard 1/4]: 36 rows
 GATE OPENORDER: FAIL (3)
 SHARD 1/4: 1 of 4 heavy jobs
 EVERY FAIL row (with its numbers):
   FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.596 | -0.508
+         drawn.eng.hi.1: 0.354 | 0.442
+         spec.engines.0.y: 0.3102214293918418 | 0.39822142939184174
   FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.5393 | -0.7433
+         drawn.eng.hi.1: 0.8281 | 0.6241
+         spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
   FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+         drawn.eng.lo.1: -0.8369 | -1.0409
+         drawn.eng.hi.1: 0.7631 | 0.5591
+         spec.engines.0.y: 0.7054480511168608 | 0.5014480511168609
 PASS rows: 17 13 6 97 61 50
