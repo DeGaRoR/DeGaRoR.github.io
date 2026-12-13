@@ -1,0 +1,4 @@
+job: a0-173-fc (A0 Assist): hotfix 173 (claude/a0-cand-173b-built = dcdbcb465a93279860e14ce00d6ce387e2e484f9, built, no build) vs master 542b256e43fab834f68e6e473b696d882c3a9549 (built); every run alone, the queue held
+1 FRAMECOST: node flyDiy/tools/_framecost_check.js --json <side>.json, then --compare master branch (the branch's tool)
+2 CITYHOST: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=CITYHOST
+3 HOUSEWORKER: cd flyDiy && node tools/_houseworker_check.js (direct, no wall)
