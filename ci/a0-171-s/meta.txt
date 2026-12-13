@@ -1,0 +1,5 @@
+job: a0-171-s (A0 Assist): re-run of a0-171's three memory losses, one gate at a time, alone
+branch: claude/a0-cand-171-built = fb03a52e7f95cf9e37247f0b43b7070232ab7cd7 (built) in /workspace/wt-m5
+master: 35a52146dd4aae16ca43bee663dbec2a07fba2a9 (built) in /workspace/wt-b2
+cmd each: node --max-old-space-size=8192 flyDiy/tools/run_gates.js --no-build --verbose --jobs=1 --only=<gate>   (from the tree's root)
+memory limit (cgroup): 13674 MiB; MemAvailable is sampled every 2 s during each run
