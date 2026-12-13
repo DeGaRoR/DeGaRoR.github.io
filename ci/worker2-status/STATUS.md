@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-13 16:55Z
+# WORKER-2 status, 2026-12-13 16:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-fold-ms-4**, started 13:59Z
 - **a0-171-s**, started 16:45Z: waiting for the queue's running job to end (planes-fold-ms-4), then nothing beside: 2026-12-13T16:45:02Z
 
 ## Waiting beside the queue (side worktrees)
@@ -52,7 +51,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | job | ended | how | summary |
 |---|---|---|---|
 | pilot-needk-2 | 16:10 | end |  |
-| piers-cityhost | 13:58 | end | CITYHOST PASS |
+| planes-fold-ms-4 | 16:56 | end |  |
+| piers-cityhost | 13:58 | end |  |
 | r39fix-a | 13:14 | dropped |  |
 | planes-fold-ms-3 | 12:45 | dropped |  |
 | rockhit1 | 13:56 | end | PART 1 build: built commit 3990b3f1e (parent 617abad9a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; pushed as claude/ci-results-rockhit1-built (tip 3990b3f1e); PARTS 2-4: queued on the built commit behind the jobs received before this one |
