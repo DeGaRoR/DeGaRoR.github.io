@@ -9,3 +9,6 @@
 ##### master SKIP-AMPHIB (try 2, alone): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=SKIP-AMPHIB (17:30:51)
 ##### master SKIP-AMPHIB exit 2 (17:30:51)
 ##### 172b LINEUP (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=LINEUP (17:30:53)
+##### 172b LINEUP exit 1 (17:38:04)
+##### master LINEUP (try 1, alone): cd flyDiy && node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=1 --only=LINEUP (17:38:04)
+##### master LINEUP exit 1 (17:45:21)
