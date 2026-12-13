@@ -22,7 +22,32 @@ GATE FRAMECOST
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 GATE FRAMECOST: FAIL (20)
+=== CMD 2026-12-13T00:36:22Z: source /tmp/claude-0/s/347597138356/scratchpad/q/g0_a0-167c-fc.lib.sh; echo "step 2 (master FRAMECOST)" >> $O/steps.txt; echo "master 37dd63efe in $M: built with node tools/build.js at about 00:18Z for a0-167c-c (uncommitted; 0 tracked files changed), build id $(cd $M/flyDiy && node -e 'console.log(require("./version.json").build)') (A0 Assist expects 3c47239a923d), HEAD $(git -C $M rev-parse --short HEAD)" > $O/master_build.txt; gate $M FRAMECOST $O/FRAMECOST.master.log master; e=$?; census $M cub master; census $M cessna master; for p in cub cessna; do (cd flyDiy && node tools/_framecost_check.js --compare $O/census_${p}_master.json $O/census_${p}_branch.json > $O/compare_$p.txt 2>&1; echo "compare $p master branch: exit $?, $(grep -c . $O/compare_$p.txt) lines" >> $O/steps.txt); done; node /tmp/claude-0/s/347597138356/scratchpad/q/d1e_a0-167c-b.faildiff.js $O/FRAMECOST.log $O/FRAMECOST.master.log FRAMECOST > $O/FRAMECOST.diff.txt; summ; exit $e
+GATE FRAMECOST
+  FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/tris.main rose 21913010 -> 26387506 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna stand/tris.main rose 22822489 -> 23795438 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/tris.main rose 22040785 -> 26512670 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (20)
 
 # parsed table (ID STATUS | first failing line)
-FRAMECOST FAIL (20) | FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FRAMECOST FAIL (2/2 shards: FAIL (20) FAIL (20)) | FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-13T00:36:22Z
 BATTERY: FAIL — never deliver red.

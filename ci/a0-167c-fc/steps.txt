@@ -5,3 +5,12 @@ FRAMECOST branch: exit 1, 291 s | FRAMECOST FAIL 290.4 s | GATE FRAMECOST: FAIL 
 census cub branch: exit 0, 256 s, 24342 bytes
   alone: no node or chrome for 20 s (waited 20 s) before census cessna branch 00:31:50
 census cessna branch: exit 0, 270 s, 23788 bytes
+step 2 (master FRAMECOST)
+  alone: no node or chrome for 20 s (waited 20 s) before master FRAMECOST 00:36:42
+FRAMECOST master: exit 1, 287 s | FRAMECOST FAIL 286.4 s | GATE FRAMECOST: FAIL (20)
+  alone: no node or chrome for 20 s (waited 20 s) before census cub master 00:41:49
+census cub master: exit 0, 253 s, 24346 bytes
+  alone: no node or chrome for 20 s (waited 21 s) before census cessna master 00:46:23
+census cessna master: exit 0, 267 s, 23790 bytes
+compare cub master branch: exit 0, 24 lines
+compare cessna master branch: exit 0, 24 lines

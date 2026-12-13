@@ -1,0 +1,64 @@
+# FRAMECOST: FAIL rows by check name: branch 20, master 20
+## on both (20)
+- cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry
+    branch: FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    master: FAIL cub stand/tris.main rose 22692000 -> 23662853 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+- cub taxi/tris.main rose 21913010 -> 26387506 (tolerance 1 % / 2; admit with an ALLOW entry
+    branch: FAIL cub taxi/tris.main rose 21913010 -> 26387506 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    master: FAIL cub taxi/tris.main rose 21913010 -> 26387506 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+- cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    branch: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    master: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+- cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    branch: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    master: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+- cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    branch: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    master: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+- cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    branch: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    master: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+- cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    branch: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    master: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+- cub boot/garage:landing/draws.total rose 12304 -> 12933
+    branch: FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    master: FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+- cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    branch: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    master: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+- cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    branch: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    master: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+- cessna stand/tris.main rose 22822489 -> 23795438 (tolerance 1 % / 2; admit with an ALLOW entry
+    branch: FAIL cessna stand/tris.main rose 22822489 -> 23795438 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    master: FAIL cessna stand/tris.main rose 22822489 -> 23795438 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+- cessna taxi/tris.main rose 22040785 -> 26512670 (tolerance 1 % / 2; admit with an ALLOW entry
+    branch: FAIL cessna taxi/tris.main rose 22040785 -> 26512670 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    master: FAIL cessna taxi/tris.main rose 22040785 -> 26512670 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+- cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    branch: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    master: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+- cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    branch: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    master: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+- cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    branch: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    master: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+- cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    branch: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    master: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+- cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    branch: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    master: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+- cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    branch: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    master: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+- cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    branch: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    master: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+- cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+    branch: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+    master: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+## on the branch only (0)
+## on master only (0)
