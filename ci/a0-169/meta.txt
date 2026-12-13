@@ -1,0 +1,28 @@
+job a0-169
+ref f1af65518d4774525d047ee787a9ef5efcb2feec -> f1af65518d4774525d047ee787a9ef5efcb2feec
+start 2026-12-13T02:28:44Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-169
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh BUILD
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh JOIN
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh BENCH
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh CERTGATES
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PROCURE
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh TIPROW
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh WINGROWS
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh MEDIA
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh SKINMAT
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh SKIN
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh STRIPWORKER
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh WETFX-PAGE
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh IMPHOLD
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh CARDS
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh ULTRALIGHT
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PLANELISTS
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PLANEFICHE
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh DRIVE-TRIP
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh TRAILER
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh WINCH
+bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh BETA
