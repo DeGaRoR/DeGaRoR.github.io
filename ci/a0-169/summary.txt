@@ -1,62 +1,3 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-13T02:28:44Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh BUILD
-GATE BUILD: PASS
-=== CMD 2026-12-13T02:28:49Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh JOIN
-GATE JOIN: PASS
-=== CMD 2026-12-13T02:28:58Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh BENCH
-GATE BENCH: PASS
-=== CMD 2026-12-13T02:30:41Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh CERTGATES
-GATE CERTGATES: PASS
-=== CMD 2026-12-13T02:31:06Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PROCURE
-GATE PROCURE: PASS
-=== CMD 2026-12-13T02:34:40Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh TIPROW
-GATE TIPROW
-GATE TIPROW: PASS
-=== CMD 2026-12-13T02:34:47Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh WINGROWS
-GATE WINGROWS: PASS
-=== CMD 2026-12-13T02:35:16Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh MEDIA
-GATE MEDIA: PASS
-=== CMD 2026-12-13T02:35:20Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh SKINMAT
-GATE SKINMAT: PASS
-=== CMD 2026-12-13T02:35:26Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh SKIN
-GATE SKIN: PASS
-=== CMD 2026-12-13T02:35:32Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh STRIPWORKER
-GATE STRIPWORKER
-GATE STRIPWORKER: PASS
-=== CMD 2026-12-13T02:47:50Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh WETFX-PAGE
-GATE WETFX-PAGE: PASS
-=== CMD 2026-12-13T02:54:47Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh IMPHOLD
-GATE IMPHOLD: PASS
-=== CMD 2026-12-13T02:54:50Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh CARDS
-GATE CARDS: PASS
-=== CMD 2026-12-13T02:54:56Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh ULTRALIGHT
-GATE ULTRALIGHT: PASS
-=== CMD 2026-12-13T03:09:16Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PLANELISTS
-GATE PLANELISTS - 106 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, archive 5
-GATE PLANELISTS: PASS
-=== CMD 2026-12-13T03:09:24Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PLANEFICHE
-GATE PLANEFICHE: PASS
-=== CMD 2026-12-13T03:09:53Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh DRIVE-TRIP
-FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
-GATE DRIVE-TRIP: FAIL
-FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
-GATE DRIVE-TRIP: FAIL
-=== CMD 2026-12-13T03:13:56Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh TRAILER
-GATE TRAILER: PASS
-=== CMD 2026-12-13T03:18:19Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh WINCH
-GATE WINCH: PASS
-=== CMD 2026-12-13T03:23:28Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh BETA
-  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
-GATE BETA: FAIL
-  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
-GATE BETA: FAIL
-=== CMD 2026-12-13T03:42:51Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh TOW
-FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
-GATE TOW: FAIL
-FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)
-[spawn error] ETIMEDOUT after 1800000 ms
-
-# parsed table (ID STATUS | first failing line)
 BUILD PASS
 JOIN PASS
 BENCH PASS
@@ -125,3 +66,69 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-13T03:38:45Z
 BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-13T04:44:02Z
+
+BUILD: branch exit 0, 2 s, beside master-node-37dd/beside master-node-37dd | BUILD PASS 2.6 s | GATE BUILD: PASS
+JOIN: branch exit 0, 7 s, beside master-node-37dd/beside master-node-37dd | JOIN PASS 6.6 s | GATE JOIN: PASS
+BENCH: branch exit 0, 100 s, beside master-node-37dd/beside master-node-37dd | BENCH PASS 100.0 s | GATE BENCH: PASS
+CERTGATES: branch exit 0, 23 s, beside master-node-37dd/beside master-node-37dd | CERTGATES PASS 22.9 s | GATE CERTGATES: PASS
+PROCURE: branch exit 0, 212 s, beside master-node-37dd/beside master-node-37dd | PROCURE PASS 211.5 s | GATE PROCURE: PASS
+TIPROW: branch exit 0, 5 s, beside master-node-37dd/beside master-node-37dd | TIPROW PASS 4.4 s | GATE TIPROW: PASS
+WINGROWS: branch exit 0, 26 s, beside master-node-37dd/beside master-node-37dd | WINGROWS PASS 26.4 s | GATE WINGROWS: PASS
+MEDIA: branch exit 0, 1 s, beside master-node-37dd/beside master-node-37dd | MEDIA PASS 1.6 s | GATE MEDIA: PASS
+SKINMAT: branch exit 0, 3 s, beside master-node-37dd/beside master-node-37dd | SKINMAT PASS 3.6 s | GATE SKINMAT: PASS
+SKIN: branch exit 0, 4 s, beside master-node-37dd/beside master-node-37dd | SKIN PASS 3.9 s | GATE SKIN: PASS
+STRIPWORKER: branch exit 0, 734 s, beside master-node-37dd/beside master-node-37dd | STRIPWORKER PASS 734.2 s | GATE STRIPWORKER: PASS
+WETFX-PAGE: branch exit 0, 415 s, beside master-node-37dd/beside master-node-37dd | WETFX-PAGE PASS 415.1 s | GATE WETFX-PAGE: PASS
+IMPHOLD: branch exit 0, 1 s, beside master-node-37dd/beside master-node-37dd | IMPHOLD PASS 0.0 s | GATE IMPHOLD: PASS
+CARDS: branch exit 0, 3 s, beside master-node-37dd/beside master-node-37dd | CARDS PASS 3.1 s | GATE CARDS: PASS
+ULTRALIGHT: branch exit 0, 857 s, beside master-node-37dd/beside master-node-37dd | ULTRALIGHT PASS 857.5 s | GATE ULTRALIGHT: PASS
+PLANELISTS: branch exit 0, 5 s, beside master-node-37dd/beside master-node-37dd | PLANELISTS PASS 5.7 s | GATE PLANELISTS: PASS
+PLANEFICHE: branch exit 0, 27 s, beside master-node-37dd/beside master-node-37dd | PLANEFICHE PASS 27.3 s | GATE PLANEFICHE: PASS
+DRIVE-TRIP: branch exit 1, 113 s, beside master-node-37dd/beside master-node-37dd | DRIVE-TRIP FAIL 113.1 s | GATE DRIVE-TRIP: FAIL
+master side: 628b13aad591db88d1d8a10184a020d4ff0a0484 (live master, a built commit, no build) in a side worktree, build id "build":"e7b36222eab4"
+DRIVE-TRIP: master exit 1, 110 s, beside master-node-37dd/beside master-node-37dd | DRIVE-TRIP FAIL 109.8 s | GATE DRIVE-TRIP: FAIL
+TRAILER: branch exit 0, 260 s, beside master-node-37dd/beside master-node-37dd | TRAILER PASS 260.0 s | GATE TRAILER: PASS
+WINCH: branch exit 0, 307 s, beside master-node-37dd/beside master-node-37dd | WINCH PASS 306.9 s | GATE WINCH: PASS
+BETA: branch exit 1, 470 s, beside master-node-37dd/beside master-node-37dd | BETA FAIL 469.6 s | GATE BETA: FAIL
+BETA: master exit 1, 445 s, beside master-node-37dd/beside master-node-37dd | BETA FAIL 444.3 s | GATE BETA: FAIL
+  alone: no node or chrome for 20 s (waited 20 s) before branch TOW 03:43:11
+TOW: branch exit 1, 1492 s, alone/alone | TOW FAIL 1492.1 s | GATE TOW: FAIL
+  alone: no node or chrome for 20 s (waited 21 s) before master TOW 04:08:24
+TOW master: exit 1, exit null or no GATE line: run again alone (first try kept as TOW.master.try1.log)
+  alone: no node or chrome for 20 s (waited 20 s) before master TOW again 04:38:44
+TOW master: the second try was STOPPED by WORKER-1 at 04:43:59: the first try's missing GATE line was not memory but the runner's 1800 s timer on ALTIPORT (the old behaviour hotfix 169 removes; the archaeopteryx CIRCUIT row is red on master), so a second try would repeat it; TOW.master.log = the first try
+TOW: master exit 137, 315 s, alone/alone | TOW FAIL 1800.2 s | 
+
+# TOW rows (hotfix): ALTIPORT expected red by name, CIRCUIT must be GREEN, PERF and PAGE printed
+8:ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1038 m left (completed)
+9:ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 913 m in (399 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1303 m left (completed)
+10:FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+11:ok   PERF     the glider's frame 8.038 ms without the line, 9.786 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+12:ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+## every FAIL row (hotfix)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+## verdict: FAIL rows other than ALTIPORT: 0; ALTIPORT red: 1; CIRCUIT FAIL lines: 0
+
+# BETA: FAIL rows by check name: branch 1, master 1
+## on both (1)
+- BETA
+    branch: FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+    master: FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+## on the branch only (0)
+## on master only (0)
+
+# DRIVE-TRIP: FAIL rows by check name: branch 1, master 1
+## on both (1)
+- TEE     road ends on another road's pavement, joined at the foot
+    branch: FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
+    master: FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
+## on the branch only (0)
+## on master only (0)
+
+# TOW: FAIL rows by check name: branch 1, master 1
+## on both (0)
+## on the branch only (1)
+- FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+## on master only (1)
+- FAIL CIRCUIT  archaeopteryx: released at 95 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 1.2: ; landed on the runway, 1999 m in (1485 past the aim), 5.0 m off the centreline, sink 16.04 m/s, 326 m left (capsized)
