@@ -1,12 +1,16 @@
 // WS-279 (rock hitbox): the solver's step time with many rock cylinder sets - node, no browser, no page.
 // node tools/rock_contact_cost.js [rocksPerCell=288]   (a 640 m square of 32 m cell sets, 3 cylinders a rock; none / far = a
-// 40 m lane clear round the track / wings = rocks from 1.6 m off the centreline, 0.30-0.75 m tall: under the wings)
+// 40 m lane clear round the track / wings = rocks from 1.6 m off the centreline, 0.30-0.75 m tall: under the wings / beside = rocks from
+// 0.8 m past the wingtip, beside2 = from 2.5 m past it: the aeroplane taxiing by rocks without touching them, A0 13 Dec: the case the player
+// lives in - its box takes them as candidates every frame)
 'use strict';
 const path = require('path'); const ROOT = path.join(__dirname, '..');
 const C = require(path.join(ROOT, 'tools', 'flight_core.js'));
 const W0 = C.makeWorld(0, {}); const STRIP = W0.aerodromes.find(a => a.id === 'HOME') || W0.aerodromes[0];
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const PER = +(process.argv[2] || 288), CYL = 3;   // rocks per 32 m cell (shingle ceiling), cylinders per rock
+// the build's half span: the largest |lateral| of its nodes (body frame: the third coordinate), 5.5 m when the def has none
+function halfSpan(def) { let m = 0; for (const nd of def.nodes || []) { const q = nd && (nd.p || nd.pos || nd); if (q && q.length >= 3 && isFinite(q[2])) m = Math.max(m, Math.abs(q[2])); } return m > 1 ? m : 5.5; }
 function run(mode, plane) {
   const TH = C.TREE_HITS.make();
   const W = Object.assign({}, W0, { terrainH: () => 0, obstacles: C.OBSTACLES.make(), trees: [], treesNear: (x, z, q) => { q.length = 0; return q; }, treeHits: TH });
@@ -16,7 +20,7 @@ function run(mode, plane) {
   const fx = Math.cos(STRIP.hdg), fz = Math.sin(STRIP.hdg), c0 = sim.cgPos().slice();
   let nRock = 0, nSet = 0;
   if (mode !== 'none') {
-    const lane = mode === 'far' ? 20 : 1.6;   // half width kept clear of rocks round the track
+    const lane = mode === 'far' ? 20 : mode === 'beside' ? halfSpan(def) + 0.8 : mode === 'beside2' ? halfSpan(def) + 2.5 : 1.6;   // half width kept clear of rocks round the track
     for (let a = -10; a < 10; a++) for (let b = -10; b < 10; b++) {
       const A = [];
       for (let i = 0; i < PER; i++) {
@@ -37,6 +41,6 @@ function run(mode, plane) {
   // a set swapped (one cell in, one out) with all the others live
   const t1 = process.hrtime.bigint(); for (let i = 0; i < 50; i++) { const k = 'rock:0,0', S = TH.get(k); if (S) { TH.drop(k); TH.set(k, S); } }
   const swap = Number(process.hrtime.bigint() - t1) / 1e6 / 50;
-  return { mode, rocks: nRock, sets: nSet, cyl: TH.count, msPerStep: +ms.toFixed(4), along: +along.toFixed(1), v: +Math.hypot(v[0], v[2]).toFixed(1), hits: sim.trunkHits(), bad: !!sim.stats().bad, swapMs: +swap.toFixed(3) };
+  return { mode, lane: mode === 'none' ? 0 : +(mode === 'far' ? 20 : mode === 'beside' ? halfSpan(def) + 0.8 : mode === 'beside2' ? halfSpan(def) + 2.5 : 1.6).toFixed(2), rocks: nRock, sets: nSet, cyl: TH.count, msPerStep: +ms.toFixed(4), along: +along.toFixed(1), v: +Math.hypot(v[0], v[2]).toFixed(1), hits: sim.trunkHits(), bad: !!sim.stats().bad, swapMs: +swap.toFixed(3) };
 }
-for (const [name, plane] of [['gen', C.buildGen]]) for (let rep = 0; rep < 2; rep++) for (const m of ['none', 'far', 'wings']) console.log(name, JSON.stringify(run(m, plane)));
+for (const [name, plane] of [['gen', C.buildGen]]) for (let rep = 0; rep < 2; rep++) for (const m of ['none', 'far', 'beside', 'beside2', 'wings']) console.log(name, JSON.stringify(run(m, plane)));
