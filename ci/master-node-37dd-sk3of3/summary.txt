@@ -43,11 +43,11 @@ DMGCOMPOSITE NO VERDICT (no GATE line in log: still running)
 DMGDRIVE NO VERDICT (no GATE line in log: still running)
 DMGFLOATTO NO VERDICT (no GATE line in log: still running)
 DMGHEAL NO VERDICT (no GATE line in log: still running)
-DMGINTEGRITY NO VERDICT (no GATE line in log: still running)
-DMGNOSE NO VERDICT (no GATE line in log: still running)
+DMGINTEGRITY PASS
+DMGNOSE PASS
 DMGPAGEW NO VERDICT (no GATE line in log: still running)
 DMGSCAR NO VERDICT (no GATE line in log: still running)
-DMGSKIN NO VERDICT (no GATE line in log: still running)
+DMGSKIN NO VERDICT (THROW (no GATE line)); 0 GATE line(s): -
 DMGUPLOAD NO VERDICT (no GATE line in log: still running)
 DMGWRECK NO VERDICT (no GATE line in log: still running)
 DRAGROWS NO VERDICT (no GATE line in log: still running)
