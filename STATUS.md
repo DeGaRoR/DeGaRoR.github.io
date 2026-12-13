@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 12:57Z
+# WORKER-2 status, 2026-12-13 13:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -31,6 +31,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - piers-cityhost (World · piers): CITYHOST --jobs=1 --verbose on 15d2e390c then master 628b13aad, queued 10:12Z after planes-fold-ms-3
 - pilot-needk-2 (Pilot, scratch): _scratch_needk.sh jodel,jodel_mtow,pc6 at 930c3105c (built in wt-gis), after piers-cityhost, in the background with no time limit; later queue jobs not held for it
 - reds-28-uismoke, reds-35a5-uismoke, reds-ws330-browser-fix, reds-ws330-browser-master (A0 REDS): queued 12:57Z after planes-fold-ms-4, in that order; Chromium version in each summary.txt
+- r39fix-a (World · map reds): build + 12 road/drive gates --jobs=2 on c4f4e5e3d, queued 13:13Z after the four REDS jobs; per-gate logs under gates/
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -42,12 +43,13 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 5 | reds-35a5-uismoke | 35a52146d |
 | 6 | reds-ws330-browser-fix | cfc20b28e |
 | 7 | reds-ws330-browser-master | 044e4e6c4 |
+| 8 | r39fix-a | c4f4e5e3d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
 | planes-fold-ms-3 | 12:45 | dropped |  |
-| deform-tw2-browser-master | 09:16 | end | CARDS FAIL  FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:; DMGCERTCOST FAIL  FAIL 1. 21.0 s in node (ceiling 18 s; the uncut 23.7 s; the target ~5 s: 16.0 s over) - static 2.2, settle 2.2, drop 1.0, dropLevel 0.7, dropOne 0.5, drop473 0.5, taxiRough 9.6, ground 0.5, flown 1.0, flownElev 0.9, flownRud 0.6, flownElevF 1.1; DMGDETERMINISM NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; DMGGLASS PASS |
+| deform-tw2-browser-master | 09:16 | end |  |
 | deform-tw2-browser-fix | 08:30 | end |  |
 | reds-628-uismoke | 07:43 | end |  |
 | reds-25-uismoke | 07:43 | end |  |
