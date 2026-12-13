@@ -1,0 +1,6 @@
+garage-pusher-master on master 37dd63efe, _tiprow_proof.js from 85376df97. The tool's real usage takes an <out dir> first:
+  node --max-old-space-size=8192 tools/_tiprow_proof.js <out dir> plane|reload ...  (the job's 'plane 21' without it would only print usage); out dir = ci/garage-pusher-master/proof
+Each step, its exit code and its key lines:
+  CMD 1/5 2026-12-13T01:16:10Z: git show 85376df9750f8ee404ec0146e609eb41751711f1:flyDiy/tools/_tiprow_proof.js > flyDiy/tools/_tiprow_proof.js
+    -> ===== EXIT 0 2026-12-13T01:16:10Z
+Files in proof/: 

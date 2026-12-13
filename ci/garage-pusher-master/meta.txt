@@ -1,0 +1,13 @@
+job: garage-pusher-master
+ref: 37dd63efe96692bd189d68e2703d9680c03cead2
+sha: 37dd63efe96692bd189d68e2703d9680c03cead2
+start: 2026-12-13T01:16:10Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  git show 85376df9750f8ee404ec0146e609eb41751711f1:flyDiy/tools/_tiprow_proof.js > flyDiy/tools/_tiprow_proof.js
+  cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof plane 21
+  cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof reload /workspace/wt/ci/garage-pusher-master/proof/plane_21.json
+  cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof plane 18
+  cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof reload /workspace/wt/ci/garage-pusher-master/proof/plane_18.json
