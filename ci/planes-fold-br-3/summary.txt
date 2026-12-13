@@ -1,0 +1,3 @@
+DMGUPLOAD NO VERDICT (no GATE line in log: still running)
+TREECRASH NO VERDICT (no GATE line in log: still running)
+DMGGLASS NO VERDICT (no GATE line in log: still running)

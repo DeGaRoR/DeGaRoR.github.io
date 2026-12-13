@@ -1,0 +1,8 @@
+job: planes-fold-br-3
+ref: 1a3bb2aaa07936aeb174ac96f2d0e7f64e000b4f
+sha: 1a3bb2aaa07936aeb174ac96f2d0e7f64e000b4f
+start: 2026-12-13T11:11:23Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared bash -c 'cd flyDiy && node tools/run_gates.js --only=DMGUPLOAD,TREECRASH,DMGGLASS --jobs=1'
+out: claude/ci-results-planes-fold-br-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
