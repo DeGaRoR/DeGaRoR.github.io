@@ -1,0 +1,921 @@
+===== CMD 1/10 2026-12-13T09:17:00Z: node flyDiy/tools/run_gates.js --jobs=2 --only=BUILT,COMMITHYGIENE,COVER,COVERBOOT,COVERIDLE,COVERBLOCKS,COVERGROW,ROCKS,ROCKMAP,OBSTACLE,HITBOX,TAXICLEAR,UNIFY,WS109,DRIVE-TRIP,PILOTMATRIX,TREECRASH
+tools/flight_core.js (5191.9 KB), index.html (20804.8 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build a9ac9426a752 (490 named inputs), 2977 ms
+[run_gates] 0/26 jobs done · running TREECRASH 30 s
+[run_gates] 0/26 jobs done · running TREECRASH 60 s
+[run_gates] 0/26 jobs done · running TREECRASH 90 s
+[run_gates] 0/26 jobs done · running TREECRASH 120 s
+[run_gates] 0/26 jobs done · running TREECRASH 150 s
+[run_gates] 0/26 jobs done · running TREECRASH 180 s
+[run_gates] 0/26 jobs done · running TREECRASH 210 s
+[run_gates] 0/26 jobs done · running TREECRASH 240 s
+[run_gates] 0/26 jobs done · running TREECRASH 270 s
+[run_gates] 0/26 jobs done · running TREECRASH 300 s
+[run_gates] 0/26 jobs done · running TREECRASH 330 s
+[run_gates] 0/26 jobs done · running TREECRASH 360 s
+[run_gates] 0/26 jobs done · running TREECRASH 390 s
+[run_gates] 0/26 jobs done · running TREECRASH 420 s
+[run_gates] 0/26 jobs done · running TREECRASH 450 s
+[run_gates] 0/26 jobs done · running TREECRASH 480 s
+[run_gates] 0/26 jobs done · running TREECRASH 510 s
+[run_gates] 0/26 jobs done · running TREECRASH 540 s
+[run_gates] 0/26 jobs done · running TREECRASH 570 s
+[run_gates] 0/26 jobs done · running TREECRASH 600 s
+[run_gates] 0/26 jobs done · running TREECRASH 630 s
+[run_gates] 0/26 jobs done · running TREECRASH 661 s
+[run_gates] 0/26 jobs done · running TREECRASH 691 s
+[run_gates] 0/26 jobs done · running TREECRASH 721 s
+[run_gates] 0/26 jobs done · running TREECRASH 751 s
+[run_gates] 0/26 jobs done · running TREECRASH 781 s
+[run_gates] 0/26 jobs done · running TREECRASH 811 s
+[run_gates] 0/26 jobs done · running TREECRASH 841 s
+[run_gates] 0/26 jobs done · running TREECRASH 871 s
+[run_gates] 0/26 jobs done · running TREECRASH 901 s
+[run_gates] 0/26 jobs done · running TREECRASH 931 s
+[run_gates] 0/26 jobs done · running TREECRASH 961 s
+[run_gates] 0/26 jobs done · running TREECRASH 991 s
+[run_gates] 0/26 jobs done · running TREECRASH 1021 s
+[run_gates] 0/26 jobs done · running TREECRASH 1051 s
+[run_gates] 0/26 jobs done · running TREECRASH 1081 s
+[run_gates] 0/26 jobs done · running TREECRASH 1111 s
+[run_gates] 0/26 jobs done · running TREECRASH 1141 s
+[run_gates] 0/26 jobs done · running TREECRASH 1171 s
+[run_gates] 0/26 jobs done · running TREECRASH 1201 s
+[run_gates] 0/26 jobs done · running TREECRASH 1231 s
+[run_gates] 0/26 jobs done · running TREECRASH 1261 s
+[run_gates] 0/26 jobs done · running TREECRASH 1291 s
+[run_gates] 0/26 jobs done · running TREECRASH 1321 s
+[run_gates] 0/26 jobs done · running TREECRASH 1351 s
+[run_gates] 0/26 jobs done · running TREECRASH 1381 s
+[run_gates] 0/26 jobs done · running TREECRASH 1411 s
+[run_gates] 0/26 jobs done · running TREECRASH 1441 s
+[run_gates] 0/26 jobs done · running TREECRASH 1471 s
+[run_gates] 0/26 jobs done · running TREECRASH 1501 s
+[run_gates] 0/26 jobs done · running TREECRASH 1531 s
+[run_gates] 0/26 jobs done · running TREECRASH 1561 s
+[run_gates] 0/26 jobs done · running TREECRASH 1591 s
+[run_gates] 0/26 jobs done · running TREECRASH 1621 s
+[run_gates] 0/26 jobs done · running TREECRASH 1651 s
+[run_gates] 0/26 jobs done · running TREECRASH 1681 s
+[run_gates] 0/26 jobs done · running TREECRASH 1712 s
+[run_gates] 0/26 jobs done · running TREECRASH 1742 s
+[run_gates] 0/26 jobs done · running TREECRASH 1772 s
+[run_gates] 1/26 jobs done · running COVERBOOT 2 s
+[run_gates] 1/26 jobs done · running COVERBOOT 32 s
+[run_gates] 1/26 jobs done · running COVERBOOT 62 s
+[run_gates] 1/26 jobs done · running COVERBOOT 92 s
+[run_gates] 1/26 jobs done · running COVERBOOT 122 s
+[run_gates] 1/26 jobs done · running COVERBOOT 152 s
+[run_gates] 1/26 jobs done · running COVERBOOT 182 s
+[run_gates] 1/26 jobs done · running COVERBOOT 212 s
+[run_gates] 1/26 jobs done · running COVERBOOT 242 s
+[run_gates] 1/26 jobs done · running COVERBOOT 272 s
+[run_gates] 1/26 jobs done · running COVERBOOT 302 s
+[run_gates] 1/26 jobs done · running COVERBOOT 332 s
+[run_gates] 1/26 jobs done · running COVERBOOT 362 s
+[run_gates] 1/26 jobs done · running COVERBOOT 392 s
+[run_gates] 1/26 jobs done · running COVERBOOT 422 s
+[run_gates] 1/26 jobs done · running COVERBOOT 452 s
+[run_gates] 1/26 jobs done · running COVERBOOT 482 s
+[run_gates] 1/26 jobs done · running COVERBOOT 512 s
+[run_gates] 2/26 jobs done · running ROCKMAP 22 s
+[run_gates] 2/26 jobs done · running ROCKMAP 52 s
+[run_gates] 2/26 jobs done · running ROCKMAP 82 s
+[run_gates] 2/26 jobs done · running ROCKMAP 112 s
+[run_gates] 2/26 jobs done · running ROCKMAP 142 s
+[run_gates] 2/26 jobs done · running ROCKMAP 172 s
+[run_gates] 2/26 jobs done · running ROCKMAP 202 s
+[run_gates] 2/26 jobs done · running ROCKMAP 232 s
+[run_gates] 2/26 jobs done · running ROCKMAP 262 s
+[run_gates] 2/26 jobs done · running ROCKMAP 292 s
+[run_gates] 2/26 jobs done · running ROCKMAP 322 s
+[run_gates] 2/26 jobs done · running ROCKMAP 352 s
+[run_gates] 2/26 jobs done · running ROCKMAP 382 s
+[run_gates] 2/26 jobs done · running ROCKMAP 412 s
+[run_gates] 2/26 jobs done · running ROCKMAP 442 s
+[run_gates] 2/26 jobs done · running ROCKMAP 472 s
+[run_gates] 2/26 jobs done · running ROCKMAP 502 s
+[run_gates] 2/26 jobs done · running ROCKMAP 532 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 20 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 50 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 80 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 110 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 140 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 170 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 200 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 230 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 260 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 290 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 320 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 350 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 380 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 410 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 440 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 470 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 500 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 530 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 560 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 590 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 620 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 650 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 680 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 710 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 740 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 770 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 800 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 831 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 861 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 891 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 921 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 951 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 981 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1011 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1041 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1071 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1101 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1131 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1161 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1191 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1221 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1251 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1281 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1311 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1341 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1371 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1401 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1431 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1461 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1491 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1521 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1551 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1581 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1611 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1641 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1671 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1701 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1731 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1761 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1791 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1821 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1851 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1881 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1911 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1942 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 1972 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2002 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2032 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2062 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2092 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2122 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2152 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2182 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2212 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2242 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2272 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2302 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2332 s
+[run_gates] 3/26 jobs done · running PILOTMATRIX 2362 s
+[run_gates] 4/26 jobs done · running UNIFY/0 5 s, UNIFY/1 5 s
+[run_gates] 4/26 jobs done · running UNIFY/0 35 s, UNIFY/1 35 s
+[run_gates] 4/26 jobs done · running UNIFY/0 65 s, UNIFY/1 65 s
+[run_gates] 4/26 jobs done · running UNIFY/0 95 s, UNIFY/1 95 s
+[run_gates] 4/26 jobs done · running UNIFY/0 125 s, UNIFY/1 125 s
+[run_gates] 4/26 jobs done · running UNIFY/0 155 s, UNIFY/1 155 s
+[run_gates] 4/26 jobs done · running UNIFY/0 185 s, UNIFY/1 185 s
+[run_gates] 4/26 jobs done · running UNIFY/0 215 s, UNIFY/1 215 s
+[run_gates] 4/26 jobs done · running UNIFY/0 245 s, UNIFY/1 245 s
+[run_gates] 4/26 jobs done · running UNIFY/0 275 s, UNIFY/1 275 s
+[run_gates] 4/26 jobs done · running UNIFY/0 305 s, UNIFY/1 305 s
+[run_gates] 4/26 jobs done · running UNIFY/0 335 s, UNIFY/1 335 s
+[run_gates] 4/26 jobs done · running UNIFY/0 365 s, UNIFY/1 365 s
+[run_gates] 4/26 jobs done · running UNIFY/0 395 s, UNIFY/1 395 s
+[run_gates] 4/26 jobs done · running UNIFY/0 425 s, UNIFY/1 425 s
+[run_gates] 4/26 jobs done · running UNIFY/0 455 s, UNIFY/1 455 s
+[run_gates] 4/26 jobs done · running UNIFY/0 485 s, UNIFY/1 485 s
+[run_gates] 4/26 jobs done · running UNIFY/0 516 s, UNIFY/1 516 s
+[run_gates] 4/26 jobs done · running UNIFY/0 546 s, UNIFY/1 546 s
+[run_gates] 4/26 jobs done · running UNIFY/0 576 s, UNIFY/1 576 s
+[run_gates] 4/26 jobs done · running UNIFY/0 606 s, UNIFY/1 606 s
+[run_gates] 4/26 jobs done · running UNIFY/0 636 s, UNIFY/1 636 s
+[run_gates] 4/26 jobs done · running UNIFY/0 666 s, UNIFY/1 666 s
+[run_gates] 4/26 jobs done · running UNIFY/0 696 s, UNIFY/1 696 s
+[run_gates] 4/26 jobs done · running UNIFY/0 726 s, UNIFY/1 726 s
+[run_gates] 4/26 jobs done · running UNIFY/0 756 s, UNIFY/1 756 s
+[run_gates] 4/26 jobs done · running UNIFY/0 786 s, UNIFY/1 786 s
+[run_gates] 4/26 jobs done · running UNIFY/0 816 s, UNIFY/1 816 s
+[run_gates] 4/26 jobs done · running UNIFY/0 846 s, UNIFY/1 846 s
+[run_gates] 4/26 jobs done · running UNIFY/0 876 s, UNIFY/1 876 s
+[run_gates] 4/26 jobs done · running UNIFY/0 906 s, UNIFY/1 906 s
+[run_gates] 4/26 jobs done · running UNIFY/0 936 s, UNIFY/1 936 s
+[run_gates] 4/26 jobs done · running UNIFY/0 966 s, UNIFY/1 966 s
+[run_gates] 4/26 jobs done · running UNIFY/0 996 s, UNIFY/1 996 s
+[run_gates] 4/26 jobs done · running UNIFY/0 1026 s, UNIFY/1 1026 s
+[run_gates] 4/26 jobs done · running UNIFY/0 1056 s, UNIFY/1 1056 s
+[run_gates] 4/26 jobs done · running UNIFY/0 1086 s, UNIFY/1 1086 s
+[run_gates] 4/26 jobs done · running UNIFY/0 1116 s, UNIFY/1 1116 s
+[run_gates] 4/26 jobs done · running UNIFY/0 1146 s, UNIFY/1 1146 s
+[run_gates] 4/26 jobs done · running UNIFY/0 1176 s, UNIFY/1 1176 s
+[run_gates] 4/26 jobs done · running UNIFY/0 1206 s, UNIFY/1 1206 s
+[run_gates] 4/26 jobs done · running UNIFY/0 1236 s, UNIFY/1 1236 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1266 s, UNIFY/2 16 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1296 s, UNIFY/2 46 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1326 s, UNIFY/2 76 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1356 s, UNIFY/2 106 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1386 s, UNIFY/2 136 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1416 s, UNIFY/2 166 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1446 s, UNIFY/2 196 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1476 s, UNIFY/2 226 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1506 s, UNIFY/2 256 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1536 s, UNIFY/2 286 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1567 s, UNIFY/2 316 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1597 s, UNIFY/2 346 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1627 s, UNIFY/2 376 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1657 s, UNIFY/2 406 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1687 s, UNIFY/2 436 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1717 s, UNIFY/2 466 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1747 s, UNIFY/2 496 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1777 s, UNIFY/2 526 s
+[run_gates] 5/26 jobs done · running UNIFY/0 1807 s, UNIFY/2 556 s
+[run_gates] 6/26 jobs done · running UNIFY/0 1837 s, UNIFY/3 24 s
+[run_gates] 6/26 jobs done · running UNIFY/0 1867 s, UNIFY/3 54 s
+[run_gates] 6/26 jobs done · running UNIFY/0 1897 s, UNIFY/3 84 s
+[run_gates] 6/26 jobs done · running UNIFY/0 1927 s, UNIFY/3 114 s
+[run_gates] 7/26 jobs done · running UNIFY/3 144 s, WS109/0 25 s
+[run_gates] 7/26 jobs done · running UNIFY/3 174 s, WS109/0 55 s
+[run_gates] 7/26 jobs done · running UNIFY/3 204 s, WS109/0 85 s
+[run_gates] 7/26 jobs done · running UNIFY/3 234 s, WS109/0 115 s
+[run_gates] 7/26 jobs done · running UNIFY/3 264 s, WS109/0 145 s
+[run_gates] 7/26 jobs done · running UNIFY/3 294 s, WS109/0 175 s
+[run_gates] 7/26 jobs done · running UNIFY/3 324 s, WS109/0 205 s
+[run_gates] 7/26 jobs done · running UNIFY/3 354 s, WS109/0 235 s
+[run_gates] 7/26 jobs done · running UNIFY/3 384 s, WS109/0 265 s
+[run_gates] 7/26 jobs done · running UNIFY/3 414 s, WS109/0 295 s
+[run_gates] 7/26 jobs done · running UNIFY/3 444 s, WS109/0 325 s
+[run_gates] 7/26 jobs done · running UNIFY/3 474 s, WS109/0 356 s
+[run_gates] 7/26 jobs done · running UNIFY/3 504 s, WS109/0 386 s
+[run_gates] 7/26 jobs done · running UNIFY/3 534 s, WS109/0 416 s
+[run_gates] 7/26 jobs done · running UNIFY/3 564 s, WS109/0 446 s
+[run_gates] 7/26 jobs done · running UNIFY/3 594 s, WS109/0 476 s
+[run_gates] 8/26 jobs done · running WS109/0 506 s, WS109/1 16 s
+[run_gates] 8/26 jobs done · running WS109/0 536 s, WS109/1 46 s
+[run_gates] 8/26 jobs done · running WS109/0 566 s, WS109/1 76 s
+[run_gates] 8/26 jobs done · running WS109/0 596 s, WS109/1 106 s
+[run_gates] 8/26 jobs done · running WS109/0 626 s, WS109/1 136 s
+[run_gates] 8/26 jobs done · running WS109/0 656 s, WS109/1 166 s
+[run_gates] 8/26 jobs done · running WS109/0 686 s, WS109/1 196 s
+[run_gates] 8/26 jobs done · running WS109/0 716 s, WS109/1 226 s
+[run_gates] 9/26 jobs done · running WS109/1 256 s, WS109/2 4 s
+[run_gates] 9/26 jobs done · running WS109/1 286 s, WS109/2 34 s
+[run_gates] 9/26 jobs done · running WS109/1 316 s, WS109/2 64 s
+[run_gates] 9/26 jobs done · running WS109/1 346 s, WS109/2 94 s
+[run_gates] 9/26 jobs done · running WS109/1 376 s, WS109/2 124 s
+[run_gates] 9/26 jobs done · running WS109/1 406 s, WS109/2 154 s
+[run_gates] 9/26 jobs done · running WS109/1 436 s, WS109/2 184 s
+[run_gates] 9/26 jobs done · running WS109/1 466 s, WS109/2 214 s
+[run_gates] 9/26 jobs done · running WS109/1 496 s, WS109/2 244 s
+[run_gates] 9/26 jobs done · running WS109/1 526 s, WS109/2 274 s
+[run_gates] 9/26 jobs done · running WS109/1 556 s, WS109/2 304 s
+[run_gates] 9/26 jobs done · running WS109/1 586 s, WS109/2 334 s
+[run_gates] 9/26 jobs done · running WS109/1 616 s, WS109/2 364 s
+[run_gates] 9/26 jobs done · running WS109/1 646 s, WS109/2 394 s
+[run_gates] 9/26 jobs done · running WS109/1 676 s, WS109/2 424 s
+[run_gates] 9/26 jobs done · running WS109/1 706 s, WS109/2 454 s
+[run_gates] 9/26 jobs done · running WS109/1 736 s, WS109/2 484 s
+[run_gates] 9/26 jobs done · running WS109/1 766 s, WS109/2 514 s
+[run_gates] 9/26 jobs done · running WS109/1 796 s, WS109/2 544 s
+[run_gates] 9/26 jobs done · running WS109/1 826 s, WS109/2 574 s
+[run_gates] 9/26 jobs done · running WS109/1 856 s, WS109/2 604 s
+[run_gates] 9/26 jobs done · running WS109/1 886 s, WS109/2 634 s
+[run_gates] 9/26 jobs done · running WS109/1 916 s, WS109/2 664 s
+[run_gates] 9/26 jobs done · running WS109/1 946 s, WS109/2 694 s
+[run_gates] 9/26 jobs done · running WS109/1 976 s, WS109/2 724 s
+[run_gates] 9/26 jobs done · running WS109/1 1006 s, WS109/2 754 s
+[run_gates] 9/26 jobs done · running WS109/1 1036 s, WS109/2 784 s
+[run_gates] 9/26 jobs done · running WS109/1 1067 s, WS109/2 814 s
+[run_gates] 9/26 jobs done · running WS109/1 1097 s, WS109/2 844 s
+[run_gates] 9/26 jobs done · running WS109/1 1127 s, WS109/2 874 s
+[run_gates] 9/26 jobs done · running WS109/1 1157 s, WS109/2 904 s
+[run_gates] 9/26 jobs done · running WS109/1 1187 s, WS109/2 934 s
+[run_gates] 9/26 jobs done · running WS109/1 1217 s, WS109/2 964 s
+[run_gates] 9/26 jobs done · running WS109/1 1247 s, WS109/2 995 s
+[run_gates] 9/26 jobs done · running WS109/1 1277 s, WS109/2 1025 s
+[run_gates] 9/26 jobs done · running WS109/1 1307 s, WS109/2 1055 s
+[run_gates] 9/26 jobs done · running WS109/1 1337 s, WS109/2 1085 s
+[run_gates] 9/26 jobs done · running WS109/1 1367 s, WS109/2 1115 s
+[run_gates] 9/26 jobs done · running WS109/1 1397 s, WS109/2 1145 s
+[run_gates] 9/26 jobs done · running WS109/1 1427 s, WS109/2 1175 s
+[run_gates] 9/26 jobs done · running WS109/1 1457 s, WS109/2 1205 s
+[run_gates] 9/26 jobs done · running WS109/1 1487 s, WS109/2 1235 s
+[run_gates] 9/26 jobs done · running WS109/1 1517 s, WS109/2 1265 s
+[run_gates] 9/26 jobs done · running WS109/1 1547 s, WS109/2 1295 s
+[run_gates] 9/26 jobs done · running WS109/1 1577 s, WS109/2 1325 s
+[run_gates] 9/26 jobs done · running WS109/1 1607 s, WS109/2 1355 s
+[run_gates] 9/26 jobs done · running WS109/1 1637 s, WS109/2 1385 s
+[run_gates] 9/26 jobs done · running WS109/1 1667 s, WS109/2 1415 s
+[run_gates] 9/26 jobs done · running WS109/1 1697 s, WS109/2 1445 s
+[run_gates] 9/26 jobs done · running WS109/1 1727 s, WS109/2 1475 s
+[run_gates] 9/26 jobs done · running WS109/1 1757 s, WS109/2 1505 s
+[run_gates] 9/26 jobs done · running WS109/1 1787 s, WS109/2 1535 s
+[run_gates] 9/26 jobs done · running WS109/1 1817 s, WS109/2 1565 s
+[run_gates] 9/26 jobs done · running WS109/1 1847 s, WS109/2 1595 s
+[run_gates] 9/26 jobs done · running WS109/1 1877 s, WS109/2 1625 s
+[run_gates] 9/26 jobs done · running WS109/1 1907 s, WS109/2 1655 s
+[run_gates] 9/26 jobs done · running WS109/1 1937 s, WS109/2 1685 s
+[run_gates] 9/26 jobs done · running WS109/1 1967 s, WS109/2 1715 s
+[run_gates] 9/26 jobs done · running WS109/1 1997 s, WS109/2 1745 s
+[run_gates] 10/26 jobs done · running WS109/1 2027 s, WS109/3 27 s
+[run_gates] 10/26 jobs done · running WS109/1 2057 s, WS109/3 57 s
+[run_gates] 10/26 jobs done · running WS109/1 2087 s, WS109/3 88 s
+[run_gates] 10/26 jobs done · running WS109/1 2117 s, WS109/3 118 s
+[run_gates] 10/26 jobs done · running WS109/1 2148 s, WS109/3 148 s
+[run_gates] 10/26 jobs done · running WS109/1 2178 s, WS109/3 178 s
+[run_gates] 10/26 jobs done · running WS109/1 2208 s, WS109/3 208 s
+[run_gates] 10/26 jobs done · running WS109/1 2238 s, WS109/3 238 s
+[run_gates] 10/26 jobs done · running WS109/1 2268 s, WS109/3 268 s
+[run_gates] 10/26 jobs done · running WS109/1 2298 s, WS109/3 298 s
+[run_gates] 10/26 jobs done · running WS109/1 2328 s, WS109/3 328 s
+[run_gates] 10/26 jobs done · running WS109/1 2358 s, WS109/3 358 s
+[run_gates] 10/26 jobs done · running WS109/1 2388 s, WS109/3 388 s
+[run_gates] 10/26 jobs done · running WS109/1 2418 s, WS109/3 418 s
+[run_gates] 11/26 jobs done · running WS109/3 448 s, HITBOX 25 s
+[run_gates] 11/26 jobs done · running WS109/3 478 s, HITBOX 55 s
+[run_gates] 11/26 jobs done · running WS109/3 508 s, HITBOX 85 s
+[run_gates] 11/26 jobs done · running WS109/3 538 s, HITBOX 115 s
+[run_gates] 11/26 jobs done · running WS109/3 568 s, HITBOX 145 s
+[run_gates] 11/26 jobs done · running WS109/3 598 s, HITBOX 175 s
+[run_gates] 11/26 jobs done · running WS109/3 628 s, HITBOX 205 s
+[run_gates] 11/26 jobs done · running WS109/3 658 s, HITBOX 235 s
+[run_gates] 11/26 jobs done · running WS109/3 688 s, HITBOX 265 s
+[run_gates] 11/26 jobs done · running WS109/3 718 s, HITBOX 295 s
+[run_gates] 11/26 jobs done · running WS109/3 748 s, HITBOX 325 s
+[run_gates] 11/26 jobs done · running WS109/3 778 s, HITBOX 355 s
+[run_gates] 11/26 jobs done · running WS109/3 808 s, HITBOX 385 s
+[run_gates] 11/26 jobs done · running WS109/3 838 s, HITBOX 415 s
+[run_gates] 11/26 jobs done · running WS109/3 868 s, HITBOX 445 s
+[run_gates] 11/26 jobs done · running WS109/3 898 s, HITBOX 475 s
+[run_gates] 11/26 jobs done · running WS109/3 928 s, HITBOX 505 s
+[run_gates] 11/26 jobs done · running WS109/3 958 s, HITBOX 535 s
+[run_gates] 11/26 jobs done · running WS109/3 988 s, HITBOX 565 s
+[run_gates] 11/26 jobs done · running WS109/3 1018 s, HITBOX 595 s
+[run_gates] 11/26 jobs done · running WS109/3 1048 s, HITBOX 625 s
+[run_gates] 11/26 jobs done · running WS109/3 1078 s, HITBOX 655 s
+[run_gates] 11/26 jobs done · running WS109/3 1109 s, HITBOX 685 s
+[run_gates] 11/26 jobs done · running WS109/3 1139 s, HITBOX 715 s
+[run_gates] 11/26 jobs done · running WS109/3 1169 s, HITBOX 745 s
+[run_gates] 12/26 jobs done · running WS109/3 1199 s, ROCKS 15 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 27 s, TAXICLEAR/1 0 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 57 s, TAXICLEAR/1 30 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 87 s, TAXICLEAR/1 60 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 117 s, TAXICLEAR/1 90 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 147 s, TAXICLEAR/1 121 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 177 s, TAXICLEAR/1 151 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 207 s, TAXICLEAR/1 181 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 237 s, TAXICLEAR/1 211 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 267 s, TAXICLEAR/1 241 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 297 s, TAXICLEAR/1 271 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/0 327 s, TAXICLEAR/1 301 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 357 s, TAXICLEAR/2 17 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 387 s, TAXICLEAR/2 47 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 417 s, TAXICLEAR/2 77 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 447 s, TAXICLEAR/2 107 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 477 s, TAXICLEAR/2 137 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 507 s, TAXICLEAR/2 168 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 537 s, TAXICLEAR/2 198 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 567 s, TAXICLEAR/2 228 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 598 s, TAXICLEAR/2 258 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 628 s, TAXICLEAR/2 288 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 658 s, TAXICLEAR/2 318 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 688 s, TAXICLEAR/2 348 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 718 s, TAXICLEAR/2 378 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 748 s, TAXICLEAR/2 408 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 778 s, TAXICLEAR/2 438 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 808 s, TAXICLEAR/2 468 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 838 s, TAXICLEAR/2 498 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 868 s, TAXICLEAR/2 528 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 898 s, TAXICLEAR/2 558 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 928 s, TAXICLEAR/2 588 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 958 s, TAXICLEAR/2 618 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 988 s, TAXICLEAR/2 648 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1018 s, TAXICLEAR/2 678 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1048 s, TAXICLEAR/2 708 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1078 s, TAXICLEAR/2 738 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1108 s, TAXICLEAR/2 768 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1138 s, TAXICLEAR/2 798 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1168 s, TAXICLEAR/2 828 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1198 s, TAXICLEAR/2 858 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1228 s, TAXICLEAR/2 888 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1258 s, TAXICLEAR/2 918 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1288 s, TAXICLEAR/2 948 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1318 s, TAXICLEAR/2 978 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1348 s, TAXICLEAR/2 1008 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1378 s, TAXICLEAR/2 1038 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1408 s, TAXICLEAR/2 1068 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/0 1438 s, TAXICLEAR/2 1098 s
+[run_gates] 16/26 jobs done · running TAXICLEAR/0 1468 s, TAXICLEAR/3 20 s
+[run_gates] 16/26 jobs done · running TAXICLEAR/0 1498 s, TAXICLEAR/3 50 s
+[run_gates] 16/26 jobs done · running TAXICLEAR/0 1528 s, TAXICLEAR/3 80 s
+[run_gates] 16/26 jobs done · running TAXICLEAR/0 1558 s, TAXICLEAR/3 110 s
+[run_gates] 17/26 jobs done · running TAXICLEAR/0 1588 s, DRIVE-TRIP 6 s
+[run_gates] 17/26 jobs done · running TAXICLEAR/0 1618 s, DRIVE-TRIP 36 s
+[run_gates] 17/26 jobs done · running TAXICLEAR/0 1648 s, DRIVE-TRIP 66 s
+[run_gates] 17/26 jobs done · running TAXICLEAR/0 1678 s, DRIVE-TRIP 96 s
+[run_gates] 17/26 jobs done · running TAXICLEAR/0 1709 s, DRIVE-TRIP 126 s
+[run_gates] 17/26 jobs done · running TAXICLEAR/0 1739 s, DRIVE-TRIP 156 s
+[run_gates] 17/26 jobs done · running TAXICLEAR/0 1769 s, DRIVE-TRIP 187 s
+[run_gates] 17/26 jobs done · running TAXICLEAR/0 1799 s, DRIVE-TRIP 217 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== TAXICLEAR ===
+--- shard 0/4 (1800.1 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 507 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 1/4 (313.3 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   346 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 298 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (1108.9 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        346 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 2/4] in 1093 s
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+--- shard 3/4 (133.3 s) ---
+11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Cessna 172 (F-HCSN) 346 turn-around plans, the tightest 0.32 m over its need (mn_strip end1 -15 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 117 s
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(shard partition disagrees: none 3/10 2/10 2/10 — a heavy job was dropped or flown twice)
+=== UNIFY ===
+--- shard 0/4 (1931.7 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (1250.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (562.2 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (608.9 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+=== DRIVE-TRIP ===
+ok   GRAPH   premises 348 nodes / 411 spans -> 27275 vertices / 27387 edges in 797 ms; HOME and Cedar Harbour on one network by the record's own junctions (r3 x mk_sa01: jd10, the vehicle's joins off: one network); still joined vehicle-side: 88 (drawn crossings / T's the record leaves); 287 spans rebuilt off their waypoints (the premises graph's straight-street bug); the largest network 96.35 km (99 roads), next 13.21 km, 7.13 km; 425 turning places (junctions, road ends); destinations w2, xw_rough, HOME, w3, mk_sea, w5, w14, w20, w21, w23, mk_hall, car:harbour, car:village, car:tramway, car:cannery (Cedar Harbour 15 m off the hall)
+FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 17.8 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.63 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 18.4 min, 12.08 km, 71 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.88 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.217 m rms; the body's corners off the road 0.46 m at most (4 corner-samples past 0.3 m, the worst at -2819, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+ok   PERF    a 60 Hz frame: the physics 0.688 ms (4 substeps), the driver 0.012 ms (66419 frames); setDest 203 ms / 754 ms / 96 ms (a route + a U-turn planned)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 69 s, 0.04 m off, 0 U-turns, x-track 1.48 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 123 s, 0.04 m off, 0 U-turns, x-track 0.01 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 109 s, 0.15 m off, 0 U-turns, x-track 0.79 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 601 s, 0.06 m off, 0 U-turns, x-track 3.67 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 602 s, 0.63 m off, 0 U-turns, x-track 3.53 m; 73 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 10 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> r57 37.8 m, w4 -> r45 240.8 m, w1 -> r46 56.8 m, w20 -> r59 29.2 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 11 roads
+ok   TOWNOFF the town not built (laptop / potato budget, software rendering; 212 entries dropped): the car's places HOME - Cedar Harbour unreachable, the To picker lists it greyed ("not built at this graphics budget"); the town is on by default
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 13.2 min, 0.24 m from the stop, 64 km/h at most, 0.00 m off the road at worst
+ok   CAR-PAUSE menu holds the moving car, resumes it, and preserves a prior pause
+ok   CAR-SWITCH return to the garage drops the drive rig, puts the aircraft and crew back in the shed, and uses the selected aircraft decals
+ok   CAR-LIVERY the normal decal projector uses the moving car mesh in the garage axes
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: FAIL
+(exit code 1)
+=== TREECRASH ===
+
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+[run_gates] 20/26 jobs done · running COVER 28 s, COVERGROW 27 s
+[run_gates] 20/26 jobs done · running COVER 58 s, COVERGROW 57 s
+=== COVER ===
+GATE COVER
+  ok   1 every rock, debris and shrub instance of the instanced path is in a batch, with its geometry, matrix, colour and threshold  (19776 instances; 19776 batched)
+  ok   1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block
+  ok   2 the eye moves: the same instances kept, the same within reach (a block past the fade's reach draws nothing, batched or not)  (21527 of 21939)
+  ok   3 the batched kinds draw once per batch and pass at most  (rock 81 -> 5, debris 18 -> 2, shrub 66 -> 6 (main + shadow, 9 batches))
+  ok   3 the tufts draw as before  (cover 9)
+  ok   4 no rock or debris under castMinH (0.35 m: the user world look, 2026-10-03; 0.5 since G585) casts, in either path  (99 casters)
+  ok   4 no debris under castMinDebris (1.0 m, DEBRIS-SHADOW: the user's "no shadows on small ones") casts, in either path  (0 small debris casting)
+  ok   5 the eye leaves and comes back: the same instances, the same shown, no instance left over  (22248 / 20188 away / 19776 back, 19776 live)
+  ok   5 a batch is visible exactly when one of its instances is (and none after the dial goes back to per-block)  (9 batches)
+  ok   6 the batched fade takes its threshold from the colour's alpha, after the attribute it stands in for  (3 programs)
+  ok   6 the instanced fade programs still read aRand (the batch path is compiled out there)  (5 programs)
+  ok   6 a batched leaf and an instanced one sway by the one law, on the tree's foot in the world (its batch's / instance's matrix), never on a draw index  (2 + 2 programs)
+  ok   6s in a wind the rocks and the debris stand still and the shrubs and the tufts sway, instanced and batched  (instanced {"still":114,"sway":95,"badRigid":0,"badPlant":0,"none":0}, batched {"still":5,"sway":20,"badRigid":0,"badPlant":0,"none":0})
+  ok   6s' (the detector: a ring that does not say its rocks are rigid is caught)  (5 swaying rock / debris draws)
+  ok   7 the truncated blocks hold the same tufts as the untruncated (a permutation)  (7872 tufts)
+  ok   7 every tuft left out of a draw is one the fade collapses from this eye (the picture to the pixel)  (3468 left out of 16 meshes, 0 that would draw)
+  ok   8a the reed is cut into 2 tufts of 3 of its own cards, each card unbent, the tuft moved whole to its foot  (2 of 2 tufts)
+  ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (9935 cut, median 0.301; 945 wild, median 0.325)
+  ok   8c each tuft wears the ground's drawn colour (x match over the tinted texel)  (91206 tufts)
+  ok   8h the darkest tuft: a tuft coloured by dark ground is lifted toward the floor and never past it  (ground at most 0.0577 -> 0.0705..0.0720 (floor 0.1), 91206 tufts)
+  ok   8d tiered planting: the far eye holds a prefix of the stream, the near eye only adds to it  (5619 at 60 m -> 76491 at 2 m (planted fresh from 2 m: 91206))
+  ok   8d ...and what DRAWS is the same picture as a ring planted fresh from there  (22060 drawn both ways)
+  ok   8e the field's truncation leaves out only tufts its own fade (and size fade) collapses  (14468 left out, 0 that would draw)
+  ok   8f the root gradient: the reed reads the field's uRoot (0.6 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID since the 17 Nov review), the vertex law in the program with the field keyed by colour  (x 0.6 -> 0.5 -> 0.6, 9 of 9 others right, key weight 1.000)
+  ok   8g a lake-coded bank grows grass (the nearest land code), a sea-coded band none  (2555 tufts on the lake band, 0 on the sea band)
+  ok   9 FOREST-EDGE: past the outward trees (R 10 m) the bushes stand from 5 to 13 m out, the weeds from 13 to 16 m out, nothing with the band off, the cell's other species untouched  (805 bushes in x 47.0..55.0, 197 weeds in x 44.0..47.0; tufts 120344 / 120344 off)
+  ok   10a the biomes' knobs: the editor's over the shipped, back by null, the dials apart  (subH0 420 -> 300 -> 420, edgeMin 0.72)
+  ok   10b the split: the ground's live knobs reach the planters, the editor's own over them  (shipped 6, live split 12, editor 6)
+  ok   10c the edge field re-lays on a cell / tile / margin move, and only then  (cell 6: 2304 reads, d 10.00; another knob 0 reads; cell 2: 20736 reads, d 10.00)
+  ok   10d the cover ring's reshape: a shaped species' cards re-built from its row (cut, tilt), the same instances, every other species as it was  (196608 -> 196608 cards, cut 0.3 -> 0.12, top 0.820 -> 0.933, tufts 117888 / 117888, shapes [alp])
+  ok   11 THE ALPINE GROUND: a rock row's exposed keeps its rocks on the ridge and drops most on the flat; exposed 0 keeps both alike  (exposed 0: ridge 1827, flat 1845 | exposed 0.85: ridge 1113, flat 380)
+  ok   12 THE WATER PLANTS: the lily pads stand on the lake, 1-14 m out from the drawn line within their depth, at the water's level - none on the land  (3996 pads, x 61.0..74.0, y 0.000..0.000)
+  ok   12b THE WATER PLANTS ARE DRAWN: the pad's float quad is two triangles facing the sky, with its picture's uv  (tris 2, uv 4, up true, area 1.00 m2)
+  ok   13 THE ROCKS’ OWN RING: it plants the rocks at least rockSplit m tall (no debris), the cover ring the smaller ones - together exactly the cover ring’s rocks alone  (alone 2737 | small 1411 + big 1326, twice 0, lost 0, extra 0, debris 351 / 0)
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+  ok   14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more); each landed cell’s rocks are ONE hit set dropped with the cell, WS-279: with or without ?alprocks  (rocks low 169 / high 2016 / high off 169; hit sets 76 (5134 cylinders), after replant 0, off 72 (428 cylinders))
+  FAIL 14b WS-279: a rock standing under 0.30 m out of the ground is no obstacle  (rocks 169, hit sets 17, cylinders 38)
+  ok   14c WS-279: no rock’s footprint on the stand pad, its way out or a pavement; every other rock where it was  (rocks 169 -> 160, in the way before 9, after 0)
+  ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  ok   15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept  (24 cells replanted, 6513 plants over the box, the worst root 0.000 m off)
+  ok   16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground  (48 shapes, 320 cards, 0 cropped, the highest foot 0.000 m)
+  ok   16b WS-118 every shaped species' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut  (6 pictures (alp_greyred_round 512x458, alp_greyred_tall 492x512, alp_vaccinium 256x176, alp_elliottia_tall 243x258, alp_elliottia_low 266x158, alp_cassiope 256x127))
+  ok   16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts  (4 species)
+  ok   16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush's normals out of its dome (side with side), vol 0 is the card's own - and back to the default exactly  (default vol 1; vol 1: corr at least 0.96; vol 0: |corr| at most 0.35, up at least 0.71; back to 1 the same true)
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1761 updates)
+  ok   19b nothing is left in the making and the same cells live  (live 192 / 192)
+  ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
+  ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  ok   18b sliders: KINDS at x1 is the rung's own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off
+  ok   18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes  (rocks 7872 -> 3840, plan 1025 -> 500, sticks 4224 -> 4224, bushes 3840 -> 3840)
+  ok   18b sliders: bushes x0 plants no shrub, the same rocks and sticks  (bushes 3840 -> 0, rocks 7872 -> 7872)
+  ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock half as bright  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  ok   18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks' ring and the rock map follow the rocks' row
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+  ok   20 cover-black: the two rungs move a shadow limit, and each draws when the page begins on it  (19776 / 7828 instances, 12 / 12 batches; moved: castMinH, castMinShrub)
+  ok   20a cover lean -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> off -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> full -> lean -> off -> full -> lean -> full: the ring that began there, and it draws  (the same)
+  ok   20b cover lean -> full with a cell half planted  (cell 2147450879)
+  ok   20b cover full -> lean with a cell half planted  (cell 2147450879)
+  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":1.8438569999998435})
+  ok   20d ten changes leak nothing: the old batches freed, the memory of the second change  (132 made, 120 freed, 12 live; 16 geometries, 2 textures -> 16 geometries, 2 textures)
+  ok   20e every preset's cover is a rung held above  (laptop off, potato off, retro off, current lean, gamer full, ultra full; a limit moves at once: current -> gamer, current -> ultra, gamer -> current, ultra -> current)
+  ok   20f the dials castOf reads are the ones that remake the batches  (castMinDebris, castMinH, castMinShrub / castMinDebris, castMinH, castMinShrub)
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: FAIL (1)
+[stderr]
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+(exit code 1)
+[run_gates] 21/26 jobs done · running COVERGROW 87 s, COVERBLOCKS 17 s
+[run_gates] 21/26 jobs done · running COVERGROW 117 s, COVERBLOCKS 47 s
+=== COVERGROW ===
+GATE COVERGROW
+  FAIL 25 m/s: the field's planting does run late here  (0 plants)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+GATE COVERGROW: FAIL (1)
+(exit code 1)
+[run_gates] 22/26 jobs done · running COVERBLOCKS 77 s, OBSTACLE 16 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 107 s, OBSTACLE 46 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 137 s, OBSTACLE 76 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 167 s, OBSTACLE 106 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 197 s, OBSTACLE 136 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 227 s, OBSTACLE 166 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 257 s, OBSTACLE 196 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 287 s, OBSTACLE 226 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 317 s, OBSTACLE 256 s
+[run_gates] 22/26 jobs done · running COVERBLOCKS 347 s, OBSTACLE 286 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 377 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 407 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 437 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 467 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 497 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 527 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 557 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 587 s
+[run_gates] 25/26 jobs done · running COVERBLOCKS 617 s
+=== COVERBLOCKS ===
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (56884 drawn, 0 without, 108 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (1427 of 56884)
+GATE COVERBLOCKS: PASS
+=== COMMITHYGIENE ===
+note: 4 commit(s) since origin/master (merge-base ec985f9ae)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== WS109 ===
+--- shard 0/4 (742.2 s) ---
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+--- shard 1/4 (2423.1 s) ---
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+--- shard 2/4 (1747.8 s) ---
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+--- shard 3/4 (1201.6 s) ---
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1797156286350.js
+  ok cub:HOME:calm               completed 349 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.5
+  ok c172:HOME:calm              completed 361.2 s · sink 1.14 · 1.09 Vs · aim 35 · swing 2
+  ~  cub:HOME:x2                 completed 341.5 s · sink 0.81 · 1.14 Vs · aim 30 · swing 6.5
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ok c172:HOME:x2                completed 359 s · sink 1.18 · 1.08 Vs · aim 27 · swing 3.1
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ~  cub:HOME:calm:up4           completed 293 s · sink 1.5 · 1.14 Vs · aim 10 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.6 s · sink 0.78 · 1.1 Vs · aim 22 · swing 3.4
+  ok cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  X  cub:HOME:x4                 completed 353.5 s · sink 0.99 · 1.15 Vs · aim 33 · swing 25.1
+  ok cub:HOME-A5:calm            completed 625.6 s · sink 1.36 · 1.06 Vs · aim 49 · swing 0.8
+  ok cub:HOME:calm:sand          completed 351.1 s · sink 0.79 · 1.1 Vs · aim 25 · swing 3.4
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.91 · 1.12 Vs · aim 21 · swing 2.3
+  ok c172:HOME:calm:rh           completed 361.6 s · sink 1.14 · 1.09 Vs · aim 36 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.3 s · sink 0.77 · 1.14 Vs · aim 13 · swing 1
+  ok cub:HOME:calm:bush          completed 381.6 s · sink 1.24 · 1.06 Vs · aim 32 · swing 2.2
+  ~  cub:HOME:calm:hamfist       completed 350.6 s · sink 2.04 · 1.14 Vs · aim -5 · swing 8.2
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.5 deg          0   349
+  c172:HOME:calm                completed          0       13 m    0.6/min   legs 6.8      2.1 m   0.66 m/s   1.14 m/s       1.09       35 m      0.6 m      2 deg          0 361.2
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.81 m/s       1.14       30 m      0.2 m   ~6.5 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.18 m/s       1.08       27 m      0.5 m    3.1 deg          1   359
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.78 m/s        1.1       22 m        0 m    3.4 deg          0 493.6
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s    1.5 m/s       1.14       10 m        0 m    3.1 deg          0   293
+  cub:HOME:calm:dn4             completed          0       13 m    0.9/min    legs 12      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ Xcub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.99 m/s       1.15       33 m      0.1 m  *25.1 deg          0 353.5   Δ sink 0.64->0.99, swing 15->25.1
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   1.36 m/s       1.06       49 m      0.2 m    0.8 deg          0 625.6   Δ sink 1.06->1.36
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.79 m/s        1.1       25 m        0 m    3.4 deg          0 351.1
+  c172:HOME:calm:rh             completed          0       28 m    0.9/min   legs 6.8      2.2 m   0.68 m/s   1.14 m/s       1.09       36 m      0.1 m    2.3 deg          0 361.6
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s   0.91 m/s       1.12       21 m      0.3 m    2.3 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.77 m/s       1.14       13 m      0.3 m      1 deg          1 361.3   Δ sink 1.1->0.77
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.24 m/s       1.06       32 m      0.2 m    2.2 deg          0 381.6
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s  ~2.04 m/s       1.14       -5 m      2.1 m   ~8.2 deg          0 350.6   Δ sink 0.82->2.04, swing 2.6->8.2
+
+18 cells: 11 good, 3 warn, 4 bad
+wall 2387 s
+  REGRESSED cub:HOME:x2: verdict true -> warn
+  REGRESSED cub:HOME:x4: verdict warn -> false
+  REGRESSED cub:HOME:x4: swing 15 -> 25.1
+  REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+  REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+  REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  ratchet: 6 regressed against pilot_baseline.json; 4 known bad, 3 warn
+GATE PILOTMATRIX: FAIL (6 regressed)
+(exit code 1)
+=== ROCKS ===
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (2 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (62.5 m of 70)
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.15 m)
+  ok   the trestle walk's pile (its column 0.6 m from the fixture's point) pushes a node 5 cm inside it SIDEWAYS, with and without the way in (-0.31,0.00,-1.52)
+  ok   bow: 1.5 m/s into the float - the hull meets it (2 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.3 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.38 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (1 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 4.9 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint -0.14 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.48 m/s, reported)
+45 checks, 1 failed
+GATE OBSTACLE: FAIL
+(exit code 1)
+=== HITBOX ===
+1. the pieces
+  ok   a cube's hull is its six faces  (6 faces)
+  ok   a flat set is no piece
+  ok   a point by the shared face goes UP (its own nearest external face), not into the next piece  (0.000,0.250,0.000)
+  ok   a point by the end goes out through the end  (0.150,0.000,0.000)
+  ok   outside, under and over are free
+  ok   a piece clear of the ground pushes a point just under its floor DOWN  (0.000,-0.100,0.000)
+  ok   a piece on the ground never pushes a node into it  (0.850,0.000,0.000)
+  ok   the yaw carries the push into the world frame  (0.115,0.000,-0.097)
+2. every archetype from its spec
+  ok   cub stands a shape  (62 pieces, 142 ms)
+  ok   pietenpol stands a shape  (68 pieces, 114 ms)
+  ok   tigermoth stands a shape  (84 pieces, 163 ms)
+  ok   stearman stands a shape  (102 pieces, 244 ms)
+  ok   camel stands a shape  (112 pieces, 336 ms)
+  ok   pittsAlike stands a shape  (87 pieces, 188 ms)
+  ok   sesqui stands a shape  (104 pieces, 161 ms)
+  ok   jodel stands a shape  (44 pieces, 37 ms)
+  ok   c172 stands a shape  (45 pieces, 38 ms)
+  ok   chinook stands a shape  (61 pieces, 48 ms)
+  ok   caravan stands a shape  (50 pieces, 86 ms)
+  ok   rv stands a shape  (43 pieces, 66 ms)
+  ok   savannah stands a shape  (44 pieces, 49 ms)
+  ok   ul1 stands a shape  (48 pieces, 34 ms)
+  --   floatplane: floats (no mains: the mesh raster stands it)
+  ok   pusherPod stands a shape  (61 pieces, 152 ms)
+  ok   motorglider stands a shape  (52 pieces, 76 ms)
+  ok   radial stands a shape  (52 pieces, 115 ms)
+  ok   etrainer stands a shape  (57 pieces, 188 ms)
+  ok   ttail stands a shape  (43 pieces, 43 ms)
+  ok   vtail stands a shape  (53 pieces, 113 ms)
+  ok   mw5 stands a shape  (49 pieces, 32 ms)
+  ok   archaeopteryx stands a shape  (35 pieces, 38 ms)
+  ok   ls4 stands a shape  (53 pieces, 121 ms)
+  ok   da62 stands a shape  (48 pieces, 47 ms)
+  ok   twinBush stands a shape  (51 pieces, 41 ms)
+  ok   skymaster stands a shape  (54 pieces, 50 ms)
+  ok   p38 stands a shape  (60 pieces, 67 ms)
+  ok   pushPull stands a shape  (56 pieces, 44 ms)
+  ok   trimotor stands a shape  (49 pieces, 44 ms)
+  ok   fourEngine stands a shape  (51 pieces, 128 ms)
+  ok   beaver stands a shape  (45 pieces, 28 ms)
+  ok   31 archetypes stand an analytic shape
+  ok   the wing's reach is the spec's half-span on every one (to 2 mm: a bowed tip's last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)  (worst 1.7 mm, camel)
+  ok   each in a fraction of a second  (slowest 336 ms (first calls pay the JIT))
+3. the captures (the page in node)
+  ok   arch:cub captured
+  ok   arch:cub stands its spec shape  (63 pieces)
+  --   arch:cub: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:cub a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+  ok   arch:cub a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   arch:cub b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+  ok   arch:cub b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+  ok   arch:cub c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+  ok   arch:cub c: fuselage within 30.0 cm of the shape  (42216 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+  ok   arch:cub c: hardware within 45.0 cm of the shape  (159738 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+  ok   arch:cub c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+  ok   arch:cub c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+  ok   arch:cub c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+  ok   arch:cub c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+  ok   arch:cub e: the spec shape costs less than the raster it replaces  (75 ms against 280 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+  ok   arch:c172 captured
+  ok   arch:c172 stands its spec shape  (46 pieces)
+  --   arch:c172: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:c172 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+  ok   arch:c172 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.9 cm)
+  ok   arch:c172 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (1043317 samples, worst 1.1 cm at 0.970,2.122,-5.461)
+  ok   arch:c172 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+  ok   arch:c172 c: tail within 45.0 cm of the shape  (27804 vertices, worst 25.9 cm at -4.117,2.556,-0.000)
+  ok   arch:c172 c: fuselage within 30.0 cm of the shape  (80664 vertices, worst 14.2 cm at 2.455,1.777,-0.000)
+  ok   arch:c172 c: hardware within 45.0 cm of the shape  (138720 vertices, worst 12.4 cm at -2.366,1.259,-0.324)
+  ok   arch:c172 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.6 cm at 1.109,0.226,1.359)
+  ok   arch:c172 c: legs within 35.0 cm of the shape  (51720 vertices, worst 25.3 cm at 0.705,0.191,1.270)
+  ok   arch:c172 c: struts within 45.0 cm of the shape  (12912 vertices, worst 15.1 cm at 2.323,1.734,-2.462)
+  ok   arch:c172 c: engine within 20.0 cm of the shape  (135732 vertices, worst 8.4 cm at 4.068,1.285,0.000)
+  ok   arch:c172 e: the spec shape costs less than the raster it replaces  (39 ms against 176 ms (walk + 0.5 m raster, 179656 tris); 21.0 KB against 7.2 KB)
+  ok   arch:jodel captured
+  ok   arch:jodel stands its spec shape  (45 pieces)
+  --   arch:jodel: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   arch:jodel a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+  ok   arch:jodel a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+  ok   arch:jodel b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+  ok   arch:jodel b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+  ok   arch:jodel c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+  ok   arch:jodel c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+  ok   arch:jodel c: hardware within 45.0 cm of the shape  (153768 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+  ok   arch:jodel c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+  ok   arch:jodel c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+  ok   arch:jodel c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+  FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (599 ms against 194 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+  ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (arch:c172's drawn wing reaches 5.500 m out at that height)
+  ok   stock build d: its wingtip's track 10 cm clear of arch:c172's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+  ok   stock build d: 1 cm into arch:c172's drawn wing - contact  (104 node-steps)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (arch:cub's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of arch:cub's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+88/89 checks
+GATE HITBOX: FAIL
+(exit code 1)
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25149 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1325 live cells, 18159 map rocks of 136426 ring rocks, K seen 8/1 (subalpine 8, scree 1), stray 0, size off 0; thinned cells keep 17505 of 135741 (1.03 x 1/8)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 2.43 ms (max 9.6), total 3960 ms, instances 55485]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 5551, rocks 5, renders 2, sprites 45, last plan 1.53 ms]
+GATE ROCKMAP: FAIL
+(exit code 1)
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 3990b3f1e6's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.1 s
+TAXICLEAR FAIL  1800.1 s  [4 shards]
+UNIFY     FAIL  1931.7 s  [4 shards]
+DRIVE-TRIP FAIL   219.6 s
+TREECRASH FAIL  1800.0 s
+COVER     FAIL    71.9 s
+COVERGROW FAIL   131.3 s
+COVERBLOCKS PASS   621.8 s
+COMMITHYGIENE PASS     1.3 s
+WS109     PASS  2423.1 s  [4 shards]
+PILOTMATRIX FAIL  2386.9 s
+ROCKS     PASS    44.2 s
+OBSTACLE  FAIL   305.8 s
+HITBOX    FAIL   760.8 s
+COVERBOOT PASS   520.1 s
+ROCKMAP   FAIL   542.8 s
+BUILT     PASS     4.2 s
+total           13565.7 s
+wall            13367.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-13T12:59:50Z

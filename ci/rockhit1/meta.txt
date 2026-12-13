@@ -1,0 +1,18 @@
+job: rockhit1
+ref: 3990b3f1e6684ea2daabef37aa2da82568b6b99c
+sha: 3990b3f1e6684ea2daabef37aa2da82568b6b99c
+start: 2026-12-13T09:17:00Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  node flyDiy/tools/run_gates.js --jobs=2 --only=BUILT,COMMITHYGIENE,COVER,COVERBOOT,COVERIDLE,COVERBLOCKS,COVERGROW,ROCKS,ROCKMAP,OBSTACLE,HITBOX,TAXICLEAR,UNIFY,WS109,DRIVE-TRIP,PILOTMATRIX,TREECRASH
+  cd flyDiy && node --max-old-space-size=6144 tools/rock_census.js --strips > /workspace/wt/ci/rockhit1/strips.log
+  cd flyDiy && node tools/rock_contact_cost.js > /workspace/wt/ci/rockhit1/cost.log && node tools/rock_contact_cost.js 60 >> /workspace/wt/ci/rockhit1/cost.log
+  echo "census cub_ref on $(git -C /workspace/wt rev-parse --short HEAD), alone: start $(date -u +%FT%TZ)" && cd /workspace/wt && node flyDiy/tools/_framecost_check.js --census cub > /workspace/wt/ci/rockhit1/cub_ref.json
+  echo "census cessna_ref on $(git -C /workspace/wt rev-parse --short HEAD), alone: start $(date -u +%FT%TZ)" && cd /workspace/wt && node flyDiy/tools/_framecost_check.js --census cessna > /workspace/wt/ci/rockhit1/cessna_ref.json
+  cd /workspace/wtfix && git reset -q --hard && git clean -qfdx -e node_modules && git checkout -q --detach ec985f9aeeee278903d82db6a2289d7158924777 && git log -1 --format='master tree %h %s'
+  echo "census cub_master on $(git -C /workspace/wtfix rev-parse --short HEAD), alone: start $(date -u +%FT%TZ)" && cd /workspace/wtfix && node flyDiy/tools/_framecost_check.js --census cub > /workspace/wt/ci/rockhit1/cub_master.json
+  echo "census cessna_master on $(git -C /workspace/wtfix rev-parse --short HEAD), alone: start $(date -u +%FT%TZ)" && cd /workspace/wtfix && node flyDiy/tools/_framecost_check.js --census cessna > /workspace/wt/ci/rockhit1/cessna_master.json
+  node flyDiy/tools/_framecost_check.js --compare /workspace/wt/ci/rockhit1/cub_master.json /workspace/wt/ci/rockhit1/cub_ref.json > /workspace/wt/ci/rockhit1/cub_compare.txt
+  node flyDiy/tools/_framecost_check.js --compare /workspace/wt/ci/rockhit1/cessna_master.json /workspace/wt/ci/rockhit1/cessna_ref.json > /workspace/wt/ci/rockhit1/cessna_compare.txt

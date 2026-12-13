@@ -1,2 +1,33 @@
 PART 1 build: built commit 3990b3f1e (parent 617abad9a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; pushed as claude/ci-results-rockhit1-built (tip 3990b3f1e)
-PARTS 2-4: queued on the built commit behind the jobs received before this one
+Step exits (run.log): 1  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
+PART 2 gates on the built commit (run_gates --jobs=2, as given):
+  BUILT PASS
+  COMMITHYGIENE PASS
+  COVER FAIL (1)
+     FAIL 14b WS-279: a rock standing under 0.30 m out of the ground is no obstacle  (rocks 169, hit sets 17, cylinders 38)
+  COVERBOOT PASS
+  COVERIDLE PASS
+  COVERBLOCKS PASS
+  COVERGROW FAIL (1)
+     FAIL 25 m/s: the field's planting does run late here  (0 plants)
+  ROCKS PASS
+  ROCKMAP FAIL
+     FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 2.43 ms (max 9.6), total 3960 ms, instances 55485]
+  OBSTACLE FAIL
+     FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+  HITBOX FAIL
+     FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (599 ms against 194 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+  TAXICLEAR FAIL (1); PASS; PASS
+     FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+     FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  UNIFY FAIL; FAIL; FAIL; FAIL
+     FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+     FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+     FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+     FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+     FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  WS109 PASS; PASS; PASS; PASS
+  DRIVE-TRIP FAIL
+     FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
+  PILOTMATRIX FAIL (6 regressed)
+  TREECRASH NO VERDICT (no GATE line, or not run yet)
