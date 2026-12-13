@@ -1,30 +1,56 @@
-DMGDAMP NO VERDICT (no GATE line in log: still running)
-DMGSCAR NO VERDICT (no GATE line in log: still running)
-DMGFABRIC NO VERDICT (no GATE line in log: still running)
-POD NO VERDICT (no GATE line in log: still running)
-DMGCERT NO VERDICT (no GATE line in log: still running)
-LOAD NO VERDICT (no GATE line in log: still running)
-CERTGATES NO VERDICT (no GATE line in log: still running)
-DESIGNCHECK NO VERDICT (no GATE line in log: still running)
-DMGMEMBERS NO VERDICT (no GATE line in log: still running)
-DMGINTEGRITY NO VERDICT (no GATE line in log: still running)
-DMGSETTLE NO VERDICT (no GATE line in log: still running)
-DMGCLUSTERS NO VERDICT (no GATE line in log: still running)
-DMGWRECK NO VERDICT (no GATE line in log: still running)
-DMGPOD NO VERDICT (no GATE line in log: still running)
-DMGCOMPOSITE NO VERDICT (no GATE line in log: still running)
-DMGNOSEOVER NO VERDICT (no GATE line in log: still running)
-DMGFALL NO VERDICT (no GATE line in log: still running)
-DMGFLOATTO NO VERDICT (no GATE line in log: still running)
-DMGTYRE NO VERDICT (no GATE line in log: still running)
+DMGDAMP FAIL (GATE DMGDAMP: FAIL (4))
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGSCAR FAIL (GATE DMGSCAR: FAIL (2 of 111))
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+DMGFABRIC PASS
+POD PASS
+DMGCERT PASS
+LOAD PASS
+CERTGATES PASS
+DESIGNCHECK FAIL (GATE DESIGNCHECK: FAIL)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DMGMEMBERS PASS
+DMGINTEGRITY PASS
+DMGSETTLE FAIL (GATE DMGSETTLE: FAIL)
+    FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+    FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.0, -4.0 cm; within +2 / -25)
+    FAIL  metal trunk-2.5: every detached piece still at 15 s (fastest 0.080 m/s)
+DMGCLUSTERS FAIL (GATE DMGCLUSTERS: FAIL)
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0
+DMGWRECK PASS
+DMGPOD PASS
+DMGCOMPOSITE PASS
+DMGNOSEOVER PASS
+DMGFALL PASS
+DMGFLOATTO PASS
+DMGTYRE FAIL (GATE DMGTYRE: FAIL (5))
+    FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+    FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+    FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+    FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 STOL PASS
-FLEX NO VERDICT (no GATE line in log: still running)
-DMGWALL NO VERDICT (no GATE line in log: still running)
-DMGNOSE NO VERDICT (no GATE line in log: still running)
-DMGOCCUPANT NO VERDICT (no GATE line in log: still running)
-DMGWIND NO VERDICT (no GATE line in log: still running)
-DMGDRIVE NO VERDICT (no GATE line in log: still running)
-DMGGEAR NO VERDICT (no GATE line in log: still running)
-DMGPLOUGH NO VERDICT (no GATE line in log: still running)
-DMGHULL NO VERDICT (no GATE line in log: still running)
-TREECRASH' NO VERDICT (no GATE line in log: still running)
+FLEX PASS
+DMGWALL FAIL (GATE DMGWALL: FAIL)
+    FAIL  metal nosein: the wall out past 1 mm 15.257 % <= 2 % (the base 0.66 %)
+    FAIL  metal nosein: past 1 cm 5662 of 839366 (<= 0.1 %)
+DMGNOSE PASS
+DMGOCCUPANT PASS
+DMGWIND PASS
+DMGDRIVE PASS
+DMGGEAR FAIL (GATE DMGGEAR: FAIL)
+    FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 0.68 (tail VF-S4TL, tension)
+    FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.95 (VF-S4TR), the gear 0.72 (TW-S0BR)
+    FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+    FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0R:root, gearR:gear, wing0L:root, fin:attach, wing1R:strut, wing1L:interplane, wing1L:strut; a wing member broke
+DMGPLOUGH PASS
+DMGHULL PASS
+TREECRASH' NO VERDICT (no GATE line in log: the run ended without this gate)
