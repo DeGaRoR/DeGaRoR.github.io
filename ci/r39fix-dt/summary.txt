@@ -1,10 +1,14 @@
 r39fix-dt: fix = 17aaa7cf0 (claude/mapreds-r39-fix-wip2), master = 35a52146d; both built after checkout, not committed. DRIVE-TRIP alone, --jobs=1 --verbose. Verdicts from GATE lines only.
+(master side re-run at 15:53:48: its first try found no worktree; that try is under master/try1_no_worktree/)
 
 fix:    GATE DRIVE-TRIP: PASS
-master: 
+master: GATE DRIVE-TRIP: FAIL
+
+builds: fix build exit: 0, master B build exit 0
 
 cuts:
 
 FAIL rows, fix:
 
 FAIL rows, master:
+FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
