@@ -1,2 +1,3 @@
 MTOW load: empty 965 kg, loaded 1521 kg, MTOW 1525 (seats filled 40/40 asked, baggage 36, freight no bay)
 beaver_tile_mtow mass 1521 twRef undefined
+{"tag":"p13","plane":"beaver_tile_mtow","case":"8/70/w15/-0.25/-1/-1","mass":1516,"roll":null,"toVr":null,"lift":null,"end":"LINEUP","t":480,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":652,"margin":null,"need":{"s":-282,"grade":-0.044,"run":652,"a0":0.85,"a":1.28,"old":false,"stop":597,"res":80,"gs":33.4},"needN":222,"verdicts":"pivot,backtrack","rej":[],"ph":"0 TAXI > 231 LINEUP"}

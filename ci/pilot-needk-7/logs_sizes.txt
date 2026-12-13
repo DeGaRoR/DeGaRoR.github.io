@@ -1,4 +1,4 @@
 106 /tmp/needk7/TILE.log
-438 /tmp/needk7/base_beaver_tile.log
-530 /tmp/needk7/p13_beaver_tile.log
-149 /tmp/needk7/p13_beaver_tile_mtow.log
+1901 /tmp/needk7/base_beaver_tile.log
+2175 /tmp/needk7/p13_beaver_tile.log
+546 /tmp/needk7/p13_beaver_tile_mtow.log
