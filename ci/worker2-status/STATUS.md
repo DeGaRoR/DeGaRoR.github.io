@@ -4,6 +4,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 
 ## Running now
 - **a0-170**, started 05:28Z: PART 1 branch dbd9cc3d6 (EXIT 1):; PART 1 master ec985f9ae (EXIT 1):; PART 1 FAIL rows by check name, numbers masked (< master only, > branch only; 'same' = the same FAIL rows both sides):; PART 2 FRAMECOST alone: waiting for the queue's running job to end (the queue is held) 2026-12-13T05:33:25Z
+- **reds-25-uismoke**, started 07:22Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -30,11 +31,10 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | reds-25-uismoke | 43c0ada43 |
-| 2 | reds-628-uismoke | 628b13aad |
-| 3 | deform-tw2-browser-fix | 6c0519ecf |
-| 4 | deform-tw2-browser-master | 628b13aad |
-| 5 | rockhit1 | 3990b3f1e |
+| 1 | reds-628-uismoke | 628b13aad |
+| 2 | deform-tw2-browser-fix | 6c0519ecf |
+| 3 | deform-tw2-browser-master | 628b13aad |
+| 4 | rockhit1 | 3990b3f1e |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
