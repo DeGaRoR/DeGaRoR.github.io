@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-13T05:41:43Z
+# WORKER-1 status, 2026-12-13T06:01:46Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - master-node-37dd-sk1of3 since 04:44:10Z
-- last progress: [run_gates] 0/22 jobs done · running SIMWORKER-PAGE 721 s, RADIALDIV 721 s
-- gate lines so far: 107
+- last progress: [run_gates] 6/22 jobs done · running RETRACT 743 s, PRECISE 116 s, ROUTE/0 49 s
+- gate lines so far: 110
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
