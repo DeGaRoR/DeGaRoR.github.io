@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 09:17Z
+# WORKER-2 status, 2026-12-13 10:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -27,11 +27,14 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - deform-tw2-browser-fix and -master DONE (Chrome for Testing 158.0.8127.88): DMGDETERMINISM NO VERDICT on both (ETIMEDOUT 1800 s, 5 ok 0 FAIL before the cut); DMGCERTCOST FAIL 5 both; CARDS FAIL 1 both; DMGGLASS PASS both
 - rockhit1 (World · rocks & ground, WS-279): part 1 build in wt-m133 now, push claude/ci-results-rockhit1-built; parts 2-4 (17 gates, strips, cost, 4 censuses + 2 compares) queued on the built commit behind the earlier jobs
 - planes-fold-ms-3 (Planes): DMGUPLOAD,TREECRASH,DMGGLASS --jobs=1 on master ec985f9ae, queued 08:39Z after rockhit1
+- piers-cityhost (World · piers): CITYHOST --jobs=1 --verbose on 15d2e390c then master 628b13aad, queued 10:12Z after planes-fold-ms-3
+- pilot-needk-2 (Pilot, scratch): _scratch_needk.sh jodel,jodel_mtow,pc6 at 930c3105c (built in wt-gis), after piers-cityhost, in the background with no time limit; later queue jobs not held for it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-fold-ms-3 | ec985f9ae |
+| 2 | piers-cityhost | 15d2e390c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
