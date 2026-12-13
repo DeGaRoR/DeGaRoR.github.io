@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 02:36Z
+# WORKER-2 status, 2026-12-13 03:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -22,11 +22,14 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - garage-pusher-master DONE (Garage): on master 37dd63efe the pusherLight (row 21) reload moves its key 87529b30 -> 998fe71f (outdated: the engine or the propeller changed); the mosquito (row 18) control stays 7a46f1c7; all 5 steps exit 0
 - reds-tiprow-keys DONE (A0 REDS): KEYS tiprow: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft, file absent at 37dd63efe); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7; CERTKEYS DONE, exit 0
 - tailmsg-1 then tailmsg-master (Planes · seaplanes): 6 gates --jobs=2 on 869eace98, then on master 628b13aad; queued 02:36Z
+- reds-25-uismoke then reds-628-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --jobs=1 --verbose on 43c0ada43, then master 628b13aad; queued 03:10Z behind tailmsg-master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | tailmsg-master | 628b13aad |
+| 2 | reds-25-uismoke | 43c0ada43 |
+| 3 | reds-628-uismoke | 628b13aad |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
