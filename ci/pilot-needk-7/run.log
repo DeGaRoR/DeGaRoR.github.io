@@ -2,3 +2,11 @@
 tools/flight_core.js (5219.2 KB), index.html (20828.9 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f5387277d17f (490 named inputs), 2165 ms
 === build exit=0
 === CMD 2026-12-13T19:27:33Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/jn_needk.run.sh pilot-needk-7 /tmp/needk7 beaver_tile,beaver_tile_mtow
+script exit 0; DONE: yes
+TILE.log: 0 JSON lines, written
+base_beaver_tile.log: 7 JSON lines, exit 124
+base_beaver_tile_mtow.log: 2 JSON lines, exit 124
+p13_beaver_tile.log: 7 JSON lines, exit 124
+p13_beaver_tile_mtow.log: 2 JSON lines, exit 124
+run.log: 0 JSON lines, p13_beaver_tile_mtow.log: 2 JSON lines, exit 124
+=== CMD exit=0 2026-12-13T21:58:48Z
