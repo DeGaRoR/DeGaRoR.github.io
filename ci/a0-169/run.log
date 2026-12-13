@@ -1360,3 +1360,14 @@ PLANELISTS PASS     5.7 s
 total              5.7 s
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-13T03:09:24Z
+=== CMD 2026-12-13T03:09:24Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/h0_a0-169.gate.sh PLANEFICHE
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+
+──────── summary ────────
+PLANEFICHE PASS    27.3 s
+total             27.3 s
+
+BATTERY: PASS

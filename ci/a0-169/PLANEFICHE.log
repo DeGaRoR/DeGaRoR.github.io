@@ -1,0 +1,9 @@
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+
+──────── summary ────────
+PLANEFICHE PASS    27.3 s
+total             27.3 s
+
+BATTERY: PASS
