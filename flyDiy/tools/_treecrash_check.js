@@ -49,13 +49,12 @@
 //
 // THREE SHARDS (REDS 13 Dec, A0: the gate hit run_gates' 1800 s wall on the box AND in the cloud, on both sides of
 // Planes' fold and Deform's twist - 900-2054 s for the six builds 3 at once, then 218-434 s of ensembles: a timeout is
-// not a verdict). run_gates spawns it as `--shard=i/3` (tools/_shard.js); eighteen heavy jobs dealt round-robin, every
-// shard calling take() in the same order: each build's two halves (keys in L.BUILDS order; half a = 1-2, the table and
-// what it was built for; half b = 3-6, the trunk runs, reset and the water - the Super Petrel whole took 1117 s on the
-// box, 2054 s the six 3 at once in the cloud), then the six ensemble rows. Shard 0: Cub a, Jodel b, floats a, twin b,
-// cub/trunk0, jodel/trunk25; shard 1: Cub b, metal a, floats b, Petrel a, cub/trunk25, metal/trunk0; shard 2: Jodel a,
-// metal b, twin a, Petrel b, jodel/trunk0, metal/trunk25. Every check prints once, in its shard; no check changed.
-// --write-ref runs unsharded (one file holds every row). Each half's own seconds are said with its build's name.
+// not a verdict). run_gates spawns it as `--shard=i/3` (tools/_shard.js); twenty-four heavy jobs dealt round-robin, every
+// shard calling take() in the same order: the six builds' circuits, then their a parts, then their b parts (keys in L.BUILDS order, 2 of each a shard; a = 1 and 2 but the circuit,
+// c = the circuit with the pilot, b = 3-6, the trunk runs, reset and the water - the Super Petrel whole took 1117 s on
+// the box, its a and c together 1001 s; 2054 s the six builds 3 at once in the cloud), then the six ensemble rows: 8 a
+// shard. Every check prints once, in its shard; no check changed. --write-ref runs unsharded (one file holds every row).
+// Each part's own seconds are said with its build's name.
 'use strict';
 const path = require('path');
 const argv = process.argv.slice(2);
@@ -68,17 +67,18 @@ const SH = require('./_shard.js');   // (REDS 13 Dec: three shards - the header)
 
 // ---- a child: one build's numbers, JSON on its last line ----
 if (argv[0] === '--build') {
-  // (REDS 13 Dec: `--part a` = 1-2, the table and what it was built for; `--part b` = 3-6, the trunk runs, reset and the
-  // water; no --part = both. Each half is its own heavy job - the Super Petrel whole took 1117 s, past half the wall alone)
-  const ip = argv.indexOf('--part'), part = ip >= 0 ? argv[ip + 1] : 'ab', A = part.includes('a'), B = part.includes('b');
+  // (REDS 13 Dec: `--part a` = 1 and 2 but the circuit (the table, the load test, the pull, the drops); `--part c` = 2's
+  // circuit with the pilot; `--part b` = 3-6, the trunk runs, reset and the water; no --part = all three. Each part is its
+  // own heavy job - the Super Petrel whole took 1117 s, and 1001 s for a and c together)
+  const ip = argv.indexOf('--part'), part = ip >= 0 ? argv[ip + 1] : 'acb', A = part.includes('a'), B = part.includes('b'), CI = part.includes('c');
   const k = argv[1], C = L.core(), out = { key: k, part };
   const def = L.defOf(k), g = def.params.gen, Vs = g.Vs;
+  const yld = p => (p && p.max >= 1 ? 1 : 0);
   if (A) {
   out.table = { n: def.beams.length, noA: def.beams.filter(b => !(b.A > 0)).length, noMat: def.beams.filter(b => !b.mat || !C.GEN_CRASH[b.mat]).length,
     mats: [...new Set(def.beams.map(b => b.mat))] };
   // (each under the PROBE: nothing yields and every member's peak force over its yield is read per substep - the very
   // comparison the damage model makes, so a peak under 1 is a run in which nothing would have yielded or broken)
-  const yld = p => (p && p.max >= 1 ? 1 : 0);
   const ltP = L.loadTest(k, { probe: true });
   out.load = { yields: yld(ltP.ult.peak), verdict: ltP.ult.verdict, limit: ltP.limit && ltP.limit.peak, ult: ltP.ult.peak, finite: ltP.finite };
   // under the certificate the airframe takes its first set just past its limit (by design): the load test's limit is
@@ -92,9 +92,11 @@ if (argv[0] === '--build') {
   const s473 = L.far473(k);
   out.drop = [s473, 0.3048 * 10].map(sink => { const rp = L.hardLanding(k, { sink, probe: true });
     return { sink, yields: yld(rp.peak), crashed: rp.dmg.crashed, nz: rp.gMax, peak: rp.peak, finite: rp.finite }; });
+  }   // (part a)
+  if (CI) {
   const ciP = L.circuit(k, { probe: true });
   out.circuit = { outcome: ciP.outcome, t: ciP.t, yields: yld(ciP.peak), crashed: ciP.dmg.crashed, nzMax: ciP.nzMax, peak: ciP.peak, finite: ciP.finite };
-  }   // (part a)
+  }   // (part c)
   if (B && !/floats/i.test(k)) {
     const KE = r => r.trace.reduce((m, x) => Math.max(m, x.ke || 0), 0);
     const tx = L.atTrunk(k, { D: 4, V: 3, thr: 0, secs: 8 });
@@ -132,7 +134,7 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
   const { spawn } = require('child_process');
   if (SH.S && argv.includes('--write-ref')) { console.error('--write-ref runs unsharded (the reference file holds every row)'); process.exit(2); }
   const all = Object.keys(L.BUILDS), jobs = [], t0 = Date.now();
-  for (const k of all) for (const p of ['a', 'b']) if (SH.take()) jobs.push([k, p]);   // heavy jobs 1-12: each build's two halves
+  for (const p of ['c', 'a', 'b']) for (const k of all) if (SH.take()) jobs.push([k, p]);   // heavy jobs 1-18: the six circuits, then the six a parts, then the six b parts (2 of each a shard)
   const keys = all.filter(k => jobs.some(j => j[0] === k));
   const run = (k, p) => new Promise(res => {
     const c = spawn(process.execPath, [__filename, '--build', k, '--part', p].concat(PHYS ? ['--physics'] : []), { stdio: ['ignore', 'pipe', 'pipe'] }), tk = Date.now();
@@ -142,11 +144,11 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
   // at most 3 at once (each is one core)
   const R = {}; const q = jobs.slice();
   await Promise.all([0, 1, 2].map(async () => { while (q.length) { const [k, p] = q.shift(); R[k + ':' + p] = await run(k, p); } }));
-  console.log('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + jobs.length + (SH.S ? ' of ' + 2 * all.length : '') + ' build halves of ' + keys.length + ' builds' + SH.tag + '; ' + (PHYS ? 'the members\' physics limits (--physics)' : 'the certificate\'s limits (DMG-D2a, 66_gen_cert.js)') + ')');
+  console.log('(' + ((Date.now() - t0) / 1000).toFixed(0) + ' s, ' + jobs.length + (SH.S ? ' of ' + 3 * all.length : '') + ' build parts of ' + keys.length + ' builds' + SH.tag + '; ' + (PHYS ? 'the members\' physics limits (--physics)' : 'the certificate\'s limits (DMG-D2a, 66_gen_cert.js)') + ')');
   for (const k of keys) {
-    const ra = R[k + ':a'], rb = R[k + ':b'], lab = L.BUILDS[k].label;
-    console.log(lab + ' (' + [ra && 'a ' + ra.secs.toFixed(0) + ' s', rb && 'b ' + rb.secs.toFixed(0) + ' s'].filter(Boolean).join(', ') + '):');
-    for (const [half, r] of [['a', ra], ['b', rb]]) {   // (each half where its shard ran it)
+    const ra = R[k + ':a'], rc = R[k + ':c'], rb = R[k + ':b'], lab = L.BUILDS[k].label;
+    console.log(lab + ' (' + [['a', ra], ['c', rc], ['b', rb]].filter(x => x[1]).map(x => x[0] + ' ' + x[1].secs.toFixed(0) + ' s').join(', ') + '):');
+    for (const [half, r] of [['a', ra], ['c', rc], ['b', rb]]) {   // (each part where its shard ran it)
     if (!r) continue;
     if (r.err) { yes(false, 'the child ran (' + half + '): ' + r.err); continue; }
     if (half === 'a') {
@@ -158,8 +160,11 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
     if (r.pull.naMax != null) yes(r.pull.naMax >= 3.8 && r.pull.yields === 0 && r.pull.finite, 'a flown pull from ' + r.pull.V0.toFixed(0) + ' m/s to the limit (the wing\'s load ' + f2(r.pull.naMax) + ' W; the CG then reading ' + f2(r.pull.nzMax) + ' g): nothing yields; the worst member ' + pk(r.pull.peak));
     else yes(r.pull.nzMax >= 3.8 && r.pull.yields === 0 && r.pull.finite, 'a flown pull from ' + r.pull.V0.toFixed(0) + ' m/s to ' + f2(r.pull.nzMax) + ' g (held ' + f2(r.pull.held) + ' s over 3.7): nothing yields; the worst member ' + pk(r.pull.peak));
     for (const d of r.drop) yes(d.yields === 0 && !d.crashed && d.finite, 'a drop at ' + f2(d.sink) + ' m/s (' + f2(d.sink / 0.3048) + ' ft/s' + (d === r.drop[0] ? ', FAR 23.473' : ', its cap') + '): ' + f2(d.nz) + ' g, nothing yields; the worst member ' + pk(d.peak));
-    yes(r.circuit.yields === 0 && !r.circuit.crashed && r.circuit.finite, 'a circuit with the pilot (' + r.circuit.outcome + ', ' + r.circuit.t.toFixed(0) + ' s, ' + f2(r.circuit.nzMax) + ' g at the most): nothing yields; the worst member ' + pk(r.circuit.peak));
     continue; }   // (half a)
+    if (half === 'c') {
+    if (!ra) console.log('2. nothing yields in what it was built for (the circuit)');
+    yes(r.circuit.yields === 0 && !r.circuit.crashed && r.circuit.finite, 'a circuit with the pilot (' + r.circuit.outcome + ', ' + r.circuit.t.toFixed(0) + ' s, ' + f2(r.circuit.nzMax) + ' g at the most): nothing yields; the worst member ' + pk(r.circuit.peak));
+    continue; }   // (part c)
     if (!r.taxi) { console.log('   (a floatplane: the trunk runs are the land builds\')'); continue; }
     console.log('3. a taxi into a trunk, a wingtip brush');
     const tx = r.taxi;
@@ -206,7 +211,7 @@ const pk = p => (p ? f2(p.max) + ' (' + (p.t >= p.c ? p.clsT + ', tension' : p.c
     const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tcens-')), te = Date.now();
     console.log('7. the 30 m/s crash as an ensemble of ' + N + ' (the start nudged by up to ' + L.ENS_AMP + ' m; a regression = the distribution moves, Mann-Whitney p < ' + L.ENS_P + ')');
     for (const k of ['cub', 'jodel', 'metal']) for (const id of ['trunk0', 'trunk25']) {
-      if (!SH.take()) continue;   // heavy jobs 13-18: the ensemble rows
+      if (!SH.take()) continue;   // heavy jobs 19-24: the ensemble rows
       let E; try { E = await L.ensemble(k, id, { n: N, jobs: 3, certDir }); } catch (e) { yes(false, k + ' ' + id + ': the ensemble ran - ' + e.message); continue; }
       const tag = k + '/' + id, M = E.members;
       out.rows[tag] = { stats: E.stats, members: M.map(m => ({ seed: m.seed, hash: m.hash, broken: m.broken, pieces: m.pieces, work: +m.work.toFixed(1), mountOff: m.mountOff, cowlOff: m.cowlOff })) };
