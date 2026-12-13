@@ -675,7 +675,7 @@ function makeSimHost(CORE, init, keptWorld) {
         break;
       }
       case 'impulse': sim.impulse(c.i, c.ix || 0, c.iy || 0, c.iz || 0); break;
-      case 'cert': if (typeof sim.certStamp === 'function') sim.certStamp({ Ft: c.Ft, Fc: c.Fc }); break;   // G1831 (DMG-D2a)
+      case 'cert': if (typeof sim.certStamp === 'function') sim.certStamp({ Ft: c.Ft, Fc: c.Fc, held: c.held || null }); break;   // G1831 (DMG-D2a)
       // G2400 (FREIGHT-STRAP): the load changes at a stop (delivered, the next stage's aboard): the page's list, at its step
       case 'freight': if (typeof sim.setFreight === 'function') sim.setFreight(c.adds || null); break;
       case 'setCard': if (ap.setCard) ap.setCard(c.card || {}); break;

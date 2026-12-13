@@ -344,7 +344,9 @@ function genCertBack(S, f) {
 //  at most (perfectly plastic past it; its tangent the geometric part alone). Without it, every bit as before)
 const GEN_CERT_ROUNDS = 60;   // the static solve's Newton rounds (WS-331: each with its line search)
 const GEN_CERT_UNSOLVED = 1e-3;   // WS-331: a static solve whose last step still moves a node over a millimetre is unsolved
-function genCertForces(sysOf, F, cap) {
+const GEN_CERT_RETRY = 90;   // WS-331 step 1: an unsolved case's further rounds, from where it stopped (60 + 90 = 150)
+// (opt.u: start from this displacement - a retry - on the tangent, never the first full linear step; opt.rounds)
+function genCertForces(sysOf, F, cap, opt) {
   const S = sysOf(null); if (!S) return null;
   const def = S.def, n = F.length / 3, dof = S.dof, B = def.beams, P = S.X, N = S.N;
   const u = new Float64Array(n * 3), x = new Float64Array(n * 3), r = new Float64Array(N);
@@ -428,7 +430,9 @@ function genCertForces(sysOf, F, cap) {
   // Newton: the first step on the system's own factorisation (the linear answer), then the tangent's, to a micrometre
   let it = 0, du = Infinity, T = S;
   const u0 = new Float64Array(n * 3);
-  for (; it < GEN_CERT_ROUNDS && du > 1e-6; it++) {
+  if (opt && opt.u && opt.u.length === n * 3) { u.set(opt.u); it = 1; }
+  const R = opt && opt.rounds > 0 ? it + opt.rounds : GEN_CERT_ROUNDS;
+  for (; it < R && du > 1e-6; it++) {
     resid();
     if (it === 1 || (it > 1 && it % 6 === 0)) T = tangent() || T;   // the tangent once, refreshed every 6 rounds
     const y = genCertBack(T, r);
@@ -457,7 +461,7 @@ function genCertForces(sysOf, F, cap) {
     for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = Math.abs(aT * y[dof[i]]); if (d > du) du = d; }
   }
   resid();
-  out.U = i => u[i]; out.iters = it; out.conv = du;
+  out.U = i => u[i]; out.u = u; out.iters = it; out.conv = du;
   return out;
 }
 
@@ -1037,6 +1041,16 @@ function genCertify(def, opt) {
   while (!r.done) r = g.next();
   return r.value;
 }
+// WS-331 the hold: the sections a case's load is carried by (its name's family): the controls' cases the tail, the
+// roll and the flap the wing and its bracing, the engine's cases its mount; the rest (the pull-ups, the crashes, the
+// bench) everything but the gear
+function genCertHoldScope(nm) {
+  if (/^(rud|elev)/.test(nm)) return ['tail'];
+  if (/^(roll|flap)/.test(nm)) return ['wings', 'bracing'];
+  if (/^(impactNose|torque|gyro)/.test(nm)) return ['engines'];
+  if (/^(g(Side|Brake|Nose|Tail)|taxi|drop|land)/.test(nm)) return ['gear'];
+  return ['all'];
+}
 function* genCertifySteps(def, opt) {
   opt = opt || {};
   const t0 = (typeof performance !== 'undefined' ? performance : Date).now(), s0 = GEN_CERT_HOOK.steps;
@@ -1050,8 +1064,21 @@ function* genCertifySteps(def, opt) {
   // the lattice: a node with no stiffness across a load) was billed as it stood, its members asked meganewtons (the
   // PC-6's tail wheel 3.98 GN) and certStamp silently capped them at their physics. It is left out of the envelope and
   // its name goes in cert.unsolved: the bench says the certificate is incomplete, and TAILCAP judges only such a one
-  const unsolved = [];
-  const put = (name, Fb) => { if (!Fb) return; if (Fb.conv != null && !(Fb.conv < GEN_CERT_UNSOLVED)) { unsolved.push(name); return; } const t = new Float64Array(nb), c = new Float64Array(nb);
+  const unsolved = [], retried = [];
+  // STEP 1, THE RETRY: a case that ends still CONVERGING - its last step under the 2 cm cap - gets GEN_CERT_RETRY rounds
+  // more from where it stopped. One whose step is pinned at the cap is a mechanism, never retried (the fleet, 13 Dec:
+  // ungated, 328 retries rescued 58 and cost +49 % cert time; all 270 that failed started pinned at the cap, and the gate
+  // keeps 22 rescues with no failed retry run)
+  const solveF = (sys, F, cap) => {
+    const o = genCertForces(sys, F, cap);
+    if (!o || o.conv == null || o.conv < GEN_CERT_UNSOLVED || !(o.conv < 0.02 * 0.995)) return o;
+    const o2 = genCertForces(sys, F, cap, { u: o.u, rounds: GEN_CERT_RETRY });
+    if (o2 && o2.conv < GEN_CERT_UNSOLVED) { o2.retried = true; return o2; }
+    return o2 && o2.conv < o.conv ? o2 : o;
+  };
+  const put = (name, Fb) => { if (!Fb) return; if (Fb.conv != null && !(Fb.conv < GEN_CERT_UNSOLVED)) { unsolved.push(name); return; }
+    if (Fb.retried) retried.push(name);
+    const t = new Float64Array(nb), c = new Float64Array(nb);
     for (let bi = 0; bi < nb; bi++) { if (Fb[bi] > 0) t[bi] = Fb[bi]; else c[bi] = -Fb[bi]; } cases[name] = { t, c }; };
   const L = genCertLim(def);
   // the V-n corners and the controls (23.333, 23.337, 23.349, 23.423, 23.441), on the solver's own air
@@ -1063,7 +1090,7 @@ function* genCertifySteps(def, opt) {
     for (let k = 0; k < 8 && o.nz != null && o.alpha == null && Math.abs(r.alpha) > 0.34; k++) { V *= 1.08; r = genCertAeroLoads(def, PS, Object.assign({}, o, { V })); }
     aero[nm] = { alpha: r.alpha, de: r.de, V, nz: o.nz, dyn: o.dyn || 1 };
     if (o.dyn) for (let i = 0; i < r.F.length; i++) r.F[i] *= o.dyn;
-    put(nm, genCertForces(flight, r.F));
+    put(nm, solveF(flight, r.F));
     return r;
   };
   A('pullA', { V: VS.VA, nz: L, trim: true });                         // A: the stall at the limit
@@ -1120,7 +1147,7 @@ function* genCertifySteps(def, opt) {
           for (let i = 0; i < nN; i++) if (Sn[i] && sd * def.nodes[i].p[2] > 0.01)
             for (let j = 0; j < 3; j++) F2[i * 3 + j] -= (1 - pct) * (r.raw[i * 3 + j] + (j === 1 ? def.nodes[i].m * 9.81 : 0));
           for (let i = 0; i < F2.length; i++) F2[i] *= GEN_CERT.dynCtl;
-          put(nm + (sd > 0 ? 'uL' : 'uR'), genCertForces(flight, genCertRelieve(def, F2)));
+          put(nm + (sd > 0 ? 'uL' : 'uR'), solveF(flight, genCertRelieve(def, F2)));
         }
       }
     }
@@ -1139,7 +1166,7 @@ function* genCertifySteps(def, opt) {
       for (const [nm, ax, gx] of [['crashFwd', 0, -9], ['crashUp', 1, 3], ['crashDown', 1, -6], ['crashSideR', 2, 1.5], ['crashSideL', 2, -1.5]]) {
         const F = new Float64Array(n * 3);
         for (let i = 0; i < n; i++) if (item[i]) F[i * 3 + ax] = def.nodes[i].m * 9.81 * gx / GEN_CERT.ult * GEN_CERT.limit;
-        put(nm, genCertForces(sysE, F));
+        put(nm, solveF(sysE, F));
       }
       // ...AND THE AIRFRAME STOPPED AT ITS NOSE (23.561's 9 g forward on the whole aeroplane, a minor crash landing:
       // the cabin and what holds it must keep the occupants): every node's inertia 9 g forward, the reaction where a
@@ -1153,7 +1180,7 @@ function* genCertifySteps(def, opt) {
         const F = new Float64Array(n * 3), k9 = -9 / GEN_CERT.ult * GEN_CERT.limit * 9.81;
         let Mt = 0; for (let i = 0; i < n; i++) { F[i * 3] = def.nodes[i].m * k9; Mt += def.nodes[i].m; }
         for (const i of R) F[i * 3] -= Mt * k9 / R.length;
-        put('impactNose', genCertForces(flight, genCertRelieve(def, F)));
+        put('impactNose', solveF(flight, genCertRelieve(def, F)));
         // G2014 (DMG-NOSE): ...AND AT EITHER CORNER. A trunk is not always met on the centreline: off it (a crosswind's
         // weathercock, a drift on the roll) the nose meets it at the engine's corner, and the reaction's moment loads the
         // mount's two sides unequally - at 7.5 m/s from 210 deg the Cub's CGE-S0TR, certified 2.03 kN in compression (no
@@ -1166,18 +1193,18 @@ function* genCertifySteps(def, opt) {
           const F2 = new Float64Array(n * 3);
           for (let i = 0; i < n; i++) F2[i * 3] = def.nodes[i].m * k9;
           for (const i of Rc) F2[i * 3] -= Mt * k9 / Rc.length;
-          put(nm, genCertForces(flight, genCertRelieve(def, F2)));
+          put(nm, solveF(flight, genCertRelieve(def, F2)));
         }
       }
       // G1826 (DMG-DRIVE): THE ENGINE'S OWN LOADS ON ITS MOUNT - 23.361's torque, 23.363's side load, 23.371's
       // gyroscopic couple (33_drive.js; FAR 23 as recalled, A0 to open it) - on the same pinned airframe
-      if (typeof genCertDrive === 'function') for (const [nm, F] of genCertDrive(def, item)) put(nm, genCertForces(sysE, F));
+      if (typeof genCertDrive === 'function') for (const [nm, F] of genCertDrive(def, item)) put(nm, solveF(sysE, F));
     }
   }
   const tF = (typeof performance !== 'undefined' ? performance : Date).now();
   yield 'static';
   const bc = genCertBench(def, L);
-  if (bc) put('bench', genCertForces(sysOf('bench', { kOf: kT, sub: genCertSubsTrue(def), pinned: bc.pinned, pos: bc.pos }), bc.F));
+  if (bc) put('bench', solveF(sysOf('bench', { kOf: kT, sub: genCertSubsTrue(def), pinned: bc.pinned, pos: bc.pos }), bc.F));
   const tB = (typeof performance !== 'undefined' ? performance : Date).now();
   const sink = GEN_CERT.dropCap ? 10 * 0.3048 : genCertSink(def);
   let drop = null;
@@ -1215,7 +1242,7 @@ function* genCertifySteps(def, opt) {
     if (!FLt) { tap('taxiRough'); cases.taxiRough = genCertTaxi(def); lap('taxiRough'); yield 'taxiRough'; }
     else { tap('wWeave'); const ww = genCertWaterWeave(def, opt.world); if (ww) cases.wWeave = ww; lap('wWeave'); yield 'wWeave'; }
     ground = genCertGroundLoads(def, drop ? drop.nz : 0);
-    for (const [nm, F] of ground) put(nm, genCertForces(flight, genCertRelieve(def, F)));
+    for (const [nm, F] of ground) put(nm, solveF(flight, genCertRelieve(def, F)));
     lap('ground'); yield 'ground';
   }
   let flown = null;
@@ -1228,6 +1255,18 @@ function* genCertifySteps(def, opt) {
   }
   GEN_CERT_HOOK.name = '';
   const tD = (typeof performance !== 'undefined' ? performance : Date).now();
+  // (A STEP 2, THE MIRROR - an unsolved case taking its left / right twin's forces across the centre line - was built and
+  // DROPPED, A0 13 Dec: every lattice is its own mirror, but the solved pairs' forces are not - the loads are not (the
+  // propeller's torque, swirl and P-factor): C172 21 %, Cub 15 %, PC-6 25-29 %, the sesqui 49 % worst member; the only
+  // pairs within 5 % were impactNoseL / R, and on two builds that one pair "proved" a mirror for another family's
+  // cases - 7 cases fleet-wide, not a proof)
+  // STEP 2, THE HOLD: what is still unsolved holds the members its load is carried by at their section's strength
+  // (30_solver certStamp: an uncertified member), never below their own solved stamp - it errs strong, never weak: a
+  // held part cannot break under a load it should carry (A0, 13 Dec). The bench says which part and how many
+  const held = unsolved.length ? new Uint8Array(nb) : null, heldBy = {};
+  if (held) { const scope = new Set(); for (const nm of unsolved) for (const x of genCertHoldScope(nm)) scope.add(x);
+    def.beams.forEach((b, i) => { if (b.cls === 'gear' && !scope.has('gear')) return;
+      if (scope.has('all') || scope.has(b.sec)) { held[i] = 1; heldBy[b.sec] = (heldBy[b.sec] || 0) + 1; } }); }
   const { Ft, Fc, byT, byC, names } = genCertCombine(def, cases);
   // THE BUILD WEIGHT (WEIGHT STUDY, 12 Nov): a wing built for a weight (GEN_SURF_MATERIALS.dtube.buildKg) is certified
   // as if its aeroplane weighed that - its members' and its bracing's limit loads (and so their fittings') x min(1,
@@ -1265,7 +1304,7 @@ function* genCertifySteps(def, opt) {
     } }
   return { v: GEN_CERT_V, key: genCertKey(def), nb, nN, limit: L, ult: genCertUlt(def), neg: -GEN_CERT.neg * L, m: GEN_CERT.m,
            sink, dropNz: drop ? drop.nz : null, flownNz: flown ? flown.nz : null, flownReached: flown ? flown.reached : null,
-           Ft, Fc, byT, byC, names, unsolved, cases, speeds: VS, aero, nw: ground && ground.nw != null ? ground.nw : null,
+           Ft, Fc, byT, byC, names, unsolved, retried, held, heldBy, cases, speeds: VS, aero, nw: ground && ground.nw != null ? ground.nw : null,
            ms: { flight: tF - t0, bench: tB - tF, drop: tD - tB, total: tD - t0, cases: msC, frames: GEN_CERT_HOOK.steps - s0 } };
 }
 // THE ENVELOPE from the cases (each { t, c }: every member's peak at limit, tension and compression), in the cases' own

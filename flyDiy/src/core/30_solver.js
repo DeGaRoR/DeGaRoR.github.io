@@ -1034,17 +1034,20 @@ function makeSim(def, world) {
     for (let bi = 0; bi < nb; bi++) {
       const b = beams[bi], fyP = PHY[bi * 4], fuP = PHY[bi * 4 + 1], fcP = PHY[bi * 4 + 2];
       if (!(fyP < Infinity) || CERT_ENG[bi]) continue;
-      if (b.cls === 'gear') { if (CERT_GEAR[bi] && K.leg) gearStamp(bi, b, Cc.Ft[bi], Cc.Fc[bi], m, K); continue; }
+      // WS-331, the hold: a member held by an unsolved case (66_gen_cert cert.held) keeps its section's strength - an
+      // uncertified member: it errs strong, never weak
+      const hold = !!(Cc.held && Cc.held[bi]);
+      if (b.cls === 'gear') { if (!hold && CERT_GEAR[bi] && K.leg) gearStamp(bi, b, Cc.Ft[bi], Cc.Fc[bi], m, K); continue; }
       const Ft = Cc.Ft[bi], Fc = Cc.Fc[bi], fit = !!b.seam;   // a joint: a fitting, a rivet line, a glue line, an opening (§7.2)
       kap = CERT_WING[bi] ? kapW : kapB;
       KAP[bi] = kap;
       const brittle = fit || !(b.etu > 0);
       const scat = (b.rgN || (CMP && CMP[bi])) && PHY[bi * 4 + 3] > 0 ? Math.max(1, fyP / PHY[bi * 4 + 3]) : 1;
-      b.fu = cap(1.5 * m * Ft * (fit ? K.uFit : K.uMember) * scat, fuP);
-      b.fy0 = brittle ? b.fu : Math.min(cap(Ft * K.yTol, fyP), b.fu);
+      b.fu = hold ? fuP : cap(1.5 * m * Ft * (fit ? K.uFit : K.uMember) * scat, fuP);
+      b.fy0 = brittle ? b.fu : hold ? Math.min(fyP, b.fu) : Math.min(cap(Ft * K.yTol, fyP), b.fu);
       if (!brittle && !(b.fu > b.fy0)) b.fu = b.fy0 * (1 + 1e-6);
       if (!brittle && K.etu > 0 && b.etu > K.etu) b.etu = K.etu;
-      if (!b.tens) b.fc0 = cap(1.5 * m * Fc * K.uMember, fcP);
+      if (!b.tens) b.fc0 = hold ? fcP : cap(1.5 * m * Fc * K.uMember, fcP);
       b.fyM = b.fy0; FY[bi] = b.fy0; FC[bi] = b.fc0;
     }
     CERT = Cc;
