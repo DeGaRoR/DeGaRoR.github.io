@@ -4,3 +4,9 @@ STRIPWORKER:
      every row (branch):
        CHILD load: PASS
        CHILD near: PASS
+  master 35a52146d: PASS
+     exit 0; rows: 0 ok, 0 FAIL, 2 CHILD; OOM kills during it: 0; MemAvailable start 15513 MiB, lowest 8169 MiB; cgroup peak 10319 MiB; ended 2026-12-13T17:40:12Z
+     every row (master):
+       CHILD load: PASS
+       CHILD near: PASS
+  FAIL/CHILD rows by check name (numbers masked): the same both sides
