@@ -14,3 +14,8 @@ census cub master: exit 0, 253 s, 24346 bytes
 census cessna master: exit 0, 267 s, 23790 bytes
 compare cub master branch: exit 0, 24 lines
 compare cessna master branch: exit 0, 24 lines
+step 3 (ROUNDTRIP)
+  alone: no node or chrome for 20 s (waited 20 s) before branch ROUNDTRIP 00:51:13
+ROUNDTRIP branch: exit 1, 897 s | ROUNDTRIP FAIL 897.0 s | GATE ROUNDTRIP: FAIL (12)
+  alone: no node or chrome for 20 s (waited 21 s) before master ROUNDTRIP 01:06:31
+ROUNDTRIP master: exit 1, 927 s | ROUNDTRIP FAIL 927.3 s | GATE ROUNDTRIP: FAIL (12)
