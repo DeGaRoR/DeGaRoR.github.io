@@ -22,9 +22,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - garage-tip-row-4 DONE (Garage): all 9 gates PASS on 84e147908
 - garage-pusher-master DONE (Garage): on master 37dd63efe the pusherLight (row 21) reload moves its key 87529b30 -> 998fe71f (outdated: the engine or the propeller changed); the mosquito (row 18) control stays 7a46f1c7; all 5 steps exit 0
 - reds-tiprow-keys DONE (A0 REDS): KEYS tiprow: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft, file absent at 37dd63efe); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 7; CERTKEYS DONE, exit 0
-- tailmsg-1 DONE (FAIL: ARCHETYPES 4, CONTACT 6, OPENORDER 9; BENCH, DESIGN, FIN PASS). tailmsg-master: first run lost in a container restart (~04:35Z, 6 of 12 jobs done); full re-run started 04:40Z
+- tailmsg-1 and tailmsg-master DONE: master 628b13aad has the same ARCHETYPES (4) and CONTACT (6) FAIL rows; OPENORDER: 3 FAIL rows on master, 9 on tail-msg-1 (6 only there: Piper Cub, Chinook, Stearman-alike, Ruckus Solo, Ruckus Back-Country, pusherLight); compare_with_tailmsg-1.txt on claude/ci-results-tailmsg-master
 - reds-25-uismoke then reds-628-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --jobs=1 --verbose on 43c0ada43, then master 628b13aad; queued 03:10Z behind tailmsg-master
-- a0-170 (A0 Assist, landing): part 1 9 gates --jobs=2 branch dbd9cc3d6 then master ec985f9ae, beside the queue (started 05:28Z); part 2 FRAMECOST alone, branch then master, queue held for it
+- a0-170 (A0 Assist, landing): part 1 done (9 gates the same both sides; UISMOKE FAIL both, stops after MAP); part 2 FRAMECOST alone since 07:22Z, branch then master, queue held
 - deform-tw2-browser-fix then -master (A0 REDS for Deform): CARDS,DMGGLASS,DMGDETERMINISM,DMGCERTCOST --jobs=1 on 6c0519ecf, then 628b13aad; Chrome for Testing 158.0.8127.88; queued 05:35Z after reds-628-uismoke
 - rockhit1 (World · rocks & ground, WS-279): part 1 build in wt-m133 now, push claude/ci-results-rockhit1-built; parts 2-4 (17 gates, strips, cost, 4 censuses + 2 compares) queued on the built commit behind the earlier jobs
 
