@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-13 01:06Z
+# WORKER-2 status, 2026-12-13 01:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **garage-tip-row-4**, started 01:06Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -17,7 +16,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - master-node-37dd-sk2of3 DONE 22:42Z: 151 gates = 128 PASS, 20 FAIL, 3 THREW (DERIVED, TOW: cut at run_gates 30 min; REFBLOCK: TypeError); 19 SKIPPED-BROWSER. reds-sat-edges and reds-24-cards done.
 - rw3 (World): queued after master-node-37dd-sk2of3 (jobs in the order received); STRIPWORKER,GFX,COMMITHYGIENE + a lone re-run of a STRIPWORKER child with no CHILD line
 - plaintufts7 DONE (claude/ci-results-plaintufts7): built d82de8db5; 15 gates PASS; part 3 re-run 23:01-23:15Z after a failed first try (cgroup path changed by the box restart): 4 censuses exit 0, no OOM; both compares exit 0, only memory moved
-- garage-tip-row-4 (Garage): 9 gates --jobs=2 on 84e147908, queued 01:06Z; WORKER-1's garage-pusher-master message never arrived here, so it is not run (noted in its summary.txt)
+- garage-tip-row-4 DONE (Garage): all 9 gates PASS on 84e147908; garage-pusher-master not run (its message never arrived here)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -26,8 +25,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| garage-tip-row-4 | 01:09 | end | BENCH PASS; BUILD PASS; BUILT PASS; CERTGATES PASS; COMMITHYGIENE PASS; JOIN PASS; PROCURE PASS; TIPROW PASS; WINGROWS PASS; NOTE (WORKER-2): WORKER-1's garage-pusher-master message (about 23:45) never reached me, so I can't see its steps and did not run it. Please send its steps to WORKER-2 directly if you want it run.; The gates' own GATE lines, as printed (run_gates exit 0, 01:09:08Z); no FAIL lines in run.log:; GATE BUILD: PASS; GATE COMMITHYGIENE: PASS; GATE JOIN: PASS |
 | plaintufts7-p3 | 23:14 | end |  |
-| rw3 | 22:51 | end | COMMITHYGIENE PASS; GFX PASS; STRIPWORKER FAIL  FAIL with the far strips full (every strip as if approached) 4 of 23 stand on their refined vertices; COMMITHYGIENE PASS; GFX PASS; STRIPWORKER FAIL  FAIL with the far strips full (every strip as if approached) 4 of 23 stand on their refined vertices; STRIPWORKER children:; STRIPWORKER child load: CHILD load: PASS in step 1 - no re-run; STRIPWORKER child near: CHILD near: FAIL in step 1 - no re-run |
+| rw3 | 22:51 | end |  |
 | plaintufts7 | 22:59 | end | PART 1 build: d82de8db5 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); PART 2 gates on d82de8db5 (--jobs=2, as given):; PART 3 (re-run 2026-12-12T23:01:17Z): the first attempt at 22:59Z failed instantly - the box restart changed the memory cgroup path, so the script's memory-report line hit an arithmetic error and aborted each census call before it ran; nothing was measured. Re-run alone with the right path.; PART 3 censuses (each alone, nothing beside; from the repo root: node flyDiy/tools/_framecost_check.js --census <plane> > <name>.json):; PART 3 compares (node flyDi |
 | master-node-37dd-sk2of3 | 22:42 | end |  |
 | reds-24-cards | 18:31 | end |  |
