@@ -1,2 +1,9 @@
-##### OUT=/tmp/needk3 PLANES=stearman,stearman_mtow,dc3 bash flyDiy/tools/_scratch_needk.sh
-[box] alone from 12:14:52
+pilot-needk-3 on 930c3105c (claude/pilot-needk-cloud), built, not committed. No verdict read (Pilot reads the logs).
+DONE NOT present
+
+logs (lines, last line):
+base_stearman.log: 15 lines; last: exit 0
+base_stearman_mtow.log: 2 lines; last: {"tag":"base","plane":"stearman_mtow","case":"8/250/w15/0/-1/0","mass":1414,"roll":{"t":"138","ahead":604},"toVr":93,"li
+p13_dc3.log: 1 lines; last: {"tag":"p13","plane":"dc3","case":"8/70/w15/-0.25/-1/-1","mass":9842,"roll":{"t":"261","ahead":698},"toVr":null,"lift":n
+p13_stearman.log: 15 lines; last: exit 0
+p13_stearman_mtow.log: 9 lines; last: {"tag":"p13","plane":"stearman_mtow","case":"0/0/w13/0/1/0","mass":1410,"roll":null,"toVr":null,"lift":null,"end":"TAXI"
