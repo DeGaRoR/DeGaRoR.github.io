@@ -45,11 +45,12 @@ const aH = W.aerodromes.find(a => a.id === 'HOME');
 const P0 = G.places['rwy:HOME:0'], P1 = G.places['rwy:HOME:1'];
 const dl = Math.hypot(P1.x - P0.x, P1.z - P0.z), dx = (P1.x - P0.x) / dl, dz = (P1.z - P0.z) / dl;
 
-// one launch: the glider lined up on runway 13's end, the car L0 ahead; opts: { L0, Vtow, weak, releaseAt (m), T (s), noLine }
+// one launch: the glider lined up on runway 13's end, the car L0 ahead; opts: { L0, Vtow (default the glider's own: tow.js towPlan), weak, releaseAt (m), T (s), noLine }
 const TAKEUP_V = 10;   // (m/s: the take-up and the run TAKEUP judges - the line taut, the wing runner's sprint, the roll on the wheel)
 function launch(o) {
-  o = Object.assign({ L0: 400, Vtow: 28, T: 150 }, o || {});
+  o = Object.assign({ L0: 400, T: 150 }, o || {});
   const def = o.key ? joinedDef(o.key) : DEF0;
+  const plan = TW.towPlan(def, C.machineSheet(def).Vs); if (o.Vtow) plan.v = o.Vtow; else o.Vtow = plan.v;   // (the page's: drive_mode.js towStart)
   const sim = C.makeSim(def, W); sim.reset(0);
   let hdg = Math.atan2(dz, dx);
   C.placeAtLineup(sim, aH, { x: P0.x, z: P0.z, hdg }, W, def.refs); for (let i = 0; i < 120; i++) sim.step(1 / 60);
@@ -62,11 +63,12 @@ function launch(o) {
   car.place(hp[0] + dx * (o.L0 - 2 + rear), hp[1] + dz * (o.L0 - 2 + rear), Math.atan2(dz, dx)); for (let i = 0; i < 30; i++) car.step(1 / 60);
   const D = Dr.makeDriver(car, G, { vCruise: o.Vtow }); const a0 = D.setDest('rwy:HOME:1');
   const tow = o.noLine ? null : TW.makeTowLine(sim, car, { L0: o.L0, weak: o.weak, hook, groundAt: (x, z) => W.terrainH(x, z) });
-  const hands = TW.makeTowHands(sim, { ground: W.terrainH(hp[0], hp[1]) });
+  const drv = tow ? TW.makeTowDriver(D, tow, plan, sim) : null;
+  const hands = TW.makeTowHands(sim, { ground: W.terrainH(hp[0], hp[1]), maxPitch: plan.maxPitch, pull: plan.pull });
   const ap = o.pilot ? C.makePilot(sim, def, W) : null; if (ap) ap.setRoute(aH, aH);
   let handed = null;
   const R = { nose: -xA[0] * dx - xA[2] * dz, mass: sim.totalM, hook: hook.length, a0, lift: null, rel: null, relT: null, relH: null, relV: null, maxH: 0, bad: false, soft: 0,
-              after: [], ms: 0, n: 0, car, tow, D };
+              after: [], ms: 0, n: 0, car, tow, D, drv, Vtow: o.Vtow };
   const dt = 1 / 60;
   for (let fr = 0, t = 0; fr < o.T * 60; fr++, t = fr * dt) {
     if (tow) tow.before();
@@ -75,6 +77,7 @@ function launch(o) {
     if (handed) ap.update(dt); else hands(tow, dt);
     const a = process.hrtime.bigint(); sim.step(dt); R.ms += Number(process.hrtime.bigint() - a) / 1e6; R.n++;
     if (tow) tow.after(dt);
+    if (drv) drv.step(dt);
     D.step(dt); car.step(dt);
     if (sim.stats().bad) { R.bad = true; break; }
     const cg = sim.cgPos(), cv = sim.cgVel(), agl = cg[1] - W.terrainH(cg[0], cg[2]), Vg = Math.hypot(cv[0], cv[1], cv[2]);
@@ -170,7 +173,7 @@ for (const key of ['motorglider', 'archaeopteryx']) {
   for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
   const ap = C.makePilot(sim, def, W); ap.setRoute(alt, aH);
   const hands = TW.makeTowHands(sim, { ground: alt.elev });
-  let lift = null, handed = null, bad = false;
+  let lift = null, handed = null, bad = false, still = 0, stuck = null;   // stuck: on its wheels, under 0.3 m/s for 5 s before the pilot has it - the row ends there with its verdict (12 Dec: a glider stopped by Skyline's bank ran out the 900 s and the gate's 30 minutes)
   for (let fr = 0; fr < 60 * 900; fr++) {
     const t = fr / 60, cg = sim.cgPos(), agl = cg[1] - W.terrainH(cg[0], cg[2]), V = Math.hypot(...sim.cgVel());
     if (t < 4) { const J = 400 / sim.totalM / 60; for (let i = 0; i < sim.n; i++) sim.impulse(i, fx * J * sim.m[i], 0, fz * J * sim.m[i]); }   // the push
@@ -180,10 +183,11 @@ for (const key of ['motorglider', 'archaeopteryx']) {
     sim.step(1 / 60);
     if (sim.stats().bad) { bad = true; break; }
     if (handed && ap.phase === 'STOPPED') break;
+    if (!handed && t > 8 && sim.wheelsOnGround() && V < 0.3) { if (++still >= 300) { stuck = { t, x: Math.hypot(cg[0] - x0, cg[2] - z0) }; break; } } else still = 0;
   }
   const Gd = ap.report.glider, Ld = ap.report.landing;
   const ok = !bad && lift && handed && Gd && Gd.field === aH.name && Ld && Ld.onStrip && Math.abs(Ld.offCentre) < 20 && Ld.stopLeft > 0 && ap.report.outcome === 'completed';
-  row('ALTIPORT', ok, 'pushed off Skyline Altiport: lift-off ' + (lift ? f(lift.t) + ' s, ' + f(lift.V) + ' m/s, ' + f(lift.x, 0) + ' m down the slope' : 'NONE') + '; to ' + (Gd ? Gd.field + ' (' + Gd.stages.map(q => q.stage + ' ' + q.h + ' m').join(', ') + ')' : '-') +
+  row('ALTIPORT', ok, 'pushed off Skyline Altiport: ' + (stuck ? 'STOPPED on its wheels ' + f(stuck.x, 0) + ' m down the slope at ' + f(stuck.t) + ' s; ' : '') + 'lift-off ' + (lift ? f(lift.t) + ' s, ' + f(lift.V) + ' m/s, ' + f(lift.x, 0) + ' m down the slope' : 'NONE') + '; to ' + (Gd ? Gd.field + ' (' + Gd.stages.map(q => q.stage + ' ' + q.h + ' m').join(', ') + ')' : '-') +
     '; ' + (Ld ? 'landed ' + (Ld.onStrip ? 'on the runway' : 'OFF it') + ' ' + f(Ld.tdIn, 0) + ' m in, ' + f(Math.abs(Ld.offCentre), 1) + ' m off the centreline, ' + f(Ld.stopLeft, 0) + ' m left' : 'NO LANDING') + ' (' + ap.report.outcome + ')');
 }
 // ---- PERF: the aeroplane's frame with the line and without ----

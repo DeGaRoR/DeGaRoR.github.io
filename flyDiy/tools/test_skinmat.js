@@ -678,7 +678,9 @@ check(/uWearK:\s*\{\s*value/.test(SRC),
 // grammar's own cavity, hand the glass the shared block and a per-pane
 // multiplier, and carry NONE of G70's field-space streaks. GATE WEATHER
 // holds the module's own rules; these are the hook points.
-check(/function aeroWx\(\) \{ return \(typeof AEROWX !== 'undefined' && !\(typeof window !== 'undefined' && window\.AEROWX_OFF\)\) \? AEROWX : null; \}/.test(SRC),
+// (C18, hotfix 166: the 'balanced' aircraft detail row may add one term after the switch - the lazy read and the
+//  page's switch stay the row's subject; test_skin's C18 rows hold what 'balanced' does)
+check(/function aeroWx\(\) \{ return \(typeof AEROWX !== 'undefined' && !\(typeof window !== 'undefined' && window\.AEROWX_OFF\)(?: && aeroPlaneMat\(\) !== 'balanced')?\) \? AEROWX : null; \}/.test(SRC),
   'aeroskin does not read the weathering module lazily (a bench without it must run)');
 // (PHONE-EDIT-PERF 2 Nov: the phone's material tier reads it the same way, null on the tier: 'lite ? null : aeroWx()')
 check((SRC.match(/const W = (?:(?:lite|aeroLite\(\)) \? null : )?aeroWx\(\);/g) || []).length >= 2,
