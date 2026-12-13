@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: b96ccd46c022890b
+// body-sha256: 8ef3f366628ebf50
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -17688,8 +17688,56 @@ function makeSim(def, world) {
       if (nm !== null && nm[i]) { const s = m[i] / (dt * dt); clAcc(Cm, nm[i], i3, s * ex, s * ey, s * ez); }
     }
   }
+  // DMG-DAMP-3 (10 Dec 2026, * Deform): THE HOLD MAKES NO TORQUE. Two rings turned back about the bay's axis a by shares
+  // weighted by their moments ABOUT a cancel each other's angular impulse along a only: a ring whose inertia is not
+  // principal on a (a tapered shell: the centroids climb to the tail, the rings stay square to the fuselage line) takes
+  // I_c . a phi, off a too, and what is left of the two was a torque from nowhere every substep (GATE DMGDAMP: the Jodel's
+  // yaw spin lost 4.3e-3 of L in 10 s in vacuum). The turns stay as they are - the tube's own torsion spring, its torque
+  // and its limit - and the impulse left over (_twL, the sum of m r x e over the cluster's bays) is given back by the
+  // WHOLE cluster, turned as one rigid body about its centroid: no bay twists and no section bends by it. (Turning each
+  // ring off the axis instead, hotfix 139, bent the shell.) The metal's fuselage parts at the tail post in both 30 m/s
+  // trunk crashes with this give too, but through its CERTIFICATE, not the crash: the flown cases lose the torque, so the
+  // rear fuselage is billed lower (the tail post's compression 1.89 -> 0.83 kN, the S2 door frame's tension 2.41 -> 1.39);
+  // in the crash itself the give adds about 1 J (* Deform, 12 Dec: the certificate and the crash crossed, give on / off).
+  const _twL = [0, 0, 0];
+  function twistTurn(r, c, a, phi, dt, Cm) {
+    let tx = 0, ty = 0, tz = 0;
+    const s = CORE_MATH.sin(phi), [ax, ay, az] = a;
+    for (const i of r) {                             // I_c . a = sum m (|r|^2 a - (r . a) r)
+      const x = p[i*3] - c[0], y = p[i*3+1] - c[1], z = p[i*3+2] - c[2], rr = x*x + y*y + z*z, ra = x*ax + y*ay + z*az;
+      tx += m[i] * (rr * ax - ra * x); ty += m[i] * (rr * ay - ra * y); tz += m[i] * (rr * az - ra * z);
+    }
+    _twL[0] += s * tx; _twL[1] += s * ty; _twL[2] += s * tz;
+    rotateRing(r, c, a, phi, dt, Cm);
+  }
+  function twistGive(C, dt, Cm) {
+    const X = _twL[0], Y = _twL[1], Z = _twL[2];
+    if (X === 0 && Y === 0 && Z === 0) return;
+    let cx = 0, cy = 0, cz = 0, M = 0;
+    for (const i of C.idx) { const w = m[i]; cx += w * p[i*3]; cy += w * p[i*3+1]; cz += w * p[i*3+2]; M += w; }
+    cx /= M; cy /= M; cz /= M;
+    let xx = 0, xy = 0, xz = 0, yy = 0, yz = 0, zz = 0;
+    for (const i of C.idx) {
+      const x = p[i*3] - cx, y = p[i*3+1] - cy, z = p[i*3+2] - cz, w = m[i];
+      xx += w * (y*y + z*z); yy += w * (x*x + z*z); zz += w * (x*x + y*y); xy -= w * x * y; xz -= w * x * z; yz -= w * y * z;
+    }
+    const c00 = yy * zz - yz * yz, c01 = xz * yz - xy * zz, c02 = xy * yz - xz * yy;
+    const det = xx * c00 + xy * c01 + xz * c02, tr = xx + yy + zz;
+    if (!(det > 1e-9 * tr * tr * tr)) return;        // (a line of nodes: no moment about itself to give it back with)
+    const c11 = xx * zz - xz * xz, c12 = xy * xz - xx * yz, c22 = xx * yy - xy * xy;
+    const wx = -(c00 * X + c01 * Y + c02 * Z) / det, wy = -(c01 * X + c11 * Y + c12 * Z) / det, wz = -(c02 * X + c12 * Y + c22 * Z) / det;
+    const nm = Cm ? Cm.nm : null;
+    for (const i of C.idx) {
+      const i3 = i*3, x = p[i3] - cx, y = p[i3+1] - cy, z = p[i3+2] - cz;
+      const ex = wy * z - wz * y, ey = wz * x - wx * z, ez = wx * y - wy * x;
+      p[i3] += ex; p[i3+1] += ey; p[i3+2] += ez;
+      v[i3] += ex / dt; v[i3+1] += ey / dt; v[i3+2] += ez / dt;
+      if (nm !== null && nm[i]) { const s = m[i] / (dt * dt); clAcc(Cm, nm[i], i3, s * ex, s * ey, s * ez); }
+    }
+  }
   function twistHold(C, dt) {
     if (!C.twist) return;
+    _twL[0] = _twL[1] = _twL[2] = 0;
     // G1841 (DMG-D3): on a measured substep, each bay's torque (I_red phi / dt^2: the ring's angular impulse over the
     // substep) against the tube's torque limit; past it the tube tears at that bay
     const Cm = C.ms ? C : null, tw = Cm ? C.twL0 : null;
@@ -17707,18 +17755,19 @@ function makeSim(def, world) {
       if (Math.abs(phi) < 1e-9) continue;
       // split by inertia: the lighter ring turns more
       const s0 = g.I1 / Math.max(1e-9, g.I0 + g.I1), s1 = 1 - s0;
-      rotateRing(C.rings[k], g.c0, g.ax, phi * s0, dt, Cm);
-      rotateRing(C.rings[k + 1], g.c1, g.ax, -phi * s1, dt, Cm);
+      twistTurn(C.rings[k], g.c0, g.ax, phi * s0, dt, Cm);
+      twistTurn(C.rings[k + 1], g.c1, g.ax, -phi * s1, dt, Cm);
       if (tw) {
         const k0 = C.rk[k];
         if (C.rk[k + 1] === k0 + 1 && tw[k0] > 0) {
           const r = g.I0 * Math.abs(phi * s0) / (dt * dt) / tw[k0];
           if (r > C.twR) C.twR = r;
           if (r > C.twPk) C.twPk = r;
-          if (r >= 1 && !PEAK) { bayPart(clusters.indexOf(C), k0, r); return; }
+          if (r >= 1 && !PEAK) { twistGive(C, dt, Cm); bayPart(clusters.indexOf(C), k0, r); return; }
         }
       }
     }
+    twistGive(C, dt, Cm);
   }
   function clusterRest(C) {
     let cx = 0, cy = 0, cz = 0, M = 0;
@@ -59536,7 +59585,7 @@ const GEN_CERT_RING = /^flown(Elev|Rud)/;
 // tube's fitting break (~25 kN) is one AN5 bolt in single shear (25.6 kN, the AN bolt table as recalled). Kept apart
 // from GEN_CERT: the envelope (and its cache key, DMGCERTCOST's reference) does not depend on it.
 const GEN_CERT_FLOOR = { body: 0.5 };
-const GEN_CERT_V = 7;        // the certificate's own version (a cached answer is only valid for the rules that made it);
+const GEN_CERT_V = 8;        // the certificate's own version (a cached answer is only valid for the rules that made it);
                              // 2: G1835-G1836 (DMG-D2b) - the gear's cases, the ground and water loads, the flaps;
                              // 3: G1891 (DMG-CERTCOST) - the settle shared, a wheel landing's window 1.2 s (the same envelope);
                              // 4: G1826 (DMG-DRIVE) - the engine's torque, side and gyroscopic loads on its mount (23.361 / .363 / .371)
@@ -59544,6 +59593,9 @@ const GEN_CERT_V = 7;        // the certificate's own version (a cached answer i
                              // 5: G2014 (DMG-NOSE) - the nose's 9 g reacted at either corner (impactNoseL / R), the mount's mirror pairs alike
                              // 6: G2361-G2363 (DMG-MOUNTRIG) - the nose engine on a mount ring (new members), its tubes and its isolators each one kind
                              // 7: G2366 (DMG-BUNDLE-GREEN) - the whole airframe built symmetric (every member and its mirror one envelope)
+                             // 8: DMG-DAMP-3 (the user, 10 Dec 2026) - the flown cases' twist hold makes no torque (30_solver twistGive): the loads move;
+                             //    with it in the ONE bump (A0, 13 Dec, the user's bundle): WS-330's tail strength, WS-331's line search, the tail
+                             //    strut's hold and the unsolved cases refused (cert.unsolved)
 
 // is the damage layer on for this def? (30_solver's own DMG_ON: params.damage, else the page's ?damage, else the
 // default) - the page asks before it spends a thread on a certificate
@@ -59670,6 +59722,32 @@ function genCertSystem(def, opt) {
     for (let r = 0; r < m3; r++) { const dr = dof[ix[r]]; if (dr < 0) continue;
       for (let c = 0; c < m3; c++) { const dc = dof[ix[c]]; if (dc < 0) continue; K[dr * N + dc] += Kc[r * m3 + c]; } }
   }
+  // WS-331: THE TELESCOPIC TAIL STRUT'S HOLD (61_gen_frame parts.twOleo; 30_solver teleHold, WS-076): the wheel TW is held
+  // on the line of the cylinder's anchors (TOB foot, TOA top) - across it, a projection after each step in flight; along
+  // it, its member (and the oleo). The certificate had the member alone, so the wheel hung on one pin: a pendulum that
+  // drifted kilometres in 19 of the PC-6's and the Chinook STOL's 32 static cases. Here the hold is what the clusters
+  // are, the projection as a spring of omega = 1 / dt on the pair's reduced mass (the wheel against the line's point at
+  // its station, 1 / m_w + (1 - tau)^2 / m_b + tau^2 / m_a, the lever rule of teleHold), across the line. ALONG it: a
+  // rigid strut (twOleo.rigid, the Chinook STOL's) has its steel member; an oleo's member is a token (k ~ 1e-3: the gas
+  // and the stop carry the stroke in flight, 30_solver telePass / teleStop), so the static case holds the wheel along
+  // the line too, at its drawn stroke - the load path the oleo gives at rest (it carries what the wheel takes, to its
+  // stop); its travel is not a strength
+  const TO = def.parts && def.parts.twOleo;
+  if (TO && (TO.O || TO.rigid) && TO.tw != null && TO.oa != null && TO.ob != null) {
+    const pw = nodes[TO.tw].p, pa = nodes[TO.oa].p, pb = nodes[TO.ob].p;
+    let ux = pa[0] - pb[0], uy = pa[1] - pb[1], uz = pa[2] - pb[2];
+    const Lu = Math.hypot(ux, uy, uz) || 1e-9; ux /= Lu; uy /= Lu; uz /= Lu;
+    const tau = ((pw[0] - pb[0]) * ux + (pw[1] - pb[1]) * uy + (pw[2] - pb[2]) * uz) / Lu, kb = 1 - tau, ka = tau;
+    const mr = 1 / (1 / nodes[TO.tw].m + kb * kb / nodes[TO.ob].m + ka * ka / nodes[TO.oa].m), w = 1 / dt, kh = w * w * mr;
+    const cw = [1, -kb, -ka], nd = [TO.tw, TO.ob, TO.oa], u3 = [ux, uy, uz];
+    const Kc = new Float64Array(81), ix = new Int32Array(9);
+    for (let p = 0; p < 3; p++) for (let j = 0; j < 3; j++) ix[p * 3 + j] = nd[p] * 3 + j;
+    for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++)
+      Kc[(p * 3 + r) * 9 + q * 3 + c] = kh * cw[p] * cw[q] * ((r === c ? 1 : 0) - (TO.O ? 0 : u3[r] * u3[c]));
+    lin.push({ idx: ix, Kc });
+    for (let r = 0; r < 9; r++) { const dr = dof[ix[r]]; if (dr < 0) continue;
+      for (let c = 0; c < 9; c++) { const dc = dof[ix[c]]; if (dc < 0) continue; K[dr * N + dc] += Kc[r * 9 + c]; } }
+  }
   // the regularisation: eps M, eps far under the lattice's own stiffest-to-lightest ratio
   let kmax = 0;
   for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { const d = dof[i * 3 + j]; if (d >= 0) kmax = Math.max(kmax, K[d * N + d] / nodes[i].m); }
@@ -59722,6 +59800,8 @@ function genCertBack(S, f) {
 // toward their rigid fit (linear: they barely turn) and the regularisation; to a micrometre or 40 rounds
 // (bench-one-1: `cap` - optional, Float64Array(nb * 2): each member's tension and compression caps, the force it carries
 //  at most (perfectly plastic past it; its tangent the geometric part alone). Without it, every bit as before)
+const GEN_CERT_ROUNDS = 60;   // the static solve's Newton rounds (WS-331: each with its line search)
+const GEN_CERT_UNSOLVED = 1e-3;   // WS-331: a static solve whose last step still moves a node over a millimetre is unsolved
 function genCertForces(sysOf, F, cap) {
   const S = sysOf(null); if (!S) return null;
   const def = S.def, n = F.length / 3, dof = S.dof, B = def.beams, P = S.X, N = S.N;
@@ -59805,7 +59885,8 @@ function genCertForces(sysOf, F, cap) {
   };
   // Newton: the first step on the system's own factorisation (the linear answer), then the tangent's, to a micrometre
   let it = 0, du = Infinity, T = S;
-  for (; it < 60 && du > 1e-6; it++) {
+  const u0 = new Float64Array(n * 3);
+  for (; it < GEN_CERT_ROUNDS && du > 1e-6; it++) {
     resid();
     if (it === 1 || (it > 1 && it % 6 === 0)) T = tangent() || T;   // the tangent once, refreshed every 6 rounds
     const y = genCertBack(T, r);
@@ -59813,8 +59894,25 @@ function genCertForces(sysOf, F, cap) {
     // linear guess, never the answer)
     let ym = 0; for (let i = 0; i < N; i++) if (Math.abs(y[i]) > ym) ym = Math.abs(y[i]);
     if (it > 0 && ym > 0.02) { const q = 0.02 / ym; for (let i = 0; i < N; i++) y[i] *= q; }
+    // WS-331 (* Deform, 13 Dec): A BACKTRACKING LINE SEARCH on the residual's norm - the step halved (up to 10 times)
+    // until the residual falls. Without it the modified Newton overshot on a stale tangent and 557 of the fleet's solves
+    // ended pinned at the step cap, billed as they stood (the LS4's tail at 4.6 MN); with it the ordinary builds solve
+    // (fleet: unconverged 605 -> 373 solves, builds 100 -> 51, +5 % time). What still fails is a mechanism of the
+    // lattice, refused and named by genCertify (cert.unsolved), never billed
+    let a = 1, aT = 1;
+    if (it > 0) {
+      let r0 = 0; for (let i = 0; i < N; i++) r0 += r[i] * r[i];
+      u0.set(u);
+      for (let k = 0; k < 10; k++) {
+        aT = a;
+        for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) u[i] = u0[i] + a * y[dof[i]];
+        resid(); let r1 = 0; for (let i = 0; i < N; i++) r1 += r[i] * r[i];
+        if (r1 < r0) break;
+        a *= 0.5;
+      }
+    } else for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) u[i] += y[dof[i]];
     du = 0;
-    for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = y[dof[i]]; u[i] += d; if (Math.abs(d) > du) du = Math.abs(d); }
+    for (let i = 0; i < n * 3; i++) if (dof[i] >= 0) { const d = Math.abs(aT * y[dof[i]]); if (d > du) du = d; }
   }
   resid();
   out.U = i => u[i]; out.iters = it; out.conv = du;
@@ -60406,7 +60504,12 @@ function* genCertifySteps(def, opt) {
   const sysOf = (key, o) => () => sysCache[key] || (sysCache[key] = genCertSystem(def, o));
   const flight = sysOf('flight', { kOf: kF, sub: genCertSubs(def), free: true });
   const cases = {};
-  const put = (name, Fb) => { if (!Fb) return; const t = new Float64Array(nb), c = new Float64Array(nb);
+  // WS-331: AN UNSOLVED STATIC CASE IS REFUSED AND NAMED, NEVER BILLED - a solve that ends still moving (a mechanism of
+  // the lattice: a node with no stiffness across a load) was billed as it stood, its members asked meganewtons (the
+  // PC-6's tail wheel 3.98 GN) and certStamp silently capped them at their physics. It is left out of the envelope and
+  // its name goes in cert.unsolved: the bench says the certificate is incomplete, and TAILCAP judges only such a one
+  const unsolved = [];
+  const put = (name, Fb) => { if (!Fb) return; if (Fb.conv != null && !(Fb.conv < GEN_CERT_UNSOLVED)) { unsolved.push(name); return; } const t = new Float64Array(nb), c = new Float64Array(nb);
     for (let bi = 0; bi < nb; bi++) { if (Fb[bi] > 0) t[bi] = Fb[bi]; else c[bi] = -Fb[bi]; } cases[name] = { t, c }; };
   const L = genCertLim(def);
   // the V-n corners and the controls (23.333, 23.337, 23.349, 23.423, 23.441), on the solver's own air
@@ -60620,7 +60723,7 @@ function* genCertifySteps(def, opt) {
     } }
   return { v: GEN_CERT_V, key: genCertKey(def), nb, nN, limit: L, ult: genCertUlt(def), neg: -GEN_CERT.neg * L, m: GEN_CERT.m,
            sink, dropNz: drop ? drop.nz : null, flownNz: flown ? flown.nz : null, flownReached: flown ? flown.reached : null,
-           Ft, Fc, byT, byC, names, cases, speeds: VS, aero, nw: ground && ground.nw != null ? ground.nw : null,
+           Ft, Fc, byT, byC, names, unsolved, cases, speeds: VS, aero, nw: ground && ground.nw != null ? ground.nw : null,
            ms: { flight: tF - t0, bench: tB - tF, drop: tD - tB, total: tD - t0, cases: msC, frames: GEN_CERT_HOOK.steps - s0 } };
 }
 // THE ENVELOPE from the cases (each { t, c }: every member's peak at limit, tension and compression), in the cases' own
