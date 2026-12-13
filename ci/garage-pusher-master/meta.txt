@@ -11,3 +11,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof reload /workspace/wt/ci/garage-pusher-master/proof/plane_21.json
   cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof plane 18
   cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof reload /workspace/wt/ci/garage-pusher-master/proof/plane_18.json
+end: 2026-12-13T01:26:53Z

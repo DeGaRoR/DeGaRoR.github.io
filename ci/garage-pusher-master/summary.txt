@@ -14,4 +14,7 @@ Each step, its exit code and its key lines:
     row 18 opened | tip 1.45 chord 1.45 span 9.3 | key now 7a46f1c7 | stamp - | ok false | outdated false | why - | verdict  | plane mosquito
     row 18 signed | tip 1.45 chord 1.45 span 9.3 | key now 7a46f1c7 | stamp 7a46f1c7 | ok false | outdated false | why the wing and the structure: a member let go before the ultimate load | verdict FLIES, BUT THE WING FAILS | plane mosquito
     -> ===== EXIT 0 2026-12-13T01:24:35Z
+  CMD 5/5 2026-12-13T01:24:37Z: cd flyDiy && node --max-old-space-size=8192 tools/_tiprow_proof.js /workspace/wt/ci/garage-pusher-master/proof reload /workspace/wt/ci/garage-pusher-master/proof/plane_18.json
+    reload of plane_18.json | tip 1.45 chord 1.45 span 9.3 | key now 7a46f1c7 | stamp 7a46f1c7 | ok false | outdated false | why the wing and the structure: a member let go before the ultimate load | verdict FLIES, BUT THE WING FAILS | plane mosquito
+    -> ===== EXIT 0 2026-12-13T01:26:53Z
 Files in proof/: plane_18.json plane_18_old.json plane_21.json plane_21_old.json 
