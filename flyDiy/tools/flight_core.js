@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: fbe8278e8d7835bb
+// body-sha256: acc4aac3db0dcef7
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -29958,7 +29958,7 @@ function makePilot(sim, def, world, opts) {
   // run the roll used to Vr (the Stearman's 293 m for 130, its turn 52 s further back than it needed), and no slope. Now the
   // sheet's own mean acceleration on its roll (64_gen_build: TOvun^2 / 2 TOroll, datum grass, level, its build air and mass),
   // scaled to the field (the static thrust in this air at the field's height over this weight, the strip's rolling row) less
-  // g x the grade, and the run to the ground speed at Vr over it, x K. K = 1.5 covers the worst run measured to Vr (DC-3 at w2:
+  // g x the grade uphill (downhill: nothing, below), and the run to the ground speed at Vr over it, x K. K = 1.5 covers the worst run measured to Vr (DC-3 at w2:
   // x1.12) - the stop and the field's reserve stay on top. A0's guard: an acceleration left under a quarter of the level one
   // (steep uphill, a weak aeroplane) is never a silent huge or negative run - the run at that floor, and `weak` said by the caller
   // (DARE, the user 17 Nov: the hold does not decline; the roll's own law judges). A card without the split: the old term
@@ -29970,7 +29970,10 @@ function makePilot(sim, def, world, opts) {
     const tw = sim.thrustAt(0, 0, isFinite(hF) ? hF : undefined) / (Math.max(1, sim.totalM) * 9.81);
     const a0s = A.TOvun * A.TOvun / (2 * A.TOroll);
     const a0 = a0s * Math.max(0.02, 0.7 * tw - crr) / Math.max(0.02, 0.7 * A.TOtw - CRR);
-    const a = a0 - 9.81 * (grade || 0), weak = a <= 0.25 * a0;
+    // (UPHILL ONLY - A DOWNHILL RUN IS CREDITED NOTHING UNTIL MEASURED, A0 13 Dec: the Cub's turn-round at w1 runs 7.3 % down; credited
+    //  g x 7.3 % it planned 59 m to Vr and rolled 92 - the level figure - a margin of 0.97, 0.92 at its MTOW. A larger need only moves the
+    //  turn-round back, it never declines)
+    const a = a0 - 9.81 * Math.max(0, grade || 0), weak = a <= 0.25 * a0;
     return { run: NEED_K * gs * gs / (2 * Math.max(a, 0.25 * a0)), a0, a, weak };
   };
   // G1936: THE SHORT FIELD'S STOP - the brakes to the short-field limit (ROLLOUT, below). MEASURED, not the friction
