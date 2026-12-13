@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 12:46Z
+# WORKER-2 status, 2026-12-13 12:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -30,6 +30,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - planes-fold-ms-4 (Planes): _dmg_upload_check.js then _treecrash_check.js directly with node (no cap) on 35a52146d, queued 12:45Z after pilot-needk-2 starts
 - piers-cityhost (World · piers): CITYHOST --jobs=1 --verbose on 15d2e390c then master 628b13aad, queued 10:12Z after planes-fold-ms-3
 - pilot-needk-2 (Pilot, scratch): _scratch_needk.sh jodel,jodel_mtow,pc6 at 930c3105c (built in wt-gis), after piers-cityhost, in the background with no time limit; later queue jobs not held for it
+- reds-28-uismoke, reds-35a5-uismoke, reds-ws330-browser-fix, reds-ws330-browser-master (A0 REDS): queued 12:57Z after planes-fold-ms-4, in that order; Chromium version in each summary.txt
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -37,6 +38,10 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 1 | planes-fold-ms-3 | ec985f9ae |
 | 2 | piers-cityhost | 15d2e390c |
 | 3 | planes-fold-ms-4 | 35a52146d |
+| 4 | reds-28-uismoke | 241542b5b |
+| 5 | reds-35a5-uismoke | 35a52146d |
+| 6 | reds-ws330-browser-fix | cfc20b28e |
+| 7 | reds-ws330-browser-master | 044e4e6c4 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
