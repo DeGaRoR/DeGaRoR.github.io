@@ -1,5 +1,5 @@
 PART 1 build: built commit 3990b3f1e (parent 617abad9a), files: flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json; pushed as claude/ci-results-rockhit1-built (tip 3990b3f1e)
-Step exits (run.log): 1  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
+Step exits (run.log): 1 0  (steps: 1 gates, 2 strips, 3 cost, 4-5 census ref, 6 master checkout, 7-8 census master, 9-10 compares)
 PART 2 gates on the built commit (run_gates --jobs=2, as given):
   BUILT PASS
   COMMITHYGIENE PASS
@@ -31,3 +31,5 @@ PART 2 gates on the built commit (run_gates --jobs=2, as given):
      FAIL TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)
   PILOTMATRIX FAIL (6 regressed)
   TREECRASH NO VERDICT (no GATE line, or not run yet)
+PART 3 STRIPS line(s) (strips.log):
+  STRIPS {"cells":11720,"qualifying":74445,"inside":{"pavement":0,"stand":0,"way":0},"near":{"pavement":287,"stand":9,"way":2},"byField":{"HOME":0,"w3":0,"mn_strip":0,"nv_strip":0,"tw_ski":0,"w5":0,"w6":0,"w7":0,"w4":0,"w8":0,"w1":0,"w9":0,"w12":0,"w14":0,"w17":0,"w20":0,"w23":0},"ms":102279}

@@ -919,3 +919,5 @@ wall            13367.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-13T12:59:50Z
+===== CMD 2/10 2026-12-13T12:59:55Z: cd flyDiy && node --max-old-space-size=6144 tools/rock_census.js --strips > /workspace/wt/ci/rockhit1/strips.log
+===== EXIT 0 2026-12-13T13:10:01Z
