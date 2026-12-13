@@ -1,0 +1,15 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5219.2 KB), index.html (20828.9 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f5387277d17f (490 named inputs), 3523 ms
+===== BUILD EXIT 0
+===== CMD 1/1 2026-12-13T20:30:34Z: mkdir -p /workspace/wt/ci/pilot-needk-5/needk && /tmp/claude-0/s/227682572163/scratchpad/cap.sh 5400 'OUT=/workspace/wt/ci/pilot-needk-5/needk FCAP=4500 PLANES=pc6,pc6_mtow bash flyDiy/tools/_scratch_needk.sh'; ls /workspace/wt/ci/pilot-needk-5/needk; for f in /workspace/wt/ci/pilot-needk-5/needk/*.log; do echo "$(basename $f): $(grep -c '^{' $f) JSON lines, $(grep -m1 -oE '^exit [0-9]+' $f)"; done
+CAP: the whole run stopped at 5400 s (2026-12-13T22:00:34Z)
+base_pc6.log
+base_pc6_mtow.log
+cores
+p13_pc6.log
+p13_pc6_mtow.log
+base_pc6.log: 4 JSON lines, exit 124
+base_pc6_mtow.log: 0 JSON lines, 
+p13_pc6.log: 4 JSON lines, exit 124
+p13_pc6_mtow.log: 4 JSON lines, exit 124
+===== EXIT 0 2026-12-13T22:00:34Z

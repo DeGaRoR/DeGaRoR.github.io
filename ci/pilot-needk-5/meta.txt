@@ -1,0 +1,11 @@
+job: pilot-needk-5
+ref: 488501b374e30cafd1ced39cef9b81f00e978639
+sha: 488501b374e30cafd1ced39cef9b81f00e978639
+start: 2026-12-13T20:30:31Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  mkdir -p /workspace/wt/ci/pilot-needk-5/needk && /tmp/claude-0/s/227682572163/scratchpad/cap.sh 5400 'OUT=/workspace/wt/ci/pilot-needk-5/needk FCAP=4500 PLANES=pc6,pc6_mtow bash flyDiy/tools/_scratch_needk.sh'; ls /workspace/wt/ci/pilot-needk-5/needk; for f in /workspace/wt/ci/pilot-needk-5/needk/*.log; do echo "$(basename $f): $(grep -c '^{' $f) JSON lines, $(grep -m1 -oE '^exit [0-9]+' $f)"; done
+note: OUT=/workspace/wt/ci/pilot-needk-5/needk (not /tmp, so the logs are pushed under ci/pilot-needk-5/needk/). FCAP=4500 caps each flight process; the script runs 3 processes at once (nproc-1), so with 2 planes x 2 cores a second wave would start after the first; to keep the job within the 90 min asked, the whole run is also capped at 5400 s (cap.sh: the process group gets TERM), and the logs are pushed as they stand.
+end: 2026-12-13T22:00:35Z
