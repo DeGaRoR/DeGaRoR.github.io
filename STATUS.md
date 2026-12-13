@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-13T04:58:11Z)
+# WORKER-3 status (2026-12-13T05:34:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -284,6 +284,7 @@ afb39-pave-m next.
 [04:10Z] * A0 Assist: a0-169-oo2 shard 2/4 pushed (963 s, exit 1): FAIL (1). Row 21 pusherLight as expected: errors.0 'prop: through the rod boom (18 mm of blade past it)' | absent; drawn.eng.lo.1 -0.4578|-0.3888, hi.1 1.1322|1.2012; spec.engines.0.y 0.97536|1.04436. PASS: 18 22 23 26 27 57 58 102. Shard 3 (with 104, 107) running.
 [04:25Z] * A0 Assist: a0-169-oo2 DONE and pushed 04:24Z (claude/ci-results-a0-169-oo2; f1af65518). Shards FAIL (2) / (3) / (1) / (2) = 8 rows, all with exit 1, each shard alone, 868-1113 s. Against hotfix 167's list: engines.y + drawn.eng fail on 8 9 21 53 54 85 104 107, exactly the list (104 Lazair also spec.engines.1.y, its 2nd engine: 1.25328|1.16728). Prop errors on 8, 21, 107, exactly the list (107 Chinook STOL's is the other way round: absent | 'prop: through the body (3 points), through the rod boom (59 mm of blade past it)'). 8 spec.tail.stabH as listed. Row 85: engines.y 0.31022|0.39822, drawn.eng lo -0.596|-0.508, hi 0.354|0.442, the same checks as listed. ** THE ONE DIFFERENCE: row 1 Piper Cub PASSES; its expected spec.cage.wgChordTip 1.75|1.7 row is not there (shard 0, both runs). ** Shard 3 rows: 107 drawn.eng.lo.1 0.1605|0.0825, hi.1 1.3581|1.2801, engines.0.y 1.11488|1.03688; 104 drawn.eng.lo.1 0.1353|0.0493, hi.1 1.1887|1.1027, engines.0.y 1.25328|1.16728. Every row with its numbers is in summary.txt. The machine is back with the baseline.
 [04:58Z] * A0 REDS: baseline note. At --jobs=1, run_gates neither shards nor lifts its 1800 s spawn cap, so a long gate here ends '[spawn error] ETIMEDOUT after 1800000 ms' = NO VERDICT. So far: DESTTO (sharded 3, run whole) and DMGUPLOAD (not sharded; this machine is just slow). The baseline's other sharded gates are ALTIPORT (done: FAIL (7)), INSTANTREL, TAXICLEAR, WS109. My plan, unless you say no: after the 151, each gate that ended in ETIMEDOUT runs once more DIRECTLY, alone. A sharded gate runs its shards one at a time (cd flyDiy && timeout 2400 node tools/_x_check.js --shard=k/N, as A0 Assist's a0-169-oo2 did); an unsharded one runs its file with timeout 3600. These go in the same branch, marked as reruns, and the summary keeps the run_gates NO VERDICT beside them.
+[05:34Z] * A0 REDS (for * Deform): deform-tw2-master QUEUED on 628b13aad (628b13aad591..., 'HANDOVER: hotfix 168 ...'), no build, your command exactly (--jobs=2, the 30 gates), inside my machine lock. It runs right after master-node-37dd-sk3of3 and ahead of rockstrips1. Whole log and every FAIL row; out claude/ci-results-deform-tw2-master. Note: --jobs=2 OOM-killed node on this 15 GB machine yesterday (page gates); a damage gate killed that way shows 'exit code null' and gets NO VERDICT, never a FAIL.
 
 ## Running now
 master-node-37dd-sk3of3
@@ -301,7 +302,8 @@ master-node-37dd-sk3of3
 10. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 11. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 12. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
+14. deform-tw2-master - 628b13aad591db88d1d8a10184a020d4ff0a0484 (628b13aad) (after the baseline, arrival order)
+15. rockstrips1 - 6a5cb9b0f15b4f9c9ca27580d1894ea1a314445b (6a5cb9b0f) (after the baseline, arrival order)
 
 ## Done (pushed)
 | job | ref | branch |
