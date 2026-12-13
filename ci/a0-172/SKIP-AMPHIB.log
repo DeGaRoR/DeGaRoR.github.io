@@ -1,0 +1,50 @@
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 30 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 60 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 90 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 120 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 150 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 180 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 210 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 240 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 270 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 300 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 330 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 360 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 390 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 420 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 450 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 480 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 510 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 541 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 571 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 601 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 631 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 661 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 691 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 721 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 751 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 781 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 811 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 841 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 871 s
+[run_gates] 0/1 jobs done · running SKIP-AMPHIB 901 s
+=== SKIP-AMPHIB ===
+== LAND: builds/candidates/superpetrel_V4_2.json at HOME (go ok), the button pressed on the taxi
+  before: phase TAXI, wheels 3, hydro true, button hidden false disabled false; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":1,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 1 SHOWN: the button on the stand - hidden false, disabled false (phase TAXI, 3 wheels down)
+  after:  phase ROLL, moved 709.8 m; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":2,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+  later:  phase ROLL, t 15.0 s; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":2,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 2 SKIPPED: the aeroplane went from the stand to the line-up, 709.8 m (> 20)
+PASS 3 WORKER KEPT IT: live true/true, flights dropped to the page 0, placement true, strays 0
+PASS 4 LINED UP: phase ROLL after the skip, ROLL 600 frames on (t 5.0 -> 15.0 s, 104.2 m)
+== WATER: builds/candidates/superpetrel_V4_2.json at SEA (go ok)
+  phase ROLL -> ROLL, wheels 2, button hidden true/true; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":1,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 5 WATER: the button hidden on the water (true, true), the worker flies it (live true)
+GATE SKIP-AMPHIB: PASS
+
+──────── summary ────────
+SKIP-AMPHIB PASS   914.4 s
+total            914.4 s
+wall             914.4 s  (jobs 2)
+
+BATTERY: PASS

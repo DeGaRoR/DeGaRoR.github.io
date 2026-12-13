@@ -1,3 +1,5 @@
 base side: fb03a52e7f95cf9e37247f0b43b7070232ab7cd7 (claude/a0-cand-171-built, hotfix 171 (built), "build":"d47ac116aa79") in a side worktree, no build; branch side: 413197a50 hotfix 172 (built), "build":"e071e4b0e510" (its git parent is 861405fa5, the unbuilt hotfix-172 merge on fb03a52e7)
 BUILD branch: exit 0, 2 s | BUILD PASS 1.9 s | GATE BUILD: PASS
 BUILD base: exit 0, 2 s | BUILD PASS 1.9 s | GATE BUILD: PASS
+SKIP-AMPHIB branch: exit 0, 915 s | SKIP-AMPHIB PASS 914.4 s | GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB base: not run - the gate is not in fb03a52e7's run_gates (new in hotfix 172)
