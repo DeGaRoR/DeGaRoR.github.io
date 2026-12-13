@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-13T22:23:47Z
+# WORKER-1 status, 2026-12-13T22:26:31Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -16,6 +16,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-bundle-cert  ref=e423a2e02d71b981be4b24cbfebd20dcd1ba9257
+- deform-bundle-master  ref=16d298b1b9a5ecd0df3170ee62b6550a8f688ff8
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -125,5 +127,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-h124t, a0-h126n, 
 - 13 Dec 20:25Z: A0 REDS's deform-ws333-card (76b7d9967, 60 gates) and deform-ws333-master (35a52146d, 59 gates: no PROPCLEAR, absent there) RECEIVED: every named gate checked present on its side; no build; the given list run in 6 run_gates calls of 10 (same flags), pushed after each, card first then master back to back. They start when Pilot's pilot-needk-7 is down to its last flight (its first three end at the 4500 s cap ~20:42Z), so the card side has ONE Pilot flight process beside it (noted in its meta); the Deform/World/Garage/Planes jobs wait until both are done. Out: claude/ci-results-deform-ws333-card and -master.
 - 13 Dec 21:48Z: A0 Assist's a0-173 (hotfix 173, claude/a0-cand-173b-built dcdbcb465, build 3454a7320f57 checked; master 542b256e4 build 8628876b4250) RECEIVED and STARTED FIRST: one gate a call, branch then master, FAIL rows by check name; (a) 20 gates --jobs=2, (b) CITYCOOK and TAXICLEAR alone --jobs=1 (TAXICLEAR's 4 shards directly if cut); SIGKILL/OOM recorded, not a verdict. PIERS is absent on 542b256e4: branch only. Out claude/ci-results-a0-173, pushed after each gate. To start it, deform-ws333-card (A0 REDS) was STOPPED 35 min into its call 1 (it starts late: a 25 min wait bug of mine); that call reruns after a0-173, then deform-ws333-master. Pilot's pilot-needk-7 last flight (cap ~21:58Z) runs beside part (a).
 - 13 Dec 21:58Z: pilot-needk-7 (Pilot) DONE, claude/ci-results-pilot-needk-7 2aecb09ec: EVERY flight cut by FCAP (exit 124): p13_beaver_tile 7, base_beaver_tile 7, p13_beaver_tile_mtow 2, base_beaver_tile_mtow 2 JSON lines; TILE.log written (965 kg 380 members); DONE written. The beaver_tile flights run slowly here (a row every ~10 min a process). Each log now opens with a line like: beaver_tile_mtow mass 1521 twRef undefined.
+- 13 Dec 22:20Z: A0 REDS's deform-bundle-cert (e423a2e02, build ae4e98547158, 13 gates) and deform-bundle-master (16d298b1b, build 711d0ca2fa09, 12 gates: no TAILCAP, absent there) RECEIVED: every named gate checked present on its side; no build; 2 run_gates calls each (same flags), pushed after each; queued back to back right AFTER deform-ws333-card and -master (which follow a0-173). Out claude/ci-results-deform-bundle-cert and -master.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
