@@ -1,0 +1,6 @@
+COMMITHYGIENE PASS
+GFX PASS
+UISMOKE FAIL  GATE UISMOKE: FAIL
+    GATE UISMOKE: FAIL
+
+Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root)
