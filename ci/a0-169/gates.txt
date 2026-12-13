@@ -1,1 +1,2 @@
 BUILD: branch exit 0, 2 s, beside master-node-37dd/beside master-node-37dd | BUILD PASS 2.6 s | GATE BUILD: PASS
+JOIN: branch exit 0, 7 s, beside master-node-37dd/beside master-node-37dd | JOIN PASS 6.6 s | GATE JOIN: PASS
