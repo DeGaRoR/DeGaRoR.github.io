@@ -13,3 +13,5 @@ STORAGE branch: exit 0, 2 s | STORAGE PASS 2.0 s | GATE STORAGE: PASS
 STORAGE base: exit 0, 3 s | STORAGE PASS 2.2 s | GATE STORAGE: PASS
 WINCH branch: exit 0, 394 s | WINCH PASS 394.1 s | GATE WINCH: PASS
 WINCH base: exit 0, 395 s | WINCH PASS 394.5 s | GATE WINCH: PASS
+  alone: no running node or chrome for 20 s (waited 20 s) before TOW shard 0/3 14:40:19
+TOW shard 0/3 branch: exit 1, 524 s | GATE TOW: FAIL | SHARD 0/3: 2 of 5 heavy jobs
