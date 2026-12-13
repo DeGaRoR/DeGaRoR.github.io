@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-13 06:25Z
+# WORKER-2 status, 2026-12-13 06:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **tailmsg-master**, started 04:40Z
 - **a0-170**, started 05:28Z: PART 1 branch dbd9cc3d6 (EXIT 1):; PART 1 master ec985f9ae (EXIT 1):; PART 1 FAIL rows by check name, numbers masked (< master only, > branch only; 'same' = the same FAIL rows both sides):; PART 2 FRAMECOST alone: waiting for the queue's running job to end (the queue is held) 2026-12-13T05:33:25Z
-- **rockhit1-part1**, started 06:25Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -36,10 +35,12 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | 2 | reds-628-uismoke | 628b13aad |
 | 3 | deform-tw2-browser-fix | 6c0519ecf |
 | 4 | deform-tw2-browser-master | 628b13aad |
+| 5 | rockhit1 | 3990b3f1e |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| rockhit1-part1 | 06:26 | end |  |
 | tailmsg-1 | 03:41 | end | ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; BENCH PASS; CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm); DESIGN PASS; FIN PASS; OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ |
 | reds-tiprow-keys | 01:38 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
 | garage-pusher-master | 01:26 | end |  |
