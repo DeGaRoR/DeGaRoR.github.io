@@ -3000,10 +3000,13 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   let roadLodT = -1e9;
   function roadLodTick(eye, on, dist) {
     if (!ROADLOD.set.size) return;
+    // OFF ('full', or 'auto' while ROADLOD.auto is Infinity): the full index back where it was composed, and nothing else - no clock
+    // read, no throttle (FRAMECOST, Assist 13 Dec: a performance.now() a frame moved the node census's virtual clock and slid a
+    // warm render from 'frames' into 'worldCompile', settle 22 renders shorter, the stand +23 draws - master's counts with this)
+    if (!on) { for (const L of ROADLOD.set) if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } return; }
     const D = dist > 0 ? dist : ROADLOD.near, moved = Math.abs(D - ROADLOD.dist) > 1;
     const now = performance.now(); if (now - roadLodT < ROADLOD.every) return; roadLodT = now;
     for (const L of ROADLOD.set) {
-      if (!on) { if (L.on) { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); L.on = false; } continue; }
       if (L.on && !moved && Math.hypot(eye.x - L.x, eye.y - L.y, eye.z - L.z) < ROADLOD.move) continue;
       // THE LAYOUT: every chunk's far triangles in their own place, the near chunks' full triangles after them. A chunk that comes near
       // has its far place zeroed (no triangle), one that leaves has it back - so a move sends those places and the near part alone
