@@ -1,0 +1,28 @@
+tools/flight_core.js (5192.1 KB), index.html (20841.8 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b512a821f6a7 (491 named inputs), 2319 ms
+[run_gates] 0/1 jobs done · running STRIPWORKER 30 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 60 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 90 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 120 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 150 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 180 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 210 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 240 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 270 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 300 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 330 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 360 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 390 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 420 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 450 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 480 s
+=== STRIPWORKER ===
+7c. the far strips set full (from auto): 26 of 26 on their refined vertices, 0 still coarse (1 world ticks, 21 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+
+──────── summary ────────
+STRIPWORKER PASS   506.0 s
+total            506.0 s
+wall             506.0 s  (jobs 4)
+
+BATTERY: PASS
