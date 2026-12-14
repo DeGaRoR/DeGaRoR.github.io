@@ -183,3 +183,36 @@ GATE DMGINST: PASS
 [run_gates] 11/13 jobs done · running DMGUPLOAD/2 150 s
 [run_gates] 11/13 jobs done · running DMGUPLOAD/2 180 s
 [run_gates] 11/13 jobs done · running DMGUPLOAD/2 210 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 240 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 270 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 300 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 330 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 360 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 391 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 421 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 451 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 481 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 511 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 541 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 571 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 601 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 631 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 661 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 691 s
+[run_gates] 11/13 jobs done · running DMGUPLOAD/2 721 s
+=== DMGUPLOAD ===
+--- shard 0/3 (1104.9 s) ---
+  cub FLY AGAIN after the crash (damage OFF): the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 0 meshes, after Fly again []; hidden fresh 106 / after 106; members against their fold []; the wreck layer idle
+  ok    cub Fly again (damage OFF): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+--- shard 1/3 (739.4 s) ---
+  cub: fold buffers checked fresh 44, after 44 (by class {"mesh":422,"still":7,"fold":44})
+  cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+GATE DMGUPLOAD: PASS
+--- shard 2/3 (750.7 s) ---
+  cub Fly again: the wreck objects at the crash {"twins":21,"ws":0}, after {"twins":0,"ws":0,"extra":[]}
+  ok    cub Fly again (damage on): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+[run_gates] 12/13 jobs done · running FRAMECOST 0 s
+[run_gates] 12/13 jobs done · running FRAMECOST 30 s
+[run_gates] 12/13 jobs done · running FRAMECOST 60 s
