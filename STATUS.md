@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-14 08:28Z
+# WORKER-2 status, 2026-12-14 08:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **deform-ws333b-cards-card**, started 08:27Z
 - **deform-bundle-keys2**, started 08:28Z
 
 ## Waiting beside the queue (side worktrees)
@@ -62,14 +61,15 @@ BESIDE THE QUEUE: [running since 08:28Z] deform-bundle-keys2 (A0 REDS): cert_key
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | q_141_deform-ws333b-cards-master.sh_bb.sh |  |
-| 2 | deform-ws333b-cards-master | aa4c9e6d2 |
+| 1 | deform-ws333b-cards-master | aa4c9e6d2 |
+| 2 | q_141_deform-ws333b-cards-master.sh_bb.sh |  |
 | 3 | pl-csh-m1 | 6e0c0643f |
 | 4 | planes-ws332-shots | 6e0c0643f |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-ws333b-cards-card | 08:36 | end | CARDS PASS; GATE and FAIL lines, verbatim:; GATE CARDS: PASS |
 | deform-bundle-browser-master 07:37:01 |  | stopped |  |
 | deform-bundle-browser 07:37:01 |  | stopped |  |
 | pilot-needk-10b | 08:26 | end |  |
