@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-14 11:21Z
+# WORKER-2 status, 2026-12-14 12:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **planes-ws335-c-b**, started 10:12Z
-- **town1**, started 11:21Z: running since 11:21:35Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -61,7 +60,7 @@ QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built,
   (pl-mird-m2 DROPPED at Perf Lead's ask: wrong SHA)
   then pl-mird-m3 (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
   then bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
-BESIDE THE QUEUE: [running since 11:21Z] town1 (World, WS-301 step 1, A0: in parallel): 9 cub Metlakatla censuses (A-I) on master 1c521efd8 in /workspace/wt-m5, then compares A vs B..I; each case waits for the cgroup under 6.5 GB
+- town1 DONE 12:21Z (World): 9 cases + 8 compares on 1c521efd8, all exit 0, 0 OOM; tris.main 50.0M (A) vs 21.6M with townkit=0 (E); kitTown decoded but 0 plots/instances/lots in every case
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
@@ -76,6 +75,7 @@ BESIDE THE QUEUE: [running since 11:21Z] town1 (World, WS-301 step 1, A0: in par
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| town1 | 12:21 | end | case A: FRAMECOST_QUERY='town=1': exit 0, 440 s (cgroup at start 1842 MiB; OOM kills during it: 0); case B: FRAMECOST_QUERY='town=1&lotnear=0': exit 0, 402 s (cgroup at start 2082 MiB; OOM kills during it: 0); case C: FRAMECOST_QUERY='town=1&lotnear=1': exit 0, 381 s (cgroup at start 2298 MiB; OOM kills during it: 0); case D: FRAMECOST_QUERY='town=1&kitshadow=0': exit 0, 379 s (cgroup at start 2365 MiB; OOM kills during it: 0); case E: FRAMECOST_QUERY='town=1&townkit=0': exit 0, 439 s (cgroup at start 2590 MiB; OOM kills during it: 0); case F: FRAMECOST_QUERY='town=1' FRAMECOST_GFX='{"scenery" |
 | pl-mird-m2 | 11:08 | dropped |  |
 | pl-csh-m1 | 09:45 | end | COMMITHYGIENE PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) |
 | planes-ws332-shots | 09:13 | dropped |  |
