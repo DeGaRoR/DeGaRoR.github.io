@@ -1240,10 +1240,11 @@ const WATER = (() => {
     //     water's shader's (perturb), at every frame. Low over the water one frame's move is over the limit: every frame, as today
     //   lean (?mirlean=1): a lake's / a bay's capture above leanAgl m leaves the cover ring and the grass out, as the sea ring's does
     pace: false, paceK: 0.005, paceMax: 4, paceN: 0, kept: 0, lean: false, leanAgl: 150, leaned: 0,
-    // own (?mirown=1, a SWITCH, off by default; PERF-LEAD, 10 Dec 2026): a capture only for the water that can read it - THE WATER
+    // own (?mirown=1; PERF-LEAD, 10 Dec 2026; ON BY DEFAULT ON A REAL PAGE since 14 Dec - A0 on the WS-280 films: no visible lake lost its
+    // reflection, the floatplane's identical, HOME's taxi 239 -> 0 captures; app.js sets it, ?mirdots=0 or ?mirown=0 turns it off; the node page keeps it off): a capture only for the water that can read it - THE WATER
     // THAT READS THE CAPTURE, below. ownS: the seconds its last capture outlives the water, and the seconds a new one takes to come in
     own: false, ownS: 0.25, ownK: 1, ownSkip: 0, ownOff: false,
-    // dots (?mirdots=1, a SWITCH, off by default, with own): no capture for a few dots of water - A FEW DOTS OF WATER, below.
+    // dots (?mirdots=1, with own; ON BY DEFAULT ON A REAL PAGE since 14 Dec, as own: ?mirdots=0 is the kill switch of both): no capture for a few dots of water - A FEW DOTS OF WATER, below.
     // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
     starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
@@ -1259,7 +1260,8 @@ const WATER = (() => {
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
   const DOTS_TEST = 'if (uWDots.z > 0.5 && ((int(gl_FragCoord.x) + int(gl_FragCoord.y) * int(uWDots.y)) % int(uWDots.z) != int(uWDots.x) || abs(vWP0.y - uWDots.w) > 3.0)) discard;\n        ';
-  const DOTS_PROG = MIR.dots;   // (the grid's test is in the water's program only on a page that asked for it)
+  let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
+  // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
   if (typeof LIGHT_RIG !== 'undefined' && LIGHT_RIG.onPre) LIGHT_RIG.onPre(() => { MIR.last = null; });
   const mirrorTmp = {};
@@ -1869,6 +1871,7 @@ const WATER = (() => {
       envMapIntensity: (opts && opts.envMapIntensity != null) ? opts.envMapIntensity : 1.0,
     });
     mat.name = 'water';
+    if (DOTS_PROG === null) DOTS_PROG = !!MIR.dots;
     if (DOTS_PROG) U.uWDots = { value: new THREE.Vector4() };   // (0 = the water's own draw)
     if (PROTO.hull) mat.defines = Object.assign(mat.defines || {}, { W_HULL: '' });   // (G2839: the default - its sampler fits the program: it linked and drew under ?wrefl=ring in every round)   // (G2831 prototype b: the hull's sampler and block exist only under ?wrefl=b / bc - the program's sampler budget)
     if (THREE.DataTexture) U.uWDetail.value = makeTile(THREE);
