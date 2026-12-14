@@ -12,3 +12,4 @@ PART 3b the rewrite cost: FRAMECOST_QUERY='town=1' FRAMECOST_PROBE=tools/_propvi
     PROPVIEW PAN: 71 rewrites in 90 frames; ms p50 0.01 p95 0.01 max 0.01; bytes p50 89664 max 102144; town instances drawn 27399..33008 (keep 60 m, margin 0.12, reach k Infinity)
     PROPVIEW BOTH: 75 rewrites in 90 frames; ms p50 0.01 p95 0.01 max 0.01; bytes p50 79296 max 120640; town instances drawn 28126..34354 (keep 60 m, margin 0.12, reach k Infinity)
   (4 in probe.err, 0 in probe.out)
+  NOTE (worker-2, 13:55Z): the 1 OOM kill during PART 3b was NOT this census (it ran on to exit 0): the cgroup killed ws335-c-m's PARKED gate (pid 15362, 7.8 GB) at 13:49:41Z. These PROPVIEW lines stand.
