@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 04:14Z
+# WORKER-2 status, 2026-12-14 04:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -41,12 +41,12 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - planes-fold-bs-1 (Planes): DROPPED 23:07Z, replaced by planes-fold-bs-2
 - planes-fold-bs-2 (Planes): DONE 00:14Z, GATE DMGUPLOAD FAIL: 2 cub "no hybrid fold was made" rows (real); metal row = ENV (child SIGKILLed by the OOM killer while beside HOUSEWORKER), no verdict for it; re-run alone on request
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
-- reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
+- reds-28b-uismoke DONE 04:13Z (A0 REDS): GFX PASS, COMMITHYGIENE PASS, UISMOKE FAIL: the places need() now passes; it stops at the next one, _map_smoke.js:220 "the projection carries no infra": pin 129 roads, pack 130 (same on master); uismoke_diagnosis3.txt
 - deform-ws333-cards-card then -master (A0 REDS for Deform): CARDS --jobs=1 on 76b7d9967, then 35a52146d, queued 20:37Z after reds-28b-uismoke
 - a0-173-fc DONE 01:13Z (A0 Assist): FRAMECOST FAIL (18) both, same rows; CITYHOST PASS both; HOUSEWORKER FAIL (3) both, the same G844 ob:af_park1 rows (masked diff empty); master side re-run alone after the wrong-ref slip (see summary). Hold released.
 - deform-bundle-keys DONE 01:46Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT at 35a5); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed by the tool
 - deform-bundle-browser then -master (A0 REDS): 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
-- reds-29-taxiclear (A0 REDS): TAXICLEAR,COMMITHYGIENE --jobs=1 --verbose on 8473d7164 (ref replaced 02:2xZ at A0 REDS' ask; was a159a9167), queued right after reds-28b-uismoke (before deform-ws333 / deform-bundle)
+- reds-29-taxiclear (A0 REDS, held behind a0-175-fc): TAXICLEAR,COMMITHYGIENE --jobs=1 --verbose on 8473d7164 (ref replaced 02:2xZ at A0 REDS' ask; was a159a9167), queued right after reds-28b-uismoke (before deform-ws333 / deform-bundle)
 - reds-29-taxiclear-master (A0 REDS): the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
 - a0-175-fc (A0 Assist, landing priority): FRAMECOST alone on branch fe6b23783 (claude/a0-cand-175a-built) then master aa4c9e6d2, then --compare; queue held from 03:5xZ, starts when reds-28b-uismoke ends; the reds-29 pair waits behind it
 
@@ -62,7 +62,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| reds-28b-uismoke | 04:13 | end | COMMITHYGIENE PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root) |
+| reds-28b-uismoke | 04:13 | end | COMMITHYGIENE PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); NOTE (WORKER-2): the line UISMOKE stops at, "MAP: the projection carries no infra (roads, zones, the tram)", is the need() at _map_smoke.js:220-221: the pin wants 129 roads, the committed pack has 130 (zones 16, links 1 fine). Same pack on master. See uismoke_diagnosis3.txt. |
 | pilot-needk-6c | 03:48 | end |  |
 | pilot-needk-6b | 02:43 | end |  |
 | deform-bundle-keys | 01:46 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it at all (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
