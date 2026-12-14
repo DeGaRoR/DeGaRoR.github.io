@@ -1773,3 +1773,94 @@ BATTERY: FAIL — never deliver red.
 [run_gates] 7/18 jobs done · running UNIFY/2 359 s, UNIFY/3 203 s
 [run_gates] 7/18 jobs done · running UNIFY/2 389 s, UNIFY/3 233 s
 [run_gates] 7/18 jobs done · running UNIFY/2 419 s, UNIFY/3 263 s
+[run_gates] 8/18 jobs done · running UNIFY/3 293 s, WATERTANK 10 s
+[run_gates] 8/18 jobs done · running UNIFY/3 323 s, WATERTANK 40 s
+[run_gates] 9/18 jobs done · running UNIFY/3 353 s, TRAILER 3 s
+[run_gates] 9/18 jobs done · running UNIFY/3 383 s, TRAILER 33 s
+[run_gates] 9/18 jobs done · running UNIFY/3 413 s, TRAILER 63 s
+[run_gates] 9/18 jobs done · running UNIFY/3 443 s, TRAILER 93 s
+[run_gates] 9/18 jobs done · running UNIFY/3 473 s, TRAILER 123 s
+[run_gates] 10/18 jobs done · running TRAILER 153 s, WEIGHT 24 s
+[run_gates] 11/18 jobs done · running TRAILER 183 s, TAXICLEAR/0 15 s
+[run_gates] 11/18 jobs done · running TRAILER 213 s, TAXICLEAR/0 45 s
+[run_gates] 11/18 jobs done · running TRAILER 243 s, TAXICLEAR/0 75 s
+[run_gates] 11/18 jobs done · running TRAILER 273 s, TAXICLEAR/0 105 s
+[run_gates] 11/18 jobs done · running TRAILER 303 s, TAXICLEAR/0 135 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 165 s, TAXICLEAR/1 2 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 195 s, TAXICLEAR/1 32 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 225 s, TAXICLEAR/1 62 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 255 s, TAXICLEAR/1 93 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 285 s, TAXICLEAR/1 123 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 315 s, TAXICLEAR/1 153 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 345 s, TAXICLEAR/1 183 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 375 s, TAXICLEAR/2 17 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 405 s, TAXICLEAR/2 47 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 435 s, TAXICLEAR/2 77 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 465 s, TAXICLEAR/2 107 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 495 s, TAXICLEAR/2 137 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 525 s, TAXICLEAR/2 167 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 555 s, TAXICLEAR/2 197 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 585 s, TAXICLEAR/2 227 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 615 s, TAXICLEAR/2 257 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 645 s, TAXICLEAR/2 287 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 675 s, TAXICLEAR/2 317 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 705 s, TAXICLEAR/2 347 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 735 s, TAXICLEAR/2 377 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 765 s, TAXICLEAR/2 407 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 795 s, TAXICLEAR/2 437 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 825 s, TAXICLEAR/2 467 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 856 s, TAXICLEAR/2 497 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 886 s, TAXICLEAR/2 527 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 916 s, TAXICLEAR/2 557 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 946 s, TAXICLEAR/2 587 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 976 s, TAXICLEAR/2 617 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 1006 s, TAXICLEAR/2 647 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 1036 s, TAXICLEAR/2 677 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 1066 s, TAXICLEAR/2 707 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 1096 s, TAXICLEAR/2 737 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 1126 s, TAXICLEAR/3 23 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 1156 s, TAXICLEAR/3 53 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 1186 s, TAXICLEAR/3 83 s
+[run_gates] 15/18 jobs done · running TAXICLEAR/0 1216 s, SUBSTEP 24 s
+=== SUBSTEP ===
+pietenpol                          79 -> 75 substeps, 1 dampers cut (zeta >= 3.59), network 2.76
+  tigermoth                          the flight box: 200 -> 120 substeps, 166 wing springs softened (x0.36 at most), network 2.50
+  stearman                           132 -> 92 substeps, 4 dampers cut (zeta >= 3.88), network 2.40
+  camel                              the flight box: 200 -> 120 substeps, 178 wing springs softened (x0.34 at most), network 2.54
+  sesqui                             the flight box: 148 -> 120 substeps, 2 wing springs softened (x0.66 at most), network 1.92
+  jodel                              200 -> 183 substeps, 2 dampers cut (zeta >= 4.63), network 2.42
+  jodel                              the flight box: 183 -> 120 substeps, 88 wing springs softened (x0.43 at most), network 2.84
+  c172                               the flight box: 200 -> 121 substeps, 66 wing springs softened (x0.26 at most), network 2.69
+  caravan                            174 -> 162 substeps, 2 dampers cut (zeta >= 3.62), network 2.84
+  rv                                 the flight box: 200 -> 142 substeps, 46 wing springs softened (x0.39 at most), network 2.85
+  floatplane                         the flight box: 142 -> 120 substeps, 0 wing springs softened (xInfinity at most), network 1.33
+  motorglider                        the flight box: 200 -> 120 substeps, 98 wing springs softened (x0.25 at most), network 2.29
+  radial                             200 -> 200 substeps, 4 dampers cut (zeta >= 4.31), network 2.33
+  radial                             the flight box: 200 -> 145 substeps, 34 wing springs softened (x0.48 at most), network 2.86
+  etrainer                           the flight box: 200 -> 142 substeps, 88 wing springs softened (x0.25 at most), network 2.30
+  ttail                              the flight box: 200 -> 132 substeps, 51 wing springs softened (x0.39 at most), network 2.85
+  vtail                              the flight box: 200 -> 131 substeps, 52 wing springs softened (x0.39 at most), network 2.85
+  archaeopteryx                      the flight box: 128 -> 120 substeps, 4 wing springs softened (x0.88 at most), network 1.51
+  ls4                                199 -> 158 substeps, 4 dampers cut (zeta >= 3.03), network 2.38
+  ls4                                the flight box: 158 -> 124 substeps, 19 wing springs softened (x0.62 at most), network 2.85
+  da62                               the flight box: 200 -> 141 substeps, 78 wing springs softened (x0.25 at most), network 2.70
+  skymaster                          200 -> 141 substeps, 2 dampers cut (zeta >= 3.14), network 2.84
+  p38                                the flight box: 200 -> 145 substeps, 22 wing springs softened (x0.43 at most), network 2.85
+  trimotor                           the flight box: 200 -> 157 substeps, 38 wing springs softened (x0.47 at most), network 2.84
+  fourEngine                         the flight box: 200 -> 162 substeps, 24 wing springs softened (x0.47 at most), network 2.86
+  beaver                             200 -> 131 substeps, 4 dampers cut (zeta >= 2.67), network 2.84
+  test_copies/build_v10_birdman_2026-09-18.json 121 -> 78 substeps, 2 dampers cut (zeta >= 3.42), network 2.46
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1246 s, TANKMOUNT 17 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1276 s, TANKMOUNT 47 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1306 s, TANKMOUNT 77 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1336 s, TANKMOUNT 107 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1366 s, TANKMOUNT 137 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1396 s, TANKMOUNT 167 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1426 s, TANKMOUNT 197 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1456 s, TANKMOUNT 227 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1486 s, TANKMOUNT 257 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1516 s, TANKMOUNT 287 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1546 s, TANKMOUNT 317 s
