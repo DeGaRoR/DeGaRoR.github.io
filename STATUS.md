@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 17:54Z
+# WORKER-2 status, 2026-12-14 17:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -74,6 +74,7 @@ QUEUE ORDER (17:54Z): [running since 17:54Z] bump2m (World): TERRAINMATCH on mas
   then deform-bfin-browser-master: the same gates on master 174fae882 (built), no build
   then pl-shed-m3 (Perf Lead): master 174fae882, build (in the cmd) + ROUNDTRIP --jobs=1 --verbose
   then pl-shed-b3 (Perf Lead): 3f62d4901, the same
+  then pilot-t42b-m (Pilot): master 9b0a1e2f1, build; LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE --jobs=2 --verbose (4 GB heap), 120 min limit; per-gate logs + verdict table
 - town1 DONE 12:21Z (World): 9 cases + 8 compares on 1c521efd8, all exit 0, 0 OOM; tris.main 50.0M (A) vs 21.6M with townkit=0 (E); kitTown decoded but 0 plots/instances/lots in every case
 - town2 DONE 12:42Z (World, 174fae882): A metlakatla draws 1153.5/288, tris 46969824/10020988; E 1022/(no shadow pass), tris 18553346; whole .err with the WHAT tables
 DONE 15:00Z (3802cdc83, claude/ci-results-props1): gates 6 PASS; Metlakatla tris.main p_0 46.97M, A 27.66M, F 24.19M, G 21.71M; default cub/cessna censuses vs master: nothing moved — props1 (World, WS-301 PROP-VIEW): 526ce9bc7 built in wt-m5; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT; Metlakatla censuses 0/A/F/G + compares; default cub/cessna censuses vs master 174fae882 (wtfix); each step waits for <6.5 GB and for bump1's alone-gates
@@ -94,6 +95,7 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 | 6 | deform-bfin-browser-master | 174fae882 |
 | 7 | pl-shed-m3 | 174fae882 |
 | 8 | pl-shed-b3 | 3f62d4901 |
+| 9 | pilot-t42b-m | 9b0a1e2f1 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
