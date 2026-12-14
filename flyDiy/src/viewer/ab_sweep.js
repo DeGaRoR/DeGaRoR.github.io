@@ -61,6 +61,7 @@
   const rowsPair = kv => { let was = {}; return [() => { const g = gget(); for (const k in kv) { was[k] = g[k]; gset(k, kv[k]); } return settled(Object.keys(kv)); },
     () => { const ks = Object.keys(was).filter(k => was[k] !== undefined); for (const k of ks) gset(k, was[k]); return ks.length ? settled(ks) : null; }]; };
   const visPair = list => { let hid = []; return [() => { hid = list().filter(o => o.visible); for (const o of hid) o.visible = false; }, () => { for (const o of hid) o.visible = true; hid = []; }]; };
+  const underProp = o => { for (let p = o; p; p = p.parent) if (p.name && /^~?prop:/.test(p.name)) return true; return false; };
   const meshesOf = root => { const a = []; if (root && root.traverse) root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) a.push(o); }); return a; };
 
   async function garage() {
@@ -73,6 +74,9 @@
       ['base'],
       ['no aeroplane', ...visPair(() => [g.craft])],
       ['no room', ...visPair(() => meshesOf(g.room))],
+      // (the room's share named: its props - every mesh under a 'prop:' / '~prop:' node - and the rest, the shell: walls, roof, floor, doors, lamps' fittings)
+      ['no props', ...visPair(() => meshesOf(g.room).filter(o => underProp(o)))],
+      ['no shell', ...visPair(() => meshesOf(g.room).filter(o => !underProp(o)))],
       ['base 2'],
       ['shadows off', ...rowPair('shadows', 'off')],
       ['shed glass off', () => { glass = []; if (g.room) g.room.traverse(o => { const M = o.material; if (M && M.isMeshPhysicalMaterial && M.transmission > 0) { glass.push([M, M.transmission]); M.transmission = 0; } }); }, () => { for (const [M, t] of glass) M.transmission = t; }],
