@@ -1,1 +1,85 @@
-##### batch a: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=PREMRASTER,PREMCOOK,PREMISES,MAPBAKE,CITYCOOK,TOWNKIT,NAMES,GARAGEVIEW,AFB0220,COMMITHYGIENE (19:46:09)
+rev40-m on 796bf8762. Verdicts from GATE lines only; a cut (ETIMEDOUT / exit null / no GATE line) is NO VERDICT.
+
+== step 2 batch a) --only=PREMRASTER,PREMCOOK,PREMISES,MAPBAKE,CITYCOOK,TOWNKIT,NAMES,GARAGEVIEW,AFB0220,COMMITHYGIENE
+GATE MAPBAKE: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE COMMITHYGIENE: PASS
+GATE PREMISES: PASS
+GATE PREMRASTER: FAIL
+GATE PREMCOOK: FAIL
+GATE TOWNKIT: PASS
+GATE CITYCOOK: PASS
+GATE AFB0220: PASS
+GATE NAMES: PASS
+##### batch a exit 1 (20:14:02)
+
+cuts:
+
+FAIL rows (in full):
+[a] FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.98 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
+[a]   FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+
+every FAIL gate's whole section (some gates print their failing rows without the word FAIL):
+--- [a] PREMCOOK
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 561, town 1045 entries)
+  ok   1015 cell files named, all on disk
+     raster 832 cells 111.34 MB; places default 76 cells 297.1 KB, town 105 cells 1065.8 KB (total 115371 KB)
+2. the cook is fresh
+     re-cooked in memory in 381.5 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (ba43f03fcd911208 / ba43f03fcd911208)
+  ok   default: the placements hash as cooked - 561 things, 8a8384c79f3809f1 / 8a8384c79f3809f1
+  ok   default: every place cell as cooked, byte for byte (76 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (561 entries, 66bab217978a49e2)
+  ok   town: the record is the one cooked (ffbbc346ade8005c / ffbbc346ade8005c)
+  ok   town: the placements hash as cooked - 1045 things, 1bd147f2a46a7b5e / 1bd147f2a46a7b5e
+  ok   town: every place cell as cooked, byte for byte (105 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1045 entries, 64ff4e450557553c)
+  ok   every raster cell as cooked: its signature and its bytes (832 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 3507 ms with the cook, 3543 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (635 taken, 116 refused; 635 cooked, 116 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0376 mm on 762000 points
+     inside a bumpy strip: worst 123.8 mm at (3967.5, -20598.1) (<= 120 mm: the bumpiness's named cost)
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+  ok   nothing baked under the cook, only decoded (43104 tiles decoded in 2572 ms, 0.060 ms a tile; 0 baked)
+     the lazy raster on the same points: 43104 tiles baked in 88201 ms (2.046 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 60200 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (628 taken, 123 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (561 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (561 things, hash 8a8384c79f3809f1 / 8a8384c79f3809f1, 0 cells differ; 30.5 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (561 ranks, 0 differ)
+GATE PREMCOOK: FAIL
+--- [a] PREMRASTER
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+PASS and off by default (the analytic ground, the same bits)
+FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.98 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 18076 tiles baked (0.25 m 4310, 1 m 9167, 0.5 m 1555, 0.2222222222222222 m 2555, 0.8888888888888888 m 432, 0.4444444444444444 m 57), 65652 tiles the ground itself, 50.3 MB, 15568 evicted, 2.38 ms a tile
+PASS the ceiling bounds the raster's ground: 276 rectangles, 428831 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 63360 reads, 0 differ (24114 evicted, 2.09 MB held)
+PASS the cache is an LRU: the stand's tile, read between every two of a sweep's reads (6960 evictions), is made 2 time(s) - the sweep alone makes 7054 tiles, with the stand's reads 7056
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 223 -> 47 ms, excludeAt 602 -> 34 ms (90 k points, 4 m round the stand)
+GATE PREMRASTER: FAIL
