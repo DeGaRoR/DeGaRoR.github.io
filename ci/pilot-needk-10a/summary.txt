@@ -1,3 +1,44 @@
-##### OUT=/tmp/needk10a PLANES=cub,cub_mtow,stearman,jodel CASEF=_scratch_needk4_long.json FCAP=2400 bash flyDiy/tools/_scratch_needk4.sh   (cap 90 min)
-[box] alone from 06:51:36
+pilot-needk-10a on d2e553147 (claude/pilot-needk-cloud5), built, no build; capped at 90 min. No verdict read (Pilot reads the logs).
 ##### CUT AT THE 90-MIN CAP 08:21:39
+DONE NOT present
+
+logs (lines, last line):
+m173_cub_0.log: 3 lines; last: exit 0
+m173_cub_1.log: 3 lines; last: exit 0
+m173_cub_2.log: 3 lines; last: exit 0
+m173_cub_3.log: 3 lines; last: exit 0
+m173_cub_4.log: 3 lines; last: exit 0
+m173_cub_5.log: 3 lines; last: exit 0
+m173_cub_mtow_0.log: 4 lines; last: exit 0
+m173_cub_mtow_1.log: 4 lines; last: exit 0
+m173_cub_mtow_2.log: 4 lines; last: exit 0
+m173_cub_mtow_3.log: 4 lines; last: exit 0
+m173_cub_mtow_4.log: 4 lines; last: exit 0
+m173_cub_mtow_5.log: 4 lines; last: exit 0
+m173_jodel_0.log: 1 lines; last: jodel mass 470 twRef undefined
+m173_stearman_0.log: 3 lines; last: exit 0
+m173_stearman_1.log: 3 lines; last: exit 0
+m173_stearman_2.log: 3 lines; last: exit 0
+m173_stearman_3.log: 2 lines; last: exit 124
+m173_stearman_4.log: 1 lines; last: stearman mass 1207 twRef undefined
+m173_stearman_5.log: 3 lines; last: exit 0
+nk2_cub_0.log: 3 lines; last: exit 0
+nk2_cub_1.log: 3 lines; last: exit 0
+nk2_cub_2.log: 3 lines; last: exit 0
+nk2_cub_3.log: 3 lines; last: exit 0
+nk2_cub_4.log: 3 lines; last: exit 0
+nk2_cub_5.log: 3 lines; last: exit 0
+nk2_cub_mtow_0.log: 4 lines; last: exit 0
+nk2_cub_mtow_1.log: 4 lines; last: exit 0
+nk2_cub_mtow_2.log: 4 lines; last: exit 0
+nk2_cub_mtow_3.log: 4 lines; last: exit 0
+nk2_cub_mtow_4.log: 4 lines; last: exit 0
+nk2_cub_mtow_5.log: 4 lines; last: exit 0
+nk2_jodel_0.log: 3 lines; last: exit 0
+nk2_jodel_1.log: 1 lines; last: jodel mass 470 twRef undefined
+nk2_stearman_0.log: 3 lines; last: exit 0
+nk2_stearman_1.log: 3 lines; last: exit 0
+nk2_stearman_2.log: 3 lines; last: exit 0
+nk2_stearman_3.log: 3 lines; last: exit 0
+nk2_stearman_4.log: 3 lines; last: exit 0
+nk2_stearman_5.log: 3 lines; last: exit 0
