@@ -209,6 +209,19 @@
     try { const c = document.createElement('canvas'), g = c.getContext('webgl2', { powerPreference: 'high-performance' }); const ok = !!(g && g.getExtension('EXT_clip_control'));
       const lose = g && g.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); return ok; } catch (e) { return false; } })();
   if (typeof window !== 'undefined') window.FLYDIY_DEPTH = window.FLYDIY_RENDERER ? 'node' : RZ ? 'reversed' : 'log';
+  // THE GARAGE CPU A/B, ARM 2 (Perf Lead + A0, 14 Dec; hangar.js GCPU): ?gcpu=sort groups the garage's opaque draws by
+  // material, ?gcpu=sortp by program then material (depth inside a group); the frame loop sets it for the garage's renders
+  const GCPU_SORT = (() => {
+    let q = ''; try { q = (typeof location !== 'undefined' && location.search) || ''; } catch (e) { q = ''; }
+    const m = /[?&]gcpu=([a-z,]+)/.exec(q), arms = m ? m[1].split(',') : [];
+    const tail = (a, b) => (a.material.id - b.material.id) || (a.z - b.z) || (a.id - b.id);
+    if (arms.includes('sortp')) {
+      const pid = mt => { const p = renderer.properties.get(mt).currentProgram; return p ? p.id : 0; };
+      return (a, b) => (a.groupOrder - b.groupOrder) || (a.renderOrder - b.renderOrder) || (pid(a.material) - pid(b.material)) || tail(a, b);
+    }
+    if (arms.includes('sort')) return (a, b) => (a.groupOrder - b.groupOrder) || (a.renderOrder - b.renderOrder) || tail(a, b);
+    return null;
+  })();
   const renderer = (typeof window !== 'undefined' && window.FLYDIY_RENDERER) ||
     // G1997b (A0, the laptop's ?diag: the context said powerPreference 'default'): a game asks for the HIGH-PERFORMANCE GPU - on a
     // hybrid / laptop machine the fast GPU and its fast path; one GPU, nothing changes (the probes above and welcome.js ask the same)
@@ -24131,6 +24144,10 @@
     // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
+    // THE GARAGE CPU A/B, ARM 2 (14 Dec, hangar.js GCPU): three r186 sorts the opaque list by depth only, so the shed's ~1030
+    // draws pay a material switch nearly each (uniform upload 15.9 s of 144 s). ?gcpu=sort groups them by material,
+    // ?gcpu=sortp by program then material - the garage's renders only, depth inside a group
+    if (GCPU_SORT && renderer.setOpaqueSort) renderer.setOpaqueSort(inGarage && !introAt ? GCPU_SORT : null);
     if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the

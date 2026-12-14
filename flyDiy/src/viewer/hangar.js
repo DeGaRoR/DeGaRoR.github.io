@@ -980,6 +980,45 @@ if (FRAME === 'timber') {
 
 // ---- primitive helpers ----------------------------------------------------
 const G = new THREE.Group();                 // everything static
+// THE GARAGE CPU A/B (Perf Lead + A0, 14 Dec; the 3080 at 5K: the garage is CPU-bound on submitting ~1030 draws, render CPU
+// 9.6 ms of a 12.6 ms frame, scene.updateMatrixWorld 0.98 ms of it). Each arm is its own switch, default OFF, one build for
+// every arm: ?gcpu=still (the static shed's matrices), ?gcpu=merge (the furniture merged per material), and app.js reads
+// ?gcpu=sort / sortp (the opaque draws grouped by material / by program). Combine with commas: ?gcpu=still,merge,sort
+const GCPU = (() => { try { const m = /[?&]gcpu=([a-z,]+)/.exec(location.search || ''); return new Set(m ? m[1].split(',') : []); } catch (e) { return new Set(); } })();
+// ARM 4, STILL: three walks every matrix of the room every frame - the scene's own matrixAutoUpdate re-forces the whole tree
+// (updateMatrix marks its world dirty, and a dirty parent forces every child), so a child's matrixWorldAutoUpdate = false
+// does nothing here. G's own walk instead: each child's world is still recomputed (one multiply), and the child's subtree is
+// walked only when that world moved, or when something landed in the room since (STILL.epoch: a prop's meshes, the merge).
+// SO WHAT MAY GO STALE: a mesh moved INSIDE a still child without its child moving - the kit that follows the aeroplane
+// (MOBILE) and anything tagged userData.live are walked as ever; anything else that moves inside the room calls gcpuTouch().
+const STILL = { epoch: 1, seen: 0, m: null, live: null, skipped: 0, walked: 0 };
+const gcpuTouch = () => { STILL.epoch++; };
+if (GCPU.has('still') && THREE.Matrix4) {
+  STILL.m = new THREE.Matrix4();
+  G.updateMatrixWorld = function (force) {
+    if (this.matrixAutoUpdate) this.updateMatrix();
+    if (this.matrixWorldNeedsUpdate || force) {
+      if (this.parent === null) this.matrixWorld.copy(this.matrix); else this.matrixWorld.multiplyMatrices(this.parent.matrixWorld, this.matrix);
+      this.matrixWorldNeedsUpdate = false;
+    }
+    const fresh = STILL.epoch !== STILL.seen; STILL.seen = STILL.epoch;
+    const ch = this.children, M = STILL.m, me = M.elements;
+    let sk = 0, wk = 0;
+    for (let i = 0; i < ch.length; i++) {
+      const c = ch[i];
+      if (c === STILL.live || c.userData.live) { c.updateMatrixWorld(true); wk++; continue; }
+      if (c.matrixAutoUpdate) c.updateMatrix();
+      M.multiplyMatrices(this.matrixWorld, c.matrix);
+      if (!fresh && c.userData.gcpuStill === STILL.epoch) {
+        const w = c.matrixWorld.elements; let same = true;
+        for (let j = 0; j < 16; j++) if (w[j] !== me[j]) { same = false; break; }
+        if (same) { c.matrixWorldNeedsUpdate = false; sk++; continue; }
+      }
+      c.updateMatrixWorld(true); c.userData.gcpuStill = STILL.epoch; wk++;
+    }
+    STILL.skipped = sk; STILL.walked = wk;
+  };
+}
 const box = (w, h, d, mat, x, y, z, ry) => {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
   m.position.set(x, y, z); if (ry) m.rotation.y = ry;
@@ -2771,16 +2810,52 @@ const roomMergeOff = () => { if (opts && opts.merge === false) return true; try 
 if (!EXT && !roomMergeOff() && THREE.Matrix4 && THREE.Matrix3 && THREE.Box3 && THREE.BufferAttribute && THREE.BufferGeometry) {
   try { roomMerged = mergeRoom(G, [skyMesh, M.dayCardMesh]); } catch (e) { roomMerged = { error: String(e && e.message || e) }; }
 }
-function mergeRoom(group, leave) {
+// ARM 1, MERGE (?gcpu=merge): THE FURNITURE MERGED PER MATERIAL. The props are THREE.LODs, landing late, so the shell's
+// merge above (at the build) passes them by. Here, after the build and again after every landing (furnAsk's debounce),
+// every static piece of furniture (FURN, not the kit that follows the aeroplane) is binned by material the shell's way
+// (the props' texture-array materials are shared across props: one draw a bin), its level 0 only; the sources stay in
+// place OFF LAYER 0 (the floor print's camera reads them on its own layer, GS.bake). Visibility changes after the merge
+// (a mood hiding a piece) do not reach the merged copy - nothing in the shed does that to its furniture today.
+const FURN_MERGE = { on: GCPU.has('merge'), cur: null, n: 0, stats: null };
+function furnMerge() {
+  if (!FURN_MERGE.on || !THREE.Matrix4) return null;
+  const old = FURN_MERGE.cur;
+  if (old && old.set) { old.set(false); for (const m of old.out || []) { if (m.parent) m.parent.remove(m); if (m.geometry) m.geometry.dispose(); } }
+  const underG = o => { for (let p = o; p; p = p.parent) { if (p === MOBILE) return false; if (p === G) return true; } return false; };
+  const roots = FURN.filter(f => f && f.parent && underG(f));
+  gcpuTouch();
+  try {
+    const r = mergeRoom(G, [], { roots, lod0: true, layer: true });
+    r.out = G.children.filter(m => m.userData && m.userData.furnMerged && !(old && (old.out || []).includes(m)));
+    FURN_MERGE.cur = r; FURN_MERGE.n++;
+    FURN_MERGE.stats = { roots: roots.length, sources: r.sources, meshes: r.meshes, kept: r.kept, runs: FURN_MERGE.n };
+  } catch (e) { FURN_MERGE.stats = { error: String(e && e.message || e) }; }
+  if (typeof window !== 'undefined') window.GCPU_STATS = { still: STILL, merge: FURN_MERGE.stats };
+  return FURN_MERGE.stats;
+}
+function mergeRoom(group, leave, opt) {
+  // opt (?gcpu=merge, FURN_MERGE below): { roots: the furniture, lod0: a LOD merges its level 0 (its other levels hidden with
+  // it), layer: the sources stay where they are, off layer 0 (the floor print's camera still sees them on its own layer) }
+  opt = opt || {};
   group.updateMatrixWorld(true);
   const skip = new Set(leave.filter(Boolean));
   const inv = new THREE.Matrix4().copy(group.matrixWorld).invert(), rel = new THREE.Matrix4(), nm = new THREE.Matrix3();
-  const bins = new Map(), take = [];
+  const bins = new Map(), take = [], lodOf = new Map(), lodOther = new Map();
   let kept = 0;
   const plainRBR = THREE.Object3D && THREE.Object3D.prototype ? THREE.Object3D.prototype.onBeforeRender : null;
   const walk = (o, ok, out) => {
     if (skip.has(o)) { kept++; return; }
     out = out || OUT_SET.has(o);   // (G3630: the outdoors bin apart - outdoorsShow hides what they merge into)
+    if (o.isLOD && opt.lod0 && ok && o.levels.length) {
+      // level 0 merges (whatever the LOD shows now); the others are hidden with it - the room is near
+      const L0 = o.levels[0].object, others = [];
+      for (let i = 1; i < o.levels.length; i++) o.levels[i].object.traverse(q => { if (q.isMesh) others.push(q); });
+      lodOther.set(o, others);
+      L0.traverse(q => { if (q.isMesh) lodOf.set(q, o); });
+      if (!L0.visible) { L0.visible = true; L0.userData.gcpuShown = true; }
+      walk(L0, ok, out);
+      return;
+    }
     if (o.isLOD) ok = false;
     if (o !== group && !o.visible) ok = false;
     if (o.isMesh) {
@@ -2801,7 +2876,7 @@ function mergeRoom(group, leave) {
     }
     for (const c of o.children.slice()) walk(c, ok, out);
   };
-  walk(group, true, false);
+  if (opt.roots) { for (const r of opt.roots) walk(r, true, false); } else walk(group, true, false);
   let meshes = 0;
   const out = [], swapped = [];
   for (const b of bins.values()) {
@@ -2839,6 +2914,14 @@ function mergeRoom(group, leave) {
     const mesh = new THREE.Mesh(geo, b.m);
     mesh.castShadow = b.cast; mesh.receiveShadow = b.recv; mesh.renderOrder = b.order;
     mesh.userData.roomMerged = b.list.length; if (b.out) mesh.userData.outdoor = true;
+    if (opt.layer) {
+      mesh.userData.furnMerged = b.list.length;
+      for (const s of b.list) {
+        swapped.push([s.o, null]); s.o.layers.disable(0);
+        const L = lodOf.get(s.o), oth = L && lodOther.get(L);
+        if (oth) { for (const q of oth) { swapped.push([q, null]); q.layers.disable(0); } lodOther.delete(L); }
+      }
+    } else
     for (const s of b.list) { swapped.push([s.o, s.o.parent]); if (s.o.parent) s.o.parent.remove(s.o); }   // (kept aside, never uploaded)
     out.push(mesh); meshes++;
   }
@@ -2848,7 +2931,7 @@ function mergeRoom(group, leave) {
   // the live switch: false puts every source back under its own parent and takes the merged meshes out; true the reverse
   const set = v => { v = v !== false; if (v === on) return on; on = v;
     for (const m of out) { if (v) group.add(m); else group.remove(m); }
-    for (const [o, par] of swapped) { if (v) { if (o.parent) o.parent.remove(o); } else if (par) par.add(o); }
+    for (const [o, par] of swapped) { if (opt.layer) { if (v) o.layers.disable(0); else o.layers.enable(0); continue; } if (v) { if (o.parent) o.parent.remove(o); } else if (par) par.add(o); }
     return on; };
   return { sources, meshes, kept: kept + (take.length - sources), set, on: () => on };
 }
@@ -2935,9 +3018,10 @@ const PENDING_LIGHT = new Map();      // pending group -> switch key
 let furnTimer = null, furnLanded = null;
 const furnAsk = () => {
   if (furnTimer) clearTimeout(furnTimer);
-  furnTimer = setTimeout(() => { furnTimer = null; if (typeof furnLanded === 'function') furnLanded(); }, 250);
+  furnTimer = setTimeout(() => { furnTimer = null; if (typeof furnLanded === 'function') furnLanded(); if (FURN_MERGE.on) furnMerge(); }, 250);
 };
 if (typeof window !== 'undefined') window.PROP_LANDED = (key, g) => {
+  gcpuTouch();                 // (?gcpu=still: new meshes in the room - their matrices walked once)
   claim(g, PENDING_LIGHT.get(g) || 'glow');
   PENDING_LIGHT.delete(g);
   setMood(moodI);
@@ -2965,6 +3049,7 @@ function prop(key, x, z, ry, y, parent) {
 // a drone lets them back in.
 const MOBILE = new THREE.Group();
 G.add(MOBILE);
+STILL.live = MOBILE;   // (?gcpu=still: the kit that follows the aeroplane moves inside its group)
 function placeMobile(bb) {
   for (let i = MOBILE.children.length - 1; i >= 0; i--)
     MOBILE.remove(MOBILE.children[i]);
@@ -4659,6 +4744,8 @@ const CS = { on: true };   // the aeroplane's own print, below
 // is the room's own default, and any caller's own setMood immediately replaces
 // it. (`moodI` starts at -1 so the first call always installs.)
 setMood(0);
+if (FURN_MERGE.on) furnMerge();   // (?gcpu=merge: what is warm already; the rest after its landing)
+if (GCPU.size && typeof window !== 'undefined') window.GCPU_STATS = { still: STILL, merge: FURN_MERGE.stats };
 texBudget();          // print the fragment-sampler count, once, per G66
 
 return {
@@ -4697,6 +4784,7 @@ return {
   placeMobile: placeMobile, mobile: mobileList, mobileShow: mobileShow, mobileProp: mobileProp,
   // the baked floor shadow: re-run after anything on the floor moves
   bakeGroundShadow: GS.bake, disposeGroundShadow: GS.dispose,
+  gcpu: { arms: [...GCPU], still: STILL, touch: gcpuTouch, merge: () => furnMerge(), mergeStats: () => FURN_MERGE.stats },   // the garage CPU A/B (14 Dec)
   onFurnLanded: fn => { furnLanded = fn; },   // G3536: a prop landed after the print - bake it again
   bakeCraftShadow: CS.bake,
   _gs: GS,                           // dev handle: the bake's own targets
