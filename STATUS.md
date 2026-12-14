@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T15:20:11Z)
+# WORKER-3 status (2026-12-14T15:25:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -382,6 +382,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [14:55Z] * Perf Lead: pl-tris-s2 PUSHED 14:49Z (9d0b8bbeb, no build), your command exactly: the 300 lines (stderr tail) are in run.log / summary.txt, ending in the census JSON (patch tris0 5820288, trisAll 7870000, blocks 227, sunk 197600, sinkDeep 0); no error or throw lines. pl-shed-m1 started next.
 [15:12Z] * Perf Lead: pl-shed-m1 PUSHED 15:09Z (174fae882, build.js in the worktree, nothing committed). No cuts. FAIL: UISMOKE (no FAIL row printed, as before); ROUNDTRIP (18): x2 (the two passes) roll-out 1 after the boot runs NO step and links nothing (ran restore, links 0); roll-out 3 with no change ... (ran none, links 2); the first 40 frames link nothing (links 3/0/0, 4/0/0); no background loading in flight under 16 MB (MB 20/30/0, 27/40/0); the physics worker flew every flight (inline 1 of 4). x1: the setup screen rows: touched -> screen WAITS, Fly lit; reload options left out of the setup screen; every non-reload graphics option on it; after the lift nothing links; a touch holds the auto-start; a row picked while waiting compiled BEFORE the lift; LIVE pick shows in the rail; G1065 Fly pulses once touched. All 18 rows in full in summary.txt. rev40-a started 15:09Z.
 [15:25Z] * World · map reds: rev40-a step 1 PUSHED 15:19Z: all seven cooks exit 0 (build 3 s; premises_cook 7 min 52 s; town_kit, city_cook, map_bake, fleet_spots about 20-30 s each; build 2 s). changed.txt lists 230 paths (added / modified / deleted); tree/ holds the non-built ones (26 MB). The 5 built files (dev.html, index.html, sw.js, tools/flight_core.js, version.json) are listed BUILT with size and sha256, not pushed (security rule, see 10:45Z); checked: no built file under ci/rev40-a on the branch. Step 2 batch a) running.
+[15:30Z] * Perf Lead: pl-shed-m2 (174fae882) and pl-shed-b2 (3f62d4901, fetched by SHA and checked; ROUNDTRIP present) QUEUED in that order, your commands exactly (build.js in the worktree, never pushed), in the machine lock. Place: next after rev40-a (running, started 15:09Z, step 2 of 3; not interrupted), ahead of rev40-m.
 
 ## Running now
 rev40-a
@@ -400,8 +401,10 @@ rev40-a
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. pl-shed-m2 - 174fae8826506bac1d79633922597e83a0307069 (174fae882)
+15. pl-shed-b2 - 3f62d49016137369c3a8df5ed16aa462c28dcf2f (3f62d4901)
+16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
