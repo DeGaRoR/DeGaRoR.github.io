@@ -17500,9 +17500,16 @@
     if (k === null || k === tripKeys.worldCompile || k === worldPrelinkGfxK) return worldPrelinkGfxP;   // nothing re-keyed, or on its way
     worldPrelinkGfxK = k;
     const dress = worldPrelinkDress;
-    const run = () => compileSliced(scene, aa && aa.target ? aa.target() : null, null, false, dress)
-      .then(() => compileDepthVariants(scene, true, dress))
-      .catch(e => console.warn('world prelink (settings):', e && e.message));
+    // REVEAL-PACE (PERF-LEAD 14 Dec, A0's (b)): the link's own record - how long, how many programs, and whether the shed was
+    // still on screen when it ended (the roll-out must find it done) - FLIGHT_REC 'reveal'; ?revealpace=N links at most N at once
+    // while the shed is on screen (paceCap; off by default until the 1060's A/B)
+    let rT0 = 0, rP0 = 0;
+    const run = () => { rT0 = performance.now(); rP0 = renderer.info && renderer.info.programs ? renderer.info.programs.length : 0; REVEAL_LIVE++;
+      return compileSliced(scene, aa && aa.target ? aa.target() : null, null, false, dress)
+        .then(() => compileDepthVariants(scene, true, dress))
+        .catch(e => console.warn('world prelink (settings):', e && e.message))
+        .then(() => { REVEAL_LIVE = Math.max(0, REVEAL_LIVE - 1);
+          try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('reveal', Math.round(performance.now() - rT0), JSON.stringify({ programs: (renderer.info && renderer.info.programs ? renderer.info.programs.length : 0) - rP0, inShed: !!inGarage, pace: REVEAL_PACE || PACE_N })); } catch (e) {} }); };
     worldPrelinkGfxP = Promise.resolve(worldPrelinkGfxP).then(run).then(() => { if (worldPrelinkGfxK === k) worldPrelinkGfxK = null; });
     return worldPrelinkGfxP;
   }
@@ -24588,6 +24595,10 @@
     const hc = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 4; return Math.max(2, Math.min(8, Math.floor(hc / 2))); })();
   // PACE-REVEAL: compileSliced's live paced jobs { left: reps not keyed yet, t: its last tick } and the reveal's cap when paced
   var PACED_JOBS = new Set(), PACE_CAP = 120000;
+  // REVEAL-PACE (14 Dec): ?revealpace=N - the world's link from the shed (worldPrelinkGfx) keeps at most N programs linking
+  // while the shed is on screen (the sweep on the 3080: 77 links behind the shed, 64 long tasks and 8 freezes in 15 s); 0 = PACE_N
+  var REVEAL_LIVE = 0, REVEAL_PACE = (() => { const m = typeof location !== 'undefined' && /[?&]revealpace=(\d+)(?:&|$)/.exec(location.search || ''); return m ? +m[1] : 0; })();
+  function paceCap() { return REVEAL_LIVE > 0 && REVEAL_PACE > 0 && inGarage ? Math.min(REVEAL_PACE, PACE_N || REVEAL_PACE) : PACE_N; }
   function pacedLeft() { const now = performance.now(); let n = 0;
     for (const j of PACED_JOBS) { if (j.left <= 0 || now - j.t > 5000) PACED_JOBS.delete(j); else n += j.left; }
     return n; }
@@ -24643,7 +24654,7 @@
             if (fogless) litScene.fog = null;
             renderer.setRenderTarget(target, 0);
             while (i < reps.length && performance.now() - t0 < Math.min(30, gfSliceMs())) {
-              const room = PACE_N ? PACE_N - linkingNow() : Infinity; if (room <= 0) break;   // BOOT-PROGRAMS: the driver full
+              const room = PACE_N ? paceCap() - linkingNow() : Infinity; if (room <= 0) break;   // BOOT-PROGRAMS: the driver full (REVEAL-PACE: paceCap)
               const grp = new THREE.Group(), n = Math.min(G, reps.length - i, room), t1 = performance.now();
               // (?boot=garagefirst, the garage ON SCREEN - PERF-TRACE's who-table, 23 Nov: the garage's worst freeze, 1.4 s. A compile
               //  for ANOTHER state than the frame's - the shed dressed for the roll-out shot: its shadow map on - leaves each
@@ -24663,7 +24674,7 @@
             }
           } finally { renderer.setRenderTarget(prev); if (fogless) litScene.fog = fog; }
         });
-        if (i < reps.length) { setTimeout(tick, PACE_N && linkingNow() >= PACE_N ? 25 : 0); return; }
+        if (i < reps.length) { setTimeout(tick, PACE_N && linkingNow() >= paceCap() ? 25 : 0); return; }
         // the link: compileAsync's own poll - over EVERY program of the material (G992: compileAsync reads only its
         // currentProgram, the last one keyed; a material met as two object kinds, or lit and fogless, has one program
         // per key, and the ones still linking made the settings screen's first frame wait 1.1 s in getProgramInfoLog)

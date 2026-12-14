@@ -147,6 +147,13 @@ else {
     out.passes.push({ group: g, frames: R.length, ms: Object.fromEntries(L.map((l, k) => [l, r(ms[k], 2)])), sum: r(sum, 2) }); }
 }
 
+// ---- 5c. THE WORLD'S LINK FROM THE SHED (REVEAL-PACE, 14 Dec: app.js worldPrelinkGfx's 'reveal' record) - how long after a world
+// setting changed in the shed, how many programs, whether the shed was still on screen at its end (the roll-out must find it done)
+{ const RV = events.filter(e => e[1] === 'reveal');
+  if (RV.length) { console.log('\n## THE WORLD\'S LINK FROM THE SHED: ' + RV.length);
+    for (const e of RV) { let d = {}; try { d = JSON.parse(e[3]); } catch (x) {} console.log('  at ' + Math.round(e[0] / 1000) + ' s: ' + (e[2] / 1000).toFixed(1) + ' s, ' + d.programs + ' programs, pace ' + d.pace + ', ' + (d.inShed ? 'ended in the shed' : 'ENDED AFTER THE SHED (the roll-out waited)')); }
+    out.reveal = RV.map(e => { let d = {}; try { d = JSON.parse(e[3]); } catch (x) {} return Object.assign({ t: e[0], ms: e[2] }, d); }); } }
+
 // ---- 6. the freezes ------------------------------------------------------------------------------------------------
 const fz = events.filter(e => e[1] === 'freeze' && e[2] > 1000).sort((a, b) => b[2] - a[2]);
 console.log('\n## THE FREEZES over 1 s: ' + fz.length + ', ' + (fz.reduce((s, e) => s + e[2], 0) / 1000).toFixed(0) + ' s in all');
