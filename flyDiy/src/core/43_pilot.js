@@ -2287,8 +2287,18 @@ function makePilot(sim, def, world, opts) {
       if (world && typeof world.terrainH === 'function') { const Lr = Math.max(40, Math.min(150, from.len / 2 - s)); hF = groundH(x, z); grR = (groundH(x + t[0] * Lr, z + t[1] * Lr) - hF) / Lr; }
       const rv = rollToVr(gs, grR, from.surface, hF);
       if (rv.weak && !ap.needWeakSaid) { ap.needWeakSaid = true; say('takeoff-weak', 'the take-off run is uphill (' + (grR * 100).toFixed(1) + ' %) for what this aeroplane has: ' + rv.a.toFixed(2) + ' m/s^2 of ' + rv.a0.toFixed(2) + ' on the level - going, the roll judges'); }
-      const needRoll = rv.run + stopDist(gs) + reserveOf();
-      if (ap._needK) ap._needK.push({ s: Math.round(s), grade: +grR.toFixed(4), run: Math.round(rv.run), a0: rv.a0 && +rv.a0.toFixed(2), a: rv.a && +rv.a.toFixed(2), old: !!rv.old, stop: Math.round(stopDist(gs)), res: Math.round(reserveOf()), gs: +gs.toFixed(1) });
+      // NEED-K (A0 14 Dec): THE PLANNER NEVER PLANS TIGHTER THAN THE JUDGE WILL CHECK. Where ROLL asks for the stop (the technique HOLD
+      // will pick is not 'short' - a strip under two of the sheet's runs, or a STOL departure - and the strip is no altiport), ROLL judges at
+      // 7 s with the acceleration it reads NOW (thrust falls with speed: under the roll's mean) and its own stop: the tile Beaver at w2 with
+      // 8 kt behind planned 239 + 287 + 80 = 606 m (its true run to Vr 171), turned round with 628 ahead and was rejected at 11 s, '1.42 m/s^2
+      // needs 101 m more, 504 m left' - the old need (its 1.15 for that filter) rolled from 687 and lifted off. There the need is never
+      // leaner than the old one; NEED-K's own run stands where the stop is not asked (the short strips and turn-rounds it was measured on)
+      const tor = sheetOf() && sheetOf().TORun, rowS = (typeof GROUND_SURF === 'object' && GROUND_SURF[surfNow(from.surface)]) || null;
+      const softS = !!rowS && rowS[0] >= 0.10, waterS = from.surface === 4;
+      const shortP = !waterS && ((tor > 0 && (from.len || 1100) < 2.0 * tor) || (!softS && stolOn() && !(PRA && PRF.field && PRF.field !== 'short')));
+      const oldRun = 1.15 * 0.85 * (A.TORun ?? 500) * (gs / vr) ** 2;
+      const needRoll = (shortP || from.altiport ? rv.run : Math.max(rv.run, oldRun)) + stopDist(gs) + reserveOf();
+      if (ap._needK) ap._needK.push({ s: Math.round(s), grade: +grR.toFixed(4), run: Math.round(rv.run), a0: rv.a0 && +rv.a0.toFixed(2), a: rv.a && +rv.a.toFixed(2), old: !!rv.old, oldRun: Math.round(oldRun), stopAsked: !(shortP || from.altiport), stop: Math.round(stopDist(gs)), res: Math.round(reserveOf()), gs: +gs.toFixed(1) });
       const n = Math.max(Math.min(runNeeded(), 0.7 * (from.len || 1100)), needRoll); gGrade = g0; return n;
     };
     if (onStrip && isFinite(RgMin) && (tightS || roughS) && Math.abs(cross) <= 4 &&
