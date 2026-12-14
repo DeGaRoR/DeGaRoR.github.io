@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-14 01:13Z
+# WORKER-2 status, 2026-12-14 01:46Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **deform-bundle-keys**, started 01:13Z
 - **pilot-needk-6b**, started 01:13Z
 
 ## Waiting beside the queue (side worktrees)
@@ -60,6 +59,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-bundle-keys | 01:46 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines: |
 | a0-173-fc HOUSEWORKER master | 23:20 | stopped |  |
 | planes-fold-bs-2 | 00:14 | end | DMGUPLOAD FAIL; NOTE (WORKER-2): the "metal: child exit null SIGKILL" row is ENV, not a verdict on the code. The first metal child (the flown-bake staging, started 23:08Z) was killed by the box's out-of-memory killer. This box's only OOM kill (oom_kill 1) came while this job ran beside a0-173-fc's HOUSEWORKER (each wanted 6-8 GB; the 13.7 GB cgroup hit its limit before 23:19Z). So the metal bake-on staging has NO VERDICT here; its default-path rows (lines 12-15 of dmgupload.log) did run.; The two "cub: no hybrid fold was made" FAIL rows are the gate's own rows (no kill involved).; Time 3963 s  |
 | planes-fold-bs-1 | 23:07 | dropped |  |
