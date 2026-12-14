@@ -345,6 +345,18 @@ function runSites(ok) {
 // SAID (it cannot be judged), never passed in silence: the line lists which of the three standard boots are missing.
 function runCensus(ok) {
   const PR = require('./program_report.js'), STD = ['garage-cold', 'world-noon', 'world-night'];
+  { // 8a POLL-GAP (Perf Lead 14 Dec, the user's 1660 Ti log): a program nobody polled between its submit and its first 'seen ready' is
+    // an UPPER BOUND, not a link time - the blur disc's key read 122.5 s with no poll in between (its twin: 1 s). The report says so
+    const L = { header: {}, events: [
+      [1000, 'link', 1, 1], [1000, 'prog', null, { n: 1, own: 'test / blind / never polled', key: 'a', vs: 1000, fs: 1000, ctx: 'compile', step: 'garage:world', rt: 'canvas' }],
+      [1000, 'link', 1, 2], [1000, 'prog', null, { n: 2, own: 'test / seen / polled', key: 'b', vs: 1000, fs: 1000, ctx: 'compile', step: 'garage:world', rt: 'canvas' }],
+      [5800, 'progready', 4800, [2, 5700, 'poll', 40]],
+      [101000, 'progready', 100000, [1, null, 'poll', 0]]] };
+    const R = PR.report(L), all = [...R.heavy, ...R.longestPending], b1 = all.find(x => x.n === 1), b2 = all.find(x => x.n === 2), T = PR.text(R);
+    ok(b1 && b1.bound === true && b1.surePendingS === 0 && b1.pendingS === 100 && b2 && b2.bound === false && b2.surePendingS === 4.8 && R.longestPending[0].n === 2,
+       '8a POLL-GAP: a program first seen ready with no poll in the 2 s before is an upper bound (sure part 0 s, ranked by it), a polled one keeps its pending time', JSON.stringify({ b1, b2 }));
+    ok((b1 && !b1.shareS) && /<=100/.test(T) && /UPPER BOUND, not a link time/.test(T), '8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason');
+  }
   let P = null; try { P = JSON.parse(fs.readFileSync(PR.PIN_FILE, 'utf8')); } catch (e) {}
   const have = P ? STD.filter(b => P.boots && P.boots[b]) : [];
   ok(true, '8 the standard boots\' census: ' + (have.length ? have.map(b => b + ' ' + P.boots[b].programs + ' programs (' + P.boots[b].build + ')').join(', ') : 'none pinned') +
