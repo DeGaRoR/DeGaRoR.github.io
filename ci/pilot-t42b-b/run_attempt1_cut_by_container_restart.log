@@ -1,0 +1,177 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5216.6 KB), index.html (20851.6 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 8e674e93853a (491 named inputs), 2564 ms
+=== build exit=0
+=== CMD 2026-12-14T18:36:47Z: ( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42b-b >/dev/null 2>&1; done ) & PP=$!; W=$PWD; timeout -k 60 7200 node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TDLINE,LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE; e=$?; if [ $e = 124 ] || [ $e = 137 ]; then echo "LIMIT: the 120 min limit cut run_gates (exit $e)"; for p in $(pgrep node); do readlink /proc/$p/cwd 2>/dev/null | grep -q "^$W" && kill -9 $p 2>/dev/null; done; fi; kill $PP 2>/dev/null; exit $e
+[run_gates] 0/15 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 300 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 330 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 360 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 390 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 420 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 450 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 480 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 510 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 541 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 571 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 601 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 631 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 661 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 691 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 721 s
+[run_gates] 0/15 jobs done · running TAILWHEEL 751 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 31 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 61 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 91 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 121 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 151 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 181 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 211 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 241 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 271 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 301 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 331 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 361 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 391 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 421 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 451 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 481 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 511 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 541 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 571 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 602 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 632 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 662 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 692 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 722 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 752 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 782 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 812 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 842 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 872 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 902 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 932 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 962 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 992 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1022 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1052 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1082 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1112 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1142 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1172 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1202 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1232 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1262 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1292 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1322 s
+[run_gates] 1/15 jobs done · running SIMWORKER-PLACE 1352 s
+[run_gates] 2/15 jobs done · running DESTTO/0 16 s, DESTTO/1 16 s
+[run_gates] 2/15 jobs done · running DESTTO/0 46 s, DESTTO/1 46 s
+[run_gates] 2/15 jobs done · running DESTTO/0 76 s, DESTTO/1 76 s
+[run_gates] 2/15 jobs done · running DESTTO/0 106 s, DESTTO/1 106 s
+[run_gates] 2/15 jobs done · running DESTTO/0 136 s, DESTTO/1 136 s
+[run_gates] 2/15 jobs done · running DESTTO/0 166 s, DESTTO/1 166 s
+[run_gates] 2/15 jobs done · running DESTTO/0 196 s, DESTTO/1 196 s
+[run_gates] 2/15 jobs done · running DESTTO/0 226 s, DESTTO/1 226 s
+[run_gates] 2/15 jobs done · running DESTTO/0 256 s, DESTTO/1 256 s
+[run_gates] 2/15 jobs done · running DESTTO/0 286 s, DESTTO/1 286 s
+[run_gates] 2/15 jobs done · running DESTTO/0 316 s, DESTTO/1 316 s
+[run_gates] 2/15 jobs done · running DESTTO/0 346 s, DESTTO/1 346 s
+[run_gates] 2/15 jobs done · running DESTTO/0 376 s, DESTTO/1 376 s
+[run_gates] 2/15 jobs done · running DESTTO/0 406 s, DESTTO/1 406 s
+[run_gates] 2/15 jobs done · running DESTTO/0 436 s, DESTTO/1 436 s
+[run_gates] 2/15 jobs done · running DESTTO/0 466 s, DESTTO/1 466 s
+[run_gates] 2/15 jobs done · running DESTTO/0 497 s, DESTTO/1 497 s
+[run_gates] 2/15 jobs done · running DESTTO/0 527 s, DESTTO/1 527 s
+[run_gates] 2/15 jobs done · running DESTTO/0 557 s, DESTTO/1 557 s
+[run_gates] 2/15 jobs done · running DESTTO/0 587 s, DESTTO/1 587 s
+[run_gates] 2/15 jobs done · running DESTTO/0 617 s, DESTTO/1 617 s
+[run_gates] 2/15 jobs done · running DESTTO/0 647 s, DESTTO/1 647 s
+[run_gates] 2/15 jobs done · running DESTTO/0 677 s, DESTTO/1 677 s
+[run_gates] 2/15 jobs done · running DESTTO/0 707 s, DESTTO/1 707 s
+[run_gates] 2/15 jobs done · running DESTTO/0 737 s, DESTTO/1 737 s
+[run_gates] 2/15 jobs done · running DESTTO/0 767 s, DESTTO/1 767 s
+[run_gates] 2/15 jobs done · running DESTTO/0 797 s, DESTTO/1 797 s
+[run_gates] 2/15 jobs done · running DESTTO/0 827 s, DESTTO/1 827 s
+[run_gates] 2/15 jobs done · running DESTTO/0 857 s, DESTTO/1 857 s
+[run_gates] 2/15 jobs done · running DESTTO/0 887 s, DESTTO/1 887 s
+[run_gates] 2/15 jobs done · running DESTTO/0 917 s, DESTTO/1 917 s
+[run_gates] 3/15 jobs done · running DESTTO/1 947 s, DESTTO/2 12 s
+[run_gates] 3/15 jobs done · running DESTTO/1 977 s, DESTTO/2 42 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1007 s, DESTTO/2 72 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1037 s, DESTTO/2 102 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1067 s, DESTTO/2 132 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1097 s, DESTTO/2 162 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1127 s, DESTTO/2 192 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1157 s, DESTTO/2 222 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1187 s, DESTTO/2 253 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1217 s, DESTTO/2 283 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1247 s, DESTTO/2 313 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1277 s, DESTTO/2 343 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1307 s, DESTTO/2 373 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1337 s, DESTTO/2 403 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1367 s, DESTTO/2 433 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1397 s, DESTTO/2 463 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1427 s, DESTTO/2 493 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1457 s, DESTTO/2 523 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1487 s, DESTTO/2 553 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1517 s, DESTTO/2 583 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1547 s, DESTTO/2 613 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1577 s, DESTTO/2 643 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1608 s, DESTTO/2 673 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1638 s, DESTTO/2 703 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1668 s, DESTTO/2 733 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1698 s, DESTTO/2 763 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1728 s, DESTTO/2 793 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1758 s, DESTTO/2 823 s
+[run_gates] 3/15 jobs done · running DESTTO/1 1788 s, DESTTO/2 853 s
+[run_gates] 4/15 jobs done · running DESTTO/2 883 s, TDLINE/0 18 s
+[run_gates] 4/15 jobs done · running DESTTO/2 913 s, TDLINE/0 48 s
+[run_gates] 4/15 jobs done · running DESTTO/2 943 s, TDLINE/0 78 s
+[run_gates] 4/15 jobs done · running DESTTO/2 973 s, TDLINE/0 108 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1003 s, TDLINE/0 138 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1033 s, TDLINE/0 168 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1063 s, TDLINE/0 198 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1093 s, TDLINE/0 228 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1123 s, TDLINE/0 258 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1153 s, TDLINE/0 288 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1183 s, TDLINE/0 318 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1213 s, TDLINE/0 348 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1243 s, TDLINE/0 378 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1273 s, TDLINE/0 408 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1303 s, TDLINE/0 438 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1333 s, TDLINE/0 468 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1364 s, TDLINE/0 498 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1394 s, TDLINE/0 528 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1424 s, TDLINE/0 558 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1454 s, TDLINE/0 588 s
+[run_gates] 4/15 jobs done · running DESTTO/2 1484 s, TDLINE/0 618 s
+[run_gates] 5/15 jobs done · running TDLINE/0 648 s, TDLINE/1 13 s
+[run_gates] 5/15 jobs done · running TDLINE/0 678 s, TDLINE/1 43 s
+[run_gates] 5/15 jobs done · running TDLINE/0 708 s, TDLINE/1 73 s
+[run_gates] 5/15 jobs done · running TDLINE/0 738 s, TDLINE/1 103 s
+[run_gates] 5/15 jobs done · running TDLINE/0 768 s, TDLINE/1 133 s
+[run_gates] 5/15 jobs done · running TDLINE/0 798 s, TDLINE/1 163 s
+[run_gates] 5/15 jobs done · running TDLINE/0 828 s, TDLINE/1 193 s
+[run_gates] 5/15 jobs done · running TDLINE/0 858 s, TDLINE/1 223 s
+[run_gates] 5/15 jobs done · running TDLINE/0 888 s, TDLINE/1 253 s
+[run_gates] 5/15 jobs done · running TDLINE/0 918 s, TDLINE/1 283 s
+[run_gates] 5/15 jobs done · running TDLINE/0 948 s, TDLINE/1 313 s
+[run_gates] 5/15 jobs done · running TDLINE/0 978 s, TDLINE/1 343 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1008 s, TDLINE/1 373 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1039 s, TDLINE/1 403 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1069 s, TDLINE/1 433 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1099 s, TDLINE/1 463 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1129 s, TDLINE/1 493 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1159 s, TDLINE/1 523 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1189 s, TDLINE/1 553 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1219 s, TDLINE/1 583 s
+[run_gates] 5/15 jobs done · running TDLINE/0 1249 s, TDLINE/1 613 s
