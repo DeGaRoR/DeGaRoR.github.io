@@ -269,6 +269,10 @@
   if (typeof window !== 'undefined') window.FLYDIY_REAL_PAGE = REAL_PAGE;
   // ?mirpace ON BY DEFAULT ON A REAL PAGE (the user, 23 Nov 22:10: "turn on all switches leading to good results"): ?mirpace=0 off
   if (REAL_PAGE && typeof window !== 'undefined' && window.WATER && window.WATER.mirror && !LABQ('mirpace=0') && !/[?&]mirpace=/.test(location.search || '')) window.WATER.mirror.pace = true;
+  // WS-280 (14 Dec, A0 on PERF-LEAD's films): the mirror's own + dots ON on a real page - a capture only for the water that can read it, none for a few
+  // dots of water (water.js); ?mirdots=0 turns both off, ?mirown=0 own (and so dots). The node page keeps them off (its gates' numbers unchanged)
+  if (REAL_PAGE && typeof window !== 'undefined' && window.WATER && window.WATER.mirror && !/[?&]mirdots=0(?:&|$)/.test(location.search || '')) {
+    const own0 = /[?&]mirown=0(?:&|$)/.test(location.search || ''); window.WATER.mirror.own = !own0; window.WATER.mirror.dots = !own0; }
   const GF_DEFAULT = REAL_PAGE && !!renderer && typeof renderer.compileAsync === 'function' && !LABQ('boot=loadfirst');
   const LAB = { gf: LABQ('boot=garagefirst') || GF_DEFAULT, gfS: { armed: false, running: false, done: false, fast: false, joining: false, warm: !LABQ('gfwarm=0'), bufWarm: !LABQ('gfbuf=0'), cloudEarly: !LABQ('gfcloud=late'), step: null, log: [], passed: {}, waits: {}, t0: 0, ms: 0, revealAt: 0,
       inputAt: -1e9, deadline: 0, restMs: GFN('gfrest', 12), busyMs: GFN('gfbusy', 3), delayMs: GFN('gfdelay', 1500), worstSlice: 0, slices: 0, why: null, err: null },
