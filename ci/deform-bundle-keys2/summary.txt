@@ -13,3 +13,5 @@ MOVED lines (0):
 'fields (planes)' line(s):
 ERROR lines:
   52 Cessna 172 on floats (draft): ERROR ENOENT: no such file or directory, open '/tmp/tmp.QnKqozttUr/6e0c0643f51e1b70f59e075f215e03319579e45c/flyDiy/builds/cessna172r_floats_2026-11-08.json' (0 s)
+
+NOTE (WORKER-2): run.log has no line with "field" in it (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE.
