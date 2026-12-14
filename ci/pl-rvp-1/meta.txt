@@ -1,0 +1,10 @@
+job: pl-rvp-1
+ref: bbb8addd642e100ad43687983841ba92e7f14270
+sha: bbb8addd642e100ad43687983841ba92e7f14270
+start: 2026-12-14T18:13:29Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/build.js && node tools/run_gates.js --only=FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose
+end: 2026-12-14T18:28:46Z
