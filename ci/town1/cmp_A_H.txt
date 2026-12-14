@@ -1,0 +1,95 @@
+  cub stand (a -> b, what moved)
+    stand/bytes.uniforms                             421288     378216  down
+    stand/draws.total                                  1085       1061  down
+    stand/gl.bindVertexArray                           1073       1049  down
+    stand/gl.calls                                     9215       8794  down
+    stand/gl.uniformMatrix4fv                          1206        855  down
+    stand/grow.texSubImage2D                       15989072   14548032  down
+  cub taxi (a -> b, what moved)
+    taxi/bytes.uniforms                              457100     406924  down
+    taxi/draws.total                                   1165       1140  down
+    taxi/gl.bindVertexArray                            1161       1136  down
+    taxi/gl.calls                                     10380       9903  down
+    taxi/gl.uniformMatrix4fv                           1397        991  down
+    taxi/grow.texSubImage2D                        48533624   47419688  down
+  cub metlakatla (a -> b, what moved)
+    metlakatla/bytes.texSubImage2D                   106116      78180  down
+    metlakatla/bytes.uniforms                        450610     385124  down
+    metlakatla/draws.shadow                           350.5          0  down
+    metlakatla/draws.total                             1521     1170.5  down
+    metlakatla/gl.bindTexture                           996        913  down
+    metlakatla/gl.bindVertexArray                    1495.5     1150.5  down
+    metlakatla/gl.calls                               11327     9618.5  down
+    metlakatla/gl.texSubImage2D                        53.5         43  down
+    metlakatla/gl.uniform1f                             872        811  down
+    metlakatla/gl.uniformMatrix3fv                      289        228  down
+    metlakatla/gl.uniformMatrix4fv                     1215        644  down
+    metlakatla/gl.useProgram                          295.5        257  down
+    metlakatla/grow.texSubImage2D                  21893616   20660144  down
+    metlakatla/programs                                93.5         86  down
+    metlakatla/three.frustumTests                    2521.5     2028.5  down
+    metlakatla/tris.shadow                         10337888          0  down
+  cub craftsh (a -> b, what moved)
+    craftsh/draws                                        94          0  down
+    craftsh/draws.fold                                    4          0  down
+    craftsh/draws.own                                    90          0  down
+    craftsh/owner.aircraft / skin / structure (fabric) + scuff         18          0  down
+    craftsh/owner.aircraft / skin / surface (bareAlu) + scuff         16          0  down
+    craftsh/owner.aircraft / skin / surface (rubber) + scuff          6          0  down
+    craftsh/owner.aircraft / skin / surface (steelTube) + scuff         40          0  down
+    craftsh/owner.shadow fold                             4          0  down
+    craftsh/pass.sunNear:0                               47          0  down
+    craftsh/pass.sunNear:1                               47          0  down
+  cub boot (a -> b, what moved)
+    boot/garage:craft/bytes.uniforms                 201868     192124  down
+    boot/garage:craft/gl.calls                         2696       2610  down
+    boot/garage:frames/bytes.bufferData           634285648  656111894  RED
+    boot/garage:frames/bytes.uniforms               2751832    2329268  down
+    boot/garage:frames/draws.total                     9169       4954  down
+    boot/garage:frames/gl.calls                      138601     108304  down
+    boot/garage:frames/gl.texImage2D                      6          2  down
+    boot/garage:frames/links                              7          1  down
+    boot/garage:frames/three.frustumTests              9289       7990  down
+    boot/garage:frames/three.updateMatrixWorld       141594      60696  down
+    boot/garage:images/bytes.uniforms                  3840        128  down
+    boot/garage:images/draws.total                       49          3  down
+    boot/garage:images/gl.calls                         241         65  down
+    boot/garage:images/three.updateMatrixWorld          466        265  down
+    boot/garage:landing/gl.calls                      65263      62962  down
+    boot/garage:recheck/bytes.uniforms                14084      21964  RED
+    boot/garage:recheck/gl.calls                       6727       7994  RED
+    boot/garage:settle/bytes.bufferData            27195536    4082740  down
+    boot/garage:settle/bytes.uniforms                551828     107812  down
+    boot/garage:settle/draws.total                     7117       1614  down
+    boot/garage:settle/gl.calls                       48006      25619  down
+    boot/garage:settle/three.updateMatrixWorld        36612      17012  down
+    boot/garage:snapshot/gl.calls                      1113        891  down
+    boot/garage:snapshot/links                           97         75  down
+    boot/garage:spec/bytes.uniforms                  594460     558140  down
+    boot/garage:spec/gl.calls                         21704      21135  down
+    boot/garage:worldCompile/gl.calls                   122        110  down
+    boot/rollout:landing/bytes.uniforms                3856        136  down
+    boot/rollout:landing/draws.total                     47          3  down
+    boot/rollout:landing/gl.calls                       337        168  down
+    boot/rollout:landing/three.updateMatrixWorld       1087        886  down
+  cub KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23646376,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23646376,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":580,"bytes":98313699,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 1164
+  cub texture upload MiB by step (a -> b): garage:settle 72.6 -> 71.9, garage:images 0.0 -> 0.0, garage:upload 725.8 -> 725.9, garage:frames 1.5 -> 1.3, rollout:landing 0.0 -> 0.0, total 1316.7 -> 1315.8
+  cub crew at the stand (a -> b): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)  ->  1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  cub memory after rollout (MiB, a -> b): heapUsed 951 -> 955.9, arrayBuffers 3370.9 -> 3371, external 3438 -> 3438, rss 5044.4 -> 5003.7
+  cub memory after end (MiB, a -> b): heapUsed 1208.9 -> 1200.8, arrayBuffers 3667.7 -> 3715.3, external 3734.8 -> 3782.3, rss 5472.9 -> 5435.9
+  cub the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              258        258  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               153        153  
+    craft.stand/meshes                                  286        286  
+    craft.stand/programs                                 17         17  
+    craft.stand/skinnedDraws                              1          1  
+  cub the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               258        258  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                153        153  
+    craft.taxi/meshes                                   286        286  
+    craft.taxi/programs                                  17         17  
+    craft.taxi/skinnedDraws                               1          1  

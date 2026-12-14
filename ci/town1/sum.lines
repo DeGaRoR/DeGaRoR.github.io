@@ -34,3 +34,11 @@ case I: FRAMECOST_QUERY='town=1' FRAMECOST_GFX='{"mirror":"off"}': exit 0, 397 s
   pose: [-3451,-8538.1,-1.5707963267948966,"381 Metlakatla plots, the drain 66 s wall, 459 left queued"]
   draws.main 1153.5 / draws.shadow 350.5 / draws.other 17 / tris.main 50027504
   metlakatla: {"premises":{"houses":529,"objects":220,"queued":296,"houseTris":4272491,"obstacles":589},"kitTown":{"want":true,"status":"decoded","err":null,"island":"jolene","table":496,"kitPlots":0,"instances":0,"lots":0,"outKit":0,"outBuilt":0,"outHidden":0,"hits":0,"hitTris":0,"rebuilt":0,"tableMs":12,"packMs":12,"hostMs":0,"pack":{"src":"media/townkit/townkit_2e8c3968b3e6.bin","bytes":4949098},"host":null}}
+compare A vs B: exit 0 (44 lines), cmp_A_B.txt
+compare A vs C: exit 0 (37 lines), cmp_A_C.txt
+compare A vs D: exit 0 (26 lines), cmp_A_D.txt
+compare A vs E: exit 0 (113 lines), cmp_A_E.txt
+compare A vs F: exit 0 (27 lines), cmp_A_F.txt
+compare A vs G: exit 0 (27 lines), cmp_A_G.txt
+compare A vs H: exit 0 (95 lines), cmp_A_H.txt
+compare A vs I: exit 0 (26 lines), cmp_A_I.txt

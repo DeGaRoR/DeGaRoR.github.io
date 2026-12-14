@@ -1,0 +1,44 @@
+  cub stand (a -> b, what moved)
+    stand/gl.bindTexture                                775        805  RED
+    stand/gl.calls                                     9215     9340.5  RED
+    stand/gl.uniform1f                                506.5      520.5  RED
+    stand/gl.uniform3f                                250.5        255  RED
+    stand/gl.uniformMatrix3fv                           134        142  RED
+    stand/gl.useProgram                               173.5      176.5  RED
+    stand/three.frustumTests                           1345       1361  RED
+  cub taxi (a -> b, what moved)
+    taxi/draws.main                                    1127       1140  RED
+    taxi/draws.total                                   1165       1178  RED
+    taxi/gl.bindTexture                                 952        967  RED
+    taxi/gl.bindVertexArray                            1161       1174  RED
+    taxi/gl.uniform1f                                   634        646  RED
+    taxi/gl.uniform3f                                   144        148  RED
+    taxi/gl.uniformMatrix3fv                            323        331  RED
+    taxi/three.frustumTests                            1373       1389  RED
+    taxi/tris.main                                 25286974   25947392  RED
+  cub metlakatla (a -> b, what moved)
+  cub craftsh (a -> b, what moved)
+  cub boot (a -> b, what moved)
+    boot/garage:frames/bytes.bufferData           634285648  678875656  RED
+    boot/garage:frames/three.frustumTests              9289       9385  RED
+  cub KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23646376,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23646376,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":580,"bytes":98313699,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 1164
+  cub texture upload MiB by step (a -> b): total 1316.7 -> 1316.7
+  cub crew at the stand (a -> b): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)  ->  1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  cub memory after rollout (MiB, a -> b): heapUsed 951 -> 952.2, arrayBuffers 3370.9 -> 3371, external 3438 -> 3438.1, rss 5044.4 -> 5036.8
+  cub memory after end (MiB, a -> b): heapUsed 1208.9 -> 1195, arrayBuffers 3667.7 -> 3650.3, external 3734.8 -> 3717.3, rss 5472.9 -> 5479.3
+  cub the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              258        258  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               153        153  
+    craft.stand/meshes                                  286        286  
+    craft.stand/programs                                 17         17  
+    craft.stand/skinnedDraws                              1          1  
+  cub the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               258        258  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                153        153  
+    craft.taxi/meshes                                   286        286  
+    craft.taxi/programs                                  17         17  
+    craft.taxi/skinnedDraws                               1          1  

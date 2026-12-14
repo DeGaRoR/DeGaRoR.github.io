@@ -1,0 +1,27 @@
+  cub stand (a -> b, what moved)
+  cub taxi (a -> b, what moved)
+    taxi/gl.useProgram                                173.5      170.5  down
+  cub metlakatla (a -> b, what moved)
+  cub craftsh (a -> b, what moved)
+  cub boot (a -> b, what moved)
+  cub KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23646376,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23646376,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":580,"bytes":98313699,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 1164
+  cub texture upload MiB by step (a -> b): total 1316.7 -> 1316.7
+  cub crew at the stand (a -> b): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)  ->  1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  cub memory after rollout (MiB, a -> b): heapUsed 951 -> 1072.7, arrayBuffers 3370.9 -> 3376.9, external 3438 -> 3444, rss 5044.4 -> 4891.8
+  cub memory after end (MiB, a -> b): heapUsed 1208.9 -> 1200.3, arrayBuffers 3667.7 -> 3666, external 3734.8 -> 3733.1, rss 5472.9 -> 5472.4
+  cub the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              258        258  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               153        153  
+    craft.stand/meshes                                  286        286  
+    craft.stand/programs                                 17         17  
+    craft.stand/skinnedDraws                              1          1  
+  cub the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               258        258  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                153        153  
+    craft.taxi/meshes                                   286        286  
+    craft.taxi/programs                                  17         17  
+    craft.taxi/skinnedDraws                               1          1  
