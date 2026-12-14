@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T04:23:42Z
+# WORKER-1 status, 2026-12-14T04:58:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -23,8 +23,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build
-- pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build
+- pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -139,5 +140,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-h124t, a0
   stance.json: 15 of 140 rows hold err, all at the build: card 52 build ENOENT (its file is missing, as in planes-tail-sweep-1); cards 5 15 32 35 36 37 39 43 44 45 46 55 56 87: The path argument must be of type string (likely plane-list entries with no file field: path.join(FD, p.file) with p.file undefined). 13 rows say no third wheel.
 - 14 Dec 04:04Z: A0 Assist's a0-175 (claude/a0-cand-175a-built fe6b23783, build 58887ebc0fbf checked; master aa4c9e6d2 build 3454a7320f57) RECEIVED and STARTED FIRST: (a) LIGHT PROGRAMS SHADOWSKY STAND UILAYER MEDIA DMGGLASS FLOWNBAKE BUILD, one gate a call, --jobs=2, branch then master; (b) DMGUPLOAD and TREECRASH, each shard directly (--shard=0/3..2/3), each alone, branch then master, pushed after every shard; FAIL rows by check name (shards joined per side) in G.diff.txt; a SIGKILL/OOM is re-run alone. Every gate present on both sides. Out claude/ci-results-a0-175. To start it, deform-ws333-card (A0 REDS) was stopped 31 min into its call 4 (calls 1-3 written: 30 of 60 gates; FAIL so far FRAMES (Chinook-alike IDENTITY) and ARCHETYPES (Caravan, Archaeopteryx, LS4 circuits)); call 4 reruns after a0-175, then -master, then the bundle pair.
 - 14 Dec 04:15Z: A0 REDS for Deform, WS-333 re-based: deform-ws333-card STOPPED for good (its calls 4-6 not run; its push claude/ci-results-deform-ws333-card stands as it was: calls 1-3, 30 of 60 gates, a cross-check only) and deform-ws333-master DROPPED (never started). REPLACED by deform-ws333b-card (8bc7457b2, built f98272e19a41) and deform-ws333b-master (aa4c9e6d2): the 6 given calls exactly, 59 gates (no PROPCLEAR), every id checked present on both, no build, pushed after each call, every call run even when red, GATE and FAIL lines verbatim in summary.txt, a timer cut listed as CUT (not red). QUEUE PLACE: 1) a0-175 (A0 Assist, running: part (a) 9 of 9 PASS on both; DMGUPLOAD and TREECRASH shards alone now), 2) deform-ws333b-card, 3) deform-ws333b-master right after, 4) deform-bundle-cert, 5) deform-bundle-master, then deform-tw2-fix, mist3, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-8, pilot-needk-9. Out claude/ci-results-deform-ws333b-card and -master.
+- 14 Dec 04:45Z: Pilot: pilot-needk-8 and -9 DROPPED (the box flew them; never started here). In their place, last in the queue: pilot-needk-10c on claude/pilot-needk-cloud5 d2e553147 (built, no build step), the command exactly as given (FCAP=2400), the whole job stopped at its 90 min limit, every file under OUT (nk2_*.log, m173_*.log, TILE.log, DONE) pushed every 30 min and at the end, also on a cut (CUT.txt says when). Note: the script starts one process per plane, case and side (up to 48 here: 4 planes x 6 cases x 2 sides, fewer for dc3), 3 at a time, so at up to 2400 s each the 90 min limit will cut most of them.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
