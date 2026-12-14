@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 11:08Z
+# WORKER-2 status, 2026-12-14 11:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -59,6 +59,7 @@ QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built,
   then planes-ws335-c-m (1c521efd8 master): the same 57 gates, no STANCE
   (pl-mird-m2 DROPPED at Perf Lead's ask: wrong SHA)
   then pl-mird-m3 (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
+  then bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
@@ -68,6 +69,7 @@ QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built,
 | 1 | planes-ws335-c-m | 1c521efd8 |
 | 2 | pl-mird-m2 | 1c521efd8 |
 | 3 | pl-mird-m3 | 1c521efd8 |
+| 4 | bump1 | 9aa422d9d |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
