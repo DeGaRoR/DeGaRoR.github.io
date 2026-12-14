@@ -1,0 +1,6 @@
+job: props4 (World): 088d16364cb7989c2d631699b49182aecaafd1e9 (claude/town-props-w: the lots by plot, on their own band), built here uncommitted, in /workspace/wt-m133 (after props3 ended there)
+m_ = master 174fae8826506bac1d79633922597e83a0307069 (built 61a5b2c8d628) in /workspace/wtfix: m_cub reused from props3 PART 4, m_cessna reused from props1 PART 4 (the same master build, the same worktree)
+start: 2026-12-14T15:34:42Z
+nproc: 4
+node: v22.23.5
+sha: 088d16364cb7989c2d631699b49182aecaafd1e9

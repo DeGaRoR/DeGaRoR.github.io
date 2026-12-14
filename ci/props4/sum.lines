@@ -1,0 +1,6 @@
+props4 summary (worker-2)
+
+PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):
+  tools/flight_core.js (5192.1 KB), index.html (20825.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 07162a9093fb (490 named inputs), 2813 ms
+  BUILD EXIT 0
+  version.json: {"build":"07162a9093fb","date":"2026-12-14T15:34:45.775Z"}
