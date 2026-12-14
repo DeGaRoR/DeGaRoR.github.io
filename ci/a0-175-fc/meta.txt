@@ -1,3 +1,4 @@
 job: a0-175-fc (A0 Assist): claude/a0-cand-175a-built = fe6b237833f6b9928c7763ee494878a1eb9c5e72 (master aa4c9e6d2 + planes-fold-1, built, no build) vs master aa4c9e6d2beae12bb16cb12ef2baa08049e106a1 (hotfix 173, built); every run alone, the queue held
 1 FRAMECOST: node flyDiy/tools/_framecost_check.js --json <side>.json, then --compare master branch (the branch's tool)
 start: 2026-12-14T04:14:17Z
+end: 2026-12-14T04:35:10Z
