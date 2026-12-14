@@ -1,12 +1,118 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-14T23:13:20Z: W=$PWD; mkdir -p ci/mownk1; echo "step 1: $(git rev-parse --short=9 HEAD), mownk=0.25 -> g_025.json"; node /tmp/claude-0/s/347597138356/scratchpad/q/fcpatch.js flyDiy/tools/_framecost_check.js; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_QUERY='mownk=0.25' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/mownk1/g_025.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh mownk1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-14T23:17:26Z: W=$PWD; mkdir -p ci/mownk1; echo "step 2: $(git rev-parse --short=9 HEAD), mownk=0.1 -> g_010.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_QUERY='mownk=0.1' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/mownk1/g_010.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh mownk1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-14T23:21:53Z: W=$PWD; mkdir -p ci/mownk1; echo "step 3: $(git rev-parse --short=9 HEAD), mownk=0.25, preset current -> c_025.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_QUERY='mownk=0.25' FRAMECOST_GFX='{"preset":"current"}' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/mownk1/c_025.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh mownk1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-14T23:26:08Z: W=$PWD; mkdir -p ci/mownk1; echo "step 4: $(git rev-parse --short=9 HEAD), mownk=0.1, preset current -> c_010.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_QUERY='mownk=0.1' FRAMECOST_GFX='{"preset":"current"}' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/mownk1/c_010.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh mownk1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-14T23:30:24Z: W=$PWD; mkdir -p ci/mownk1; echo "step 5: $(git rev-parse --short=9 HEAD), mownk=1 -> g_100.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_QUERY='mownk=1' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/mownk1/g_100.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh mownk1 >/dev/null 2>&1; exit $e
+mownk1 (World rocks & ground, for A0 Integration): the cover ring's triangles at the Cessna's views with mownK, ddd4fe04f (claude/mown-k), no build. Each census: cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_QUERY='mownk=<K>' [FRAMECOST_GFX] node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > <file> (stdout to the file; stderr in run.log). The covertris1 fcpatch.js once (step 1), never committed.
 
-# parsed table (ID STATUS | first failing line)
+# steps and exits
+step 1: ddd4fe04f, mownk=0.25 -> g_025.json
+fcpatch ok
 === CMD exit=0 2026-12-14T23:17:26Z
+step 2: ad958a493, mownk=0.1 -> g_010.json
+(the patch is in)
 === CMD exit=0 2026-12-14T23:21:53Z
+step 3: 4d5e15e69, mownk=0.25, preset current -> c_025.json
+(the patch is in)
 === CMD exit=0 2026-12-14T23:26:08Z
+step 4: a1875b39f, mownk=0.1, preset current -> c_010.json
+(the patch is in)
 === CMD exit=0 2026-12-14T23:30:24Z
+step 5: 2a12eae56, mownk=1 -> g_100.json
+(the patch is in)
+=== CMD exit=0 2026-12-14T23:34:37Z
+
+## g_025.json
+health.gfx {"preset":"gamer","shadows":"full"}
+views.stand.tris.main 19195834   draws.main 1056
+views.taxi.tris.main 19153022   draws.main 1138
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  2530192
+  coverRing/k:cover:grass1  656656
+  coverRing/k:cover:-  81176
+  coverRing/k:cover:grass1 #inst  14924
+  coverRing/k:cover:- #inst  5093
+  coverRing/k:cover:Material #inst  1189
+detail.taxi.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  1217216
+  coverRing/k:cover:grass1  1086844
+  coverRing/k:cover:-  46408
+  coverRing/k:cover:grass1 #inst  24701
+  coverRing/k:cover:- #inst  4444
+  coverRing/k:cover:Material #inst  572
+
+## g_010.json
+health.gfx {"preset":"gamer","shadows":"full"}
+views.stand.tris.main 19138458   draws.main 1056
+views.taxi.tris.main 18519510   draws.main 1138
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  2530192
+  coverRing/k:cover:grass1  599280
+  coverRing/k:cover:-  81176
+  coverRing/k:cover:grass1 #inst  13620
+  coverRing/k:cover:- #inst  5093
+  coverRing/k:cover:Material #inst  1189
+detail.taxi.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  1217216
+  coverRing/k:cover:grass1  453332
+  coverRing/k:cover:-  46408
+  coverRing/k:cover:grass1 #inst  10303
+  coverRing/k:cover:- #inst  4444
+  coverRing/k:cover:Material #inst  572
+
+## c_025.json
+health.gfx {"preset":"current","shadows":"near"}
+views.stand.tris.main 12450425   draws.main 1058
+views.taxi.tris.main 14676778   draws.main 1148
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  285152
+  coverRing/k:cover:grass1  51216
+  coverRing/k:cover:-  37448
+  coverRing/k:cover:- #inst  1792
+  coverRing/k:cover:grass1 #inst  1164
+  coverRing/k:cover:Material #inst  134
+detail.taxi.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  527744
+  coverRing/k:cover:grass1  166100
+  coverRing/k:cover:-  16932
+  coverRing/k:cover:grass1 #inst  3775
+  coverRing/k:cover:- #inst  1117
+  coverRing/k:cover:Material #inst  248
+
+## c_010.json
+health.gfx {"preset":"current","shadows":"near"}
+views.stand.tris.main 12440085   draws.main 1058
+views.taxi.tris.main 14581342   draws.main 1147
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  285152
+  coverRing/k:cover:grass1  40876
+  coverRing/k:cover:-  37448
+  coverRing/k:cover:- #inst  1792
+  coverRing/k:cover:grass1 #inst  929
+  coverRing/k:cover:Material #inst  134
+detail.taxi.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  527744
+  coverRing/k:cover:grass1  70664
+  coverRing/k:cover:-  16932
+  coverRing/k:cover:grass1 #inst  1606
+  coverRing/k:cover:- #inst  1117
+  coverRing/k:cover:Material #inst  248
+
+## g_100.json
+health.gfx {"preset":"gamer","shadows":"full"}
+views.stand.tris.main 19508058   draws.main 1056
+views.taxi.tris.main 22360094   draws.main 1138
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  2530192
+  coverRing/k:cover:grass1  968880
+  coverRing/k:cover:-  81176
+  coverRing/k:cover:grass1 #inst  22020
+  coverRing/k:cover:- #inst  5093
+  coverRing/k:cover:Material #inst  1189
+detail.taxi.tris, keys starting with coverRing (6):
+  coverRing/k:cover:grass1  4293916
+  coverRing/k:cover:Material  1217216
+  coverRing/k:cover:grass1 #inst  97589
+  coverRing/k:cover:-  46408
+  coverRing/k:cover:- #inst  4444
+  coverRing/k:cover:Material #inst  572
+
+# the control: g_100 (mownk=1) against covertris1's m_gamer (174fae882), the same fields
+EQUAL: every field above is the same in g_100.json and covertris1 m_gamer.json
+
+FINISHED
