@@ -55,3 +55,4 @@ GATE RWYKIT: FAIL (1 of 53)
 GATE RWYLIGHTS: FAIL (2 of 165)
 GATE PAVEMENT: FAIL
 GATE STRIPGROUND: PASS
+##### batch d: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=DRIVE-TRIP,TOW,TRAILER,VEHICLE,CARS (16:44:11)
