@@ -1,0 +1,56 @@
+deform-bundle-browser (6f02cc384) vs deform-bundle-browser-master (6e0c0643f), Chromium 158.0.8127.88, WORKER-2 2026-12-14T09:39:54Z
+
+verdicts (bundle | master):
+DMGCERTCOST PASS   328.6 s	DMGCERTCOST PASS   375.1 s
+DMGGLASS  PASS   110.6 s	DMGGLASS  PASS   130.9 s
+DMGDETERMINISM FAIL  1456.5 s	DMGDETERMINISM FAIL  1321.4 s
+CARDS     PASS     2.0 s	CARDS     PASS     2.1 s
+
+DMGDETERMINISM: 19 FAIL rows on both (18 cases page hash != node hash, plus the core's Math row - the same Math counts on both). Neither side ETIMEDOUT this time.
+FAIL rows that differ, hashes masked as H (< bundle, > master):
+<   FAIL  cub/trunk0/on: Chromium 158.0.8127.88 H (105 broken, 26878.1 J) - node H (104)
+<   FAIL  cub/trunk25/on: Chromium 158.0.8127.88 H (54 broken, 13767.5 J) - node H (54)
+>   FAIL  cub/trunk0/on: Chromium 158.0.8127.88 H (105 broken, 26867.6 J) - node H (104)
+>   FAIL  cub/trunk25/on: Chromium 158.0.8127.88 H (54 broken, 13775.6 J) - node H (54)
+<   FAIL  jodel/noseover/on: Chromium 158.0.8127.88 H (17 broken, 730.7 J) - node H (17)
+<   FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 H (145 broken, 18639.9 J) - node H (146)
+<   FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 H (64 broken, 3781.7 J) - node H (64)
+>   FAIL  jodel/noseover/on: Chromium 158.0.8127.88 H (17 broken, 721.6 J) - node H (17)
+>   FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 H (137 broken, 12196.7 J) - node H (137)
+>   FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 H (59 broken, 4518.4 J) - node H (59)
+<   FAIL  metal/noseover/on: Chromium 158.0.8127.88 H (15 broken, 3450.1 J) - node H (15)
+<   FAIL  metal/trunk0/on: Chromium 158.0.8127.88 H (112 broken, 43743.8 J) - node H (112)
+<   FAIL  metal/trunk25/on: Chromium 158.0.8127.88 H (40 broken, 20222.0 J) - node H (40)
+>   FAIL  metal/noseover/on: Chromium 158.0.8127.88 H (15 broken, 3531.2 J) - node H (15)
+>   FAIL  metal/trunk0/on: Chromium 158.0.8127.88 H (117 broken, 39093.1 J) - node H (117)
+>   FAIL  metal/trunk25/on: Chromium 158.0.8127.88 H (35 broken, 19407.9 J) - node H (35)
+
+page vs node broken-count mismatches: bundle cub/trunk0/on 105 vs 104, jodel/trunk0/on 145 vs 146; master cub/trunk0/on 105 vs 104 (jodel/trunk0/on 137 vs 137).
+
+DMGCERTCOST ok rows that differ, numbers kept (< bundle, > master):
+<   ok   1. 9.9 s in node (ceiling 18 s; the uncut 11.9 s; the target ~5 s: 4.9 s over) - static 0.8, settle 1.1, drop 0.5, dropLevel 0.4, dropOne 0.4, drop473 0.4, taxiRough 4.3, ground 0.2, flown 0.6, flownElev 0.5, flownRud 0.3, flownElevF 0.5
+<   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: cv, phys, spec, fp)): equal to the bit
+>   ok   1. 9.3 s in node (ceiling 18 s; the uncut 14.6 s; the target ~5 s: 4.3 s over) - static 1.0, settle 1.2, drop 0.4, dropLevel 0.2, dropOne 0.2, drop473 0.2, taxiRough 4.0, ground 0.2, flown 0.5, flownElev 0.5, flownRud 0.3, flownElevF 0.5
+>   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+<   ok   1. 17.1 s in node (ceiling 32 s; the uncut 24.3 s; the target ~5 s: 12.1 s over) - static 1.1, settle 2.0, drop 0.7, dropLevel 0.6, dropOne 0.7, drop473 0.5, taxiRough 7.8, ground 0.1, flown 0.8, flownElev 1.2, flownRud 0.5, flownElevF 1.0
+<   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: cv, phys, spec, fp)): equal to the bit
+>   ok   1. 18.1 s in node (ceiling 32 s; the uncut 29.1 s; the target ~5 s: 13.1 s over) - static 1.3, settle 2.0, drop 0.7, dropLevel 0.5, dropOne 0.5, drop473 0.5, taxiRough 8.3, ground 0.3, flown 1.2, flownElev 1.2, flownRud 0.6, flownElevF 1.0
+>   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+<   ok   1. 22.0 s in node (ceiling 30 s; the uncut 31.6 s; the target ~5 s: 17.0 s over) - static 1.3, settle 2.1, drop 0.9, dropNoseUp 0.6, dropOne 0.7, drop473 0.6, taxiRough 9.8, ground 0.4, flown 1.4, flownElev 1.9, flownRud 0.8, flownElevF 1.7
+<   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: cv, phys, spec, fp)): equal to the bit
+>   ok   1. 23.1 s in node (ceiling 30 s; the uncut 31.1 s; the target ~5 s: 18.1 s over) - static 1.8, settle 2.7, drop 1.0, dropNoseUp 0.8, dropOne 0.5, drop473 0.5, taxiRough 10.5, ground 0.5, flown 1.4, flownElev 1.5, flownRud 0.6, flownElevF 1.2
+>   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+<   ok   1. 34.2 s in node (ceiling 42 s; the uncut 52.8 s; the target ~5 s: 29.2 s over) - static 1.8, settle 6.3, drop 2.5, bow 1.4, dropStep 2.1, dropOne 1.9, dropDriftR 1.9, dropDriftL 1.6, drop473 1.6, wWeave 5.3, ground 0.3, flown 1.4, flownElev 2.3, flownRud 1.3, flownElevF 2.3
+<   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: cv, phys, spec, fp)): equal to the bit
+>   ok   1. 35.0 s in node (ceiling 42 s; the uncut 62.2 s; the target ~5 s: 30.0 s over) - static 1.8, settle 4.8, drop 2.5, bow 1.3, dropStep 1.8, dropOne 2.1, dropDriftR 2.5, dropDriftL 2.3, drop473 2.5, wWeave 6.7, ground 0.3, flown 1.3, flownElev 1.8, flownRud 0.9, flownElevF 2.3
+>   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+<   ok   1. 19.7 s in node (ceiling 48 s; the uncut 31.6 s; the target ~5 s: 14.7 s over) - static 2.4, settle 3.1, drop 1.4, bow 1.0, dropStep 1.2, dropOne 1.1, dropDriftR 1.1, dropDriftL 1.0, drop473 0.9, wWeave 3.2, ground 0.3, flown 0.9, flownElev 0.9, flownRud 0.5, flownElevF 0.9
+<   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: cv, phys, spec, fp)): equal to the bit
+>   ok   1. 23.1 s in node (ceiling 48 s; the uncut 34.6 s; the target ~5 s: 18.1 s over) - static 2.2, settle 3.6, drop 1.8, bow 0.8, dropStep 1.0, dropOne 1.1, dropDriftR 1.5, dropDriftL 1.3, drop473 1.2, wWeave 3.7, ground 0.3, flown 1.3, flownElev 1.5, flownRud 0.7, flownElevF 1.0
+>   ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+<   ok   1. 50.3 s in node (ceiling 70 s; the uncut 83.4 s; the target ~5 s: 45.3 s over) - static 6.3, settle 6.3, drop 2.9, bow 1.8, dropStep 2.9, dropOne 2.7, dropDriftR 2.7, dropDriftL 2.7, drop473 2.7, wWeave 7.9, ground 1.3, flown 2.8, flownElev 3.3, flownRud 1.4, flownElevF 2.6
+>   ok   1. 66.7 s in node (ceiling 70 s; the uncut 97.8 s; the target ~5 s: 61.7 s over) - static 8.5, settle 8.4, drop 3.1, bow 2.5, dropStep 3.8, dropOne 3.0, dropDriftR 2.9, dropDriftL 4.2, drop473 4.1, wWeave 9.2, ground 2.7, flown 4.0, flownElev 4.2, flownRud 2.3, flownElevF 3.8
+<   ok   page 1: a miss, the worker computed it in 8.1 s and the page kept it
+>   ok   page 1: a miss, the worker computed it in 10.0 s and the page kept it
+<   ok   page 2: read from the store and stamped in 7.9 ms (< 50), the same envelope
+>   ok   page 2: read from the store and stamped in 5.0 ms (< 50), the same envelope
