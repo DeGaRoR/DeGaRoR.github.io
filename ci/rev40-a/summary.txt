@@ -54,6 +54,14 @@ GATE PAVEMENT: FAIL
 GATE STRIPGROUND: PASS
 ##### batch c exit 1 (16:44:05)
 
+== step 2 batch d) --only=DRIVE-TRIP,TOW,TRAILER,VEHICLE,CARS
+GATE VEHICLE: PASS
+GATE DRIVE-TRIP: PASS
+GATE TOW: FAIL
+GATE TRAILER: PASS
+GATE CARS: PASS
+##### batch d exit 1 (17:17:01)
+
 cuts:
 /workspace/wt-rev40-a/ci/rev40-a/step2_c.log:298:[spawn error] ETIMEDOUT after 1800000 ms
 /workspace/wt-rev40-a/ci/rev40-a/step2_c.log:299:(exit code null)
@@ -71,3 +79,4 @@ FAIL rows (in full):
 [c] FAIL   jolene w8: the strip keeps its lights (20 of 28, 0 flush) - 20 of 28
 [c]   FAIL   jolene w24: the strip keeps its lights (15 of 22, 1 flush) - 15 of 22
 [c] FAIL no shipped strip moves: no fixture carries rutBand / bareSide (CARRIED: island_jolene.json, scenery_user_jolene_afb41.json); all 33 Jolene runways (28 soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0 - MOVED: w11 (recipe)
+[d] FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
