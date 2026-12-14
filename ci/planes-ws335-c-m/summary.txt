@@ -1,0 +1,110 @@
+AIDS PASS
+ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null
+    GATE ARCHETYPES: PASS
+    GATE ARCHETYPES: PASS
+    FAIL   Caravan-alike: the circuit completes — null
+    FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+    FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+    GATE ARCHETYPES: FAIL (3)
+    FAIL   LS4-alike: the circuit completes — capsized
+    GATE ARCHETYPES: FAIL (1)
+BATTPLACE PASS
+BUGBATCH PASS
+COOL PASS
+DASH PASS
+DEFAULT PASS
+DESIGN PASS
+DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    GATE DESIGNCHECK: FAIL
+DESIGNSIM FAIL  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+    FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s)
+    FAIL   mosquito_3: predicted spiral root -0.0466 /s, flown 0.0177 /s (bank doubling stable vs 39.2 s)
+    GATE DESIGNSIM: FAIL
+DMGINST PASS
+ENGCONFIG FAIL  FAIL  quad level: never wings-level on the downwind
+    FAIL  quad level: never wings-level on the downwind
+    FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+    FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+    FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+    FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+    GATE ENGCONFIG: FAIL
+ENGDRAWN PASS
+ENGINELESS PASS
+FIN PASS
+FRAMES FAIL  FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+    FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+    GATE FRAMES: FAIL (1)
+GAMEPREM PASS
+GEAR PASS
+GLIDE PASS
+HANDLE PASS
+HITBOX PASS
+HUB PASS
+HULL PASS
+INTERIORCUT PASS
+LEAVES PASS
+LIGHTWING PASS
+MONOWHEEL PASS
+NACELLE PASS
+NACLAG PASS
+NEWPLANE PASS
+PARKED NO VERDICT  no GATE line (0 of 1 shard verdicts)
+PETRELTRIM PASS
+PILLAR PASS
+PLANELISTS PASS
+PROCURE PASS
+RETRACT PASS
+RODROW PASS
+ROLLANIM PASS
+SAILPLANE PASS
+SEATS PASS
+SLOPE FAIL  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+    FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+    FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+    FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+    GATE SLOPE: FAIL (3)
+SPECFIX PASS
+STOL PASS
+SUBSTEP PASS
+TAKEOFF FAIL  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+    GATE TAKEOFF: FAIL
+TANKMOUNT PASS
+TAXICLEAR FAIL  FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    GATE TAXICLEAR: FAIL (2)
+    FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+    GATE TAXICLEAR: FAIL (1)
+    GATE TAXICLEAR: PASS
+    GATE TAXICLEAR: PASS
+TECH PASS
+TOW FAIL  FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (complete
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+    GATE TOW: FAIL
+    GATE TOW: PASS
+    GATE TOW: PASS
+TRAILER PASS
+ULTRALIGHT PASS
+UNIFY FAIL  FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    GATE UNIFY: FAIL
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    GATE UNIFY: FAIL
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+    GATE UNIFY: FAIL
+WATERTANK PASS
+WEIGHT PASS
+WINCH PASS
+WINGFLEX FAIL  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+    FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+    GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+    GATE WINGFLEX: FAIL (1)
+WIRES PASS
