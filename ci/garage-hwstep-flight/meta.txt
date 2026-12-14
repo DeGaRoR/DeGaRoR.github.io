@@ -1,0 +1,10 @@
+job: garage-hwstep-flight
+ref: 0d741c68e2bda7f7cdc181aea86b7b83caf25a66
+sha: 0d741c68e2bda7f7cdc181aea86b7b83caf25a66
+start: 2026-12-14T22:47:15Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy; node tools/run_gates.js --only=HWCOV,GFX,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE --jobs=2
+  bash /tmp/claude-0/s/227682572163/scratchpad/hwstep_master.sh
