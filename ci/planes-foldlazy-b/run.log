@@ -687,3 +687,6 @@ PASS shadows off: no fold built at the roll-out - 0 fold meshes; {"from":0,"to":
 PASS shadows off: the fold waits - {"from":0,"to":0,"verts":0,"waiting":true}
 PASS shadows turned on: the fold built - 2 fold meshes, 547842 verts; {"from":79,"to":2,"verts":547842,"skip":{"depth":1,"written":43,"hidden":1,"alone":1}}
 FOLDLAZY: all PASS
+graphics: preset gamer, shadows full
+PASS shadows full: the fold built at the roll-out - 2 fold meshes, 547842 verts; {"from":79,"to":2,"verts":547842,"skip":{"depth":1,"written":43,"hidden":1,"alone":1}}
+FOLDLAZY: all PASS
