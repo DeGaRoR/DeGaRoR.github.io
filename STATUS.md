@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-14 04:03Z
+# WORKER-2 status, 2026-12-14 04:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **reds-28b-uismoke**, started 03:48Z
 - **a0-175-fc**, started 04:03Z: waiting for the queue's running job (reds-28b-uismoke) to end: 2026-12-14T04:03:51Z
 
 ## Waiting beside the queue (side worktrees)
@@ -53,8 +52,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | q_129_reds-28b-uismoke.sh_29tc2.sh | 8473d7164 |
-| 2 | deform-ws333-cards-card | 76b7d9967 |
+| 1 | deform-ws333-cards-card | 76b7d9967 |
+| 2 | q_129_reds-28b-uismoke.sh_29tc2.sh | 8473d7164 |
 | 3 | deform-ws333-cards-master | 35a52146d |
 | 4 | deform-bundle-browser | e423a2e02 |
 | 5 | deform-bundle-browser-master | 16d298b1b |
@@ -62,6 +61,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-28b-uismoke | 04:13 | end | COMMITHYGIENE PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root) |
 | pilot-needk-6c | 03:48 | end |  |
 | pilot-needk-6b | 02:43 | end |  |
 | deform-bundle-keys | 01:46 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it at all (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
