@@ -3296,6 +3296,26 @@
                         pending: [], lastF: null, mats: new Map() };
   const shadowFoldOff = () => typeof window !== 'undefined' && (window.FLYDIY_PLANE_FOLD === 0 ||
     /[?&]planefold=0(?:&|$)/.test((window.location && window.location.search) || ''));
+  // WS-337 (* Planes, Perf Lead via A0 14 Dec): LAZY WHEN THE SHADOWS ROW IS OFF. Phone and Laptop run the row 'off': the
+  // fold was built, held and uploaded all the same (Cub 12.4 MiB, Cessna 19.9 MiB, CPU and GPU) and never drawn. Now the
+  // roll-out asks shadowFoldWant: the row on, it builds as before; off, the model waits (SHADOW_FOLD.wait) and the
+  // graphics row's apply wakes it the moment shadows turn on (gfx_settings: window.FLYDIY_SHADOW_FOLD_WAKE) - built then
+  // from the aeroplane as it stands (a part hidden or gone by then is skipped, as at a roll-out)
+  const shadowsWanted = () => { try { const G = window.GFX && window.GFX.get && window.GFX.get(); return !(G && G.shadows === 'off'); } catch (e) { return true; } };
+  function shadowFoldWant(mdl) {
+    if (!mdl) return null;
+    if (shadowsWanted()) { SHADOW_FOLD.wait = null; return shadowFoldBuild(mdl); }
+    SHADOW_FOLD.wait = mdl;
+    if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: 0, to: 0, verts: 0, waiting: true };
+    return null;
+  }
+  if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD_WAKE = () => {
+    const m = SHADOW_FOLD.wait;
+    if (!m || !shadowsWanted()) return;
+    SHADOW_FOLD.wait = null;
+    if (m !== model || m.fbBuilt) return;   // another aeroplane since, or one on the flown bake (its own fold)
+    try { shadowFoldBuild(m); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
+  };
   function shadowFoldBuild(mdl) {
     if (!mdl || !mdl.grp || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton || !THREE.BufferGeometry || !THREE.Sphere) return null;
     if (mdl.shadowFold) return mdl.shadowFold;
@@ -17067,7 +17087,8 @@
     if (window.FLOWN_BAKE && FLOWN_BAKE.withKept) FLOWN_BAKE.withKept(crumbs); else crumbs();
     // PLANE-FOLD A: the casters left after the crumb rule, folded into a handful of shadow draws (shadowFoldBuild)
     // (read buildModel's own answer, model.fbBuilt - never FLOWN_BAKE.forPayload again: that call empties the bake's folds list, GATE DMGUPLOAD)
-    try { if (model && !model.fbBuilt) shadowFoldBuild(model); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
+    // (WS-337: shadowFoldWant - built now with the shadows row on, else when the row turns on)
+    try { if (model && !model.fbBuilt) shadowFoldWant(model); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
     setExp(WORLD_EXPOSURE);
     // THE AEROPLANE FLEW OUT STILL REFLECTING THE SHED (user: "the planes look
     // really washed out when they get out of the garage and into the world").

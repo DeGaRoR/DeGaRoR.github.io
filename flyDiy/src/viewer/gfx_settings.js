@@ -656,6 +656,8 @@
       // G1975: the trees under their own shadows - the impostors' match and the near trees' lift (render_world treeShadowed)
       if (world.treeShadowed) world.treeShadowed(!!sh.on && sh.world !== false);
       applied.shadows = S.shadows;
+      // WS-337: the aeroplane's shadow fold waits while the row is off (app.js shadowFoldWant): build it now
+      if (sh.on && typeof W.FLYDIY_SHADOW_FOLD_WAKE === 'function') { try { W.FLYDIY_SHADOW_FOLD_WAKE(); } catch (e) {} }
     }
     if (rig && applied.canopy !== S.canopy) { rig.set({ floor: S.canopy === 'on' ? 0.30 : 1.0 }); applied.canopy = S.canopy; }
     // the sky's own switches (S7): the glare's two halves and the mist
