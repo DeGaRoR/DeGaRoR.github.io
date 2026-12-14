@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 08:42Z
+# WORKER-2 status, 2026-12-14 08:43Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -56,7 +56,7 @@ QUEUE ORDER (08:38Z): [running] deform-bundle-browser (6f02cc384)
   4. deform-bundle-browser-master (6e0c0643f)
   5. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
   6. planes-ws332-shots (Planes): plane_shot.js stills, 8 builds, q,s,part:tail (else close:150/15/2.5), master 6e0c0643f then 890aee2c8
-BESIDE THE QUEUE: [running since 08:28Z] deform-bundle-keys2 (A0 REDS): cert_keys_run.sh 6e0c0643f bundle=6f02cc384 in /workspace/ck (sparse shared clone, cone flyDiy/, 0bbf58d32)
+- deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -69,7 +69,7 @@ BESIDE THE QUEUE: [running since 08:28Z] deform-bundle-keys2 (A0 REDS): cert_key
 | job | ended | how | summary |
 |---|---|---|---|
 | deform-ws333b-cards-master | 08:37 | end | CARDS PASS; GATE and FAIL lines, verbatim:; GATE CARDS: PASS |
-| deform-bundle-keys2 | 08:42 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines: |
+| deform-bundle-keys2 | 08:42 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
 | deform-ws333b-cards-card | 08:36 | end |  |
 | deform-bundle-browser-master 07:37:01 |  | stopped |  |
 | deform-bundle-browser 07:37:01 |  | stopped |  |
