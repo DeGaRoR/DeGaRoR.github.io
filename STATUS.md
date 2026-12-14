@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 16:18Z
+# WORKER-2 status, 2026-12-14 16:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -59,7 +59,7 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 DONE 16:09Z planes-ws335-c-m (3d9262309) (1c521efd8 master): the same 57 gates, no STANCE [OOM at 13:49:41Z killed its PARKED (7.8 GB) beside props2 census: PARKED = ENV, re-run alone after it (parked.sh, wt-b2)]; compare with c-b: branch-only reds HITBOX (jodel spec shape cost) and ROLLANIM (G1115 64.1 B/frame vs bound 64); all other reds the same rows on both
   (pl-mird-m2 DROPPED at Perf Lead's ask: wrong SHA)
 NO VERDICT 16:09Z pl-mird-m3 (ccb262f47): run_gates refused the list, MIRROWN is not a gate at 1c521efd8 (it comes with f08e1053a, not on master); waiting for a ref or a list from Perf Lead — (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
-NEXT (World, A0 priority, props ready waits on it): props5 0540a7b09 in wt-m133: bump1 is paused after its CMD 2/6 (STRIPWORKER) while props5 builds, runs CITYHOST,TOWNKIT,PREMISES,GFX,WORLDRENDER,BUILT,COMMITHYGIENE (+F3) and census p_A vs props4 p_0; then bump1 resumes; then parked-rerun2 (PARKED alone, its own slot)
+DONE 16:31Z props5 (claude/ci-results-props5): build 30dc0b0653c0; 7 gates PASS (F3: away now 4214/14422 and 11042/28061 lots); p_A tris.main 27174321, the same as props4; bump1 resumed 16:31Z at CMD 3/6
 QUEUE ORDER (16:10Z): [running since 16:09Z] bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
   then pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
   then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
@@ -84,6 +84,7 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| props5 | 16:31 | end | props5 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 the one Metlakatla census on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1); compared against props4's p_0.json (088d16364):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 310 s, OOM kills during it: 0; FINISHED 2026-12-14T16:31:37Z |
 | parked-rerun | 16:17 | end |  |
 | pl-mird-m3 | 16:09 | end |  |
 | props4 | 16:04 | end | props4 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, one at a time; A first, as asked):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 362 s, OOM kills during it: 0; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 373 s, OOM kills during it: 0; PART 4 |
