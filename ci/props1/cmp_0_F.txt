@@ -1,0 +1,35 @@
+  cub stand (a -> b, what moved)
+  cub taxi (a -> b, what moved)
+    taxi/gl.useProgram                                  205        202  down
+  cub metlakatla (a -> b, what moved)
+    metlakatla/draws.main                            1153.5     1137.5  down
+    metlakatla/draws.shadow                             288        282  down
+    metlakatla/draws.total                           1458.5     1436.5  down
+    metlakatla/gl.bindVertexArray                      1433       1411  down
+    metlakatla/gl.uniform2f                             174        170  down
+    metlakatla/gl.useProgram                          291.5      287.5  down
+    metlakatla/tris.main                           46969824   24193998  down
+    metlakatla/tris.shadow                         10020988  8577721.5  down
+  cub craftsh (a -> b, what moved)
+  cub boot (a -> b, what moved)
+  cub KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23646376,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23646376,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":580,"bytes":98313699,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 1164
+  cub texture upload MiB by step (a -> b): total 1316.7 -> 1316.7
+  cub crew at the stand (a -> b): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)  ->  1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  cub memory after rollout (MiB, a -> b): heapUsed 951.9 -> 954.5, arrayBuffers 3407.2 -> 3406.8, external 3474.2 -> 3473.9, rss 5053.7 -> 5090.9
+  cub memory after end (MiB, a -> b): heapUsed 1190.8 -> 1202.9, arrayBuffers 3695.7 -> 3695.8, external 3762.8 -> 3762.9, rss 5513.8 -> 5487.3
+  cub the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              258        258  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               153        153  
+    craft.stand/meshes                                  286        286  
+    craft.stand/programs                                 17         17  
+    craft.stand/skinnedDraws                              1          1  
+  cub the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               258        258  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                153        153  
+    craft.taxi/meshes                                   286        286  
+    craft.taxi/programs                                  17         17  
+    craft.taxi/skinnedDraws                               1          1  
