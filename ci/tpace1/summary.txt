@@ -120,3 +120,9 @@ every FAIL line (gate: line):
   TPACE-MASTER worktree /workspace/wt-m133 at 9b0a1e2f1, clean: 0 changes
   TPACE-MASTER FRAMECOST run_gates exit 1: GATE FRAMECOST: FAIL (18) -> framecost_master.log
   TPACE-CMP 0 rows differ -> cmp_framecost.txt
+
+worker-2 notes (20:28Z):
+  RWYTREES = NO VERDICT (cut), not red: run_gates' own 1800 s spawn limit cut it ("[spawn error] ETIMEDOUT after 1800000 ms", exit code null);
+  every row it printed was ok (7 today / map / mapx, ending with the 13/31 and 02/20 forest row). It has no FAIL row. The other 12 PART 2 gates PASS.
+  FRAMECOST: FAIL (18) on this ref and FAIL (18) on master 9b0a1e2f1 (bare), the same 18 rows word for word, and all 339 per-row values
+  identical on both sides (cmp_framecost.txt lists no differing row). The census (fixed frames) shows no change from the time-paced tree fill.
