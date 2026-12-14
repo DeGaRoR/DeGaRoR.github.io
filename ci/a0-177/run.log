@@ -1,1 +1,3 @@
 === CMD 2026-12-14T11:12:51Z: source /tmp/claude-0/s/347597138356/scratchpad/q/r0_a0-177.lib.sh; side /workspace/wt-a0177-master 1c521efd87f8b1062c26ba3aab41807ec09cd029; run 1_master_WORLDRENDER /workspace/wt-a0177-master WORLDRENDER
+=== CMD exit=0 2026-12-14T11:13:15Z
+=== CMD 2026-12-14T11:13:15Z: source /tmp/claude-0/s/347597138356/scratchpad/q/r0_a0-177.lib.sh; side /workspace/wt-a0177-fix ca636a1a80e35d2f8ffed9345e36cc3816d05f27; run 2_fix_WORLDRENDER /workspace/wt-a0177-fix WORLDRENDER
