@@ -1,0 +1,8 @@
+pl-mirdon-1 on 3383d3e80: CANCELLED at 13:10Z on Perf Lead's word (superseded by pl-mirdon-2). Partial: build.js ran, then the gates up to the cancel. Verdicts from GATE lines only; the gates not listed below have NO VERDICT (never ran or cut by the cancel).
+
+GATE UISMOKE: FAIL
+GATE GFX: PASS
+GATE FRAMECOST: FAIL (18)
+GATE LAKEBED: PASS
+GATE REFLOCK: PASS
+GATE COMMITHYGIENE: PASS
