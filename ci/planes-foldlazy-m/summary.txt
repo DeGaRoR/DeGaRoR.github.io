@@ -1,0 +1,8 @@
+FRAMECOST NO VERDICT (no GATE line in log: still running)
+DMGUPLOAD NO VERDICT (no GATE line in log: still running)
+DMGINST NO VERDICT (no GATE line in log: still running)
+ROLLANIM NO VERDICT (no GATE line in log: still running)
+PARKED NO VERDICT (no GATE line in log: still running)
+TAXICLEAR NO VERDICT (no GATE line in log: still running)
+DEFAULT NO VERDICT (no GATE line in log: still running)
+NEWPLANE NO VERDICT (no GATE line in log: still running)
