@@ -1,0 +1,435 @@
+##### chunk 1/6: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGCONFIG,ENGDRAWN,ENGINELESS (08:36:11)
+[run_gates] 0/13 jobs done · running BATTPLACE 30 s, ARCHETYPES/0 30 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 60 s, ARCHETYPES/1 25 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 90 s, ARCHETYPES/1 55 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 120 s, ARCHETYPES/1 85 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 150 s, ARCHETYPES/1 115 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 180 s, ARCHETYPES/1 145 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 210 s, ARCHETYPES/1 175 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 240 s, ARCHETYPES/1 205 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 270 s, ARCHETYPES/1 235 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 300 s, ARCHETYPES/1 265 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 330 s, ARCHETYPES/1 295 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 360 s, ARCHETYPES/1 325 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 390 s, ARCHETYPES/1 355 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 420 s, ARCHETYPES/1 385 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 450 s, ARCHETYPES/1 415 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 480 s, ARCHETYPES/1 445 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 510 s, ARCHETYPES/1 475 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 541 s, ARCHETYPES/1 506 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 571 s, ARCHETYPES/1 536 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 601 s, ARCHETYPES/1 566 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 631 s, ARCHETYPES/1 596 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 661 s, ARCHETYPES/1 626 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 691 s, ARCHETYPES/1 656 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 721 s, ARCHETYPES/1 686 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 751 s, ARCHETYPES/1 716 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 781 s, ARCHETYPES/1 746 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 811 s, ARCHETYPES/1 776 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 841 s, ARCHETYPES/1 806 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 871 s, ARCHETYPES/1 836 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 901 s, ARCHETYPES/1 866 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 931 s, ARCHETYPES/1 896 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 961 s, ARCHETYPES/1 926 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 991 s, ARCHETYPES/1 956 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1021 s, ARCHETYPES/1 986 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1051 s, ARCHETYPES/1 1016 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1081 s, ARCHETYPES/1 1046 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1111 s, ARCHETYPES/1 1076 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1141 s, ARCHETYPES/1 1106 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1171 s, ARCHETYPES/1 1136 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1201 s, ARCHETYPES/1 1166 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1231 s, ARCHETYPES/1 1196 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1261 s, ARCHETYPES/1 1226 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1291 s, ARCHETYPES/1 1256 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1321 s, ARCHETYPES/1 1286 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1351 s, ARCHETYPES/1 1316 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1381 s, ARCHETYPES/1 1346 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1411 s, ARCHETYPES/1 1376 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1441 s, ARCHETYPES/1 1406 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1471 s, ARCHETYPES/1 1436 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1501 s, ARCHETYPES/1 1466 s
+[run_gates] 1/13 jobs done · running ARCHETYPES/0 1531 s, ARCHETYPES/1 1496 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1526 s, ARCHETYPES/2 18 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1556 s, ARCHETYPES/2 48 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1586 s, ARCHETYPES/2 78 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1617 s, ARCHETYPES/2 108 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1647 s, ARCHETYPES/2 138 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1677 s, ARCHETYPES/2 168 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1707 s, ARCHETYPES/2 198 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1737 s, ARCHETYPES/2 228 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1767 s, ARCHETYPES/2 258 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1797 s, ARCHETYPES/2 288 s
+[run_gates] 2/13 jobs done · running ARCHETYPES/1 1827 s, ARCHETYPES/2 318 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 348 s, ARCHETYPES/3 7 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 378 s, ARCHETYPES/3 37 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 408 s, ARCHETYPES/3 67 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 439 s, ARCHETYPES/3 97 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 469 s, ARCHETYPES/3 127 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 499 s, ARCHETYPES/3 157 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 529 s, ARCHETYPES/3 187 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 559 s, ARCHETYPES/3 217 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 589 s, ARCHETYPES/3 247 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 619 s, ARCHETYPES/3 277 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 649 s, ARCHETYPES/3 308 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 679 s, ARCHETYPES/3 338 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 709 s, ARCHETYPES/3 368 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 739 s, ARCHETYPES/3 398 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 769 s, ARCHETYPES/3 428 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 799 s, ARCHETYPES/3 458 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 829 s, ARCHETYPES/3 488 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 859 s, ARCHETYPES/3 518 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 889 s, ARCHETYPES/3 548 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 919 s, ARCHETYPES/3 578 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 949 s, ARCHETYPES/3 608 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 979 s, ARCHETYPES/3 638 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1009 s, ARCHETYPES/3 668 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1039 s, ARCHETYPES/3 698 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1069 s, ARCHETYPES/3 728 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1099 s, ARCHETYPES/3 758 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1129 s, ARCHETYPES/3 788 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1159 s, ARCHETYPES/3 818 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1189 s, ARCHETYPES/3 848 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1219 s, ARCHETYPES/3 878 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1249 s, ARCHETYPES/3 908 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1279 s, ARCHETYPES/3 938 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1309 s, ARCHETYPES/3 968 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1339 s, ARCHETYPES/3 998 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1369 s, ARCHETYPES/3 1028 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1399 s, ARCHETYPES/3 1058 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1429 s, ARCHETYPES/3 1088 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1459 s, ARCHETYPES/3 1118 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1489 s, ARCHETYPES/3 1148 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1520 s, ARCHETYPES/3 1178 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1550 s, ARCHETYPES/3 1208 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1580 s, ARCHETYPES/3 1238 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1610 s, ARCHETYPES/3 1268 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1640 s, ARCHETYPES/3 1298 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1670 s, ARCHETYPES/3 1328 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1700 s, ARCHETYPES/3 1358 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1730 s, ARCHETYPES/3 1389 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1760 s, ARCHETYPES/3 1419 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1790 s, ARCHETYPES/3 1449 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1820 s, ARCHETYPES/3 1479 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1850 s, ARCHETYPES/3 1509 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1880 s, ARCHETYPES/3 1539 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1910 s, ARCHETYPES/3 1569 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1940 s, ARCHETYPES/3 1599 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 1970 s, ARCHETYPES/3 1629 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2000 s, ARCHETYPES/3 1659 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2030 s, ARCHETYPES/3 1689 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2060 s, ARCHETYPES/3 1719 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2090 s, ARCHETYPES/3 1749 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2120 s, ARCHETYPES/3 1779 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2150 s, ARCHETYPES/3 1809 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2180 s, ARCHETYPES/3 1839 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2210 s, ARCHETYPES/3 1869 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2240 s, ARCHETYPES/3 1899 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2270 s, ARCHETYPES/3 1929 s
+[run_gates] 3/13 jobs done · running ARCHETYPES/2 2300 s, ARCHETYPES/3 1959 s
+[run_gates] 4/13 jobs done · running ARCHETYPES/3 1989 s, COOL 16 s
+[run_gates] 4/13 jobs done · running ARCHETYPES/3 2019 s, COOL 46 s
+[run_gates] 4/13 jobs done · running ARCHETYPES/3 2049 s, COOL 76 s
+[run_gates] 4/13 jobs done · running ARCHETYPES/3 2079 s, COOL 106 s
+[run_gates] 5/13 jobs done · running COOL 136 s, ENGCONFIG 5 s
+[run_gates] 5/13 jobs done · running COOL 166 s, ENGCONFIG 35 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 65 s, ENGINELESS 3 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 95 s, ENGINELESS 33 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 125 s, ENGINELESS 63 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 156 s, ENGINELESS 94 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 186 s, ENGINELESS 124 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 216 s, ENGINELESS 154 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 246 s, ENGINELESS 184 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 276 s, ENGINELESS 214 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 306 s, ENGINELESS 244 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 336 s, ENGINELESS 274 s
+[run_gates] 6/13 jobs done · running ENGCONFIG 366 s, ENGINELESS 304 s
+[run_gates] 7/13 jobs done · running ENGINELESS 334 s, ENGDRAWN 10 s
+[run_gates] 7/13 jobs done · running ENGINELESS 364 s, ENGDRAWN 40 s
+[run_gates] 8/13 jobs done · running ENGINELESS 394 s, BUGBATCH 21 s
+[run_gates] 8/13 jobs done · running ENGINELESS 424 s, BUGBATCH 51 s
+[run_gates] 11/13 jobs done · running ENGINELESS 454 s, DASH 3 s
+[run_gates] 11/13 jobs done · running ENGINELESS 484 s, DASH 34 s
+=== ENGINELESS ===
+  ok   E app.js genEngineless(): the sailplane true (with no spec at hand, by its build: true), the motorglider false
+  ok   E the roll-out's tow and the chooser's launches read it: {"towWanted":true,"startPowered":true}
+GATE ENGINELESS: PASS
+=== DEFAULT ===
+GATE DEFAULT: PASS
+=== BATTPLACE ===
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+=== BUGBATCH ===
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+GATE BUGBATCH: PASS
+=== COOL ===
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== ARCHETYPES ===
+--- shard 0/4 (1543.3 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 1/4 (1849.5 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+--- shard 2/4 (2314.0 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 317.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 57.2/50 · LD 5.8/12 · TORun 121.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 54.4/50 · LD 7.0/12 · TORun 91.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (3)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (2103.7 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.4/50 · LD 9.5/12 · TORun 156.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.9/50 · LD 7.7/12 · TORun 119.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+  ok     LS4-alike: no NaN in flight
+  FAIL   LS4-alike: the circuit completes — capsized
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.0/8 · wingLoad 46.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+(exit code 1)
+[run_gates] 12/13 jobs done · running DASH 64 s
+=== DASH ===
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+207 kg for 1 x 138 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.234, flyable circuit true (mass 790 kg, Vs 22.9 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.95 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 39.5 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  FAIL  quad level: never wings-level on the downwind
+  ok    CONTROL twin      cut  0: beta 8.25 deg, r 9.75 deg/s, roll 9.4, hdg 5.65 deg, alt -5.0 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.11 deg, alt -7.4 m, rudder 0.004, thrust [-251 1350] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.05 deg, r 0.15 deg/s, roll 0.5, hdg 0.07 deg, alt -6.7 m, rudder 0.003, thrust [1360 -249] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 8.62 deg, r 14.80 deg/s, roll 23.5, hdg -47.73 deg, alt -29.3 m, rudder 0.118, thrust [-100] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.30 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (8.62 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.88 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (33287 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (23641 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (24355 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 49.0 m/s over one disc's 33.8; the nose off: the pusher's own 36.4
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.11 deg/s, roll 0.4, hdg -0.07 deg, alt -6.5 m, rudder 0.003, thrust [1346 -254] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.66 deg, r 0.79 deg/s, roll 0.4, hdg -0.09 deg, alt -5.9 m, rudder 0.034, thrust [-270 576 576] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.14 deg, r 7.16 deg/s, roll 9.5, hdg 1.61 deg, alt -3.1 m, rudder 0.225, thrust [473 473 -307 473] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+(exit code 1)
+=== ENGDRAWN ===
+PASS removed: it flies where it is drawn (the join measured x 1.784, y 2.567)
+
+GATE ENGDRAWN: PASS
+
+──────── summary ────────
+ENGINELESS PASS   510.6 s
+DEFAULT   PASS     6.1 s
+BATTPLACE PASS    35.0 s
+BUGBATCH  PASS    54.4 s
+COOL      PASS   192.9 s
+DESIGN    PASS    17.1 s
+ARCHETYPES FAIL  2314.0 s  [4 shards]
+DASH      PASS    66.8 s
+ENGCONFIG FAIL   385.5 s
+ENGDRAWN  PASS    49.2 s
+total           3631.6 s
+wall            4567.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### chunk 1/6 exit 1 (09:52:19)
