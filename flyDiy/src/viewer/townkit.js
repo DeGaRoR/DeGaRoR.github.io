@@ -1057,6 +1057,20 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       ST.tickMs = now() - ts; ST.tickSum += ST.tickMs; ST.ticks++;
     }
     // (out of tick: a closure in tick over its locals would make tick allocate its context on every call)
+    // PROP-VIEW's pop meter (a rig's, never the frame's): the props-near rows inside cam's exact frustum (no margin, within their reach) that
+    // are not written - each one a prop missing from what that camera draws. A rig calls it with the camera just drawn (A0 14 Dec: no pop)
+    const pmSeen = new Uint8Array(PR.n), pmFr = new THREE.Frustum(), pmM = new THREE.Matrix4(), pmS = new THREE.Sphere(), pmE = new THREE.Vector3();
+    function propMissing(cam) {
+      if (!PV.on || !cam) return -1;
+      pmSeen.fill(0); for (const P of PROPS) if (P) for (let j = 0; j < P.n; j++) pmSeen[P.rows[j]] = 1;
+      cam.updateMatrixWorld(); pmM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); pmFr.setFromProjectionMatrix(pmM); cam.getWorldPosition(pmE);
+      let miss = 0;
+      for (let ci = 0; ci < NCELL; ci++) { if (!pnear[ci]) continue; const c = cells[ci];
+        for (let i = c.props[0]; i < c.props[0] + c.props[1]; i++) { if (PR_HIDE[i] || pmSeen[i] || !PROPS[PR.key[i] * 2 + propCast[i]]) continue;
+          const r = radOf(PR.key[i]), d = Math.hypot(PR.x[i] - pmE.x, PR.y[i] - pmE.y, PR.z[i] - pmE.z); if (d > PV.sizeK * 2 * r) continue;
+          pmS.center.set(PR.x[i], PR.y[i], PR.z[i]); pmS.radius = r; if (pmFr.intersectsSphere(pmS)) miss++; } }
+      return miss;
+    }
     let pvB = 0; const pvAdd64 = im => { pvB += im.count * 64; }, pvAdd96 = im => { pvB += im.count * 96; };
     function rewrite(pd, ld) {
       PV.culled = 0; PV.rewrites++; PV.marginAt = PV.marginNow; const t1 = now();   // (marginAt: the margin these rows are written with)
@@ -1119,7 +1133,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       for (const G of PIECE_GEO.values()) for (const q of G) q.geometry.dispose();
       if (group.parent) group.parent.remove(group);
     }
-    return { group, tick, freeze, census, dispose, propsAgain, setPlotHidden, setPropK, propView: PV, stats: ST, kit: K, ring: RG, cells, rows, far: FAR, props: PROPS, lod: L,
+    return { group, tick, freeze, census, dispose, propsAgain, setPlotHidden, setPropK, propView: PV, propMissing, stats: ST, kit: K, ring: RG, cells, rows, far: FAR, props: PROPS, lod: L,
              lots: { mesh: LT_MESH, old: LT_OLD, ground: LT_GROUND, near: ci => !!lnear[ci], lotIn: LOT_IN, lotOut: LOT_OUT, isMesh, isOld, isGround, hide: lotHide, texKeys }, propHide,
              cellNear: ci => !!near[ci], propNear: ci => !!pnear[ci], nearIds: () => ids.subarray(0, nIds), propIn: PROP_IN, propOut: PROP_OUT, boxDist: boxD,
              farGroups: ci => GF[ci], setSwitch, get nearIn() { return NEAR_IN; }, get nearOut() { return NEAR_OUT; },
