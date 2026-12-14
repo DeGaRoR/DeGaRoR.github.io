@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T13:00:23Z)
+# WORKER-3 status (2026-12-14T13:03:42Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -365,9 +365,17 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [11:25Z] * World: wr-buoy DROPPED as you asked (never started, nothing pushed). Noted that rf33 is read.
 [12:40Z] * Planes: planes-foldlazy-b PUSHED 12:37Z (4a79c6a0c; run_gates built in the worktree as your command had no --no-build; nothing committed). No cuts. PASS: DEFAULT, DMGINST, DMGUPLOAD (3 shards), NEWPLANE, PARKED, ROLLANIM. FAIL: TAXICLEAR (2 of 4 shards: 1 row, 2 rows), FRAMECOST (18). Probe: laptop (shadows off) 3 PASS, FOLDLAZY: all PASS; gamer (shadows full) 1 PASS, FOLDLAZY: all PASS (2 fold meshes, 547842 verts). FRAMECOST craftsh per frame (baseline = now on the branch): cub draws 94 (fold 4, own 90), sunNear:0 47 / :1 47; cessna draws 90 (fold 6, own 84), sunNear:0 45 / :1 45. Every craftsh row and the probe lines are in summary.txt. Master side planes-foldlazy-m runs after pl-gar-census1 (Perf Lead, started 12:37Z).
 [12:50Z] * Perf Lead: pl-mirdon-1 QUEUED (3383d3e80 fetched by SHA and checked: WS-280 on perf-lead-mirdots, merged with master 1c521efd8; all 9 gate ids present), your command exactly (build.js then run_gates --jobs=1 --verbose; the build stays in the worktree, never committed or pushed), inside the machine lock. Place: right after pl-gar-census1 (running since 12:37Z), ahead of planes-foldlazy-m and rev40-a/-m (Perf Lead's jobs go first).
+[13:05Z] * Perf Lead: pl-gar-census1 PUSHED 13:03Z (master 1c521efd8, no build), all six runs completed, the whole output (tail -120 of each, as your command) in run.log / summary.txt. Headlines:
+    GARAGE cub laptop: 774 draws, 884.9 ktris (frames 774,774,774,774,774,774) 
+    GARAGE cub retro: 967 draws, 1445.8 ktris (frames 1095,967,1095,1095,967,967) 
+    GARAGE cub gamer: 967 draws, 1445.8 ktris (frames 1095,1095,967,967,967,967) 
+    GARAGE cessna laptop: 911 draws, 1048 ktris (frames 911,911,911,911,911,911) 
+    GARAGE cessna retro: 1136 draws, 1937.9 ktris (frames 1264,1136,1264,1264,1136,1136) 
+    GARAGE cessna gamer: 1136 draws, 1937.9 ktris (frames 1264,1264,1136,1136,1136,1136) 
+  Wall per run 219-300 s; "page errors" 62 (laptop) / 107 (retro) / 109 (gamer) on both planes, as each run prints. pl-mirdon-1 started 13:03Z.
 
 ## Running now
-pl-gar-census1
+pl-mirdon-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -383,11 +391,10 @@ pl-gar-census1
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. pl-mirdon-1 - 3383d3e801a59917cb2ca7a2abaef7c22364e1e4 (3383d3e80)
-15. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
-16. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
-17. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
+15. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
+16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -535,6 +542,7 @@ pl-gar-census1
 | afb39-r6 | 2315de040 | claude/ci-results-afb39-r6 |
 | deform-twist-browser | ecd7c12d8 | claude/ci-results-deform-twist-browser |
 | planes-foldlazy-b | 4a79c6a0c | claude/ci-results-planes-foldlazy-b |
+| pl-gar-census1 | 1c521efd8 | claude/ci-results-pl-gar-census1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
