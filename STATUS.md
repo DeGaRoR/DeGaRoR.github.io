@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-14 09:45Z
+# WORKER-2 status, 2026-12-14 10:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **planes-ws335-c-b**, started 10:12Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -54,13 +55,15 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 - deform-bundle-browser DONE 09:08Z (6f02cc384): DMGCERTCOST PASS (328.6 s), DMGGLASS PASS (110.6 s), CARDS PASS, DMGDETERMINISM FAIL (finished this time, 1456.5 s, no ETIMEDOUT): all 18 cases' page hash != node hash (Chromium 158.0.8127.88) + the core's Math in the page differs from node's builtins (tan, atan, atan2, asin, acos, exp, log, cbrt, tanh); 39d9a9e9b
 - deform-bundle-browser-master DONE 09:39Z (6e0c0643f): the same verdicts as the bundle side: DMGCERTCOST PASS, DMGGLASS PASS, CARDS PASS, DMGDETERMINISM FAIL (1321.4 s, 19 rows: 18 cases + the Math row, same Math counts); compare_with_bundle.txt (658d10e32)
 - pl-csh-m1 DONE 09:45Z (Perf Lead, 6e0c0643f): COMMITHYGIENE PASS; FRAMECOST FAIL (18) in 354.7 s: taxi tris.main (cub, cessna) and the garage boot counters (firstFrame / landing / restore); 09a7beae9
-QUEUE ORDER (09:46Z): empty (idle)
+QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built, master 1c521efd8 merged): run_gates --only=<57 gates>,STANCE --jobs=2 (run_gates builds)
+  then planes-ws335-c-m (1c521efd8 master): the same 57 gates, no STANCE
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
+| 1 | planes-ws335-c-m | 1c521efd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
