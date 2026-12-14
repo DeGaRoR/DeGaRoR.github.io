@@ -1,0 +1,3 @@
+stearman mass 1207 twRef undefined
+{"tag":"nk2","plane":"stearman","case":"8/250/w2/-0.25/-1/0","mass":1206,"roll":{"t":"147","ahead":731},"toVr":null,"lift":null,"end":"ABORT","t":186,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":197,"margin":null,"need":{"s":228,"grade":-0.0005,"run":197,"a0":2.25,"a":2.25,"old":false,"oldRun":339,"stopAsked":true,"stop":226,"res":80,"gs":24.3},"needN":118,"verdicts":"pivot,backtrack,rejected-takeoff","rej":["will not reach Vr: 0.67 m/s^2 needs 330 m more, 610 m left"],"ph":"0 TAXI > 126 LINEUP > 145 STOP > 145 HOLD > 147 ROLL > 186 ABORT"}
+exit 0
