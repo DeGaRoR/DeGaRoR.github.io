@@ -4,3 +4,11 @@ PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):
   tools/flight_core.js (5192.1 KB), index.html (20825.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e48917dfecc8 (490 named inputs), 9262 ms
   BUILD EXIT 0
   version.json: {"build":"e48917dfecc8","date":"2026-12-14T13:01:30.296Z"}
+
+PART 3b the rewrite cost: FRAMECOST_QUERY='town=1' FRAMECOST_PROBE=tools/_propview_probe.js census cub --frames 4: exit 0, 445 s, OOM kills during it: 1
+  PROPVIEW lines (probe.err, then probe.out):
+    PROPVIEW pose -3451, -8538; 381 plots; drain left 459 queued
+    PROPVIEW FLY: 30 rewrites in 90 frames; ms p50 0.01 p95 0.01 max 0.01; bytes p50 71488 max 73984; town instances drawn 27398..33927 (keep 60 m, margin 0.12, reach k Infinity)
+    PROPVIEW PAN: 71 rewrites in 90 frames; ms p50 0.01 p95 0.01 max 0.01; bytes p50 89664 max 102144; town instances drawn 27399..33008 (keep 60 m, margin 0.12, reach k Infinity)
+    PROPVIEW BOTH: 75 rewrites in 90 frames; ms p50 0.01 p95 0.01 max 0.01; bytes p50 79296 max 120640; town instances drawn 28126..34354 (keep 60 m, margin 0.12, reach k Infinity)
+  (4 in probe.err, 0 in probe.out)

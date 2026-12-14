@@ -1,0 +1,12 @@
+PROPVIEW pose -3451, -8538; 381 plots; drain left 459 queued
+PROPVIEW FLY: 30 rewrites in 90 frames; ms p50 0.01 p95 0.01 max 0.01; bytes p50 71488 max 73984; town instances drawn 27398..33927 (keep 60 m, margin 0.12, reach k Infinity)
+PROPVIEW PAN: 71 rewrites in 90 frames; ms p50 0.01 p95 0.01 max 0.01; bytes p50 89664 max 102144; town instances drawn 27399..33008 (keep 60 m, margin 0.12, reach k Infinity)
+PROPVIEW BOTH: 75 rewrites in 90 frames; ms p50 0.01 p95 0.01 max 0.01; bytes p50 79296 max 120640; town instances drawn 28126..34354 (keep 60 m, margin 0.12, reach k Infinity)
+  (framecost: 30 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+  (framecost: 30 more warm frames for both cover rings to go idle)
+  (framecost: 30 more warm frames for both cover rings to go idle)
+  (framecost: 30 more warm frames for both cover rings to go idle)
+  (framecost: 30 more warm frames for both cover rings to go idle)
+  (framecost: 30 more warm frames for both cover rings to go idle)
+  (framecost: 91 more warm frames for both cover rings to go idle)
