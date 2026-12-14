@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 49e7f62c01380d8e
+// body-sha256: 3033eaede9da9e16
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -59750,6 +59750,40 @@ function genCertSystem(def, opt) {
     lin.push({ idx: ix, Kc });
     for (let r = 0; r < 9; r++) { const dr = dof[ix[r]]; if (dr < 0) continue;
       for (let c = 0; c < 9; c++) { const dc = dof[ix[c]]; if (dc < 0) continue; K[dr * N + dc] += Kc[r * 9 + c]; } }
+  }
+  // WS-332 (* Planes' find, * Deform's file): THE TUBE'S TWIST (30_solver twistRest / twistHold, G350). A rod or shell
+  // boom's cluster carries rings and gj, and the game holds each bay's twist (ring k against ring k+1 about the bay's
+  // axis) with the tube's own spring GJ / L, as a projection of fraction (omega_T dt)^2 capped at 1, i.e. k <= I_red / dt^2.
+  // The certificate had the cluster's shape spring alone, whose hold on torsion is an order below the tube's (the boom's
+  // nodes sit ~6 cm off its axis: ~60 N.m/rad against the Chinook's 4.9e4 per bay), so the stab and fin turned the boom
+  // at 4-5 rad/s and every asymmetric case ran away (refused, the tail held at section strength). Linear: a ring's turn
+  // about the axis is theta_k = sum m_i (a x r_i) . u_i / I_k (r_i off the axis, I_k = sum m_i |r_i|^2), so the bay adds
+  // k g g^T, g = d(theta_1 - theta_0) / du; a rigid turn of the whole tube moves both rings alike and costs nothing
+  for (const Cl of def.clusters || []) {
+    const RG = Cl.rings || []; if (!(Cl.gj > 0) || RG.length < 2) continue;
+    const cen = r => { let x = 0, y = 0, z = 0, M = 0;
+      for (const i of r) { const q = nodes[i].p, mi = nodes[i].m; x += q[0] * mi; y += q[1] * mi; z += q[2] * mi; M += mi; }
+      return [x / M, y / M, z / M]; };
+    for (let k = 0; k + 1 < RG.length; k++) {
+      const r0 = RG[k], r1 = RG[k + 1], c0 = cen(r0), c1 = cen(r1);
+      let ax = c1[0] - c0[0], ay = c1[1] - c0[1], az = c1[2] - c0[2]; const L = Math.hypot(ax, ay, az); if (L < 1e-6) continue;
+      ax /= L; ay /= L; az /= L;
+      const rows = [];
+      const ring = (r, c, sg) => { let I = 0; const w = [];
+        for (const i of r) { const q = nodes[i].p, mi = nodes[i].m;
+          let x = q[0] - c[0], y = q[1] - c[1], z = q[2] - c[2]; const d = x * ax + y * ay + z * az; x -= d * ax; y -= d * ay; z -= d * az;
+          I += mi * (x * x + y * y + z * z); w.push([i, mi * (ay * z - az * y), mi * (az * x - ax * z), mi * (ax * y - ay * x)]); }
+        if (I > 0) for (const e of w) rows.push([e[0], sg * e[1] / I, sg * e[2] / I, sg * e[3] / I]);
+        return I; };
+      const I0 = ring(r0, c0, -1), I1 = ring(r1, c1, 1); if (!(I0 > 0 && I1 > 0)) continue;
+      const kth = Math.min(Cl.gj / Math.max(0.05, L), (I0 * I1) / (I0 + I1) / (dt * dt));
+      const m3 = rows.length * 3, Kc = new Float64Array(m3 * m3), ix = new Int32Array(m3), g = new Float64Array(m3);
+      rows.forEach((e, p) => { for (let j = 0; j < 3; j++) { ix[p * 3 + j] = e[0] * 3 + j; g[p * 3 + j] = e[1 + j]; } });
+      for (let r = 0; r < m3; r++) for (let c = 0; c < m3; c++) Kc[r * m3 + c] = kth * g[r] * g[c];
+      lin.push({ idx: ix, Kc });
+      for (let r = 0; r < m3; r++) { const dr = dof[ix[r]]; if (dr < 0) continue;
+        for (let c = 0; c < m3; c++) { const dc = dof[ix[c]]; if (dc < 0) continue; K[dr * N + dc] += Kc[r * m3 + c]; } }
+    }
   }
   // the regularisation: eps M, eps far under the lattice's own stiffest-to-lightest ratio
   let kmax = 0;
