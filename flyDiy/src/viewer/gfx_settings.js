@@ -221,7 +221,7 @@
         { v: 'auto', label: 'auto', why: 'by the graphics preset: fine on gamer and ultra, medium on current, light on retro, laptop and the phone - RELOADS the page' },
         { v: 'x1', label: 'fine', why: 'a bumpy strip drawn on rows 0.3 m along and 5 cm across: the drawn ground within about a centimetre of what the wheels feel - RELOADS the page' },
         { v: 'x2', label: 'medium', why: 'rows 0.6 m x 10 cm: fewer triangles on a bumpy strip, the drawn ground within about 2 cm of the felt - RELOADS the page' },
-        { v: 'x4', label: 'light', why: 'rows 1.2 m x 20 cm: fewer still, within about 5 cm of the felt (the smallest bumps soften to the eye; the wheels feel them all) - RELOADS the page' } ] },
+        { v: 'x4', label: 'light', why: 'rows 0.75 m x 20 cm (along no wider than on a plain strip): fewer still, within about 5 cm of the felt (the smallest bumps soften to the eye; the wheels feel them all) - RELOADS the page' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
@@ -567,7 +567,7 @@
   const BUMPS_OF = { ultra: 'x1', gamer: 'x1', current: 'x2', retro: 'x4', potato: 'x4', laptop: 'x4' }, BUMPS_K = { x1: 1, x2: 2, x4: 4 };
   const bumpsRung = () => { const q = /[?&]bumps=(x1|x2|x4)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
     return S.bumps === 'auto' || !S.bumps ? (BUMPS_OF[S.preset] || BUMPS_OF[S.build] || 'x1') : S.bumps; };
-  const BOOT_BUMPS = bumpsRung();
+  let BOOT_BUMPS = 'x1';   // set right after load() (the end of this file): read here, S would still be the default preset's
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
   const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   // which preset the current options ARE, or 'custom'
@@ -1273,6 +1273,7 @@
   })();
 
   load();
+  BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
