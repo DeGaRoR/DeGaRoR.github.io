@@ -828,13 +828,13 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       function write(on) {
         let pc = 0, pn = 0;
         for (let k = 0; k < SL.length; k++) if (SL[k]) SL[k].n = 0;
-        const RLst = RG.list, rn = RG.n, S3 = !!R.sx, SK = !!R.k, H = R.hide;
+        const RLst = RG.list, rn = RG.n, S3 = !!R.sx, SK = !!R.k, H = R.hide, V = D.vis || null;   // (V: PROP-VIEW's test a row - null: every row, as before)
         for (let q = 0; q < rn; q++) {
           const ci = RLst[q]; if (!on[ci]) continue;
           pc++;
           const rg = D.range(ci), p0 = rg[0], n = rg[1];
           for (let i = p0; i < p0 + n; i++) {
-            if (H[i]) continue;
+            if (H[i] || (V && !V(i))) continue;
             const P = SL[R.key[i] * 2 + R.cast[i]]; if (!P) continue;
             const a = P.parts[0].instanceMatrix.array, j = P.n * 16, cy = Math.cos(R.yaw[i]), sy = Math.sin(R.yaw[i]);
             const kx = S3 ? R.sx[i] : 1, ky = S3 ? R.sy[i] : 1, kz = S3 ? R.sz[i] : 1;
@@ -860,6 +860,28 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       function each(fn) { for (const P of SL) if (P) for (const im of P.parts) fn(im); }
       return { slots: SL, make, write, each, count: cnt, rowsHide: () => R.hide };
     }
+    // ---- PROP-VIEW (WS-301; A0 14 Dec: the census at Metlakatla - the props were 23.3 M of the view's 50 M main triangles, every
+    // kind's rows within propFar written whatever the view looks at, frustumCulled off; the user's 1660: "keeps bad FPS when NOT in
+    // view"): a row is written only where the frame can see it - inside the camera's frustum, its sphere grown by PV.margin of its
+    // distance (a turn of PV.turn between two writes stays covered), or within PV.keep m of the eye (the shadows on the ground round
+    // it) - and within its kind's reach on the scenery row (full: every row to propFar, as before; lean / low: PV.sizeK x the kind's
+    // size). Written again when the eye moves PV.move m or turns PV.turn rad, or the reach changes (setPropK). o.camera() gives the
+    // camera; without one (a rig, a gate), every row as before. ?propview=0: every row, as before (the A/B)
+    const PV = { on: !(typeof location !== 'undefined' && /[?&]propview=0\b/.test(location.search || '')), keep: 60, margin: 0.12, move: 6, turn: 0.05, sizeK: Infinity, rewrites: 0, culled: 0 };
+    const pvFr = new THREE.Frustum(), pvM = new THREE.Matrix4(), pvS = new THREE.Sphere(), pvEye = new THREE.Vector3(), pvDir = new THREE.Vector3(), pvLastE = new THREE.Vector3(1e9, 0, 0), pvLastD = new THREE.Vector3();
+    const keyR = new Float32Array(city.keys.length).fill(-1);
+    // a kind's size: its meshes' largest bounding sphere (once a kind; 1 m while its asset loads - read again then)
+    const radOf = k => { if (keyR[k] >= 0) return keyR[k]; let G = o.propGeo && o.propGeo(city.keys[k]); if (!G) return 1; if (!Array.isArray(G)) G = [G]; let r = 0;
+      for (const g of G) { const ge = g && g.geometry; if (!ge) continue; if (!ge.boundingSphere) ge.computeBoundingSphere(); if (ge.boundingSphere) r = Math.max(r, ge.boundingSphere.radius); } keyR[k] = r > 0 ? r : 1; return keyR[k]; };
+    let pvCam = null;
+    const pvVis = (X, Y, Z, KEY) => i => {
+      const dx = X[i] - pvEye.x, dy = Y[i] - pvEye.y, dz = Z[i] - pvEye.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (!pvCam || d < PV.keep) return true;
+      const r = radOf(KEY[i]); if (d > PV.sizeK * 2 * r) { PV.culled++; return false; }
+      pvS.center.set(X[i], Y[i], Z[i]); pvS.radius = r + d * PV.margin;
+      if (pvFr.intersectsSphere(pvS)) return true; PV.culled++; return false; };
+    // the scenery row's reach (gfx_settings apply, through render_premises setPropK): Infinity = every row to propFar
+    function setPropK(k) { const v = k > 0 ? k : Infinity; if (v !== PV.sizeK) { PV.sizeK = v; propDirty = true; } }
     // ---- the near props: within lod.propFar of a cell's box, cast by the cook's flag 2
     const PR = city.props;
     const propCast = new Uint8Array(PR.n); for (let i = 0; i < PR.n; i++) propCast[i] = (PR.flags[i] & 2) ? 1 : 0;
@@ -868,7 +890,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     const plotFlag = (ci, k) => { const q = cells[ci].plots[k]; return q ? q[4] : 0; };
     const propHide = new Uint8Array(PR.n);
     cells.forEach((c, ci) => { for (let i = c.props[0]; i < c.props[0] + c.props[1]; i++) if (PR.kind[i] === 4 || (PR.kind[i] !== 3 && (plotFlag(ci, PR.owner[i]) & 2))) propHide[i] = 1; });
-    const PT = instTable({ name: 'prop', rows: { n: PR.n, x: PR.x, y: PR.y, z: PR.z, yaw: PR.yaw, sx: null, key: PR.key, cast: propCast, hide: propHide }, keys: city.keys, range: ci => cells[ci].props, geo: o.propGeo });
+    const PT = instTable({ name: 'prop', rows: { n: PR.n, x: PR.x, y: PR.y, z: PR.z, yaw: PR.yaw, sx: null, key: PR.key, cast: propCast, hide: propHide }, keys: city.keys, range: ci => cells[ci].props, geo: o.propGeo, vis: PV.on ? pvVis(PR.x, PR.y, PR.z, PR.key) : null });
     const PROPS = PT.slots;
     PT.make();
     // ---- THE NEAR LOTS (G3424-G3426, v2 §9): within lod.lotFar of a cell's box, near only; three tables over the lot rows -
@@ -1015,8 +1037,12 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
         else if (d < LOT_IN) { lnear[ci] = 1; lotDirty = true; }
         if (near[ci] && d < cf) cast = true;
       }
+      // PROP-VIEW: the camera's frustum, read again when the eye moved PV.move m or turned PV.turn rad (then the props written again)
+      if (PV.on && o.camera) { const cam = o.camera(); if (cam) { pvCam = cam; cam.getWorldPosition(pvEye); cam.getWorldDirection(pvDir);
+        if (pvEye.distanceToSquared(pvLastE) > PV.move * PV.move || pvDir.angleTo(pvLastD) > PV.turn) { pvLastE.copy(pvEye); pvLastD.copy(pvDir);
+          pvM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); pvFr.setFromProjectionMatrix(pvM); propDirty = true; } } }
       if (nearDirty) nearRebuild();
-      if (propDirty) propRebuild();
+      if (propDirty) { PV.culled = 0; PV.rewrites++; propRebuild(); }
       if (lotDirty) lotRebuild();
       if (nIds) { K.tickSome(eye, ids, 0, nIds); ST.visits += K.stats.visits; }
       // shadows near only: the kit's batches cast while a near cell is within castFar (the depth pass culls each caster past it)
@@ -1078,7 +1104,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       for (const G of PIECE_GEO.values()) for (const q of G) q.geometry.dispose();
       if (group.parent) group.parent.remove(group);
     }
-    return { group, tick, freeze, census, dispose, propsAgain, setPlotHidden, stats: ST, kit: K, ring: RG, cells, rows, far: FAR, props: PROPS, lod: L,
+    return { group, tick, freeze, census, dispose, propsAgain, setPlotHidden, setPropK, propView: PV, stats: ST, kit: K, ring: RG, cells, rows, far: FAR, props: PROPS, lod: L,
              lots: { mesh: LT_MESH, old: LT_OLD, ground: LT_GROUND, near: ci => !!lnear[ci], lotIn: LOT_IN, lotOut: LOT_OUT, isMesh, isOld, isGround, hide: lotHide, texKeys }, propHide,
              cellNear: ci => !!near[ci], propNear: ci => !!pnear[ci], nearIds: () => ids.subarray(0, nIds), propIn: PROP_IN, propOut: PROP_OUT, boxDist: boxD,
              farGroups: ci => GF[ci], setSwitch, get nearIn() { return NEAR_IN; }, get nearOut() { return NEAR_OUT; },

@@ -308,6 +308,40 @@ for (const CT of Wd.cities) {
     check(!flagged, 'F2 a row casts as the cook\'s flag 8 says (' + noCast + ' of ' + city.rows.length + ' cast none)' + tag, flagged);
     T2.dispose();
   }
+  // F3 PROP-VIEW (WS-301; A0 14 Dec - the Metlakatla census: the props were 23.3 M of 50 M main triangles, written whatever the view):
+  // with a camera (o.camera) a props-near row is drawn exactly when the rule says - within keep (60 m) of the eye, or within its kind's
+  // reach (setPropK k x its size; Infinity = propFar) AND inside the frustum (its sphere grown by margin x its distance) - recomputed
+  // here from the camera alone; looking away draws fewer than looking at the town; the low rung's reach (k 50) fewer again
+  {
+    const cam = new THREE.PerspectiveCamera(50, 16 / 9, 1, 8000);
+    const T3 = KIT.town(THREE, { pack: P, city, tarr: T, HG, farMats, lotMats, lotGround, propGeo, camera: () => cam });
+    const big = city.cells.reduce((a, c) => (c.props[1] > a.props[1] ? c : a)), cx = (big.box[0] + big.box[2]) / 2, cz = (big.box[1] + big.box[3]) / 2, e = new THREE.Vector3(cx, 10, cz);
+    const PV = T3.propView, rad = {}; const radOf = k => { if (rad[k] !== undefined) return rad[k]; let r = 0; for (const g of [].concat(propGeo(city.keys[k]) || [])) { const ge = g.geometry; if (!ge.boundingSphere) ge.computeBoundingSphere(); r = Math.max(r, ge.boundingSphere.radius); } return (rad[k] = r > 0 ? r : 1); };
+    const fr = new THREE.Frustum(), sp = new THREE.Sphere(), cp = new THREE.Vector3(), M = new THREE.Matrix4(), PRr = city.props;
+    const look = yaw => { cam.position.set(cx, 10, cz); cam.lookAt(cx + Math.cos(yaw) * 100, 8, cz + Math.sin(yaw) * 100); cam.updateMatrixWorld(); };
+    const judge = (lab, k) => {
+      cam.getWorldPosition(cp); fr.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+      const want = new Set(); let near = 0;
+      for (let ci = 0; ci < city.cells.length; ci++) if (T3.propNear(ci)) { const c = city.cells[ci];
+        for (let i = c.props[0]; i < c.props[0] + c.props[1]; i++) { if (T3.propHide[i]) continue; near++;
+          const d = Math.hypot(PRr.x[i] - cp.x, PRr.y[i] - cp.y, PRr.z[i] - cp.z), r = radOf(PRr.key[i]);
+          sp.center.set(PRr.x[i], PRr.y[i], PRr.z[i]); sp.radius = r + d * PV.margin;
+          if (d < PV.keep || (d <= k * 2 * r && fr.intersectsSphere(sp))) want.add(i); } }
+      const have = new Set(); for (const q of T3.props) if (q) for (let j = 0; j < q.n; j++) have.add(q.rows[j]);
+      let extra = 0, miss = 0; for (const i of have) if (!want.has(i)) extra++; for (const i of want) if (!have.has(i)) miss++;
+      return { lab, near, want: want.size, have: have.size, extra, miss };
+    };
+    look(0); T3.tick(e); const A = judge('toward', Infinity);
+    look(Math.PI); T3.tick(e); const B = judge('away', Infinity);
+    T3.setPropK(50); T3.tick(e); const Cq = judge('away, low', 50);
+    look(0); T3.tick(e); const D = judge('toward, low', 50);
+    T3.setPropK(Infinity); T3.tick(e); const E2 = judge('toward again', Infinity);
+    const R = [A, B, Cq, D, E2], bad = R.filter(r => r.extra || r.miss);
+    check(PV.on && A.near > 50 && !bad.length, 'F3 PROP-VIEW: the props drawn are exactly the rule\'s from the camera (keep 60 m, the frustum + margin, the reach k x size)' + tag, R.map(r => r.lab + ' ' + r.have + '/' + r.want + ' of ' + r.near + (r.extra || r.miss ? ' (+' + r.extra + ' -' + r.miss + ')' : '')).join(' | '));
+    check(B.have < A.have && D.have < A.have && E2.have === A.have, 'F3 looking away draws fewer than looking at the town, the low rung fewer, and the full reach comes back' + tag, A.have + ' / away ' + B.have + ' / low ' + D.have + ' / again ' + E2.have);
+    say('F3 PROP-VIEW' + tag + ': ' + R.map(r => r.lab + ' ' + r.have + ' of ' + r.near).join(', ') + ' props drawn (keep ' + PV.keep + ' m, margin ' + PV.margin + ', ' + PV.rewrites + ' writes)');
+    T3.dispose();
+  }
   // ---- L THE NEAR LOTS (G3424-G3426; v2 §9): near only (lotFar of a cell's box), instanced, the rows as the format draws them
   if (city.lots.n) {
     const LR = city.lots, LK = city.lotKit.pieces, LT = TW.lots, NC = city.cells.length, lnear = new Uint8Array(NC);
