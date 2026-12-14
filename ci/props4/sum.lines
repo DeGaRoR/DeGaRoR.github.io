@@ -4,3 +4,23 @@ PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):
   tools/flight_core.js (5192.1 KB), index.html (20825.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 07162a9093fb (490 named inputs), 2813 ms
   BUILD EXIT 0
   version.json: {"build":"07162a9093fb","date":"2026-12-14T15:34:45.775Z"}
+
+PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):
+  GATE WORLDRENDER: PASS
+  GATE GFX: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PREMISES: PASS
+  GATE TOWNKIT: PASS
+  GATE CITYHOST: PASS
+  GATE BUILT: PASS
+  WORLDRENDER PASS     7.2 s
+  GFX       PASS     0.5 s
+  COMMITHYGIENE PASS     0.7 s
+  PREMISES  PASS    65.2 s
+  TOWNKIT   PASS    26.6 s
+  CITYHOST  PASS    23.5 s
+  BUILT     PASS     2.5 s
+  ===== EXIT 0
+  CITYHOST's F3 lines:
+      F3 PROP-VIEW [the fixture]: toward 291 of 514 props, 11202 of 14422 lots, away 102 of 514 props, 14422 of 14422 lots, away, low 13 of 514 props, 14422 of 14422 lots, toward, low 16 of 514 props, 14422 of 14422 lots, toward again 291 of 514 props, 14422 of 14422 lots drawn (keep 60 m, margin 0.12, 13 writes)
+      F3 PROP-VIEW [the pack metlakatla v2]: toward 1635 of 2756 props, 22456 of 28061 lots, away 476 of 2756 props, 28061 of 28061 lots, away, low 69 of 2756 props, 28061 of 28061 lots, toward, low 66 of 2756 props, 28061 of 28061 lots, toward again 1635 of 2756 props, 28061 of 28061 lots drawn (keep 60 m, margin 0.12, 13 writes)
