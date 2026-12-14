@@ -9,3 +9,8 @@ DMGUPLOAD FAIL
   tail:   FAIL  cub: no hybrid fold was made ({"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":0,"foldMeshes":0,"views":0,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}})
   tail:   FAIL  cub: no hybrid fold was made ({"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":0,"foldMeshes":0,"views":0,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}})
   tail: GATE DMGUPLOAD: FAIL
+
+NOTE (WORKER-2): the "metal: child exit null SIGKILL" row is ENV, not a verdict on the code. The first metal child (the flown-bake staging, started 23:08Z) was killed by the box's out-of-memory killer. This box's only OOM kill (oom_kill 1) came while this job ran beside a0-173-fc's HOUSEWORKER (each wanted 6-8 GB; the 13.7 GB cgroup hit its limit before 23:19Z). So the metal bake-on staging has NO VERDICT here; its default-path rows (lines 12-15 of dmgupload.log) did run.
+The two "cub: no hybrid fold was made" FAIL rows are the gate's own rows (no kill involved).
+Time 3963 s (vs 1002 s for planes-fold-ms-4 on master) is not comparable: the box was shared with HOUSEWORKER until 23:20Z.
+A clean re-run alone can follow on request.
