@@ -1,6 +1,6 @@
 a0-175 (A0 Assist): branch claude/a0-cand-175a-built fe6b23783 (master aa4c9e6d2 + mapreds-r39-fix-2 tools-only + planes-fold-1 7604ddfb1; built 58887ebc0fbf), master aa4c9e6d2 (hotfix 173, built, build 3454a7320f57); no build anywhere. (a) node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=2 --only=<G>, one gate a call, branch then master: LIGHT PROGRAMS SHADOWSKY STAND UILAYER MEDIA DMGGLASS FLOWNBAKE BUILD. (b) ALONE (20 s with no running node or chrome first), each shard directly: DMGUPLOAD and TREECRASH --shard=0/3,1/3,2/3 (node tools/_dmg_upload_check.js / _treecrash_check.js), branch then master. FAIL rows by check name in G.diff.txt (shards joined per side). A SIGKILL/OOM is NOT a verdict: that run is re-run alone.
 
-NOT FINISHED: no verdict yet for: DMGUPLOAD:1/master DMGUPLOAD:2/master TREECRASH:0/branch TREECRASH:1/branch TREECRASH:2/branch TREECRASH:0/master TREECRASH:1/master TREECRASH:2/master
+NOT FINISHED: no verdict yet for: DMGUPLOAD:2/master TREECRASH:0/branch TREECRASH:1/branch TREECRASH:2/branch TREECRASH:0/master TREECRASH:1/master TREECRASH:2/master
 
 # gates.txt (every gate run)
 master side: aa4c9e6d2beae12bb16cb12ef2baa08049e106a1 (hotfix 173, "build":"3454a7320f57") in a side worktree, no build
@@ -30,3 +30,5 @@ DMGUPLOAD shard 1/3 branch: exit 0, 580 s | GATE DMGUPLOAD: PASS | SHARD 1/3: 2 
 DMGUPLOAD shard 2/3 branch: exit 0, 625 s | GATE DMGUPLOAD: PASS | SHARD 2/3: 2 of 7 heavy jobs
   alone: no running node or chrome for 20 s (waited 20 s) before DMGUPLOAD shard 0/3 master 04:51:02
 DMGUPLOAD shard 0/3 master: exit 0, 1039 s | GATE DMGUPLOAD: PASS | SHARD 0/3: 3 of 7 heavy jobs
+  alone: no running node or chrome for 20 s (waited 21 s) before DMGUPLOAD shard 1/3 master 05:08:44
+DMGUPLOAD shard 1/3 master: exit 0, 610 s | GATE DMGUPLOAD: PASS | SHARD 1/3: 2 of 7 heavy jobs
