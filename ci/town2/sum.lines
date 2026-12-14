@@ -6,3 +6,9 @@ case E: FRAMECOST_QUERY='town=1&townkit=0': exit 0, 486 s (cgroup at start 2179 
   pose: [-3451,-8538.1,-1.5707963267948966,"381 Metlakatla plots, the drain 172 s wall, 490 left queued"]
   draws.main 1022 / draws.shadow undefined / draws.other 17 / tris.main 18553346 / tris.shadow undefined
   metlakatla: {"premises":{"houses":532,"objects":220,"queued":293,"houseTris":8930213,"obstacles":993},"kitTown":{"want":false,"status":"off","err":null,"island":null,"table":0,"kitPlots":0,"instances":0,"lots":0,"outKit":0,"outBuilt":0,"outHidden":0,"hits":0,"hitTris":0,"rebuilt":0,"tableMs":0,"packMs":0,"hostMs":0,"pack":null,"host":null}}
+
+NOTE (WORKER-2): in case E the metlakatla view has NO draws.shadow / tris.shadow key at all (shadows are "full" in both runs; the taxi view of E does have a shadow pass: 105 draws, 8182432.5 tris). So in this run E's Metlakatla frames drew no shadow pass. In town1 on 1c521efd8, the same case E had draws.shadow 249.5. The stand view has no shadow key in either case.
+All views (draws.main / draws.shadow, tris.main / tris.shadow):
+  A stand 1045 / -, 19482336 / -    taxi 1127 / 105, 22259202 / 8182432.5    metlakatla 1153.5 / 288, 46969824 / 10020988
+  E stand 1032 / -, 19475912 / -    taxi 1114 / 105, 22252778 / 8182432.5    metlakatla 1022 / -, 18553346 / -
+The per-name draw tallies and the per-owner triangle tables are in w_A.err and w_E.err (whole).
