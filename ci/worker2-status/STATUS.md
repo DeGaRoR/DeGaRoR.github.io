@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-14 08:37Z
+# WORKER-2 status, 2026-12-14 08:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **deform-bundle-keys2**, started 08:28Z
 - **deform-bundle-browser**, started 08:37Z
 
 ## Waiting beside the queue (side worktrees)
@@ -70,6 +69,7 @@ BESIDE THE QUEUE: [running since 08:28Z] deform-bundle-keys2 (A0 REDS): cert_key
 | job | ended | how | summary |
 |---|---|---|---|
 | deform-ws333b-cards-master | 08:37 | end | CARDS PASS; GATE and FAIL lines, verbatim:; GATE CARDS: PASS |
+| deform-bundle-keys2 | 08:42 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines: |
 | deform-ws333b-cards-card | 08:36 | end |  |
 | deform-bundle-browser-master 07:37:01 |  | stopped |  |
 | deform-bundle-browser 07:37:01 |  | stopped |  |
