@@ -1,148 +1,226 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-14T22:00:25Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side b (gates): cd flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1"; (cd flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1) 2>&1 | tee $W/ci/a0-180/b_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE WORLDRENDER: PASS
-GATE GFX: PASS
-GATE ROADLOD: PASS
-  FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
-  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
-  FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
-  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
-  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
-  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
-  FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
-  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
-  FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
-  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
-  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
-  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
-  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
-  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
-  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
-  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
-  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
-GATE TERRAINMATCH: FAIL
-GATE BUILD: PASS
-GATE COMMITHYGIENE: PASS
-GATE PREMISES: PASS
-GATE PAVEMENT: PASS
-FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.2, w11:0.45, w12:0.49, w13:0.39, w15:0.25, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w2:0.4, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w3, w4, w5, w6, w7, w8, w9, xw_rough published; the mine strip and the rest flat
-GATE MICRO: FAIL
-GATE BUILT: PASS
-=== CMD 2026-12-14T22:10:48Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side b (STRIPWORKER): cd flyDiy && node tools/run_gates.js --only=STRIPWORKER"; (cd flyDiy && node tools/run_gates.js --only=STRIPWORKER) 2>&1 | tee $W/ci/a0-180/b_STRIPWORKER.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE STRIPWORKER: PASS
-=== CMD 2026-12-14T22:19:39Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side b (PAVEXACT): cd flyDiy && node tools/run_gates.js --only=PAVEXACT"; (cd flyDiy && node tools/run_gates.js --only=PAVEXACT) 2>&1 | tee $W/ci/a0-180/b_PAVEXACT.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE PAVEXACT: PASS
-=== CMD 2026-12-14T22:25:44Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side b (STRIPINC): cd flyDiy && node tools/run_gates.js --only=STRIPINC"; (cd flyDiy && node tools/run_gates.js --only=STRIPINC) 2>&1 | tee $W/ci/a0-180/b_STRIPINC.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE STRIPINC: PASS
-=== CMD 2026-12-14T22:31:06Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (gates): cd flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1) 2>&1 | tee $W/ci/a0-180/m_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE WORLDRENDER: PASS
-GATE GFX: PASS
-GATE ROADLOD: PASS
-  FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
-  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
-  FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
-  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
-  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
-  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
-  FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
-  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
-  FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
-  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
-  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
-  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
-  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
-  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
-  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
-  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
-  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
-GATE TERRAINMATCH: FAIL
-GATE BUILD: PASS
-GATE COMMITHYGIENE: PASS
-GATE PREMISES: PASS
-GATE PAVEMENT: PASS
-FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.2, w11:0.45, w12:0.49, w13:0.39, w15:0.25, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w2:0.4, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w3, w4, w5, w6, w7, w8, w9, xw_rough published; the mine strip and the rest flat
-GATE MICRO: FAIL
-GATE BUILT: PASS
-=== CMD 2026-12-14T22:41:22Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (STRIPWORKER): cd flyDiy && node tools/run_gates.js --only=STRIPWORKER"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=STRIPWORKER) 2>&1 | tee $W/ci/a0-180/m_STRIPWORKER.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE STRIPWORKER: PASS
-=== CMD 2026-12-14T22:50:39Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (PAVEXACT): cd flyDiy && node tools/run_gates.js --only=PAVEXACT"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=PAVEXACT) 2>&1 | tee $W/ci/a0-180/m_PAVEXACT.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE PAVEXACT: PASS
-=== CMD 2026-12-14T22:57:08Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (STRIPINC): cd flyDiy && node tools/run_gates.js --only=STRIPINC"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=STRIPINC) 2>&1 | tee $W/ci/a0-180/m_STRIPINC.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE STRIPINC: PASS
-=== CMD 2026-12-14T23:02:56Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side b (framecost): cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose"; (cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose) 2>&1 | tee $W/ci/a0-180/b_framecost.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (18)
-=== CMD 2026-12-14T23:07:48Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (framecost): cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose) 2>&1 | tee $W/ci/a0-180/m_framecost.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (18)
+a0-180 (A0 Assist): two sides, each run ALONE one after the other (20 s with no running node or chrome first; the queue held). run_gates built in each tree first (no --no-build, as given); nothing of it committed.
+side b: 38d1e94ce (hotfix 180: rebuild for bump-ladder-1); side m: 06a71cedc (master, hotfix 179). On each: cd flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1; then STRIPWORKER, PAVEXACT, STRIPINC each alone (--only=<G>); then FRAMECOST alone --jobs=1 --verbose (every row: b_framecost.log, m_framecost.log). WORLDRENDER re-run once on a side where it is red alone.
 
-# parsed table (ID STATUS | first failing line)
-WORLDRENDER PASS
-GFX PASS
-ROADLOD PASS
-TERRAINMATCH FAIL (2/2 shards: FAIL FAIL) | FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
-BUILD PASS
-COMMITHYGIENE PASS
-PREMISES PASS
-PAVEMENT PASS
-MICRO FAIL (2/2 shards: FAIL FAIL) | FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:
-BUILT PASS
-STRIPWORKER PASS
-PAVEXACT PASS
-STRIPINC PASS
-FRAMECOST FAIL (2/2 shards: FAIL (18) FAIL (18)) | FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-BATTERY: FAIL — never deliver red.
+# runs and exits
+side b (gates): cd flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1
 === CMD exit=1 2026-12-14T22:10:48Z
-BATTERY: PASS
+side b (STRIPWORKER): cd flyDiy && node tools/run_gates.js --only=STRIPWORKER
 === CMD exit=0 2026-12-14T22:19:39Z
-BATTERY: PASS
+side b (PAVEXACT): cd flyDiy && node tools/run_gates.js --only=PAVEXACT
 === CMD exit=0 2026-12-14T22:25:44Z
-BATTERY: PASS
+side b (STRIPINC): cd flyDiy && node tools/run_gates.js --only=STRIPINC
 === CMD exit=0 2026-12-14T22:31:06Z
-BATTERY: FAIL — never deliver red.
+side m (gates): cd flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1
 === CMD exit=1 2026-12-14T22:41:22Z
-BATTERY: PASS
+side m (STRIPWORKER): cd flyDiy && node tools/run_gates.js --only=STRIPWORKER
 === CMD exit=0 2026-12-14T22:50:39Z
-BATTERY: PASS
+side m (PAVEXACT): cd flyDiy && node tools/run_gates.js --only=PAVEXACT
 === CMD exit=0 2026-12-14T22:57:08Z
-BATTERY: PASS
+side m (STRIPINC): cd flyDiy && node tools/run_gates.js --only=STRIPINC
 === CMD exit=0 2026-12-14T23:02:56Z
-BATTERY: FAIL — never deliver red.
+side b (framecost): cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose
 === CMD exit=1 2026-12-14T23:07:48Z
+side m (framecost): cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose
+=== CMD exit=1 2026-12-14T23:12:32Z
+WORLDRENDER: not red on one side only - no re-run
+=== CMD exit=0 2026-12-14T23:12:52Z
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+
+# the gates by name, b | m (the 10-gate run and the three single runs)
+BUILD          b: PASS 1.3  |  m: PASS 1.4
+BUILT          b: PASS 2.7  |  m: PASS 2.6
+COMMITHYGIENE  b: PASS 4.9  |  m: PASS 1.6
+GFX            b: PASS 0.5  |  m: PASS 0.4
+MICRO          b: FAIL 119.7  |  m: FAIL 122.8
+PAVEMENT       b: PASS 16.0  |  m: PASS 15.9
+PAVEXACT       b: PASS 340.5  |  m: PASS 363.1
+PREMISES       b: PASS 60.9  |  m: PASS 61.7
+ROADLOD        b: PASS 0.4  |  m: PASS 0.4
+STRIPINC       b: PASS 296.4  |  m: PASS 323.1
+STRIPWORKER    b: PASS 506.0  |  m: PASS 532.2
+TERRAINMATCH   b: FAIL 374.3  |  m: FAIL 378.3
+WORLDRENDER    b: PASS 6.2  |  m: PASS 6.2
+
+## side b: every GATE line and FAIL row, verbatim
+GATE WORLDRENDER: PASS
+GATE GFX: PASS
+GATE ROADLOD: PASS
+  FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+GATE TERRAINMATCH: FAIL
+GATE BUILD: PASS
+GATE COMMITHYGIENE: PASS
+GATE PREMISES: PASS
+GATE PAVEMENT: PASS
+FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.2, w11:0.45, w12:0.49, w13:0.39, w15:0.25, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w2:0.4, w3:0.2, w4:0.2, 
+GATE MICRO: FAIL
+GATE BUILT: PASS
+WORLDRENDER PASS     6.2 s
+GFX       PASS     0.5 s
+ROADLOD   PASS     0.4 s
+TERRAINMATCH FAIL   374.3 s
+BUILD     PASS     1.3 s
+COMMITHYGIENE PASS     4.9 s
+PREMISES  PASS    60.9 s
+PAVEMENT  PASS    16.0 s
+MICRO     FAIL   119.7 s
+BUILT     PASS     2.7 s
 BATTERY: FAIL — never deliver red.
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   506.0 s
+BATTERY: PASS
+GATE PAVEXACT: PASS
+PAVEXACT  PASS   340.5 s
+BATTERY: PASS
+GATE STRIPINC: PASS
+STRIPINC  PASS   296.4 s
+BATTERY: PASS
+
+## side m: every GATE line and FAIL row, verbatim
+GATE WORLDRENDER: PASS
+GATE GFX: PASS
+GATE ROADLOD: PASS
+  FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+GATE TERRAINMATCH: FAIL
+GATE BUILD: PASS
+GATE COMMITHYGIENE: PASS
+GATE PREMISES: PASS
+GATE PAVEMENT: PASS
+FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.2, w11:0.45, w12:0.49, w13:0.39, w15:0.25, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w2:0.4, w3:0.2, w4:0.2, 
+GATE MICRO: FAIL
+GATE BUILT: PASS
+WORLDRENDER PASS     6.2 s
+GFX       PASS     0.4 s
+ROADLOD   PASS     0.4 s
+TERRAINMATCH FAIL   378.3 s
+BUILD     PASS     1.4 s
+COMMITHYGIENE PASS     1.6 s
+PREMISES  PASS    61.7 s
+PAVEMENT  PASS    15.9 s
+MICRO     FAIL   122.8 s
+BUILT     PASS     2.6 s
+BATTERY: FAIL — never deliver red.
+GATE STRIPWORKER: PASS
+STRIPWORKER PASS   532.2 s
+BATTERY: PASS
+GATE PAVEXACT: PASS
+PAVEXACT  PASS   363.1 s
+BATTERY: PASS
+GATE STRIPINC: PASS
+STRIPINC  PASS   323.1 s
+BATTERY: PASS
+
+## FAIL rows by name: on both / b only / m only
+### on both
+FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.2, w
+FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
+FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+### b only
+### m only
+
+## a gate red on one side only: its last 3 lines before its GATE line (a red check may print without a FAIL prefix)
+
+## WORLDRENDER re-run (only when red on one side alone)
+=== CMD 2026-12-14T23:12:32Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; wr(){ grep -qE '^GATE WORLDRENDER: FAIL' ci/a0-180/$1_gates.log; }; if wr b && ! wr m; then S=b; D=flyDiy; elif wr m && ! wr b; then S=m; D=/workspace/wt-a0180-m/flyDiy; else echo "WORLDRENDER: not red on one side only - no re-run"; exit 0; fi; echo "side $S (WORLDRENDER_rerun): WORLDRENDER red on side $S only - re-run once: cd flyDiy && node tools/run_gates.js --only=WORLDRENDER --jobs=1"; (cd $D && node tools/run_gates.js --only=WORLDRENDER --jobs=1) 2>&1 | tee $W/ci/a0-180/${S}_WORLDRENDER_rerun.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
+WORLDRENDER: not red on one side only - no re-run
+
+## FRAMECOST alone: GATE lines and FAIL rows, b then m
+### b_framecost
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
+FRAMECOST FAIL   266.0 s
+BATTERY: FAIL — never deliver red.
+### m_framecost
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
+FRAMECOST FAIL   259.2 s
+BATTERY: FAIL — never deliver red.
+
+## FRAMECOST: every row that differs b against m (< b, > m; the whole rows are in b_framecost.log / m_framecost.log)
+<   ok   cub: the page booted, rolled out and rendered its views  (garage 172.5 s, roll-out 35.5 s, total 261.2 s wall; 559 programs; page errors 290)
+>   ok   cub: the page booted, rolled out and rendered its views  (garage 168.6 s, roll-out 33.4 s, total 250.1 s wall; 559 programs; page errors 290)
+<   ok   cessna: the page booted, rolled out and rendered its views  (garage 191.0 s, roll-out 55.2 s, total 265.6 s wall; 569 programs; page errors 232)
+>   ok   cessna: the page booted, rolled out and rendered its views  (garage 186.9 s, roll-out 54.5 s, total 258.9 s wall; 569 programs; page errors 232)
+
+FINISHED

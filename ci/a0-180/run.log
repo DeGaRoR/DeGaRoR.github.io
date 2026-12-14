@@ -1729,3 +1729,8 @@ FRAMECOST FAIL   259.2 s
 total            259.2 s
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T23:12:32Z
+=== CMD 2026-12-14T23:12:32Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; wr(){ grep -qE '^GATE WORLDRENDER: FAIL' ci/a0-180/$1_gates.log; }; if wr b && ! wr m; then S=b; D=flyDiy; elif wr m && ! wr b; then S=m; D=/workspace/wt-a0180-m/flyDiy; else echo "WORLDRENDER: not red on one side only - no re-run"; exit 0; fi; echo "side $S (WORLDRENDER_rerun): WORLDRENDER red on side $S only - re-run once: cd flyDiy && node tools/run_gates.js --only=WORLDRENDER --jobs=1"; (cd $D && node tools/run_gates.js --only=WORLDRENDER --jobs=1) 2>&1 | tee $W/ci/a0-180/${S}_WORLDRENDER_rerun.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
+alone: no running node or chrome for 20 s (waited 20 s) 23:12:52
+WORLDRENDER: not red on one side only - no re-run
+=== CMD exit=0 2026-12-14T23:12:52Z
