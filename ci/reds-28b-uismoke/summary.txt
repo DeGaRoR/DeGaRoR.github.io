@@ -4,3 +4,5 @@ UISMOKE FAIL  GATE UISMOKE: FAIL
     GATE UISMOKE: FAIL
 
 Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root)
+
+NOTE (WORKER-2): the line UISMOKE stops at, "MAP: the projection carries no infra (roads, zones, the tram)", is the need() at _map_smoke.js:220-221: the pin wants 129 roads, the committed pack has 130 (zones 16, links 1 fine). Same pack on master. See uismoke_diagnosis3.txt.

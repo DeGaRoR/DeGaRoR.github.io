@@ -1,0 +1,11 @@
+UISMOKE diagnosis 3 (WORKER-2, 2026-12-14, on 7247c76a2; read from the code and the committed pack, nothing re-run):
+The place-kinds need() at _map_smoke.js:174 now PASSES (Cove Land re-pinned to 'strip'); UISMOKE gets further and stops at the NEXT need():
+  _map_smoke.js:220-221  need(IF && IF.roads.length === 129 && IF.zones.length >= 10 && IF.links.length === 1, 'the projection carries no infra (roads, zones, the tram)')
+  printed by test_ui_smoke.js:182's catch as:  MAP: the projection carries no infra (roads, zones, the tram)  ->  GATE UISMOKE: FAIL (exit 1)
+The committed map pack (src/viewer/map_pack.js, window.MAP_PACK.infra) holds:
+  7247c76a2: roads 130, zones 16, links 1
+  35a52146d (master): roads 130, zones 16, links 1
+  aa4c9e6d2 (master now): roads 130, zones 16, links 1
+So the only part that fails is the road count: the pin says 129, the pack has 130 (zones >= 10 and links === 1 hold).
+The pack was last changed by 47158fe1d "AFB39 (baked): the premises, the town, the chart and the parking spots cooked from b19636a0f (afb39-r5)".
+Still no 'rail ...' or 'graphics ...' line of UISMOKE's own: the map smoke stops first. GFX PASS and COMMITHYGIENE PASS in this run.
