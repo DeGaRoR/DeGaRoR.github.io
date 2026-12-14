@@ -1,0 +1,8 @@
+
+== taxiclear_master_shard3.log
+
+
+timing line:
+TAXICLEAR master shard 3/4: exit 0 87 s
+GATE and FAIL lines of shard 3/4:
+GATE TAXICLEAR: PASS

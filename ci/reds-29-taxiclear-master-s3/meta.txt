@@ -1,0 +1,10 @@
+job: reds-29-taxiclear-master-s3
+ref: aa4c9e6d2beae12bb16cb12ef2baa08049e106a1
+sha: aa4c9e6d2beae12bb16cb12ef2baa08049e106a1
+start: 2026-12-14T07:04:41Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && t=$(date +%s); node tools/_taxiclear_check.js --shard=3/4 > taxiclear_master_shard3.log 2>&1; echo "TAXICLEAR master shard 3/4: exit $? $(( $(date +%s)-t )) s"; cp taxiclear_master_shard3.log /workspace/wt/ci/reds-29-taxiclear-master-s3/
+end: 2026-12-14T07:06:08Z

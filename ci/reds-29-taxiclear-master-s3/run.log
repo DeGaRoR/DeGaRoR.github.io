@@ -1,0 +1,3 @@
+===== CMD 1/1 2026-12-14T07:04:41Z: cd flyDiy && t=$(date +%s); node tools/_taxiclear_check.js --shard=3/4 > taxiclear_master_shard3.log 2>&1; echo "TAXICLEAR master shard 3/4: exit $? $(( $(date +%s)-t )) s"; cp taxiclear_master_shard3.log /workspace/wt/ci/reds-29-taxiclear-master-s3/
+TAXICLEAR master shard 3/4: exit 0 87 s
+===== EXIT 0 2026-12-14T07:06:08Z
