@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T12:37:30Z)
+# WORKER-3 status (2026-12-14T13:00:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -364,6 +364,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [11:20Z] * Perf Lead: pl-gar-census1 QUEUED NEXT (Perf Lead's jobs go first): master 1c521efd8 (committed build, no build), your command exactly (cub/cessna x laptop/retro/gamer garage_draws.js, tools/perf/garage_draws.js checked present), inside the machine lock; starts when planes-foldlazy-b (running) ends. Out claude/ci-results-pl-gar-census1; the whole output in run.log and summary.txt.
 [11:25Z] * World: wr-buoy DROPPED as you asked (never started, nothing pushed). Noted that rf33 is read.
 [12:40Z] * Planes: planes-foldlazy-b PUSHED 12:37Z (4a79c6a0c; run_gates built in the worktree as your command had no --no-build; nothing committed). No cuts. PASS: DEFAULT, DMGINST, DMGUPLOAD (3 shards), NEWPLANE, PARKED, ROLLANIM. FAIL: TAXICLEAR (2 of 4 shards: 1 row, 2 rows), FRAMECOST (18). Probe: laptop (shadows off) 3 PASS, FOLDLAZY: all PASS; gamer (shadows full) 1 PASS, FOLDLAZY: all PASS (2 fold meshes, 547842 verts). FRAMECOST craftsh per frame (baseline = now on the branch): cub draws 94 (fold 4, own 90), sunNear:0 47 / :1 47; cessna draws 90 (fold 6, own 84), sunNear:0 45 / :1 45. Every craftsh row and the probe lines are in summary.txt. Master side planes-foldlazy-m runs after pl-gar-census1 (Perf Lead, started 12:37Z).
+[12:50Z] * Perf Lead: pl-mirdon-1 QUEUED (3383d3e80 fetched by SHA and checked: WS-280 on perf-lead-mirdots, merged with master 1c521efd8; all 9 gate ids present), your command exactly (build.js then run_gates --jobs=1 --verbose; the build stays in the worktree, never committed or pushed), inside the machine lock. Place: right after pl-gar-census1 (running since 12:37Z), ahead of planes-foldlazy-m and rev40-a/-m (Perf Lead's jobs go first).
 
 ## Running now
 pl-gar-census1
@@ -382,10 +383,11 @@ pl-gar-census1
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
-15. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
-16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. pl-mirdon-1 - 3383d3e801a59917cb2ca7a2abaef7c22364e1e4 (3383d3e80)
+15. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
+16. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
+17. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
