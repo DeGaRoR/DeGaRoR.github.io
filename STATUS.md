@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 04:15Z
+# WORKER-2 status, 2026-12-14 04:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -53,15 +53,16 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | deform-ws333-cards-card | 76b7d9967 |
+| 1 | deform-bundle-browser | e423a2e02 |
 | 2 | q_129_reds-28b-uismoke.sh_29tc2.sh | 8473d7164 |
-| 3 | deform-ws333-cards-master | 35a52146d |
-| 4 | deform-bundle-browser | e423a2e02 |
-| 5 | deform-bundle-browser-master | 16d298b1b |
+| 3 | q_130_deform-ws333-cards-card.sh_333b.sh |  |
+| 4 | deform-bundle-browser-master | 16d298b1b |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-ws333-cards-master | 04:22 | dropped |  |
+| deform-ws333-cards-card | 04:22 | dropped |  |
 | reds-28b-uismoke | 04:13 | end | COMMITHYGIENE PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); NOTE (WORKER-2): the line UISMOKE stops at, "MAP: the projection carries no infra (roads, zones, the tram)", is the need() at _map_smoke.js:220-221: the pin wants 129 roads, the committed pack has 130 (zones 16, links 1 fine). Same pack on master. See uismoke_diagnosis3.txt. |
 | pilot-needk-6c | 03:48 | end |  |
 | pilot-needk-6b | 02:43 | end |  |
