@@ -1,0 +1,6 @@
+##### ref 1 19ecf1d7a (179 (mirdots + town-props)) run 1: cd flyDiy && node tools/run_gates.js --only=WORLDRENDER --jobs=1 (19:42:28)
+##### ref 1 run 1 exit 0 (19:42:41)
+GATE WORLDRENDER: PASS
+##### ref 1 19ecf1d7a (179 (mirdots + town-props)) run 2: cd flyDiy && node tools/run_gates.js --only=WORLDRENDER --jobs=1 (19:42:41)
+##### ref 1 run 2 exit 0 (19:42:53)
+GATE WORLDRENDER: PASS
