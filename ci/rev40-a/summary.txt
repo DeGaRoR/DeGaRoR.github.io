@@ -82,6 +82,10 @@ cuts:
 /workspace/wt-rev40-a/ci/rev40-a/step2_e.log:91:(exit code null)
 
 == step 3, the flights (phases line = line 2; exit code):
+cub_w24_a:   ROLL@0 LIFTOFF@15.8 ABORT@34.9 STOPPED@38.2 | exit 0
+cub_w24_b:   ROLL@0 LIFTOFF@12.1 CLIMB@23.2 CROSSWIND@24.3 DOWNWIND@55.8 BASE@135.4 FINAL@165.2 FLARE@291.3 ROLLOUT@292.9 STOPPED@304.1 | exit 0
+cub_w11_a:   ROLL@0 ABORT@8.3 STOPPED@13.6 | exit 0
+cub_w11_b:   ROLL@0 ABORT@10 STOPPED@15 | exit 0
 
 FAIL rows (in full):
 [a]   FAIL the 32 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24)

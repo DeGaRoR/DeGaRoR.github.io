@@ -1,0 +1,8 @@
+Cub-alike (rule tail) w11 {"wind":{"base":[3,0,1.4],"gust":0,"refH":10}} · normal
+  ROLL@0 ABORT@8.3 STOPPED@13.6
+  departure: short · Vx 19.7 m/s · run needed 158 m of 235.2
+  control reversals /min (da dr de): takeoff 12 20 6 · landing 0 0 0
+  ! 8.3s rejected-takeoff: out of runway: 84 m left, Vr in 162 m, V=8.1 of 16.2 needed
+  rejected-takeoff at 13.6 s (37 s wall)
+{"key":"cub","name":"Cub-alike","from":"w11","to":"w11","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":{"wind":{"base":[3,0,1.4],"gust":0,"refH":10}},"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":13.6,"phases":["ROLL@0","ABORT@8.3","STOPPED@13.6"],"goArounds":0,"verdicts":["8.3s rejected-takeoff: out of runway: 84 m left, Vr in 162 m, V=8.1 of 16.2 needed"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":14,"da":12,"dr":20,"de":6},"landing":{"s":0,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":16.3,"VsLanding":14.6,"VAppr":19,"appr":null,"dep":{"technique":"short","Vx":19.7,"runNeed":158,"len":235.2,"surface":21},"circuit":null,"mass":478,"sheet":{"Vs":16.01,"Vs0":14.59,"Vref":18.97,"Vrot":16.2,"Vx":19.66,"Vy":22.6,"Vbg":22.65,"Vms":17.22,"Vcruise":31.3,"climbMax":2.95,"sinkMin":2.11,"LDbest":9.4,"TORun":158,"LDGrun":113.72,"mass":477.8},"tecs":true,"path":true,"wall":37,"csv":"/workspace/wt-rev40-a/ci/rev40-a/cub_w11_a.csv"}
+exit 0

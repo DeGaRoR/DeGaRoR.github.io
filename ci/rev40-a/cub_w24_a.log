@@ -1,0 +1,14 @@
+Cub-alike (rule tail) w24 {"wind":{"base":[3,0,1.4],"gust":0,"refH":10}} · normal
+  ROLL@0 LIFTOFF@15.8 ABORT@34.9 STOPPED@38.2
+  take-off: run 168 m, lift-off 16.5 m/s (6 lift-offs, rotation 93.4 deg/s) · crosswind turn at null m
+  departure: short · Vx 19.7 m/s · run needed 158 m of 247.5
+  control reversals /min (da dr de): takeoff 40.8 72.2 61.2 · landing 0 0 0
+  ! 10.8s committed-takeoff: past the point of stopping at V=12.2 with 132 m left — Vr in 56 m, continuing
+  ! 15.8s valley-departure: the ground ahead asks 22 % (the climb makes 10) - turning 30 deg off the runway line into the lower ground (10 %) off the wheels
+  ! 34.9s balked: settled back at V=14.5 — attempt 2
+  ! 34.9s rejected-takeoff: out of runway: -348 m left, Vr in no distance (not accelerating), V=14.5 of 16.2 needed
+  ! 36.9s capsized: on its back in ABORT at 1.7 m/s (bank 91 deg)
+  ! 38.2s out-of-energy: the engine seized at t=38 s — engines stopped
+  capsized at 38.2 s (46 s wall)
+{"key":"cub","name":"Cub-alike","from":"w24","to":"w24","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"rule","slope":0,"surface":null,"weather":{"wind":{"base":[3,0,1.4],"gust":0,"refH":10}},"day":"2026-06-21 10:00:00 AKDT","outcome":"capsized","phase":"STOPPED","t":38.2,"phases":["ROLL@0","LIFTOFF@15.8","ABORT@34.9","STOPPED@38.2"],"goArounds":0,"verdicts":["10.8s committed-takeoff: past the point of stopping at V=12.2 with 132 m left — Vr in 56 m, continuing","15.8s valley-departure: the ground ahead asks 22 % (the climb makes 10) - turning 30 deg off the runway line into the lower ground (10 %) off the wheels","34.9s balked: settled back at V=14.5 — attempt 2","34.9s rejected-takeoff: out of runway: -348 m left, Vr in no distance (not accelerating), V=14.5 of 16.2 needed","36.9s capsized: on its back in ABORT at 1.7 m/s (bank 91 deg)","38.2s out-of-energy: the engine seized at t=38 s — engines stopped"],"slopeRoll":null,"takeoff":{"run":168,"Vlo":16.5,"lifts":6,"qMax":93.4},"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":7.9,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":38,"da":40.8,"dr":72.2,"de":61.2},"landing":{"s":0,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":16.3,"VsLanding":14.6,"VAppr":19,"appr":null,"dep":{"technique":"short","Vx":19.7,"runNeed":158,"len":247.5,"surface":0},"circuit":null,"mass":478,"sheet":{"Vs":16.01,"Vs0":14.59,"Vref":18.97,"Vrot":16.2,"Vx":19.66,"Vy":22.6,"Vbg":22.65,"Vms":17.22,"Vcruise":31.3,"climbMax":2.95,"sinkMin":2.11,"LDbest":9.4,"TORun":158,"LDGrun":113.72,"mass":477.8},"tecs":true,"path":true,"wall":46,"csv":"/workspace/wt-rev40-a/ci/rev40-a/cub_w24_a.csv"}
+exit 0
