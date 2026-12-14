@@ -11,3 +11,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && NODE_OPTIONS=--max-old-space-size=12288 node tools/run_gates.js --no-build --jobs=1 --verbose --only=PAVEXACT
   cd flyDiy && NODE_OPTIONS=--max-old-space-size=12288 node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPINC
   cd /workspace/wt-m133 && git reset -q --hard && git clean -qfdx -e node_modules && git checkout -q --detach 174fae8826506bac1d79633922597e83a0307069 && echo "MASTER-MICRO worktree /workspace/wt-m133 at $(git rev-parse --short=9 HEAD), clean: $(git status --porcelain | wc -l) changes" && cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=MICRO > /workspace/wt/ci/bump2/micro_master.log 2>&1; rc=$?; echo "MASTER-MICRO run_gates exit $rc -> micro_master.log"; exit $rc
+end: 2026-12-14T17:45:39Z

@@ -846,3 +846,7 @@ total            351.6 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-14T17:43:13Z
+===== CMD 5/5 2026-12-14T17:43:16Z: cd /workspace/wt-m133 && git reset -q --hard && git clean -qfdx -e node_modules && git checkout -q --detach 174fae8826506bac1d79633922597e83a0307069 && echo "MASTER-MICRO worktree /workspace/wt-m133 at $(git rev-parse --short=9 HEAD), clean: $(git status --porcelain | wc -l) changes" && cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=MICRO > /workspace/wt/ci/bump2/micro_master.log 2>&1; rc=$?; echo "MASTER-MICRO run_gates exit $rc -> micro_master.log"; exit $rc
+MASTER-MICRO worktree /workspace/wt-m133 at 174fae882, clean: 0 changes
+MASTER-MICRO run_gates exit 1 -> micro_master.log
+===== EXIT 1 2026-12-14T17:45:39Z
