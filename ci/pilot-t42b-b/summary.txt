@@ -1,7 +1,70 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-14T20:06:31Z: ( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42b-b >/dev/null 2>&1; done ) & PP=$!; W=$PWD; timeout -k 60 7200 node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TDLINE,LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE; e=$?; if [ $e = 124 ] || [ $e = 137 ]; then echo "LIMIT: the 120 min limit cut run_gates (exit $e)"; for p in $(pgrep node); do readlink /proc/$p/cwd 2>/dev/null | grep -q "^$W" && kill -9 $p 2>/dev/null; done; fi; kill $PP 2>/dev/null; exit $e
+TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 5.5 s, -5.7 m past an end
+PILOTACT PASS
+TAXICLEAR FAIL (2/4 shards: FAIL (2) FAIL (1)) | FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+LINEUP FAIL (3) | FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+TDLINE FAIL (3/3 shards: FAIL (1) FAIL (2) FAIL (1)) | FAIL E the joined Beaver from the middle of The Ridge facing west (its turn round a slow circle): it takes off or rejects, whole, within 240 s  (TAXI at 25 s, a fus member broke: 9 members, 2 breaks, 343 yields, first {"beam":125,"cls":"fus
+TAILWHEEL FAIL (1) | FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+DESTTO PASS
+SIMWORKER-PLACE FAIL (12) | FAIL read "paused": inline and simw differ in p, v, cg
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T21:58:38Z
+
+ATTEMPT 2: attempt 1 was cut by a container restart at ~20:04Z, 85 min in (5 of 15 jobs done, nothing printed); see run_attempt1_cut_by_container_restart.log.
+pilot-t42b-b (Pilot): 92c02ff11 (claude/taxi4-2b-wip), built first (node flyDiy/tools/build.js; nothing of it committed), then as given: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TDLINE,LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE, limit 120 min. Run ALONE (deform-bfin-card held between its calls). Each gate's log: gates/<GATE>.log (a shard: <GATE>_<n>.log).
+
+# build
+=== build exit=0
+
+# the run_gates verdict table
+TAKEOFF   FAIL   399.3 s
+PILOTACT  PASS   154.7 s
+TAXICLEAR FAIL  1204.4 s  [4 shards]
+LINEUP    FAIL   517.5 s
+TDLINE    FAIL  2008.3 s  [3 shards]
+TAILWHEEL FAIL   416.7 s
+DESTTO    PASS  1327.6 s  [3 shards]
+SIMWORKER-PLACE FAIL   963.6 s
+BATTERY: FAIL — never deliver red.
+
+# CUT by the run_gates timer (ETIMEDOUT) - no verdict, NOT red
+
+# every GATE line and FAIL row, verbatim
   FAIL turn-around (cub, East Point): never off the strip — 5.5 s, -5.7 m past an end
 GATE TAKEOFF: FAIL
-
-# parsed table (ID STATUS | first failing line)
-TAKEOFF FAIL | FAIL turn-around (cub, East Point): never off the strip — 5.5 s, -5.7 m past an end
+GATE PILOTACT: PASS
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+GATE TAXICLEAR: FAIL (2)
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 244 s
+GATE LINEUP: FAIL (3)
+FAIL E the joined Beaver from the middle of The Ridge facing west (its turn round a slow circle): it takes off or rejects, whole, within 240 s  (TAXI at 25 s, a fus member broke: 9 members, 2 breaks, 343 yields, first {"beam":125,"cls":"fus","t":27.053508771791503})
+GATE TDLINE: FAIL (1)
+FAIL B beaverF: 10 of 10 turns on the spot, within 8.2 m of where it stood  (8 of 10; worst 2.3 m; left 5/5, right 3/5)
+  FAIL B beaverF: no damage in the turns  (4 of 10; a tail member broke: 1 members, 16 breaks, 466 yields, first {"beam":366,"cls":"tail","t":2.25959999999979})
+GATE TDLINE: FAIL (2)
+FAIL C beaver w3 the way the game took: the roll begins lined up (2.5 m, 6 deg), no line-up over 60 s, no replan  (ROLL at 181 s, -1.94 m, 3.1 deg, the longest line-up 65 s, 0 timeouts/replans)
+GATE TDLINE: FAIL (1)
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+GATE DESTTO: PASS
+GATE DESTTO: PASS
+GATE DESTTO: PASS
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+GATE SIMWORKER-PLACE: FAIL (12)

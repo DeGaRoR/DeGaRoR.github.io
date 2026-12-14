@@ -1,0 +1,24 @@
+== cub: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 1.5e-11 m off, end t 4.500 TAXI · wall 262 s, rss 5148 MB
+  simw   paused at t 2.000 (TAXI), placed 4.0e-12 m off, end t 4.500 TAXI · wall 204 s, rss 6906 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+== cessna: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 2.0e-10 m off, end t 4.500 TAXI · wall 252 s, rss 5066 MB
+  simw   paused at t 2.000 (TAXI), placed 8.8e-11 m off, end t 4.500 TAXI · wall 245 s, rss 6780 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+GATE SIMWORKER-PLACE: FAIL (12)
+(exit code 1)
+
+──────── summary ────────

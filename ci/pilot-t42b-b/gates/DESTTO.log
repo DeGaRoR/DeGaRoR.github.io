@@ -1,0 +1,23 @@
+--- shard 0/3 (599.3 s) ---
+ltd:cub: ok (286 s) [shard 0/3]
+  air:cub: ok (94 s) [shard 0/3]
+  air:metal: ok (214 s) [shard 0/3]
+DESTTO: 0 failure(s), 599 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (1327.6 s) ---
+ltd:metal: ok (816 s) [shard 1/3]
+  ltd:jodel: ok (378 s) [shard 1/3]
+  store:cub: ok (134 s) [shard 1/3]
+DESTTO: 0 failure(s), 1327 s [shard 1/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+--- shard 2/3 (979.7 s) ---
+ltd:floats: ok (551 s) [shard 2/3]
+  ltd:twinFloats: ok (429 s) [shard 2/3]
+DESTTO: 0 failure(s), 979 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
