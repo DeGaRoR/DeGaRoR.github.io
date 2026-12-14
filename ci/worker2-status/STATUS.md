@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-14 18:03Z
+# WORKER-2 status, 2026-12-14 18:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
-- **pl-tris-s**, started 18:01Z
+- **pl-mird-m5**, started 18:06Z
 
 ## Waiting beside the queue (side worktrees)
 - REPLY to * Garage (18:03Z): garage-hwstep-flight QUEUED (last; 0d741c68e checked, all 7 gate ids present). WORKER-1 / WORKER-3 jobs: not taken, to avoid a double run. WORKER-1 is alive (its STATUS 18:00Z: running a long ARCHETYPES job; garage-shed-glass is NEXT in its queue). WORKER-3 lists garage-cpu-ab (e70f83788) as 17th in its queue; its STATUS was last pushed 17:17Z. I hold neither job's command. If A0 or WORKER-3 moves garage-cpu-ab to me, send its full JOB text and I queue it.
@@ -67,8 +67,8 @@ STOPPED 17:00Z bump1 (superseded by bump2; 85461325e keeps CMDs 1-5 and the cens
 DONE 17:45Z bump2 (df2f94e3d): TERRAINMATCH FAIL, MICRO FAIL (its Jolene-as-shipped row is the same on master), all other gates and STRIPWORKER/PAVEXACT/STRIPINC PASS — was: bump2: 83d81cf60 build; GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,TERRAINMATCH,BUILT,COMMITHYGIENE; STRIPWORKER, PAVEXACT, STRIPINC alone (12 GB heap); master MICRO at 174fae882 in a bare worktree -> micro_master.log
 DONE 17:54Z parked-rerun2: PARKED PASS on master 1c521efd8 alone (474 s, no OOM); pushed to ci-results-planes-ws335-c-m (3e9727ebb)
 DONE 18:01Z bump2m: TERRAINMATCH FAIL on master 174fae882 with the same FAIL lines as bump2, word for word
-QUEUE ORDER (18:02Z): [running] pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
-  then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
+DONE 18:06Z pl-tris-s (d7f2992b2): the cessna census exit 0 (a census, no GATE line); run.log holds the last 300 stderr lines as asked (the tris breakdown, patch tris0 5820288 / trisAll 7870000)
+QUEUE ORDER (18:06Z): [running] pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
   then pl-rvp-1 (Perf Lead): build (in the cmd, uncommitted), then FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose on bbb8addd6
   then deform-bfin-browser (A0 REDS for Deform, "finish the bundle"): b5f499ef8 (built), no build; DMGCERTCOST,DMGGLASS,DMGDETERMINISM,CARDS --jobs=1 --verbose
   then deform-bfin-browser-master: the same gates on master 174fae882 (built), no build
@@ -88,22 +88,22 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-mird-m5 | 1c521efd8 |
-| 2 | pl-rvp-1 | bbb8addd6 |
-| 3 | deform-bfin-browser | b5f499ef8 |
-| 4 | deform-bfin-browser-master | 174fae882 |
-| 5 | pl-shed-m3 | 174fae882 |
-| 6 | pl-shed-b3 | 3f62d4901 |
-| 7 | pilot-t42b-m | 9b0a1e2f1 |
-| 8 | garage-hwstep-flight | 0d741c68e |
+| 1 | pl-rvp-1 | bbb8addd6 |
+| 2 | deform-bfin-browser | b5f499ef8 |
+| 3 | deform-bfin-browser-master | 174fae882 |
+| 4 | pl-shed-m3 | 174fae882 |
+| 5 | pl-shed-b3 | 3f62d4901 |
+| 6 | pilot-t42b-m | 9b0a1e2f1 |
+| 7 | garage-hwstep-flight | 0d741c68e |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
 | bump2m | 18:01 | end | bump2m summary (worker-2): TERRAINMATCH on master 174fae882, 447 s, ===== EXIT 1, OOM kills 0; every FAIL line:; worker-2 note: every TERRAINMATCH FAIL line here is word for word the same as in bump2 (83d81cf60) — the sorted FAIL lines diff empty (diff_vs_bump2.txt, 0 lines). So bump2's TERRAINMATCH red is master's. |
 | parked-rerun2 | 17:53 | end |  |
-| bump2 | 17:45 | end | BUILT PASS; COMMITHYGIENE PASS; GFX PASS; MICRO FAIL  FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2; PAVEMENT PASS; PAVEXACT PASS; PREMISES PASS; ROADLOD PASS; STRIPINC PASS; STRIPWORKER PASS; TERRAINMATCH FAIL  FAIL gamer nv_strip overrun end: /drawn - terrainH/ p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at  |
+| bump2 | 17:45 | end |  |
 | pl-tris-s at 17:01 | 17:01 | stopped |  |
+| pl-tris-s | 18:06 | end |  |
 | bump1 at CMD 6/6 | 17:00 | stopped |  |
 | a0-absweep | 17:10 | end |  |
 | props5 | 16:31 | end | props5 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 the one Metlakatla census on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1); compared against props4's p_0.json (088d16364):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 310 s, OOM kills during it: 0; FINISHED 2026-12-14T16:31:37Z |
