@@ -56,3 +56,23 @@ STRIPWORKER PASS   731.9 s
 total            731.9 s
 
 BATTERY: PASS
+=== PAVEXACT ===
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506701,"enabled":false} / {"checks":17506644,"rejected":12628553,"exact":4878148,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 694 -> 750, during the strips 694 -> 750, typed arrays 2711 -> 2708
+GATE PAVEXACT: PASS
+
+──────── summary ────────
+PAVEXACT  PASS   481.8 s
+total            481.8 s
+
+BATTERY: PASS
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 15059 ms; the full repaint 45413 ms; 26 of 26 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   436.5 s
+total            436.5 s
+
+BATTERY: PASS
