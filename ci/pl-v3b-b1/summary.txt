@@ -1,0 +1,3 @@
+PARTIAL 1 (2026-12-14T23:28:53Z): the run is still going; this is its run.log so far (worker-2 pushes one every 30 min; the final push replaces this).
+[run_gates] 6/468 jobs done · running ROUNDTRIP 134 s, FLIGHTSCRIPT 51 s
+GATE lines so far: 0
