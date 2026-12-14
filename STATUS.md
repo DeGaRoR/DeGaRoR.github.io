@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-14T16:18:20Z
+# WORKER-1 status, 2026-12-14T16:20:07Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - covertris1 since (laneZ
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -164,5 +166,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 15:32Z: pl-tris-m2 (Perf Lead) DONE, claude/ci-results-pl-tris-m2 97f360889, 174fae882, exit 0, the whole output (943 lines) in ci/pl-tris-m2/summary.txt: views.taxi.tris.main 22234902, views.stand.tris.main 19375473; taxi detail coverRing 5560048, treeRungs 3469736, Mesh:MeshStandardMaterial 1552074, pavement:w2 1507282, road:merged 1402264; patch tris0 8536320 trisAll 11524480; errorsN 232 (the 20 listed are all impostor bake: <tree> sheet EMPTY, drawn 0.00 %).
 - 14 Dec 15:57Z: A0 Assist a0-178 RECEIVED and STARTED: side b c4cde8908 (WORLDRENDER MIRROWN WATER LAKEBED REFLOCK GFX ROADLOD LAZY UISMOKE BUILT COMMITHYGIENE --jobs=1, as given), side m 174fae882 (the same without MIRROWN), then FRAMECOST alone on each side (--verbose, every row). Each run ALONE: deform-ws333b-master call 5 (10 min in) stopped and re-run whole after; its calls 1-4 are done and pushed. Out claude/ci-results-a0-178.
 - 14 Dec 16:09Z: World (rocks & ground) covertris1 RECEIVED: the 5 censuses (master 174fae882 gamer/current/ultra, SUZANNE 9d0b8bbeb gamer/current), the given fcpatch.js (read: it only adds kind:material keys, #inst counts and 400 rows; tested ok on both commits) once per checkout; SUZANNE in its own clean worktree, not a checkout in the job tree. Starts when a0-178 ends (its runs are alone), beside deform-ws333b-master; pushed after each step. Out claude/ci-results-covertris1.
+- 14 Dec 16:18Z: a0-178 (A0 Assist) DONE, claude/ci-results-a0-178 5d4c0460b, each run alone. Gates b c4cde8908 | m 174fae882: WORLDRENDER WATER LAKEBED REFLOCK GFX ROADLOD BUILT COMMITHYGIENE PASS | PASS; MIRROWN (b only) PASS; LAZY FAIL | FAIL, the same one row (default: the door first demand ROUTE_DRAW.ready fetched route_draw.551be74d.js once and ran it); UISMOKE FAIL | FAIL in 0.8 s, no FAIL row. No b-only and no m-only FAIL row. FRAMECOST alone: FAIL (18) on both, the very same 18 rows and values (cub taxi/tris.main 21913010 -> 22234930, cessna 22040785 -> 22360094, the boot/garage counts); b against m only the wall times differ. Every row in b_framecost.log, m_framecost.log. deform-ws333b-master re-runs call 5 from 16:18Z; covertris1 started beside it.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
