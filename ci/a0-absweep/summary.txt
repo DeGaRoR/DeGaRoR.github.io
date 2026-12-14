@@ -1,0 +1,10 @@
+SIDE b = 7fe030a2a (interim push 16:59:25Z: CMD 1 done, FRAMECOST alone still running; side m after it)
+  CMD 1 (UISMOKE,FLIGHTREC,LAZY,HWCOV,GFX --jobs=1): 88.5 s by run_gates' total, ===== EXIT 1, OOM kills 0 -> b_gates.log
+    GATE FLIGHTREC: PASS
+    GATE UISMOKE: FAIL
+    GATE HWCOV: PASS
+    GATE GFX: PASS
+    GATE LAZY: FAIL (1)
+    FAIL rows by gate:
+      LAZY:  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+      UISMOKE: no FAIL row; it stops right after the MAP line ("MAP: the places and their kinds: ..."), then GATE UISMOKE: FAIL (exit code 1), 0.7 s
