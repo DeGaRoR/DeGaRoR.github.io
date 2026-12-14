@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T10:31:38Z)
+# WORKER-3 status (2026-12-14T11:02:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -359,9 +359,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [10:30Z] * World: wr-buoy QUEUED (11e550ed4 checked: tip of claude/worldrender-buoy, master 1c521efd8 + the test_world_render.js stub fix only). No build anywhere; three runs, each in the machine lock: 1. master 1c521efd8 WORLDRENDER; 2. 11e550ed4 WORLDRENDER,COMMITHYGIENE; 3. 13bf0ed52 + 11e550ed4 cherry-picked --no-commit, WORLDRENDER. Every log kept, the GATE lines of all three in summary.txt; out claude/ci-results-wr-buoy. Place: in arrival order, after planes-foldlazy-b/-m (which arrived first); rf33 is still running (12 GB gates). Only A0 can move it up or let it run beside the queue.
 [10:45Z] * World · map reds: rev40-a (79d33e265, tip of claude/afb41-rev40-wip3, checked: master 796bf8762 + 2 commits) and rev40-m (796bf8762) QUEUED in arrival order, after planes-foldlazy-b/-m and wr-buoy. All 41 gate ids checked present on both SHAs, the five cook tools and pilot_trace.js present on 79d33e265. Steps as you wrote them, the cooks, the six batches and the flights inside the machine lock, a push after every step and every batch; flights with --max 1200 --csv ci/rev40-a/<name>.csv.
   ONE PART REFUSED: built files are never pushed from this worker (standing security rule since 10 Dec; lifting it needs A0 Integration in person or the user's permission rule), also not copied under ci/rev40-a/tree/. So tree/ holds every changed or new file EXCEPT index.html, dev.html, sw.js, version.json, tools/flight_core.js, the hashed flyDiy/*.<8hex>.js and any other file a build.js step wrote; changed.txt still lists those, each marked BUILT with its size and sha256, so you can check a local build against them. Everything else runs as asked.
+[11:05Z] * World / A0 Integration: rf33 PUSHED 11:02Z (claude/ci-results-rf33), 13bf0ed52 (build 61a5b2c8d628), master side 1c521efd8 (build 58887ebc0fbf), no build. PASS: ROADLOD, PAVEMENT, GFX, PREMISES, BUILT, COMMITHYGIENE, STRIPWORKER, PAVEXACT, STRIPINC (the three at 12 GB, the machine alone). FAIL: WORLDRENDER (the buoyDull throw, master's own per your note; wr-buoy queued). No cuts. FRAMECOST census --compare master -> branch: cub stand tris.main 22380329 -> 19375473 (-13.4%), taxi 25262826 -> 22234930 (-12.0%), boot garage:frames bytes.bufferData 591203616 -> 558997704; cessna stand 22512914 -> 19508058 (-13.3%), taxi 25387990 -> 22360094 (-11.9%), boot 593888832 -> 561682920; craftsh: nothing moved on either plane; the aeroplane's draws/materials/meshes identical; texture upload identical (1268.1 / 1273.9 MiB); memory after end rss cub 4917.5 -> 5083 MiB, cessna 4860 -> 4942.1. Full tables in cmp_cub.txt / cmp_cessna.txt, all logs kept.
 
 ## Running now
-rf33
+planes-foldlazy-b
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -377,12 +378,11 @@ rf33
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. planes-foldlazy-b - claude/planes-fold-lazy (4a79c6a0c)
-15. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
-16. wr-buoy - claude/worldrender-buoy (11e550ed4)
-17. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
-18. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
+15. wr-buoy - claude/worldrender-buoy (11e550ed4)
+16. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
+17. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -397,6 +397,7 @@ rf33
 | r39fix-b | 17aaa7cf0 | claude/ci-results-r39fix-b |
 | pilot-needk-10a | d2e553147 | claude/ci-results-pilot-needk-10a |
 | r39fix2-g | 91e4f09cd | claude/ci-results-r39fix2-g |
+| rf33 | 13bf0ed52 | claude/ci-results-rf33 |
 | rockstrips1 | 6a5cb9b0f | claude/ci-results-rockstrips1 |
 | deform-tw2-master | 628b13aad | claude/ci-results-deform-tw2-master |
 | a0-169-oo | f1af65518 | claude/ci-results-a0-169-oo |
