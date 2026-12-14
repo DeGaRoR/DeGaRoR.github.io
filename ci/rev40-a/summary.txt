@@ -1,0 +1,24 @@
+rev40-a on 294c7b867. Verdicts from GATE lines only; a cut (ETIMEDOUT / exit null / no GATE line) is NO VERDICT.
+
+== step 1, the cooks:
+##### cook 1: node tools/build.js (15:09:53)
+##### cook 1 exit 0 (15:09:56)
+##### cook 2: node tools/premises_cook.js --island jolene (15:09:57)
+##### cook 2 exit 0 (15:17:49)
+##### cook 3: node tools/town_kit.js --table (15:17:50)
+##### cook 3 exit 0 (15:18:17)
+##### cook 4: node tools/city_cook.js --island jolene (15:18:17)
+##### cook 4 exit 0 (15:18:37)
+##### cook 5: node tools/map_bake.js (15:18:37)
+##### cook 5 exit 0 (15:19:06)
+##### cook 6: node tools/fleet_spots.js --cook (15:19:07)
+##### cook 6 exit 0 (15:19:38)
+##### cook 7: node tools/build.js (15:19:39)
+##### cook 7 exit 0 (15:19:41)
+changed files: 230 (changed.txt); built files listed, not pushed (security rule)
+
+cuts:
+
+== step 3, the flights (phases line = line 2; exit code):
+
+FAIL rows (in full):

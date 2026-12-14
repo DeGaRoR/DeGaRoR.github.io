@@ -1,0 +1,9 @@
+job: rev40-a
+ref: claude/afb41-rev40-wip3
+sha: 294c7b867e9f254a2f64382bfb3f02b69f4b74c6
+start: 2026-12-14T15:09:53Z
+nproc: 4
+node: v22.23.5
+NOTE: ref claude/afb41-rev40-wip3 is at 294c7b867, not the expected 79d33e265; ran the live ref.
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/rev40.sh a
+out: claude/ci-results-rev40-a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
