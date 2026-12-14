@@ -74,8 +74,8 @@ var GAME_NAMES = {
     w21:      'Pacific Airfield Gravel',
     w22:      'Long Lake',
     w23:      'Glider Field',
-    // (map rev 40, the user's Jolene AFB (41) save: w24 'strip 29' carries the editor's number and stays off this table - the record's
-    //  own name shows until the user names it, as w11 and w14 did)
+    // (map rev 40, the user's Jolene AFB (41) save; the user 14 Dec: "I'd rather call this one Deer's Bar" - was strip 29)
+    w24:      'Deer\'s Bar',                   // 248 x 5 m of grass, 900 m from The Ridge; an elk and a bear beside it
   },
 };
 
