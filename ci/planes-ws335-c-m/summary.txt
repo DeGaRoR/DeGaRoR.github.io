@@ -108,3 +108,10 @@ WINGFLEX FAIL  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the b
     GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
     GATE WINGFLEX: FAIL (1)
 WIRES PASS
+
+worker-2 notes (16:20Z):
+  PARKED = NO VERDICT (ENV, OOM), not FAIL. Its child (about 7.8 GB) was killed by the box's memory limit twice: in this run at 13:49:41Z
+  (beside props2's census) and in the lone re-run at 16:17:06Z (beside bump1's STRIPWORKER, which I should have waited for); both logs end "(exit code null)".
+  Re-run 2 is its own queue slot right after bump1, with nothing beside it -> parked_rerun2.log here.
+  compare_with_c-b.txt: c-b vs c-m gate by gate and row by row. Branch-only reds: HITBOX (arch:jodel e spec shape cost) and ROLLANIM
+  (G1115 THE FIXED ROLL 64.1 bytes/frame, bound 64). Every other red has the same rows on both; no master-only reds.

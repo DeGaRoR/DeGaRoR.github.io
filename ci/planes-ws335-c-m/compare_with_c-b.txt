@@ -1,0 +1,30 @@
+planes-ws335: c-b (3a70c35f4, branch) vs c-m (1c521efd8, master), gate by gate and row by row (worker-2, 2026-12-14T16:12:02Z)
+Rows = the FAIL / THROW lines in each gate's section of run.log, timings masked; b-only = on the branch only.
+
+gate          c-b   c-m   rows c-b / c-m / b-only / m-only
+ARCHETYPES    FAIL  FAIL  6 / 6 / 0 / 0
+DESIGNCHECK   FAIL  FAIL  4 / 4 / 0 / 0
+DESIGNSIM     FAIL  FAIL  4 / 4 / 0 / 0
+ENGCONFIG     FAIL  FAIL  9 / 9 / 0 / 0
+FRAMES        FAIL  FAIL  2 / 2 / 0 / 0
+SLOPE         FAIL  FAIL  4 / 4 / 0 / 0
+TAKEOFF       FAIL  FAIL  2 / 2 / 0 / 0
+TAXICLEAR     FAIL  FAIL  5 / 5 / 0 / 0
+TOW           FAIL  FAIL  2 / 2 / 0 / 0
+UNIFY         FAIL  FAIL  6 / 6 / 0 / 0
+WINGFLEX      FAIL  FAIL  2 / 2 / 0 / 0
+HITBOX        FAIL  PASS  2 / 0 / 2 / 0
+ROLLANIM      FAIL  PASS  2 / 0 / 2 / 0
+STANCE        FAIL  -     not run on master (the c-m list left STANCE out, as sent)
+PARKED        PASS  ENV   master's PARKED was OOM-killed at 13:49:41Z (exit code null); the first lone re-run was OOM-killed too at 16:17:06Z (beside bump1's STRIPWORKER; parked_rerun.log): NO VERDICT; re-run 2 sits alone in the queue after bump1 -> parked_rerun2.log
+
+BRANCH-ONLY REDS (red on c-b, PASS on c-m):
+  HITBOX:
+     FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (# against # (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+   GATE HITBOX: FAIL
+  ROLLANIM:
+     FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+   GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+
+Every other red is red on both with the same rows (b-only 0, m-only 0): ARCHETYPES, DESIGNCHECK, DESIGNSIM, ENGCONFIG, FRAMES, SLOPE, TAKEOFF, TAXICLEAR, TOW, UNIFY, WINGFLEX.
+Master-only reds: none (PARKED aside, which is ENV).
