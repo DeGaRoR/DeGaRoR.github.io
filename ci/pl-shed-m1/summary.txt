@@ -1,0 +1,3 @@
+ROUNDTRIP NO VERDICT (no GATE line in log: still running)
+UISMOKE FAIL (GATE UISMOKE: FAIL)
+    (no FAIL-prefixed rows; see run.log)
