@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 18:13Z
+# WORKER-2 status, 2026-12-14 18:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -68,8 +68,8 @@ DONE 17:54Z parked-rerun2: PARKED PASS on master 1c521efd8 alone (474 s, no OOM)
 DONE 18:01Z bump2m: TERRAINMATCH FAIL on master 174fae882 with the same FAIL lines as bump2, word for word
 DONE 18:06Z pl-tris-s (d7f2992b2): the cessna census exit 0 (a census, no GATE line); run.log holds the last 300 stderr lines as asked (the tris breakdown, patch tris0 5820288 / trisAll 7870000)
 DONE 18:13Z pl-mird-m5 (8d11674c3, 1c521efd8): FRAMECOST FAIL (18), LAZY FAIL (1); the same 18 row names as on 174fae882 (a0-absweep m), taxi tris.main cub 25262826 / cessna 25387990 (174fae882: 22234930 / 22360094)
-QUEUE ORDER (18:13Z): [running] pl-rvp-1 (Perf Lead): build (in the cmd, uncommitted), then FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose on bbb8addd6
-  then deform-bfin-browser (A0 REDS for Deform, "finish the bundle"): b5f499ef8 (built), no build; DMGCERTCOST,DMGGLASS,DMGDETERMINISM,CARDS --jobs=1 --verbose
+DONE 18:28Z pl-rvp-1 (33d93a0b3, bbb8addd6): ROUNDTRIP FAIL (18, 906 s); FLIGHTREC, SETTLE, HWCOV, SCENERYLIGHTS, GFX, COMMITHYGIENE PASS
+QUEUE ORDER (18:29Z): [running] deform-bfin-browser (A0 REDS for Deform, "finish the bundle"): b5f499ef8 (built), no build; DMGCERTCOST,DMGGLASS,DMGDETERMINISM,CARDS --jobs=1 --verbose
   then deform-bfin-browser-master: the same gates on master 174fae882 (built), no build
   then pl-shed-m3 (Perf Lead): master 174fae882, build (in the cmd) + ROUNDTRIP --jobs=1 --verbose
   then pl-shed-b3 (Perf Lead): 3f62d4901, the same
@@ -87,18 +87,18 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-rvp-1 | bbb8addd6 |
-| 2 | deform-bfin-browser | b5f499ef8 |
-| 3 | deform-bfin-browser-master | 174fae882 |
-| 4 | pl-shed-m3 | 174fae882 |
-| 5 | pl-shed-b3 | 3f62d4901 |
-| 6 | pilot-t42b-m | 9b0a1e2f1 |
-| 7 | garage-hwstep-flight | 0d741c68e |
+| 1 | deform-bfin-browser | b5f499ef8 |
+| 2 | deform-bfin-browser-master | 174fae882 |
+| 3 | pl-shed-m3 | 174fae882 |
+| 4 | pl-shed-b3 | 3f62d4901 |
+| 5 | pilot-t42b-m | 9b0a1e2f1 |
+| 6 | garage-hwstep-flight | 0d741c68e |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| pl-mird-m5 | 18:13 | end | FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); LAZY FAIL  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it |
+| pl-rvp-1 | 18:28 | end | COMMITHYGIENE PASS; FLIGHTREC PASS; GFX PASS; HWCOV PASS; ROUNDTRIP FAIL  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0); SCENERYLIGHTS PASS; SETTLE PASS |
+| pl-mird-m5 | 18:13 | end |  |
 | bump2m | 18:01 | end | bump2m summary (worker-2): TERRAINMATCH on master 174fae882, 447 s, ===== EXIT 1, OOM kills 0; every FAIL line:; worker-2 note: every TERRAINMATCH FAIL line here is word for word the same as in bump2 (83d81cf60) — the sorted FAIL lines diff empty (diff_vs_bump2.txt, 0 lines). So bump2's TERRAINMATCH red is master's. |
 | parked-rerun2 | 17:53 | end |  |
 | bump2 | 17:45 | end |  |
