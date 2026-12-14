@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-14 13:44Z
+# WORKER-2 status, 2026-12-14 13:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **props1**, started 12:54Z: PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):
-- **props2**, started 13:01Z: NOTE: props1 (526ce9bc7) had started when props2 arrived; per World's message props2's parts 2-4 are skipped. Run here: PART 1 (build) and PART 3b (the rewrite-cost probe, new in 056eee3ec).; PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):
+- **props1**, started 12:54Z: PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):
 - **planes-ws335-c-m**, started 13:23Z
 
 ## Waiting beside the queue (side worktrees)
@@ -58,7 +57,7 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 - deform-bundle-browser-master DONE 09:39Z (6e0c0643f): the same verdicts as the bundle side: DMGCERTCOST PASS, DMGGLASS PASS, CARDS PASS, DMGDETERMINISM FAIL (1321.4 s, 19 rows: 18 cases + the Math row, same Math counts); compare_with_bundle.txt (658d10e32)
 - pl-csh-m1 DONE 09:45Z (Perf Lead, 6e0c0643f): COMMITHYGIENE PASS; FRAMECOST FAIL (18) in 354.7 s: taxi tris.main (cub, cessna) and the garage boot counters (firstFrame / landing / restore); 09a7beae9
 - planes-ws335-c-b DONE 13:23Z (3a70c35f4, 58 gates, 3 h 11 min): 14 FAIL: TAKEOFF, TAXICLEAR, UNIFY, SLOPE, TOW, STANCE, ROLLANIM, FRAMES, DESIGNCHECK, DESIGNSIM, ARCHETYPES, HITBOX, WINGFLEX, ENGCONFIG; the rest PASS; no ETIMEDOUT; b17fcc56a
-QUEUE ORDER (13:24Z): [running] planes-ws335-c-m (1c521efd8 master): the same 57 gates, no STANCE
+QUEUE ORDER (13:24Z): [running] planes-ws335-c-m (1c521efd8 master): the same 57 gates, no STANCE [OOM at 13:49:41Z killed its PARKED (7.8 GB) beside props2 census: PARKED = ENV, re-run alone after it (parked.sh, wt-b2)]
   (pl-mird-m2 DROPPED at Perf Lead's ask: wrong SHA)
   then pl-mird-m3 (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
   then bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
@@ -66,8 +65,8 @@ QUEUE ORDER (13:24Z): [running] planes-ws335-c-m (1c521efd8 master): the same 57
   then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
 - town1 DONE 12:21Z (World): 9 cases + 8 compares on 1c521efd8, all exit 0, 0 OOM; tris.main 50.0M (A) vs 21.6M with townkit=0 (E); kitTown decoded but 0 plots/instances/lots in every case
 - town2 DONE 12:42Z (World, 174fae882): A metlakatla draws 1153.5/288, tris 46969824/10020988; E 1022/(no shadow pass), tris 18553346; whole .err with the WHAT tables
-BESIDE THE QUEUE: [running since 12:54Z; resumed 13:44Z at PART 2 after a guard bug held it] props1 (World, WS-301 PROP-VIEW): 526ce9bc7 built in wt-m5; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT; Metlakatla censuses 0/A/F/G + compares; default cub/cessna censuses vs master 174fae882 (wtfix); each step waits for <6.5 GB and for bump1's alone-gates
-BESIDE THE QUEUE: [running since 13:01Z; resumed 13:44Z at PART 3b after the same guard bug] props2 (World, A0 priority before bump1): 056eee3ec built in wt-m133; props1 had started, so per World only PART 1 (build) + PART 3b (the PROPVIEW rewrite-cost probe census) run; props1 covers parts 2-4 on 526ce9bc7
+BESIDE THE QUEUE: [running since 12:54Z; resumed 13:44Z at PART 2 after a guard bug; PART 2 all 6 PASS; resumed 13:51Z at PART 3 with a stricter guard (one census at a time, <4 GB)] props1 (World, WS-301 PROP-VIEW): 526ce9bc7 built in wt-m5; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT; Metlakatla censuses 0/A/F/G + compares; default cub/cessna censuses vs master 174fae882 (wtfix); each step waits for <6.5 GB and for bump1's alone-gates
+DONE 13:52Z (bf8b1b634, claude/ci-results-props2): build e48917dfecc8 exit 0; PROPVIEW probe census exit 0, FLY 30 / PAN 71 / BOTH 75 rewrites in 90 frames, ms p95 0.01 — props2 (World, A0 priority before bump1): 056eee3ec built in wt-m133; props1 had started, so per World only PART 1 (build) + PART 3b (the PROPVIEW rewrite-cost probe census) run; props1 covers parts 2-4 on 526ce9bc7
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
@@ -83,6 +82,8 @@ BESIDE THE QUEUE: [running since 13:01Z; resumed 13:44Z at PART 3b after the sam
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| props1 at PART 3 | 13:51 | stopped |  |
+| props2 | 13:52 | end | NOTE: props1 (526ce9bc7) had started when props2 arrived; per World's message props2's parts 2-4 are skipped. Run here: PART 1 (build) and PART 3b (the rewrite-cost probe, new in 056eee3ec).; PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 3b the rewrite cost: FRAMECOST_QUERY='town=1' FRAMECOST_PROBE=tools/_propview_probe.js census cub --frames 4: exit 0, 445 s, OOM kills during it: 1 |
 | town2 | 12:42 | end | case A: FRAMECOST_QUERY='town=1': exit 0, 377 s (cgroup at start 2967 MiB; OOM kills during it: 0); case E: FRAMECOST_QUERY='town=1&townkit=0': exit 0, 486 s (cgroup at start 2179 MiB; OOM kills during it: 0); NOTE (WORKER-2): in case E the metlakatla view has NO draws.shadow / tris.shadow key at all (shadows are "full" in both runs; the taxi view of E does have a shadow pass: 105 draws, 8182432.5 tris). So in this run E's Metlakatla frames drew no shadow pass. In town1 on 1c521efd8, the same case E had draws.shadow 249.5. The stand view has no shadow key in either case.; All views (draws.main |
 | town1 | 12:21 | end | case A: FRAMECOST_QUERY='town=1': exit 0, 440 s (cgroup at start 1842 MiB; OOM kills during it: 0); case B: FRAMECOST_QUERY='town=1&lotnear=0': exit 0, 402 s (cgroup at start 2082 MiB; OOM kills during it: 0); case C: FRAMECOST_QUERY='town=1&lotnear=1': exit 0, 381 s (cgroup at start 2298 MiB; OOM kills during it: 0); case D: FRAMECOST_QUERY='town=1&kitshadow=0': exit 0, 379 s (cgroup at start 2365 MiB; OOM kills during it: 0); case E: FRAMECOST_QUERY='town=1&townkit=0': exit 0, 439 s (cgroup at start 2590 MiB; OOM kills during it: 0); case F: FRAMECOST_QUERY='town=1' FRAMECOST_GFX='{"scenery" |
 | pl-mird-m2 | 11:08 | dropped |  |
