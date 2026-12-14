@@ -26,7 +26,20 @@ GATE STAGES: PASS
 GATE WORLD: PASS
 ##### batch b exit 1 (20:21:49)
 
+== step 2 batch c) --only=RWYLIGHTS,RWYKIT,RWYTREES,GRASSSIDES,STRIPSURF,STRIPGROUND,STRIPINC,STRIPWORKER,PAVEMENT
+GATE STRIPSURF: PASS
+GATE GRASSSIDES: PASS
+GATE STRIPWORKER: PASS
+GATE STRIPINC: PASS
+GATE RWYKIT: PASS
+GATE RWYLIGHTS: PASS
+GATE PAVEMENT: PASS
+GATE STRIPGROUND: PASS
+##### batch c exit 1 (21:12:43)
+
 cuts:
+/workspace/wt-rev40-m/ci/rev40-m/step2_c.log:312:[spawn error] ETIMEDOUT after 1800000 ms
+/workspace/wt-rev40-m/ci/rev40-m/step2_c.log:313:(exit code null)
 
 FAIL rows (in full):
 [a] FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.98 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
