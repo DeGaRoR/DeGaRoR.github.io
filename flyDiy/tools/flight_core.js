@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: aa1f5a4d252fb809
+// body-sha256: 54d7af14d54f6da2
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -33285,13 +33285,19 @@ function makePilot(sim, def, world, opts) {
       // B holds the turn's size). Only once the aeroplane has rolled linked for pivLinkS, never with the tail already light (noseDown)
       const twst = sim.out && sim.out.twState;
       if (TWK === 1 && twst && twst[0] === 0 && (Vg > 0.3 || (piv.stuckT || 0) > 2)) piv.linkT = (piv.linkT || 0) + dt; else if (twst && twst[0] === 1) piv.linkT = 0;
-      const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 0.1);
+      // (PIVOT-LOAD, 14 Dec, the PC-6 at its MTOW, w13 calm, its first pivot: eased after 0.1 s the stick broke the wheel out early
+      //  under the inside brake at 1.0, the fork swung 33 -> 74 deg in 0.1 s and the tail fitting took 0.93 of its raw yield - 16
+      //  members at 4.1 s; master's own breakout, 0.3 s later and gentle, 0.58. After 1 s of linked rolling: 0.58, and the Beaver's
+      //  10 s circles still eased - GATE TDLINE B and F)
+      const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 1.0);
       engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : ease ? (A.pivDeFwd ?? -0.6) : 0, thr });
-      // (...and the inside brake stays on while the wheel is linked: over 1.2 m/s both brakes came on, on and off, and the Beaver drove
-      //  its circle for 10 s before the wheel let go - 11.8 m at Fishing Village to the left, 5.9 on the inside brake alone)
-      const linked = TWK === 1 && !near && twst && twst[0] === 0;
-      c.brakeD = slow || linked ? -sg * k : 0;
-      c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : linked ? 0 : 0.6;
+      // (PIVOT-LOAD, 14 Dec: rolling away past pivotVg is stopped on both brakes, linked or not - master's law. Taxi-4 kept the inside
+      //  brake on alone while the wheel was linked (the Beaver's 11.8 m circle at Fishing Village, 5.9 on it): the PC-6 at its MTOW
+      //  then drove its line-up 180 at w13 as an 11 s linked circle at 1.2 m/s, the inside brake full, the power 0 <-> 1.0, the fork
+      //  on its 31 deg pawl, and its tail fitting took 0.73-0.77 of its raw yield (a certified part may sit lower: Deform), lifting
+      //  off at 150 s; with both brakes, 0.58 and 102 s. The Beaver's turns hold without it now that the ease waits 1 s - GATE TDLINE B)
+      c.brakeD = slow ? -sg * k : 0;
+      c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
       c.da = groundAil(0, 0.25);
       return false;
     };
