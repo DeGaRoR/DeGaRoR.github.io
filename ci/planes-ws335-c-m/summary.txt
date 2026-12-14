@@ -115,3 +115,5 @@ worker-2 notes (16:20Z):
   Re-run 2 is its own queue slot right after bump1, with nothing beside it -> parked_rerun2.log here.
   compare_with_c-b.txt: c-b vs c-m gate by gate and row by row. Branch-only reds: HITBOX (arch:jodel e spec shape cost) and ROLLANIM
   (G1115 THE FIXED ROLL 64.1 bytes/frame, bound 64). Every other red has the same rows on both; no master-only reds.
+  UPDATE 17:54Z: PARKED re-run 2, alone in the queue (nothing beside it), on 1c521efd8: GATE PARKED: PASS, 474.0 s, OOM kills 0 (parked_rerun2.log).
+  So PARKED passes on master as on c-b; the c-b vs c-m picture stands: branch-only reds HITBOX and ROLLANIM, no master-only reds.
