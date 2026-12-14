@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 21:31Z
+# WORKER-2 status, 2026-12-14 22:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -77,8 +77,8 @@ DONE 20:26Z tpace1: 12 gates PASS, RWYTREES NO VERDICT (cut at 1800 s, all rows 
 DONE 20:43Z pl-shed-m3 (8582729cf, 174fae882): ROUNDTRIP FAIL (18), the same 18 rows as pl-rvp-1 (bbb8addd6)
 DONE 20:58Z pl-shed-b3 (3f62d4901): ROUNDTRIP FAIL (18), the same check names as pl-shed-m3 (master); only worldMs differs in 2 rows
 DONE 21:31Z tpace1b (5c1bad9e1, cfe8755df): RWYTREES PASS, all 4 shards, 1327 s; no FAIL line (the commit title's "1 fail" counts the summary's "every FAIL line" header, not a gate)
-QUEUE ORDER (21:31Z): [running] pilot-t42b-m (Pilot): master 9b0a1e2f1, build; LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE --jobs=2 --verbose (4 GB heap), 120 min limit; per-gate logs + verdict table
-  then garage-hwstep-flight (Garage): 0d741c68e; HWCOV,GFX,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE --jobs=2 (run_gates builds); then each red gate alone on master 9b0a1e2f1 -> master_<GATE>.log
+DONE 22:45Z pilot-t42b-m (717f6483a, master 9b0a1e2f1): 74 min wall, no cut; PILOTACT PASS; TAKEOFF FAIL, TAXICLEAR FAIL (2+1), LINEUP FAIL (6), TAILWHEEL FAIL (1), DESTTO FAIL (1 shard), SIMWORKER-PLACE FAIL (12); per-gate logs + verdict table pushed
+QUEUE ORDER (22:46Z): [running] garage-hwstep-flight (Garage): 0d741c68e; HWCOV,GFX,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE --jobs=2 (run_gates builds); then each red gate alone on master 9b0a1e2f1 -> master_<GATE>.log
   then garage-shed-glass-2 (Garage, resend of WORKER-1's garage-shed-glass): 61e050ecb; GFX,BOOT,BUILD,BUILT,COMMITHYGIENE,UISMOKE,FRAMECOST --jobs=2 (run_gates builds); then each red gate alone on master 174fae882 (the branch's base) -> master_<GATE>.log
   then pl-v3b-b1 (Perf Lead): 0c5ea2599, build + the WHOLE core battery (run_gates --jobs=2, no --only: 435 core entries incl. shards); expect 10 h or more on this 4-core box; a partial run.log is pushed every 30 min
   then pl-m179 (Perf Lead): 06a71cedc (hotfix 179), the same whole core battery; another 10 h or more
@@ -95,17 +95,17 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pilot-t42b-m | 9b0a1e2f1 |
-| 2 | garage-hwstep-flight | 0d741c68e |
-| 3 | garage-shed-glass-2 | 61e050ecb |
-| 4 | pl-v3b-b1 | 0c5ea2599 |
-| 5 | pl-m179 | 06a71cedc |
-| 6 | rockviews2 |  |
+| 1 | garage-hwstep-flight | 0d741c68e |
+| 2 | garage-shed-glass-2 | 61e050ecb |
+| 3 | pl-v3b-b1 | 0c5ea2599 |
+| 4 | pl-m179 | 06a71cedc |
+| 5 | rockviews2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| tpace1b | 21:31 | end | RWYTREES PASS; RWYTREES PASS; PART 1 BUILD (uncommitted):; GATE lines (rwytrees.log):; every FAIL line (shard: line): |
+| pilot-t42b-m | 22:45 | end | DESTTO FAIL  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF; LINEUP FAIL  FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s; PILOTACT PASS; SIMWORKER-PLACE FAIL  FAIL read "paused": inline and simw differ in p, v, cg; TAILWHEEL FAIL  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20); TAKEOFF FAIL  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end; TAXICLEAR FAIL  FAIL 1 chinook footprint holds its nodes  (half  |
+| tpace1b | 21:31 | end |  |
 | pl-shed-b3 | 20:58 | end |  |
 | pl-shed-m3 | 20:43 | end |  |
 | tpace1 | 20:26 | end |  |
