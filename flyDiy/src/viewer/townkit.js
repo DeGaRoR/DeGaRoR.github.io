@@ -798,6 +798,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     // shear k - y += x k, the lot pieces' rise - or none, a key, a cast bit, a hide bit) a cell a range; one InstancedMesh a key's part, cast and flat apart (o.geo(key) null while the asset loads:
     // make() again when it has); the rows of the cells switched on are written in place (no Matrix4) when that set changes
     let frozen = false;
+    const UP = { bytes: 0 };   // (the instance bytes flagged for upload since PROP-VIEW's rewrite started counting)
     function instTable(D) {
       const R = D.rows, KN = D.keys.length, SL = new Array(KN * 2).fill(null), cnt = new Int32Array(KN * 2);
       if (!R.hide) R.hide = new Uint8Array(R.n);
@@ -818,7 +819,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
               group.add(im); if (frozen) { im.updateMatrixWorld(true); im.matrixWorldAutoUpdate = false; }   // (a frozen town: posed by hand)
               return im;
             });
-            SL[slot] = { parts, cap: cnt[slot], n: 0, rows: new Int32Array(cnt[slot]) }; made++;   // (rows: which row each instance is - the gate's, the census')
+            SL[slot] = { parts, cap: cnt[slot], n: 0, rows: new Int32Array(cnt[slot]), prev: new Int32Array(cnt[slot]), pn: -1 }; made++;   // (rows: which row each instance is - the gate's, the census')
           }
         }
         return made;
@@ -828,10 +829,11 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       function write(on) {
         let pc = 0, pn = 0;
         for (let k = 0; k < SL.length; k++) if (SL[k]) SL[k].n = 0;
-        const RLst = RG.list, rn = RG.n, S3 = !!R.sx, SK = !!R.k, H = R.hide, V = D.vis || null;   // (V: PROP-VIEW's test a row - null: every row, as before)
+        const RLst = RG.list, rn = RG.n, S3 = !!R.sx, SK = !!R.k, H = R.hide, V = D.vis || null, CV = V && D.cellVis ? D.cellVis : null;   // (CV: PROP-VIEW's test a cell, before its rows)   // (V: PROP-VIEW's test a row - null: every row, as before)
         for (let q = 0; q < rn; q++) {
           const ci = RLst[q]; if (!on[ci]) continue;
           pc++;
+          if (CV && !CV(ci)) continue;
           const rg = D.range(ci), p0 = rg[0], n = rg[1];
           for (let i = p0; i < p0 + n; i++) {
             if (H[i] || (V && !V(i))) continue;
@@ -847,6 +849,10 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
         }
         for (let k = 0; k < SL.length; k++) {
           const P = SL[k]; if (!P) continue;
+          // the same rows as the last write: the same matrices - nothing to upload (PROP-VIEW: a small turn leaves most kinds as they were)
+          let same = P.n === P.pn; if (same) for (let j = 0; j < P.n; j++) if (P.rows[j] !== P.prev[j]) { same = false; break; }
+          if (same) { pn += P.n; continue; }
+          for (let j = 0; j < P.n; j++) P.prev[j] = P.rows[j]; P.pn = P.n;   /* (a loop, not subarray: no view allocated a write) */ UP.bytes += P.n * P.parts.length * (D.extra ? 96 : 64);
           for (let q = 0; q < P.parts.length; q++) {
             const im = P.parts[q];
             if (q && P.n) im.instanceMatrix.array.set(P.parts[0].instanceMatrix.array.subarray(0, P.n * 16));
@@ -867,12 +873,12 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     // it) - and within its kind's reach on the scenery row (full: every row to propFar, as before; lean / low: PV.sizeK x the kind's
     // size). Written again when the eye moves PV.move m or turns PV.turn rad, or the reach changes (setPropK). o.camera() gives the
     // camera; without one (a rig, a gate), every row as before. ?propview=0: every row, as before (the A/B)
-    const PV = { on: !(typeof location !== 'undefined' && /[?&]propview=0\b/.test(location.search || '')), keep: 60, margin: 0.12, marginNow: 0.12, marginAt: 0.12, rateK: 2.5, move: 6, turn: 0.05, sizeK: Infinity, rewrites: 0, culled: 0, ms: 0, msMax: 0, msSum: 0, bytes: 0, bytesMax: 0, bytesSum: 0 };   // (A0 14 Dec: a rewrite's cost - main-thread ms and the instance bytes it uploads, last / max / sum)
+    const PV = { on: !(typeof location !== 'undefined' && /[?&]propview=0\b/.test(location.search || '')), keep: 60, margin: 0.12, marginNow: 0.12, marginAt: 0.12, rateK: 2.5, maxR: 15, cellsCulled: 0, move: 6, turn: 0.05, sizeK: Infinity, rewrites: 0, culled: 0, ms: 0, msMax: 0, msSum: 0, bytes: 0, bytesMax: 0, bytesSum: 0 };   // (A0 14 Dec: a rewrite's cost - main-thread ms and the instance bytes it uploads, last / max / sum)
     const pvFr = new THREE.Frustum(), pvM = new THREE.Matrix4(), pvS = new THREE.Sphere(), pvEye = new THREE.Vector3(), pvDir = new THREE.Vector3(), pvLastE = new THREE.Vector3(1e9, 0, 0), pvLastD = new THREE.Vector3(), pvPrevD = new THREE.Vector3();
     const keyR = new Float32Array(city.keys.length).fill(-1);
     // a kind's size: its meshes' largest bounding sphere (once a kind; 1 m while its asset loads - read again then)
     const radOf = k => { if (keyR[k] >= 0) return keyR[k]; let G = o.propGeo && o.propGeo(city.keys[k]); if (!G) return 1; if (!Array.isArray(G)) G = [G]; let r = 0;
-      for (const g of G) { const ge = g && g.geometry; if (!ge) continue; if (!ge.boundingSphere) ge.computeBoundingSphere(); if (ge.boundingSphere) r = Math.max(r, ge.boundingSphere.radius); } keyR[k] = r > 0 ? r : 1; return keyR[k]; };
+      for (const g of G) { const ge = g && g.geometry; if (!ge) continue; if (!ge.boundingSphere) ge.computeBoundingSphere(); if (ge.boundingSphere) r = Math.max(r, ge.boundingSphere.radius); } keyR[k] = r > 0 ? r : 1; if (keyR[k] > PV.maxR) { PV.maxR = keyR[k]; propDirty = true; lotDirty = true; } return keyR[k]; };
     let pvCam = null;
     const pvVis = (X, Y, Z, RAD) => i => {
       const dx = X[i] - pvEye.x, dy = Y[i] - pvEye.y, dz = Z[i] - pvEye.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
@@ -890,7 +896,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     const plotFlag = (ci, k) => { const q = cells[ci].plots[k]; return q ? q[4] : 0; };
     const propHide = new Uint8Array(PR.n);
     cells.forEach((c, ci) => { for (let i = c.props[0]; i < c.props[0] + c.props[1]; i++) if (PR.kind[i] === 4 || (PR.kind[i] !== 3 && (plotFlag(ci, PR.owner[i]) & 2))) propHide[i] = 1; });
-    const PT = instTable({ name: 'prop', rows: { n: PR.n, x: PR.x, y: PR.y, z: PR.z, yaw: PR.yaw, sx: null, key: PR.key, cast: propCast, hide: propHide }, keys: city.keys, range: ci => cells[ci].props, geo: o.propGeo, vis: PV.on ? pvVis(PR.x, PR.y, PR.z, i => radOf(PR.key[i])) : null });
+    const PT = instTable({ name: 'prop', rows: { n: PR.n, x: PR.x, y: PR.y, z: PR.z, yaw: PR.yaw, sx: null, key: PR.key, cast: propCast, hide: propHide }, keys: city.keys, range: ci => cells[ci].props, geo: o.propGeo, vis: PV.on ? pvVis(PR.x, PR.y, PR.z, i => radOf(PR.key[i])) : null, cellVis: ci => pvCellVis(ci) });   // (pvCellVis is defined with the lots, below: called only at a write)
     const PROPS = PT.slots;
     PT.make();
     // ---- THE NEAR LOTS (G3424-G3426, v2 §9): within lod.lotFar of a cell's box, near only; three tables over the lot rows -
@@ -935,10 +941,27 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
         PIECE_GEO.set(name, G); }
       return G;
     };
+    // PROP-VIEW per cell (A0: "cull per cell"): each cell's box over its props' and lots' rows, padded by the largest prop and its longest lot row;
+    // a cell whose box, grown by its farthest corner's distance x marginAt, misses the frustum has none of its rows tested (each row's sphere lies inside it)
+    const CB = new Float32Array(NCELL * 6).fill(NaN), CPAD = new Float32Array(NCELL), pvBox = new THREE.Box3();
+    cells.forEach((c, ci) => { const b = ci * 6; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, lm = 0;
+      const add = (x, y, z) => { if (x < x0) x0 = x; if (y < y0) y0 = y; if (z < z0) z0 = z; if (x > x1) x1 = x; if (y > y1) y1 = y; if (z > z1) z1 = z; };
+      for (let i = c.props[0]; i < c.props[0] + c.props[1]; i++) add(PR.x[i], PR.y[i], PR.z[i]);
+      for (let i = c.lots[0]; i < c.lots[0] + c.lots[1]; i++) { add(LR.x[i], LR.y[i], LR.z[i]); add(LR.x[i], lotY[i], LR.z[i]); if (LR.len[i] > lm) lm = LR.len[i]; }
+      if (x0 <= x1) { CB[b] = x0; CB[b + 1] = y0; CB[b + 2] = z0; CB[b + 3] = x1; CB[b + 4] = y1; CB[b + 5] = z1; } CPAD[ci] = lm + 1.5; });
+    const pvCellVis = ci => {
+      if (!pvCam) return true; const b = ci * 6; if (!(CB[b] <= CB[b + 3])) return false;   // (no rows)
+      const ex = pvEye.x, ey = pvEye.y, ez = pvEye.z;
+      const nx = Math.max(CB[b] - ex, 0, ex - CB[b + 3]), ny = Math.max(CB[b + 1] - ey, 0, ey - CB[b + 4]), nz = Math.max(CB[b + 2] - ez, 0, ez - CB[b + 5]);
+      if (nx * nx + ny * ny + nz * nz < PV.keep * PV.keep) return true;
+      const fx = Math.max(Math.abs(CB[b] - ex), Math.abs(CB[b + 3] - ex)), fy = Math.max(Math.abs(CB[b + 1] - ey), Math.abs(CB[b + 4] - ey)), fz = Math.max(Math.abs(CB[b + 2] - ez), Math.abs(CB[b + 5] - ez));
+      const pad = Math.max(PV.maxR, CPAD[ci]) + Math.sqrt(fx * fx + fy * fy + fz * fz) * PV.marginAt;
+      pvBox.min.set(CB[b] - pad, CB[b + 1] - pad, CB[b + 2] - pad); pvBox.max.set(CB[b + 3] + pad, CB[b + 4] + pad, CB[b + 5] + pad);
+      if (pvFr.intersectsBox(pvBox)) return true; PV.cellsCulled++; return false; };
     const LT_MESH = instTable({ name: 'lot', rows: { n: LR.n, x: LR.x, y: lotY, z: LR.z, yaw: LR.yaw, sx: lotSx, sy: ones, sz: ones, k: lotK, key: LR.piece, cast: lotCast, hide: hideBut(isMesh) },
-                                keys: pieceKeys, range: lotRange, geo: pieceGeo, vis: lotVis });
+                                keys: pieceKeys, range: lotRange, geo: pieceGeo, vis: lotVis, cellVis: pvCellVis });
     const LT_OLD = instTable({ name: 'lot:old', rows: { n: LR.n, x: LR.x, y: lotY, z: LR.z, yaw: LR.yaw, sx: lotSx, sy: ones, sz: ones, key: oldKey, cast: lotCast, hide: hideBut(isOld) },
-                               keys: city.keys, range: lotRange, geo: o.propGeo, vis: lotVis });
+                               keys: city.keys, range: lotRange, geo: o.propGeo, vis: lotVis, cellVis: pvCellVis });
     // the worn ground: one InstancedMesh a texture set; each mesh its own unit grid (its per-instance channels ride the geometry)
     const texKeys = [...new Set(LK.filter(P => P.kind === 'ground').map(P => P.tex || 'dirt'))].sort();
     const groundKey = new Uint16Array(LR.n); for (let i = 0; i < LR.n; i++) if (isGround[i]) groundKey[i] = Math.max(0, texKeys.indexOf(LK[LR.piece[i]].tex || 'dirt'));
@@ -954,7 +977,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       g.setIndex(new THREE.BufferAttribute(GRID.idx, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
       return [{ geometry: g, material: mt }]; };
     const LT_GROUND = instTable({ name: 'lot:ground', rows: { n: LR.n, x: LR.x, y: LR.y, z: LR.z, yaw: LR.yaw, sx: null, key: groundKey, cast: zeroCast, hide: hideBut(isGround) },
-      keys: texKeys, range: lotRange, geo: groundGeo, vis: lotVis,
+      keys: texKeys, range: lotRange, geo: groundGeo, vis: lotVis, cellVis: pvCellVis,
       // a mesh its own geometry (the instanced channels are the geometry's): aLotC the four corners, aLotS (length, width, seed, fade)
       perMesh: (g, n) => { const q = g.clone(); q.setAttribute('aLotC', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); q.setAttribute('aLotS', new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4)); return q; },
       extra: (P, i) => { const g = P.parts[0].geometry, C = g.attributes.aLotC.array, Sx = g.attributes.aLotS.array, j = P.n * 4, Pc = LK[LR.piece[i]];
@@ -1071,12 +1094,11 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
           pmS.center.set(PR.x[i], PR.y[i], PR.z[i]); pmS.radius = r; if (pmFr.intersectsSphere(pmS)) miss++; } }
       return miss;
     }
-    let pvB = 0; const pvAdd64 = im => { pvB += im.count * 64; }, pvAdd96 = im => { pvB += im.count * 96; };
+    let pvB = 0;
     function rewrite(pd, ld) {
-      PV.culled = 0; PV.rewrites++; PV.marginAt = PV.marginNow; const t1 = now();   // (marginAt: the margin these rows are written with)
+      PV.culled = 0; PV.cellsCulled = 0; PV.rewrites++; PV.marginAt = PV.marginNow; const b0 = UP.bytes, t1 = now();   // (marginAt: the margin these rows are written with)
       if (pd) propRebuild(); if (ld) lotRebuild();
-      const dt = now() - t1; pvB = 0;
-      if (pd) PT.each(pvAdd64); if (ld) { LT_MESH.each(pvAdd64); LT_OLD.each(pvAdd64); LT_GROUND.each(pvAdd96); }
+      const dt = now() - t1; pvB = UP.bytes - b0;
       PV.ms = dt; PV.msMax = Math.max(PV.msMax, dt); PV.msSum += dt; PV.bytes = pvB; PV.bytesMax = Math.max(PV.bytesMax, pvB); PV.bytesSum += pvB;
     }
     function castSet(v) { castOn = v; ST.castOn = v; K.group.traverse(m => { if (m.isMesh) m.castShadow = v; }); }
