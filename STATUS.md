@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 09:39Z
+# WORKER-2 status, 2026-12-14 09:40Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -53,8 +53,8 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 - pilot-needk-10b DONE 08:26Z (Pilot): all 36 flights (3 planes x 6 cases x nk2/m173), 1 JSON line each, exit 0, DONE written, no cut (80 min); 3d7a728f4
 - deform-ws333b-cards-card DONE 08:36Z: CARDS PASS (56 ok, 0 red), 4509dcfed; deform-ws333b-cards-master DONE 08:37Z: CARDS PASS (56 ok, 0 red), 1d42bc6ed
 - deform-bundle-browser DONE 09:08Z (6f02cc384): DMGCERTCOST PASS (328.6 s), DMGGLASS PASS (110.6 s), CARDS PASS, DMGDETERMINISM FAIL (finished this time, 1456.5 s, no ETIMEDOUT): all 18 cases' page hash != node hash (Chromium 158.0.8127.88) + the core's Math in the page differs from node's builtins (tan, atan, atan2, asin, acos, exp, log, cbrt, tanh); 39d9a9e9b
-QUEUE ORDER (09:09Z): [running] deform-bundle-browser-master (6e0c0643f)
-  5. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
+- deform-bundle-browser-master DONE 09:39Z (6e0c0643f): the same verdicts as the bundle side: DMGCERTCOST PASS, DMGGLASS PASS, CARDS PASS, DMGDETERMINISM FAIL (1321.4 s, 19 rows: 18 cases + the Math row, same Math counts); compare_with_bundle.txt (658d10e32)
+QUEUE ORDER (09:41Z): [running] pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
