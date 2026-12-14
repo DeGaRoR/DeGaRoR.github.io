@@ -13,3 +13,5 @@ MEDIA branch (--jobs=2): exit 0, 2 s | MEDIA PASS 1.6 s | GATE MEDIA: PASS
 MEDIA master (--jobs=2): exit 0, 1 s | MEDIA PASS 1.6 s | GATE MEDIA: PASS
 DMGGLASS branch (--jobs=2): exit 0, 167 s | DMGGLASS PASS 167.7 s | GATE DMGGLASS: PASS
 DMGGLASS master (--jobs=2): exit 0, 179 s | DMGGLASS PASS 178.5 s | GATE DMGGLASS: PASS
+FLOWNBAKE branch (--jobs=2): exit 0, 1 s | FLOWNBAKE PASS 0.2 s | GATE FLOWNBAKE: PASS
+FLOWNBAKE master (--jobs=2): exit 0, 0 s | FLOWNBAKE PASS 0.2 s | GATE FLOWNBAKE: PASS
