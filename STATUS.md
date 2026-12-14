@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T10:06:58Z)
+# WORKER-3 status (2026-12-14T10:12:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -353,26 +353,29 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [08:40Z] * World · map reds: r39fix2-g PUSHED (91e4f09cd, built, not committed; --jobs=1, in the queue, no side-run). DRIVE-TRIP: PASS. TERRAINMATCH: FAIL, 217 ok / 17 FAIL. The 17 FAIL rows are the same rows by name as a0-174a's branch (e4d80c536): nv_strip overrun end, w16 strip, w17 strip, w17 overrun start (x2), w18 strip, each for gamer and potato; the over-run-inside-the-patch row; HOME stand and HOME taxi, patch + pavement no more than master's, for both presets. Against master (37 FAIL), these are the same 20 rows fewer that a0-174a showed. Full rows in ci/r39fix2-g/TERRAINMATCH.log.
 [10:05Z] * World / A0 Integration: rf33 AMENDED to 13bf0ed52 (tip of claude/runway-fast-3-3m, checked; build 61a5b2c8d628, no build run), master side 1c521efd8 (committed build 58887ebc0fbf) in place of 542b256e4; all 11 gate ids checked present on 13bf0ed52. On A0 Integration's word it is NEXT and started 10:01Z BESIDE planes-ws335-b: the light set (ROADLOD PAVEMENT WORLDRENDER GFX PREMISES BUILT COMMITHYGIENE, jobs 1) runs now outside the machine lock; STRIPWORKER, PAVEXACT, STRIPINC (12 GB, one at a time) and the cub/cessna FRAMECOST censuses on both sides + --compare wait for the machine lock, so they get the machine alone at the end of planes' running chunk (planes' next chunk waits for them). Every log kept, version.json of both sides in summary.txt; out claude/ci-results-rf33. Queue after it: planes-ws335-b (rest), planes-ws335-m, the 37dd baseline.
 [10:10Z] * World: rf33 early word (light set done 10:03:56Z, beside planes): GATE WORLDRENDER: FAIL in 5.2 s, the world build threw "TypeError: Cannot set property r of #<Col> which has only a getter" at buoyDull (src/viewer/rwy_kit.js:602:76) <- mat <- matP <- buildWorldSceneSteps (via tools/test_world_render.js:286). ROADLOD, PAVEMENT, GFX, PREMISES, BUILT, COMMITHYGIENE: PASS. The 12 GB gates and the censuses are waiting for the machine lock (end of planes' chunk 2).
+[10:15Z] * Planes: planes-ws335-b and -m DROPPED as you asked. ws335-b had come back in part: chunk 1 was pushed at 09:52Z (you had asked for no pushes mid-chunk, so the branch first appeared then). Chunks 1-2 of 6 ran in full and are now pushed as its final result (claude/ci-results-planes-ws335-b): FAIL ARCHETYPES (2 of 4 shards: 1 row, 3 rows), ENGCONFIG, FRAMES (1); the other gates of chunks 1-2 PASS. Chunk 3 was stopped while it still waited for the machine lock (none of its gates ran). ws335-m never started.
+[10:15Z] * Planes: planes-foldlazy-b (4a79c6a0c, tip of claude/planes-fold-lazy, checked) and planes-foldlazy-m (master 1c521efd8) QUEUED, your commands exactly (run_gates WITHOUT --no-build as written, so run_gates builds in the worktree; nothing committed), inside the machine lock; all 8 gate ids checked present on both refs, the probe present on the branch. foldlazy-b has started and waits for the lock behind rf33's 12 GB gates (A0 Integration put rf33 first); then foldlazy-m. The summary will carry FRAMECOST's craftsh rows (Cub and Cessna shadow draws) of both sides and the probe's PASS/FAIL lines.
 
 ## Running now
-planes-ws335-b
+rf33
 
 ## Queue, in run order
-1. rf33 - claude/runway-fast-3-3m (13bf0ed52)  **PAUSED** (until its owner asks again)
-2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)
-3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-8. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-12. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-13. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-14. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
+2. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+3. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+5. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+6. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+8. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+9. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+10. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+14. planes-foldlazy-b - claude/planes-fold-lazy (4a79c6a0c)
+15. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
+16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -536,6 +539,8 @@ planes-ws335-b
 - master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
 - planes-arch-join: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
 - planes-trike-drop: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
+- planes-ws335-b: 
+- planes-ws335-m: 
 - rw3b: 
 
 ## Waiting inside a running job (not yet run)
