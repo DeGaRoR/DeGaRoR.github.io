@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-14 21:26Z
+# WORKER-2 status, 2026-12-14 21:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
-- **tpace1b**, started 20:58Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -77,8 +76,8 @@ DONE 19:27Z deform-bfin-browser-master (a83d13dc5; compare eea00f242): the same 
 DONE 20:26Z tpace1: 12 gates PASS, RWYTREES NO VERDICT (cut at 1800 s, all rows ok); FRAMECOST FAIL (18) on both, all 339 rows equal to master 9b0a1e2f1
 DONE 20:43Z pl-shed-m3 (8582729cf, 174fae882): ROUNDTRIP FAIL (18), the same 18 rows as pl-rvp-1 (bbb8addd6)
 DONE 20:58Z pl-shed-b3 (3f62d4901): ROUNDTRIP FAIL (18), the same check names as pl-shed-m3 (master); only worldMs differs in 2 rows
-QUEUE ORDER (20:59Z): [running] tpace1b (World; placed after the pl-shed pair to keep it back to back): cfe8755df build; RWYTREES alone --jobs=2 --verbose (its 4 shards) -> rwytrees.log; every FAIL line in summary.txt
-  then pilot-t42b-m (Pilot): master 9b0a1e2f1, build; LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE --jobs=2 --verbose (4 GB heap), 120 min limit; per-gate logs + verdict table
+DONE 21:31Z tpace1b (5c1bad9e1, cfe8755df): RWYTREES PASS, all 4 shards, 1327 s; no FAIL line (the commit title's "1 fail" counts the summary's "every FAIL line" header, not a gate)
+QUEUE ORDER (21:31Z): [running] pilot-t42b-m (Pilot): master 9b0a1e2f1, build; LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE --jobs=2 --verbose (4 GB heap), 120 min limit; per-gate logs + verdict table
   then garage-hwstep-flight (Garage): 0d741c68e; HWCOV,GFX,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE --jobs=2 (run_gates builds); then each red gate alone on master 9b0a1e2f1 -> master_<GATE>.log
   then garage-shed-glass-2 (Garage, resend of WORKER-1's garage-shed-glass): 61e050ecb; GFX,BOOT,BUILD,BUILT,COMMITHYGIENE,UISMOKE,FRAMECOST --jobs=2 (run_gates builds); then each red gate alone on master 174fae882 (the branch's base) -> master_<GATE>.log
   then pl-v3b-b1 (Perf Lead): 0c5ea2599, build + the WHOLE core battery (run_gates --jobs=2, no --only: 435 core entries incl. shards); expect 10 h or more on this 4-core box; a partial run.log is pushed every 30 min
@@ -106,7 +105,8 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| pl-shed-b3 | 20:58 | end | ROUNDTRIP FAIL  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0) |
+| tpace1b | 21:31 | end | RWYTREES PASS; RWYTREES PASS; PART 1 BUILD (uncommitted):; GATE lines (rwytrees.log):; every FAIL line (shard: line): |
+| pl-shed-b3 | 20:58 | end |  |
 | pl-shed-m3 | 20:43 | end |  |
 | tpace1 | 20:26 | end |  |
 | deform-bfin-browser-master | 19:27 | end |  |
