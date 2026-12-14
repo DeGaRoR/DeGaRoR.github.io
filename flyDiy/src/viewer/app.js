@@ -8595,7 +8595,7 @@
     arriveSet(ap, lastStart.arrive);   // TAXI-HOME
     if (stand) {
       placeAtStand(sim, from, stand);
-      if (stGround && typeof seatOnGround === 'function') seatOnGround(sim, stGround, def.refs);   // G700: the wheels on the ground under them
+      if (stGround && typeof seatOnGround === 'function') seatOnGround(sim, stGround, def.refs, { roll: true });   // G700: the wheels on the ground under them (SPAWN-SEAT: across the slope too)
       ap.setRoute(from, to);      // frame + altRef, so the HUD has them at once
       // G193: the whole SITE, not its taxiOut list — the pilot builds the
       // pattern (the taxi graph, the hold, the two touchdown targets) from it
@@ -8606,6 +8606,13 @@
       // put the aeroplane on the apron with the pilot already in ROLL: it took off across the grass
     } else {
       placeAtAerodrome(sim, from);   // HOME is a bit-exact no-op
+      // SPAWN-SEAT (14 Dec, the user's 1660 log: a Cub started at w6 - no site, no stand, so this branch - stood 2.07 m up
+      // through the 25 s load and fell 1.3 m onto the strip at the reveal): placeAtAerodrome lifts the airframe by the
+      // record's ONE height (spawnElev, else elev) and nothing seated it; a strip's ground runs a metre or more off that
+      // datum along its profile. The wheels go onto the ground under them now, as on a stand (G700) and on the line-up
+      // (G771): the third wheel pitched onto its own ground, the lowest contact 1 cm over world.terrainH. The heading is
+      // the strip's (placeAtAerodrome's; seatOnGround pitches and, asked, rolls the mains level on their ground). GATE SPAWNSEAT
+      if (stGround && typeof seatOnGround === 'function') seatOnGround(sim, stGround, def.refs, { roll: true });
       ap.setRoute(from, to);
     }
   }

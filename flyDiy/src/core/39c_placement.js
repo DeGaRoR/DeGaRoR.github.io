@@ -49,32 +49,61 @@ function placeAtStand(sim, a, st) {
 // moves it vertically so the lowest contact (node minus radius, over the ground at its own x, z) is 1 cm
 // clear - the clearance sim.reset() leaves on the design floor. The GAME's placement step (app.js
 // applyRoute); the gates' spawn datums are untouched. Returns the vertical shift (m).
-function seatOnGround(sim, groundH, refs) {
+function seatOnGround(sim, groundH, refs, opt) {
   if (typeof groundH !== 'function') return 0;
   const P = sim.p, R = sim.r;
   const clr = i => P[i * 3 + 1] - (R[i] || 0) - groundH(P[i * 3], P[i * 3 + 2]);
   const M = refs && refs.mains, tw = refs && refs.tw;
   if (M && M.length && tw != null && tw >= 0) {
-    for (let it = 0; it < 3; it++) {           // the ground under the wheel moves as it swings: three passes
-      let ax = 0, ay = 0, az = 0, cM = 0;
-      for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; cM += clr(i); }
-      ax /= M.length; ay /= M.length; az /= M.length; cM /= M.length;
-      // G3800: a twin boom's two tail contacts stand for one at their middle (the pitch about the mains, no roll)
-      const t2 = refs.tw2 != null && refs.tw2 >= 0 ? refs.tw2 : tw;
-      let ux = 0.5 * (P[tw * 3] + P[t2 * 3]) - ax, uz = 0.5 * (P[tw * 3 + 2] + P[t2 * 3 + 2]) - az;
-      const L = Math.hypot(ux, uz);
+    const pitchPass = () => {
+      for (let it = 0; it < 3; it++) {           // the ground under the wheel moves as it swings: three passes
+        let ax = 0, ay = 0, az = 0, cM = 0;
+        for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; cM += clr(i); }
+        ax /= M.length; ay /= M.length; az /= M.length; cM /= M.length;
+        // G3800: a twin boom's two tail contacts stand for one at their middle (the pitch about the mains, no roll)
+        const t2 = refs.tw2 != null && refs.tw2 >= 0 ? refs.tw2 : tw;
+        let ux = 0.5 * (P[tw * 3] + P[t2 * 3]) - ax, uz = 0.5 * (P[tw * 3 + 2] + P[t2 * 3 + 2]) - az;
+        const L = Math.hypot(ux, uz);
+        if (L < 0.2) break;
+        ux /= L; uz /= L;
+        const hT = 0.5 * (P[tw * 3 + 1] + P[t2 * 3 + 1]) - ay, Rr = Math.hypot(L, hT), want = hT - (0.5 * (clr(tw) + clr(t2)) - cM);
+        if (Math.abs(want) >= Rr) break;
+        const th = Math.asin(want / Rr) - Math.atan2(hT, L);
+        if (!(Math.abs(th) < 0.35) || Math.abs(th) < 1e-5) break;   // 20 deg: past that it is not a stand
+        const cs = CORE_MATH.cos(th), sn = CORE_MATH.sin(th);
+        for (let i = 0; i < sim.n; i++) {
+          const s = (P[i * 3] - ax) * ux + (P[i * 3 + 2] - az) * uz, h = P[i * 3 + 1] - ay;
+          const s2 = s * cs - h * sn, h2 = s * sn + h * cs;
+          P[i * 3] += (s2 - s) * ux; P[i * 3 + 2] += (s2 - s) * uz; P[i * 3 + 1] = ay + h2;
+        }
+      }
+    };
+    pitchPass();
+    // SPAWN-SEAT (14 Dec): opt.roll - THE MAINS ON THEIR GROUND ACROSS THE SLOPE TOO. The pitch above levels the third
+    // wheel against the mains' MEAN; on a cross-fall (Jolene's w6 spawn: 9.5 %) one main stood 18 cm up and the
+    // airframe rocked onto it at the first step. The roll turns the airframe about the horizontal axis through the
+    // mains' centroid toward the third wheel (which lies on it) until the outermost two mains clear their ground
+    // alike, then the pitch again; three passes. Opt-in (the page's starts): the gates' line-up datums are untouched.
+    if (opt && opt.roll && M.length >= 2) for (let k = 0; k < 3; k++) {
+      let ax = 0, ay = 0, az = 0;
+      for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; }
+      ax /= M.length; ay /= M.length; az /= M.length;
+      let ux = P[tw * 3] - ax, uz = P[tw * 3 + 2] - az; const L = Math.hypot(ux, uz);
       if (L < 0.2) break;
       ux /= L; uz /= L;
-      const hT = 0.5 * (P[tw * 3 + 1] + P[t2 * 3 + 1]) - ay, Rr = Math.hypot(L, hT), want = hT - (0.5 * (clr(tw) + clr(t2)) - cM);
-      if (Math.abs(want) >= Rr) break;
-      const th = Math.asin(want / Rr) - Math.atan2(hT, L);
-      if (!(Math.abs(th) < 0.35) || Math.abs(th) < 1e-5) break;   // 20 deg: past that it is not a stand
-      const cs = CORE_MATH.cos(th), sn = CORE_MATH.sin(th);
+      const lx = -uz, lz = ux, lat = i => (P[i * 3] - ax) * lx + (P[i * 3 + 2] - az) * lz;
+      let iL = M[0], iR = M[0]; for (const i of M) { if (lat(i) < lat(iL)) iL = i; if (lat(i) > lat(iR)) iR = i; }
+      const span = lat(iR) - lat(iL);
+      if (span < 0.2) break;
+      const ph = -(clr(iR) - clr(iL)) / span;
+      if (!(Math.abs(ph) < 0.35) || Math.abs(ph) < 1e-5) break;
+      const cs = CORE_MATH.cos(ph), sn = CORE_MATH.sin(ph);
       for (let i = 0; i < sim.n; i++) {
-        const s = (P[i * 3] - ax) * ux + (P[i * 3 + 2] - az) * uz, h = P[i * 3 + 1] - ay;
+        const s = (P[i * 3] - ax) * lx + (P[i * 3 + 2] - az) * lz, h = P[i * 3 + 1] - ay;
         const s2 = s * cs - h * sn, h2 = s * sn + h * cs;
-        P[i * 3] += (s2 - s) * ux; P[i * 3 + 2] += (s2 - s) * uz; P[i * 3 + 1] = ay + h2;
+        P[i * 3] += (s2 - s) * lx; P[i * 3 + 2] += (s2 - s) * lz; P[i * 3 + 1] = ay + h2;
       }
+      pitchPass();
     }
   }
   let minC = Infinity;
