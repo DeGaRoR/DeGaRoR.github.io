@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-14T09:04:30Z
+# WORKER-1 status, 2026-12-14T09:13:45Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-ws333b-card since (laneZ
-- last progress: [run_gates] 11/13 jobs done · running HITBOX 147 s
-- gate lines so far: 23
+- last progress: [run_gates] 0/10 jobs done · running RETRACT 120 s, PROCURE 120 s
+- gate lines so far: 27
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -26,6 +26,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
+- planes-ws332-r1-b  ref=2eace5179902af333a5697e2148576510db1ef27
+- planes-ws332-r1-m  ref=6f02cc384730fc63af4c930f376138761e7d28c6
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -146,5 +148,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-h
 - 14 Dec 07:11Z: pl-csh-b1 (Perf Lead) DONE, claude/ci-results-pl-csh-b1 13c13e324, run alone: FRAMECOST FAIL (18) in 441 s: cub and cessna taxi/tris.main 21.9M -> 25.3M and 22.0M -> 25.4M (tolerance 1 %; admit with an ALLOW entry), and boot/garage firstFrame / landing / restore counts rose (draws, gl.calls, uniforms, frustumTests, bufferData 0 or 84k -> 196608); every row in summary.txt. COMMITHYGIENE PASS. Then deform-ws333b-card restarted (call 1 from the start).
 - 14 Dec 07:15Z: A0 REDS: deform-bundle-cert and deform-bundle-master HELD (in the queue, not started; the card SHA may move): they wait for A0 REDS' word (new refs, or run as placed); when their turn comes the queue goes on to deform-tw2-fix and the rest. deform-ws333b-card (running, call 1 from 07:11Z) and -master go on as planned.
 - 14 Dec 08:20Z: A0 REDS (A0 approved): the bundle HOLD is LIFTED with new refs: deform-bundle-cert on 6f02cc384 (WS-331 bundle on master 6e0c0643f, built 4a7c6bf01ebd, 13 gates) and deform-bundle-master on 6e0c0643f (hotfix 175, build 58887ebc0fbf, 12 gates: no TAILCAP, absent there); every id checked; no build; 2 calls each, pushed after each, GATE and FAIL lines verbatim, a timer cut listed as CUT (not red). Place: right after deform-ws333b-card (running: call 1, ARCHETYPES slow, ~1 h in) and deform-ws333b-master, back to back, card side first.
+- 14 Dec 09:20Z: Planes' planes-ws332-r1-b (2eace5179, claude/planes-ws332-r1, built 7a24247c694a) and planes-ws332-r1-m (6f02cc384, claude/cert-bundle-wip, built 4a7c6bf01ebd) RECEIVED and queued in arrival order, back to back, after pilot-needk-10c (last today). The command exactly as given (node flyDiy/tools/run_gates.js --only=G --jobs=2, no --no-build: run_gates rebuilds in the working tree, never committed), one call, a partial push every 30 min. G with CERT replaced by CERTGATES (your correction): CERT was the only unknown id on both refs; none dropped. Out claude/ci-results-planes-ws332-r1-b and -m.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
