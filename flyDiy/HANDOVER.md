@@ -29,6 +29,13 @@ validation anchors, and the roadmap.
    `SHARD i/N: k of K` line must agree — nothing dropped, nothing flown
    twice). Measured G416 under peers' load: core 2 h 15 min sequential →
    see the G416 entry for the after.
+   A GATE LONGER THAN THE 1800 s CUT IS SPLIT, NEVER GIVEN A BIGGER TIMER
+   (REDS 14 Dec, A0): `--jobs=1` shards nothing, so a sharded row run alone
+   is one process; a row whose whole run passes the cut carries
+   `shardAlone: true` and runs as its N shards one after another even at
+   `--jobs=1`, each with its own timer (TAXICLEAR, TOW, TREECRASH, DMGUPLOAD).
+   A shard near the cut is split further in the gate (`_shard.js` take),
+   not timed longer: a timeout is not a verdict.
    TIERS (2026-08-11, user call; re-cut G184): core = GEN + PILOT + FLEX +
    STRESS + LOAD + UISMOKE + the editor's gates + the cheap world/skin/codec
    gates; full = ARCHETYPES + PILOTMATRIX + SEAPLANE + HOTHIGH (the slow
