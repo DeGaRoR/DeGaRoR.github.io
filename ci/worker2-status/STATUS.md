@@ -3,6 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **pl-csh-m1**, started 09:39Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -60,8 +61,7 @@ QUEUE ORDER (09:09Z): [running] deform-bundle-browser-master (6e0c0643f)
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-csh-m1 | 6e0c0643f |
-| 2 | planes-ws332-shots | 6e0c0643f |
+| 1 | planes-ws332-shots | 6e0c0643f |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
