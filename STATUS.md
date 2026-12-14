@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 04:36Z
+# WORKER-2 status, 2026-12-14 04:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -49,8 +49,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-29-taxiclear (A0 REDS, held behind a0-175-fc): TAXICLEAR,COMMITHYGIENE --jobs=1 --verbose on 8473d7164 (ref replaced 02:2xZ at A0 REDS' ask; was a159a9167), queued right after reds-28b-uismoke (before deform-ws333 / deform-bundle)
 - reds-29-taxiclear-master (A0 REDS): the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
 - a0-175-fc DONE 04:35Z (A0 Assist): FRAMECOST FAIL (18) both sides, same rows; fold present (craftShadowFold cub [2,2], cessna [3,3]); the census counts craft shadow draws 0 on both sides, so the expected 2580 -> 900 does not show; compare: memory plus a few gl.calls
-QUEUE ORDER (04:37Z):
-  1. reds-29-taxiclear (8473d7164)   2. reds-29-taxiclear-master (aa4c9e6d2)
+QUEUE ORDER (04:45Z): [running] reds-29-taxiclear (8473d7164)
+  1. reds-29-taxiclear-master (aa4c9e6d2)
+  2. pilot-needk-10b (d2e553147, built; _scratch_needk4.sh PLANES=jodel_mtow,pc6,pc6_mtow CASEF=_scratch_needk4_long.json FCAP=2400; whole run capped at 90 min)
   3. deform-ws333b-cards-card (8bc7457b2)   4. deform-ws333b-cards-master (aa4c9e6d2)
   5. deform-bundle-browser (e423a2e02)   6. deform-bundle-browser-master (16d298b1b)
 
@@ -59,8 +60,9 @@ QUEUE ORDER (04:37Z):
 |---|---|---|
 | 1 | deform-bundle-browser | e423a2e02 |
 | 2 | q_129_reds-28b-uismoke.sh_29tc2.sh | 8473d7164 |
-| 3 | q_130_deform-ws333-cards-card.sh_333b.sh |  |
-| 4 | deform-bundle-browser-master | 16d298b1b |
+| 3 | q_129_reds-28b-uismoke.sh_29tc2.sh | 8473d7164 |
+| 4 | q_130_deform-ws333-cards-card.sh_333b.sh |  |
+| 5 | deform-bundle-browser-master | 16d298b1b |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
