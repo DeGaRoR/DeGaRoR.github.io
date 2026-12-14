@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-14 08:26Z
+# WORKER-2 status, 2026-12-14 08:27Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **deform-ws333b-cards-card**, started 08:27Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -49,8 +50,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-29-taxiclear-master (A0 REDS): container restart ~07:01Z after shards 0-2 (0: FAIL 2, 3201 s; 1: FAIL 1, 295 s; 2: PASS, 965 s), pushed 8590c41b0; shard 3 re-run alone as reds-29-taxiclear-master-s3: PASS, 87 s (2 of 10 heavy jobs), 366847989. DONE. Was: the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
 - a0-175-fc DONE 04:35Z (A0 Assist): FRAMECOST FAIL (18) both sides, same rows; fold present (craftShadowFold cub [2,2], cessna [3,3]); the census counts craft shadow draws 0 on both sides, so the expected 2580 -> 900 does not show; compare: memory plus a few gl.calls
 CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same order, plus pl-csh-m1 (Perf Lead) at the end.
-QUEUE ORDER (07:40Z): [running] pilot-needk-10b (d2e553147, capped 90 min, ends by 08:37Z)
-  1. deform-ws333b-cards-card (8bc7457b2)   2. deform-ws333b-cards-master (aa4c9e6d2)
+- pilot-needk-10b DONE 08:26Z (Pilot): all 36 flights (3 planes x 6 cases x nk2/m173), 1 JSON line each, exit 0, DONE written, no cut (80 min); 3d7a728f4
+QUEUE ORDER (08:27Z): [running] deform-ws333b-cards-card (8bc7457b2)
+  2. deform-ws333b-cards-master (aa4c9e6d2)
   3. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
   4. planes-ws332-shots (Planes): plane_shot.js stills, 8 builds, views q,s,part:tail (else close:150/15/2.5), master 6e0c0643f -> ci/.../master, then 890aee2c8 (in wt-b2) -> ci/.../branch
   HELD (A0 REDS, 07:40Z: the bundle's card SHA may move; waiting for new refs or "run as placed"; skipped when their turn comes):
@@ -59,10 +61,9 @@ QUEUE ORDER (07:40Z): [running] pilot-needk-10b (d2e553147, capped 90 min, ends 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | deform-ws333b-cards-card | 8bc7457b2 |
-| 2 | deform-ws333b-cards-master | aa4c9e6d2 |
-| 3 | pl-csh-m1 | 6e0c0643f |
-| 4 | planes-ws332-shots | 6e0c0643f |
+| 1 | deform-ws333b-cards-master | aa4c9e6d2 |
+| 2 | pl-csh-m1 | 6e0c0643f |
+| 3 | planes-ws332-shots | 6e0c0643f |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
