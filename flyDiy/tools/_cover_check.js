@@ -877,7 +877,7 @@ function exclRing() {
     const Sc = ring(false, false, { codeAt: () => 5 }), plantS = o => { Sc.CR.set(o); for (let i = 0; i < 4; i++) Sc.CR.update(); return Object.assign({}, Sc.CR.stat().by); };
     const sa = plantS({ rocksK: 1, bushes: 1 }), sn = plantS({ rocksK: 1, bushes: 1, rockNew: 1 });
     const kLake = R(n1) / R(a), kScree = R(sn) / Math.max(1, R(sa));
-    ok(kLake < 0.15 && kScree > 0.2 && kScree <= 1 && kScree > 3 * kLake && Sx(n1) === Sx(a) && Math.abs(pn / pa - kLake) < 0.15 && darkOk,
+    ok(kLake < 0.15 && kScree > 0.2 && kScree <= 0.9 && kScree > 3 * kLake && Sx(n1) === Sx(a) && Math.abs(pn / pa - kLake) < 0.15 && darkOk,
        '18c new rocks (SCATTER-2): by the ground\'s rockiness - few on a flat lake-coded ground, a good share on scree, never more than classic; the same sticks, the rock map\'s plan the same share, every rock half as bright',
        'flat lake-coded ' + R(a) + ' -> ' + R(n1) + ' (x' + kLake.toFixed(3) + '), scree ' + R(sa) + ' -> ' + R(sn) + ' (x' + kScree.toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
     plant({ rocksK: 1, bushes: 1, rockNew: 0 });
