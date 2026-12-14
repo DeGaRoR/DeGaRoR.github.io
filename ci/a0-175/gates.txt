@@ -9,3 +9,5 @@ STAND branch (--jobs=2): exit 0, 0 s | STAND PASS 0.1 s | GATE STAND: PASS
 STAND master (--jobs=2): exit 0, 1 s | STAND PASS 0.1 s | GATE STAND: PASS
 UILAYER branch (--jobs=2): exit 0, 2 s | UILAYER PASS 1.7 s | GATE UILAYER: PASS
 UILAYER master (--jobs=2): exit 0, 1 s | UILAYER PASS 1.8 s | GATE UILAYER: PASS
+MEDIA branch (--jobs=2): exit 0, 2 s | MEDIA PASS 1.6 s | GATE MEDIA: PASS
+MEDIA master (--jobs=2): exit 0, 1 s | MEDIA PASS 1.6 s | GATE MEDIA: PASS
