@@ -566,6 +566,16 @@ console.log('GATE GFX');
      "the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')");
 }
 
+
+// 10b. VRAM-3a (Perf Lead 14 Dec, the user's GTX 1060 3GB log: 4.3 GB live in the shed, 4.7 GB on the ground at retro; the two impostor
+//    arrays 2 x 651 MB, 122 layers held for 61 taken - on the 3080 as on the 1060): the arrays sized to the layers the forest takes
+{
+  const rw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
+  ok(/if \(!seen\.has\(S\.parts\) && !ATLAS\.get\(S\.parts\)\) \{ seen\.add\(S\.parts\); want\+\+; \}/.test(rw) && !/want \+= H\.series\.length/.test(rw),
+     'VRAM-3a: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs\' parts, or a subject listed twice, takes no layer)');
+  ok(/layers \(of ' \+ IMPA\.cap \+ ' held, '/.test(rw), "VRAM-3a: the 'impostor atlas settled' event says the layers held next to the layers taken");
+}
+
 // 11. G2213 (WELCOME-MODES, GAME-2026-10-06 §14): THE MODE MENU. welcome.js's decideMode (pure), then the whole script in a
 //     vm over a small DOM (the screens it builds, pressed like a player): the menu on a real host at every load, after the
 //     graphics card on a first run; ?mode=sandbox on a forced welcome = today's path (the card alone, the pick, no menu);
