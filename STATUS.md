@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-14T20:33:53Z
+# WORKER-1 status, 2026-12-14T20:55:44Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42b-b since attemptZ
-- last progress: [run_gates] 2/15 jobs done · running DESTTO/0 241 s, DESTTO/1 241 s
+- last progress: [run_gates] 4/15 jobs done · running DESTTO/2 963 s, TDLINE/0 235 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -185,5 +185,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 18:35Z: a0-179 (A0 Assist) DONE, claude/ci-results-a0-179 0b71fb81a, each run alone. b 19ecf1d7a | m 9b0a1e2f1: WATER LAKEBED REFLOCK GFX ROADLOD PREMISES TOWNKIT CITYHOST FLIGHTREC BUILD PASS | PASS; MIRROWN (b only) PASS; LAZY FAIL | FAIL (the same one row: the door first demand ROUTE_DRAW.ready fetched route_draw.551be74d.js once and ran it); UISMOKE FAIL | FAIL (0.7 s, no FAIL row); WORLDRENDER FAIL on b ONLY, no FAIL-prefixed row: impostor instances 31486 != canopy instances 29304 - a tier is missing trees (PASS on m). FRAMECOST alone: FAIL (18) on both, the same rows and values as a0-178 (cub taxi 21913010 -> 22234930, cessna 22040785 -> 22360094); b against m only the wall times differ. pilot-t42b-b started 18:35Z alone, deform-bfin-card still held.
 - 14 Dec 20:05Z: CONTAINER RESTART at ~20:04Z stopped everything. pilot-t42b-b attempt 1 was 85 min in (5 of 15 jobs, nothing printed yet: run_gates prints in its own order) and is LOST; its log kept as run_attempt1_cut_by_container_restart.log. Attempt 2 started 20:05Z, alone, a fresh 120 min limit (built again). deform-bfin-card: call 1 was done and pushed (its exit written by hand); it resumes at call 2 when pilot-t42b-b ends, then the queue as before (bfin-master, pl-vram-b1/-m1, tw2-fix, mist4, ...). The partial pushes before the restart stand.
 - 14 Dec 20:33Z: World (rocks & ground) mownk1 RECEIVED: ddd4fe04f claude/mown-k, no build; the same fcpatch.js as covertris1 (checked byte for byte; fcpatch ok on a copy); 5 censuses (mownk 0.25 / 0.1 gamer and current, 1 gamer as the control); the summary adds health.gfx, tris.main and draws.main, the coverRing keys, and the control compared with covertris1 m_gamer. Starts when pilot-t42b-b ends (it runs alone under its 120 min limit, ~22:05Z at worst), then beside deform-bfin-card, pushed after each step. Out claude/ci-results-mownk1.
+- 14 Dec 20:56Z: A0 Assist a0-180 RECEIVED (side b 38d1e94ce hotfix 180, side m 06a71cedc master hotfix 179; GFX ROADLOD PAVEMENT PREMISES WORLDRENDER MICRO TERRAINMATCH BUILD BUILT COMMITHYGIENE --jobs=1, then STRIPWORKER PAVEXACT STRIPINC each alone, then FRAMECOST alone --verbose, each side; all ids checked present on both; WORLDRENDER re-run once on a side where it is red alone). Each run ALONE, right after pilot-t42b-b (Pilot, alone, ends by ~22:05Z at worst), with deform-bfin-card still held; mownk1 moves behind it. Laid out as a0-179, plus each one-side red gate with its last lines (WORLDRENDER in a0-179 had no FAIL prefix). Out claude/ci-results-a0-180.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
