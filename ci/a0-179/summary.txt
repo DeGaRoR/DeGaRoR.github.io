@@ -30,6 +30,27 @@ GATE CITYHOST: PASS
 GATE WATER: PASS
   FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
 GATE LAZY: FAIL (1)
+=== CMD 2026-12-14T18:22:18Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; echo "side b FRAMECOST alone: cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose"; (cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose) 2>&1 | tee ci/a0-179/b_framecost.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-179 >/dev/null 2>&1; exit $e
+GATE FRAMECOST
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
 
 # parsed table (ID STATUS | first failing line)
 FLIGHTREC PASS
@@ -46,6 +67,9 @@ CITYHOST PASS
 WATER PASS
 MIRROWN PASS
 LAZY FAIL (2/2 shards: FAIL (1) FAIL (1)) | FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+FRAMECOST FAIL (18) | FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T18:16:43Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T18:22:18Z
 BATTERY: FAIL — never deliver red.
