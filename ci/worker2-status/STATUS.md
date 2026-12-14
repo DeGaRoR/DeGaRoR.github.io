@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-14 17:01Z
+# WORKER-2 status, 2026-12-14 17:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z: BUILT PASS; COMMITHYGIENE PASS; GFX FAIL  FAIL auto picks the rung by the preset (gamer x1, ultra x1, current x1, retro x1, laptop x1, potato x1); a player's pick stays (gamer + light: x1); ?bumps= rigs over the row (x2); MICRO FAIL  FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only:
-- **a0-absweep**, started 16:57Z
 - **pl-tris-s**, started 17:00Z
+- **bump2**, started 17:10Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -62,9 +62,9 @@ DONE 16:09Z planes-ws335-c-m (3d9262309) (1c521efd8 master): the same 57 gates, 
   (pl-mird-m2 DROPPED at Perf Lead's ask: wrong SHA)
 NO VERDICT 16:09Z pl-mird-m3 (ccb262f47): run_gates refused the list, MIRROWN is not a gate at 1c521efd8 (it comes with f08e1053a, not on master); waiting for a ref or a list from Perf Lead — (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
 DONE 16:31Z props5 (claude/ci-results-props5): build 30dc0b0653c0; 7 gates PASS (F3: away now 4214/14422 and 11042/28061 lots); p_A tris.main 27174321, the same as props4; bump1 resumed 16:31Z at CMD 3/6
-NOW (A0 Assist, URGENT, alone): a0-absweep: side b 7fe030a2a then side m 174fae882 in wt-b2; UISMOKE,FLIGHTREC,LAZY,HWCOV,GFX --jobs=1, then FRAMECOST alone --verbose; b pushed before m; bump1 census step paused (16:55Z) until it ends
+DONE 17:10Z a0-absweep (ba25077a7): b 7fe030a2a and m 174fae882 identical: FLIGHTREC,HWCOV,GFX PASS; UISMOKE FAIL; LAZY FAIL (1); FRAMECOST FAIL (18), the same rows, all 339 per-row values equal
 STOPPED 17:00Z bump1 (superseded by bump2; 85461325e keeps CMDs 1-5 and the census partials a_cub, b_cub, cmp_cub, a_cessna) — was: bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
-QUEUE ORDER (17:02Z), after a0-absweep: bump2 (World, A0 priority, in bump1's place): 83d81cf60 build; GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,TERRAINMATCH,BUILT,COMMITHYGIENE; STRIPWORKER, PAVEXACT, STRIPINC alone (12 GB heap); master MICRO at 174fae882 in a bare worktree -> micro_master.log
+QUEUE ORDER (17:13Z): [running since 17:10Z] bump2 (World, A0 priority, in bump1's place): 83d81cf60 build; GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,TERRAINMATCH,BUILT,COMMITHYGIENE; STRIPWORKER, PAVEXACT, STRIPINC alone (12 GB heap); master MICRO at 174fae882 in a bare worktree -> micro_master.log
   then parked-rerun2 (for planes-ws335-c-m): PARKED alone on 1c521efd8 in wt-b2, its own slot (two earlier runs OOM-killed beside other work)
   then pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
   then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
@@ -83,18 +83,18 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | bump2 | 83d81cf60 |
-| 2 | parked-rerun2 |  |
-| 3 | pl-mird-m5 | 1c521efd8 |
-| 4 | pl-rvp-1 | bbb8addd6 |
-| 5 | deform-bfin-browser | b5f499ef8 |
-| 6 | deform-bfin-browser-master | 174fae882 |
+| 1 | parked-rerun2 |  |
+| 2 | pl-mird-m5 | 1c521efd8 |
+| 3 | pl-rvp-1 | bbb8addd6 |
+| 4 | deform-bfin-browser | b5f499ef8 |
+| 5 | deform-bfin-browser-master | 174fae882 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
 | pl-tris-s at 17:01 | 17:01 | stopped |  |
 | bump1 at CMD 6/6 | 17:00 | stopped |  |
+| a0-absweep | 17:10 | end |  |
 | props5 | 16:31 | end | props5 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 the one Metlakatla census on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1); compared against props4's p_0.json (088d16364):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 310 s, OOM kills during it: 0; FINISHED 2026-12-14T16:31:37Z |
 | parked-rerun | 16:17 | end |  |
 | pl-mird-m3 | 16:09 | end |  |
