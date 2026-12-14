@@ -441,6 +441,8 @@ console.log('GATE GFX');
        migrated.town === 'nearby' && migrated.fps === 60, 'USER 4 Dec: migrate ' + tier + ' while preserving free choices');
   }
   const BP = G.BUDGETS.potato, BL = G.BUDGETS.laptop;
+  ok(G.BUDGETS.retro.shedGlass === false && G.BUDGETS.current.shedGlass === false && G.BUDGETS.gamer.shedGlass !== false && G.BUDGETS.ultra.shedGlass !== false,
+     'USER 14 Dec ("new hangar windows look ok"): retro and current build the plain shed glass (no transmission); gamer and ultra keep it');
   ok(BP.impTile === 64 && BP.aeroAtlas === 2048 && BP.flownBake === false && BP.shedLamps === false && BP.shedGlass === false && BP.msaa === undefined,
      "potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA");
   ok(BL.msaa === undefined && BL.townReach < BP.townReach && BL.forestK < BP.forestK && G.PRESETS.laptop.scale === 0.5 && G.PRESETS.laptop.terrain >= G.PRESETS.potato.terrain && G.PRESETS.potato.terrain === 6,
