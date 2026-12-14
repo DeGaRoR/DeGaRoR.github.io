@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 01:46Z
+# WORKER-2 status, 2026-12-14 02:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -45,21 +45,24 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-173-fc DONE 01:13Z (A0 Assist): FRAMECOST FAIL (18) both, same rows; CITYHOST PASS both; HOUSEWORKER FAIL (3) both, the same G844 ob:af_park1 rows (masked diff empty); master side re-run alone after the wrong-ref slip (see summary). Hold released.
 - deform-bundle-keys DONE 01:46Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT at 35a5); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed by the tool
 - deform-bundle-browser then -master (A0 REDS): 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
+- reds-29-taxiclear (A0 REDS): TAXICLEAR,COMMITHYGIENE --jobs=1 --verbose on a159a9167, queued right after reds-28b-uismoke (before deform-ws333 / deform-bundle)
+- reds-29-taxiclear-master (A0 REDS): the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | q_127_pilot-needk-6.sh_6b6c.sh | 412e55c54 |
-| 2 | reds-28b-uismoke | 7247c76a2 |
-| 3 | deform-ws333-cards-card | 76b7d9967 |
-| 4 | deform-ws333-cards-master | 35a52146d |
-| 5 | deform-bundle-browser | e423a2e02 |
-| 6 | deform-bundle-browser-master | 16d298b1b |
+| 2 | q_129_reds-28b-uismoke.sh_29tc.sh | a159a9167 |
+| 3 | reds-28b-uismoke | 7247c76a2 |
+| 4 | deform-ws333-cards-card | 76b7d9967 |
+| 5 | deform-ws333-cards-master | 35a52146d |
+| 6 | deform-bundle-browser | e423a2e02 |
+| 7 | deform-bundle-browser-master | 16d298b1b |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| deform-bundle-keys | 01:46 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines: |
+| deform-bundle-keys | 01:46 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it at all (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
 | a0-173-fc HOUSEWORKER master | 23:20 | stopped |  |
 | planes-fold-bs-2 | 00:14 | end | DMGUPLOAD FAIL; NOTE (WORKER-2): the "metal: child exit null SIGKILL" row is ENV, not a verdict on the code. The first metal child (the flown-bake staging, started 23:08Z) was killed by the box's out-of-memory killer. This box's only OOM kill (oom_kill 1) came while this job ran beside a0-173-fc's HOUSEWORKER (each wanted 6-8 GB; the 13.7 GB cgroup hit its limit before 23:19Z). So the metal bake-on staging has NO VERDICT here; its default-path rows (lines 12-15 of dmgupload.log) did run.; The two "cub: no hybrid fold was made" FAIL rows are the gate's own rows (no kill involved).; Time 3963 s  |
 | planes-fold-bs-1 | 23:07 | dropped |  |
