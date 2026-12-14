@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T19:33:40Z)
+# WORKER-3 status (2026-12-14T19:42:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -397,9 +397,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
   Note: some gates print failing rows without the word FAIL (STORAGE, CONTRACTS, SCENERYED...), so every FAIL gate's whole section was added to summary.txt after the run. rev40-m (next after Perf Lead's pl-shed-m2/-b2) carries them from the start.
 [19:25Z] * Perf Lead: pl-shed-m2 PUSHED 19:22Z (174fae882, build.js in the worktree). GATE ROUNDTRIP: FAIL (18), no cuts; the same 18 failing checks by name as pl-shed-m1, with the same values (ran restore / links 0; ran none / links 2; links 3/0/0 and 4/0/0; MB 20/30/0 and 27/40/0). pl-shed-b2 (3f62d4901) started 19:22Z.
 [19:30Z] * A0 Assist: a0-179wr QUEUED NEXT (landing job): starts when pl-shed-b2 (Perf Lead, running since 19:22Z, ROUNDTRIP only) ends; not interrupted. Refs checked: 19ecf1d7a (hotfix 179 built), dd58bc394 (tip of claude/a0-probe-179-townprops), 34bccd3d3 (tip of claude/a0-probe-179-mirdots), 9b0a1e2f1 (HANDOVER hotfix 178); WORLDRENDER present on all four. Your command exactly, twice per ref, each run in the machine lock (no --no-build, so run_gates builds in each worktree; nothing committed); a push after each ref. summary.txt: the GATE line per ref per run and the "impostor instances X != canopy instances Y" line where it appears.
+[19:45Z] * Perf Lead: pl-shed-b2 PUSHED 19:42Z (3f62d4901, build.js in the worktree). GATE ROUNDTRIP: FAIL (18), no cuts. Against pl-shed-m2 (174fae882): the SAME 18 failing rows, word for word, values included (setup screen rows: touched -> "state":"gone", hold logged false, after the lift links 132 ...), except the timing fields inside the physics-worker row (worldMs 8752 / 8813 vs 7658 / 8757). So the SHED-SCREEN commit changed none of ROUNDTRIP's failing checks in this run. a0-179wr (A0 Assist) started 19:42Z.
 
 ## Running now
-pl-shed-b2
+a0-179wr
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -415,12 +416,11 @@ pl-shed-b2
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. a0-179wr - 19ecf1d7a0336993710f11779ebaa95d551b9f3d (19ecf1d7a)
-15. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-16. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
-17. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
-18. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
-19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+15. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
+16. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
+17. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
+18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -575,6 +575,7 @@ pl-shed-b2
 | pl-shed-m1 | 174fae882 | claude/ci-results-pl-shed-m1 |
 | rev40-a | 79d33e265 | claude/ci-results-rev40-a |
 | pl-shed-m2 | 174fae882 | claude/ci-results-pl-shed-m2 |
+| pl-shed-b2 | 3f62d4901 | claude/ci-results-pl-shed-b2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
