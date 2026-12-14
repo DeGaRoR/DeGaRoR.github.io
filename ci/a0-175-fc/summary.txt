@@ -85,3 +85,29 @@ FRAMECOST:
        FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
        FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
        ok   the baseline exists (tools/perf/framecost_baseline.json; --update writes it)
+  rows diff with numbers (FRAMECOST; < master, > branch):
+     < ok   cub: the page booted, rolled out and rendered its views  (garage 391.7 s, roll-out 89.4 s, total 591.1 s wall; 556 programs; page errors 290)
+     > ok   cub: the page booted, rolled out and rendered its views  (garage 376.7 s, roll-out 97.5 s, total 590.7 s wall; 559 programs; page errors 290)
+     < ok   cessna: the page booted, rolled out and rendered its views  (garage 444.1 s, roll-out 148.3 s, total 635.0 s wall; 565 programs; page errors 232)
+     > ok   cessna: the page booted, rolled out and rendered its views  (garage 425.8 s, roll-out 137.5 s, total 603.9 s wall; 569 programs; page errors 232)
+     < ok   SELF-TEST b_uniformPerFrame_x1083 turns the gate red  (16 counters: bytes.uniforms 418488 -> 425896; gl.uniform1f 504 -> 522; gl.uniform3f 245.5 -> 277)
+     < ok   SELF-TEST c_matrixAutoUpdate_x15179 turns the gate red  (23 counters: three.updateMatrix 3925 -> 5907.5)
+     > ok   SELF-TEST b_uniformPerFrame_x1085 turns the gate red  (16 counters: bytes.uniforms 419832 -> 425896; gl.uniform1f 502.5 -> 522; gl.uniform3f 245.5 -> 277)
+     > ok   SELF-TEST c_matrixAutoUpdate_x15179 turns the gate red  (23 counters: three.updateMatrix 3927 -> 5810.5)
+  rows diff by name, numbers masked (rows that change pass/fail or wording):
+  --compare (framecost.compare.txt, a = master, b = branch; EXIT 0): every count that differs:
+    cub memory after rollout (MiB, a -> b): arrayBuffers 3095 -> 3107.4
+    cub memory after rollout (MiB, a -> b): external 3162.1 -> 3174.5
+    cub memory after rollout (MiB, a -> b): rss 4568 -> 4629.6
+    cub memory after end (MiB, a -> b):heapUsed 882.4 -> 882.7
+    cub memory after end (MiB, a -> b): arrayBuffers 3138 -> 3150.4
+    cub memory after end (MiB, a -> b): external 3205 -> 3217.5
+    cub memory after end (MiB, a -> b): rss 4566.1 -> 4713.5
+    cessna memory after rollout (MiB, a -> b):heapUsed 940.8 -> 941.3
+    cessna memory after rollout (MiB, a -> b): arrayBuffers 3104.5 -> 3124.4
+    cessna memory after rollout (MiB, a -> b): external 3171.6 -> 3191.4
+    cessna memory after rollout (MiB, a -> b): rss 4610.6 -> 4628.2
+    cessna memory after end (MiB, a -> b):heapUsed 946.7 -> 947.3
+    cessna memory after end (MiB, a -> b): arrayBuffers 3147.8 -> 3167.7
+    cessna memory after end (MiB, a -> b): external 3214.9 -> 3234.8
+    cessna memory after end (MiB, a -> b): rss 4609.3 -> 4641.2
