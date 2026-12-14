@@ -77,6 +77,23 @@ GATE TRAILER: PASS
 GATE WINCH: PASS
 GATE WEIGHT: PASS
 GATE TANKMOUNT: PASS
+GATE STOL: PASS
+=== CMD 2026-12-14T11:18:55Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGFLEX,WIRES,STICKERFIT,LIVERYFRAME,LIVERYSTICKERS,LIVERYSET,CLIP,GEOPARITY,STOL,DESIGNCHECK; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-card >/dev/null 2>&1; exit $e
+GATE STOL: PASS
+GATE LIVERYFRAME: PASS
+GATE STICKERFIT: PASS
+GATE LIVERYSET: PASS
+GATE LIVERYSTICKERS: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
+GATE GEOPARITY: PASS
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE WIRES: PASS
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX: FAIL (1)
 
 # parsed table (ID STATUS | first failing line)
 ENGINELESS PASS
@@ -119,10 +136,22 @@ TRAILER PASS
 WINCH PASS
 WEIGHT PASS
 TANKMOUNT PASS
+STOL PASS
+LIVERYFRAME PASS
+STICKERFIT PASS
+LIVERYSET PASS
+LIVERYSTICKERS PASS
+CLIP PASS
+GEOPARITY PASS
+DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+WIRES PASS
+WINGFLEX FAIL (1) | FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T08:30:47Z
 BATTERY: PASS
 === CMD exit=0 2026-12-14T09:11:23Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T09:33:52Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T10:48:40Z
 BATTERY: FAIL — never deliver red.
