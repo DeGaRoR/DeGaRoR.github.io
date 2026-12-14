@@ -14,6 +14,7 @@ m173_cub_mtow_5.log
 m173_stearman_0.log
 m173_stearman_1.log
 m173_stearman_2.log
+m173_stearman_3.log
 nk2_cub_0.log
 nk2_cub_1.log
 nk2_cub_2.log
@@ -30,3 +31,4 @@ nk2_stearman_0.log
 nk2_stearman_1.log
 nk2_stearman_2.log
 nk2_stearman_3.log
+nk2_stearman_4.log

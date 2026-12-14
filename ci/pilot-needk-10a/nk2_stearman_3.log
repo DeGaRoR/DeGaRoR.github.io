@@ -1,1 +1,3 @@
 stearman mass 1207 twRef undefined
+{"tag":"nk2","plane":"stearman","case":"0/0/w13/0/1/0","mass":1207,"roll":{"t":"100","ahead":339},"toVr":138,"lift":{"t":"115","left":133},"end":"LIFTOFF","t":115,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":204,"margin":1.48,"need":{"s":-81,"grade":0.0006,"run":204,"a0":1.69,"a":1.68,"old":false,"oldRun":263,"stopAsked":false,"stop":179,"res":80,"gs":21.4},"needN":66,"verdicts":"pivot,backtrack,committed-takeoff","rej":[],"ph":"0 TAXI > 75 LINEUP > 98 STOP > 98 HOLD > 100 ROLL > 115 LIFTOFF"}
+exit 0

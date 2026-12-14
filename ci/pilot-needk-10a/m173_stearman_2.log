@@ -1,1 +1,3 @@
 stearman mass 1207 twRef undefined
+{"tag":"m173","plane":"stearman","case":"8/250/w12/0/1/0","mass":1207,"roll":{"t":"69","ahead":318},"toVr":110,"lift":{"t":"83","left":166},"end":"LIFTOFF","t":83,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":null,"margin":null,"need":null,"needN":0,"verdicts":"backtrack,pivot,committed-takeoff","rej":[],"ph":"0 LINEUP > 63 STOP > 63 HOLD > 65 LINEUP > 65 STOP > 65 HOLD > 67 LINEUP > 67 STOP > 67 HOLD > 69 ROLL > 83 LIFTOFF"}
+exit 0
