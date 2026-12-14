@@ -75,3 +75,10 @@ PART 4 master MICRO (174fae882, bare worktree, micro_master.log):
   GATE MICRO: FAIL
   MICRO     FAIL   142.5 s
   BATTERY: FAIL — never deliver red.
+
+worker-2 notes (17:48Z):
+  MICRO: its one red row, "FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: ...", is word for word the same on master 174fae882
+  (micro_master.log, a clean worktree, --no-build on master's committed build). So that check is red on master too; the rung x2/x4 rows pass here.
+  TERRAINMATCH: red here (the nv_strip / w16 / w17 / w18 strip and overrun rows on gamer and potato, the over-run tuck row, and the four
+  "patch + pavement within 3 km + tier no more than master's (d1a754b94)" rows). Not run on master in this job; I can queue it if you want that side.
+  STRIPWORKER, PAVEXACT, STRIPINC: PASS, each alone with the 12 GB heap. OOM kills during bump2: none.
