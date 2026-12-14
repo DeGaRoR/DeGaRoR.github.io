@@ -1261,7 +1261,41 @@ const WATER = (() => {
   { const S = typeof location !== 'undefined' ? (location.search || '') : '';
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
-    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
+    MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S);
+    // (PERF-LEAD LAB, MIR-LOW - the user, 14 Dec: "a very low resolution scene that we would blur and possibly distort, so we would get
+    // resolution back from these post FX rather than a high res scene"): ?mirres=F the capture at F of the screen a side, the guard band
+    // INCLUDED (today 0.4 x 1.25 = 0.5; 0.25 and 0.125 the study's); ?mirblur=R a separable blur of R capture texels after the capture
+    // (alpha-weighted: the ring's sky is alpha 0 and must not bleed dark); ?mirdist=K the ripples' push on the lookup x K. A FIXED design
+    // of the reflection's own target - not the main view's resolution (the no-dynamic-resolution ruling). Without them nothing changes
+    const qr = /[?&]mirres=([0-9.]+)(?:&|$)/.exec(S), qb = /[?&]mirblur=([0-9.]+)(?:&|$)/.exec(S), qd = /[?&]mirdist=([0-9.]+)(?:&|$)/.exec(S);
+    if (qr && +qr[1] >= 0.05 && +qr[1] <= 1) MIR.res = +qr[1] / MIR.guard;
+    if (qb && +qb[1] > 0) MIR.blur = Math.min(8, +qb[1]);
+    if (qd && +qd[1] > 0) MIR.perturb *= Math.min(4, +qd[1]); }
+  // MIR-LOW's blur (above): two passes at the capture's size - across into a scratch target, down back into the capture - before its
+  // mips are made (three makes them as the last pass leaves the target); its program and the scratch are made at the first use only
+  function mirBlur(renderer) {
+    const B = MIR.B || (MIR.B = { scene: new THREE.Scene(), cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), rt: null, mat: null });
+    if (!B.mat) {
+      B.mat = new THREE.ShaderMaterial({ name: 'water mirror blur', depthTest: false, depthWrite: false, toneMapped: false,
+        uniforms: { tSrc: { value: null }, uDir: { value: new THREE.Vector2() }, uR: { value: 1 } },
+        vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+        fragmentShader: 'uniform sampler2D tSrc; uniform vec2 uDir; uniform float uR; varying vec2 vUv;\n' +
+          'void main() { vec3 c = vec3(0.0); float a = 0.0, wa = 0.0;\n' +
+          '  for (int i = -4; i <= 4; i++) { float t = float(i) / 4.0, w = exp(-2.0 * t * t); vec4 s = texture2D(tSrc, vUv + uDir * (t * uR));\n' +
+          '    c += s.rgb * s.a * w; a += s.a * w; wa += w; }\n' +
+          '  gl_FragColor = vec4(a > 1e-4 ? c / a : vec3(0.0), a / wa); }' });
+      B.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), B.mat); B.quad.frustumCulled = false; B.scene.add(B.quad);
+    }
+    const w = MIR.rt.width, h = MIR.rt.height;
+    if (!B.rt || B.rt.width !== w || B.rt.height !== h) {
+      if (B.rt) B.rt.dispose();
+      B.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+      B.rt.texture.name = 'water mirror blur';
+    }
+    const U2 = B.mat.uniforms; U2.uR.value = MIR.blur;
+    U2.tSrc.value = MIR.rt.texture; U2.uDir.value.set(1 / w, 0); renderer.setRenderTarget(B.rt); renderer.render(B.scene, B.cam);
+    U2.tSrc.value = B.rt.texture; U2.uDir.value.set(0, 1 / h); renderer.setRenderTarget(MIR.rt); renderer.render(B.scene, B.cam);
+  }
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
   // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
@@ -1685,6 +1719,7 @@ const WATER = (() => {
     }
     MIR.capturing = true;
     try { renderer.render(scene, mc); } finally { MIR.capturing = false; for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    if (MIR.blur > 0) { const ac2 = renderer.autoClear; renderer.autoClear = false; try { mirBlur(renderer); } finally { renderer.autoClear = ac2; } }   // MIR-LOW (lab)
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0; MIR.captures++; MIR.paceN = 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;

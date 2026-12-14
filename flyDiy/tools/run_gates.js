@@ -58,6 +58,8 @@ const GATES = [
   { id: 'PLOTQUERY', file: '_plotquery_check.js', tier: 'core' },
   { id: 'PATCHBOUNDS', file: '_patchbounds_check.js', tier: 'core' },
   { id: 'PACECADENCE', file: '_pacecadence_check.js', tier: 'core' },
+  // MIR-LOW (the user 14 Dec): the low-res reflection's lab dials - ?mirres ?mirblur ?mirdist (water.js)
+  { id: 'MIRLOW', file: '_mirlow_check.js', tier: 'core' },
   { id: 'SCENERYLIGHTS', file: '_scenerylights_check.js', tier: 'core' },
   // THE ATMOSPHERE (G72). Pure model, under a second: the ISA tables, the
   // exact sea-level identity every other gate's anchors depend on, and the
