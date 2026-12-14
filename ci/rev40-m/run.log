@@ -14,3 +14,4 @@ GATE CITYCOOK: PASS
 GATE AFB0220: PASS
 GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
 GATE NAMES: PASS
+##### batch b: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CONTRACTS,SCENERYED,STORAGE,GAMEPREM,STAGES,WORLD,SITE,STAND,FLEET (20:14:04)
