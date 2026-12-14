@@ -25,5 +25,9 @@ ok(/if \(MIR\.blur > 0\) \{ const ac2 = renderer\.autoClear; renderer\.autoClear
    'the blur runs only under ?mirblur, after the capture, without clearing it (its depth stays the clouds\')');
 ok(/renderer\.setRenderTarget\(B\.rt\); renderer\.render\(B\.scene, B\.cam\);[\s\S]{0,120}renderer\.setRenderTarget\(MIR\.rt\); renderer\.render\(B\.scene, B\.cam\);/.test(src),
    'across into a scratch, down back into the capture (never the capture read while drawn into)');
+const ab = fs.readFileSync(path.join(__dirname, '../src/viewer/ab_sweep.js'), 'utf8');
+ok(/\['mirror 1\/4 blur 2', \.\.\.labPair\(0\.25, 2, 1\)\], \['mirror 1\/8 blur 3', \.\.\.labPair\(0\.125, 3, 1\)\], \['mirror 1\/8 blur 3 dist 2', \.\.\.labPair\(0\.125, 3, 2\)\], \['base 3'\]/.test(ab)
+   && /m\.res = frac \/ \(m\.guard \|\| 1\); m\.blur = blur; m\.perturb = was\.perturb \* dist; m\.last = null;/.test(ab) && /m\.res = was\.res; m\.blur = was\.blur; m\.perturb = was\.perturb; m\.last = null;/.test(ab),
+   "?absweep=lake measures the low-res mirror on the user's machines: 1/4 blur 2, 1/8 blur 3, 1/8 blur 3 + push x2, each put back and re-captured");
 console.log('GATE MIRLOW: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

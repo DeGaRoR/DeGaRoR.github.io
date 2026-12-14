@@ -16,7 +16,8 @@
 //           far strips coarse ('pavlod') | base
 //   lake    flying: paused; the nearest water within 2 km of the aeroplane (a ring search of the world's waterH), the free eye
 //           300 m short of it at 40 m, looking at it: base | mirror off
-//           (sky only) | mirror live | base  (the mirror's own switches: WS-280)
+//           (sky only) | mirror live | base  (the mirror's own switches: WS-280) | MIR-LOW (14 Dec): the capture at 1/4 blurred 2 |
+//           1/8 blurred 3 | 1/8 blurred 3, the ripples' push x2 | base
 // Each sweep ends with an 'absweep' 'done' event and a line on screen: "sweep done - save the log".
 (function () {
   'use strict';
@@ -132,7 +133,13 @@
     const x = L.x - L.ux * 300, z = L.z - L.uz * 300, yaw = Math.atan2(L.ux, -L.uz);
     await at(x, Math.max(Wd.terrainH(x, z), L.y) + 40, z, yaw, -0.12);
     ev('lake', 'water at', { x: Math.round(L.x), z: Math.round(L.z) });
-    const T = [['base'], ['mirror off', ...rowPair('mirror', 'off')], ['mirror live', ...rowPair('mirror', 'live')], ['base 2']];
+    // MIR-LOW (the user 14 Dec: a low-res reflection, blurred, distorted - water.js's lab dials, set live on W.WATER.mirror and re-captured
+    // at once): the capture at a quarter / an eighth of the screen a side, blurred 2 / 3 of its texels, the ripples' push doubled
+    const labPair = (frac, blur, dist) => { let was = null; const M = () => (W.WATER && W.WATER.mirror) || null;
+      return [() => { const m = M(); if (!m) return; was = { res: m.res, blur: m.blur, perturb: m.perturb }; m.res = frac / (m.guard || 1); m.blur = blur; m.perturb = was.perturb * dist; m.last = null; },
+        () => { const m = M(); if (!m || !was) return; m.res = was.res; m.blur = was.blur; m.perturb = was.perturb; m.last = null; was = null; }]; };
+    const T = [['base'], ['mirror off', ...rowPair('mirror', 'off')], ['mirror live', ...rowPair('mirror', 'live')], ['base 2'],
+      ['mirror 1/4 blur 2', ...labPair(0.25, 2, 1)], ['mirror 1/8 blur 3', ...labPair(0.125, 3, 1)], ['mirror 1/8 blur 3 dist 2', ...labPair(0.125, 3, 2)], ['base 3']];
     for (let i = 0; i < T.length; i++) { say((i + 1) + '/' + T.length + ' ' + T[i][0]); await segment('lake: ' + T[i][0], T[i][1], T[i][2]); }
   }
 
