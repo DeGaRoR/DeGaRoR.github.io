@@ -1,0 +1,10 @@
+job: r39fix2-g
+ref: claude/mapreds-r39-fix-wip3
+sha: 91e4f09cd4243927c124fd4fb21e89a9a50ba8e1
+start: 2026-12-14T08:22:38Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/r39f2g.sh queue
+out: claude/ci-results-r39fix2-g (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
