@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-14T17:05:36Z
+# WORKER-1 status, 2026-12-14T17:06:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-bfin-card since 16:56:11Z
-- last progress: [run_gates] 1/13 jobs done · running ARCHETYPES/0 541 s, ARCHETYPES/1 510 s
+- last progress: [run_gates] 1/13 jobs done · running ARCHETYPES/0 631 s, ARCHETYPES/1 600 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -30,6 +30,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-ws332-r1-b  ref=2eace5179902af333a5697e2148576510db1ef27
 - planes-ws332-r1-m  ref=6f02cc384730fc63af4c930f376138761e7d28c6
 - garage-shed-glass  ref=61e050ecb2b90db54e0312c2c7bbbb5b2fc65d47
+- sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -174,5 +175,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 16:50Z: covertris1 (World rocks & ground) DONE, claude/ci-results-covertris1 3da36d681: all 5 steps exit 0, fcpatch ok on both checkouts; 5 JSON + run.log in ci/covertris1/. taxi tris.main: m_gamer 22360094, m_current 15163858, m_ultra 48776285, s_gamer 20348869, s_current 17681579 (stand: 19508058 / 12501773 / 39527658 / 22158270 / 20095327). taxi coverRing grass1: m_gamer 4293916, m_current 653180, m_ultra 28688 (+ coverRingLawn Plate1-3 ~1.16M), s_gamer 41624 (+ Lawn Plates ~1.16M). s_current = s_gamer for every coverRing key (its preset reads current, shadows full). Summary re-pushed once: the first read the views tris.main as -.
 - 14 Dec 16:52Z: A0 REDS (the user: finish the bundle): deform-bundle-cert and deform-bundle-master DROPPED (never started). REPLACED in their place by deform-bfin-card (b5f499ef8, 69 gates) then deform-bfin-master (174fae882, 68: no TAILCAP), the 7 given calls each, --no-build --jobs=2 --verbose, push after each call, CUT marked. Every id checked present on its SHA. QUEUE PLACE: next after deform-ws333b-master (calls 5-6 now), back to back, card first. Then: deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, planes-ws332-r1-b/-m, garage-shed-glass. Out claude/ci-results-deform-bfin-card / -master.
 - 14 Dec 16:56Z: deform-ws333b-master DONE (all 6 calls; call 2 and call 5 each re-run whole after a preemption), claude/ci-results-deform-ws333b-master 58c034d31. The same reds as the card: FRAMES, ARCHETYPES, SLOPE, TAXICLEAR (1 shard CUT), UNIFY, TOW, DESIGNCHECK, WINGFLEX; no gate red on one side only. By check name (compare_with_card.txt): every FAIL row on both sides, but one: TAXICLEAR 11b (altiport pose, route into the tram station) on the card only, and a TAXICLEAR shard is CUT on each side. deform-bfin-card started 16:56Z (qrun5 back), then deform-bfin-master.
+- 14 Dec 17:00Z: Planes seaplanes sea-sweep-1 (a7a1c0366 claude/scratch-seaplanes-14dec, no build; _scratch_bench_sweep.js --out ../ci/sea-sweep-1 --soft, as given; 36 planes, up to ~45 min each) RECEIVED and QUEUED in arrival order, last (after garage-shed-glass). ci/sea-sweep-1 pushed whole every 30 min and at the end, even if cut. The old bench-sweep stays withdrawn. Out claude/ci-results-sea-sweep-1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
