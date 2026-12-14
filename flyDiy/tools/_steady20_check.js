@@ -19,17 +19,17 @@ function clock(mode, opt) {
   const W = { location: { search: opt.q || '' }, FLIGHT_REC: { event: (k, ms, d) => ev.push([k, d]) } };
   const c = { P, W, STALL_MS: 250, HOLD_MAX: 300000, performance: { now: () => 0 }, Math,
               capOf: () => (P.mode === 'auto' ? P.cap : P.mode === 'off' ? 0 : +P.mode || 0) };
-  vm.createContext(c); vm.runInContext(code + '\nthis.frame = frame; this.ST = ST;', c);
+  vm.createContext(c); vm.runInContext(code + '\nthis.frame = frame; this.ST = ST; this.stWork = stWork;', c);
   return { c, P, ev };
 }
 // the screen: refreshes every 1000/hz ms; the page takes rAF only when free; costOf(t) the frame's cost at time t
-function play(k, seconds, costOf, hz, t0) {
+function play(k, seconds, costOf, hz, t0, step) {
   hz = hz || 60; const per = 1000 / hz, out = []; let busy = 0, t = t0 || 1000;
   const end = t + seconds * 1000;
   for (; t < end; t += per) {
     if (t < busy) continue;
     const p = k.c.frame(t);
-    if (p) { out.push({ t, steps: p.steps, cap: k.c.ST.cap || 30 }); busy = t + costOf(t); }
+    if (p) { const w = costOf(t) + (step || 0) * p.steps; k.c.stWork(w); out.push({ t, steps: p.steps, cap: k.c.ST.cap || 30 }); busy = t + w; }
   }
   return { out, t };
 }
@@ -74,6 +74,14 @@ const ivs = o => o.slice(1).map((x, i) => x.t - o[i].t);
 }
 // 6. a stall or a tab away is no reading: 20 s of 400 ms stalls never decide
 { const k = clock(30), r = play(k, 30, () => 400); ok(!r.out.some(f => f.cap === 20), '6 stalls (400 ms frames) are no reading: no even 20 from them'); }
+// 6b. ONLY WHERE A 20 HOLDS: 15 ms + 16 ms a solver step (GATE PACE's runaway) - 47 ms at 30, 63 ms at 20: never the 20; and a 20
+// that turns out not to hold (the frame grew to 70 ms at 20) leaves it within a batch, with a 'pace' { to: 30, cantHold } event
+{
+  const k = clock(30); k.P.stepMs = 16; const r = play(k, 40, () => 15, 60, 1000, 16);
+  ok(!r.out.some(f => f.cap === 20), '6b a frame of 15 ms + 16 ms solver steps (47 ms at 30, 63 at 20) never takes the 20 (it would miss 20 too)');
+  const k2 = clock(30); let cost = 38; const r2 = play(k2, 14, () => cost); const went = r2.out.some(f => f.cap === 20); cost = 70; play(k2, 6, () => cost, 60, r2.t);
+  ok(went && !k2.c.ST.cap && k2.ev.some(e => e[1].cantHold), '6b ...and a 20 the frame outgrows (70 ms) is left within a batch, said by a cantHold event', JSON.stringify(k2.ev.slice(-1)));
+}
 // 7. the wiring: the menu's row, its apply, the render scale left alone
 {
   const g = fs.readFileSync(path.join(__dirname, '../src/viewer/gfx_settings.js'), 'utf8');
