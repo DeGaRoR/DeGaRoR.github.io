@@ -61,6 +61,7 @@ DONE 16:09Z planes-ws335-c-m (3d9262309) (1c521efd8 master): the same 57 gates, 
 NO VERDICT 16:09Z pl-mird-m3 (ccb262f47): run_gates refused the list, MIRROWN is not a gate at 1c521efd8 (it comes with f08e1053a, not on master); waiting for a ref or a list from Perf Lead — (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
 DONE 16:31Z props5 (claude/ci-results-props5): build 30dc0b0653c0; 7 gates PASS (F3: away now 4214/14422 and 11042/28061 lots); p_A tris.main 27174321, the same as props4; bump1 resumed 16:31Z at CMD 3/6
 QUEUE ORDER (16:10Z): [running since 16:09Z] bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
+  then parked-rerun2 (for planes-ws335-c-m): PARKED alone on 1c521efd8 in wt-b2, its own slot (two earlier runs OOM-killed beside other work)
   then pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
   then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
   then pl-rvp-1 (Perf Lead): build (in the cmd, uncommitted), then FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose on bbb8addd6
