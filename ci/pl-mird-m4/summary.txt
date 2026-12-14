@@ -1,0 +1,56 @@
+UISMOKE FAIL | MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altip
+GFX PASS
+FRAMECOST FAIL (18) | FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+LAKEBED PASS
+REFLOCK PASS
+COMMITHYGIENE PASS
+WATER PASS
+LAZY FAIL (1) | FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+=== CMD exit=2 2026-12-14T13:17:14Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T13:26:05Z
+
+ENV:MIRROWN - the first call (all 9 gates as given) stopped at once: run_gates: unknown gate id(s) in --only: MIRROWN (the gate is not on master 1c521efd8; it is new on perf-lead-mirdots). The other 8 were then run as the second call, the same way, alone. (meta.txt says resumed: that is this second call, not a container restart.)
+pl-mird-m4 (Perf Lead): master 1c521efd8 (the master side of pl-mird-b2); run_gates --only=MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,GFX,UISMOKE,LAZY,COMMITHYGIENE --jobs=1 --verbose as given (no --no-build: run_gates built in the working tree first, nothing of it committed), ALONE (20 s with no running node or chrome first; deform-ws333b-master held between its calls 1 and 2, nothing else ran).
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+
+# every GATE line and FAIL row, verbatim
+GATE UISMOKE: FAIL
+GATE GFX
+GATE GFX: PASS
+GATE FRAMECOST
+  FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 25387990 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
+GATE LAKEBED
+GATE LAKEBED: PASS
+GATE REFLOCK: PASS
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
+UISMOKE   FAIL     0.7 s
+GFX       PASS     0.6 s
+FRAMECOST FAIL   376.3 s
+LAKEBED   PASS    10.2 s
+REFLOCK   PASS     0.1 s
+COMMITHYGIENE PASS     1.7 s
+WATER     PASS     9.1 s
+LAZY      FAIL   109.2 s
