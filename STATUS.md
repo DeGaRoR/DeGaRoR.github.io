@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-14T16:56:17Z
+# WORKER-1 status, 2026-12-14T16:57:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-bfin-card since 16:56:11Z
+- last progress: [run_gates] 0/13 jobs done · running BATTPLACE 30 s, ARCHETYPES/0 30 s
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -171,5 +173,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 16:45Z: Garage garage-shed-glass (61e050ecb claude/ci/shed-glass; GFX STAND SHEDSHADOW HANGAR UISMOKE BUILD BUILT COMMITHYGIENE --jobs=2, as given; then each red gate alone on master 174fae882, compared by check name) RECEIVED and QUEUED in arrival order, after planes-ws332-r1-b/-m. Out claude/ci-results-garage-shed-glass.
 - 14 Dec 16:50Z: covertris1 (World rocks & ground) DONE, claude/ci-results-covertris1 3da36d681: all 5 steps exit 0, fcpatch ok on both checkouts; 5 JSON + run.log in ci/covertris1/. taxi tris.main: m_gamer 22360094, m_current 15163858, m_ultra 48776285, s_gamer 20348869, s_current 17681579 (stand: 19508058 / 12501773 / 39527658 / 22158270 / 20095327). taxi coverRing grass1: m_gamer 4293916, m_current 653180, m_ultra 28688 (+ coverRingLawn Plate1-3 ~1.16M), s_gamer 41624 (+ Lawn Plates ~1.16M). s_current = s_gamer for every coverRing key (its preset reads current, shadows full). Summary re-pushed once: the first read the views tris.main as -.
 - 14 Dec 16:52Z: A0 REDS (the user: finish the bundle): deform-bundle-cert and deform-bundle-master DROPPED (never started). REPLACED in their place by deform-bfin-card (b5f499ef8, 69 gates) then deform-bfin-master (174fae882, 68: no TAILCAP), the 7 given calls each, --no-build --jobs=2 --verbose, push after each call, CUT marked. Every id checked present on its SHA. QUEUE PLACE: next after deform-ws333b-master (calls 5-6 now), back to back, card first. Then: deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, planes-ws332-r1-b/-m, garage-shed-glass. Out claude/ci-results-deform-bfin-card / -master.
+- 14 Dec 16:56Z: deform-ws333b-master DONE (all 6 calls; call 2 and call 5 each re-run whole after a preemption), claude/ci-results-deform-ws333b-master 58c034d31. The same reds as the card: FRAMES, ARCHETYPES, SLOPE, TAXICLEAR (1 shard CUT), UNIFY, TOW, DESIGNCHECK, WINGFLEX; no gate red on one side only. By check name (compare_with_card.txt): every FAIL row on both sides, but one: TAXICLEAR 11b (altiport pose, route into the tram station) on the card only, and a TAXICLEAR shard is CUT on each side. deform-bfin-card started 16:56Z (qrun5 back), then deform-bfin-master.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
