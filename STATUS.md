@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T13:05:05Z
+# WORKER-1 status, 2026-12-14T13:11:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -155,5 +155,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 11:59Z: deform-ws333b-card DONE (all 6 calls), claude/ci-results-deform-ws333b-card 5cc93de04. Calls 5 (re-run whole) and 6 add: DESIGNCHECK FAIL (200 N sideways at the post: 4.1 mm against the drawn carbon shell 1.8 mm, within 2x), WINGFLEX FAIL (1) (arch chinook: 1 g - park 1.12 % of the semispan, braced band <= 1 %, NEW); call 6 (LOAD FLEX PLANEFICHE BENCH NAMES MUDCOAT CONTRACTS MISSIONS PILOTCANFLY) all PASS. Earlier reds stand: FRAMES, ARCHETYPES, SLOPE, TAXICLEAR (1 shard CUT), UNIFY, TOW. deform-ws333b-master (6 calls) started 11:59Z.
 - 14 Dec 12:31Z: Perf Lead pl-tris-m RECEIVED and STARTED at once in its own lane beside deform-ws333b-master (master 1c521efd8, the FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 _framecost_check.js --census cessna --frames 6 command exactly, no build; a census of counts, not timings). Out claude/ci-results-pl-tris-m.
 - 14 Dec 12:39Z: pl-tris-m (Perf Lead) DONE, claude/ci-results-pl-tris-m e9e4db879: the census ran (exit 0 = tail), 300 lines of its stderr JSON verbatim in ci/pl-tris-m/summary.txt (tail -300 cut the head of the JSON as the command asks; the tris list starts at coverRing 5557540, road:merged 4430160, treeRungs 3480870; patch tris0 8536320 trisAll 11524480). The full output was not kept: ask for a re-run without tail if the head is needed.
+- 14 Dec 12:46Z: Perf Lead pl-mird-m4 (master 1c521efd8; MIRROWN WATER LAKEBED REFLOCK FRAMECOST GFX UISMOKE LAZY COMMITHYGIENE --jobs=1 --verbose, as given) RECEIVED: runs ALONE like pl-mird-b2, as soon as deform-ws333b-master call 1 ends (that job is held between its calls 1 and 2, then resumes). Out claude/ci-results-pl-mird-m4.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
