@@ -87,9 +87,14 @@ const tGraph = Date.now() - t0;
 // r_taxi_e at 10.9 m.
 // AFB39 (10 Dec, the user's AFB (39) save): Pacific Airfield's gravel service road r58 ends on the pavement of its taxiway r59, 4.2 m off
 // the centreline - a real T, joined at its foot as the rule means. So that one, by name and distance, is on the record, and nothing else.
+// MAPREDS-r39-fix (13 Dec): the distance is to r59's DRAWN line. b19636a0f (10 Dec 12:06, landed in hotfix 168) rounded r59 at its two
+// bends (smooth: 30, no point moved) - the paving was already on that curve, the ground now is too, and the road graph reads the
+// curve (27_premises roadLine -> smoothPath). r58's end is 13 m short of its nearer bend, inside that fillet: 4.22 m off r59's
+// straight waypoint leg, 3.91 m off the rounded centreline the wheels drive (r59's half-width 6 m). The pin was written at 03:28
+// that morning, before the rounding. Same road, same end, same 0.2 m tolerance; only the line it is measured to is the drawn one.
 {
   const farT = R => R.joins.filter(j => j.kind === 'tee' && j.d > 2.5 && !/^rwy:/.test(j.a) && !/^rwy:/.test(j.b));
-  const far = farT(I.report), pac = L => L.filter(j => j.a === 'r58' && j.b === 'r59' && Math.abs(j.d - 4.22) < 0.2), rest = L => L.filter(j => !pac(L).includes(j));
+  const far = farT(I.report), pac = L => L.filter(j => j.a === 'r58' && j.b === 'r59' && Math.abs(j.d - 3.91) < 0.2), rest = L => L.filter(j => !pac(L).includes(j));
   const xs = I.report.joins.filter(j => j.kind === 'crossing' && ((j.a === 'r39' && j.b === 'r_taxi_e') || (j.a === 'r_taxi_e' && j.b === 'r39')));
   const JD = [49.18, 669.76], endAt = id => I.spec.roads.some(r => r.road === id && [r.pts[0], r.pts[r.pts.length - 1]].some(q => Math.hypot(q[0] - JD[0], q[1] - JD[1]) < 0.5));
   const atJ = xs.length === 0 && endAt('r39') && endAt('r_taxi_e');
@@ -105,7 +110,7 @@ const tGraph = Date.now() - t0;
   }
   row('TEE', pac(far).length === 1 && rest(far).length === 0 && atJ && one, "road ends on another road's pavement, joined at the foot: on the record " + (far.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') +
     ', r39 x r_taxi_e ' + (atJ ? 'joined at jd49 (both pass through it)' : 'NOT joined at jd49 (r39 ends there: ' + endAt('r39') + ', r_taxi_e: ' + endAt('r_taxi_e') + ', drawn crossings: ' + xs.length + ')') + ' (P1); r39 cut back to its pre-P1 end: ' +
-    (k > 0 ? (far0.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') : 'r39 has no point at its crossing') + ' (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 4.2 m, Pacific Airfield)');
+    (k > 0 ? (far0.map(j => j.a + ' onto ' + j.b + ' at ' + j.d + ' m').join(', ') || 'none') : 'r39 has no point at its crossing') + ' (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 3.9 m off the rounded r59, Pacific Airfield)');
 }
 // ---- PLAIN: the trip as the page sets it off - the car stood facing its route (vehFaceToward): no U-turn at all ----
 {
