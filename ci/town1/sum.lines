@@ -42,3 +42,16 @@ compare A vs F: exit 0 (27 lines), cmp_A_F.txt
 compare A vs G: exit 0 (27 lines), cmp_A_G.txt
 compare A vs H: exit 0 (95 lines), cmp_A_H.txt
 compare A vs I: exit 0 (26 lines), cmp_A_I.txt
+
+NOTE (WORKER-2): case H's "draws.shadow undefined" means the census has no draws.shadow key at all with shadows off (no shadow pass drawn), not a read error.
+Table (metlakatla view; premises; kitTown):
+  case  draws.main  draws.shadow  draws.other  tris.main   houses objects queued houseTris  kit status/plots/instances/lots
+  A     1153.5      350.5         17           50027504    529    220     296    4272491    decoded 0/0/0
+  B     1153.5      350.5         17           50027448    529    220     296    4272491    decoded 0/0/0
+  C     1141.5      288           17           49774058    529    220     296    4272491    decoded 0/0/0
+  D     1153.5      350.5         17           50027504    529    220     296    4272491    decoded 0/0/0
+  E     1022        249.5         17           21605147    532    220     293    8930213    off     0/0/0
+  F     1153.5      348           17           50027504    529    220     296    4272491    decoded 0/0/0
+  G     1153.5      348           17           50027504    529    220     296    4272491    decoded 0/0/0
+  H     1153.5      (none)        17           50027504    529    220     296    4272491    decoded 0/0/0
+  I     1153.5      350.5         17           50027504    529    220     296    4272491    decoded 0/0/0
