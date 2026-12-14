@@ -1,0 +1,300 @@
+   "S:char:ch22:Ch22_Sneakers | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Pants | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Body | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Shirt | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Eyelashes | char:ch22:Ch22_hair map": 1,
+   "S:char:ch22:Ch22_Hair | char:ch22:Ch22_hair map": 1,
+   "I:treeRungs | BirchBranchAtlas map": 1,
+   "I:treeRungs | BirchBark map": 1,
+   "craftStill | MeshStandardMaterial": 1
+  },
+  "tris": {
+   "pavement:merged": 3777674,
+   "premises/premises:roads/road:merged": 3645576,
+   "treeRungs": 2093274,
+   "Mesh:MeshStandardMaterial": 1586579,
+   "coverRing": 1449356,
+   "coverRingLawn": 1158858,
+   "Mesh:MeshLambertMaterial": 906656,
+   "premises/premises:ground/premises:patch": 890592,
+   "premises/premises:roads/pave:merged": 583200,
+   "propInstances/propInst:pole_b_l2#0": 492375,
+   "propInstances/propInst:pole_c_l2#0": 352770,
+   "propInstances/propInst:pole_a_l2#0": 334134,
+   "premises/premises:roads/rail:r1": 212066,
+   "premises/premises:roads/rail:r25": 144044,
+   "premises/premises:tram/tram:tw_l_tram": 142616,
+   "Mesh:MeshPhysicalMaterial": 110494,
+   "premises/premises:roads/rail:r36": 109904,
+   "premises/premises:roads/roads:batches": 80640,
+   "premises/premises:houses/genprop:gen:winch:xw_winch": 63672,
+   "premises/premises:roads/rail:r5": 58654,
+   "crewFrame/flCrew2/char:ch22": 54961,
+   "crewFrame/flCrew1/char:ch20": 49867,
+   "premises/premises:roads/rail:r3": 48536,
+   "premises/premises:roads/rail:r35": 45184,
+   "premises/premises:houses/houses:hlod": 41928,
+   "propInstances/propInst:fence_old#0": 35904,
+   "premises/premises:roads/rail:r41": 24928,
+   "craftStill": 23912,
+   "premises/premises:roads/rail:r34": 21786,
+   "premises/premises:lots/yard:z_harbour:r8:0": 19760,
+   "premises/premises:animals/animals": 17663,
+   "premises/premises:trees/trees:cell": 12205,
+   "rocks:HOME/rocks:ring:HOME": 10256,
+   "ground:tier": 8192,
+   "premises/premises:roads/poles:r2": 7944,
+   "premises/premises:roads/poles:r39": 6804,
+   "rocks:xw_rough/rocks:ring:xw_rough": 5880,
+   "Mesh:ShaderMaterial": 4406,
+   "premises/premises:roads/rail:r37": 3742,
+   "premises/premises:houses": 3222,
+   "premises/premises:roads/rail:r2": 3006,
+   "premises/premises:roads/rail:r31": 2840,
+   "premises/premises:roads/rail:r8": 2830,
+   "premises/premises:roads/rail:r30": 2664,
+   "premises/premises:roads/rail:r28": 2270,
+   "shed:w1/shell:coarse/shell:coarse:openings": 1652,
+   "premises/premises:roads/rail:r42": 1648,
+   "propInstances/propInst:pallets_three_l2#0": 1200,
+   "propDisc": 1152,
+   "premises/premises:roads/rail:r21": 1016,
+   "premises/premises:roads/rail:r4": 964,
+   "premises/premises:life/life:beacons": 880,
+   "rocks:w2/rocks:ring:w2": 616,
+   "lakes": 514,
+   "propInstances/propInst:tyre_l2#0": 400,
+   "premises/premises:lots/yard:z_village:r10:0": 278,
+   "premises/premises:lots/yard:z_village:r8:0": 278,
+   "premises/premises:houses/prop:machine_loader_rusty": 249,
+   "Mesh:MeshBasicMaterial": 246,
+   "shed:w1/shell:coarse": 220
+  }
+ },
+ "scene": {
+  "uuid": 1087,
+  "sig": 537,
+  "byFam": {
+   "contact": [
+    1,
+    1
+   ],
+   "Mesh": [
+    178,
+    130
+   ],
+   "cloudComposite": [
+    1,
+    1
+   ],
+   "lakes": [
+    1,
+    1
+   ],
+   "treeRungs": [
+    31,
+    17
+   ],
+   "Points": [
+    2,
+    2
+   ],
+   "shed": [
+    55,
+    50
+   ],
+   "shell": [
+    25,
+    21
+   ],
+   "propInst": [
+    9,
+    9
+   ],
+   "premises": [
+    590,
+    166
+   ],
+   "prop": [
+    29,
+    29
+   ],
+   "parked": [
+    3,
+    3
+   ],
+   "chassis": [
+    6,
+    6
+   ],
+   "wheels": [
+    2,
+    2
+   ],
+   "engine": [
+    4,
+    4
+   ],
+   "drive": [
+    2,
+    2
+   ],
+   "drums": [
+    6,
+    6
+   ],
+   "levelwind": [
+    3,
+    3
+   ],
+   "fairlead": [
+    5,
+    5
+   ],
+   "cage": [
+    1,
+    1
+   ],
+   "cab": [
+    8,
+    8
+   ],
+   "houses": [
+    17,
+    17
+   ],
+   "yard": [
+    1,
+    1
+   ],
+   "fence": [
+    2,
+    2
+   ],
+   "lots": [
+    4,
+    4
+   ],
+   "slab": [
+    1,
+    1
+   ],
+   "trees": [
+    11,
+    11
+   ],
+   "rail": [
+    1,
+    1
+   ],
+   "poles": [
+    3,
+    3
+   ],
+   "road": [
+    1,
+    1
+   ],
+   "pave": [
+    1,
+    1
+   ],
+   "roads": [
+    3,
+    3
+   ],
+   "tram": [
+    1,
+    1
+   ],
+   "carriage": [
+    4,
+    4
+   ],
+   "cabin": [
+    10,
+    10
+   ],
+   "animal": [
+    14,
+    13
+   ],
+   "wakes": [
+    1,
+    1
+   ],
+   "life": [
+    4,
+    3
+   ],
+   "pavement": [
+    1,
+    1
+   ],
+   "rocks": [
+    8,
+    8
+   ],
+   "cover": [
+    26,
+    24
+   ],
+   "coverRing": [
+    22,
+    22
+   ],
+   "coverRingLawn": [
+    3,
+    3
+   ],
+   "ground": [
+    1,
+    1
+   ],
+   "scar": [
+    1,
+    1
+   ],
+   "dust": [
+    1,
+    1
+   ],
+   "LineSegments": [
+    1,
+    1
+   ],
+   "craftStill": [
+    1,
+    1
+   ],
+   "propDisc": [
+    1,
+    1
+   ],
+   "char": [
+    3,
+    3
+   ],
+   "lensGlow": [
+    4,
+    1
+   ],
+   "pattern": [
+    39,
+    9
+   ]
+  },
+  "leaf": [
+   55,
+   41,
+   39
+  ]
+ },
+ "patch": {
+  "tris0": 5820288,
+  "trisAll": 7870000,
+  "blocks": 227,
+  "sunk": 197600,
+  "sinkDeep": 0
+ }
+}
