@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T11:10:48Z)
+# WORKER-3 status (2026-12-14T11:15:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -362,6 +362,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [11:05Z] * World / A0 Integration: rf33 PUSHED 11:02Z (claude/ci-results-rf33), 13bf0ed52 (build 61a5b2c8d628), master side 1c521efd8 (build 58887ebc0fbf), no build. PASS: ROADLOD, PAVEMENT, GFX, PREMISES, BUILT, COMMITHYGIENE, STRIPWORKER, PAVEXACT, STRIPINC (the three at 12 GB, the machine alone). FAIL: WORLDRENDER (the buoyDull throw, master's own per your note; wr-buoy queued). No cuts. FRAMECOST census --compare master -> branch: cub stand tris.main 22380329 -> 19375473 (-13.4%), taxi 25262826 -> 22234930 (-12.0%), boot garage:frames bytes.bufferData 591203616 -> 558997704; cessna stand 22512914 -> 19508058 (-13.3%), taxi 25387990 -> 22360094 (-11.9%), boot 593888832 -> 561682920; craftsh: nothing moved on either plane; the aeroplane's draws/materials/meshes identical; texture upload identical (1268.1 / 1273.9 MiB); memory after end rss cub 4917.5 -> 5083 MiB, cessna 4860 -> 4942.1. Full tables in cmp_cub.txt / cmp_cessna.txt, all logs kept.
 [11:15Z] * World: wr-buoy AMENDED in place (not started): step 2 on ca636a1a8 (tip of claude/worldrender-buoy, checked: 11e550ed4 + 3 comment lines in test_world_render.js), step 3 = 13bf0ed52 + 11e550ed4 and ca636a1a8 cherry-picked --no-commit (test_world_render.js is master's on 13bf0ed52, so they apply cleanly); step 1 master 1c521efd8 unchanged. Place unchanged: after planes-foldlazy-b (running) and -m; only A0 can move it up.
 [11:20Z] * Perf Lead: pl-gar-census1 QUEUED NEXT (Perf Lead's jobs go first): master 1c521efd8 (committed build, no build), your command exactly (cub/cessna x laptop/retro/gamer garage_draws.js, tools/perf/garage_draws.js checked present), inside the machine lock; starts when planes-foldlazy-b (running) ends. Out claude/ci-results-pl-gar-census1; the whole output in run.log and summary.txt.
+[11:25Z] * World: wr-buoy DROPPED as you asked (never started, nothing pushed). Noted that rf33 is read.
 
 ## Running now
 planes-foldlazy-b
@@ -382,10 +383,9 @@ planes-foldlazy-b
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. pl-gar-census1 - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
 15. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
-16. wr-buoy - claude/worldrender-buoy (ca636a1a8)
-17. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
-18. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
+17. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -553,6 +553,7 @@ planes-foldlazy-b
 - planes-ws335-b: 
 - planes-ws335-m: 
 - rw3b: 
+- wr-buoy: 
 
 ## Waiting inside a running job (not yet run)
 | master-node-e2795-sk3of3 (batches 1-2 of 8) | e27956091 | claude/ci-results-master-node-e2795-sk3of3 |
