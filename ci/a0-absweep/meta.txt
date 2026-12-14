@@ -4,3 +4,4 @@ CMD 1: cd flyDiy && node tools/run_gates.js --only=UISMOKE,FLIGHTREC,LAZY,HWCOV,
 CMD 2: cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose   (FRAMECOST alone; --verbose added for the per-row values)
 caps: CMD 1 3600 s, CMD 2 2400 s (a cut = NO VERDICT (cut))
 side b: 7fe030a2a57e19109985b6687934445801ca0588 -> 7fe030a2a57e19109985b6687934445801ca0588 (hotfix 178: rebuild for perf-lead-absweep-1 (built)), start 2026-12-14T16:57:07Z
+side m: 174fae8826506bac1d79633922597e83a0307069 -> 174fae8826506bac1d79633922597e83a0307069 (HANDOVER: hotfix 177), start 2026-12-14T17:03:33Z
