@@ -67,6 +67,8 @@ GATE BUILT: PASS
 GATE STRIPWORKER: PASS
 === CMD 2026-12-14T22:50:39Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (PAVEXACT): cd flyDiy && node tools/run_gates.js --only=PAVEXACT"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=PAVEXACT) 2>&1 | tee $W/ci/a0-180/m_PAVEXACT.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
 GATE PAVEXACT: PASS
+=== CMD 2026-12-14T22:57:08Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (STRIPINC): cd flyDiy && node tools/run_gates.js --only=STRIPINC"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=STRIPINC) 2>&1 | tee $W/ci/a0-180/m_STRIPINC.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
+GATE STRIPINC: PASS
 
 # parsed table (ID STATUS | first failing line)
 WORLDRENDER PASS
@@ -94,4 +96,6 @@ BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T22:41:22Z
 BATTERY: PASS
 === CMD exit=0 2026-12-14T22:50:39Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-14T22:57:08Z
 BATTERY: PASS
