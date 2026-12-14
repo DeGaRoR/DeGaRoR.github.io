@@ -43,3 +43,9 @@ GATE PAVEMENT: PASS
 GATE RWYTREES - the trees by the runways (core + full)
 GATE STRIPGROUND: PASS
 ##### batch d: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=DRIVE-TRIP,TOW,TRAILER,VEHICLE,CARS (21:12:45)
+##### batch d exit 1 (21:45:24)
+GATE VEHICLE: PASS
+GATE DRIVE-TRIP: PASS
+GATE TOW: FAIL
+GATE TRAILER: PASS
+GATE CARS: PASS
