@@ -30,3 +30,5 @@ census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=
   pose: [-3451,-8538.1,-1.5707963267948966,"381 Metlakatla plots, the drain 48 s wall, 459 left queued"]
   draws.main 1145.5 / draws.shadow 284.5 / draws.other 17 / tris.main 27174321 / tris.shadow 8121613.5
   metlakatla: {"premises":{"houses":529,"objects":220,"queued":296,"houseTris":4272491,"obstacles":589},"kitTown":{"want":true,"status":"decoded","err":null,"island":"jolene","table":496,"kitPlots":0,"instances":0,"lots":0,"outKit":0,"outBuilt":0,"outHidden":0,"hits":0,"hitTris":0,"rebuilt":0,"tableMs":12,"packMs":12,"hostMs":0,"pack":{"src":"media/townkit/townkit_2e8c3968b3e6.bin","bytes":4949098},"host":null}}
+  compare p_0 vs p_A: exit 0 (31 lines) -> cmp_0_A.txt
+FINISHED 2026-12-14T16:31:37Z
