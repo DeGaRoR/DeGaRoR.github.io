@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-14T07:24:16Z
+# WORKER-1 status, 2026-12-14T07:37:05Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-ws333b-card since (laneZ
-- last progress: [run_gates] 1/13 jobs done · running ARCHETYPES/0 751 s, ARCHETYPES/1 725 s
+- last progress: [run_gates] 1/13 jobs done · running ARCHETYPES/0 1531 s, ARCHETYPES/1 1506 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -16,8 +16,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-bundle-cert  ref=e423a2e02d71b981be4b24cbfebd20dcd1ba9257
-- deform-bundle-master  ref=16d298b1b9a5ecd0df3170ee62b6550a8f688ff8
+- deform-bundle-cert  ref=e423a2e02d71b981be4b24cbfebd20dcd1ba9257  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-bundle-master  ref=16d298b1b9a5ecd0df3170ee62b6550a8f688ff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - mist3  ref=0a72a51bedd3e1d8bc913e112e7c2998d56f48a1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -144,5 +144,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-h
 - 14 Dec 06:39Z: a0-175 (A0 Assist) FINISHED, claude/ci-results-a0-175 22c74aa8c. Branch fe6b23783 vs master aa4c9e6d2: NO FAIL row on the branch only. PASS both: LIGHT PROGRAMS SHADOWSKY STAND UILAYER MEDIA DMGGLASS FLOWNBAKE BUILD; DMGUPLOAD every shard alone (0/3 1/3 2/3, 7 of 7 heavy jobs) PASS both. TREECRASH shards alone: 0/3 PASS both; 1/3 and 2/3 FAIL both with the same 3 rows and the same numbers: cub/trunk25 (broken median 48 -> 54), metal/trunk0 (111.5 -> 145), the load test (Petrel: at 5.7 g broke up) = the 3 known master reds. No SIGKILL/OOM, no re-run needed. Then deform-ws333b-card started 06:39Z.
 - 14 Dec 07:03Z: Perf Lead's pl-csh-b1 (9882a6fff, FRAMECOST G3110 over hotfix 175, build 58887ebc0fbf, no build) RECEIVED and STARTED FIRST: run_gates --only=FRAMECOST,COMMITHYGIENE --no-build --jobs=1 --verbose as given, ALONE (20 s with no running node or chrome first). For it, deform-ws333b-card (A0 REDS) was stopped 22 min into its call 1; that call reruns right after pl-csh-b1, then -master, then the bundle pair. Out claude/ci-results-pl-csh-b1.
 - 14 Dec 07:11Z: pl-csh-b1 (Perf Lead) DONE, claude/ci-results-pl-csh-b1 13c13e324, run alone: FRAMECOST FAIL (18) in 441 s: cub and cessna taxi/tris.main 21.9M -> 25.3M and 22.0M -> 25.4M (tolerance 1 %; admit with an ALLOW entry), and boot/garage firstFrame / landing / restore counts rose (draws, gl.calls, uniforms, frustumTests, bufferData 0 or 84k -> 196608); every row in summary.txt. COMMITHYGIENE PASS. Then deform-ws333b-card restarted (call 1 from the start).
+- 14 Dec 07:15Z: A0 REDS: deform-bundle-cert and deform-bundle-master HELD (in the queue, not started; the card SHA may move): they wait for A0 REDS' word (new refs, or run as placed); when their turn comes the queue goes on to deform-tw2-fix and the rest. deform-ws333b-card (running, call 1 from 07:11Z) and -master go on as planned.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
