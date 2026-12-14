@@ -290,3 +290,178 @@ GARAGE cessna laptop: 911 draws, 1048 ktris (frames 911,911,911,911,911,911) | o
         1 dr    1 obj  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew / edCrew1 [skinned]
   wall 219 s; page errors 62
 === cessna retro
+GARAGE cessna retro: 1136 draws, 1937.9 ktris (frames 1264,1136,1264,1264,1136,1136) | objects 2803, meshes 1492 (visible 913, casters 1303), materials 410, programs 565
+  SHED_SHADOW {"frames":50,"bakes":2,"lightBakes":0,"why":"joined","whys":{"joined":2},"baked":762,"live":9,"lights":0,"off":"","ms":0.010000000000218279,"msMax":0.010000000000218279,"records":771,"liveList":[{"name":"char:ch20:Ch20","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Body","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Eyelashes","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Hair","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Pants","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Shirt","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Sneakers","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"liRotor_beacon","still":0,"moves":0,"live":false,"need":8,"diff":"m0:0.06874209234170026"},{"name":"liRotor_beacon","still":0,"moves":0,"live":false,"need":8,"diff":"m0:0.06874209234170026"}]}
+  PASSES
+      900 dr      944 kt  main
+      128 dr      191 kt  rt: 2048x2048
+       39 dr    172.7 kt  rt: 300x150
+       10 dr    105.2 kt  shadow:Spot#2
+       10 dr    105.2 kt  shadow:Spot#3
+       10 dr    105.2 kt  shadow:Directional#6
+        8 dr    104.8 kt  shadow:Spot#1
+        8 dr    104.8 kt  shadow:Spot#4
+        8 dr    104.8 kt  shadow:Spot#5
+        2 dr        0 kt  rt: 150x75
+        2 dr        0 kt  rt: 75x37
+        2 dr        0 kt  rt: 37x18
+        2 dr        0 kt  rt: 18x9
+        2 dr        0 kt  rt: 1024x1024
+        1 dr        0 kt  rt: 192x108
+        1 dr        0 kt  rt: 2048x546
+        1 dr        0 kt  rt: 9x4
+        1 dr        0 kt  rt: 64x36
+        1 dr        0 kt  rt: 64x64
+  OWNERS (depth 1, all passes)
+      688 dr   1203.1 kt  [2]~cageLayer:crew
+      292 dr    543.8 kt  [1]~room:apronWide
+      145 dr      191 kt  (detached)
+        4 dr        0 kt  [5]craft
+        1 dr        0 kt  [7]shedShadowCopy
+        1 dr        0 kt  [8]shedShadowCopy
+        1 dr        0 kt  [9]shedShadowCopy
+        1 dr        0 kt  [10]shedShadowCopy
+        1 dr        0 kt  [11]shedShadowCopy
+        1 dr        0 kt  [12]shedShadowCopy
+        1 dr        0 kt  [0]contact:blobs:shed
+  OWNERS (depth 3, main)
+      387 dr      225 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew
+       77 dr     49.7 kt  [1]~room:apronWide / ~room:apronWide / (Group)
+       69 dr     67.8 kt  [1]~room:apronWide / ~room:apronWide / (Mesh)
+       34 dr      8.6 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:light
+       32 dr     41.8 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:eng
+       31 dr     64.1 kt  [2]~cageLayer:crew / ~cageLayer:crew / (Mesh)
+       31 dr     18.4 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:cowl
+       31 dr     39.9 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:gear
+       22 dr      3.1 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:energy
+       19 dr     24.1 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:wing
+       16 dr     26.9 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:hinge
+       16 dr      5.7 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:stab
+       15 dr     43.6 kt  [1]~room:apronWide / ~room:apronWide / prop:lamp_pendant
+       12 dr      4.9 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:fin
+        9 dr     10.2 kt  [1]~room:apronWide / ~room:apronWide / prop:instrument_panel
+        9 dr      1.9 kt  [1]~room:apronWide / ~room:apronWide / prop:toolrack_wall
+        7 dr     41.1 kt  [1]~room:apronWide / ~room:apronWide / ~prop:work_trestle
+        7 dr     52.9 kt  [1]~room:apronWide / ~room:apronWide / ~prop:toolchest_metal
+        7 dr     29.7 kt  [1]~room:apronWide / ~room:apronWide / prop:box_cardboard
+        7 dr     12.9 kt  [1]~room:apronWide / ~room:apronWide / prop:jerrycan
+        7 dr      2.9 kt  [1]~room:apronWide / ~room:apronWide / prop:crate_wood_a
+        4 dr      5.3 kt  [1]~room:apronWide / ~room:apronWide / prop:toolbox_open
+        3 dr      4.8 kt  [1]~room:apronWide / ~room:apronWide / prop:rack_steel
+        3 dr     19.8 kt  [1]~room:apronWide / ~room:apronWide / prop:compressor
+        3 dr      7.4 kt  [1]~room:apronWide / ~room:apronWide / prop:weldingcart
+        2 dr        0 kt  [1]~room:apronWide / ~room:apronWide / ~prop:plan_wall
+        2 dr      1.4 kt  [1]~room:apronWide / ~room:apronWide / prop:stool_wood
+        2 dr      7.5 kt  [1]~room:apronWide / ~room:apronWide / prop:bottle_lpg
+        2 dr      2.6 kt  [1]~room:apronWide / ~room:apronWide / prop:bottle_propane
+        2 dr     20.1 kt  [1]~room:apronWide / ~room:apronWide / prop:cart_tool_cab
+  OWNERS (depth 3, shadow)
+       42 dr      629 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew
+        6 dr      1.2 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:light
+        1 dr        0 kt  [7]shedShadowCopy
+        1 dr        0 kt  [8]shedShadowCopy
+        1 dr        0 kt  [9]shedShadowCopy
+        1 dr        0 kt  [10]shedShadowCopy
+        1 dr        0 kt  [11]shedShadowCopy
+        1 dr        0 kt  [12]shedShadowCopy
+  OWNERS (depth 3, other targets)
+      133 dr      191 kt  (detached) / (Scene) / (Mesh)
+       29 dr       65 kt  [1]~room:apronWide / ~room:apronWide / (Mesh)
+       10 dr        0 kt  (detached) / postfx / (Mesh)
+        7 dr    104.8 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew
+        1 dr        0 kt  [1]~room:apronWide / ~room:apronWide / room:apronWide
+        1 dr      2.9 kt  [1]~room:apronWide / ~room:apronWide / prop:hosereel_wall
+        1 dr        0 kt  [5]craft / (Group) / (LineSegments)
+  MOVERS (the shadow casters that changed across the counted frames): 9 objects, 48 of the frame shadow draws
+       36 dr    6 obj  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew / edCrew2 [skinned]
+        6 dr    1 obj  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew / edCrew1 [skinned]
+        6 dr    2 obj  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:light / liRotor_beacon [moved]
+  wall 264 s; page errors 107
+=== cessna gamer
+GARAGE cessna gamer: 1136 draws, 1937.9 ktris (frames 1264,1264,1136,1136,1136,1136) | objects 2803, meshes 1492 (visible 913, casters 1303), materials 410, programs 573
+  SHED_SHADOW {"frames":50,"bakes":2,"lightBakes":0,"why":"joined","whys":{"joined":2},"baked":762,"live":9,"lights":0,"off":"","ms":0.010000000000218279,"msMax":0.010000000000218279,"records":771,"liveList":[{"name":"char:ch20:Ch20","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Body","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Eyelashes","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Hair","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Pants","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Shirt","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"char:ch22:Ch22_Sneakers","still":0,"moves":0,"live":false,"need":8,"diff":""},{"name":"liRotor_beacon","still":0,"moves":0,"live":false,"need":8,"diff":"m0:-0.07343493725586131"},{"name":"liRotor_beacon","still":0,"moves":0,"live":false,"need":8,"diff":"m0:-0.07343493725586131"}]}
+  PASSES
+      900 dr      944 kt  main
+      128 dr      191 kt  rt: 2048x2048
+       39 dr    172.7 kt  rt: 300x150
+       10 dr    105.2 kt  shadow:Spot#2
+       10 dr    105.2 kt  shadow:Spot#3
+       10 dr    105.2 kt  shadow:Directional#6
+        8 dr    104.8 kt  shadow:Spot#1
+        8 dr    104.8 kt  shadow:Spot#4
+        8 dr    104.8 kt  shadow:Spot#5
+        2 dr        0 kt  rt: 1024x1024
+        2 dr        0 kt  rt: 150x75
+        2 dr        0 kt  rt: 75x37
+        2 dr        0 kt  rt: 37x18
+        2 dr        0 kt  rt: 18x9
+        1 dr        0 kt  rt: 64x64
+        1 dr        0 kt  rt: 192x108
+        1 dr        0 kt  rt: 2048x546
+        1 dr        0 kt  rt: 9x4
+        1 dr        0 kt  rt: 64x36
+  OWNERS (depth 1, all passes)
+      688 dr   1203.1 kt  [2]~cageLayer:crew
+      292 dr    543.8 kt  [1]~room:apronWide
+      145 dr      191 kt  (detached)
+        4 dr        0 kt  [5]craft
+        1 dr        0 kt  [7]shedShadowCopy
+        1 dr        0 kt  [8]shedShadowCopy
+        1 dr        0 kt  [9]shedShadowCopy
+        1 dr        0 kt  [10]shedShadowCopy
+        1 dr        0 kt  [11]shedShadowCopy
+        1 dr        0 kt  [12]shedShadowCopy
+        1 dr        0 kt  [0]contact:blobs:shed
+  OWNERS (depth 3, main)
+      387 dr      225 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew
+       77 dr     49.7 kt  [1]~room:apronWide / ~room:apronWide / (Group)
+       69 dr     67.8 kt  [1]~room:apronWide / ~room:apronWide / (Mesh)
+       34 dr      8.6 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:light
+       32 dr     41.8 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:eng
+       31 dr     64.1 kt  [2]~cageLayer:crew / ~cageLayer:crew / (Mesh)
+       31 dr     18.4 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:cowl
+       31 dr     39.9 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:gear
+       22 dr      3.1 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:energy
+       19 dr     24.1 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:wing
+       16 dr     26.9 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:hinge
+       16 dr      5.7 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:stab
+       15 dr     43.6 kt  [1]~room:apronWide / ~room:apronWide / prop:lamp_pendant
+       12 dr      4.9 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:fin
+        9 dr     10.2 kt  [1]~room:apronWide / ~room:apronWide / prop:instrument_panel
+        9 dr      1.9 kt  [1]~room:apronWide / ~room:apronWide / prop:toolrack_wall
+        7 dr     41.1 kt  [1]~room:apronWide / ~room:apronWide / ~prop:work_trestle
+        7 dr     52.9 kt  [1]~room:apronWide / ~room:apronWide / ~prop:toolchest_metal
+        7 dr     29.7 kt  [1]~room:apronWide / ~room:apronWide / prop:box_cardboard
+        7 dr     12.9 kt  [1]~room:apronWide / ~room:apronWide / prop:jerrycan
+        7 dr      2.9 kt  [1]~room:apronWide / ~room:apronWide / prop:crate_wood_a
+        4 dr      5.3 kt  [1]~room:apronWide / ~room:apronWide / prop:toolbox_open
+        3 dr      4.8 kt  [1]~room:apronWide / ~room:apronWide / prop:rack_steel
+        3 dr     19.8 kt  [1]~room:apronWide / ~room:apronWide / prop:compressor
+        3 dr      7.4 kt  [1]~room:apronWide / ~room:apronWide / prop:weldingcart
+        2 dr        0 kt  [1]~room:apronWide / ~room:apronWide / ~prop:plan_wall
+        2 dr      1.4 kt  [1]~room:apronWide / ~room:apronWide / prop:stool_wood
+        2 dr      7.5 kt  [1]~room:apronWide / ~room:apronWide / prop:bottle_lpg
+        2 dr      2.6 kt  [1]~room:apronWide / ~room:apronWide / prop:bottle_propane
+        2 dr     20.1 kt  [1]~room:apronWide / ~room:apronWide / prop:cart_tool_cab
+  OWNERS (depth 3, shadow)
+       42 dr      629 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew
+        6 dr      1.2 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:light
+        1 dr        0 kt  [7]shedShadowCopy
+        1 dr        0 kt  [8]shedShadowCopy
+        1 dr        0 kt  [9]shedShadowCopy
+        1 dr        0 kt  [10]shedShadowCopy
+        1 dr        0 kt  [11]shedShadowCopy
+        1 dr        0 kt  [12]shedShadowCopy
+  OWNERS (depth 3, other targets)
+      133 dr      191 kt  (detached) / (Scene) / (Mesh)
+       29 dr       65 kt  [1]~room:apronWide / ~room:apronWide / (Mesh)
+       10 dr        0 kt  (detached) / postfx / (Mesh)
+        7 dr    104.8 kt  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew
+        1 dr        0 kt  [1]~room:apronWide / ~room:apronWide / room:apronWide
+        1 dr      2.9 kt  [1]~room:apronWide / ~room:apronWide / prop:hosereel_wall
+        1 dr        0 kt  [5]craft / (Group) / (LineSegments)
+  MOVERS (the shadow casters that changed across the counted frames): 9 objects, 48 of the frame shadow draws
+       36 dr    6 obj  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew / edCrew2 [skinned]
+        6 dr    1 obj  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:crew / edCrew1 [skinned]
+        6 dr    2 obj  [2]~cageLayer:crew / ~cageLayer:crew / cageLayer:light / liRotor_beacon [moved]
+  wall 300 s; page errors 109
