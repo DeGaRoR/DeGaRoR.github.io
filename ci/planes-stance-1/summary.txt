@@ -1,0 +1,10 @@
+=== CMD exit=0 2026-12-14T03:05:59Z
+
+planes-stance-1 (Planes): d1d0d6c59 (WS-335 stance survey, scratch), no build (flight_core.js unchanged since the last built hotfix; WS-335 changes only _cage_design.js, read directly). The given command, with /workspace/wt read as this job's worktree: OUT=ci/planes-stance-1/stance.json node --max-old-space-size=4096 tools/_diag/stance_survey.js <flyDiy>; no time cap.
+stance.json: 17974 bytes, 140 rows, 15 with err
+stance.log: 140 lines; tail:
+{"id":"card 109","name":"PA-28 Cherokee","tag":"card","kind":"trike","mass":801,"share":0.258,"p0":13.8,"pitch":11.4,"gap":[0.54]}
+{"id":"card 110","name":"Pipistrel Starter","tag":"card","kind":"trike","mass":379,"share":0.375,"p0":-2.3,"pitch":-2.3,"gap":[0.28]}
+{"id":"card 111","name":"Risen","tag":"card","kind":"trike","mass":446,"share":0.535,"p0":0.6,"pitch":0.3,"gap":[0.35]}
+{"id":"card 112","name":"Test copy: Chinook reference","tag":"card","kind":"tail","mass":386,"ang":39.3,"p0":3,"pitch":2,"gap":[0.33]}
+{"id":"card 113","name":"Cessna STOL","tag":"card","kind":"trike","mass":1134,"share":0.344,"p0":11.5,"pitch":12.1,"gap":[0.86]}

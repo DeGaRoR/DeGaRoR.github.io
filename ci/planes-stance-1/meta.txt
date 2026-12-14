@@ -1,0 +1,9 @@
+job planes-stance-1
+ref d1d0d6c59f6160f305826ed3bb6ef426dfdda2f1 -> d1d0d6c59f6160f305826ed3bb6ef426dfdda2f1
+start 2026-12-14T02:33:24Z
+nproc 4
+build 0
+cwd /workspace/wt-job-planes-stance-1
+cmd:
+W=$PWD; mkdir -p $W/ci/planes-stance-1 && cd flyDiy && OUT=$W/ci/planes-stance-1/stance.json node --max-old-space-size=4096 tools/_diag/stance_survey.js "$PWD" > $W/ci/planes-stance-1/stance.log 2>&1; e=$?; echo "STANCE exit $e"; exit $e
+end 2026-12-14T03:05:59Z
