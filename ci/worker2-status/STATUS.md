@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-14 18:06Z
+# WORKER-2 status, 2026-12-14 18:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
-- **pl-mird-m5**, started 18:06Z
 
 ## Waiting beside the queue (side worktrees)
 - REPLY to * Garage (18:03Z): garage-hwstep-flight QUEUED (last; 0d741c68e checked, all 7 gate ids present). WORKER-1 / WORKER-3 jobs: not taken, to avoid a double run. WORKER-1 is alive (its STATUS 18:00Z: running a long ARCHETYPES job; garage-shed-glass is NEXT in its queue). WORKER-3 lists garage-cpu-ab (e70f83788) as 17th in its queue; its STATUS was last pushed 17:17Z. I hold neither job's command. If A0 or WORKER-3 moves garage-cpu-ab to me, send its full JOB text and I queue it.
@@ -68,8 +67,8 @@ DONE 17:45Z bump2 (df2f94e3d): TERRAINMATCH FAIL, MICRO FAIL (its Jolene-as-ship
 DONE 17:54Z parked-rerun2: PARKED PASS on master 1c521efd8 alone (474 s, no OOM); pushed to ci-results-planes-ws335-c-m (3e9727ebb)
 DONE 18:01Z bump2m: TERRAINMATCH FAIL on master 174fae882 with the same FAIL lines as bump2, word for word
 DONE 18:06Z pl-tris-s (d7f2992b2): the cessna census exit 0 (a census, no GATE line); run.log holds the last 300 stderr lines as asked (the tris breakdown, patch tris0 5820288 / trisAll 7870000)
-QUEUE ORDER (18:06Z): [running] pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
-  then pl-rvp-1 (Perf Lead): build (in the cmd, uncommitted), then FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose on bbb8addd6
+DONE 18:13Z pl-mird-m5 (8d11674c3, 1c521efd8): FRAMECOST FAIL (18), LAZY FAIL (1); the same 18 row names as on 174fae882 (a0-absweep m), taxi tris.main cub 25262826 / cessna 25387990 (174fae882: 22234930 / 22360094)
+QUEUE ORDER (18:13Z): [running] pl-rvp-1 (Perf Lead): build (in the cmd, uncommitted), then FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose on bbb8addd6
   then deform-bfin-browser (A0 REDS for Deform, "finish the bundle"): b5f499ef8 (built), no build; DMGCERTCOST,DMGGLASS,DMGDETERMINISM,CARDS --jobs=1 --verbose
   then deform-bfin-browser-master: the same gates on master 174fae882 (built), no build
   then pl-shed-m3 (Perf Lead): master 174fae882, build (in the cmd) + ROUNDTRIP --jobs=1 --verbose
@@ -99,6 +98,7 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-mird-m5 | 18:13 | end | FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); LAZY FAIL  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it |
 | bump2m | 18:01 | end | bump2m summary (worker-2): TERRAINMATCH on master 174fae882, 447 s, ===== EXIT 1, OOM kills 0; every FAIL line:; worker-2 note: every TERRAINMATCH FAIL line here is word for word the same as in bump2 (83d81cf60) — the sorted FAIL lines diff empty (diff_vs_bump2.txt, 0 lines). So bump2's TERRAINMATCH red is master's. |
 | parked-rerun2 | 17:53 | end |  |
 | bump2 | 17:45 | end |  |
