@@ -964,12 +964,21 @@
         const t = clock(); push(S.shader);
         try { return fn.call(gl, p, a); } finally { pop(); const d = clock() - t; NP.waitMs += d; const n = PID ? PID.waited(p, t, d) : null; if (d > 1) event('linkwait', t, d, n); }
       };
+      // LINK-COST (PERF-LEAD 14 Dec, job 2b): the KEVIN garage held the page ~150 ms per program prelinked (median of 35 one-program
+      // long tasks) while linkProgram itself returned in 0 ms - the page's share is elsewhere. The other calls three makes per program
+      // are timed too: shaderSource + compileShader (the source handed over and the compile asked), and three's isReady poll
+      // (COMPLETION_STATUS, a call the page waits on); each over 4 ms leaves 'glwait' [call, ms]; the session's sums in rec.linkCost
+      const LC = rec.linkCost = { src: 0, comp: 0, poll: 0, nSrc: 0, nComp: 0, nPoll: 0 };
+      const timedGL = (name, key) => { const f0 = gl[name]; if (typeof f0 !== 'function') return;
+        gl[name] = function (a, b) { const t = clock(); try { return f0.call(gl, a, b); } finally { const d = clock() - t; LC[key] += d; LC['n' + key[0].toUpperCase() + key.slice(1)]++; if (d > 4) event('glwait', t, d, name); } }; };
+      timedGL('shaderSource', 'src'); timedGL('compileShader', 'comp');
       gl.getProgramInfoLog = function (p) { return held(infoLog, p); };
       const LS = gl.LINK_STATUS;
       gl.getProgramParameter = function (p, pn) {
         if (pn === LS) return held(param, p, pn);
-        const r = param.call(gl, p, pn);
-        if (pn === DONE && PID) PID.polled(p, r, clock());   // three asked whether the link is done: its answer, and when
+        if (pn !== DONE) return param.call(gl, p, pn);
+        const t = clock(); const r = param.call(gl, p, pn); const d = clock() - t; LC.poll += d; LC.nPoll++; if (d > 4) event('glwait', t, d, 'poll');
+        if (PID) PID.polled(p, r, clock());   // three asked whether the link is done: its answer, and when
         return r;
       };
       // PERF-TRACE: the creation calls of textures and buffers, timed and sized (see UP). `arguments` is passed through
