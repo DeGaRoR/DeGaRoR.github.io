@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-14T15:45:27Z
+# WORKER-1 status, 2026-12-14T15:57:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- pl-tris-m2 since (laneZ
+- a0-178 since (laneZ
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -162,5 +162,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 14:37Z: pl-shed-1 (Perf Lead) DONE, claude/ci-results-pl-shed-1 9024b4e5c, 3f62d4901, build then 8 gates --jobs=1, beside deform-ws333b-master: FLIGHTREC SETTLE HWCOV SCENERYLIGHTS GFX COMMITHYGIENE PASS; UISMOKE FAIL in 0.7 s, no FAIL row, last line the MAP places list (the same as on master in pl-mird-m4); ROUNDTRIP FAIL (18) in 1389 s: 5 rows twice (roll-out 1 / 3 run a step and link, the first 40 frames link, 20-40 MB uploads in flight, the physics worker row) and 8 setup-screen rows (options on the screen, the touch holds the auto-start, G1065 Fly pulse, LIVE pick, the wait, compile before the lift, 132 links after the lift). Some ROUNDTRIP rows are frame-against-load: ask for an ALONE re-run if they may be load-made.
 - 14 Dec 15:26Z: Perf Lead pl-tris-m2 (174fae882; _framecost_check.js --census, FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3, as given; whole output kept) RECEIVED and STARTED at once beside deform-ws333b-master (call 4 of 6). Out claude/ci-results-pl-tris-m2.
 - 14 Dec 15:32Z: pl-tris-m2 (Perf Lead) DONE, claude/ci-results-pl-tris-m2 97f360889, 174fae882, exit 0, the whole output (943 lines) in ci/pl-tris-m2/summary.txt: views.taxi.tris.main 22234902, views.stand.tris.main 19375473; taxi detail coverRing 5560048, treeRungs 3469736, Mesh:MeshStandardMaterial 1552074, pavement:w2 1507282, road:merged 1402264; patch tris0 8536320 trisAll 11524480; errorsN 232 (the 20 listed are all impostor bake: <tree> sheet EMPTY, drawn 0.00 %).
+- 14 Dec 15:57Z: A0 Assist a0-178 RECEIVED and STARTED: side b c4cde8908 (WORLDRENDER MIRROWN WATER LAKEBED REFLOCK GFX ROADLOD LAZY UISMOKE BUILT COMMITHYGIENE --jobs=1, as given), side m 174fae882 (the same without MIRROWN), then FRAMECOST alone on each side (--verbose, every row). Each run ALONE: deform-ws333b-master call 5 (10 min in) stopped and re-run whole after; its calls 1-4 are done and pushed. Out claude/ci-results-a0-178.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
