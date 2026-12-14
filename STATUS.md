@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T13:03:42Z)
+# WORKER-3 status (2026-12-14T13:11:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -373,9 +373,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
     GARAGE cessna retro: 1136 draws, 1937.9 ktris (frames 1264,1136,1264,1264,1136,1136) 
     GARAGE cessna gamer: 1136 draws, 1937.9 ktris (frames 1264,1264,1136,1136,1136,1136) 
   Wall per run 219-300 s; "page errors" 62 (laptop) / 107 (retro) / 109 (gamer) on both planes, as each run prints. pl-mirdon-1 started 13:03Z.
+[13:15Z] * Perf Lead: pl-mirdon-1 CANCELLED at 13:10Z as you asked; its partial log pushed (claude/ci-results-pl-mirdon-1), marked cancelled: GFX PASS, UISMOKE FAIL, the other 7 no verdict. pl-mirdon-2 (20fa4adde fetched by SHA and checked: WS-280 "the dots test under #ifdef W_DOTS" on top of 3383d3e80; all 9 gate ids present) STARTED 13:10Z in its place, your command exactly, in the machine lock; the build stays in the worktree, never pushed. Then planes-foldlazy-m, rev40-a/-m.
 
 ## Running now
-pl-mirdon-1
+pl-mirdon-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -559,6 +560,7 @@ pl-mirdon-1
 - float-tow: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
 - master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
+- pl-mirdon-1: 
 - planes-arch-join: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
 - planes-trike-drop: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
 - planes-ws335-b: 
