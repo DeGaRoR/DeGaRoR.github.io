@@ -1,0 +1,14 @@
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 0/3]
+  cub: the mild staging not flown - its crushable nose takes it whole; the hard staging below is its crash
+  metal: fresh - 603 drawn buffers checked, 0 stale; the crash {"br":134,"wreck":9,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 603 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":19058,"subs":33683,"contexts":3}; drawn meshes by class {"mesh":89,"fold":7}; the flown bake {"module":true,"hit":"fake","cm":0.52,"hybrid":true,"hyT":0,"folds":2,"foldMeshes":7,"views":160,"merge":{"ext":{"from":99,"to":3,"bones":33,"verts":527952,"skip":{}},"in":{"from":96,"to":4,"bones":38,"verts":472128,"skip":{}}}}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":675,"worst":0,"shot":674}; after the crash - {"frames":665,"worst":0,"shot":664} (the shot’s wreck resets 0)
+  metal: fold buffers checked fresh 50, after 50 (by class {"mesh":553,"fold":50})
+  metal: the wreck objects at the crash {"twins":23,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  metal, THE DEFAULT PATH (the flown bake off, as the player flies since 21 Nov):
+  metal: fresh - 1934 drawn buffers checked, 0 stale; the crash {"br":134,"wreck":8,"stage":{"V":30,"agl":4,"tr":0.3,"D":40,"off":0}}; after the shed and the roll-out (live true) - 1934 checked, 0 STALE (0 owed by their fold, paid at its next shown walk: []); uploads {"uploads":20476,"subs":75695,"contexts":3}; drawn meshes by class {"mesh":282,"still":2}; the flown bake {"module":false,"hit":null,"cm":null,"hybrid":false,"hyT":null,"folds":0,"foldMeshes":0,"views":0,"merge":null}
+  metal THE ROLL-OUT SHOT: fresh - {"frames":675,"worst":0,"shot":674}; after the crash - {"frames":678,"worst":0,"shot":677} (the shot’s wreck resets 0)
+  metal: the wreck objects at the crash {"twins":61,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+  cub FLY AGAIN after the crash (damage OFF): the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 0 meshes, after Fly again []; hidden fresh 106 / after 106; members against their fold []; the wreck layer idle
+  ok    cub Fly again (damage OFF): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+SHARD 0/3: 3 of 7 heavy jobs
