@@ -48,6 +48,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - deform-bundle-browser then -master (A0 REDS): 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
 - reds-29-taxiclear (A0 REDS): TAXICLEAR,COMMITHYGIENE --jobs=1 --verbose on 8473d7164 (ref replaced 02:2xZ at A0 REDS' ask; was a159a9167), queued right after reds-28b-uismoke (before deform-ws333 / deform-bundle)
 - reds-29-taxiclear-master (A0 REDS): the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
+- a0-175-fc (A0 Assist, landing priority): FRAMECOST alone on branch fe6b23783 (claude/a0-cand-175a-built) then master aa4c9e6d2, then --compare; queue held from 03:5xZ, starts when reds-28b-uismoke ends; the reds-29 pair waits behind it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
