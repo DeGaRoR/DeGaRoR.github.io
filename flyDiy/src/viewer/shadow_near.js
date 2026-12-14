@@ -509,9 +509,10 @@ var SHADOW_NEAR = (function () {
   // pass hooked (hook(): what the far pass hides is shown again at the pass's end, drawn or not).
   const CACHE = { mover: null, key: new Float64Array(32), cur: new Float64Array(32), parts: [], near: [], nearList: null, at: -1e9, partsAt: -1e9, group: null,
     stat: { frames: 0, drawn: 0, held: 0, why: '', whys: {} }, eps: 0 };
+  // (PLANE-FOLD A, app.js shadowFoldBuild: a caster folded into the shadow fold casts through it - it still moves the map: userData.foldCast)
   function partsOf(g) {
     const out = [];
-    g.traverse(o => { if ((o.isMesh && o.castShadow) || o.isBone) { const gs = o.geometry && (o.geometry.boundingSphere || (o.geometry.computeBoundingSphere(), o.geometry.boundingSphere)); out.push({ o, r: gs ? Math.max(0.01, gs.radius) : 1, m: new Float64Array(16), v: true }); } });
+    g.traverse(o => { if ((o.isMesh && (o.castShadow || o.userData.foldCast)) || o.isBone) { const gs = o.geometry && (o.geometry.boundingSphere || (o.geometry.computeBoundingSphere(), o.geometry.boundingSphere)); out.push({ o, r: gs ? Math.max(0.01, gs.radius) : 1, m: new Float64Array(16), v: true }); } });
     return out;
   }
   function shown(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }

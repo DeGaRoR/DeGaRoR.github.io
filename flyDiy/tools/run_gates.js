@@ -273,7 +273,7 @@ const GATES = [
   // TOW-LAUNCH phase 3: THE GLIDER AUTO-TOW - the motorglider (engine off) on 400 m of line behind the Conquer down Jolene
   // AFB's 13/31 (src/vehicle/tow.js: the line through sim.onSubstep + sim.impulse, no solver change): lift-off, the climb,
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
-  { id: 'TOW', file: '_tow_check.js', tier: 'core', wall: 900 },
+  { id: 'TOW', file: '_tow_check.js', tier: 'core', shards: 3, wall: 1800 },   // REDS 13 Dec: ~1790 s whole on the box (cut at 1800 s) - three shards, the longest ~1020 s (CIRCUIT archaeopteryx)
   { id: 'TRAILER', file: '_trailer_check.js', tier: 'core', wall: 140 },
   // STABILATOR (1 Dec, the user: "another option as a stab type" - the PA-28's and the Jodel D112's all-moving tailplane):
   // absent = the elevator to the bit; a stabilator on the elevator's footing (its travel x K, matched = the default
@@ -432,7 +432,7 @@ const GATES = [
   // builds); a taxi into a trunk dents, a 30 m/s flight into one crashes with a wing broken; reset heals. Three builds at once.
   // G1833 (DMG-D2a): flown on THE CERTIFICATE's limits (the game's, with the layer on): the load test clean to its limit and
   // held at its ultimate, the pull read to the limit; `--physics` flies D1a's physics limits as before
-  { id: 'TREECRASH', file: '_treecrash_check.js', tier: 'core', weight: 3, wall: 1300 },   // (G2354: + the 30 m/s ensembles)
+  { id: 'TREECRASH', file: '_treecrash_check.js', tier: 'core', weight: 3, shards: 3, wall: 1300 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // (G2354: + the 30 m/s ensembles)
   // G1810-G1817 (DMG-D1a MEMBERS): the seams and the break groups (closed sets, in the generator and in the solver), Euler on
   // the tube members, the seam rules, spruce's ragged break, the kink floor, nothing armed parked, and the break order on
   // the bench to destruction and in the trunk flights (the first group to let go is a fitting's). Three builds at once
@@ -512,7 +512,7 @@ const GATES = [
   // DMG-D4b: what the GPU holds after a wreck is what the CPU holds (the page in node, the worker: crash -> the shed ->
   // roll-out; every drawn buffer of the flown model shadowed off the GL, GPU copy = CPU array; damage off: no extra upload).
   // The hybrid bake's folds are not made in node (no GPU bake): their heal upload is box-proved, not gated here
-  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
+  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, shards: 3, wall: 900 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
   // GATE DMGCRASHUI (DMG-D4b, train 41): after a crash the crew is never drawn outside the wreck, a damaged aeroplane is not
   // certified (sim.damage().structural, the same inline and under the worker), and the card names it - worker and inline
   { id: 'DMGCRASHUI', file: '_dmg_crash_ui_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 10.4 min a core run for a narrow check; the nightly --all runs it
@@ -904,6 +904,7 @@ const GATES = [
   // flap span, up/down), the layer draws the station and root heights inside the flown envelope; a 400-build sweep, the
   // validated builds bit-identical in flight, the rows' ends through the page chain headless, a self-test. ~8 s.
   { id: 'WINGROWS', file: '_wingrows_check.js', tier: 'core', wall: 15 },
+  { id: 'TIPROW', file: '_tiprow_check.js', tier: 'core', wall: 60 },   // WS-274: the tip row's write-back never outdates a certificate
   // G2640: THE DESIGN CHECK (64b_gen_design.js, genShakedown's `design`, the bench check's rows): no FAIL on the
   // validated five; doctored designs fail on their own row with a fix; fin / dihedral / tail-arm sweeps point the right
   // way; data + determinism + the bench renders it; the shell boom against the drawn shell. ~140 s. DESIGNSIM (full): the predicted spiral root against the sim
@@ -1027,6 +1028,10 @@ const GATES = [
   // second flight began, both released in order). sim.t runs, cgPos = the drawn nodes' CG (0.5 m), the stale ready
   // refused. RED on master f8ab3c65e by construction (t 0.00, gap 51.94 m). Two page runs ONE AT A TIME (~3.6 GB each)
   { id: 'SIMWORKER-FLOAT', file: '_simworker_float_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },
+  // WS-188 (12 Dec 2026, Codex C2 + Pilot): THE AMPHIBIAN'S SKIP TO LINE-UP ON LAND - the Super Petrel at HOME on its wheels: the
+  // button shown and pressed, the worker keeps the flight (no drop to the page, the placement to the bit), lined up; at SEA the
+  // button hidden and the worker flies it. The page in node, ?simw=1, two processes (~3.6 GB each)
+  { id: 'SKIP-AMPHIB', file: '_skipamphib_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 600 },
   // THE UNDERCARRIAGE (G67.3), and it closes the one gap G67.2 declared: the
   // three leg families as three different drawings — the check GATE GEN lost
   // when the old skin's leg drawer went — plus the wheel turning on its own,
@@ -1180,7 +1185,11 @@ const GATES = [
   // WS-131 (the user 30 Nov): THE SEAPLANE RAMP - the marine kit's row, its ground cut into world.terrainH = the drawn deck,
   // PAVED, the solver's ceiling, the obstacle rasters skipping it; the C172R on amphibious floats rolls from the platform
   // into the water and taxis back up onto it (analytic world, the Sound's shore)
-  { id: 'WATERRAMP', file: '_ramp_check.js', tier: 'core', wall: 120 },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
+  { id: 'WATERRAMP', file: '_ramp_check.js', tier: 'core', wall: 120 },
+  // WS-190 (the user 6 Dec): THE PIERS' PRO KIT - what docks never moves (plan, footprint, deck, head, gangway ends: master's
+  // numbers per preset and per Jolene placement), the same bags (draws), lod 0 capped, lod 1 no heavier than the old pier,
+  // the wharves and P.pro = 0 as they were, the library's sets on the piers only (~2 s)
+  { id: 'PIERS', file: '_piers_check.js', tier: 'core' },   // PARKING-AREA (13 Nov): an area the parked fleet fills (25_airfield fleetSpots)
   // G2890 (SCENERY-ED-1): the scenery editor's HAND, headless - premises_ui.js under a DOM stub on the real core: a polygon's
   // corner added on its edge / picked / removed / subdivided / undone, the round pad, the smooth road's handles, the plot pick (~1 s)
   { id: 'SCENERYED', file: '_scenery_ed_check.js', tier: 'core' },
