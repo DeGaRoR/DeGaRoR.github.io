@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-14 04:22Z
+# WORKER-2 status, 2026-12-14 04:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-175-fc**, started 04:03Z: waiting for the queue's running job (reds-28b-uismoke) to end: 2026-12-14T04:03:51Z
 - **reds-29-taxiclear**, started 04:14Z
 
 ## Waiting beside the queue (side worktrees)
@@ -68,6 +67,7 @@ QUEUE ORDER (04:23Z): [running, queue held] a0-175-fc (A0 Assist: FRAMECOST bran
 |---|---|---|---|
 | deform-ws333-cards-master | 04:22 | dropped |  |
 | deform-ws333-cards-card | 04:22 | dropped |  |
+| a0-175-fc | 04:35 | end | FRAMECOST:; FINISHED: both sides and the compare written 2026-12-14T04:35:10Z |
 | reds-28b-uismoke | 04:13 | end | COMMITHYGIENE PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); NOTE (WORKER-2): the line UISMOKE stops at, "MAP: the projection carries no infra (roads, zones, the tram)", is the need() at _map_smoke.js:220-221: the pin wants 129 roads, the committed pack has 130 (zones 16, links 1 fine). Same pack on master. See uismoke_diagnosis3.txt. |
 | pilot-needk-6c | 03:48 | end |  |
 | pilot-needk-6b | 02:43 | end |  |
