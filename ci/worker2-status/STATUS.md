@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 13:24Z
+# WORKER-2 status, 2026-12-14 13:27Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -63,6 +63,7 @@ QUEUE ORDER (13:24Z): [running] planes-ws335-c-m (1c521efd8 master): the same 57
   then pl-mird-m3 (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
   then bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
   then pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
+  then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
 - town1 DONE 12:21Z (World): 9 cases + 8 compares on 1c521efd8, all exit 0, 0 OOM; tris.main 50.0M (A) vs 21.6M with townkit=0 (E); kitTown decoded but 0 plots/instances/lots in every case
 - town2 DONE 12:42Z (World, 174fae882): A metlakatla draws 1153.5/288, tris 46969824/10020988; E 1022/(no shadow pass), tris 18553346; whole .err with the WHAT tables
 BESIDE THE QUEUE: [running since 12:55Z] props1 (World, WS-301 PROP-VIEW): 526ce9bc7 built in wt-m5; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT; Metlakatla censuses 0/A/F/G + compares; default cub/cessna censuses vs master 174fae882 (wtfix); each step waits for <6.5 GB and for bump1's alone-gates
@@ -77,6 +78,7 @@ BESIDE THE QUEUE: [running since 13:01Z] props2 (World, A0 priority before bump1
 | 2 | pl-mird-m3 | 1c521efd8 |
 | 3 | bump1 | 9aa422d9d |
 | 4 | pl-tris-s | 9d0b8bbeb |
+| 5 | pl-mird-m5 | 1c521efd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
