@@ -44,3 +44,5 @@ census p_G (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=
 PART 4 default census cub, m_ = master 174fae882, b_ = this ref:
 census m_cub (cub): exit 0, 282 s, OOM kills during it: 0
 census b_cub (cub): exit 0, 266 s, OOM kills during it: 0
+  compare m_cub vs b_cub: exit 0 (25 lines) -> cmp_cub.txt
+FINISHED 2026-12-14T15:34:25Z
