@@ -1,4 +1,6 @@
 # verbatim: GATE lines and FAIL lines, in run order
 === CMD 2026-12-14T16:19:50Z: W=$PWD; mkdir -p ci/covertris1; echo "step 1: $(git rev-parse --short=9 HEAD), patch, no GFX -> m_gamer.json"; node /tmp/claude-0/s/347597138356/scratchpad/q/fcpatch.js flyDiy/tools/_framecost_check.js && (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/covertris1/m_gamer.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh covertris1 >/dev/null 2>&1; exit $e
+=== CMD 2026-12-14T16:25:59Z: W=$PWD; echo "step 2: $(git rev-parse --short=9 HEAD) (patched in step 1), preset current -> m_current.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_GFX='{"preset":"current"}' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/covertris1/m_current.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh covertris1 >/dev/null 2>&1; exit $e
 
 # parsed table (ID STATUS | first failing line)
+=== CMD exit=0 2026-12-14T16:25:59Z
