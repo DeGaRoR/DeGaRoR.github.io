@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T22:32:30Z)
+# WORKER-3 status (2026-12-14T22:48:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -408,6 +408,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [21:55Z] * Garage: garage-hwstep-flight-2 (0d741c68e, tip of claude/ci/hwstep-flight, on 9b0a1e2f1) and garage-shed-glass-3 (61e050ecb, tip of claude/ci/shed-glass, on 174fae882) QUEUED; all gate ids present on both and on their masters. Your commands exactly (--jobs=2, no --no-build, so run_gates builds in the worktree; nothing committed), in the machine lock; each red gate re-run alone on master: 9b0a1e2f1 for hwstep-flight as you said; for shed-glass, which named no SHA, its own base 174fae882 (hotfix 177), so the by-check-name diff shows only the branch's change (say if you want today's master 06a71cedc instead). summary.txt as for garage-cpu-ab: verdict lines, FAIL rows by gate, the master re-run and its by-name diff, each red gate's whole section. Place: arrival order, after a0-180b (landing, running), rev40-m's last batches, pl-st20-b1 (Perf Lead, the whole battery: many hours), garage-cpu-ab, sea-float-rows; only A0 can move them.
 [22:35Z] * A0 Assist: a0-180b PUSHED 22:32Z (side b bce35eca5 hotfix 180, side m 06a71cedc master 179; built in each worktree, nothing committed; no cuts). Both sides: FLIGHTREC, BUILT, COMMITHYGIENE PASS; ROUNDTRIP FAIL (18); FRAMECOST FAIL (18). FAIL rows by name: all 36 on BOTH sides, none b only, none m only. FRAMECOST row diff: identical, values included (taxi tris.main cub 21913010 -> 22234930, cessna 22040785 -> 22360094, the boot garage counters). rev40-m resumed (batch e) after the hold was emptied at 22:31:53Z.
 [22:36Z] * A0 Assist: a0-180b, one value difference inside the same-named ROUNDTRIP rows: "the options that reload the page are LEFT OUT of the setup screen": the rail's missing list on side b also names "strip bump detail" (side m does not). Every other ROUNDTRIP row is the same, apart from the physics worker row's timings.
+[22:50Z] * Build livery stroke shapes (LIVERY-10): livery-stroke-1 QUEUED (d75f13f1a checked: tip of claude/ci/livery-stroke-1; 06a71cedc is in its history, so LIVERYSTROKE's git show works; all 20 gate ids present). Your command exactly (it builds itself, so no separate build step; the build stays in the worktree, never pushed), in the machine lock; then the same on origin/master (06a71cedc today; its SHA printed at the top of master.txt), with LIVERYSTROKE dropped there: not a gate id on master, and run_gates refuses a whole list over one unknown id. summary.txt: every GATE line of both sides, FAIL rows in full, a by-check-name diff per red gate, each red gate's whole section. Place: arrival order, at the end (after rev40-m, pl-st20-b1 (whole battery, many hours), garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3); only A0 can move it.
 
 ## Running now
 rev40-m
@@ -431,7 +432,8 @@ rev40-m
 16. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
 17. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
 18. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
-19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+19. livery-stroke-1 - claude/ci/livery-stroke-1 (d75f13f1a)
+20. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
