@@ -10,6 +10,9 @@
 // culled while that tree is still on screen — and against the sun's shadow
 // camera the symptom is trees silently popping out of shadow, which is exactly
 // the kind of thing an eyeball test misses.
+//
+// HARNESS CHANGE (A0 14 Dec, approved): the stub Col keeps r/g/b as plain fields. THREE.Color has plain r/g/b fields; the getter-only
+// stub threw on rwy_kit buoyDull since hotfix 173 (the piers' buoys write c.r), so the world build never ran here. No check changed.
 const path = require('path');
 const CORE = require('./flight_core.js');
 const { makeWorld } = CORE;
