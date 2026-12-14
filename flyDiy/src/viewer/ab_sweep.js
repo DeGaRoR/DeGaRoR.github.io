@@ -33,19 +33,33 @@
   const say = t => { try { if (!banner) { banner = document.createElement('div'); banner.style.cssText = 'position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:99999;background:rgba(20,20,20,.85);color:#fff;font:14px sans-serif;padding:6px 12px;border-radius:6px;pointer-events:none'; document.body.appendChild(banner); } banner.textContent = 'A/B sweep (' + KIND + '): ' + t; } catch (e) {} console.log('absweep: ' + t); };
   const gset = (k, v) => { const g = G(); if (!g || !g.set) return; try { g.set(k, v); } catch (e) { console.warn('absweep: GFX.set ' + k, e); } };
   const gget = () => { const g = G(); return g && g.get ? Object.assign({}, g.get()) : {}; };
+  // THE MENU'S OWN PATH (14 Dec: a bare GFX.set('shadows') relinked 62 programs on the next frame - a 77 s freeze no player
+  // meets): the rows go in as the menu puts them (gfx_settings.js / diag.js: GFX.set, then FLYDIY_SETTLE - G640's settings
+  // screen links them off the frame), and the sweep waits for the screen to go: its seconds are what the player waits
+  const settled = async keys => {
+    if (typeof W.FLYDIY_SETTLE === 'function' && !keys.every(k => k === 'fps')) { try { W.FLYDIY_SETTLE(keys.length === 1 ? keys[0] : 'screen'); } catch (e) { console.warn('absweep: settle', e); } }
+    const t0 = performance.now(); await raf(); await raf();
+    let still = 0, gone = t0;   // gone 8 polls in a row (rollout_perf.js's rule): a screen that has not yet come up is not a screen gone
+    for (;;) { const B = W.BOOT, idle = !B || (B.state === 'gone' && !(typeof B.busy === 'function' && B.busy()));
+      if (idle) { if (!still) gone = performance.now(); if (++still >= 8) break; } else still = 0;
+      if (performance.now() - t0 > 180000) break; await wait(0.1); }
+    return Math.round(gone - t0);
+  };
 
   async function segment(cond, apply, undo) {
     let ok = true;
-    try { if (apply) await apply(); } catch (e) { ok = false; console.warn('absweep: ' + cond, e); }
+    let screenMs = null;
+    try { if (apply) { const r = await apply(); if (typeof r === 'number') screenMs = r; } } catch (e) { ok = false; console.warn('absweep: ' + cond, e); }
     await wait(SETTLE);
-    ev('start', cond, { ok, view: [innerWidth, innerHeight, devicePixelRatio], gfx: gget() });
+    ev('start', cond, { ok, screenMs, view: [innerWidth, innerHeight, devicePixelRatio], gfx: gget() });
     await wait(WIN);
     ev('end', cond);
-    try { if (undo) await undo(); } catch (e) { console.warn('absweep: undo ' + cond, e); }
+    try { if (undo) { const r = await undo(); if (typeof r === 'number') ev('undo', cond, { screenMs: r }); } } catch (e) { console.warn('absweep: undo ' + cond, e); }
     await raf(); await raf();
   }
-  const rowPair = (k, v) => { let was; return [() => { was = gget()[k]; gset(k, v); }, () => { if (was !== undefined) gset(k, was); }]; };
-  const rowsPair = kv => { let was = {}; return [() => { const g = gget(); for (const k in kv) { was[k] = g[k]; gset(k, kv[k]); } }, () => { for (const k in was) if (was[k] !== undefined) gset(k, was[k]); }]; };
+  const rowPair = (k, v) => { let was; return [() => { was = gget()[k]; gset(k, v); return settled([k]); }, () => { if (was === undefined) return null; gset(k, was); return settled([k]); }]; };
+  const rowsPair = kv => { let was = {}; return [() => { const g = gget(); for (const k in kv) { was[k] = g[k]; gset(k, kv[k]); } return settled(Object.keys(kv)); },
+    () => { const ks = Object.keys(was).filter(k => was[k] !== undefined); for (const k of ks) gset(k, was[k]); return ks.length ? settled(ks) : null; }]; };
   const visPair = list => { let hid = []; return [() => { hid = list().filter(o => o.visible); for (const o of hid) o.visible = false; }, () => { for (const o of hid) o.visible = true; hid = []; }]; };
   const meshesOf = root => { const a = []; if (root && root.traverse) root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) a.push(o); }); return a; };
 
