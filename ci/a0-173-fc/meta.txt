@@ -3,3 +3,4 @@ job: a0-173-fc (A0 Assist): hotfix 173 (claude/a0-cand-173b-built = dcdbcb465a93
 2 CITYHOST: node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=CITYHOST
 3 HOUSEWORKER: cd flyDiy && node tools/_houseworker_check.js (direct, no wall)
 start: 2026-12-13T22:00:43Z
+end: 2026-12-14T01:13:08Z

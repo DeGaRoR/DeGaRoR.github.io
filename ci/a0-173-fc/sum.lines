@@ -153,3 +153,46 @@ HOUSEWORKER:
   NOTE (WORKER-2's error, 23:20Z): the master side's worktree wt-b2 was re-used at 23:07Z for planes-fold-bs-2 (A0 Integration asked for it beside), which checked it out at ee2c978cb. HOUSEWORKER master started 23:19Z on that wrong ref; it was stopped at 23:20Z (log kept as logs/HOUSEWORKER.master.WRONGREF-stopped.log, no verdict, ignore it).
   The branch side above was alone until 23:07Z; planes-fold-bs-2 (DMGUPLOAD) ran beside it for its last 12 min, and the cgroup reached its limit (one OOM kill, victim not named in the log; the branch log shows no crashed page or child). Its 3 FAILs are the known G844 ob:af_park1 rows.
   HOUSEWORKER master is re-run below at 542b256e4 in wt-m5, alone (after planes-fold-bs-2 ends), queue still held.
+  master 542b256e4: HOUSEWORKER FAIL (3)  (exit 1, 3527 s; OOM kills during it: 0; MemAvailable lowest 9414 MiB; cgroup peak 7305 MiB)
+     rows: 21 ok, 3 other; every row:
+       ok   local: no script, timer or frame of the page threw
+       ok   cold: no script, timer or frame of the page threw
+       ok   warm: no script, timer or frame of the page threw
+       ok   partial: no script, timer or frame of the page threw
+       ok   local: the premises built (508 entries)
+       ok   cold: every entry bit-identical to the page's own build (508 / 508)
+       FAIL cold: G844 every entry has the obstacles of the page own build (507 / 508; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+       ok   cold: G844 the worker rasterised the bags, the page only its props (60 over the worker raster, 138 whole walks)
+       ok   cold: the town step makes no house generation call on the page's thread (0)
+       ok   cold: the house worker ran (on)
+       ok   cold: every array the worker sent was transferred, not copied (8051 buffers, 101.3 MB; 0 copied)
+       ok   cold: the worker generated every entry (49 built, 0 from the cache)
+       ok   warm: every entry bit-identical to the page's own build (508 / 508)
+       FAIL warm: G844 every entry has the obstacles of the page own build (507 / 508; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+       ok   warm: the town step makes no house generation call on the page's thread (0)
+       ok   warm: the house worker ran (on)
+       ok   warm: every array the worker sent was transferred, not copied (2982 buffers, 179.7 MB; 0 copied)
+       ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+       ok   partial: every entry bit-identical to the page's own build (508 / 508)
+       FAIL partial: G844 every entry has the obstacles of the page own build (507 / 508; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+       ok   partial: the town step makes no house generation call on the page's thread (0)
+       ok   partial: the house worker ran (on)
+       ok   partial: every array the worker sent was transferred, not copied (4700 buffers, 154 MB; 0 copied)
+       ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+  rows diff with numbers (HOUSEWORKER; < master, > branch):
+     < FAIL cold: G844 every entry has the obstacles of the page own build (507 / 508; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+     < ok   cold: G844 the worker rasterised the bags, the page only its props (60 over the worker raster, 138 whole walks)
+     > FAIL cold: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+     > ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 138 whole walks)
+     < ok   cold: every array the worker sent was transferred, not copied (8051 buffers, 101.3 MB; 0 copied)
+     > ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+     < FAIL warm: G844 every entry has the obstacles of the page own build (507 / 508; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+     > FAIL warm: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+     < ok   warm: every array the worker sent was transferred, not copied (2982 buffers, 179.7 MB; 0 copied)
+     > ok   warm: every array the worker sent was transferred, not copied (2979 buffers, 180.9 MB; 0 copied)
+     < FAIL partial: G844 every entry has the obstacles of the page own build (507 / 508; {"base":60,"walk":138,"tallies":"town"} vs local {"base":0,"walk":198,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+     > FAIL partial: G844 every entry has the obstacles of the page own build (507 / 508; {"base":59,"walk":138,"tallies":"town"} vs local {"base":0,"walk":197,"tallies":"town"}; differ: ob:af_park1; parked aeroplanes waited 120016 / local 120016 ms, STILL PENDING [["ob:o1","ob:af_park2","ob:o2","ob:o3","ob:af_park1"],["ob:o1","ob:af_park2","ob:o2","ob:o3"]])
+     < ok   partial: every array the worker sent was transferred, not copied (4700 buffers, 154 MB; 0 copied)
+     > ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+  rows diff by name, numbers masked (rows that change pass/fail or wording):
+FINISHED: all six sides written 2026-12-14T01:13:08Z
