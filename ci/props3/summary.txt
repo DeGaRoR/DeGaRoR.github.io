@@ -34,3 +34,7 @@ census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=
   pose: [-3451,-8538.1,-1.5707963267948966,"381 Metlakatla plots, the drain 70 s wall, 459 left queued"]
   draws.main 1145.5 / draws.shadow 284.5 / draws.other 17 / tris.main 25853289 / tris.shadow 7486361.5
   metlakatla: {"premises":{"houses":529,"objects":220,"queued":296,"houseTris":4272491,"obstacles":589},"kitTown":{"want":true,"status":"decoded","err":null,"island":"jolene","table":496,"kitPlots":0,"instances":0,"lots":0,"outKit":0,"outBuilt":0,"outHidden":0,"hits":0,"hitTris":0,"rebuilt":0,"tableMs":12,"packMs":12,"hostMs":0,"pack":{"src":"media/townkit/townkit_2e8c3968b3e6.bin","bytes":4949098},"host":null}}
+census p_G (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1', FRAMECOST_GFX='{"scenery":"low"}'): exit 0, 393 s, OOM kills during it: 0
+  pose: [-3451,-8538.1,-1.5707963267948966,"381 Metlakatla plots, the drain 74 s wall, 459 left queued"]
+  draws.main 1091.5 / draws.shadow 273.5 / draws.other 17 / tris.main 19188173 / tris.shadow 7173498
+  metlakatla: {"premises":{"houses":529,"objects":220,"queued":296,"houseTris":4272491,"obstacles":589},"kitTown":{"want":true,"status":"decoded","err":null,"island":"jolene","table":496,"kitPlots":0,"instances":0,"lots":0,"outKit":0,"outBuilt":0,"outHidden":0,"hits":0,"hitTris":0,"rebuilt":0,"tableMs":12,"packMs":12,"hostMs":0,"pack":{"src":"media/townkit/townkit_2e8c3968b3e6.bin","bytes":4949098},"host":null}}
