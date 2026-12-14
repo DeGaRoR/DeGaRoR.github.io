@@ -329,13 +329,16 @@ for (const CT of Wd.cities) {
           if (d < PV.keep || (d <= k * 2 * r && fr.intersectsSphere(sp))) want.add(i); } }
       const have = new Set(); for (const q of T3.props) if (q) for (let j = 0; j < q.n; j++) have.add(q.rows[j]);
       let extra = 0, miss = 0; for (const i of have) if (!want.has(i)) extra++; for (const i of want) if (!have.has(i)) miss++;
-      // the lots, the same rule (a row's sphere round its x, z: its length + 1.5 m)
+      // the lots BY PLOT (a cell's rows of one owner: one sphere round them all, each row from its x, z +- its length + 1.5 m), at the lots'
+      // own band (PV.lotMarginAt), no reach: a row is drawn when its plot's sphere is within keep of the eye or meets the grown frustum
       const LTq = T3.lots, LRr = city.lots, lw = new Set(), lh = new Set(); let lnear = 0;
-      if (LRr && LRr.n) { for (let ci = 0; ci < city.cells.length; ci++) if (LTq.near(ci)) { const c = city.cells[ci];
+      if (LRr && LRr.n) { for (let ci = 0; ci < city.cells.length; ci++) if (LTq.near(ci)) { const c = city.cells[ci], G = new Map();
+          for (let i = c.lots[0]; i < c.lots[0] + c.lots[1]; i++) { const L1 = LRr.len[i] + 1.5; let b = G.get(LRr.owner[i]); if (!b) G.set(LRr.owner[i], b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]);
+            b[0] = Math.min(b[0], LRr.x[i] - L1); b[1] = Math.min(b[1], LRr.y[i] - L1); b[2] = Math.min(b[2], LRr.z[i] - L1); b[3] = Math.max(b[3], LRr.x[i] + L1); b[4] = Math.max(b[4], LRr.y[i] + L1); b[5] = Math.max(b[5], LRr.z[i] + L1); }
+          const on = new Map(); for (const [ow, b] of G) { const cx = (b[0] + b[3]) / 2, cy = (b[1] + b[4]) / 2, cz = (b[2] + b[5]) / 2, R = Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]) / 2, d = Math.hypot(cx - cp.x, cy - cp.y, cz - cp.z);
+            sp.center.set(cx, cy, cz); sp.radius = R + d * PV.lotMarginAt; on.set(ow, d - R < PV.keep || fr.intersectsSphere(sp)); }
           for (let i = c.lots[0]; i < c.lots[0] + c.lots[1]; i++) { if (LTq.hide[i] || !(LTq.isMesh[i] || LTq.isOld[i] || LTq.isGround[i])) continue; lnear++;
-            const d = Math.hypot(LRr.x[i] - cp.x, LRr.y[i] - cp.y, LRr.z[i] - cp.z), r = LRr.len[i] + 1.5;
-            sp.center.set(LRr.x[i], LRr.y[i], LRr.z[i]); sp.radius = r + d * PV.marginAt;
-            if (d < PV.keep || (d <= k * 2 * r && fr.intersectsSphere(sp))) lw.add(i); } }
+            if (on.get(LRr.owner[i])) lw.add(i); } }
         for (const T of [LTq.mesh, LTq.old, LTq.ground]) for (const q of T.slots) if (q) for (let j = 0; j < q.n; j++) lh.add(q.rows[j]); }
       for (const i of lh) if (!lw.has(i)) extra++; for (const i of lw) if (!lh.has(i)) miss++;
       return { lab, near, want: want.size, have: have.size, lnear, lwant: lw.size, lhave: lh.size, extra, miss };
