@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: fea845d34e974ca7
+// body-sha256: f4c1ba92c86da165
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -1466,7 +1466,7 @@ var GAME_NAMES = {
     // (SCENERY-SHIP-23, the user's Jolene AFB (23) save, 30 Nov: the strips they named; w11 'strip 20' and w14 'strip 23' carry the
     //  editor's numbers and stay off this table - the record's own name shows, so the user's own naming in the editor reaches the game;
     //  SCENERY-CLEANUP 1 Dec: the user named them - below)
-    w9:       'Cove Land',                    // 527 m of concrete by the cove
+    w9:       'Cove Land',                    // 1 566 m of gravel by the cove (the user's rev 39; was 527 m of concrete)
     w10:      'Cove Sea',                     // the cove's 2.15 km seaplane lane
     // (SCENERY-CLEANUP, the user 1 Dec: "give them names" - the two strips that carried the editor's numbers)
     w11:      'Cabin Lake Meadow',            // 235 m of grass in the woods, 2.5 km west of Cabin Lake and the Cabin Strip (was strip 20)
@@ -1483,6 +1483,8 @@ var GAME_NAMES = {
     w21:      'Pacific Airfield Gravel',
     w22:      'Long Lake',
     w23:      'Glider Field',
+    // (map rev 40, the user's Jolene AFB (41) save; the user 14 Dec: "I'd rather call this one Deer's Bar" - was strip 29)
+    w24:      'Deer\'s Bar',                   // 248 x 5 m of grass, 900 m from The Ridge; an elk and a bear beside it
   },
 };
 
