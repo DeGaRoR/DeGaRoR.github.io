@@ -6,3 +6,5 @@ nproc: 4
 node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared bash -c 'cd flyDiy && node tools/build.js && node tools/run_gates.js --only=ROUNDTRIP --jobs=1 --verbose'
 out: claude/ci-results-pl-shed-b2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 1
+end: 2026-12-14T19:42:04Z
