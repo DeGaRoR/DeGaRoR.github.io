@@ -1,112 +1,3 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-14T11:59:57Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
-GATE ENGINELESS: PASS
-GATE DEFAULT: PASS
-GATE BATTPLACE: PASS
-FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
-GATE FRAMES: FAIL (1)
-GATE BUGBATCH: PASS
-GATE FIN: PASS
-GATE COOL: PASS
-GATE DESIGN: PASS
-GATE ARCHETYPES: PASS
-GATE ARCHETYPES: PASS
-  FAIL   Caravan-alike: the circuit completes — null
-  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
-  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
-GATE ARCHETYPES: FAIL (3)
-  FAIL   LS4-alike: the circuit completes — capsized
-GATE ARCHETYPES: FAIL (1)
-GATE DASH: PASS
-=== CMD 2026-12-14T13:26:15Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GAMEPREM,GLIDE,HANDLE,HITBOX,HUB,LEAVES,LIGHTWING,MONOWHEEL,NACELLE,NACLAG; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE LEAVES: PASS
-GATE MONOWHEEL: PASS
-GATE HUB: PASS
-GATE NACELLE: PASS
-GATE LIGHTWING: PASS
-GATE HANDLE: PASS
-GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
-GATE NACLAG: PASS
-GATE HITBOX: PASS
-GATE GAMEPREM: PASS
-=== CMD 2026-12-14T14:02:10Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PILLAR,PLANELISTS,PROCURE,RETRACT,RODROW,ROLLANIM,SAILPLANE,SLOPE; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
-  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
-  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
-  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
-GATE SLOPE: FAIL (3)
-GATE RODROW: PASS
-GATE SAILPLANE: PASS
-GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
-GATE ROLLANIM: PASS
-GATE PLANELISTS - 106 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, archive 5
-GATE PLANELISTS: PASS
-GATE PILLAR: PASS
-GATE RETRACT: PASS
-GATE NEWPLANE: PASS
-GATE NEWPLANE-BUILDS: PASS
-GATE PROCURE: PASS
-=== CMD 2026-12-14T14:28:22Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
-GATE SUBSTEP: PASS
-FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
-[spawn error] ETIMEDOUT after 1800000 ms
-  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-GATE TAXICLEAR: FAIL (1)
-GATE TAXICLEAR: PASS
-GATE TAXICLEAR: PASS
-FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
-FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
-GATE UNIFY: FAIL
-FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
-GATE UNIFY: FAIL
-FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
-GATE UNIFY: FAIL
-FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
-GATE UNIFY: FAIL
-GATE ULTRALIGHT: PASS
-GATE WATERTANK: PASS
-FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
-GATE TOW: FAIL
-GATE TOW: PASS
-GATE TOW: PASS
-GATE TRAILER: PASS
-GATE WINCH: PASS
-GATE WEIGHT: PASS
-GATE TANKMOUNT: PASS
-=== CMD 2026-12-14T16:18:04Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGFLEX,WIRES,STICKERFIT,LIVERYFRAME,LIVERYSTICKERS,LIVERYSET,CLIP,GEOPARITY,STOL,DESIGNCHECK; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
-GATE STOL: PASS
-GATE LIVERYFRAME: PASS
-GATE STICKERFIT: PASS
-GATE LIVERYSET: PASS
-GATE LIVERYSTICKERS: PASS
-GATE CLIP — fittings against the drawn skin, at rest and posed
-GATE CLIP: PASS
-GATE GEOPARITY: PASS
-  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
-GATE DESIGNCHECK: FAIL
-GATE WIRES: PASS
-GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
-  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
-GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
-GATE WINGFLEX: FAIL (1)
-=== CMD 2026-12-14T16:39:36Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=LOAD,FLEX,PLANEFICHE,BENCH,NAMES,MUDCOAT,CONTRACTS,MISSIONS,PILOTCANFLY; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
-GATE PILOTCANFLY: PASS
-GATE BENCH: PASS
-GATE MUDCOAT: PASS
-GATE PLANEFICHE: PASS
-GATE CONTRACTS: PASS
-GATE MISSIONS: PASS
-GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
-GATE NAMES: PASS
-GATE FLEX: PASS
-GATE FLEX: PASS
-GATE FLEX: PASS
-GATE LOAD: PASS
-
-# parsed table (ID STATUS | first failing line)
 ENGINELESS PASS
 DEFAULT PASS
 BATTPLACE PASS
@@ -177,3 +68,110 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T16:39:36Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-14T16:56:06Z
+
+deform-ws333b-master (A0 REDS for Deform, WS-333 re-based on master aa4c9e6d2): one half of the card/master pair; the 6 given run_gates calls exactly (--no-build --jobs=2 --verbose), every call run even when one is red, pushed after each. No build. PROPCLEAR is run by Deform; CARDS (browser) is WORKER-2's.
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+TAXICLEAR: [spawn error] ETIMEDOUT after 1800000 ms
+
+# every GATE line and every FAIL row, verbatim
+GATE ENGINELESS: PASS
+GATE DEFAULT: PASS
+GATE BATTPLACE: PASS
+FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+GATE FRAMES: FAIL (1)
+GATE BUGBATCH: PASS
+GATE FIN: PASS
+GATE COOL: PASS
+GATE DESIGN: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+GATE DASH: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE LEAVES: PASS
+GATE MONOWHEEL: PASS
+GATE HUB: PASS
+GATE NACELLE: PASS
+GATE LIGHTWING: PASS
+GATE HANDLE: PASS
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+GATE HITBOX: PASS
+GATE GAMEPREM: PASS
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.8 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+GATE SLOPE: FAIL (3)
+GATE RODROW: PASS
+GATE SAILPLANE: PASS
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+GATE PLANELISTS - 106 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, archive 5
+GATE PLANELISTS: PASS
+GATE PILLAR: PASS
+GATE RETRACT: PASS
+GATE NEWPLANE: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE PROCURE: PASS
+GATE SUBSTEP: PASS
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+GATE UNIFY: FAIL
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+GATE UNIFY: FAIL
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+GATE UNIFY: FAIL
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+GATE UNIFY: FAIL
+GATE ULTRALIGHT: PASS
+GATE WATERTANK: PASS
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE TRAILER: PASS
+GATE WINCH: PASS
+GATE WEIGHT: PASS
+GATE TANKMOUNT: PASS
+GATE STOL: PASS
+GATE LIVERYFRAME: PASS
+GATE STICKERFIT: PASS
+GATE LIVERYSET: PASS
+GATE LIVERYSTICKERS: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
+GATE GEOPARITY: PASS
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE WIRES: PASS
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX: FAIL (1)
+GATE PILOTCANFLY: PASS
+GATE BENCH: PASS
+GATE MUDCOAT: PASS
+GATE PLANEFICHE: PASS
+GATE CONTRACTS: PASS
+GATE MISSIONS: PASS
+GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
+GATE NAMES: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE LOAD: PASS
