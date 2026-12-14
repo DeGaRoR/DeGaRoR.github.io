@@ -3,6 +3,7 @@ a0-177 (A0 Assist, URGENT, a user demo ~14:30): node --max-old-space-size=8192 t
 # runs
 1_master_WORLDRENDER (1c521efd8, --only=WORLDRENDER): exit 1, 4 s
 2_fix_WORLDRENDER (ca636a1a8, --only=WORLDRENDER): exit 0, 10 s
+3_joint_WORLDRENDER (533ed65f0, --only=WORLDRENDER): exit 0, 9 s
 
 ## 1_master_WORLDRENDER: GATE lines and FAIL rows (full text)
 TypeError: Cannot set property r of #<Col> which has only a getter
@@ -13,3 +14,7 @@ WORLDRENDER FAIL     4.7 s
 ## 2_fix_WORLDRENDER: GATE lines and FAIL rows (full text)
 GATE WORLDRENDER: PASS
 WORLDRENDER PASS    10.6 s
+
+## 3_joint_WORLDRENDER: GATE lines and FAIL rows (full text)
+GATE WORLDRENDER: PASS
+WORLDRENDER PASS     9.6 s

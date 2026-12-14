@@ -1,2 +1,3 @@
 1_master_WORLDRENDER (1c521efd8, --only=WORLDRENDER): exit 1, 4 s
 2_fix_WORLDRENDER (ca636a1a8, --only=WORLDRENDER): exit 0, 10 s
+3_joint_WORLDRENDER (533ed65f0, --only=WORLDRENDER): exit 0, 9 s
