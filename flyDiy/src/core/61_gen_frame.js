@@ -2902,12 +2902,15 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
   // and the stab's roots tie to that row, its tips' up-and-down wires to the rows above and below (the Cub's own
   // brace, carried up the fin). On the cone (every stab under that line): the rule below, to the bit.
   // (REAL-CANON, A0 13 Nov: latent - a tail stated `drawn` only, its card's tailDrawn row: the Super Petrel V4.2's)
-  // WS-332 (* Planes, A0 14 Dec): EVERY RAISED STAB, drawn or not. The latent case was the live one: an undrawn T-tail
-  // (the stab row's height up the fin) stood on 1.2-2 m struts down to the post and a last ring 0.10 m wide, and swayed
+  // WS-332 (* Planes, A0 14 Dec): AN UNDRAWN T-TAIL TOO. The latent case was the live one: an undrawn stab raised up the
+  // fin (its row's height, stabH) stood on 1.2-2 m struts down to the post and a last ring 0.10 m wide, and swayed
   // sideways on them - the certificate's flight system read the user's Garage Touring Prototype's stab at 5.2 rad/s (the
   // Cub's 19.9) and 6 of its cases (roll, rudder, the nose impacts) never converged, 337 of 470 members held. On the fin's
-  // row: 0 unsolved, none held, the stab at 13.5 rad/s (on the WS-331 bundle, b4a37fa35)
-  const stabOnFin = (stabY - P[TPT][1]) > 0.15;
+  // row: 0 unsolved, none held, the stab at 13.5 rad/s (on the WS-331 bundle, b4a37fa35). Undrawn, from HALF-WAY up the
+  // fin (stabH >= 0.5): a boom ultralight's stab on the boom's crown sits 0.2 m over its small post (stabH ~0.2) and
+  // its fin rows gained it nothing (its soft mode is the boom's twist, the certificate's twist hold) while moving its
+  // drawn tip wires - so those stay on the post, to the bit
+  const stabOnFin = (!!t.drawn || (+t.stabH || 0) >= 0.5) && (stabY - P[TPT][1]) > 0.15;
   const stabTips = [];
   const HF = { L: [], R: [] }, HR = { L: [], R: [] }, HB = { L: [], R: [] };
   for (const [sd, sg] of [['L', -1], ['R', 1]]) {
