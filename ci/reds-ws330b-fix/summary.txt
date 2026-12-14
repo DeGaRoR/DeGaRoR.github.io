@@ -1,96 +1,5 @@
-reds-ws330b-fix on 5dbe353ae, no build (committed). Command: run_gates --no-build --jobs=2 --verbose --only=<the list below>, inside the machine lock. Verdicts from GATE lines only; a cut (ETIMEDOUT / exit null) is NO VERDICT.
+reds-ws330b-fix on 5dbe353ae, no build (committed). Command: run_gates --no-build --jobs=2 --verbose --only=<the list below>, inside the machine lock. Verdicts from GATE lines only; a cut (ETIMEDOUT / exit null) is NO VERDICT. (summary rebuilt from the final run.log)
 list: TAILCAP,FLIGHTEVIDENCE,LOADS,LOAD,GENPAIRS,CERTGATES,CREWLOAD,TREECRASH,DMGUPLOAD,DMGMEMBERS,DMGCERT,DMGGEAR,DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGCRASHUI,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK,DMGHEAL,DMGDAMP,DMGHULL,DMGPLOUGH,DMGTYRE,DMGFLOATTO,DMGFABRIC,DMGCOMPOSITE,DMGSCAR,DMGOCCUPANT,DMGSCUFF,DMGPOD,PILOT,PILOTCANFLY,PILOTS,TAXICLEAR,GLIDE,TOW,FRAMECOST
-
-GATE lines (main run):
-GATE FLIGHTEVIDENCE: PASS
-GATE PILOT: PASS
-GATE PILOT: PASS
-GATE PILOT: PASS
-GATE PILOTCANFLY: PASS
-GATE TAXICLEAR: FAIL (2)
-GATE TAXICLEAR: FAIL (1)
-GATE TAXICLEAR: PASS
-GATE TAXICLEAR: PASS
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE TOW: FAIL
-GATE TOW: PASS
-GATE TOW: PASS
-GATE LOADS: PASS
-GATE TREECRASH: PASS
-GATE TREECRASH: FAIL
-GATE TREECRASH: FAIL
-GATE DMGMEMBERS: PASS
-GATE DMGCERT: PASS
-GATE DMGGEAR: FAIL
-GATE DMGWIND: PASS
-GATE DMGNOSE: PASS
-GATE DMGFALL: PASS
-GATE DMGCLUSTERS: FAIL
-GATE DMGINST: PASS
-GATE DMGFPS: PASS
-GATE DMGINTEGRITY: PASS
-GATE DMGSKIN: PASS
-GATE DMGUPLOAD: PASS
-GATE DMGUPLOAD: PASS
-GATE DMGUPLOAD: PASS
-GATE DMGCRASHUI: PASS
-GATE DMGSETTLE: FAIL
-GATE DMGDRIVE: PASS
-GATE DMGNOSEOVER: PASS
-GATE DMGSKINGPU: PASS
-GATE DMGPAGEW: FAIL
-GATE DMGWRECK: PASS
-GATE DMGWALL: FAIL
-GATE DMGLOOK: PASS
-GATE DMGHEAL: PASS
-GATE DMGDAMP: FAIL (4)
-GATE DMGHULL: PASS
-GATE DMGPLOUGH: PASS
-GATE DMGTYRE: FAIL (5)
-GATE DMGFLOATTO: PASS
-GATE DMGFABRIC: FAIL
-GATE DMGCOMPOSITE: PASS
-GATE DMGSCAR: FAIL (2 of 111)
-GATE TAILCAP: 8 cards; GEN_RULES.tailStrength "one", alpha 0.25
-GATE TAILCAP: FAIL
-GATE DMGOCCUPANT: PASS
-GATE DMGSCUFF: PASS
-GATE FRAMECOST: FAIL (18)
-GATE CREWLOAD: PASS
-GATE DMGPOD: PASS
-GATE CERTGATES: PASS
-GATE PILOTS: PASS
-GATE LOAD: PASS
-GATE GENPAIRS: PASS
-
-gates with NO GATE line in the main run:
-
-SHARD lines:
-SHARD 0/3: 2 of 5 heavy jobs
-SHARD 0/3: 3 of 7 heavy jobs
-SHARD 0/3: 5 of 13 heavy jobs
-SHARD 0/3: 8 of 24 heavy jobs
-SHARD 0/4: 2 of 7 heavy jobs
-SHARD 0/4: 3 of 10 heavy jobs
-SHARD 1/3: 2 of 5 heavy jobs
-SHARD 1/3: 2 of 7 heavy jobs
-SHARD 1/3: 4 of 13 heavy jobs
-SHARD 1/3: 8 of 24 heavy jobs
-SHARD 1/4: 2 of 7 heavy jobs
-SHARD 1/4: 3 of 10 heavy jobs
-SHARD 2/3: 1 of 5 heavy jobs
-SHARD 2/3: 2 of 7 heavy jobs
-SHARD 2/3: 4 of 13 heavy jobs
-SHARD 2/3: 8 of 24 heavy jobs
-SHARD 2/4: 2 of 10 heavy jobs
-SHARD 2/4: 2 of 7 heavy jobs
-SHARD 3/4: 1 of 7 heavy jobs
-SHARD 3/4: 2 of 10 heavy jobs
-
-spawn errors / cuts:
 
 the runner's table:
 ──────── summary ────────
@@ -147,3 +56,148 @@ wall            19274.8 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 
+GATE lines (one per shard for sharded gates, in the order they ended):
+GATE FLIGHTEVIDENCE: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOT: PASS
+GATE PILOTCANFLY: PASS
+GATE TAXICLEAR: FAIL (2)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE LOADS: PASS
+GATE TREECRASH: PASS
+GATE TREECRASH: FAIL
+GATE TREECRASH: FAIL
+GATE DMGMEMBERS: PASS
+GATE DMGCERT: PASS
+GATE DMGGEAR: FAIL
+GATE DMGWIND: PASS
+GATE DMGNOSE: PASS
+GATE DMGFALL: PASS
+GATE DMGCLUSTERS: FAIL
+GATE DMGINST: PASS
+GATE DMGFPS: PASS
+GATE DMGINTEGRITY: PASS
+GATE DMGSKIN: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGCRASHUI: PASS
+GATE DMGSETTLE: FAIL
+GATE DMGDRIVE: PASS
+GATE DMGNOSEOVER: PASS
+GATE DMGSKINGPU: PASS
+GATE DMGPAGEW: FAIL
+GATE DMGWRECK: PASS
+GATE DMGWALL: FAIL
+GATE DMGLOOK: PASS
+GATE DMGHEAL: PASS
+GATE DMGDAMP: FAIL (4)
+GATE DMGHULL: PASS
+GATE DMGPLOUGH: PASS
+GATE DMGTYRE: FAIL (5)
+GATE DMGFLOATTO: PASS
+GATE DMGFABRIC: FAIL
+GATE DMGCOMPOSITE: PASS
+GATE DMGSCAR: FAIL (2 of 111)
+GATE TAILCAP: FAIL
+GATE DMGOCCUPANT: PASS
+GATE DMGSCUFF: PASS
+GATE FRAMECOST: FAIL (18)
+GATE CREWLOAD: PASS
+GATE DMGPOD: PASS
+GATE CERTGATES: PASS
+GATE PILOTS: PASS
+GATE LOAD: PASS
+GATE GENPAIRS: PASS
+
+gates with NO GATE line:
+
+SHARD lines (gate: line):
+  PILOT: SHARD 0/3: 5 of 13 heavy jobs
+  PILOT: SHARD 1/3: 4 of 13 heavy jobs
+  PILOT: SHARD 2/3: 4 of 13 heavy jobs
+  TAXICLEAR: SHARD 0/4: 3 of 10 heavy jobs
+  TAXICLEAR: SHARD 1/4: 3 of 10 heavy jobs
+  TAXICLEAR: SHARD 2/4: 2 of 10 heavy jobs
+  TAXICLEAR: SHARD 3/4: 2 of 10 heavy jobs
+  GLIDE: SHARD 0/4: 2 of 7 heavy jobs
+  GLIDE: SHARD 1/4: 2 of 7 heavy jobs
+  GLIDE: SHARD 2/4: 2 of 7 heavy jobs
+  GLIDE: SHARD 3/4: 1 of 7 heavy jobs
+  TOW: SHARD 0/3: 2 of 5 heavy jobs
+  TOW: SHARD 1/3: 2 of 5 heavy jobs
+  TOW: SHARD 2/3: 1 of 5 heavy jobs
+  TREECRASH: SHARD 0/3: 8 of 24 heavy jobs
+  TREECRASH: SHARD 1/3: 8 of 24 heavy jobs
+  TREECRASH: SHARD 2/3: 8 of 24 heavy jobs
+  DMGUPLOAD: SHARD 0/3: 3 of 7 heavy jobs
+  DMGUPLOAD: SHARD 1/3: 2 of 7 heavy jobs
+  DMGUPLOAD: SHARD 2/3: 2 of 7 heavy jobs
+
+spawn errors / cuts:
+
+FAIL rows by gate:
+  [TAXICLEAR] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  [TAXICLEAR] FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  [TAXICLEAR] FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  [TOW] FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+  [TREECRASH] FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
+  [TREECRASH] FAIL  metal/trunk0 against the reference: broken p 0.925, pieces p 0.795, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - work median 36580.55 -> 73714.79999999999 (pooled p10-p90 spread 55147.1)
+  [TREECRASH] FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  [DMGGEAR] FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  [DMGGEAR] FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  [DMGGEAR] FAIL  the float nose-in at its own V_S0, 75 km/h, 4.17 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  [DMGGEAR] FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, gearR:gear, wing0L:root, wing0R:root, wing1L:strut, wing1L:interplane, wing1R:strut, wing1R:interplane, stab:attach, fin:attach, eng:mount; broke up: the fuselage parted (TPB off the core)
+  [DMGCLUSTERS] FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.70 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  [DMGCLUSTERS] FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.897 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  [DMGSETTLE] FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  [DMGSETTLE] FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.3 cm; within +2 / -25)
+  [DMGPAGEW] FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
+  [DMGWALL] FAIL  metal nosein: the wall out past 1 mm 14.633 % <= 2 % (the base 0.93 %)
+  [DMGWALL] FAIL  metal nosein: past 1 cm 2836 of 681453 (<= 0.1 %)
+  [DMGDAMP] FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+  [DMGDAMP] FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+  [DMGDAMP] FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+  [DMGDAMP] FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.67e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+  [DMGTYRE] FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+  [DMGTYRE] FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+  [DMGTYRE] FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+  [DMGTYRE] FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+  [DMGTYRE] FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 51.3 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+  [DMGFABRIC] FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (c458c6b0c979)
+  [DMGFABRIC] FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (56f02a5865d4)
+  [DMGSCAR] FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  [DMGSCAR] FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  [TAILCAP] FAIL metal          199 stressed-skin tail members: capped 3 (tension 0, compression 3), worst ask 1.09x its section (395, elevDownD/elevUpD); pinned 1 at <= 1.12 (a conserved skin volume); the certificate BILLS its unconverged solves (no refused list: WS-331) - not judged
+  [TAILCAP] FAIL floats         156 stressed-skin tail members: capped 2 (tension 0, compression 2), worst ask 1.00x its section (284, elevDownDuR/elevUpDuL); the certificate BILLS its unconverged solves (no refused list: WS-331) - not judged
+  [TAILCAP] FAIL petrel         189 stressed-skin tail members: capped 183 (tension 163, compression 20), worst ask 269.65x its section (522, rudRA/elevUpD); the certificate BILLS its unconverged solves (no refused list: WS-331) - not judged
+  [TAILCAP] FAIL archaeopteryx  175 stressed-skin tail members: capped 28 (tension 28, compression 0), worst ask 1.89x its section (657, rudRA/dropOne); the certificate BILLS its unconverged solves (no refused list: WS-331) - not judged
+  [TAILCAP] FAIL pc6            223 stressed-skin tail members: capped 223 (tension 223, compression 0), worst ask 41093.34x its section (479, gTailObs/flownRud); the certificate BILLS its unconverged solves (no refused list: WS-331) - not judged
+  [FRAMECOST] FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [FRAMECOST] FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  [FRAMECOST] FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  [FRAMECOST] FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  [FRAMECOST] FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  [FRAMECOST] FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  [FRAMECOST] FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  [FRAMECOST] FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  [FRAMECOST] FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  [FRAMECOST] FAIL cessna taxi/tris.main rose 22040785 -> 25387990 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  [FRAMECOST] FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  [FRAMECOST] FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  [FRAMECOST] FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  [FRAMECOST] FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  [FRAMECOST] FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  [FRAMECOST] FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  [FRAMECOST] FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  [FRAMECOST] FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
