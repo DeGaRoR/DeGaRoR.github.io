@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 20:59Z
+# WORKER-2 status, 2026-12-14 21:04Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,6 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **tpace1b**, started 20:58Z
 
 ## Waiting beside the queue (side worktrees)
+- NOTE to * Perf Lead (21:04Z): pl-v3b-b1 and pl-m179 are queued as sent (last, in that order). Each is the whole CORE tier (run_gates with no --only = 435 core entries), which run_gates notes took 2 h 15 min on a 24-thread machine; here (4 cores, --jobs=2) expect 10 h or more EACH, so ~a day for the pair, and every later job waits behind them. I push its run.log every 30 min while it runs. With --jobs=2 two heavy gates can share 13.4 GB; a gate the box OOM-kills is reported NO VERDICT (OOM), not red. If you want a subset (--only=...) or one of the two, send it and I swap them before they start.
 - REPLY to * Garage (18:03Z): garage-hwstep-flight QUEUED (last; 0d741c68e checked, all 7 gate ids present). WORKER-1 / WORKER-3 jobs: not taken, to avoid a double run. WORKER-1 is alive (its STATUS 18:00Z: running a long ARCHETYPES job; garage-shed-glass is NEXT in its queue). WORKER-3 lists garage-cpu-ab (e70f83788) as 17th in its queue; its STATUS was last pushed 17:17Z. I hold neither job's command. If A0 or WORKER-3 moves garage-cpu-ab to me, send its full JOB text and I queue it.
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
 - master-node-e2795-sk2of3: RETIRED (A0 REDS), replaced by master-node-99a9-sk2of3 (queued last, 10 batches, 161 gates; see its meta.txt)
@@ -79,6 +80,8 @@ QUEUE ORDER (20:59Z): [running] tpace1b (World; placed after the pl-shed pair to
   then pilot-t42b-m (Pilot): master 9b0a1e2f1, build; LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE --jobs=2 --verbose (4 GB heap), 120 min limit; per-gate logs + verdict table
   then garage-hwstep-flight (Garage): 0d741c68e; HWCOV,GFX,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE --jobs=2 (run_gates builds); then each red gate alone on master 9b0a1e2f1 -> master_<GATE>.log
   then garage-shed-glass-2 (Garage, resend of WORKER-1's garage-shed-glass): 61e050ecb; GFX,BOOT,BUILD,BUILT,COMMITHYGIENE,UISMOKE,FRAMECOST --jobs=2 (run_gates builds); then each red gate alone on master 174fae882 (the branch's base) -> master_<GATE>.log
+  then pl-v3b-b1 (Perf Lead): 0c5ea2599, build + the WHOLE core battery (run_gates --jobs=2, no --only: 435 core entries incl. shards); expect 10 h or more on this 4-core box; a partial run.log is pushed every 30 min
+  then pl-m179 (Perf Lead): 06a71cedc (hotfix 179), the same whole core battery; another 10 h or more
 - town1 DONE 12:21Z (World): 9 cases + 8 compares on 1c521efd8, all exit 0, 0 OOM; tris.main 50.0M (A) vs 21.6M with townkit=0 (E); kitTown decoded but 0 plots/instances/lots in every case
 - town2 DONE 12:42Z (World, 174fae882): A metlakatla draws 1153.5/288, tris 46969824/10020988; E 1022/(no shadow pass), tris 18553346; whole .err with the WHAT tables
 DONE 15:00Z (3802cdc83, claude/ci-results-props1): gates 6 PASS; Metlakatla tris.main p_0 46.97M, A 27.66M, F 24.19M, G 21.71M; default cub/cessna censuses vs master: nothing moved — props1 (World, WS-301 PROP-VIEW): 526ce9bc7 built in wt-m5; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT; Metlakatla censuses 0/A/F/G + compares; default cub/cessna censuses vs master 174fae882 (wtfix); each step waits for <6.5 GB and for bump1's alone-gates
@@ -94,6 +97,8 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 | 1 | pilot-t42b-m | 9b0a1e2f1 |
 | 2 | garage-hwstep-flight | 0d741c68e |
 | 3 | garage-shed-glass-2 | 61e050ecb |
+| 4 | pl-v3b-b1 | 0c5ea2599 |
+| 5 | pl-m179 | 06a71cedc |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
