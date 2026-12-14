@@ -1,0 +1,8 @@
+job: a0-174a
+ref: claude/a0-cand-174a
+sha: e4d80c53611d6b1c2132247a52e042c8904ced8d
+start: 2026-12-14T01:39:50Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/a0174a.sh
+out: claude/ci-results-a0-174a (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
