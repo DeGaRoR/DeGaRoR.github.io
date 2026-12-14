@@ -1,1 +1,5 @@
-running since 12:55:08Z
+PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):
+  tools/flight_core.js (5192.1 KB), index.html (20825.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 5f9817fc238b (490 named inputs), 9267 ms
+  BUILD EXIT 0
+  version.json:
+    {"build":"5f9817fc238b","date":"2026-12-14T12:55:20.761Z"}
