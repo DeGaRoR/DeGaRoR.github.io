@@ -1,0 +1,10 @@
+job: pl-csh-m1
+ref: 6e0c0643f51e1b70f59e075f215e03319579e45c
+sha: 6e0c0643f51e1b70f59e075f215e03319579e45c
+start: 2026-12-14T09:39:46Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --only=FRAMECOST,COMMITHYGIENE --no-build --jobs=1 --verbose
+end: 2026-12-14T09:45:44Z
