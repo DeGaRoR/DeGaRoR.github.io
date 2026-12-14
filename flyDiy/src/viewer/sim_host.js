@@ -534,7 +534,11 @@ function makeSimHost(CORE, init, keptWorld) {
   // pilot planning from there (its own taxi's end, ap.lineupPose), the aeroplane back to its reset pose, then onto the
   // pose (placeAtLineup), every engine running, and the flight's pilot handed the HOLD (departFrom { atHold })
   function lineup(from, to, stand, stSite) {
-    if (sim.hydro || typeof CORE.placeAtLineup !== 'function') return false;
+    // WS-188 (Pilot, 12 Dec, with Codex C2 in app.js): A FLOAT OR HULL BUILD ON ITS WHEELS SKIPS TOO. place() above has already
+    // put every water start on its lane (floats, or a wet field) and returned, so only a land start reaches here - as on the page
+    // (app.js skipStartAllowed). The old 'sim.hydro' refusal put the Petrel back on its stand while the page lined it up: placeCheck
+    // then dropped the flight to the page's own physics
+    if (typeof CORE.placeAtLineup !== 'function') return false;
     sim.reset(0); if (typeof sim.stance === 'function') sim.stance();
     CORE.placeAtStand(sim, from, stand);
     if (typeof CORE.seatOnGround === 'function') CORE.seatOnGround(sim, (x, z) => world.terrainH(x, z), def.refs);
