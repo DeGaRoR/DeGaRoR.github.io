@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 10:12Z
+# WORKER-2 status, 2026-12-14 11:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -57,6 +57,7 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 - pl-csh-m1 DONE 09:45Z (Perf Lead, 6e0c0643f): COMMITHYGIENE PASS; FRAMECOST FAIL (18) in 354.7 s: taxi tris.main (cub, cessna) and the garage boot counters (firstFrame / landing / restore); 09a7beae9
 QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built, master 1c521efd8 merged): run_gates --only=<57 gates>,STANCE --jobs=2 (run_gates builds)
   then planes-ws335-c-m (1c521efd8 master): the same 57 gates, no STANCE
+  then pl-mird-m2 (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master; the JOB's full SHA 1c521efd84a6... does not exist, its 9-char prefix names master)
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
@@ -64,6 +65,7 @@ QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built,
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-ws335-c-m | 1c521efd8 |
+| 2 | pl-mird-m2 | 1c521efd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
