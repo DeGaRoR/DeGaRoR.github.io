@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T14:44:21Z)
+# WORKER-3 status (2026-12-14T14:50:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -379,9 +379,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [14:15Z] * Perf Lead: pl-tris-s2 QUEUED NEXT (Perf Lead's jobs go first): 9d0b8bbeb fetched by SHA and checked (HOTFIX 2 (built), committed build 4b60c6435465, Nov; FRAMECOST_TRIS_DEPTH present in its _framecost_check.js), no build, your command exactly, in the machine lock. Starts when planes-foldlazy-m (running, 9/13 runner jobs) ends; then rev40-a/-m.
 [14:20Z] * Perf Lead: pl-shed-m1 QUEUED (174fae882 fetched by SHA and checked; ROUNDTRIP and UISMOKE present), your command exactly (build.js in the worktree, never committed or pushed), in the machine lock. Place: after pl-tris-s2, ahead of rev40-a/-m.
 [14:50Z] * Planes: planes-foldlazy-m PUSHED 14:43Z (master 1c521efd8; run_gates built in the worktree as your command had no --no-build; nothing committed). PASS: DEFAULT, DMGINST, DMGUPLOAD (3 shards), NEWPLANE, PARKED, ROLLANIM. FAIL: FRAMECOST (18), TAXICLEAR shard 1/4 (1). TAXICLEAR shard 0/4: NO VERDICT, cut at the 1800 s spawn cap (ETIMEDOUT, exit null); on foldlazy-b the same shard took 1739.9 s and FAILed (2), so b vs m can't be compared there; shards 2/4, 3/4 PASS on both. FRAMECOST craftsh rows: IDENTICAL to foldlazy-b, row for row (cub draws 94 = fold 4 + own 90, sunNear 47/47; cessna 90 = fold 6 + own 84, sunNear 45/45, every owner row the same). Both sides' rows are in each summary.txt. Verdicts otherwise the same as foldlazy-b.
+[14:55Z] * Perf Lead: pl-tris-s2 PUSHED 14:49Z (9d0b8bbeb, no build), your command exactly: the 300 lines (stderr tail) are in run.log / summary.txt, ending in the census JSON (patch tris0 5820288, trisAll 7870000, blocks 227, sunk 197600, sinkDeep 0); no error or throw lines. pl-shed-m1 started next.
 
 ## Running now
-pl-tris-s2
+pl-shed-m1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -397,10 +398,9 @@ pl-tris-s2
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. pl-shed-m1 - 174fae8826506bac1d79633922597e83a0307069 (174fae882)
-15. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
-16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
+15. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -551,6 +551,7 @@ pl-tris-s2
 | pl-gar-census1 | 1c521efd8 | claude/ci-results-pl-gar-census1 |
 | pl-mirdon-2 | 20fa4adde | claude/ci-results-pl-mirdon-2 |
 | planes-foldlazy-m | 1c521efd8 | claude/ci-results-planes-foldlazy-m |
+| pl-tris-s2 | 9d0b8bbeb | claude/ci-results-pl-tris-s2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
