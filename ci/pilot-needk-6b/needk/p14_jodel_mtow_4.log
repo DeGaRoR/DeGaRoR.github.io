@@ -1,0 +1,4 @@
+MTOW load: empty 470 kg, loaded 542 kg, MTOW 550 (seats filled 40/40 asked, baggage 3, freight no bay)
+jodel_mtow mass 542 twRef undefined
+{"tag":"p14","plane":"jodel_mtow","case":"8/250/w15/0.25/1/0","mass":541,"roll":{"t":"21","ahead":560},"toVr":131,"lift":{"t":"37","left":363},"end":"LIFTOFF","t":37,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":null,"margin":null,"need":null,"needN":0,"verdicts":"pivot","rej":[],"ph":"0 LINEUP > 19 STOP > 19 HOLD > 21 ROLL > 37 LIFTOFF"}
+exit 0

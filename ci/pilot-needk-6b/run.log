@@ -1,0 +1,32 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5219.5 KB), index.html (20829.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d32a2bd0e40f (490 named inputs), 6774 ms
+===== BUILD EXIT 0
+===== CMD 1/1 2026-12-14T01:13:31Z: mkdir -p /workspace/wt/ci/pilot-needk-6b/needk && /tmp/claude-0/s/227682572163/scratchpad/cap.sh 5400 'OUT=/workspace/wt/ci/pilot-needk-6b/needk PLANE=jodel_mtow CASEF=_scratch_needk3_all.json FCAP=4800 bash flyDiy/tools/_scratch_needk3.sh'; ls /workspace/wt/ci/pilot-needk-6b/needk; for f in /workspace/wt/ci/pilot-needk-6b/needk/*.log; do echo "$(basename $f): $(grep -c '^{' $f) JSON lines, $(grep -m1 -oE '^exit [0-9]+' $f)"; done
+CAP: the whole run stopped at 5400 s (2026-12-14T02:43:31Z)
+p14_jodel_mtow_0.log
+p14_jodel_mtow_1.log
+p14_jodel_mtow_10.log
+p14_jodel_mtow_11.log
+p14_jodel_mtow_12.log
+p14_jodel_mtow_2.log
+p14_jodel_mtow_3.log
+p14_jodel_mtow_4.log
+p14_jodel_mtow_5.log
+p14_jodel_mtow_6.log
+p14_jodel_mtow_7.log
+p14_jodel_mtow_8.log
+p14_jodel_mtow_9.log
+p14_jodel_mtow_0.log: 1 JSON lines, exit 0
+p14_jodel_mtow_1.log: 1 JSON lines, exit 0
+p14_jodel_mtow_10.log: 1 JSON lines, exit 0
+p14_jodel_mtow_11.log: 1 JSON lines, exit 0
+p14_jodel_mtow_12.log: 0 JSON lines, 
+p14_jodel_mtow_2.log: 1 JSON lines, exit 0
+p14_jodel_mtow_3.log: 1 JSON lines, exit 0
+p14_jodel_mtow_4.log: 1 JSON lines, exit 0
+p14_jodel_mtow_5.log: 1 JSON lines, exit 0
+p14_jodel_mtow_6.log: 1 JSON lines, exit 0
+p14_jodel_mtow_7.log: 1 JSON lines, exit 0
+p14_jodel_mtow_8.log: 0 JSON lines, 
+p14_jodel_mtow_9.log: 0 JSON lines, 
+===== EXIT 0 2026-12-14T02:43:31Z
