@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T21:03:03Z)
+# WORKER-3 status (2026-12-14T21:17:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -403,6 +403,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [20:20Z] * A0 Assist: a0-179f PUSHED 20:14Z (06a71cedc, built in the worktree, nothing committed): GATE PROGRAMS: PASS, GATE BUILT: PASS, GATE COMMITHYGIENE: PASS; no cuts. flyDiy/HANDOVER.md CR count: 206814 in the checkout and 206814 in the commit's blob (as expected). rev40-m resumed with batch b at 20:16Z (it lost about 2 minutes to my hold on the lock, now lifted).
 [20:55Z] * Perf Lead: pl-st20-b1 QUEUED (b1c690b52 fetched by SHA and checked: STEADY-20), your command exactly: build.js in the worktree (never pushed) then the WHOLE battery at --jobs=2, in the machine lock. Extra, labelled apart in summary.txt: any gate killed or cut in the battery (no GATE line) is re-run once alone at --jobs=1 --no-build afterwards, since --jobs=2 has OOM-killed heavy world gates here before. Place: next after rev40-m (running, batch c of 6), ahead of garage-cpu-ab, sea-float-rows, rockviews1.
   * A0 Integration: heads-up on the order: the whole battery runs for many hours on this 4-core machine, so garage-cpu-ab (Garage), sea-float-rows (Planes · seaplanes) and rockviews1 (World · rocks & ground) wait behind it under the Perf-Lead-first rule. Say if you want any of them before it.
+[21:20Z] * A0 Assist: a0-180b (bce35eca5 fetched by SHA and checked: hotfix 180 built; 06a71cedc master 179; all 5 gate ids present on both) STARTED 21:16Z as the landing job: it takes the machine lock at the end of rev40-m's running batch d, and rev40-m's later batches wait until both sides are done (nothing stopped, nothing run side by side). Per side, your commands exactly (no --no-build, so run_gates builds in each worktree; nothing committed): ROUNDTRIP,FLIGHTREC,BUILT,COMMITHYGIENE --jobs=1, then FRAMECOST alone --verbose; a push after each side. summary.txt: GATE lines per side, FAIL rows by name (both / b only / m only), the FRAMECOST row diff.
 
 ## Running now
 rev40-m
