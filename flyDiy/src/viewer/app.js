@@ -3271,6 +3271,142 @@
     }
     return { names, from, to, skip };
   }
+  // PLANE-FOLD A (track 4.3, WS-299 / WS-300; * Planes, 12 Dec 2026): THE AEROPLANE'S SHADOW, A HANDFUL OF DRAWS.
+  // The census (flydiy-notes/asks/PLANE-FOLD.md): the flown C172 draws 281 meshes on 158 materials, 129 of them casting
+  // after G564's crumb rule - a draw each into every shadow map that sees the craft (the craft's cascade, the far map
+  // once high) - while the depth pass reads nothing of a material but its side: the 129 come in 5 attribute sets. The C4b
+  // fold (flown_bake.js mergeModel: 226 -> 40 shadow draws) lives on the bake, off in the browser since 21 Nov. So: the
+  // casters are copied, once, at the roll-out (after the crumb rule), into ONE SkinnedMesh per depth state (the side, the
+  // layers): each caster is a BONE of it, its vertices in its own frame, its bone matrix its place in the model group
+  // composed on the CPU in double every frame (grp^-1 x matrixWorld: small numbers, mergeModel's rule; bindMode detached,
+  // the bind the identity), so a hinge, a wheel, the gear and the propeller cast where they are drawn. The casters keep
+  // drawing in the picture and stop casting (castShadow false, userData.foldCast: shadow_near's cache still watches them
+  // move). THE FOLD IS NEVER IN THE PICTURE: three asks an object intersectsFrustum(frustum) in both passes, each pass
+  // with its own frustum object - the fold answers true to the shadow pass's (learnt by onBeforeShadow) and false to the
+  // rest (learnt by onBeforeRender: a frustum that got a picture draw); the one learning frame draws it invisibly
+  // (colorWrite and depthWrite off). Not folded, each for a reason: a caster whose vertices a rig writes every frame (the
+  // flex, the hinges, the struts, the links: model.rigs etc., the bake's `written` rule - they keep their own draw), a
+  // skinned, instanced or morphed mesh (the crew), a depth material of its own (alpha test, displacement, clipping), a
+  // multi-material mesh, a mesh hidden at the roll-out. Kept true at run time: a caster hidden or gone from the model
+  // group casts nothing (its bone zero) - one that LEAVES (a debris part) gets its own castShadow back; a wreck's torn
+  // index and riding positions reach the fold through the source's ixMirror (G1859 / G1864, as the still merge); any
+  // other write to a caster's positions is copied on the frame it is seen. ?planefold=0 / window.FLYDIY_PLANE_FOLD = 0
+  // before the roll-out: no fold (the A/B). model.shadowFold / window.FLYDIY_SHADOW_FOLD: what it folded.
+  const SHADOW_FOLD = { sh: typeof WeakSet !== 'undefined' ? new WeakSet() : null, main: typeof WeakSet !== 'undefined' ? new WeakSet() : null,
+                        pending: [], lastF: null, mats: new Map() };
+  const shadowFoldOff = () => typeof window !== 'undefined' && (window.FLYDIY_PLANE_FOLD === 0 ||
+    /[?&]planefold=0(?:&|$)/.test((window.location && window.location.search) || ''));
+  function shadowFoldBuild(mdl) {
+    if (!mdl || !mdl.grp || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton || !THREE.BufferGeometry || !THREE.Sphere) return null;
+    if (mdl.shadowFold) return mdl.shadowFold;
+    const grp = mdl.grp;
+    const written = new Set();
+    for (const r of mdl.rigs || []) if (r.hb || (r.bind && r.bind.bound && r.bind.bound.length)) written.add(r.posAttr);
+    for (const L of [mdl.strutRigs, mdl.stretchRigs, mdl.surfParts, mdl.floatRigs, mdl.anchorRigs, mdl.linkRigs]) for (const r of L || []) if (r.posAttr) written.add(r.posAttr);
+    const skip = {}, why = k => { skip[k] = (skip[k] || 0) + 1; };
+    const groups = new Map();
+    grp.updateMatrixWorld(true);
+    grp.traverse(o => {
+      if (!o.isMesh || !o.castShadow || o.userData.shadowFoldMesh) return;
+      let p = o, shownNow = true;
+      while (p && p !== grp) { if (!p.visible) shownNow = false; p = p.parent; }
+      if (!p) return why('outside');
+      if (!shownNow) return why('hidden');
+      const g = o.geometry, at = g && g.attributes, mt = o.material, pa = at && at.position;
+      if (o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || !pa || pa.isInterleavedBufferAttribute || pa.itemSize !== 3 ||
+          !(pa.array instanceof Float32Array) || pa.normalized || (g.morphAttributes && Object.keys(g.morphAttributes).length)) return why('kind');
+      if (!mt || Array.isArray(mt)) return why('multi');
+      if (o.customDepthMaterial || o.customDistanceMaterial || mt.displacementMap || ((mt.map || mt.alphaMap) && mt.alphaTest > 0) ||
+          mt.alphaToCoverage || (mt.clippingPlanes && mt.clippingPlanes.length)) return why('depth');
+      if (written.has(pa)) return why('written');
+      if (g.drawRange && (g.drawRange.start !== 0 || g.drawRange.count !== Infinity)) return why('range');
+      const k = mt.side + '|' + mt.shadowSide + '|' + o.layers.mask;
+      let G = groups.get(k);
+      if (!G) groups.set(k, G = { side: mt.side, shadowSide: mt.shadowSide, mask: o.layers.mask, list: [] });
+      G.list.push(o);
+    });
+    const out = { folds: [], from: 0, to: 0, verts: 0, skip };
+    const grpInv = new THREE.Matrix4().copy(grp.matrixWorld).invert(), m4 = new THREE.Matrix4(), sp = new THREE.Sphere();
+    for (const G of groups.values()) {
+      if (G.list.length < 2) { why('alone'); continue; }
+      let nV = 0, nI = 0;
+      for (const o of G.list) { const g = o.geometry; nV += g.attributes.position.count; nI += g.index ? g.index.count : g.attributes.position.count; }
+      const P = new Float32Array(nV * 3), SI = G.list.length <= 255 ? new Uint8Array(nV * 4) : new Uint16Array(nV * 4), SW = new Uint8Array(nV * 4);
+      const IX = nV > 65535 ? new Uint32Array(nI) : new Uint16Array(nI);
+      const mem = [];
+      let vo = 0, io = 0, all = null;
+      G.list.forEach((o, b) => {
+        const g = o.geometry, pa = g.attributes.position, n = pa.count, ni = g.index ? g.index.count : n;
+        P.set(pa.array.subarray(0, n * 3), vo * 3);
+        for (let i = 0; i < n; i++) { SI[(vo + i) * 4] = b; SW[(vo + i) * 4] = 255; }
+        if (g.index) { const a = g.index.array; for (let i = 0; i < ni; i++) IX[io + i] = a[i] + vo; }
+        else for (let i = 0; i < ni; i++) IX[io + i] = vo + i;
+        if (!g.boundingSphere) g.computeBoundingSphere();
+        sp.copy(g.boundingSphere).applyMatrix4(m4.multiplyMatrices(grpInv, o.matrixWorld));
+        if (all) all.union(sp); else all = sp.clone();
+        mem.push({ o, g, pa, vo, n, io, ni, ver: pa.version, gone: false });
+        vo += n; io += ni;
+      });
+      const geo = new THREE.BufferGeometry();
+      const posA = new THREE.BufferAttribute(P, 3);
+      geo.setAttribute('position', posA);
+      geo.setAttribute('skinIndex', new THREE.BufferAttribute(SI, 4));
+      geo.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4, true));
+      geo.setIndex(new THREE.BufferAttribute(IX, 1));
+      geo.boundingSphere = all.clone();
+      const mk = G.side + '|' + G.shadowSide;
+      let mat = SHADOW_FOLD.mats.get(mk);
+      if (!mat) { mat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'aircraft / shadow fold / depth' }, colorWrite: false, depthWrite: false, side: G.side }); mat.shadowSide = G.shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
+      const fold = new THREE.SkinnedMesh(geo, mat);
+      fold.name = 'craftShadowFold';
+      fold.userData.shadowFoldMesh = true;
+      fold.castShadow = true; fold.receiveShadow = false; fold.frustumCulled = true; fold.layers.mask = G.mask;
+      fold.boundingSphere = all.clone();
+      fold.computeBoundingSphere = function () { return this.boundingSphere; };
+      fold.computeBoundingBox = function () { if (!this.boundingBox && THREE.Box3) { this.boundingBox = new THREE.Box3(); this.boundingSphere.getBoundingBox(this.boundingBox); } return this.boundingBox; };
+      fold.raycast = function () {};
+      fold.intersectsFrustum = function (f) {
+        SHADOW_FOLD.lastF = f;
+        if (SHADOW_FOLD.sh.has(f)) return true;
+        if (SHADOW_FOLD.main.has(f)) return false;
+        if (SHADOW_FOLD.pending.indexOf(f) < 0) SHADOW_FOLD.pending.push(f);
+        return true;
+      };
+      fold.onBeforeShadow = function () { const f = SHADOW_FOLD.lastF; if (f && !SHADOW_FOLD.sh.has(f)) { SHADOW_FOLD.sh.add(f); const i = SHADOW_FOLD.pending.indexOf(f); if (i >= 0) SHADOW_FOLD.pending.splice(i, 1); } };
+      fold.onBeforeRender = function () { for (const f of SHADOW_FOLD.pending) if (!SHADOW_FOLD.sh.has(f)) SHADOW_FOLD.main.add(f); SHADOW_FOLD.pending.length = 0; };
+      const skel = new THREE.Skeleton(G.list.slice(), G.list.map(() => new THREE.Matrix4()));
+      const inv = new THREE.Matrix4(), bm4 = new THREE.Matrix4();
+      const inGrp = o => { for (let q = o; q; q = q.parent) if (q === grp) return 1; else if (!q.visible) return 0; return -1; };
+      skel.update = function () {
+        const bm = this.boneMatrices;
+        inv.copy(grp.matrixWorld).invert();
+        for (let i = 0; i < mem.length; i++) {
+          const M = mem[i], o = M.o;
+          if (M.dead) { bm.fill(0, i * 16, i * 16 + 16); continue; }
+          const s = inGrp(o);
+          if (s < 0 && !M.gone && o.parent) { M.gone = true; o.castShadow = true; o.userData.foldCast = false; }   // it left the aeroplane: its own shadow back
+          else if (s >= 0 && M.gone) { M.gone = false; o.castShadow = false; o.userData.foldCast = true; }         // back on it (a heal)
+          if (o.geometry !== M.g || M.pa.count !== M.n) { M.dead = true; o.castShadow = true; o.userData.foldCast = false; bm.fill(0, i * 16, i * 16 + 16); continue; }   // its geometry changed: out of the fold for good
+          if (s === 1 && !M.gone) {
+            bm4.multiplyMatrices(inv, o.matrixWorld); bm4.toArray(bm, i * 16);
+            if (M.pa.version !== M.ver) { M.ver = M.pa.version; P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); posA.addUpdateRange(M.vo * 3, M.n * 3); posA.needsUpdate = true; }
+          } else bm.fill(0, i * 16, i * 16 + 16);
+        }
+        if (this.boneTexture) this.boneTexture.needsUpdate = true;
+      };
+      fold.bindMode = THREE.DetachedBindMode || 'detached';
+      fold.bind(skel, new THREE.Matrix4());
+      grp.add(fold);
+      for (const M of mem) {
+        M.o.castShadow = false; M.o.userData.foldCast = true;
+        if (M.g.index) (M.g.userData.ixMirror || (M.g.userData.ixMirror = [])).push({ ix: IX, io: M.io, vo: M.vo, n: M.ni, attr: geo.index, pos: posA, nrm: null, nv: M.n, shadowFold: true });
+      }
+      out.folds.push(fold); out.from += mem.length; out.to++; out.verts += nV;
+    }
+    mdl.shadowFold = out;
+    if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, skip: Object.assign({}, skip) };
+    return out;
+  }
   // curDef is only read on the GARAGE path: the generated payload is a function
   // of the very fiche the sim is running, so it must be that object and not a
   // second call to the builder.
@@ -4910,6 +5046,7 @@
     // a merged bucket's rig moved nothing (the merge takes only those); the
     // first rig stays whatever it is - sparDeltas reads its station table
     const m = Object.assign(entry, { grp, props, deltas, deltaSets, people, still, wreckBuild,
+                        fbBuilt: !!FBK,                                // PLANE-FOLD A: built on the flown bake (its own fold: no shadow fold)
                         scuff: scuffAt,                                // G2004 (DMG-SCUFF): null with the layer off
                         fold: foldIn,                                  // C4b: the cabin's swap (view(cockpit))
                         foldExt: (fold && fold.fade) || foldEye || null,   // the hybrid: the exterior's band (G1124: two zones)
@@ -9634,7 +9771,7 @@
       // instance — the crew layer's own rule at PAGE.post — and stays)
       // (G1124.3: the flown bake's parked live meshes back in the graph so their buffers are given back too)
       const give = () => model.grp.traverse(o => {
-        if (o.geometry && !o.isSkinnedMesh) o.geometry.dispose(); });
+        if (o.geometry && (!o.isSkinnedMesh || o.userData.shadowFoldMesh)) { o.geometry.dispose(); if (o.userData.shadowFoldMesh && o.skeleton) o.skeleton.dispose(); } });   // (PLANE-FOLD A: the shadow fold is a SkinnedMesh of its own)
       // REVIEW 2026-10-04 (A7): the cage visual (key 'gen', the one model never cached and rebuilt on every spec commit)
       // carries no `gen` flag - only the legacy generator entry does - so its buffers were never given back
       if (model.gen || key === 'gen') { if (window.FLOWN_BAKE && FLOWN_BAKE.withKept) FLOWN_BAKE.withKept(give); else give(); }
@@ -10754,6 +10891,7 @@
   // WHAT (rigs, parts, bindings) instead of reasoning about a screenshot
   window.FLIGHT_PROBE = { ap: () => ap, endFlight, model: () => model, sim: () => sim, def: () => def,
                           pickAt, camera,                                       // S1 (G451.1): the garage picker, for the headless rig
+                          garage: () => ({ craft, room: hangar && hangar.group, scene: hangarScene, aa }),   // AB-SWEEP (14 Dec): the shed's parts, for ?absweep=garage (ab_sweep.js)
                           world: () => world,                                   // W2: the world that booted (an island, or the analytic one)
                           setManual, manual: () => manual, input: () => INP,     // G200
                           nextLeg: () => (flNextLeg ? (flNextLeg(), true) : false),   // G820 (C1c): Fly on's own chain, for a rig that cannot fly a circuit first
@@ -16928,6 +17066,9 @@
       const s = m.getWorldScale(new THREE.Vector3()), rw = r * Math.max(s.x, s.y, s.z);
       if (rw < 0.15 && !(wheelMesh.has(m) && rw >= 0.04)) m.castShadow = false; });
     if (window.FLOWN_BAKE && FLOWN_BAKE.withKept) FLOWN_BAKE.withKept(crumbs); else crumbs();
+    // PLANE-FOLD A: the casters left after the crumb rule, folded into a handful of shadow draws (shadowFoldBuild)
+    // (read buildModel's own answer, model.fbBuilt - never FLOWN_BAKE.forPayload again: that call empties the bake's folds list, GATE DMGUPLOAD)
+    try { if (model && !model.fbBuilt) shadowFoldBuild(model); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
     setExp(WORLD_EXPOSURE);
     // THE AEROPLANE FLEW OUT STILL REFLECTING THE SHED (user: "the planes look
     // really washed out when they get out of the garage and into the world").

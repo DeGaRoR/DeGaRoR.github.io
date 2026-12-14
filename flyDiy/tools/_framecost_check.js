@@ -25,6 +25,9 @@
 // (premises terrainFast) calls. PER BOOT STEP (BOOT.run's own list: the garage boot and the roll-out screen, plus the
 // scripts' evaluation) the same GL units and the program links.
 //
+// THE AEROPLANE'S SHADOW (G3110, 14 Dec): the views run paused, so the craft's cascade stands cached and draws nothing in
+// their medians; a last window at the taxi pose ('craftsh') draws every shadow map every frame and counts the aeroplane's
+// shadow draws - all, the fold's (PLANE-FOLD A), the casters casting themselves, by pass and by owner - ratcheted like a view.
 // THE RATCHET: tools/perf/framecost_baseline.json. A count above its baseline by more than the tolerance (TOL: 1 %
 // and a small absolute slack) is RED; a fall is reported ("ratchet down: run --update"). A rise is admitted only by an
 // ALLOW entry below, with its reason and its G-number (GATE ASSETS' rule). `--update` rewrites the baseline and prints
@@ -781,6 +784,47 @@ async function census(build) {
     const HW = W.__hyWarm; craft.warm = HW ? { n: HW.n, drawn: HW.drawn, sameModel: HW.model === FP.model(), live: FBK.folds().reduce((k, F) => k + F.live.length, 0) } : null;
     craft.cross = { near: per(near), band: per(band), back: per(back), taxi: { bufferData: T['gl.bufferData'] || 0, texImage: (T['gl.texImage2D'] || 0) + (T['gl.texImage3D'] || 0), links: T.links || 0 } };
   }
+  // CRAFT-SHADOW (G3110, PERF-LEAD 14 Dec, A0: "the census counts craft SHADOW draws as 0 on both sides, so the fold's
+  // 2580 -> 900 shadow draw saving isn't seen by any gate"): THE AEROPLANE'S SHADOW DRAWS, BY OWNER, ITS MAP DRAWN EVERY
+  // FRAME. The views run paused and still, so shadow_near's cache (G1410) redraws the craft's cascade only on its 2 s beat
+  // and the views' medians hold no shadow draw at all. Here, LAST (nothing is measured after it; at the taxi pose), the
+  // cache is off (SHADOW_NEAR.S.cache = false: every map due every frame) for WARM + FRAMES frames and each shadow draw of
+  // a mesh of model.grp is counted (craftShDraw): draws, draws.fold (app.js shadowFoldBuild's shadow-only mesh), draws.own
+  // (a caster casting itself: rig-written, skinned, its own depth material, alone in its depth state), pass.<light:viewport>,
+  // owner.<the program owner of its material>. The medians are the ratchet's view 'craftsh': a change that undoes the fold
+  // (each folded caster drawn on its own again) is RED. THE PROOF (the Cub): the fold undone for a window (each fold
+  // hidden, its casters casting again) must turn draws / draws.own RED against the window before it (selftest d).
+  const craftShWindow = async () => {
+    const SN = W.SHADOW_NEAR, m = FP.model && FP.model();
+    if (!SN || !SN.S || !m || !m.grp) return null;
+    const set = new Set(); m.grp.traverse(o => { if (o.isMesh || o.isLine || o.isPoints) set.add(o); });
+    const own = W.PROGRAMS && W.PROGRAMS.ownersOf;
+    const ownerOf = o => { const mt = [].concat(o.material)[0]; let w = null; try { w = own && mt ? own(mt)[0] : null; } catch (e) { w = null; } return w || famOf(o); };
+    shadowPassHooks(W, C);
+    const cache0 = SN.S.cache, L = [], all = [];
+    SN.S.cache = false;
+    try {
+      rows = null; await P.frames(WARM);
+      for (let i = 0; i < FRAMES; i++) {
+        const R = { draws: 0, 'draws.fold': 0, 'draws.own': 0 };
+        C.craftSh = { set, R, ownerOf, owners: C.craftShOwners || (C.craftShOwners = new Map()) };
+        rows = []; cur = null; await P.frames(1); all.push(...rows); rows = null;
+        L.push(R);
+      }
+    } finally { C.craftSh = null; SN.S.cache = cache0; rows = null; }
+    const r = median(L), a = median(all);
+    return { row: r, shadowAll: a['draws.shadow'] || 0, folds: m.shadowFold ? { from: m.shadowFold.from, to: m.shadowFold.to, verts: m.shadowFold.verts, skip: m.shadowFold.skip } : null };
+  };
+  const csw = await craftShWindow();
+  if (csw) { views.craftsh = csw.row; craft.shadowWindow = { shadowAll: csw.shadowAll, folds: csw.folds }; }
+  if (csw && selftest) {
+    const folds = (FP.model().shadowFold || {}).folds || [], back = [];
+    for (const F of folds) { back.push([F, F.visible]); F.visible = false; for (const b of (F.skeleton && F.skeleton.bones) || []) { back.push([b, null, b.castShadow]); b.castShadow = true; } }
+    const inj = folds.length ? await craftShWindow() : null;
+    for (const [o, vis, cs] of back) { if (vis !== null) o.visible = vis; else o.castShadow = cs; }
+    const red = inj ? compare(csw.row, inj.row, '', '*', true).filter(x => x.state === 'RED' && /^draws(\.own)?$/.test(x.key)) : [];
+    selftest['d_foldUndone_x' + folds.length] = { red: red.length, rows: red.map(x => x.key + ' ' + x.base + ' -> ' + x.now) };
+  }
   const wd = FP.world();
   const health = { metlakatla, premises: !!(wd.premises && wd.premises.rec), townCut: (W.FLYDIY_TOWN && W.FLYDIY_TOWN.n) || 0, raster: !!(wd.premises && wd.premises.overlay && wd.premises.overlay.raster && wd.premises.overlay.raster.on),
     world: W.FLYDIY_WORLD, depth: W.FLYDIY_DEPTH, gfx: W.GFX && W.GFX.get ? (g => ({ preset: g.preset, shadows: g.shadows }))(W.GFX.get()) : null,
@@ -1022,6 +1066,7 @@ function installThree(T, C) {
     Object.defineProperty(proto, k, { configurable: true,
       get() { const f = this[slot]; if (pick) C.cur = this; if (pick && C.drawn && this.isMesh && (!C.phase || C.phase() === pick)) { (pick === 'shadow' ? C.drawnShadow : C.drawn).push(this); if (pick === 'shadow' && C.shadowPass) C.shadowPass.push(C.shCur); }
         if (C.craft && (pick || k === 'onBeforeShadow') && C.craft.set.has(this)) craftDraw(C, this, k === 'onBeforeShadow' ? 'shadow' : C.phase ? C.phase() : 'main');
+        if (C.craftSh && k === 'onBeforeShadow' && C.craftSh.set.has(this)) craftShDraw(C, this);
         if (f) { C[ctr]++; return f; } return DEF; },
       set(f) { Object.defineProperty(this, slot, { value: f === DEF ? undefined : f, writable: true, configurable: true, enumerable: false }); } });
   };
@@ -1037,6 +1082,16 @@ function craftDraw(C, o, ph) {
   if (ph !== 'main') return;
   for (const m of [].concat(o.material)) if (m) K.mats.add(m);
   if (o.isSkinnedMesh) K.skinned++;
+}
+// CRAFT-SHADOW (G3110, PERF-LEAD 14 Dec, A0 after hotfix 175's PLANE-FOLD A): one shadow draw of a mesh of the aeroplane -
+// the fold (app.js shadowFoldBuild's shadow-only SkinnedMesh) or a caster casting itself - by the pass (the light and
+// viewport three asked getCamera for) and by its owner (the program owner of its material, the recorder census's word)
+function craftShDraw(C, o) {
+  const K = C.craftSh, R = K.R, fold = !!o.userData.shadowFoldMesh;
+  R.draws++; R[fold ? 'draws.fold' : 'draws.own']++;
+  const p = 'pass.' + (C.shCur || '?'); R[p] = (R[p] || 0) + 1;
+  let w = K.owners.get(o); if (w === undefined) { w = fold ? 'shadow fold' : K.ownerOf(o); K.owners.set(o, w); }
+  const ok = 'owner.' + w; R[ok] = (R[ok] || 0) + 1;
 }
 async function craftCensus(W, P, FP, C, n) {
   const m = FP.model && FP.model(), set = new Set();
@@ -1368,6 +1423,7 @@ async function main() {
   for (const r of res) {
     ok(!r.failed, r.build + ': the page booted, rolled out and rendered its views', r.failed || ('garage ' + (r.wall.garage / 1000).toFixed(1) + ' s, roll-out ' + (r.wall.rollout / 1000).toFixed(1) + ' s, total ' + (r.wall.total / 1000).toFixed(1) + ' s wall; ' + r.programsTotal + ' programs; page errors ' + r.errorsN));
     if (!r.failed && r.mem) console.log('       memory after the roll-out (MiB, reported): ' + JSON.stringify(r.mem.rollout) + '; at the end ' + JSON.stringify(r.mem.end));
+    if (!r.failed) ok(!!(r.views && r.views.craftsh && r.views.craftsh.draws), r.build + ': the aeroplane\'s shadow drawn in the craft-shadow window (G3110)', r.craft && r.craft.shadowWindow ? 'craft ' + ((r.views.craftsh || {}).draws || 0) + ' of ' + r.craft.shadowWindow.shadowAll + ' shadow draws a frame, map drawn every frame; fold ' + JSON.stringify(r.craft.shadowWindow.folds) : 'no window (no SHADOW_NEAR or no model)');
     if (!r.failed && r.boot) { const io = ioSum(r.boot);   // G912: reported, never ratcheted
       console.log('       reads (reported): garage ' + ioLine(io.garage) + '; roll-out ' + ioLine(io.rollout));
       if (r.ktx2 && r.ktx2.ground) { const g = r.ktx2.ground;   // AS3 (G918): reported
@@ -1408,7 +1464,7 @@ async function main() {
     const B = base && base.builds && base.builds[build];
     for (const v of Object.keys(nb.views)) {
       const rows = compare(B && B.views[v], nb.views[v], v + '/', build);
-      const shown = rows.filter(x => VIEW_ROWS.includes(x.key.slice(v.length + 1)) || x.state !== 'ok');
+      const shown = rows.filter(x => v === 'craftsh' || VIEW_ROWS.includes(x.key.slice(v.length + 1)) || x.state !== 'ok');   // (G3110: the aeroplane's shadow rows, every one)
       printTable(shown, build + ' · ' + v + (r.views[v].pose ? ' (' + r.views[v].pose.join(', ') + ')' : '') + ' · per frame: counter, baseline, now');
       for (const x of rows) { if (x.state === 'RED') reds++; if (x.state === 'down') downs++; if (x.state === 'ALLOW') allows++; }
       if (B && !UPDATE) for (const x of rows.filter(y => y.state === 'RED')) ok(false, namedRed(build, x.key) + build + ' ' + x.key + ' rose ' + x.base + ' -> ' + x.now + ' (tolerance ' + (TOL.rel * 100) + ' % / ' + TOL.abs + '; admit with an ALLOW entry: reason + G-number)');
