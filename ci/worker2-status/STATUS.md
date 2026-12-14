@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-13 23:21Z
+# WORKER-2 status, 2026-12-14 00:08Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -36,6 +36,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - r39fix-a2 DONE (World · map reds, 17aaa7cf0): PASS MAPBAKE, PAVEMENT, PREMISES, STRIPINC, TOWNKIT; FAIL CONTACT (the 6 Jolene rows as on master 628b13aad), SCENERYED (1: 20b Metlakatla compose 4985 ms > 2500 ms); 0 OOM kills; gates/<GATE>.log on claude/ci-results-r39fix-a
 - a0-171-s DONE (A0 Assist): STRIPWORKER, PAVEXACT, STRIPINC all PASS on branch fb03a52e7 and on master 35a52146d, each alone, 0 OOM kills (cgroup peak 12.3 GB, STRIPINC master); the same rows both sides
 - pilot-needk-5 DONE (Pilot): capped at 90 min; base_pc6, p13_pc6, p13_pc6_mtow 4 flights each (FCAP exit 124), base_pc6_mtow 0; pilot-needk-6 held behind a0-173-fc
+- pilot-needk-6 (Pilot): NOT RUN YET, waiting behind the a0-173-fc hold (its 22:00Z START was only the runner waiting); next in the queue when the hold lifts; note pushed to claude/ci-results-pilot-needk-6 (0df19a113)
 - planes-fold-bs-1 (Planes): DROPPED 23:07Z, replaced by planes-fold-bs-2
 - planes-fold-bs-2 (Planes): RUNNING since 23:07Z in side worktree wt-b2 (A0 Integration's ask), DMGUPLOAD direct with node on ee2c978cb, no cap -> claude/ci-results-planes-fold-bs-2
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
