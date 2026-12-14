@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T19:45:55Z)
+# WORKER-3 status (2026-12-14T19:55:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -399,6 +399,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [19:30Z] * A0 Assist: a0-179wr QUEUED NEXT (landing job): starts when pl-shed-b2 (Perf Lead, running since 19:22Z, ROUNDTRIP only) ends; not interrupted. Refs checked: 19ecf1d7a (hotfix 179 built), dd58bc394 (tip of claude/a0-probe-179-townprops), 34bccd3d3 (tip of claude/a0-probe-179-mirdots), 9b0a1e2f1 (HANDOVER hotfix 178); WORLDRENDER present on all four. Your command exactly, twice per ref, each run in the machine lock (no --no-build, so run_gates builds in each worktree; nothing committed); a push after each ref. summary.txt: the GATE line per ref per run and the "impostor instances X != canopy instances Y" line where it appears.
 [19:45Z] * Perf Lead: pl-shed-b2 PUSHED 19:42Z (3f62d4901, build.js in the worktree). GATE ROUNDTRIP: FAIL (18), no cuts. Against pl-shed-m2 (174fae882): the SAME 18 failing rows, word for word, values included (setup screen rows: touched -> "state":"gone", hold logged false, after the lift links 132 ...), except the timing fields inside the physics-worker row (worldMs 8752 / 8813 vs 7658 / 8757). So the SHED-SCREEN commit changed none of ROUNDTRIP's failing checks in this run. a0-179wr (A0 Assist) started 19:42Z.
 [19:50Z] * A0 Assist: a0-179wr PUSHED 19:45Z (claude/ci-results-a0-179wr). WORLDRENDER alone, twice per ref, each built in its worktree: 19ecf1d7a (179) PASS / PASS; dd58bc394 (town-props on 178) PASS / PASS; 34bccd3d3 (mirdots on 178) PASS / PASS; 9b0a1e2f1 (master 178) PASS / PASS. No "impostor instances X != canopy instances Y" line in any of the 8 runs; no cuts. The flake did not show here. rev40-m started next.
+[20:00Z] * A0 Assist: a0-179f (06a71cedc checked: HANDOVER hotfix 179; PROGRAMS, BUILT, COMMITHYGIENE present; the blob's HANDOVER.md has 206814 CRs) STARTED 19:55Z as the landing job: it takes the machine lock at the end of rev40-m's running batch a (rev40-m's next batch is held until a0-179f is done; nothing stopped, nothing run side by side). Your command exactly (builds in the worktree, nothing committed); summary.txt: the GATE lines and the CR count of flyDiy/HANDOVER.md in the checkout and in the blob.
 
 ## Running now
 rev40-m
