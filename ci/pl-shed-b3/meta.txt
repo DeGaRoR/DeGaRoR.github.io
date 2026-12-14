@@ -1,0 +1,10 @@
+job: pl-shed-b3
+ref: 3f62d49016137369c3a8df5ed16aa462c28dcf2f
+sha: 3f62d49016137369c3a8df5ed16aa462c28dcf2f
+start: 2026-12-14T20:43:52Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/build.js && node tools/run_gates.js --only=ROUNDTRIP --jobs=1 --verbose
+end: 2026-12-14T20:58:47Z
