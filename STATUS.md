@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-14 00:14Z
+# WORKER-2 status, 2026-12-14 00:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **a0-173-fc**, started 21:47Z: FRAMECOST:; CITYHOST:; HOUSEWORKER:
-- **pilot-needk-6**, started 22:00Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -49,11 +48,12 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-fold-bs-1 | ee2c978cb |
-| 2 | reds-28b-uismoke | 7247c76a2 |
-| 3 | deform-ws333-cards-card | 76b7d9967 |
-| 4 | deform-ws333-cards-master | 35a52146d |
-| 5 | deform-bundle-browser | e423a2e02 |
-| 6 | deform-bundle-browser-master | 16d298b1b |
+| 2 | q_127_pilot-needk-6.sh_6b6c.sh | 412e55c54 |
+| 3 | reds-28b-uismoke | 7247c76a2 |
+| 4 | deform-ws333-cards-card | 76b7d9967 |
+| 5 | deform-ws333-cards-master | 35a52146d |
+| 6 | deform-bundle-browser | e423a2e02 |
+| 7 | deform-bundle-browser-master | 16d298b1b |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
@@ -61,6 +61,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | a0-173-fc HOUSEWORKER master | 23:20 | stopped |  |
 | planes-fold-bs-2 | 00:14 | end | DMGUPLOAD FAIL; NOTE (WORKER-2): the "metal: child exit null SIGKILL" row is ENV, not a verdict on the code. The first metal child (the flown-bake staging, started 23:08Z) was killed by the box's out-of-memory killer. This box's only OOM kill (oom_kill 1) came while this job ran beside a0-173-fc's HOUSEWORKER (each wanted 6-8 GB; the 13.7 GB cgroup hit its limit before 23:19Z). So the metal bake-on staging has NO VERDICT here; its default-path rows (lines 12-15 of dmgupload.log) did run.; The two "cub: no hybrid fold was made" FAIL rows are the gate's own rows (no kill involved).; Time 3963 s  |
 | planes-fold-bs-1 | 23:07 | dropped |  |
+| pilot-needk-6 | 00:18 | dropped |  |
 | pilot-needk-5 | 22:00 | end | note (WORKER-2, 2026-12-13T22:01:17Z): the 5400 s cap stopped the script at 22:00:34Z, but base_pc6_mtow's flight (under 'timeout', its own process group) kept flying until I stopped it at 22:01Z; it had written 0 flight lines. The cap script now stops every descendant (tested). |
 | r39fix-a2 | 20:30 | end |  |
 | reds-ws330-browser-master | 20:13 | end |  |
