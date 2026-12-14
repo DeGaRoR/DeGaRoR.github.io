@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T13:16:42Z
+# WORKER-1 status, 2026-12-14T13:16:46Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -156,5 +156,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 12:31Z: Perf Lead pl-tris-m RECEIVED and STARTED at once in its own lane beside deform-ws333b-master (master 1c521efd8, the FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 _framecost_check.js --census cessna --frames 6 command exactly, no build; a census of counts, not timings). Out claude/ci-results-pl-tris-m.
 - 14 Dec 12:39Z: pl-tris-m (Perf Lead) DONE, claude/ci-results-pl-tris-m e9e4db879: the census ran (exit 0 = tail), 300 lines of its stderr JSON verbatim in ci/pl-tris-m/summary.txt (tail -300 cut the head of the JSON as the command asks; the tris list starts at coverRing 5557540, road:merged 4430160, treeRungs 3480870; patch tris0 8536320 trisAll 11524480). The full output was not kept: ask for a re-run without tail if the head is needed.
 - 14 Dec 13:11Z: Perf Lead pl-mird-m4 (master 1c521efd8; MIRROWN WATER LAKEBED REFLOCK FRAMECOST GFX UISMOKE LAZY COMMITHYGIENE --jobs=1 --verbose, as given) RECEIVED: runs ALONE like pl-mird-b2, as soon as deform-ws333b-master call 1 ends (that job is held between its calls 1 and 2, then resumes). Out claude/ci-results-pl-mird-m4.
+- 14 Dec 13:16Z: pl-mird-m4 first call (all 9 gates as given) stopped at once: run_gates: unknown gate id(s) in --only: MIRROWN. MIRROWN is not on master 1c521efd8 (new on perf-lead-mirdots) = ENV:MIRROWN. The other 8 (WATER LAKEBED REFLOCK FRAMECOST GFX UISMOKE LAZY COMMITHYGIENE) now run alone as a second call, same branch. deform-ws333b-master call 2 (22 s in) was stopped for it and is re-run whole after (call 1 done, pushed).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
