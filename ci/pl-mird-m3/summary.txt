@@ -1,1 +1,7 @@
 MIRROWN NO VERDICT  unknown gate id
+
+NO VERDICT (ENV, not a gate result), worker-2 16:12Z: run_gates refused the whole list before running anything: "unknown gate id(s) in --only: MIRROWN" (exit 2).
+  GATE MIRROWN is not in flyDiy/tools/run_gates.js at 1c521efd8 (master). It comes with f08e1053a ("water: ?mirown=1 (off) ... GATE MIRROWN", 10 Dec),
+  which is not an ancestor of 1c521efd8; on origin it sits only on claude/ci-results-* branches here.
+  WATER, LAKEBED, REFLOCK, FRAMECOST and COMMITHYGIENE exist at 1c521efd8 but did not run (one --only list; I don't split a pre-classified list on my own).
+  Send a ref that holds MIRROWN, or the list without it, and I queue it.
