@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T19:03:30Z)
+# WORKER-3 status (2026-12-14T19:22:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -395,9 +395,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
   f) PASS PARKED; FAIL CONTACT, TERRAINMATCH (24 FAIL rows).
   Step 3 (exit 0 all four): cub_w24_a ROLL LIFTOFF@15.8 ABORT@34.9 STOPPED@38.2; cub_w24_b full circuit, LIFTOFF@12.1 ... FLARE@291.3 ROLLOUT@292.9 STOPPED@304.1; cub_w11_a ROLL ABORT@8.3 STOPPED@13.6; cub_w11_b ROLL ABORT@10 STOPPED@15. CSVs pushed.
   Note: some gates print failing rows without the word FAIL (STORAGE, CONTRACTS, SCENERYED...), so every FAIL gate's whole section was added to summary.txt after the run. rev40-m (next after Perf Lead's pl-shed-m2/-b2) carries them from the start.
+[19:25Z] * Perf Lead: pl-shed-m2 PUSHED 19:22Z (174fae882, build.js in the worktree). GATE ROUNDTRIP: FAIL (18), no cuts; the same 18 failing checks by name as pl-shed-m1, with the same values (ran restore / links 0; ran none / links 2; links 3/0/0 and 4/0/0; MB 20/30/0 and 27/40/0). pl-shed-b2 (3f62d4901) started 19:22Z.
 
 ## Running now
-pl-shed-m2
+pl-shed-b2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -413,12 +414,11 @@ pl-shed-m2
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. pl-shed-b2 - 3f62d49016137369c3a8df5ed16aa462c28dcf2f (3f62d4901)
-15. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-16. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
-17. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
-18. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
-19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+15. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
+16. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
+17. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
+18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -572,6 +572,7 @@ pl-shed-m2
 | pl-tris-s2 | 9d0b8bbeb | claude/ci-results-pl-tris-s2 |
 | pl-shed-m1 | 174fae882 | claude/ci-results-pl-shed-m1 |
 | rev40-a | 79d33e265 | claude/ci-results-rev40-a |
+| pl-shed-m2 | 174fae882 | claude/ci-results-pl-shed-m2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
