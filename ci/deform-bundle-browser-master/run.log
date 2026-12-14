@@ -1,0 +1,131 @@
+===== CMD 1/1 2026-12-14T09:08:58Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGCERTCOST,DMGGLASS,DMGDETERMINISM,CARDS
+=== DMGCERTCOST ===
+GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store
+Cub:
+  ok   1. 1807 frames stepped (budget 1809; the uncut certificate 2779)
+  ok   1. 9.3 s in node (ceiling 18 s; the uncut 14.6 s; the target ~5 s: 4.3 s over) - static 1.0, settle 1.2, drop 0.4, dropLevel 0.2, dropOne 0.2, drop473 0.2, taxiRough 4.0, ground 0.2, flown 0.5, flownElev 0.5, flownRud 0.3, flownElevF 0.5
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Jodel:
+  ok   1. 1797 frames stepped (budget 1797; the uncut certificate 2769)
+  ok   1. 18.1 s in node (ceiling 32 s; the uncut 29.1 s; the target ~5 s: 13.1 s over) - static 1.3, settle 2.0, drop 0.7, dropLevel 0.5, dropOne 0.5, drop473 0.5, taxiRough 8.3, ground 0.3, flown 1.2, flownElev 1.2, flownRud 0.6, flownElevF 1.0
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+metal Cessna:
+  ok   1. 1787 frames stepped (budget 1831; the uncut certificate 2759)
+  ok   1. 23.1 s in node (ceiling 30 s; the uncut 31.1 s; the target ~5 s: 18.1 s over) - static 1.8, settle 2.7, drop 1.0, dropNoseUp 0.8, dropOne 0.5, drop473 0.5, taxiRough 10.5, ground 0.5, flown 1.4, flownElev 1.5, flownRud 0.6, flownElevF 1.2
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Cessna floats:
+  ok   1. 1762 frames stepped (budget 1797; the uncut certificate 3022)
+  ok   1. 35.0 s in node (ceiling 42 s; the uncut 62.2 s; the target ~5 s: 30.0 s over) - static 1.8, settle 4.8, drop 2.5, bow 1.3, dropStep 1.8, dropOne 2.1, dropDriftR 2.5, dropDriftL 2.3, drop473 2.5, wWeave 6.7, ground 0.3, flown 1.3, flownElev 1.8, flownRud 0.9, flownElevF 2.3
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+twin floatplane:
+  ok   1. 1782 frames stepped (budget 1791; the uncut certificate 3042)
+  ok   1. 23.1 s in node (ceiling 48 s; the uncut 34.6 s; the target ~5 s: 18.1 s over) - static 2.2, settle 3.6, drop 1.8, bow 0.8, dropStep 1.0, dropOne 1.1, dropDriftR 1.5, dropDriftL 1.3, drop473 1.2, wWeave 3.7, ground 0.3, flown 1.3, flownElev 1.5, flownRud 0.7, flownElevF 1.0
+  ok   2. the envelope against the uncut (computed (the stored reference is not this physics: phys, spec, fp)): equal to the bit
+Super Petrel:
+  ok   1. 1789 frames stepped (budget 1790; the uncut certificate 3049)
+  ok   1. 66.7 s in node (ceiling 70 s; the uncut 97.8 s; the target ~5 s: 61.7 s over) - static 8.5, settle 8.4, drop 3.1, bow 2.5, dropStep 3.8, dropOne 3.0, dropDriftR 2.9, dropDriftL 4.2, drop473 4.1, wWeave 9.2, ground 2.7, flown 4.0, flownElev 4.2, flownRud 2.3, flownElevF 3.8
+  ok   2. the envelope against the uncut (computed): equal to the bit
+3. the store (node, an in-memory IndexedDB):
+  ok   a miss reads null
+  ok   kept
+  ok   the second page load stamps from the store in 2.6 ms (< 50), the envelope to the bit
+  ok   a flipped value refused (checksum)
+  ok   another version refused
+  ok   another physics refused
+  ok   another member count refused
+  ok   a NaN refused
+  ok   another key refused
+  ok   the good record passes
+  ok   a corrupt record reads null and is deleted
+3. the store (headless Chromium, the bench worker):
+  ok   page 1: a miss, the worker computed it in 10.0 s and the page kept it
+  ok   the worker's certificate is node's (the same key; worst relative difference 2.2e-8, < 1e-6: the two V8s' last bits)
+  ok   page 2: read from the store and stamped in 5.0 ms (< 50), the same envelope
+  ok   a corrupted record is refused and deleted
+  ok   a stale record (another GEN_CERT_V) is refused and deleted
+GATE DMGCERTCOST: PASS
+=== DMGGLASS ===
+GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, read from the crack sheet
+  ok   S       the source: the GLSL copy = GLSL_CRACK, the hook splices / calls / scatters, the uniforms (+ tCrack, uCrackMat), the manifest (+ crack_sheet.js), app.js (+ the sheet bound once it is in)
+  ok   U       the rules: thresholds, merge, never moved, MAX, pack; the mask off the sheet (reach, reveal 141 < 463 < 675 < 736 lit, star 0.15 -> 0.44 m, the core, a hairline, the far share, the glint, two looks, sheetOf)
+  ok   K       the sheets: crack_sheet.js is this bake (sig 7fa51e5aae47b33f), acrylic 388 KB, laminated 381 KB, each the bake byte for byte
+  ok   G       the mirror: GLSL_CRACK in WebGL2 (the acrylic sheet bound, mipmapped as the page does) vs crackJS on 40000 samples - |d| > 0.05 on 0 (0.00 %, under 0.5 %), worst 0.044; the crack where JS has it 2783 / 2785
+  ok   R       the page's material (the real aeroGlass, three r186): links; programs 1 -> 1 (the sheet bound) -> 1; the stand-in texel: a mark changes 0 px; the sheet bound, no mark: 0 px; a broken member's mark brightens 4516 px (>= 2000), darkens 0; a light one 1045 px; 5 cm off the plane 0 px changed, facing away 0, cleared 0
+  ok   B       from behind (the seat's side: a flown pane's triangles all face away from the cockpit eye): aeroGlass DoubleSide (2); no mark 0 px changed against the pane hidden (0: its back faces draw nothing); a broken member's mark brightens 4429 px (>= 1000), darkens 0
+  ok   N       smooth (no flat shading on a damaged part): the crack block and GLSL_CRACK write no normal (no normal =, geometryNormal, dFdx / dFdy, faceDirection); aeroGlass flatShading false; a curved pane (12 facets, its own smooth normals) under a light near the eye: steps at facet edges 0 unmarked, 0 with a mark (1946 px marked), against 6 with flatShading forced (the control, >= 6)
+  ok   T.cub   cub: panes drawnPane/pilotWindow/windshield, 1128 points, 55 members near; taxi 0 (0 events, 14.8 s); drop 0 (0 events, 3.9 s); fly0 4 [windshield 1, windshield 1, pilotWindow 1, pilotWindow 1] (84 events, 9.1 s); fly25 4 [windshield 1, pilotWindow 1, pilotWindow 1, drawnPane 1] (48 events, 6.7 s); fly0 again the same
+         reported: noseover 0 (22 events, 6.7 s); drop6 2 [pilotWindow 0.178, pilotWindow 0.169] (19 events, 6.7 s); stump 0 (56 events, 6.1 s)
+  ok   T.jodel jodel: panes pilotWindow/windshield, 1152 points, 35 members near; taxi 0 (0 events, 29.5 s); drop 0 (0 events, 5.9 s); fly0 4 [windshield 1, windshield 1, windshield 1, windshield 1] (62 events, 11.4 s); fly25 1 [pilotWindow 0.265] (35 events, 11.2 s); fly0 again the same
+         reported: noseover 0 (19 events, 14.2 s); drop6 0 (8 events, 9.2 s); stump 0 (7 events, 11.1 s)
+  ok   T.metal metal: panes drawnPane/windshield, 3222 points, 50 members near; taxi 0 (0 events, 31.1 s); drop 0 (0 events, 9.2 s); fly0 4 [windshield 1, windshield 1, drawnPane 1, drawnPane 1] (70 events, 16.8 s); fly25 4 [windshield 1, windshield 0.165, windshield 0.157, drawnPane 0.157] (82 events, 15.0 s); fly0 again the same
+         reported: noseover 0 (1 events, 14.0 s); drop6 0 (9 events, 11.0 s); stump 0 (24 events, 12.8 s)
+DMGGLASS wall: 131 s
+GATE DMGGLASS: PASS
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 fea845d34e974ca7)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan 5d631ec069910e23677e5e86, ignition 5d631ec069910e23677e5e86
+  ok    metal: the certificate under turbofan f9f1967de9429adf8ae78551, ignition f9f1967de9429adf8ae78551
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.4 J, one hash 89d80d17594e1788 under 3 tier sets
+  ok    cub/trunk0/on: 104 broken, 26535 J, one hash 5efbd7e4dbf72ad9 under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13766.6 J, one hash 75e60fbc611b188b under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash e00dd797df7e752e under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash f223d3aeaf5aa2de under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 3016e9419fd969a7 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash d0ff4f2e71eaf0d8 under 3 tier sets
+  ok    jodel/trunk0/on: 137 broken, 12195.2 J, one hash 65b75bda27ee2c21 under 6 tier sets
+  ok    jodel/trunk25/on: 59 broken, 4518.4 J, one hash e6ffc7773017feac under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 27e2b5ae60d69d62 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash f1c77bb852ce4072 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 36b21a93bd707873 under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3559.9 J, one hash d8b91eaa9ab25f6d under 3 tier sets
+  ok    metal/trunk0/on: 117 broken, 39207.7 J, one hash fdd9da0101ecbda6 under 6 tier sets
+  ok    metal/trunk25/on: 35 broken, 19407.9 J, one hash b78581d9f0477133 under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 4835ec96dc73f596 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash d99126a6fc13fd01 under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  ok    the census: 607 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), none stray
+  ok    the parity script in node: the Jodel's centreline 65b75bda27ee2c21 = the library's 65b75bda27ee2c21
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+  FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+  FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+  FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+  FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 4efc4e4c61ecbbf8 (117 broken, 39093.1 J) - node fdd9da0101ecbda6 (117)
+  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 4fb0af25cf692d8e (35 broken, 19407.9 J) - node b78581d9f0477133 (35)
+  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+  FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+  REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  28/47 checks, 1321 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+
+──────── summary ────────
+DMGCERTCOST PASS   375.1 s
+DMGGLASS  PASS   130.9 s
+DMGDETERMINISM FAIL  1321.4 s
+CARDS     PASS     2.1 s
+total           1829.5 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-14T09:39:28Z
