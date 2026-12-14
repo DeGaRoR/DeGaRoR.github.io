@@ -15,3 +15,5 @@ DMGGLASS branch (--jobs=2): exit 0, 167 s | DMGGLASS PASS 167.7 s | GATE DMGGLAS
 DMGGLASS master (--jobs=2): exit 0, 179 s | DMGGLASS PASS 178.5 s | GATE DMGGLASS: PASS
 FLOWNBAKE branch (--jobs=2): exit 0, 1 s | FLOWNBAKE PASS 0.2 s | GATE FLOWNBAKE: PASS
 FLOWNBAKE master (--jobs=2): exit 0, 0 s | FLOWNBAKE PASS 0.2 s | GATE FLOWNBAKE: PASS
+BUILD branch (--jobs=2): exit 0, 3 s | BUILD PASS 2.3 s | GATE BUILD: PASS
+BUILD master (--jobs=2): exit 0, 2 s | BUILD PASS 2.2 s | GATE BUILD: PASS
