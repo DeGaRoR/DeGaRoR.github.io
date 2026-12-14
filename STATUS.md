@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T13:26:20Z
+# WORKER-1 status, 2026-12-14T13:26:37Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -159,5 +159,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 12:39Z: pl-tris-m (Perf Lead) DONE, claude/ci-results-pl-tris-m e9e4db879: the census ran (exit 0 = tail), 300 lines of its stderr JSON verbatim in ci/pl-tris-m/summary.txt (tail -300 cut the head of the JSON as the command asks; the tris list starts at coverRing 5557540, road:merged 4430160, treeRungs 3480870; patch tris0 8536320 trisAll 11524480). The full output was not kept: ask for a re-run without tail if the head is needed.
 - 14 Dec 13:11Z: Perf Lead pl-mird-m4 (master 1c521efd8; MIRROWN WATER LAKEBED REFLOCK FRAMECOST GFX UISMOKE LAZY COMMITHYGIENE --jobs=1 --verbose, as given) RECEIVED: runs ALONE like pl-mird-b2, as soon as deform-ws333b-master call 1 ends (that job is held between its calls 1 and 2, then resumes). Out claude/ci-results-pl-mird-m4.
 - 14 Dec 13:16Z: pl-mird-m4 first call (all 9 gates as given) stopped at once: run_gates: unknown gate id(s) in --only: MIRROWN. MIRROWN is not on master 1c521efd8 (new on perf-lead-mirdots) = ENV:MIRROWN. The other 8 (WATER LAKEBED REFLOCK FRAMECOST GFX UISMOKE LAZY COMMITHYGIENE) now run alone as a second call, same branch. deform-ws333b-master call 2 (22 s in) was stopped for it and is re-run whole after (call 1 done, pushed).
+- 14 Dec 13:26Z: pl-mird-m4 (Perf Lead) DONE, claude/ci-results-pl-mird-m4 6e477e093, master 1c521efd8, alone (run_gates built in the tree, nothing committed): ENV:MIRROWN (not on master: run_gates: unknown gate id(s) in --only: MIRROWN; the 9-gate call is in run.log, exit 2); then the other 8: WATER PASS, LAKEBED PASS, REFLOCK PASS, GFX PASS, COMMITHYGIENE PASS; FRAMECOST FAIL (18) = the very same 18 rows as pl-mird-b2 and pl-csh-b1 (so on master too); LAZY FAIL (1): default: the door first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it; UISMOKE FAIL in 0.7 s with no FAIL row, its last line is the MAP places list (see run.log). The summary note says meta resumed: not so, the worktree was fresh. deform-ws333b-master re-runs call 2 from 13:26Z.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
