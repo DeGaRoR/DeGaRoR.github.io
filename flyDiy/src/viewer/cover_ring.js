@@ -106,24 +106,6 @@ var COVER_RING = (() => {
   // A rock is then kept by its cluster AND its rockiness - never more than classic's own throw (each draw keeps or drops one rock).
   const ROCKY_CODE = { 5: 1, 6: 1, 11: 0.9, 12: 1, 9: 0.45, 2: 0.4, 7: 0.3, 8: 0.22, 13: 0.22, 14: 0.25, 4: 0.18, 3: 0.06, 1: 0, 0: 0, 10: 0 };
   const rockyOf = cd => (cd in ROCKY_CODE ? ROCKY_CODE[cd] : 0.2);
-  const rockScoreGrid = (x0, z0, C) => {
-    const L = 8, n = Math.round(C / L) + 1, g = new Float32Array(n * n), H = world.terrainH, codeAt = ctx.codeAt;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const x = x0 + i * L, z = z0 + j * L, y0 = H(x, z), hx1 = H(x + 8, z), hx0 = H(x - 8, z), hz1 = H(x, z + 8), hz0 = H(x, z - 8);
-      const gx = (hx1 - hx0) / 16, gz = (hz1 - hz0) / 16, sl = Math.hypot(gx, gz), lap = (hx1 + hx0 + hz1 + hz0) / 4 - y0;
-      let v = Math.max(0.55 * smooth(0.18, 0.7, sl), 0.45 * smooth(0.05, 0.6, -lap));
-      if (codeAt) {
-        v = Math.max(v, rockyOf(codeAt(x, z, 0.5)));
-        let near = 0; for (let a = 0; a < 4; a++) { const c2 = codeAt(x + 16 * Math.cos(a * 1.5708 + 0.785), z + 16 * Math.sin(a * 1.5708 + 0.785), 0.5); if (c2 === 12 || c2 === 6) near++; }
-        v = Math.max(v, 0.2 * near);
-        if (sl > 0.05) { const ux = gx / sl, uz = gz / sl;   // uphill
-          for (const d of [12, 20, 28]) { const ux2 = x + ux * d, uz2 = z + uz * d, cu = codeAt(ux2, uz2, 0.5);
-            const su = Math.hypot(H(ux2 + 4, uz2) - H(ux2 - 4, uz2), H(ux2, uz2 + 4) - H(ux2, uz2 - 4)) / 8;
-            if (cu === 12 || su > 0.7) { v = Math.max(v, 0.9 - 0.012 * d); break; } } }
-      }
-      g[j * n + i] = Math.min(1, v); }
-    return (x, z) => { const fx = Math.max(0, Math.min(n - 1.001, (x - x0) / L)), fz = Math.max(0, Math.min(n - 1.001, (z - z0) / L)), i = fx | 0, j = fz | 0, tx = fx - i, tz = fz - j;
-      return (g[j * n + i] * (1 - tx) + g[j * n + i + 1] * tx) * (1 - tz) + (g[(j + 1) * n + i] * (1 - tx) + g[(j + 1) * n + i + 1] * tx) * tz; }; };
   const hsh = (ix, iz) => { let h = (ix * 374761393 + iz * 668265263 + 1013904223) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const rng = seed => { let s = seed >>> 0 || 1; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
   const mix32 = h => { h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0; };   // (WS-139: a rock's own seed)
@@ -902,6 +884,25 @@ var COVER_RING = (() => {
       }
       return !!(K.paved && K.paved(x, z, R));
     }
+    // SCATTER-2's rockiness lattice (ROCKY_CODE above): here, where the ring's world and ctx are
+      const rockScoreGrid = (x0, z0, C) => {
+        const L = 8, n = Math.round(C / L) + 1, g = new Float32Array(n * n), H = world.terrainH, codeAt = ctx.codeAt;
+        for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+          const x = x0 + i * L, z = z0 + j * L, y0 = H(x, z), hx1 = H(x + 8, z), hx0 = H(x - 8, z), hz1 = H(x, z + 8), hz0 = H(x, z - 8);
+          const gx = (hx1 - hx0) / 16, gz = (hz1 - hz0) / 16, sl = Math.hypot(gx, gz), lap = (hx1 + hx0 + hz1 + hz0) / 4 - y0;
+          let v = Math.max(0.55 * smooth(0.18, 0.7, sl), 0.45 * smooth(0.05, 0.6, -lap));
+          if (codeAt) {
+            v = Math.max(v, rockyOf(codeAt(x, z, 0.5)));
+            let near = 0; for (let a = 0; a < 4; a++) { const c2 = codeAt(x + 16 * Math.cos(a * 1.5708 + 0.785), z + 16 * Math.sin(a * 1.5708 + 0.785), 0.5); if (c2 === 12 || c2 === 6) near++; }
+            v = Math.max(v, 0.2 * near);
+            if (sl > 0.05) { const ux = gx / sl, uz = gz / sl;   // uphill
+              for (const d of [12, 20, 28]) { const ux2 = x + ux * d, uz2 = z + uz * d, cu = codeAt(ux2, uz2, 0.5);
+                const su = Math.hypot(H(ux2 + 4, uz2) - H(ux2 - 4, uz2), H(ux2, uz2 + 4) - H(ux2, uz2 - 4)) / 8;
+                if (cu === 12 || su > 0.7) { v = Math.max(v, 0.9 - 0.012 * d); break; } } }
+          }
+          g[j * n + i] = Math.min(1, v); }
+        return (x, z) => { const fx = Math.max(0, Math.min(n - 1.001, (x - x0) / L)), fz = Math.max(0, Math.min(n - 1.001, (z - z0) / L)), i = fx | 0, j = fz | 0, tx = fx - i, tz = fz - j;
+          return (g[j * n + i] * (1 - tx) + g[j * n + i + 1] * tx) * (1 - tz) + (g[(j + 1) * n + i] * (1 - tx) + g[(j + 1) * n + i + 1] * tx) * tz; }; };
     function placeRocks(c, row, F, G, centreMix, cx, cz, C, emit, K) {
       const place = c.place || {};
       const P = protosOf(c); if (!P.length) return 0;
