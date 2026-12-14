@@ -8,6 +8,7 @@ PAVEMENT PASS
 PAVEXACT PASS
 PREMISES PASS
 ROADLOD PASS
+STRIPINC PASS
 STRIPWORKER PASS
 TERRAINMATCH FAIL  FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
     FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
