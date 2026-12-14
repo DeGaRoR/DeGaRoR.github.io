@@ -3,3 +3,5 @@ LIGHT branch (--jobs=2): exit 0, 8 s | LIGHT PASS 8.6 s | GATE LIGHT: PASS
 LIGHT master (--jobs=2): exit 0, 8 s | LIGHT PASS 8.1 s | GATE LIGHT: PASS
 PROGRAMS branch (--jobs=2): exit 0, 6 s | PROGRAMS PASS 5.6 s | GATE PROGRAMS: PASS
 PROGRAMS master (--jobs=2): exit 0, 5 s | PROGRAMS PASS 5.1 s | GATE PROGRAMS: PASS
+SHADOWSKY branch (--jobs=2): exit 0, 0 s | SHADOWSKY PASS 0.2 s | GATE SHADOWSKY: PASS
+SHADOWSKY master (--jobs=2): exit 0, 0 s | SHADOWSKY PASS 0.2 s | GATE SHADOWSKY: PASS
