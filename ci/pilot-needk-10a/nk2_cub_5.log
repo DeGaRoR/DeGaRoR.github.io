@@ -1,0 +1,3 @@
+cub mass 477 twRef undefined
+{"tag":"nk2","plane":"cub","case":"8/250/w2/-0.25/-1/0","mass":477,"roll":{"t":"2","ahead":440},"toVr":114,"lift":{"t":"13","left":326},"end":"LIFTOFF","t":13,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":null,"margin":null,"need":null,"needN":0,"verdicts":"","rej":[],"ph":"0 HOLD > 2 ROLL > 13 LIFTOFF"}
+exit 0

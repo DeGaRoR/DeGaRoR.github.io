@@ -1,0 +1,3 @@
+cub mass 477 twRef undefined
+{"tag":"nk2","plane":"cub","case":"0/0/w12/0/-1/0","mass":477,"roll":{"t":"89","ahead":317},"toVr":95,"lift":{"t":"102","left":196},"end":"LIFTOFF","t":102,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":146,"margin":1.54,"need":{"s":-75,"grade":-0.0061,"run":146,"a0":1.35,"a":1.35,"old":false,"oldRun":154,"stopAsked":true,"stop":110,"res":80,"gs":16.2},"needN":62,"verdicts":"pivot,backtrack,committed-takeoff","rej":[],"ph":"0 TAXI > 68 LINEUP > 87 STOP > 87 HOLD > 89 ROLL > 102 LIFTOFF"}
+exit 0
