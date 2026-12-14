@@ -867,7 +867,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     // it) - and within its kind's reach on the scenery row (full: every row to propFar, as before; lean / low: PV.sizeK x the kind's
     // size). Written again when the eye moves PV.move m or turns PV.turn rad, or the reach changes (setPropK). o.camera() gives the
     // camera; without one (a rig, a gate), every row as before. ?propview=0: every row, as before (the A/B)
-    const PV = { on: !(typeof location !== 'undefined' && /[?&]propview=0\b/.test(location.search || '')), keep: 60, margin: 0.12, move: 6, turn: 0.05, sizeK: Infinity, rewrites: 0, culled: 0 };
+    const PV = { on: !(typeof location !== 'undefined' && /[?&]propview=0\b/.test(location.search || '')), keep: 60, margin: 0.12, move: 6, turn: 0.05, sizeK: Infinity, rewrites: 0, culled: 0, ms: 0, msMax: 0, msSum: 0, bytes: 0, bytesMax: 0, bytesSum: 0 };   // (A0 14 Dec: a rewrite's cost - main-thread ms and the instance bytes it uploads, last / max / sum)
     const pvFr = new THREE.Frustum(), pvM = new THREE.Matrix4(), pvS = new THREE.Sphere(), pvEye = new THREE.Vector3(), pvDir = new THREE.Vector3(), pvLastE = new THREE.Vector3(1e9, 0, 0), pvLastD = new THREE.Vector3();
     const keyR = new Float32Array(city.keys.length).fill(-1);
     // a kind's size: its meshes' largest bounding sphere (once a kind; 1 m while its asset loads - read again then)
@@ -1042,7 +1042,9 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
         if (pvEye.distanceToSquared(pvLastE) > PV.move * PV.move || pvDir.angleTo(pvLastD) > PV.turn) { pvLastE.copy(pvEye); pvLastD.copy(pvDir);
           pvM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); pvFr.setFromProjectionMatrix(pvM); propDirty = true; } } }
       if (nearDirty) nearRebuild();
-      if (propDirty) { PV.culled = 0; PV.rewrites++; propRebuild(); }
+      if (propDirty) { PV.culled = 0; PV.rewrites++; const t1 = now(); propRebuild(); const dt = now() - t1;
+        let b = 0; PT.each(im => { b += im.count * 64; });   // (propRebuild flags every non-empty part for upload: its count x a 4x4 float matrix)
+        PV.ms = dt; PV.msMax = Math.max(PV.msMax, dt); PV.msSum += dt; PV.bytes = b; PV.bytesMax = Math.max(PV.bytesMax, b); PV.bytesSum += b; }
       if (lotDirty) lotRebuild();
       if (nIds) { K.tickSome(eye, ids, 0, nIds); ST.visits += K.stats.visits; }
       // shadows near only: the kit's batches cast while a near cell is within castFar (the depth pass culls each caster past it)
