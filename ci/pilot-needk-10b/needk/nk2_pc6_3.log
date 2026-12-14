@@ -1,0 +1,3 @@
+pc6 mass 1692 twRef undefined
+{"tag":"nk2","plane":"pc6","case":"0/0/w13/0/1/0","mass":1691,"roll":{"t":"81","ahead":330},"toVr":64,"lift":{"t":"89","left":234},"end":"LIFTOFF","t":89,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":95,"margin":1.48,"need":{"s":-64,"grade":0.0003,"run":95,"a0":4.36,"a":4.36,"old":false,"oldRun":117,"stopAsked":true,"stop":214,"res":80,"gs":23.5},"needN":66,"verdicts":"pivot,backtrack,committed-takeoff","rej":[],"ph":"0 TAXI > 57 LINEUP > 78 STOP > 79 HOLD > 81 ROLL > 89 LIFTOFF"}
+exit 0

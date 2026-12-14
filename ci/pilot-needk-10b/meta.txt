@@ -1,0 +1,10 @@
+job: pilot-needk-10b
+ref: d2e553147d62a943e6ad5dff015d1560aca94edf
+sha: d2e553147d62a943e6ad5dff015d1560aca94edf
+start: 2026-12-14T07:06:44Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  mkdir -p /workspace/wt/ci/pilot-needk-10b/needk && /tmp/claude-0/s/227682572163/scratchpad/cap.sh 5400 'OUT=/workspace/wt/ci/pilot-needk-10b/needk PLANES=jodel_mtow,pc6,pc6_mtow CASEF=_scratch_needk4_long.json FCAP=2400 bash flyDiy/tools/_scratch_needk4.sh'; rm -rf /workspace/wt/ci/pilot-needk-10b/needk/cores; ls /workspace/wt/ci/pilot-needk-10b/needk; for f in /workspace/wt/ci/pilot-needk-10b/needk/*.log; do echo "$(basename $f): $(grep -c '^{' $f) JSON lines, $(grep -m1 -oE '^exit [0-9]+' $f)"; done
+end: 2026-12-14T08:26:51Z

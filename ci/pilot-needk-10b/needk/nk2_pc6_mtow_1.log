@@ -1,0 +1,4 @@
+MTOW load: empty 1692 kg, loaded 2247 kg, MTOW 2252 (seats filled 40/40 asked, baggage 36, freight no bay)
+pc6_mtow mass 2247 twRef undefined
+{"tag":"nk2","plane":"pc6_mtow","case":"0/0/w12/0/-1/0","mass":2245,"roll":{"t":"87","ahead":318},"toVr":117,"lift":{"t":"98","left":150},"end":"LIFTOFF","t":98,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":183,"margin":1.56,"need":{"s":-55,"grade":-0.0054,"run":183,"a0":3.02,"a":3.02,"old":false,"oldRun":225,"stopAsked":false,"stop":289,"res":80,"gs":27.1},"needN":62,"verdicts":"pivot,backtrack,committed-takeoff","rej":[],"ph":"0 TAXI > 65 LINEUP > 85 STOP > 85 HOLD > 87 ROLL > 98 LIFTOFF"}
+exit 0

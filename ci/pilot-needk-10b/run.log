@@ -1,0 +1,75 @@
+===== CMD 1/1 2026-12-14T07:06:44Z: mkdir -p /workspace/wt/ci/pilot-needk-10b/needk && /tmp/claude-0/s/227682572163/scratchpad/cap.sh 5400 'OUT=/workspace/wt/ci/pilot-needk-10b/needk PLANES=jodel_mtow,pc6,pc6_mtow CASEF=_scratch_needk4_long.json FCAP=2400 bash flyDiy/tools/_scratch_needk4.sh'; rm -rf /workspace/wt/ci/pilot-needk-10b/needk/cores; ls /workspace/wt/ci/pilot-needk-10b/needk; for f in /workspace/wt/ci/pilot-needk-10b/needk/*.log; do echo "$(basename $f): $(grep -c '^{' $f) JSON lines, $(grep -m1 -oE '^exit [0-9]+' $f)"; done
+DONE
+m173_jodel_mtow_0.log
+m173_jodel_mtow_1.log
+m173_jodel_mtow_2.log
+m173_jodel_mtow_3.log
+m173_jodel_mtow_4.log
+m173_jodel_mtow_5.log
+m173_pc6_0.log
+m173_pc6_1.log
+m173_pc6_2.log
+m173_pc6_3.log
+m173_pc6_4.log
+m173_pc6_5.log
+m173_pc6_mtow_0.log
+m173_pc6_mtow_1.log
+m173_pc6_mtow_2.log
+m173_pc6_mtow_3.log
+m173_pc6_mtow_4.log
+m173_pc6_mtow_5.log
+nk2_jodel_mtow_0.log
+nk2_jodel_mtow_1.log
+nk2_jodel_mtow_2.log
+nk2_jodel_mtow_3.log
+nk2_jodel_mtow_4.log
+nk2_jodel_mtow_5.log
+nk2_pc6_0.log
+nk2_pc6_1.log
+nk2_pc6_2.log
+nk2_pc6_3.log
+nk2_pc6_4.log
+nk2_pc6_5.log
+nk2_pc6_mtow_0.log
+nk2_pc6_mtow_1.log
+nk2_pc6_mtow_2.log
+nk2_pc6_mtow_3.log
+nk2_pc6_mtow_4.log
+nk2_pc6_mtow_5.log
+m173_jodel_mtow_0.log: 1 JSON lines, exit 0
+m173_jodel_mtow_1.log: 1 JSON lines, exit 0
+m173_jodel_mtow_2.log: 1 JSON lines, exit 0
+m173_jodel_mtow_3.log: 1 JSON lines, exit 0
+m173_jodel_mtow_4.log: 1 JSON lines, exit 0
+m173_jodel_mtow_5.log: 1 JSON lines, exit 0
+m173_pc6_0.log: 1 JSON lines, exit 0
+m173_pc6_1.log: 1 JSON lines, exit 0
+m173_pc6_2.log: 1 JSON lines, exit 0
+m173_pc6_3.log: 1 JSON lines, exit 0
+m173_pc6_4.log: 1 JSON lines, exit 0
+m173_pc6_5.log: 1 JSON lines, exit 0
+m173_pc6_mtow_0.log: 1 JSON lines, exit 0
+m173_pc6_mtow_1.log: 1 JSON lines, exit 0
+m173_pc6_mtow_2.log: 1 JSON lines, exit 0
+m173_pc6_mtow_3.log: 1 JSON lines, exit 0
+m173_pc6_mtow_4.log: 1 JSON lines, exit 0
+m173_pc6_mtow_5.log: 1 JSON lines, exit 0
+nk2_jodel_mtow_0.log: 1 JSON lines, exit 0
+nk2_jodel_mtow_1.log: 1 JSON lines, exit 0
+nk2_jodel_mtow_2.log: 1 JSON lines, exit 0
+nk2_jodel_mtow_3.log: 1 JSON lines, exit 0
+nk2_jodel_mtow_4.log: 1 JSON lines, exit 0
+nk2_jodel_mtow_5.log: 1 JSON lines, exit 0
+nk2_pc6_0.log: 1 JSON lines, exit 0
+nk2_pc6_1.log: 1 JSON lines, exit 0
+nk2_pc6_2.log: 1 JSON lines, exit 0
+nk2_pc6_3.log: 1 JSON lines, exit 0
+nk2_pc6_4.log: 1 JSON lines, exit 0
+nk2_pc6_5.log: 1 JSON lines, exit 0
+nk2_pc6_mtow_0.log: 1 JSON lines, exit 0
+nk2_pc6_mtow_1.log: 1 JSON lines, exit 0
+nk2_pc6_mtow_2.log: 1 JSON lines, exit 0
+nk2_pc6_mtow_3.log: 1 JSON lines, exit 0
+nk2_pc6_mtow_4.log: 1 JSON lines, exit 0
+nk2_pc6_mtow_5.log: 1 JSON lines, exit 0
+===== EXIT 0 2026-12-14T08:26:51Z

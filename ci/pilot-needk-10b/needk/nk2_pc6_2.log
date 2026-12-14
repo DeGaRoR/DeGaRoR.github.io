@@ -1,0 +1,3 @@
+pc6 mass 1692 twRef undefined
+{"tag":"nk2","plane":"pc6","case":"8/250/w12/0/1/0","mass":1691,"roll":{"t":"117","ahead":248},"toVr":52,"lift":{"t":"123","left":169},"end":"LIFTOFF","t":123,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":null,"margin":null,"need":null,"needN":0,"verdicts":"backtrack,pivot,committed-takeoff","rej":[],"ph":"0 LINEUP > 114 STOP > 115 HOLD > 117 ROLL > 123 LIFTOFF"}
+exit 0
