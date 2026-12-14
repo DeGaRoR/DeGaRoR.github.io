@@ -853,6 +853,22 @@ function exclRing() {
     ok(!gf.includes('covGrass') && ['covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
        '18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks\' ring and the rock map follow the rocks\' row');
   } catch (e) { ok(false, '18b sliders run', (e && e.message || String(e)).slice(0, 200)); } }
+// 18e. FOREST-HEART (WS-341 study, the user 14 Dec): a forest east of x = 60 m (ctx.edgeD = x - 60, + inside): heartK 0.2 keeps ~a fifth
+// of the plants (shrubs and cover) deeper than 35 m inside (x > 100), every one outside the forest (x < 55); the rocks and the sticks the same
+// everywhere; back to 1 (the default) the planting is exactly today's
+{ try {
+    const H = ring(false, false, { edgeD: (x, z) => x - 60 });
+    const tally = () => { const o = { deep: 0, out: 0, rocks: 0, sticks: 0 }; const M4 = new H.THREE.Matrix4(), P = new H.THREE.Vector3();
+      H.CR.root.traverse(m => { if (!m.isInstancedMesh) return; const k = m.userData.n === undefined ? m.count : m.userData.n, kind = m.userData.coverKind;
+        if (kind === 'rock') { o.rocks += k; return; } if (kind === 'debris') { o.sticks += k; return; }
+        for (let i = 0; i < k; i++) { m.getMatrixAt(i, M4); P.setFromMatrixPosition(M4); if (P.x > 100) o.deep++; else if (P.x < 55) o.out++; } });
+      return o; };
+    const re = o => { H.CR.set(o); for (let i = 0; i < 6; i++) H.CR.update(); return tally(); };
+    const d0 = H.CR.get().heartK, a = tally(), b = re({ heartK: 0.2 }), c = re({ heartK: 1 }), k = b.deep / Math.max(1, a.deep);
+    ok(d0 === 1 && a.deep > 50 && a.out > 50 && k > 0.12 && k < 0.3 && b.out === a.out && b.rocks === a.rocks && b.sticks === a.sticks && JSON.stringify(c) === JSON.stringify(a),
+       '18e FOREST-HEART: heartK 0.2 keeps ~a fifth of the plants deep in the forest, all of them outside; the rocks and sticks the same; 1 (the default) is today exactly',
+       'default ' + d0 + '; deep ' + a.deep + ' -> ' + b.deep + ' (x' + k.toFixed(2) + ') -> ' + c.deep + '; outside ' + a.out + ' -> ' + b.out + '; rocks ' + a.rocks + ' -> ' + b.rocks + ', sticks ' + a.sticks + ' -> ' + b.sticks);
+  } catch (e) { ok(false, '18e FOREST-HEART runs', (e && e.message || String(e)).slice(0, 200)); } }
 // 18d. DEBRIS-NEW (debris-1): the fallen wood by the trees - a forest east of x = 60 m (ctx.edgeD, + inside): the forest keeps every piece,
 // the open ground 45 m and more outside keeps ~0.1 of them and smaller; the rock map's plan reads the same rule; without the edge field it is inert
 { try {
