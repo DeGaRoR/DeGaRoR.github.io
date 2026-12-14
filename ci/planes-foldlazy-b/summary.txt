@@ -1,11 +1,29 @@
-FRAMECOST NO VERDICT (no GATE line in log: still running)
+FRAMECOST FAIL (GATE FRAMECOST: FAIL (18))
+    FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FAIL cessna taxi/tris.main rose 22040785 -> 25387990 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 DMGUPLOAD PASS
 DMGINST PASS
-ROLLANIM NO VERDICT (no GATE line in log: still running)
-PARKED NO VERDICT (no GATE line in log: still running)
+ROLLANIM PASS
+PARKED PASS
 TAXICLEAR FAIL (GATE TAXICLEAR: FAIL (2); GATE TAXICLEAR: FAIL (1))
     FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
     FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
     FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
 DEFAULT PASS
-NEWPLANE NO VERDICT (no GATE line in log: still running)
+NEWPLANE PASS
