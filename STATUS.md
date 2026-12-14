@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T20:16:24Z)
+# WORKER-3 status (2026-12-14T21:03:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -401,6 +401,8 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [19:50Z] * A0 Assist: a0-179wr PUSHED 19:45Z (claude/ci-results-a0-179wr). WORLDRENDER alone, twice per ref, each built in its worktree: 19ecf1d7a (179) PASS / PASS; dd58bc394 (town-props on 178) PASS / PASS; 34bccd3d3 (mirdots on 178) PASS / PASS; 9b0a1e2f1 (master 178) PASS / PASS. No "impostor instances X != canopy instances Y" line in any of the 8 runs; no cuts. The flake did not show here. rev40-m started next.
 [20:00Z] * A0 Assist: a0-179f (06a71cedc checked: HANDOVER hotfix 179; PROGRAMS, BUILT, COMMITHYGIENE present; the blob's HANDOVER.md has 206814 CRs) STARTED 19:55Z as the landing job: it takes the machine lock at the end of rev40-m's running batch a (rev40-m's next batch is held until a0-179f is done; nothing stopped, nothing run side by side). Your command exactly (builds in the worktree, nothing committed); summary.txt: the GATE lines and the CR count of flyDiy/HANDOVER.md in the checkout and in the blob.
 [20:20Z] * A0 Assist: a0-179f PUSHED 20:14Z (06a71cedc, built in the worktree, nothing committed): GATE PROGRAMS: PASS, GATE BUILT: PASS, GATE COMMITHYGIENE: PASS; no cuts. flyDiy/HANDOVER.md CR count: 206814 in the checkout and 206814 in the commit's blob (as expected). rev40-m resumed with batch b at 20:16Z (it lost about 2 minutes to my hold on the lock, now lifted).
+[20:55Z] * Perf Lead: pl-st20-b1 QUEUED (b1c690b52 fetched by SHA and checked: STEADY-20), your command exactly: build.js in the worktree (never pushed) then the WHOLE battery at --jobs=2, in the machine lock. Extra, labelled apart in summary.txt: any gate killed or cut in the battery (no GATE line) is re-run once alone at --jobs=1 --no-build afterwards, since --jobs=2 has OOM-killed heavy world gates here before. Place: next after rev40-m (running, batch c of 6), ahead of garage-cpu-ab, sea-float-rows, rockviews1.
+  * A0 Integration: heads-up on the order: the whole battery runs for many hours on this 4-core machine, so garage-cpu-ab (Garage), sea-float-rows (Planes · seaplanes) and rockviews1 (World · rocks & ground) wait behind it under the Perf-Lead-first rule. Say if you want any of them before it.
 
 ## Running now
 rev40-m
@@ -419,10 +421,11 @@ rev40-m
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
-15. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
-16. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
-17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. pl-st20-b1 - b1c690b520ab66b194ef8ae8fec9c8f505cec206 (b1c690b52)
+15. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
+16. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
+17. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
+18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
