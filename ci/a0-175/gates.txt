@@ -35,3 +35,5 @@ TREECRASH shard 0/3 branch: exit 0, 707 s | GATE TREECRASH: PASS | SHARD 0/3: 8 
 TREECRASH shard 1/3 branch: exit 1, 454 s | GATE TREECRASH: FAIL | SHARD 1/3: 8 of 24 heavy jobs
   alone: no running node or chrome for 20 s (waited 20 s) before TREECRASH shard 2/3 branch 05:51:13
 TREECRASH shard 2/3 branch: exit 1, 918 s | GATE TREECRASH: FAIL | SHARD 2/3: 8 of 24 heavy jobs
+  alone: no running node or chrome for 20 s (waited 20 s) before TREECRASH shard 0/3 master 06:06:54
+TREECRASH shard 0/3 master: exit 0, 602 s | GATE TREECRASH: PASS | SHARD 0/3: 8 of 24 heavy jobs
