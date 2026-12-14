@@ -758,3 +758,36 @@ BUILT     PASS     2.6 s
 total            591.3 s
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T22:41:22Z
+=== CMD 2026-12-14T22:41:22Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (STRIPWORKER): cd flyDiy && node tools/run_gates.js --only=STRIPWORKER"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=STRIPWORKER) 2>&1 | tee $W/ci/a0-180/m_STRIPWORKER.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
+alone: no running node or chrome for 20 s (waited 20 s) 22:41:42
+side m (STRIPWORKER): cd flyDiy && node tools/run_gates.js --only=STRIPWORKER
+tools/flight_core.js (5192.1 KB), index.html (20838.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 76405f6f27e9 (491 named inputs), 2605 ms
+[run_gates] 0/1 jobs done · running STRIPWORKER 30 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 60 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 90 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 120 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 150 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 180 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 210 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 240 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 270 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 300 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 330 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 360 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 390 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 420 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 450 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 480 s
+[run_gates] 0/1 jobs done · running STRIPWORKER 510 s
+=== STRIPWORKER ===
+7c. the far strips set full (from auto): 26 of 26 on their refined vertices, 0 still coarse (1 world ticks, 21 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+
+──────── summary ────────
+STRIPWORKER PASS   532.2 s
+total            532.2 s
+wall             532.2 s  (jobs 4)
+
+BATTERY: PASS
