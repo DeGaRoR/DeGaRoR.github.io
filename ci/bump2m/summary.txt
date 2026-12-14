@@ -20,3 +20,5 @@ every FAIL line:
     FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
   GATE TERRAINMATCH: FAIL
   TERRAINMATCH FAIL   446.7 s
+
+worker-2 note: every TERRAINMATCH FAIL line here is word for word the same as in bump2 (83d81cf60) — the sorted FAIL lines diff empty (diff_vs_bump2.txt, 0 lines). So bump2's TERRAINMATCH red is master's.
