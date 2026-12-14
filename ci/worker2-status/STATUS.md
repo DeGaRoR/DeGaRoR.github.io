@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-14 16:04Z
+# WORKER-2 status, 2026-12-14 16:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-ws335-c-m**, started 13:23Z
+- **parked-rerun**, started 16:09Z
+- **bump1**, started 16:09Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -56,10 +57,10 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 - deform-bundle-browser-master DONE 09:39Z (6e0c0643f): the same verdicts as the bundle side: DMGCERTCOST PASS, DMGGLASS PASS, CARDS PASS, DMGDETERMINISM FAIL (1321.4 s, 19 rows: 18 cases + the Math row, same Math counts); compare_with_bundle.txt (658d10e32)
 - pl-csh-m1 DONE 09:45Z (Perf Lead, 6e0c0643f): COMMITHYGIENE PASS; FRAMECOST FAIL (18) in 354.7 s: taxi tris.main (cub, cessna) and the garage boot counters (firstFrame / landing / restore); 09a7beae9
 - planes-ws335-c-b DONE 13:23Z (3a70c35f4, 58 gates, 3 h 11 min): 14 FAIL: TAKEOFF, TAXICLEAR, UNIFY, SLOPE, TOW, STANCE, ROLLANIM, FRAMES, DESIGNCHECK, DESIGNSIM, ARCHETYPES, HITBOX, WINGFLEX, ENGCONFIG; the rest PASS; no ETIMEDOUT; b17fcc56a
-QUEUE ORDER (13:24Z): [running] planes-ws335-c-m (1c521efd8 master): the same 57 gates, no STANCE [OOM at 13:49:41Z killed its PARKED (7.8 GB) beside props2 census: PARKED = ENV, re-run alone after it (parked.sh, wt-b2)]
+DONE 16:09Z planes-ws335-c-m (3d9262309) (1c521efd8 master): the same 57 gates, no STANCE [OOM at 13:49:41Z killed its PARKED (7.8 GB) beside props2 census: PARKED = ENV, re-run alone after it (parked.sh, wt-b2)]; compare with c-b: branch-only reds HITBOX (jodel spec shape cost) and ROLLANIM (G1115 64.1 B/frame vs bound 64); all other reds the same rows on both
   (pl-mird-m2 DROPPED at Perf Lead's ask: wrong SHA)
-  then pl-mird-m3 (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
-  then bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
+NO VERDICT 16:09Z pl-mird-m3 (ccb262f47): run_gates refused the list, MIRROWN is not a gate at 1c521efd8 (it comes with f08e1053a, not on master); waiting for a ref or a list from Perf Lead — (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
+QUEUE ORDER (16:10Z): [running since 16:09Z] bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
   then pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
   then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
   then pl-rvp-1 (Perf Lead): build (in the cmd, uncommitted), then FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose on bbb8addd6
@@ -75,26 +76,25 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-mird-m2 | 1c521efd8 |
-| 2 | pl-mird-m3 | 1c521efd8 |
-| 3 | bump1 | 9aa422d9d |
-| 4 | pl-tris-s | 9d0b8bbeb |
-| 5 | pl-mird-m5 | 1c521efd8 |
-| 6 | pl-rvp-1 | bbb8addd6 |
+| 1 | pl-tris-s | 9d0b8bbeb |
+| 2 | pl-mird-m5 | 1c521efd8 |
+| 3 | pl-rvp-1 | bbb8addd6 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-mird-m3 | 16:09 | end | MIRROWN NO VERDICT  unknown gate id |
 | props4 | 16:04 | end | props4 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, one at a time; A first, as asked):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 362 s, OOM kills during it: 0; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 373 s, OOM kills during it: 0; PART 4 |
 | props3-part5 | 15:08 | dropped |  |
 | props3 | 15:34 | end | props3 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, one at a time):; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 409 s, OOM kills during it: 0; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 414 s, OOM kills during it: 0; census p_G (cub, FRAMECOS |
 | props1 at PART 3 | 13:51 | stopped |  |
+| planes-ws335-c-m | 16:09 | end |  |
 | props2 | 13:52 | end | NOTE: props1 (526ce9bc7) had started when props2 arrived; per World's message props2's parts 2-4 are skipped. Run here: PART 1 (build) and PART 3b (the rewrite-cost probe, new in 056eee3ec).; PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 3b the rewrite cost: FRAMECOST_QUERY='town=1' FRAMECOST_PROBE=tools/_propview_probe.js census cub --frames 4: exit 0, 445 s, OOM kills during it: 1 |
 | props1 | 15:00 | end | PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub):; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 410 s, OOM kills during it: 0; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 403 s, OOM kills during it: 0; census p_F (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1', FRAMECOST_GFX='{"scenery": |
 | town2 | 12:42 | end | case A: FRAMECOST_QUERY='town=1': exit 0, 377 s (cgroup at start 2967 MiB; OOM kills during it: 0); case E: FRAMECOST_QUERY='town=1&townkit=0': exit 0, 486 s (cgroup at start 2179 MiB; OOM kills during it: 0); NOTE (WORKER-2): in case E the metlakatla view has NO draws.shadow / tris.shadow key at all (shadows are "full" in both runs; the taxi view of E does have a shadow pass: 105 draws, 8182432.5 tris). So in this run E's Metlakatla frames drew no shadow pass. In town1 on 1c521efd8, the same case E had draws.shadow 249.5. The stand view has no shadow key in either case.; All views (draws.main |
 | town1 | 12:21 | end | case A: FRAMECOST_QUERY='town=1': exit 0, 440 s (cgroup at start 1842 MiB; OOM kills during it: 0); case B: FRAMECOST_QUERY='town=1&lotnear=0': exit 0, 402 s (cgroup at start 2082 MiB; OOM kills during it: 0); case C: FRAMECOST_QUERY='town=1&lotnear=1': exit 0, 381 s (cgroup at start 2298 MiB; OOM kills during it: 0); case D: FRAMECOST_QUERY='town=1&kitshadow=0': exit 0, 379 s (cgroup at start 2365 MiB; OOM kills during it: 0); case E: FRAMECOST_QUERY='town=1&townkit=0': exit 0, 439 s (cgroup at start 2590 MiB; OOM kills during it: 0); case F: FRAMECOST_QUERY='town=1' FRAMECOST_GFX='{"scenery" |
 | pl-mird-m2 | 11:08 | dropped |  |
-| planes-ws335-c-b | 13:23 | end | AIDS PASS; ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; BATTPLACE PASS; BUGBATCH PASS; COOL PASS; DASH PASS; DEFAULT PASS; DESIGN PASS; DESIGNCHECK FAIL  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x); DESIGNSIM FAIL  FAIL   cub: predicted spiral root 0.0457 /s, flown 0.0953 /s (bank doubling 15.2 s vs 7.3 s); DMGINST PASS; ENGCONFIG FAIL  FAIL  quad level: never wings-level on the downwind; ENGDRAWN PASS; ENGINELESS PASS |
+| planes-ws335-c-b | 13:23 | end |  |
 | pl-csh-m1 | 09:45 | end |  |
 | planes-ws332-shots | 09:13 | dropped |  |
 | deform-bundle-browser-master | 09:39 | end | CARDS PASS; DMGCERTCOST PASS; DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0); DMGGLASS PASS; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); GATE and FAIL lines, verbatim:; GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store; GATE DMGCERTCOST: PASS; GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, r |
