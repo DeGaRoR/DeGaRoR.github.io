@@ -11,7 +11,7 @@
 //           base | no aeroplane (the room alone) | no room (the aeroplane alone, under the same lights) | base |
 //           shadows off | the shed glass's transmission off | post off (bloom, look, lens, rays, eye) | AA off | base
 //           (no render-scale step: the garage stays at full scale, the user 30 Nov; no dynamic resolution, the user 12 Dec)
-//   strip   flying (press Go first): paused, the free eye at HOME - the stand (the aeroplane at the threshold, 12 m
+//   strip   flying (press Go first; ABBA twice, 20 s windows): paused, the free eye at HOME - the stand (the aeroplane at the threshold, 12 m
 //           behind it, 3 m up), the runway from the threshold, a 200 m final at 60 m - each pose: base | shadows off |
 //           far strips coarse ('pavlod') | base
 //   lake    flying: paused; the nearest water within 2 km of the aeroplane (a ring search of the world's waterH), the free eye
@@ -46,13 +46,14 @@
     return Math.round(gone - t0);
   };
 
+  const winOf = cond => (KIND === 'strip' ? 20 : WIN);   // (the strip's windows: 20 s, ABBA x2 - see strip())
   async function segment(cond, apply, undo) {
     let ok = true;
     let screenMs = null;
     try { if (apply) { const r = await apply(); if (typeof r === 'number') screenMs = r; } } catch (e) { ok = false; console.warn('absweep: ' + cond, e); }
     await wait(SETTLE);
     ev('start', cond, { ok, screenMs, view: [innerWidth, innerHeight, devicePixelRatio], gfx: gget() });
-    await wait(WIN);
+    await wait(winOf(cond));
     ev('end', cond);
     try { if (undo) { const r = await undo(); if (typeof r === 'number') ev('undo', cond, { screenMs: r }); } } catch (e) { console.warn('absweep: undo ' + cond, e); }
     await raf(); await raf();
@@ -112,7 +113,10 @@
                    ['final 200 m', thx - ux * 200, H(thx - ux * 200, thz - uz * 200) + 60, thz - uz * 200, -0.25]];
     for (const [nm, x, y, z, pi] of poses) {
       await at(x, y, z, yaw, pi);
-      const T = [['base'], ['shadows off', ...rowPair('shadows', 'off')], ['far strips coarse', ...rowPair('pavlod', 'coarse')], ['base 2']];
+      // (ABBA twice, 20 s windows - the first 3080 run read the strip at +-3 ms of noise on 15 s: each change sits between two
+      //  bases, and the pair is run twice, so a drift over the minutes shows as base 1..5 apart and log_read can pair each)
+      const T = [['base'], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'], ['far strips coarse', ...rowPair('pavlod', 'coarse')], ['base 3'],
+        ['far strips coarse 2', ...rowPair('pavlod', 'coarse')], ['base 4'], ['shadows off 2', ...rowPair('shadows', 'off')], ['base 5']];
       for (let i = 0; i < T.length; i++) { say(nm + ' ' + (i + 1) + '/' + T.length + ' ' + T[i][0]); await segment(nm + ': ' + T[i][0], T[i][1], T[i][2]); }
     }
   }
