@@ -17149,6 +17149,30 @@
       poll();
     });
 
+  // THE SHED'S SCREEN WAITS FOR THE SHED (PERF-LEAD 14 Dec, the A/B sweep on the 3080): programsReady polls EVERY program
+  // the renderer holds, and in the shed the world's own programs are linking behind it (REVEAL: worldPrelinkGfx, started
+  // when the shed's previous settings screen went) - a second shadows click in the shed held its screen 24 s, the world's
+  // links, not the shed's. In the shed the screen waits for the programs of the shed's own materials, every key of each
+  // (the programs map and the current one), re-read at each poll (a program keyed meanwhile is waited for too)
+  const programsReadyIn = (sc, capMs) => (typeof renderer.compileAsync !== 'function' || !renderer.properties || !sc || !sc.traverse) ? programsReady(capMs)
+    : new Promise(res => {
+      const t0 = performance.now();
+      const poll = () => {
+        let ok = true; const seen = new Set();
+        sc.traverse(o => {
+          if (!ok || !o.material) return;
+          for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+            if (!m || seen.has(m)) continue; seen.add(m);
+            const pp = renderer.properties.get(m); if (!pp) continue;
+            if (pp.currentProgram && pp.currentProgram.isReady && !pp.currentProgram.isReady()) { ok = false; return; }
+            if (pp.programs) for (const p of pp.programs.values()) if (p && p.isReady && !p.isReady()) { ok = false; return; }
+          }
+        });
+        if (ok || performance.now() - t0 > capMs) res(); else setTimeout(poll, 10);
+      };
+      poll();
+    });
+
   // ---- B9 (G1020-G1022): ONE LOADING FOR THE WHOLE GAME, THEN INSTANT ROUND TRIPS -------------------------------------
   // The user (2026-09-28): "no impact on performance below 30 fps. Maybe a slightly longer loading upfront is the way to
   // go". THE FIRST BOOT builds the shed AND the world under its one screen: the world's steps below ride the garage
@@ -18372,10 +18396,10 @@
       // G879: what joined the scene while it compiled (the settings freeze's two real links: the cover's grass1 and a plain
       // Standard, first keyed on the first frame), linked; then every program's first draw, a slice a task, under the
       // screen (warmDrawSliced); then the frames
-      { id: 'frames', label: 'first light', w: 2, fn: () => Promise.resolve(programsReady(20000))
+      { id: 'frames', label: 'first light', w: 2, fn: () => Promise.resolve(garage ? programsReadyIn(sc, 20000) : programsReady(20000))
           .then(() => garage ? null : shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null).then(() => compileDepthVariants(scene, true))
             .catch(e => console.warn('settings catch-up compile:', e && e.message)), 'world', 60000))
-          .then(() => programsReady(20000))
+          .then(() => garage ? programsReadyIn(sc, 20000) : programsReady(20000))
           .then(() => warmDrawSliced(sc, aa && aa.target ? aa.target() : null, 'first light'))
           .then(() => garage ? null : worldViewWarmDraw())
           .catch(e => console.warn('settings warm draw:', e && e.message))
