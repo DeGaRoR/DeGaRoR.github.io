@@ -1,0 +1,9 @@
+job pl-tris-m
+ref 1c521efd87f8b1062c26ba3aab41807ec09cd029 -> 1c521efd87f8b1062c26ba3aab41807ec09cd029
+start 2026-12-14T12:31:46Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pl-tris-m
+cmd:
+cd flyDiy && FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 node --max-old-space-size=6144 tools/_framecost_check.js --census cessna --frames 6 2>&1 >/dev/null | tail -300
+end 2026-12-14T12:38:57Z

@@ -1,0 +1,307 @@
+pl-tris-m (Perf Lead): master 1c521efd8, the given command exactly (no build): cd flyDiy && FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 node --max-old-space-size=6144 tools/_framecost_check.js --census cessna --frames 6 2>&1 >/dev/null | tail -300
+Run beside deform-ws333b-master (a census of counts, not timings). The exit below is tail's (the pipeline's last stage).
+
+# output (stderr of the check, last 300 lines), verbatim
+   "poles:r2 | MeshStandardMaterial map": 2,
+   "premises:houses | MeshStandardMaterial": 2,
+   "prop:boat_tirola_l3 | matlib:arr": 2,
+   "- | ShaderMaterial": 1,
+   "S:char:ch20:Ch20 | char:ch20:Ch20_body map": 1,
+   "S:char:ch22:Ch22_Sneakers | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Pants | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Body | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Shirt | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Eyelashes | char:ch22:Ch22_hair map": 1,
+   "S:char:ch22:Ch22_Hair | char:ch22:Ch22_hair map": 1,
+   "ground:tier | MeshLambertMaterial map": 1,
+   "poles:r39 | MeshStandardMaterial": 1,
+   "prop:auto_pickup_bronze_l2 | matlib:arr": 1,
+   "prop:auto_semi_tarp_l3 | matlib:arr": 1,
+   "prop:auto_boxtruck_white_l2 | matlib:arr": 1,
+   "kit:buoys SEA:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys SEA:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys SEA:3523690 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:3523690 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:3523690 | MeshStandardMaterial map": 1,
+   "I:kit:static (near) | MeshStandardMaterial": 1,
+   "I:kit:static | MeshStandardMaterial": 1,
+   "poles:r39 | MeshStandardMaterial map": 1,
+   "rail:r4:0 | guardrail": 1,
+   "rail:r8:1 | guardrail": 1,
+   "rail:r8:0 | guardrail": 1,
+   "rail:r5:1 | guardrail": 1,
+   "rail:r25:5 | guardrail": 1
+  },
+  "tris": {
+   "coverRing": 5557540,
+   "premises/premises:roads/road:merged": 4430160,
+   "treeRungs": 3480870,
+   "Mesh:MeshStandardMaterial": 1552074,
+   "pavement:w2": 1507282,
+   "premises/premises:roads/pave:merged": 1222454,
+   "premises/premises:ground/premises:patch": 961312,
+   "Mesh:MeshLambertMaterial": 905472,
+   "pavement:xw_rough": 811072,
+   "propInstances/propInst:pole_b_l2#0": 492375,
+   "craft": 387875,
+   "propInstances/propInst:pole_c_l2#0": 352770,
+   "propInstances/propInst:pole_a_l2#0": 332180,
+   "pavement:w3": 237402,
+   "premises/premises:roads/rail:r1": 212066,
+   "premises/premises:roads/rail:r25": 144044,
+   "premises/premises:tram/tram:tw_l_tram": 142616,
+   "premises/premises:roads/rail:r36": 109904,
+   "premises/premises:roads/roads:batches": 79968,
+   "premises/premises:roads/rail:r5": 58654,
+   "craft/crewFrame/flCrew2": 54961,
+   "pavement:HOME": 52948,
+   "craft/crewFrame/flCrew1": 49867,
+   "premises/premises:roads/rail:r3": 48536,
+   "premises/premises:houses/houses:hlod": 42080,
+   "premises/premises:roads/rail:r49": 38090,
+   "premises/premises:roads/rail:r35": 37006,
+   "propInstances/propInst:fence_old#0": 35904,
+   "craft/craftStill": 29868,
+   "premises/premises:roads/rail:r41": 24928,
+   "premises/premises:roads/rail:r34": 21786,
+   "kit:sock fabrics (near)": 19920,
+   "kit:sock fabrics": 19920,
+   "premises/premises:lots/yard:z_harbour:r8:0": 19760,
+   "pavement:w20": 18088,
+   "animalFar:doe_l2": 16848,
+   "kit:buoys SEA:16738816": 16640,
+   "kit:buoys mk_sea:16738816": 16640,
+   "pavement:w9": 16320,
+   "kit:buoys cb_sea:16738816": 15600,
+   "animalFar:elk_l2": 15554,
+   "pavement:w15": 15552,
+   "Mesh:MeshPhysicalMaterial": 15488,
+   "pavement:w7": 15120,
+   "kit:static": 13724,
+   "pavement:w14": 13440,
+   "premises/premises:trees/trees:cell": 12205,
+   "pavement:w21": 12104,
+   "rocks:HOME/rocks:ring:HOME": 10264,
+   "ground:tier": 8192,
+   "premises/premises:roads/poles:r2": 7944,
+   "kit:sock masts (near)": 7080,
+   "kit:sock masts": 7080,
+   "rocks:xw_rough/rocks:ring:xw_rough": 5864,
+   "pavement:w23": 4620,
+   "premises/premises:roads/poles:r39": 3932,
+   "premises/premises:roads/rail:r37": 3742,
+   "pavement:w6": 3416,
+   "kit:static (near)": 3368,
+   "premises/premises:houses": 3222
+  }
+ },
+ "scene": {
+  "uuid": 1101,
+  "sig": 556,
+  "byFam": {
+   "contact": [
+    1,
+    1
+   ],
+   "Mesh": [
+    9,
+    8
+   ],
+   "cloudComposite": [
+    1,
+    1
+   ],
+   "kit": [
+    8,
+    7
+   ],
+   "lakes": [
+    1,
+    1
+   ],
+   "treeRungs": [
+    30,
+    15
+   ],
+   "Points": [
+    1,
+    1
+   ],
+   "shed": [
+    55,
+    50
+   ],
+   "shell": [
+    25,
+    21
+   ],
+   "propInst": [
+    9,
+    9
+   ],
+   "premises": [
+    607,
+    182
+   ],
+   "prop": [
+    27,
+    27
+   ],
+   "parked": [
+    3,
+    3
+   ],
+   "winch": [
+    13,
+    13
+   ],
+   "houses": [
+    29,
+    29
+   ],
+   "yard": [
+    1,
+    1
+   ],
+   "fence": [
+    2,
+    2
+   ],
+   "lots": [
+    4,
+    4
+   ],
+   "slab": [
+    1,
+    1
+   ],
+   "trees": [
+    12,
+    12
+   ],
+   "rail": [
+    1,
+    1
+   ],
+   "poles": [
+    3,
+    3
+   ],
+   "road": [
+    1,
+    1
+   ],
+   "pave": [
+    1,
+    1
+   ],
+   "roads": [
+    3,
+    3
+   ],
+   "tram": [
+    1,
+    1
+   ],
+   "carriage": [
+    4,
+    4
+   ],
+   "cabin": [
+    10,
+    10
+   ],
+   "animal": [
+    14,
+    13
+   ],
+   "wakes": [
+    1,
+    1
+   ],
+   "life": [
+    4,
+    3
+   ],
+   "pavement": [
+    1,
+    1
+   ],
+   "rocks": [
+    8,
+    8
+   ],
+   "cover": [
+    26,
+    24
+   ],
+   "coverRing": [
+    22,
+    22
+   ],
+   "ground": [
+    1,
+    1
+   ],
+   "animalFar": [
+    10,
+    10
+   ],
+   "scar": [
+    1,
+    1
+   ],
+   "dust": [
+    1,
+    1
+   ],
+   "craft": [
+    160,
+    114
+   ],
+   "craftStill": [
+    2,
+    2
+   ],
+   "propDisc": [
+    1,
+    1
+   ],
+   "char": [
+    3,
+    3
+   ],
+   "lensGlow": [
+    4,
+    1
+   ],
+   "craftShadowFold": [
+    3,
+    3
+   ],
+   "pattern": [
+    31,
+    8
+   ]
+  },
+  "leaf": [
+   52,
+   37,
+   35
+  ]
+ },
+ "patch": {
+  "tris0": 8536320,
+  "trisAll": 11524480,
+  "blocks": 297,
+  "sunk": 311675,
+  "sinkDeep": 0
+ }
+}
+=== CMD exit=0 2026-12-14T12:38:57Z
+
+FINISHED
