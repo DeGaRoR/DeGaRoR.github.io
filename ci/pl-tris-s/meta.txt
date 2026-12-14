@@ -1,0 +1,10 @@
+job: pl-tris-s
+ref: 9d0b8bbeb3b2023d96400e1258c924a69fba6728
+sha: 9d0b8bbeb3b2023d96400e1258c924a69fba6728
+start: 2026-12-14T18:01:52Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 node --max-old-space-size=6144 tools/_framecost_check.js --census cessna --frames 6 2>&1 >/dev/null | tail -300
+end: 2026-12-14T18:06:02Z
