@@ -66,3 +66,4 @@ GATE CARS: PASS
 ##### batch e exit 1 (18:33:44)
 GATE TAKEOFF: FAIL
 GATE LINEUP: FAIL (6)
+##### batch f: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CONTACT,TERRAINMATCH,PARKED (18:33:50)
