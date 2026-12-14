@@ -42,3 +42,5 @@ PART 4 default censuses, m_ = master 174fae882 (reused: m_cub from props3, m_ces
 census b_cub (cub): exit 0, 272 s, OOM kills during it: 0
   compare m_cub vs b_cub: exit 0 (25 lines) -> cmp_cub.txt
 census b_cessna (cessna): exit 0, 279 s, OOM kills during it: 0
+  compare m_cessna vs b_cessna: exit 0 (25 lines) -> cmp_cessna.txt
+FINISHED 2026-12-14T16:04:40Z
