@@ -81,28 +81,39 @@ function seatOnGround(sim, groundH, refs, opt) {
     pitchPass();
     // SPAWN-SEAT (14 Dec): opt.roll - THE MAINS ON THEIR GROUND ACROSS THE SLOPE TOO. The pitch above levels the third
     // wheel against the mains' MEAN; on a cross-fall (Jolene's w6 spawn: 9.5 %) one main stood 18 cm up and the
-    // airframe rocked onto it at the first step. The roll turns the airframe about the horizontal axis through the
-    // mains' centroid toward the third wheel (which lies on it) until the outermost two mains clear their ground
+    // airframe rocked onto it at the first step. The roll turns the airframe about the axis through the
+    // mains' centroid along the body (the heading's own axis) until the outermost two mains clear their ground
     // alike, then the pitch again; three passes. Opt-in (the page's starts): the gates' line-up datums are untouched.
     if (opt && opt.roll && M.length >= 2) for (let k = 0; k < 3; k++) {
+      // the axis: the BODY's own (the solver's heading axis, refs.noseFrame -> refs.tailMid), through the mains' centroid -
+      // turning about it leaves the heading exactly the strip's (a horizontal axis swung the nose of a taildragger sat
+      // 11 deg tail-down by tan 11 x sin 5.4 = 1 deg; the mains-to-tailwheel line still by 0.6). Without those refs, the
+      // line from the mains' centroid to the third wheel
       let ax = 0, ay = 0, az = 0;
       for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; }
       ax /= M.length; ay /= M.length; az /= M.length;
-      let ux = P[tw * 3] - ax, uz = P[tw * 3 + 2] - az; const L = Math.hypot(ux, uz);
-      if (L < 0.2) break;
-      ux /= L; uz /= L;
-      const lx = -uz, lz = ux, lat = i => (P[i * 3] - ax) * lx + (P[i * 3 + 2] - az) * lz;
+      const avg = ids => { const o = [0, 0, 0]; for (const i of ids) { o[0] += P[i * 3]; o[1] += P[i * 3 + 1]; o[2] += P[i * 3 + 2]; } return o.map(v => v / ids.length); };
+      const nf = refs.noseFrame, tm = refs.tailMid, body = Array.isArray(nf) && nf.length && Array.isArray(tm) && tm.length;
+      const n0 = body ? avg(nf) : null, t0 = body ? avg(tm) : null;
+      let kx = body ? t0[0] - n0[0] : P[tw * 3] - ax, ky = body ? t0[1] - n0[1] : P[tw * 3 + 1] - ay, kz = body ? t0[2] - n0[2] : P[tw * 3 + 2] - az;
+      const L = Math.hypot(kx, ky, kz);
+      if (Math.hypot(kx, kz) < 0.2) break;
+      kx /= L; ky /= L; kz /= L;
+      const hL = Math.hypot(kx, kz), lx = -kz / hL, lz = kx / hL, lat = i => (P[i * 3] - ax) * lx + (P[i * 3 + 2] - az) * lz;
       let iL = M[0], iR = M[0]; for (const i of M) { if (lat(i) < lat(iL)) iL = i; if (lat(i) > lat(iR)) iR = i; }
-      const span = lat(iR) - lat(iL);
-      if (span < 0.2) break;
-      const ph = -(clr(iR) - clr(iL)) / span;
+      if (lat(iR) - lat(iL) < 0.2) break;
+      // Rodrigues about k through the centroid: v' = v c + (k x v) s + k (k.v)(1 - c)
+      const rot = (x, y, z, c, sn) => { const vx = x - ax, vy = y - ay, vz = z - az, d = kx * vx + ky * vy + kz * vz;
+        return [ax + vx * c + (ky * vz - kz * vy) * sn + kx * d * (1 - c), ay + vy * c + (kz * vx - kx * vz) * sn + ky * d * (1 - c),
+                az + vz * c + (kx * vy - ky * vx) * sn + kz * d * (1 - c)]; };
+      const gap = (c, sn) => { const q = rot(P[iR * 3], P[iR * 3 + 1], P[iR * 3 + 2], c, sn), w = rot(P[iL * 3], P[iL * 3 + 1], P[iL * 3 + 2], c, sn);
+        return (q[1] - (R[iR] || 0) - groundH(q[0], q[2])) - (w[1] - (R[iL] || 0) - groundH(w[0], w[2])); };
+      const g0 = gap(1, 0), e = 1e-3, dg = (gap(CORE_MATH.cos(e), CORE_MATH.sin(e)) - g0) / e;
+      if (!(Math.abs(dg) > 1e-6)) break;
+      const ph = -g0 / dg;
       if (!(Math.abs(ph) < 0.35) || Math.abs(ph) < 1e-5) break;
       const cs = CORE_MATH.cos(ph), sn = CORE_MATH.sin(ph);
-      for (let i = 0; i < sim.n; i++) {
-        const s = (P[i * 3] - ax) * lx + (P[i * 3 + 2] - az) * lz, h = P[i * 3 + 1] - ay;
-        const s2 = s * cs - h * sn, h2 = s * sn + h * cs;
-        P[i * 3] += (s2 - s) * lx; P[i * 3 + 2] += (s2 - s) * lz; P[i * 3 + 1] = ay + h2;
-      }
+      for (let i = 0; i < sim.n; i++) { const q = rot(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], cs, sn); P[i * 3] = q[0]; P[i * 3 + 1] = q[1]; P[i * 3 + 2] = q[2]; }
       pitchPass();
     }
   }
