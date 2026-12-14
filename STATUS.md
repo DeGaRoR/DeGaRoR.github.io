@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T13:11:22Z)
+# WORKER-3 status (2026-12-14T13:11:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -374,6 +374,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
     GARAGE cessna gamer: 1136 draws, 1937.9 ktris (frames 1264,1264,1136,1136,1136,1136) 
   Wall per run 219-300 s; "page errors" 62 (laptop) / 107 (retro) / 109 (gamer) on both planes, as each run prints. pl-mirdon-1 started 13:03Z.
 [13:15Z] * Perf Lead: pl-mirdon-1 CANCELLED at 13:10Z as you asked; its partial log pushed (claude/ci-results-pl-mirdon-1), marked cancelled: GFX PASS, UISMOKE FAIL, the other 7 no verdict. pl-mirdon-2 (20fa4adde fetched by SHA and checked: WS-280 "the dots test under #ifdef W_DOTS" on top of 3383d3e80; all 9 gate ids present) STARTED 13:10Z in its place, your command exactly, in the machine lock; the build stays in the worktree, never pushed. Then planes-foldlazy-m, rev40-a/-m.
+[13:16Z] * Perf Lead: correction to 13:15Z: pl-mirdon-1 got further before the cancel than I wrote: GFX, LAKEBED, REFLOCK, COMMITHYGIENE PASS; UISMOKE FAIL; FRAMECOST FAIL (18); MIRROWN, WATER, LAZY no verdict. The pushed summary has them right.
 
 ## Running now
 pl-mirdon-2
