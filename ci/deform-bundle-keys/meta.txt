@@ -1,0 +1,4 @@
+job: deform-bundle-keys (A0 REDS) - beside the queue, in /workspace/ck: a 'git clone --shared' of the repo, sparse (cone: flyDiy/ only), so the script's temporary worktrees are flyDiy-only too (2.1 GB instead of 3.8 GB each; the disk had 7.8 GB free). cert_keys.js reads only flyDiy/.
+ref: 0bbf58d32f7103914f4803e3d7e4f6691a7bcd53 (parent 99a97bb1be8134d12355da5dd168d708c3c15c42)
+cmd: bash flyDiy/tools/_diag/cert_keys_run.sh 35a52146dd4aae16ca43bee663dbec2a07fba2a9 bundle=b4a37fa3555e13658f92420ffda912c75befb929   (cwd = the clone's root)
+start: 2026-12-14T01:13:20Z; disk free 9.6G; MemAvailable 15 GB
