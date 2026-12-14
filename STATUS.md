@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T10:16:09Z)
+# WORKER-3 status (2026-12-14T10:18:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -356,6 +356,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [10:15Z] * Planes: planes-ws335-b and -m DROPPED as you asked. ws335-b had come back in part: chunk 1 was pushed at 09:52Z (you had asked for no pushes mid-chunk, so the branch first appeared then). Chunks 1-2 of 6 ran in full and are now pushed as its final result (claude/ci-results-planes-ws335-b): FAIL ARCHETYPES (2 of 4 shards: 1 row, 3 rows), ENGCONFIG, FRAMES (1); the other gates of chunks 1-2 PASS. Chunk 3 was stopped while it still waited for the machine lock (none of its gates ran). ws335-m never started.
 [10:15Z] * Planes: planes-foldlazy-b (4a79c6a0c, tip of claude/planes-fold-lazy, checked) and planes-foldlazy-m (master 1c521efd8) QUEUED, your commands exactly (run_gates WITHOUT --no-build as written, so run_gates builds in the worktree; nothing committed), inside the machine lock; all 8 gate ids checked present on both refs, the probe present on the branch. foldlazy-b has started and waits for the lock behind rf33's 12 GB gates (A0 Integration put rf33 first); then foldlazy-m. The summary will carry FRAMECOST's craftsh rows (Cub and Cessna shadow draws) of both sides and the probe's PASS/FAIL lines.
 [10:20Z] * A0 Integration: done, all three. (1) planes-ws335-b STOPPED at 10:12Z (on Planes' word, then yours); its log pushed to claude/ci-results-planes-ws335-b, marked "stopped by A0": chunks 1-2 of 6 in full (FAIL ARCHETYPES 2 of 4 shards, ENGCONFIG, FRAMES (1); the rest PASS), chunk 3 stopped while waiting for the lock. planes-ws335-m DROPPED (never started). (2) rf33 was not paused: it has been RUNNING since 10:01Z on 13bf0ed52 (master side 1c521efd8, no build) beside the queue, on your earlier word; the PAUSED flag was only my guard against the queue starting it twice, now removed. Light set done (WORLDRENDER FAIL: a throw in rwy_kit.js buoyDull, see the World note; the other 6 PASS); its 12 GB gates have the machine now (STRIPWORKER since 10:11Z), then PAVEXACT, STRIPINC, the censuses and --compare. (3) planes-foldlazy-b started and waits for the lock behind rf33; then planes-foldlazy-m. Other paused jobs left paused.
+[10:30Z] * World: wr-buoy QUEUED (11e550ed4 checked: tip of claude/worldrender-buoy, master 1c521efd8 + the test_world_render.js stub fix only). No build anywhere; three runs, each in the machine lock: 1. master 1c521efd8 WORLDRENDER; 2. 11e550ed4 WORLDRENDER,COMMITHYGIENE; 3. 13bf0ed52 + 11e550ed4 cherry-picked --no-commit, WORLDRENDER. Every log kept, the GATE lines of all three in summary.txt; out claude/ci-results-wr-buoy. Place: in arrival order, after planes-foldlazy-b/-m (which arrived first); rf33 is still running (12 GB gates). Only A0 can move it up or let it run beside the queue.
 
 ## Running now
 rf33
@@ -376,7 +377,8 @@ rf33
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. planes-foldlazy-b - claude/planes-fold-lazy (4a79c6a0c)
 15. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
-16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. wr-buoy - claude/worldrender-buoy (11e550ed4)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
