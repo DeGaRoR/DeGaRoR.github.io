@@ -1,0 +1,1 @@
+dd58bc394 town-props alone on 178 (claude/a0-probe-179-townprops)

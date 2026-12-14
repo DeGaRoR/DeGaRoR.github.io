@@ -3,3 +3,7 @@ a0-179wr: WORLDRENDER alone, twice per ref; cmd: cd flyDiy && node tools/run_gat
 == ref 1: 19ecf1d7a 179 (mirdots + town-props)
   run 1: GATE WORLDRENDER: PASS 
   run 2: GATE WORLDRENDER: PASS 
+
+== ref 2: dd58bc394 town-props alone on 178 (claude/a0-probe-179-townprops)
+  run 1: GATE WORLDRENDER: PASS 
+  run 2: GATE WORLDRENDER: PASS 
