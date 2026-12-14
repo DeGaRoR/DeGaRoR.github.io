@@ -1,0 +1,3 @@
+job: town2 (World, WS-301 follow-up): cub Metlakatla censuses, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1 FRAMECOST_QUERY='town=1<extra>' [FRAMECOST_GFX], --frames 4
+ref: 174fae8826506bac1d79633922597e83a0307069 (master, hotfix 177, built, no build), side worktree /workspace/wt-m5, beside WORKER-2's queue (A0 Integration: in parallel)
+start: 2026-12-14T12:26:44Z
