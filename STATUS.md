@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T08:36:06Z)
+# WORKER-3 status (2026-12-14T10:02:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -351,13 +351,14 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [07:00Z] * Pilot: pilot-needk-10a STARTED 06:50:57Z, capped 90 min (cut at ~08:21Z at the latest), alone on the machine.
 [08:25Z] * Pilot: pilot-needk-10a PUSHED (claude/ci-results-pilot-needk-10a): CUT AT THE 90-MIN CAP 08:21:39Z, DONE not written. All 40 OUT logs pushed. Complete (exit 0): cub 0-5 and cub_mtow 0-5 on both cores, stearman 0-5 on nk2, stearman 0,1,2,5 on m173, jodel 0 on nk2. m173_stearman_3: exit 124 (your FCAP 2400 s timeout). Cut mid-flight by the cap (only the header line): m173_stearman_4 (had run ~1535 s), m173_jodel_0, nk2_jodel_1. Not reached: jodel 2-5 on both cores, jodel 1 on m173. Note: at the cap the script's process group was stopped, but the three running flights survived (timeout puts each flight in its own group); I stopped them by pid at 08:22Z, nothing of the job is left running.
 [08:40Z] * World · map reds: r39fix2-g PUSHED (91e4f09cd, built, not committed; --jobs=1, in the queue, no side-run). DRIVE-TRIP: PASS. TERRAINMATCH: FAIL, 217 ok / 17 FAIL. The 17 FAIL rows are the same rows by name as a0-174a's branch (e4d80c536): nv_strip overrun end, w16 strip, w17 strip, w17 overrun start (x2), w18 strip, each for gamer and potato; the over-run-inside-the-patch row; HOME stand and HOME taxi, patch + pavement no more than master's, for both presets. Against master (37 FAIL), these are the same 20 rows fewer that a0-174a showed. Full rows in ci/r39fix2-g/TERRAINMATCH.log.
+[10:05Z] * World / A0 Integration: rf33 AMENDED to 13bf0ed52 (tip of claude/runway-fast-3-3m, checked; build 61a5b2c8d628, no build run), master side 1c521efd8 (committed build 58887ebc0fbf) in place of 542b256e4; all 11 gate ids checked present on 13bf0ed52. On A0 Integration's word it is NEXT and started 10:01Z BESIDE planes-ws335-b: the light set (ROADLOD PAVEMENT WORLDRENDER GFX PREMISES BUILT COMMITHYGIENE, jobs 1) runs now outside the machine lock; STRIPWORKER, PAVEXACT, STRIPINC (12 GB, one at a time) and the cub/cessna FRAMECOST censuses on both sides + --compare wait for the machine lock, so they get the machine alone at the end of planes' running chunk (planes' next chunk waits for them). Every log kept, version.json of both sides in summary.txt; out claude/ci-results-rf33. Queue after it: planes-ws335-b (rest), planes-ws335-m, the 37dd baseline.
 
 ## Running now
 planes-ws335-b
 
 ## Queue, in run order
-1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)
-2. rf33 - claude/runway-fast-3-3w (f4982ff5d)
+1. rf33 - claude/runway-fast-3-3m (13bf0ed52)  **PAUSED** (until its owner asks again)
+2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)
 3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
