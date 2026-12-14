@@ -6,6 +6,9 @@ GFX PASS
 HWCOV PASS
 UISMOKE FAIL  GATE UISMOKE: FAIL
     GATE UISMOKE: FAIL
+== master_UISMOKE.log
+UISMOKE FAIL  GATE UISMOKE: FAIL
+    GATE UISMOKE: FAIL
 
 GATE lines (CMD 1):
   GATE UISMOKE: FAIL
@@ -18,3 +21,6 @@ GATE lines (CMD 1):
 every FAIL line with its check name (gate: line):
 
 master re-run (9b0a1e2f1):
+  MASTER-RERUN red in CMD 1: UISMOKE -> each alone on master 9b0a1e2f1
+  MASTER-RERUN UISMOKE: GATE UISMOKE: FAIL (===== EXIT 1) -> master_UISMOKE.log
+  master_UISMOKE.log FAIL lines:

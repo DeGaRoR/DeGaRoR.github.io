@@ -49,3 +49,7 @@ wall               2.6 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-14T22:47:19Z
+===== CMD 2/2 2026-12-14T22:47:22Z: bash /tmp/claude-0/s/227682572163/scratchpad/hwstep_master.sh
+MASTER-RERUN red in CMD 1: UISMOKE -> each alone on master 9b0a1e2f1
+MASTER-RERUN UISMOKE: GATE UISMOKE: FAIL (===== EXIT 1) -> master_UISMOKE.log
+===== EXIT 0 2026-12-14T22:47:25Z
