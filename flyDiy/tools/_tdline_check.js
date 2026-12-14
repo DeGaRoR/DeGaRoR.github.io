@@ -25,6 +25,8 @@
 //    (TAIL-DOWN TAXI, 43_pilot.js).
 // E. THE JOINED BEAVER (the garage card's), The Ridge facing west, calm: its slow turn round, then it takes off or rejects whole
 //    (WS-333: the engine mount's numerical blow-up on taxi4-1 at 25 s; --only=beaverE flies E alone).
+// F. THE PC-6 AT ITS MAX WEIGHT, w13 calm, a braked pivot first: every tail member's peak load (the damage probe) at most master's +
+//    a stated margin through the whole departure, and it lifts off (PIVOT-LOAD; --only=pc6F flies F alone).
 // THE BEAVER is the one the new-aeroplane screen's tile makes (its choices > generate > the stance fit > the load door), built in a process
 // of its own: the screen's library loads its own garage panel.
 'use strict';
@@ -207,6 +209,54 @@ if ((!ONLY.length || ONLY.includes('beaver') || ONLY.includes('beaverE')) && SH.
   const r = caseE();
   check((r.ph === 'LIFTOFF' || r.ph === 'ABORT') && !r.bad, 'E the joined Beaver from the middle of The Ridge facing west (its turn round a slow circle): it takes off or rejects, whole, within 240 s',
     r.ph + ' at ' + r.t.toFixed(0) + ' s' + (r.bad ? ', ' + r.bad : ''));
+}
+// F. THE PC-6 AT ITS MAX WEIGHT (14 Dec, PIVOT-LOAD; a validated card): loaded as the game loads it (the seats filled, the baggage to 60 kg,
+//    then off again down to the card's designGross: 2245 kg), from the middle of w13 facing along it, calm, to HOME - its first move a
+//    braked pivot, then the strip's length, its line-up 180 and the roll. taxi4-2 broke its tail fitting on that first pivot (the
+//    stick eased forward after 0.1 s of linked rolling broke the wheel out under the inside brake at 1.0: 0.93 of the fitting's raw
+//    yield in tension, 16 members at 4.1 s) and loaded it to 0.73-0.77 in the line-up (the inside brake alone, linked, past 1.2 m/s).
+//    Flown on the damage PROBE (30_solver PEAK: no member yields, each one's peak load over its raw limit is the readout), over every
+//    'tail' member through the whole departure: the peak TENSION at most master aa4c9e6d2's 0.65 (member 454) + 0.05, the peak load
+//    either way at most master's 0.91 (member 424 in compression, master's own first pivot) + 0.03, and it lifts off within 240 s.
+//    (A certified part may sit below its raw limit - Deform, 14 Dec - so the bar is master's peak, not the break)
+const F_MAX_T = 0.65 + 0.05, F_MAX = 0.91 + 0.03;
+function mtowSpec(spec) {
+  const M = d => d.nodes.reduce((s, n) => s + n.m, 0), d0 = C.buildGen(spec), mt = d0.parts && +d0.parts.designGross > 0 ? +d0.parts.designGross : null;
+  if (!mt) throw new Error('F: no designGross on the card');
+  const S = JSON.parse(JSON.stringify(spec)), occ = Array(40).fill(1); S.cabin = Object.assign({}, S.cabin, { pax: 99, baggage: 60, occupied: occ });
+  const bay = !!(S.cargo && S.cargo.len > 0); if (bay) S.cargo = Object.assign({}, S.cargo, { kg: Math.min(400, Math.max(0, mt - M(d0))) });
+  let d = C.buildGen(S), m = M(d), k = 39;
+  // over the MTOW: the freight off first, then the baggage, then a seat at a time from the back
+  for (let it = 0; it < 60 && m > mt + 0.5; it++) {
+    const over = m - mt;
+    if (bay && S.cargo.kg > 0) S.cargo.kg = Math.max(0, S.cargo.kg - over);
+    else if (S.cabin.baggage > 0) S.cabin.baggage = Math.max(0, S.cabin.baggage - over);
+    else { while (k > 0 && !occ[k]) k--; if (k <= 0) break; occ[k] = 0; }
+    d = C.buildGen(S); m = M(d);
+  }
+  return { def: d, m, mt };
+}
+function caseF() {
+  const W3 = IN.islandWorld('jolene', { premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null });
+  W3.setDay({ wind: { kts: 0, dirDeg: 0, gust: 0, refH: 10, breeze: 0 } });
+  const L = mtowSpec(J.loadBuild('builds/candidates/pc6_drafting_2026-11-11.json').spec);
+  const def = Object.assign({}, L.def, { params: Object.assign({}, L.def.params, { damage: true, damageProbe: true }) });
+  const a = W3.aerodromes.find(x => x.id === 'w13'), b = W3.aerodromes.find(x => x.id === 'HOME');
+  const sim = C.makeSim(def, W3); sim.reset(0); if (sim.stance) sim.stance();
+  C.placeAtLineup(sim, a, { x: a.x, z: a.z, hdg: a.hdg }, W3, def.refs);
+  if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
+  for (let i = 0; i < 120; i++) { sim.ctl.brake = 1; sim.step(1 / 60); }
+  const ap = C.makePilot(sim, def, W3, { style: 'normal', profile: 'expert' }); ap.setRoute(a, b); ap.departFrom(a, b);
+  let t = 0;
+  for (; t < 240 * 60; t++) { ap.update(1 / 60); sim.step(1 / 60); if (ap.phase === 'LIFTOFF' || ap.phase === 'ABORT' || ap.phase === 'STOPPED') break; }
+  const P = sim.damagePeak(); let pt = 0, it = -1, pa = 0, ia = -1;
+  def.beams.forEach((q, i) => { if (q.cls !== 'tail') return; if (P.t[i] > pt) { pt = P.t[i]; it = i; } const v = Math.max(P.t[i], P.c[i]); if (v > pa) { pa = v; ia = i; } });
+  return { t: t / 60, ph: ap.phase, m: L.m, pt, it, pa, ia };
+}
+if ((!ONLY.length || ONLY.includes('pc6') || ONLY.includes('pc6F')) && SH.take()) {
+  const r = caseF();
+  check(r.ph === 'LIFTOFF' && r.pt <= F_MAX_T && r.pa <= F_MAX, 'F the PC-6 at its max weight from the middle of w13, calm (a braked pivot first): every tail member under master\'s peak + the margin (tension ' + F_MAX_T.toFixed(2) + ', either way ' + F_MAX.toFixed(2) + ' of its raw limit), lift-off within 240 s',
+    r.ph + ' at ' + r.t.toFixed(0) + ' s, ' + r.m.toFixed(0) + ' kg; tension ' + r.pt.toFixed(2) + ' (member ' + r.it + '), either way ' + r.pa.toFixed(2) + ' (member ' + r.ia + ')');
 }
 console.log('GATE TDLINE: ' + (nFail ? 'FAIL (' + nFail + ')' : 'PASS'));
 process.exit(nFail ? 1 : 0);
