@@ -369,3 +369,30 @@ total            506.0 s
 wall             506.0 s  (jobs 4)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-14T22:19:39Z
+=== CMD 2026-12-14T22:19:39Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side b (PAVEXACT): cd flyDiy && node tools/run_gates.js --only=PAVEXACT"; (cd flyDiy && node tools/run_gates.js --only=PAVEXACT) 2>&1 | tee $W/ci/a0-180/b_PAVEXACT.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
+alone: no running node or chrome for 20 s (waited 20 s) 22:19:59
+side b (PAVEXACT): cd flyDiy && node tools/run_gates.js --only=PAVEXACT
+tools/flight_core.js (5192.1 KB), index.html (20841.8 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b512a821f6a7 (491 named inputs), 2055 ms
+[run_gates] 0/1 jobs done · running PAVEXACT 30 s
+[run_gates] 0/1 jobs done · running PAVEXACT 60 s
+[run_gates] 0/1 jobs done · running PAVEXACT 90 s
+[run_gates] 0/1 jobs done · running PAVEXACT 120 s
+[run_gates] 0/1 jobs done · running PAVEXACT 150 s
+[run_gates] 0/1 jobs done · running PAVEXACT 180 s
+[run_gates] 0/1 jobs done · running PAVEXACT 210 s
+[run_gates] 0/1 jobs done · running PAVEXACT 240 s
+[run_gates] 0/1 jobs done · running PAVEXACT 270 s
+[run_gates] 0/1 jobs done · running PAVEXACT 300 s
+[run_gates] 0/1 jobs done · running PAVEXACT 330 s
+=== PAVEXACT ===
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506701,"enabled":false} / {"checks":17506644,"rejected":12628553,"exact":4878148,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 695 -> 814, during the strips 695 -> 814, typed arrays 2698 -> 2709
+GATE PAVEXACT: PASS
+
+──────── summary ────────
+PAVEXACT  PASS   340.5 s
+total            340.5 s
+wall             340.5 s  (jobs 4)
+
+BATTERY: PASS
