@@ -61,4 +61,4 @@ NEWPLANE PASS
     craftsh/owner.shadow fold                             6          6  
     craftsh/pass.sunNear:0                               45         45  
     craftsh/pass.sunNear:1                               45         45  
-TAXICLEAR: 3 GATE lines for 4 shards; one shard NO VERDICT (ETIMEDOUT after 1800000 ms, exit code null; run.log line 88).
+TAXICLEAR: shard 0/4 NO VERDICT (ETIMEDOUT after 1800000 ms, exit code null, run.log line 88; on the branch, foldlazy-b, the same shard took 1739.9 s and FAILed (2)); shard 1/4 FAIL (1); shards 2/4 and 3/4 PASS.
