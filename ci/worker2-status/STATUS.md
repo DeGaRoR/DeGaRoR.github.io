@@ -3,6 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **pilot-needk-10b**, started 07:06Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -57,12 +58,11 @@ QUEUE ORDER (07:07Z): [running] pilot-needk-10b
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pilot-needk-10b | d2e553147 |
-| 2 | deform-ws333b-cards-card | 8bc7457b2 |
-| 3 | deform-ws333b-cards-master | aa4c9e6d2 |
-| 4 | deform-bundle-browser | e423a2e02 |
-| 5 | deform-bundle-browser-master | 16d298b1b |
-| 6 | pl-csh-m1 | 6e0c0643f |
+| 1 | deform-ws333b-cards-card | 8bc7457b2 |
+| 2 | deform-ws333b-cards-master | aa4c9e6d2 |
+| 3 | deform-bundle-browser | e423a2e02 |
+| 4 | deform-bundle-browser-master | 16d298b1b |
+| 5 | pl-csh-m1 | 6e0c0643f |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
