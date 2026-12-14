@@ -59,6 +59,7 @@ function instrumentRing(source) {
         const code = ctx.codeAt(x, z, hsh(Math.round(x * 3.7), Math.round(z * 5.3)));
         return BIO.mixHere(code, x, z);
       },
+      censusCode(x, z) { return ctx.codeAt(x, z, 0.5); },
       censusCell(cx, cz, keep) {
         const hadHold = BIO.held;
         if (!hadHold) BIO.hold(true);
@@ -281,9 +282,42 @@ function strips(rings, w) {
     near: { pavement: tally.pavement[1], stand: tally.stand[1], way: tally.way[1] }, byField, ms: Math.round(performance.now() - t0) }));
 }
 
+// WS-341 --scatter [stride=8]: SCATTER-2 against classic over the whole island - every stride-th 32 m cell, both rings, every rock
+// (no height cut): the totals, the share on rocky ground (scree 5, rock 6, shingle 11, cliff 12), the solid ones (>= 0.30 m out), per
+// mix, the cells where the new throw holds MORE rocks than classic (must be 0: each draw keeps or drops one), and the planting ms
+const ROCKY = new Set([5, 6, 11, 12]);
+function scatter(rings) {
+  const stride = +(process.argv[process.argv.indexOf('--scatter') + 1]) || 8;
+  const island = worldPack().islands.find(entry => entry.id === 'jolene');
+  const { x0, z0, x1, z1 } = island.files.header.json.bounds;
+  const cells = [];
+  for (let cz = Math.ceil(z0 / CELL); cz < Math.floor(z1 / CELL); cz += stride) for (let cx = Math.ceil(x0 / CELL); cx < Math.floor(x1 / CELL); cx += stride) cells.push([cx, cz]);
+  const pass = (rockNew) => {
+    for (const ring of rings) ring.set({ rockNew });
+    const per = new Map(), T = { n: 0, rocky: 0, up30: 0 }, byMix = {}, ms = [];
+    for (const [cx, cz] of cells) {
+      let n = 0, mix = null; const t = performance.now();
+      for (const ring of rings) { const m = ring.censusCell(cx, cz, (p, x, y, z, sc, yaw, burial) => {
+        n++; T.n++; if (ROCKY.has(ring.censusCode(x, z))) T.rocky++; if (p.h0 * sc * (1 - burial) >= MIN_EXPOSED) T.up30++; }); if (m) mix = m; }
+      if (!mix) continue;
+      ms.push(performance.now() - t); per.set(cx + ',' + cz, n); byMix[mix] = (byMix[mix] || 0) + n;
+    }
+    ms.sort((a, b) => a - b);
+    return { per, T, byMix, med: ms[ms.length >> 1] || 0, p95: ms[Math.floor(ms.length * 0.95)] || 0, cells: ms.length };
+  };
+  const t0 = performance.now(), A = pass(0), B = pass(1);
+  for (const ring of rings) ring.set({ rockNew: 0 });
+  let more = 0, worst = null; for (const [k, n] of B.per) { const a = A.per.get(k) || 0; if (n > a) { more++; if (!worst || n - a > worst[1]) worst = [k, n - a]; } }
+  const byMix = {}; for (const m of new Set([...Object.keys(A.byMix), ...Object.keys(B.byMix)])) byMix[m] = [A.byMix[m] || 0, B.byMix[m] || 0, +((B.byMix[m] || 0) / Math.max(1, A.byMix[m] || 0)).toFixed(2)];
+  const sh = T => +(T.rocky / Math.max(1, T.n)).toFixed(3);
+  console.log('SCATTER ' + JSON.stringify({ stride, cells: A.cells, classic: Object.assign({ rockyShare: sh(A.T) }, A.T), new: Object.assign({ rockyShare: sh(B.T) }, B.T),
+    ratio: +(B.T.n / Math.max(1, A.T.n)).toFixed(3), cellsMore: more, worst, ms: { classic: [+A.med.toFixed(2), +A.p95.toFixed(2)], new: [+B.med.toFixed(2), +B.p95.toFixed(2)] }, byMix, wall: Math.round(performance.now() - t0) }));
+}
+
 async function main() {
   const { page, rings, biomes } = await boot();
   if (process.argv.includes('--strips')) { try { strips(rings, page.win); } finally { page.close(); } return; }
+  if (process.argv.includes('--scatter')) { try { scatter(rings); } finally { page.close(); } return; }
   try {
     console.log('Classic, amount x1, both 32 m rings, exposed height >= 0.30 m.');
     console.log('Timing includes both cold cell-grid replays and cylinder generation with rock assets already loaded.');

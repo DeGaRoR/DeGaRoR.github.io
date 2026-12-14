@@ -872,9 +872,14 @@ function exclRing() {
     // half as bright (its colour at most 0.6 a channel - the classic's is 1 or the ground's chroma)
     const n1 = plant({ rocksK: 1, bushes: 1, rockNew: 1 }), pn = planOf();
     let darkOk = true; A.mix.forest.rockMap = true; try { for (let cz = -2; cz <= 2; cz++) for (let cx = -2; cx <= 2; cx++) for (const q of (A.CR.rockPlan(cx, cz, true) || [])) if (q.p && q.p.kind === 'rock' && !(q.col && Math.max(q.col[0], q.col[1], q.col[2]) <= 0.6)) darkOk = false; } finally { delete A.mix.forest.rockMap; }
-    ok(R(n1) / R(a) > 0.2 && R(n1) / R(a) < 0.7 && Sx(n1) === Sx(a) && Math.abs(pn / pa - R(n1) / R(a)) < 0.15 && darkOk,
-       '18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map\'s plan the same share, every rock half as bright',
-       'rocks ' + R(a) + ' -> ' + R(n1) + ' (x' + (R(n1) / R(a)).toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
+    // SCATTER-2 (WS-341): the new rocks follow the ROCKINESS - this flat ground coded 1 (lake, no rock) keeps few (under 0.15 of classic);
+    // the same flat ground coded scree (5) keeps a good share (0.2 .. 0.9) - never more than classic (each draw keeps or drops one rock)
+    const Sc = ring(false, false, { codeAt: () => 5 }), plantS = o => { Sc.CR.set(o); for (let i = 0; i < 4; i++) Sc.CR.update(); return Object.assign({}, Sc.CR.stat().by); };
+    const sa = plantS({ rocksK: 1, bushes: 1 }), sn = plantS({ rocksK: 1, bushes: 1, rockNew: 1 });
+    const kLake = R(n1) / R(a), kScree = R(sn) / Math.max(1, R(sa));
+    ok(kLake < 0.15 && kScree > 0.2 && kScree <= 1 && kScree > 3 * kLake && Sx(n1) === Sx(a) && Math.abs(pn / pa - kLake) < 0.15 && darkOk,
+       '18c new rocks (SCATTER-2): by the ground\'s rockiness - few on a flat lake-coded ground, a good share on scree, never more than classic; the same sticks, the rock map\'s plan the same share, every rock half as bright',
+       'flat lake-coded ' + R(a) + ' -> ' + R(n1) + ' (x' + kLake.toFixed(3) + '), scree ' + R(sa) + ' -> ' + R(sn) + ' (x' + kScree.toFixed(2) + '), plan ' + pa + ' -> ' + pn + ', sticks ' + Sx(a) + ' -> ' + Sx(n1) + ', dark ' + darkOk);
     plant({ rocksK: 1, bushes: 1, rockNew: 0 });
     const gf = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
     ok(!gf.includes('covGrass') && ['covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covTufts', 'covReach', 'rockLook', 'debrisLook'].every(k => gf.includes("'" + k + "'")) && /rockLayerSet\(KS\.rocks\)/.test(gf) && /rm\.replan\(\)/.test(gf),
