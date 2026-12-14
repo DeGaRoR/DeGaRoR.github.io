@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-14T11:04:47Z
+# WORKER-1 status, 2026-12-14T11:09:05Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- deform-ws333b-card since (laneZ
-- last progress: [run_gates] 1/10 jobs done · running WINGFLEX 961 s, DESIGNCHECK 178 s
-- gate lines so far: 57
+- pl-mird-b2 since (laneZ
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
