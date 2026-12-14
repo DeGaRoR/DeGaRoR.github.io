@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-14 02:43Z
+# WORKER-2 status, 2026-12-14 03:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **pilot-needk-6c**, started 02:43Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -51,17 +50,17 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | q_127_pilot-needk-6.sh_6b6c.sh | 412e55c54 |
-| 2 | q_129_reds-28b-uismoke.sh_29tc2.sh | 8473d7164 |
-| 3 | reds-28b-uismoke | 7247c76a2 |
-| 4 | deform-ws333-cards-card | 76b7d9967 |
-| 5 | deform-ws333-cards-master | 35a52146d |
-| 6 | deform-bundle-browser | e423a2e02 |
-| 7 | deform-bundle-browser-master | 16d298b1b |
+| 1 | q_129_reds-28b-uismoke.sh_29tc2.sh | 8473d7164 |
+| 2 | reds-28b-uismoke | 7247c76a2 |
+| 3 | deform-ws333-cards-card | 76b7d9967 |
+| 4 | deform-ws333-cards-master | 35a52146d |
+| 5 | deform-bundle-browser | e423a2e02 |
+| 6 | deform-bundle-browser-master | 16d298b1b |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pilot-needk-6c | 03:48 | end |  |
 | pilot-needk-6b | 02:43 | end |  |
 | deform-bundle-keys | 01:46 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it at all (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
 | a0-173-fc HOUSEWORKER master | 23:20 | stopped |  |
