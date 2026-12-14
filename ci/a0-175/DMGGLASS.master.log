@@ -1,0 +1,29 @@
+[run_gates] 0/1 jobs done · running DMGGLASS 30 s
+[run_gates] 0/1 jobs done · running DMGGLASS 60 s
+[run_gates] 0/1 jobs done · running DMGGLASS 90 s
+[run_gates] 0/1 jobs done · running DMGGLASS 120 s
+[run_gates] 0/1 jobs done · running DMGGLASS 150 s
+=== DMGGLASS ===
+GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, read from the crack sheet
+  ok   S       the source: the GLSL copy = GLSL_CRACK, the hook splices / calls / scatters, the uniforms (+ tCrack, uCrackMat), the manifest (+ crack_sheet.js), app.js (+ the sheet bound once it is in)
+  ok   U       the rules: thresholds, merge, never moved, MAX, pack; the mask off the sheet (reach, reveal 141 < 463 < 675 < 736 lit, star 0.15 -> 0.44 m, the core, a hairline, the far share, the glint, two looks, sheetOf)
+  ok   K       the sheets: crack_sheet.js is this bake (sig 7fa51e5aae47b33f), acrylic 388 KB, laminated 381 KB, each the bake byte for byte
+  ok   G       the mirror: GLSL_CRACK in WebGL2 (the acrylic sheet bound, mipmapped as the page does) vs crackJS on 40000 samples - |d| > 0.05 on 0 (0.00 %, under 0.5 %), worst 0.044; the crack where JS has it 2783 / 2785
+  ok   R       the page's material (the real aeroGlass, three r186): links; programs 1 -> 1 (the sheet bound) -> 1; the stand-in texel: a mark changes 0 px; the sheet bound, no mark: 0 px; a broken member's mark brightens 4516 px (>= 2000), darkens 0; a light one 1045 px; 5 cm off the plane 0 px changed, facing away 0, cleared 0
+  ok   B       from behind (the seat's side: a flown pane's triangles all face away from the cockpit eye): aeroGlass DoubleSide (2); no mark 0 px changed against the pane hidden (0: its back faces draw nothing); a broken member's mark brightens 4429 px (>= 1000), darkens 0
+  ok   N       smooth (no flat shading on a damaged part): the crack block and GLSL_CRACK write no normal (no normal =, geometryNormal, dFdx / dFdy, faceDirection); aeroGlass flatShading false; a curved pane (12 facets, its own smooth normals) under a light near the eye: steps at facet edges 0 unmarked, 0 with a mark (1946 px marked), against 6 with flatShading forced (the control, >= 6)
+  ok   T.cub   cub: panes drawnPane/pilotWindow/windshield, 1128 points, 55 members near; taxi 0 (0 events, 15.6 s); drop 0 (0 events, 3.5 s); fly0 4 [windshield 1, windshield 1, pilotWindow 1, pilotWindow 1] (84 events, 8.2 s); fly25 4 [windshield 1, pilotWindow 1, pilotWindow 1, drawnPane 1] (48 events, 8.8 s); fly0 again the same
+         reported: noseover 0 (22 events, 9.6 s); drop6 2 [pilotWindow 0.178, pilotWindow 0.169] (19 events, 8.7 s); stump 0 (56 events, 8.5 s)
+  ok   T.jodel jodel: panes pilotWindow/windshield, 1152 points, 35 members near; taxi 0 (0 events, 35.0 s); drop 0 (0 events, 9.1 s); fly0 4 [windshield 1, windshield 1, windshield 1, windshield 1] (62 events, 17.1 s); fly25 1 [pilotWindow 0.265] (35 events, 14.7 s); fly0 again the same
+         reported: noseover 0 (19 events, 15.7 s); drop6 0 (8 events, 13.4 s); stump 0 (7 events, 14.9 s)
+  ok   T.metal metal: panes drawnPane/windshield, 3222 points, 50 members near; taxi 0 (0 events, 39.4 s); drop 0 (0 events, 10.5 s); fly0 4 [windshield 1, windshield 1, drawnPane 1, drawnPane 1] (70 events, 18.5 s); fly25 4 [windshield 1, windshield 0.165, windshield 0.157, drawnPane 0.157] (82 events, 15.5 s); fly0 again the same
+         reported: noseover 0 (1 events, 18.0 s); drop6 0 (9 events, 15.0 s); stump 0 (24 events, 19.5 s)
+DMGGLASS wall: 178 s
+GATE DMGGLASS: PASS
+
+──────── summary ────────
+DMGGLASS  PASS   178.5 s
+total            178.5 s
+wall             178.5 s  (jobs 2)
+
+BATTERY: PASS
