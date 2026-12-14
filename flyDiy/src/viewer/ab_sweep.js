@@ -18,12 +18,14 @@
 //           300 m short of it at 40 m, looking at it: base | mirror off
 //           (sky only) | mirror live | base  (the mirror's own switches: WS-280) | MIR-LOW (14 Dec): the capture at 1/4 blurred 2 |
 //           1/8 blurred 3 | 1/8 blurred 3, the ripples' push x2 | base
+//   aa      flying (A0 14 Dec, Codex's point b - a READING, the user rules): paused at HOME, the stand and the runway poses: the AA row
+//           4x ('soft') against 8x ('smooth'), ABBA twice, 20 s windows; the frame's size never changes (no dynamic resolution)
 // Each sweep ends with an 'absweep' 'done' event and a line on screen: "sweep done - save the log".
 (function () {
   'use strict';
   const W = typeof window !== 'undefined' ? window : null;
   if (!W || !W.location) return;
-  const m = /[?&]absweep=(garage|strip|lake)\b/.exec(W.location.search || '');
+  const m = /[?&]absweep=(garage|strip|lake|aa)\b/.exec(W.location.search || '');
   if (!m) return;
   const KIND = m[1], SETTLE = 4, WIN = 15;
   const raf = () => new Promise(r => requestAnimationFrame(r));
@@ -47,7 +49,7 @@
     return Math.round(gone - t0);
   };
 
-  const winOf = cond => (KIND === 'strip' ? 20 : WIN);   // (the strip's windows: 20 s, ABBA x2 - see strip())
+  const winOf = cond => (KIND === 'strip' || KIND === 'aa' ? 20 : WIN);   // (the strip's windows: 20 s, ABBA x2 - see strip())
   async function segment(cond, apply, undo) {
     let ok = true;
     let screenMs = null;
@@ -122,6 +124,20 @@
     }
   }
 
+  async function aa() {
+    await flying();
+    const p = P(), ap = p.ap(), f = ap && ap.route && ap.route.from, Wd = p.world();
+    if (!f) { say('no runway known - sweep not run'); ev('done', 'no runway'); return; }
+    const len = f.len || 800, ux = Math.cos(f.hdg), uz = Math.sin(f.hdg), thx = f.x - ux * len / 2, thz = f.z - uz * len / 2, yaw = Math.atan2(ux, -uz), H = (x, z) => Wd.terrainH(x, z);
+    await p.place({ at: [thx, H(thx, thz) + 2, thz], zeroV: true }); await wait(6);
+    for (const [nm, x, y, z, pi] of [['stand', thx - ux * 12, H(thx, thz) + 3, thz - uz * 12, -0.12], ['runway', thx, H(thx, thz) + 2, thz, -0.02]]) {
+      await at(x, y, z, yaw, pi);
+      const T = [['aa 8x', ...rowPair('aa', 'msaa')], ['aa 4x', ...rowPair('aa', 'msaa4')], ['aa 4x 2', ...rowPair('aa', 'msaa4')], ['aa 8x 2', ...rowPair('aa', 'msaa')],
+        ['aa 8x 3', ...rowPair('aa', 'msaa')], ['aa 4x 3', ...rowPair('aa', 'msaa4')], ['aa 4x 4', ...rowPair('aa', 'msaa4')], ['aa 8x 4', ...rowPair('aa', 'msaa')]];
+      for (let i = 0; i < T.length; i++) { say(nm + ' ' + (i + 1) + '/' + T.length + ' ' + T[i][0]); await segment(nm + ': ' + T[i][0], T[i][1], T[i][2]); }
+    }
+  }
+
   async function lake() {
     await flying();
     const p = P(), Wd = p.world(), c = p.sim().cgPos ? p.sim().cgPos() : null;
@@ -144,7 +160,7 @@
   }
 
   const run = async () => {
-    try { ev('begin', KIND); if (KIND === 'garage') await garage(); else if (KIND === 'strip') await strip(); else await lake(); ev('done', KIND); say('sweep done - save the log (the log button) and send it'); }
+    try { ev('begin', KIND); if (KIND === 'garage') await garage(); else if (KIND === 'strip') await strip(); else if (KIND === 'aa') await aa(); else await lake(); ev('done', KIND); say('sweep done - save the log (the log button) and send it'); }
     catch (e) { ev('done', 'error: ' + String(e && e.message || e).slice(0, 160)); say('stopped by an error: ' + (e && e.message)); }
   };
   if (document.readyState === 'complete') run(); else W.addEventListener('load', run);
