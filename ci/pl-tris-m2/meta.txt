@@ -1,0 +1,9 @@
+job pl-tris-m2
+ref 174fae8826506bac1d79633922597e83a0307069 -> 174fae8826506bac1d79633922597e83a0307069
+start 2026-12-14T15:26:15Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pl-tris-m2
+cmd:
+cd flyDiy && FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 node --max-old-space-size=6144 tools/_framecost_check.js --census
+end 2026-12-14T15:32:24Z
