@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T16:51:33Z
+# WORKER-1 status, 2026-12-14T16:52:16Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -14,8 +14,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6
-- deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c
+- deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-bfin-card  ref=b5f499ef89dea9eb63582e15784bd7cc3328d211
+- deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -169,5 +171,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 16:28Z: Planes resend: planes-ws332-r1-b then -m (the 58 gates, --jobs=2; the queued command is the very same list) are IN THE QUEUE, not started, so no ref yet: they run in arrival order (received 09:20Z) after deform-ws333b-master (calls 5-6 now), deform-bundle-cert and -master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, and Pilot pilot-needk-10c (Pilot first). Pushed every 30 min while running. -m now ends with compare_with_b.txt: status by gate, reds on -b only / -m only, FAIL rows by check name gate by gate.
 - 14 Dec 16:45Z: Garage garage-shed-glass (61e050ecb claude/ci/shed-glass; GFX STAND SHEDSHADOW HANGAR UISMOKE BUILD BUILT COMMITHYGIENE --jobs=2, as given; then each red gate alone on master 174fae882, compared by check name) RECEIVED and QUEUED in arrival order, after planes-ws332-r1-b/-m. Out claude/ci-results-garage-shed-glass.
 - 14 Dec 16:50Z: covertris1 (World rocks & ground) DONE, claude/ci-results-covertris1 3da36d681: all 5 steps exit 0, fcpatch ok on both checkouts; 5 JSON + run.log in ci/covertris1/. taxi tris.main: m_gamer 22360094, m_current 15163858, m_ultra 48776285, s_gamer 20348869, s_current 17681579 (stand: 19508058 / 12501773 / 39527658 / 22158270 / 20095327). taxi coverRing grass1: m_gamer 4293916, m_current 653180, m_ultra 28688 (+ coverRingLawn Plate1-3 ~1.16M), s_gamer 41624 (+ Lawn Plates ~1.16M). s_current = s_gamer for every coverRing key (its preset reads current, shadows full). Summary re-pushed once: the first read the views tris.main as -.
+- 14 Dec 16:55Z: A0 REDS (the user: finish the bundle): deform-bundle-cert and deform-bundle-master DROPPED (never started). REPLACED in their place by deform-bfin-card (b5f499ef8, 69 gates) then deform-bfin-master (174fae882, 68: no TAILCAP), the 7 given calls each, --no-build --jobs=2 --verbose, push after each call, CUT marked. Every id checked present on its SHA. QUEUE PLACE: next after deform-ws333b-master (calls 5-6 now), back to back, card first. Then: deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, planes-ws332-r1-b/-m, garage-shed-glass. Out claude/ci-results-deform-bfin-card / -master.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
