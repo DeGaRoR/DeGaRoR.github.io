@@ -33,6 +33,20 @@ GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
 GATE NACLAG: PASS
 GATE HITBOX: PASS
 GATE GAMEPREM: PASS
+=== CMD 2026-12-14T03:08:33Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PILLAR,PLANELISTS,PROCURE,PROPCLEAR,RETRACT,RODROW,ROLLANIM,SAILPLANE; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333-card >/dev/null 2>&1; exit $e
+GATE RODROW: PASS
+GATE SAILPLANE: PASS
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+GATE PLANELISTS - 106 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, archive 5
+GATE PLANELISTS: PASS
+GATE PILLAR: PASS
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+GATE PROPCLEAR: PASS
+GATE RETRACT: PASS
+GATE NEWPLANE: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE PROCURE: PASS
 
 # parsed table (ID STATUS | first failing line)
 ENGINELESS PASS
@@ -55,6 +69,18 @@ HANDLE PASS
 NACLAG PASS
 HITBOX PASS
 GAMEPREM PASS
+RODROW PASS
+SAILPLANE PASS
+ROLLANIM PASS
+PLANELISTS PASS
+PILLAR PASS
+PROPCLEAR PASS
+RETRACT PASS
+NEWPLANE PASS
+NEWPLANE-BUILDS PASS
+PROCURE PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T02:34:48Z
+BATTERY: PASS
+=== CMD exit=0 2026-12-14T03:08:33Z
 BATTERY: PASS
