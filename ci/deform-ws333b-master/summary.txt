@@ -1,4 +1,33 @@
 # verbatim: GATE lines and FAIL lines, in run order
 === CMD 2026-12-14T11:59:57Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
+GATE ENGINELESS: PASS
+GATE DEFAULT: PASS
+GATE BATTPLACE: PASS
+FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+GATE FRAMES: FAIL (1)
+GATE BUGBATCH: PASS
+GATE FIN: PASS
+GATE COOL: PASS
+GATE DESIGN: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+GATE DASH: PASS
 
 # parsed table (ID STATUS | first failing line)
+ENGINELESS PASS
+DEFAULT PASS
+BATTPLACE PASS
+FRAMES FAIL (1) | FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+BUGBATCH PASS
+FIN PASS
+COOL PASS
+DESIGN PASS
+ARCHETYPES FAIL (2/4 shards: FAIL (3) FAIL (1)) | FAIL   Caravan-alike: the circuit completes — null
+DASH PASS
+BATTERY: FAIL — never deliver red.
