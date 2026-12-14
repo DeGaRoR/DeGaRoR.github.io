@@ -4919,7 +4919,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           ' bake ' + (atlas.bakeMs != null ? atlas.bakeMs.toFixed(1) : '?') + ' ms read ' + (bakeNow() - tRead0).toFixed(1) + ' ms try ' + (tries || 0));
         if (--BAKE_EV.inFlight <= 0) {
           BAKE_EV.inFlight = 0; const st = IMPA.H.stat();
-          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.used + ' layers, ' + BAKE_EV.judged + ' sheets judged, bake ' +
+          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.used + ' layers (of ' + IMPA.cap + ' held, ' + (IMP_G * IMP_TILE) + ' px), ' + BAKE_EV.judged + ' sheets judged, bake ' +
             BAKE_EV.bakeMs.toFixed(0) + ' ms in all, ' + st.retries + ' retries, ' + st.held + ' held, ' + st.gaveUp + ' given up');
         }
       };
@@ -6616,7 +6616,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (real) {
           // FREEZE C (Perf Lead 8 Dec): the layers this pool will take, ONE grow up front - not a grow (a copy of every layer so
           // far, 30 ms in the first visit's freeze) every few sheets while the world loads
-          if (canBake) { let want = IMPA.used; for (const H of real) want += H.series.length; IMPA.grow(want); }
+          // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log): the series of a tree without a stand / snag set of its own share
+          // the rungs' parts, and bakeImpostorAtlas caches by parts - so the layers taken are the DISTINCT parts not baked yet, not
+          // one a series. Counting one a series sized the arrays for 118 layers and 61 were taken: 2 x 651 MB at a 1024 sheet
+          if (canBake) { let want = IMPA.used; const seen = new Set();
+            for (const H of real) for (const S of H.series) if (!seen.has(S.parts) && !ATLAS.get(S.parts)) { seen.add(S.parts); want++; }
+            IMPA.grow(want); }
           for (const H of real) {
             H.series.forEach((S, si) => {
               for (const R of S.ladder) for (const q of R.parts) { chunkBounds(q.geo, CH); SHAPE.kit.push(q.mat, q.depth); }
