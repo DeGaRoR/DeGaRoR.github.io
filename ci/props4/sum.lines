@@ -35,3 +35,8 @@ census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=
   draws.main 1153.5 / draws.shadow 288 / draws.other 17 / tris.main 46969824 / tris.shadow 10020988
   metlakatla: {"premises":{"houses":529,"objects":220,"queued":296,"houseTris":4272491,"obstacles":589},"kitTown":{"want":true,"status":"decoded","err":null,"island":"jolene","table":496,"kitPlots":0,"instances":0,"lots":0,"outKit":0,"outBuilt":0,"outHidden":0,"hits":0,"hitTris":0,"rebuilt":0,"tableMs":12,"packMs":12,"hostMs":0,"pack":{"src":"media/townkit/townkit_2e8c3968b3e6.bin","bytes":4949098},"host":null}}
   compare p_0 vs p_A: exit 0 (31 lines) -> cmp_0_A.txt
+
+PART 4 default censuses, m_ = master 174fae882 (reused: m_cub from props3, m_cessna from props1; the same build 61a5b2c8d628 in /workspace/wtfix), b_ = this ref:
+  reused m_cub.json from out-props3: census m_cub (cub): exit 0, 282 s, OOM kills during it: 0
+  reused m_cessna.json from out-props1: census m_cessna (cessna): exit 0, 291 s, OOM kills during it: 0
+census b_cub (cub): exit 0, 272 s, OOM kills during it: 0
