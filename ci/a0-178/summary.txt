@@ -12,9 +12,21 @@ GATE MIRROWN: PASS
 GATE BUILT: PASS
   FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
 GATE LAZY: FAIL (1)
+=== CMD 2026-12-14T16:00:17Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-178; [ -d /workspace/wt-a0178-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0178-m 174fae8826506bac1d79633922597e83a0307069; echo "side m $(git -C /workspace/wt-a0178-m rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --only=WORLDRENDER,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,LAZY,UISMOKE,BUILT,COMMITHYGIENE --jobs=1"; (cd /workspace/wt-a0178-m/flyDiy && node tools/run_gates.js --only=WORLDRENDER,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,LAZY,UISMOKE,BUILT,COMMITHYGIENE --jobs=1) 2>&1 | tee $W/ci/a0-178/m_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-178 >/dev/null 2>&1; exit $e
+GATE UISMOKE: FAIL
+GATE WORLDRENDER: PASS
+GATE GFX: PASS
+GATE ROADLOD: PASS
+GATE LAKEBED: PASS
+GATE REFLOCK: PASS
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+GATE BUILT: PASS
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
 
 # parsed table (ID STATUS | first failing line)
-UISMOKE FAIL | MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altip
+UISMOKE FAIL (2/2 shards: FAIL FAIL) | MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altip
 WORLDRENDER PASS
 GFX PASS
 ROADLOD PASS
@@ -24,5 +36,7 @@ COMMITHYGIENE PASS
 WATER PASS
 MIRROWN PASS
 BUILT PASS
-LAZY FAIL (1) | FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+LAZY FAIL (2/2 shards: FAIL (1) FAIL (1)) | FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T16:00:17Z
 BATTERY: FAIL — never deliver red.
