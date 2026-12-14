@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T16:28:01Z
+# WORKER-1 status, 2026-12-14T16:45:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -28,6 +28,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - planes-ws332-r1-b  ref=2eace5179902af333a5697e2148576510db1ef27
 - planes-ws332-r1-m  ref=6f02cc384730fc63af4c930f376138761e7d28c6
+- garage-shed-glass  ref=61e050ecb2b90db54e0312c2c7bbbb5b2fc65d47
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -168,5 +169,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 16:09Z: World (rocks & ground) covertris1 RECEIVED: the 5 censuses (master 174fae882 gamer/current/ultra, SUZANNE 9d0b8bbeb gamer/current), the given fcpatch.js (read: it only adds kind:material keys, #inst counts and 400 rows; tested ok on both commits) once per checkout; SUZANNE in its own clean worktree, not a checkout in the job tree. Starts when a0-178 ends (its runs are alone), beside deform-ws333b-master; pushed after each step. Out claude/ci-results-covertris1.
 - 14 Dec 16:18Z: a0-178 (A0 Assist) DONE, claude/ci-results-a0-178 5d4c0460b, each run alone. Gates b c4cde8908 | m 174fae882: WORLDRENDER WATER LAKEBED REFLOCK GFX ROADLOD BUILT COMMITHYGIENE PASS | PASS; MIRROWN (b only) PASS; LAZY FAIL | FAIL, the same one row (default: the door first demand ROUTE_DRAW.ready fetched route_draw.551be74d.js once and ran it); UISMOKE FAIL | FAIL in 0.8 s, no FAIL row. No b-only and no m-only FAIL row. FRAMECOST alone: FAIL (18) on both, the very same 18 rows and values (cub taxi/tris.main 21913010 -> 22234930, cessna 22040785 -> 22360094, the boot/garage counts); b against m only the wall times differ. Every row in b_framecost.log, m_framecost.log. deform-ws333b-master re-runs call 5 from 16:18Z; covertris1 started beside it.
 - 14 Dec 16:28Z: Planes resend: planes-ws332-r1-b then -m (the 58 gates, --jobs=2; the queued command is the very same list) are IN THE QUEUE, not started, so no ref yet: they run in arrival order (received 09:20Z) after deform-ws333b-master (calls 5-6 now), deform-bundle-cert and -master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, and Pilot pilot-needk-10c (Pilot first). Pushed every 30 min while running. -m now ends with compare_with_b.txt: status by gate, reds on -b only / -m only, FAIL rows by check name gate by gate.
+- 14 Dec 16:45Z: Garage garage-shed-glass (61e050ecb claude/ci/shed-glass; GFX STAND SHEDSHADOW HANGAR UISMOKE BUILD BUILT COMMITHYGIENE --jobs=2, as given; then each red gate alone on master 174fae882, compared by check name) RECEIVED and QUEUED in arrival order, after planes-ws332-r1-b/-m. Out claude/ci-results-garage-shed-glass.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
