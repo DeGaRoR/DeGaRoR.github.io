@@ -9,6 +9,7 @@ MICRO FAIL  FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: m
     FAIL the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 17.8 (< 90) max 26.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 16392 > the plain form 17719 (every rung refined)
     GATE MICRO: FAIL
 PAVEMENT PASS
+PAVEXACT PASS
 PREMISES PASS
 ROADLOD PASS
 STRIPWORKER PASS
