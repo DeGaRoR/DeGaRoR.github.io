@@ -1,0 +1,8 @@
+=== WORLDRENDER ===
+world build threw:
+TypeError: Cannot set property r of #<Col> which has only a getter
+    at buoyDull (/workspace/wt-rf33/flyDiy/src/viewer/rwy_kit.js:602:76)
+    at mat (eval at <anonymous> (/workspace/wt-rf33/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4170:143)
+    at matP (eval at <anonymous> (/workspace/wt-rf33/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4171:39)
+    at buildWorldSceneSteps (eval at <anonymous> (/workspace/wt-rf33/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4181:47)
+GATE WORLDRENDER: FAIL

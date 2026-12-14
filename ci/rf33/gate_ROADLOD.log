@@ -1,0 +1,4 @@
+=== ROADLOD ===
+PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
+PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
+GATE ROADLOD: PASS

@@ -1,0 +1,4 @@
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 15059 ms; the full repaint 45413 ms; 26 of 26 strips the same
+GATE STRIPINC: PASS

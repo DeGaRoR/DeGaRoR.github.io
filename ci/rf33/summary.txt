@@ -1,81 +1,77 @@
-##### (beside the queue, outside the lock) cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --only=ROADLOD,PAVEMENT,WORLDRENDER,GFX,PREMISES,BUILT,COMMITHYGIENE
-=== WORLDRENDER ===
-world build threw:
-TypeError: Cannot set property r of #<Col> which has only a getter
-    at buoyDull (/workspace/wt-rf33/flyDiy/src/viewer/rwy_kit.js:602:76)
-    at mat (eval at <anonymous> (/workspace/wt-rf33/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4170:143)
-    at matP (eval at <anonymous> (/workspace/wt-rf33/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4171:39)
-    at buildWorldSceneSteps (eval at <anonymous> (/workspace/wt-rf33/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4181:47)
+rf33 on 13bf0ed52 (claude/runway-fast-3-3m, its committed build, no build run); version.json: {"build":"61a5b2c8d628","date":"2026-12-14T09:59:43.936Z"}
+m1c5 = master 1c521efd8 (committed build), version.json there: {"build":"58887ebc0fbf","date":"2026-12-14T04:01:56.440Z"}. Verdicts from GATE lines only.
+
 GATE WORLDRENDER: FAIL
-(exit code 1)
-=== GFX ===
-  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
-  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
 GATE GFX: PASS
-=== ROADLOD ===
-PASS 6e. an on tick reads no clock (timing false, 0 performance.now() over 32 ticks)
-PASS 6f. the throttle counts frames: every 15 ticks, 2 ticks ran of 32 (the eye 50 m on each)
 GATE ROADLOD: PASS
-=== COMMITHYGIENE ===
-note: 11 commit(s) since origin/master (merge-base 1c521efd8)
-  0 finding(s)
 GATE COMMITHYGIENE: PASS
-=== PREMISES ===
-     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
-  587 checks on 6 fixture(s), the flight world loaded
 GATE PREMISES: PASS
-=== PAVEMENT ===
-PASS the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits 6.6 cm lower 3.2-3.8 m out (the lanes spread there), 0.00 um apart 9 m out; no rutBand: the same field to the bit
-PASS the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip
 GATE PAVEMENT: PASS
-=== BUILT ===
-  the working tree's outputs = the fresh build (7 files)
-  HEAD 13bf0ed52b's committed outputs = the fresh build
 GATE BUILT: PASS
-
-──────── summary ────────
-WORLDRENDER FAIL     5.2 s
-GFX       PASS     0.8 s
-ROADLOD   PASS     0.6 s
-COMMITHYGIENE PASS     1.4 s
-PREMISES  PASS    95.4 s
-PAVEMENT  PASS    23.9 s
-BUILT     PASS     2.7 s
-total            130.0 s
-
-BATTERY: FAIL — never deliver red.
-##### light set exit 1 (10:03:56)
-##### (machine lock) cd flyDiy && for G in STRIPWORKER PAVEXACT STRIPINC; do NODE_OPTIONS=--max-old-space-size=12288 node tools/run_gates.js --no-build --jobs=1 --only=$G; done ; for P in cub cessna; do node tools/_framecost_check.js --census $P --frames 4 > b_$P.out 2>b_$P.err; tail -1 b_$P.out > b_$P.json; done ; git worktree add -f ../m1c5 1c521efd8 && for P in cub cessna; do (cd ../m1c5/flyDiy && node tools/_framecost_check.js --census $P --frames 4 > m_$P.out 2>m_$P.err; tail -1 m_$P.out > m_$P.json); cp ../m1c5/flyDiy/m_$P.json .; node tools/_framecost_check.js --compare m_$P.json b_$P.json > cmp_$P.txt 2>&1; done
-=== STRIPWORKER ===
-7c. the far strips set full (from auto): 26 of 26 on their refined vertices, 0 still coarse (1 world ticks, 21 swaps back, mode full, err -)
-CHILD near: PASS
 GATE STRIPWORKER: PASS
-
-──────── summary ────────
-STRIPWORKER PASS   731.9 s
-total            731.9 s
-
-BATTERY: PASS
-=== PAVEXACT ===
-  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506701,"enabled":false} / {"checks":17506644,"rejected":12628553,"exact":4878148,"enabled":true}
-  heap peak in the world step, MB (old -> new): JS heap 694 -> 750, during the strips 694 -> 750, typed arrays 2711 -> 2708
 GATE PAVEXACT: PASS
-
-──────── summary ────────
-PAVEXACT  PASS   481.8 s
-total            481.8 s
-
-BATTERY: PASS
-=== STRIPINC ===
-  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
-  a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 15059 ms; the full repaint 45413 ms; 26 of 26 strips the same
 GATE STRIPINC: PASS
 
-──────── summary ────────
-STRIPINC  PASS   436.5 s
-total            436.5 s
+cuts:
 
-BATTERY: PASS
-Preparing worktree (detached HEAD 1c521efd8)
-Updating files:   0% (152/21504)Updating files:   1% (216/21504)Updating files:   1% (234/21504)Updating files:   2% (431/21504)Updating files:   3% (646/21504)Updating files:   4% (861/21504)Updating files:   5% (1076/21504)Updating files:   6% (1291/21504)Updating files:   7% (1506/21504)Updating files:   8% (1721/21504)Updating files:   9% (1936/21504)Updating files:  10% (2151/21504)Updating files:  11% (2366/21504)Updating files:  11% (2552/21504)Updating files:  12% (2581/21504)Updating files:  13% (2796/21504)Updating files:  14% (3011/21504)Updating files:  14% (3015/21504)Updating files:  15% (3226/21504)Updating files:  16% (3441/21504)Updating files:  16% (3528/21504)Updating files:  16% (3647/21504)Updating files:  17% (3656/21504)Updating files:  18% (3871/21504)Updating files:  19% (4086/21504)Updating files:  20% (4301/21504)Updating files:  21% (4516/21504)Updating files:  22% (4731/21504)Updating files:  23% (4946/21504)Updating files:  24% (5161/21504)Updating files:  25% (5376/21504)Updating files:  25% (5416/21504)Updating files:  26% (5592/21504)Updating files:  27% (5807/21504)Updating files:  28% (6022/21504)Updating files:  29% (6237/21504)Updating files:  30% (6452/21504)Updating files:  31% (6667/21504)Updating files:  32% (6882/21504)Updating files:  33% (7097/21504)Updating files:  33% (7273/21504)Updating files:  34% (7312/21504)Updating files:  35% (7527/21504)Updating files:  36% (7742/21504)Updating files:  37% (7957/21504)Updating files:  38% (8172/21504)Updating files:  39% (8387/21504)Updating files:  39% (8475/21504)Updating files:  40% (8602/21504)Updating files:  41% (8817/21504)Updating files:  42% (9032/21504)Updating files:  43% (9247/21504)Updating files:  44% (9462/21504)Updating files:  45% (9677/21504)Updating files:  46% (9892/21504)Updating files:  47% (10107/21504)Updating files:  48% (10322/21504)Updating files:  49% (10537/21504)Updating files:  50% (10752/21504)Updating files:  51% (10968/21504)Updating files:  51% (11093/21504)Updating files:  52% (11183/21504)Updating files:  53% (11398/21504)Updating files:  54% (11613/21504)Updating files:  55% (11828/21504)Updating files:  56% (12043/21504)Updating files:  57% (12258/21504)Updating files:  58% (12473/21504)Updating files:  59% (12688/21504)Updating files:  59% (12794/21504)Updating files:  60% (12903/21504)Updating files:  61% (13118/21504)Updating files:  62% (13333/21504)Updating files:  63% (13548/21504)Updating files:  64% (13763/21504)Updating files:  65% (13978/21504)Updating files:  65% (13999/21504)Updating files:  66% (14193/21504)Updating files:  67% (14408/21504)Updating files:  68% (14623/21504)Updating files:  69% (14838/21504)Updating files:  70% (15053/21504)Updating files:  71% (15268/21504)Updating files:  72% (15483/21504)Updating files:  73% (15698/21504)Updating files:  74% (15913/21504)Updating files:  75% (16128/21504)Updating files:  76% (16344/21504)Updating files:  76% (16388/21504)Updating files:  77% (16559/21504)Updating files:  78% (16774/21504)Updating files:  79% (16989/21504)Updating files:  80% (17204/21504)Updating files:  81% (17419/21504)Updating files:  82% (17634/21504)Updating files:  83% (17849/21504)Updating files:  84% (18064/21504)Updating files:  85% (18279/21504)Updating files:  86% (18494/21504)Updating files:  87% (18709/21504)Updating files:  87% (18813/21504)Updating files:  88% (18924/21504)Updating files:  88% (18997/21504)Updating files:  89% (19139/21504)Updating files:  90% (19354/21504)Updating files:  91% (19569/21504)Updating files:  92% (19784/21504)Updating files:  92% (19815/21504)Updating files:  93% (19999/21504)Updating files:  94% (20214/21504)Updating files:  95% (20429/21504)Updating files:  96% (20644/21504)Updating files:  97% (20859/21504)Updating files:  98% (21074/21504)Updating files:  99% (21289/21504)Updating files: 100% (21504/21504)Updating files: 100% (21504/21504), done.
-HEAD is now at 1c521efd8 HANDOVER: hotfix 176
+== FRAMECOST census cub, --compare m1c5 -> branch (cmp_cub.txt):
+  cub stand (a -> b, what moved)
+    stand/tris.main                                22380329   19375473  down
+  cub taxi (a -> b, what moved)
+    taxi/tris.main                                 25262826   22234930  down
+  cub craftsh (a -> b, what moved)
+  cub boot (a -> b, what moved)
+    boot/garage:frames/bytes.bufferData           591203616  558997704  down
+  cub KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":442,"bytes":73975092,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 888
+  cub texture upload MiB by step (a -> b): total 1268.1 -> 1268.1
+  cub crew at the stand (a -> b): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)  ->  1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  cub memory after rollout (MiB, a -> b): heapUsed 1150.3 -> 1158.9, arrayBuffers 3124.8 -> 3160.8, external 3191.9 -> 3227.8, rss 4571.3 -> 4652.6
+  cub memory after end (MiB, a -> b): heapUsed 898.9 -> 899.7, arrayBuffers 3312.4 -> 3325.2, external 3379.4 -> 3392.2, rss 4917.5 -> 5083
+  cub the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              258        258  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               153        153  
+    craft.stand/meshes                                  286        286  
+    craft.stand/programs                                 17         17  
+    craft.stand/skinnedDraws                              1          1  
+  cub the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               258        258  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                153        153  
+    craft.taxi/meshes                                   286        286  
+    craft.taxi/programs                                  17         17  
+    craft.taxi/skinnedDraws                               1          1  
+
+== FRAMECOST census cessna, --compare m1c5 -> branch (cmp_cessna.txt):
+  cessna stand (a -> b, what moved)
+    stand/tris.main                                22512914   19508058  down
+  cessna taxi (a -> b, what moved)
+    taxi/tris.main                                 25387990   22360094  down
+  cessna craftsh (a -> b, what moved)
+  cessna boot (a -> b, what moved)
+    boot/garage:frames/bytes.bufferData           593888832  561682920  down
+  cessna KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":92,"ktx2Bytes":22977493,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":446,"bytes":77457167,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 896
+  cessna texture upload MiB by step (a -> b): total 1273.9 -> 1273.9
+  cessna crew at the stand (a -> b): 2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)  ->  2 character(s) (ch20, ch22), 3 materials (3 on the budget set), 6 textures (6 KTX2, 0 images, 0 pending): 8.0 MiB on the GPU (ch20 2.7, ch22 5.3)
+  cessna memory after rollout (MiB, a -> b): heapUsed 1236.3 -> 1239.6, arrayBuffers 3143.3 -> 3179.2, external 3210.3 -> 3246.3, rss 4661.7 -> 4679.2
+  cessna memory after end (MiB, a -> b): heapUsed 960.7 -> 962.1, arrayBuffers 3306.6 -> 3365.6, external 3373.6 -> 3432.7, rss 4860 -> 4942.1
+  cessna the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              281        281  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               158        158  
+    craft.stand/meshes                                  315        315  
+    craft.stand/programs                                 18         18  
+    craft.stand/skinnedDraws                              7          7  
+  cessna the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               281        281  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                158        158  
+    craft.taxi/meshes                                   315        315  
+    craft.taxi/programs                                  18         18  
+    craft.taxi/skinnedDraws                               7          7  
+
+FAIL rows:
