@@ -10,3 +10,9 @@ GATE WORLDRENDER: PASS
 ##### ref 2 dd58bc394 (town-props alone on 178 (claude/a0-probe-179-townprops)) run 2: cd flyDiy && node tools/run_gates.js --only=WORLDRENDER --jobs=1 (19:43:31)
 ##### ref 2 run 2 exit 0 (19:43:42)
 GATE WORLDRENDER: PASS
+##### ref 3 34bccd3d3 (mirdots alone on 178 (claude/a0-probe-179-mirdots)) run 1: cd flyDiy && node tools/run_gates.js --only=WORLDRENDER --jobs=1 (19:44:09)
+##### ref 3 run 1 exit 0 (19:44:22)
+GATE WORLDRENDER: PASS
+##### ref 3 34bccd3d3 (mirdots alone on 178 (claude/a0-probe-179-mirdots)) run 2: cd flyDiy && node tools/run_gates.js --only=WORLDRENDER --jobs=1 (19:44:22)
+##### ref 3 run 2 exit 0 (19:44:33)
+GATE WORLDRENDER: PASS
