@@ -1,0 +1,113 @@
+##### batch b: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CONTRACTS,SCENERYED,STORAGE,GAMEPREM,STAGES,WORLD,SITE,STAND,FLEET (15:46:29)
+=== STAND ===
+GATE STAND
+  ok   1 mergeShell found in render_world.js (SHELL .. shedNode)
+  ok   1 the shell merged
+  ok   1 every visible triangle, the same three positions, in the group's frame  (50 of 50)
+  ok   1 every merged triangle wound to its normals (the mirrored piece re-wound)  (50 / 50)
+  ok   1 one mesh per (material, casts): the trim merged apart, casting nothing  (A+ B+ B-)
+  ok   1 the transparent pane carried across, where it stood
+  ok   1 the instanced mesh carried across, where it stood
+  ok   1 the hidden piece dropped
+  ok   1b the coarse rung (G1398): the walls and the door, not the trim, sharing the near rung's geometry  (A+ B+)
+  ok   1b3 ... the openings (the pane) as ONE opaque vertex-coloured mesh where the pane stood, casting nothing: no hole
+  ok   1b2 ... and only the materials named cast (the outer wall and roof in the game)
+  ok   1 castMin 0: every piece casts, as built
+  ok   1 standShed merges before the LOD takes the group
+  ok   1c standShed: the coarse rung from the merged shell (the box only when it did not merge), its switch by projected size (G1398)
+  ok   2 the near registry found in render_world.js
+  ok   2 the first pass: everything on the far layer, the craft left to shadow_near
+  ok   2 the near layer: the big caster within reach only (not the small, the far, the non-caster, the craft)
+  ok   2 a mesh added later is on the far layer at once (no walk)
+  ok   2 ...and on the near layer at the next pass
+  ok   2 a removed mesh leaves the registry
+  ok   2 a craft piece added later takes the craft's layers, never the registry
+  ok   2 a caster that moves (not frozen) is re-posed at each pass
+  ok   2 a frozen caster is read by its cached sphere (render_premises freezes what never moves)
+  ok   2 no scene walk after the first pass  (0 walks)
+  ok   2 a passenger's pieces are near casters by the whole person's sphere (a crate their size is not)
+  ok   2 ...and leave the near layer when the person walks out of reach
+  ok   3 the exterior build swaps M.glass for a non-transmissive pane, before the band uses it
+  ok   3 the room's own glass is untouched (on a card; G1460: plain panes on the software rung; G1520: and when the potato budget turns the shed glass off)
+  ok   4 update() makes no string key and splits none
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 81 ms; 25000 cover / surface / tree samples 96 ms (the walk 10973 ms); the drag's edit 50 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 64 ms, traffic changed 41 ms, a point dragged 32 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 29 ms (editor + the composition a rebuild runs); road keys 39 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 144 ms, with the town 2823 ms; load 157, select 12, roadDrag 117, areaDrag 118, siteDrag 104, objectDrag 0, traffic 129, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.9 s)
+  ! 20b ...and with Metlakatla put back under 2500 ms (2823 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (1)
+(exit code 1)
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+=== STORAGE ===
+- PREM_STORE.spots is the cooked pack's count per aerodrome (w2 12, xw_rough 0, HOME 12, w3 12, SEA 12, mk_sea 12, mn_strip 0, nv_strip 3, tw_ski 0, w5 7, w6 3, w7 12, w4 11, w8 12, w1 4, cb_sea 12, mt_strip 0, w9 12, w10 0, w11 10, w12 0, w13 12, w14 12, w15 3, w16 1, w17 0, w18 12, w19 0, w20 12, w21 12, w22 0, w23 12, w24 1)
+100 checks
+GATE STORAGE: FAIL (1 of 100)
+(exit code 1)
+=== CONTRACTS ===
+DESIGNS x JOB CLASSES (jobs of the class each can physically do, of the sample):
+  cub   water 0 · short 1611 · altiport 1301 · group 0 · heavy 0 · bulk 0 · survey 684
+  jodel water 0 · short 614 · altiport 952 · group 0 · heavy 0 · bulk 0 · survey 684
+  c172  water 0 · short 0 · altiport 0 · group 76 · heavy 76 · bulk 48 · survey 210
+  c172stolwater 0 · short 1683 · altiport 1890 · group 899 · heavy 899 · bulk 215 · survey 684
+  c172f water 642 · short 0 · altiport 0 · group 8 · heavy 8 · bulk 15 · survey 273
+  twinf water 273 · short 0 · altiport 0 · group 0 · heavy 0 · bulk 0 · survey 273
+THE ROUTES (G2430: jobs of the sample, the share with 2+ destinations, the share starting at Jolene AFB):
+  field     1008  2+ destinations  76 %   AFB-first  14 %
+  minedock  1008  2+ destinations  61 %   AFB-first   5 %
+  resort    1008  2+ destinations  65 %   AFB-first  16 %
+  survey    1008  2+ destinations  70 %   AFB-first  35 %
+  clients   1008  2+ destinations  69 %   AFB-first  26 %
+  ALL       5040  2+ destinations  68 %   AFB-first  19 %
+  - CONTRACT_FIELDS is Jolene's record (16 runways through contractFieldsOf)
+  - the gear rule is stripAllows: wheels at w24
+  - the gear rule is stripAllows: amphibian at w24
+  - the gear rule is stripAllows: skis at w24
+2677 checks
+GATE CONTRACTS: FAIL (4 of 2677)
+(exit code 1)
+=== STAGES ===
+GATE STAGES
+  37 stage values composed and censused (19425 rows) in 178 s
+GATE STAGES: PASS
+=== WORLD ===
+perf: 1e6 terrainH calls in 1010 ms (1.01 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+STAND     PASS     0.1 s
+FLEET     PASS     0.3 s
+SITE      PASS    17.7 s
+SCENERYED FAIL    58.3 s
+GAMEPREM  PASS    17.4 s
+STORAGE   FAIL     1.8 s
+CONTRACTS FAIL    47.6 s
+STAGES    PASS   178.7 s
+WORLD     PASS    19.9 s
+total            341.8 s
+
+BATTERY: FAIL — never deliver red.
+##### batch b exit 1 (15:52:11)
