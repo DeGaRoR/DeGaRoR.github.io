@@ -27,3 +27,5 @@ DMGUPLOAD shard 2/3 branch: exit 0, 625 s | GATE DMGUPLOAD: PASS | SHARD 2/3: 2 
 DMGUPLOAD shard 0/3 master: exit 0, 1039 s | GATE DMGUPLOAD: PASS | SHARD 0/3: 3 of 7 heavy jobs
   alone: no running node or chrome for 20 s (waited 21 s) before DMGUPLOAD shard 1/3 master 05:08:44
 DMGUPLOAD shard 1/3 master: exit 0, 610 s | GATE DMGUPLOAD: PASS | SHARD 1/3: 2 of 7 heavy jobs
+  alone: no running node or chrome for 20 s (waited 21 s) before DMGUPLOAD shard 2/3 master 05:19:17
+DMGUPLOAD shard 2/3 master: exit 0, 686 s | GATE DMGUPLOAD: PASS | SHARD 2/3: 2 of 7 heavy jobs
