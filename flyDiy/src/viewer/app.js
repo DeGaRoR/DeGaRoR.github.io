@@ -5046,6 +5046,7 @@
     // a merged bucket's rig moved nothing (the merge takes only those); the
     // first rig stays whatever it is - sparDeltas reads its station table
     const m = Object.assign(entry, { grp, props, deltas, deltaSets, people, still, wreckBuild,
+                        fbBuilt: !!FBK,                                // PLANE-FOLD A: built on the flown bake (its own fold: no shadow fold)
                         scuff: scuffAt,                                // G2004 (DMG-SCUFF): null with the layer off
                         fold: foldIn,                                  // C4b: the cabin's swap (view(cockpit))
                         foldExt: (fold && fold.fade) || foldEye || null,   // the hybrid: the exterior's band (G1124: two zones)
@@ -17060,7 +17061,8 @@
       if (rw < 0.15 && !(wheelMesh.has(m) && rw >= 0.04)) m.castShadow = false; });
     if (window.FLOWN_BAKE && FLOWN_BAKE.withKept) FLOWN_BAKE.withKept(crumbs); else crumbs();
     // PLANE-FOLD A: the casters left after the crumb rule, folded into a handful of shadow draws (shadowFoldBuild)
-    try { if (model && !(model.data && window.FLOWN_BAKE && FLOWN_BAKE.forPayload && FLOWN_BAKE.forPayload(model.data))) shadowFoldBuild(model); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
+    // (read buildModel's own answer, model.fbBuilt - never FLOWN_BAKE.forPayload again: that call empties the bake's folds list, GATE DMGUPLOAD)
+    try { if (model && !model.fbBuilt) shadowFoldBuild(model); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
     setExp(WORLD_EXPOSURE);
     // THE AEROPLANE FLEW OUT STILL REFLECTING THE SHED (user: "the planes look
     // really washed out when they get out of the garage and into the world").
