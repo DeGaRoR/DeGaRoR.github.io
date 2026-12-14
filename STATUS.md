@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 07:37Z
+# WORKER-2 status, 2026-12-14 08:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -53,6 +53,7 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 QUEUE ORDER (07:40Z): [running] pilot-needk-10b (d2e553147, capped 90 min, ends by 08:37Z)
   1. deform-ws333b-cards-card (8bc7457b2)   2. deform-ws333b-cards-master (aa4c9e6d2)
   3. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
+  4. planes-ws332-shots (Planes): plane_shot.js stills, 8 builds, views q,s,part:tail (else close:150/15/2.5), master 6e0c0643f -> ci/.../master, then 890aee2c8 (in wt-b2) -> ci/.../branch
   HELD (A0 REDS, 07:40Z: the bundle's card SHA may move; waiting for new refs or "run as placed"; skipped when their turn comes):
      deform-bundle-browser (e423a2e02)   deform-bundle-browser-master (16d298b1b)
 
@@ -62,6 +63,7 @@ QUEUE ORDER (07:40Z): [running] pilot-needk-10b (d2e553147, capped 90 min, ends 
 | 1 | deform-ws333b-cards-card | 8bc7457b2 |
 | 2 | deform-ws333b-cards-master | aa4c9e6d2 |
 | 3 | pl-csh-m1 | 6e0c0643f |
+| 4 | planes-ws332-shots | 6e0c0643f |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
