@@ -35,8 +35,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-171-s DONE (A0 Assist): STRIPWORKER, PAVEXACT, STRIPINC all PASS on branch fb03a52e7 and on master 35a52146d, each alone, 0 OOM kills (cgroup peak 12.3 GB, STRIPINC master); the same rows both sides
 - pilot-needk-5 DONE (Pilot): capped at 90 min; base_pc6, p13_pc6, p13_pc6_mtow 4 flights each (FCAP exit 124), base_pc6_mtow 0; pilot-needk-6 held behind a0-173-fc
 - pilot-needk-6 (Pilot): DROPPED 00:18Z at Pilot's ask, never ran
-- pilot-needk-6b (Pilot): RUNNING since 01:13Z: _scratch_needk3.sh PLANE=jodel_mtow CASEF=_scratch_needk3_all.json FCAP=4800 on 412e55c54 (built), whole run capped at 90 min
-- pilot-needk-6c (Pilot): right after 6b: PLANE=dc3_mtow CASEF=_scratch_needk3_dc3.json, the same cap
+- pilot-needk-6b DONE (Pilot): cut at 90 min (02:43Z); jodel_mtow 10 of 14 cases flown (0-7, 10, 11: 1 JSON line each, exit 0); 8, 9, 12 cut mid-flight (0 lines); 13 never started; no DONE file
+- pilot-needk-6c (Pilot): RUNNING since 02:43Z: PLANE=dc3_mtow CASEF=_scratch_needk3_dc3.json, the same cap
 - planes-fold-bs-1 (Planes): DROPPED 23:07Z, replaced by planes-fold-bs-2
 - planes-fold-bs-2 (Planes): DONE 00:14Z, GATE DMGUPLOAD FAIL: 2 cub "no hybrid fold was made" rows (real); metal row = ENV (child SIGKILLed by the OOM killer while beside HOUSEWORKER), no verdict for it; re-run alone on request
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
