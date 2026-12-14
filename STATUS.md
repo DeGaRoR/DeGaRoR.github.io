@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-14T18:08:03Z
+# WORKER-1 status, 2026-12-14T18:10:27Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- deform-bfin-card since 16:56:11Z
-- last progress: [run_gates] 12/13 jobs done · running ENGINELESS 358 s
-- gate lines so far: 0
+- a0-179 since (laneZ
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -18,6 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-bfin-card  ref=b5f499ef89dea9eb63582e15784bd7cc3328d211
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - pl-vram-b1  ref=ec5576f8030121bf9380c8a7615bdcae80727fde
 - pl-vram-m1  ref=9b0a1e2f185d27ac77d26d8bd70e40a01423d110
