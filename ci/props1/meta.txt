@@ -1,3 +1,4 @@
 job: props1 (World, WS-301 PROP-VIEW): b_ 526ce9bc73b2c2543d6e790126af71cad3706b53 (claude/town-props-w, built here, uncommitted) in /workspace/wt-m5; m_ 174fae8826506bac1d79633922597e83a0307069 (master, hotfix 177, built) in /workspace/wtfix; beside WORKER-2's queue
 start: 2026-12-14T12:55:08Z
 resumed: 2026-12-14T13:44:27Z (the first run waited on a wrong guard from 12:55Z)
+resumed at PART 3: 2026-12-14T13:51:25Z (stricter memory guard after an OOM kill beside it)
