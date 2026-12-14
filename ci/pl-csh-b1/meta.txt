@@ -1,0 +1,9 @@
+job pl-csh-b1
+ref 9882a6fff8f771a40776d14fbef5a61ebbd5f2fe -> 9882a6fff8f771a40776d14fbef5a61ebbd5f2fe
+start 2026-12-14T07:03:30Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pl-csh-b1
+cmd:
+touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; cd flyDiy && node tools/run_gates.js --only=FRAMECOST,COMMITHYGIENE --no-build --jobs=1 --verbose; e=$?; rm -f /tmp/claude-0/s/347597138356/scratchpad/q/quiet; exit $e
+end 2026-12-14T07:11:14Z
