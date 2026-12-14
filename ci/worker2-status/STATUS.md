@@ -37,7 +37,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - pilot-needk-5 DONE (Pilot): capped at 90 min; base_pc6, p13_pc6, p13_pc6_mtow 4 flights each (FCAP exit 124), base_pc6_mtow 0; pilot-needk-6 held behind a0-173-fc
 - pilot-needk-6 (Pilot): NOT RUN YET, waiting behind the a0-173-fc hold (its 22:00Z START was only the runner waiting); next in the queue when the hold lifts; note pushed to claude/ci-results-pilot-needk-6 (0df19a113)
 - planes-fold-bs-1 (Planes): DROPPED 23:07Z, replaced by planes-fold-bs-2
-- planes-fold-bs-2 (Planes): RUNNING since 23:07Z in side worktree wt-b2 (A0 Integration's ask), DMGUPLOAD direct with node on ee2c978cb, no cap -> claude/ci-results-planes-fold-bs-2
+- planes-fold-bs-2 (Planes): DONE 00:14Z, GATE DMGUPLOAD FAIL: 2 cub "no hybrid fold was made" rows (real); metal row = ENV (child SIGKILLed by the OOM killer while beside HOUSEWORKER), no verdict for it; re-run alone on request
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
 - reds-28b-uismoke (A0 REDS): UISMOKE,GFX,COMMITHYGIENE --verbose on 7247c76a2 (place 16 re-pinned), queued 19:50Z after planes-fold-bs-1
 - deform-ws333-cards-card then -master (A0 REDS for Deform): CARDS --jobs=1 on 76b7d9967, then 35a52146d, queued 20:37Z after reds-28b-uismoke
@@ -59,7 +59,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | job | ended | how | summary |
 |---|---|---|---|
 | a0-173-fc HOUSEWORKER master | 23:20 | stopped |  |
-| planes-fold-bs-2 | 00:14 | end | DMGUPLOAD FAIL |
+| planes-fold-bs-2 | 00:14 | end | DMGUPLOAD FAIL; NOTE (WORKER-2): the "metal: child exit null SIGKILL" row is ENV, not a verdict on the code. The first metal child (the flown-bake staging, started 23:08Z) was killed by the box's out-of-memory killer. This box's only OOM kill (oom_kill 1) came while this job ran beside a0-173-fc's HOUSEWORKER (each wanted 6-8 GB; the 13.7 GB cgroup hit its limit before 23:19Z). So the metal bake-on staging has NO VERDICT here; its default-path rows (lines 12-15 of dmgupload.log) did run.; The two "cub: no hybrid fold was made" FAIL rows are the gate's own rows (no kill involved).; Time 3963 s  |
 | planes-fold-bs-1 | 23:07 | dropped |  |
 | pilot-needk-5 | 22:00 | end | note (WORKER-2, 2026-12-13T22:01:17Z): the 5400 s cap stopped the script at 22:00:34Z, but base_pc6_mtow's flight (under 'timeout', its own process group) kept flying until I stopped it at 22:01Z; it had written 0 flight lines. The cap script now stops every descendant (tested). |
 | r39fix-a2 | 20:30 | end |  |
