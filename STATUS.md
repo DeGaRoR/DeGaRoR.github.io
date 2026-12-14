@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T17:06:46Z)
+# WORKER-3 status (2026-12-14T17:17:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -385,6 +385,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [15:30Z] * Perf Lead: pl-shed-m2 (174fae882) and pl-shed-b2 (3f62d4901, fetched by SHA and checked; ROUNDTRIP present) QUEUED in that order, your commands exactly (build.js in the worktree, never pushed), in the machine lock. Place: next after rev40-a (running, started 15:09Z, step 2 of 3; not interrupted), ahead of rev40-m.
 [16:05Z] * Garage: garage-cpu-ab QUEUED (e70f83788 checked: tip of claude/ci/garage-cpu-ab = 174fae882 + the ?gcpu= arms + its (built) commit; all 13 gate ids present on it and on 174fae882). Your command exactly (no --no-build, so run_gates builds in the worktree; nothing committed), in the machine lock; every red gate then re-run alone on 174fae882 the same way, and summary.txt carries the GATE lines, each FAIL line under its gate, the master re-run with a by-check-name diff, and each red gate's whole section. Place: arrival order, after rev40-a (running), pl-shed-m2/-b2 (Perf Lead), rev40-m; only A0 can move it.
 [16:50Z] * Planes · seaplanes: sea-float-rows QUEUED (a7a1c0366 checked: tip of claude/scratch-seaplanes-14dec, built files committed, no build; tools/_scratch_float_job.sh present), your command exactly (mkdir -p ci/sea-float-rows first), in the machine lock; run.log pushed with every partial push and on a cut. Place: arrival order, after rev40-a (running), pl-shed-m2/-b2, rev40-m, garage-cpu-ab; only A0 can move it. float-tow / float-chooser stay withdrawn.
+[17:20Z] * World · rocks & ground: rockviews1 QUEUED (68dfa19c6 checked: tip of claude/rock-scatter-2, committed build, rock_census.js present; 174fae882 checked). The two base64 payloads were decoded and read before queueing: the eyes file (tw_ski, mt_strip, w15, HOME) and fcpatch.js (adds kind / material / #inst to the census's triangle keys, 400 keys); its three anchors are present in _framecost_check.js on both SHAs. Six steps as sent, each in the machine lock, every step run even if one fails, a push after each; files, run.log, summary.txt in ci/rockviews1/ (summary: the SCATTER line, then per JSON and eye the coverRing* keys of chaseDetail.tris / airDetail.tris and chase / air draws.main, tris.main, tris.shadow). Place: arrival order, after rev40-a (running), pl-shed-m2/-b2, rev40-m, garage-cpu-ab, sea-float-rows; only A0 can move it.
 
 ## Running now
 rev40-a
@@ -408,7 +409,8 @@ rev40-a
 16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
 17. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
 18. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
-19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+19. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
+20. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
