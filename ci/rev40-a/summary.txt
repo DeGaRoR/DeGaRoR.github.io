@@ -17,8 +17,28 @@ rev40-a on 294c7b867. Verdicts from GATE lines only; a cut (ETIMEDOUT / exit nul
 ##### cook 7 exit 0 (15:19:41)
 changed files: 230 (changed.txt); built files listed, not pushed (security rule)
 
+== step 2 batch a) --only=PREMRASTER,PREMCOOK,PREMISES,MAPBAKE,CITYCOOK,TOWNKIT,NAMES,GARAGEVIEW,AFB0220,COMMITHYGIENE
+GATE MAPBAKE: FAIL
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE COMMITHYGIENE: PASS
+GATE PREMISES: PASS
+GATE PREMRASTER: FAIL
+GATE PREMCOOK: FAIL
+GATE TOWNKIT: PASS
+GATE CITYCOOK: PASS
+GATE AFB0220: PASS
+GATE NAMES: FAIL
+##### batch a exit 1 (15:46:23)
+
 cuts:
 
 == step 3, the flights (phases line = line 2; exit code):
 
 FAIL rows (in full):
+[a]   FAIL the 32 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24)
+[a]   FAIL the projection 129.0 KB <= 115 KB
+[a]   FAIL its budget: 99.4 KB raw <= 86 KB, 27.1 KB gzipped <= 23 KB (sha8 e69a8a51)
+[a] FAIL the raster against the analytic ground, 178341 points: p50 0.000 mm, p99 3.07 mm, p99.9 23.3 mm, worst 134.7 mm (micro w6:micro)
+[a]   FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+[a]   FAIL the island record names w24 "strip 29", the table "Deer's Bar"
