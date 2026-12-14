@@ -1160,3 +1160,25 @@ total           2434.9 s
 wall            2152.2 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-14T14:02:10Z
+=== CMD 2026-12-14T14:02:10Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PILLAR,PLANELISTS,PROCURE,RETRACT,RODROW,ROLLANIM,SAILPLANE,SLOPE; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
+[run_gates] 1/10 jobs done · running RETRACT 30 s, RODROW 26 s
+[run_gates] 1/10 jobs done · running RETRACT 60 s, RODROW 56 s
+[run_gates] 1/10 jobs done · running RETRACT 90 s, RODROW 86 s
+[run_gates] 1/10 jobs done · running RETRACT 120 s, RODROW 116 s
+[run_gates] 1/10 jobs done · running RETRACT 150 s, RODROW 146 s
+[run_gates] 1/10 jobs done · running RETRACT 180 s, RODROW 176 s
+[run_gates] 1/10 jobs done · running RETRACT 210 s, RODROW 206 s
+[run_gates] 1/10 jobs done · running RETRACT 240 s, RODROW 236 s
+[run_gates] 1/10 jobs done · running RETRACT 270 s, RODROW 266 s
+[run_gates] 1/10 jobs done · running RETRACT 300 s, RODROW 296 s
+[run_gates] 1/10 jobs done · running RETRACT 330 s, RODROW 326 s
+[run_gates] 1/10 jobs done · running RETRACT 360 s, RODROW 356 s
+[run_gates] 1/10 jobs done · running RETRACT 390 s, RODROW 386 s
+[run_gates] 1/10 jobs done · running RETRACT 420 s, RODROW 416 s
+[run_gates] 1/10 jobs done · running RETRACT 450 s, RODROW 446 s
+[run_gates] 1/10 jobs done · running RETRACT 480 s, RODROW 476 s
+[run_gates] 2/10 jobs done · running RETRACT 510 s, SAILPLANE 12 s
+[run_gates] 2/10 jobs done · running RETRACT 540 s, SAILPLANE 42 s
+[run_gates] 3/10 jobs done · running RETRACT 570 s, PILLAR 18 s
+[run_gates] 3/10 jobs done · running RETRACT 601 s, PILLAR 48 s
