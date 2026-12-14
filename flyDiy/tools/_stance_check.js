@@ -3,25 +3,35 @@
 // CG / rake placement rule on purpose ("noseOver is posted by the shakedown, the honest trade"). A card that never sets
 // s1Z inherits its gear layout's default (taildragger 2.00, tricycle 0.95) whatever its CG: the Pitts-alike stood on
 // its nose at every spawn (mains 0.19 m aft of its CG) and the Skymaster-alike sat on its tail (mains 0.36 m ahead).
-// THE BANDS (A0 13 Dec), from D. P. Raymer, "Aircraft Design: A Conceptual Approach" (AIAA), landing-gear chapter:
-//   a TAILDRAGGER's CG lies 16-25 deg aft of the vertical through the main axle in the three-point attitude (less and it
-//   noses over on the brakes, more and the tail will not come up) - judged 15-25 (the validated Cub 24.8, Beaver 21.7);
-//   a TRICYCLE's nosewheel carries 8-15 % of the weight (less and it will not steer, more and it will not rotate) -
-//   judged 5-20 %.
+// THE BANDS: HAZARDS ONLY (A0 14 Dec, after the fleet survey ci-results-planes-stance-1). D. P. Raymer ("Aircraft Design:
+// A Conceptual Approach", AIAA, landing-gear chapter) gives a taildragger's CG 16-25 deg aft of the vertical through the
+// main axle at three points and a tricycle's nosewheel 8-15 % of the weight - but those are DESIGN TARGETS for a LOADED
+// aeroplane: as bands they failed 46 of 77 cards, the REF_MATCH Stearman (28), the drafting table's PC-6 (35.3) and the
+// validated Cessna 172 (24 % on the nose, a real one's empty share) among them. Mains far ahead is a heavy tail to lift,
+// not a fall. These rows catch what WS-335 is about, the NOSE-OVER and the TAIL-SIT:
+//   a TAILDRAGGER fails under 12 deg (it noses over on the brakes: the Pitts-alike stood at minus) or over 45 (the tail
+//   will not come up); 12-15 and 25-45 are LISTED (the validated Cub 24.8, Beaver 21.7);
+//   a TRICYCLE fails under 5 % on its nosewheel (it sits on its tail: the Skymaster-alike); over 20 % is LISTED.
 // Per card, the build as the game makes it (designBake -> gameSpecFull -> buildGen for an archetype, the card file for
 // a plane-list card): the CG of the built nodes, the mains' and the third wheel's contact points (refs.mains / refs.tw),
 // the angle or the share from them; then the sim's own rest: reset, stance (the game's placement step, app.js
 // applyRoute), 240 frames braked - the pitch may move no more than 3 deg from the stance (it does not fall over).
 // No third wheel (floats, hulls, a monowheel): not this row. A blocked or inactive archetype (a WIP, a car): not open
-// to players, listed only. PIN: a card that fails today, by name, with its owner; a pinned card that passes FAILS
+// to players, listed only. A plane-list row that is legacy, archive, or has no file on disk (deleted, gen, shape rows, a
+// draft riding a branch) is skipped, as _livery_frame_check.js does. PIN: a card that fails today, by name, with its owner; a pinned card that passes FAILS
 // (drop the pin with the fix). The cards that inherit the layout's default s1Z are LISTED (A0: who else is close).
-// ~5-10 min. node tools/_stance_check.js
+// Pins: card 24 and card 104 are the USER's own planes (A0 asks the user), card 58 a WIP. ~5-10 min. node tools/_stance_check.js
 'use strict';
 const fs = require('fs'), path = require('path');
 const L = require('./_treecrash_lib.js'), C = L.core(), LB = require('./_load_build.js'), DS = require('./_cage_design.js');
 const ROOT = path.join(__dirname, '..');
-const TAIL = [15, 25], TRIKE = [0.05, 0.20], DPITCH = 3;
-const PIN = {};
+const TAIL = [12, 45], TAIL_NOTE = [15, 25], TRIKE = 0.05, TRIKE_NOTE = 0.20, DPITCH = 3;
+// (a pin is a card that fails today, by name, with its owner - never a spec changed to pass: the user's own planes are theirs)
+const PIN = {
+  card24: 'WIP, the user\'s own export ("no work on it"): its mains 58 deg ahead, the tail will not lift - USER\'s call (A0 asks)',
+  card58: 'WIP, the drafting table\'s PC-6 on Wiplines (* Planes, REAL-FIGURES pending): 4 % on the nose, rests 13.5 deg off its stance - WS-335',
+  card104: 'the user\'s own Lazair: the CG behind the mains, it sits on its tail - USER\'s call (A0 asks), its spec never touched',
+};
 const PL = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
 const CARDS = [];
 for (const a of DS.ARCHETYPES) {
@@ -30,12 +40,12 @@ for (const a of DS.ARCHETYPES) {
   CARDS.push({ id: a.key, name: a.name, shut, dflt: oc.s1Z == null && lc.s1Z == null,
     def: () => { const s0 = DS.designBake(a.sel, a.over); return C.buildGen(C.genMigrateSpec(LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec)); } });
 }
-for (const p of PL) CARDS.push({ id: 'card' + p.n, name: p.name, shut: null, dflt: null,
+for (const p of PL) if (!(p.list === 'legacy' || p.list === 'archive' || !p.file || !fs.existsSync(path.join(ROOT, p.file)))) CARDS.push({ id: 'card' + p.n, name: p.name, shut: null, dflt: null,
   def: () => C.buildGen(C.genMigrateSpec(LB.gameSpecFull(JSON.parse(fs.readFileSync(path.join(ROOT, p.file), 'utf8'))).spec)) });
 let fails = 0, n = 0;
 const row = (ok, id, msg) => { console.log((ok === null ? '  -- ' : ok ? 'ok   ' : 'FAIL ') + id.padEnd(16) + ' ' + msg); if (ok === false) fails++; };
-console.log('GATE STANCE: ' + CARDS.length + ' builds; taildragger CG ' + TAIL.join('-') + ' deg aft of the axle at three points, ' +
-            'tricycle nosewheel ' + TRIKE.map(v => v * 100).join('-') + ' % (Raymer), rest pitch within ' + DPITCH + ' deg');
+console.log('GATE STANCE: ' + CARDS.length + ' builds; hazards only - taildragger CG ' + TAIL.join('-') + ' deg aft of the axle at three points, ' +
+            'tricycle nosewheel at least ' + TRIKE * 100 + ' %, rest pitch within ' + DPITCH + ' deg (Raymer\'s ' + TAIL_NOTE.join('-') + ' deg / under ' + TRIKE_NOTE * 100 + ' % listed)');
 const dflt = [];
 for (const cd of CARDS) {
   let def;
@@ -51,11 +61,13 @@ for (const cd of CARDS) {
   if (tail) {
     const ang = (Math.atan2(cx - mx, cy - my) - Math.atan2(my - ty, tx - mx)) * 180 / Math.PI;
     geoOk = ang >= TAIL[0] && ang <= TAIL[1];
-    geo = 'taildragger: the CG ' + ang.toFixed(1) + ' deg aft of the axle at three points (CG ' + (cx - mx).toFixed(3) + ' m aft of the mains)';
+    geo = 'taildragger: the CG ' + ang.toFixed(1) + ' deg aft of the axle at three points (CG ' + (cx - mx).toFixed(3) + ' m aft of the mains)' +
+          (geoOk && (ang < TAIL_NOTE[0] || ang > TAIL_NOTE[1]) ? ' - outside Raymer\'s ' + TAIL_NOTE.join('-') + ' (listed)' : '');
   } else {
     const share = (mx - cx) / (mx - tx);
-    geoOk = share >= TRIKE[0] && share <= TRIKE[1];
-    geo = 'tricycle: the nosewheel carries ' + (share * 100).toFixed(1) + ' % (CG ' + (mx - cx).toFixed(3) + ' m ahead of the mains)';
+    geoOk = share >= TRIKE;
+    geo = 'tricycle: the nosewheel carries ' + (share * 100).toFixed(1) + ' % (CG ' + (mx - cx).toFixed(3) + ' m ahead of the mains)' +
+          (share > TRIKE_NOTE ? ' - over Raymer\'s ' + TRIKE_NOTE * 100 + ' % (listed)' : '');
   }
   let restOk = true, rest = '';
   try {
