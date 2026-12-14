@@ -22,3 +22,7 @@ DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 
     FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
     GATE DMGDETERMINISM: FAIL
 DMGGLASS PASS
+
+worker-2 compare (19:28Z): card side b5f499ef8 vs this master side, row by row -> compare_with_card.txt.
+  Same GATE lines on both; DMGDETERMINISM the same 19 FAIL row names. 4 rows word for word the same (the Math row, cub/taxi/on, cub/trunk0/off, cub/flight/off);
+  the other 15 differ in their hashes (both sides), and some in broken counts / J, e.g. jodel/trunk0/on card 145 vs node 146 broken, master 137 = 137.
