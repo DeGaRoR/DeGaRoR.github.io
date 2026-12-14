@@ -329,7 +329,16 @@ for (const CT of Wd.cities) {
           if (d < PV.keep || (d <= k * 2 * r && fr.intersectsSphere(sp))) want.add(i); } }
       const have = new Set(); for (const q of T3.props) if (q) for (let j = 0; j < q.n; j++) have.add(q.rows[j]);
       let extra = 0, miss = 0; for (const i of have) if (!want.has(i)) extra++; for (const i of want) if (!have.has(i)) miss++;
-      return { lab, near, want: want.size, have: have.size, extra, miss };
+      // the lots, the same rule (a row's sphere round its x, z: its length + 1.5 m)
+      const LTq = T3.lots, LRr = city.lots, lw = new Set(), lh = new Set(); let lnear = 0;
+      if (LRr && LRr.n) { for (let ci = 0; ci < city.cells.length; ci++) if (LTq.near(ci)) { const c = city.cells[ci];
+          for (let i = c.lots[0]; i < c.lots[0] + c.lots[1]; i++) { if (LTq.hide[i] || !(LTq.isMesh[i] || LTq.isOld[i] || LTq.isGround[i])) continue; lnear++;
+            const d = Math.hypot(LRr.x[i] - cp.x, LRr.y[i] - cp.y, LRr.z[i] - cp.z), r = LRr.len[i] + 1.5;
+            sp.center.set(LRr.x[i], LRr.y[i], LRr.z[i]); sp.radius = r + d * PV.margin;
+            if (d < PV.keep || (d <= k * 2 * r && fr.intersectsSphere(sp))) lw.add(i); } }
+        for (const T of [LTq.mesh, LTq.old, LTq.ground]) for (const q of T.slots) if (q) for (let j = 0; j < q.n; j++) lh.add(q.rows[j]); }
+      for (const i of lh) if (!lw.has(i)) extra++; for (const i of lw) if (!lh.has(i)) miss++;
+      return { lab, near, want: want.size, have: have.size, lnear, lwant: lw.size, lhave: lh.size, extra, miss };
     };
     look(0); T3.tick(e); const A = judge('toward', Infinity);
     look(Math.PI); T3.tick(e); const B = judge('away', Infinity);
@@ -337,9 +346,9 @@ for (const CT of Wd.cities) {
     look(0); T3.tick(e); const D = judge('toward, low', 50);
     T3.setPropK(Infinity); T3.tick(e); const E2 = judge('toward again', Infinity);
     const R = [A, B, Cq, D, E2], bad = R.filter(r => r.extra || r.miss);
-    check(PV.on && A.near > 50 && !bad.length, 'F3 PROP-VIEW: the props drawn are exactly the rule\'s from the camera (keep 60 m, the frustum + margin, the reach k x size)' + tag, R.map(r => r.lab + ' ' + r.have + '/' + r.want + ' of ' + r.near + (r.extra || r.miss ? ' (+' + r.extra + ' -' + r.miss + ')' : '')).join(' | '));
+    check(PV.on && A.near > 50 && !bad.length, 'F3 PROP-VIEW: the props and lots drawn are exactly the rule\'s from the camera (keep 60 m, the frustum + margin, the reach k x size)' + tag, R.map(r => r.lab + ' ' + r.have + '/' + r.want + ' of ' + r.near + ', lots ' + r.lhave + '/' + r.lwant + ' of ' + r.lnear + (r.extra || r.miss ? ' (+' + r.extra + ' -' + r.miss + ')' : '')).join(' | '));
     check(B.have < A.have && D.have < A.have && E2.have === A.have, 'F3 looking away draws fewer than looking at the town, the low rung fewer, and the full reach comes back' + tag, A.have + ' / away ' + B.have + ' / low ' + D.have + ' / again ' + E2.have);
-    say('F3 PROP-VIEW' + tag + ': ' + R.map(r => r.lab + ' ' + r.have + ' of ' + r.near).join(', ') + ' props drawn (keep ' + PV.keep + ' m, margin ' + PV.margin + ', ' + PV.rewrites + ' writes)');
+    say('F3 PROP-VIEW' + tag + ': ' + R.map(r => r.lab + ' ' + r.have + ' of ' + r.near + ' props, ' + r.lhave + ' of ' + r.lnear + ' lots').join(', ') + ' drawn (keep ' + PV.keep + ' m, margin ' + PV.margin + ', ' + PV.rewrites + ' writes)');
     T3.dispose();
   }
   // ---- L THE NEAR LOTS (G3424-G3426; v2 §9): near only (lotFar of a cell's box), instanced, the rows as the format draws them
