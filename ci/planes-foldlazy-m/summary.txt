@@ -1,5 +1,5 @@
 FRAMECOST NO VERDICT (no GATE line in log: still running)
-DMGUPLOAD NO VERDICT (no GATE line in log: still running)
+DMGUPLOAD PASS
 DMGINST PASS
 ROLLANIM NO VERDICT (no GATE line in log: still running)
 PARKED NO VERDICT (no GATE line in log: still running)
