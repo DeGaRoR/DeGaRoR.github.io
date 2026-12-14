@@ -19,6 +19,8 @@
 //      the session, the peak, and at the largest live total the owners and the 20 largest textures and targets.
 //   5. THE GPU BY PASS (the log's gpuPasses table, under ?recgpu=pass): per situation, each pass's median ms.
 //   6. THE FREEZES (over 1 s): how many, how long in all, the ten longest with their situation.
+//   7. THE STEADY 20 ('pace' events, app.js STEADY-20): the time the fallback held the frame at an even 20 - A COST, never a
+//      pass (the user, 14 Dec: "steady 30 remains our global objective"): the figure to drive to zero, per machine.
 // The later export of a session holds the earlier ones: read the last. The logs are private: never committed, never
 // sent to the cloud. Frames flagged boot, away, held or not rendered are left out of 2, 3 and 5.
 'use strict';
@@ -177,4 +179,19 @@ for (const e of fz.slice(0, 10)) {
   console.log('  ' + (Math.round(t0 / 1000) + ' s').padStart(7) + (e[2] / 1000).toFixed(1).padStart(6) + ' s  ' + st.padEnd(16) + ' ' + Array.from(near.entries()).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k, n]) => k + (n > 1 ? ' x' + n : '')).join(', '));
 }
 out.freezes = { over1s: fz.length, secs: r(fz.reduce((s, e) => s + e[2], 0) / 1000), top: fz.slice(0, 10).map(e => [e[0], e[2]]) };
+// ---- 7. THE STEADY 20 (app.js STEADY-20, 14 Dec): the fallback's time - a cost to drive to zero, never a pass ----------
+{
+  const pe = events.filter(e => e[1] === 'pace' && e[3] && (e[3].to === 20 || e[3].to === 30));
+  const tEnd = T && T.length ? T[T.length - 1] : (events.length ? events[events.length - 1][0] : 0), tBeg = T && T.length ? T[0] : 0;
+  let at = null, held = 0, spells = 0, trials = 0;
+  for (const e of pe) { if (e[3].to === 20) { if (e[3].trial) trials++; if (at == null) { at = e[0]; spells++; } } else if (at != null) { held += e[0] - at; at = null; } }
+  if (at != null) held += tEnd - at;
+  const span = Math.max(1e-9, (tEnd - tBeg) / 1000);
+  held /= 1000;   // events and frames on the page clock (ms)
+  out.steady20 = { s: r(held, 0), share: r(held / span, 3), spells, failedTrials: trials };
+  console.log('\n## THE STEADY 20 (the fallback: a COST, never a pass - the target stays a steady 30): ' + (pe.length
+    ? (held).toFixed(0) + ' s at an even 20 (' + (100 * held / span).toFixed(1) + ' % of the session), ' + spells + ' spell(s), ' + trials + ' failed trial(s) of 30'
+    : 'never engaged (or a log from before 14 Dec)'));
+}
+
 if (JSON_OUT) { fs.writeFileSync(JSON_OUT, JSON.stringify(out, null, 1)); console.log('\n(written ' + JSON_OUT + ')'); }

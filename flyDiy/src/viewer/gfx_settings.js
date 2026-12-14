@@ -56,6 +56,11 @@
         { v: 60, label: '60', why: 'capped at 60 fps' },
         { v: 30, label: '30', why: 'capped at 30 fps: every frame the same length, two physics steps each - the even frame, the default on every preset but ultra' },
         { v: 'off', label: 'uncapped', why: 'every refresh of the screen drawn (a 144 Hz screen draws up to 144)' } ] },
+    // STEADY-20 (the user, 14 Dec): under the 30 cap, a machine that misses most refreshes (33 / 50 / 33 / 50 ms - a judder at
+    // 22-24 fps) runs an even 20 instead, and tries 30 again (app.js FLYDIY_PACE, STEADY-20). `free`: not the picture's
+    { k: 'steady', label: 'steady 20', free: true, steps: [
+        { v: 'on',  label: 'on', why: 'at the 30 cap, when most frames miss 33 ms for 10 s, every frame is held to 50 ms (an even 20) instead of 33 / 50 by turns; 30 is tried again after 10 s, doubling to 5 min - the default' },
+        { v: 'off', label: 'off', why: 'the 30 cap stays: frames that miss 33 ms show at 50, the others at 33' } ] },
     { k: 'aa', label: 'anti-aliasing', steps: [
         { v: 'off',  label: 'off', why: 'the canvas’s 4x MSAA, none under the clouds - the cheapest frame' },
         { v: 'msaa4', label: 'soft', why: '4x MSAA in the target (G1250: half the 8x memory)' },
@@ -467,7 +472,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -606,6 +611,7 @@
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
+    if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20
     // G1522 (POTATO-DEEP): the shed's window glass to the budget (shedGlass false: no transmission pass) - built that way, switched
     // live when the preset changes in the shed (three re-keys the material when transmission crosses 0)
     { const H = typeof W.FLYDIY_SHED === 'function' ? W.FLYDIY_SHED() : null, g = H && H.mats && H.mats.glass;
@@ -820,6 +826,7 @@
     const med = f[f.length >> 1], p90 = f[Math.floor(f.length * 0.9)];
     let pace = '';
     if (PC && PC.state) { const st = PC.state(); if (!st.legacy) pace = ' · ' + (st.mode === 'auto' ? 'auto, holding ' + st.cap : st.mode === 'off' ? 'uncapped' : 'capped at ' + st.cap) + (st.cap ? ' fps' : '')
+      + (st.steady && st.steady.cap ? ' · held to a steady 20 (the 30 missed - a fallback; tries 30 again in ' + st.steady.holdUpS + ' s)' : '')   // STEADY-20: said, never hidden
       // G612: the step-debt guard - the game's time slower than the wall's (the solver cannot keep up)
       + (st.dilation != null && st.dilation < 0.97 ? ' · the game at ' + Math.round(100 * st.dilation) + ' % speed' : ''); }
     // G620: A FREEZE IS KEPT, and said: the history holds every interval (it dropped any of 250 ms or more, so a
