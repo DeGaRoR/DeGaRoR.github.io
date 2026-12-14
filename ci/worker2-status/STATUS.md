@@ -46,25 +46,26 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - deform-ws333b-cards-card then deform-ws333b-cards-master (A0 REDS for Deform): CARDS --jobs=1 --verbose on 8bc7457b2 (built), then aa4c9e6d2; GATE and FAIL lines verbatim in summary.txt
 - a0-173-fc DONE 01:13Z (A0 Assist): FRAMECOST FAIL (18) both, same rows; CITYHOST PASS both; HOUSEWORKER FAIL (3) both, the same G844 ob:af_park1 rows (masked diff empty); master side re-run alone after the wrong-ref slip (see summary). Hold released.
 - deform-bundle-keys DONE 01:46Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT at 35a5); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed by the tool
-- deform-bundle-browser then -master (A0 REDS) — HELD since 07:37Z, not started: 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
+- deform-bundle-browser then -master (A0 REDS): hold LIFTED 08:28Z with NEW refs (A0-approved): 6f02cc384 then master 6e0c0643f; GATE/FAIL lines verbatim; an ETIMEDOUT gate = NO VERDICT (cut). Was: 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
 - reds-29-taxiclear DONE 05:46Z (A0 REDS, 8473d7164): COMMITHYGIENE PASS; TAXICLEAR FAIL: shards one after another, each its own timer (771.6 / 558.1 / 1800.2 / 1146.2 s); shard 0 FAIL 1 (chinook footprint), shard 1 FAIL 1 (11b altiport calibration, tram station), shard 2 CUT (ETIMEDOUT 1800 s, no GATE line), shard 3 PASS
 - reds-29-taxiclear-master (A0 REDS): container restart ~07:01Z after shards 0-2 (0: FAIL 2, 3201 s; 1: FAIL 1, 295 s; 2: PASS, 965 s), pushed 8590c41b0; shard 3 re-run alone as reds-29-taxiclear-master-s3: PASS, 87 s (2 of 10 heavy jobs), 366847989. DONE. Was: the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
 - a0-175-fc DONE 04:35Z (A0 Assist): FRAMECOST FAIL (18) both sides, same rows; fold present (craftShadowFold cub [2,2], cessna [3,3]); the census counts craft shadow draws 0 on both sides, so the expected 2580 -> 900 does not show; compare: memory plus a few gl.calls
 CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same order, plus pl-csh-m1 (Perf Lead) at the end.
 - pilot-needk-10b DONE 08:26Z (Pilot): all 36 flights (3 planes x 6 cases x nk2/m173), 1 JSON line each, exit 0, DONE written, no cut (80 min); 3d7a728f4
-QUEUE ORDER (08:27Z): [running] deform-ws333b-cards-card (8bc7457b2)
+QUEUE ORDER (08:29Z): [running] deform-ws333b-cards-card (8bc7457b2)
   2. deform-ws333b-cards-master (aa4c9e6d2)
-  3. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
-  4. planes-ws332-shots (Planes): plane_shot.js stills, 8 builds, views q,s,part:tail (else close:150/15/2.5), master 6e0c0643f -> ci/.../master, then 890aee2c8 (in wt-b2) -> ci/.../branch
-  HELD (A0 REDS, 07:40Z: the bundle's card SHA may move; waiting for new refs or "run as placed"; skipped when their turn comes):
-     deform-bundle-browser (e423a2e02)   deform-bundle-browser-master (16d298b1b)
+  3. deform-bundle-browser (6f02cc384)   4. deform-bundle-browser-master (6e0c0643f)
+  5. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
+  6. planes-ws332-shots (Planes): plane_shot.js stills, 8 builds, q,s,part:tail (else close:150/15/2.5), master 6e0c0643f then 890aee2c8
+BESIDE THE QUEUE: [running since 08:28Z] deform-bundle-keys2 (A0 REDS): cert_keys_run.sh 6e0c0643f bundle=6f02cc384 in /workspace/ck (sparse shared clone, cone flyDiy/, 0bbf58d32)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | deform-ws333b-cards-master | aa4c9e6d2 |
-| 2 | pl-csh-m1 | 6e0c0643f |
-| 3 | planes-ws332-shots | 6e0c0643f |
+| 1 | q_141_deform-ws333b-cards-master.sh_bb.sh |  |
+| 2 | deform-ws333b-cards-master | aa4c9e6d2 |
+| 3 | pl-csh-m1 | 6e0c0643f |
+| 4 | planes-ws332-shots | 6e0c0643f |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
