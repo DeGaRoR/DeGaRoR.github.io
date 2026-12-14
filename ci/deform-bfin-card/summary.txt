@@ -33,6 +33,22 @@ GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
 GATE NACLAG: PASS
 GATE HITBOX: PASS
 GATE GAMEPREM: PASS
+=== CMD 2026-12-14T23:36:43Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PILLAR,PLANELISTS,PROCURE,RETRACT,RODROW,ROLLANIM,SAILPLANE,SLOPE; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.9 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+GATE SLOPE: FAIL (3)
+GATE RODROW: PASS
+GATE SAILPLANE: PASS
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+GATE PLANELISTS - 106 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, archive 5
+GATE PLANELISTS: PASS
+GATE PILLAR: PASS
+GATE RETRACT: PASS
+GATE NEWPLANE: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE PROCURE: PASS
 
 # parsed table (ID STATUS | first failing line)
 ENGINELESS PASS
@@ -55,6 +71,18 @@ HANDLE PASS
 NACLAG PASS
 HITBOX PASS
 GAMEPREM PASS
+SLOPE FAIL (3) | FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.9 %), 27.1 m in 10 s
+RODROW PASS
+SAILPLANE PASS
+ROLLANIM PASS
+PLANELISTS PASS
+PILLAR PASS
+RETRACT PASS
+NEWPLANE PASS
+NEWPLANE-BUILDS PASS
+PROCURE PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T18:10:22Z (written by hand after a container restart at ~20:04Z: run_gates had ended, FRAMES and ARCHETYPES red, the results pushed; the call was waiting in the hold between calls 1 and 2)
 BATTERY: PASS
+=== CMD exit=0 2026-12-14T23:36:43Z
+BATTERY: FAIL — never deliver red.
