@@ -2288,9 +2288,12 @@
      }
     }
    ]
+  },
+  "w24": {
+   "name": "Deer's Bar"
   }
  },
- "fieldPatchesWhy": "changed on master after this save's base 3874be80b - by rev 39 (the user's AFB (39) save) and its agreed fixes (scenery_ship_afb39.json's fieldPatches: r59's smooth, a57, o260, the life flags ...): the record's values of exactly the fields that changed. r1: rev 39's start on Cedar Harbour's streets (jd50) with AFB (41)'s two new joins (j25, j21). w11: the width held at 7 m (the save's 2 m; the user 13 Dec: 'defaults OK, width 7').",
+ "fieldPatchesWhy": "changed on master after this save's base 3874be80b - by rev 39 (the user's AFB (39) save) and its agreed fixes (scenery_ship_afb39.json's fieldPatches: r59's smooth, a57, o260, the life flags ...): the record's values of exactly the fields that changed. r1: rev 39's start on Cedar Harbour's streets (jd50) with AFB (41)'s two new joins (j25, j21). w11: the width held at 7 m (the save's 2 m; the user 13 Dec: 'defaults OK, width 7'). w24: the name the user gave it after the save (14 Dec: 'I'd rather call this one Deer's Bar'; the save says 'strip 29').",
  "removedFromRecord": [
   "s79",
   "s80",
