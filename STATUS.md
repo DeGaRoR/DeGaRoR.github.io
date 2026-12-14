@@ -4,6 +4,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 
 ## Running now
 - **deform-bundle-keys**, started 01:13Z
+- **pilot-needk-6b**, started 01:13Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
