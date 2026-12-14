@@ -1,0 +1,101 @@
+##### batch e: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TAXICLEAR,LINEUP,TAKEOFF,DESTTO (17:17:07)
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 33.3 s CPU, 32.9 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.4 Vr 24.7 Vlof 28.3 (1.16 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax 9.1 deg/s  run 355 m  to 15 m 520 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== TAXICLEAR ===
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 525 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  FAIL 10 Jolene's 32 runways  (w2 xw_rough HOME w3 SEA mk_sea mn_strip nv_strip tw_ski w5 w6 w7 w4 w8 w1 cb_sea mt_strip w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24)
+  FAIL 10 w11 apron:22:180 [cub] flat  (0.81 m of 0.60)
+  FAIL 10 w11 apron:22:180 [pietenpol] flat  (0.75 m of 0.60)
+  FAIL 10 w11 apron:22:180 [tigermoth] flat  (0.76 m of 0.60)
+  FAIL 10 w11 apron:22:180 [stearman] flat  (0.78 m of 0.60)
+  FAIL 10 w11 apron:22:180 [pittsAlike] flat  (0.64 m of 0.60)
+  FAIL 10 w11 apron:22:180 [sesqui] flat  (0.78 m of 0.60)
+  FAIL 10 w11 apron:22:180 [jodel] flat  (0.75 m of 0.60)
+  FAIL 10 w11 apron:22:180 [c172] flat  (0.82 m of 0.60)
+  FAIL 10 w11 apron:22:180 [chinook] flat  (0.75 m of 0.60)
+  FAIL 10 w11 apron:22:180 [caravan] flat  (0.71 m of 0.60)
+  FAIL 10 w11 apron:22:180 [rv] flat  (0.78 m of 0.60)
+  FAIL 10 w11 apron:22:180 [savannah] flat  (0.76 m of 0.60)
+  FAIL 10 w11 apron:22:180 [ul1] flat  (0.77 m of 0.60)
+  FAIL 10 w11 apron:22:180 [floatplane] flat  (0.78 m of 0.60)
+  FAIL 10 w11 apron:22:180 [pusherPod] flat  (0.75 m of 0.60)
+  FAIL 10 w11 apron:22:180 [motorglider] flat  (0.69 m of 0.60)
+  FAIL 10 w11 apron:22:180 [radial] flat  (0.79 m of 0.60)
+  FAIL 10 w11 apron:22:180 [etrainer] flat  (0.76 m of 0.60)
+  FAIL 10 w11 apron:22:180 [ttail] flat  (0.79 m of 0.60)
+  FAIL 10 w11 apron:22:180 [vtail] flat  (0.79 m of 0.60)
+  FAIL 10 w11 apron:22:180 [mw5] flat  (0.76 m of 0.60)
+  FAIL 10 w11 apron:22:180 [archaeopteryx] flat  (0.69 m of 0.60)
+  FAIL 10 w11 apron:22:180 [da62] flat  (0.65 m of 0.60)
+  FAIL 10 w11 apron:22:180 [skymaster] flat  (0.79 m of 0.60)
+  FAIL 10 w11 apron:22:180 [p38] flat  (0.78 m of 0.60)
+  FAIL 10 w11 apron:22:180 [beaver] flat  (0.61 m of 0.60)
+  FAIL 10 w11 apron:22:180 [pushPull] flat  (0.79 m of 0.60)
+  FAIL 10 w11 apron:22:180 [trimotor] flat  (0.79 m of 0.60)
+  FAIL 10 w11 apron:22:180 [fourEngine] flat  (0.78 m of 0.60)
+  FAIL 10 w11 apron:22:180 [camel] flat  (0.74 m of 0.60)
+  FAIL 10 w11 apron:22:180 [default] flat  (0.81 m of 0.60)
+  FAIL 10 every spot x every archetype footprint that fits: in the field, flat, dry / afloat, clear; no overlap  (51451 rows, 31 failing)
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 11 (aaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 4 (saar), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 10 (aaaaarrrrr), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr), w24 1 (r); 51451 rows in 2.5 s
+  11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   360 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        360 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== LINEUP ===
+FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+  FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+  FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (6)
+(exit code 1)
+=== DESTTO ===
+ltd:cub: ok (409 s)
+  ltd:metal: ok (1354 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+TAKEOFF   FAIL   551.5 s
+TAXICLEAR FAIL  1800.2 s
+LINEUP    FAIL   445.5 s
+DESTTO    FAIL  1800.2 s
+total           4597.4 s
+
+BATTERY: FAIL — never deliver red.
+##### batch e exit 1 (18:33:44)

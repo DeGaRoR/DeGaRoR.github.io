@@ -62,9 +62,18 @@ GATE TRAILER: PASS
 GATE CARS: PASS
 ##### batch d exit 1 (17:17:01)
 
+== step 2 batch e) --only=TAXICLEAR,LINEUP,TAKEOFF,DESTTO
+GATE TAKEOFF: FAIL
+GATE LINEUP: FAIL (6)
+##### batch e exit 1 (18:33:44)
+
 cuts:
 /workspace/wt-rev40-a/ci/rev40-a/step2_c.log:298:[spawn error] ETIMEDOUT after 1800000 ms
 /workspace/wt-rev40-a/ci/rev40-a/step2_c.log:299:(exit code null)
+/workspace/wt-rev40-a/ci/rev40-a/step2_e.log:76:[spawn error] ETIMEDOUT after 1800000 ms
+/workspace/wt-rev40-a/ci/rev40-a/step2_e.log:77:(exit code null)
+/workspace/wt-rev40-a/ci/rev40-a/step2_e.log:90:[spawn error] ETIMEDOUT after 1800000 ms
+/workspace/wt-rev40-a/ci/rev40-a/step2_e.log:91:(exit code null)
 
 == step 3, the flights (phases line = line 2; exit code):
 
@@ -80,3 +89,53 @@ FAIL rows (in full):
 [c]   FAIL   jolene w24: the strip keeps its lights (15 of 22, 1 flush) - 15 of 22
 [c] FAIL no shipped strip moves: no fixture carries rutBand / bareSide (CARRIED: island_jolene.json, scenery_user_jolene_afb41.json); all 33 Jolene runways (28 soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0 - MOVED: w11 (recipe)
 [d] FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+[e]   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+[e] FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+[e]   FAIL 10 Jolene's 32 runways  (w2 xw_rough HOME w3 SEA mk_sea mn_strip nv_strip tw_ski w5 w6 w7 w4 w8 w1 cb_sea mt_strip w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24)
+[e]   FAIL 10 w11 apron:22:180 [cub] flat  (0.81 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [pietenpol] flat  (0.75 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [tigermoth] flat  (0.76 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [stearman] flat  (0.78 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [pittsAlike] flat  (0.64 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [sesqui] flat  (0.78 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [jodel] flat  (0.75 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [c172] flat  (0.82 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [chinook] flat  (0.75 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [caravan] flat  (0.71 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [rv] flat  (0.78 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [savannah] flat  (0.76 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [ul1] flat  (0.77 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [floatplane] flat  (0.78 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [pusherPod] flat  (0.75 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [motorglider] flat  (0.69 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [radial] flat  (0.79 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [etrainer] flat  (0.76 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [ttail] flat  (0.79 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [vtail] flat  (0.79 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [mw5] flat  (0.76 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [archaeopteryx] flat  (0.69 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [da62] flat  (0.65 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [skymaster] flat  (0.79 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [p38] flat  (0.78 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [beaver] flat  (0.61 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [pushPull] flat  (0.79 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [trimotor] flat  (0.79 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [fourEngine] flat  (0.78 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [camel] flat  (0.74 m of 0.60)
+[e]   FAIL 10 w11 apron:22:180 [default] flat  (0.81 m of 0.60)
+[e]   FAIL 10 every spot x every archetype footprint that fits: in the field, flat, dry / afloat, clear; no overlap  (51451 rows, 31 failing)
+[e]   FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+[e]   FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+[e]   FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+[e]   FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+[e]   FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+[e]   FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+[e]   FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+[e]   FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+[e]   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+[e] FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+[e]   FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+[e]   FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+[e]   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+[e]   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+[e]   FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg

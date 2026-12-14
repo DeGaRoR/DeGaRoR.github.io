@@ -63,3 +63,6 @@ GATE TOW: FAIL
 GATE TRAILER: PASS
 GATE CARS: PASS
 ##### batch e: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TAXICLEAR,LINEUP,TAKEOFF,DESTTO (17:17:07)
+##### batch e exit 1 (18:33:44)
+GATE TAKEOFF: FAIL
+GATE LINEUP: FAIL (6)
