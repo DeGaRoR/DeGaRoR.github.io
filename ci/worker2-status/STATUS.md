@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 17:46Z
+# WORKER-2 status, 2026-12-14 17:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -66,6 +66,7 @@ DONE 17:10Z a0-absweep (ba25077a7): b 7fe030a2a and m 174fae882 identical: FLIGH
 STOPPED 17:00Z bump1 (superseded by bump2; 85461325e keeps CMDs 1-5 and the census partials a_cub, b_cub, cmp_cub, a_cessna) — was: bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
 DONE 17:45Z bump2 (df2f94e3d): TERRAINMATCH FAIL, MICRO FAIL (its Jolene-as-shipped row is the same on master), all other gates and STRIPWORKER/PAVEXACT/STRIPINC PASS — was: bump2: 83d81cf60 build; GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,TERRAINMATCH,BUILT,COMMITHYGIENE; STRIPWORKER, PAVEXACT, STRIPINC alone (12 GB heap); master MICRO at 174fae882 in a bare worktree -> micro_master.log
 QUEUE ORDER (17:48Z): [running since 17:46Z] parked-rerun2 (for planes-ws335-c-m): PARKED alone on 1c521efd8 in wt-b2, its own slot (two earlier runs OOM-killed beside other work)
+  then bump2m (World): TERRAINMATCH on master 174fae882, bare worktree wt-m133, no build -> tm_master.log; every FAIL line in summary.txt
   then pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
   then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
   then pl-rvp-1 (Perf Lead): build (in the cmd, uncommitted), then FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose on bbb8addd6
@@ -85,12 +86,13 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-mird-m5 | 1c521efd8 |
-| 2 | pl-rvp-1 | bbb8addd6 |
-| 3 | deform-bfin-browser | b5f499ef8 |
-| 4 | deform-bfin-browser-master | 174fae882 |
-| 5 | pl-shed-m3 | 174fae882 |
-| 6 | pl-shed-b3 | 3f62d4901 |
+| 1 | q_149_bump1.sh_tm.sh |  |
+| 2 | pl-mird-m5 | 1c521efd8 |
+| 3 | pl-rvp-1 | bbb8addd6 |
+| 4 | deform-bfin-browser | b5f499ef8 |
+| 5 | deform-bfin-browser-master | 174fae882 |
+| 6 | pl-shed-m3 | 174fae882 |
+| 7 | pl-shed-b3 | 3f62d4901 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
