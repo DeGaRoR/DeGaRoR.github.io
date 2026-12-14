@@ -52,9 +52,9 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - a0-175-fc DONE 04:35Z (A0 Assist): FRAMECOST FAIL (18) both sides, same rows; fold present (craftShadowFold cub [2,2], cessna [3,3]); the census counts craft shadow draws 0 on both sides, so the expected 2580 -> 900 does not show; compare: memory plus a few gl.calls
 CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same order, plus pl-csh-m1 (Perf Lead) at the end.
 - pilot-needk-10b DONE 08:26Z (Pilot): all 36 flights (3 planes x 6 cases x nk2/m173), 1 JSON line each, exit 0, DONE written, no cut (80 min); 3d7a728f4
-QUEUE ORDER (08:29Z): [running] deform-ws333b-cards-card (8bc7457b2)
-  2. deform-ws333b-cards-master (aa4c9e6d2)
-  3. deform-bundle-browser (6f02cc384)   4. deform-bundle-browser-master (6e0c0643f)
+- deform-ws333b-cards-card DONE 08:36Z: CARDS PASS (56 ok, 0 red), 4509dcfed; deform-ws333b-cards-master DONE 08:37Z: CARDS PASS (56 ok, 0 red), 1d42bc6ed
+QUEUE ORDER (08:38Z): [running] deform-bundle-browser (6f02cc384)
+  4. deform-bundle-browser-master (6e0c0643f)
   5. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
   6. planes-ws332-shots (Planes): plane_shot.js stills, 8 builds, q,s,part:tail (else close:150/15/2.5), master 6e0c0643f then 890aee2c8
 BESIDE THE QUEUE: [running since 08:28Z] deform-bundle-keys2 (A0 REDS): cert_keys_run.sh 6e0c0643f bundle=6f02cc384 in /workspace/ck (sparse shared clone, cone flyDiy/, 0bbf58d32)
