@@ -1,0 +1,137 @@
+a0-174a: branch e4d80c536 (claude/a0-cand-174a = master aa4c9e6d2 + mapreds-r39-fix-2, tools only), master aa4c9e6d2 (hotfix 173). No build: both committed (BUILD ID 3454a7320f57 / 3454a7320f57). One gate a call; run beside reds-ws330b-master (see the head of a0174a.sh). Verdicts from GATE lines only.
+
+174a    GATE TERRAINMATCH: FAIL
+master  GATE TERRAINMATCH: FAIL
+174a    GATE DRIVE-TRIP: PASS
+master  GATE DRIVE-TRIP: PASS
+
+cuts:
+
+== TERRAINMATCH: 174a 'GATE TERRAINMATCH: FAIL' / master 'GATE TERRAINMATCH: FAIL' - FAIL rows by check name (numbers masked for matching, shown in full)
+  only on 174a:
+  only on master:
+    FAIL gamer w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 60) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps]  (worst at 723.5,-423.1 on apron:concrete rim)
+    FAIL gamer xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 40) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7)]  (worst at 861.6,-702.7 on apron:dirt)
+    FAIL gamer nv_strip overrun start: |drawn - terrainH| p95 6.8 mm (<= 8), worst 45.3 (<= 30) off 28 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10058.9,-11752.1 on apron:grass)
+    FAIL gamer tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 5), worst 9.9 (<= 30) off 30 creased / stepped points  (worst at 255.2,-7711.7 on strip:grass)
+    FAIL gamer tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 5), worst 21.1 (<= 30) off 2 creased / stepped points  (worst at 332,-7859.8 on apron:dirt)
+    FAIL gamer w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 30) off 6 creased / stepped points  (worst at -5455.5,-13284.2 on apron:dirt)
+    FAIL gamer w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 30) off 0 creased / stepped points  (worst at -8264.6,-18859.1 on apron:sand)
+    FAIL gamer w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 30) off 0 creased / stepped points  (worst at -8697.9,-19473.3 on apron:sand)
+    FAIL gamer w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 30) off 0 creased / stepped points  (worst at -8130.4,-18516.7 on apron:sand rim)
+    FAIL gamer w23 strip: |drawn - terrainH| p95 7.4 mm (<= 5), worst -12.9 (<= 30) off 40 creased / stepped points  (worst at -1613.9,-7912.5 on apron:concrete)
+    FAIL potato w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 60) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps]  (worst at 723.5,-423.1 on apron:concrete rim)
+    FAIL potato xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 40) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7)]  (worst at 861.6,-702.7 on apron:dirt)
+    FAIL potato nv_strip overrun start: |drawn - terrainH| p95 6.8 mm (<= 8), worst 45.3 (<= 30) off 28 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10058.9,-11752.1 on apron:grass)
+    FAIL potato tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 5), worst 9.9 (<= 30) off 30 creased / stepped points  (worst at 255.2,-7711.7 on strip:grass)
+    FAIL potato tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 5), worst 21.1 (<= 30) off 2 creased / stepped points  (worst at 332,-7859.8 on apron:dirt)
+    FAIL potato w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 30) off 6 creased / stepped points  (worst at -5455.5,-13284.2 on apron:dirt)
+    FAIL potato w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 30) off 0 creased / stepped points  (worst at -8264.6,-18859.1 on apron:sand)
+    FAIL potato w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 30) off 0 creased / stepped points  (worst at -8697.9,-19473.3 on apron:sand)
+    FAIL potato w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 30) off 0 creased / stepped points  (worst at -8130.4,-18516.7 on apron:sand rim)
+    FAIL potato w23 strip: |drawn - terrainH| p95 7.4 mm (<= 5), worst -12.9 (<= 30) off 40 creased / stepped points  (worst at -1613.9,-7912.5 on apron:concrete)
+  on both (same check):
+    = FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+    = FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    = FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+    = FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    = FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    = FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    = FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+    = FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    = FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+    = FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    = FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    = FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    = FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
+    = FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+    = FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+    = FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+    = FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+
+== DRIVE-TRIP: 174a 'GATE DRIVE-TRIP: PASS' / master 'GATE DRIVE-TRIP: PASS' - FAIL rows by check name (numbers masked for matching, shown in full)
+  only on 174a:
+  only on master:
+  on both (same check):
+
+TERRAINMATCH - the ten newly allowed rows, both presets, both sides (ok or FAIL as printed, numbers in full)
+
+-- gamer w2 strip
+   174a:   ok   gamer w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 85) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps; AFB39: chaos 0.6, worst 80.9 mm at (723.5, -423.1) on the apron's concrete rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w2_strip_close.png / _wide.png)]  (worst at 723.5,-423.1 on apron:concrete rim)
+   master: FAIL gamer w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 60) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps]  (worst at 723.5,-423.1 on apron:concrete rim)
+
+-- gamer xw_rough overrun start
+   174a:   ok   gamer xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 45) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7); AFB39: band 12, 43.3 mm there - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: xw_rough_overrun_start_close.png / _wide.png)]  (worst at 861.6,-702.7 on apron:dirt)
+   master: FAIL gamer xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 40) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7)]  (worst at 861.6,-702.7 on apron:dirt)
+
+-- gamer nv_strip overrun start
+   174a:   ok   gamer nv_strip overrun start: |drawn - terrainH| p95 6.8 mm (<= 8), worst 45.3 (<= 48) off 28 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand); AFB39: worst 45.3 mm at (10058.9, -11752.1) on its grass apron (master 18.2) - the CAUSE IS UNPROVEN, accepted as the still shows it - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: nv_strip_overrun_start_close.png / _wide.png)]  (worst at 10058.9,-11752.1 on apron:grass)
+   master: FAIL gamer nv_strip overrun start: |drawn - terrainH| p95 6.8 mm (<= 8), worst 45.3 (<= 30) off 28 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10058.9,-11752.1 on apron:grass)
+
+-- gamer w14 strip
+   174a:   ok   gamer w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 62) off 6 creased / stepped points [ALLOW: AFB39: the user's micro and approach on w14 (Forest Air Club); worst 58.8 mm at (-5455.5, -13284.2) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w14_strip_close.png / _wide.png)]  (worst at -5455.5,-13284.2 on apron:dirt)
+   master: FAIL gamer w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 30) off 6 creased / stepped points  (worst at -5455.5,-13284.2 on apron:dirt)
+
+-- gamer tw_ski strip
+   174a:   ok   gamer tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 8), worst 9.9 (<= 30) off 30 creased / stepped points [ALLOW: AFB39: the strip moved by the user (Skyline 333.7 m); p95 7.5 mm, worst 9.9 at (255.2, -7711.7) on its grass - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_strip_close.png / _wide.png)]  (worst at 255.2,-7711.7 on strip:grass)
+   master: FAIL gamer tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 5), worst 9.9 (<= 30) off 30 creased / stepped points  (worst at 255.2,-7711.7 on strip:grass)
+
+-- gamer tw_ski lane
+   174a:   ok   gamer tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 8.5), worst 21.1 (<= 30) off 2 creased / stepped points [ALLOW: AFB39 (as tw_ski strip): p95 7.8 mm (9.0 in one earlier run of the same tree), worst 21.1 at (332, -7859.8) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_lane_close.png / _wide.png)]  (worst at 332,-7859.8 on apron:dirt)
+   master: FAIL gamer tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 5), worst 21.1 (<= 30) off 2 creased / stepped points  (worst at 332,-7859.8 on apron:dirt)
+
+-- gamer w20 strip
+   174a:   ok   gamer w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 40) off 0 creased / stepped points [ALLOW: AFB39, Pacific Airfield: worst 37.0 mm at (-8264.6, -18859.1) under the sand apron a54, 0.5 m from taxiway r59's graded edge - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w20_strip_close.png / _wide.png)]  (worst at -8264.6,-18859.1 on apron:sand)
+   master: FAIL gamer w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 30) off 0 creased / stepped points  (worst at -8264.6,-18859.1 on apron:sand)
+
+-- gamer w21 overrun end
+   174a:   ok   gamer w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.5 mm at (-8697.9, -19473.3), 1.5 m inside the sand pads a55 / a56 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_end_close.png / _wide.png)]  (worst at -8697.9,-19473.3 on apron:sand)
+   master: FAIL gamer w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 30) off 0 creased / stepped points  (worst at -8697.9,-19473.3 on apron:sand)
+
+-- gamer w21 overrun start
+   174a:   ok   gamer w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.9 mm at (-8130.4, -18516.7) on the sand pads' rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_start_close.png / _wide.png)]  (worst at -8130.4,-18516.7 on apron:sand rim)
+   master: FAIL gamer w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 30) off 0 creased / stepped points  (worst at -8130.4,-18516.7 on apron:sand rim)
+
+-- gamer w23 strip
+   174a:   ok   gamer w23 strip: |drawn - terrainH| p95 7.4 mm (<= 8), worst -12.9 (<= 30) off 40 creased / stepped points [ALLOW: AFB39, the Glider Field: p95 7.4 mm, worst -12.9 at (-1613.9, -7912.5) on the concrete pad a69 beside the gravel a68 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w23_strip_close.png / _wide.png)]  (worst at -1613.9,-7912.5 on apron:concrete)
+   master: FAIL gamer w23 strip: |drawn - terrainH| p95 7.4 mm (<= 5), worst -12.9 (<= 30) off 40 creased / stepped points  (worst at -1613.9,-7912.5 on apron:concrete)
+
+-- potato w2 strip
+   174a:   ok   potato w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 85) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps; AFB39: chaos 0.6, worst 80.9 mm at (723.5, -423.1) on the apron's concrete rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w2_strip_close.png / _wide.png)]  (worst at 723.5,-423.1 on apron:concrete rim)
+   master: FAIL potato w2 strip: |drawn - terrainH| p95 5.8 mm (<= 8), worst 80.9 (<= 60) off 217 creased / stepped points [ALLOW: BUMPINESS: 02/20's band at chaos 0.4 (the user 16 Nov), its 1758 m ribbon draped over the bumps; worst 55.5 mm at (567.5, -45.2) on the crumble's dirt apron, which is not refined to the bumps]  (worst at 723.5,-423.1 on apron:concrete rim)
+
+-- potato xw_rough overrun start
+   174a:   ok   potato xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 45) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7); AFB39: band 12, 43.3 mm there - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: xw_rough_overrun_start_close.png / _wide.png)]  (worst at 861.6,-702.7 on apron:dirt)
+   master: FAIL potato xw_rough overrun start: |drawn - terrainH| p95 3.9 mm (<= 5), worst 43.3 (<= 40) off 7 creased / stepped points [ALLOW: BUMPINESS: w2 bumpy beside the lane (the user 16 Nov): 34.7 mm on its dirt apron at (861.6, -702.7)]  (worst at 861.6,-702.7 on apron:dirt)
+
+-- potato nv_strip overrun start
+   174a:   ok   potato nv_strip overrun start: |drawn - terrainH| p95 6.8 mm (<= 8), worst 45.3 (<= 48) off 28 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand); AFB39: worst 45.3 mm at (10058.9, -11752.1) on its grass apron (master 18.2) - the CAUSE IS UNPROVEN, accepted as the still shows it - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: nv_strip_overrun_start_close.png / _wide.png)]  (worst at 10058.9,-11752.1 on apron:grass)
+   master: FAIL potato nv_strip overrun start: |drawn - terrainH| p95 6.8 mm (<= 8), worst 45.3 (<= 30) off 28 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 10058.9,-11752.1 on apron:grass)
+
+-- potato w14 strip
+   174a:   ok   potato w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 62) off 6 creased / stepped points [ALLOW: AFB39: the user's micro and approach on w14 (Forest Air Club); worst 58.8 mm at (-5455.5, -13284.2) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w14_strip_close.png / _wide.png)]  (worst at -5455.5,-13284.2 on apron:dirt)
+   master: FAIL potato w14 strip: |drawn - terrainH| p95 2.3 mm (<= 5), worst 58.8 (<= 30) off 6 creased / stepped points  (worst at -5455.5,-13284.2 on apron:dirt)
+
+-- potato tw_ski strip
+   174a:   ok   potato tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 8), worst 9.9 (<= 30) off 30 creased / stepped points [ALLOW: AFB39: the strip moved by the user (Skyline 333.7 m); p95 7.5 mm, worst 9.9 at (255.2, -7711.7) on its grass - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_strip_close.png / _wide.png)]  (worst at 255.2,-7711.7 on strip:grass)
+   master: FAIL potato tw_ski strip: |drawn - terrainH| p95 7.5 mm (<= 5), worst 9.9 (<= 30) off 30 creased / stepped points  (worst at 255.2,-7711.7 on strip:grass)
+
+-- potato tw_ski lane
+   174a:   ok   potato tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 8.5), worst 21.1 (<= 30) off 2 creased / stepped points [ALLOW: AFB39 (as tw_ski strip): p95 7.8 mm (9.0 in one earlier run of the same tree), worst 21.1 at (332, -7859.8) on its dirt apron - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: tw_ski_lane_close.png / _wide.png)]  (worst at 332,-7859.8 on apron:dirt)
+   master: FAIL potato tw_ski lane: |drawn - terrainH| p95 7.8 mm (<= 5), worst 21.1 (<= 30) off 2 creased / stepped points  (worst at 332,-7859.8 on apron:dirt)
+
+-- potato w20 strip
+   174a:   ok   potato w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 40) off 0 creased / stepped points [ALLOW: AFB39, Pacific Airfield: worst 37.0 mm at (-8264.6, -18859.1) under the sand apron a54, 0.5 m from taxiway r59's graded edge - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w20_strip_close.png / _wide.png)]  (worst at -8264.6,-18859.1 on apron:sand)
+   master: FAIL potato w20 strip: |drawn - terrainH| p95 1.5 mm (<= 5), worst 37.0 (<= 30) off 0 creased / stepped points  (worst at -8264.6,-18859.1 on apron:sand)
+
+-- potato w21 overrun end
+   174a:   ok   potato w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.5 mm at (-8697.9, -19473.3), 1.5 m inside the sand pads a55 / a56 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_end_close.png / _wide.png)]  (worst at -8697.9,-19473.3 on apron:sand)
+   master: FAIL potato w21 overrun end: |drawn - terrainH| p95 2.4 mm (<= 5), worst 34.5 (<= 30) off 0 creased / stepped points  (worst at -8697.9,-19473.3 on apron:sand)
+
+-- potato w21 overrun start
+   174a:   ok   potato w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 37) off 0 creased / stepped points [ALLOW: AFB39, Pacific's gravel strip: worst 34.9 mm at (-8130.4, -18516.7) on the sand pads' rim - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w21_overrun_start_close.png / _wide.png)]  (worst at -8130.4,-18516.7 on apron:sand rim)
+   master: FAIL potato w21 overrun start: |drawn - terrainH| p95 3.2 mm (<= 5), worst 34.9 (<= 30) off 0 creased / stepped points  (worst at -8130.4,-18516.7 on apron:sand rim)
+
+-- potato w23 strip
+   174a:   ok   potato w23 strip: |drawn - terrainH| p95 7.4 mm (<= 8), worst -12.9 (<= 30) off 40 creased / stepped points [ALLOW: AFB39, the Glider Field: p95 7.4 mm, worst -12.9 at (-1613.9, -7912.5) on the concrete pad a69 beside the gravel a68 - AFB39 (the user's rev 39 save), user accepted the surface from the still, 13 Dec (terrainmatch-2026-12-13: w23_strip_close.png / _wide.png)]  (worst at -1613.9,-7912.5 on apron:concrete)
+   master: FAIL potato w23 strip: |drawn - terrainH| p95 7.4 mm (<= 5), worst -12.9 (<= 30) off 40 creased / stepped points  (worst at -1613.9,-7912.5 on apron:concrete)

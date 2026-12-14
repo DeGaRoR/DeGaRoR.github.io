@@ -1,0 +1,4 @@
+== DRIVE-TRIP: 174a 'GATE DRIVE-TRIP: PASS' / master 'GATE DRIVE-TRIP: PASS' - FAIL rows by check name (numbers masked for matching, shown in full)
+  only on 174a:
+  only on master:
+  on both (same check):
