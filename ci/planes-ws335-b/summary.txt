@@ -1,4 +1,4 @@
-planes-ws335-b on 09ea625e1 (claude/planes-ws335-stance): DROPPED at 10:12Z on Planes' word (to be resent on a new ref). Chunks 1 and 2 of 6 ran in full; chunk 3 was stopped while it waited for the machine lock (no gate of it ran); chunks 4-6 never ran. Verdicts from GATE lines only.
+planes-ws335-b on 09ea625e1 (claude/planes-ws335-stance): STOPPED BY A0 (and dropped on Planes' word; re-sent to WORKER-2) at 10:12Z. Chunks 1 and 2 of 6 ran in full; chunk 3 was stopped while it waited for the machine lock (no gate of it ran); chunks 4-6 never ran. Verdicts from GATE lines only.
 
 ##### chunk 1/6: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGCONFIG,ENGDRAWN,ENGINELESS (08:36:11)
 ##### chunk 1/6 exit 1 (09:52:19)
