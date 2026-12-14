@@ -1,0 +1,13 @@
+job deform-ws333b-master
+ref aa4c9e6d2beae12bb16cb12ef2baa08049e106a1 -> aa4c9e6d2beae12bb16cb12ef2baa08049e106a1
+start 2026-12-14T11:59:57Z
+nproc 4
+build 0
+cwd /workspace/wt-job-deform-ws333b-master
+cmd:
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GAMEPREM,GLIDE,HANDLE,HITBOX,HUB,LEAVES,LIGHTWING,MONOWHEEL,NACELLE,NACLAG; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PILLAR,PLANELISTS,PROCURE,RETRACT,RODROW,ROLLANIM,SAILPLANE,SLOPE; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGFLEX,WIRES,STICKERFIT,LIVERYFRAME,LIVERYSTICKERS,LIVERYSET,CLIP,GEOPARITY,STOL,DESIGNCHECK; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=LOAD,FLEX,PLANEFICHE,BENCH,NAMES,MUDCOAT,CONTRACTS,MISSIONS,PILOTCANFLY; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-master >/dev/null 2>&1; exit $e
