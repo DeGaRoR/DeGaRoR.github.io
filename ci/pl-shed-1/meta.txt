@@ -1,0 +1,9 @@
+job pl-shed-1
+ref 3f62d49016137369c3a8df5ed16aa462c28dcf2f -> 3f62d49016137369c3a8df5ed16aa462c28dcf2f
+start 2026-12-14T14:13:22Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pl-shed-1
+cmd:
+cd flyDiy && node tools/build.js && node tools/run_gates.js --only=FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,UISMOKE,GFX,COMMITHYGIENE --jobs=1 --verbose
+end 2026-12-14T14:36:49Z

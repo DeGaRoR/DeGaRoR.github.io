@@ -1,0 +1,52 @@
+SCENERYLIGHTS PASS
+FLIGHTREC PASS
+UISMOKE FAIL | MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altip
+HWCOV PASS
+GFX PASS
+ROUNDTRIP FAIL (18) | FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+COMMITHYGIENE PASS
+SETTLE PASS
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T14:36:49Z
+
+pl-shed-1 (Perf Lead): 3f62d4901, the given command exactly: cd flyDiy && node tools/build.js && node tools/run_gates.js --only=FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,UISMOKE,GFX,COMMITHYGIENE --jobs=1 --verbose (the build is not committed). Run in its own lane beside deform-ws333b-master (--jobs=2).
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+
+# every GATE line and FAIL row, verbatim
+GATE SCENERYLIGHTS: PASS
+GATE FLIGHTREC: PASS
+GATE UISMOKE: FAIL
+GATE HWCOV: PASS
+GATE GFX
+GATE GFX: PASS
+GATE ROUNDTRIP
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 20 / 30 / 0 (roll-out 2: the new aeroplane's own))
+  FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":12935.386955999944,"readyWaitFrames":2})
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 27 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":10480.80146799999,"readyWaitFrames":2})
+  FAIL every graphics option that does not reload is on the setup screen  (anti-aliasing, render scale, forest density, forest detail, shadows, forest floor, sun glare, wind sway, draw distance, ground blend, terrain detail, mist, rain, bloom, look, lens, sun rays, auto exposure, mown grass, far strips and roads, ground cover, grass, bushes & ferns, sticks & logs, rock amount, flowers, rock style,
+  FAIL the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)  (present none; missing from the rail forest mist, rock texture, aircraft detail, towns, colour management)
+  FAIL a touch on the setup screen holds the auto-start  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged false)
+  FAIL G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)  (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":false,"boot":"loading","fly":false,"pulse":false}, 60 frames on {"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
+  FAIL LIVE: a pick on the setup screen shows in the rail  ({"row":"anti-aliasing","gfx":"msaa"})
+  FAIL touched: the load finishes and the screen WAITS, Fly lit (60 frames on)  ({"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
+  FAIL a graphics row picked while it waited is compiled BEFORE the lift  (shadows full -> off; the settle ran ; gl.calls 28958, draws.total 2780, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 25287)
+  FAIL after the lift, nothing links (30 frames)  (links 132, gl.calls 237185, draws.total 25110, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80850; new programs:  physical,STANDARD,,highp,srgb-linear,306,1024,uv,false,false |  lambert,highp,srgb-linear,false,,uv,false,false,false,false, |  lambert,highp,srgb-linear,false,,uv,false,false,false,false, | pavement physical,S
+GATE ROUNDTRIP: FAIL (18)
+GATE COMMITHYGIENE: PASS
+GATE SETTLE: PASS
+SCENERYLIGHTS PASS     0.1 s
+FLIGHTREC PASS     2.0 s
+UISMOKE   FAIL     0.7 s
+HWCOV     PASS     0.2 s
+GFX       PASS     0.7 s
+ROUNDTRIP FAIL  1389.4 s
+COMMITHYGIENE PASS     2.2 s
+SETTLE    PASS     6.2 s
