@@ -106,13 +106,13 @@ class Mat4 {
   makeRotationY() { return this; } identity() { return this; }
 }
 class Col {
-  constructor(h = 0) { this.h = h; }
-  convertSRGBToLinear() { return this; } copy(c) { this.h = c.h; return this; }
-  lerp() { return this; } clone() { return new Col(this.h); } getHex() { return this.h; }
+  // r/g/b are plain fields, like THREE.Color: buoyDull (rwy_kit.js, hotfix 173) writes them
+  constructor(h = 0) { this.h = h; this.r = 0.5; this.g = 0.5; this.b = 0.5; }
+  convertSRGBToLinear() { return this; } copy(c) { this.h = c.h; this.r = c.r; this.g = c.g; this.b = c.b; return this; }
+  lerp() { return this; } clone() { return new Col(this.h).copy(this); } getHex() { return this.h; }
   setHSL() { return this; } multiplyScalar() { return this; } setHex(h) { this.h = h; return this; }
   setRGB() { return this; } set(h) { this.h = h; return this; } add() { return this; }
   offsetHSL() { return this; } getHexString() { return '000000'; }
-  get r() { return 0.5; } get g() { return 0.5; } get b() { return 0.5; }
 }
 // A 2D context whose unknown methods are no-ops: the world bakes several
 // terrain/minimap textures through canvas and the exact call list is not what
