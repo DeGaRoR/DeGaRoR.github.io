@@ -53,19 +53,23 @@ function readRun(dir) {
   return S;
 }
 const argv = process.argv.slice(2);
-if (argv[0] === '--compare') {
-  const A = readRun(argv[1]), B = readRun(argv[2]), mdi = argv.indexOf('--md'), f = v => v == null ? '-' : (Math.abs(v) >= 1e5 ? (v / 1e6).toFixed(1) + ' M' : String(+(+v).toFixed(1)));
-  const nA = path.basename(argv[1]), nB = path.basename(argv[2]);
-  const rows = [['(c) cold: page -> garage on screen (s)', A.c.garageS, B.c.garageS], ['(c) cold: the world ready behind it (s)', A.c.worldS, B.c.worldS],
-    ['(c) programs linked', A.c.programs, B.c.programs], ['(c) Go -> flying (s)', A.c.goToFlyS, B.c.goToFlyS],
-    ['(b) garage while the world loads: frames > 100 ms', A.b.over100, B.b.over100], ['(b) ... frames > 250 ms', A.b.over250, B.b.over250],
-    ['(b) ... the worst frame (ms)', A.b.worstMs, B.b.worstMs], ['(b) ... long tasks >= 200 ms', A.b.tasks200, B.b.tasks200], ['(b) ... the worst task (ms)', A.b.worstTask, B.b.worstTask]];
+if (argv[0] === '--compare') {   // (KEVIN, 14 Dec: any number of runs, one column each; --title names the table; --name dir=label)
+  const mdi = argv.indexOf('--md'), ti = argv.indexOf('--title'), skip = new Set([mdi, mdi + 1, ti, ti + 1].filter(i => i > 0));
+  const names = {}; argv.forEach((v, i) => { if (v === '--name') { const [d, l] = argv[i + 1].split('='); names[d] = l; skip.add(i); skip.add(i + 1); } });
+  const dirs = argv.slice(1).filter((v, i) => !skip.has(i + 1));
+  const R = dirs.map(readRun), N = dirs.map(d => names[d] || path.basename(d));
+  const f = v => v == null ? '-' : (Math.abs(v) >= 1e5 ? (v / 1e6).toFixed(1) + ' M' : String(+(+v).toFixed(1)));
+  const rows = [['(c) cold: page -> garage on screen (s)', A => A.c.garageS], ['(c) cold: the world ready behind it (s)', A => A.c.worldS],
+    ['(c) programs linked', A => A.c.programs], ['(c) Go -> flying (s)', A => A.c.goToFlyS],
+    ['(b) garage while the world loads: frames > 100 ms', A => A.b.over100], ['(b) ... frames > 250 ms', A => A.b.over250],
+    ['(b) ... the worst frame (ms)', A => A.b.worstMs], ['(b) ... long tasks >= 200 ms', A => A.b.tasks200], ['(b) ... the worst task (ms)', A => A.b.worstTask]];
   for (const b of ['30-60 m', '<30 m']) for (const [k, l] of [['frameMs', 'frame ms median'], ['frameP95', 'frame ms p95'], ['at30', '% frames at 30 fps'], ['gpuMs', 'GPU ms median'], ['gpuP90', 'GPU ms p90'], ['workMs', 'CPU work ms median'], ['draws', 'draws'], ['tris', 'triangles']])
-    rows.push(['(a) approach ' + b + ': ' + l, A.a[b][k], B.a[b][k]]);
-  rows.push(['B3 journey: seconds at 29+ fps (%)', A.b3.secs29, B.b3.secs29], ['B3 journey: frames > 100 ms', A.b3.over100, B.b3.over100],
-            ['B3 journey: GPU ms median / p90', A.b3.gpuMs, B.b3.gpuMs]);
-  const md = '# BERNARD against SUZANNE (medians: ' + nA + ' ' + A.reps + ' reps, ' + nB + ' ' + B.reps + ' reps)\n\n| Row | ' + nA + ' | ' + nB + ' |\n|---|---|---|\n' +
-    rows.map(r => '| ' + r[0] + ' | ' + f(r[1]) + ' | ' + f(r[2]) + ' |').join('\n') + '\n';
+    rows.push(['(a) approach ' + b + ': ' + l, A => A.a[b][k]]);
+  rows.push(['B3 journey: seconds at 29+ fps (%)', A => A.b3.secs29], ['B3 journey: frames > 100 ms', A => A.b3.over100],
+            ['B3 journey: GPU ms median', A => A.b3.gpuMs], ['B3 journey: GPU ms p90', A => A.b3.gpuP90]);
+  const title = ti > 0 ? argv[ti + 1] : N.join(' against ');
+  const md = '# ' + title + ' (medians: ' + N.map((n, i) => n + ' ' + R[i].reps + ' reps').join(', ') + ')\n\n| Row | ' + N.join(' | ') + ' |\n|---|' + N.map(() => '---').join('|') + '|\n' +
+    rows.map(r => '| ' + r[0] + ' | ' + R.map(A => f(r[1](A))).join(' | ') + ' |').join('\n') + '\n';
   console.log(md); if (mdi >= 0) fs.writeFileSync(argv[mdi + 1], md);
 } else if (argv[0]) {
   const S = readRun(argv[0]); fs.writeFileSync(path.join(argv[0], 'bernard.json'), JSON.stringify(S, null, 1));

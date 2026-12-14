@@ -40,21 +40,29 @@ bash $BL take gpu $WHO "BERNARD ($LABEL)" || { say "no GPU lock: not run"; exit 
 # ALL THE CPU TOKENS for the window (a timing run: nothing starts beside it) - pid-bound, so they go with this script
 for k in 1 2 3 4; do echo "PERF-LEAD $(date +%H:%M:%S) pid=$$ BERNARD $LABEL (timing: all tokens)" > "$TK/PERF-LEAD_bern$k.tok"; done
 say "BERNARD $LABEL: $BUILT ($(cut -c1-60 "$BUILT/flyDiy/version.json")), reps $REPS, parts $PARTS"
-for i in $(seq 1 "$REPS"); do
+# RESUME (KEVIN, 14 Dec): a part that ended well leaves done_<part> in its rep; a run stopped (the user back) re-runs only the parts
+# without one, the stopped part's leftovers cleared first. BERN_REPS="2 3" picks the reps. The definition is unchanged.
+for i in ${BERN_REPS:-$(seq 1 "$REPS")}; do
   R="$OUT/rep$i"; mkdir -p "$R"
-  if [[ ",$PARTS," == *",c,"* ]]; then
+  if [[ ",$PARTS," == *",c,"* ]] && [ ! -e "$R/done_c" ]; then
+    rm -rf "$R"/c_* "$R"/profile_new_* "$R"/summary.txt "$R"/srv.log "$R"/briefs.txt
     echo "c_${LABEL}_$i ; $BUILT ; recgpu=pass:4 ; new ; H5K ; --rollout --rollout-watch 60 --rollout-secs 200 --seed-build $CESSNA --init-file tools/perf/bench_b12_init.js" > "$R/rows.txt"
     LM_HELD=1 LM_NOTOK=1 LM_COOL=90 LM_AFTER=160 LM_SECS=420 LM_EST=60 bash tools/perf/load_matrix.sh "$R/rows.txt" "$R" 15 2>&1 | grep "server:\|NOT RUN\|FAILED\|^c_" | cut -c1-240 | tee -a "$LOG"
+    ls "$R"/c_*.flightlog.json >/dev/null 2>&1 && grep -q "load [0-9.]* s" "$R/summary.txt" 2>/dev/null && touch "$R/done_c"
   fi
-  if [[ ",$PARTS," == *",a,"* ]]; then
+  if [[ ",$PARTS," == *",a,"* ]] && [ ! -e "$R/done_a" ]; then
+    rm -f "$R/approach.json"
     say "rep $i (a) the approach"
     timeout 960 nice -n 0 node tools/perf/bernard_approach.js --repo "$BUILT" --out "$R/approach.json" --label "$LABEL" ${BERN_AA:+--aa $BERN_AA} > "$R/approach.log" 2>&1
     tail -2 "$R/approach.log" | cut -c1-240 | tee -a "$LOG"
+    node -e "const J=require(process.argv[1]);process.exit(J.bands&&!J.error?0:1)" "$(cygpath -w "$R/approach.json" 2>/dev/null || echo "$R/approach.json")" 2>/dev/null && touch "$R/done_a"
   fi
-  if [[ ",$PARTS," == *",b3,"* ]]; then
+  if [[ ",$PARTS," == *",b3,"* ]] && [ ! -e "$R/done_b3" ]; then
+    rm -rf "$R/b3"
     say "rep $i B3 the journey"; mkdir -p "$R/b3"
     timeout 900 node tools/flight_script.js tools/flight_scripts/perf/journey_first8_cessna.json --runner page --headed --live --size 5120x1271 --repo "$BUILT" --q "recring=131072" --out "$R/b3" --cap 840 > "$R/b3.out" 2>&1
     tail -2 "$R/b3.out" | cut -c1-200 | tee -a "$LOG"
+    ls "$R"/b3/*.flightlog.json >/dev/null 2>&1 && touch "$R/done_b3"
   fi
 done
 node tools/perf/bernard_read.js "$OUT" | tee -a "$LOG"
