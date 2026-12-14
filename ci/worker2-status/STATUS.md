@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 09:09Z
+# WORKER-2 status, 2026-12-14 09:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -55,7 +55,7 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 - deform-bundle-browser DONE 09:08Z (6f02cc384): DMGCERTCOST PASS (328.6 s), DMGGLASS PASS (110.6 s), CARDS PASS, DMGDETERMINISM FAIL (finished this time, 1456.5 s, no ETIMEDOUT): all 18 cases' page hash != node hash (Chromium 158.0.8127.88) + the core's Math in the page differs from node's builtins (tan, atan, atan2, asin, acos, exp, log, cbrt, tanh); 39d9a9e9b
 QUEUE ORDER (09:09Z): [running] deform-bundle-browser-master (6e0c0643f)
   5. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
-  6. planes-ws332-shots (Planes): plane_shot.js stills, 8 builds, q,s,part:tail (else close:150/15/2.5), master 6e0c0643f then 890aee2c8
+  (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
 ## The queue, in order (one job at a time in /workspace/wt)
@@ -68,6 +68,7 @@ QUEUE ORDER (09:09Z): [running] deform-bundle-browser-master (6e0c0643f)
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-ws332-shots | 09:13 | dropped |  |
 | deform-bundle-browser | 09:08 | end | CARDS PASS; DMGCERTCOST PASS; DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0); DMGGLASS PASS; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); GATE and FAIL lines, verbatim:; GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store; GATE DMGCERTCOST: PASS; GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, r |
 | deform-ws333b-cards-master | 08:37 | end |  |
 | deform-bundle-keys2 | 08:42 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
