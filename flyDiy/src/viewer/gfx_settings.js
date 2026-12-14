@@ -249,6 +249,15 @@
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
         { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
         { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+    // VRAM-3b (the user, 14 Dec ~21:20: "the option for the 512 impostors ... it is visible. But if it helps much, why not having it,
+    // at least as an option"): the far trees' cards - the impostor sheets the forest is drawn with past the near trees. 512 browns and
+    // speckles the far stands (the 3080 pair, 14 Dec) and saves ~600 MB of graphics memory (2 x 395 -> 2 x 99 MB at Jolene's 74 layers,
+    // 666 MB live). auto: 1024, but 512 (and the 2048 decal atlas) where the card is short of memory - its name says 3 GB or less - and
+    // the preset's own on potato / laptop; the player's pick always wins
+    { k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: '1024 px cards; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
+        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards, on every card - the full look - RELOADS the page' },
+        { v: '512', label: '512', why: 'the far trees from 512 px cards: ~600 MB less graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -555,14 +564,20 @@
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
   // A card whose name says 3 GB or less (welcome.js vramGB; ?vram=N for a test) takes the small card's levers - the 512 sheet and
-  // the 2048 decal atlas, what laptop / potato already build; resolution, AA, shadows and every row stay the player's
+  // the 2048 decal atlas, what laptop / potato already build - UNDER THE 'far trees' ROW'S auto only (VRAM-3b, the user 14 Dec: an
+  // option, not forced): 1024 / 512 picked are the player's on any card and preset; resolution, AA, shadows and every row stay theirs
   const SMALL_CARD = { impTile: 64, aeroAtlas: 2048 };
   const cardGB = () => { try { const q = /[?&]vram=(\d{1,2})(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return +q[1];
     const E = W.WELCOME && W.WELCOME.env; return E && typeof W.WELCOME.vramGB === 'function' ? W.WELCOME.vramGB(E.gpu) : 0; } catch (e) { return 0; } };
+  let BOOT_FT = null;   // VRAM-3b: the 'far trees' row this load's forest was built with (the first budget() - render_world's, at load)
   const budget = () => {
     const b = Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
-    const gb = cardGB();
-    if (gb > 0 && gb <= 3) { b.card = gb; for (const k in SMALL_CARD) b[k] = b[k] == null ? SMALL_CARD[k] : Math.min(b[k], SMALL_CARD[k]); }
+    const gb = cardGB(), ft = S.farTrees || 'auto';
+    if (gb > 0 && gb <= 3) b.card = gb;
+    if (ft === 'auto' && gb > 0 && gb <= 3) { for (const k in SMALL_CARD) b[k] = b[k] == null ? SMALL_CARD[k] : Math.min(b[k], SMALL_CARD[k]); }
+    else if (ft === '1024') b.impTile = 128;
+    else if (ft === '512') b.impTile = 64;
+    b.farTrees = ft; if (BOOT_FT == null) BOOT_FT = ft;
     return b;
   };
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
@@ -760,6 +775,8 @@
   const reloadCheck = ks => {
     // the aircraft skin (planeMat) and the rocks' picture (rockTex) are decided when their materials are made: reload when
     // the row and what this load built differ (BOOT_MAT), never under a ?planemat= / ?rockcliff= rig
+    // VRAM-3b: the far trees' sheets are sized when the forest is built - reload when the row and what this load built differ
+    if (ks.includes('farTrees') && W.location && BOOT_FT != null && BOOT_FT !== (S.farTrees || 'auto')) { W.location.reload(); return; }
     if (ks.some(k => k === 'planeMat' || k === 'rockTex') && W.location && (BOOT_MAT.planeMat !== S.planeMat && !/[?&]planemat=/.test(W.location.search || '') ||
         BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
     // colour management is decided at construction: store the choice for the
@@ -818,7 +835,7 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist', 'planeMat'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
@@ -1057,7 +1074,7 @@
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist', 'planeMat'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'canopy', 'sway'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
