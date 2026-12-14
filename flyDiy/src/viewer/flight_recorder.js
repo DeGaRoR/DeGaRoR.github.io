@@ -53,6 +53,12 @@
   const q = (W.location && W.location.search) || '';
   let OFF = /[?&]rec=0/.test(q), NOGPU = /[?&]recgpu=0/.test(q);
   const PASSQ = /[?&]recgpu=pass(?::(\d+))?(?:&|$)/.exec(q);   // PERF-TRACE 9: the GPU's time by pass, one frame in N (4) - see THE GPU'S TIME BY PASS
+  // AB-SWEEP (PERF-LEAD 14 Dec, after Codex's studies): ?absweep=garage|strip|lake loads the paired A/B sweep (src/viewer/ab_sweep.js,
+  // on demand: never in the page's own list) - it marks its segments in this log ('absweep' events). Nothing without the switch.
+  if (/[?&]absweep=(garage|strip|lake)\b/.test(q) && W.document && W.addEventListener) {
+    const absw = () => { const s = W.document.createElement('script'); s.src = (typeof W.FLYDIY_ASSET_BASE === 'string' ? W.FLYDIY_ASSET_BASE : '') + 'src/viewer/ab_sweep.js?t=' + Date.now(); (W.document.body || W.document.head).appendChild(s); };
+    if (W.document.readyState === 'complete') absw(); else W.addEventListener('load', absw);
+  }
   try { if (W.localStorage && W.localStorage.getItem('flydiy.rec.off') === '1') OFF = true; } catch (e) {}
   try { if (W.localStorage && W.localStorage.getItem('flydiy.rec.gpu') === '0') NOGPU = true; } catch (e) {}   // (the GPU timer alone off)
 
