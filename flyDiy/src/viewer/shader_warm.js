@@ -170,16 +170,48 @@ var PROG_WARM = (() => {
     const newNow = [];   // PERF-TRACE 7: the materials first held in this frame (the 'guardhold' event)
     const G = { stats: { held: 0, compiles: 0, ready: 0, timedOut: 0, what: [] }, pend, heldNow: 0, heldGround: 0 };   // what: [object/material, frames held, ms] (the first 40)
     if (!props || typeof orig !== 'function' || typeof renderer.compileAsync !== 'function') { G.flush = () => 0; return G; }
+    // LINK-FRAME (A0 14 Dec, app.js's garage guard): opt.shadow() - the shadow pass's draws (scene null) guarded too; opt.kinds -
+    // a DEPTH material (MeshDepth / MeshDistance: three's own, shared by every caster) met with an object KIND it was never
+    // drawn with (skinned, instanced, batched, morphed: each its own program of that material) is held as a new material is
+    // (GATE LINKFRAME: the Cub's pilot's skinned depth, linked inside the shed's shadow pass). Kinds are recorded per material
+    // from the guard's start (its first draws of each are held once: ready at once, a cache hit, drawn the next frame). Under
+    // opt.kinds a held draw is compiled through ITS OWN camera (the shadow pass's light camera, a bake's: the key they draw with),
+    // and a shadow pass's draw (scene null) against opt.shadowScene()'s lights: three keys a depth program on shadowMapEnabled -
+    // the frame's light state, shadows on - and a compile with no lights linked the shadows-off twin (GATE LINKFRAME's key diff:
+    // the layer mask's bit 10, 'shadowMapEnabled', false -> true; the guard had held and 'readied' the draw on the wrong key)
+    const KINDS = new WeakMap();
+    // (the kind: the object's type flags and its geometry's layout - its attributes, its morph sets and their counts: what three's
+    //  depth key reads off the object; compileSliced keys its stand-ins the same way. GATE LINKFRAME: the Cub's pilot)
+    const kindOf = o => { const g = o.geometry, ma = g && g.morphAttributes;
+      let k = (o.isInstancedMesh ? 'I' + (o.instanceColor ? 'c' : '') + (o.morphTexture ? 'm' : '') : '') + (o.isSkinnedMesh ? 'S' : '') + (o.isBatchedMesh ? 'B' : '') +
+        (o.isPoints ? 'P' : o.isLine ? 'L' : 'M') + '|' + (g && g.attributes ? Object.keys(g.attributes).join(',') : '');
+      if (ma) for (const n in ma) k += '|' + n + ma[n].length;
+      return k + (g && g.morphTargetsRelative ? 'r' : ''); };
+    // (...and the depth material's own state AS DRAWN: three's shadow pass copies the caster's map, alpha map, alpha test, clipping,
+    //  displacement, side and wireframe onto the shared depth material before the draw - each a key field. GATE LINKFRAME's key
+    //  diff: the Cub's pilot and a fabric part, field 5 false > 'uv' (the map's uv) and the layer mask's alpha-test bits)
+    const tex = t => t ? 'c' + (t.channel || 0) : '-';
+    const depthState = m => tex(m.map) + tex(m.alphaMap) + tex(m.displacementMap) + (m.alphaTest > 0 ? 't' : '') + (m.alphaHash ? 'h' : '') + (m.alphaToCoverage ? 'v' : '') +
+      (m.clippingPlanes ? m.clippingPlanes.length + (m.clipIntersection ? 'i' : '') : 0) + (m.side | 0) + (m.wireframe ? 'w' : '');
+    // (...and WHICH render it is: the shadow pass (scene null - shadows on by definition: three's shadowMapEnabled key bit) or a
+    //  scene's render with the depth material as an override (a bake: shadows as the renderer has them). GATE LINKFRAME: the
+    //  shadow pass's draw of a state first met in a bake read 'seen', and linked its shadows-on program inside the frame)
+    // (...and a held depth draw is held under ITS KIND (material + kind), not the material alone: every caster shares the one depth
+    //  material, and a single entry per material let the next caster of another kind draw - unchecked - the moment the first
+    //  caster's entry was ready: GATE LINKFRAME, the Cub's pilot and a cavity-baked part linked in the shadow pass)
+    const kindKey = (m, o, sc) => m.uuid + '|' + kindOf(o) + '#' + depthState(m) + (sc ? 'r' + (renderer.shadowMap && renderer.shadowMap.enabled ? 1 : 0) : 's');
+    const newKind = (m, key) => { let k = KINDS.get(m); if (!k) KINDS.set(m, k = new Set()); if (k.has(key)) return false; k.add(key); return true; };
     renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
-      if (scene && material && opt.on() && opt.scenes().indexOf(scene) >= 0) {
-        const e = pend.get(material);
+      if (material && opt.on() && (scene ? opt.scenes().indexOf(scene) >= 0 : !!(opt.shadow && opt.shadow()))) {
+        const dkey = opt.kinds && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial) ? kindKey(material, object, scene) : null, key = dkey || material;
+        const e = pend.get(key);
         if (e) {
           if (!e.done) { G.stats.held++; G.heldNow++; e.now++; if (e.g) G.heldGround++; if (e.w) e.w[1] = ++e.frames; return; }
-          pend.delete(material);
-        } else if (props.get(material).programs === undefined) {
-          const n = { o: object, m: material, scene, rt: renderer.getRenderTarget(), done: false, t: 0, frames: 0, w: null, now: 1, g: !!(material.groundFamily || material.heavyLink) };
+          pend.delete(key);
+        } else if (dkey ? newKind(material, dkey) : props.get(material).programs === undefined) {
+          const n = { o: object, m: material, scene, cam: camera, rt: renderer.getRenderTarget(), done: false, t: 0, frames: 0, w: null, now: 1, g: !!(material.groundFamily || material.heavyLink) };
           if (G.stats.what.length < 40) G.stats.what.push(n.w = [(object.name || object.type) + '/' + (material.name || material.type), 0, 0]);
-          pend.set(material, n); queue.push(n); G.stats.held++; G.heldNow++; if (n.g) G.heldGround++;
+          pend.set(key, n); queue.push(n); G.stats.held++; G.heldNow++; if (n.g) G.heldGround++;
           if (newNow.length < 12) newNow.push((object.name || object.type) + '/' + (material.name || material.type) + ((material.userData && material.userData.progOwner) ? ' <' + [].concat(material.userData.progOwner)[0] + '>' : ''));
           return;
         }
@@ -216,7 +248,7 @@ var PROG_WARM = (() => {
           const e = queue.shift(); e.t = now;
           try {
             renderer.setRenderTarget(e.rt);
-            renderer.compileAsync(standIn(e.o, e.m), camera, e.scene).then(() => { if (opt.firstUse) firstUse(e.m); if (!e.done) { e.done = true; G.stats.ready++; } if (e.w) e.w[2] = Math.round(performance.now() - e.t); }, () => { e.done = true; });
+            renderer.compileAsync(standIn(e.o, e.m), opt.kinds && e.cam ? e.cam : camera, e.scene || (opt.shadowScene ? opt.shadowScene() : null)).then(() => { if (opt.firstUse) firstUse(e.m); if (!e.done) { e.done = true; G.stats.ready++; } if (e.w) e.w[2] = Math.round(performance.now() - e.t); }, () => { e.done = true; });
             G.stats.compiles++; n++;
             const p = props.get(e.m).currentProgram;   // (three's compile() has set it; a cached program answers at once)
             if (p && typeof p.isReady === 'function' && p.isReady()) { e.done = true; e.hit = true; G.stats.ready++; G.stats.hits = (G.stats.hits || 0) + 1; G.hitNow += e.now; }

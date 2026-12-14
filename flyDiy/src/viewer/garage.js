@@ -1056,8 +1056,9 @@ function garageInit(api) {
     if (!waitEl && typeof document !== 'undefined' && document.body) {
       waitEl = document.createElement('div');
       waitEl.id = 'gLoadWait'; waitEl.setAttribute('role', 'status');
-      // bottom-left like the bench's cards (GATE CARDS: the user, 8 + 12 Oct, nothing drawn in the middle of the view)
-      waitEl.style.cssText = 'position:fixed;left:calc(var(--ws-left, 0px) + 22px);bottom:22px;z-index:99999;padding:14px 22px 14px 18px;' +
+      // IN THE MIDDLE OF THE VIEW (the user, 14 Dec 20:40, via A0: "The loading message for loading planes in the garage should appear in
+      // the middle of the screen" - it sat bottom-left like the bench's cards, GATE CARDS' 8 + 12 Oct rule, which still holds for those)
+      waitEl.style.cssText = 'position:fixed;left:calc(50% + var(--ws-left, 0px) / 2);top:50%;transform:translate(-50%,-50%);z-index:99999;padding:14px 22px 14px 18px;' +
         'border-radius:8px;background:#f4ecdb;color:#211d16;border:1px solid rgba(0,0,0,.28);border-left:5px solid #d98a14;' +
         'font:500 17px/1.35 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 6px 28px rgba(0,0,0,.55);' +
         'max-width:calc(100vw - 44px - var(--ws-left, 0px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
@@ -1077,16 +1078,12 @@ function garageInit(api) {
       const d = document.createElement('span'); d.className = 'gLwDots';
       for (let i = 0; i < 3; i++) { const e = document.createElement('i'); e.textContent = '.'; d.appendChild(e); }
       const t = document.createElement('span'); t.textContent = (label ? ' · ' : '') + 'loading'; waitEl.appendChild(t); waitEl.appendChild(d);   // (appendChild alone: the node page's elements have no append)
-      // WS-248: IN THE VIEW'S OWN CORNER - the 3D view's box (#c, as the build spinner places itself), not --ws-left: the
-      // phone's workspace keeps the desktop's 320 px there while its view starts at 0, which put the card over the
-      // panel's tabs; above the bug pill when the pill sits in that corner
+      // CENTRED ON THE 3D VIEW'S OWN BOX (#c, as the build spinner places itself), not --ws-left: the phone's workspace keeps the
+      // desktop's 320 px there while its view starts at 0 (WS-248: that put the card over the panel's tabs)
       try {
         const cv = document.getElementById('c'), r = cv && cv.getBoundingClientRect();
         if (r && r.width > 200 && r.height > 120) {
-          let bot = innerHeight - r.bottom + 22;
-          const pl = document.getElementById('bugPill'), q = pl && pl.getBoundingClientRect();
-          if (q && q.width && q.left < r.left + 360 && q.bottom > innerHeight - bot - 60) bot = Math.max(bot, innerHeight - q.top + 10);
-          waitEl.style.left = Math.round(r.left + 22) + 'px'; waitEl.style.bottom = Math.round(bot) + 'px';
+          waitEl.style.left = Math.round(r.left + r.width / 2) + 'px'; waitEl.style.top = Math.round(r.top + r.height / 2) + 'px';
           waitEl.style.maxWidth = Math.max(160, Math.round(r.width - 44)) + 'px';
         }
       } catch (e) {}
