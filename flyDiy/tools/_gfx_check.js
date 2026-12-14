@@ -229,6 +229,21 @@ console.log('GATE GFX');
     const a = far(13, 'full'), b = far(13, 'coarse'), c = far(14, 'full');
     ok(a.pavlod === 'auto' && a.pv >= 14 && a.preset === 'gamer' && b.pavlod === 'coarse' && c.pavlod === 'full',
        `...a 'full' saved at pv 13 was the old default and takes auto (${a.pavlod}), a saved coarse stays (${b.pavlod}), a 'full' picked from pv 14 on stays (${c.pavlod})`); }
+  // BUMP-DETAIL (WS-298; THE USER 14 Dec via A0): the bump detail ladder - a free row, auto by default, every rung selectable, set by no
+  // preset, in the terrain fold, a reload row; 'auto' = x1 on gamer and ultra, x2 on current, x4 on retro, laptop and the phone (potato)
+  { const O = G.OPTIONS.find(o => o.k === 'bumps');
+    ok(O && O.free && O.reload && G.get().bumps === 'auto' && O.steps.map(x => x.v).join(',') === 'auto,x1,x2,x4' &&
+       Object.keys(G.PRESETS).every(p => !('bumps' in G.PRESETS[p])) && G.GROUPS.find(g => g.k === 'terrain').rows.includes('bumps'),
+       'the strip bump detail: a free reload row, auto by default, fine / medium / light all selectable, set by no preset, in the terrain fold (WS-298)');
+    const rungOf = (preset, bumps, search) => { const st = { 'flydiy.gfx': JSON.stringify(Object.assign({}, G.PRESETS[preset], { preset, pv: 99 }, bumps ? { bumps } : {})) };
+      const w = makeWindow(st); if (search) w.location = { search, reload() {} };
+      vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w));
+      return w.GFX.bumps(); };
+    const want = { gamer: 'x1', ultra: 'x1', current: 'x2', retro: 'x4', laptop: 'x4', potato: 'x4' }, got = {};
+    for (const p of Object.keys(want)) got[p] = G.PRESETS[p] ? rungOf(p).rung : 'no preset';
+    const own = rungOf('gamer', 'x4'), rig = rungOf('ultra', 'x1', '?bumps=x2');
+    ok(Object.keys(want).every(p => got[p] === want[p]) && own.rung === 'x4' && own.k === 4 && rig.rung === 'x2' && rig.k === 2,
+       'auto picks the rung by the preset (' + Object.keys(got).map(p => p + ' ' + got[p]).join(', ') + '); a player\'s pick stays (gamer + light: ' + own.rung + '); ?bumps= rigs over the row (' + rig.rung + ')'); }
   ok(G.GROUPS[0].rows.slice(0, 3).join() === 'fps,scale,aa', 'performance carries the frame rate, the scale and the smoothing (the preset heads it)');
   const collect = grouped => {
     const got = { rows: [], pills: [], secs: [] };

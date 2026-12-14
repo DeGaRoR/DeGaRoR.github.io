@@ -269,6 +269,18 @@ const W8 = world(withMicro('w7', MICRO8));
   // the worst (10 Nov, 3 x 60 000 points on the 5 cm rows: 22, 29, 31 mm; the gate's 6000 read 17-33 by the sample) is a ruts' 10 cm
   // wall between two rows - 40 mm bounds it with room; p99 (8 mm, steady) is the ribbon's measure
   verdict(r1.p99 < 0.01 && r1.max < 0.04 && r1.verts < 300000, `the drawn ribbon is the wheels' ground: p99 ${(r1.p99 * 1000).toFixed(1)} mm (< 10), max ${(r1.max * 1000).toFixed(1)} mm (< 40: a rut's wall between two rows), ${r1.verts} vertices (< 300 k: the rut walls' 5 cm rows, DIRT-STRIP 9 Nov)`);
+  // 7b. BUMP-DETAIL (WS-298; THE USER 14 Dec via A0: the bump detail ladder): the graphics row 'bumps' widens the rows x2 (current) or x4
+  // (retro / laptop / phone); visual only - the wheels read terrainH. The gap drawn vs felt per rung is pinned. The limits come from the
+  // drift study (D:/Dev/_tmp/world/rf32/drift.js, a w2-like strip at chaos 0.6 on a grid: p99 / max 0.2 / 0.9 cm today, 0.6 / 1.9 at x2,
+  // 1.8 / 5.5 at x4): the same growth over today's ceiling above (p99 < 10 mm, max < 40 mm), so p99 x3 / max x2.1 at x2 and p99 x9 / max x6.1
+  // at x4, on this w7 at chaos 0.8. Every rung stays refined: x4 has more rows than the plain unrefined form (never used for a near strip)
+  {
+    const rg = [2, 4].map(k => Object.assign({ k }, ribbon(C.STRIP_MICRO.REFINE_MIN * k, C.STRIP_MICRO.REFINE_MIN_V * k)));
+    const lim = { 2: [0.030, 0.085], 4: [0.090, 0.245] }, mm = x => (x * 1000).toFixed(1);
+    for (const r of rg) console.log(`  rung x${r.k} (${(C.STRIP_MICRO.REFINE_MIN * r.k).toFixed(2)} m x ${(C.STRIP_MICRO.REFINE_MIN_V * r.k * 100).toFixed(0)} cm): ${r.verts} vertices, drawn - wheels p50 ${mm(r.p50)} p99 ${mm(r.p99)} max ${mm(r.max)} mm`);
+    const ok7b = rg.every(r => r.p99 < lim[r.k][0] && r.max < lim[r.k][1]) && r1.verts > rg[0].verts && rg[0].verts > rg[1].verts && rg[1].verts > r0.verts;
+    verdict(ok7b, `the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 ${mm(rg[0].p99)} (< 30) max ${mm(rg[0].max)} (< 85) mm, x4 p99 ${mm(rg[1].p99)} (< 90) max ${mm(rg[1].max)} (< 245) mm; vertices x1 ${r1.verts} > x2 ${rg[0].verts} > x4 ${rg[1].verts} > the plain form ${r0.verts} (every rung refined)`);
+  }
 }
 
 // ---- 8. THE HAZARDS: avoidable, never across --------------------------------------------------------------------------
