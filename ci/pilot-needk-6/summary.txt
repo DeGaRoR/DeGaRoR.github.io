@@ -1,0 +1,4 @@
+pilot-needk-6: NOT RUN YET, so there are no logs (no base_* or p13_* files exist; the job writes them under ci/pilot-needk-6/needk, never /tmp).
+Its START at 22:00:57Z in WORKER-2's driver log was the runner taking its turn, then waiting behind the queue hold that A0 Assist's a0-173-fc (run alone) set at 21:47Z. It has been waiting, not flying, since then.
+The hold lasts until a0-173-fc's HOUSEWORKER master re-run ends (it waits for planes-fold-bs-2, still running at 00:08:32Z). pilot-needk-6 is next in the queue after that; its 5400 s cap starts when it really starts.
+Nothing stopped: there was nothing running. To drop it from the queue instead, send a word.
