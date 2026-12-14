@@ -1,0 +1,20 @@
+reds-29-taxiclear-master on aa4c9e6d2: shards run directly, no timer
+
+timing lines:
+TAXICLEAR master shard 0/4: exit 1 3201 s
+TAXICLEAR master shard 1/4: exit 1 295 s
+TAXICLEAR master shard 2/4: exit 0 965 s
+TAXICLEAR master shard 3/4: NOT FINISHED - the cloud container restarted at ~07:01Z, 15 s into shard 3 (partial log kept as taxiclear_master_shard3.PARTIAL-restart.log, no verdict)
+
+GATE and FAIL lines of the finished shard logs:
+  shard 0/4:
+      FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+      FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    GATE TAXICLEAR: FAIL (2)
+  shard 1/4:
+      FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+    GATE TAXICLEAR: FAIL (1)
+  shard 2/4:
+    GATE TAXICLEAR: PASS
+
+shard 3/4 is re-run alone next in the queue (job reds-29-taxiclear-master-s3, pushed to this branch under ci/reds-29-taxiclear-master-s3/).
