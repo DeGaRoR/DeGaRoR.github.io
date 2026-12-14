@@ -1,0 +1,4 @@
+MTOW load: empty 477 kg, loaded 551 kg, MTOW 557 (seats filled 40/40 asked, baggage 4, freight no bay)
+cub_mtow mass 551 twRef undefined
+{"tag":"nk2","plane":"cub_mtow","case":"0/0/w12/0/-1/0","mass":551,"roll":{"t":"94","ahead":318},"toVr":143,"lift":{"t":"111","left":151},"end":"LIFTOFF","t":111,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":224,"margin":1.57,"need":{"s":-75,"grade":-0.0061,"run":224,"a0":1.01,"a":1.01,"old":false,"oldRun":239,"stopAsked":false,"stop":125,"res":80,"gs":17.4},"needN":62,"verdicts":"pivot,backtrack,committed-takeoff","rej":[],"ph":"0 TAXI > 72 LINEUP > 92 STOP > 92 HOLD > 94 ROLL > 111 LIFTOFF"}
+exit 0

@@ -5,9 +5,17 @@ m173_cub_2.log
 m173_cub_3.log
 m173_cub_4.log
 m173_cub_5.log
+m173_cub_mtow_0.log
+m173_cub_mtow_1.log
+m173_cub_mtow_2.log
+m173_cub_mtow_3.log
 nk2_cub_0.log
 nk2_cub_1.log
 nk2_cub_2.log
 nk2_cub_3.log
 nk2_cub_4.log
 nk2_cub_5.log
+nk2_cub_mtow_0.log
+nk2_cub_mtow_1.log
+nk2_cub_mtow_2.log
+nk2_cub_mtow_3.log

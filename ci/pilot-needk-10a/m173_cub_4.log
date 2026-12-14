@@ -1,1 +1,3 @@
 cub mass 477 twRef undefined
+{"tag":"m173","plane":"cub","case":"0/0/w13/0/-1/0","mass":477,"roll":{"t":"73","ahead":338},"toVr":99,"lift":{"t":"87","left":212},"end":"LIFTOFF","t":87,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":null,"margin":null,"need":null,"needN":0,"verdicts":"backtrack,pivot","rej":[],"ph":"0 LINEUP > 67 STOP > 67 HOLD > 69 LINEUP > 69 STOP > 69 HOLD > 71 LINEUP > 71 STOP > 71 HOLD > 73 ROLL > 87 LIFTOFF"}
+exit 0
