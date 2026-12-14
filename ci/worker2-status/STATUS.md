@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-14 19:28Z
+# WORKER-2 status, 2026-12-14 20:27Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
-- **tpace1**, started 19:28Z
+- **pl-shed-m3**, started 20:27Z
 
 ## Waiting beside the queue (side worktrees)
 - REPLY to * Garage (18:03Z): garage-hwstep-flight QUEUED (last; 0d741c68e checked, all 7 gate ids present). WORKER-1 / WORKER-3 jobs: not taken, to avoid a double run. WORKER-1 is alive (its STATUS 18:00Z: running a long ARCHETYPES job; garage-shed-glass is NEXT in its queue). WORKER-3 lists garage-cpu-ab (e70f83788) as 17th in its queue; its STATUS was last pushed 17:17Z. I hold neither job's command. If A0 or WORKER-3 moves garage-cpu-ab to me, send its full JOB text and I queue it.
@@ -72,8 +72,8 @@ DONE 18:13Z pl-mird-m5 (8d11674c3, 1c521efd8): FRAMECOST FAIL (18), LAZY FAIL (1
 DONE 18:28Z pl-rvp-1 (33d93a0b3, bbb8addd6): ROUNDTRIP FAIL (18, 906 s); FLIGHTREC, SETTLE, HWCOV, SCENERYLIGHTS, GFX, COMMITHYGIENE PASS
 DONE 18:57Z deform-bfin-browser (769429b3f, b5f499ef8): DMGCERTCOST, DMGGLASS, CARDS PASS; DMGDETERMINISM FAIL (19 rows: 18 page!=node hashes + the Math row; no cut)
 DONE 19:27Z deform-bfin-browser-master (a83d13dc5; compare eea00f242): the same GATE lines as the card side, DMGDETERMINISM the same 19 row names; 4 rows identical, 15 differ in hashes (and some in broken counts / J)
-QUEUE ORDER (19:28Z): [running] tpace1 (World, A0 perf order; placed after the deform pair to keep it back to back): cfe8755df build; WORLDRENDER,TREES,NOCONES,RWYTREES,COVERBOOT,WORLDRAIL,ROCKMAP,FADES,SWAY,GFX,PREMISES,BUILT,COMMITHYGIENE; FRAMECOST alone; FRAMECOST on master 9b0a1e2f1 bare; cmp_framecost.txt by row
-  then pl-shed-m3 (Perf Lead): master 174fae882, build (in the cmd) + ROUNDTRIP --jobs=1 --verbose
+DONE 20:26Z tpace1: 12 gates PASS, RWYTREES NO VERDICT (cut at 1800 s, all rows ok); FRAMECOST FAIL (18) on both, all 339 rows equal to master 9b0a1e2f1
+QUEUE ORDER (20:27Z): [running] pl-shed-m3 (Perf Lead): master 174fae882, build (in the cmd) + ROUNDTRIP --jobs=1 --verbose
   then pl-shed-b3 (Perf Lead): 3f62d4901, the same
   then pilot-t42b-m (Pilot): master 9b0a1e2f1, build; LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE --jobs=2 --verbose (4 GB heap), 120 min limit; per-gate logs + verdict table
   then garage-hwstep-flight (Garage): 0d741c68e; HWCOV,GFX,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE --jobs=2 (run_gates builds); then each red gate alone on master 9b0a1e2f1 -> master_<GATE>.log
@@ -89,15 +89,15 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-shed-m3 | 174fae882 |
-| 2 | pl-shed-b3 | 3f62d4901 |
-| 3 | pilot-t42b-m | 9b0a1e2f1 |
-| 4 | garage-hwstep-flight | 0d741c68e |
+| 1 | pl-shed-b3 | 3f62d4901 |
+| 2 | pilot-t42b-m | 9b0a1e2f1 |
+| 3 | garage-hwstep-flight | 0d741c68e |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| deform-bfin-browser-master | 19:27 | end | CARDS PASS; DMGCERTCOST PASS; DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0); DMGGLASS PASS |
+| tpace1 | 20:26 | end | BUILT PASS; COMMITHYGIENE PASS; COVERBOOT PASS; FADES PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GFX PASS; NOCONES PASS; PREMISES PASS; ROCKMAP PASS; RWYTREES NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; SWAY PASS; TREES PASS; WORLDRAIL PASS; WORLDRENDER PASS |
+| deform-bfin-browser-master | 19:27 | end |  |
 | deform-bfin-browser | 18:57 | end |  |
 | pl-rvp-1 | 18:28 | end |  |
 | pl-mird-m5 | 18:13 | end |  |
