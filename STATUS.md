@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T15:32:58Z
+# WORKER-1 status, 2026-12-14T15:45:27Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
