@@ -3,3 +3,17 @@ PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):
   BUILD EXIT 0
   version.json:
     {"build":"5f9817fc238b","date":"2026-12-14T12:55:20.761Z"}
+
+PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):
+  GATE WORLDRENDER: PASS
+  GATE GFX: PASS
+  GATE PREMISES: PASS
+  GATE TOWNKIT: PASS
+  GATE CITYHOST: PASS
+  GATE BUILT: PASS
+  WORLDRENDER PASS     7.0 s
+  GFX       PASS     0.9 s
+  PREMISES  PASS    74.9 s
+  TOWNKIT   PASS    30.2 s
+  CITYHOST  PASS    25.8 s
+  BUILT     PASS     2.8 s
