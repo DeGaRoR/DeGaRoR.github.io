@@ -206,11 +206,12 @@
     // FAR STRIPS (PAV-FAR-LOD, A0 9 Dec, the w15 bench: the strips' ribbons 5.4 M triangles at the taxi). A FREE row, no preset
     // sets it; 'coarse' draws a strip past ~900 m on its unrefined rows (render_world STRIPLOD), live - nothing reloads. The strip
     // you stand on and the wheels never change. 'auto' by default (AFB39, A0 10 Dec): the same, only past the distance where it
-    // cannot be seen (5 km, further when the view is zoomed in)
-    { k: 'pavlod', label: 'far strips', free: true, def: 'auto', steps: [
-        { v: 'auto',   label: 'auto', why: 'full relief wherever you could see it; only strips kilometres away are drawn simpler' },
-        { v: 'full',   label: 'full', why: 'every strip’s surface at its full relief at any distance' },
-        { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m drawn on its coarse rows (its bumps and ruts flattened, its colours and marks the same): fewer triangles far off' } ] },
+    // cannot be seen (5 km, further when the view is zoomed in). The ROADS ride the same row (ROAD-FAR-LOD, A0 12 Dec: one law):
+    // the merged road mesh on fewer rows past 450 m under 'coarse', past 450 m x the view's factor under 'auto' (pavement.js ROADLOD)
+    { k: 'pavlod', label: 'far strips and roads', free: true, def: 'auto', steps: [
+        { v: 'auto',   label: 'auto', why: 'full relief wherever you could see it; only strips kilometres away, and roads past a few hundred metres, are drawn simpler' },
+        { v: 'full',   label: 'full', why: 'every strip’s and road’s surface at its full relief at any distance' },
+        { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m and a road past ~450 m drawn on coarse rows (bumps and ruts flattened, colours and marks the same): fewer triangles far off' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
@@ -666,12 +667,15 @@
         // G1521: the plain ground re-keys the ground's programs (and fetches the sets the first time a step wants them) - live
         // both ways (G1531: leaving plain once drew no ground - three's cached program met a plain compile's uniforms; the
         // ground hook now hands every state the same uniforms, render_world; GATE SPLAT holds it)
+        const plain0 = !!(sp.plain && sp.plain());
         if (sp.plain) sp.plain(S.ground === 'plain');
         // TERRAIN STEP 1: the v2 program is the splat's strip 'v2s0' - in on 'v2', out on every other step (the strips the rest set are kept)
         // (TERRAIN STEP 2: 'v2s1' on 'v2b', 'v2s2' on 'v2c' the same way - one v2 strip at most)
         if (sp.strip) { const was = sp.strip(), want = S.ground === 'v2' ? 'v2s0' : S.ground === 'v2b' ? 'v2s1' : S.ground === 'v2c' ? 'v2s2' : null;
           const next = was.filter(x => !/^v2s\d+$/.test(x)).concat(want ? [want] : []);
           if (next.slice().sort().join() !== was.slice().sort().join()) sp.strip(next); }
+        // PLAIN-TUFTS: the grass wears the ground as drawn (render_world groundMeanAt) - planted again when the plain ground comes or goes
+        if (sp.plain && !!sp.plain() !== plain0 && W.TREE_FILL) for (const k of ['grass', 'lawn']) { const r = W.TREE_FILL[k] && W.TREE_FILL[k](); if (r && r.replant) r.replant(); }
         applied.ground = S.ground; } }
     if (W.WORLD && W.WORLD.ground && applied.terrain !== S.terrain) {
       const g = W.WORLD.ground, far = g.farLod && g.farLod(), ring = g.ringLod && g.ringLod();

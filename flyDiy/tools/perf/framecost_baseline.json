@@ -84,6 +84,23 @@
      "three.renders": 17,
      "programs": 80.5,
      "grow.texSubImage2D": 94360952
+    },
+    "craftsh": {
+     "draws": 94,
+     "draws.fold": 4,
+     "draws.own": 90,
+     "pass.sunNear:0": 47,
+     "owner.aircraft / skin / cabin liner (fabric)": 2,
+     "owner.aircraft / instrument panel / label tapes": 2,
+     "owner.aircraft / skin / structure (fabric) + scuff": 18,
+     "owner.aircraft / skin / surface (bareAlu) + scuff": 16,
+     "owner.aircraft / model / body groups": 2,
+     "owner.aircraft / lights / reflector cup and socket": 2,
+     "owner.aircraft / skin / surface (rubber) + scuff": 6,
+     "owner.aircraft / skin / surface (steelTube) + scuff": 40,
+     "owner.aircraft / skin / surface (trim) + scuff": 2,
+     "owner.shadow fold": 4,
+     "pass.sunNear:1": 47
     }
    },
    "boot": {
@@ -345,6 +362,23 @@
      "three.renders": 17,
      "programs": 84.5,
      "grow.texSubImage2D": 94918776
+    },
+    "craftsh": {
+     "draws": 90,
+     "draws.fold": 6,
+     "draws.own": 84,
+     "pass.sunNear:0": 45,
+     "owner.aircraft / instrument panel / label tapes": 2,
+     "owner.aircraft / skin / structure (alclad) + scuff": 16,
+     "owner.aircraft / skin / surface (alclad) + scuff": 4,
+     "owner.aircraft / skin / surface (steelTube) + scuff": 36,
+     "owner.aircraft / skin / surface (bareAlu) + scuff": 14,
+     "owner.aircraft / model / body groups": 2,
+     "owner.aircraft / lights / reflector cup and socket": 2,
+     "owner.aircraft / skin / surface (rubber) + scuff": 2,
+     "owner.aircraft / skin / surface (trim) + scuff": 6,
+     "owner.shadow fold": 6,
+     "pass.sunNear:1": 45
     }
    },
    "boot": {
