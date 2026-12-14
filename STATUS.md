@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-14T23:13:17Z
+# WORKER-1 status, 2026-12-14T23:13:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - mownk1 since (laneZ
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -187,5 +189,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 20:56Z: A0 Assist a0-180 RECEIVED (side b 38d1e94ce hotfix 180, side m 06a71cedc master hotfix 179; GFX ROADLOD PAVEMENT PREMISES WORLDRENDER MICRO TERRAINMATCH BUILD BUILT COMMITHYGIENE --jobs=1, then STRIPWORKER PAVEXACT STRIPINC each alone, then FRAMECOST alone --verbose, each side; all ids checked present on both; WORLDRENDER re-run once on a side where it is red alone). Each run ALONE, right after pilot-t42b-b (Pilot, alone, ends by ~22:05Z at worst), with deform-bfin-card still held; mownk1 moves behind it. Laid out as a0-179, plus each one-side red gate with its last lines (WORLDRENDER in a0-179 had no FAIL prefix). Out claude/ci-results-a0-180.
 - 14 Dec 21:59Z: pilot-t42b-b (Pilot) DONE, attempt 2, inside the 120 min limit (no gate cut), claude/ci-results-pilot-t42b-b f74ca4525, alone, built: PILOTACT PASS, DESTTO PASS (3 shards); TAKEOFF FAIL (turn-around cub East Point: never off the strip, -5.7 m past an end); TAXICLEAR FAIL (4 shards: 1 chinook footprint, 11b altiport pose into the tram station, 11c Cub from the altiport apron into the tram station); LINEUP FAIL (3: jolene w17 0.39 m/s after the first second, HOME cub leaves by the right arm for 31, stand to roll 244 s > 190 s); TDLINE FAIL (3 shards: E joined Beaver from The Ridge a fus member broke; B beaverF 8 of 10 turns, tail member broke; C beaver w3 longest line-up 65 s); TAILWHEEL FAIL (1: I down and out roll-out); SIMWORKER-PLACE FAIL (12: inline and simw differ in p, v, cg at every read). Each gate log in gates/. a0-180 started 21:59Z alone.
 - 14 Dec 22:49Z: livery-stroke-stills (Build livery stroke shapes + finish LIVERY-10; 03a0006c7, build.js then plane_shot.js on the 8 committed builds, s,q,t, gamer, --secs 3000, as given; Playwright Chromium already here, nothing installed) RECEIVED and QUEUED in arrival order, last (after sea-sweep-1, which is long: 36 planes). Every PNG of out/ and log.txt (PLANE_SHOT and FAIL lines) go to claude/ci-results-livery-stroke-stills.
+- 14 Dec 23:13Z: a0-180 (A0 Assist) DONE, claude/ci-results-a0-180 770243e88, each run alone. b 38d1e94ce | m 06a71cedc: GFX ROADLOD PAVEMENT PREMISES WORLDRENDER BUILD BUILT COMMITHYGIENE PASS | PASS; STRIPWORKER PAVEXACT STRIPINC (each alone) PASS | PASS; MICRO FAIL | FAIL (Jolene as shipped bumpy at the user marks, the same row); TERRAINMATCH FAIL | FAIL, the same rows on both (overrun 50.6 m inside the patch, gamer and potato HOME stand/taxi patch+pavement+tier over d1a754b94, nv_strip/w16/w17/w18 drawn-terrainH p95 over). No b-only or m-only FAIL row; no one-side red; WORLDRENDER PASS on both, so no re-run. FRAMECOST alone FAIL (18) on both, the same rows and values (cub taxi 21913010 -> 22234930, cessna 22040785 -> 22360094); b against m only the wall times. Then deform-bfin-card resumed at call 2 (23:13Z) and mownk1 started beside it.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
