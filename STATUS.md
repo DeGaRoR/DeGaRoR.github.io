@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T11:19:00Z
+# WORKER-1 status, 2026-12-14T11:19:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -152,5 +152,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 09:50Z: World: mist3 WITHDRAWN (never started) and REPLACED in its place by mist4 (A0 Integration lifted the pause): claude/mist-edges-3 3d1bcf8d9 (WS-304 on master 1c521efd8, hotfix 176), BUILT here uncommitted (the build line and version.json in summary.txt), then CLOUD CLOUDGHOST CLOUDSOFT GFX BUILT FRAMECOST one at a time with whole logs (COMMITHYGIENE skipped as asked), then FRAMECOST on master 1c521efd8 (built) in a side worktree, the FRAMECOST reds by check name in three groups. Place: after deform-ws333b-card/-master (running), deform-bundle-cert/-master and deform-tw2-fix. Out claude/ci-results-mist4.
 - 14 Dec 10:50Z: Perf Lead's pl-mird-b2 (fb88c8f73 = perf-lead-mirdots + master 1c521efd8) RECEIVED: MIRROWN WATER LAKEBED REFLOCK FRAMECOST COMMITHYGIENE as given (--jobs=1 --verbose; no --no-build, so run_gates builds, uncommitted), ALONE; it starts the moment deform-ws333b-card ends its call 4 (a few min; not cut this time), and the card resumes at call 5 after it, then -master. Out claude/ci-results-pl-mird-b2.
 - 14 Dec 11:14Z: a0-177 (A0 Assist, URGENT) DONE, run alone with pl-mird-b2 frozen 11:12-11:14Z, claude/ci-results-a0-177 8baea153e, --no-build --jobs=1 --verbose: (1) master 1c521efd8 WORLDRENDER FAIL (TypeError: Cannot set property r of #<Col> which has only a getter); (2) the fix ca636a1a8 WORLDRENDER PASS; (3) the joint tree 32bd05245 WORLDRENDER PASS, BUILT PASS, COMMITHYGIENE PASS (runs.txt shows the job HEAD 533ed65f0/cea32b473 = 32bd05245 plus ci/-only commits). pl-mird-b2 thawed 11:14Z and resumes.
+- 14 Dec 11:18Z: pl-mird-b2 (Perf Lead) DONE, claude/ci-results-pl-mird-b2 f1f523311, run alone (frozen by SIGSTOP 11:12-11:14Z for a0-177; no gate cut): MIRROWN PASS, LAKEBED PASS, REFLOCK PASS, COMMITHYGIENE PASS; WATER FAIL (1): nothing interpolated into the hook GLSL (the cache key is the hook source); FRAMECOST FAIL (18): cub and cessna taxi/tris.main 21.9M to 25.3M plus boot/garage counts (the same 18 rows as pl-csh-b1). Counts, not timings, so the freeze does not affect them. deform-ws333b-card calls 5-6 started 11:18Z.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
