@@ -10891,6 +10891,7 @@
   // WHAT (rigs, parts, bindings) instead of reasoning about a screenshot
   window.FLIGHT_PROBE = { ap: () => ap, endFlight, model: () => model, sim: () => sim, def: () => def,
                           pickAt, camera,                                       // S1 (G451.1): the garage picker, for the headless rig
+                          garage: () => ({ craft, room: hangar && hangar.group, scene: hangarScene, aa }),   // AB-SWEEP (14 Dec): the shed's parts, for ?absweep=garage (ab_sweep.js)
                           world: () => world,                                   // W2: the world that booted (an island, or the analytic one)
                           setManual, manual: () => manual, input: () => INP,     // G200
                           nextLeg: () => (flNextLeg ? (flNextLeg(), true) : false),   // G820 (C1c): Fly on's own chain, for a rig that cannot fly a circuit first
