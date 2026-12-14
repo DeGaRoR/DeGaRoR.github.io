@@ -1,0 +1,456 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5192.1 KB), index.html (20827.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build caf51ed3aa22 (491 named inputs), 2349 ms
+===== BUILD EXIT 0
+===== CMD 1/4 2026-12-14T19:28:07Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WORLDRENDER,TREES,NOCONES,RWYTREES,COVERBOOT,WORLDRAIL,ROCKMAP,FADES,SWAY,GFX,PREMISES,BUILT,COMMITHYGIENE
+=== SWAY ===
+ok    1a the one law (trees.js SWAY_DECL) is the text this gate transcribes: the phase a hash of the foot's 0.25 m cell, the lean 0.012 x gain x metres above the foot x (0.6 + 0.4 sin)
+  ok    1b the mesh asks the law in the WORLD (its foot = the model x instance (or batch) origin, its height the metres above it) and takes the lean back through the placement's columns
+  ok    1c and bends the POSITION only (G484: a cover tuft shades with the ground's normal)
+  ok    1d both mesh hooks (the leaf / bark and the fade) splice the ONE swayVS once and declare the ONE law once (G508)  (2 splices, 2 declarations)
+  ok    1e no sway reads a DRAW'S order (gl_InstanceID, the batch's indirect index, aRand): the cover ring re-sorts a rebuilt block (G2561)
+  ok    1f the impostor card calls the same law with the same foot (the instance's, in the world) and height (metres above it), times its fade; the stand card alone divides by its size
+  ok    1g and no law of the card's own is left (0.010 x card height / size, 0.8 + 0.2 sin: the LOD jump)
+  ok    1h trees.js hands the law to the card (TREE_LEAF.swayGlsl)
+  ok    2a0 the phase (climate_link.js) is integrated and wrapped at ONE period, 2 pi (it wrapped at 1e6, not a multiple)
+  ok    2a across the wrap (and 10 minutes of it) the phase steps exactly its integral, and the canopy at 20 m in a 25 m/s wind never moves more in a frame than the law's own rate  (phase residual 2.4e-7 rad, worst move 59.84 cm a frame, bound 63.00 cm)
+  ok    2a' (the detector: at the old 1e6 wrap the phase jumps - a wrap that is not a multiple of 2 pi, on a float32 phase)  (old residual 0.37 rad in one frame)
+  ok    2b a rebuilt block (its 400 instances re-sorted by aRand, as the ring does) leaves every tree where it was  (worst 0 m)
+  ok    2b' (the detector: the old instance-id phase jumps the re-sorted trees)  (old worst 1.41 m)
+  ok    3 at the LOD edge the mesh and its card move together: canopy 12-18 m, winds to 35 m/s, random yaw / scale / chunk origins, float32 sums  (300 trees, worst 0.000 mm)
+  ok    3' (the detector: the old mesh law (its own frame) against the old card law)  (old worst 8.56 m)
+  ok    4a the tail flaps where it can be read: across the wind, peak to peak over 3 s in a steady wind  (10 kt 50 cm, 25 kt 79 cm (the old law: ~5 cm))
+  ok    4b continuous: no 60 Hz step of the tail past the law's own rate  (worst 10.0 cm a frame, bound 22.1)
+  ok    4c the flap's phase is the mast's place in the world (the same mast at another heading: the same phase; another mast: its own)
+  ok    4d a sock within 400 m of the eye is written every frame (the flap runs at 1-3 Hz; every third frame stuttered it)
+  ok    4e the garage's sock flaps too (written each drawn frame at the wall clock; it was written once at t 0)
+  ok    5a every rock, debris and cliff collection stands still and every plant sways, at the loader's hook (a placed piece) and under the fade  (16 rigid, 32 plants)
+  ok    5b nothing named a rock, stick, log, branch heap, trunk, stump or cliff is filed under a kind that sways
+  ok    5c the cover ring's plain copy of a rock (userData.still) stands still, a flower's card sways
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+tree meshes: 201 chunks | trunks 1600 cones 13136 blobs 39429
+cull check: 106730 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/134 chunks on (furthest 1448 m) | impostor 63/67 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 163 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 5 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3349 m (dense band 2500 m), near parts' worst wait 10 frames / 44 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== TREES ===
+48 collections · 103 subjects · 205 rungs · 317 parts · 246 materials
+  maps 39.22 MB
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 28 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin and uses smooth AA
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: gamer smooth, dense forest)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5: retro uses soft AA (4x), 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts
+  ok   one option changed under a preset makes it custom
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   a retired lighting value changes nothing: the rig stays sunset, the shadow choice stands
+  ok   the saved choice is the choice at the next boot ({"preset":"ultra","build":"ultra","pv":14,"fps":"auto","fpsOwn":false,"ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"fmist":"on","rain":"auto","lawn":"auto","pavlod":"auto","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"rockLook":"classic","rockTex":"cliff","planeMat":"auto","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (30 of 45)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, auto by default, full and coarse still there, set by no preset (PAV-FAR-LOD, AFB39)
+  ok   ...a 'full' saved at pv 13 was the old default and takes auto (auto), a saved coarse stays (coarse), a 'full' picked from pv 14 on stays (full)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   the editor and flight rails launch the full-size graphics panel without duplicating its settings
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 36 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   hardware detection and the full graphics panel share the welcome settings path
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:453, render_world.js:1476, hangar.js:866, app.js:288, aa_resolve.js:419)
+  ok   retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop, potato and retro draw plain ground
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa msaa); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   PLAIN-TUFTS: the grass and the lawn are planted again as the plain ground comes or goes, on no other ground step (plain, plain, lean, quick, full, plain: 1/1 1/1 2/2 2/2 2/2 3/3)
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   PLANE-MAT + ROCK-CLIFF: aircraft detail (auto / full / balanced / simple) and rock texture (cliff / scans) rows, free, a change reloads (1,1), not under ?planemat= / ?rockcliff= (0), not for another row (0)
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   the rows: no Continue (no career saved), New career LIVE (G2740), Sandbox, Garage only disabled, Settings naming the preset
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmxno0zke named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmxno0zki), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: the menu again, nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== WORLDRAIL ===
+ok   vegetation builds  ()
+  ok   the forest edge rows are there (the outward band, the old inside ramp, the band)
+  ok   the outward band reach moves  (edgeReach 25)
+  ok   a forest edge slider moves the knob and replants  (edgeYoung 10, replants 2)
+  ok   types builds  ()
+  ok   the subalpine panel is on code 19  (its header)
+  ok   the subalpine ramp moves  (subH0 400)
+  ok   the shaped species' rows on its card
+  ok   the cut moves the pack row and re-builds the cards  (alpha 0.2, reshaped alp_x)
+  ok   the split moves the splat and the planters read it  (cliffLo 20, code at 25 deg, r 0.1: 12)
+  ok   the look saves the knobs and the card rows  ({"edgeYoung":10,"subH0":400} {"alp_x":{"alpha":0.2,"size":1.1,"bend":0.22,"lean":0.18,"tilt":70,"upright":0.85}})
+  ok   an untouched biome map is not saved
+  ok   a saved look puts them back
+  ok   a code set to none saves as null  ({"2":"heath","7":"scrub","18":null,"19":"subalpine"})
+  ok   the null comes back as none (18 was never restored before)
+  ok   a look without code 19 leaves the subalpine alone
+  ok   a full import without them resets to the shipped  (subH0 420, alpha 0.3)
+  ok   the export names where they go  (2 changes)
+GATE WORLDRAIL: PASS
+=== FADES ===
+GATE FADES
+  ok   1 2-blade: analysed
+  ok   1 2-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 2-blade: the blade count off the silhouette  (2)
+  ok   1 2-blade: the swept coverage at 30 % = N chord / circumference  (0.1367 vs 0.1338)
+  ok   1 2-blade: the swept coverage at 70 % = N chord / circumference  (0.0547 vs 0.0573)
+  ok   1 2-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 2-blade: the blade's colour inboard  (149,118,80)
+  ok   1 2-blade: the ghost varies round the circle at 30 %  (46..183)
+  ok   1 2-blade: the ghost varies round the circle at 50 %  (28..127)
+  ok   1 2-blade: the ghost varies round the circle at 70 %  (19..87)
+  ok   1 2-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.081)
+  ok   1 3-blade: analysed
+  ok   1 3-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 3-blade: the blade count off the silhouette  (3)
+  ok   1 3-blade: the swept coverage at 30 % = N chord / circumference  (0.2070 vs 0.2006)
+  ok   1 3-blade: the swept coverage at 70 % = N chord / circumference  (0.0840 vs 0.0860)
+  ok   1 3-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 3-blade: the blade's colour inboard  (149,118,80)
+  ok   1 3-blade: the ghost varies round the circle at 30 %  (69..208)
+  ok   1 3-blade: the ghost varies round the circle at 50 %  (43..144)
+  ok   1 3-blade: the ghost varies round the circle at 70 %  (29..99)
+  ok   1 3-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.083)
+  ok   2 the blades are the meshes that reach out; the spinner is not one  (2)
+  ok   2 the disc is a child of the spinning part (it rides its pose)
+  ok   2 stopped: no disc, the blades  (false 0 true true)
+  ok   2 under rpmLo (a slow windmill): the blades alone  (false 0 true true)
+  ok   2 half-way: the disc half-grown, the blades still drawn  (true 0.5 true true)
+  ok   2 at 2 400 rpm: the disc whole, the blades hidden, the spinner turning  (true 1 false true)
+  ok   2 the texture counter-turns the part's own angle (the ghosts do not strobe with it)  (0.250000)
+  ok   2 ...and drifts `drift` turns a second the engine's way  (0.1100)
+  ok   2 wound down: the blades come back  (false 0 true true)
+  ok   2 app.js makes a disc for every prop part (the cage build)  (302572 / 301180)
+  ok   2 ...and updates it in the spin loop at the shaft's rpm
+  ok   2 ...and links its program at the build, not on the first frame that shows it
+  ok   2 ...and sorts in the craft's see-through band (renderOrder AERO_CLEAR = 2e6), after every pavement (renderOrder <= 3)
+  ok   2 build.js ships prop_disc.js
+  ok   3 FADE_VS found in trees.js
+  ok   3 no instance switches on its threshold any more
+  ok   3 the band, then the birth, then the shrink of `transformed`  (845 968 1056)
+  ok   3 the shrink BEFORE <project_vertex>, the throw-away after it
+  ok   3 aBorn is declared for instanced programs only (a batch has none)
+  ok   3 the band: whole at _fk 1, gone at 0, monotone between
+  ok   4 planted in the open: every block instance carries aBorn = its birth  (16 meshes, 7872 instances)
+  ok   4 the batched rocks are the same instances with and without the grow  (7872 / 7872)
+  ok   4 a near cell's batched rocks start small (grown on the CPU)  (2460 of 7872)
+  ok   4 ...and end exactly where the ring with no grow puts them  (max |d| 0)
+  ok   4 between aglOff and aglPre the ring plants while hidden  (agl 205, live 192)
+  ok   4 ...born hidden: nothing grows when the fade lets it show  (16)
+  ok   4 over aglPre the ring is dropped, as before  (0)
+  ok   4 the lead: what the eye flies toward is planted first  (lead 132 m: mean dx 85 m (no lead 8 m))
+  ok   5 the RISE block found in render_premises.js (RISE .. STREAM)
+  ok   5 a streamed item is hooked, every mesh of it
+  ok   5 the draw is scaled in y about the foot, x and z untouched  (y 11.7344 k 0.5781)
+  ok   5 ...and the matrix is back, bit for bit, after the draw (nothing else sees the rise)
+  ok   5 the rise over: the hooks are gone
+  ok   5 the bench (o.game false) hooks nothing
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base 9b0a1e2f1)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== RWYTREES ===
+GATE RWYTREES - the trees by the runways (core + full)
+  ok   1 Jolene's runway clearances are named  (fans a36~x a46~x a48~x a50~x a51~x a62~x a63~x a71~x a72~x mn_x_fan_n nv_fan_s x_fan3_0 x_fan_w1_0 | boxes 26 | shoulders )
+  ok   1 today lifts none  (0 lifted: none)
+  ok   1 map lifts box+fan  (39 lifted: box+fan)
+  ok   1 mapx lifts box  (26 lifted: box)
+  ok   3 today: no collidable tree on paving  (24634 trees; 0 on paving, 0 on a side)
+  ok   5 today: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 today: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 today: no collidable tree inside the aerodrome box the fill keeps (no unseen hitbox)  (0 inside)
+  ok   3 map: no collidable tree on paving or its drawn side  (24711 trees; 0 on paving, 0 on a side)
+  ok   5 map: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 map: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   3 mapx: no collidable tree on paving or its drawn side  (24695 trees; 0 on paving, 0 on a side)
+  ok   5 mapx: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 mapx: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 mapx: the shoulders and the fans stay clear  (0 inside)
+  ok   4 map: 13/31 has its woods nearer than today on both sides, and no side of 13/31 or 02/20 farther  (nearer HOME L, HOME R | HOME L 50.8 -> 39.0, HOME R 46.9 -> 33.2, w2 L 70.5 -> 70.5, w2 R 40.5 -> 40.5)
+  ok   6 map: every stand's way out clears every collidable tree by the widest half-span (twinBush 8 m)  (least margin 21.3 m)
+  ok   6 map: every runway's centreline clears every collidable tree by the widest half-span  (least margin 8.8 m)
+  ok   6 map: 13/31's climb-out and approach clear a 5 % surface over the collidable trees  (7.5 m under it at worst (past end 0, 162 m out))
+  ok   3 no collidable tree on a taxiway, an apron or a road in any variant  (today taxiway 64.2 apron 8.3 road 7.2 | map taxiway 64.2 apron 3.6 road 2.1 | mapx taxiway 64.2 apron 3.6 road 2.1)
+  ok   7 today: the page composed Jolene in its variant  (jolene / today / today, 541 s)
+  ok   7 today: no visible tree on paving  (205183 fill trees near the runways; 0 on paving)
+  ok   7 today: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 today: the page threw nothing
+  ok   7 today: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 9.5 apron 6.8 road 7.2)
+  ok   7 map: the page composed Jolene in its variant  (jolene / map / map, 371 s)
+  ok   7 map: no visible tree on paving  (216859 fill trees near the runways; 0 on paving)
+  ok   7 map: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 map: the page threw nothing
+  ok   7 map: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 2.1 apron 1.9 road 2.0)
+  ok   7 mapx: the page composed Jolene in its variant  (jolene / mapx / mapx, 385 s)
+  ok   7 mapx: no visible tree on paving  (216332 fill trees near the runways; 0 on paving)
+  ok   7 mapx: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 mapx: the page threw nothing
+  ok   7 mapx: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 2.1 apron 1.9 road 2.0)
+  ok   7 map: the visible forest of 13/31 and 02/20 nearer than today on every side (as near where the record plants its own: w2 L, w2 R)  (HOME L, HOME R, w2 L, w2 R | HOME L 46.0 -> 11.1, HOME R 46.0 -> 6.9, w2 L 45.5 -> 45.5, w2 R 14.2 -> 10.7)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25149 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== ROCKMAP ===
+ok   1 the far rock map is awake by default (no ?rocks=1), map 2048 px, atlas 1024 px, plan budget 1.5 ms a frame  [on true, px 2048, atlas 1024, budget 1.5]
+ok   2 THE SAME ROCKS: every rock the map plans round mt_strip / tw_ski is one the ring plants (same subject, x, z), sqrt(K) wider; a thinned cell keeps about 1 / K of them  [1325 live cells, 18159 map rocks of 136426 ring rocks, K seen 8/1 (subalpine 8, scree 1), stray 0, size off 0; thinned cells keep 17505 of 135741 (1.03 x 1/8)]
+ok   4 NOTHING ON A STRIP round mt_strip / tw_ski: no bush sprite where the world keeps the bushes out (world.bushAeroBlocked - its clearances, and a strip's outline once WS-117 lands), no rock on a strip's surface (wid/2)  [0 inside]
+ok   3 THE COAST UNCHANGED (round nv_strip, the shore): the shingle / shore keep K 1 and their map plans exactly the ring's rocks  [K shingle 1 shore 1; 118 live cells round nv_strip, 118 identical, 0 differ]
+ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.21 ms (max 5.3), total 1977 ms, instances 55485]
+ok   6 THE MAP PAINTS at mt_strip: cells planned, rocks in the map, rendered  [planned 5551, rocks 5, renders 2, sprites 45, last plan 1.53 ms]
+GATE ROCKMAP: PASS
+=== NOCONES ===
+ok   1 the fill's settle hook is always registered, replants only while the fill has no real trees, logs a 'tree' event
+  ok   2 the fill's walk refuses the cones in the browser (HOSTB && !SHAPE.real: nothing walked, counted)
+  ok   3 the woodland's cone side is refused in the browser (null, counted)
+  ok   4 the only `if (!treesSettled())` hook left is the woodland's, straight after its plantWoodland() (1 found)
+  ok   5 TREE_FILL.coneStat() reports real, fillSkips, woodSkips and drawn (the visible meshes on the cone materials)
+  ok   5b the settle before / inside / after the build's fill yield: the fill ends on real trees in all three ({"before":true,"inside":true,"after":true}); the old line, the control, fails inside only ({"before":true,"inside":false,"after":true})
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    INIT script before the load: (() => { const R = window.__NC_REC = { held: 0, samples: 0, worst: -1, first: null, last: null, released: null }; let t0
+  .    load http://localhost:37685/flyDiy/index.html?gfx=potato
+  .    boot gone after 84 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (info: the rig runs the battery's own headless Chrome)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ring: its plane"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: meadows"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: meadows"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 0 to build"}
+  .    fly check after press 1: sim t -1 -> 0, body fl2 mode-fly
+  .    Go pressed (2 of 8), the cover up 92 s so far
+  .    fly check after press 2: sim t 0.11666666666666609 -> 0.16666666666666838, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.19]; in the chase frame true {"x":0,"y":0,"z":0.0262,"front":true,"dist":19.08}
+  ok   7 the hold took: the fill section stood with no real trees while the maps were held ({"held":1,"samples":19,"worst":0,"first":{"real":false,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0},"last":{"real":false,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0},"released":"the fill stood 3 s at 3242 ms","calls":1})
+  ok   8 while the maps were held: no cone drawn (the most at any of 19 samples: 0)
+  ok   9 the maps let go inside the build: the fill took its real trees (1 frame calls after the release), no cone drawn ({"real":true,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0})
+  info the sheets by layer (58): 0 cone/ 17.25%,255; 1 cone/ 43.87%,255; 2 cone/ 15.92%,255; 3 cone/ 46.21%,255; 4 cedar_tree.glb|Cedar_LOD0/rungs 22.82%,60.1; 5 cedar_tree.glb|Cedar_LOD0/stand 12.81%,61.6; 6 cedar_tree.glb|Cedar_LOD0/snag 4.95%,67.3; 7 fir_tree_georgeous.glb|Fir01_LOD0/rungs 18.91%,90.6; 8 fir_tree_georgeous.glb|Fir01_LOD0/stand 23.05%,91.6; 9 fir_tree_georgeous.glb|Fir01_LOD0/snag 4.53%,63.5; 10 larch_tree.glb|Larch_LOD0/rungs 14.98%,82.6; 11 larch_tree.glb|Larch_LOD0/stand 7.34%,88.1; 12 larch_tree.glb|Larch_LOD0/snag 2.99%,104.2; 13 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree/rungs 18.37%,55.7; 14 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree/stand 16.61%,52.7; 15 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree/snag 3.65%,25.7; 16 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2/rungs 15.82%,56.1; 17 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2/stand 14.35%,53.2; 18 realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2/snag 2.89%,25.1; 19 spruce_tree.glb|Spruce_LOD0/rungs 14.11%,83.7; 20 spruce_tree.glb|Spruce_LOD0/stand 5%,77.3; 21 spruce_tree.glb|Spruce_LOD0/snag 2.79%,71; 22 pine_georgeous.glb|Pine01_LOD0/rungs 2.38%,74.9; 23 pine_georgeous.glb|Pine01_LOD0/stand 2.36%,75.1; 24 pine_georgeous.glb|Pine01_LOD0/snag 1.56%,86.8; 25 pine_evolveduk.glb|Tree_0/rungs 3.63%,90.2; 26 pine_evolveduk.glb|Tree_0/stand 3.05%,89.2; 27 pine_evolveduk.glb|Tree_0/snag 2.38%,86.9; 28 birch|Birch1_20/rungs 17.09%,48.2; 29 birch|Birch1_20/stand 14.13%,49.4; 30 birch|Birch1_20/snag 1.37%,55.5; 31 birch|Birch2_21/rungs 16.47%,47.6; 32 birch|Birch2_21/stand 16.68%,48.8; 33 birch|Birch2_21/snag 1.06%,58.5; 34 birch|Birch3_26/rungs 16.03%,47.5; 35 birch|Birch3_26/stand 17.14%,47.4; 36 birch|Birch3_26/snag 1.67%,20.6; 37 oak|Oak_25/rungs 22.6%,57.1; 38 oak|Oak_25/stand 20.24%,55.2; 39 oak|Oak_25/snag 6.79%,28.3; 40 ash|AshTree_1/rungs 20.4%,76.4; 41 ash|AshTree_1/stand 18.83%,76.9; 42 ash|AshTree_1/snag 2.06%,73.7; 43 dead_conifer|Coniferous Dead Tree_13/rungs 2.42%,45.5; 44 dead_conifer|Coniferous Dead Tree_13/stand 2.42%,45.5; 45 dead_conifer|Coniferous Dead Tree_13/snag 2.42%,45.5; 46 dead_conifer|Coniferous Dead Tree 2_14/rungs 3.51%,50.8; 47 dead_conifer|Coniferous Dead Tree 2_14/stand 3.51%,50.8; 48 dead_conifer|Coniferous Dead Tree 2_14/snag 3.51%,50.8; 49 dead_deciduous|DeciduousDead1_29/rungs 6.55%,41.7; 50 dead_deciduous|DeciduousDead1_29/stand 6.55%,41.7; 51 dead_deciduous|DeciduousDead1_29/snag 6.55%,41.7; 52 dead_deciduous|DeciduousDead2_28/rungs 0.99%,25.3; 53 dead_deciduous|DeciduousDead2_28/stand 0.99%,25.3; 54 dead_deciduous|DeciduousDead2_28/snag 0.99%,25.3; 55 pine_lampi.glb|bark04_0/rungs 7.15%,87.3; 56 pine_lampi.glb|bark04_0/stand 5.08%,87; 57 pine_lampi.glb|bark04_0/snag 1.03%,82.2
+  info bad sheets here: none
+  ok   10 the boot and fly(): flying, the fill on its real trees, no cone drawn ({"real":true,"host":true,"fillSkips":0,"woodSkips":0,"drawn":0})
+  ok   11 no page exception from the load through the frames (0)
+  .    531 s
+GATE NOCONES: PASS
+=== BUILT ===
+fresh build caf51ed3aa22 (491 named inputs) in /tmp/flydiy-built-1jwDOk
+  the working tree's outputs = the fresh build (7 files)
+  HEAD cfe8755dfe's committed index.html, dev.html, sw.js, version.json differ from the fresh build
+  the outputs were last committed in 7fe030a2a "hotfix 178: rebuild for perf-lead-absweep-1 (built)"
+  build inputs moved since 7fe030a2a: 1 committed (flyDiy/src/viewer/render_world.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+SWAY      PASS     0.1 s
+WORLDRENDER PASS     6.8 s
+TREES     PASS    11.0 s
+GFX       PASS     0.5 s
+WORLDRAIL PASS     0.1 s
+FADES     PASS     0.5 s
+COMMITHYGIENE PASS     0.8 s
+PREMISES  PASS    66.2 s
+RWYTREES  FAIL  1800.2 s
+COVERBOOT PASS   221.7 s
+ROCKMAP   PASS   241.0 s
+NOCONES   PASS   531.1 s
+BUILT     PASS     3.7 s
+total           2883.7 s
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-14T20:16:11Z

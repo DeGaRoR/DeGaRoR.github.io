@@ -1,0 +1,35 @@
+BUILT PASS
+COMMITHYGIENE PASS
+COVERBOOT PASS
+FADES PASS
+GFX PASS
+NOCONES PASS
+PREMISES PASS
+ROCKMAP PASS
+RWYTREES NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms
+    GATE RWYTREES - the trees by the runways (core + full)
+SWAY PASS
+TREES PASS
+WORLDRAIL PASS
+WORLDRENDER PASS
+
+PART 1 BUILD (uncommitted):
+  ===== BUILD node flyDiy/tools/build.js
+  tools/flight_core.js (5192.1 KB), index.html (20827.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build caf51ed3aa22 (491 named inputs), 2349 ms
+  ===== BUILD EXIT 0
+
+GATE lines:
+  GATE SWAY: PASS
+  GATE WORLDRENDER: PASS
+  GATE TREES: PASS
+  GATE GFX: PASS
+  GATE WORLDRAIL: PASS
+  GATE FADES: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE PREMISES: PASS
+  GATE COVERBOOT: PASS
+  GATE ROCKMAP: PASS
+  GATE NOCONES: PASS
+  GATE BUILT: PASS
+every FAIL line (gate: line):
+
