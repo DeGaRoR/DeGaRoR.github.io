@@ -60,6 +60,9 @@
   const rowPair = (k, v) => { let was; return [() => { was = gget()[k]; gset(k, v); return settled([k]); }, () => { if (was === undefined) return null; gset(k, was); return settled([k]); }]; };
   const rowsPair = kv => { let was = {}; return [() => { const g = gget(); for (const k in kv) { was[k] = g[k]; gset(k, kv[k]); } return settled(Object.keys(kv)); },
     () => { const ks = Object.keys(was).filter(k => was[k] !== undefined); for (const k of ks) gset(k, was[k]); return ks.length ? settled(ks) : null; }]; };
+  const capPair = n => { let was; const A = () => W.FLYDIY_AA;
+    return [async () => { was = gget().aa; gset('aa', 'msaa4'); await settled(['aa']); if (A() && A().setMsaaCap) A().setMsaaCap(n); return settled(['aa']); },
+      async () => { const g = G(), cap = g && g.budget ? g.budget().msaa : null; if (A() && A().setMsaaCap) A().setMsaaCap(cap == null ? null : cap); gset('aa', was); return settled(['aa']); }]; };
   const visPair = list => { let hid = []; return [() => { hid = list().filter(o => o.visible); for (const o of hid) o.visible = false; }, () => { for (const o of hid) o.visible = true; hid = []; }]; };
   const underProp = o => { for (let p = o; p; p = p.parent) if (p.name && /^~?prop:/.test(p.name)) return true; return false; };
   const meshesOf = root => { const a = []; if (root && root.traverse) root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) a.push(o); }); return a; };
@@ -81,6 +84,9 @@
       ['shadows off', ...rowPair('shadows', 'off')],
       ['shed glass off', () => { glass = []; if (g.room) g.room.traverse(o => { const M = o.material; if (M && M.isMeshPhysicalMaterial && M.transmission > 0) { glass.push([M, M.transmission]); M.transmission = 0; } }); }, () => { for (const [M, t] of glass) M.transmission = t; }],
       ['post off', ...rowsPair({ bloom: 'off', look: 'off', lens: 'off', rays: 'off', eye: 'off' })],
+      // the ladder's AA rows (A0 14 Dec): Retro's own 4 samples, the budget's cap at 2 (aa_resolve setMsaaCap, live), none
+      ['aa 4 samples', ...rowPair('aa', 'msaa4')],
+      ['aa 2 samples', ...capPair(2)],
       ['aa off', ...rowPair('aa', 'off')],
       ['base 3'],
     ];
