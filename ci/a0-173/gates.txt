@@ -62,3 +62,6 @@ TAXICLEAR shard 0/4 master: exit 1, 1642 s | GATE TAXICLEAR: FAIL (2) | SHARD 0/
   alone: no running node or chrome for 20 s (waited 20 s) before TAXICLEAR shard 1/4 master 01:12:03
 TAXICLEAR shard 1/4 master: exit 1, 163 s | GATE TAXICLEAR: FAIL (1) | SHARD 1/4: 3 of 10 heavy jobs
   alone: no running node or chrome for 20 s (waited 21 s) before TAXICLEAR shard 2/4 master 01:15:07
+TAXICLEAR shard 2/4 master: exit 0, 605 s | GATE TAXICLEAR: PASS | SHARD 2/4: 2 of 10 heavy jobs
+  alone: no running node or chrome for 20 s (waited 20 s) before TAXICLEAR shard 3/4 master 01:25:32
+TAXICLEAR shard 3/4 master: exit 0, 75 s | GATE TAXICLEAR: PASS | SHARD 3/4: 2 of 10 heavy jobs
