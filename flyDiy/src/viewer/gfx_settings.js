@@ -879,6 +879,11 @@
   // no timer, no reading.
   if (!('own' in S)) S.own = false;           // (keys in S before load(): load() reads back only the keys S has)
   if (!('hw' in S)) S.hw = null;
+  // HW-FLIGHT (A0 14 Dec, the user's GTX 1060 log: retro -> potato at 900 s, 12 fps ON THE RUNWAY, put up a 67 s settings
+  // screen mid-flight): THE STEP NEVER PUTS UP A SCREEN IN FLIGHT. A step measured on the ground (the stand, the taxi, a
+  // landing) is RECORDED here and applied at the next garage (the shed's first tick) or roll-out screen (applyPending), with
+  // the quiet note; the aeroplane flying keeps its preset. Saved, so a reload in between still applies it in the garage
+  if (!('hwPending' in S)) S.hwPending = null;
   const HW = (() => {
     const ORDER = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];   // GATE GFX holds welcome.js's ORDER to the presets
     const P = { FLOOR_FPS: 15, WIN_MS: 8000, SETTLE_MS: 5000, TICK_MS: 1000, MIN_FRAMES: 12, READINGS: 2 };
@@ -971,7 +976,7 @@
       el.hidden = false;
       clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, L.reload ? 30000 : 15000);
     }
-    function step(to, r) {
+    function step(to, r, applied) {
       const from = S.preset;
       const L = { from, to, kind: r.kind, fps: +r.fps.toFixed(2), medMs: +(r.medMs || 0).toFixed(1), gpuMs: r.gpuMs === r.gpuMs ? +r.gpuMs.toFixed(1) : null,
                   workMs: r.workMs === r.workMs ? +r.workMs.toFixed(1) : null, gpu: gpuName(), at: new Date().toISOString(), t: Math.round(performance.now()) };
@@ -979,7 +984,9 @@
       // (POTATO-DEEP's list: shedGlass and the msaa cap are live, town reloads by its own rule)
       { const BT = ['mipSkip', 'townBoot', 'parked', 'forestK', 'impTile', 'aeroAtlas', 'flownBake', 'islandHalf', 'islandColour', 'patchTolPx', 'cabinFar', 'shedLamps'], a = BUDGETS[S.build] || {}, b = BUDGETS[to] || {};
         const ch = BT.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])); if (ch.length) L.reload = ch; }
-      st.stepped.push(r.kind); st.last = L;
+      if (applied) L.applied = applied;      // (HW-FLIGHT: measured in flight, applied here)
+      if (st.stepped.indexOf(r.kind) < 0) st.stepped.push(r.kind);
+      st.last = L;
       set('preset', to);                     // (saved, applied, logged as a 'gfx' event - S.own untouched: not the player's pick)
       S.hw = L; save();
       try { W.localStorage.setItem('flydiy.hwclass', JSON.stringify(L)); } catch (e) {}
@@ -988,10 +995,21 @@
       if (typeof W.FLYDIY_SETTLE === 'function') W.FLYDIY_SETTLE('preset');   // the new programs under the settings screen
       st.since = 0;
     }
+    // HW-FLIGHT: the step measured in flight, applied now (the garage, or the roll-out screen: app.js may call it there) -
+    // unless the player chose since (a pick in the menu, a custom mix: never lowered) or the preset already moved off its 'from'
+    function applyPending(where) {
+      const Pd = S.hwPending;
+      if (!Pd) return null;
+      S.hwPending = null; save();
+      if (explicit() || S.preset !== Pd.from || !PRESETS[Pd.to]) return null;
+      step(Pd.to, { kind: Pd.kind, fps: Pd.fps, medMs: Pd.medMs, gpuMs: Pd.gpuMs == null ? NaN : Pd.gpuMs, workMs: Pd.workMs == null ? NaN : Pd.workMs }, where || 'garage');
+      return st.last;
+    }
     function tick() {
       st.ticks++;
       if (st.held) { st.kind = null; return; }   // (the self-test holds it: its variants are not the player's frame)
       const k = kindNow(), t = performance.now();
+      if (k === 'shed' && S.hwPending) applyPending('garage');
       if (k !== st.kind) { st.kind = k; st.since = t; st.below = 0; return; }
       if (!k || !st.since || t - st.since < P.SETTLE_MS + P.WIN_MS) return;
       // the SHED with the player's hands on the editor (a slider dragged, a click, the wheel) in the window: the frames are the
@@ -1003,7 +1021,17 @@
       // G1997b THE PLATEAU (A0, the laptop's ?diag: its card changed state mid-run, ~3x): a step needs TWO readings running under the
       // floor in the same state - one slow window (a clock ramp, a transient) is not a machine's class
       st.below = d.to ? (st.below || 0) + 1 : 0;
-      if (d.to && st.below >= P.READINGS) { st.below = 0; step(d.to, r); }
+      if (d.to && st.below >= P.READINGS) {
+        st.below = 0;
+        if (k === 'shed') step(d.to, r);
+        else {                                // HW-FLIGHT: in flight, recorded only - no preset change, no screen
+          st.stepped.push(k);
+          S.hwPending = { to: d.to, from: S.preset, kind: k, fps: +r.fps.toFixed(2), medMs: +(r.medMs || 0).toFixed(1), gpuMs: r.gpuMs === r.gpuMs ? +r.gpuMs.toFixed(1) : null,
+                          workMs: r.workMs === r.workMs ? +r.workMs.toFixed(1) : null, at: new Date().toISOString() };
+          save();
+          if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('hwstep-pending', null, S.hwPending);
+        }
+      }
       else st.since = t - P.SETTLE_MS;       // (judged: the next reading is a fresh window, WIN_MS on)
     }
     function start() {
@@ -1012,7 +1040,7 @@
       if (st.on && !st.iv && typeof setInterval === 'function') st.iv = setInterval(tick, P.TICK_MS);
     }
     return {
-      P, ORDER, decide, measure, start, tick, explicit, offWhy,
+      P, ORDER, decide, measure, start, tick, explicit, offWhy, applyPending, pending: () => S.hwPending || null,
       reveal: () => { st.kind = null; st.since = 0; },
       hold: on => { st.held = !!on; return st.held; },   // diag.js (?diag) holds it while it measures   // (app.js flRevealStart: the flight's first frames are not a reading)
       last: () => S.hw || null,
