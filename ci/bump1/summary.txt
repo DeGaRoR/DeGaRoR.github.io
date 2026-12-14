@@ -11,6 +11,7 @@ MICRO FAIL  FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: m
 PAVEMENT PASS
 PREMISES PASS
 ROADLOD PASS
+STRIPWORKER PASS
 
 PART 1 BUILD (node flyDiy/tools/build.js, uncommitted):
   ===== BUILD node flyDiy/tools/build.js
