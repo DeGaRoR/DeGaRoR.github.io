@@ -892,3 +892,65 @@ SIDE m = 174fae882 (174fae8826506bac1d79633922597e83a0307069)
       BATTERY: FAIL — never deliver red.
       ===== EXIT 1
 
+
+FAIL rows by name (added by worker-2, 17:13Z; the in-run list above came out empty because the box's awk (mawk) lacks \s):
+SIDE b:
+  CMD 1:
+    GATE FLIGHTREC: PASS
+    GATE UISMOKE: FAIL
+    GATE HWCOV: PASS
+    GATE GFX: PASS
+    GATE LAZY: FAIL (1)
+    LAZY:    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+    UISMOKE: no FAIL row; it stops right after its MAP line ("MAP: the places and their kinds: ..."), then GATE UISMOKE: FAIL (exit code 1)
+  FRAMECOST: GATE FRAMECOST: FAIL (18)
+    FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+SIDE m:
+  CMD 1:
+    GATE FLIGHTREC: PASS
+    GATE UISMOKE: FAIL
+    GATE HWCOV: PASS
+    GATE GFX: PASS
+    GATE LAZY: FAIL (1)
+    LAZY:    FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+    UISMOKE: no FAIL row; it stops right after its MAP line ("MAP: the places and their kinds: ..."), then GATE UISMOKE: FAIL (exit code 1)
+  FRAMECOST: GATE FRAMECOST: FAIL (18)
+    FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+b vs m: the same verdicts on every gate (FLIGHTREC, HWCOV, GFX PASS; UISMOKE FAIL; LAZY FAIL (1); FRAMECOST FAIL (18)), the same FAIL rows word for word,
+and FRAMECOST's per-row values identical: all 339 counter rows (cub and cessna, every view and boot step) have the same "now" on both sides (b_rows.txt, m_rows.txt).
+7fe030a2a is master 174fae882 + the AB-SWEEP commits (behind ?absweep) + a rebuild, so the default page measures the same; the 18 FRAMECOST reds and the LAZY/UISMOKE reds are master's.
