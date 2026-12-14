@@ -897,3 +897,6 @@ BATTERY: FAIL — never deliver red.
 TPACE-MASTER worktree /workspace/wt-m133 at 9b0a1e2f1, clean: 0 changes
 TPACE-MASTER FRAMECOST run_gates exit 1: GATE FRAMECOST: FAIL (18) -> framecost_master.log
 ===== EXIT 1 2026-12-14T20:26:50Z
+===== CMD 4/4 2026-12-14T20:26:52Z: bash /tmp/claude-0/s/227682572163/scratchpad/tpace_cmp.sh
+TPACE-CMP 0 rows differ -> cmp_framecost.txt
+===== EXIT 0 2026-12-14T20:26:52Z
