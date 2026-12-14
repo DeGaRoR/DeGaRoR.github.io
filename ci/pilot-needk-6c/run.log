@@ -1,0 +1,18 @@
+===== BUILD node flyDiy/tools/build.js
+tools/flight_core.js (5219.5 KB), index.html (20829.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d32a2bd0e40f (490 named inputs), 4040 ms
+===== BUILD EXIT 0
+===== CMD 1/1 2026-12-14T02:43:46Z: mkdir -p /workspace/wt/ci/pilot-needk-6c/needk && /tmp/claude-0/s/227682572163/scratchpad/cap.sh 5400 'OUT=/workspace/wt/ci/pilot-needk-6c/needk PLANE=dc3_mtow CASEF=_scratch_needk3_dc3.json FCAP=4800 bash flyDiy/tools/_scratch_needk3.sh'; ls /workspace/wt/ci/pilot-needk-6c/needk; for f in /workspace/wt/ci/pilot-needk-6c/needk/*.log; do echo "$(basename $f): $(grep -c '^{' $f) JSON lines, $(grep -m1 -oE '^exit [0-9]+' $f)"; done
+DONE
+p14_dc3_mtow_0.log
+p14_dc3_mtow_1.log
+p14_dc3_mtow_2.log
+p14_dc3_mtow_3.log
+p14_dc3_mtow_4.log
+p14_dc3_mtow_5.log
+p14_dc3_mtow_0.log: 1 JSON lines, exit 0
+p14_dc3_mtow_1.log: 1 JSON lines, exit 0
+p14_dc3_mtow_2.log: 1 JSON lines, exit 0
+p14_dc3_mtow_3.log: 1 JSON lines, exit 0
+p14_dc3_mtow_4.log: 1 JSON lines, exit 0
+p14_dc3_mtow_5.log: 1 JSON lines, exit 0
+===== EXIT 0 2026-12-14T03:48:36Z

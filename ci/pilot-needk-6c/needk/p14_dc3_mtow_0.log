@@ -1,0 +1,4 @@
+MTOW load: empty 9856 kg, loaded 10470 kg, MTOW 10495 (seats filled 10/40 asked, baggage 0, freight no bay)
+dc3_mtow mass 10470 twRef undefined
+{"tag":"p14","plane":"dc3_mtow","case":"8/70/w15/-0.25/-1/-1","mass":10453,"roll":{"t":"273","ahead":691},"toVr":266,"lift":{"t":"289","left":364},"end":"LIFTOFF","t":289,"crashed":false,"breaks":0,"fb":null,"brk":[],"planned":420,"margin":1.58,"need":{"s":-222,"grade":-0.0344,"run":420,"a0":2.36,"a":2.36,"old":false,"stop":692,"res":80,"gs":36.4},"needN":216,"verdicts":"pivot,backtrack,committed-takeoff","rej":[],"ph":"0 TAXI > 226 LINEUP > 270 STOP > 271 HOLD > 273 ROLL > 289 LIFTOFF"}
+exit 0
