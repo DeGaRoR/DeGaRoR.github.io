@@ -1,0 +1,37 @@
+=== SIMWORKER-PLACE ===
+== cub: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 1.5e-11 m off, end t 4.500 TAXI · wall 194 s, rss 5047 MB
+  simw   paused at t 2.000 (TAXI), placed 4.0e-12 m off, end t 4.500 TAXI · wall 194 s, rss 6824 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+== cessna: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 2.0e-10 m off, end t 4.500 TAXI · wall 248 s, rss 5097 MB
+  simw   paused at t 2.000 (TAXI), placed 8.8e-11 m off, end t 4.500 TAXI · wall 237 s, rss 6824 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+GATE SIMWORKER-PLACE: FAIL (12)
+(exit code 1)
+
+──────── summary ────────
+TAKEOFF   FAIL   400.7 s
+PILOTACT  PASS   151.0 s
+TAXICLEAR FAIL  1119.5 s  [4 shards]
+LINEUP    FAIL   307.0 s
+TAILWHEEL FAIL   479.7 s
+DESTTO    FAIL  1416.4 s  [3 shards]
+SIMWORKER-PLACE FAIL   872.2 s
+total           4746.5 s
+wall            4439.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-14T22:45:23Z
