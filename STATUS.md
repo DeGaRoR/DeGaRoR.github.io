@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T08:23:09Z)
+# WORKER-3 status (2026-12-14T08:36:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -350,27 +350,27 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [07:00Z] * World · map reds: r39fix-b PUSHED. A = 17aaa7cf0 (fix), B = master 35a52146d, both built (not committed). DRIVE-TRIP: PASS on A / FAIL on B (the TEE row: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m, Pacific Airfield). TOW: FAIL on both, 1 of 3 shards, the same ALTIPORT row on both (landed OFF Glider Field 324 m in, -132 m left); the other 2 shards PASS. TRAILER, VEHICLE, CARS: PASS on both. Correction: the summary's first table showed TOW PASS (it read only the last shard); fixed and repushed at 07:00Z, the runner's tables always said FAIL.
 [07:00Z] * Pilot: pilot-needk-10a STARTED 06:50:57Z, capped 90 min (cut at ~08:21Z at the latest), alone on the machine.
 [08:25Z] * Pilot: pilot-needk-10a PUSHED (claude/ci-results-pilot-needk-10a): CUT AT THE 90-MIN CAP 08:21:39Z, DONE not written. All 40 OUT logs pushed. Complete (exit 0): cub 0-5 and cub_mtow 0-5 on both cores, stearman 0-5 on nk2, stearman 0,1,2,5 on m173, jodel 0 on nk2. m173_stearman_3: exit 124 (your FCAP 2400 s timeout). Cut mid-flight by the cap (only the header line): m173_stearman_4 (had run ~1535 s), m173_jodel_0, nk2_jodel_1. Not reached: jodel 2-5 on both cores, jodel 1 on m173. Note: at the cap the script's process group was stopped, but the three running flights survived (timeout puts each flight in its own group); I stopped them by pid at 08:22Z, nothing of the job is left running.
+[08:40Z] * World · map reds: r39fix2-g PUSHED (91e4f09cd, built, not committed; --jobs=1, in the queue, no side-run). DRIVE-TRIP: PASS. TERRAINMATCH: FAIL, 217 ok / 17 FAIL. The 17 FAIL rows are the same rows by name as a0-174a's branch (e4d80c536): nv_strip overrun end, w16 strip, w17 strip, w17 overrun start (x2), w18 strip, each for gamer and potato; the over-run-inside-the-patch row; HOME stand and HOME taxi, patch + pavement no more than master's, for both presets. Against master (37 FAIL), these are the same 20 rows fewer that a0-174a showed. Full rows in ci/r39fix2-g/TERRAINMATCH.log.
 
 ## Running now
-r39fix2-g
+planes-ws335-b
 
 ## Queue, in run order
-1. planes-ws335-b - claude/planes-ws335-stance (09ea625e1)
-2. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)
-3. rf33 - claude/runway-fast-3-3w (f4982ff5d)
-4. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-5. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-6. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-7. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-8. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-9. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-10. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-11. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-12. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-13. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-14. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-15. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)
+2. rf33 - claude/runway-fast-3-3w (f4982ff5d)
+3. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+4. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+5. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+6. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+7. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+8. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+9. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+10. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+11. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+12. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+13. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+14. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -384,6 +384,7 @@ r39fix2-g
 | reds-ws330b-master | 16d298b1b | claude/ci-results-reds-ws330b-master |
 | r39fix-b | 17aaa7cf0 | claude/ci-results-r39fix-b |
 | pilot-needk-10a | d2e553147 | claude/ci-results-pilot-needk-10a |
+| r39fix2-g | 91e4f09cd | claude/ci-results-r39fix2-g |
 | rockstrips1 | 6a5cb9b0f | claude/ci-results-rockstrips1 |
 | deform-tw2-master | 628b13aad | claude/ci-results-deform-tw2-master |
 | a0-169-oo | f1af65518 | claude/ci-results-a0-169-oo |
