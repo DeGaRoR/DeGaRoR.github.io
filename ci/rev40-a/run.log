@@ -12,3 +12,4 @@
 ##### cook 6 exit 0 (15:19:38)
 ##### cook 7: node tools/build.js (15:19:39)
 ##### cook 7 exit 0 (15:19:41)
+##### batch a: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=PREMRASTER,PREMCOOK,PREMISES,MAPBAKE,CITYCOOK,TOWNKIT,NAMES,GARAGEVIEW,AFB0220,COMMITHYGIENE (15:19:53)
