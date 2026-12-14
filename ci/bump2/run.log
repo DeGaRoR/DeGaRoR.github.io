@@ -809,3 +809,25 @@ total            576.8 s
 
 BATTERY: PASS
 ===== EXIT 0 2026-12-14T17:30:53Z
+===== CMD 3/5 2026-12-14T17:30:55Z: cd flyDiy && NODE_OPTIONS=--max-old-space-size=12288 node tools/run_gates.js --no-build --jobs=1 --verbose --only=PAVEXACT
+=== PAVEXACT ===
+GATE PAVEXACT - build 3f764ae18883; old: polygon bound false, height reuse false | new: true, true
+  family           meshes    vertices   triangles   digest old         digest new
+  far terrain          16      571428     1078272   ef161d34a2df4d04   ef161d34a2df4d04
+  pave                 16      688484     1336164   bd934413f95a8884   bd934413f95a8884
+  pavement             26     1466810     2907772   804f900236957f17   804f900236957f17
+  poles               219      413196      762520   c85d3bbd390ba96b   c85d3bbd390ba96b
+  premises:patch     1241     6402480    11689136   9076965b28fb97dd   9076965b28fb97dd
+  rail                 93     2347068      782356   bd8e15c05f87f911   bd8e15c05f87f911
+  road                 49     2363311     1865156   4a59dc245565a971   4a59dc245565a971
+  the world step by family, node ms (old -> new): strips 35796 -> 33238, patch 20093 -> 20330, roads 14115 -> 16102, paved 6267 -> 5692, other 16331 -> 15632
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506701,"enabled":false} / {"checks":17506644,"rejected":12628553,"exact":4878148,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 701 -> 814, during the strips 701 -> 814, typed arrays 2697 -> 2708
+GATE PAVEXACT: PASS
+
+──────── summary ────────
+PAVEXACT  PASS   384.4 s
+total            384.4 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-14T17:37:20Z
