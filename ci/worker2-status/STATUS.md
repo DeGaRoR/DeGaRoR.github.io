@@ -50,10 +50,11 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - reds-29-taxiclear-master (A0 REDS): container restart ~07:01Z after shards 0-2 (0: FAIL 2, 3201 s; 1: FAIL 1, 295 s; 2: PASS, 965 s), pushed 8590c41b0; shard 3 re-run alone as reds-29-taxiclear-master-s3: PASS, 87 s (2 of 10 heavy jobs), 366847989. DONE. Was: the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
 - a0-175-fc DONE 04:35Z (A0 Assist): FRAMECOST FAIL (18) both sides, same rows; fold present (craftShadowFold cub [2,2], cessna [3,3]); the census counts craft shadow draws 0 on both sides, so the expected 2580 -> 900 does not show; compare: memory plus a few gl.calls
 CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same order, plus pl-csh-m1 (Perf Lead) at the end.
-QUEUE ORDER (07:07Z): [running] pilot-needk-10b
-  2. deform-ws333b-cards-card (8bc7457b2)   3. deform-ws333b-cards-master (aa4c9e6d2)
-  4. deform-bundle-browser (e423a2e02)   5. deform-bundle-browser-master (16d298b1b)
-  6. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
+QUEUE ORDER (07:40Z): [running] pilot-needk-10b (d2e553147, capped 90 min, ends by 08:37Z)
+  1. deform-ws333b-cards-card (8bc7457b2)   2. deform-ws333b-cards-master (aa4c9e6d2)
+  3. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
+  HELD (A0 REDS, 07:40Z: the bundle's card SHA may move; waiting for new refs or "run as placed"; skipped when their turn comes):
+     deform-bundle-browser (e423a2e02)   deform-bundle-browser-master (16d298b1b)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
