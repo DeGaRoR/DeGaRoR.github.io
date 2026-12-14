@@ -682,3 +682,9 @@ wall             241.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ===== EXIT 1 2026-12-14T22:51:43Z
+===== CMD 2/2 2026-12-14T22:51:47Z: bash /tmp/claude-0/s/227682572163/scratchpad/shedglass_master.sh
+MASTER-RERUN red in CMD 1: FRAMECOST GFX UISMOKE -> each alone on master 174fae882
+MASTER-RERUN FRAMECOST: GATE FRAMECOST: FAIL (18) (===== EXIT 1) -> master_FRAMECOST.log
+MASTER-RERUN GFX: GATE GFX: PASS (===== EXIT 0) -> master_GFX.log
+MASTER-RERUN UISMOKE: GATE UISMOKE: FAIL (===== EXIT 1) -> master_UISMOKE.log
+===== EXIT 0 2026-12-14T22:55:53Z
