@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-14 15:08Z
+# WORKER-2 status, 2026-12-14 15:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **planes-ws335-c-m**, started 13:23Z
-- **props3**, started 14:12Z: props3 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, o
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -68,8 +67,8 @@ QUEUE ORDER (13:24Z): [running] planes-ws335-c-m (1c521efd8 master): the same 57
 - town2 DONE 12:42Z (World, 174fae882): A metlakatla draws 1153.5/288, tris 46969824/10020988; E 1022/(no shadow pass), tris 18553346; whole .err with the WHAT tables
 DONE 15:00Z (3802cdc83, claude/ci-results-props1): gates 6 PASS; Metlakatla tris.main p_0 46.97M, A 27.66M, F 24.19M, G 21.71M; default cub/cessna censuses vs master: nothing moved — props1 (World, WS-301 PROP-VIEW): 526ce9bc7 built in wt-m5; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT; Metlakatla censuses 0/A/F/G + compares; default cub/cessna censuses vs master 174fae882 (wtfix); each step waits for <6.5 GB and for bump1's alone-gates
 DONE 13:52Z (bf8b1b634, claude/ci-results-props2): build e48917dfecc8 exit 0; PROPVIEW probe census exit 0, FLY 30 / PAN 71 / BOTH 75 rewrites in 90 frames, ms p95 0.01 — props2 (World, A0 priority before bump1): 056eee3ec built in wt-m133; props1 had started, so per World only PART 1 (build) + PART 3b (the PROPVIEW rewrite-cost probe census) run; props1 covers parts 2-4 on 526ce9bc7
-BESIDE THE QUEUE: [running since 14:12Z] props3 (World, A0 priority before bump1): 1fef7ae45 built in wt-m133; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT,COMMITHYGIENE (+ CITYHOST F3 lines); Metlakatla censuses 0/A/G + cmp_0_A, cmp_0_G; default cub census vs master 174fae882 (wtfix) + cmp_cub; build/gates wait for <5 GB, each census for <4 GB and no other census; PART 5 dropped (props4 supersedes it)
-BESIDE THE QUEUE: [waiting for props3 to end] props4 (World, A0 priority before bump1): 088d16364 built in wt-m133; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT,COMMITHYGIENE (+F3); Metlakatla A then 0 + cmp_0_A; b_ cub/cessna default censuses vs master m_ reused (props3 m_cub, props1 m_cessna; same build 61a5b2c8d628)
+DONE 15:34Z (claude/ci-results-props3): build fd6d31a60faf; 7 gates PASS; Metlakatla tris.main p_0 46.97M, A 25.85M, G 19.19M; default cub vs master: nothing moved — props3 (World, A0 priority before bump1): 1fef7ae45 built in wt-m133; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT,COMMITHYGIENE (+ CITYHOST F3 lines); Metlakatla censuses 0/A/G + cmp_0_A, cmp_0_G; default cub census vs master 174fae882 (wtfix) + cmp_cub; build/gates wait for <5 GB, each census for <4 GB and no other census; PART 5 dropped (props4 supersedes it)
+BESIDE THE QUEUE: [running since 15:34Z] props4 (World, A0 priority before bump1): 088d16364 built in wt-m133; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT,COMMITHYGIENE (+F3); Metlakatla A then 0 + cmp_0_A; b_ cub/cessna default censuses vs master m_ reused (props3 m_cub, props1 m_cessna; same build 61a5b2c8d628)
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
@@ -87,6 +86,7 @@ BESIDE THE QUEUE: [waiting for props3 to end] props4 (World, A0 priority before 
 | job | ended | how | summary |
 |---|---|---|---|
 | props3-part5 | 15:08 | dropped |  |
+| props3 | 15:34 | end | props3 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, one at a time):; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 409 s, OOM kills during it: 0; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 414 s, OOM kills during it: 0; census p_G (cub, FRAMECOS |
 | props1 at PART 3 | 13:51 | stopped |  |
 | props2 | 13:52 | end | NOTE: props1 (526ce9bc7) had started when props2 arrived; per World's message props2's parts 2-4 are skipped. Run here: PART 1 (build) and PART 3b (the rewrite-cost probe, new in 056eee3ec).; PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 3b the rewrite cost: FRAMECOST_QUERY='town=1' FRAMECOST_PROBE=tools/_propview_probe.js census cub --frames 4: exit 0, 445 s, OOM kills during it: 1 |
 | props1 | 15:00 | end | PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub):; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 410 s, OOM kills during it: 0; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 403 s, OOM kills during it: 0; census p_F (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1', FRAMECOST_GFX='{"scenery": |
