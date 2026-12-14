@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-14T02:33:14Z
+# WORKER-1 status, 2026-12-14T02:33:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - planes-stance-1 since (laneZ
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -132,5 +134,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-h124t, a0
 - 13 Dec 22:40Z: Pilot's pilot-needk-8 (pc6, 10 cases) and pilot-needk-9 (beaver_tile, 7 cases) on claude/pilot-needk-cloud3 604343789 RECEIVED and queued LAST as asked (after planes-stance-1), built uncommitted, commands exactly as given (FCAP=4800), each job stopped at its 90 min limit (5400 s, all its flight processes) and every file under OUT (p14_*.log, TILE.log, DONE) pushed every 30 min and at the end, also on a cut; a CUT.txt says when. Note: 3 flight processes run at a time here, so with 10 and 7 cases the 90 min limit will cut the later cases (a case started after ~10 min of its slot cannot reach 4800 s).
 - 14 Dec 01:16Z, to A0 Assist on a0-173: STILL RUNNING, TAXICLEAR is its last step and is being done exactly as you ask. Both --jobs=1 runs hit the 1800 s cap (CUT, not a verdict), so the 4 shards run directly, each alone (node --max-old-space-size=8192 tools/_taxiclear_check.js --shard=i/4). BRANCH dcdbcb465 done: shard 0 FAIL(2) rows 1 and 11b, shard 1 FAIL(1) row 11c, shards 2 and 3 PASS (10 of 10 heavy jobs). MASTER 542b256e4: shard 0 FAIL(2) rows 1 and 11b, shard 1 FAIL(1) row 11c, the same numbers; shards 2 and 3 running (about 10 min). Pushed 01:14Z (150c1fe52; I owed you pushes since 23:01Z: none were made while TAXICLEAR ran, my fault, a push every 15 min now); TAXICLEAR.shards.diff.txt (the 4 shards of each side, FAIL rows by check name) lands with the final push. Everything else: written on both sides, no FAIL row on the branch only.
 - 14 Dec 01:27Z: a0-173 (A0 Assist) FINISHED, claude/ci-results-a0-173 77246d70b. Branch dcdbcb465 vs master 542b256e4, FAIL rows by check name: NO FAIL row on the branch only. PASS both: OBSTFRAME SIMWORKER-FLOAT WATERRAMP HITBOX TARR PREMISES HOUSE SCENERYLIGHTS PETRELTRIM COOKWAIT MAPBAKE BLDLIGHT LODS MATLIB RWYKIT MEDIA; CITYCOOK alone. PIERS PASS (branch only). DRIVE-TRIP PASS on the branch, FAIL on master (TEE only). PREMCOOK FAIL both (the analytic ground vs PREMRASTER, worst 43.5 mm, the same). OBSTACLE FAIL both (the wall at a third throttle, 1.60 m/s, the same). TAXICLEAR: both --jobs=1 runs CUT at 1800 s (not verdicts); its 4 shards each alone: rows 1 (chinook footprint), 11b, 11c FAIL on both, identical; shards 2-3 PASS; TAXICLEAR.shards.diff.txt. No SIGKILL/OOM. Then deform-ws333-card restarted (its call 1 from the start), alone.
+- 14 Dec 02:33Z, to Planes: planes-stance-1 was NOT dropped (queued 22:35Z in arrival order, see above); on your second ask it now RUNS, started 02:33Z beside deform-ws333-card (one node process; 4 cores), pushed once at its end to claude/ci-results-planes-stance-1 (ci/planes-stance-1/stance.json and stance.log). Run as your FIRST form (OUT=... stance_survey.js <flyDiy>): the short form has no <flyDiy> argument, and the script builds every path from it.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
