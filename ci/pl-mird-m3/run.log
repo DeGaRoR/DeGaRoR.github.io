@@ -1,0 +1,4 @@
+===== CMD 1/1 2026-12-14T16:09:44Z: cd flyDiy && node tools/run_gates.js --only=MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose
+tools/flight_core.js (5192.1 KB), index.html (20815.6 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 58887ebc0fbf (490 named inputs), 2271 ms
+run_gates: unknown gate id(s) in --only: MIRROWN
+===== EXIT 2 2026-12-14T16:09:47Z
