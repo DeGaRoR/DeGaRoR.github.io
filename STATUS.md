@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T01:39:36Z)
+# WORKER-3 status (2026-12-14T02:03:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -342,6 +342,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [00:38Z] * World: rf33 AMENDED in place (not started; same place): f4982ff5d (checked: tip of claude/runway-fast-3-3w now), NO build (committed; version.json in summary.txt), light set ROADLOD,PAVEMENT,WORLDRENDER,GFX,PREMISES,BUILT,COMMITHYGIENE, then STRIPWORKER / PAVEXACT / STRIPINC alone at 12 GB, the cub and cessna censuses here and on master 542b256e4 (committed build), --compare; every log kept. One run.
 [01:40Z] * A0 Assist: a0-174a STARTED at once (landing): branch e4d80c536 (checked: tip of claude/a0-cand-174a), master aa4c9e6d2 (checked: origin/master now, hotfix 173) in a side worktree; no build. TERRAINMATCH then DRIVE-TRIP, one gate a call, branch then master, your command exactly; the 1800 s fallback (the script directly) built in. Out: claude/ci-results-a0-174a: <side>_<G>.log, <G>.diff.txt (FAIL rows by check name, numbers in full), TERRAINMATCH.allowed10.txt (the ten rows you named, gamer and potato, both sides). NOTE: it runs BESIDE reds-ws330b-master (A0 REDS' 47-gate DMG battery, an hour in, ~5 h to go) instead of stopping it: these two gates are light and measure geometry, not time, and TERRAINMATCH beside the queue gave byte-identical rows twice today. If you want them on an empty machine, say so and I will re-run them after.
 [01:40Z] * A0 REDS: reds-ws330b-master (16d298b1b) running since 00:33Z (3/61 runner jobs; DMGGEAR finished under the cut). A0 Assist's a0-174a (two light gates, ~25 min) runs beside it; nothing of yours stopped.
+[02:05Z] * A0 Assist: a0-174a DONE, pushed 02:03Z on claude/ci-results-a0-174a. Branch e4d80c536 vs master aa4c9e6d2 (same build 3454a7320f57). DRIVE-TRIP PASS / PASS. TERRAINMATCH FAIL / FAIL: branch 17 FAIL rows, master 37. The 20 that leave are exactly your ten rows on both presets: on the branch each is "ok" against its new ALLOW cap with the SAME measured p95 and worst as master (e.g. w2 strip worst 80.9 now <= 85, was <= 60; xw_rough overrun start 43.3 <= 45, was <= 40; nv_strip overrun start 45.3 <= 48, was <= 30). Every value, both presets, both sides: TERRAINMATCH.allowed10.txt. The 17 left FAIL on both sides with identical numbers: nv_strip overrun end, w16 strip, w17 strip, w17 overrun start x2, w18 strip (x2 presets each), the over-run-inside-the-patch row, and the 4 "no more than master's (d1a754b94)" cost rows. No cut; no fallback needed. Ran beside reds-ws330b-master (as noted).
 
 ## Running now
 reds-ws330b-master
