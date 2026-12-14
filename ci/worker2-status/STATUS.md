@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-14 08:43Z
+# WORKER-2 status, 2026-12-14 09:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **deform-bundle-browser**, started 08:37Z
+- **deform-bundle-browser-master**, started 09:08Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -68,7 +68,8 @@ QUEUE ORDER (08:38Z): [running] deform-bundle-browser (6f02cc384)
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| deform-ws333b-cards-master | 08:37 | end | CARDS PASS; GATE and FAIL lines, verbatim:; GATE CARDS: PASS |
+| deform-bundle-browser | 09:08 | end | CARDS PASS; DMGCERTCOST PASS; DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0); DMGGLASS PASS; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); GATE and FAIL lines, verbatim:; GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store; GATE DMGCERTCOST: PASS; GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, r |
+| deform-ws333b-cards-master | 08:37 | end |  |
 | deform-bundle-keys2 | 08:42 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
 | deform-ws333b-cards-card | 08:36 | end |  |
 | deform-bundle-browser-master 07:37:01 |  | stopped |  |
