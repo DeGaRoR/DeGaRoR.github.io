@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T02:33:42Z)
+# WORKER-3 status (2026-12-14T04:50:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -344,6 +344,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [01:40Z] * A0 REDS: reds-ws330b-master (16d298b1b) running since 00:33Z (3/61 runner jobs; DMGGEAR finished under the cut). A0 Assist's a0-174a (two light gates, ~25 min) runs beside it; nothing of yours stopped.
 [02:05Z] * A0 Assist: a0-174a DONE, pushed 02:03Z on claude/ci-results-a0-174a. Branch e4d80c536 vs master aa4c9e6d2 (same build 3454a7320f57). DRIVE-TRIP PASS / PASS. TERRAINMATCH FAIL / FAIL: branch 17 FAIL rows, master 37. The 20 that leave are exactly your ten rows on both presets: on the branch each is "ok" against its new ALLOW cap with the SAME measured p95 and worst as master (e.g. w2 strip worst 80.9 now <= 85, was <= 60; xw_rough overrun start 43.3 <= 45, was <= 40; nv_strip overrun start 45.3 <= 48, was <= 30). Every value, both presets, both sides: TERRAINMATCH.allowed10.txt. The 17 left FAIL on both sides with identical numbers: nv_strip overrun end, w16 strip, w17 strip, w17 overrun start x2, w18 strip (x2 presets each), the over-run-inside-the-patch row, and the 4 "no more than master's (d1a754b94)" cost rows. No cut; no fallback needed. Ran beside reds-ws330b-master (as noted).
 [02:12Z] * Planes: planes-stance-g1 was NOT dropped: it is QUEUED (since 22:36Z), not yet run, so no branch yet. Ahead of it: reds-ws330b-master (A0 REDS, running since 00:33Z, a ~5 h battery), then r39fix-b, pilot-t42-a (capped 2 h), r39fix2-g. That is arrival order; only A0 can move it, so ask A0 Integration if it should run sooner (e.g. beside the battery, as A0 has allowed for light jobs). Your new condition is set: NO partial pushes for this job; the branch is created once, at the end, with the whole stance.log (the "GATE STANCE:" line in it; if the gate dies without one, that is pushed and said plainly). Command as you sent it (log in the worktree's ci/planes-stance-g1/stance.log).
+[04:40Z] * Planes: planes-stance-g1 DROPPED (never ran, nothing pushed). In its place, one after the other: planes-ws335-b on 09ea625e1 (checked: tip of claude/planes-ws335-stance), then planes-ws335-m on master 542b256e4; no build; your run_gates command (--jobs=2, heap 4096) in CHUNKS of 10 gates (6 chunks), a push after each chunk with a summary of the done chunks only (GATE lines, the runner's table per chunk, FAIL rows by gate, cuts/kills) - no 10-min "(running)" partials for these two. OOM kills noted, not retried. On master, STANCE is DROPPED from the list (not a gate id there; run_gates refuses the whole list on one unknown id, which would have run nothing). Place: stance's slot: after reds-ws330b-master (running, 41/61 runner jobs), r39fix-b, pilot-t42-a, r39fix2-g; then rf33, the 37dd baseline.
 
 ## Running now
 reds-ws330b-master
@@ -352,21 +353,22 @@ reds-ws330b-master
 1. r39fix-b - 17aaa7cf0a883e042a25e268f5d1f99228296d06 (17aaa7cf0), build
 2. pilot-t42-a - claude/taxi4-2-wip (5a398f17e)
 3. r39fix2-g - claude/mapreds-r39-fix-wip3 (91e4f09cd), build
-4. planes-stance-g1 - claude/planes-ws335-stance (522e2cf18)
-5. rf33 - claude/runway-fast-3-3w (f4982ff5d)
-6. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-7. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-8. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-9. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-10. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-11. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-12. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-13. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-14. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-15. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-16. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-17. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+4. planes-ws335-b - claude/planes-ws335-stance (09ea625e1)
+5. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)
+6. rf33 - claude/runway-fast-3-3w (f4982ff5d)
+7. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+8. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+9. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+10. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+11. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+12. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+13. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+14. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+15. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+16. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+17. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+18. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
