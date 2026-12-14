@@ -14,6 +14,7 @@ PREMISES PASS
 ROADLOD PASS
 STRIPINC PASS
 STRIPWORKER PASS
+WORLDRENDER PASS
 
 PART 1 BUILD (node flyDiy/tools/build.js, uncommitted):
   ===== BUILD node flyDiy/tools/build.js
@@ -23,5 +24,7 @@ PART 1 BUILD (node flyDiy/tools/build.js, uncommitted):
     {"build":"2ec6eba5d391","date":"2026-12-14T16:09:57.235Z"}
 
 WORLDRENDER (cherry-pick -n 11e550ed4 ca636a1a8, then reset):
+  WORLDRENDER-CP applied: flyDiy/tools/test_world_render.js
+  WORLDRENDER-CP run_gates exit 0; reset: staged now [], test_world_render.js vs HEAD: clean
 
 PART 3 censuses and compares:
