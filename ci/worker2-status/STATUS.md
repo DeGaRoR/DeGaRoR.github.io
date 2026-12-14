@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-14 14:14Z
+# WORKER-2 status, 2026-12-14 14:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **props1**, started 12:54Z: PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):
+- **props1**, started 12:54Z: PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub):; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_Q
 - **planes-ws335-c-m**, started 13:23Z
-- **props3**, started 14:12Z: props3 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):
+- **props3**, started 14:12Z: props3 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -64,6 +64,7 @@ QUEUE ORDER (13:24Z): [running] planes-ws335-c-m (1c521efd8 master): the same 57
   then bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
   then pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
   then pl-mird-m5 (Perf Lead): FRAMECOST,LAZY --jobs=1 --verbose on 1c521efd8
+  then pl-rvp-1 (Perf Lead): build (in the cmd, uncommitted), then FLIGHTREC,ROUNDTRIP,SETTLE,HWCOV,SCENERYLIGHTS,GFX,COMMITHYGIENE --jobs=1 --verbose on bbb8addd6
 - town1 DONE 12:21Z (World): 9 cases + 8 compares on 1c521efd8, all exit 0, 0 OOM; tris.main 50.0M (A) vs 21.6M with townkit=0 (E); kitTown decoded but 0 plots/instances/lots in every case
 - town2 DONE 12:42Z (World, 174fae882): A metlakatla draws 1153.5/288, tris 46969824/10020988; E 1022/(no shadow pass), tris 18553346; whole .err with the WHAT tables
 BESIDE THE QUEUE: [running since 12:54Z; resumed 13:44Z at PART 2 after a guard bug; PART 2 all 6 PASS; resumed 13:51Z at PART 3 with a stricter guard (one census at a time, <4 GB); that guard sat idle until 14:14Z (it matched an idle queue parent, removed); p_0 census started 14:14Z] props1 (World, WS-301 PROP-VIEW): 526ce9bc7 built in wt-m5; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT; Metlakatla censuses 0/A/F/G + compares; default cub/cessna censuses vs master 174fae882 (wtfix); each step waits for <6.5 GB and for bump1's alone-gates
@@ -80,6 +81,7 @@ BESIDE THE QUEUE: [running since 14:12Z] props3 (World, A0 priority before bump1
 | 3 | bump1 | 9aa422d9d |
 | 4 | pl-tris-s | 9d0b8bbeb |
 | 5 | pl-mird-m5 | 1c521efd8 |
+| 6 | pl-rvp-1 | bbb8addd6 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
