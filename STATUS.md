@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-14 22:47Z
+# WORKER-2 status, 2026-12-14 22:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
-- **garage-shed-glass-2**, started 22:47Z
+- **pl-v3b-b1**, started 22:56Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -92,18 +92,20 @@ DONE 15:34Z (claude/ci-results-props3): build fd6d31a60faf; 7 gates PASS; Metlak
 DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: all lots kept away/low); Metlakatla tris.main p_0 46.97M, A 27.17M; default cub/cessna vs master: nothing moved — props4 (World, A0 priority before bump1): 088d16364 built in wt-m133; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT,COMMITHYGIENE (+F3); Metlakatla A then 0 + cmp_0_A; b_ cub/cessna default censuses vs master m_ reused (props3 m_cub, props1 m_cessna; same build 61a5b2c8d628)
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
+DONE 22:56Z garage-shed-glass-2 (9e2fdbba1; base 61e050ecb, master re-runs on 174fae882): BOOT, BUILD, BUILT, COMMITHYGIENE PASS; FRAMECOST FAIL (18) and UISMOKE FAIL, the same on master (FRAMECOST's 18 rows identical word for word; UISMOKE stops after the MAP line on both). GFX FAIL on the branch only: one check, "...and their build budgets (none of the new levers; retro: G1529 no flown bake)"; master's GFX has only 2 checks and PASSES, so this check exists only on the branch. (The summary's GATE/FAIL part was written after the run: my hook had a quoting slip.)
+RUNNING since 22:56Z pl-v3b-b1 (whole core tier, 0c5ea2599; run.log pushed every 30 min); then pl-m179, then rockviews2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-v3b-b1 | 0c5ea2599 |
-| 2 | pl-m179 | 06a71cedc |
-| 3 | rockviews2 |  |
+| 1 | pl-m179 | 06a71cedc |
+| 2 | rockviews2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| garage-hwstep-flight | 22:47 | end | BOOT PASS; BUILD PASS; BUILT PASS; COMMITHYGIENE PASS; GFX PASS; HWCOV PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; UISMOKE FAIL  GATE UISMOKE: FAIL; GATE lines (CMD 1):; every FAIL line with its check name (gate: line):; master re-run (9b0a1e2f1): |
+| garage-shed-glass-2 | 22:55 | end | BOOT PASS; BUILD PASS; BUILT PASS; COMMITHYGIENE PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GFX FAIL  FAIL ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load); UISMOKE FAIL  GATE UISMOKE: FAIL; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL |
+| garage-hwstep-flight | 22:47 | end |  |
 | pilot-t42b-m | 22:45 | end |  |
 | tpace1b | 21:31 | end |  |
 | pl-shed-b3 | 20:58 | end |  |
