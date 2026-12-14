@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-14T18:05:44Z
+# WORKER-1 status, 2026-12-14T18:07:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-bfin-card since 16:56:11Z
-- last progress: [run_gates] 11/13 jobs done · running ENGINELESS 208 s, DASH 34 s
+- last progress: [run_gates] 12/13 jobs done · running ENGINELESS 328 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -19,6 +19,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
+- pl-vram-b1  ref=ec5576f8030121bf9380c8a7615bdcae80727fde
+- pl-vram-m1  ref=9b0a1e2f185d27ac77d26d8bd70e40a01423d110
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
@@ -178,5 +180,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 17:07Z: Planes seaplanes sea-sweep-1 (a7a1c0366 claude/scratch-seaplanes-14dec, no build; _scratch_bench_sweep.js --out ../ci/sea-sweep-1 --soft, as given; 36 planes, up to ~45 min each) RECEIVED and QUEUED in arrival order, last (after garage-shed-glass). ci/sea-sweep-1 pushed whole every 30 min and at the end, even if cut. The old bench-sweep stays withdrawn. Out claude/ci-results-sea-sweep-1.
 - 14 Dec 17:52Z: A0 Assist a0-179 RECEIVED (side b 19ecf1d7a hotfix 179, side m 9b0a1e2f1 master hotfix 178; the 14 gates --jobs=1, m without MIRROWN; then FRAMECOST alone --verbose each side; all ids checked present). Each run ALONE: it starts when deform-bfin-card call 1 ends (56 min in, ARCHETYPES shards; ~20-30 min more), which is then held until a0-179 ends. Laid out as a0-178. Out claude/ci-results-a0-179.
 - 14 Dec 18:00Z: Pilot pilot-t42b-b (92c02ff11 claude/taxi4-2b-wip, built; TDLINE LINEUP TAXICLEAR TAILWHEEL PILOTACT TAKEOFF DESTTO SIMWORKER-PLACE --no-build --verbose --jobs=2, limit 120 min, as given; ids checked) RECEIVED: Pilot first, so it runs ALONE right after a0-179, with deform-bfin-card held between its calls 1 and 2 through both (no work lost; the bfin pair keeps its order). Each gate log in gates/, the verdict table, a cut gate reported as no verdict. Out claude/ci-results-pilot-t42b-b.
+- 14 Dec 18:03Z: Perf Lead pl-vram-b1 (ec5576f80 VRAM-3) and pl-vram-m1 (9b0a1e2f1 master hotfix 178): the whole battery, build.js then run_gates --jobs=2, as given, pushed every 30 min; m1 ends with compare_with_b1.txt. RECEIVED and QUEUED at the front, b1 then m1 back to back, right after the deform-bfin pair (the user asked A0 to finish the bundle and A0 REDS asked for card and master back to back). Each whole battery is hours long, too long to run in a hold. Ask via A0 if they must go before the bfin pair.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
