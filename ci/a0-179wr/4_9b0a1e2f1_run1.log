@@ -1,0 +1,11 @@
+tools/flight_core.js (5192.1 KB), index.html (20826.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 231c7415c735 (491 named inputs), 3566 ms
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3354 m (dense band 2500 m), near parts' worst wait 13 frames / 55 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+
+──────── summary ────────
+WORLDRENDER PASS     9.4 s
+total              9.4 s
+
+BATTERY: PASS
