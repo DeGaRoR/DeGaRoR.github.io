@@ -2,3 +2,4 @@ job: deform-bundle-keys2 (A0 REDS) - beside the queue, in /workspace/ck: a 'git 
 ref: 0bbf58d32f7103914f4803e3d7e4f6691a7bcd53 (parent 99a97bb1be8134d12355da5dd168d708c3c15c42)
 cmd: bash flyDiy/tools/_diag/cert_keys_run.sh 6e0c0643f51e1b70f59e075f215e03319579e45c bundle=6f02cc384730fc63af4c930f376138761e7d28c6   (cwd = the clone's root)
 start: 2026-12-14T08:28:21Z; disk free 9.4G; MemAvailable 15 GB
+end: 2026-12-14T08:42:40Z
