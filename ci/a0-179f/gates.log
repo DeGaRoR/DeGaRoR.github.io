@@ -1,0 +1,21 @@
+tools/flight_core.js (5192.1 KB), index.html (20838.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 76405f6f27e9 (491 named inputs), 2683 ms
+=== PROGRAMS ===
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== COMMITHYGIENE ===
+note: 40 commit(s) since origin/master (merge-base 1c521efd8)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 06a71cedc3's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+PROGRAMS  PASS     5.0 s
+COMMITHYGIENE PASS     1.6 s
+BUILT     PASS     2.9 s
+total              9.5 s
+
+BATTERY: PASS

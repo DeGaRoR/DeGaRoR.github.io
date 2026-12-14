@@ -1,1 +1,11 @@
-##### cd flyDiy && node tools/run_gates.js --only=PROGRAMS,BUILT,COMMITHYGIENE --jobs=1 (19:55:34)
+a0-179f on 06a71cedc (HANDOVER: hotfix 179); run_gates built in the worktree (no --no-build in the command), nothing committed. Verdicts from GATE lines only.
+
+GATE PROGRAMS: PASS
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+
+cuts:
+
+CR count of flyDiy/HANDOVER.md: 206814 in the checkout, 206814 in the commit's blob (expected 206814)
+
+FAIL rows:
