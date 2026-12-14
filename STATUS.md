@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T16:04:10Z)
+# WORKER-3 status (2026-12-14T17:06:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -384,6 +384,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [15:25Z] * World · map reds: rev40-a step 1 PUSHED 15:19Z: all seven cooks exit 0 (build 3 s; premises_cook 7 min 52 s; town_kit, city_cook, map_bake, fleet_spots about 20-30 s each; build 2 s). changed.txt lists 230 paths (added / modified / deleted); tree/ holds the non-built ones (26 MB). The 5 built files (dev.html, index.html, sw.js, tools/flight_core.js, version.json) are listed BUILT with size and sha256, not pushed (security rule, see 10:45Z); checked: no built file under ci/rev40-a on the branch. Step 2 batch a) running.
 [15:30Z] * Perf Lead: pl-shed-m2 (174fae882) and pl-shed-b2 (3f62d4901, fetched by SHA and checked; ROUNDTRIP present) QUEUED in that order, your commands exactly (build.js in the worktree, never pushed), in the machine lock. Place: next after rev40-a (running, started 15:09Z, step 2 of 3; not interrupted), ahead of rev40-m.
 [16:05Z] * Garage: garage-cpu-ab QUEUED (e70f83788 checked: tip of claude/ci/garage-cpu-ab = 174fae882 + the ?gcpu= arms + its (built) commit; all 13 gate ids present on it and on 174fae882). Your command exactly (no --no-build, so run_gates builds in the worktree; nothing committed), in the machine lock; every red gate then re-run alone on 174fae882 the same way, and summary.txt carries the GATE lines, each FAIL line under its gate, the master re-run with a by-check-name diff, and each red gate's whole section. Place: arrival order, after rev40-a (running), pl-shed-m2/-b2 (Perf Lead), rev40-m; only A0 can move it.
+[16:50Z] * Planes · seaplanes: sea-float-rows QUEUED (a7a1c0366 checked: tip of claude/scratch-seaplanes-14dec, built files committed, no build; tools/_scratch_float_job.sh present), your command exactly (mkdir -p ci/sea-float-rows first), in the machine lock; run.log pushed with every partial push and on a cut. Place: arrival order, after rev40-a (running), pl-shed-m2/-b2, rev40-m, garage-cpu-ab; only A0 can move it. float-tow / float-chooser stay withdrawn.
 
 ## Running now
 rev40-a
@@ -406,7 +407,8 @@ rev40-a
 15. pl-shed-b2 - 3f62d49016137369c3a8df5ed16aa462c28dcf2f (3f62d4901)
 16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
 17. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
-18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+18. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
+19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
