@@ -2642,12 +2642,14 @@ const AERO_KIT = [
       path(); g.stroke();
     } },
 
-  // (LIVERY-STROKE, the user 14 Dec: "the max pattern we can get is quite small" - along 2..16 -> 2..64, across
-  // 1..8 -> 1..32; the defaults and every saved count are inside the new range, so a saved chequer draws the same)
+  // (LIVERY-STROKE, the user 14 Dec: "the max pattern we can get is quite small", then "essentially too few squares.
+  // No real reason to limit so low" - along 2..16 -> 2..64, across 1..8 -> 1..64: 64 a page is 8 px a square on
+  // potato's 512 px page, the kit's own floor (AERO_PAT_MINPX), 16 px at 1024. The defaults and every saved count
+  // are inside the new range, so a saved chequer draws the same)
   { name: 'chequer', cn: ['squares', 'the others'],
     help: 'alternating squares — a rudder, a cowl band, a wing tip, or a fine racing chequer over a whole fuselage',
     k: [{ n: 'along', lo: 2, hi: 64, st: 1, def: 8 },
-        { n: 'across', lo: 1, hi: 32, st: 1, def: 2 }],
+        { n: 'across', lo: 1, hi: 64, st: 1, def: 2 }],
     draw(g, P, o) {
       const nx = Math.max(1, Math.round(o.p)), ny = Math.max(1, Math.round(o.q));
       const cw = P / nx, ch = P / ny;
@@ -3198,15 +3200,17 @@ function aeroStrokeGeom(o) {
     const hi1 = edge1(0.5), lo1 = edge1(-0.5), hi2 = edge2(0.5), lo2 = edge2(-0.5);
     polys.push({ ink: ink(i), line: i, part: 'leg1', pts: hi1.concat(lo1.slice().reverse()) });
     polys.push({ ink: ink(i), line: i, part: 'leg2', pts: hi2.concat(lo2.slice().reverse()) });
-    // the bevel: the outer edge's two square ends and the inner edge's point on the bisector
+    // the bevel: the outer edge's two square ends and the inner edge's ends on the two legs (one point, on the
+    // bisector, unless a wide hairpin's inner cut fell off a leg's end and was clamped there)
     const eOut = -0.5 * sg, eIn = 0.5 * sg;
     if (bevel && sg * oc(eOut) < 0) {
-      const Mi = sec(C, d1, N1, -oc(eIn) * tn, oc(eIn));
+      const in1 = eIn > 0 ? hi1[hi1.length - 1] : lo1[lo1.length - 1], in2 = eIn > 0 ? hi2[0] : lo2[0];
       polys.push({ ink: ink(i), line: i, part: 'bevel',
-                   pts: [Mi, sec(C, d1, N1, 0, oc(eOut)), sec(C, d2, N2, 0, oc(eOut))] });
+                   pts: [in1, sec(C, d1, N1, 0, oc(eOut)), sec(C, d2, N2, 0, oc(eOut)), in2] });
     }
     // the fillet on the inner edge
-    let r = r0;
+    // (none where the bevel squared the inner edge off too - a line wholly outside a hairpin: its ends meet in the bevel)
+    let r = (bevel && sg * oc(eIn) < 0) ? 0 : r0;
     if (r > 0) {
       const oi = oc(eIn), X = sec(C, d1, N1, -oi * tn, oi);      // the inner edge's corner, on the bisector
       const ta = Math.tan(Math.abs(th) / 2), ca = Math.cos(Math.abs(th) / 2);

@@ -204,14 +204,20 @@ check(sweepBad.length === 0, '3 ' + sweepN + ' knob combinations: every point fi
 
 // ---- 5 MIRRORS ----------------------------------------------------------------------------------------------------
 {
-  const key = q => q[0].toFixed(9) + ',' + q[1].toFixed(9);
-  const shape = (G, flipY) => G.polys.map(p => p.pts.map(q => key([q[0], flipY ? 1 - q[1] : q[1]])).sort().join(';')).sort();
+  // the same polygons, within 1e-9 (order free: a reflection reverses the lines and walks each outline the other way;
+  // no rounding to a key, which flips at a rounding boundary)
+  const pmatch = (P, Q) => P.length === Q.length && P.every(p => Q.some(q => Math.abs(p[0] - q[0]) < 1e-9 && Math.abs(p[1] - q[1]) < 1e-9))
+                                                 && Q.every(q => P.some(p => Math.abs(p[0] - q[0]) < 1e-9 && Math.abs(p[1] - q[1]) < 1e-9));
+  const same = (GA, GB) => {
+    const PA = GA.polys.map(p => p.pts.map(q => [q[0], 1 - q[1]])), PB = GB.polys.map(p => p.pts), used = new Set();
+    return PA.length === PB.length && PA.every(pa => { const j = PB.findIndex((pb, k) => !used.has(k) && pmatch(pa, pb)); if (j < 0) return false; used.add(j); return true; });
+  };
   for (const [n, ang, y0] of [[1, 120, 0.2], [3, -70, 0.7], [2, 0, 0.35], [3, 165, 0.1]]) {
     const base = { m1P: n, m1Q: 0.6, m1R: 0.1, m1S: 0.03, m1K8: 0.4, m1K9: 0.2, m1W: 3, m1H: 1 };
     const Mx = geomOf(Object.assign({}, base, { m1K6: y0, m1K7: ang, m1K10: 1 }));
     const Rf = geomOf(Object.assign({}, base, { m1K6: 1 - y0, m1K7: -ang, m1K10: 0 }));
     // the mirrored draw shows y as 1 - y: compare what lands on the page
-    check(Mx.mir && !Rf.mir && JSON.stringify(shape(Mx, true)) === JSON.stringify(shape(Rf, false)),
+    check(Mx.mir && !Rf.mir && same(Mx, Rf),
       '5 mirror across (' + n + ' lines, ' + ang + ' deg) = -angle and 1 - start height');
   }
   const AS = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'aeroskin.js'), 'utf8');
@@ -292,11 +298,12 @@ if (check(!!B, '6 the base aeroskin (' + BASE + ') loads from git - the old-save
 {
   const chq = A.AERO_KIT.findIndex(k => k.name === 'chequer'), bnd = A.AERO_KIT.findIndex(k => k.name === 'bands');
   const C = A.AERO_KIT[chq].k, Bd = A.AERO_KIT[bnd].k;
-  check(C[0].lo === 2 && C[0].hi === 64 && C[0].def === 8 && C[1].lo === 1 && C[1].hi === 32 && C[1].def === 2,
-    '7 the chequer counts 2..64 along and 1..32 across, defaults 8 and 2 unchanged');
+  check(C[0].lo === 2 && C[0].hi === 64 && C[0].def === 8 && C[1].lo === 1 && C[1].hi === 64 && C[1].def === 2
+        && 512 / Math.max(C[0].hi, C[1].hi) >= 8,
+    '7 the chequer counts 2..64 along and 1..64 across (8 px a square on potato\'s 512 px page), defaults 8 and 2 unchanged');
   check(Bd[0].hi === 64 && Bd[0].def === 3, '7 the bands count to 64, default 3 unchanged');
-  const ops = drawOps(A, layerOf(A, { m1Pat: chq, m1P: 64, m1Q: 32 }));
-  check(ops.filter(o => o[0] === 'fillRect').length === 64 * 32, '7 a 64 x 32 chequer draws 2048 squares', ops.length);
+  const ops = drawOps(A, layerOf(A, { m1Pat: chq, m1P: 64, m1Q: 64 }));
+  check(ops.filter(o => o[0] === 'fillRect').length === 64 * 64, '7 a 64 x 64 chequer draws 4096 squares', ops.length);
   const UI = fs.readFileSync(path.join(ROOT, 'tools', '_cage_ui.js'), 'utf8');
   check(UI.indexOf("num('length', q + 'W', 0.10, 12.0, 0.05,") > 0 && UI.indexOf("num('depth', q + 'H', 0.05, 4.0, 0.02,") > 0,
     '7 a kit layer\'s hand size reaches 12 m long and 4 m deep');
