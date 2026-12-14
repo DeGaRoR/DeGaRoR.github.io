@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 07:06Z
+# WORKER-2 status, 2026-12-14 07:37Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -60,13 +60,13 @@ QUEUE ORDER (07:07Z): [running] pilot-needk-10b
 |---|---|---|
 | 1 | deform-ws333b-cards-card | 8bc7457b2 |
 | 2 | deform-ws333b-cards-master | aa4c9e6d2 |
-| 3 | deform-bundle-browser | e423a2e02 |
-| 4 | deform-bundle-browser-master | 16d298b1b |
-| 5 | pl-csh-m1 | 6e0c0643f |
+| 3 | pl-csh-m1 | 6e0c0643f |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-bundle-browser-master 07:37:01 |  | stopped |  |
+| deform-bundle-browser 07:37:01 |  | stopped |  |
 | reds-29-taxiclear-master-s3 | 07:06 | end | timing line:; TAXICLEAR master shard 3/4: exit 0 87 s; GATE and FAIL lines of shard 3/4:; GATE TAXICLEAR: PASS |
 | reds-29-taxiclear-master | 07:01 | aborted | reds-29-taxiclear-master on aa4c9e6d2: shards run directly, no timer; timing lines:; TAXICLEAR master shard 0/4: exit 1 3201 s; TAXICLEAR master shard 1/4: exit 1 295 s; TAXICLEAR master shard 2/4: exit 0 965 s; TAXICLEAR master shard 3/4: NOT FINISHED - the cloud container restarted at ~07:01Z, 15 s into shard 3 (partial log kept as taxiclear_master_shard3.PARTIAL-restart.log, no verdict); GATE and FAIL lines of the finished shard logs:; shard 3/4 is re-run alone next in the queue (job reds-29-taxiclear-master-s3, pushed to this branch under ci/reds-29-taxiclear-master-s3/). |
 | deform-ws333-cards-master | 04:22 | dropped |  |
