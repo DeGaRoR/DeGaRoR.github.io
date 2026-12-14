@@ -1,0 +1,28 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-14T15:57:13Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-178; echo "side b $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --only=WORLDRENDER,MIRROWN,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,LAZY,UISMOKE,BUILT,COMMITHYGIENE --jobs=1"; (cd flyDiy && node tools/run_gates.js --only=WORLDRENDER,MIRROWN,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,LAZY,UISMOKE,BUILT,COMMITHYGIENE --jobs=1) 2>&1 | tee ci/a0-178/b_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-178 >/dev/null 2>&1; exit $e
+GATE UISMOKE: FAIL
+GATE WORLDRENDER: PASS
+GATE GFX: PASS
+GATE ROADLOD: PASS
+GATE LAKEBED: PASS
+GATE REFLOCK: PASS
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+GATE MIRROWN: PASS
+GATE BUILT: PASS
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
+
+# parsed table (ID STATUS | first failing line)
+UISMOKE FAIL | MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altip
+WORLDRENDER PASS
+GFX PASS
+ROADLOD PASS
+LAKEBED PASS
+REFLOCK PASS
+COMMITHYGIENE PASS
+WATER PASS
+MIRROWN PASS
+BUILT PASS
+LAZY FAIL (1) | FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+BATTERY: FAIL — never deliver red.
