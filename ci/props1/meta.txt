@@ -1,0 +1,2 @@
+job: props1 (World, WS-301 PROP-VIEW): b_ 526ce9bc73b2c2543d6e790126af71cad3706b53 (claude/town-props-w, built here, uncommitted) in /workspace/wt-m5; m_ 174fae8826506bac1d79633922597e83a0307069 (master, hotfix 177, built) in /workspace/wtfix; beside WORKER-2's queue
+start: 2026-12-14T12:55:08Z
