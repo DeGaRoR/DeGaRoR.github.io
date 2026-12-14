@@ -1,0 +1,11 @@
+===== CMD 1/1 2026-12-14T08:37:03Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CARDS
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+
+──────── summary ────────
+CARDS     PASS     2.0 s
+total              2.0 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-14T08:37:05Z

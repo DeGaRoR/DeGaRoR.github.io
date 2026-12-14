@@ -1,0 +1,4 @@
+CARDS PASS
+
+GATE and FAIL lines, verbatim:
+GATE CARDS: PASS
