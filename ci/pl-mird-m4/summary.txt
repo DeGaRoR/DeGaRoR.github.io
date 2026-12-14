@@ -1,0 +1,7 @@
+=== CMD exit=2 2026-12-14T13:15:37Z
+
+pl-mird-m4 (Perf Lead): master 1c521efd8 (the master side of pl-mird-b2); run_gates --only=MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,GFX,UISMOKE,LAZY,COMMITHYGIENE --jobs=1 --verbose as given (no --no-build: run_gates built in the working tree first, nothing of it committed), ALONE (20 s with no running node or chrome first; deform-ws333b-master held between its calls 1 and 2, nothing else ran).
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+
+# every GATE line and FAIL row, verbatim
