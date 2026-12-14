@@ -94,6 +94,19 @@ GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for i
   FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
 GATE WINGFLEX: FAIL (1)
+=== CMD 2026-12-14T11:41:17Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=LOAD,FLEX,PLANEFICHE,BENCH,NAMES,MUDCOAT,CONTRACTS,MISSIONS,PILOTCANFLY; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-ws333b-card >/dev/null 2>&1; exit $e
+GATE PILOTCANFLY: PASS
+GATE BENCH: PASS
+GATE MUDCOAT: PASS
+GATE PLANEFICHE: PASS
+GATE CONTRACTS: PASS
+GATE MISSIONS: PASS
+GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
+GATE NAMES: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE LOAD: PASS
 
 # parsed table (ID STATUS | first failing line)
 ENGINELESS PASS
@@ -146,6 +159,15 @@ GEOPARITY PASS
 DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
 WIRES PASS
 WINGFLEX FAIL (1) | FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+PILOTCANFLY PASS
+BENCH PASS
+MUDCOAT PASS
+PLANEFICHE PASS
+CONTRACTS PASS
+MISSIONS PASS
+NAMES PASS
+FLEX PASS
+LOAD PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T08:30:47Z
 BATTERY: PASS
@@ -155,3 +177,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T10:48:40Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T11:41:17Z
+BATTERY: PASS
