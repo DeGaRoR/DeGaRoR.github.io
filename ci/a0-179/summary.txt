@@ -1,5 +1,33 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-14T18:10:39Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-179; echo "side b $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --only=WORLDRENDER,MIRROWN,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,PREMISES,TOWNKIT,CITYHOST,FLIGHTREC,LAZY,UISMOKE,BUILD --jobs=1"; (cd flyDiy && node tools/run_gates.js --only=WORLDRENDER,MIRROWN,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,PREMISES,TOWNKIT,CITYHOST,FLIGHTREC,LAZY,UISMOKE,BUILD --jobs=1) 2>&1 | tee ci/a0-179/b_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-179 >/dev/null 2>&1; exit $e
+a0-179 (A0 Assist): two sides, the given command each, run ALONE one after the other (20 s with no running node or chrome first; deform-bfin-card held between its calls 1 and 2). run_gates built in each tree first (no --no-build, as given); nothing of it committed.
+side b: 19ecf1d7a (hotfix 179: rebuild for mirdots-1 + town-props-1): cd flyDiy && node tools/run_gates.js --only=WORLDRENDER,MIRROWN,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,PREMISES,TOWNKIT,CITYHOST,FLIGHTREC,LAZY,UISMOKE,BUILD --jobs=1
+side m: 9b0a1e2f1 (master, hotfix 178): the same without MIRROWN (absent there)
+then FRAMECOST alone on each side: cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose (every row with its values: b_framecost.log, m_framecost.log)
+
+# exits
+b gates: === CMD exit=1 2026-12-14T18:16:43Z
+m gates: === CMD exit=1 2026-12-14T18:22:18Z
+b FRAMECOST: === CMD exit=1 2026-12-14T18:28:34Z
+m FRAMECOST: === CMD exit=1 2026-12-14T18:34:58Z
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+
+# the gates by name, b | m
+BUILD          b: PASS 2.3  |  m: PASS 1.9
+CITYHOST       b: PASS 32.3  |  m: PASS 26.8
+FLIGHTREC      b: PASS 1.8  |  m: PASS 1.6
+GFX            b: PASS 0.6  |  m: PASS 0.6
+LAKEBED        b: PASS 11.1  |  m: PASS 9.8
+LAZY           b: FAIL 122.0  |  m: FAIL 109.9
+MIRROWN        b: PASS 4.4
+PREMISES       b: PASS 103.3  |  m: PASS 88.6
+REFLOCK        b: PASS 0.1  |  m: PASS 0.1
+ROADLOD        b: PASS 0.7  |  m: PASS 0.5
+TOWNKIT        b: PASS 35.9  |  m: PASS 33.3
+UISMOKE        b: FAIL 0.7  |  m: FAIL 0.7
+WATER          b: PASS 10.4  |  m: PASS 9.8
+WORLDRENDER    b: FAIL 11.9  |  m: PASS 10.4
+
+## side b: every GATE line and FAIL row, verbatim
 GATE FLIGHTREC: PASS
 GATE UISMOKE: FAIL
 GATE WORLDRENDER: FAIL
@@ -15,7 +43,23 @@ GATE WATER: PASS
 GATE MIRROWN: PASS
   FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
 GATE LAZY: FAIL (1)
-=== CMD 2026-12-14T18:16:43Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-179; [ -d /workspace/wt-a0179-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0179-m 9b0a1e2f185d27ac77d26d8bd70e40a01423d110; echo "side m $(git -C /workspace/wt-a0179-m rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --only=WORLDRENDER,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,PREMISES,TOWNKIT,CITYHOST,FLIGHTREC,LAZY,UISMOKE,BUILD --jobs=1"; (cd /workspace/wt-a0179-m/flyDiy && node tools/run_gates.js --only=WORLDRENDER,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,PREMISES,TOWNKIT,CITYHOST,FLIGHTREC,LAZY,UISMOKE,BUILD --jobs=1) 2>&1 | tee $W/ci/a0-179/m_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-179 >/dev/null 2>&1; exit $e
+FLIGHTREC PASS     1.8 s
+UISMOKE   FAIL     0.7 s
+WORLDRENDER FAIL    11.9 s
+GFX       PASS     0.6 s
+ROADLOD   PASS     0.7 s
+LAKEBED   PASS    11.1 s
+BUILD     PASS     2.3 s
+REFLOCK   PASS     0.1 s
+PREMISES  PASS   103.3 s
+TOWNKIT   PASS    35.9 s
+CITYHOST  PASS    32.3 s
+WATER     PASS    10.4 s
+MIRROWN   PASS     4.4 s
+LAZY      FAIL   122.0 s
+BATTERY: FAIL — never deliver red.
+
+## side m: every GATE line and FAIL row, verbatim
 GATE FLIGHTREC: PASS
 GATE UISMOKE: FAIL
 GATE WORLDRENDER: PASS
@@ -30,69 +74,77 @@ GATE CITYHOST: PASS
 GATE WATER: PASS
   FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
 GATE LAZY: FAIL (1)
-=== CMD 2026-12-14T18:22:18Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; echo "side b FRAMECOST alone: cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose"; (cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose) 2>&1 | tee ci/a0-179/b_framecost.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-179 >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (18)
-=== CMD 2026-12-14T18:28:34Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; [ -d /workspace/wt-a0179-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0179-m 9b0a1e2f185d27ac77d26d8bd70e40a01423d110; echo "side m FRAMECOST alone: cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose"; (cd /workspace/wt-a0179-m/flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose) 2>&1 | tee $W/ci/a0-179/m_framecost.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-179 >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (18)
+FLIGHTREC PASS     1.6 s
+UISMOKE   FAIL     0.7 s
+WORLDRENDER PASS    10.4 s
+GFX       PASS     0.6 s
+ROADLOD   PASS     0.5 s
+LAKEBED   PASS     9.8 s
+BUILD     PASS     1.9 s
+REFLOCK   PASS     0.1 s
+PREMISES  PASS    88.6 s
+TOWNKIT   PASS    33.3 s
+CITYHOST  PASS    26.8 s
+WATER     PASS     9.8 s
+LAZY      FAIL   109.9 s
+BATTERY: FAIL — never deliver red.
 
-# parsed table (ID STATUS | first failing line)
-FLIGHTREC PASS
-UISMOKE FAIL (2/2 shards: FAIL FAIL) | MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altip
-WORLDRENDER PASS
-GFX PASS
-ROADLOD PASS
-LAKEBED PASS
-BUILD PASS
-REFLOCK PASS
-PREMISES PASS
-TOWNKIT PASS
-CITYHOST PASS
-WATER PASS
-MIRROWN PASS
-LAZY FAIL (2/2 shards: FAIL (1) FAIL (1)) | FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
-FRAMECOST FAIL (2/2 shards: FAIL (18) FAIL (18)) | FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+## FAIL rows by name: on both / b only / m only
+### on both
+FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+### b only
+### m only
+
+## FRAMECOST alone: GATE lines and FAIL rows, b then m
+### b_framecost
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
+FRAMECOST FAIL   348.1 s
 BATTERY: FAIL — never deliver red.
-=== CMD exit=1 2026-12-14T18:16:43Z
+### m_framecost
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
+FRAMECOST FAIL   358.5 s
 BATTERY: FAIL — never deliver red.
-=== CMD exit=1 2026-12-14T18:22:18Z
-BATTERY: FAIL — never deliver red.
-=== CMD exit=1 2026-12-14T18:28:34Z
-BATTERY: FAIL — never deliver red.
+
+## FRAMECOST: every row that differs b against m (diff of the two sections; < b, > m; the whole rows are in b_framecost.log / m_framecost.log)
+<   ok   cub: the page booted, rolled out and rendered its views  (garage 224.4 s, roll-out 44.1 s, total 330.3 s wall; 559 programs; page errors 290)
+>   ok   cub: the page booted, rolled out and rendered its views  (garage 236.0 s, roll-out 42.4 s, total 340.7 s wall; 559 programs; page errors 290)
+<   ok   cessna: the page booted, rolled out and rendered its views  (garage 251.0 s, roll-out 74.0 s, total 347.7 s wall; 569 programs; page errors 232)
+>   ok   cessna: the page booted, rolled out and rendered its views  (garage 262.3 s, roll-out 73.5 s, total 358.1 s wall; 569 programs; page errors 232)
+
+FINISHED
