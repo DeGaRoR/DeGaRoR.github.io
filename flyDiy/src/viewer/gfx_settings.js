@@ -259,9 +259,9 @@
         { v: 1, label: '×1', why: 'as far as the ground cover row says (220 m full, 120 m lean)' },
         { v: 1.25, label: '×1.25', why: 'a quarter farther (about 1.5 times the cells)' } ] },
     { k: 'scenery', label: 'town detail', steps: [
-        { v: 'full', label: 'full', why: 'a house whole to 150 m (the far town past it), its trims to ~270 m' },
-        { v: 'lean', label: 'lean', why: 'the far town from 60 m, the trims to ~110 m' },
-        { v: 'low',  label: 'low', why: 'the far town from 25 m, only walls and roofs past ~55 m, no yard props' } ] },
+        { v: 'full', label: 'full', why: 'a house whole to 150 m (the far town past it), its trims to ~270 m; the town’s yard props to 600 m where you look' },
+        { v: 'lean', label: 'lean', why: 'the far town from 60 m, the trims to ~110 m; the town’s yard props by their size (a bin to ~200 m, a car to 600)' },
+        { v: 'low',  label: 'low', why: 'the far town from 25 m, only walls and roofs past ~55 m, no yard props; the town’s small props near only (a bin to ~70 m)' } ] },
     // THE TOWN SWITCH (G590, the 2026-09-26 playtest): which PLACES of the map's premises are built at all. Metlakatla
     // (375 houses) held the Jolene taxi at 12-15 fps on the reference 3080 (30 without it): off by default, its record
     // kept. `free`: no preset sets it. Decided when the world is composed, so a change RELOADS the page (app.js TOWN;
@@ -623,6 +623,9 @@
       const D = { full: { near: 150, px2: 60, props: true }, lean: { near: 60, px2: 150, props: true }, low: { near: 25, px2: 300, props: false } }[S.scenery];
       if (D) { PR.hlod.near = D.near; PR.detail.px2 = D.px2; PR.detail.props = D.props; applied.scenery = S.scenery; }
     }
+    // PROP-VIEW (WS-301; A0 14 Dec: the kit must answer the scenery row): the town kit's yard props - a kind's reach is k x its size
+    // (full: every row to the cook's propFar, where the camera looks; lean 150 x, low 50 x - a 1.4 m bin to ~210 / ~70 m)
+    if (PR && PR.setPropK && applied.propK !== S.scenery) { PR.setPropK({ full: Infinity, lean: 150, low: 50 }[S.scenery] || Infinity); applied.propK = S.scenery; }
     if (AA && AA.setTier && applied.aa !== S.aa) { AA.setTier(S.aa); applied.aa = S.aa; }
     { const cap = budget().msaa; const want = cap == null ? null : cap;   // G1524: the budget's sample cap
       if (AA && AA.setMsaaCap && (applied.msaa === undefined ? want != null : applied.msaa !== want)) { AA.setMsaaCap(want); applied.msaa = want; } }   // (a budget without a cap never calls it)
