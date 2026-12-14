@@ -867,8 +867,8 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     // it) - and within its kind's reach on the scenery row (full: every row to propFar, as before; lean / low: PV.sizeK x the kind's
     // size). Written again when the eye moves PV.move m or turns PV.turn rad, or the reach changes (setPropK). o.camera() gives the
     // camera; without one (a rig, a gate), every row as before. ?propview=0: every row, as before (the A/B)
-    const PV = { on: !(typeof location !== 'undefined' && /[?&]propview=0\b/.test(location.search || '')), keep: 60, margin: 0.12, move: 6, turn: 0.05, sizeK: Infinity, rewrites: 0, culled: 0, ms: 0, msMax: 0, msSum: 0, bytes: 0, bytesMax: 0, bytesSum: 0 };   // (A0 14 Dec: a rewrite's cost - main-thread ms and the instance bytes it uploads, last / max / sum)
-    const pvFr = new THREE.Frustum(), pvM = new THREE.Matrix4(), pvS = new THREE.Sphere(), pvEye = new THREE.Vector3(), pvDir = new THREE.Vector3(), pvLastE = new THREE.Vector3(1e9, 0, 0), pvLastD = new THREE.Vector3();
+    const PV = { on: !(typeof location !== 'undefined' && /[?&]propview=0\b/.test(location.search || '')), keep: 60, margin: 0.12, marginNow: 0.12, marginAt: 0.12, rateK: 2.5, move: 6, turn: 0.05, sizeK: Infinity, rewrites: 0, culled: 0, ms: 0, msMax: 0, msSum: 0, bytes: 0, bytesMax: 0, bytesSum: 0 };   // (A0 14 Dec: a rewrite's cost - main-thread ms and the instance bytes it uploads, last / max / sum)
+    const pvFr = new THREE.Frustum(), pvM = new THREE.Matrix4(), pvS = new THREE.Sphere(), pvEye = new THREE.Vector3(), pvDir = new THREE.Vector3(), pvLastE = new THREE.Vector3(1e9, 0, 0), pvLastD = new THREE.Vector3(), pvPrevD = new THREE.Vector3();
     const keyR = new Float32Array(city.keys.length).fill(-1);
     // a kind's size: its meshes' largest bounding sphere (once a kind; 1 m while its asset loads - read again then)
     const radOf = k => { if (keyR[k] >= 0) return keyR[k]; let G = o.propGeo && o.propGeo(city.keys[k]); if (!G) return 1; if (!Array.isArray(G)) G = [G]; let r = 0;
@@ -878,7 +878,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       const dx = X[i] - pvEye.x, dy = Y[i] - pvEye.y, dz = Z[i] - pvEye.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
       if (!pvCam || d < PV.keep) return true;
       const r = RAD(i); if (d > PV.sizeK * 2 * r) { PV.culled++; return false; }
-      pvS.center.set(X[i], Y[i], Z[i]); pvS.radius = r + d * PV.margin;
+      pvS.center.set(X[i], Y[i], Z[i]); pvS.radius = r + d * PV.marginAt;
       if (pvFr.intersectsSphere(pvS)) return true; PV.culled++; return false; };
     // the scenery row's reach (gfx_settings apply, through render_premises setPropK): Infinity = every row to propFar
     function setPropK(k) { const v = k > 0 ? k : Infinity; if (v !== PV.sizeK) { PV.sizeK = v; propDirty = true; lotDirty = true; } }
@@ -1040,8 +1040,12 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
         if (near[ci] && d < cf) cast = true;
       }
       // PROP-VIEW: the camera's frustum, read again when the eye moved PV.move m or turned PV.turn rad (then the props written again)
+      // (the margin widens with the turn since the last tick - rateK x it, at least PV.margin: a pan faster than the margin a frame, if this
+      // tick reads the camera a frame before it is drawn, still finds its rows written; it eases back over a few ticks)
       if (PV.on && o.camera) { const cam = o.camera(); if (cam) { pvCam = cam; cam.getWorldPosition(pvEye); cam.getWorldDirection(pvDir);
-        if (pvEye.distanceToSquared(pvLastE) > PV.move * PV.move || pvDir.angleTo(pvLastD) > PV.turn) { pvLastE.copy(pvEye); pvLastD.copy(pvDir);
+        const rt = pvPrevD.lengthSq() ? pvDir.angleTo(pvPrevD) : 0; pvPrevD.copy(pvDir); PV.marginNow = Math.max(PV.margin, PV.rateK * rt, PV.marginNow * 0.8);
+        // written again on a move, a turn, or the margin eased to half the one the rows were written with (a pan ended: the band narrows)
+        if (pvEye.distanceToSquared(pvLastE) > PV.move * PV.move || pvDir.angleTo(pvLastD) > PV.turn || PV.marginNow < 0.5 * PV.marginAt) { pvLastE.copy(pvEye); pvLastD.copy(pvDir);
           pvM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); pvFr.setFromProjectionMatrix(pvM); propDirty = true; lotDirty = true; } } }
       if (nearDirty) nearRebuild();
       // the props' and the lots' rewrite, timed together (PV.ms / bytes: one rewrite's main-thread ms and the instance bytes it flags for upload -
@@ -1055,7 +1059,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     // (out of tick: a closure in tick over its locals would make tick allocate its context on every call)
     let pvB = 0; const pvAdd64 = im => { pvB += im.count * 64; }, pvAdd96 = im => { pvB += im.count * 96; };
     function rewrite(pd, ld) {
-      PV.culled = 0; PV.rewrites++; const t1 = now();
+      PV.culled = 0; PV.rewrites++; PV.marginAt = PV.marginNow; const t1 = now();   // (marginAt: the margin these rows are written with)
       if (pd) propRebuild(); if (ld) lotRebuild();
       const dt = now() - t1; pvB = 0;
       if (pd) PT.each(pvAdd64); if (ld) { LT_MESH.each(pvAdd64); LT_OLD.each(pvAdd64); LT_GROUND.each(pvAdd96); }

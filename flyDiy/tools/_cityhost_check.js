@@ -325,7 +325,7 @@ for (const CT of Wd.cities) {
       for (let ci = 0; ci < city.cells.length; ci++) if (T3.propNear(ci)) { const c = city.cells[ci];
         for (let i = c.props[0]; i < c.props[0] + c.props[1]; i++) { if (T3.propHide[i]) continue; near++;
           const d = Math.hypot(PRr.x[i] - cp.x, PRr.y[i] - cp.y, PRr.z[i] - cp.z), r = radOf(PRr.key[i]);
-          sp.center.set(PRr.x[i], PRr.y[i], PRr.z[i]); sp.radius = r + d * PV.margin;
+          sp.center.set(PRr.x[i], PRr.y[i], PRr.z[i]); sp.radius = r + d * PV.marginAt;
           if (d < PV.keep || (d <= k * 2 * r && fr.intersectsSphere(sp))) want.add(i); } }
       const have = new Set(); for (const q of T3.props) if (q) for (let j = 0; j < q.n; j++) have.add(q.rows[j]);
       let extra = 0, miss = 0; for (const i of have) if (!want.has(i)) extra++; for (const i of want) if (!have.has(i)) miss++;
@@ -334,19 +334,22 @@ for (const CT of Wd.cities) {
       if (LRr && LRr.n) { for (let ci = 0; ci < city.cells.length; ci++) if (LTq.near(ci)) { const c = city.cells[ci];
           for (let i = c.lots[0]; i < c.lots[0] + c.lots[1]; i++) { if (LTq.hide[i] || !(LTq.isMesh[i] || LTq.isOld[i] || LTq.isGround[i])) continue; lnear++;
             const d = Math.hypot(LRr.x[i] - cp.x, LRr.y[i] - cp.y, LRr.z[i] - cp.z), r = LRr.len[i] + 1.5;
-            sp.center.set(LRr.x[i], LRr.y[i], LRr.z[i]); sp.radius = r + d * PV.margin;
+            sp.center.set(LRr.x[i], LRr.y[i], LRr.z[i]); sp.radius = r + d * PV.marginAt;
             if (d < PV.keep || (d <= k * 2 * r && fr.intersectsSphere(sp))) lw.add(i); } }
         for (const T of [LTq.mesh, LTq.old, LTq.ground]) for (const q of T.slots) if (q) for (let j = 0; j < q.n; j++) lh.add(q.rows[j]); }
       for (const i of lh) if (!lw.has(i)) extra++; for (const i of lw) if (!lh.has(i)) miss++;
       return { lab, near, want: want.size, have: have.size, lnear, lwant: lw.size, lhave: lh.size, extra, miss };
     };
-    look(0); T3.tick(e); const A = judge('toward', Infinity);
-    look(Math.PI); T3.tick(e); const B = judge('away', Infinity);
-    T3.setPropK(50); T3.tick(e); const Cq = judge('away, low', 50);
-    look(0); T3.tick(e); const D = judge('toward, low', 50);
-    T3.setPropK(Infinity); T3.tick(e); const E2 = judge('toward again', Infinity);
+    // (a look is a jump: the margin widens with the turn, then eases back over the ticks after it - the rows written again as it halves)
+    const ease = () => { for (let k = 0; k < 30; k++) T3.tick(e); };
+    look(0); ease(); const A = judge('toward', Infinity);
+    look(Math.PI); T3.tick(e); const wide = PV.marginAt; ease(); const B = judge('away', Infinity);
+    T3.setPropK(50); ease(); const Cq = judge('away, low', 50);
+    look(0); ease(); const D = judge('toward, low', 50);
+    T3.setPropK(Infinity); ease(); const E2 = judge('toward again', Infinity);
     const R = [A, B, Cq, D, E2], bad = R.filter(r => r.extra || r.miss);
     check(PV.on && A.near > 50 && !bad.length, 'F3 PROP-VIEW: the props and lots drawn are exactly the rule\'s from the camera (keep 60 m, the frustum + margin, the reach k x size)' + tag, R.map(r => r.lab + ' ' + r.have + '/' + r.want + ' of ' + r.near + ', lots ' + r.lhave + '/' + r.lwant + ' of ' + r.lnear + (r.extra || r.miss ? ' (+' + r.extra + ' -' + r.miss + ')' : '')).join(' | '));
+    check(wide > 1 && PV.marginAt < 0.25, 'F3 a jump of the view widens the margin (rateK x the turn) and it eases back to under 2 x margin' + tag, wide.toFixed(2) + ' -> ' + PV.marginAt.toFixed(3));
     check(B.have < A.have && D.have < A.have && E2.have === A.have, 'F3 looking away draws fewer than looking at the town, the low rung fewer, and the full reach comes back' + tag, A.have + ' / away ' + B.have + ' / low ' + D.have + ' / again ' + E2.have);
     say('F3 PROP-VIEW' + tag + ': ' + R.map(r => r.lab + ' ' + r.have + ' of ' + r.near + ' props, ' + r.lhave + ' of ' + r.lnear + ' lots').join(', ') + ' drawn (keep ' + PV.keep + ' m, margin ' + PV.margin + ', ' + PV.rewrites + ' writes)');
     T3.dispose();
