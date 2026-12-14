@@ -1,4 +1,4 @@
-a0-178 (A0 Assist): two sides, the given command each, run ALONE one after the other (20 s with no running node or chrome first; deform-ws333b-master held between its calls 4 and 5). run_gates built in each tree first (no --no-build, as given); nothing of it committed.
+a0-178 (A0 Assist): two sides, the given command each, run ALONE one after the other (20 s with no running node or chrome first; deform-ws333b-master stopped 10 min into its call 5, which is re-run whole after). run_gates built in each tree first (no --no-build, as given); nothing of it committed.
 side b: c4cde8908 (hotfix 178: rebuild for perf-lead-mirdots-1): cd flyDiy && node tools/run_gates.js --only=WORLDRENDER,MIRROWN,WATER,LAKEBED,REFLOCK,GFX,ROADLOD,LAZY,UISMOKE,BUILT,COMMITHYGIENE --jobs=1
 side m: 174fae882 (master, hotfix 177): the same without MIRROWN
 then FRAMECOST alone on each side: cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 --verbose (every row with its values: b_framecost.log, m_framecost.log)
