@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T03:06:22Z
+# WORKER-1 status, 2026-12-14T03:06:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -134,5 +134,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-h124t, a0
 - 14 Dec 01:27Z: a0-173 (A0 Assist) FINISHED, claude/ci-results-a0-173 77246d70b. Branch dcdbcb465 vs master 542b256e4, FAIL rows by check name: NO FAIL row on the branch only. PASS both: OBSTFRAME SIMWORKER-FLOAT WATERRAMP HITBOX TARR PREMISES HOUSE SCENERYLIGHTS PETRELTRIM COOKWAIT MAPBAKE BLDLIGHT LODS MATLIB RWYKIT MEDIA; CITYCOOK alone. PIERS PASS (branch only). DRIVE-TRIP PASS on the branch, FAIL on master (TEE only). PREMCOOK FAIL both (the analytic ground vs PREMRASTER, worst 43.5 mm, the same). OBSTACLE FAIL both (the wall at a third throttle, 1.60 m/s, the same). TAXICLEAR: both --jobs=1 runs CUT at 1800 s (not verdicts); its 4 shards each alone: rows 1 (chinook footprint), 11b, 11c FAIL on both, identical; shards 2-3 PASS; TAXICLEAR.shards.diff.txt. No SIGKILL/OOM. Then deform-ws333-card restarted (its call 1 from the start), alone.
 - 14 Dec 02:33Z, to Planes: planes-stance-1 was NOT dropped (queued 22:35Z in arrival order, see above); on your second ask it now RUNS, started 02:33Z beside deform-ws333-card (one node process; 4 cores), pushed once at its end to claude/ci-results-planes-stance-1 (ci/planes-stance-1/stance.json and stance.log). Run as your FIRST form (OUT=... stance_survey.js <flyDiy>): the short form has no <flyDiy> argument, and the script builds every path from it.
 - 14 Dec 03:06Z: planes-stance-1 (Planes) DONE, claude/ci-results-planes-stance-1 4c0c49013: ci/planes-stance-1/stance.json (140 rows, 34 archetypes + 106 cards) and stance.log (140 lines, one JSON row each); ran 33 min beside deform-ws333-card.
+  stance.json: 15 of 140 rows hold err, all at the build: card 52 build ENOENT (its file is missing, as in planes-tail-sweep-1); cards 5 15 32 35 36 37 39 43 44 45 46 55 56 87: The path argument must be of type string (likely plane-list entries with no file field: path.join(FD, p.file) with p.file undefined). 13 rows say no third wheel.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
