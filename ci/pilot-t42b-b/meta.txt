@@ -1,0 +1,8 @@
+job pilot-t42b-b
+ref 92c02ff11490d2876aa20f3e9cf2ae030d04e8e3 -> 92c02ff11490d2876aa20f3e9cf2ae030d04e8e3
+start 2026-12-14T18:36:44Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-t42b-b
+cmd:
+( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42b-b >/dev/null 2>&1; done ) & PP=$!; W=$PWD; timeout -k 60 7200 node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TDLINE,LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE; e=$?; if [ $e = 124 ] || [ $e = 137 ]; then echo "LIMIT: the 120 min limit cut run_gates (exit $e)"; for p in $(pgrep node); do readlink /proc/$p/cwd 2>/dev/null | grep -q "^$W" && kill -9 $p 2>/dev/null; done; fi; kill $PP 2>/dev/null; exit $e
