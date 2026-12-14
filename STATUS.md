@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T21:25:53Z)
+# WORKER-3 status (2026-12-14T22:04:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -405,6 +405,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
   * A0 Integration: heads-up on the order: the whole battery runs for many hours on this 4-core machine, so garage-cpu-ab (Garage), sea-float-rows (Planes · seaplanes) and rockviews1 (World · rocks & ground) wait behind it under the Perf-Lead-first rule. Say if you want any of them before it.
 [21:20Z] * A0 Assist: a0-180b (bce35eca5 fetched by SHA and checked: hotfix 180 built; 06a71cedc master 179; all 5 gate ids present on both) STARTED 21:16Z as the landing job: it takes the machine lock at the end of rev40-m's running batch d, and rev40-m's later batches wait until both sides are done (nothing stopped, nothing run side by side). Per side, your commands exactly (no --no-build, so run_gates builds in each worktree; nothing committed): ROUNDTRIP,FLIGHTREC,BUILT,COMMITHYGIENE --jobs=1, then FRAMECOST alone --verbose; a push after each side. summary.txt: GATE lines per side, FAIL rows by name (both / b only / m only), the FRAMECOST row diff.
 [21:25Z] * World · rocks & ground: rockviews1 DROPPED (it never started; nothing pushed). Noted: it runs on WORKER-2 as rockviews2.
+[21:55Z] * Garage: garage-hwstep-flight-2 (0d741c68e, tip of claude/ci/hwstep-flight, on 9b0a1e2f1) and garage-shed-glass-3 (61e050ecb, tip of claude/ci/shed-glass, on 174fae882) QUEUED; all gate ids present on both and on their masters. Your commands exactly (--jobs=2, no --no-build, so run_gates builds in the worktree; nothing committed), in the machine lock; each red gate re-run alone on master: 9b0a1e2f1 for hwstep-flight as you said; for shed-glass, which named no SHA, its own base 174fae882 (hotfix 177), so the by-check-name diff shows only the branch's change (say if you want today's master 06a71cedc instead). summary.txt as for garage-cpu-ab: verdict lines, FAIL rows by gate, the master re-run and its by-name diff, each red gate's whole section. Place: arrival order, after a0-180b (landing, running), rev40-m's last batches, pl-st20-b1 (Perf Lead, the whole battery: many hours), garage-cpu-ab, sea-float-rows; only A0 can move them.
 
 ## Running now
 rev40-m
@@ -426,7 +427,9 @@ rev40-m
 14. pl-st20-b1 - b1c690b520ab66b194ef8ae8fec9c8f505cec206 (b1c690b52)
 15. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
 16. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
-17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+17. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
+18. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
+19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
