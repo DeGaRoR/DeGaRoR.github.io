@@ -57,7 +57,8 @@ CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same o
 - pl-csh-m1 DONE 09:45Z (Perf Lead, 6e0c0643f): COMMITHYGIENE PASS; FRAMECOST FAIL (18) in 354.7 s: taxi tris.main (cub, cessna) and the garage boot counters (firstFrame / landing / restore); 09a7beae9
 QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built, master 1c521efd8 merged): run_gates --only=<57 gates>,STANCE --jobs=2 (run_gates builds)
   then planes-ws335-c-m (1c521efd8 master): the same 57 gates, no STANCE
-  then pl-mird-m2 (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master; the JOB's full SHA 1c521efd84a6... does not exist, its 9-char prefix names master)
+  (pl-mird-m2 DROPPED at Perf Lead's ask: wrong SHA)
+  then pl-mird-m3 (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
@@ -66,10 +67,12 @@ QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built,
 |---|---|---|
 | 1 | planes-ws335-c-m | 1c521efd8 |
 | 2 | pl-mird-m2 | 1c521efd8 |
+| 3 | pl-mird-m3 | 1c521efd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-mird-m2 | 11:08 | dropped |  |
 | pl-csh-m1 | 09:45 | end | COMMITHYGIENE PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 25262826 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) |
 | planes-ws332-shots | 09:13 | dropped |  |
 | deform-bundle-browser-master | 09:39 | end | CARDS PASS; DMGCERTCOST PASS; DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0); DMGGLASS PASS; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); GATE and FAIL lines, verbatim:; GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store; GATE DMGCERTCOST: PASS; GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, r |
