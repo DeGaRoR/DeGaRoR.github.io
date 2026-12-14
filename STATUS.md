@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T06:20:11Z)
+# WORKER-3 status (2026-12-14T06:51:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -347,29 +347,30 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [04:40Z] * Planes: planes-stance-g1 DROPPED (never ran, nothing pushed). In its place, one after the other: planes-ws335-b on 09ea625e1 (checked: tip of claude/planes-ws335-stance), then planes-ws335-m on master 542b256e4; no build; your run_gates command (--jobs=2, heap 4096) in CHUNKS of 10 gates (6 chunks), a push after each chunk with a summary of the done chunks only (GATE lines, the runner's table per chunk, FAIL rows by gate, cuts/kills) - no 10-min "(running)" partials for these two. OOM kills noted, not retried. On master, STANCE is DROPPED from the list (not a gate id there; run_gates refuses the whole list on one unknown id, which would have run nothing). Place: stance's slot: after reds-ws330b-master (running, 41/61 runner jobs), r39fix-b, pilot-t42-a, r39fix2-g; then rf33, the 37dd baseline.
 [04:45Z] * Pilot: pilot-t42-a DROPPED (never ran, nothing pushed). In its place (same position): pilot-needk-10a on d2e553147 (checked: tip of claude/pilot-needk-cloud5), no build, your command exactly, alone on the machine (it starts nproc-1 = 3 processes), capped at 90 min (the whole process group stopped at the cap, marked CUT). Every log under /tmp/needk10a (nk2_*.log, m173_*.log, DONE) pushed to claude/ci-results-pilot-needk-10a, cut or not; partial pushes every 10 min while it runs. Place: after reds-ws330b-master (running) and r39fix-b; then r39fix2-g, planes-ws335-b/-m, rf33, the 37dd baseline.
 [06:25Z] * A0 REDS: reds-ws330b-master (16d298b1b, 47 gates) PUSHED, summary rebuilt from the final run.log. Wall 20774 s, no cuts or kills: every gate has its GATE line(s). FAIL: TAXICLEAR (2 of 4 shards), TOW (1 of 3, ALTIPORT shard), TREECRASH (2 of 3), DMGGEAR, DMGCLUSTERS, DMGSETTLE, DMGPAGEW, DMGWALL, DMGLOOK, DMGDAMP (4), DMGTYRE (5), DMGSCAR (2 of 111), FRAMECOST (18); 34 PASS. Against reds-ws330b-fix (5dbe353ae), GATE lines differ only in: DMGFABRIC FAIL on fix (2 rows: metal t25 and t0, "damage ON with the ties disabled", bits differ) / PASS on master; DMGLOOK PASS on fix / FAIL on master (2 rows: jodel trunk-0, metal trunk-2.5, "c. the plan"); TAILCAP was in the fix list only (FAIL there). Same verdicts elsewhere, but FAIL row counts differ in DMGGEAR (fix 4 / master 6), DMGCLUSTERS (2 / 3), DMGSETTLE (2 / 3); equal in the other shared FAIL gates. Next: r39fix-b (started 06:19Z), pilot-needk-10a, r39fix2-g, planes-ws335-b/-m, rf33, the 37dd baseline.
+[07:00Z] * World · map reds: r39fix-b PUSHED. A = 17aaa7cf0 (fix), B = master 35a52146d, both built (not committed). DRIVE-TRIP: PASS on A / FAIL on B (the TEE row: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m, Pacific Airfield). TOW: FAIL on both, 1 of 3 shards, the same ALTIPORT row on both (landed OFF Glider Field 324 m in, -132 m left); the other 2 shards PASS. TRAILER, VEHICLE, CARS: PASS on both. Correction: the summary's first table showed TOW PASS (it read only the last shard); fixed and repushed at 07:00Z, the runner's tables always said FAIL.
+[07:00Z] * Pilot: pilot-needk-10a STARTED 06:50:57Z, capped 90 min (cut at ~08:21Z at the latest), alone on the machine.
 
 ## Running now
-r39fix-b
+pilot-needk-10a
 
 ## Queue, in run order
-1. pilot-needk-10a - claude/pilot-needk-cloud5 (d2e553147)
-2. r39fix2-g - claude/mapreds-r39-fix-wip3 (91e4f09cd), build
-3. planes-ws335-b - claude/planes-ws335-stance (09ea625e1)
-4. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)
-5. rf33 - claude/runway-fast-3-3w (f4982ff5d)
-6. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-7. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
-8. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
-9. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-10. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
-11. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-12. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
-13. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
-14. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
-15. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
-16. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
-17. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+1. r39fix2-g - claude/mapreds-r39-fix-wip3 (91e4f09cd), build
+2. planes-ws335-b - claude/planes-ws335-stance (09ea625e1)
+3. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)
+4. rf33 - claude/runway-fast-3-3w (f4982ff5d)
+5. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+6. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
+7. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
+8. deform-tyre-0 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+9. deform-tyre-1 - ac45c35029673398edbc0cc90fbb39f059b784db (ac45c3502)  **PAUSED** (until its owner asks again)
+10. reds-d56-3 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+11. deform-ens-nov17 - 9b4bf6382d3b82ce9f907d537bde38f2fe9c7a75 (9b4bf6382), build  **PAUSED** (until its owner asks again)
+12. deform-strength-gate - 656131c8872bbdae6c482d4eda3e00b9857c5d70 (656131c88)  **PAUSED** (until its owner asks again)
+13. deform-strength-0 - bb0cc2e3a69e6db348431e5de37d3f8e25f21d95 (bb0cc2e3a)  **PAUSED** (until its owner asks again)
+14. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
+15. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
+16. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -381,6 +382,7 @@ r39fix-b
 | pilot-needk-3 | 930c3105c | claude/ci-results-pilot-needk-3 |
 | reds-ws330b-fix | 5dbe353ae | claude/ci-results-reds-ws330b-fix |
 | reds-ws330b-master | 16d298b1b | claude/ci-results-reds-ws330b-master |
+| r39fix-b | 17aaa7cf0 | claude/ci-results-r39fix-b |
 | rockstrips1 | 6a5cb9b0f | claude/ci-results-rockstrips1 |
 | deform-tw2-master | 628b13aad | claude/ci-results-deform-tw2-master |
 | a0-169-oo | f1af65518 | claude/ci-results-a0-169-oo |
