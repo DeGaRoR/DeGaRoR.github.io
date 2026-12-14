@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-14 12:55Z
+# WORKER-2 status, 2026-12-14 13:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **planes-ws335-c-b**, started 10:12Z
-- **props1**, started 12:54Z
+- **props1**, started 12:54Z: PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):
+- **props2**, started 13:01Z: NOTE: props1 (526ce9bc7) had started when props2 arrived; per World's message props2's parts 2-4 are skipped. Run here: PART 1 (build) and PART 3b (the rewrite-cost probe, new in 056eee3ec).; PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -65,6 +66,7 @@ QUEUE ORDER (10:12Z): planes-ws335-c-b (Planes, 3a70c35f4 = WS-335 stance built,
 - town1 DONE 12:21Z (World): 9 cases + 8 compares on 1c521efd8, all exit 0, 0 OOM; tris.main 50.0M (A) vs 21.6M with townkit=0 (E); kitTown decoded but 0 plots/instances/lots in every case
 - town2 DONE 12:42Z (World, 174fae882): A metlakatla draws 1153.5/288, tris 46969824/10020988; E 1022/(no shadow pass), tris 18553346; whole .err with the WHAT tables
 BESIDE THE QUEUE: [running since 12:55Z] props1 (World, WS-301 PROP-VIEW): 526ce9bc7 built in wt-m5; gates CITYHOST,TOWNKIT,GFX,PREMISES,WORLDRENDER,BUILT; Metlakatla censuses 0/A/F/G + compares; default cub/cessna censuses vs master 174fae882 (wtfix); each step waits for <6.5 GB and for bump1's alone-gates
+BESIDE THE QUEUE: [running since 13:01Z] props2 (World, A0 priority before bump1): 056eee3ec built in wt-m133; props1 had started, so per World only PART 1 (build) + PART 3b (the PROPVIEW rewrite-cost probe census) run; props1 covers parts 2-4 on 526ce9bc7
   (planes-ws332-shots DROPPED 09:13Z at Planes' ask, never started)
 - deform-bundle-keys2 DONE 08:42Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed
 
