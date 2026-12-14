@@ -56,3 +56,60 @@ GFX PASS
 == master_UISMOKE.log
 UISMOKE FAIL  GATE UISMOKE: FAIL
     GATE UISMOKE: FAIL
+
+GATE lines (CMD 1):
+  GATE UISMOKE: FAIL
+  GATE BOOT: PASS
+  GATE GFX: FAIL
+  GATE FRAMECOST: FAIL (18)
+  GATE BUILD: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE BUILT: PASS
+every FAIL line with its check name (gate: line):
+  GFX:   FAIL ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  FRAMECOST:   FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FRAMECOST:   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FRAMECOST:   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FRAMECOST:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FRAMECOST:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FRAMECOST:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FRAMECOST:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FRAMECOST:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FRAMECOST:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FRAMECOST:   FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FRAMECOST:   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FRAMECOST:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FRAMECOST:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FRAMECOST:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FRAMECOST:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FRAMECOST:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FRAMECOST:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FRAMECOST:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+master re-run (174fae882, the branch base):
+  MASTER-RERUN red in CMD 1: FRAMECOST GFX UISMOKE -> each alone on master 174fae882
+  MASTER-RERUN FRAMECOST: GATE FRAMECOST: FAIL (18) (===== EXIT 1) -> master_FRAMECOST.log
+  MASTER-RERUN GFX: GATE GFX: PASS (===== EXIT 0) -> master_GFX.log
+  MASTER-RERUN UISMOKE: GATE UISMOKE: FAIL (===== EXIT 1) -> master_UISMOKE.log
+  master_FRAMECOST.log FAIL lines:
+    FRAMECOST:   FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FRAMECOST:   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FRAMECOST:   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FRAMECOST:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FRAMECOST:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FRAMECOST:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FRAMECOST:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FRAMECOST:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FRAMECOST:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FRAMECOST:   FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FRAMECOST:   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FRAMECOST:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FRAMECOST:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FRAMECOST:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FRAMECOST:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FRAMECOST:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FRAMECOST:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FRAMECOST:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  master_GFX.log FAIL lines:
+  master_UISMOKE.log FAIL lines:
+  (worker-2: the part above is written after the run; the queue's own summary step failed on a quoting slip of mine, an apostrophe, and wrote nothing)
