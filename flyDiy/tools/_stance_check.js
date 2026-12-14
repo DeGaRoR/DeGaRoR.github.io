@@ -20,7 +20,7 @@
 // to players, listed only. A plane-list row that is legacy, archive, or has no file on disk (deleted, gen, shape rows, a
 // draft riding a branch) is skipped, as _livery_frame_check.js does. PIN: a card that fails today, by name, with its owner; a pinned card that passes FAILS
 // (drop the pin with the fix). The cards that inherit the layout's default s1Z are LISTED (A0: who else is close).
-// Pins: card 24 and card 104 are the USER's own planes (A0 asks the user), card 58 a WIP. ~5-10 min. node tools/_stance_check.js
+// Pins: card 24 is the USER's own plane (A0 asks the user), card 58 a WIP. BY DESIGN: card 104, the user's Lazair, rests on its tail (USER 14 Dec). ~5-10 min. node tools/_stance_check.js
 'use strict';
 const fs = require('fs'), path = require('path');
 const L = require('./_treecrash_lib.js'), C = L.core(), LB = require('./_load_build.js'), DS = require('./_cage_design.js');
@@ -30,7 +30,12 @@ const TAIL = [12, 45], TAIL_NOTE = [15, 25], TRIKE = 0.05, TRIKE_NOTE = 0.20, DP
 const PIN = {
   card24: 'WIP, the user\'s own export ("no work on it"): its mains 58 deg ahead, the tail will not lift - USER\'s call (A0 asks)',
   card58: 'WIP, the drafting table\'s PC-6 on Wiplines (* Planes, REAL-FIGURES pending): 4 % on the nose, rests 13.5 deg off its stance - WS-335',
-  card104: 'the user\'s own Lazair: the CG behind the mains, it sits on its tail - USER\'s call (A0 asks), its spec never touched',
+};
+// BY DESIGN: a card whose real stance is not the hazard the bands look for - the owner's word, not a fault. It passes while it
+// rests as stated and FAILS if it ever stands otherwise (the word no longer matches the build: ask its owner). Never a spec
+// changed: the user's own planes are theirs
+const BY_DESIGN = {
+  card104: 'the user\'s own Lazair - USER 14 Dec: "leave it flagged for now. Its real stance is lying on its tail." (via A0); its spec never touched',
 };
 const PL = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
 const CARDS = [];
@@ -80,12 +85,13 @@ for (const cd of CARDS) {
     restOk = Math.abs(p1 - p0) <= DPITCH;
     rest = '; at rest ' + p0.toFixed(1) + ' -> ' + p1.toFixed(1) + ' deg';
   } catch (e) { restOk = false; rest = '; the rest threw: ' + e.message.slice(0, 60); }
-  const ok = geoOk && restOk, pin = PIN[cd.id];
+  const ok = geoOk && restOk, pin = PIN[cd.id], byd = BY_DESIGN[cd.id];
   if (cd.dflt) dflt.push(cd.id + (ok ? '' : ' (FAILS)'));
   const msg = geo + rest + (cd.dflt ? '; the layout\'s DEFAULT s1Z' : '');
   if (cd.shut) { row(null, cd.id, 'not open to players (' + cd.shut + '): ' + (ok ? 'stands' : 'would FAIL') + ' - ' + msg); continue; }
   n++;
-  if (pin) row(!ok, cd.id, msg + (ok ? '; PINNED (' + pin + ') but it stands now: drop the pin' : '; pinned: ' + pin));
+  if (byd) row(!ok, cd.id, msg + (ok ? '; BY DESIGN it rests on its tail (' + byd + ') but it stands on its wheels now: ask its owner' : '; real stance by design, flagged, not a fault: ' + byd));
+  else if (pin) row(!ok, cd.id, msg + (ok ? '; PINNED (' + pin + ') but it stands now: drop the pin' : '; pinned: ' + pin));
   else row(ok, cd.id, msg);
 }
 console.log('  the layout\'s default s1Z (archetypes that never set their mains station): ' + (dflt.length ? dflt.join(', ') : 'none'));
