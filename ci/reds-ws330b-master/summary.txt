@@ -1,1149 +1,146 @@
-##### cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=FLIGHTEVIDENCE,LOADS,LOAD,GENPAIRS,CERTGATES,CREWLOAD,TREECRASH,DMGUPLOAD,DMGMEMBERS,DMGCERT,DMGGEAR,DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGCRASHUI,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK,DMGHEAL,DMGDAMP,DMGHULL,DMGPLOUGH,DMGTYRE,DMGFLOATTO,DMGFABRIC,DMGCOMPOSITE,DMGSCAR,DMGOCCUPANT,DMGSCUFF,DMGPOD,PILOT,PILOTCANFLY,PILOTS,TAXICLEAR,GLIDE,TOW,FRAMECOST
-[run_gates] 0/61 jobs done · running DMGGEAR 30 s
-[run_gates] 0/61 jobs done · running DMGGEAR 60 s
-[run_gates] 0/61 jobs done · running DMGGEAR 90 s
-[run_gates] 0/61 jobs done · running DMGGEAR 120 s
-[run_gates] 0/61 jobs done · running DMGGEAR 150 s
-[run_gates] 0/61 jobs done · running DMGGEAR 180 s
-[run_gates] 0/61 jobs done · running DMGGEAR 210 s
-[run_gates] 0/61 jobs done · running DMGGEAR 240 s
-[run_gates] 0/61 jobs done · running DMGGEAR 270 s
-[run_gates] 0/61 jobs done · running DMGGEAR 300 s
-[run_gates] 0/61 jobs done · running DMGGEAR 330 s
-[run_gates] 0/61 jobs done · running DMGGEAR 360 s
-[run_gates] 0/61 jobs done · running DMGGEAR 390 s
-[run_gates] 0/61 jobs done · running DMGGEAR 420 s
-[run_gates] 0/61 jobs done · running DMGGEAR 450 s
-[run_gates] 0/61 jobs done · running DMGGEAR 480 s
-[run_gates] 0/61 jobs done · running DMGGEAR 510 s
-[run_gates] 0/61 jobs done · running DMGGEAR 541 s
-[run_gates] 0/61 jobs done · running DMGGEAR 571 s
-[run_gates] 0/61 jobs done · running DMGGEAR 601 s
-[run_gates] 0/61 jobs done · running DMGGEAR 631 s
-[run_gates] 0/61 jobs done · running DMGGEAR 661 s
-[run_gates] 0/61 jobs done · running DMGGEAR 691 s
-[run_gates] 0/61 jobs done · running DMGGEAR 721 s
-[run_gates] 0/61 jobs done · running DMGGEAR 751 s
-[run_gates] 0/61 jobs done · running DMGGEAR 781 s
-[run_gates] 0/61 jobs done · running DMGGEAR 811 s
-[run_gates] 0/61 jobs done · running DMGGEAR 841 s
-[run_gates] 0/61 jobs done · running DMGGEAR 871 s
-[run_gates] 0/61 jobs done · running DMGGEAR 901 s
-[run_gates] 0/61 jobs done · running DMGGEAR 931 s
-[run_gates] 0/61 jobs done · running DMGGEAR 961 s
-[run_gates] 0/61 jobs done · running DMGGEAR 991 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1021 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1051 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1081 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1111 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1141 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1171 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1201 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1231 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1261 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1291 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1321 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1351 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1381 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1411 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1441 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1471 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1501 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1531 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1561 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1592 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1622 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1652 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1682 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1712 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1742 s
-[run_gates] 0/61 jobs done · running DMGGEAR 1772 s
-[run_gates] 1/61 jobs done · running DMGHULL 12 s
-[run_gates] 1/61 jobs done · running DMGHULL 42 s
-[run_gates] 1/61 jobs done · running DMGHULL 73 s
-[run_gates] 1/61 jobs done · running DMGHULL 103 s
-[run_gates] 1/61 jobs done · running DMGHULL 133 s
-[run_gates] 1/61 jobs done · running DMGHULL 163 s
-[run_gates] 1/61 jobs done · running DMGHULL 193 s
-[run_gates] 1/61 jobs done · running DMGHULL 223 s
-[run_gates] 1/61 jobs done · running DMGHULL 253 s
-[run_gates] 1/61 jobs done · running DMGHULL 283 s
-[run_gates] 2/61 jobs done · running DMGWIND 6 s
-[run_gates] 2/61 jobs done · running DMGWIND 36 s
-[run_gates] 2/61 jobs done · running DMGWIND 66 s
-[run_gates] 2/61 jobs done · running DMGWIND 97 s
-[run_gates] 2/61 jobs done · running DMGWIND 127 s
-[run_gates] 2/61 jobs done · running DMGWIND 157 s
-[run_gates] 2/61 jobs done · running DMGWIND 187 s
-[run_gates] 2/61 jobs done · running DMGWIND 217 s
-[run_gates] 2/61 jobs done · running DMGWIND 247 s
-[run_gates] 2/61 jobs done · running DMGWIND 277 s
-[run_gates] 2/61 jobs done · running DMGWIND 307 s
-[run_gates] 2/61 jobs done · running DMGWIND 337 s
-[run_gates] 2/61 jobs done · running DMGWIND 367 s
-[run_gates] 2/61 jobs done · running DMGWIND 397 s
-[run_gates] 2/61 jobs done · running DMGWIND 427 s
-[run_gates] 2/61 jobs done · running DMGWIND 457 s
-[run_gates] 2/61 jobs done · running DMGWIND 487 s
-[run_gates] 2/61 jobs done · running DMGWIND 517 s
-[run_gates] 2/61 jobs done · running DMGWIND 547 s
-[run_gates] 2/61 jobs done · running DMGWIND 577 s
-[run_gates] 2/61 jobs done · running DMGWIND 607 s
-[run_gates] 2/61 jobs done · running DMGWIND 637 s
-[run_gates] 2/61 jobs done · running DMGWIND 667 s
-[run_gates] 2/61 jobs done · running DMGWIND 697 s
-[run_gates] 2/61 jobs done · running DMGWIND 727 s
-[run_gates] 2/61 jobs done · running DMGWIND 757 s
-[run_gates] 2/61 jobs done · running DMGWIND 787 s
-[run_gates] 2/61 jobs done · running DMGWIND 817 s
-[run_gates] 2/61 jobs done · running DMGWIND 847 s
-[run_gates] 2/61 jobs done · running DMGWIND 877 s
-[run_gates] 2/61 jobs done · running DMGWIND 907 s
-[run_gates] 3/61 jobs done · running DMGNOSE 13 s
-[run_gates] 3/61 jobs done · running DMGNOSE 43 s
-[run_gates] 3/61 jobs done · running DMGNOSE 73 s
-[run_gates] 3/61 jobs done · running DMGNOSE 103 s
-[run_gates] 3/61 jobs done · running DMGNOSE 133 s
-[run_gates] 3/61 jobs done · running DMGNOSE 163 s
-[run_gates] 3/61 jobs done · running DMGNOSE 193 s
-[run_gates] 3/61 jobs done · running DMGNOSE 223 s
-[run_gates] 3/61 jobs done · running DMGNOSE 253 s
-[run_gates] 3/61 jobs done · running DMGNOSE 283 s
-[run_gates] 3/61 jobs done · running DMGNOSE 313 s
-[run_gates] 3/61 jobs done · running DMGNOSE 343 s
-[run_gates] 3/61 jobs done · running DMGNOSE 373 s
-[run_gates] 3/61 jobs done · running DMGNOSE 403 s
-[run_gates] 3/61 jobs done · running DMGNOSE 433 s
-[run_gates] 3/61 jobs done · running DMGNOSE 463 s
-[run_gates] 3/61 jobs done · running DMGNOSE 493 s
-[run_gates] 3/61 jobs done · running DMGNOSE 523 s
-[run_gates] 3/61 jobs done · running DMGNOSE 553 s
-[run_gates] 3/61 jobs done · running DMGNOSE 583 s
-[run_gates] 3/61 jobs done · running DMGNOSE 613 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 0 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 30 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 60 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 90 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 120 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 150 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 181 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 211 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 241 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 271 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 301 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 331 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 361 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 391 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 421 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 451 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 481 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 511 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 541 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 571 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 601 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 631 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 661 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 691 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 721 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 751 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 781 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 811 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 841 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 871 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 901 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 931 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 961 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 991 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1021 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1051 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1081 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1111 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1141 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1171 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1201 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1232 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1262 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1292 s
-[run_gates] 4/61 jobs done · running DMGDRIVE 1322 s
-[run_gates] 5/61 jobs done · running DMGWALL 13 s
-[run_gates] 5/61 jobs done · running DMGWALL 43 s
-[run_gates] 5/61 jobs done · running DMGWALL 73 s
-[run_gates] 5/61 jobs done · running DMGWALL 103 s
-[run_gates] 5/61 jobs done · running DMGWALL 133 s
-[run_gates] 5/61 jobs done · running DMGWALL 163 s
-[run_gates] 5/61 jobs done · running DMGWALL 193 s
-[run_gates] 5/61 jobs done · running DMGWALL 223 s
-[run_gates] 5/61 jobs done · running DMGWALL 253 s
-[run_gates] 5/61 jobs done · running DMGWALL 283 s
-[run_gates] 5/61 jobs done · running DMGWALL 313 s
-[run_gates] 5/61 jobs done · running DMGWALL 343 s
-[run_gates] 5/61 jobs done · running DMGWALL 374 s
-[run_gates] 5/61 jobs done · running DMGWALL 404 s
-[run_gates] 5/61 jobs done · running DMGWALL 434 s
-[run_gates] 5/61 jobs done · running DMGWALL 464 s
-[run_gates] 5/61 jobs done · running DMGWALL 494 s
-[run_gates] 5/61 jobs done · running DMGWALL 524 s
-[run_gates] 5/61 jobs done · running DMGWALL 554 s
-[run_gates] 5/61 jobs done · running DMGWALL 584 s
-[run_gates] 6/61 jobs done · running DMGSCAR 19 s
-[run_gates] 6/61 jobs done · running DMGSCAR 49 s
-[run_gates] 6/61 jobs done · running DMGSCAR 79 s
-[run_gates] 6/61 jobs done · running DMGSCAR 109 s
-[run_gates] 6/61 jobs done · running DMGSCAR 139 s
-[run_gates] 6/61 jobs done · running DMGSCAR 169 s
-[run_gates] 6/61 jobs done · running DMGSCAR 199 s
-[run_gates] 6/61 jobs done · running DMGSCAR 229 s
-[run_gates] 6/61 jobs done · running DMGSCAR 259 s
-[run_gates] 6/61 jobs done · running DMGSCAR 289 s
-[run_gates] 6/61 jobs done · running DMGSCAR 319 s
-[run_gates] 6/61 jobs done · running DMGSCAR 349 s
-[run_gates] 6/61 jobs done · running DMGSCAR 379 s
-[run_gates] 6/61 jobs done · running DMGSCAR 409 s
-[run_gates] 6/61 jobs done · running DMGSCAR 439 s
-[run_gates] 6/61 jobs done · running DMGSCAR 469 s
-[run_gates] 6/61 jobs done · running DMGSCAR 499 s
-[run_gates] 6/61 jobs done · running DMGSCAR 530 s
-[run_gates] 6/61 jobs done · running DMGSCAR 560 s
-[run_gates] 6/61 jobs done · running DMGSCAR 590 s
-[run_gates] 6/61 jobs done · running DMGSCAR 620 s
-[run_gates] 6/61 jobs done · running DMGSCAR 650 s
-[run_gates] 6/61 jobs done · running DMGSCAR 680 s
-[run_gates] 6/61 jobs done · running DMGSCAR 710 s
-[run_gates] 6/61 jobs done · running DMGSCAR 740 s
-[run_gates] 6/61 jobs done · running DMGSCAR 770 s
-[run_gates] 6/61 jobs done · running DMGSCAR 800 s
-[run_gates] 6/61 jobs done · running DMGSCAR 830 s
-[run_gates] 6/61 jobs done · running DMGSCAR 860 s
-[run_gates] 6/61 jobs done · running DMGSCAR 890 s
-[run_gates] 6/61 jobs done · running DMGSCAR 920 s
-[run_gates] 6/61 jobs done · running DMGSCAR 950 s
-[run_gates] 6/61 jobs done · running DMGSCAR 980 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 23 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 53 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 83 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 113 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 143 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 173 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 203 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 233 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 263 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 293 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 323 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 354 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 384 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 414 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 444 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 474 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 504 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 534 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 564 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 594 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 624 s
-[run_gates] 7/61 jobs done · running DMGCLUSTERS 654 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 24 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 54 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 84 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 114 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 144 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 174 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 204 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 234 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 264 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 294 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 324 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 354 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 384 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 414 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 444 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 474 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 504 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 534 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 565 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 595 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 625 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 655 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 685 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 715 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 745 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 775 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 805 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 835 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 865 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 895 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 925 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 955 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 985 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1015 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1045 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1075 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1105 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1135 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1165 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1195 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1225 s
-[run_gates] 8/61 jobs done · running DMGCRASHUI 1255 s
-[run_gates] 9/61 jobs done · running DMGLOOK 25 s
-[run_gates] 10/61 jobs done · running DMGPLOUGH 2 s
-[run_gates] 10/61 jobs done · running DMGPLOUGH 32 s
-[run_gates] 10/61 jobs done · running DMGPLOUGH 62 s
-[run_gates] 10/61 jobs done · running DMGPLOUGH 92 s
-[run_gates] 10/61 jobs done · running DMGPLOUGH 122 s
-[run_gates] 10/61 jobs done · running DMGPLOUGH 152 s
-[run_gates] 10/61 jobs done · running DMGPLOUGH 182 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 17 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 47 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 77 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 107 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 137 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 167 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 197 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 227 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 257 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 287 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 317 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 347 s
-[run_gates] 11/61 jobs done · running DMGOCCUPANT 377 s
-[run_gates] 12/61 jobs done · running TOW/0 14 s, TOW/1 14 s
-[run_gates] 12/61 jobs done · running TOW/0 44 s, TOW/1 44 s
-[run_gates] 12/61 jobs done · running TOW/0 74 s, TOW/1 74 s
-[run_gates] 12/61 jobs done · running TOW/0 104 s, TOW/1 104 s
-[run_gates] 12/61 jobs done · running TOW/0 134 s, TOW/1 134 s
-[run_gates] 12/61 jobs done · running TOW/0 164 s, TOW/1 164 s
-[run_gates] 12/61 jobs done · running TOW/0 194 s, TOW/1 194 s
-[run_gates] 12/61 jobs done · running TOW/0 224 s, TOW/1 224 s
-[run_gates] 12/61 jobs done · running TOW/0 254 s, TOW/1 254 s
-[run_gates] 12/61 jobs done · running TOW/0 285 s, TOW/1 285 s
-[run_gates] 12/61 jobs done · running TOW/0 315 s, TOW/1 315 s
-[run_gates] 12/61 jobs done · running TOW/0 345 s, TOW/1 345 s
-[run_gates] 13/61 jobs done · running TOW/0 375 s, TOW/2 13 s
-[run_gates] 13/61 jobs done · running TOW/0 405 s, TOW/2 43 s
-[run_gates] 13/61 jobs done · running TOW/0 435 s, TOW/2 73 s
-[run_gates] 13/61 jobs done · running TOW/0 465 s, TOW/2 103 s
-[run_gates] 13/61 jobs done · running TOW/0 495 s, TOW/2 133 s
-[run_gates] 14/61 jobs done · running TOW/2 163 s, PILOT/0 1 s
-[run_gates] 14/61 jobs done · running TOW/2 193 s, PILOT/0 31 s
-[run_gates] 14/61 jobs done · running TOW/2 223 s, PILOT/0 61 s
-[run_gates] 14/61 jobs done · running TOW/2 253 s, PILOT/0 91 s
-[run_gates] 14/61 jobs done · running TOW/2 283 s, PILOT/0 121 s
-[run_gates] 14/61 jobs done · running TOW/2 313 s, PILOT/0 151 s
-[run_gates] 14/61 jobs done · running TOW/2 343 s, PILOT/0 181 s
-[run_gates] 14/61 jobs done · running TOW/2 373 s, PILOT/0 211 s
-[run_gates] 14/61 jobs done · running TOW/2 403 s, PILOT/0 241 s
-[run_gates] 14/61 jobs done · running TOW/2 433 s, PILOT/0 271 s
-[run_gates] 14/61 jobs done · running TOW/2 463 s, PILOT/0 301 s
-[run_gates] 14/61 jobs done · running TOW/2 493 s, PILOT/0 331 s
-[run_gates] 14/61 jobs done · running TOW/2 523 s, PILOT/0 361 s
-[run_gates] 15/61 jobs done · running PILOT/0 391 s, PILOT/1 16 s
-[run_gates] 16/61 jobs done · running PILOT/1 46 s, PILOT/2 21 s
-[run_gates] 16/61 jobs done · running PILOT/1 76 s, PILOT/2 51 s
-[run_gates] 16/61 jobs done · running PILOT/1 106 s, PILOT/2 81 s
-[run_gates] 16/61 jobs done · running PILOT/1 136 s, PILOT/2 111 s
-[run_gates] 16/61 jobs done · running PILOT/1 166 s, PILOT/2 141 s
-[run_gates] 16/61 jobs done · running PILOT/1 196 s, PILOT/2 171 s
-[run_gates] 16/61 jobs done · running PILOT/1 226 s, PILOT/2 201 s
-[run_gates] 16/61 jobs done · running PILOT/1 256 s, PILOT/2 231 s
-[run_gates] 16/61 jobs done · running PILOT/1 286 s, PILOT/2 262 s
-[run_gates] 16/61 jobs done · running PILOT/1 316 s, PILOT/2 292 s
-[run_gates] 17/61 jobs done · running PILOT/2 322 s, DMGNOSEOVER 20 s
-[run_gates] 17/61 jobs done · running PILOT/2 352 s, DMGNOSEOVER 50 s
-[run_gates] 17/61 jobs done · running PILOT/2 382 s, DMGNOSEOVER 80 s
-[run_gates] 18/61 jobs done · running PILOT/2 412 s, DMGINST 27 s
-[run_gates] 19/61 jobs done · running DMGINST 57 s, GLIDE/0 17 s
-[run_gates] 19/61 jobs done · running DMGINST 87 s, GLIDE/0 47 s
-[run_gates] 19/61 jobs done · running DMGINST 117 s, GLIDE/0 77 s
-[run_gates] 19/61 jobs done · running DMGINST 147 s, GLIDE/0 107 s
-[run_gates] 19/61 jobs done · running DMGINST 177 s, GLIDE/0 137 s
-[run_gates] 19/61 jobs done · running DMGINST 207 s, GLIDE/0 167 s
-[run_gates] 20/61 jobs done · running DMGINST 237 s, GLIDE/1 10 s
-[run_gates] 20/61 jobs done · running DMGINST 267 s, GLIDE/1 40 s
-[run_gates] 21/61 jobs done · running GLIDE/1 70 s, GLIDE/2 13 s
-[run_gates] 21/61 jobs done · running GLIDE/1 100 s, GLIDE/2 43 s
-[run_gates] 21/61 jobs done · running GLIDE/1 130 s, GLIDE/2 73 s
-[run_gates] 21/61 jobs done · running GLIDE/1 160 s, GLIDE/2 103 s
-[run_gates] 21/61 jobs done · running GLIDE/1 190 s, GLIDE/2 133 s
-[run_gates] 21/61 jobs done · running GLIDE/1 220 s, GLIDE/2 163 s
-[run_gates] 21/61 jobs done · running GLIDE/1 250 s, GLIDE/2 193 s
-[run_gates] 21/61 jobs done · running GLIDE/1 280 s, GLIDE/2 223 s
-[run_gates] 21/61 jobs done · running GLIDE/1 310 s, GLIDE/2 253 s
-[run_gates] 21/61 jobs done · running GLIDE/1 340 s, GLIDE/2 283 s
-[run_gates] 22/61 jobs done · running GLIDE/1 370 s, GLIDE/3 23 s
-[run_gates] 22/61 jobs done · running GLIDE/1 400 s, GLIDE/3 53 s
-[run_gates] 22/61 jobs done · running GLIDE/1 430 s, GLIDE/3 83 s
-[run_gates] 22/61 jobs done · running GLIDE/1 460 s, GLIDE/3 113 s
-[run_gates] 23/61 jobs done · running GLIDE/3 143 s, DMGDAMP 10 s
-[run_gates] 24/61 jobs done · running DMGDAMP 40 s, LOAD 20 s
-[run_gates] 24/61 jobs done · running DMGDAMP 70 s, LOAD 50 s
-[run_gates] 24/61 jobs done · running DMGDAMP 100 s, LOAD 80 s
-[run_gates] 24/61 jobs done · running DMGDAMP 130 s, LOAD 110 s
-[run_gates] 24/61 jobs done · running DMGDAMP 160 s, LOAD 140 s
-[run_gates] 24/61 jobs done · running DMGDAMP 190 s, LOAD 170 s
-[run_gates] 24/61 jobs done · running DMGDAMP 220 s, LOAD 200 s
-[run_gates] 24/61 jobs done · running DMGDAMP 250 s, LOAD 230 s
-[run_gates] 25/61 jobs done · running LOAD 260 s, CERTGATES 14 s
-[run_gates] 26/61 jobs done · running LOAD 290 s, TAXICLEAR/0 22 s
-[run_gates] 26/61 jobs done · running LOAD 320 s, TAXICLEAR/0 52 s
-[run_gates] 26/61 jobs done · running LOAD 350 s, TAXICLEAR/0 82 s
-[run_gates] 26/61 jobs done · running LOAD 380 s, TAXICLEAR/0 112 s
-[run_gates] 26/61 jobs done · running LOAD 410 s, TAXICLEAR/0 142 s
-[run_gates] 26/61 jobs done · running LOAD 440 s, TAXICLEAR/0 172 s
-[run_gates] 26/61 jobs done · running LOAD 470 s, TAXICLEAR/0 202 s
-[run_gates] 26/61 jobs done · running LOAD 500 s, TAXICLEAR/0 232 s
-[run_gates] 26/61 jobs done · running LOAD 530 s, TAXICLEAR/0 262 s
-[run_gates] 26/61 jobs done · running LOAD 560 s, TAXICLEAR/0 292 s
-[run_gates] 27/61 jobs done · running TAXICLEAR/0 322 s, TAXICLEAR/1 29 s
-[run_gates] 27/61 jobs done · running TAXICLEAR/0 352 s, TAXICLEAR/1 59 s
-[run_gates] 27/61 jobs done · running TAXICLEAR/0 382 s, TAXICLEAR/1 89 s
-[run_gates] 27/61 jobs done · running TAXICLEAR/0 412 s, TAXICLEAR/1 119 s
-[run_gates] 27/61 jobs done · running TAXICLEAR/0 442 s, TAXICLEAR/1 149 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 472 s, TAXICLEAR/2 24 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 502 s, TAXICLEAR/2 54 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 532 s, TAXICLEAR/2 84 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 562 s, TAXICLEAR/2 114 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 592 s, TAXICLEAR/2 144 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 622 s, TAXICLEAR/2 174 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 652 s, TAXICLEAR/2 204 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 682 s, TAXICLEAR/2 234 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 712 s, TAXICLEAR/2 264 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 742 s, TAXICLEAR/2 295 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 772 s, TAXICLEAR/2 325 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 803 s, TAXICLEAR/2 355 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 833 s, TAXICLEAR/2 385 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 863 s, TAXICLEAR/2 415 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 893 s, TAXICLEAR/2 445 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 923 s, TAXICLEAR/2 475 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 953 s, TAXICLEAR/2 505 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 983 s, TAXICLEAR/2 535 s
-[run_gates] 28/61 jobs done · running TAXICLEAR/0 1013 s, TAXICLEAR/2 565 s
-[run_gates] 29/61 jobs done · running TAXICLEAR/0 1043 s, TAXICLEAR/3 23 s
-[run_gates] 29/61 jobs done · running TAXICLEAR/0 1073 s, TAXICLEAR/3 53 s
-[run_gates] 30/61 jobs done · running TAXICLEAR/0 1103 s, CREWLOAD 10 s
-=== FLIGHTEVIDENCE ===
+reds-ws330b-master on 16d298b1b, no build (committed). Command: run_gates --no-build --jobs=2 --verbose --only=<the list below>, inside the machine lock. Verdicts from GATE lines only; a cut (ETIMEDOUT / exit null) is NO VERDICT.
+list: FLIGHTEVIDENCE,LOADS,LOAD,GENPAIRS,CERTGATES,CREWLOAD,TREECRASH,DMGUPLOAD,DMGMEMBERS,DMGCERT,DMGGEAR,DMGWIND,DMGNOSE,DMGFALL,DMGCLUSTERS,DMGINST,DMGFPS,DMGINTEGRITY,DMGSKIN,DMGCRASHUI,DMGSETTLE,DMGDRIVE,DMGNOSEOVER,DMGSKINGPU,DMGPAGEW,DMGWRECK,DMGWALL,DMGLOOK,DMGHEAL,DMGDAMP,DMGHULL,DMGPLOUGH,DMGTYRE,DMGFLOATTO,DMGFABRIC,DMGCOMPOSITE,DMGSCAR,DMGOCCUPANT,DMGSCUFF,DMGPOD,PILOT,PILOTCANFLY,PILOTS,TAXICLEAR,GLIDE,TOW,FRAMECOST
+
+GATE lines (main run):
 GATE FLIGHTEVIDENCE: PASS
-=== PILOT ===
---- shard 0/3 (399.9 s) ---
--- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
-   8s rejected-takeoff — not accelerating (0.00 m/s^2 at V=0.2) — thrust is going nowhere
-  ok     heavy: no NaN
-  ok     heavy: the takeoff is REJECTED
-  ok     heavy: rejected and stopped inside 60 s
-  ok     heavy: never airborne (agl max 0.0 m)
-  ok     heavy: the verdict says why, on the record
--- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
-   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
-  ok     stance: the airframe was pitched onto its third wheel
-  ok     stance: the short leg keeps its direction
-  ok     stance: the short leg stays under a fifth of strain
-  ok     stance: the level drop is worse than the stance on the same build
--- HOVER: rotax582 + 360 kg cargo --
-   (flown in another shard)
--- CARD: the stock build, asked for 70 m and 25 m/s --
-   (flown in another shard)
--- FAST: the stock build, asked for 50 m/s it does not have --
-   148.6s cant-hold-speed — full throttle holds 147 of the 180 km/h asked
-  ok     fast: the pilot still completes, flying what it CAN
-  ok     fast: an impossible speed ask is SAID, not silently missed
-  ok     fast: the flown speed is the aeroplane's truth (41.2 m/s of 50 asked)
--- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
-   (flown in another shard)
--- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
-   (flown in another shard)
--- TRIKE: the stock build on a nosewheel --
-   lift-off run 143 m of a 151 m sheet
-  ok     trike: the tricycle completes its circuit
-  ok     trike: lifts off inside 1.5x the sheet run (143 of 151 m)
-  ok     trike: a landing, not an arrival (0.59 m/s)
--- TRIKE-XWIND: the user's pusher across 2 m/s --
-   (flown in another shard)
--- FLAPS + STATUS: the ultralight fixture from the stand --
-   (flown in another shard)
--- BOX: the modes as a device, over the pilot and over a hand --
-   alt 0.7 m, hdg 0.0 deg, ias 0.1 m/s, vs 0.03 m/s | hand da 0.05, alt 4.8 m | nav xtk 2 m, 2017 m nearer | completed at 559 s
-  ok     box: no NaN
-  ok     box: the phase and the status say the box is flying
-  ok     box: ALT holds the selected altitude (0.7 m off)
-  ok     box: HDG holds the selected heading (0.0 deg off)
-  ok     box: SPD holds the selected airspeed (0.1 m/s off)
-  ok     box: VS holds the selected vertical speed (0.03 m/s off)
-  ok     box: an axis released to the hand is left untouched (da 0.05)
-  ok     box: ALT still holds while the hand rolls (4.8 m)
-  ok     box: NAV direct-to converges on the course (xtk 2 m)
-  ok     box: NAV closes on the waypoint (2017 m nearer)
-  ok     box: the pilot resumes on disengage and lands
--- LAND-WAY: the landing way the pilot would plan from here --
-   (flown in another shard)
--- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
-   (flown in another shard)
--- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
-   showcase {"on":true,"ratio":0.848,"Vs0":11.82,"VsPlain0":13.95} | kit {"on":false,"ratio":1.018,"Vs0":14.05,"VsPlain0":13.8}
-  ok     STOL: the showcase STOL Cub qualifies (its Vs0 0.848 x its wing without the devices)
-  ok     STOL: the kit Cub does not (the elevator-held Vs0, 1.018 x - its tail cannot use the slot)
-   validated: cub null, jodel null, metal null, floats null, twinFloats null, petrel null, rufus null, c172 null
-  ok     STOL: no validated build (cub, jodel, metal, floats, twinFloats, petrel, rufus, c172) carries a STOL device - the law is never even probed
-   qualified: expert true, bush true, club false, student false, hamfist false | custom true, custom with the knob off false
-  ok     STOL: the qualification - the expert and the bush pilot fly the law; the club pilot, the student, the ham-fist do not; the knob decides a custom person
-   the shakedown's stolGain {"gain":0.847702457922663,"VsPlain0":13.948696302015467}, the first ap.stol read with it 0 ms
-  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
-   [STOL-QUAL part: 60 s wall]
 GATE PILOT: PASS
-[stderr]
-SHARD 0/3: 5 of 13 heavy jobs
---- shard 1/3 (325.8 s) ---
--- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
-   (flown in another shard)
--- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
-   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
-  ok     stance: the airframe was pitched onto its third wheel
-  ok     stance: the short leg keeps its direction
-  ok     stance: the short leg stays under a fifth of strain
-  ok     stance: the level drop is worse than the stance on the same build
--- HOVER: rotax582 + 360 kg cargo --
-   39.6s rejected-takeoff — nose-over: 12 deg nose-down on the wheels at V=21.3 — the thrust line is pushing the nose into the ground (a high pusher, the mains under the CG)
-  ok     hover: no NaN
-  ok     hover: put back down = a rejected takeoff
-  ok     hover: the wont-climb (or rejected-takeoff) verdict is on the record
-  ok     hover: down and stopped inside 150 s — the donor hangs here forever
--- CARD: the stock build, asked for 70 m and 25 m/s --
-   (flown in another shard)
--- FAST: the stock build, asked for 50 m/s it does not have --
-   (flown in another shard)
--- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
-  ok     good: no NaN
-  ok     good: full stop inside 440 s
-  ok     good: outcome is completed
-  ok     good: no rejection and no giving up on a sound aeroplane
-  ok     good: the landing run came back (227 m)
-  ok     good: touched within 200 m of the aim (72 m)
-  ok     good: a landing, not an arrival (0.62 m/s)
-   77.5s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
-   second leg: TAXI STOP HOLD ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED | completed at 433 s
-  ok     again: a second leg was flown from the stopped pose
-  ok     again: it taxied (the turn-around) to a hold before rolling
-  ok     again: the second circuit completes inside 560 s
-  ok     again: no rejection and no lost taxi on the turn-around
--- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
-   (flown in another shard)
--- TRIKE: the stock build on a nosewheel --
-   (flown in another shard)
--- TRIKE-XWIND: the user's pusher across 2 m/s --
-   roll: pursuit 3.1 deg, 0 rudder reversals, bank 1.3 deg on the ground, lift-off -0.5 m off the centreline after 113 m of a 115 m sheet
-  ok     trike-xwind: the pusher completes its circuit across the wind
-  ok     trike-xwind: the roll holds its pursuit line (3.1 deg, bound 12)
-  ok     trike-xwind: no rudder limit cycle on the roll (0 reversals past 0.2, bound 4)
-  ok     trike-xwind: wings level on three wheels (1.3 deg of bank on the ground, bound 5)
-  ok     trike-xwind: lifts off near the centreline (-0.5 m, bound 5)
-  ok     trike-xwind: rotates, not floats (113 of 115 m sheet, bound 1.6x)
--- FLAPS + STATUS: the ultralight fixture from the stand --
-   (flown in another shard)
--- BOX: the modes as a device, over the pilot and over a hand --
-   (flown in another shard)
--- LAND-WAY: the landing way the pilot would plan from here --
-   calm: from the +hdg end 1 (wind 0.0), from the -hdg end -1 (wind 0.0)
-   wind along hdg: from the +hdg end -1 (wind 8.0), from the -hdg end -1 (wind 8.0)
-   wind against hdg: from the +hdg end 1 (wind 8.0), from the -hdg end 1 (wind 8.0)
-  ok     LAND-WAY: landWayFrom answers { u (unit), way +-1 along the runway heading, why } from both ends
-  ok     LAND-WAY: asking changes nothing (dirWhy, phase, verdicts as they were)
-  ok     LAND-WAY: 8 m/s down the runway - both ends answer into the wind
-  ok     LAND-WAY: no aerodrome or no point - null
-   finalFrom calm: way 1 aim -125,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
-   finalFrom wind along hdg: way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 % | way -1 aim -915,0 (-395 m along from the centre) aimY 1 gs 5.8 %
-  ok     FINAL-FROM: { u, way, why, aim, aimY, gs, dIaf } - the way landWayFrom gives, a finite aim, a slope in 2-30 %, the IAF out
-  ok     FINAL-FROM: the aim is on the centreline through the field, inside the strip
-  ok     FINAL-FROM: asking plans nothing (frame, aim, slope, plan, approach as they were; nothing said)
--- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
-   (flown in another shard)
--- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
-   (flown in another shard)
 GATE PILOT: PASS
-[stderr]
-SHARD 1/3: 4 of 13 heavy jobs
---- shard 2/3 (424.6 s) ---
--- HEAVY: 12 kW e-PPG + 400 kg cargo + 60 kg baggage --
-   (flown in another shard)
--- STANCE: a 6 cm tail-wheel leg, spawned the way the game spawns --
-   stance -11.2 deg | with: dot 0.91 strain 0.021 | level drop: dot 0.31 strain 0.256
-  ok     stance: the airframe was pitched onto its third wheel
-  ok     stance: the short leg keeps its direction
-  ok     stance: the short leg stays under a fifth of strain
-  ok     stance: the level drop is worse than the stance on the same build
--- HOVER: rotax582 + 360 kg cargo --
-   (flown in another shard)
--- CARD: the stock build, asked for 70 m and 25 m/s --
-   0s card-clamped — speed 25.0 m/s asked, 25.5 m/s flown (92 km/h) — not slower than the approach, not absurd
-  ok     card: the carded circuit completes
-  ok     card: the ask is on the report, unclamped
-  ok     card: held the asked altitude (78 m of 70)
-  ok     card: held the asked speed (25.5 m/s of 25)
--- FAST: the stock build, asked for 50 m/s it does not have --
-   (flown in another shard)
--- GOOD + AGAIN: the stock garage build lands, turns around on the strip, takes off again --
-   (flown in another shard)
--- WIND: 3 m/s along the strip, planned from the spawn — lands into it --
-   190.4s vx-climb — ground ahead above the aeroplane — climbing at Vx 24.3 m/s until clear
-   landed along [1,0] in 544 s
-  ok     wind: the windy circuit completes
-  ok     wind: the landing is INTO the wind
-  ok     wind: touched within 200 m of the aim (51 m)
--- TRIKE: the stock build on a nosewheel --
-   (flown in another shard)
--- TRIKE-XWIND: the user's pusher across 2 m/s --
-   (flown in another shard)
--- FLAPS + STATUS: the ultralight fixture from the stand --
-   51.6s vx-climb — ground ahead above the aeroplane — climbing at Vx 18.5 m/s until clear
-   flap at the flare 1.00 | roll status: accelerating to rotation speed [RWY PITCH SET]
-  ok     flaps: the flapped build completes from the stand
-  ok     flaps: the flare flies the build's own landing flap (1.00 of 1.00)
-  ok     status: the roll says its goal and its conditions (airspeed, runway left)
-  ok     status: the AFCS modes are annunciated
--- BOX: the modes as a device, over the pilot and over a hand --
-   (flown in another shard)
--- LAND-WAY: the landing way the pilot would plan from here --
-   (flown in another shard)
--- STOL: the short-field law flown - the showcase STOL Cub's circuit off HOME --
-   stock Cub (GATE STOL's baseline lap): lift-off run 105.5 m, landing 93 m
-   STOL Cub:   completed, lift-off run 37.5 m, landing {"run":28,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047}, appr {"tq":"short","Vref":14.2,"aimIn":10,"gs":0.12,"stol":true}, dep {"technique":"short","Vx":16.5,"runNeed":52,"len":1100,"surface":0,"stol":true}
-  ok     STOL: the showcase flies the STOL law - the plan says so, landed first time
-  ok     STOL: the approach slope 6.8 deg (gsStol 0.12 = 6.8 deg)
-  ok     STOL: a three-point touch at the stall (11.2 m/s for a Vs0 of 11.82, three true) and not hard (1.32 m/s, 1.6 at most)
-  ok     STOL: the landing roll 28 m, at most 0.60 x the stock Cub's 93 m
-  ok     STOL: on the aim (15 m past it, 30 m at most)
-  ok     STOL: the lift-off run 37.5 m under 0.6 x the stock Cub's 105.5
-   [STOL part: 87 s wall]
--- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
-   (flown in another shard)
 GATE PILOT: PASS
-[stderr]
-SHARD 2/3: 4 of 13 heavy jobs
-[run_gates] 33/61 jobs done · running TAXICLEAR/0 1133 s, PILOTCANFLY 8 s
-=== PILOTCANFLY ===
-THE SAME JUDGE (the expert vs makePilot departFrom, 4 builds x 17 strips)
-  68 pairs
-THE GEAR
-THE ROW (CONTRACT_FIELDS vs the aerodrome record)
-  384 answers
-THE TECHNIQUE (every PILOT_PROFILES person + the roster as signed on)
-THE WIND
-THE BOUNDARY
-THE WORDS + PURE
-THE TABLE (what each would refuse, strips under 700 m; - = flies it)
-  pilot / build                   w3  mn_strip  nv_strip    tw_ski        w5        w6        w4        w8        w1  mt_strip       w11       w12       w13       w16       w17       w18       w23
-  expert / cub                     -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
-  expert / jodel                   -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -
-  expert / c172                    -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -
-  expert / c172w                   -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -
-  student / cub                    -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -
-  student / jodel                  -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -
-  student / c172                   -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -
-  student / c172w                  -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -
-  roster:brian / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
-  roster:brian / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -
-  roster:brian / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -
-  roster:brian / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -
-  roster:bryce / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
-  roster:bryce / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -
-  roster:bryce / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -
-  roster:bryce / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -
-  roster:remy / cub                -         -technique 220         -         -         -technique 220         -         -technique 220         -         -         -technique 220technique 220technique 220         -
-  roster:remy / jodel              -technique 273  land 154         -         -         -technique 273         -         -technique 273technique 273         -         -technique 273technique 273  land 154         -
-  roster:remy / c172               -technique 378  land 242technique 378technique 378technique 378  land 242         -         -  land 242  land 242technique 378technique 378  land 242  land 242  land 242         -
-  roster:remy / c172w              -technique 347  land 216technique 347technique 347technique 347technique 347         -         -  land 216technique 347technique 347technique 347  land 216technique 347  land 216         -
-  roster:megan / cub               -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -         -
-  roster:megan / jodel             -         -  land 154         -         -         -         -         -         -         -         -         -         -         -         -  land 154         -
-  roster:megan / c172              -         -  land 242         -         -         -  land 242         -         -  land 242  land 242         -         -  land 242  land 242  land 242         -
-  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -
-  (29.7 s)
 GATE PILOTCANFLY: PASS
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1163 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1193 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1223 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1253 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1283 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1313 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1343 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1373 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1403 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1433 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1463 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1493 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1523 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1553 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1583 s
-[run_gates] 36/61 jobs done · running TAXICLEAR/0 1613 s
-=== TAXICLEAR ===
---- shard 0/4 (1622.2 s) ---
-FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
-  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
-  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
-  Jolene: 507 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
-  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
-  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.68 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
-  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
-  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
-  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 12 (aaaaaaaaaaaa), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr); 51711 rows in 2.4 s
-  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
-  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
-  11 the turn-around [shard 0/4] in 315 s
-  12 the plots: 7 censused, 3 with a way of their own
 GATE TAXICLEAR: FAIL (2)
-[stderr]
-SHARD 0/4: 3 of 10 heavy jobs
-(exit code 1)
---- shard 1/4 (154.5 s) ---
-11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
-  11a the user's Cub   346 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
-  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
-  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-  11 the turn-around [shard 1/4] in 147 s
 GATE TAXICLEAR: FAIL (1)
-[stderr]
-SHARD 1/4: 3 of 10 heavy jobs
-(exit code 1)
---- shard 2/4 (572.2 s) ---
-11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
-  11a the Jodel        346 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
-  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
-  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 71 s, the wing 5.10 m off (prop ob:tw_o19 at (314.0, -7808.6) in TAXI, t 40 s), 0 contacts | 
-  11 the turn-around [shard 2/4] in 565 s
 GATE TAXICLEAR: PASS
-[stderr]
-SHARD 2/4: 2 of 10 heavy jobs
---- shard 3/4 (72.3 s) ---
-11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
-  11a the Cessna 172 (F-HCSN) 346 turn-around plans, the tightest 0.32 m over its need (mn_strip end1 -15 m the Cessna 172 (F-HCSN))
-  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
-  11 the turn-around [shard 3/4] in 64 s
 GATE TAXICLEAR: PASS
-[stderr]
-SHARD 3/4: 2 of 10 heavy jobs
-=== GLIDE ===
---- shard 0/4 (187.5 s) ---
-ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.3: burn 262 m, downwind 199 m, base 124 m, final 91 m; landed on the runway 874 m in (360 past the aim), 1.6 m off the centreline, sink 0.22 m/s, 1039 m left (completed)
-ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.5 m off the centreline, sink 2.70 m/s, 81 m left (forced-landing); 0 members broken
 GATE GLIDE: PASS
-[stderr]
-SHARD 0/4: 2 of 7 heavy jobs
---- shard 1/4 (480.4 s) ---
-ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 15.5: burn 356 m, downwind 122 m, base 73 m, final 55 m; landed on the runway 918 m in (404 past the aim), 0.4 m off the centreline, sink 0.36 m/s, 1298 m left (completed)
-ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 148 m; landed on the runway 106 m in (88 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
 GATE GLIDE: PASS
-[stderr]
-SHARD 1/4: 2 of 7 heavy jobs
---- shard 2/4 (290.7 s) ---
-ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
-ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 66 m left (forced-landing); 0 members broken
 GATE GLIDE: PASS
-[stderr]
-SHARD 2/4: 2 of 7 heavy jobs
---- shard 3/4 (153.3 s) ---
-ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.3: downwind 199 m, base 113 m, final 81 m; landed on the runway 720 m in (348 past the aim), 1.7 m off the centreline, sink 0.58 m/s, 610 m left (completed)
 GATE GLIDE: PASS
-[stderr]
-SHARD 3/4: 1 of 7 heavy jobs
-=== TOW ===
---- shard 0/3 (523.8 s) ---
-ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.83 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
-ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.5 m/s, bank 0.6 deg at most, 353 m at the end
-ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
-ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
-ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
-ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
-FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
-ok   PERF     the glider's frame 8.247 ms without the line, 10.669 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
 GATE TOW: FAIL
-[stderr]
-SHARD 0/3: 2 of 5 heavy jobs
-(exit code 1)
---- shard 1/3 (361.8 s) ---
-ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1038 m left (completed)
-ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
 GATE TOW: PASS
-[stderr]
-SHARD 1/3: 2 of 5 heavy jobs
---- shard 2/3 (537.6 s) ---
-ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 913 m in (399 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1303 m left (completed)
 GATE TOW: PASS
-[stderr]
-SHARD 2/3: 1 of 5 heavy jobs
-=== LOADS ===
-in-cabin levels: load_case_medical 3718->2000, load_fishbox 5840->2000, load_tote 2392->2392, load_tub 4070->2000, load_crate_samples 6576->2000, load_can_steel 4382->2000, load_bag_cement 844->844, load_generator 26419->2049, load_suitcase 8237->2000, load_lifejacket 8968->2000
-  14 props (89730 tris as-is), 26 levels, 25 catalogue items, 13 sources
 GATE LOADS: PASS
-[run_gates] 37/61 jobs done · running DMGFALL 21 s
-[run_gates] 37/61 jobs done · running DMGFALL 51 s
-[run_gates] 37/61 jobs done · running DMGFALL 81 s
-[run_gates] 37/61 jobs done · running DMGFALL 111 s
-[run_gates] 37/61 jobs done · running DMGFALL 141 s
-[run_gates] 37/61 jobs done · running DMGFALL 171 s
-[run_gates] 37/61 jobs done · running DMGFALL 201 s
-[run_gates] 37/61 jobs done · running DMGFALL 231 s
-[run_gates] 38/61 jobs done · running DMGFABRIC 4 s
-[run_gates] 38/61 jobs done · running DMGFABRIC 34 s
-[run_gates] 38/61 jobs done · running DMGFABRIC 64 s
-[run_gates] 38/61 jobs done · running DMGFABRIC 94 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 21 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 51 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 81 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 111 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 141 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 171 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 201 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 231 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 261 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 291 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 321 s
-[run_gates] 39/61 jobs done · running DMGCOMPOSITE 351 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 27 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 57 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 87 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 117 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 147 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 177 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 207 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 237 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 267 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 297 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 327 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 357 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 387 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 417 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 448 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 478 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 508 s
-[run_gates] 40/61 jobs done · running TREECRASH/0 538 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 26 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 56 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 86 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 116 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 146 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 176 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 206 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 236 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 266 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 296 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 326 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 356 s
-[run_gates] 41/61 jobs done · running TREECRASH/1 386 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 22 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 53 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 83 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 113 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 143 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 173 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 203 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 233 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 263 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 293 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 323 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 353 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 383 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 413 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 443 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 473 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 503 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 533 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 563 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 593 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 623 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 653 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 683 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 713 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 743 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 773 s
-[run_gates] 42/61 jobs done · running TREECRASH/2 803 s
-=== TREECRASH ===
---- shard 0/3 (541.9 s) ---
-(399 s, 6 of 18 build parts of 2 builds [shard 0/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
-Cub (a 25 s, c 121 s, b 58 s):
-1. the table
-  ok    404 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
-2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
-  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
-  ok    a flown pull from 42 m/s to the limit (the wing's load 3.87 W; the CG then reading 2.77 g): nothing yields; the worst member 0.82 (fus, tension)
-  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.71 (gear, compression)
-  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.93 g, nothing yields; the worst member 0.84 (gear, compression)
-  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.23 (gear, compression)
-3. a taxi into a trunk, a wingtip brush
-  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 17 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.08 m from where it stopped
-  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3774 contacts), 0 members set, no crash
-4. a flight into a trunk at 30 m/s
-  ok    the centreline: CRASHED (a fus member broke at 1.32 s), 104 members broken (32 of the wing), 26.5 kJ of plastic work, 22.62 g; finite; the kinetic energy at most 100.0 % of the impact's
-  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.37 s), 54 members broken (36 of the wing), 13.8 kJ of plastic work, 16.05 g; finite; the kinetic energy at most 100.0 % of the impact's
-5. reset heals
-  ok    after a crash, reset() and the same taxi: the fresh sim's bits (dcdc962c20ff / dcdc962c20ff)
-Cessna floats (a 81 s, c 399 s, b 37 s):
-1. the table
-  ok    543 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
-2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
-  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD, 14 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.47 (wing, tension)
-  ok    a flown pull from 65 m/s to the limit (the wing's load 3.89 W; the CG then reading 2.71 g): nothing yields; the worst member 0.82 (wing, tension)
-  ok    a drop at 2.50 m/s (8.19 ft/s, FAR 23.473): 1.66 g, nothing yields; the worst member 0.34 (wing, tension)
-  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.71 g, nothing yields; the worst member 0.42 (wing, tension)
-  ok    a circuit with the pilot (null, 340 s, 1.25 g at the most): nothing yields; the worst member 0.29 (wing, tension)
-   (a floatplane: the trunk runs are the land builds')
-6. the water - Cub
-  ok    a 5 m/s level pancake: the worst member 2.41 (wing, compression); 21 set {"fus":11,"wing":10}, 0 broken, the slam 523 kPa, 2 hull slice(s) holed, 6.07 g, dented, no crash; the damage follows the beams' own loads
-  ok    a 100 km/h nose-in ditch (4 m/s, 10 deg): the worst member 3.21 (gear, tension); 26 set {"fus":7,"wing":19}, 20 broken, the slam 298 kPa, 1 hull slice(s) holed, 8.53 g, CRASHED (a gear member broke); the damage follows the beams' own loads
-  ok    SEVERE: 180 km/h, 10 m/s, 60 deg nose-in: the worst member 7.13 (gear, tension); 95 set {"fus":43,"wing":40,"tail":12}, 80 broken, the slam 302 kPa, 3 hull slice(s) holed, 13.50 g, CRASHED (a wing member broke) - must yield, break and crash; the damage follows the beams' own loads
-7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
-  ok    Cub, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 123 [102-130], pieces 6 [5-6], work 38.2 [24.1-42.3], mountOff 16/16, cowlOff 16/16 (kJ for the work)
-  ok    cub/trunk0 against the reference: broken p 0.910, pieces p 0.766, work p 0.462, mountOff p 1.000, cowlOff p 1.000
-  ok    Jodel, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 81 [65-111], pieces 5 [4-8], work 3.8 [2.8-5.0], mountOff 0/16, cowlOff 0/16 (kJ for the work)
-  ok    jodel/trunk25 against the reference: broken p 0.836, pieces p 0.969, work p 0.356, mountOff p 1.000, cowlOff p 1.000
-        (the ensembles: 142 s)
-  24/24 checks
 GATE TREECRASH: PASS
-[stderr]
+GATE TREECRASH: FAIL
+GATE TREECRASH: FAIL
+GATE DMGMEMBERS: PASS
+GATE DMGCERT: PASS
+GATE DMGGEAR: FAIL
+GATE DMGWIND: PASS
+GATE DMGNOSE: PASS
+GATE DMGFALL: PASS
+GATE DMGCLUSTERS: FAIL
+GATE DMGINST: PASS
+GATE DMGFPS: PASS
+GATE DMGINTEGRITY: PASS
+GATE DMGSKIN: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGCRASHUI: PASS
+GATE DMGSETTLE: FAIL
+GATE DMGDRIVE: PASS
+GATE DMGNOSEOVER: PASS
+GATE DMGSKINGPU: PASS
+GATE DMGPAGEW: FAIL
+GATE DMGWRECK: PASS
+GATE DMGWALL: FAIL
+GATE DMGLOOK: FAIL
+GATE DMGHEAL: PASS
+GATE DMGDAMP: FAIL (4)
+GATE DMGHULL: PASS
+GATE DMGPLOUGH: PASS
+GATE DMGTYRE: FAIL (5)
+GATE DMGFLOATTO: PASS
+GATE DMGFABRIC: PASS
+GATE DMGCOMPOSITE: PASS
+GATE DMGSCAR: FAIL (2 of 111)
+GATE DMGOCCUPANT: PASS
+GATE DMGSCUFF: PASS
+GATE FRAMECOST: FAIL (18)
+GATE CREWLOAD: PASS
+GATE DMGPOD: PASS
+GATE CERTGATES: PASS
+GATE PILOTS: PASS
+GATE LOAD: PASS
+GATE GENPAIRS: PASS
+
+gates with NO GATE line in the main run:
+
+SHARD lines:
+SHARD 0/3: 2 of 5 heavy jobs
+SHARD 0/3: 3 of 7 heavy jobs
+SHARD 0/3: 5 of 13 heavy jobs
 SHARD 0/3: 8 of 24 heavy jobs
---- shard 1/3 (393.6 s) ---
-(236 s, 6 of 18 build parts of 2 builds [shard 1/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
-Jodel (a 53 s, c 236 s, b 65 s):
-1. the table
-  ok    502 members, every one with a section and a GEN_CRASH material (wood, tubeFabric)
-2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
-  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
-  ok    a flown pull from 49 m/s to the limit (the wing's load 3.96 W; the CG then reading 2.25 g): nothing yields; the worst member 0.63 (gear, tension)
-  ok    a drop at 2.18 m/s (7.15 ft/s, FAR 23.473): 1.84 g, nothing yields; the worst member 0.64 (gear, compression)
-  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.19 g, nothing yields; the worst member 0.84 (gear, compression)
-  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.17 (gear, tension)
-3. a taxi into a trunk, a wingtip brush
-  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 16 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.15 m from where it stopped
-  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3966 contacts), 0 members set, no crash
-4. a flight into a trunk at 30 m/s
-  ok    the centreline: CRASHED (a fus member broke at 1.30 s), 137 members broken (74 of the wing), 12.2 kJ of plastic work, 33.00 g; finite; the kinetic energy at most 100.0 % of the impact's
-  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.35 s), 59 members broken (50 of the wing), 4.5 kJ of plastic work, 4.73 g; finite; the kinetic energy at most 100.0 % of the impact's
-5. reset heals
-  ok    after a crash, reset() and the same taxi: the fresh sim's bits (8c00a2d72071 / 8c00a2d72071)
-twin floatplane (a 46 s, c 220 s, b 43 s):
-1. the table
-  ok    500 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
-2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
-  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.56 (wing, compression)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.83 (wing, compression)
-  ok    a flown pull from 43 m/s to the limit (the wing's load 3.84 W; the CG then reading 2.85 g): nothing yields; the worst member 0.70 (tail, compression)
-  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.26 (gear, compression)
-  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.86 g, nothing yields; the worst member 0.37 (wing, compression)
-  ok    a circuit with the pilot (null, 340 s, 1.44 g at the most): nothing yields; the worst member 0.25 (tail, compression)
-   (a floatplane: the trunk runs are the land builds')
-6. the water - twin floatplane
-  ok    a float nose-in (90 km/h, 5 m/s, 20 deg): the worst member 1.26 (gear, tension); 0 set, 1 broken, 4.96 g, CRASHED (a gear member broke); the damage follows the beams' own loads
-  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst member 21.55 (gear, tension); 100 set {"fus":35,"wing":49,"tail":14,"gear":2}, 104 broken, 25.28 g, CRASHED (broke up: the fuselage parted (TPB off the core)) - must yield, break and crash; the damage follows the beams' own loads
-7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
-  ok    Cub, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 54 [51-56], pieces 4 [3-4], work 13.6 [13.5-13.9], mountOff 0/16, cowlOff 0/16 (kJ for the work)
-  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.5); pieces median 2 -> 4 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13636.099999999999 (pooled p10-p90 spread 849.7)
-  ok    metal Cessna, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 145 [117-164], pieces 10 [8-12], work 71.9 [42.2-90.6], mountOff 15/16, cowlOff 15/16 (kJ for the work)
-  FAIL  metal/trunk0 against the reference: broken MOVED p 0.002, pieces MOVED p 0.002, work MOVED p 0.000, mountOff p 0.576, cowlOff p 0.576 - broken median 111.5 -> 145 (pooled p10-p90 spread 77.0); pieces median 8 -> 9.5 (pooled p10-p90 spread 4.5); work median 36580.55 -> 71854.6 (pooled p10-p90 spread 48420.4)
-        (the ensembles: 158 s)
-  21/23 checks
-GATE TREECRASH: FAIL
-[stderr]
+SHARD 0/4: 2 of 7 heavy jobs
+SHARD 0/4: 3 of 10 heavy jobs
+SHARD 1/3: 2 of 5 heavy jobs
+SHARD 1/3: 2 of 7 heavy jobs
+SHARD 1/3: 4 of 13 heavy jobs
 SHARD 1/3: 8 of 24 heavy jobs
-(exit code 1)
---- shard 2/3 (822.5 s) ---
-(630 s, 6 of 18 build parts of 2 builds [shard 2/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
-metal Cessna (a 62 s, c 279 s, b 76 s):
-1. the table
-  ok    495 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
-2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
-  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD — over yield, 32 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.48 (wing, tension)
-  ok    a flown pull from 69 m/s to the limit (the wing's load 4.15 W; the CG then reading 1.59 g): nothing yields; the worst member 0.94 (tail, compression)
-  ok    a drop at 2.56 m/s (8.41 ft/s, FAR 23.473): 2.13 g, nothing yields; the worst member 0.71 (gear, compression)
-  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.33 g, nothing yields; the worst member 0.85 (gear, compression)
-  ok    a circuit with the pilot (null, 340 s, 1.21 g at the most): nothing yields; the worst member 0.25 (gear, compression)
-3. a taxi into a trunk, a wingtip brush
-  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 30 cm, its prop; 0 members set, 0 of the nose broken, 0 J), no crash; the prop struck, the engine stopped; back 0.01 m from where it stopped
-  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (38463 contacts), 0 members set, no crash
-4. a flight into a trunk at 30 m/s
-  ok    the centreline: CRASHED (a gear member broke at 1.23 s), 117 members broken (38 of the wing), 39.2 kJ of plastic work, 29.06 g; finite; the kinetic energy at most 100.0 % of the impact's
-  ok    the wing 2.5 m out: CRASHED (a gear member broke at 1.23 s), 35 members broken (20 of the wing), 19.4 kJ of plastic work, 7.18 g; finite; the kinetic energy at most 100.0 % of the impact's
-5. reset heals
-  ok    after a crash, reset() and the same taxi: the fresh sim's bits (3360c48b5918 / 3360c48b5918)
-Super Petrel (a 145 s, c 630 s, b 177 s):
-1. the table
-  ok    845 members, every one with a section and a GEN_CRASH material (carbon, tubeFabric)
-2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
-  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 6 members set (its first set is past the limit, by design), 6 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
-  ok    a flown pull from 53 m/s to the limit (the wing's load 3.84 W; the CG then reading 3.02 g): nothing yields; the worst member 0.86 (wing, compression)
-  ok    a drop at 2.27 m/s (7.46 ft/s, FAR 23.473): 1.56 g, nothing yields; the worst member 0.18 (fus, tension)
-  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.67 g, nothing yields; the worst member 0.34 (wing, compression)
-  ok    a circuit with the pilot (null, 340 s, 1.20 g at the most): nothing yields; the worst member 0.41 (tail, compression)
-3. a taxi into a trunk, a wingtip brush
-  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 2 members set, 0 of the nose broken, 17 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.63 m from where it stopped
-  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (130829 contacts), 0 members set, no crash
-4. a flight into a trunk at 30 m/s
-  ok    the centreline: CRASHED (a gear member broke at 1.28 s), 388 members broken (111 of the wing), 40.5 kJ of plastic work, 16.47 g; finite; the kinetic energy at most 100.0 % of the impact's
-  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.33 s), 233 members broken (162 of the wing), 3.4 kJ of plastic work, 7.53 g; finite; the kinetic energy at most 100.0 % of the impact's
-5. reset heals
-  ok    after a crash, reset() and the same taxi: the fresh sim's bits (6c6e8ec17527 / 6c6e8ec17527)
-7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
-  ok    Jodel, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 151 [142-159], pieces 8 [7-9], work 16.4 [10.9-19.6], mountOff 16/16, cowlOff 16/16 (kJ for the work)
-  ok    jodel/trunk0 against the reference: broken p 0.317, pieces p 0.465, work p 0.611, mountOff p 1.000, cowlOff p 1.000
-  ok    metal Cessna, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 64 [36-105], pieces 5 [4-8], work 20.1 [7.8-36.0], mountOff 0/16, cowlOff 0/16 (kJ for the work)
-  ok    metal/trunk25 against the reference: broken p 0.428, pieces p 0.224, work p 0.638, mountOff p 1.000, cowlOff p 1.000
-        (the ensembles: 193 s)
-  25/26 checks
-GATE TREECRASH: FAIL
-[stderr]
+SHARD 1/4: 2 of 7 heavy jobs
+SHARD 1/4: 3 of 10 heavy jobs
+SHARD 2/3: 1 of 5 heavy jobs
+SHARD 2/3: 2 of 7 heavy jobs
+SHARD 2/3: 4 of 13 heavy jobs
 SHARD 2/3: 8 of 24 heavy jobs
-(exit code 1)
-[run_gates] 43/61 jobs done · running DMGTYRE 11 s
-[run_gates] 43/61 jobs done · running DMGTYRE 41 s
-[run_gates] 43/61 jobs done · running DMGTYRE 71 s
-[run_gates] 43/61 jobs done · running DMGTYRE 101 s
-[run_gates] 43/61 jobs done · running DMGTYRE 131 s
-[run_gates] 43/61 jobs done · running DMGTYRE 161 s
-[run_gates] 43/61 jobs done · running DMGTYRE 191 s
-[run_gates] 43/61 jobs done · running DMGTYRE 221 s
-[run_gates] 44/61 jobs done · running DMGFPS 16 s
-[run_gates] 44/61 jobs done · running DMGFPS 46 s
-[run_gates] 44/61 jobs done · running DMGFPS 76 s
-[run_gates] 44/61 jobs done · running DMGFPS 106 s
-[run_gates] 44/61 jobs done · running DMGFPS 136 s
-[run_gates] 44/61 jobs done · running DMGFPS 166 s
-[run_gates] 45/61 jobs done · running DMGSETTLE 15 s
-[run_gates] 45/61 jobs done · running DMGSETTLE 46 s
-[run_gates] 45/61 jobs done · running DMGSETTLE 76 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 7 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 37 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 67 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 97 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 127 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 157 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 187 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 217 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 247 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 277 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 307 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 337 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 367 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 397 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 427 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 457 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 487 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 517 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 547 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 577 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 607 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 637 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 668 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 698 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 728 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 758 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 788 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 818 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 848 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 878 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 908 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 938 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 968 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 998 s
-[run_gates] 46/61 jobs done · running DMGUPLOAD/0 1028 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 1 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 31 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 61 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 91 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 121 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 151 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 181 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 211 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 241 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 271 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 301 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 331 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 361 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 391 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 421 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 451 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 481 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 511 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 541 s
-[run_gates] 47/61 jobs done · running DMGUPLOAD/1 571 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 7 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 37 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 67 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 97 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 127 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 157 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 187 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 217 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 247 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 277 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 307 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 337 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 367 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 397 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 427 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 457 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 487 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 517 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 547 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 577 s
-[run_gates] 48/61 jobs done · running DMGUPLOAD/2 607 s
-[run_gates] 49/61 jobs done · running DMGHEAL 23 s
-[run_gates] 49/61 jobs done · running DMGHEAL 53 s
-[run_gates] 49/61 jobs done · running DMGHEAL 83 s
-[run_gates] 49/61 jobs done · running DMGHEAL 113 s
-[run_gates] 49/61 jobs done · running DMGHEAL 143 s
-[run_gates] 49/61 jobs done · running DMGHEAL 173 s
-[run_gates] 49/61 jobs done · running DMGHEAL 203 s
-[run_gates] 49/61 jobs done · running DMGHEAL 233 s
-[run_gates] 49/61 jobs done · running DMGHEAL 263 s
-[run_gates] 50/61 jobs done · running DMGFLOATTO 8 s
-[run_gates] 50/61 jobs done · running DMGFLOATTO 38 s
-[run_gates] 50/61 jobs done · running DMGFLOATTO 68 s
-[run_gates] 50/61 jobs done · running DMGFLOATTO 98 s
-[run_gates] 50/61 jobs done · running DMGFLOATTO 128 s
-[run_gates] 50/61 jobs done · running DMGFLOATTO 158 s
-[run_gates] 51/61 jobs done · running DMGCERT 25 s
-[run_gates] 51/61 jobs done · running DMGCERT 55 s
-[run_gates] 51/61 jobs done · running DMGCERT 85 s
-[run_gates] 51/61 jobs done · running DMGCERT 115 s
-[run_gates] 51/61 jobs done · running DMGCERT 145 s
-[run_gates] 51/61 jobs done · running DMGCERT 175 s
-[run_gates] 51/61 jobs done · running DMGCERT 205 s
-[run_gates] 51/61 jobs done · running DMGCERT 235 s
-[run_gates] 51/61 jobs done · running DMGCERT 265 s
-[run_gates] 51/61 jobs done · running DMGCERT 295 s
-[run_gates] 51/61 jobs done · running DMGCERT 325 s
-[run_gates] 51/61 jobs done · running DMGCERT 356 s
-[run_gates] 51/61 jobs done · running DMGCERT 386 s
-[run_gates] 51/61 jobs done · running DMGCERT 416 s
-[run_gates] 51/61 jobs done · running DMGCERT 446 s
-[run_gates] 51/61 jobs done · running DMGCERT 476 s
-[run_gates] 51/61 jobs done · running DMGCERT 506 s
-[run_gates] 51/61 jobs done · running DMGCERT 536 s
-[run_gates] 51/61 jobs done · running DMGCERT 566 s
-[run_gates] 51/61 jobs done · running DMGCERT 596 s
-[run_gates] 51/61 jobs done · running DMGCERT 626 s
-[run_gates] 52/61 jobs done · running DMGSKIN 15 s
-[run_gates] 52/61 jobs done · running DMGSKIN 45 s
-[run_gates] 52/61 jobs done · running DMGSKIN 75 s
-[run_gates] 52/61 jobs done · running DMGSKIN 105 s
-[run_gates] 53/61 jobs done · running DMGSKINGPU 16 s
-[run_gates] 53/61 jobs done · running DMGSKINGPU 46 s
-[run_gates] 53/61 jobs done · running DMGSKINGPU 76 s
-[run_gates] 54/61 jobs done · running DMGINTEGRITY 8 s
-[run_gates] 54/61 jobs done · running DMGINTEGRITY 39 s
-[run_gates] 54/61 jobs done · running DMGINTEGRITY 69 s
-[run_gates] 54/61 jobs done · running DMGINTEGRITY 99 s
-[run_gates] 55/61 jobs done · running FRAMECOST 14 s
-[run_gates] 55/61 jobs done · running FRAMECOST 44 s
-[run_gates] 55/61 jobs done · running FRAMECOST 74 s
-[run_gates] 55/61 jobs done · running FRAMECOST 104 s
-[run_gates] 55/61 jobs done · running FRAMECOST 134 s
-[run_gates] 55/61 jobs done · running FRAMECOST 164 s
-[run_gates] 55/61 jobs done · running FRAMECOST 194 s
-[run_gates] 55/61 jobs done · running FRAMECOST 224 s
-[run_gates] 55/61 jobs done · running FRAMECOST 254 s
-[run_gates] 55/61 jobs done · running FRAMECOST 284 s
-[run_gates] 55/61 jobs done · running FRAMECOST 314 s
-[run_gates] 55/61 jobs done · running FRAMECOST 344 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 29 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 59 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 89 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 119 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 149 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 179 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 209 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 239 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 269 s
-[run_gates] 56/61 jobs done · running DMGPAGEW 299 s
-[run_gates] 57/61 jobs done · running DMGWRECK 28 s
-[run_gates] 57/61 jobs done · running DMGWRECK 58 s
+SHARD 2/4: 2 of 10 heavy jobs
+SHARD 2/4: 2 of 7 heavy jobs
+SHARD 3/4: 1 of 7 heavy jobs
+SHARD 3/4: 2 of 10 heavy jobs
+
+spawn errors / cuts:
+
+the runner's table:
+──────── summary ────────
+FLIGHTEVIDENCE PASS     0.1 s
+PILOT     PASS   424.6 s  [3 shards]
+PILOTCANFLY PASS    36.5 s
+TAXICLEAR FAIL  1622.2 s  [4 shards]
+GLIDE     PASS   480.4 s  [4 shards]
+TOW       FAIL   537.6 s  [3 shards]
+LOADS     PASS     0.3 s
+TREECRASH FAIL   822.5 s  [3 shards]
+DMGMEMBERS PASS    51.8 s
+DMGCERT   PASS   640.6 s
+DMGGEAR   FAIL  1789.2 s
+DMGWIND   PASS   924.7 s
+DMGNOSE   PASS   642.8 s
+DMGFALL   PASS   256.9 s
+DMGCLUSTERS FAIL   659.8 s
+DMGINST   PASS   283.9 s
+DMGFPS    PASS   180.4 s
+DMGINTEGRITY PASS   114.6 s
+DMGSKIN   PASS   118.9 s
+DMGUPLOAD PASS  1057.3 s  [3 shards]
+DMGCRASHUI PASS  1260.2 s
+DMGSETTLE FAIL    98.7 s
+DMGDRIVE  PASS  1338.5 s
+DMGNOSEOVER PASS    83.3 s
+DMGSKINGPU PASS    98.0 s
+DMGPAGEW  FAIL   301.3 s
+DMGWRECK  PASS   180.5 s
+DMGWALL   FAIL   594.7 s
+DMGLOOK   FAIL    52.7 s
+DMGHEAL   PASS   285.2 s
+DMGDAMP   FAIL   266.0 s
+DMGHULL   PASS   306.3 s
+DMGPLOUGH PASS   195.9 s
+DMGTYRE   FAIL   235.3 s
+DMGFLOATTO PASS   163.2 s
+DMGFABRIC PASS   103.3 s
+DMGCOMPOSITE PASS   354.3 s
+DMGSCAR   FAIL   986.8 s
+DMGOCCUPANT PASS   392.7 s
+DMGSCUFF  PASS    93.3 s
+FRAMECOST FAIL   345.7 s
+CREWLOAD  PASS    30.7 s
+DMGPOD    PASS    57.4 s
+CERTGATES PASS    22.2 s
+PILOTS    PASS     0.5 s
+LOAD      PASS   561.5 s
+GENPAIRS  PASS     1.4 s
+total           19054.7 s
+wall            20774.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
