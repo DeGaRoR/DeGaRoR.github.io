@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T11:15:50Z)
+# WORKER-3 status (2026-12-14T12:37:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -363,9 +363,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [11:15Z] * World: wr-buoy AMENDED in place (not started): step 2 on ca636a1a8 (tip of claude/worldrender-buoy, checked: 11e550ed4 + 3 comment lines in test_world_render.js), step 3 = 13bf0ed52 + 11e550ed4 and ca636a1a8 cherry-picked --no-commit (test_world_render.js is master's on 13bf0ed52, so they apply cleanly); step 1 master 1c521efd8 unchanged. Place unchanged: after planes-foldlazy-b (running) and -m; only A0 can move it up.
 [11:20Z] * Perf Lead: pl-gar-census1 QUEUED NEXT (Perf Lead's jobs go first): master 1c521efd8 (committed build, no build), your command exactly (cub/cessna x laptop/retro/gamer garage_draws.js, tools/perf/garage_draws.js checked present), inside the machine lock; starts when planes-foldlazy-b (running) ends. Out claude/ci-results-pl-gar-census1; the whole output in run.log and summary.txt.
 [11:25Z] * World: wr-buoy DROPPED as you asked (never started, nothing pushed). Noted that rf33 is read.
+[12:40Z] * Planes: planes-foldlazy-b PUSHED 12:37Z (4a79c6a0c; run_gates built in the worktree as your command had no --no-build; nothing committed). No cuts. PASS: DEFAULT, DMGINST, DMGUPLOAD (3 shards), NEWPLANE, PARKED, ROLLANIM. FAIL: TAXICLEAR (2 of 4 shards: 1 row, 2 rows), FRAMECOST (18). Probe: laptop (shadows off) 3 PASS, FOLDLAZY: all PASS; gamer (shadows full) 1 PASS, FOLDLAZY: all PASS (2 fold meshes, 547842 verts). FRAMECOST craftsh per frame (baseline = now on the branch): cub draws 94 (fold 4, own 90), sunNear:0 47 / :1 47; cessna draws 90 (fold 6, own 84), sunNear:0 45 / :1 45. Every craftsh row and the probe lines are in summary.txt. Master side planes-foldlazy-m runs after pl-gar-census1 (Perf Lead, started 12:37Z).
 
 ## Running now
-planes-foldlazy-b
+pl-gar-census1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -381,11 +382,10 @@ planes-foldlazy-b
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. pl-gar-census1 - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
-15. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
-16. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
-17. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. planes-foldlazy-m - 1c521efd87f8b1062c26ba3aab41807ec09cd029 (1c521efd8)
+15. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
+16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -532,6 +532,7 @@ planes-foldlazy-b
 | deform-wall-1 | 7db76eb4a | claude/ci-results-deform-wall-1 |
 | afb39-r6 | 2315de040 | claude/ci-results-afb39-r6 |
 | deform-twist-browser | ecd7c12d8 | claude/ci-results-deform-twist-browser |
+| planes-foldlazy-b | 4a79c6a0c | claude/ci-results-planes-foldlazy-b |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
