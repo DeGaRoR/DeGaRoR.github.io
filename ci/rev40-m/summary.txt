@@ -14,6 +14,18 @@ GATE AFB0220: PASS
 GATE NAMES: PASS
 ##### batch a exit 1 (20:14:02)
 
+== step 2 batch b) --only=CONTRACTS,SCENERYED,STORAGE,GAMEPREM,STAGES,WORLD,SITE,STAND,FLEET
+GATE STAND: PASS
+GATE FLEET: PASS
+GATE SITE: PASS
+GATE SCENERYED: FAIL (1)
+GATE GAMEPREM: PASS
+GATE STORAGE: PASS
+GATE CONTRACTS: PASS
+GATE STAGES: PASS
+GATE WORLD: PASS
+##### batch b exit 1 (20:21:49)
+
 cuts:
 
 FAIL rows (in full):
@@ -83,3 +95,16 @@ PASS the cache is an LRU: the stand's tile, read between every two of a sweep's 
 PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
   surfaceAt 223 -> 47 ms, excludeAt 602 -> 34 ms (90 k points, 4 m round the stand)
 GATE PREMRASTER: FAIL
+--- [b] SCENERYED
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 94 ms; 25000 cover / surface / tree samples 95 ms (the walk 11925 ms); the drag's edit 47 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 67 ms, traffic changed 35 ms, a point dragged 52 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.3 ms (editor) vs 23 ms (editor + the composition a rebuild runs); road keys 33 ms for 130 roads
+     15 the user's scenery_user_jolene_afb39.json shipped: 130 roads in the save; the removals the save makes and the user has not confirmed (kept): m_turn_r39
+     16 the lone road's patch (the town off): 2905 -> 1990 chunks of 64 m (1.00 M fewer 2 m samples); 575 of 1215 segments lone
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 164 ms, with the town 3176 ms; load 152, select 20, roadDrag 139, areaDrag 134, siteDrag 119, objectDrag 0, traffic 113, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.9 s)
+  ! 20b ...and with Metlakatla put back under 2500 ms (3176 ms, 442 plots; 3.95 s before G3081 on the flight world)
+GATE SCENERYED: FAIL (1)
