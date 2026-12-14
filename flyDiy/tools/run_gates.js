@@ -758,6 +758,10 @@ const GATES = [
   // cutter's (raster-compared), every row absent at default, the official builds unchanged and saved back byte for
   // byte, the placement and the sides, the draw on a recording canvas, the lazy file; --selftest
   { id: 'LIVERYSTICKERS', file: '_liverystickers_check.js', tier: 'core', wall: 60 },
+  // THE STROKE (LIVERY-STROKE, 14 Dec): the kit's line that narrows, turns a corner (sharp outside, rounded inside) and
+  // widens until it swallows the cowl - its polygons, the corner, the mirrors, the whitelisted formula parser (a refuse
+  // table), every saved build's kit layers byte-identical to pre-stroke master, the chequer's 64 x 32
+  { id: 'LIVERYSTROKE', file: '_livery_stroke_check.js', tier: 'core', wall: 20 },
   // THE WEATHERING (G345): the module's GLSL rules, its tables, its load order
   { id: 'WEATHER', file: '_weather_check.js', tier: 'core' },
   // THE SURFACE FIELD (G66): the coordinate AEROSKIN tiles and structures on

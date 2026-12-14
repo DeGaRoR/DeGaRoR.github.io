@@ -2492,8 +2492,15 @@ const AERO_KIT_LDEF = {
   // 4 = D), and FIT — the layer sized to its target surface by the editor.
   // All absent-means-off, so every build saved before them is unchanged.
   R: null, S: null, Clr: 0, Fit: 0,
+  // LIVERY-STROKE (14 Dec, the user's lines that narrow, turn a corner and widen until they swallow the cowl): knobs
+  // past the fourth are K4 .. K10 (the stroke takes eleven), and Fx is the typed width formula. Absent-means-default
+  // like R and S, so every build saved before them is unchanged (the save door writes deviations only).
+  K4: null, K5: null, K6: null, K7: null, K8: null, K9: null, K10: null, Fx: '',
 };
 const AERO_KIT_FIELDS = Object.keys(AERO_KIT_LDEF);
+// the most knobs a pattern may declare, and the layer row each one is stored in (P Q R S, then K4 ..)
+const AERO_KIT_KNOBS = 11;
+function aeroKitKey(j) { return j < 4 ? 'PQRS'[j] : 'K' + j; }
 // THE TRANSPARENT STOP (G2870, the user: "a gradient, where transparent can
 // be picked as a color"). A slot whose Clr bit is set hands the draw this
 // string instead of a hex, and `aeroKitInk` turns it into an ERASE rather than
@@ -2546,6 +2553,9 @@ function aeroKitGrad(g, P, o, a, t0, t1) {
 }
 for (let i = 1; i <= AERO_KIT_LAYERS; i++)
   for (const k of AERO_KIT_FIELDS) AERO_DEC_DEF['m' + i + k] = AERO_KIT_LDEF[k];
+
+// LIVERY-STROKE: the stroke's width curves (its fifth knob picks one; 'formula' reads the layer's Fx)
+const AERO_STROKE_CURVES = ['linear', 'square root', 'square', 'exponential', 'smooth', 'formula'];
 
 const AERO_KIT = [
   // CANVAS ORIENTATION, once, because every draw below depends on it and it is
@@ -2632,10 +2642,12 @@ const AERO_KIT = [
       path(); g.stroke();
     } },
 
+  // (LIVERY-STROKE, the user 14 Dec: "the max pattern we can get is quite small" - along 2..16 -> 2..64, across
+  // 1..8 -> 1..32; the defaults and every saved count are inside the new range, so a saved chequer draws the same)
   { name: 'chequer', cn: ['squares', 'the others'],
-    help: 'alternating squares — a rudder, a cowl band, a wing tip',
-    k: [{ n: 'along', lo: 2, hi: 16, st: 1, def: 8 },
-        { n: 'across', lo: 1, hi: 8, st: 1, def: 2 }],
+    help: 'alternating squares — a rudder, a cowl band, a wing tip, or a fine racing chequer over a whole fuselage',
+    k: [{ n: 'along', lo: 2, hi: 64, st: 1, def: 8 },
+        { n: 'across', lo: 1, hi: 32, st: 1, def: 2 }],
     draw(g, P, o) {
       const nx = Math.max(1, Math.round(o.p)), ny = Math.max(1, Math.round(o.q));
       const cw = P / nx, ch = P / ny;
@@ -2767,7 +2779,7 @@ const AERO_KIT = [
   { name: 'bands', cn: ['first', 'second', 'third'],
     help: 'equal bands cycling through one, two or three colours - a tricolour rudder or fin flash (3 colours, 3 ' +
           'bands, upright), striped rudders and banded bodies (2 colours, many bands). Upright bands run fore to aft',
-    k: [{ n: 'bands', lo: 1, hi: 16, st: 1, def: 3 },
+    k: [{ n: 'bands', lo: 1, hi: 64, st: 1, def: 3 },          // (LIVERY-STROKE: 16 -> 64, as the chequer)
         { n: 'colours', lo: 1, hi: 3, st: 1, def: 3 },
         { n: 'lying (across)', lo: 0, hi: 1, st: 1, def: 0 }],
     draw(g, P, o) {
@@ -2955,7 +2967,275 @@ const AERO_KIT = [
       }
       g.globalCompositeOperation = 'source-over';
     } },
+  // ---- LIVERY-STROKE (14 Dec, the user: lines like the dual lines that get NARROWER at one end; a line that makes an
+  // ANGLE, sharp outside and rounded inside, mirrorable - the fin's base and leading edge at once, or the rudder; a line
+  // that gets MUCH WIDER at one end, so it ENGULFS the cowl; a typed width function). ONE pattern answers the four: a
+  // centreline across the layer (straight, or one corner), a width profile along it, 1-6 offsets of it. Everything in
+  // METRES (`asp`): widths are fractions of the layer's DEPTH, the corner's angle is square on the aeroplane whatever
+  // the box. Geometry in aeroStrokeGeom (pure, GATE LIVERYSTROKE), drawn as polygons (GATE SKINMAT's recording context).
+  // LAST IN THE LIST: a saved layer's pattern is its index (stroke = 15).
+  { name: 'stroke', cn: ['lines', 'every other line'], asp: 1, fit: 0, fx: 1,
+    help: 'one to six lines along the layer that can narrow, widen (past a width of 1 the end fills the layer: a ' +
+          'line that swallows the cowl) or turn one corner - sharp outside, rounded inside; past 90 degrees it turns ' +
+          'back. A rudder’s foot and trailing edge: corner along 0.8, angle about 100. The fin’s base and ' +
+          'leading edge: the same with MIRROR on. The width follows a curve, or a formula of t (0 at ' +
+          'the start, 1 at the end), e.g. t^3 or sin(pi*t). Every other line takes the second colour',
+    k: [{ n: 'lines', lo: 1, hi: 6, st: 1, def: 1 },
+        { n: 'gap (of a line’s width)', lo: 0, hi: 3, st: 0.05, def: 0.6, when: v => v[0] >= 1.5 },
+        { n: 'start width (of the depth)', lo: 0.005, hi: 1.5, st: 0.005, def: 0.16 },
+        { n: 'end width (of the depth)', lo: 0.005, hi: 4, st: 0.005, def: 0.04 },
+        { n: 'width curve', lo: 0, hi: AERO_STROKE_CURVES.length - 1, st: 1, def: 0, o: AERO_STROKE_CURVES },
+        { n: 'steepness', lo: 0.5, hi: 12, st: 0.1, def: 4, when: v => Math.round(v[4]) === 3 },
+        { n: 'start height (of the depth)', lo: 0, hi: 1, st: 0.01, def: 0.5 },
+        { n: 'corner angle', lo: -170, hi: 170, st: 1, def: 0 },
+        { n: 'corner along', lo: 0, hi: 1, st: 0.01, def: 0.5, when: v => Math.abs(v[7]) >= 0.5 },
+        { n: 'inner radius (of the depth)', lo: 0, hi: 1, st: 0.01, def: 0.15, when: v => Math.abs(v[7]) >= 0.5 },
+        { n: 'mirror across', lo: 0, hi: 1, st: 1, def: 0, o: ['no', 'yes'] }],
+    draw(g, P, o) {
+      const G = aeroStrokeGeom(o), kx = P / (o.asp || 1), up = !G.mir;
+      for (const ink of ['a', 'b']) {
+        const polys = G.polys.filter(q => q.ink === ink);
+        if (!polys.length) continue;
+        aeroKitInk(g, o[ink]);
+        // ONE PATH A COLOUR, EVERY POLYGON WOUND THE SAME WAY: under the nonzero rule the union of a line's strips,
+        // fillet and bevel is then one coverage - no antialiased seam where two pieces meet (two separate fills that
+        // abut each leave half a pixel: a hairline), and no hole where two oppositely wound pieces overlap
+        g.beginPath();
+        for (const q of polys) {
+          const pts = aeroStrokeArea(q.pts) < 0 ? q.pts.slice().reverse() : q.pts;
+          pts.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, p[0] * kx, (up ? 1 - p[1] : p[1]) * P));
+          g.closePath();
+        }
+        g.fill();
+      }
+      g.globalCompositeOperation = 'source-over';
+    } },
 ];
+
+// ---- LIVERY-STROKE: the width formula, a tiny WHITELISTED parser ----------------------------------------------------
+// NEVER eval, never new Function: the text is tokenised against a fixed list (numbers, t, pi, e, + - * / ^, ( ) , and
+// nine functions), parsed by recursive descent into a tree of plain closures, and refused whole on anything else - a
+// word off the list (constructor, this, alert ...), a dot outside a number, a quote, a bracket, = or ;. Bounded: 64
+// characters, 48 nodes, 12 deep. A refused formula draws the linear curve and the panel says why.
+const AERO_FX_MAXLEN = 64, AERO_FX_MAXNODES = 48, AERO_FX_MAXDEPTH = 12;
+const AERO_FX_FN = Object.freeze(Object.assign(Object.create(null), {
+  sqrt: [1, Math.sqrt], exp: [1, Math.exp], sin: [1, Math.sin], cos: [1, Math.cos], log: [1, Math.log],
+  abs: [1, Math.abs], pow: [2, Math.pow], min: [2, Math.min], max: [2, Math.max],
+}));
+const AERO_FX_CONST = Object.freeze(Object.assign(Object.create(null), { pi: Math.PI, e: Math.E }));
+function aeroFxParse(src) {
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const bad = m => ({ ok: false, err: m });
+  src = String(src == null ? '' : src);
+  if (!src.trim()) return bad('empty');
+  if (src.length > AERO_FX_MAXLEN) return bad('longer than ' + AERO_FX_MAXLEN + ' characters');
+  const toks = [], re = /\s*(?:((?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)|([A-Za-z]+)|([-+*/^(),]))/y;
+  let i = 0;
+  while (i < src.length) {
+    if (!src.slice(i).trim()) break;
+    re.lastIndex = i;
+    const m = re.exec(src);
+    if (!m) return bad('not understood: ' + src.slice(i).trim().slice(0, 8));
+    i = re.lastIndex;
+    if (m[1] != null) toks.push({ k: 'n', v: +m[1] });
+    else if (m[2] != null) {
+      const id = m[2].toLowerCase();
+      if (id === 't') toks.push({ k: 't' });
+      else if (own(AERO_FX_CONST, id)) toks.push({ k: 'n', v: AERO_FX_CONST[id] });
+      else if (own(AERO_FX_FN, id)) toks.push({ k: 'f', v: id });
+      else return bad('not understood: ' + m[2]);
+    } else toks.push({ k: m[3] });
+  }
+  let p = 0, nodes = 0;
+  const peek = () => toks[p] ? toks[p].k : null;
+  const node = (fn, d) => {
+    if (++nodes > AERO_FX_MAXNODES) throw 'too long (more than ' + AERO_FX_MAXNODES + ' parts)';
+    if (d > AERO_FX_MAXDEPTH) throw 'nested too deep';
+    return fn;
+  };
+  const want = k => { if (peek() !== k) throw (p < toks.length ? 'expected ' + k : 'unfinished'); p++; };
+  let expr = null;
+  const atom = d => {
+    const tk = toks[p];
+    if (!tk) throw 'unfinished';
+    if (tk.k === 'n') { p++; const v = tk.v; return node(() => v, d); }
+    if (tk.k === 't') { p++; return node(t => t, d); }
+    if (tk.k === '(') { p++; const x = expr(d + 1); want(')'); return x; }
+    if (tk.k === 'f') {
+      p++; const [n, fn] = AERO_FX_FN[tk.v];
+      want('(');
+      const a = expr(d + 1);
+      if (n === 2) { want(','); const b = expr(d + 1); want(')'); return node(t => fn(a(t), b(t)), d); }
+      want(')'); return node(t => fn(a(t)), d);
+    }
+    throw 'not understood: ' + tk.k;
+  };
+  const unary = d => {
+    if (peek() === '-') { p++; const x = unary(d + 1); return node(t => -x(t), d); }
+    if (peek() === '+') { p++; return unary(d + 1); }
+    const a = atom(d);
+    if (peek() === '^') { p++; const b = unary(d + 1); return node(t => Math.pow(a(t), b(t)), d); }
+    return a;
+  };
+  const term = d => {
+    let a = unary(d);
+    while (peek() === '*' || peek() === '/') {
+      const op = toks[p++].k, x = a, b = unary(d);
+      a = node(op === '*' ? t => x(t) * b(t) : t => x(t) / b(t), d);
+    }
+    return a;
+  };
+  expr = d => {
+    if (d > AERO_FX_MAXDEPTH) throw 'nested too deep';
+    let a = term(d);
+    while (peek() === '+' || peek() === '-') {
+      const op = toks[p++].k, x = a, b = term(d);
+      a = node(op === '+' ? t => x(t) + b(t) : t => x(t) - b(t), d);
+    }
+    return a;
+  };
+  let root;
+  try {
+    root = expr(0);
+    if (p < toks.length) throw 'not understood: ' + toks[p].k;
+  } catch (e) { return bad(typeof e === 'string' ? e : 'not understood'); }
+  return { ok: true, nodes, f: t => { const v = root(t); return typeof v === 'number' && isFinite(v) ? v : 0; } };
+}
+
+// ---- LIVERY-STROKE: the geometry -------------------------------------------------------------------------------------
+const AERO_STROKE_N = 64;          // samples a leg
+const AERO_STROKE_ARC = 16;        // segments in an inner fillet
+const AERO_STROKE_MITRE = 6;       // a mitre longer than this many half-widths is bevelled (turns past ~160 deg)
+const AERO_STROKE_WMAX = 6;        // the widest a line draws, in depths
+// a polygon's signed area (the draw winds them all one way)
+function aeroStrokeArea(p) {
+  let A = 0;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) A += (p[j][0] - p[i][0]) * (p[j][1] + p[i][1]);
+  return A / 2;
+}
+// the width curve f(t), 0..1 -> mostly 0..1 (a formula is NOT normalised: sin(pi*t) is a bulge)
+function aeroStrokeCurve(kind, steep, fx) {
+  if (kind === 1) return t => Math.sqrt(t);
+  if (kind === 2) return t => t * t;
+  if (kind === 3) { const k = Math.max(0.5, +steep || 4), d = Math.exp(k) - 1; return t => (Math.exp(k * t) - 1) / d; }
+  if (kind === 4) return t => t * t * (3 - 2 * t);
+  if (kind === 5) { const r = aeroFxParse(fx); if (r.ok) return r.f; }
+  return t => t;
+}
+// THE POLYGONS, in the layer's metric frame: x 0..a along (a = W / H, 0 the forward end), y 0..1 up (0 the bottom);
+// `mir` is the across mirror, applied at the draw. Each line is a UNION of fills in its one colour (the page is opaque
+// ink, the layer's opacity is the shader's - overlaps leave no seam): leg 1's strip, leg 2's strip, both cut on the
+// corner's BISECTOR (so every edge meets its twin there - the outside comes out sharp, a mitre, for free), a bevel
+// wedge past the mitre cap, and on the inside a FILLET: the notch between the two inner edges filled up to an arc of
+// the inner radius tangent to both. The fillet is held clear of the next line's sharp corner and of the legs' ends.
+function aeroStrokeGeom(o) {
+  const a = o.asp || 1, K = o.k || [];
+  const kn = (j, d) => (K[j] == null || K[j] !== K[j]) ? d : +K[j];
+  const n = Math.max(1, Math.min(6, Math.round(kn(0, 1)))), gap = Math.max(0, kn(1, 0.6));
+  const w0 = kn(2, 0.16), w1 = kn(3, 0.04);
+  const f = aeroStrokeCurve(Math.round(kn(4, 0)), kn(5, 4), o.fx);
+  const W = t => { const v = w0 + (w1 - w0) * f(Math.max(0, Math.min(1, t)));
+    return (typeof v === 'number' && isFinite(v)) ? Math.max(0, Math.min(AERO_STROKE_WMAX, v)) : 0; };
+  const y0 = kn(6, 0.5), deg = kn(7, 0), turn = Math.abs(deg) >= 0.5;
+  const th = deg * Math.PI / 180, cA = Math.max(0, Math.min(1, kn(8, 0.5))), r0 = Math.max(0, kn(9, 0.15));
+  const mir = Math.round(kn(10, 0)) >= 1;
+  const ov = 0.01 * Math.max(1, a);                     // overhang past the page: the clip trims it
+  const dfac = i => (i - (n - 1) / 2) * (1 + gap);       // a line's centre offset, in its own widths
+  const ink = i => (i & 1) ? 'b' : 'a';
+  const polys = [];
+  const sec = (A, d, N, s, o_) => [A[0] + d[0] * s + N[0] * o_, A[1] + d[1] * s + N[1] * o_];
+  if (!turn) {
+    // straight: one strip each, the full length, t over 0..a
+    for (let i = 0; i < n; i++) {
+      const L = [], R = [];
+      for (let k = 0; k <= AERO_STROKE_N; k++) {
+        const x = -ov + (a + 2 * ov) * k / AERO_STROKE_N, w = W(x / a);
+        L.push([x, y0 + (dfac(i) + 0.5) * w]); R.push([x, y0 + (dfac(i) - 0.5) * w]);
+      }
+      polys.push({ ink: ink(i), line: i, part: 'strip', pts: L.concat(R.reverse()) });
+    }
+    return { polys, mir, turn: false, n, a };
+  }
+  // the corner and the second leg, to where it leaves the box (plus the end's half-bundle, so a slanted exit of a
+  // wide line is not cut square inside the page)
+  const C = [cA * a, y0], d1 = [1, 0], N1 = [0, 1], d2 = [Math.cos(th), Math.sin(th)], N2 = [-d2[1], d2[0]];
+  const ex = (c, d, lo, hi) => d > 1e-9 ? (hi - c) / d : d < -1e-9 ? (lo - c) / d : Infinity;
+  const Lx = Math.max(0, Math.min(ex(C[0], d2[0], -ov, a + ov), ex(C[1], d2[1], -ov, 1 + ov)));
+  const L1 = C[0], Lvis = Math.max(1e-6, L1 + Lx);
+  const tc = L1 / Lvis, wc = W(tc);
+  const hbEnd = W(1) * (n + (n - 1) * gap) / 2;
+  const L2 = Lx + hbEnd + ov;
+  const sg = th > 0 ? 1 : -1;                            // the inside of the turn: +N (left) for a turn up
+  const tn = Math.tan(th / 2);                           // an edge at offset o is cut at L1 - o tn on leg 1, o tn on leg 2
+  const bevel = 1 / Math.cos(Math.abs(th) / 2) > AERO_STROKE_MITRE;
+  const t1 = s => Math.max(0, Math.min(1, Math.min(s, L1) / Lvis));
+  const t2 = s => Math.max(0, Math.min(1, (L1 + Math.max(0, s)) / Lvis));
+  const P0 = [-ov, y0];
+  for (let i = 0; i < n; i++) {
+    const df = dfac(i), oc = e => (df + e) * wc;           // an edge's offset AT the corner (e = +-0.5)
+    // leg 1: each edge from the start to its own cut on the bisector (the last sample uses the corner's width, so
+    // both legs land on the same point); an outer edge past the mitre cap stops square at the corner instead
+    const edge1 = e => {
+      const o_ = oc(e), out = sg * o_ < 0, pts = [];
+      const sEnd = Math.max(-ov * 0.5, (bevel && out) ? L1 : L1 - o_ * tn);   // a cut behind the start: a stub, not a fold
+      for (let k = 0; k <= AERO_STROKE_N; k++) {
+        const s = -ov + (sEnd + ov) * k / AERO_STROKE_N;
+        const w = k === AERO_STROKE_N ? wc : W(t1(s));
+        pts.push(sec(P0, d1, N1, s + ov, (df + e) * w));
+      }
+      return pts;
+    };
+    const edge2 = e => {
+      const o_ = oc(e), out = sg * o_ < 0, pts = [];
+      const sBeg = Math.min(L2 * 0.999, (bevel && out) ? 0 : o_ * tn);
+      for (let k = 0; k <= AERO_STROKE_N; k++) {
+        const s = sBeg + (L2 - sBeg) * k / AERO_STROKE_N;
+        const w = k === 0 ? wc : W(t2(s));
+        pts.push(sec(C, d2, N2, s, (df + e) * w));
+      }
+      return pts;
+    };
+    const hi1 = edge1(0.5), lo1 = edge1(-0.5), hi2 = edge2(0.5), lo2 = edge2(-0.5);
+    polys.push({ ink: ink(i), line: i, part: 'leg1', pts: hi1.concat(lo1.slice().reverse()) });
+    polys.push({ ink: ink(i), line: i, part: 'leg2', pts: hi2.concat(lo2.slice().reverse()) });
+    // the bevel: the outer edge's two square ends and the inner edge's point on the bisector
+    const eOut = -0.5 * sg, eIn = 0.5 * sg;
+    if (bevel && sg * oc(eOut) < 0) {
+      const Mi = sec(C, d1, N1, -oc(eIn) * tn, oc(eIn));
+      polys.push({ ink: ink(i), line: i, part: 'bevel',
+                   pts: [Mi, sec(C, d1, N1, 0, oc(eOut)), sec(C, d2, N2, 0, oc(eOut))] });
+    }
+    // the fillet on the inner edge
+    let r = r0;
+    if (r > 0) {
+      const oi = oc(eIn), X = sec(C, d1, N1, -oi * tn, oi);      // the inner edge's corner, on the bisector
+      const ta = Math.tan(Math.abs(th) / 2), ca = Math.cos(Math.abs(th) / 2);
+      // clear of the next line inward (its outer corner sits gap*wc / cos(th/2) along the bisector from X)
+      const j = i + sg;
+      if (j >= 0 && j < n && 1 - ca > 1e-9) r = Math.min(r, 0.9 * gap * wc / (1 - ca));
+      // and of the legs' ends: the tangent points must stay on the legs
+      const room1 = L1 + ov - oi * tn, room2 = L2 - oi * tn;
+      const td = Math.min(r * ta, 0.9 * Math.max(0, Math.min(room1, room2)));
+      r = ta > 1e-9 ? td / ta : 0;
+      if (r > 1e-6) {
+        const T1 = [X[0] - d1[0] * td, X[1] - d1[1] * td], T2 = [X[0] + d2[0] * td, X[1] + d2[1] * td];
+        let bx = -d1[0] + d2[0], by = -d1[1] + d2[1]; const bl = Math.hypot(bx, by) || 1; bx /= bl; by /= bl;
+        const O = [X[0] + bx * r / ca, X[1] + by * r / ca];
+        const a1 = Math.atan2(T1[1] - O[1], T1[0] - O[0]);
+        let da = Math.atan2(T2[1] - O[1], T2[0] - O[0]) - a1;
+        while (da > Math.PI) da -= 2 * Math.PI;
+        while (da <= -Math.PI) da += 2 * Math.PI;
+        const pts = [X];
+        for (let k = 0; k <= AERO_STROKE_ARC; k++) {
+          const u = a1 + da * k / AERO_STROKE_ARC;
+          pts.push([O[0] + Math.cos(u) * r, O[1] + Math.sin(u) * r]);
+        }
+        polys.push({ ink: ink(i), line: i, part: 'fillet', pts, r, X, O, T1, T2 });
+      }
+    }
+  }
+  return { polys, mir, turn: true, n, a, C, d2, tc, wc, Lvis };
+}
 
 // ---- LIVERY-5: the pattern generator's lattice and shapes ----------------------------------------------------------
 const AERO_PAT_MINPX = 8;          // the smallest shape a page draws, in page pixels across its narrower axis
@@ -3131,6 +3411,10 @@ function aeroKitLayers(D) {
       // that does not read it, so dragging a stripe's length never redraws it
       r: aeroKitKnob(pat, 2, D[q + 'R']),
       s: aeroKitKnob(pat, 3, D[q + 'S']),
+      // LIVERY-STROKE: every knob the pattern declares, P Q R S then K4 .., and the width formula (only for a pattern
+      // that reads one: a stray Fx on a chequer is not part of its recipe)
+      k: (pat.k || []).map((_, j) => aeroKitKnob(pat, j, D[q + aeroKitKey(j)])),
+      fx: pat.fx ? String(D[q + 'Fx'] || '').slice(0, AERO_FX_MAXLEN) : '',
       clr: (+D[q + 'Clr'] || 0) & 7,
       asp: pat.asp ? +(w / h).toFixed(3) : 1,
       flip: D[q + 'Flip'] ? 1 : 0,
@@ -3172,12 +3456,13 @@ function aeroKitArgs(L) {
   return { a: clr.a ? AERO_KIT_CLEAR : hex(L.a), b: clr.b ? AERO_KIT_CLEAR : hex(L.b),
            d: clr.d ? AERO_KIT_CLEAR : hex(L.d), p: L.p, q: L.q,
            r: L.r || 0, s: L.s || 0, asp: L.asp || 1, clr,
+           k: L.k || [L.p, L.q, L.r || 0, L.s || 0], fx: L.fx || '',
            rgb: { a: rgb(L.a), b: rgb(L.b), d: rgb(L.d) } };
 }
 function aeroKitDraw(THREE, L) {
   const t = aeroAtlas(THREE), S = AERO_ATLAS_PX, N = AERO_ATLAS_N;
   const sig = [L.pat, L.a, L.b, L.d, L.p, L.q, L.flip,
-               L.r, L.s, L.clr, L.asp].join('|');
+               L.r, L.s, L.clr, L.asp, (L.k || []).slice(4).join(','), L.fx || ''].join('|');
   if (AERO_KIT_SIG[L.page] === sig) return false;
   AERO_KIT_SIG[L.page] = sig;
   AERO_PAGE_LAST[L.page] = { kind: 'kit', args: [THREE, L] };
@@ -6197,7 +6482,7 @@ if (typeof window !== 'undefined')
                       AERO_DEC_FONTS, AERO_DEC_FONT_FACE,
                       AERO_TXT_FACES, AERO_TXT_N, AERO_TXT_MAX, AERO_TXT_PAGES, AERO_TXT_LDEF, AERO_TXT_FIELDS, aeroTxtClean, aeroTxtStyle, aeroTxtFont,   // LIVERY-TEXT
                       AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, AERO_FLAGS,
-                      AERO_KIT_LDEF, AERO_KIT_FIELDS,
+                      AERO_KIT_LDEF, AERO_KIT_FIELDS, AERO_KIT_KNOBS, aeroKitKey, aeroFxParse, aeroStrokeGeom, aeroStrokeCurve, AERO_STROKE_CURVES, aeroStrokeArea,
                       aeroKitKnob, aeroKitLayers, aeroKitDraw, aeroKitArgs, AERO_KIT_CLEAR,
                       // LIVERY-STICKERS
                       AERO_VINYL_N, AERO_VINYL_PAGE, AERO_VINYL_MARKS, AERO_VINYL_LDEF, AERO_VINYL_FIELDS, AERO_VINYL_SIDES,
@@ -6230,7 +6515,7 @@ if (typeof module !== 'undefined')
                      // to and where it lands are all arithmetic, and node has
                      // no canvas to draw the other half with.
                      AERO_KIT, AERO_KIT_LAYERS, AERO_KIT_PAGE0, AERO_KIT_PAGES, AERO_FLAGS,
-                     AERO_KIT_LDEF, AERO_KIT_FIELDS,
+                     AERO_KIT_LDEF, AERO_KIT_FIELDS, AERO_KIT_KNOBS, aeroKitKey, aeroFxParse, aeroStrokeGeom, aeroStrokeCurve, AERO_STROKE_CURVES, aeroStrokeArea,
                      aeroKitKnob, aeroKitLayers, aeroKitArgs, AERO_KIT_CLEAR,
                      // LIVERY-STICKERS: the placement half (the draw needs a canvas)
                      AERO_VINYL_N, AERO_VINYL_PAGE, AERO_VINYL_MARKS, AERO_VINYL_LDEF, AERO_VINYL_FIELDS, AERO_VINYL_SIDES,
