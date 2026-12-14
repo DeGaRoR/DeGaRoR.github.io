@@ -3,3 +3,5 @@
 === CMD 2026-12-14T11:13:15Z: source /tmp/claude-0/s/347597138356/scratchpad/q/r0_a0-177.lib.sh; side /workspace/wt-a0177-fix ca636a1a80e35d2f8ffed9345e36cc3816d05f27; run 2_fix_WORLDRENDER /workspace/wt-a0177-fix WORLDRENDER
 === CMD exit=0 2026-12-14T11:13:44Z
 === CMD 2026-12-14T11:13:44Z: source /tmp/claude-0/s/347597138356/scratchpad/q/r0_a0-177.lib.sh; run 3_joint_WORLDRENDER $PWD WORLDRENDER
+=== CMD exit=0 2026-12-14T11:13:56Z
+=== CMD 2026-12-14T11:13:56Z: source /tmp/claude-0/s/347597138356/scratchpad/q/r0_a0-177.lib.sh; run 3_joint_BUILT_COMMITHYGIENE $PWD BUILT,COMMITHYGIENE
