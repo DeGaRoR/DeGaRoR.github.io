@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 04:35Z
+# WORKER-2 status, 2026-12-14 04:36Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -48,8 +48,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - deform-bundle-browser then -master (A0 REDS): 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
 - reds-29-taxiclear (A0 REDS, held behind a0-175-fc): TAXICLEAR,COMMITHYGIENE --jobs=1 --verbose on 8473d7164 (ref replaced 02:2xZ at A0 REDS' ask; was a159a9167), queued right after reds-28b-uismoke (before deform-ws333 / deform-bundle)
 - reds-29-taxiclear-master (A0 REDS): the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
-- a0-175-fc (A0 Assist, landing priority): FRAMECOST alone on branch fe6b23783 (claude/a0-cand-175a-built) then master aa4c9e6d2, then --compare; queue held from 03:5xZ, starts when reds-28b-uismoke ends; the reds-29 pair waits behind it
-QUEUE ORDER (04:23Z): [running, queue held] a0-175-fc (A0 Assist: FRAMECOST branch fe6b23783 then master aa4c9e6d2, then compare)
+- a0-175-fc DONE 04:35Z (A0 Assist): FRAMECOST FAIL (18) both sides, same rows; fold present (craftShadowFold cub [2,2], cessna [3,3]); the census counts craft shadow draws 0 on both sides, so the expected 2580 -> 900 does not show; compare: memory plus a few gl.calls
+QUEUE ORDER (04:37Z):
   1. reds-29-taxiclear (8473d7164)   2. reds-29-taxiclear-master (aa4c9e6d2)
   3. deform-ws333b-cards-card (8bc7457b2)   4. deform-ws333b-cards-master (aa4c9e6d2)
   5. deform-bundle-browser (e423a2e02)   6. deform-bundle-browser-master (16d298b1b)
@@ -67,7 +67,7 @@ QUEUE ORDER (04:23Z): [running, queue held] a0-175-fc (A0 Assist: FRAMECOST bran
 |---|---|---|---|
 | deform-ws333-cards-master | 04:22 | dropped |  |
 | deform-ws333-cards-card | 04:22 | dropped |  |
-| a0-175-fc | 04:35 | end | FRAMECOST:; FINISHED: both sides and the compare written 2026-12-14T04:35:10Z |
+| a0-175-fc | 04:35 | end | FRAMECOST:; FINISHED: both sides and the compare written 2026-12-14T04:35:10Z; NOTE (WORKER-2), read from the two --json censuses (framecost.master.json, framecost.branch.json): |
 | reds-28b-uismoke | 04:13 | end | COMMITHYGIENE PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); NOTE (WORKER-2): the line UISMOKE stops at, "MAP: the projection carries no infra (roads, zones, the tram)", is the need() at _map_smoke.js:220-221: the pin wants 129 roads, the committed pack has 130 (zones 16, links 1 fine). Same pack on master. See uismoke_diagnosis3.txt. |
 | pilot-needk-6c | 03:48 | end |  |
 | pilot-needk-6b | 02:43 | end |  |
