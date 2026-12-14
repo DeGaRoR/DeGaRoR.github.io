@@ -1,0 +1,18 @@
+job a0-175
+ref fe6b237833f6b9928c7763ee494878a1eb9c5e72 -> fe6b237833f6b9928c7763ee494878a1eb9c5e72
+start 2026-12-14T04:04:59Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-175
+cmd:
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 LIGHT
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 PROGRAMS
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 SHADOWSKY
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 STAND
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 UILAYER
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 MEDIA
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 DMGGLASS
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 FLOWNBAKE
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; gate2 BUILD
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; shards DMGUPLOAD
+source /tmp/claude-0/s/347597138356/scratchpad/q/n0_a0-175.lib.sh; shards TREECRASH

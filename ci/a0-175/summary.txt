@@ -1,0 +1,8 @@
+a0-175 (A0 Assist): branch claude/a0-cand-175a-built fe6b23783 (master aa4c9e6d2 + mapreds-r39-fix-2 tools-only + planes-fold-1 7604ddfb1; built 58887ebc0fbf), master aa4c9e6d2 (hotfix 173, built, build 3454a7320f57); no build anywhere. (a) node --max-old-space-size=8192 tools/run_gates.js --no-build --verbose --jobs=2 --only=<G>, one gate a call, branch then master: LIGHT PROGRAMS SHADOWSKY STAND UILAYER MEDIA DMGGLASS FLOWNBAKE BUILD. (b) ALONE (20 s with no running node or chrome first), each shard directly: DMGUPLOAD and TREECRASH --shard=0/3,1/3,2/3 (node tools/_dmg_upload_check.js / _treecrash_check.js), branch then master. FAIL rows by check name in G.diff.txt (shards joined per side). A SIGKILL/OOM is NOT a verdict: that run is re-run alone.
+
+NOT FINISHED: no verdict yet for: PROGRAMS/branch PROGRAMS/master SHADOWSKY/branch SHADOWSKY/master STAND/branch STAND/master UILAYER/branch UILAYER/master MEDIA/branch MEDIA/master DMGGLASS/branch DMGGLASS/master FLOWNBAKE/branch FLOWNBAKE/master BUILD/branch BUILD/master DMGUPLOAD:0/branch DMGUPLOAD:1/branch DMGUPLOAD:2/branch DMGUPLOAD:0/master DMGUPLOAD:1/master DMGUPLOAD:2/master TREECRASH:0/branch TREECRASH:1/branch TREECRASH:2/branch TREECRASH:0/master TREECRASH:1/master TREECRASH:2/master
+
+# gates.txt (every gate run)
+master side: aa4c9e6d2beae12bb16cb12ef2baa08049e106a1 (hotfix 173, "build":"3454a7320f57") in a side worktree, no build
+LIGHT branch (--jobs=2): exit 0, 8 s | LIGHT PASS 8.6 s | GATE LIGHT: PASS
+LIGHT master (--jobs=2): exit 0, 8 s | LIGHT PASS 8.1 s | GATE LIGHT: PASS
