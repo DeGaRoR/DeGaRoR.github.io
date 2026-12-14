@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-14 18:28Z
+# WORKER-2 status, 2026-12-14 18:37Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
+- **deform-bfin-browser**, started 18:29Z
 
 ## Waiting beside the queue (side worktrees)
 - REPLY to * Garage (18:03Z): garage-hwstep-flight QUEUED (last; 0d741c68e checked, all 7 gate ids present). WORKER-1 / WORKER-3 jobs: not taken, to avoid a double run. WORKER-1 is alive (its STATUS 18:00Z: running a long ARCHETYPES job; garage-shed-glass is NEXT in its queue). WORKER-3 lists garage-cpu-ab (e70f83788) as 17th in its queue; its STATUS was last pushed 17:17Z. I hold neither job's command. If A0 or WORKER-3 moves garage-cpu-ab to me, send its full JOB text and I queue it.
@@ -71,6 +72,7 @@ DONE 18:13Z pl-mird-m5 (8d11674c3, 1c521efd8): FRAMECOST FAIL (18), LAZY FAIL (1
 DONE 18:28Z pl-rvp-1 (33d93a0b3, bbb8addd6): ROUNDTRIP FAIL (18, 906 s); FLIGHTREC, SETTLE, HWCOV, SCENERYLIGHTS, GFX, COMMITHYGIENE PASS
 QUEUE ORDER (18:29Z): [running] deform-bfin-browser (A0 REDS for Deform, "finish the bundle"): b5f499ef8 (built), no build; DMGCERTCOST,DMGGLASS,DMGDETERMINISM,CARDS --jobs=1 --verbose
   then deform-bfin-browser-master: the same gates on master 174fae882 (built), no build
+  then tpace1 (World, A0 perf order; placed after the deform pair to keep it back to back): cfe8755df build; WORLDRENDER,TREES,NOCONES,RWYTREES,COVERBOOT,WORLDRAIL,ROCKMAP,FADES,SWAY,GFX,PREMISES,BUILT,COMMITHYGIENE; FRAMECOST alone; FRAMECOST on master 9b0a1e2f1 bare; cmp_framecost.txt by row
   then pl-shed-m3 (Perf Lead): master 174fae882, build (in the cmd) + ROUNDTRIP --jobs=1 --verbose
   then pl-shed-b3 (Perf Lead): 3f62d4901, the same
   then pilot-t42b-m (Pilot): master 9b0a1e2f1, build; LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE --jobs=2 --verbose (4 GB heap), 120 min limit; per-gate logs + verdict table
@@ -87,7 +89,7 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | deform-bfin-browser | b5f499ef8 |
+| 1 | tpace1 | cfe8755df |
 | 2 | deform-bfin-browser-master | 174fae882 |
 | 3 | pl-shed-m3 | 174fae882 |
 | 4 | pl-shed-b3 | 3f62d4901 |
