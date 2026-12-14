@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-14T21:59:11Z
+# WORKER-1 status, 2026-12-14T22:49:19Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-180 since (laneZ
+- last progress: [run_gates] 0/1 jobs done · running STRIPWORKER 450 s
+- gate lines so far: 23
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -32,6 +34,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-ws332-r1-m  ref=6f02cc384730fc63af4c930f376138761e7d28c6
 - garage-shed-glass  ref=61e050ecb2b90db54e0312c2c7bbbb5b2fc65d47
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
+- livery-stroke-stills  ref=03a0006c7b716e6c72b4f29db67495bc620a463c
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -185,5 +188,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 20:33Z: World (rocks & ground) mownk1 RECEIVED: ddd4fe04f claude/mown-k, no build; the same fcpatch.js as covertris1 (checked byte for byte; fcpatch ok on a copy); 5 censuses (mownk 0.25 / 0.1 gamer and current, 1 gamer as the control); the summary adds health.gfx, tris.main and draws.main, the coverRing keys, and the control compared with covertris1 m_gamer. Starts when pilot-t42b-b ends (it runs alone under its 120 min limit, ~22:05Z at worst), then beside deform-bfin-card, pushed after each step. Out claude/ci-results-mownk1.
 - 14 Dec 20:56Z: A0 Assist a0-180 RECEIVED (side b 38d1e94ce hotfix 180, side m 06a71cedc master hotfix 179; GFX ROADLOD PAVEMENT PREMISES WORLDRENDER MICRO TERRAINMATCH BUILD BUILT COMMITHYGIENE --jobs=1, then STRIPWORKER PAVEXACT STRIPINC each alone, then FRAMECOST alone --verbose, each side; all ids checked present on both; WORLDRENDER re-run once on a side where it is red alone). Each run ALONE, right after pilot-t42b-b (Pilot, alone, ends by ~22:05Z at worst), with deform-bfin-card still held; mownk1 moves behind it. Laid out as a0-179, plus each one-side red gate with its last lines (WORLDRENDER in a0-179 had no FAIL prefix). Out claude/ci-results-a0-180.
 - 14 Dec 21:59Z: pilot-t42b-b (Pilot) DONE, attempt 2, inside the 120 min limit (no gate cut), claude/ci-results-pilot-t42b-b f74ca4525, alone, built: PILOTACT PASS, DESTTO PASS (3 shards); TAKEOFF FAIL (turn-around cub East Point: never off the strip, -5.7 m past an end); TAXICLEAR FAIL (4 shards: 1 chinook footprint, 11b altiport pose into the tram station, 11c Cub from the altiport apron into the tram station); LINEUP FAIL (3: jolene w17 0.39 m/s after the first second, HOME cub leaves by the right arm for 31, stand to roll 244 s > 190 s); TDLINE FAIL (3 shards: E joined Beaver from The Ridge a fus member broke; B beaverF 8 of 10 turns, tail member broke; C beaver w3 longest line-up 65 s); TAILWHEEL FAIL (1: I down and out roll-out); SIMWORKER-PLACE FAIL (12: inline and simw differ in p, v, cg at every read). Each gate log in gates/. a0-180 started 21:59Z alone.
+- 14 Dec 22:38Z: livery-stroke-stills (Build livery stroke shapes + finish LIVERY-10; 03a0006c7, build.js then plane_shot.js on the 8 committed builds, s,q,t, gamer, --secs 3000, as given; Playwright Chromium already here, nothing installed) RECEIVED and QUEUED in arrival order, last (after sea-sweep-1, which is long: 36 planes). Every PNG of out/ and log.txt (PLANE_SHOT and FAIL lines) go to claude/ci-results-livery-stroke-stills.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
