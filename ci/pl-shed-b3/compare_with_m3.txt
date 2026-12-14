@@ -1,0 +1,11 @@
+pl-shed-b3 (3f62d4901) vs pl-shed-m3 (master 174fae882), ROUNDTRIP by check name (worker-2):
+  both GATE ROUNDTRIP: FAIL (18); the same 18 check names in the same order.
+  16 rows word for word the same; the 2 'physics worker ... flew every flight' rows differ only in their bracketed detail:
+    5c5
+    < FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7666.058188999974,"readyWaitFrames":2})
+    ---
+    > FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":6146.107942999981,"readyWaitFrames":2})
+    10c10
+    < FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":6921.443796999985,"readyWaitFrames":2})
+    ---
+    > FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held  ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":6209.438167999993,"readyWaitFrames":2})
