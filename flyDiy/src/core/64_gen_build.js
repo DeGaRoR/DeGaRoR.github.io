@@ -346,7 +346,14 @@ function genTrim(def) {
     genTuneAP(def);
   }
   // the take-off roll, measured in whatever air this sim is in (genTORunAt)
-  def.params.ap.TORun = genTORunAt(sim, def, W).TORun;
+  // NEED-K (Pilot, 13 Dec 2026, A0's yes): ...AND ITS PARTS, for the pilot's run to Vr. TORun is the roll to Vun PLUS the air
+  // segment to 2.5 m (28-31 % of it on the fleet); the planner took 0.85 of the whole as the run to Vr, 1.3-2.3 x what the roll
+  // used. TOroll / TOvun give the sheet's own mean acceleration on its roll, TOtw the static thrust over the weight it was
+  // measured at (the pilot scales the acceleration to the field's air, mass and surface by it)
+  const to_ = genTORunAt(sim, def, W);
+  def.params.ap.TORun = to_.TORun;
+  def.params.ap.TOroll = to_.sRoll; def.params.ap.TOvun = Math.round(to_.Vun * 100) / 100;
+  def.params.ap.TOtw = Math.round(sim.thrustAt(0, 0) / W * 10000) / 10000;
   return def;
 }
 
