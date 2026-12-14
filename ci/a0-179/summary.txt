@@ -89,6 +89,10 @@ WATER     PASS     9.8 s
 LAZY      FAIL   109.9 s
 BATTERY: FAIL — never deliver red.
 
+## WORLDRENDER: red on b only, with no FAIL-prefixed row; its last check line before GATE WORLDRENDER: FAIL (b):
+impostor instances 31486 != canopy instances 29304 — a tier is missing trees
+(m: WORLDRENDER PASS; that check line appears there 0 times)
+
 ## FAIL rows by name: on both / b only / m only
 ### on both
 FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
