@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-14T07:03:30Z
+# WORKER-1 status, 2026-12-14T07:04:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-csh-b1 since (laneZ
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -140,5 +142,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-h
 - 14 Dec 04:15Z: A0 REDS for Deform, WS-333 re-based: deform-ws333-card STOPPED for good (its calls 4-6 not run; its push claude/ci-results-deform-ws333-card stands as it was: calls 1-3, 30 of 60 gates, a cross-check only) and deform-ws333-master DROPPED (never started). REPLACED by deform-ws333b-card (8bc7457b2, built f98272e19a41) and deform-ws333b-master (aa4c9e6d2): the 6 given calls exactly, 59 gates (no PROPCLEAR), every id checked present on both, no build, pushed after each call, every call run even when red, GATE and FAIL lines verbatim in summary.txt, a timer cut listed as CUT (not red). QUEUE PLACE: 1) a0-175 (A0 Assist, running: part (a) 9 of 9 PASS on both; DMGUPLOAD and TREECRASH shards alone now), 2) deform-ws333b-card, 3) deform-ws333b-master right after, 4) deform-bundle-cert, 5) deform-bundle-master, then deform-tw2-fix, mist3, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-8, pilot-needk-9. Out claude/ci-results-deform-ws333b-card and -master.
 - 14 Dec 04:45Z: Pilot: pilot-needk-8 and -9 DROPPED (the box flew them; never started here). In their place, last in the queue: pilot-needk-10c on claude/pilot-needk-cloud5 d2e553147 (built, no build step), the command exactly as given (FCAP=2400), the whole job stopped at its 90 min limit, every file under OUT (nk2_*.log, m173_*.log, TILE.log, DONE) pushed every 30 min and at the end, also on a cut (CUT.txt says when). Note: the script starts one process per plane, case and side (up to 48 here: 4 planes x 6 cases x 2 sides, fewer for dc3), 3 at a time, so at up to 2400 s each the 90 min limit will cut most of them.
 - 14 Dec 06:39Z: a0-175 (A0 Assist) FINISHED, claude/ci-results-a0-175 22c74aa8c. Branch fe6b23783 vs master aa4c9e6d2: NO FAIL row on the branch only. PASS both: LIGHT PROGRAMS SHADOWSKY STAND UILAYER MEDIA DMGGLASS FLOWNBAKE BUILD; DMGUPLOAD every shard alone (0/3 1/3 2/3, 7 of 7 heavy jobs) PASS both. TREECRASH shards alone: 0/3 PASS both; 1/3 and 2/3 FAIL both with the same 3 rows and the same numbers: cub/trunk25 (broken median 48 -> 54), metal/trunk0 (111.5 -> 145), the load test (Petrel: at 5.7 g broke up) = the 3 known master reds. No SIGKILL/OOM, no re-run needed. Then deform-ws333b-card started 06:39Z.
+- 14 Dec 07:03Z: Perf Lead's pl-csh-b1 (9882a6fff, FRAMECOST G3110 over hotfix 175, build 58887ebc0fbf, no build) RECEIVED and STARTED FIRST: run_gates --only=FRAMECOST,COMMITHYGIENE --no-build --jobs=1 --verbose as given, ALONE (20 s with no running node or chrome first). For it, deform-ws333b-card (A0 REDS) was stopped 22 min into its call 1; that call reruns right after pl-csh-b1, then -master, then the bundle pair. Out claude/ci-results-pl-csh-b1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
