@@ -1,0 +1,10 @@
+job: pl-mirdon-2
+ref: 20fa4adde867816ff6a5bf41ced90ae527b505a6
+sha: 20fa4adde867816ff6a5bf41ced90ae527b505a6
+start: 2026-12-14T13:10:58Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared bash -c 'cd flyDiy && node tools/build.js && node tools/run_gates.js --only=MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,GFX,UISMOKE,LAZY,COMMITHYGIENE --jobs=1 --verbose'
+exit: 1
+end: 2026-12-14T13:19:59Z
+out: claude/ci-results-pl-mirdon-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
