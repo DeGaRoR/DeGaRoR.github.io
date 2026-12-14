@@ -39,3 +39,5 @@
 === CMD 2026-12-13T22:56:03Z: source /tmp/claude-0/s/347597138356/scratchpad/q/m0_a0-173.lib.sh; gate2 OBSTACLE
 === CMD exit=1 2026-12-13T23:00:11Z
 === CMD 2026-12-13T23:00:11Z: source /tmp/claude-0/s/347597138356/scratchpad/q/m0_a0-173.lib.sh; alone2 CITYCOOK
+=== CMD exit=0 2026-12-13T23:01:30Z
+=== CMD 2026-12-13T23:01:30Z: source /tmp/claude-0/s/347597138356/scratchpad/q/m0_a0-173.lib.sh; alone2 TAXICLEAR
