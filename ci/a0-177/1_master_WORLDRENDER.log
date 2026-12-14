@@ -1,0 +1,15 @@
+=== WORLDRENDER ===
+world build threw:
+TypeError: Cannot set property r of #<Col> which has only a getter
+    at buoyDull (/workspace/wt-a0177-master/flyDiy/src/viewer/rwy_kit.js:602:76)
+    at mat (eval at <anonymous> (/workspace/wt-a0177-master/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4170:143)
+    at matP (eval at <anonymous> (/workspace/wt-a0177-master/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4171:39)
+    at buildWorldSceneSteps (eval at <anonymous> (/workspace/wt-a0177-master/flyDiy/tools/test_world_render.js:286:19), <anonymous>:4181:47)
+GATE WORLDRENDER: FAIL
+(exit code 1)
+
+──────── summary ────────
+WORLDRENDER FAIL     4.7 s
+total              4.7 s
+
+BATTERY: FAIL — never deliver red.
