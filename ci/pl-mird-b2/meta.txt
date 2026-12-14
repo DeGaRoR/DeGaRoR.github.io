@@ -1,0 +1,9 @@
+job pl-mird-b2
+ref fb88c8f7376c107831ac5c60dd8b2ca893a746e7 -> fb88c8f7376c107831ac5c60dd8b2ca893a746e7
+start 2026-12-14T11:09:31Z
+nproc 4
+build 0
+cwd /workspace/wt-job-pl-mird-b2
+cmd:
+touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; cd flyDiy && node tools/run_gates.js --only=MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose; e=$?; rm -f /tmp/claude-0/s/347597138356/scratchpad/q/quiet; exit $e
+end 2026-12-14T11:18:45Z
