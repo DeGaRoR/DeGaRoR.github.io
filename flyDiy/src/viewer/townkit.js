@@ -1100,8 +1100,9 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
         if (pvEye.distanceToSquared(pvLastE) > PV.move * PV.move || pvDir.angleTo(pvLastD) > PV.turn || PV.marginNow < 0.5 * PV.marginAt) { pvLastE.copy(pvEye); pvLastD.copy(pvDir);
           pvM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); pvFr.setFromProjectionMatrix(pvM); propDirty = true;
           // the lots on their own, wider band (lotBand ahead, A0 14 Dec: a pan rewrote ~28 k lot rows every frame, ~1.4 ms): written again when
-          // the turn since their write plus the lag margin nears the margin they were written with, or the eye moved lotMove m
-          if (pvDir.angleTo(lotLastD) + PV.marginNow > 0.9 * PV.lotMarginAt || pvEye.distanceToSquared(lotLastE) > PV.lotMove * PV.lotMove) { lotLastE.copy(pvEye); lotLastD.copy(pvDir); lotView = true; } } } }
+          // the turn since their write plus the lag margin nears the margin they were written with, the eye moved lotMove m, or the lag margin
+          // eased to half the one they were written with (after a whip-round the band narrows again; without it the lots stayed all drawn until a move)
+          if (pvDir.angleTo(lotLastD) + PV.marginNow > 0.9 * PV.lotMarginAt || pvEye.distanceToSquared(lotLastE) > PV.lotMove * PV.lotMove || PV.lotMarginAt - PV.lotBand > 2 * PV.marginNow) { lotLastE.copy(pvEye); lotLastD.copy(pvDir); lotView = true; } } } }
       if (nearDirty) nearRebuild();
       // the props' and the lots' rewrite, timed together (PV.ms / bytes: one rewrite's main-thread ms and the instance bytes it flags for upload -
       // a part's count x a 4x4 float matrix, the worn ground's two vec4 channels besides)
