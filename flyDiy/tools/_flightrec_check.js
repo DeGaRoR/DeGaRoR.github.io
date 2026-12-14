@@ -535,5 +535,11 @@ function session(script) {
     `CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes ${d && JSON.stringify(d.passes)}, town ${JSON.stringify(town)}, shadow ${JSON.stringify(sh)}, tot ${d && JSON.stringify(d.tot)})`);
 }
 
+// FR-POSE (A0 14 Dec: the w6 spawn's log kept w3's heading through the load): the pose is NaN from a sim's reset until a solver step ran
+{ const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
+  verdict(/sim\.reset = function \(\) \{ frStepped = false; return r0\.apply\(this, arguments\); \}/.test(app) && /if \(o && !inGarage && frStepped\) \{\n\s+R\.hdg = /.test(app) && /ran = sw \? sw\.ran : nStep; if \(ran > 0\) frStepped = true;/.test(app)
+    && app.indexOf('let frStepped = false;') >= 0 && app.indexOf('let frStepped = false;') < app.indexOf('const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach)'),
+    "FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load"); }
+
 console.log('GATE FLIGHTREC: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

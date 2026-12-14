@@ -23632,6 +23632,7 @@
   // hook never saw running (a divergence in the flight's first frames)
   let FR_HOOKS = null;
   const FR_R2D = 180 / Math.PI;
+  let frStepped = false;   // FR-POSE: a solver step ran since the sim's last reset (the recorder's pose is this flight's)
   const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
     frame(R, cg) {
       R.garage = inGarage; R.running = running; R.held = holdRender; R.manual = manual;
@@ -23651,7 +23652,11 @@
       // the solver flies (under the worker the page sim's own ctl, which sim_link mirrors the worker's into every frame:
       // wp.ctl, past sim.ctl's proxy). Under the worker every one of them came in the snapshot's meta already - no new
       // field crosses the thread. `+x` keeps a missing field a NaN (never an undefined stored into a double field)
-      if (o && !inGarage) {
+      // FR-POSE (A0 14 Dec: the w6 spawn's log kept w3's heading through the load): sim.reset() leaves sim.out as the last STEP wrote it
+      // (GARAGE-RATTLE, above), so until this flight's first solver step the pose is the last flight's - NaN until then. Each sim's reset
+      // is wrapped once (the probe's own: nothing else changes) to say so; the loop says a step ran (frStepped, below)
+      if (sim && !sim.__frPose) { const r0 = sim.reset; if (typeof r0 === 'function') { sim.reset = function () { frStepped = false; return r0.apply(this, arguments); }; } sim.__frPose = true; frStepped = false; }
+      if (o && !inGarage && frStepped) {
         R.hdg = (+o.hdg * FR_R2D + 450) % 360; R.pitch = +o.pitch * FR_R2D; R.bank = +o.roll * FR_R2D; R.beta = +o.beta * FR_R2D; R.ias = +o.Veas;
         const wx = +o.windX, wz = +o.windZ, ws = Math.sqrt(wx * wx + wz * wz);
         R.wspd = ws; R.wdir = ws > 0.05 ? (Math.atan2(wx, -wz) * FR_R2D + 540) % 360 : NaN;   // FROM (the vector blows TOWARD atan2(x, -z))
@@ -23890,7 +23895,7 @@
         }
         if (kPair >= 0) POSE_LERP.took(sim);                             // G1100: ...and after it
       }
-      physMs = perfNow() - t2; simDt = sw ? sw.simDt : nStep / 60; ran = sw ? sw.ran : nStep;
+      physMs = perfNow() - t2; simDt = sw ? sw.simDt : nStep / 60; ran = sw ? sw.ran : nStep; if (ran > 0) frStepped = true;   // FR-POSE
       if (simRate > 1) {
         // (G820: under the worker the page's physMs is its post-and-mirror, not the solver: 2x drops when the WORKER cannot
         // hold it - its dilation under 0.9 of the set rate, 30 frames running)
