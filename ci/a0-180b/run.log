@@ -17,3 +17,6 @@ GATE ROUNDTRIP: FAIL (18)
 GATE COMMITHYGIENE: PASS
 GATE BUILT: PASS
 ##### side m: run_gates --only=FRAMECOST --jobs=1 --verbose (22:26:30)
+##### exit 1 (22:31:51)
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (18)

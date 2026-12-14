@@ -8,10 +8,14 @@ GATE BUILT: PASS
 GATE FRAMECOST: FAIL (18)
 
 == side m:
+GATE FLIGHTREC: PASS
+GATE ROUNDTRIP: FAIL (18)
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+GATE FRAMECOST: FAIL (18)
 
 == FAIL rows by name (the text before its values), all gates:
 -- both:
--- b only:
   FAIL G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)
   FAIL LIVE: a pick on the setup screen shows in the rail
   FAIL a graphics row picked while it waited is compiled BEFORE the lift
@@ -43,24 +47,8 @@ GATE FRAMECOST: FAIL (18)
   FAIL the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)
   FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held
   FAIL touched: the load finishes and the screen WAITS, Fly lit (60 frames on)
+-- b only:
 -- m only:
 
 == FRAMECOST row diff (FAIL rows in full, m -> b; '<' m only, '>' b only):
->   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
->   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
->   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
->   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
->   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
->   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
->   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
->   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
->   FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
->   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
->   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
->   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
->   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
->   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
->   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
->   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
->   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
->   FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  (identical)
