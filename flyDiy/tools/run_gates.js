@@ -22,7 +22,11 @@
 // heavy loop round-robin); the gate passes only when every shard passed and
 // the shards' partition lines agree. A row's `weight` is the slots it takes
 // (PILOTMATRIX runs its own 4-job pool). --jobs=1 sorts nothing and shards
-// nothing: the sequential battery, in this order, as before.
+// nothing: the sequential battery, in this order, as before - BUT a row
+// declared `shardAlone: true` is still run as its N shards, one after the
+// other, each with its own timeout: a gate whose whole run is longer than the
+// 1800 s cut gives a verdict per shard, never a CUT (REDS 14 Dec, A0: TAXICLEAR
+// run alone on the cloud was cut at 1800 s on both sides, hotfix 173).
 const { spawn } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -184,7 +188,7 @@ const GATES = [
   { id: 'PILOTACT', file: '_pilotact_check.js', tier: 'core', weight: 3, wall: 300 },
   // G710: the way out of every Jolene stand bent round the parked aeroplanes (planned, for the stock
   // build's and the aluminium C172's span, and flown off HOME's stand past the Cub); ~40 s
-  { id: 'TAXICLEAR', file: '_taxiclear_check.js', tier: 'core', shards: 4, wall: 400 },   // MILL-TAXI G1925-G1929: + every stand and route against every solid thing (the cook's grids, props, cars, trunks), the procedural seeds, the mill flown; G2490 ALTIPORT-TAXI: + 11 the turn-around from where a landing stopped (sections 1-10 one job in shard 0)
+  { id: 'TAXICLEAR', file: '_taxiclear_check.js', tier: 'core', shards: 4, shardAlone: true, wall: 400 },   // MILL-TAXI G1925-G1929: + every stand and route against every solid thing (the cook's grids, props, cars, trunks), the procedural seeds, the mill flown; G2490 ALTIPORT-TAXI: + 11 the turn-around from where a landing stopped (sections 1-10 one job in shard 0)
   // G1965-G1974 ISLAND-TOUR: the strips (the approach census against the forest the fill plants, the turn pads, the
   // mine's apron; ~1 min, shard 0) and THE TOUR - the user's Cub, the aluminium C172 and the float Cessna round every
   // location they may use, damage ON, landing, turning round on the pad, taking off, back at HOME (one tour a shard,
@@ -273,7 +277,7 @@ const GATES = [
   // TOW-LAUNCH phase 3: THE GLIDER AUTO-TOW - the motorglider (engine off) on 400 m of line behind the Conquer down Jolene
   // AFB's 13/31 (src/vehicle/tow.js: the line through sim.onSubstep + sim.impulse, no solver change): lift-off, the climb,
   // the release at the top, the glide; the pilot's key; a weak link that breaks; the line's cost a frame; ~1 min
-  { id: 'TOW', file: '_tow_check.js', tier: 'core', shards: 3, wall: 1800 },   // REDS 13 Dec: ~1790 s whole on the box (cut at 1800 s) - three shards, the longest ~1020 s (CIRCUIT archaeopteryx)
+  { id: 'TOW', file: '_tow_check.js', tier: 'core', shards: 3, shardAlone: true, wall: 1800 },   // REDS 13 Dec: ~1790 s whole on the box (cut at 1800 s) - three shards, the longest ~1020 s (CIRCUIT archaeopteryx)
   { id: 'TRAILER', file: '_trailer_check.js', tier: 'core', wall: 140 },
   // STABILATOR (1 Dec, the user: "another option as a stab type" - the PA-28's and the Jodel D112's all-moving tailplane):
   // absent = the elevator to the bit; a stabilator on the elevator's footing (its travel x K, matched = the default
@@ -432,7 +436,7 @@ const GATES = [
   // builds); a taxi into a trunk dents, a 30 m/s flight into one crashes with a wing broken; reset heals. Three builds at once.
   // G1833 (DMG-D2a): flown on THE CERTIFICATE's limits (the game's, with the layer on): the load test clean to its limit and
   // held at its ultimate, the pull read to the limit; `--physics` flies D1a's physics limits as before
-  { id: 'TREECRASH', file: '_treecrash_check.js', tier: 'core', weight: 3, shards: 3, wall: 1300 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // (G2354: + the 30 m/s ensembles)
+  { id: 'TREECRASH', file: '_treecrash_check.js', tier: 'core', weight: 3, shards: 3, shardAlone: true, wall: 1300 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // (G2354: + the 30 m/s ensembles)
   // G1810-G1817 (DMG-D1a MEMBERS): the seams and the break groups (closed sets, in the generator and in the solver), Euler on
   // the tube members, the seam rules, spruce's ragged break, the kink floor, nothing armed parked, and the break order on
   // the bench to destruction and in the trunk flights (the first group to let go is a fitting's). Three builds at once
@@ -512,7 +516,7 @@ const GATES = [
   // DMG-D4b: what the GPU holds after a wreck is what the CPU holds (the page in node, the worker: crash -> the shed ->
   // roll-out; every drawn buffer of the flown model shadowed off the GL, GPU copy = CPU array; damage off: no extra upload).
   // The hybrid bake's folds are not made in node (no GPU bake): their heal upload is box-proved, not gated here
-  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, shards: 3, wall: 900 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
+  { id: 'DMGUPLOAD', file: '_dmg_upload_check.js', tier: 'full', weight: 3, shards: 3, shardAlone: true, wall: 900 },   // REDS 13 Dec: three shards (the 1800 s wall on both sides; the gate's header)   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 29.6 min a core run for a narrow check; the nightly --all runs it
   // GATE DMGCRASHUI (DMG-D4b, train 41): after a crash the crew is never drawn outside the wreck, a damaged aeroplane is not
   // certified (sim.damage().structural, the same inline and under the worker), and the card names it - worker and inline
   { id: 'DMGCRASHUI', file: '_dmg_crash_ui_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 10.4 min a core run for a narrow check; the nightly --all runs it
@@ -1705,7 +1709,7 @@ const skipped = GATES.filter(g => !(only && !only.includes(g.id)) && coreOnly &&
 // one job per gate, or per shard when the pool can use them
 const jobList = [];
 for (const g of selected) {
-  const n = jobs > 1 && g.shards > 1 ? g.shards : 1;
+  const n = (jobs > 1 || g.shardAlone) && g.shards > 1 ? g.shards : 1;   // (shardAlone: the header - REDS 14 Dec)
   for (let i = 0; i < n; i++) {
     const key = n > 1 ? `${g.id}/${i}` : g.id;
     const rec = wallTab[key] && wallTab[key][mode];
