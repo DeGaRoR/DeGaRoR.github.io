@@ -1,0 +1,7 @@
+job: props5 (World): 0540a7b09e37b536a2e6fc4c4a3ace0d23ca94ce (claude/town-props-w: one change in townkit.js: the lots' band narrows again after a whip-round), built here uncommitted, in /workspace/wt-m133
+bump1 paused after its CMD 2/6 while this ran (World's ask), resumed after
+p_0.json = props4's (claude/ci-results-props4:ci/props4/p_0.json, 088d16364), as asked
+start: 2026-12-14T16:23:27Z
+nproc: 4
+node: v22.23.5
+sha: 0540a7b09e37b536a2e6fc4c4a3ace0d23ca94ce
