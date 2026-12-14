@@ -46,3 +46,13 @@ total            130.0 s
 BATTERY: FAIL — never deliver red.
 ##### light set exit 1 (10:03:56)
 ##### (machine lock) cd flyDiy && for G in STRIPWORKER PAVEXACT STRIPINC; do NODE_OPTIONS=--max-old-space-size=12288 node tools/run_gates.js --no-build --jobs=1 --only=$G; done ; for P in cub cessna; do node tools/_framecost_check.js --census $P --frames 4 > b_$P.out 2>b_$P.err; tail -1 b_$P.out > b_$P.json; done ; git worktree add -f ../m1c5 1c521efd8 && for P in cub cessna; do (cd ../m1c5/flyDiy && node tools/_framecost_check.js --census $P --frames 4 > m_$P.out 2>m_$P.err; tail -1 m_$P.out > m_$P.json); cp ../m1c5/flyDiy/m_$P.json .; node tools/_framecost_check.js --compare m_$P.json b_$P.json > cmp_$P.txt 2>&1; done
+=== STRIPWORKER ===
+7c. the far strips set full (from auto): 26 of 26 on their refined vertices, 0 still coarse (1 world ticks, 21 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+
+──────── summary ────────
+STRIPWORKER PASS   731.9 s
+total            731.9 s
+
+BATTERY: PASS
