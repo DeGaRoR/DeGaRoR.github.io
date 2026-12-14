@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 16:51Z
+# WORKER-2 status, 2026-12-14 16:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -60,6 +60,7 @@ DONE 16:09Z planes-ws335-c-m (3d9262309) (1c521efd8 master): the same 57 gates, 
   (pl-mird-m2 DROPPED at Perf Lead's ask: wrong SHA)
 NO VERDICT 16:09Z pl-mird-m3 (ccb262f47): run_gates refused the list, MIRROWN is not a gate at 1c521efd8 (it comes with f08e1053a, not on master); waiting for a ref or a list from Perf Lead — (Perf Lead): MIRROWN,WATER,LAKEBED,REFLOCK,FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 1c521efd87f8 (master)
 DONE 16:31Z props5 (claude/ci-results-props5): build 30dc0b0653c0; 7 gates PASS (F3: away now 4214/14422 and 11042/28061 lots); p_A tris.main 27174321, the same as props4; bump1 resumed 16:31Z at CMD 3/6
+NOW (A0 Assist, URGENT, alone): a0-absweep: side b 7fe030a2a then side m 174fae882 in wt-b2; UISMOKE,FLIGHTREC,LAZY,HWCOV,GFX --jobs=1, then FRAMECOST alone --verbose; b pushed before m; bump1 census step paused (16:55Z) until it ends
 QUEUE ORDER (16:10Z): [running since 16:09Z] bump1 (World, A0-approved): 9aa422d9d build; gates GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE; STRIPWORKER / PAVEXACT / STRIPINC alone (12 GB heap); WORLDRENDER with 11e550ed4+ca636a1a8 cherry-picked -n then reset; FRAMECOST censuses a_=13bf0ed52 (wt-gis) vs b_ (cub, cessna, cub bumps=x2, cub bumps=x4) + compares
   then parked-rerun2 (for planes-ws335-c-m): PARKED alone on 1c521efd8 in wt-b2, its own slot (two earlier runs OOM-killed beside other work)
   then pl-tris-s (Perf Lead): FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 cessna census --frames 6 on 9d0b8bbeb, stderr tail 300
