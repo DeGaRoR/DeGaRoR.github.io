@@ -5,3 +5,5 @@ PROGRAMS branch (--jobs=2): exit 0, 6 s | PROGRAMS PASS 5.6 s | GATE PROGRAMS: P
 PROGRAMS master (--jobs=2): exit 0, 5 s | PROGRAMS PASS 5.1 s | GATE PROGRAMS: PASS
 SHADOWSKY branch (--jobs=2): exit 0, 0 s | SHADOWSKY PASS 0.2 s | GATE SHADOWSKY: PASS
 SHADOWSKY master (--jobs=2): exit 0, 0 s | SHADOWSKY PASS 0.2 s | GATE SHADOWSKY: PASS
+STAND branch (--jobs=2): exit 0, 0 s | STAND PASS 0.1 s | GATE STAND: PASS
+STAND master (--jobs=2): exit 0, 1 s | STAND PASS 0.1 s | GATE STAND: PASS
