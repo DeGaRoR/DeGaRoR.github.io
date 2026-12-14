@@ -5,3 +5,11 @@ lines with ERROR: 1
 == before 6e0c0643f51e1b70f59e075f215e03319579e45c
 == bundle 6f02cc384730fc63af4c930f376138761e7d28c6
 CERTKEYS DONE
+
+THE LINES ASKED FOR, in full:
+KEYS line(s):
+  KEYS bundle: 42 the same, 0 moved, 1 unread; PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8
+MOVED lines (0):
+'fields (planes)' line(s):
+ERROR lines:
+  52 Cessna 172 on floats (draft): ERROR ENOENT: no such file or directory, open '/tmp/tmp.QnKqozttUr/6e0c0643f51e1b70f59e075f215e03319579e45c/flyDiy/builds/cessna172r_floats_2026-11-08.json' (0 s)
