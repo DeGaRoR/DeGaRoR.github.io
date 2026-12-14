@@ -42,13 +42,18 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - planes-fold-bs-2 (Planes): DONE 00:14Z, GATE DMGUPLOAD FAIL: 2 cub "no hybrid fold was made" rows (real); metal row = ENV (child SIGKILLed by the OOM killer while beside HOUSEWORKER), no verdict for it; re-run alone on request
 - reds-ws330-browser-fix and -master DONE: CARDS PASS both, DMGGLASS PASS both, DMGCERTCOST FAIL 5 vs 6 (case 5 near its 48 s ceiling), DMGDETERMINISM NO VERDICT both (ETIMEDOUT); compare_with_fix.txt
 - reds-28b-uismoke DONE 04:13Z (A0 REDS): GFX PASS, COMMITHYGIENE PASS, UISMOKE FAIL: the places need() now passes; it stops at the next one, _map_smoke.js:220 "the projection carries no infra": pin 129 roads, pack 130 (same on master); uismoke_diagnosis3.txt
-- deform-ws333-cards-card then -master (A0 REDS for Deform): CARDS --jobs=1 on 76b7d9967, then 35a52146d, queued 20:37Z after reds-28b-uismoke
+- deform-ws333-cards-card and -master: DROPPED 04:22Z, replaced by deform-ws333b-cards-card / -master (WS-333 re-based on aa4c9e6d2)
+- deform-ws333b-cards-card then deform-ws333b-cards-master (A0 REDS for Deform): CARDS --jobs=1 --verbose on 8bc7457b2 (built), then aa4c9e6d2; GATE and FAIL lines verbatim in summary.txt
 - a0-173-fc DONE 01:13Z (A0 Assist): FRAMECOST FAIL (18) both, same rows; CITYHOST PASS both; HOUSEWORKER FAIL (3) both, the same G844 ob:af_park1 rows (masked diff empty); master side re-run alone after the wrong-ref slip (see summary). Hold released.
 - deform-bundle-keys DONE 01:46Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT at 35a5); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed by the tool
 - deform-bundle-browser then -master (A0 REDS): 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
 - reds-29-taxiclear (A0 REDS, held behind a0-175-fc): TAXICLEAR,COMMITHYGIENE --jobs=1 --verbose on 8473d7164 (ref replaced 02:2xZ at A0 REDS' ask; was a159a9167), queued right after reds-28b-uismoke (before deform-ws333 / deform-bundle)
 - reds-29-taxiclear-master (A0 REDS): the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
 - a0-175-fc (A0 Assist, landing priority): FRAMECOST alone on branch fe6b23783 (claude/a0-cand-175a-built) then master aa4c9e6d2, then --compare; queue held from 03:5xZ, starts when reds-28b-uismoke ends; the reds-29 pair waits behind it
+QUEUE ORDER (04:23Z): [running, queue held] a0-175-fc (A0 Assist: FRAMECOST branch fe6b23783 then master aa4c9e6d2, then compare)
+  1. reds-29-taxiclear (8473d7164)   2. reds-29-taxiclear-master (aa4c9e6d2)
+  3. deform-ws333b-cards-card (8bc7457b2)   4. deform-ws333b-cards-master (aa4c9e6d2)
+  5. deform-bundle-browser (e423a2e02)   6. deform-bundle-browser-master (16d298b1b)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
