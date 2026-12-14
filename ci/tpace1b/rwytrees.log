@@ -1,0 +1,224 @@
+[run_gates] 0/4 jobs done · running RWYTREES/0 30 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 60 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 90 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 120 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 150 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 180 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 210 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 240 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 270 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 300 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 330 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 360 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 390 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 420 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 450 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 480 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 510 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 541 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 571 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 601 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 631 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 661 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 691 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 721 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 751 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 781 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 811 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 841 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 871 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 901 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 931 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 961 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 991 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1021 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1051 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1081 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1111 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1141 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1171 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1201 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1231 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1261 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1291 s
+[run_gates] 0/4 jobs done · running RWYTREES/0 1321 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 24 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 54 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 84 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 114 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 144 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 174 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 204 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 234 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 264 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 294 s
+[run_gates] 1/4 jobs done · running RWYTREES/1 324 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 24 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 54 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 84 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 114 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 144 s
+[run_gates] 2/4 jobs done · running RWYTREES/2 174 s
+[run_gates] 3/4 jobs done · running RWYTREES/3 24 s
+[run_gates] 3/4 jobs done · running RWYTREES/3 54 s
+=== RWYTREES ===
+--- shard 0/4 (1327.4 s) ---
+GATE RWYTREES - the trees by the runways (core + full)
+  ok   1 Jolene's runway clearances are named  (fans a36~x a46~x a48~x a50~x a51~x a62~x a63~x a71~x a72~x mn_x_fan_n nv_fan_s x_fan3_0 x_fan_w1_0 | boxes 26 | shoulders )
+  ok   1 today lifts none  (0 lifted: none)
+  ok   1 map lifts box+fan  (39 lifted: box+fan)
+  ok   1 mapx lifts box  (26 lifted: box)
+  ok   3 today: no collidable tree on paving  (24634 trees; 0 on paving, 0 on a side)
+  ok   5 today: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 today: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 today: no collidable tree inside the aerodrome box the fill keeps (no unseen hitbox)  (0 inside)
+  ok   3 map: no collidable tree on paving or its drawn side  (24711 trees; 0 on paving, 0 on a side)
+  ok   5 map: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 map: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   3 mapx: no collidable tree on paving or its drawn side  (24695 trees; 0 on paving, 0 on a side)
+  ok   5 mapx: every collidable tree stands where the fill may plant (one rule)  (0 outside it)
+  ok   4 mapx: the analytic world's corridor is not the island's  (15 collidable trees in |z| < 60, -3300 < x < 150)
+  ok   4 mapx: the shoulders and the fans stay clear  (0 inside)
+  ok   4 map: 13/31 has its woods nearer than today on both sides, and no side of 13/31 or 02/20 farther  (nearer HOME L, HOME R | HOME L 50.8 -> 39.0, HOME R 46.9 -> 33.2, w2 L 70.5 -> 70.5, w2 R 40.5 -> 40.5)
+  ok   6 map: every stand's way out clears every collidable tree by the widest half-span (twinBush 8 m)  (least margin 21.3 m)
+  ok   6 map: every runway's centreline clears every collidable tree by the widest half-span  (least margin 8.8 m)
+  ok   6 map: 13/31's climb-out and approach clear a 5 % surface over the collidable trees  (7.5 m under it at worst (past end 0, 162 m out))
+  ok   3 no collidable tree on a taxiway, an apron or a road in any variant  (today taxiway 64.2 apron 8.3 road 7.2 | map taxiway 64.2 apron 3.6 road 2.1 | mapx taxiway 64.2 apron 3.6 road 2.1)
+  ok   7 today: the page composed Jolene in its variant  (jolene / today / today, 526 s)
+  ok   7 today: no visible tree on paving  (205183 fill trees near the runways; 0 on paving)
+  ok   7 today: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 today: the page threw nothing
+  ok   7 today: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 9.5 apron 6.8 road 7.2)
+  ok   7 map: the page composed Jolene in its variant  (jolene / map / map, 351 s)
+  ok   7 map: no visible tree on paving  (216859 fill trees near the runways; 0 on paving)
+  ok   7 map: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 map: the page threw nothing
+  ok   7 map: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 2.1 apron 1.9 road 2.0)
+  ok   7 mapx: the page composed Jolene in its variant  (jolene / mapx / mapx, 329 s)
+  ok   7 mapx: no visible tree on paving  (216332 fill trees near the runways; 0 on paving)
+  ok   7 mapx: every visible tree stands outside the core's clearances (one rule)  (0 inside)
+  ok   7 mapx: the page threw nothing
+  ok   7 mapx: no visible tree on a taxiway, an apron or a road round HOME's field  (taxiway 2.1 apron 1.9 road 2.0)
+  ok   7 map: the visible forest of 13/31 and 02/20 nearer than today on every side (as near where the record plants its own: w2 L, w2 R)  (HOME L, HOME R, w2 L, w2 R | HOME L 46.0 -> 11.1, HOME R 46.0 -> 6.9, w2 L 45.5 -> 45.5, w2 R 14.2 -> 10.7)
+  ok   9 the strips with a clearance of their own are the user's authored HOME, w14, w2, w3, w4, w5, w6, w7, w8, w9, xw_rough (every other today's box), no collidable tree inside one  (HOME w14 w2 w3 w4 w5 w6 w7 w8 w9 xw_rough | )
+  ok   9 02/20's own wide clearance (200 m, 500 m, taper 0.15) clears its trapezoid of collidable trees  (today 55 trees in it, with the clearance 0; today's own box 0)
+  ok   9 02/20's own narrow clearance (10 m, 20 m) lets the woods in past today's 60 m and keeps its own 10 m clear  (5 trees inside today's box, 0 inside its own)
+  ok   9 the taper: 400 m past the end the clearance reaches 260 m, beside the strip 200 m
+  ok   10 WS-117 no bush inside a strip's own outline (len/2 x wid/2 + 1 m), whatever its clearance; outside it the clearances as authored  (156 points on 26 strips, 78 inside blocked)
+
+  metres past the paved edge, inside the runway's length: the MAP's nearest TREE cell (canopy >= 2.5 m);
+  per variant the nearest COLLIDABLE tree (col) and VISIBLE tree (vis: the forest rule / the open ground; --all)
+  (map: the nearest / the median over 10 m stations of the first TREE cell within 200 m)
+  runway side  map near/median |  today col   vis(for/open) |    map col   vis(for/open) |   mapx col   vis(for/open)
+  w2 L         42.5/ 73.0 |      70.5   45.5/  9.3 |     70.5   45.5/  7.2 |     70.5   45.5/  7.2
+  w2 R          0.5/ 37.0 |      40.5   14.2/ 17.7 |     40.5   10.7/  5.5 |     40.5   10.7/  5.5
+  xw_rough L    0.0/ 85.5 |      86.3   63.7/ 41.9 |     86.3   63.7/ 41.9 |     86.3   63.7/ 41.9
+  xw_rough R    0.0/ 21.5 |      21.7   18.0/ 18.3 |     21.7    8.3/  8.2 |     21.7    8.3/  8.2
+  HOME L       11.0/ 42.5 |      50.8   46.0/ 46.1 |     39.0   11.1/  2.6 |     39.0   11.1/  2.6
+  HOME R        0.0/ 38.5 |      46.9   46.0/ 46.0 |     33.2    6.9/  2.4 |     33.2    6.9/  2.4
+  w3 L          0.0/ 34.5 |      30.2   10.4/ 10.0 |     30.2    8.2/  7.9 |     30.2    8.2/  7.9
+  w3 R          0.0/  0.0 |      17.8   10.1/ 10.2 |     17.8    7.9/  8.4 |     17.8    7.9/  8.4
+  mn_strip L    0.0/  0.0 |      72.0   60.7/ 60.2 |     72.0    8.6/ 25.6 |     72.0    8.6/ 25.6
+  mn_strip R    0.0/  0.0 |     217.0   60.2/ 62.2 |    217.0    8.0/ 29.0 |    217.0    8.0/ 29.0
+  nv_strip L    0.0/  0.0 |      53.4   33.0/  -   |     53.4   17.5/  -   |     53.4   17.5/  -  
+  nv_strip R    0.0/  0.0 |     148.4   33.8/173.6 |     34.7   21.2/173.6 |     34.7   21.2/173.6
+  tw_ski L      -  /  -   |     963.6    -  / 60.2 |    963.6    -  / 11.9 |    963.6    -  / 11.9
+  tw_ski R      -  /  -   |     521.0    -  / 60.0 |    521.0    -  / 26.3 |    521.0    -  / 26.3
+  w5 L          0.0/ 12.0 |      50.7   10.7/  8.7 |     50.7   10.7/  8.2 |     50.7   10.7/  8.2
+  w5 R          0.0/ 13.0 |     2286.5   13.9/ 12.9 |      9.5    8.0/  8.1 |      9.5    8.0/  8.1
+  w6 L          8.0/ 49.5 |      85.3   20.8/ 20.9 |     19.4   13.3/ 10.9 |     19.4   13.3/ 10.9
+  w6 R         25.5/169.0 |     237.2   26.2/ 20.6 |    237.2   26.2/  8.7 |    237.2   26.2/  8.7
+  w7 L          9.0/150.0 |      44.8   46.2/ 43.6 |     44.8   27.3/  8.0 |     44.8   27.3/  8.0
+  w7 R          5.5/146.0 |     257.7   49.3/ 44.1 |    257.7    8.9/  8.3 |    257.7    8.9/  8.3
+  w4 L          1.5/ 24.0 |      26.8   20.8/ 21.3 |     26.8   12.7/  9.1 |     26.8   12.7/  9.1
+  w4 R          0.5/ 18.0 |     463.2   20.5/ 20.6 |    463.2    9.7/  8.5 |    463.2    9.7/  8.5
+  w8 L          0.0/ 23.0 |      45.4   12.1/ 12.1 |     45.4   12.1/ 12.1 |     45.4   12.1/ 12.1
+  w8 R          0.0/ 60.0 |     266.7   52.5/ 12.0 |    266.7   52.5/ 12.0 |    266.7   52.5/ 12.0
+  w1 L          0.0/ 21.5 |      73.6   60.1/ 60.3 |     53.0    8.3/  8.1 |     53.0    8.3/  8.1
+  w1 R          0.0/  5.5 |      64.9   60.1/ 60.6 |      8.4    7.9/  8.4 |      8.4    7.9/  8.4
+  mt_strip L    -  /  -   |     1197.7    -  /  -   |    1197.7    -  /  -   |    1197.7    -  /  -  
+  mt_strip R    -  /  -   |     1368.5    -  /  -   |    1368.5    -  /  -   |    1368.5    -  /  -  
+  w9 L          0.0/ 90.0 |     135.1   35.8/ 35.1 |    135.1   35.8/ 35.1 |    135.1   35.8/ 35.1
+  w9 R          0.0/ 47.5 |      42.0   35.1/ 35.1 |     42.0   35.1/ 35.1 |     42.0   35.1/ 35.1
+  w11 L         0.0/ 20.5 |      84.4   67.5/ 60.1 |     84.4   13.8/  8.2 |     84.4   13.8/  8.2
+  w11 R         0.0/  0.0 |      91.1   61.7/ 60.7 |     30.5   13.1/  8.3 |     30.5   13.1/  8.3
+  w12 L         0.0/  0.0 |     130.1   60.1/ 60.4 |     38.6    8.1/  8.3 |     38.6    8.1/  8.3
+  w12 R         0.0/  0.0 |      65.4   60.1/ 60.2 |     12.3    7.9/  9.2 |     12.3    7.9/  9.2
+  w13 L       169.0/187.5 |     388.4  180.5/ 60.0 |    388.4  180.5/  8.0 |    388.4  180.5/  8.0
+  w13 R         -  /  -   |     893.8    -  / 60.1 |    893.8    -  /  8.3 |    893.8    -  /  8.3
+  w14 L         0.0/  0.0 |      28.4   20.1/ 21.3 |     28.2   20.1/ 21.1 |     28.2   20.1/ 21.1
+  w14 R         0.0/  0.0 |      24.3   20.1/ 68.0 |     24.3   20.1/ 68.0 |     24.3   20.1/ 68.0
+  w15 L        95.0/132.0 |     123.0   96.3/ 60.7 |    123.0   96.3/  8.9 |    123.0   96.3/  8.9
+  w15 R       120.0/137.0 |     978.8  120.9/ 60.6 |    978.8  120.9/ 13.4 |    978.8  120.9/ 13.4
+  w16 L        25.5/ 57.5 |     819.5   61.4/ 60.2 |    819.5   34.1/  8.4 |    819.5   34.1/ 17.6
+  w16 R        36.0/ 88.5 |     102.9   62.3/ 61.3 |    102.9   37.7/ 12.1 |    102.9   37.7/ 12.1
+  w17 L         0.0/  0.0 |      88.7   60.0/122.6 |     17.2   13.3/ 19.3 |     17.2   13.3/ 19.3
+  w17 R         0.0/  0.0 |      78.3   60.2/  -   |     29.1   13.9/  -   |     29.1   13.9/  -  
+  w18 L       123.5/171.5 |     166.7  133.7/117.6 |    166.7  133.7/117.6 |    166.7  133.7/117.6
+  w18 R        73.5/ 90.0 |      92.8   80.3/ 60.7 |     92.8   80.3/ 22.5 |     92.8   80.3/ 22.5
+  w20 L         0.0/ 30.0 |     103.4   96.6/ 60.3 |    103.4   96.6/ 31.6 |    103.4   96.6/ 31.6
+  w20 R         0.0/ 42.5 |      65.2   61.6/100.8 |     65.2   49.7/ 51.8 |     65.2   49.7/ 51.8
+  w21 L         0.0/ 29.0 |     417.2  147.5/ 90.9 |    417.2  147.5/ 86.6 |    417.2  147.5/ 86.6
+  w21 R         0.0/ 19.0 |      61.4   60.0/ 60.2 |     40.9    9.2/ 11.1 |     40.9    9.2/ 11.1
+  w23 L         0.0/  0.0 |      87.2   60.0/ 67.8 |     41.9   19.9/ 32.2 |     41.9   19.9/ 32.2
+  w23 R         0.0/  0.0 |      98.6   60.1/ 62.1 |     45.5   28.8/ 29.5 |     45.5   28.8/ 29.5
+
+  the pavement kinds - the nearest collidable tree past the edge (the island) / the nearest visible (HOME's field, --all), m:
+    rule: today - the pavement + its band + 6 m fade (taxiway 3+6, apron 3+6, road <= 1.2+6), the aerodrome box, the strip box
+          map / mapx - taxiways and aprons: the paving + 1.8 m (their drawn side); roads: unchanged (band + fade: what they draw)
+  taxiway   today  64.2 /   9.5   map  64.2 /   2.1   mapx  64.2 /   2.1
+  apron     today   8.3 /   6.8   map   3.6 /   1.9   mapx   3.6 /   1.9
+  road      today   7.2 /   7.2   map   2.1 /   2.0   mapx   2.1 /   2.0
+
+  the ground paths (the widest footprint, twinBush half-span 8 m, against each tree's cylinder), per variant: taxi | roll | 5 % surface
+  w2        today - | 39.4 | 4.3   map - | 39.4 | 4.3   mapx - | 39.4 | 4.3
+  xw_rough  today - | 22.2 | 25.5   map - | 22.2 | 25.5   mapx - | 22.2 | 25.5
+  HOME      today 64.7 | 60.8 | 7.5   map 51.6 | 47.1 | 7.5   mapx 51.6 | 47.1 | 7.5
+  w3        today 49.7 | 18.2 | 37.5   map 49.7 | 18.2 | -1.9   mapx 49.7 | 18.2 | 37.5
+  mn_strip  today 86.2 | 72.4 | 42.5   map 86.2 | 11.3 | -2.8   mapx 86.2 | 72.4 | 42.5
+  nv_strip  today 64.4 | 47.8 | 11.4   map 21.3 | 29.1 | -0.4   mapx 21.3 | 29.1 | 2.4
+  tw_ski    today 496.3 | 515.4 | 469.1   map 496.3 | 515.4 | 469.1   mapx 496.3 | 515.4 | 469.1
+  w5        today - | 23.2 | -396.0   map - | 9.4 | -396.0   mapx - | 9.4 | -396.0
+  w6        today - | 83.7 | -2.9   map - | 17.8 | -2.9   mapx - | 17.8 | -2.9
+  w7        today - | 38.7 | 0.0   map - | 38.7 | 3.3   mapx - | 38.7 | 3.3
+  w4        today 46.1 | 22.2 | -46.2   map 46.1 | 22.2 | -46.2   mapx 46.1 | 22.2 | -46.2
+  w8        today - | 42.8 | -16.4   map - | 42.8 | -16.4   mapx - | 42.8 | -16.4
+  w1        today 73.0 | 65.4 | -33.8   map 73.0 | 8.8 | -33.8   mapx 73.0 | 8.8 | -33.8
+  mt_strip  today 733.7 | 631.0 | 625.5   map 733.7 | 631.0 | 625.5   mapx 733.7 | 631.0 | 625.5
+  w9        today - | 45.9 | 7.2   map - | 45.9 | 7.2   mapx - | 45.9 | 7.2
+  w11       today - | 79.3 | -272.5   map - | 25.4 | -272.5   mapx - | 25.4 | -272.5
+  w12       today - | 64.3 | 2.0   map - | 11.2 | -2.3   mapx - | 11.2 | -2.3
+  w13       today - | 391.7 | 585.0   map - | 391.7 | 585.0   mapx - | 391.7 | 585.0
+  w14       today - | 27.5 | -90.2   map - | 27.5 | -90.2   mapx - | 27.5 | -90.2
+  w15       today - | 135.7 | clear   map - | 135.7 | clear   mapx - | 135.7 | clear
+  w16       today - | 96.8 | 98.0   map - | 95.4 | 28.3   mapx - | 95.4 | 28.3
+  w17       today - | 72.1 | -98.5   map - | 10.8 | -98.5   mapx - | 10.8 | -98.5
+  w18       today - | 66.9 | -13.4   map - | 66.9 | -17.7   mapx - | 66.9 | -17.7
+  w20       today 90.5 | 71.7 | -6.7   map 87.8 | 71.7 | -6.7   mapx 87.8 | 71.7 | -6.7
+  w21       today - | 72.8 | -0.5   map - | 52.3 | -0.5   mapx - | 52.3 | -0.5
+  w23       today - | 81.2 | -3.3   map - | 35.8 | -3.3   mapx - | 35.8 | -3.3
+GATE RWYTREES: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+--- shard 1/4 (330.4 s) ---
+ok   8 map: the Cessna 172 (F-HCSN) flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 663 s, highest 342 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 61.5 m, climb 69.9 m, circuit none within 64 m, final none within 64 m, landing 70.2 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (179.5 s) ---
+ok   8 map: the Cub flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 639 s, highest 314 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 75.8 m, climb 69.1 m, circuit none within 64 m, final none within 64 m, landing 70.1 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (82.5 s) ---
+ok   8 map: the Cub flies East Point Clearing's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 250 s, highest 242 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 70.0 m, roll 74.3 m, climb 21.5 m, circuit none within 64 m, final none within 64 m, landing 43.2 m)
+GATE RWYTREES: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+
+──────── summary ────────
+RWYTREES  PASS  1327.4 s  [4 shards]
+total           1327.4 s
+wall            1920.0 s  (jobs 2)
+
+BATTERY: PASS

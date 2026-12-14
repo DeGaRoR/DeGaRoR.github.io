@@ -1,0 +1,16 @@
+RWYTREES PASS
+== rwytrees.log
+RWYTREES PASS
+
+PART 1 BUILD (uncommitted):
+  ===== BUILD node flyDiy/tools/build.js
+  tools/flight_core.js (5192.1 KB), index.html (20827.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build caf51ed3aa22 (491 named inputs), 2569 ms
+  ===== BUILD EXIT 0
+
+GATE lines (rwytrees.log):
+  GATE RWYTREES: PASS
+  GATE RWYTREES: PASS
+  GATE RWYTREES: PASS
+  GATE RWYTREES: PASS
+  RWYTREES  PASS  1327.4 s  [4 shards]
+every FAIL line (shard: line):
