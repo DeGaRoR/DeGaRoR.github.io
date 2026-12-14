@@ -4,3 +4,4 @@ where: side worktree /workspace/wt-b2, beside the held queue (A0 Integration's a
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/_dmg_upload_check.js > ci/planes-fold-bs-2/dmgupload.log; no time cap
 started: 2026-12-13T23:08:00Z
 node: v22.23.5
+finished: 2026-12-14T00:14:05Z (3963 s)

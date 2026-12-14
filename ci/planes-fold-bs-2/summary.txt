@@ -1,1 +1,11 @@
-running since 23:08:00Z
+DMGUPLOAD FAIL
+  GATE DMGUPLOAD: FAIL
+  DMGUPLOAD exit 1  (3963 s)
+    FAIL  metal: child exit null SIGKILL
+    FAIL  cub: no hybrid fold was made ({"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":0,"foldMeshes":0,"views":0,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}})
+    FAIL  cub: no hybrid fold was made ({"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":0,"foldMeshes":0,"views":0,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}})
+  tail:   ok    cub Fly again (damage OFF): every part back, nothing hidden or removed
+  tail:   FAIL  metal: child exit null SIGKILL
+  tail:   FAIL  cub: no hybrid fold was made ({"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":0,"foldMeshes":0,"views":0,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}})
+  tail:   FAIL  cub: no hybrid fold was made ({"module":true,"hit":"fake","cm":0.49,"hybrid":true,"hyT":0,"folds":0,"foldMeshes":0,"views":0,"merge":{"ext":{"from":98,"to":3,"bones":33,"verts":556086,"skip":{}},"in":{"from":80,"to":4,"bones":29,"verts":304728,"skip":{}}}})
+  tail: GATE DMGUPLOAD: FAIL
