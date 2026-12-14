@@ -1,0 +1,6 @@
+job: props3 (World): 1fef7ae455b767067fcc46f20964af856c5cde84 (claude/town-props-w: props2 + the lots under the same test + an adaptive margin + a pop meter), built here uncommitted, in /workspace/wt-m133
+m_ = master 174fae8826506bac1d79633922597e83a0307069 (built) in /workspace/wtfix
+start: 2026-12-14T14:12:41Z
+nproc: 4
+node: v22.23.5
+sha: 1fef7ae455b767067fcc46f20964af856c5cde84
