@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-14T02:23:57Z
+# WORKER-1 status, 2026-12-14T02:33:14Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- deform-ws333-card since (laneZ
-- last progress: [run_gates] 3/13 jobs done · running ARCHETYPES/2 2020 s, ARCHETYPES/3 1750 s
-- gate lines so far: 0
+- planes-stance-1 since (laneZ
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -23,7 +21,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- planes-stance-1  ref=d1d0d6c59f6160f305826ed3bb6ef426dfdda2f1
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
