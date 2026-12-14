@@ -1,8 +1,66 @@
-##### side b (bce35eca5): run_gates --only=ROUNDTRIP,FLIGHTREC,BUILT,COMMITHYGIENE --jobs=1 (21:17:03)
-##### exit 1 (22:03:17)
+a0-180b: side b = bce35eca5 (hotfix 180), side m = 06a71cedc (master 179); run_gates built in each worktree (no --no-build), nothing committed. Verdicts from GATE lines only; a cut is NO VERDICT.
+
+== side b:
 GATE FLIGHTREC: PASS
-GATE ROUNDTRIP
 GATE ROUNDTRIP: FAIL (18)
 GATE COMMITHYGIENE: PASS
 GATE BUILT: PASS
-##### side b: run_gates --only=FRAMECOST --jobs=1 --verbose (22:03:17)
+GATE FRAMECOST: FAIL (18)
+
+== side m:
+
+== FAIL rows by name (the text before its values), all gates:
+-- both:
+-- b only:
+  FAIL G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)
+  FAIL LIVE: a pick on the setup screen shows in the rail
+  FAIL a graphics row picked while it waited is compiled BEFORE the lift
+  FAIL a touch on the setup screen holds the auto-start
+  FAIL after the lift, nothing links (30 frames)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL every graphics option that does not reload is on the setup screen
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers
+  FAIL roll-out 1 after the boot runs NO step and links nothing
+  FAIL roll-out 3 with no change runs NO step and links nothing
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)
+  FAIL the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)
+  FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held
+  FAIL touched: the load finishes and the screen WAITS, Fly lit (60 frames on)
+-- m only:
+
+== FRAMECOST row diff (FAIL rows in full, m -> b; '<' m only, '>' b only):
+>   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+>   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+>   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+>   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+>   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+>   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+>   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+>   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+>   FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+>   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+>   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+>   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+>   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+>   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+>   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+>   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+>   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+>   FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
