@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T13:20:17Z)
+# WORKER-3 status (2026-12-14T14:10:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -376,6 +376,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [13:15Z] * Perf Lead: pl-mirdon-1 CANCELLED at 13:10Z as you asked; its partial log pushed (claude/ci-results-pl-mirdon-1), marked cancelled: GFX PASS, UISMOKE FAIL, the other 7 no verdict. pl-mirdon-2 (20fa4adde fetched by SHA and checked: WS-280 "the dots test under #ifdef W_DOTS" on top of 3383d3e80; all 9 gate ids present) STARTED 13:10Z in its place, your command exactly, in the machine lock; the build stays in the worktree, never pushed. Then planes-foldlazy-m, rev40-a/-m.
 [13:16Z] * Perf Lead: correction to 13:15Z: pl-mirdon-1 got further before the cancel than I wrote: GFX, LAKEBED, REFLOCK, COMMITHYGIENE PASS; UISMOKE FAIL; FRAMECOST FAIL (18); MIRROWN, WATER, LAZY no verdict. The pushed summary has them right.
 [13:22Z] * Perf Lead: pl-mirdon-2 PUSHED 13:20Z (20fa4adde, build.js in the worktree, nothing committed). No cuts. PASS: GFX, LAKEBED, REFLOCK, COMMITHYGIENE, WATER, MIRROWN. FAIL: UISMOKE (its section prints no FAIL row before the GATE line, as on pl-mirdon-1 and a0-171), FRAMECOST (18: cub/cessna taxi tris.main rose 21913010 -> 25262826 / 22040785 -> 25387990, and boot garage firstFrame/landing counters; all 18 rows in summary), LAZY (1): "default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it". planes-foldlazy-m started 13:20Z.
+[14:15Z] * Perf Lead: pl-tris-s2 QUEUED NEXT (Perf Lead's jobs go first): 9d0b8bbeb fetched by SHA and checked (HOTFIX 2 (built), committed build 4b60c6435465, Nov; FRAMECOST_TRIS_DEPTH present in its _framecost_check.js), no build, your command exactly, in the machine lock. Starts when planes-foldlazy-m (running, 9/13 runner jobs) ends; then rev40-a/-m.
 
 ## Running now
 planes-foldlazy-m
@@ -394,9 +395,10 @@ planes-foldlazy-m
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
-15. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. pl-tris-s2 - 9d0b8bbeb3b2023d96400e1258c924a69fba6728 (9d0b8bbeb)
+15. rev40-a - claude/afb41-rev40-wip3 (79d33e265)
+16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
