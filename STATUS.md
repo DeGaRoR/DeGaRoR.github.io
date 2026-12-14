@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 20:27Z
+# WORKER-2 status, 2026-12-14 20:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -75,6 +75,7 @@ DONE 19:27Z deform-bfin-browser-master (a83d13dc5; compare eea00f242): the same 
 DONE 20:26Z tpace1: 12 gates PASS, RWYTREES NO VERDICT (cut at 1800 s, all rows ok); FRAMECOST FAIL (18) on both, all 339 rows equal to master 9b0a1e2f1
 QUEUE ORDER (20:27Z): [running] pl-shed-m3 (Perf Lead): master 174fae882, build (in the cmd) + ROUNDTRIP --jobs=1 --verbose
   then pl-shed-b3 (Perf Lead): 3f62d4901, the same
+  then tpace1b (World; placed after the pl-shed pair to keep it back to back): cfe8755df build; RWYTREES alone --jobs=2 --verbose (its 4 shards) -> rwytrees.log; every FAIL line in summary.txt
   then pilot-t42b-m (Pilot): master 9b0a1e2f1, build; LINEUP,TAXICLEAR,TAILWHEEL,PILOTACT,TAKEOFF,DESTTO,SIMWORKER-PLACE --jobs=2 --verbose (4 GB heap), 120 min limit; per-gate logs + verdict table
   then garage-hwstep-flight (Garage): 0d741c68e; HWCOV,GFX,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE --jobs=2 (run_gates builds); then each red gate alone on master 9b0a1e2f1 -> master_<GATE>.log
 - town1 DONE 12:21Z (World): 9 cases + 8 compares on 1c521efd8, all exit 0, 0 OOM; tris.main 50.0M (A) vs 21.6M with townkit=0 (E); kitTown decoded but 0 plots/instances/lots in every case
@@ -89,9 +90,10 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-shed-b3 | 3f62d4901 |
-| 2 | pilot-t42b-m | 9b0a1e2f1 |
-| 3 | garage-hwstep-flight | 0d741c68e |
+| 1 | tpace1b | cfe8755df |
+| 2 | pl-shed-b3 | 3f62d4901 |
+| 3 | pilot-t42b-m | 9b0a1e2f1 |
+| 4 | garage-hwstep-flight | 0d741c68e |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
