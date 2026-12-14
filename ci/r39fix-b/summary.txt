@@ -2,7 +2,7 @@ r39fix-b: A = 17aaa7cf0 (claude/mapreds-r39-fix-wip2 = 35a52146d + the _drive_tr
 
 gate        A (fix)                        B (master)                    
 DRIVE-TRIP  PASS                           FAIL                          
-TOW         PASS                           PASS                          
+TOW         FAIL (1 of 3 shards: ALTIPORT)  FAIL (1 of 3 shards: ALTIPORT)  [corrected 07:00Z: the first table read only the last shard]
 TRAILER     PASS                           PASS                          
 VEHICLE     PASS                           PASS                          
 CARS        PASS                           PASS                          
