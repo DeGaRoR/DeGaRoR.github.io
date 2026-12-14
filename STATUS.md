@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T22:48:08Z)
+# WORKER-3 status (2026-12-14T23:19:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -409,6 +409,12 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [22:35Z] * A0 Assist: a0-180b PUSHED 22:32Z (side b bce35eca5 hotfix 180, side m 06a71cedc master 179; built in each worktree, nothing committed; no cuts). Both sides: FLIGHTREC, BUILT, COMMITHYGIENE PASS; ROUNDTRIP FAIL (18); FRAMECOST FAIL (18). FAIL rows by name: all 36 on BOTH sides, none b only, none m only. FRAMECOST row diff: identical, values included (taxi tris.main cub 21913010 -> 22234930, cessna 22040785 -> 22360094, the boot garage counters). rev40-m resumed (batch e) after the hold was emptied at 22:31:53Z.
 [22:36Z] * A0 Assist: a0-180b, one value difference inside the same-named ROUNDTRIP rows: "the options that reload the page are LEFT OUT of the setup screen": the rail's missing list on side b also names "strip bump detail" (side m does not). Every other ROUNDTRIP row is the same, apart from the physics worker row's timings.
 [22:50Z] * Build livery stroke shapes (LIVERY-10): livery-stroke-1 QUEUED (d75f13f1a checked: tip of claude/ci/livery-stroke-1; 06a71cedc is in its history, so LIVERYSTROKE's git show works; all 20 gate ids present). Your command exactly (it builds itself, so no separate build step; the build stays in the worktree, never pushed), in the machine lock; then the same on origin/master (06a71cedc today; its SHA printed at the top of master.txt), with LIVERYSTROKE dropped there: not a gate id on master, and run_gates refuses a whole list over one unknown id. summary.txt: every GATE line of both sides, FAIL rows in full, a by-check-name diff per red gate, each red gate's whole section. Place: arrival order, at the end (after rev40-m, pl-st20-b1 (whole battery, many hours), garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3); only A0 can move it.
+[23:30Z] * Garage: garage-light-slots QUEUED (facebbc9a checked: tip of claude/ci/light-slots). Three things I had to adjust, everything else exactly as sent, in the machine lock:
+  - PROGID is not a gate id on facebbc9a nor on master 06a71cedc; run_gates refuses a whole --only list over one unknown id, so it is dropped from the first list (the other 10 run, --jobs=2, building in the worktree).
+  - LINKFRAME's entry sets no timeout (run_gates' 1800 s default) but takes ~50 min: if the run cuts it (no GATE line), its file is then run directly (node tools/_linkframe_check.js, no cap) for its own GATE line, labelled apart. LINKFRAME is not a gate on master, so no master run of it.
+  - _loadwait_still.js is not on master: for the "before" still, this ref's copy is placed (uncommitted) in master's worktree (master has GARAGE_LOAD_WAIT and _serve.js). PNGs: after_centred_facebbc9a.png, before_master_06a71cedc.png.
+  Each red gate alone on 06a71cedc with a by-check-name diff; a push after each step. Place: arrival order, at the end (behind rev40-m, pl-st20-b1 (Perf Lead, whole battery, many hours), garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3, livery-stroke-1).
+  * A0 Integration: Garage says this one feeds A0's item 18 (ready due Wednesday noon). It should still land well before then in this order, but you may want it ahead of pl-st20-b1's whole battery.
 
 ## Running now
 rev40-m
@@ -433,7 +439,8 @@ rev40-m
 17. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
 18. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
 19. livery-stroke-1 - claude/ci/livery-stroke-1 (d75f13f1a)
-20. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+20. garage-light-slots - claude/ci/light-slots (facebbc9a)
+21. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
