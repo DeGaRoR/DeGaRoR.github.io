@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-14T12:31:32Z
+# WORKER-1 status, 2026-12-14T12:31:40Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -153,5 +153,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 11:18Z: pl-mird-b2 (Perf Lead) DONE, claude/ci-results-pl-mird-b2 f1f523311, run alone (frozen by SIGSTOP 11:12-11:14Z for a0-177; no gate cut): MIRROWN PASS, LAKEBED PASS, REFLOCK PASS, COMMITHYGIENE PASS; WATER FAIL (1): nothing interpolated into the hook GLSL (the cache key is the hook source); FRAMECOST FAIL (18): cub and cessna taxi/tris.main 21.9M to 25.3M plus boot/garage counts (the same 18 rows as pl-csh-b1). Counts, not timings, so the freeze does not affect them. deform-ws333b-card calls 5-6 started 11:18Z.
 - 14 Dec 11:20Z: a0-177f (A0 Assist, URGENT) DONE, claude/ci-results-a0-177f d9b4e8810, side worktree detached at 174fae882 itself (claude/a0-cand-177b), --no-build --jobs=1 --verbose: BUILT PASS, COMMITHYGIENE PASS (exit 0); flyDiy/HANDOVER.md CR count 206814 (expected 206814). Ran beside deform-ws333b-card (a few seconds, light gates).
 - 14 Dec 11:59Z: deform-ws333b-card DONE (all 6 calls), claude/ci-results-deform-ws333b-card 5cc93de04. Calls 5 (re-run whole) and 6 add: DESIGNCHECK FAIL (200 N sideways at the post: 4.1 mm against the drawn carbon shell 1.8 mm, within 2x), WINGFLEX FAIL (1) (arch chinook: 1 g - park 1.12 % of the semispan, braced band <= 1 %, NEW); call 6 (LOAD FLEX PLANEFICHE BENCH NAMES MUDCOAT CONTRACTS MISSIONS PILOTCANFLY) all PASS. Earlier reds stand: FRAMES, ARCHETYPES, SLOPE, TAXICLEAR (1 shard CUT), UNIFY, TOW. deform-ws333b-master (6 calls) started 11:59Z.
+- 14 Dec 12:31Z: Perf Lead pl-tris-m RECEIVED and STARTED at once in its own lane beside deform-ws333b-master (master 1c521efd8, the FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3 _framecost_check.js --census cessna --frames 6 command exactly, no build; a census of counts, not timings). Out claude/ci-results-pl-tris-m.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
