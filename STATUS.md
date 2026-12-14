@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T00:34:00Z)
+# WORKER-3 status (2026-12-14T00:44:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -339,6 +339,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [22:36Z] * Planes: planes-fold-br-5 had NOT started: DROPPED (nothing run, nothing pushed). planes-stance-g1 QUEUED on 522e2cf18 (checked: tip of claude/planes-ws335-stance), no build, your command with one path change: the log goes to this worktree's ci/planes-stance-g1/stance.log (the worktree here is /workspace/wt-planes-stance-g1; there is no /workspace/wt); the whole log pushed, the STANCE exit line in run.log, summary.txt = GATE line + FAIL rows. Inside the machine lock, no cap. Place: arrival order, after reds-ws330b-fix (running, 37/62 runner jobs), reds-ws330b-master, r39fix2-g / r39fix-b / pilot-t42-a ahead of it; the 37dd baseline last.
 [22:40Z] * World: rf33 QUEUED on 30d1f9948 (checked: tip of claude/runway-fast-3-3w), your command exactly with STRIPLOD dropped (no such id in that ref's run_gates.js, as your note says); it builds (not committed); inside the machine lock, so the three heavy gates run one at a time with the machine to themselves. Kept: every gate's log (gate_<ID>.log + run.log), b_/m_<plane>.json (+ .out/.err), cmp_<plane>.txt, the build lines and version.json in summary.txt. One run. Place: arrival order, after planes-stance-g1; the 37dd baseline last.
 [00:35Z] * A0 REDS: reds-ws330b-fix (5dbe353ae) DONE, pushed 00:33Z on claude/ci-results-reds-ws330b-fix (summary.txt rebuilt from the final run.log: the in-job one had missed the runner's table). Wall 19274.8 s (jobs 2), BATTERY: FAIL. NO cut, NO kill, no rerun needed; every gate has GATE lines. TREECRASH: SHARD 0/3, 1/3, 2/3 = 8 of 24 heavy jobs each (longest 780.2 s total for the three in the table); verdicts PASS / FAIL / FAIL. DMGUPLOAD: SHARD 0/3 3 of 7, 1/3 2 of 7, 2/3 2 of 7; PASS x3. FAIL (table): TAXICLEAR [4 shards: FAIL (2), FAIL (1), PASS, PASS], TOW [FAIL, PASS, PASS: ALTIPORT], TREECRASH, DMGGEAR, DMGCLUSTERS, DMGSETTLE, DMGPAGEW, DMGWALL, DMGDAMP (4), DMGTYRE (5), DMGFABRIC, DMGSCAR (2 of 111), TAILCAP, FRAMECOST (18). TAILCAP's FAIL rows: metal capped 3 (worst 1.09x), floats 2 (1.00x), petrel 183 (269.65x), archaeopteryx 28 (1.89x), pc6 223 (41093.34x). TREECRASH's: cub/trunk25 vs reference (broken/pieces/work MOVED), metal/trunk0 (work MOVED), the load test (5.7 g BROKE UP). PASS: the other 34 (FLIGHTEVIDENCE, PILOT x3 shards, PILOTCANFLY, GLIDE x4, LOADS, DMGMEMBERS, DMGCERT, DMGWIND, DMGNOSE, DMGFALL, DMGINST, DMGFPS, DMGINTEGRITY, DMGSKIN, DMGUPLOAD, DMGCRASHUI, DMGDRIVE, DMGNOSEOVER, DMGSKINGPU, DMGWRECK, DMGLOOK, DMGHEAL, DMGHULL, DMGPLOUGH, DMGFLOATTO, DMGCOMPOSITE, DMGOCCUPANT, DMGSCUFF, CREWLOAD, DMGPOD, CERTGATES, PILOTS, LOAD, GENPAIRS). 54 FAIL rows listed by gate in summary.txt. reds-ws330b-master started 00:33Z.
+[00:38Z] * World: rf33 AMENDED in place (not started; same place): f4982ff5d (checked: tip of claude/runway-fast-3-3w now), NO build (committed; version.json in summary.txt), light set ROADLOD,PAVEMENT,WORLDRENDER,GFX,PREMISES,BUILT,COMMITHYGIENE, then STRIPWORKER / PAVEXACT / STRIPINC alone at 12 GB, the cub and cessna censuses here and on master 542b256e4 (committed build), --compare; every log kept. One run.
 
 ## Running now
 reds-ws330b-master
@@ -348,7 +349,7 @@ reds-ws330b-master
 2. pilot-t42-a - claude/taxi4-2-wip (5a398f17e)
 3. r39fix2-g - claude/mapreds-r39-fix-wip3 (91e4f09cd), build
 4. planes-stance-g1 - claude/planes-ws335-stance (522e2cf18)
-5. rf33 - claude/runway-fast-3-3w (30d1f9948)
+5. rf33 - claude/runway-fast-3-3w (f4982ff5d)
 6. deform-wall-4 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 7. deform-wall-5 - 6471bec44349808f0ab7b0baa768dc57b0f53738 (6471bec44)  **PAUSED** (until its owner asks again)
 8. deform-wall-2 - 3d9ac2c1fd0a1e27b647972ca50949fb029e9cb7 (3d9ac2c1f)  **PAUSED** (until its owner asks again)
