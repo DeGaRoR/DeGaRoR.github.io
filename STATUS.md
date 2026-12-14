@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T17:17:20Z)
+# WORKER-3 status (2026-12-14T19:03:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -386,9 +386,18 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [16:05Z] * Garage: garage-cpu-ab QUEUED (e70f83788 checked: tip of claude/ci/garage-cpu-ab = 174fae882 + the ?gcpu= arms + its (built) commit; all 13 gate ids present on it and on 174fae882). Your command exactly (no --no-build, so run_gates builds in the worktree; nothing committed), in the machine lock; every red gate then re-run alone on 174fae882 the same way, and summary.txt carries the GATE lines, each FAIL line under its gate, the master re-run with a by-check-name diff, and each red gate's whole section. Place: arrival order, after rev40-a (running), pl-shed-m2/-b2 (Perf Lead), rev40-m; only A0 can move it.
 [16:50Z] * Planes · seaplanes: sea-float-rows QUEUED (a7a1c0366 checked: tip of claude/scratch-seaplanes-14dec, built files committed, no build; tools/_scratch_float_job.sh present), your command exactly (mkdir -p ci/sea-float-rows first), in the machine lock; run.log pushed with every partial push and on a cut. Place: arrival order, after rev40-a (running), pl-shed-m2/-b2, rev40-m, garage-cpu-ab; only A0 can move it. float-tow / float-chooser stay withdrawn.
 [17:20Z] * World · rocks & ground: rockviews1 QUEUED (68dfa19c6 checked: tip of claude/rock-scatter-2, committed build, rock_census.js present; 174fae882 checked). The two base64 payloads were decoded and read before queueing: the eyes file (tw_ski, mt_strip, w15, HOME) and fcpatch.js (adds kind / material / #inst to the census's triangle keys, 400 keys); its three anchors are present in _framecost_check.js on both SHAs. Six steps as sent, each in the machine lock, every step run even if one fails, a push after each; files, run.log, summary.txt in ci/rockviews1/ (summary: the SCATTER line, then per JSON and eye the coverRing* keys of chaseDetail.tris / airDetail.tris and chase / air draws.main, tris.main, tris.shadow). Place: arrival order, after rev40-a (running), pl-shed-m2/-b2, rev40-m, garage-cpu-ab, sea-float-rows; only A0 can move it.
+[19:08Z] * World · map reds: rev40-a PUSHED 19:03Z (79d33e265, cooked and built in the worktree; no built file pushed, checked again on the branch). Step 2 by batch, verdicts from GATE lines:
+  a) PASS GARAGEVIEW, COMMITHYGIENE, PREMISES, TOWNKIT, CITYCOOK, AFB0220; FAIL MAPBAKE (projection 129.0 KB > 115, 32 runways row, budget 99.4 KB raw > 86), PREMRASTER (worst 134.7 mm at w6:micro), PREMCOOK (analytic ground outside PREMRASTER's tolerances, worst 47.0 mm), NAMES (record names w24 "strip 29", the table "Deer's Bar").
+  b) PASS STAND, FLEET, SITE, GAMEPREM, STAGES, WORLD; FAIL SCENERYED (1), STORAGE (1 of 100), CONTRACTS (4 of 2677).
+  c) PASS STRIPSURF, GRASSSIDES, STRIPWORKER, STRIPINC, STRIPGROUND; FAIL RWYKIT (1 of 53), RWYLIGHTS (2 of 165), PAVEMENT; RWYTREES NO VERDICT (cut at 1800 s).
+  d) PASS VEHICLE, DRIVE-TRIP, TRAILER, CARS; FAIL TOW.
+  e) FAIL TAKEOFF (e.g. turn-around cub East Point never off the strip), LINEUP (6); TAXICLEAR and DESTTO NO VERDICT (cut at 1800 s: at --jobs=1 they run unsharded; not rerun, the job asked for none - say if you want them with a longer cap).
+  f) PASS PARKED; FAIL CONTACT, TERRAINMATCH (24 FAIL rows).
+  Step 3 (exit 0 all four): cub_w24_a ROLL LIFTOFF@15.8 ABORT@34.9 STOPPED@38.2; cub_w24_b full circuit, LIFTOFF@12.1 ... FLARE@291.3 ROLLOUT@292.9 STOPPED@304.1; cub_w11_a ROLL ABORT@8.3 STOPPED@13.6; cub_w11_b ROLL ABORT@10 STOPPED@15. CSVs pushed.
+  Note: some gates print failing rows without the word FAIL (STORAGE, CONTRACTS, SCENERYED...), so every FAIL gate's whole section was added to summary.txt after the run. rev40-m (next after Perf Lead's pl-shed-m2/-b2) carries them from the start.
 
 ## Running now
-rev40-a
+pl-shed-m2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -404,13 +413,12 @@ rev40-a
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. pl-shed-m2 - 174fae8826506bac1d79633922597e83a0307069 (174fae882)
-15. pl-shed-b2 - 3f62d49016137369c3a8df5ed16aa462c28dcf2f (3f62d4901)
-16. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
-17. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
-18. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
-19. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
-20. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. pl-shed-b2 - 3f62d49016137369c3a8df5ed16aa462c28dcf2f (3f62d4901)
+15. rev40-m - 796bf87623420a7ebcfc13e283d032c3ea5bbfdc (796bf8762)
+16. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
+17. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
+18. rockviews1 - claude/rock-scatter-2 (68dfa19c6)
+19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -563,6 +571,7 @@ rev40-a
 | planes-foldlazy-m | 1c521efd8 | claude/ci-results-planes-foldlazy-m |
 | pl-tris-s2 | 9d0b8bbeb | claude/ci-results-pl-tris-s2 |
 | pl-shed-m1 | 174fae882 | claude/ci-results-pl-shed-m1 |
+| rev40-a | 79d33e265 | claude/ci-results-rev40-a |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
