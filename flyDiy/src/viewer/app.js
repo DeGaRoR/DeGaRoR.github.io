@@ -23379,11 +23379,48 @@
     // every 5 min; 60 held 20 s past a trial still forgets the backoff (G990)
     const HOLD_MAX = 300000;
     function setCap(c, now) { if (c === P.cap) return; P.cap = c; P.iv = []; P.work = []; P.strikes = P.goods = 0; P.t0 = now; tellScale(); }
+    // STEADY-20 (the user, 14 Dec, via A0 - the 1660 Ti log's mark 5: "feels choppy even though fps says 22"): at the 30 cap a frame
+    // that misses its refresh waits for the next one, so a machine that cannot hold 33 ms delivers 33 / 50 / 33 / 50 ms - 22-24 on
+    // the meter, a judder in the motion. Where 70 % of the rendered frames of the last 10 s missed (an interval over 1.25 x 33.3 ms),
+    // the cap goes to an EVEN 20: every frame 50 ms, three solver steps each (the game's time unchanged). Back to 30 by a trial: 60
+    // frames at 30 past a 0.3 s settle, kept where under 30 % miss; the first after 10 s at 20, a missed one holds 20 s, doubling to 5 min (G1295's
+    // law), and 30 held 30 s past its trial forgets the doubling. Only under the player's 30 (mode 30: every preset but ultra); never
+    // a screen, never the picture's size (the render scale is not told: tellScale reads the 30); the menu's 'steady 20' row turns it off
+    const ST = { on: !(W.location && /[?&]steady=0(&|$)/.test(W.location.search || '')), cap: 0, win: [], holdUp: 0, tries: 0, trial: null, upT: -1e9,
+                 stats: { down: 0, up: 0, failed: 0 } };
+    const ST_MISS = 1.25 * 1000 / 30, ST_WIN = 10000, ST_SHARE = 0.7, ST_TRIAL = 60, ST_KEEP = 0.3, ST_HOLD = 10000;
+    const stEvent = (kind, d) => { try { if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('pace', null, Object.assign({ to: kind }, d)); } catch (e) {} };
+    function steadyTick(ts, dms) {
+      if (!ST.on || P.mode !== 30) { if (ST.cap) { ST.cap = 0; P.due = 0; } ST.win = []; ST.trial = null; return; }
+      if (dms >= 250 || P.hiddenT >= ts - dms) return;              // a stall, a tab away: no reading
+      if (ST.cap === 20) {
+        if (ts < ST.holdUp) return;
+        ST.cap = 0; ST.trial = { t: ts, n: 0, miss: 0 }; P.due = 0; return;   // a trial of 30
+      }
+      const miss = dms > ST_MISS;
+      if (ST.trial) {
+        if (ts - ST.trial.t > 300) { ST.trial.n++; if (miss) ST.trial.miss++; }
+        if (ST.trial.n < ST_TRIAL) return;
+        const share = ST.trial.miss / ST.trial.n; ST.trial = null;
+        if (share < ST_KEEP) { ST.stats.up++; ST.upT = ts; ST.win = []; stEvent(30, { missed: +share.toFixed(2), tries: ST.tries }); return; }
+        ST.stats.failed++; ST.tries++; ST.cap = 20; P.due = 0; ST.holdUp = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries));
+        stEvent(20, { missed: +share.toFixed(2), trial: true, holdS: Math.round((ST.holdUp - ts) / 1000) }); return;
+      }
+      if (ST.tries && ts - ST.upT > 30000) ST.tries = 0;           // 30 held 30 s past its trial: the doubling starts over
+      ST.win.push(ts, miss ? 1 : 0); while (ST.win.length && ts - ST.win[0] > ST_WIN) ST.win.splice(0, 2);
+      const n = ST.win.length / 2;
+      if (n < 100 || ts - ST.win[0] < ST_WIN - 1000) return;         // a full window first (100 frames at least)
+      let m = 0; for (let i = 1; i < ST.win.length; i += 2) m += ST.win[i];
+      if (m / n >= ST_SHARE) {
+        ST.stats.down++; ST.cap = 20; P.due = 0; ST.win = []; ST.holdUp = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries));
+        stEvent(20, { missed: +(m / n).toFixed(2), frames: n, holdS: Math.round((ST.holdUp - ts) / 1000) });
+      }
+    }
     // the frame at time ts (ms, rAF's own): null when the cap says this refresh is not ours, else P with
     // P.dt (s, the real time since the last rendered frame, 0.25 at most) and P.steps (solver steps owed)
     function frame(ts) {
       if (P.legacy || typeof ts !== 'number') { P.dt = 1 / 60; P.steps = 1; return P; }
-      const cap = capOf(), iv = cap ? 1000 / cap : 0;
+      const cap = (ST.cap && P.mode === 30) ? ST.cap : capOf(), iv = cap ? 1000 / cap : 0;   // STEADY-20: the even 20 under the 30 (above)
       if (iv && P.lastT && ts < P.due - 2) return null;
       const dms = P.lastT ? ts - P.lastT : 1000 / 60;
       if (iv) P.due = (P.due && ts - P.due < iv) ? P.due + iv : ts + iv;
@@ -23429,6 +23466,7 @@
         P.hist.push(dms); if (P.hist.length > 120) P.hist.shift();
         if (dms >= 250) { P.frz.n++; P.frz.lastT = ts; if (dms > P.frz.maxMs) P.frz.maxMs = dms; }
       }
+      if (hadT) steadyTick(ts, dms);
       return P;
     }
     // the sim is not running (the shed, a pause): nothing is owed across the gap
@@ -23478,6 +23516,7 @@
       P.mode = (mode === 'auto' || mode === 'off') ? mode : (+mode === 30 ? 30 : 60);
       P.cap = P.mode === 'auto' ? 60 : (P.mode === 'off' ? 60 : P.mode);
       P.iv = []; P.work = []; P.strikes = P.goods = 0; P.trial = null; P.holdUp = 0; P.trials = 0; P.upT = -1e9; P.due = 0;
+      ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; ST.holdUp = 0;   // STEADY-20: a new cap starts clean
       tellScale();
       return P.mode;
     }
@@ -23485,6 +23524,7 @@
     // owns the sim's time, its step's cost and its dilation (ARCH §2.3) - the page's own are what its frames owed
     const wk = () => { const f = api.worker; const w = f ? f() : null; return w && w.live ? w : null; };
     const api = { frame, hold, end, set, tellScale, worker: null,
+      steady: on => { ST.on = !!on; if (!ST.on) { ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; P.due = 0; } return ST.on; },   // STEADY-20: the menu's row
       recent: () => (P.legacy ? null : P.hist.slice()),   // the RENDERED frames' intervals (ms), for the menu's readout - freezes included (G620)
       freezes: () => ({ n: P.frz.n, maxMs: P.frz.maxMs, agoS: P.frz.n ? (performance.now() - P.frz.lastT) / 1000 : null, away: P.frz.away }),   // G620: the stalls of 250 ms or more, kept
       get dt() { return P.dt; }, get steps() { return P.steps; },
@@ -23497,7 +23537,7 @@
       budgetMs: () => 1000 / (capOf() || 60),
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
-                      simw: !!wk() }) };
+                      simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
     W.FLYDIY_PACE = api;
     return api;
   })();
