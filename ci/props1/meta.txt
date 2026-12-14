@@ -2,3 +2,4 @@ job: props1 (World, WS-301 PROP-VIEW): b_ 526ce9bc73b2c2543d6e790126af71cad3706b
 start: 2026-12-14T12:55:08Z
 resumed: 2026-12-14T13:44:27Z (the first run waited on a wrong guard from 12:55Z)
 resumed at PART 3: 2026-12-14T13:51:25Z (stricter memory guard after an OOM kill beside it)
+end: 2026-12-14T15:00:48Z

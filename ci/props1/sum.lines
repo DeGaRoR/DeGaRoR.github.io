@@ -45,3 +45,5 @@ census b_cub (cub): exit 0, 295 s, OOM kills during it: 0
   compare m_cub vs b_cub: exit 0 (25 lines) -> cmp_cub.txt
 census m_cessna (cessna): exit 0, 291 s, OOM kills during it: 0
 census b_cessna (cessna): exit 0, 286 s, OOM kills during it: 0
+  compare m_cessna vs b_cessna: exit 0 (25 lines) -> cmp_cessna.txt
+FINISHED 2026-12-14T15:00:48Z
