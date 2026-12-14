@@ -581,6 +581,38 @@ console.log('GATE GFX');
      "the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')");
 }
 
+// 10b. VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log: 4.3 GB live in the shed, 4.7 GB on the ground at retro, the two
+//    impostor arrays 2 x 651 MB): THE CARD'S OWN MEMORY caps the build levers whatever the preset (gfx_settings budget(), welcome.js
+//    vramGB), and the impostor arrays are sized to the layers the forest takes (render_world: the distinct parts, not one a series)
+{
+  const wsrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'welcome.js'), 'utf8');
+  const ww = { navigator: {} }; ww.window = ww;
+  vm.runInNewContext(wsrc, Object.assign({ window: ww }, ww));
+  const WL = ww.WELCOME;
+  const G1060 = 'ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 3GB (0x00001C02) Direct3D11 vs_5_0 ps_5_0, D3D11)';
+  const bud = (gpu, q) => { const w = makeWindow({}); w.WELCOME = { RIG: false, env: { gpu }, vramGB: WL.vramGB }; w.location = { search: q || '' };
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w));
+    return w.GFX.budget(); };
+  const P4 = ['retro', 'current', 'gamer', 'ultra'];
+  const small = P4.map(p => bud(G1060, '?gfx=' + p));
+  ok(typeof WL.vramGB === 'function' && WL.vramGB(G1060) === 3, 'VRAM-3: welcome.js hands out vramGB (the GTX 1060 3GB reads 3)');
+  ok(small.every(b => b.impTile === 64 && b.aeroAtlas === 2048 && b.card === 3),
+     `VRAM-3: on a 3 GB card every preset builds the 512 impostor sheet and the 2048 decal atlas (${small.map(b => b.preset + ' ' + b.impTile + '/' + b.aeroAtlas).join(', ')})`);
+  const big = P4.map(p => bud('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)', '?gfx=' + p)),
+        four = bud('NVIDIA GeForce GTX 1050 Ti 4GB', '?gfx=retro'), forced = bud('NVIDIA GeForce RTX 3080', '?gfx=gamer&vram=3');
+  ok(big.every(b => b.impTile === undefined && b.aeroAtlas === undefined && b.card === undefined) && four.impTile === undefined && forced.impTile === 64 && forced.card === 3,
+     'VRAM-3: a card whose name says no memory, or 4 GB, keeps its preset\'s levers; ?vram=3 forces the small card (a test)');
+  ok(['potato', 'laptop'].every(p => { const b = bud(G1060, '?gfx=' + p); return b.impTile === 64 && b.aeroAtlas === 2048; }), 'VRAM-3: potato / laptop on a 3 GB card are unchanged (already the small levers)');
+  // the arrays' bytes on a 3 GB card: 2 arrays (colour, normals) x the layers x the sheet (8 x impTile)^2 x 4 bytes x 4/3 (the mips);
+  // the forest takes 61 layers at Jolene (the user's log and the box's, 14 Dec) - held: 61 + 4 (IMPA.grow's slack) = 65
+  const arr = (layers, tile) => 2 * layers * Math.pow(8 * tile, 2) * 4 * 4 / 3 / 1048576;
+  ok(arr(65, small[0].impTile) <= 200, `VRAM-3: the impostor arrays on a 3 GB card at 65 layers hold ${arr(65, small[0].impTile).toFixed(0)} MB (<= 200; were ${arr(122, 128).toFixed(0)} MB at 122 layers of a 1024 sheet)`);
+  const rw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
+  ok(/if \(!seen\.has\(S\.parts\) && !ATLAS\.get\(S\.parts\)\) \{ seen\.add\(S\.parts\); want\+\+; \}/.test(rw) && !/want \+= H\.series\.length/.test(rw),
+     'VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs\' parts, or a subject listed twice, takes no layer)');
+  ok(/layers \(of ' \+ IMPA\.cap \+ ' held, '/.test(rw), "VRAM-3: the 'impostor atlas settled' event says the layers held next to the layers taken");
+}
+
 // 11. G2213 (WELCOME-MODES, GAME-2026-10-06 §14): THE MODE MENU. welcome.js's decideMode (pure), then the whole script in a
 //     vm over a small DOM (the screens it builds, pressed like a player): the menu on a real host at every load, after the
 //     graphics card on a first run; ?mode=sandbox on a forced welcome = today's path (the card alone, the pick, no menu);
