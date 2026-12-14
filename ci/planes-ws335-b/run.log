@@ -433,3 +433,149 @@ wall            4567.4 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### chunk 1/6 exit 1 (09:52:19)
+##### chunk 2/6: cd flyDiy && node --max-old-space-size=4096 tools/run_gates.js --no-build --jobs=2 --only=FIN,FRAMES,GAMEPREM,GEAR,GLIDE,HANDLE,HITBOX,HUB,HULL,LEAVES (09:52:24)
+[run_gates] 0/13 jobs done · running HANDLE 30 s, HUB 30 s
+[run_gates] 1/13 jobs done · running HANDLE 60 s, GLIDE/0 26 s
+[run_gates] 1/13 jobs done · running HANDLE 90 s, GLIDE/0 56 s
+[run_gates] 1/13 jobs done · running HANDLE 120 s, GLIDE/0 86 s
+[run_gates] 1/13 jobs done · running HANDLE 150 s, GLIDE/0 116 s
+[run_gates] 2/13 jobs done · running GLIDE/0 146 s, GLIDE/1 20 s
+[run_gates] 2/13 jobs done · running GLIDE/0 176 s, GLIDE/1 50 s
+[run_gates] 2/13 jobs done · running GLIDE/0 207 s, GLIDE/1 80 s
+[run_gates] 3/13 jobs done · running GLIDE/1 110 s, GLIDE/2 22 s
+[run_gates] 3/13 jobs done · running GLIDE/1 140 s, GLIDE/2 52 s
+[run_gates] 3/13 jobs done · running GLIDE/1 170 s, GLIDE/2 82 s
+[run_gates] 3/13 jobs done · running GLIDE/1 200 s, GLIDE/2 112 s
+[run_gates] 3/13 jobs done · running GLIDE/1 230 s, GLIDE/2 142 s
+[run_gates] 3/13 jobs done · running GLIDE/1 260 s, GLIDE/2 172 s
+[run_gates] 3/13 jobs done · running GLIDE/1 290 s, GLIDE/2 202 s
+[run_gates] 3/13 jobs done · running GLIDE/1 320 s, GLIDE/2 232 s
+[run_gates] 3/13 jobs done · running GLIDE/1 350 s, GLIDE/2 262 s
+[run_gates] 3/13 jobs done · running GLIDE/1 380 s, GLIDE/2 292 s
+[run_gates] 3/13 jobs done · running GLIDE/1 410 s, GLIDE/2 322 s
+[run_gates] 4/13 jobs done · running GLIDE/1 440 s, GLIDE/3 10 s
+[run_gates] 4/13 jobs done · running GLIDE/1 470 s, GLIDE/3 40 s
+[run_gates] 4/13 jobs done · running GLIDE/1 500 s, GLIDE/3 70 s
+[run_gates] 4/13 jobs done · running GLIDE/1 530 s, GLIDE/3 100 s
+[run_gates] 5/13 jobs done · running GLIDE/3 130 s, HITBOX 12 s
+[run_gates] 5/13 jobs done · running GLIDE/3 160 s, HITBOX 42 s
+=== GLIDE ===
+--- shard 0/4 (214.9 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.3: burn 262 m, downwind 199 m, base 124 m, final 91 m; landed on the runway 874 m in (360 past the aim), 1.6 m off the centreline, sink 0.22 m/s, 1039 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.5 m off the centreline, sink 2.70 m/s, 81 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 1/4 (548.2 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 15.5: burn 356 m, downwind 122 m, base 73 m, final 55 m; landed on the runway 918 m in (404 past the aim), 0.4 m off the centreline, sink 0.36 m/s, 1298 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 148 m; landed on the runway 106 m in (88 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 2/4 (342.0 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 66 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 3/4 (169.7 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.3: downwind 199 m, base 113 m, final 81 m; landed on the runway 720 m in (348 past the aim), 1.7 m off the centreline, sink 0.58 m/s, 610 m left (completed)
+GATE GLIDE: PASS
+[run_gates] 6/13 jobs done · running HITBOX 72 s, HULL 20 s
+[run_gates] 6/13 jobs done · running HITBOX 102 s, HULL 50 s
+[run_gates] 7/13 jobs done · running HITBOX 132 s, LEAVES 0 s
+=== LEAVES ===
+GATE LEAVES: PASS
+=== HUB ===
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+=== HANDLE ===
+49 builds and cards, 86 handles (72 on doors), none on the glass; ALL GLASS -> the frame (2), NO ROOM -> unplaced (0)
+GATE HANDLE: PASS
+=== FRAMES ===
+FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+  ok     IDENTITY 59 corpus items compared
+  ok     LOCALITY page: the base cage is a closed 2-manifold
+  ok     LOCALITY page: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY page: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY page: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY page: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW page: every frame row written at its resolved value = identical rings
+  ok     FOLLOW page: every frame row null, then at its default = identical rings
+  ok     FOLLOW page: 35 height/width rows follow (35)
+  ok     MIGRATION page: the lift drops every retired key
+  ok     MIGRATION page: the lift wrote 13 frame rows for 14 retired values (13 expected)
+  ok     MIGRATION page: a lifted file re-lifted is a fixed point
+  ok     MIGRATION page: lifted rings = the pre-chantier resolver's (12 rings; the run may re-lerp)
+  ok     LOCALITY taper3: the base cage is a closed 2-manifold
+  ok     LOCALITY taper3: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY taper3: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: pax frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: boom frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     FOLLOW taper3: every frame row written at its resolved value = identical rings
+  ok     FOLLOW taper3: every frame row null, then at its default = identical rings
+  ok     FOLLOW taper3: 35 height/width rows follow (35)
+  ok     MIGRATION taper3: the lift drops every retired key
+  ok     MIGRATION taper3: the lift wrote 16 frame rows for 14 retired values (16 expected)
+  ok     MIGRATION taper3: a lifted file re-lifted is a fixed point
+  ok     MIGRATION taper3: lifted rings = the pre-chantier resolver's (18 rings; the run may re-lerp)
+  ok     LOCALITY box: the base cage is a closed 2-manifold
+  ok     LOCALITY box: 104 row settings each move their own frame only, cage closed
+  ok     LOCALITY box: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY box: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY box: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW box: every frame row written at its resolved value = identical rings
+  ok     FOLLOW box: every frame row null, then at its default = identical rings
+  ok     FOLLOW box: 35 height/width rows follow (35)
+  ok     PROFILE page: straight ignores the curve rows (identity)
+  ok     PROFILE page {"frPaxEase":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":-1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeW":-0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: FAIL (1)
+(exit code 1)
+[run_gates] 9/13 jobs done · running HITBOX 162 s, FIN 1 s
+=== FIN ===
+§9: rod root on the saddle plate (6 verts, lift 10.5 mm), loft root on the skin (14 verts)
+§10: folds counted in 10 sheets (jodel fin 224, jodel stab 192, cub fin 224, cub stab 192, cessna fin 288, cessna stab 192, cessna floats fin 288, cessna floats stab 192, twin fin 192, twin stab 192 faces)
+GATE FIN: PASS
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+[run_gates] 11/13 jobs done · running HITBOX 192 s, GAMEPREM 9 s
+[run_gates] 12/13 jobs done · running HITBOX 222 s
+[run_gates] 12/13 jobs done · running HITBOX 252 s
+[run_gates] 12/13 jobs done · running HITBOX 282 s
+[run_gates] 12/13 jobs done · running HITBOX 312 s
+[run_gates] 12/13 jobs done · running HITBOX 342 s
+[run_gates] 12/13 jobs done · running HITBOX 372 s
+[run_gates] 12/13 jobs done · running HITBOX 402 s
+[run_gates] 12/13 jobs done · running HITBOX 432 s
+[run_gates] 12/13 jobs done · running HITBOX 462 s
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+89/89 checks
+GATE HITBOX: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== GAMEPREM ===
+695 checks
+GATE GAMEPREM: PASS
+
+──────── summary ────────
+GLIDE     PASS   548.2 s  [4 shards]
+LEAVES    PASS    17.3 s
+HUB       PASS    33.7 s
+HANDLE    PASS   160.4 s
+FRAMES    FAIL    11.9 s
+FIN       PASS    21.0 s
+GEAR      PASS     1.1 s
+HITBOX    PASS   463.0 s
+HULL      PASS    80.3 s
+GAMEPREM  PASS    23.0 s
+total           1359.9 s
+wall            1171.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### chunk 2/6 exit 1 (10:11:55)

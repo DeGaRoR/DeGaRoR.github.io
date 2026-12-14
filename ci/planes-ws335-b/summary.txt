@@ -1,4 +1,4 @@
-planes-ws335-b on 09ea625e1, no build (committed). Planes' command in chunks of 10 (--jobs=2), 1 of 6 chunks DONE (the rest not run yet; nothing below is a placeholder). Verdicts from GATE lines only; a cut / kill is NO VERDICT, not retried.
+planes-ws335-b on 09ea625e1, no build (committed). Planes' command in chunks of 10 (--jobs=2), 2 of 6 chunks DONE (the rest not run yet; nothing below is a placeholder). Verdicts from GATE lines only; a cut / kill is NO VERDICT, not retried.
 list: ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGCONFIG,ENGDRAWN,ENGINELESS,FIN,FRAMES,GAMEPREM,GEAR,GLIDE,HANDLE,HITBOX,HUB,HULL,LEAVES,LIGHTWING,MONOWHEEL,NACELLE,NACLAG,NEWPLANE,PARKED,PILLAR,PLANELISTS,PROCURE,RETRACT,RODROW,ROLLANIM,SAILPLANE,SEATS,SLOPE,STOL,SUBSTEP,TANKMOUNT,TAXICLEAR,TECH,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH,WINGFLEX,WIRES,DMGINST,AIDS,DESIGNCHECK,DESIGNSIM,INTERIORCUT,PETRELTRIM,SPECFIX,TAKEOFF,STANCE
 
 GATE lines (chunks done):
@@ -15,6 +15,19 @@ GATE ARCHETYPES: FAIL (1)
 GATE DASH: PASS
 GATE ENGCONFIG: FAIL
 GATE ENGDRAWN: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE LEAVES: PASS
+GATE HUB: PASS
+GATE HANDLE: PASS
+GATE FRAMES: FAIL (1)
+GATE FIN: PASS
+GATE GEAR: PASS
+GATE HITBOX: PASS
+GATE HULL: PASS
+GATE GAMEPREM: PASS
 
 gates of the done chunks with NO GATE line:
 
@@ -36,6 +49,21 @@ total           3631.6 s
 wall            4567.4 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+──────── summary ────────
+GLIDE     PASS   548.2 s  [4 shards]
+LEAVES    PASS    17.3 s
+HUB       PASS    33.7 s
+HANDLE    PASS   160.4 s
+FRAMES    FAIL    11.9 s
+FIN       PASS    21.0 s
+GEAR      PASS     1.1 s
+HITBOX    PASS   463.0 s
+HULL      PASS    80.3 s
+GAMEPREM  PASS    23.0 s
+total           1359.9 s
+wall            1171.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
 
 FAIL rows by gate:
   [ARCHETYPES] FAIL   Caravan-alike: the circuit completes — null
@@ -49,3 +77,4 @@ FAIL rows by gate:
   [ENGCONFIG] FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
   [ENGCONFIG] FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
   [ENGCONFIG] FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  [FRAMES] FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
