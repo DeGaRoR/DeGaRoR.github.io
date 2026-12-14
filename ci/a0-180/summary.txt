@@ -34,17 +34,46 @@ GATE STRIPWORKER: PASS
 GATE PAVEXACT: PASS
 === CMD 2026-12-14T22:25:44Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side b (STRIPINC): cd flyDiy && node tools/run_gates.js --only=STRIPINC"; (cd flyDiy && node tools/run_gates.js --only=STRIPINC) 2>&1 | tee $W/ci/a0-180/b_STRIPINC.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
 GATE STRIPINC: PASS
+=== CMD 2026-12-14T22:31:06Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-180; [ -d /workspace/wt-a0180-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0180-m 06a71cedc379c57e87bccabc6498401be77b7967; echo "side m (gates): cd flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1"; (cd /workspace/wt-a0180-m/flyDiy && node tools/run_gates.js --only=GFX,ROADLOD,PAVEMENT,PREMISES,WORLDRENDER,MICRO,TERRAINMATCH,BUILD,BUILT,COMMITHYGIENE --jobs=1) 2>&1 | tee $W/ci/a0-180/m_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-180 >/dev/null 2>&1; exit $e
+GATE WORLDRENDER: PASS
+GATE GFX: PASS
+GATE ROADLOD: PASS
+  FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+GATE TERRAINMATCH: FAIL
+GATE BUILD: PASS
+GATE COMMITHYGIENE: PASS
+GATE PREMISES: PASS
+GATE PAVEMENT: PASS
+FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.2, w11:0.45, w12:0.49, w13:0.39, w15:0.25, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w2:0.4, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w3, w4, w5, w6, w7, w8, w9, xw_rough published; the mine strip and the rest flat
+GATE MICRO: FAIL
+GATE BUILT: PASS
 
 # parsed table (ID STATUS | first failing line)
 WORLDRENDER PASS
 GFX PASS
 ROADLOD PASS
-TERRAINMATCH FAIL | FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+TERRAINMATCH FAIL (2/2 shards: FAIL FAIL) | FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
 BUILD PASS
 COMMITHYGIENE PASS
 PREMISES PASS
 PAVEMENT PASS
-MICRO FAIL | FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:
+MICRO FAIL (2/2 shards: FAIL FAIL) | FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:
 BUILT PASS
 STRIPWORKER PASS
 PAVEXACT PASS
@@ -56,3 +85,5 @@ BATTERY: PASS
 BATTERY: PASS
 === CMD exit=0 2026-12-14T22:25:44Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-14T22:31:06Z
+BATTERY: FAIL — never deliver red.
