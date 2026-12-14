@@ -18,9 +18,12 @@ step 5: SUZANNE 9d0b8bbeb (patched in step 4), preset current -> s_current.json
 (the patch is in)
 === CMD exit=0 2026-12-14T16:50:15Z
 
+(steps 2-3 show the job's own ci/-only result commits on top of 174fae882; the census tree is 174fae882 patched.)
+
 ## m_gamer.json
-views.stand.tris.main -
-views.taxi.tris.main -
+health.gfx {"preset":"gamer","shadows":"full"}
+views.stand.tris.main 19508058
+views.taxi.tris.main 22360094
 detail.stand.tris, keys starting with coverRing (6):
   coverRing/k:cover:Material  2530192
   coverRing/k:cover:grass1  968880
@@ -37,8 +40,9 @@ detail.taxi.tris, keys starting with coverRing (6):
   coverRing/k:cover:Material #inst  572
 
 ## m_current.json
-views.stand.tris.main -
-views.taxi.tris.main -
+health.gfx {"preset":"current","shadows":"near"}
+views.stand.tris.main 12501773
+views.taxi.tris.main 15163858
 detail.stand.tris, keys starting with coverRing (6):
   coverRing/k:cover:Material  285152
   coverRing/k:cover:grass1  102564
@@ -55,8 +59,9 @@ detail.taxi.tris, keys starting with coverRing (6):
   coverRing/k:cover:Material #inst  248
 
 ## m_ultra.json
-views.stand.tris.main -
-views.taxi.tris.main -
+health.gfx {"preset":"ultra","shadows":"ultra"}
+views.stand.tris.main 39527658
+views.taxi.tris.main 48776285
 detail.stand.tris, keys starting with coverRing (6):
   coverRing/k:cover:Material  2517424
   coverRing/k:cover:grass1  559416
@@ -79,8 +84,9 @@ detail.taxi.tris, keys starting with coverRing (12):
   coverRing/k:cover:Material #inst  572
 
 ## s_gamer.json
-views.stand.tris.main -
-views.taxi.tris.main -
+health.gfx {"preset":"gamer","shadows":"full"}
+views.stand.tris.main 22158270
+views.taxi.tris.main 20348869
 detail.stand.tris, keys starting with coverRing (6):
   coverRing/k:cover:Material  2472736
   coverRing/k:cover:grass1  685080
@@ -103,8 +109,9 @@ detail.taxi.tris, keys starting with coverRing (12):
   coverRing/k:cover:Material #inst  632
 
 ## s_current.json
-views.stand.tris.main -
-views.taxi.tris.main -
+health.gfx {"preset":"current","shadows":"full"}
+views.stand.tris.main 20095327
+views.taxi.tris.main 17681579
 detail.stand.tris, keys starting with coverRing (6):
   coverRing/k:cover:Material  2472736
   coverRing/k:cover:grass1  685080
@@ -125,5 +132,7 @@ detail.taxi.tris, keys starting with coverRing (12):
   coverRing/k:cover:- #inst  7192
   coverRing/k:cover:grass1 #inst  946
   coverRing/k:cover:Material #inst  632
+
+(views.*.tris.main and health.gfx added in a second commit: the first summary read a nested key and printed -.)
 
 FINISHED
