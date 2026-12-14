@@ -3,6 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **reds-28b-uismoke**, started 03:48Z
 
 ## Waiting beside the queue (side worktrees)
 - BOX RESTART: this machine restarted between Thu 10 Dec ~17:20Z and Sat 12 Dec 18:07Z; every running process was lost. LOST: pilot-t11-b (Pilot's taxi-4 set; it was in batch 1, TAXICLEAR's last shard; nothing pushed) and plaintufts5 (rocks & ground; only part 1, the built commit 491de31e9, was pushed; the gates and censuses never ran). Neither re-run: their Friday deadlines are past - say if still wanted.
@@ -51,11 +52,10 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 | # | job | SHA |
 |---|---|---|
 | 1 | q_129_reds-28b-uismoke.sh_29tc2.sh | 8473d7164 |
-| 2 | reds-28b-uismoke | 7247c76a2 |
-| 3 | deform-ws333-cards-card | 76b7d9967 |
-| 4 | deform-ws333-cards-master | 35a52146d |
-| 5 | deform-bundle-browser | e423a2e02 |
-| 6 | deform-bundle-browser-master | 16d298b1b |
+| 2 | deform-ws333-cards-card | 76b7d9967 |
+| 3 | deform-ws333-cards-master | 35a52146d |
+| 4 | deform-bundle-browser | e423a2e02 |
+| 5 | deform-bundle-browser-master | 16d298b1b |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
