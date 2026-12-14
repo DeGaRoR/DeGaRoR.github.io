@@ -1,12 +1,129 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-14T16:19:50Z: W=$PWD; mkdir -p ci/covertris1; echo "step 1: $(git rev-parse --short=9 HEAD), patch, no GFX -> m_gamer.json"; node /tmp/claude-0/s/347597138356/scratchpad/q/fcpatch.js flyDiy/tools/_framecost_check.js && (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/covertris1/m_gamer.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh covertris1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-14T16:25:59Z: W=$PWD; echo "step 2: $(git rev-parse --short=9 HEAD) (patched in step 1), preset current -> m_current.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_GFX='{"preset":"current"}' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/covertris1/m_current.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh covertris1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-14T16:32:33Z: W=$PWD; echo "step 3: $(git rev-parse --short=9 HEAD) (patched in step 1), preset ultra -> m_ultra.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_GFX='{"preset":"ultra"}' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/covertris1/m_ultra.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh covertris1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-14T16:39:05Z: W=$PWD; [ -d /workspace/wt-ct1-s ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-ct1-s 9d0b8bbeb3b2023d96400e1258c924a69fba6728; cd /workspace/wt-ct1-s && git reset -q --hard && echo "step 4: SUZANNE $(git rev-parse --short=9 HEAD) in its own worktree /workspace/wt-ct1-s (clean), patch, no GFX -> s_gamer.json" && node /tmp/claude-0/s/347597138356/scratchpad/q/fcpatch.js flyDiy/tools/_framecost_check.js && (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/covertris1/s_gamer.json); e=$?; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh covertris1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-14T16:44:54Z: W=$PWD; [ -d /workspace/wt-ct1-s ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-ct1-s 9d0b8bbeb3b2023d96400e1258c924a69fba6728; cd /workspace/wt-ct1-s && echo "step 5: SUZANNE $(git rev-parse --short=9 HEAD) (patched in step 4), preset current -> s_current.json" && { grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)" || node /tmp/claude-0/s/347597138356/scratchpad/q/fcpatch.js flyDiy/tools/_framecost_check.js; } && (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_GFX='{"preset":"current"}' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/covertris1/s_current.json); e=$?; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh covertris1 >/dev/null 2>&1; exit $e
+covertris1 (World rocks & ground, for A0 Integration): the cover ring's triangles at the Cessna's views, by plant kind, master 174fae882 and SUZANNE 9d0b8bbeb. No build. Each census: cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 [FRAMECOST_GFX] node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > <file> (stdout to the file; stderr in run.log).
+The given fcpatch.js applied once per checkout (steps 1 and 4; it printed: see run.log), never committed. Steps 4-5: SUZANNE in its own clean detached worktree at 9d0b8bbeb instead of git reset/checkout in the job tree (the same tree; the job tree keeps the pushed results). Run beside deform-ws333b-master (counts, not timings).
 
-# parsed table (ID STATUS | first failing line)
+# steps and exits
+step 1: 174fae882, patch, no GFX -> m_gamer.json
+fcpatch ok
 === CMD exit=0 2026-12-14T16:25:59Z
+step 2: c445b84a4 (patched in step 1), preset current -> m_current.json
+(the patch is in)
 === CMD exit=0 2026-12-14T16:32:33Z
+step 3: a5a268509 (patched in step 1), preset ultra -> m_ultra.json
+(the patch is in)
 === CMD exit=0 2026-12-14T16:39:05Z
+step 4: SUZANNE 9d0b8bbeb in its own worktree /workspace/wt-ct1-s (clean), patch, no GFX -> s_gamer.json
+fcpatch ok
 === CMD exit=0 2026-12-14T16:44:54Z
+step 5: SUZANNE 9d0b8bbeb (patched in step 4), preset current -> s_current.json
+(the patch is in)
+=== CMD exit=0 2026-12-14T16:50:15Z
+
+## m_gamer.json
+views.stand.tris.main -
+views.taxi.tris.main -
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  2530192
+  coverRing/k:cover:grass1  968880
+  coverRing/k:cover:-  81176
+  coverRing/k:cover:grass1 #inst  22020
+  coverRing/k:cover:- #inst  5093
+  coverRing/k:cover:Material #inst  1189
+detail.taxi.tris, keys starting with coverRing (6):
+  coverRing/k:cover:grass1  4293916
+  coverRing/k:cover:Material  1217216
+  coverRing/k:cover:grass1 #inst  97589
+  coverRing/k:cover:-  46408
+  coverRing/k:cover:- #inst  4444
+  coverRing/k:cover:Material #inst  572
+
+## m_current.json
+views.stand.tris.main -
+views.taxi.tris.main -
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  285152
+  coverRing/k:cover:grass1  102564
+  coverRing/k:cover:-  37448
+  coverRing/k:cover:grass1 #inst  2331
+  coverRing/k:cover:- #inst  1792
+  coverRing/k:cover:Material #inst  134
+detail.taxi.tris, keys starting with coverRing (6):
+  coverRing/k:cover:grass1  653180
+  coverRing/k:cover:Material  527744
+  coverRing/k:cover:-  16932
+  coverRing/k:cover:grass1 #inst  14845
+  coverRing/k:cover:- #inst  1117
+  coverRing/k:cover:Material #inst  248
+
+## m_ultra.json
+views.stand.tris.main -
+views.taxi.tris.main -
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  2517424
+  coverRing/k:cover:grass1  559416
+  coverRing/k:cover:-  81486
+  coverRing/k:cover:grass1 #inst  12714
+  coverRing/k:cover:- #inst  5089
+  coverRing/k:cover:Material #inst  1183
+detail.taxi.tris, keys starting with coverRing (12):
+  coverRing/k:cover:Material  1217216
+  coverRingLawn/k:cover:Plate3  391866
+  coverRingLawn/k:cover:Plate1  386868
+  coverRingLawn/k:cover:Plate2  380130
+  coverRingLawn/k:cover:Plate3 #inst  65311
+  coverRingLawn/k:cover:Plate1 #inst  64478
+  coverRingLawn/k:cover:Plate2 #inst  63355
+  coverRing/k:cover:-  46408
+  coverRing/k:cover:grass1  28688
+  coverRing/k:cover:- #inst  4444
+  coverRing/k:cover:grass1 #inst  652
+  coverRing/k:cover:Material #inst  572
+
+## s_gamer.json
+views.stand.tris.main -
+views.taxi.tris.main -
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  2472736
+  coverRing/k:cover:grass1  685080
+  coverRing/k:cover:-  104420
+  coverRing/k:cover:grass1 #inst  15570
+  coverRing/k:cover:- #inst  7508
+  coverRing/k:cover:Material #inst  1162
+detail.taxi.tris, keys starting with coverRing (12):
+  coverRing/k:cover:Material  1344896
+  coverRingLawn/k:cover:Plate3  391860
+  coverRingLawn/k:cover:Plate1  386868
+  coverRingLawn/k:cover:Plate2  380130
+  coverRingLawn/k:cover:Plate3 #inst  65310
+  coverRingLawn/k:cover:Plate1 #inst  64478
+  coverRingLawn/k:cover:Plate2 #inst  63355
+  coverRing/k:cover:-  62836
+  coverRing/k:cover:grass1  41624
+  coverRing/k:cover:- #inst  7192
+  coverRing/k:cover:grass1 #inst  946
+  coverRing/k:cover:Material #inst  632
+
+## s_current.json
+views.stand.tris.main -
+views.taxi.tris.main -
+detail.stand.tris, keys starting with coverRing (6):
+  coverRing/k:cover:Material  2472736
+  coverRing/k:cover:grass1  685080
+  coverRing/k:cover:-  104420
+  coverRing/k:cover:grass1 #inst  15570
+  coverRing/k:cover:- #inst  7508
+  coverRing/k:cover:Material #inst  1162
+detail.taxi.tris, keys starting with coverRing (12):
+  coverRing/k:cover:Material  1344896
+  coverRingLawn/k:cover:Plate3  391860
+  coverRingLawn/k:cover:Plate1  386868
+  coverRingLawn/k:cover:Plate2  380130
+  coverRingLawn/k:cover:Plate3 #inst  65310
+  coverRingLawn/k:cover:Plate1 #inst  64478
+  coverRingLawn/k:cover:Plate2 #inst  63355
+  coverRing/k:cover:-  62836
+  coverRing/k:cover:grass1  41624
+  coverRing/k:cover:- #inst  7192
+  coverRing/k:cover:grass1 #inst  946
+  coverRing/k:cover:Material #inst  632
+
+FINISHED
