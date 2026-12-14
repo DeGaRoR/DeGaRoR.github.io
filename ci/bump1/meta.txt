@@ -1,0 +1,14 @@
+job: bump1
+ref: 9aa422d9d8f35b4f1477a9335d300012e8bf5daf
+sha: 9aa422d9d8f35b4f1477a9335d300012e8bf5daf
+start: 2026-12-14T16:09:54Z
+nproc: 4
+node: v22.23.5
+build: 1 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFX,MICRO,ROADLOD,PAVEMENT,PREMISES,BUILT,COMMITHYGIENE
+  cd flyDiy && NODE_OPTIONS=--max-old-space-size=12288 node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+  cd flyDiy && NODE_OPTIONS=--max-old-space-size=12288 node tools/run_gates.js --no-build --jobs=1 --verbose --only=PAVEXACT
+  cd flyDiy && NODE_OPTIONS=--max-old-space-size=12288 node tools/run_gates.js --no-build --jobs=1 --verbose --only=STRIPINC
+  git cherry-pick -n 11e550ed42d5c4be3d9883f7e950b4a4b18be1fa ca636a1a80e35d2f8ffed9345e36cc3816d05f27 && echo "WORLDRENDER-CP applied: $(git diff --cached --name-only | paste -sd" ")"; (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WORLDRENDER); rc=$?; git checkout HEAD -- flyDiy/tools/test_world_render.js; echo "WORLDRENDER-CP run_gates exit $rc; reset: staged now [$(git diff --cached --name-only | paste -sd" ")], test_world_render.js vs HEAD: $(git diff --quiet HEAD -- flyDiy/tools/test_world_render.js && echo clean || echo DIRTY)"
+  bash /tmp/claude-0/s/227682572163/scratchpad/bump1_census.sh

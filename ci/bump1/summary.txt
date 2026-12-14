@@ -1,0 +1,24 @@
+BUILT PASS
+COMMITHYGIENE PASS
+GFX FAIL  FAIL auto picks the rung by the preset (gamer x1, ultra x1, current x1, retro x1, laptop x1, potato x1); a player's pick stays (gamer + light: x1); ?bumps= rigs over the row (x2)
+    GATE GFX
+    FAIL auto picks the rung by the preset (gamer x1, ultra x1, current x1, retro x1, laptop x1, potato x1); a player's pick stays (gamer + light: x1); ?bumps= rigs over the row (x2)
+    GATE GFX: FAIL
+MICRO FAIL  FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2
+    FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.2, w11:0.45, w12:0.49, w13:0.39, w15:0.25, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w2:0.4, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w3, w4, w5, w6, w7, w8, w9, xw_rough published; the mine strip and the rest flat
+    FAIL the bump ladder: the drawn-vs-felt gap per rung within the drift study's growth - x2 p99 6.3 (< 30) max 9.6 (< 85) mm, x4 p99 17.8 (< 90) max 26.6 (< 245) mm; vertices x1 176865 > x2 50431 > x4 16392 > the plain form 17719 (every rung refined)
+    GATE MICRO: FAIL
+PAVEMENT PASS
+PREMISES PASS
+ROADLOD PASS
+
+PART 1 BUILD (node flyDiy/tools/build.js, uncommitted):
+  ===== BUILD node flyDiy/tools/build.js
+  tools/flight_core.js (5192.1 KB), index.html (20827.6 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 2ec6eba5d391 (490 named inputs), 2411 ms
+  ===== BUILD EXIT 0
+  version.json:
+    {"build":"2ec6eba5d391","date":"2026-12-14T16:09:57.235Z"}
+
+WORLDRENDER (cherry-pick -n 11e550ed4 ca636a1a8, then reset):
+
+PART 3 censuses and compares:
