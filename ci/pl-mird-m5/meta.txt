@@ -1,0 +1,10 @@
+job: pl-mird-m5
+ref: 1c521efd87f8b1062c26ba3aab41807ec09cd029
+sha: 1c521efd87f8b1062c26ba3aab41807ec09cd029
+start: 2026-12-14T18:06:23Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --only=FRAMECOST,LAZY --jobs=1 --verbose
+end: 2026-12-14T18:13:10Z
