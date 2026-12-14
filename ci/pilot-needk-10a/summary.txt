@@ -1,2 +1,3 @@
 ##### OUT=/tmp/needk10a PLANES=cub,cub_mtow,stearman,jodel CASEF=_scratch_needk4_long.json FCAP=2400 bash flyDiy/tools/_scratch_needk4.sh   (cap 90 min)
 [box] alone from 06:51:36
+##### CUT AT THE 90-MIN CAP 08:21:39
