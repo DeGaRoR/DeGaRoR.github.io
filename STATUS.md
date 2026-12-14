@@ -46,11 +46,10 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - deform-bundle-keys DONE 01:46Z (A0 REDS): KEYS bundle: 42 the same, 0 moved, 1 unread (52 Cessna 172 floats draft ENOENT at 35a5); PHYSICS_V 10 -> 10, GEN_CERT_V 7 -> 8; no MOVED lines; no "fields (planes)" line printed by the tool
 - deform-bundle-browser then -master (A0 REDS): 4 browser gates on e423a2e02 then 16d298b1b, queued 22:26Z after deform-ws333-cards-master
 - reds-29-taxiclear DONE 05:46Z (A0 REDS, 8473d7164): COMMITHYGIENE PASS; TAXICLEAR FAIL: shards one after another, each its own timer (771.6 / 558.1 / 1800.2 / 1146.2 s); shard 0 FAIL 1 (chinook footprint), shard 1 FAIL 1 (11b altiport calibration, tram station), shard 2 CUT (ETIMEDOUT 1800 s, no GATE line), shard 3 PASS
-- reds-29-taxiclear-master (A0 REDS): container restart ~07:01Z after shards 0-2 (0: FAIL 2, 3201 s; 1: FAIL 1, 295 s; 2: PASS, 965 s), pushed 8590c41b0; shard 3 re-run alone as reds-29-taxiclear-master-s3 (same out branch). Was: the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
+- reds-29-taxiclear-master (A0 REDS): container restart ~07:01Z after shards 0-2 (0: FAIL 2, 3201 s; 1: FAIL 1, 295 s; 2: PASS, 965 s), pushed 8590c41b0; shard 3 re-run alone as reds-29-taxiclear-master-s3: PASS, 87 s (2 of 10 heavy jobs), 366847989. DONE. Was: the 4 _taxiclear_check.js shards direct on aa4c9e6d2, right after reds-29-taxiclear; shard logs copied into ci/
 - a0-175-fc DONE 04:35Z (A0 Assist): FRAMECOST FAIL (18) both sides, same rows; fold present (craftShadowFold cub [2,2], cessna [3,3]); the census counts craft shadow draws 0 on both sides, so the expected 2580 -> 900 does not show; compare: memory plus a few gl.calls
 CONTAINER RESTART ~07:01Z: every runner lost; queue rebuilt 07:04Z in the same order, plus pl-csh-m1 (Perf Lead) at the end.
-QUEUE ORDER (07:05Z): [running] reds-29-taxiclear-master-s3 (aa4c9e6d2, shard 3/4 only)
-  1. pilot-needk-10b (d2e553147, capped 90 min)
+QUEUE ORDER (07:07Z): [running] pilot-needk-10b
   2. deform-ws333b-cards-card (8bc7457b2)   3. deform-ws333b-cards-master (aa4c9e6d2)
   4. deform-bundle-browser (e423a2e02)   5. deform-bundle-browser-master (16d298b1b)
   6. pl-csh-m1 (Perf Lead): FRAMECOST,COMMITHYGIENE --jobs=1 --verbose on 6e0c0643f
