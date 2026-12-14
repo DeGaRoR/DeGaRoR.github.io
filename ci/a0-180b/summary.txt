@@ -1,1 +1,8 @@
 ##### side b (bce35eca5): run_gates --only=ROUNDTRIP,FLIGHTREC,BUILT,COMMITHYGIENE --jobs=1 (21:17:03)
+##### exit 1 (22:03:17)
+GATE FLIGHTREC: PASS
+GATE ROUNDTRIP
+GATE ROUNDTRIP: FAIL (18)
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+##### side b: run_gates --only=FRAMECOST --jobs=1 --verbose (22:03:17)
