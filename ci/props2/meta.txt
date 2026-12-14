@@ -1,0 +1,3 @@
+job: props2 (World): 056eee3ecc64fa44b81a07ce97afe3665b55f5ef (claude/town-props-w = master 174fae882 + 2 source commits), built here uncommitted, in /workspace/wt-m133
+props1 had already started when props2 came, so (World's rule) props2's parts 2-4 are skipped: only PART 1 and PART 3b (the probe, which 526ce9bc7 lacks)
+start: 2026-12-14T13:01:20Z

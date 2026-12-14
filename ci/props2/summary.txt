@@ -1,0 +1,6 @@
+NOTE: props1 (526ce9bc7) had started when props2 arrived; per World's message props2's parts 2-4 are skipped. Run here: PART 1 (build) and PART 3b (the rewrite-cost probe, new in 056eee3ec).
+
+PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):
+  tools/flight_core.js (5192.1 KB), index.html (20825.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build e48917dfecc8 (490 named inputs), 9262 ms
+  BUILD EXIT 0
+  version.json: {"build":"e48917dfecc8","date":"2026-12-14T13:01:30.296Z"}
