@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-14T15:25:23Z
+# WORKER-1 status, 2026-12-14T15:26:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- pl-shed-1 since (laneZ
+- pl-tris-m2 since (laneZ
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -160,5 +160,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 13:26Z: pl-mird-m4 (Perf Lead) DONE, claude/ci-results-pl-mird-m4 6e477e093, master 1c521efd8, alone (run_gates built in the tree, nothing committed): ENV:MIRROWN (not on master: run_gates: unknown gate id(s) in --only: MIRROWN; the 9-gate call is in run.log, exit 2); then the other 8: WATER PASS, LAKEBED PASS, REFLOCK PASS, GFX PASS, COMMITHYGIENE PASS; FRAMECOST FAIL (18) = the very same 18 rows as pl-mird-b2 and pl-csh-b1 (so on master too); LAZY FAIL (1): default: the door first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it; UISMOKE FAIL in 0.7 s with no FAIL row, its last line is the MAP places list (see run.log). The summary note says meta resumed: not so, the worktree was fresh. deform-ws333b-master re-runs call 2 from 13:26Z.
 - 14 Dec 14:13Z: Perf Lead pl-shed-1 (3f62d4901 SHED-SCREEN; build.js then FLIGHTREC ROUNDTRIP SETTLE HWCOV SCENERYLIGHTS UISMOKE GFX COMMITHYGIENE --jobs=1 --verbose, as given; the build not committed) RECEIVED and STARTED at once in its own lane beside deform-ws333b-master (call 3 of 6; call 2 re-run PASS). Out claude/ci-results-pl-shed-1.
 - 14 Dec 14:37Z: pl-shed-1 (Perf Lead) DONE, claude/ci-results-pl-shed-1 9024b4e5c, 3f62d4901, build then 8 gates --jobs=1, beside deform-ws333b-master: FLIGHTREC SETTLE HWCOV SCENERYLIGHTS GFX COMMITHYGIENE PASS; UISMOKE FAIL in 0.7 s, no FAIL row, last line the MAP places list (the same as on master in pl-mird-m4); ROUNDTRIP FAIL (18) in 1389 s: 5 rows twice (roll-out 1 / 3 run a step and link, the first 40 frames link, 20-40 MB uploads in flight, the physics worker row) and 8 setup-screen rows (options on the screen, the touch holds the auto-start, G1065 Fly pulse, LIVE pick, the wait, compile before the lift, 132 links after the lift). Some ROUNDTRIP rows are frame-against-load: ask for an ALONE re-run if they may be load-made.
+- 14 Dec 15:13Z: Perf Lead pl-tris-m2 (174fae882; _framecost_check.js --census, FRAMECOST_WHAT=taxi FRAMECOST_TRIS_DEPTH=3, as given; whole output kept) RECEIVED and STARTED at once beside deform-ws333b-master (call 4 of 6). Out claude/ci-results-pl-tris-m2.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
