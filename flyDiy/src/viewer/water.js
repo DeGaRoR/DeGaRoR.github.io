@@ -385,7 +385,7 @@ const WATER = (() => {
         transformed.y += wh;
         vWP = vec3(wp0.x, wp0.y + wh, wp0.z); vWP0 = wp0; vWBody = aWater;`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + GLSL_FRAG_PARS + STAR_PARS() + (DOTS_PROG ? '\nuniform vec4 uWDots;\n' : ''))
+      .replace('#include <common>', '#include <common>\n' + GLSL_FRAG_PARS + STAR_PARS() + '\n#ifdef W_DOTS\nuniform vec4 uWDots;\n#endif\n')
       // the body colour: the column's own colour rising with depth, times what the surface lets in
       .replace('#include <map_fragment>', `
         int wB = int(vWBody.x + 0.5);
@@ -397,7 +397,10 @@ const WATER = (() => {
           if (vWBody.y < 0.5 ? wIn : !wIn) discard;
         }
         if (uWDryG.z > 0.5 && wDryIn(vWP)) discard;          // WS-181: no water inside a flying boat's hull
-        ${DOTS_PROG ? DOTS_TEST : ''}vec2 wF = wField(vWP.xz);
+        #ifdef W_DOTS
+        if (uWDots.z > 0.5 && ((int(gl_FragCoord.x) + int(gl_FragCoord.y) * int(uWDots.y)) % int(uWDots.z) != int(uWDots.x) || abs(vWP0.y - uWDots.w) > 3.0)) discard;
+        #endif
+        vec2 wF = wField(vWP.xz);
         float wD = wDepth(wF, wB);
         if (uWSubN > 0.5) wD = wSubDepth(vWP0, wD);        // SWIMMERS: a submerged body under this point (none: no cost)
         // THE FOOTPRINT (G460.7): the GEOMETRIC MEAN of the pixel's two axes on the water, not the longer one.
@@ -1259,7 +1262,6 @@ const WATER = (() => {
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
-  const DOTS_TEST = 'if (uWDots.z > 0.5 && ((int(gl_FragCoord.x) + int(gl_FragCoord.y) * int(uWDots.y)) % int(uWDots.z) != int(uWDots.x) || abs(vWP0.y - uWDots.w) > 3.0)) discard;\n        ';
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
   // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
@@ -1873,6 +1875,7 @@ const WATER = (() => {
     mat.name = 'water';
     if (DOTS_PROG === null) DOTS_PROG = !!MIR.dots;
     if (DOTS_PROG) U.uWDots = { value: new THREE.Vector4() };   // (0 = the water's own draw)
+    if (DOTS_PROG) mat.defines = Object.assign(mat.defines || {}, { W_DOTS: '' });   // (the grid's test under #ifdef W_DOTS: a define is in the program's cache key, nothing interpolated - GATE WATER)
     if (PROTO.hull) mat.defines = Object.assign(mat.defines || {}, { W_HULL: '' });   // (G2839: the default - its sampler fits the program: it linked and drew under ?wrefl=ring in every round)   // (G2831 prototype b: the hull's sampler and block exist only under ?wrefl=b / bc - the program's sampler budget)
     if (THREE.DataTexture) U.uWDetail.value = makeTile(THREE);
     U.uWDetailK.value.w = tile ? tile.userData.bake.w : 1;
