@@ -322030,3 +322030,10 @@ GATES (cloud rf33, WORKER-3, -3-3 on 1c521efd8): ROADLOD PAVEMENT GFX PREMISES B
     - PASS on both sides: FLIGHTREC (with the new row), BUILT, COMMITHYGIENE.
     - ROUNDTRIP FAIL (18) and FRAMECOST FAIL (18) on both sides, row for row identical.
 - Box: final BUILT and COMMITHYGIENE run on the landed SHA.
+
+## AA-AUTO - GAMER 4X ABOVE 2560 X 1440 (G4181, 15 Dec 2026)
+- USER 15 Dec 11:50: 4x auto on gamer at 5K, keep 8x selectable.
+- gfx_settings.js: the aa row gains 'auto', gamer's default. It draws 8x up to 2560 x 1440 drawing-buffer pixels (AA_AUTO_PX; aa_resolve canvasPx) and 4x above (3440 x 1440, 4K, 5120 x 1440). It re-resolves on a resize.
+- 'smooth' picked stays 8x on any screen (the mix becomes custom). A custom mix's saved 8x is never touched. pv 15: a save ON gamer with gamer's old smooth takes auto once.
+- Measured (RTX 3080, 5120 x 1440, gamer, tw_ski posed, ABBA): 47.6 -> 43.7 ms GPU in flight (-3.9, all in the scene pass); the shed -0.1.
+- GATE GFX: five AA-AUTO rows. Re-pinned for this ruling (G4181): gamer's pin (OLD_MEDIUM), the unknown-step fallback, the frozen train-31 gamer row, the ladder's AA table and the pv 11 gamer row now read 'auto'.
