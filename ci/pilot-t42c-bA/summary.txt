@@ -1,4 +1,29 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T09:46:57Z: ( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42c-bA >/dev/null 2>&1; done ) & PP=$!; W=$PWD; timeout -k 60 7200 node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TDLINE,LINEUP,TAKEOFF,PILOTACT,TAILWHEEL,TAXICLEAR,SIMWORKER-PLACE,PILOTCANFLY; e=$?; if [ $e = 124 ] || [ $e = 137 ]; then echo "LIMIT: the 120 min limit cut run_gates (exit $e)"; for p in $(pgrep node); do readlink /proc/$p/cwd 2>/dev/null | grep -q "^$W" && kill -9 $p 2>/dev/null; done; fi; kill $PP 2>/dev/null; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42c-bA >/dev/null 2>&1; exit $e
+=== CMD exit=124 2026-12-15T11:46:59Z
 
-# parsed table (ID STATUS | first failing line)
+pilot-t42c-bA (Pilot): c81cd7015 (claude/taxi4-2b-wip), built first (node flyDiy/tools/build.js; nothing of it committed), then as given: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TDLINE,LINEUP,TAKEOFF,PILOTACT,TAILWHEEL,TAXICLEAR,SIMWORKER-PLACE,PILOTCANFLY, limit 120 min. Run alone (the queue is serial). Each gate's log: gates/<GATE>.log (a shard: <GATE>_<n>.log).
+
+# build
+=== build exit=0
+
+# the run_gates verdict table
+
+LIMIT: the 120 min limit cut run_gates (exit 124)
+# NO VERDICT (cut by the 120 min limit): every gate without a GATE <id>: line
+TDLINE: no verdict
+LINEUP: no verdict
+TAKEOFF: no verdict
+PILOTACT: no verdict
+TAILWHEEL: no verdict
+TAXICLEAR: no verdict
+SIMWORKER-PLACE: no verdict
+PILOTCANFLY: no verdict
+
+# CUT by the run_gates timer (ETIMEDOUT) - no verdict, NOT red
+
+# every GATE line and FAIL row, verbatim
+
+# at the cut: run_gates prints a gate only when it and every gate before it in its own order are done, so a finished gate behind an unfinished one has no printed verdict. From its progress lines:
+last progress line: [run_gates] 7/13 jobs done · running TAXICLEAR/0 599 s, TAXICLEAR/1 70 s
+jobs seen running and then gone (finished, verdict printed only if a GATE line above names it): TDLINE/1 SIMWORKER-PLACE LINEUP TDLINE/2 TAILWHEEL TAKEOFF TDLINE/0 
+jobs still running at the cut (no verdict): TAXICLEAR/1 TAXICLEAR/0 
+gates never seen running (not started, no verdict): PILOTACT PILOTCANFLY 

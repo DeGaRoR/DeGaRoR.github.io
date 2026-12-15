@@ -242,3 +242,4 @@ tools/flight_core.js (5220.7 KB), index.html (20873.1 KB), dev.html (151.2 KB), 
 [run_gates] 7/13 jobs done · running TAXICLEAR/0 569 s, TAXICLEAR/1 40 s
 [run_gates] 7/13 jobs done · running TAXICLEAR/0 599 s, TAXICLEAR/1 70 s
 LIMIT: the 120 min limit cut run_gates (exit 124)
+=== CMD exit=124 2026-12-15T11:46:59Z
