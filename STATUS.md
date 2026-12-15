@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T18:53:35Z
+# WORKER-1 status, 2026-12-15T18:53:44Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -302,5 +302,6 @@ cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=TREECR
 # step 8 (only if TAXICLEAR was CUT by run_gates' timer in call 4, an ETIMEDOUT shard): its 4 shards directly, one at a time, no timer, a push after each
 for i in 0 1 2 3; do (cd flyDiy && node --max-old-space-size=8192 tools/_taxiclear_check.js --shard=$i/4) > TAXICLEAR_shard$i.log 2>&1; done
 ```
+
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
