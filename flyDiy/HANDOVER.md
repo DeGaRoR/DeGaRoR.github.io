@@ -322030,3 +322030,9 @@ GATES (cloud rf33, WORKER-3, -3-3 on 1c521efd8): ROADLOD PAVEMENT GFX PREMISES B
     - PASS on both sides: FLIGHTREC (with the new row), BUILT, COMMITHYGIENE.
     - ROUNDTRIP FAIL (18) and FRAMECOST FAIL (18) on both sides, row for row identical.
 - Box: final BUILT and COMMITHYGIENE run on the landed SHA.
+
+## LIVERY-STROKE: THE KIT'S "STROKE" PATTERN, AND THE CHEQUER TO 64 x 64 (* Livery, 15 Dec 2026)
+WHY: the user wanted lines that narrow, a line that turns along the fin, a line that swells until it swallows the cowl, and a width they can type as a formula; and finer chequers ("too few squares").
+WHAT (src/viewer/aeroskin.js, tools/_cage_ui.js): one new pattern, "stroke": 1 to n lines whose width goes from start to end, one corner (sharp outside, rounded inside, mirrorable to the rudder), an exponential engulf, and a typed width formula. The formula goes through a whitelisted parser (aeroFxParse), never eval or new Function. Chequer sliders 1..64 both ways, bands to 64, the layer to 12 m x 4 m. An old save holds no new key and draws the same.
+GATES: GATE LIVERYSTROKE (new, tools/_livery_stroke_check.js): 104 checks; every saved build's kit layers and 24 sampled layers of each older pattern draw byte-identical to master 06a71cedc. Cloud livery-stroke-2 (WORKER-3, 6e87c12ab vs c1d0e0def): the 19 livery and garage gates equal master by check name; the one red, BETA (stale pictures of rows 50, 106, 107, 111), is master's too.
+STILLS (cloud, SwiftShader, Cub and Cessna x lines / angle / engulf / formula + chequer): the side views are good; the three-quarter views are cut off at the frame edges (plane_shot's framing), so they prove nothing.
