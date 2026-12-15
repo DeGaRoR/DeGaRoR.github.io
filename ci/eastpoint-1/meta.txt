@@ -1,0 +1,11 @@
+job: eastpoint-1
+sha: a599fa8eebc8a4af42c2ca9ba720f24d656c6d48
+master (step 3): a0c0713c145a96dba8d7b9f65c4b1cbafa71d6ce
+start: 2026-12-15T21:16:40Z
+end: 2026-12-15T22:02:13Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+nothing ran beside it
+step 1: (repo root) node flyDiy/tools/build.js (built files left uncommitted)
+step 2: (flyDiy/) node tools/run_gates.js --jobs=1 --verbose --only=TERRAINMATCH,PAVEMENT,PAVEXACT,PATCHWORKER,CONTACT   (--verbose added to keep each gate's full output)
+step 3: master, no build: node tools/run_gates.js --no-build --jobs=1 --verbose --only=<gate>
