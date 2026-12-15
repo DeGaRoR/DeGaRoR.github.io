@@ -243,10 +243,13 @@
         { v: 2, label: '×2', why: 'twice ' + what }].concat(k === 'covSticks' ? [{ v: 3, label: '×3', why: 'three times ' + what + ' (the 6 Dec planting)' }] : []) })),
     // FIELD-WIDE (WS-341 F1, the user 14 Dec: "combine our grass ... make them wider to save some perf without looking more bare"): beyond
     // 20 m the grass field keeps fewer tufts, each wider, over the same ground (cover_ring.js wideK; ?fieldwide= a rig over the row)
-    { k: 'fieldWide', label: 'far grass', free: true, def: 1, steps: [
+    // THE DEFAULT IS x0.35 (the user, 15 Dec, from the S4 stills: "yes, 35% as default on all three ... don't reduce the distance") - every
+    // preset that draws tufts (Current, Gamer, Ultra); the reach and the height cut are the cover row's, untouched; 'full' is as before
+    { k: 'fieldWide', label: 'far grass', free: true, def: 0.35, steps: [
         { v: 1, label: 'full', why: 'every grass tuft out to the field’s reach, as before' },
         { v: 0.5, label: 'wider ×0.5', why: 'beyond 20 m half the tufts, each wider, over the same ground (full by 45 m)' },
-        { v: 0.35, label: 'wider ×0.35', why: 'beyond 20 m about a third of the tufts, each wider, over the same ground (full by 45 m)' } ] },
+        { v: 0.35, label: 'wider ×0.35', why: 'beyond 20 m about a third of the tufts, each wider, over the same ground (full by 45 m)' },
+        { v: 0.2, label: 'wider ×0.2', why: 'beyond 20 m a fifth of the tufts, each wider still, over the same ground (full by 45 m)' } ] },
     // ROCKS-NEW (rocks-1; the user 9 Dec via A0: "the new rocks ... as graphics options (old / new), so the user can swap and measure")
     { k: 'rockLook', label: 'rock style', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the rocks as they were: thrown evenly at each ground’s rate, the scans’ own pale colour' },

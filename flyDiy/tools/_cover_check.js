@@ -264,8 +264,9 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
        '8m MOWN-K: with no lawn, the default mownK 0.1 keeps ~a tenth of mownK 1\'s tufts on the mown ground, the wild ground the same; back to 0.1 the same planting',
        'default ' + d1 + '; mown ' + a1[0] + ' (x1) -> ' + a01[0] + ' (default, x' + k.toFixed(3) + ') -> ' + b1[0] + '; wild ' + a1[1] + ' -> ' + a01[1] + ' -> ' + b1[1]);
   } catch (e) { ok(false, '8m MOWN-K runs', (e && e.message || String(e)).slice(0, 200)); } }
-// 8n FIELD-WIDE (WS-341 F1, the user 14 Dec: "fewer, wider ... without looking more bare"): wideK 0.35 over [20, 45] m. (a) the default
-// is 1 and the shader's uniform says so; (b) the planting within 12 m of the eye is today's exactly; (c) by the shader's own law (trees.js
+// 8n FIELD-WIDE (WS-341 F1, the user 14 Dec: "fewer, wider ... without looking more bare"): wideK 0.35 over [20, 45] m. (a) the RING's own default
+// is 1 and the shader's uniform says so (until 15 Dec also the menu's; now the menu's 'far grass' ships at 0.35 - the user, 15 Dec: "yes, 35%
+// as default on all three ... don't reduce the distance" - so its default, the reach and the density of each rung are checked too); (b) the planting within 12 m of the eye is today's exactly; (c) by the shader's own law (trees.js
 // FADE_VS: shown while aRand < keep(d) x w(d), widened by 1 / sqrt(w)) beyond 45 m the shown tufts are 0.35 +- 10 % of today's, and the
 // ground they cover (the sum of the widenings) today's +- 10 %; (d) the far tiers plant fewer tufts (the cost): beyond 45 m no more than
 // the tier law allows (a cell is planted for 0.6 x its nearest point, so w(0.6 (d - 11 m)) of today's, + 10 %) - and back at 1 the
@@ -289,9 +290,15 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
     for (const r of B) { const d = dist(r), w = wAt(d, 0.35); if (d > 45 && r[3] < keep(d) * w) { sK++; covK += 1 / w; } }
     const shown = sK / Math.max(1, s1), cover = covK / Math.max(1, cov1), farA = A.filter(r => dist(r) > 45).length, farB = B.filter(r => dist(r) > 45).length,
       farLaw = A.filter(r => dist(r) > 45).reduce((t, r) => t + wAt(0.6 * Math.max(0, dist(r) - 11), 0.35), 0);
+    // the menu's default on each rung that has tufts: the share 0.35, the reach / near / height cut / tufts of the rung's own row, exactly
+    const gs = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), gm = /k: 'fieldWide'[^\n]*? def: ([0-9.]+),/.exec(gs), md = gm ? +gm[1] : NaN;
+    const DN = M.ctx.COVER_RING.DENSITY, bad = Object.keys(DN).filter(r => !DN[r].field.off).filter(r => { const F = M.ctx.COVER_RING.KINDS(r, { wide: md }).field, D = DN[r].field;
+      return F.wideK !== md || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
+    ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 90 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
+       'menu default ' + md + '; reach full ' + DN.full.field.reach + ' lean ' + DN.lean.field.reach + '; rungs changed otherwise: ' + (bad.join(', ') || 'none'));
     ok(d0 === 1 && u0 && u0[2] === 1 && uB[0] === 20 && uB[1] === 45 && Math.abs(uB[2] - 0.35) < 1e-6 && nearA.length > 0 && nearA === nearB
        && s1 > 100 && shown > 0.315 && shown < 0.385 && cover > 0.9 && cover < 1.1 && farB < farA && farB <= farLaw * 1.1 && C.map(key).join(';') === A.map(key).join(';'),
-       '8n FIELD-WIDE: off by default; at 0.35 the near ring is today\'s exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly',
+       '8n FIELD-WIDE: the ring alone plants today\'s; at 0.35 the near ring is today\'s exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly',
        'default ' + d0 + ' (uniform ' + JSON.stringify(u0) + ' -> ' + JSON.stringify(uB) + '); near ' + A.filter(r => dist(r) < 12).length + ' same ' + (nearA === nearB)
        + '; beyond 45 m shown ' + s1 + ' -> ' + sK + ' (x' + shown.toFixed(3) + '), ground covered x' + cover.toFixed(3) + '; planted beyond 45 m ' + farA + ' -> ' + farB + ' (the tier law ' + Math.round(farLaw) + ')' + '; back at 1 same ' + (C.map(key).join(';') === A.map(key).join(';')));
   } catch (e) { ok(false, '8n FIELD-WIDE runs', (e && e.message || String(e)).slice(0, 200)); } }
