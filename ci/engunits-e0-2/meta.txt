@@ -1,0 +1,22 @@
+job: engunits-e0-2
+sha: a8c603a274d005f09bf48bd880fcee1b959e3541 (checked with git rev-parse: a8c603a274d005f09bf48bd880fcee1b959e3541
+c1d0e0def9b15d6478be9ded99686492009dfd5b)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: step 1 both sides
+
+[s1_branch]
+start 2026-12-15T18:53:44Z
+cmd: cd flyDiy && node tools/run_gates.js --verbose --only=PARTS,FRAMES,JOINPARITY,ENGCONFIG --jobs=2
+end 2026-12-15T19:02:05Z rc=1
+
+[s1_master]
+start 2026-12-15T19:02:05Z
+cmd: cd flyDiy && node tools/run_gates.js --verbose --only=PARTS,FRAMES,JOINPARITY,ENGCONFIG --jobs=2
+end 2026-12-15T19:11:31Z rc=1
+
+[s2_branch_runsh]
+start 2026-12-15T19:11:31Z
+cmd: bash ci/engunits-e0/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-e0-2
+
+[build]
+build: node flyDiy/tools/build.js on both trees, rc=0 both (not committed)

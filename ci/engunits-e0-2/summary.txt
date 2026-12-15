@@ -1,0 +1,86 @@
+job engunits-e0-2 @ a8c603a274d005f09bf48bd880fcee1b959e3541 — PARTIAL: step 1 both sides
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+engunits-e0-2 PARTIAL: step 1 done on both sides (branch a8c603a27 built, master c1d0e0def built; not committed). Step 2 (ci/engunits-e0/run.sh) running; step 3 after.
+Step 1 = cd flyDiy && node tools/run_gates.js --verbose --only=PARTS,FRAMES,JOINPARITY,ENGCONFIG --jobs=2, both sides, one after the other.
+
+Step 1 verdicts (each gate's own GATE line, word for word):
+  branch: GATE FRAMES: FAIL (1) | GATE JOINPARITY: 3 FAIL | GATE PARTS: FAIL | GATE ENGCONFIG: FAIL
+  master: GATE FRAMES: FAIL (1) | GATE JOINPARITY: 3 FAIL | GATE PARTS: FAIL | GATE ENGCONFIG: FAIL
+  (JOINPARITY's own line reads "GATE JOINPARITY: 3 FAIL", not "GATE JOINPARITY: FAIL"; summarize.js below therefore lists it NO VERDICT; the runner's table lists it FAIL. Its 3 FAIL rows are quoted below.)
+By-name comparison, step 1: every FAIL line is word for word the same on both sides (diff of all lines containing FAIL: only the runner table's seconds differ). Rows on both sides: all; only on the branch: none; only on master: none.
+
+==== s1_branch ====
+FRAMES         FAIL   ((exit code 1))
+JOINPARITY     NO VERDICT   ((exit code 1))
+PARTS          FAIL   ((exit code 1))
+ENGCONFIG      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 3, NO VERDICT 1, SKIP 0, total 4
+
+---- FRAMES (FAIL): every line with FAIL, word for word ----
+FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+GATE FRAMES: FAIL (1)
+
+---- JOINPARITY (NO VERDICT): every line with FAIL, word for word ----
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+GATE JOINPARITY: 3 FAIL
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+
+---- ENGCONFIG (FAIL): every line with FAIL, word for word ----
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+
+==== s1_master ====
+FRAMES         FAIL   ((exit code 1))
+JOINPARITY     NO VERDICT   ((exit code 1))
+PARTS          FAIL   ((exit code 1))
+ENGCONFIG      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 3, NO VERDICT 1, SKIP 0, total 4
+
+---- FRAMES (FAIL): every line with FAIL, word for word ----
+FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+GATE FRAMES: FAIL (1)
+
+---- JOINPARITY (NO VERDICT): every line with FAIL, word for word ----
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+GATE JOINPARITY: 3 FAIL
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+
+---- ENGCONFIG (FAIL): every line with FAIL, word for word ----
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-level on the downwind - an inner engine out flies; quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner; pushpull  pushPull, 2 x io360_mccauley, 1039 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.140 as drawn, 0.11 at the worst corner); trimotor  tri, 3 x rotax912_warp, 827 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.241 as drawn, 0.159 at the worst corner); four      quad, 4 x rotax912_warp, 939 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.221 as drawn, 0.155 at the worst corner); the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+GATE ENGCONFIG: FAIL
+
+==== s2_branch_runsh ====
+(still running)
+
