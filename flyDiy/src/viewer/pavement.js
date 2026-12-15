@@ -2140,11 +2140,31 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (miss.length) console.error('pavement: the table shader lost ' + miss.length + ' anchor(s) - ' + miss.join(' | '));
     return (GLSLT = T);
   }
+  // PAV-SPLIT (PERF-LEAD 15 Dec, MEASURING ONLY - ?pavsplit=1, else the text is untouched): one int uniform turns each part of the surface off, live, to
+  // say where its pixel's price is (w15 on Gamer: the pavement is 12 of the scene pass's 30 ms). The picture is wrong while a part is off. window.PAV_SPLIT
+  // { value: the bits, BITS, linked, miss } - a uniform branch, so the part's work is really skipped
+  const SPLIT_ON = typeof location !== 'undefined' && /[?&]pavsplit=1(?:&|$)/.test(location.search || '');
+  const SPLIT = { value: 0, linked: 0, miss: [], BITS: { passes: 1, taps: 2, seethrough: 4, noise: 8, marks: 16, relief: 32, all: 64, ruts: 128 } };
+  if (SPLIT_ON && typeof window !== 'undefined') window.PAV_SPLIT = SPLIT;
+  function splitText(G) {
+    const T = Object.assign({}, G), rep = (k, a, b) => { if (T[k].indexOf(a) < 0) { SPLIT.miss.push(a.slice(0, 60)); return; } T[k] = T[k].split(a).join(b); };
+    rep('common', 'float pvNoise(vec2 p) {', 'uniform int uPavCut;\n#define PCUT(b) ((uPavCut & b) != 0)\nfloat pvNoise(vec2 p) { if (PCUT(8)) return 0.5;');
+    rep('common', 'float pmNoise(vec2 p, int s) {', 'float pmNoise(vec2 p, int s) { if (PCUT(8)) return 0.0;');
+    rep('common', 'if (uHex.y < 0.5 || gPlain > 0.999) return', 'if (PCUT(2) || uHex.y < 0.5 || gPlain > 0.999) return');
+    rep('common', 'gSegHW = pvN.w;\n}', 'gSegHW = pvN.w; if (PCUT(16)) { uMarkN = 0; uSegN = 0; }\n}');
+    const r2 = /\nvec4 pvRuts2\(([^)]*)\) *\{/.exec(T.common); if (r2) rep('common', r2[0], r2[0] + ' if (PCUT(128)) return vec4(0.0, 0.0, 9.0, 1.0);'); else SPLIT.miss.push('pvRuts2');
+    rep('map', 'if (fk >= uRoad.x) continue;', 'if (PCUT(1) || fk >= uRoad.x) continue;');
+    rep('map', 'uMicro2.w > 0.5 && ', '!PCUT(32) && uMicro2.w > 0.5 && ');
+    rep('map', '\n    vec2 P = vec2(u, v);', '\n    vec2 P = vec2(u, v); if (PCUT(4) && cls > 4.5 && cls < 5.5 && uClass.w < 0.5 && abs(v) > 5.0) discard;');
+    T.map = '\n  if (PCUT(64)) { gPavR = 0.9; gPavN = vec3(0.0, 1.0, 0.0); gPavA = 1.0; gPavDbg = vec3(0.0); diffuseColor = vec4(0.2, 0.2, 0.2, 1.0); } else ' + T.map;
+    if (SPLIT.miss.length) console.error('pavement: the split lost ' + SPLIT.miss.join(' | '));
+    return T;
+  }
   // the table's hook: the same order as `hook`, the table text
   const hookT = sh => {
     if (typeof ATMO !== 'undefined') ATMO.inject(sh);
     Object.assign(sh.uniforms, sh._pavU);
-    const G = tableGLSL();
+    const G = SPLIT_ON ? splitText(tableGLSL()) : tableGLSL(); if (SPLIT_ON) { sh.uniforms.uPavCut = SPLIT; SPLIT.linked++; }
     sh.vertexShader = G.vertex + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + G.vertexBody);
     sh.fragmentShader = G.common + '\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + G.map)
@@ -2455,7 +2475,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '');
+    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + (SPLIT_ON ? ':split' : '') + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '');
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);

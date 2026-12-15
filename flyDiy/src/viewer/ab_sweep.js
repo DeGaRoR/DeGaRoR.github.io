@@ -60,7 +60,8 @@
     const c0 = st0, c1 = counts();   // (what the switches did in this window: an arm whose counter stands still did nothing)
     let cabin; try { const C = W.CABIN_FAR && W.CABIN_FAR.stats ? W.CABIN_FAR.stats(W.FLIGHT_PROBE.model()) : null; if (C) cabin = { simple: C.simple, hurt: C.hurt }; } catch (e) {}
     const sort = W.PROG_SORT && W.PROG_SORT.stats ? Object.assign({}, W.PROG_SORT.stats) : undefined;   // (the last list it sorted: before = after, or no draws = it did nothing)
-    ev('end', cond, c1 || sort || cabin ? { did: c1 ? Object.fromEntries(Object.keys(c1).map(k => [k, c1[k] - (c0 && c0[k] || 0)])) : undefined, sort, cabin } : null);
+    const pav = W.PAV_SPLIT || W.PAV_CUTS ? { cut: W.PAV_SPLIT ? W.PAV_SPLIT.value : undefined, linked: W.PAV_SPLIT ? W.PAV_SPLIT.linked : undefined, cuts: W.PAV_CUTS ? Object.fromEntries(Object.entries(W.PAV_CUTS).map(([k, o]) => [k, o.stats || o.on])) : undefined } : undefined;
+    ev('end', cond, c1 || sort || cabin || pav ? { pav, did: c1 ? Object.fromEntries(Object.keys(c1).map(k => [k, c1[k] - (c0 && c0[k] || 0)])) : undefined, sort, cabin } : null);
     try { if (undo) { const r = await undo(); if (typeof r === 'number') ev('undo', cond, { screenMs: r }); } } catch (e) { console.warn('absweep: undo ' + cond, e); }
     await raf(); await raf();
   }
@@ -162,7 +163,8 @@
     else await at(x, H + d(up, 2.2), z, Math.atan2(Math.cos(hdg), -Math.sin(hdg)) + d(turn, 0.7), d(pitch, -0.12));
     await wait(45);   // (the rings planted, the textures in)
     const field = () => W.TREE_FILL && W.TREE_FILL.grass && W.TREE_FILL.grass(), sceneOf = () => { let o = field() && field().root; while (o && o.parent) o = o.parent; return o; };
-    const grass = [() => { field().set({ off: true }); }, () => { field().set({ off: false }); }];
+    let fieldWas = false;   // (put back as it was: Retro has no field, and 'off: false' planted 16 M triangles of it under every later window - 15 Dec)
+    const grass = [() => { const g = field().get ? field().get() : {}; fieldWas = !!g.off; field().set({ off: true }); }, () => { field().set({ off: fieldWas }); }];
     const hide = re => { let hid = []; return [() => { const S = sceneOf(), M = new Set(); hid = []; S.traverse(o => { if (o.isMesh && !(o.userData && o.userData.censusOwner)) for (const m of [].concat(o.material)) if (m && m.visible) M.add(m); });
       for (const m of M) if (re.test([].concat((m.userData && m.userData.progOwner) || '')[0])) { m.visible = false; hid.push(m); } ev('hidden', String(re), { materials: hid.length }); }, () => { for (const m of hid) m.visible = true; hid = []; }]; };
     const both = (q, r) => [async () => { await q[0](); return r[0](); }, async () => { await q[1](); return r[1](); }], aa8 = rowPair('aa', 'msaa');
@@ -174,10 +176,22 @@
     // (the clouds row with the forest mist on 'automatic' changes the mist's method and RELOADS the page - gfx_settings.js; the w3 ladder of 15 Dec died
     // there: the mist keeps its method for the window)
     const noReload = q => { let was; return [() => { if (W.FMIST) { was = W.FMIST.automatic; W.FMIST.automatic = false; } return q[0](); }, async () => { const r = await q[1](); if (W.FMIST) W.FMIST.automatic = was; return r; }]; };
+    // &abset=pave: the pavement's price by its parts (?pavsplit=1, pavement.js PAV-SPLIT) and any live switch of World's (window.PAV_CUTS: { name: { set(b), stats } });
+    // &abset=shadow: drawing the shadow maps (their redraw held, the maps still read) against having none; &abset=w3: both; &abset=hid: pavement hidden, short
+    const SP = W.PAV_SPLIT, cut = n => [() => { SP.value = SP.BITS[n]; }, () => { SP.value = 0; }], CUTS = Object.entries(W.PAV_CUTS || {});
+    const hold = (() => { let L = []; return [() => { const S = sceneOf(); L = []; S.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { L.push(o.shadow); Object.defineProperty(o.shadow, 'needsUpdate', { configurable: true, enumerable: true, get: () => false, set: () => {} }); } });
+      ev('held', 'shadow maps', { maps: L.length, size: L.map(s => s.mapSize.x) }); }, () => { for (const s of L) Object.defineProperty(s, 'needsUpdate', { configurable: true, enumerable: true, writable: true, value: true }); L = []; }]; })();
+    const PAVT = () => { const cuts = CUTS.map(([n, o]) => [n, () => o.set(true), () => o.set(false)]), parts = SP ? ['passes', 'seethrough', 'noise', 'taps', 'relief', 'ruts', 'marks', 'all'].map(n => ['split ' + n, ...cut(n)]) : [];
+      const both2 = CUTS.length > 1 ? [['cuts all', () => { for (const [, o] of CUTS) o.set(true); }, () => { for (const [, o] of CUTS) o.set(false); }]] : [], hid = n => ['pavement off' + n, ...hide(/^pavement \//)], o = [['base']]; let k = 1;
+      const again = a => a.map(([n, x, y]) => [n + ' 2', x, y]).reverse(); [...cuts, ...both2, ...again(both2), ...again(cuts), hid(''), ...parts, ...again(parts.filter(p => !/marks|ruts/.test(p[0]))), hid(' 2')].forEach((a, i) => { o.push(a); if (i % 2) o.push(['base ' + ++k]); }); if (!/^base/.test(o[o.length - 1][0])) o.push(['base ' + ++k]); return o; };
+    const SHAT = () => [['shadow base'], ['shadow maps held', ...hold], ['shadows off', ...rowPair('shadows', 'off')], ['shadow base 2'], ['shadows off 2', ...rowPair('shadows', 'off')], ['shadow maps held 2', ...hold], ['shadow base 3']];
+    const HIDT = () => [['base'], ['pavement off', ...hide(/^pavement \//)], ['base 2'], ['pavement off 2', ...hide(/^pavement \//)], ['base 3']];
     if (SET === 'js' || SET === 'plane') ev('switches', all.join(' ') || 'none');
+    if (SP || CUTS.length) ev('switches', 'split ' + (SP ? SP.linked + ' linked, lost ' + SP.miss.length : 'none') + ', cuts ' + (CUTS.map(c => c[0]).join(' ') || 'none'));
     if (SET === 'plane') { js(...all)[0](); await wait(3); js()[0](); await wait(3); }   // (both forms made and drawn once before the first window)
     const T = SET === 'js' || SET === 'plane'
       ? [['base', ...js()], ...all.map(n => [n, ...js(n)]), ['all', ...js(...all)], ['base 2', ...js()], ['all 2', ...js(...all)], ...all.slice().reverse().map(n => [n + ' 2', ...js(n)]), ['base 3', ...js()]]
+      : SET === 'pave' ? PAVT() : SET === 'shadow' ? SHAT() : SET === 'w3' ? [...PAVT(), ...SHAT()] : SET === 'hid' ? HIDT()
       : SET === 'grass'
       ? [['base 8x', ...aa8], ['field off, 8x', ...both(grass, rowPair('aa', 'msaa'))], ['4x', ...rowPair('aa', 'msaa4')], ['field off, 4x', ...both(grass, rowPair('aa', 'msaa4'))], ['field off, 4x 2', ...both(grass, rowPair('aa', 'msaa4'))], ['4x 2', ...rowPair('aa', 'msaa4')], ['field off, 8x 2', ...both(grass, rowPair('aa', 'msaa'))], ['base 8x 2', ...aa8]]
       : [['base'], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'],
