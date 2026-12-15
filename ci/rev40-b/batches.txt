@@ -3,3 +3,4 @@ b|node tools/run_gates.js --only=CONTRACTS,SCENERYED,STORAGE,GAMEPREM,STAGES,WOR
 c|node tools/run_gates.js --only=RWYLIGHTS,RWYKIT,GRASSSIDES,STRIPSURF,STRIPGROUND,STRIPINC,STRIPWORKER,PAVEMENT --no-build --verbose --jobs=1|0
 d|node tools/run_gates.js --only=DRIVE-TRIP,TOW,TRAILER,VEHICLE,CARS,LINEUP,TAKEOFF --no-build --verbose --jobs=1|1
 e|node tools/run_gates.js --only=TAXICLEAR,DESTTO,RWYTREES --no-build --verbose --jobs=4|1
+f|node tools/run_gates.js --only=CONTACT,TERRAINMATCH,PARKED --no-build --verbose --jobs=1|1
