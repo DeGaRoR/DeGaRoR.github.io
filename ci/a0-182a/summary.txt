@@ -14,13 +14,14 @@ COVERBLOCKS    | PASS                               | (not run yet)
 GREENGRASS     | PASS                               | (not run yet)
 COVERGROW      | PASS                               | (not run yet)
 GFX            | PASS                               | (not run yet)
-PACE           | (not run)                          | (not run yet)
+PACE           | PASS                               | (not run yet)
 PACECADENCE    | (not run)                          | (not run yet)
 BUILT          | PASS                               | (not run yet)
 COMMITHYGIENE  | PASS                               | (not run yet)
 
 cuts, kills and exits:
   b_FLIGHTREC.log:14:##### side b, FLIGHTREC alone exit 0 (16:10:56)
+  b_PACE.log:14:##### side b, PACE alone exit 0 (16:11:19)
   b_node.log:80:##### side b, node gates exit 0 (16:10:32)
 
 == FAIL rows in full, side b, by gate:
