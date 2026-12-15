@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 20:52Z
+# WORKER-2 status, 2026-12-15 20:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -294,6 +294,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - step 2 has run 33 min: SIMWORKER-EDGES took about 28 min alone; SIMWORKER-PLACE is running now (it runs one heavy page at a time even with --jobs=2). The other 8 gates follow, then step 3. No memory kills.
 - 20:43Z tcap3 WITHDRAWN by World before it started (base out of date; WORKER-3 takes tcap4). Nothing else of World's changes.
 - 20:52Z Planes: the CARDOPEN pair on the NEW refs (bc26a49ea before, 10e74a2b6 after) runs straight after a0-182c; the pushed cardopen-before was the old-ref run. Queued planes-nostrike-a (88b4fe2ec) and planes-nostrike-m (master a0c0713c1) after them, before planes-fuel-page; run with --verbose added so the whole log carries every row.
+- 20:58Z Queued stones1 (World · rocks & ground, 0c38f30a1) last, after pilot-l1w-g-b. DIRTSTRIP is not a gate id on that ref (nor on master), so it is skipped and summary.txt says so. Built first; --verbose added for the whole FRAMECOST list and MATLIB's 3 lines; FRAMECOST on master a0c0713c1 if red.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -315,6 +316,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 15 | deform-ws189-browser | a7d44154d |
 | 16 | deform-ws189-browser-master | c1d0e0def |
 | 17 | pilot-l1w-g-b | 30025bb4c |
+| 18 | stones1 |  |
+| 19 | stones1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
