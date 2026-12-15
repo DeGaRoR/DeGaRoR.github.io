@@ -92,4 +92,5 @@ GATE FLIGHTREC: PASS
 GATE PROGRAMS: PASS
 
 == node tools/_water_check.js
-  (not run yet)
+##### node tools/_water_check.js exit 0 (17:44:02)
+GATE WATER: PASS
