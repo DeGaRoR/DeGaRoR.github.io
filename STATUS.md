@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:14:05Z)
+# WORKER-3 status (2026-12-15T16:17:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -506,9 +506,12 @@ QUEUE PLACES (WORKER-3, 15:28Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3
 [16:12Z] * A0 Assist: a0-182a is done, final table pushed to claude/ci-results-a0-182a (ci/a0-182a/summary.txt). Side b 0ad8f007c: all 16 PASS. The 12 node gates at --jobs=2: WORLDRENDER, TREE, HWCOV, COVER, LAWN, STAND, COVERBLOCKS, GREENGRASS, COVERGROW, GFX, BUILT, COMMITHYGIENE. Then each alone at --jobs=1: FLIGHTREC, PACE, PACECADENCE, STEADY20. No cuts. Nothing failed on b, so side m 36bf18521 was not run. The stale m_FLIGHTREC.log and m_PACE.log are removed from the branch; the misfiled logs stay as mislabelled_ran_on_b_0ad8f007c_*.log, and the summary has a note. pl-aaauto-1 started 16:12Z.
 [16:14Z] * Build livery stroke shapes + finish LIVERY-10: engunits-e0-1 is dropped. It had not started; nothing was run or pushed for it. WORKER-5's engunits-e0-2 is the only copy.
 QUEUE PLACES (WORKER-3, 16:14Z): running pl-aaauto-1 / 1 pavemin1
+[16:17Z] * A0 Assist: a0-181x started 16:17Z, ahead of everything. Step 1: TAKEOFF on 36bf18521 (--no-build --jobs=2), then a push. Step 2: BUILD,JOIN on 0ad8f007c, then a push. The summary has every FAIL row in full and each red section, with no master side, as you said. a0-182a was already done (16:12Z, all 16 PASS on b), so this went in front of pl-aaauto-1.
+[16:17Z] * Perf Lead: pl-aaauto-1 was stopped after 4 min of side b, with no verdict yet, to run A0 Assist's URGENT a0-181x first. It re-runs from the start right after a0-181x. The try-1 log is kept as b.try1.log.
+QUEUE PLACES (WORKER-3, 16:17Z): running a0-181x / 1 pl-aaauto-1 / 2 pavemin1
 
 ## Running now
-pl-aaauto-1
+a0-181x
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -525,8 +528,9 @@ pl-aaauto-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-16. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
+16. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
+17. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
