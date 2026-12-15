@@ -1,0 +1,5 @@
+job: a0-182b (A0 Assist, URGENT: hotfix 182, tonight's Dylan train): side b 0ad8f007c (a0-cand-182) then side m 36bf18521 (a0-cand-181), each alone, 20 s with no node or chrome first
+CMD (each side, as sent): cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose; cap 2400 s (a cut = NO VERDICT (cut))
+node v22.23.5; nproc 4
+side b: 0ad8f007c (hotfix 182: rebuild for perf-lead-v3b-st20-2 + mown-k-1 on hotfix 181'), start 2026-12-15T14:07:43Z
+side b: 352 s, ===== EXIT 1, memory kills 0
