@@ -8470,7 +8470,7 @@
     if (!from || !window.PATTERN_VIS || typeof sitePattern !== 'function') return;
     let P = null;
     // G710: the way out round the parked aeroplanes is planned for the span the pilot taxis (ap.patOf's own)
-    try { P = sitePattern(from, st || null, { half: (def && def.params && def.params.gen && def.params.gen.span > 0) ? def.params.gen.span / 2 : null }); } catch (e) { P = null; }
+    try { P = sitePattern(from, st || null, typeof patternOptsOf === 'function' && def ? patternOptsOf(def, world) : {}); } catch (e) { P = null; }
     if (!P) return;
     const gy = (x, z) => (world && typeof world.terrainH === 'function')
       ? world.terrainH(x, z) : (from.elev || 0);

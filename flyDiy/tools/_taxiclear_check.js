@@ -473,7 +473,7 @@ if (BASE) {
     const inR = pts.some(q => { const dx = q[0] - R.cx, dz = q[1] - R.cz, al = dx * R.dx + dz * R.dz, cr = dx * R.nx + dz * R.nz; return Math.abs(al) <= R.len / 2 + 15 && Math.abs(cr) <= R.half + 15; });
     rows.push(['15 m off the strip', !inR, '']);
     if (!a.water) for (const B of VB) {
-      const P = C.sitePattern(a, s, { half: B.dims.half }), need = B.dims.half + L.MARGIN;
+      const P = C.sitePattern(a, s, L.patOptsOf(IX, B.dims)), need = B.dims.half + L.MARGIN;
       let w = Infinity; for (const r of L.routesOf(C, P)) for (const q of r.pts) { if (Math.abs(q.x - p.x) > 90 || Math.abs(q.z - p.z) > 90) continue; for (const o of pts) w = Math.min(w, Math.hypot(q.x - o[0], q.z - o[1])); }
       rows.push(['off ' + B.name + "'s routes by " + need.toFixed(1) + ' m', w >= need - 1e-9, (w === Infinity ? '>90' : w.toFixed(2)) + ' m']);
     }

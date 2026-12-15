@@ -238,7 +238,25 @@ function groundRmin(def, drMax) {
   return Lwb / Math.max(1e-6, Math.tan(st));
 }
 
+// WHAT sitePattern ASKS OF AN AEROPLANE (TURN-STATION): its half-span, the circle its wheels steer, and the distance to the
+// nearest solid thing the world holds (0 on a footprint) - one answer for the pilot, the page's drawn route and the gates
+function patternOptsOf(def, world) {
+  const buf = [], g = def && def.params && def.params.gen;
+  return { half: g && g.span > 0 ? g.span / 2 : null, Rg: groundRmin(def, 0.85), solid: (x, z) => {
+    const R = world && world.obstacles;
+    if (!R || typeof R.near !== 'function' || typeof OBSTACLES === 'undefined' || !OBSTACLES.planDist) return Infinity;
+    R.near(x, z, buf);
+    let m = Infinity;
+    for (const id of buf) {
+      const r = R.get(id);
+      if (!r || !r.shape || Math.hypot(r.x - x, r.z - z) - r.shape.xr > m) continue;
+      const d = OBSTACLES.planDist(r, x, z); if (d < m) m = d;
+    }
+    return m;
+  } };
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { patternPath, pathLocate, pathLook, pathKapMean, pathSpeed, groundRmin,
+  module.exports = { patternPath, pathLocate, pathLook, pathKapMean, pathSpeed, groundRmin, patternOptsOf,
                      GP_DS };
 }

@@ -299,8 +299,10 @@ const BUILDS = [
 function buildDims(C, def) {
   let x0 = Infinity, x1 = -Infinity, zm = 0;
   for (const nd of def.nodes) { x0 = Math.min(x0, nd.p[0]); x1 = Math.max(x1, nd.p[0]); zm = Math.max(zm, Math.abs(nd.p[2])); }
-  return { half: def.params.gen.span / 2, reach: zm, fwd: -x0 + 0.3, aft: x1 };
+  return { half: def.params.gen.span / 2, reach: zm, fwd: -x0 + 0.3, aft: x1, Rg: C.groundRmin(def, 0.85) };
 }
+// what the pilot asks sitePattern for this build (39_ground_path patternOptsOf), the solid things the census's own (TURN-STATION)
+const patOptsOf = (I, dims) => ({ half: dims.half, Rg: dims.Rg, solid: (x, z) => { const n = I.nearest(x, z, 4); return n ? n.d : Infinity; } });
 // the PARKED POSITION: the build's box at the stand, nose along the stand's heading (toward its first taxi point), its
 // outline sampled every 0.25 m -> the nearest footprint to it ({ d, s, x, z })
 function parkedClear(I, st, dims, reach) {
@@ -325,7 +327,7 @@ function census(C, W, I, builds, opt) {
   for (const a of W.aerodromes) {
     const s = C.siteOf(a.id);
     for (const B of builds) {
-      const P = C.sitePattern(a, s || null, { half: B.dims.half });
+      const P = C.sitePattern(a, s || null, patOptsOf(I, B.dims));
       if (!P || !P.nodes || !P.nodes.length) continue;
       const need = B.dims.half + margin, r = censusSite(C, I, a, P, need);
       const row = (what, d, at, what2, hold) => rows.push({ id: a.id, name: a.name, build: B.name, what, d, need: hold === false ? null : need, ok: hold === false || d >= need - 1e-9, at, near: what2 ? fmtWhat(what2) : 'nothing' });
@@ -497,7 +499,7 @@ function spotCensus(C, W, I, builds, foots, opt) {
     const res = C.fleetSpots(a, s, inp), again = C.fleetSpots(a, s, inp);
     per.push({ id: a.id, n: res.spots.length, kinds: res.spots.map(q => q.kind[0]).join(''), spots: res.spots, why: res.why, same: JSON.stringify(res.spots) === JSON.stringify(again.spots) });
     const field = C.fleetField(a, s, pave), water = !!a.water;
-    const pats = builds.map(B => ({ B, P: C.sitePattern(a, s, { half: B.dims.half }) }));
+    const pats = builds.map(B => ({ B, P: C.sitePattern(a, s, patOptsOf(I, B.dims)) }));
     const routes = pats.map(({ B, P }) => ({ B, pts: routesOf(C, P).reduce((l, r) => l.concat(r.pts), []) }));
     for (const sp of res.spots) {
       for (const [fk, f] of Object.entries(foots)) {
@@ -542,4 +544,4 @@ function spotPack(C, SC, island, variant) {
   } catch (e) { places = null; }
   return { v: 1, island, variant, rules: JSON.stringify(C.FLEET_SPOT), places, aero };
 }
-module.exports = { GEN_BB, spotPack, paveOf, spotInputs, spotCensus, BUILDS, buildDims, parkedClear, census, flyOut, intoWorld, nodesInside, MARGIN, propBoxes, islandObstacles, obstaclesOfThings, treeTrunks, registryObstacles, index, routesOf, censusSite, gridShape, boxShape, discShape, fmtWhat, flyTurn, planAt, placeAt };
+module.exports = { patOptsOf, GEN_BB, spotPack, paveOf, spotInputs, spotCensus, BUILDS, buildDims, parkedClear, census, flyOut, intoWorld, nodesInside, MARGIN, propBoxes, islandObstacles, obstaclesOfThings, treeTrunks, registryObstacles, index, routesOf, censusSite, gridShape, boxShape, discShape, fmtWhat, flyTurn, planAt, placeAt };

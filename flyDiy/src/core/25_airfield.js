@@ -843,6 +843,21 @@ function gpClearWay(nodes, ids, parked, need, pre) {   // pre (G772): the new co
 
 // opts (G710): { half } - the taxiing aeroplane's half-span, for the way round the site's parked
 // aeroplanes (GP_HALF_DEFAULT when absent); a pattern of a site with none is the same whatever it says
+// TURN-STATION (THE USER, 15 Dec: "the plane is going too far to the end of the runway before it turns around. It should
+// probably stop 5-10 meters before, then turn ... It should account for its own half width and a margin to be able to turn
+// within the runway, and not with the wing going farther than the runway end"). THE USABLE END of a strip is the nearer of
+// its end and the first solid thing standing on it (Cabin Lake Meadow: the user's shed covers the strip's last 5.9 m):
+// how far in from end T it lies, looked for over the strip's width in the last 60 m (a third of a short strip). `solid`
+// is the distance to the nearest solid thing, 0 on a footprint (43_pilot solidAt; GATE TAXICLEAR's index)
+const GP_TURN_M = 7, GP_TURN_M_SHORT = 5;   // the margin past the swept wing: the user's 5-10 m, its low end under 300 m
+function stripEndIn(R, T, solid) {
+  if (typeof solid !== 'function') return 0;
+  const E = T === 0 ? R.end0 : R.end1, sg = T === 0 ? 1 : -1, L = Math.hypot(R.end1.x - R.end0.x, R.end1.z - R.end0.z);
+  for (let s = Math.min(60, L / 3); s >= 0; s -= 0.5)
+    for (let v = -R.half; v <= R.half + 1e-9; v += Math.min(1, R.half))
+      if (solid(E.x + R.dx * sg * s + R.nx * v, E.z + R.dz * sg * s + R.nz * v) < 0.25) return s + 0.25;
+  return 0;
+}
 function sitePattern(aero, site, opts) {
   if (site && site.pattern) return site.pattern;
   const R = siteRunway(aero);
@@ -882,16 +897,22 @@ function sitePattern(aero, site, opts) {
   // three times and gave up on the ground (w5, 310 m, the same). Strips of 380 m and more keep 110 m to the bit
   const kIn = lenR < 300 ? Math.max(0.3, 0.25 * lenR / GP_HOLD_IN) : Math.min(1, (0.3 * lenR - 4) / GP_HOLD_IN);
   const holds = [];
+  // TURN-STATION: the lane U-turn's apex stands the half-span + what the wheels run wide of the drawn bend (the lane's own
+  // radius against groundRmin) + the margin in from the usable end - per aeroplane, never nearer the end than it was. A
+  // caller that does not say its wheels (opts.Rg) gets the pattern as before, to the bit
+  const turnIn = T => (opts && opts.half > 0 && isFinite(opts.Rg))
+    ? stripEndIn(R, T, opts.solid) + opts.half + Math.max(0, opts.Rg - Math.min(GP_UTURN_R, lane)) + (lenR < 300 ? GP_TURN_M_SHORT : GP_TURN_M) : 0;
   for (const T of [0, 1]) {
+    const uIn = Math.max(27 * kIn, Math.min(turnIn(T), 0.5 * (27 + 90) * kIn)), cIn = Math.max(51 * kIn, 0.5 * (uIn + 90 * kIn));   // (the hold never moves: the run ahead of it is the pilot's)
     const dir = T === 0 ? d : [-d[0], -d[1]];
     const E = [ends[T].x, ends[T].z];
     const hdg = Math.atan2(dir[1], dir[0]);
     const hold = add('hold' + T, at(E[0], E[1], dir, GP_HOLD_IN * kIn), 'hold', { hdg });
     holds.push(hold);
     // the lane-and-U-turn back to this hold from anywhere on the strip
-    const la = add('l' + T + 'a', at(...at(E[0], E[1], dir, 27 * kIn), n, laneSg * lane), 'taxi', { r: GP_UTURN_R });
-    const lb = add('l' + T + 'b', at(...at(E[0], E[1], dir, 27 * kIn), n, -laneSg * lane), 'taxi', { r: GP_UTURN_R });
-    const lc = add('l' + T + 'c', at(...at(E[0], E[1], dir, 51 * kIn), n, -laneSg * lane), 'taxi', { r: GP_FILLET });
+    const la = add('l' + T + 'a', at(...at(E[0], E[1], dir, uIn), n, laneSg * lane), 'taxi', { r: GP_UTURN_R });
+    const lb = add('l' + T + 'b', at(...at(E[0], E[1], dir, uIn), n, -laneSg * lane), 'taxi', { r: GP_UTURN_R });
+    const lc = add('l' + T + 'c', at(...at(E[0], E[1], dir, uIn > 27 * kIn ? cIn : 51 * kIn), n, -laneSg * lane), 'taxi', { r: GP_FILLET });
     const dg = add('d' + T, at(E[0], E[1], dir, 90 * kIn), 'taxi', { r: GP_FILLET });
     link(la, lb); link(lb, lc); link(lc, dg); link(dg, hold);
     routes.back[T] = [la, lb, lc, dg, hold];
