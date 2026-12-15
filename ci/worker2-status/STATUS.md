@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-15 18:53Z
+# WORKER-2 status, 2026-12-15 18:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **a0-183e**, started 18:55Z
 - **a0-184f 18:44:46**, started Z
 
 ## Waiting beside the queue (side worktrees)
@@ -244,27 +245,29 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-184f starts now.
 ## 18:55Z A0 Integration full order (no change needed: the queue already stands this way)
 - a0- jobs > planes-sheets-1 > reds-n182-6..9 > pl- jobs (pl-fcbis-5) > deform-ws189-browser, deform-ws189-browser-master > gaugecull (none queued: gaugecull-m1 went to WORKER-5) > the rest (tcap3). One heavy job at a time.
+## 18:56Z a0-184f DONE (claude/ci-results-a0-184f)
+- FRAMECOST: b ee6411254 FAIL (16) | m 2d66eb3ff FAIL (16). FAIL rows by name: both 16 / b only 0 / m only 0 (all boot/garage firstFrame / landing / restore rows on cub and cessna). Side times 300 s / ~330 s, 0 memory kills.
+- The full row diff (non-FAIL rows) is in summary.txt; b has 344 rows vs m 339 (e.g. stand/ and taxi/ gl.uniform3fv = 2 on b, no row on m).
+- a0-183e (step 3 only) started 18:55:47.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-184f |  |
-| 2 | a0-183e |  |
-| 3 | planes-sheets-1 |  |
-| 4 | reds-n182-6 | 2d66eb3ff |
-| 5 | reds-n182-7 | 2d66eb3ff |
-| 6 | reds-n182-8 | 2d66eb3ff |
-| 7 | reds-n182-9 | 2d66eb3ff |
-| 8 | pl-fcbis-5 |  |
-| 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | tcap3 |  |
+| 1 | planes-sheets-1 |  |
+| 2 | reds-n182-6 | 2d66eb3ff |
+| 3 | reds-n182-7 | 2d66eb3ff |
+| 4 | reds-n182-8 | 2d66eb3ff |
+| 5 | reds-n182-9 | 2d66eb3ff |
+| 6 | pl-fcbis-5 |  |
+| 7 | deform-ws189-browser | a7d44154d |
+| 8 | deform-ws189-browser-master | c1d0e0def |
+| 9 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-184f | 18:55 | end |  |
 | a0-183d-r | 18:44 | end | GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
-| a0-183e | 17:47 | stopped |  |
 | a0-183d | 18:15 | end | DERIVED NO VERDICT  no GATE line (0 of 1 shard verdicts); OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
 | pl-fcbis-4 | 17:18 | end |  |
 | pl-cenf-1 | 17:00 | end |  |
