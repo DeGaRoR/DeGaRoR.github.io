@@ -65,6 +65,7 @@ cuts, crashes and exits:
   m_gates.log:552:##### (2) m red ones exit 1 (23:12:39)
   gate.log:8:##### (1) b matshare selftest exit 1 (21:33:48)
   c172_before.log:347:##### (3) c172 before exit 0 (23:19:11)
+  cub_before.log:347:##### (3) cub before exit 0 (23:31:57)
   c172_after.log:347:##### (3) c172 after exit 0 (23:26:00)
 
 == FAIL rows word for word, b:
@@ -1118,8 +1119,55 @@ GATE UNIFY: FAIL
       0.14       3   48.1    9.3       3       3  sky / atmosphere
       0.13      19    6.8    3.0       2       2  pavement / runway lights
   GL CALLS BY METHOD (a frame): uniform4fv 2093, uniformMatrix4fv 1320, bindVertexArray 999, drawElements 775, bindTexture 732, activeTexture 644, uniform1f 533, uniformMatrix3fv 348, texParameteri 228, uniform2f 199, uniform4f 194, uniform3f 139, useProgram 131, drawElementsInstanced 124, drawArrays 82, texSubImage2D 57, disable 36, depthMask 36
---- cub_before.log ()
-  (not run yet)
+--- cub_before.log ((3) cub before (766a1fbe1): cd flyDiy && node tools/perf/render_js.js --preset retro --frames 60 --query matshare=0 --build builds/cub_2026-09-20_corrected.json (23:26:03))
+  DRAWS BY FAMILY (a frame): ms | draws | us a draw | GL calls a draw | material changes | program changes
+      3.52     189   18.6   17.1      92      22  aircraft / skin
+      1.74      83   21.0   16.6      70      30  town / houses
+      0.69      57   12.0    6.6      29      19  forest / tree library
+      0.69     126    5.4    4.6       3       3  terrain / premises patch
+      0.68      41   16.7   10.8      19       9  props / prop library
+      0.63     133    4.7    2.5       3       3  terrain / island ground
+      0.53      47   11.3   12.0       8       2  terrain / strip stones
+      0.48      22   21.7    8.3      20       4  aircraft / instrument panel
+      0.44      29   15.2    8.4      25       5  aircraft / lights
+      0.42      80    5.2    4.4       2       1  forest / impostors
+      0.40       4  100.1   22.0       1       4  water / sea
+      0.29      24   12.2    9.3       9       3  town / tram cabin
+      0.29      81    3.6    2.1       1       1  town / guard rails
+      0.22       6   36.5   17.0       6       5  town / hangars
+      0.21       8   26.6   14.9       7       2  aircraft / glass
+      0.21       6   35.4   10.8       5       5  aircraft / model
+      0.19      30    6.2    2.7       1       1  pavement / runways and aprons
+      0.16      17    9.2    5.2       3       2  town / far lod
+      0.14      19    7.1    3.0       2       2  pavement / runway lights
+      0.13       2   63.5   20.0       2       2  scenery / alpine rocks
+      0.12       4   30.4   14.5       4       1  aircraft / fuel tanks and batteries
+      0.12       2   60.7   15.3       2       2  town / life
+  GL CALLS BY METHOD (a frame): uniform4fv 2269, uniformMatrix4fv 1308, bindVertexArray 1034, bindTexture 792, drawElements 754, activeTexture 690, uniform1f 564, uniformMatrix3fv 321, texParameteri 256, uniform2f 191, uniform4f 183, drawElementsInstanced 172, useProgram 151, uniform3f 142, drawArrays 82, texSubImage2D 64, disable 55, enable 55
+  DRAWS BY FAMILY (a frame): ms | draws | us a draw | GL calls a draw | material changes | program changes
+      3.83     189   20.3   17.1      92      22  aircraft / skin
+      1.86      83   22.4   16.6      70      30  town / houses
+      0.72     125    5.8    4.3       2       2  terrain / premises patch
+      0.71     135    5.2    2.5       3       3  terrain / island ground
+      0.70      39   18.0   11.0      18       8  props / prop library
+      0.53      22   24.2    8.3      20       4  aircraft / instrument panel
+      0.50      39   12.7   12.1       8       2  terrain / strip stones
+      0.48      29   16.5    8.4      25       5  aircraft / lights
+      0.48      82    5.8    4.3       2       1  forest / impostors
+      0.44       4  110.5   22.0       1       4  water / sea
+      0.30      24   12.7    9.4       9       3  town / tram cabin
+      0.30      81    3.7    2.1       1       1  town / guard rails
+      0.24       8   29.4   14.9       7       2  aircraft / glass
+      0.23       6   38.6   10.8       5       5  aircraft / model
+      0.23       6   38.2   17.0       6       5  town / hangars
+      0.21      30    7.0    2.7       1       1  pavement / runways and aprons
+      0.16      16   10.3    5.4       3       2  town / far lod
+      0.16       9   18.0    7.4       6       1  forest / tree library
+      0.15       2   74.8   20.0       2       2  scenery / alpine rocks
+      0.14      19    7.2    3.0       2       2  pavement / runway lights
+      0.14       2   67.9   15.3       2       2  town / life
+      0.13       4   33.7   14.5       4       1  aircraft / fuel tanks and batteries
+  GL CALLS BY METHOD (a frame): uniform4fv 2219, uniformMatrix4fv 1271, bindVertexArray 977, drawElements 753, bindTexture 739, activeTexture 654, uniform1f 500, uniformMatrix3fv 320, texParameteri 224, uniform2f 191, uniform4f 179, uniform3f 142, useProgram 130, drawElementsInstanced 124, drawArrays 82, texSubImage2D 56, disable 36, depthMask 36
 --- cub_after.log ()
   (not run yet)
 

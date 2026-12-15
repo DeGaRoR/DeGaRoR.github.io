@@ -1,0 +1,347 @@
+##### (3) cub before (766a1fbe1): cd flyDiy && node tools/perf/render_js.js --preset retro --frames 60 --query matshare=0 --build builds/cub_2026-09-20_corrected.json (23:26:03)
+23:29:06 garage after 183 s
+23:29:40 rolled out after 218 s, preset [object Object]
+23:30:16 settled after 253 s
+23:30:16 taxi pin, CG 263,29.6,727.2
+  CEILINGS retro taxi (render ms): base 24.54 / 27.42 / 30.74 | walk off 20.59 | hidden detached 20.27 | undrawn detached 18.85 (1492 objects left) | + walk off 21.47
+  DRAWS BY FAMILY (a frame): ms | draws | us a draw | GL calls a draw | material changes | program changes
+      3.52     189   18.6   17.1      92      22  aircraft / skin
+      1.74      83   21.0   16.6      70      30  town / houses
+      0.69      57   12.0    6.6      29      19  forest / tree library
+      0.69     126    5.4    4.6       3       3  terrain / premises patch
+      0.68      41   16.7   10.8      19       9  props / prop library
+      0.63     133    4.7    2.5       3       3  terrain / island ground
+      0.53      47   11.3   12.0       8       2  terrain / strip stones
+      0.48      22   21.7    8.3      20       4  aircraft / instrument panel
+      0.44      29   15.2    8.4      25       5  aircraft / lights
+      0.42      80    5.2    4.4       2       1  forest / impostors
+      0.40       4  100.1   22.0       1       4  water / sea
+      0.29      24   12.2    9.3       9       3  town / tram cabin
+      0.29      81    3.6    2.1       1       1  town / guard rails
+      0.22       6   36.5   17.0       6       5  town / hangars
+      0.21       8   26.6   14.9       7       2  aircraft / glass
+      0.21       6   35.4   10.8       5       5  aircraft / model
+      0.19      30    6.2    2.7       1       1  pavement / runways and aprons
+      0.16      17    9.2    5.2       3       2  town / far lod
+      0.14      19    7.1    3.0       2       2  pavement / runway lights
+      0.13       2   63.5   20.0       2       2  scenery / alpine rocks
+      0.12       4   30.4   14.5       4       1  aircraft / fuel tanks and batteries
+      0.12       2   60.7   15.3       2       2  town / life
+  GL CALLS BY METHOD (a frame): uniform4fv 2269, uniformMatrix4fv 1308, bindVertexArray 1034, bindTexture 792, drawElements 754, activeTexture 690, uniform1f 564, uniformMatrix3fv 321, texParameteri 256, uniform2f 191, uniform4f 183, drawElementsInstanced 172, useProgram 151, uniform3f 142, drawArrays 82, texSubImage2D 64, disable 55, enable 55
+23:31:00 VIEW retro taxi: render 24.54 / 27.42 ms a frame (the scene 24.16 / 26.99; 17 renders), matrix walk off 20.59 (scene 20.21); GL calls 9386; objects {"all":19355,"shown":4499,"auto":3244,"moved":53,"mesh":7182}
+     16201 all   3035 shown   2471 auto   4525 mesh     0 moved  premises
+      1025 all    257 shown      0 auto   1024 mesh     0 moved  groundRing
+       465 all    430 shown    411 auto    288 mesh    53 moved  craft
+       346 all    338 shown    130 auto    346 mesh     0 moved  Mesh
+       144 all     80 shown      0 auto    111 mesh     0 moved  rocks:HOME
+        95 all     14 shown      0 auto     74 mesh     0 moved  rocks:w9
+        75 all     12 shown      0 auto     57 mesh     0 moved  rocks:w7
+        61 all     26 shown      1 auto     60 mesh     0 moved  propInstances
+        54 all      8 shown      0 auto     42 mesh     0 moved  rocks:w21
+        54 all     18 shown      0 auto     42 mesh     0 moved  rocks:xw_rough
+        51 all      8 shown      0 auto     39 mesh     0 moved  rocks:w3
+        50 all     50 shown      1 auto     49 mesh     0 moved  treeRungs
+        49 all      8 shown      0 auto     37 mesh     0 moved  rocks:w23
+        38 all      8 shown      0 auto     26 mesh     0 moved  rocks:nv_strip
+        37 all      3 shown     37 auto     25 mesh     0 moved  patternVis
+        36 all     30 shown     34 auto      2 mesh     0 moved  coverRing
+  profile: busy 36.24 ms a frame, render 30.59
+  INCLUSIVE
+    30.57  Jd.render|three.min.js:4222:32976  (M,N){if(N!==void 0&&N.isCamera!==!0){Pt("WebGLRenderer.render: camera is no
+    16.5  jd|three.min.js:4222:36183  (M,N,H,V){let{opaque:k,transmissive:yt,transparent:At}=M;T.setupLightsView(H
+    16.29  yl|three.min.js:4222:38096  (M,N,H){let V=N.isScene===!0?N.overrideMaterial:null;for(let k=0,yt=M.length
+    15.67  ef|three.min.js:4222:38344  (M,N,H,V,k,yt){F!==null&&k.isNodeMaterial&&F.setObject(M,k),M.onBeforeRender
+    14.3  renderer.renderBufferDirect|shader_warm.js:173:44  
+    14.04  renderer.renderBufferDirect|flight_recorder.js:901:50  
+    13.82  Jd.renderBufferDirect|three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determinantAf
+    8.62  og|three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,At=V.i
+    7.5  Zh|three.min.js:4222:35063  (M,N,H,V){if(M.visible===!1)return;if(M.layers.test(N.layers)){if(M.isGroup)
+    5.72  updateMatrixWorld|three.min.js:3:74743  (t){this.matrixAutoUpdate&&this.updateMatrix(),(this.matrixWorldNeedsUpdate|
+    3.18  upload|three.min.js:4120:9638  (t,e,n,i){for(let r=0,a=e.length;r!==a;++r){let o=e[r],l=n[o.id];l.needsUpda
+    1.77  o|three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B),X&&p
+    1.46  a|three.min.js:4074:6295  (c){let h=i.render.frame,d=c.geometry,u=t.get(c,d);if(r.get(u)!==h&&(t.updat
+    1.33  i|three.min.js:4222:9674  (g,m,S,b,x){m.isNodeMaterial?m.uniformsNeedUpdate=!1:m.isMeshBasicMaterial?r
+    1.25  setValue|three.min.js:4120:9504  (t,e,n,i){let r=this.map[e];r!==void 0&&r.setValue(t,n,i)}setOptional(t,e,n)
+    1.04  multiplyMatrices|three.min.js:3:60582  (t,e){let n=t.elements,i=e.elements,r=this.elements,a=n[0],o=n[4],l=n[8],c=n
+    0.93  Gr|three.min.js:4120:1590  (s,t,e){let n=s[0];if(n<=0||n>0)return s;let i=t*e,r=Lm[i];if(r===void 0&&(r
+    0.85  r|three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color),m.emi
+    0.7  intersectsFrustum|three.min.js:3:158341  (t){return t.intersectsObject(this)}raycast(t,e){let n=this.geometry,i=this.
+    0.67  a|three.min.js:7:139939  (o,l){if(o.isInterleavedBufferAttribute&&(o=o.data),o.isGLBufferAttribute){l
+    0.66  d|three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X);let 
+    0.65  setValue|three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.setVal
+    0.62  toArray|three.min.js:3:65935  (t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2],t[e+
+    0.61  onBeforeRender|three.min.js:3:187773  (t,e,n,i,r){if(!this._visibilityChanged&&!this.perObjectFrustumCulled&&!this
+    0.59  Iy|three.min.js:4120:4946  (s,t,e){let n=this.cache,i=e.allocateTextureUnit();n[0]!==i&&(s.uniform1i(th
+    0.59  Sy|three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s.unifo
+    0.56  st|three.min.js:4198:24018  (w,y){let O=n.get(w);if(w.isVideoTexture&&P(w),w.isRenderTargetTexture===!1&
+    0.52  l|three.min.js:4074:2932  (d){let u=d.attributes;for(let f in u)t.update(u[f],s.ARRAY_BUFFER)}function
+    0.5  ky|three.min.js:4120:6567  (s,t){let e=Gr(t,this.size,16);s.uniformMatrix4fv(this.addr,!1,e)}function G
+    0.46  lg|three.min.js:4222:47213  (M,N){M.ambientLightColor.needsUpdate=N,M.lightProbe.needsUpdate=N,M.sunLigh
+    0.45  By|three.min.js:4120:6348  (s,t){let e=Gr(t,this.size,4);s.uniform4fv(this.addr,e)}function zy(s,t){let
+    0.38  Sl|three.min.js:4222:38855  (M,N,H){N.isScene!==!0&&(N=Ot);let V=G.get(M),k=T.state.lights,yt=T.state.sh
+    0.32  h|three.min.js:4171:14015  (u,f){e.length>1&&e.sort(u||LS),n.length>1&&n.sort(f||Xm),i.length>1&&i.sort
+    0.27  _y|three.min.js:4120:2352  (s,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z)&
+  SELF
+    4.77  updateMatrixWorld|three.min.js:3:74743  (t){this.matrixAutoUpdate&&this.updateMatrix(),(this.matrixWorldNeedsUpdate|
+    4.65  Zh|three.min.js:4222:35063  (M,N,H,V){if(M.visible===!1)return;if(M.layers.test(N.layers)){if(M.isGroup)
+    3  Jd.renderBufferDirect|three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determinantAf
+    1.7  og|three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,At=V.i
+    1.04  multiplyMatrices|three.min.js:3:60582  (t,e){let n=t.elements,i=e.elements,r=this.elements,a=n[0],o=n[4],l=n[8],c=n
+    0.81  o|three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B),X&&p
+    0.73  r|three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color),m.emi
+    0.66  d|three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X);let 
+    0.65  a|three.min.js:7:139939  (o,l){if(o.isInterleavedBufferAttribute&&(o=o.data),o.isGLBufferAttribute){l
+    0.62  toArray|three.min.js:3:65935  (t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2],t[e+
+    0.59  yl|three.min.js:4222:38096  (M,N,H){let V=N.isScene===!0?N.overrideMaterial:null;for(let k=0,yt=M.length
+    0.59  a|three.min.js:4074:6295  (c){let h=i.render.frame,d=c.geometry,u=t.get(c,d);if(r.get(u)!==h&&(t.updat
+    0.57  Gr|three.min.js:4120:1590  (s,t,e){let n=s[0];if(n<=0||n>0)return s;let i=t*e,r=Lm[i];if(r===void 0&&(r
+    0.55  ef|three.min.js:4222:38344  (M,N,H,V,k,yt){F!==null&&k.isNodeMaterial&&F.setObject(M,k),M.onBeforeRender
+    0.52  Sy|three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s.unifo
+    0.47  intersectsFrustum|three.min.js:3:158341  (t){return t.intersectsObject(this)}raycast(t,e){let n=this.geometry,i=this.
+    0.46  upload|three.min.js:4120:9638  (t,e,n,i){for(let r=0,a=e.length;r!==a;++r){let o=e[r],l=n[o.id];l.needsUpda
+    0.46  lg|three.min.js:4222:47213  (M,N){M.ambientLightColor.needsUpdate=N,M.lightProbe.needsUpdate=N,M.sunLigh
+    0.41  onBeforeRender|three.min.js:3:187773  (t,e,n,i,r){if(!this._visibilityChanged&&!this.perObjectFrustumCulled&&!this
+    0.38  setValue|three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.setVal
+    0.25  _y|three.min.js:4120:2352  (s,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z)&
+    0.25  my|three.min.js:4120:2089  (s,t){let e=this.cache;e[0]!==t&&(s.uniform1f(this.addr,t),e[0]=t)}function 
+    0.24  h|three.min.js:4171:14015  (u,f){e.length>1&&e.sort(u||LS),n.length>1&&n.sort(f||Xm),i.length>1&&i.sort
+    0.23  P.update|shadow_near.js:330:25  
+    0.23  e|three.min.js:4171:12605  (a){let o=s.get(a);return o===void 0&&(o={},s.set(a,o)),o}function n(a){s.de
+    0.22  xy|three.min.js:4120:2685  (s,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z||
+  THE WALK VISITS 11297: frozen 5442, under 348 wholly frozen tops 5442
+      2857 visited   2724 hidden   2856 frozen   2856 under    72 tops     0 stops   0 own walk    72 children  premises:roads
+      1540 visited   1278 hidden   1539 frozen   1539 under     1 tops     0 stops   0 own walk     1 children  premises:ground
+      1416 visited     32 hidden      0 frozen      0 under     0 tops    93 stops   0 own walk     1 children  premises:animals
+      1085 visited   1078 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk   150 children  premises:traffic
+      1025 visited    768 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  groundRing
+       607 visited    290 hidden    606 frozen    606 under    82 tops     0 stops   0 own walk    82 children  premises:lots
+       465 visited     35 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  craft
+       347 visited     84 hidden    219 frozen    219 under    12 tops   127 stops   0 own walk   139 children  premises:houses
+       346 visited      8 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  Mesh
+       175 visited    158 hidden    171 frozen    171 under   171 tops     0 stops   0 own walk   172 children  premises:town
+       144 visited     64 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:HOME
+        95 visited     81 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w9
+        75 visited     63 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w7
+        61 visited     35 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  propInstances
+        54 visited     46 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w21
+        54 visited     36 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:xw_rough
+        52 visited     13 hidden     51 frozen     51 under    10 tops     0 stops   0 own walk    10 children  premises:trees
+        51 visited     43 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w3
+        50 visited      0 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  treeRungs
+        49 visited     41 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w23
+        38 visited      0 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk     1 children  premises:tram
+        38 visited     30 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:nv_strip
+  NOT FROZEN, by name
+       768  groundRing > Mesh (world only) (hidden)
+       399  premises:traffic > Mesh (hidden)
+       315  premises:animals > Object_#
+       256  groundRing > Mesh (world only)
+       256  craft > Mesh
+       225  premises:animals > Bone#l_#
+       225  premises:animals > Bone#r_#
+       211  Mesh > Mesh (world only)
+       150  premises:traffic > Group (hidden)
+       127  Mesh > Mesh
+        94  premises:traffic > traffic:r#:# (hidden)
+        75  premises:animals > _rootJoint
+        75  premises:animals > Bone_#
+        75  premises:animals > Bone#l_end_#
+        75  premises:animals > Bone#r_end_#
+        67  rocks:w9 > rocks:w# (world only) (hidden)
+        63  rocks:HOME > rocks:HOME (world only)
+        60  premises:animals > Plane#
+        60  premises:animals > Armature#
+        53  craft > Group (world only)
+        51  rocks:w7 > rocks:w# (world only) (hidden)
+        49  treeRungs > Mesh (world only)
+        48  rocks:HOME > rocks:HOME (world only) (hidden)
+        38  rocks:w21 > rocks:w# (world only) (hidden)
+        35  rocks:w3 > rocks:w# (world only) (hidden)
+        33  rocks:w23 > rocks:w# (world only) (hidden)
+        32  premises:tram > Mesh
+        30  premises:animals > animal:bird
+        29  rocks:xw_rough > rocks:xw_rough (world only) (hidden)
+        27  coverRing > Group
+        27  craft > Mesh (hidden)
+        25  patternVis > Mesh (hidden)
+        24  premises:traffic > traffic:mk_sc#:# (hidden)
+        24  rocks:w15 > rocks:w# (world only) (hidden)
+        22  Points > Points (hidden)
+        22  premises:traffic > prop:auto_coupe_white_l# (hidden)
+        22  rocks:nv_strip > rocks:nv_strip (world only) (hidden)
+        22  craft > Group
+        21  shed:HOME > Mesh (hidden)
+        20  shed:w1 > Mesh (hidden)
+23:31:00 air, CG 263.5,148.4,727.6
+  CEILINGS retro air (render ms): base 30.06 / 29.91 / 26.49 | walk off 23.95 | hidden detached 26.83 | undrawn detached 22.84 (1432 objects left) | + walk off 21.06
+  DRAWS BY FAMILY (a frame): ms | draws | us a draw | GL calls a draw | material changes | program changes
+      3.83     189   20.3   17.1      92      22  aircraft / skin
+      1.86      83   22.4   16.6      70      30  town / houses
+      0.72     125    5.8    4.3       2       2  terrain / premises patch
+      0.71     135    5.2    2.5       3       3  terrain / island ground
+      0.70      39   18.0   11.0      18       8  props / prop library
+      0.53      22   24.2    8.3      20       4  aircraft / instrument panel
+      0.50      39   12.7   12.1       8       2  terrain / strip stones
+      0.48      29   16.5    8.4      25       5  aircraft / lights
+      0.48      82    5.8    4.3       2       1  forest / impostors
+      0.44       4  110.5   22.0       1       4  water / sea
+      0.30      24   12.7    9.4       9       3  town / tram cabin
+      0.30      81    3.7    2.1       1       1  town / guard rails
+      0.24       8   29.4   14.9       7       2  aircraft / glass
+      0.23       6   38.6   10.8       5       5  aircraft / model
+      0.23       6   38.2   17.0       6       5  town / hangars
+      0.21      30    7.0    2.7       1       1  pavement / runways and aprons
+      0.16      16   10.3    5.4       3       2  town / far lod
+      0.16       9   18.0    7.4       6       1  forest / tree library
+      0.15       2   74.8   20.0       2       2  scenery / alpine rocks
+      0.14      19    7.2    3.0       2       2  pavement / runway lights
+      0.14       2   67.9   15.3       2       2  town / life
+      0.13       4   33.7   14.5       4       1  aircraft / fuel tanks and batteries
+  GL CALLS BY METHOD (a frame): uniform4fv 2219, uniformMatrix4fv 1271, bindVertexArray 977, drawElements 753, bindTexture 739, activeTexture 654, uniform1f 500, uniformMatrix3fv 320, texParameteri 224, uniform2f 191, uniform4f 179, uniform3f 142, useProgram 130, drawElementsInstanced 124, drawArrays 82, texSubImage2D 56, disable 36, depthMask 36
+23:31:57 VIEW retro air: render 30.06 / 29.91 ms a frame (the scene 29.58 / 29.35; 17 renders), matrix walk off 23.95 (scene 23.53); GL calls 8807; objects {"all":19259,"shown":4397,"auto":3244,"moved":53,"mesh":7086}
+     16154 all   2988 shown   2471 auto   4478 mesh     0 moved  premises
+      1025 all    257 shown      0 auto   1024 mesh     0 moved  groundRing
+       465 all    430 shown    411 auto    288 mesh    53 moved  craft
+       346 all    338 shown    130 auto    346 mesh     0 moved  Mesh
+       144 all     80 shown      0 auto    111 mesh     0 moved  rocks:HOME
+        95 all     14 shown      0 auto     74 mesh     0 moved  rocks:w9
+        75 all     12 shown      0 auto     57 mesh     0 moved  rocks:w7
+        61 all     25 shown      1 auto     60 mesh     0 moved  propInstances
+        54 all      8 shown      0 auto     42 mesh     0 moved  rocks:w21
+        54 all     18 shown      0 auto     42 mesh     0 moved  rocks:xw_rough
+        51 all      8 shown      0 auto     39 mesh     0 moved  rocks:w3
+        49 all      8 shown      0 auto     37 mesh     0 moved  rocks:w23
+        38 all      8 shown      0 auto     26 mesh     0 moved  rocks:nv_strip
+        37 all      3 shown     37 auto     25 mesh     0 moved  patternVis
+        36 all     27 shown     34 auto      2 mesh     0 moved  coverRing
+        35 all     13 shown     35 auto     32 mesh     0 moved  shed:HOME
+  profile: busy 39.23 ms a frame, render 33.26
+  INCLUSIVE
+    33.21  Jd.render|three.min.js:4222:32976  (M,N){if(N!==void 0&&N.isCamera!==!0){Pt("WebGLRenderer.render: camera is no
+    17.72  jd|three.min.js:4222:36183  (M,N,H,V){let{opaque:k,transmissive:yt,transparent:At}=M;T.setupLightsView(H
+    17.47  yl|three.min.js:4222:38096  (M,N,H){let V=N.isScene===!0?N.overrideMaterial:null;for(let k=0,yt=M.length
+    16.53  ef|three.min.js:4222:38344  (M,N,H,V,k,yt){F!==null&&k.isNodeMaterial&&F.setObject(M,k),M.onBeforeRender
+    14.93  renderer.renderBufferDirect|shader_warm.js:173:44  
+    14.67  renderer.renderBufferDirect|flight_recorder.js:901:50  
+    14.34  Jd.renderBufferDirect|three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determinantAf
+    8.87  og|three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,At=V.i
+    8.32  Zh|three.min.js:4222:35063  (M,N,H,V){if(M.visible===!1)return;if(M.layers.test(N.layers)){if(M.isGroup)
+    6.25  updateMatrixWorld|three.min.js:3:74743  (t){this.matrixAutoUpdate&&this.updateMatrix(),(this.matrixWorldNeedsUpdate|
+    3.26  upload|three.min.js:4120:9638  (t,e,n,i){for(let r=0,a=e.length;r!==a;++r){let o=e[r],l=n[o.id];l.needsUpda
+    1.93  o|three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B),X&&p
+    1.55  a|three.min.js:4074:6295  (c){let h=i.render.frame,d=c.geometry,u=t.get(c,d);if(r.get(u)!==h&&(t.updat
+    1.5  i|three.min.js:4222:9674  (g,m,S,b,x){m.isNodeMaterial?m.uniformsNeedUpdate=!1:m.isMeshBasicMaterial?r
+    1.35  setValue|three.min.js:4120:9504  (t,e,n,i){let r=this.map[e];r!==void 0&&r.setValue(t,n,i)}setOptional(t,e,n)
+    1.19  multiplyMatrices|three.min.js:3:60582  (t,e){let n=t.elements,i=e.elements,r=this.elements,a=n[0],o=n[4],l=n[8],c=n
+    1.08  r|three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color),m.emi
+    0.92  intersectsFrustum|three.min.js:3:158341  (t){return t.intersectsObject(this)}raycast(t,e){let n=this.geometry,i=this.
+    0.87  a|three.min.js:7:139939  (o,l){if(o.isInterleavedBufferAttribute&&(o=o.data),o.isGLBufferAttribute){l
+    0.86  Gr|three.min.js:4120:1590  (s,t,e){let n=s[0];if(n<=0||n>0)return s;let i=t*e,r=Lm[i];if(r===void 0&&(r
+    0.75  Iy|three.min.js:4120:4946  (s,t,e){let n=this.cache,i=e.allocateTextureUnit();n[0]!==i&&(s.uniform1i(th
+    0.74  setValue|three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.setVal
+    0.74  l|three.min.js:4074:2932  (d){let u=d.attributes;for(let f in u)t.update(u[f],s.ARRAY_BUFFER)}function
+    0.64  st|three.min.js:4198:24018  (w,y){let O=n.get(w);if(w.isVideoTexture&&P(w),w.isRenderTargetTexture===!1&
+    0.63  d|three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X);let 
+    0.53  onBeforeRender|three.min.js:3:187773  (t,e,n,i,r){if(!this._visibilityChanged&&!this.perObjectFrustumCulled&&!this
+    0.51  toArray|three.min.js:3:65935  (t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2],t[e+
+    0.5  Sy|three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s.unifo
+    0.45  By|three.min.js:4120:6348  (s,t){let e=Gr(t,this.size,4);s.uniform4fv(this.addr,e)}function zy(s,t){let
+    0.43  ky|three.min.js:4120:6567  (s,t){let e=Gr(t,this.size,16);s.uniformMatrix4fv(this.addr,!1,e)}function G
+    0.36  Sl|three.min.js:4222:38855  (M,N,H){N.isScene!==!0&&(N=Ot);let V=G.get(M),k=T.state.lights,yt=T.state.sh
+    0.35  h|three.min.js:4171:14015  (u,f){e.length>1&&e.sort(u||LS),n.length>1&&n.sort(f||Xm),i.length>1&&i.sort
+    0.33  l|three.min.js:4171:13753  (u,f,p,_,g,m,S){S.reversedDepth===!0&&(g=-g);let b=o(u,f,p,_,g,m);p.transmis
+    0.32  at|three.min.js:4198:12478  (U,pt){U.side===Nn?xt(s.CULL_FACE):j(s.CULL_FACE);let $=U.side===qe;pt&&($=!
+  SELF
+    5.27  updateMatrixWorld|three.min.js:3:74743  (t){this.matrixAutoUpdate&&this.updateMatrix(),(this.matrixWorldNeedsUpdate|
+    5.19  Zh|three.min.js:4222:35063  (M,N,H,V){if(M.visible===!1)return;if(M.layers.test(N.layers)){if(M.isGroup)
+    3.07  Jd.renderBufferDirect|three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determinantAf
+    1.84  og|three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,At=V.i
+    1.19  multiplyMatrices|three.min.js:3:60582  (t,e){let n=t.elements,i=e.elements,r=this.elements,a=n[0],o=n[4],l=n[8],c=n
+    1.03  o|three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B),X&&p
+    0.94  yl|three.min.js:4222:38096  (M,N,H){let V=N.isScene===!0?N.overrideMaterial:null;for(let k=0,yt=M.length
+    0.93  r|three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color),m.emi
+    0.87  a|three.min.js:7:139939  (o,l){if(o.isInterleavedBufferAttribute&&(o=o.data),o.isGLBufferAttribute){l
+    0.76  ef|three.min.js:4222:38344  (M,N,H,V,k,yt){F!==null&&k.isNodeMaterial&&F.setObject(M,k),M.onBeforeRender
+    0.64  intersectsFrustum|three.min.js:3:158341  (t){return t.intersectsObject(this)}raycast(t,e){let n=this.geometry,i=this.
+    0.63  d|three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X);let 
+    0.57  Gr|three.min.js:4120:1590  (s,t,e){let n=s[0];if(n<=0||n>0)return s;let i=t*e,r=Lm[i];if(r===void 0&&(r
+    0.55  a|three.min.js:4074:6295  (c){let h=i.render.frame,d=c.geometry,u=t.get(c,d);if(r.get(u)!==h&&(t.updat
+    0.51  toArray|three.min.js:3:65935  (t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2],t[e+
+    0.49  upload|three.min.js:4120:9638  (t,e,n,i){for(let r=0,a=e.length;r!==a;++r){let o=e[r],l=n[o.id];l.needsUpda
+    0.47  Sy|three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s.unifo
+    0.41  setValue|three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.setVal
+    0.39  onBeforeRender|three.min.js:3:187773  (t,e,n,i,r){if(!this._visibilityChanged&&!this.perObjectFrustumCulled&&!this
+    0.31  lg|three.min.js:4222:47213  (M,N){M.ambientLightColor.needsUpdate=N,M.lightProbe.needsUpdate=N,M.sunLigh
+    0.29  my|three.min.js:4120:2089  (s,t){let e=this.cache;e[0]!==t&&(s.uniform1f(this.addr,t),e[0]=t)}function 
+    0.27  renderer.renderBufferDirect|flight_recorder.js:901:50  
+    0.26  xy|three.min.js:4120:2685  (s,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!==t.z||
+    0.26  l|three.min.js:4171:13753  (u,f,p,_,g,m,S){S.reversedDepth===!0&&(g=-g);let b=o(u,f,p,_,g,m);p.transmis
+    0.26  e|three.min.js:4171:12605  (a){let o=s.get(a);return o===void 0&&(o={},s.set(a,o)),o}function n(a){s.de
+    0.23  P.update|shadow_near.js:330:25  
+  THE WALK VISITS 11248: frozen 5442, under 348 wholly frozen tops 5442
+      2857 visited   2724 hidden   2856 frozen   2856 under    72 tops     0 stops   0 own walk    72 children  premises:roads
+      1540 visited   1278 hidden   1539 frozen   1539 under     1 tops     0 stops   0 own walk     1 children  premises:ground
+      1416 visited     32 hidden      0 frozen      0 under     0 tops    93 stops   0 own walk     1 children  premises:animals
+      1085 visited   1078 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk   150 children  premises:traffic
+      1025 visited    768 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  groundRing
+       607 visited    290 hidden    606 frozen    606 under    82 tops     0 stops   0 own walk    82 children  premises:lots
+       465 visited     35 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  craft
+       347 visited     84 hidden    219 frozen    219 under    12 tops   127 stops   0 own walk   139 children  premises:houses
+       346 visited      8 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  Mesh
+       175 visited    158 hidden    171 frozen    171 under   171 tops     0 stops   0 own walk   172 children  premises:town
+       144 visited     64 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:HOME
+        95 visited     81 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w9
+        75 visited     63 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w7
+        61 visited     36 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  propInstances
+        54 visited     46 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w21
+        54 visited     36 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:xw_rough
+        52 visited     13 hidden     51 frozen     51 under    10 tops     0 stops   0 own walk    10 children  premises:trees
+        51 visited     43 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w3
+        49 visited     41 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:w23
+        38 visited      0 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk     1 children  premises:tram
+        38 visited     30 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  rocks:nv_strip
+        37 visited     34 hidden      0 frozen      0 under     0 tops     0 stops   0 own walk       children  patternVis
+  NOT FROZEN, by name
+       768  groundRing > Mesh (world only) (hidden)
+       399  premises:traffic > Mesh (hidden)
+       315  premises:animals > Object_#
+       256  groundRing > Mesh (world only)
+       256  craft > Mesh
+       225  premises:animals > Bone#l_#
+       225  premises:animals > Bone#r_#
+       211  Mesh > Mesh (world only)
+       150  premises:traffic > Group (hidden)
+       127  Mesh > Mesh
+        94  premises:traffic > traffic:r#:# (hidden)
+        75  premises:animals > _rootJoint
+        75  premises:animals > Bone_#
+        75  premises:animals > Bone#l_end_#
+        75  premises:animals > Bone#r_end_#
+        67  rocks:w9 > rocks:w# (world only) (hidden)
+        63  rocks:HOME > rocks:HOME (world only)
+        60  premises:animals > Plane#
+        60  premises:animals > Armature#
+        53  craft > Group (world only)
+        51  rocks:w7 > rocks:w# (world only) (hidden)
+        48  rocks:HOME > rocks:HOME (world only) (hidden)
+        38  rocks:w21 > rocks:w# (world only) (hidden)
+        35  rocks:w3 > rocks:w# (world only) (hidden)
+        33  rocks:w23 > rocks:w# (world only) (hidden)
+        32  premises:tram > Mesh
+        30  premises:animals > animal:bird
+        29  rocks:xw_rough > rocks:xw_rough (world only) (hidden)
+        27  craft > Mesh (hidden)
+        25  patternVis > Mesh (hidden)
+        24  premises:traffic > traffic:mk_sc#:# (hidden)
+        24  coverRing > Group
+        24  rocks:w15 > rocks:w# (world only) (hidden)
+        22  Points > Points (hidden)
+        22  premises:traffic > prop:auto_coupe_white_l# (hidden)
+        22  rocks:nv_strip > rocks:nv_strip (world only) (hidden)
+        22  craft > Group
+        21  shed:HOME > Mesh (hidden)
+        20  shed:w1 > Mesh (hidden)
+        20  rocks:w5 > rocks:w# (world only) (hidden)
+23:31:57 page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+23:31:57 RENDER_JS_OK
+##### (3) cub before exit 0 (23:31:57)
