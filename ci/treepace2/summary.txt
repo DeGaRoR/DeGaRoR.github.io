@@ -1,0 +1,30 @@
+treepace2 (* World). b = 3936ff172 (claude/tree-pace-2-w), build.js first (built files not pushed); m = 2d66eb3ff (master, hotfix 182). Verdicts from GATE lines only; a cut or no GATE line is NO VERDICT.
+
+== step 0: build.js (by the runner, see build.log / meta.txt)
+
+== step 1: cd flyDiy && node tools/test_world_render.js (b 3936ff172)
+##### step 1 (3936ff172): cd flyDiy && node tools/test_world_render.js (18:43:10)
+##### step 1 exit 0 (18:43:17)
+  3936ff172  GATE WORLDRENDER: PASS
+  S5 lines:
+    S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+    S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+    S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+  FAIL rows:
+
+== step 2, the counter-proof (paceStillMps = 1e9; must FAIL with S5 rows only)
+  (not run yet)
+
+== step 3: run_gates --only=TREES,SWAY,BOOT,BUILD,JOIN,BUILT,COMMITHYGIENE --jobs=1 (b)
+  (not run yet)
+
+== step 4: FRAMECOST --jobs=1, b then m (no earlier 2d66eb3ff FRAMECOST log on this worker, so m was run here)
+
+== step 5: each gate red in step 3, alone on m
+
+== FAIL rows by name, branch against master (< b only  > m only  = both):
+
+== FAIL rows word for word:
+
+exits and cuts:
+  s1.log:18:##### step 1 exit 0 (18:43:17)
