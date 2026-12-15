@@ -411,7 +411,13 @@ const ROLLANIM = (() => {
       // is, then farther (x1.15, x1.3) or nearer (x0.9) and with a lens up to +16 deg only if the aeroplane will not stand
       // whole in it or the roll would sweep through the eye. Without o.front: the search round the tail (G1115)
       const gens = [];
-      if (o.front) { for (const fv of [cam.fov, cam.fov + 8, cam.fov + 16]) for (const k of [1, 1.15, 1.3, 0.9])
+      // GARAGE-CAM (the user 15 Dec, a picture of a plank wall filling the shot): THE EYE IS IN THE SHED. eyeOk takes an eye
+      // out in front of the door as legal - the tracking shot ends there - and in a shed 9 or 10 m deep the garage's 14 m
+      // stood 1-2 m outside, BESIDE the door, behind the parked leaf. So an eye less than S.margin inside the door plane is
+      // a bad one here, and where none of the four distances stands inside, nearer ones are tried
+      const ks = [1, 1.15, 1.3, 0.9], inAt = k => !room || (cg[0] + o.front.dist * k * Math.cos(o.front.el) * Math.cos(o.front.az) - room.x0) * -room.axis > S.margin;
+      if (o.front && !ks.some(inAt)) ks.push(0.8, 0.7, 0.6, 0.5);
+      if (o.front) { for (const fv of [cam.fov, cam.fov + 8, cam.fov + 16]) for (const k of ks)
         gens.push({ fv, look: [cg[0], cg[1], cg[2]], az: o.front.az, el: o.front.el, d: o.front.dist * k, s2: sd, pen: Math.abs(k - 1) * 20, front: true }); }
       else for (const fv of [cam.fov, cam.fov + 8, cam.fov + 16, cam.fov + 24]) for (const lk of [0.3, 0.45]) {
         const look = [cg[0] + (xDoor - cg[0]) * lk, cg[1] + 0.3, cg[2]];
@@ -427,7 +433,8 @@ const ROLLANIM = (() => {
           pc.fov = fv;
           const p = { x: cg[0] + d * Math.cos(el) * Math.cos(az), y: cg[1] + d * Math.sin(el), z: cg[2] + d * Math.cos(el) * Math.sin(az) };
           legalize(room, p);
-          const bad = room && !eyeOk(room, p.x, p.y, p.z) ? 1 : 0;
+          // (GARAGE-CAM: out in front of the door counts twice - in a shed with no place clear of the roll, inside still wins)
+          const bad = !room ? 0 : (p.x - room.x0) * -room.axis <= S.margin ? 2 : eyeOk(room, p.x, p.y, p.z) ? 0 : 1;
           const inBox = box.clone().expandByScalar(0.8).containsPoint(V.set(p.x, p.y, p.z)) ? 1 : 0;
           // THE BAY: the room keeps its kit, its racks and its columns along the walls (merged into batches the box test
           // below cannot tell from the shell) - the eye stays in the aeroplane's own bay, within S.bLat of the half-width
