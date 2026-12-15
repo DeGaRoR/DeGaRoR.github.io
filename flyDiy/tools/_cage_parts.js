@@ -1531,9 +1531,65 @@ for (const p of CAGE_PARTS)
   for (const g of (p.groups || []))
     if (g[2] === EXPERT) expertGroup[p.key + '/' + g[0]] = 1;
 
+// ENGUNITS E0 (CONFIG-GENERIC-STUDY v3, 1.3): THE ENGINE UNITS ARE A LIST. A unit is one entry of the Powerplant: where
+// it is mounted (the user's kinds: nose, back, pylon on the fuselage, pylon on the wing, wing, fin; a pylon on two legs
+// is the double pylon - one unit, carrier 'pylon2', today's engPylonForm 0 "V legs"), simple or mirrored, puller /
+// pusher / both, and how many per side. E0 DERIVES the list from engMount and its rows (P.engUnits is never written in
+// E0: no save gains a key) and the cowl layer's engineFaces runs through it - the same faces in the same order as the old switch.
+// `src` is the old mount body a unit is drawn by (mount + the rows laid over P), until E1 gives units their own rows.
+const ENG_KIND_NAMES = { nose: 'nose', back: 'back', pylonBody: 'pylon on the fuselage', pylonWing: 'pylon on the wing',
+                         wing: 'wing', fin: 'fin' };
+const ENG_STACK_NAMES = { pull: 'puller', push: 'pusher', both: 'push-pull' };
+const ENG_UNITS_MAX = 10;
+function engUnitsOf(P) {
+  P = P || {};
+  if (Array.isArray(P.engUnits) && P.engUnits.length) return P.engUnits.slice(0, ENG_UNITS_MAX);
+  const mount = Math.round(+P.engMount || 0), aim = Math.round(+P.engAim || 0);
+  const nose = () => ({ kind: 'nose', carrier: 'direct', mirror: false, stack: 'pull', count: 1, src: { mount: 0 } });
+  const back = () => ({ kind: 'back', carrier: 'direct', mirror: false, stack: 'push', count: 1, src: { mount: 1 } });
+  // the pylon over the wing (mount 2): on the roof behind the cabin (engPylonAt 1) or on the wing; V legs or one blade
+  const pylon = stack => ({ kind: Math.round(+P.engPylonAt || 0) === 1 ? 'pylonBody' : 'pylonWing',
+                            carrier: Math.round(+P.engPylonForm || 0) === 1 ? 'pylon' : 'pylon2', mirror: false, stack, count: 1 });
+  // the wing pair (mount 3): in the wing, on its top skin (engNacOver 1), lifted on a pylon (+ engNacLift), or on the
+  // rear fuselage's stubs (engNacOver 2)
+  const wing = (count, at) => {
+    const ov = Math.round(+P.engNacOver || 0), lifted = ov === 1 && Math.max(0, +P.engNacLift || 0) > 0.02;
+    return { kind: ov === 2 ? 'pylonBody' : lifted ? 'pylonWing' : 'wing', carrier: ov === 2 || lifted ? 'pylon' : 'nacelle',
+             mirror: true, stack: aim === 2 ? 'push' : 'pull', count, at, src: { mount: 3 } };
+  };
+  switch (mount) {
+    case 1: return [back()];
+    case 2: return [Object.assign(pylon(aim === 1 ? 'pull' : 'push'), { src: { mount: 2 } })];
+    case 3: return [wing(1, [+P.engNacAt || 0.35])];
+    case 4: return [nose(), Object.assign(back(), { look: 0 })];
+    case 5: return [nose(), Object.assign(wing(1, [+P.engNacAt || 0.35]), { look: 0 })];
+    case 6: {
+      const inner = +P.engNacAt || 0.30, outer = Math.max(inner + 0.10, +P.engNacAt2 || 0.62);
+      return [Object.assign(wing(2, [inner, outer]), { src: { mount: 3, each: 'engNacAt' } })];
+    }
+    case 7: return [Object.assign(pylon('both'), { src: { mount: 2, both: true } })];
+    case 8: return [{ kind: 'fin', carrier: +P.engFinFwd > 0 ? 'nacelle' : 'direct', mirror: false, stack: 'pull', count: 1,
+                      src: { mount: 8 } }];
+    default: return [nose()];
+  }
+}
+// the engines a unit stands for: per side x the sides x two for a push-pull
+const unitEngines = u => Math.max(1, Math.round(+u.count || 1)) * (u.mirror ? 2 : 1) * (u.stack === 'both' ? 2 : 1);
+const engineCount = P => engUnitsOf(P).reduce((n, u) => n + unitEngines(u), 0);
+// the tree's name of unit i: "Engine 1 · nose · puller", "Engines 3-6 · wing · puller (mirror, 2 per wing)"
+function unitName(units, i) {
+  let first = 1;
+  for (let k = 0; k < i; k++) first += unitEngines(units[k]);
+  const u = units[i], n = unitEngines(u), per = Math.max(1, Math.round(+u.count || 1));
+  const where = (u.carrier === 'pylon2' ? 'double ' : '') + (ENG_KIND_NAMES[u.kind] || u.kind);
+  const tags = [u.mirror ? 'mirror' : '', u.mirror && per > 1 ? per + ' per wing' : ''].filter(Boolean);
+  return (n > 1 ? 'Engines ' + first + '-' + (first + n - 1) : 'Engine ' + first) + ' · ' + where + ' · ' +
+         (ENG_STACK_NAMES[u.stack] || u.stack) + (tags.length ? ' (' + tags.join(', ') + ')' : '');
+}
 const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               partByKey, sectionOwner, paramOwner, expertGroup, EXPERT, HIDDEN,
-              CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner };
+              CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
+              engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.CAGE_PARTS = API;

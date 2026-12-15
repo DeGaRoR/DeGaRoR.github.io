@@ -565,22 +565,34 @@ const podPlate = (P, face) => {
   // FIREWALL, cut to the pod's own section 6 mm inside its skin (_cage_eng.js podOutline -> _eng_mesh.js fwShape).
   return (w > 0 && h > 0) ? Object.assign(face, { halfW: w, halfH: h, podSized: true }) : face;
 };
+// ENGUNITS E0: engineFaces runs through the engine UNIT LIST (_cage_parts.js engUnitsOf, loaded before this layer:
+// the tree and the drawing read one list) - the same faces in the same order as the old switch on engMount.
 function engineFaces(mesh, FS, P) {
-  const mount = Math.round((P && P.engMount) || 0);
-  if (mount >= 4 && mount <= 7) {
-    // (PERF-SLIDERS: CAGE_CHAIN.over - the rows laid over P, P's own read through and not copied: the copy read every row
-    // and the cowl layer re-ran on every tick of any slider on a mount 4-7 aeroplane)
-    const over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
-    const one = (m, extra) => engineFaces(mesh, FS, over(P, Object.assign({ engMount: m }, extra || {})));
-    if (mount === 4) return one(0).concat(one(1));
-    // HULL-B15: THE TANDEM - the over-the-wing mount's face twice, back to back: the front unit pulls (its block
-    // forward of the face), the rear one pushes (aft of it), a hand's gap between their plates; one pylon (the first)
-    if (mount === 7) return one(2, { engAim: 1 }).map(u => Object.assign(u, { face: Object.assign({}, u.face, { z: u.face.z + 0.04 }) }))
-      .concat(one(2, { engAim: 2 }).map(u => Object.assign(u, { face: Object.assign({}, u.face, { z: u.face.z - 0.04 }), tandemRear: true })));
-    if (mount === 5) return one(0).concat(one(3));
-    const inner = +P.engNacAt || 0.30, outer = Math.max(inner + 0.10, +P.engNacAt2 || 0.62);
-    return one(3, { engNacAt: inner }).concat(one(3, { engNacAt: outer }));
+  const units = window.CAGE_PARTS.engUnitsOf(P), mount = Math.round((P && P.engMount) || 0);
+  // a single unit drawn by the mount P names reads P itself (no copy, the old path to the byte)
+  if (units.length === 1 && units[0].src && units[0].src.mount === mount && !units[0].src.each && !units[0].src.both)
+    return mountFaces(mesh, FS, P);
+  // (PERF-SLIDERS: CAGE_CHAIN.over - the rows laid over P, P's own read through and not copied: the copy read every row
+  // and the cowl layer re-ran on every tick of any slider on a mount 4-7 aeroplane)
+  const over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
+  const one = (m, extra) => mountFaces(mesh, FS, over(P, Object.assign({ engMount: m }, extra || {})));
+  const out = [];
+  for (const u of units) {
+    const s = u.src || {};
+    if (s.both) {
+      // HULL-B15: THE TANDEM - the over-the-wing mount's face twice, back to back: the front unit pulls (its block
+      // forward of the face), the rear one pushes (aft of it), a hand's gap between their plates; one pylon (the first)
+      out.push(...one(2, { engAim: 1 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z + 0.04 }) })),
+               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - 0.04 }), tandemRear: true })));
+    } else if (s.each) {
+      // the four: one wing unit, a station per engine a side (inner, outer), each drawn as the pair at that station
+      for (const at of u.at) out.push(...one(s.mount, { [s.each]: at }));
+    } else out.push(...one(s.mount));
   }
+  return out;
+}
+function mountFaces(mesh, FS, P) {
+  const mount = Math.round((P && P.engMount) || 0);
   // HULL-B22: ON THE FIN (engMount 8 - the Seawind's): a tractor at the fin's leading edge, engFinAt of its height (the
   // drawn fin: CAGE_FIN's mesh, cage units x FS); the plate a hand ahead of the edge, the engine forward of it. A first
   // cut: the bare engine on its mount, no cowl (the user: "don't bother with the cowls at this stage")
