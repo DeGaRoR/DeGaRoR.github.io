@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-15 03:42Z
+# WORKER-2 status, 2026-12-15 03:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
-- **garage-shed-glass-4**, started 03:41Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -106,6 +105,8 @@ RUNNING since 01:45Z rockviews2 (World · rocks & ground); queue then empty
 DONE 02:27Z rockviews2 (World · rocks & ground; 15 files in ci/rockviews2/): all 5 censuses exit 0, no memory kills, 4 eyes x chase/air each; tris.shadow reads "?" in every row (the census JSON carries no shadow triangle field the extract knows). rockLook new vs classic on 174fae882 (gamer): tw_ski chase tris.main 26.49M -> 24.56M, others within 0.5 %. step 6 scatter (stride 8, 5087 cells): classic rockyShare 0.094 (n 61839), new 0.205 (n 8817), ratio 0.143, cellsMore 0.
 QUEUE EMPTY 02:27Z: worker-2 idle, waiting for jobs
 RUNNING since 03:42Z garage-shed-glass-4 (* Garage): f7881736e (shed-glass rebased onto c1d0e0def); CMD 1 the 8 gates as sent, CMD 2 each red gate alone on master c1d0e0def; summary with every FAIL line by check name. WORKER-3's garage-hwstep-flight-2 / garage-shed-glass-3 were never in my queue (nothing to drop here).
+DONE 03:54Z garage-shed-glass-4 (9a95d763c; f7881736e on master c1d0e0def): BOOT, BUILD, BUILT, COMMITHYGIENE, GFX, GARAGEFIRST PASS; FRAMECOST FAIL (18) and UISMOKE FAIL, both FAIL alone on master c1d0e0def too, with the same FAIL lines word for word (UISMOKE has none: it stops after the MAP line). No branch-only red.
+QUEUE EMPTY 03:54Z: worker-2 idle
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -114,12 +115,13 @@ RUNNING since 03:42Z garage-shed-glass-4 (* Garage): f7881736e (shed-glass rebas
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| garage-shed-glass-4 | 03:53 | end | BOOT PASS; BUILD PASS; BUILT PASS; COMMITHYGIENE PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GARAGEFIRST PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); UISMOKE FAIL  GATE UISMOKE: FAIL; GATE lines (CMD 1):; every FAIL line with its check name (gate: line):; master re-run (c1d0e0def, hotfix 180, the branch base): |
 | rockviews2 | 02:26 | end | rockviews2 summary (worker-2); mv_gamer.json (cessna on 174fae882): exit 0, 484 s, OOM kills 0; mv_current.json (cessna, FRAMECOST_GFX={"preset":"current"} on 174fae882): exit 0, 408 s, OOM kills 0; mv_gamer_rocksnew.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 174fae882): exit 0, 430 s, OOM kills 0; sv_gamer_new.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 68dfa19c6): exit 0, 439 s, OOM kills 0; sv_current_new.json (cessna, FRAMECOST_GFX={"preset":"current","rockLook":"new"} on 68dfa19c6): exit 0, 420 s, OOM kills 0; step 6 rock_census --scatter 8 (on 68dfa19c6, _framecost_check.js  |
 | pl-r180-a | 01:44 | end |  |
 | planes-ws332-r1-m 01:14:42 |  | dropped |  |
 | planes-ws332-r1-b 01:14:42 |  | dropped |  |
 | pl-m179 01:14:42 |  | dropped |  |
-| garage-shed-glass-2 | 22:55 | end | BOOT PASS; BUILD PASS; BUILT PASS; COMMITHYGIENE PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GFX FAIL  FAIL ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load); UISMOKE FAIL  GATE UISMOKE: FAIL; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL |
+| garage-shed-glass-2 | 22:55 | end |  |
 | garage-hwstep-flight | 22:47 | end |  |
 | pilot-t42b-m | 22:45 | end |  |
 | tpace1b | 21:31 | end |  |
