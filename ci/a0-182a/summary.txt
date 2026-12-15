@@ -21,6 +21,7 @@ COMMITHYGIENE  | PASS                               | (not run yet)
 
 cuts, kills and exits:
   b_node.log:80:##### side b, node gates exit 0 (16:01:09)
+  m_FLIGHTREC.log:14:##### side m, FLIGHTREC alone exit 0 (16:01:34)
 
 == FAIL rows in full, side b, by gate:
 
