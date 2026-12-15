@@ -15,6 +15,8 @@
 //   7. plants that come late grow in, and a rebuild restarts no grow
 //   6. a scar and a shed's floor reach the blocks that still hold far cells
 //   8. a cell planted finer twice before its block is rebuilt: every plant drawn has its birth (rocks & ground's find, 10 Dec)
+//   9. COVER-STEADY (15 Dec, the user's slowest moving frames): a cell planted over many frames, and one made finer by adding only the tufts it
+//      lacks, is to the bit the cell planted at once from nothing - the field, and the bushes, flowers and rocks; a block paused is drawn as it was
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -272,6 +274,21 @@ if (want('8')) {
   const src = path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), t = fs.readFileSync(src, 'utf8'), cut = t.replace('cell.added = added || !!was.added;', 'cell.added = added;'), f = path.join(require('os').tmpdir(), 'coverblocks_control_' + process.pid + '.js');
   const a = births(); ok(a.n > 100 && a.none === 0, '8 planted finer again and again before the rebuild: every plant drawn has its birth', a.n + ' drawn, ' + a.none + ' without, ' + a.swaps + ' cells planted meanwhile');
   fs.writeFileSync(f, cut); let b; try { b = births(f); } finally { fs.unlinkSync(f); } ok(cut !== t && b.none > 0, '8 the control: the first swap forgotten, and plants are drawn with no birth', b.none + ' of ' + b.n);
+}
+if (want('9')) {
+  // 9. the game's plants and budgets, the clock ticking 0.25 ms a look (so the pauses fall on any machine alike), down and up over the strip at 25 m/s; then every
+  // whole cell is held to the same cell of a second set of rings, planted at once from nothing at its tier
+  const T = stage(null, true), W = T.set(false, true), V = T.set(true, true), raw = a => a ? Buffer.from(a.buffer, a.byteOffset, a.byteLength) : Buffer.alloc(0);
+  W.eye(10, 2.5, 0); for (let i = 0; i < 200; i++) { T.frame(); W.update(); }
+  let paused = { cover: 0, grass: 0 }; const built0 = W.R.grass.stat().built; T.CK.tick = 0.25;
+  for (let f = 1; f <= 240; f++) { T.frame(); T.CK.ledger = true; W.eye(10 + 2 * Math.sin(f / 40), 2.5 + (f > 120 ? 240 - f : f) / 15, 25 * f / 30); for (const n of ['cover', 'grass']) { W.R[n].update(); if (W.R[n].stat().pending != null) paused[n]++; } T.CK.ledger = false; }
+  T.CK.tick = 0; const M = new T.THREE.Matrix4(), inst = c => { const o = []; for (let k = 0; k < c.inst.length; k += 2) { c.inst[k].getMatrixAt(c.inst[k + 1], M); o.push(...M.elements); } return o.join(); };
+  for (const n of ['cover', 'grass']) { let cells = 0, plants = 0, bad = 0, tiers = new Set();
+    for (const k of W.R[n].cellKeys()) { const cx = Math.floor(k / 65536) - 32768, cz = k % 65536 - 32768, a = W.R[n].cellAt(cx, cz); if (a.making) continue; const b = V.R[n].cellAt(cx, cz, a.dTier || 0), A = [...a.parts.values()], Q = [...b.parts.values()];
+      cells++; plants += a.n; tiers.add(a.dTier);
+      if (a.n !== b.n || A.length !== Q.length || inst(a) !== inst(b) || String(a.box) !== String(b.box) || A.some((d, i) => d.n !== Q[i].n || d.smax !== Q[i].smax || ['mats', 'col', 'rand'].some(q => Buffer.compare(raw(d[q]), raw(Q[i][q]))))) bad++; }
+    ok(cells > 50 && plants > 1000 && paused[n] > 20 && bad === 0, '9 ' + n + ': a cell planted over frames is the cell planted at once, to the bit', cells + ' cells, ' + plants + ' plants, ' + tiers.size + ' tiers, ' + paused[n] + ' frames mid-cell, ' + bad + ' different'); }
+  ok(W.R.grass.stat().built - built0 > 50, '9 ...and the field was planted and made finer on the way', (W.R.grass.stat().built - built0) + ' cells');
 }
 if (ROWS) { console.log('rows ' + ROWS.join() + ' alone: ' + fails + ' failed'); process.exit(fails ? 1 : 0); }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
