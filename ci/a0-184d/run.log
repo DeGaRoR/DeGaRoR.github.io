@@ -865,5 +865,31 @@ BATTERY: FAIL — never deliver red.
 ################ s4_m_SIMWORKER-PAGE ################
 start 2026-12-15T23:01:22Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+end 2026-12-15T23:22:57Z rc=1
 
+=== SIMWORKER-PAGE ===
+== cub: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 934 ms (boot fetch 3270 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 278 s (roll-out 35 s, flight 43 s), simw 280 s (roll-out 39 s, flight 32 s); rss 5052 / 6926 MB
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+== cessna: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 738 ms (boot fetch 3487 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 387 s (roll-out 62 s, flight 85 s), simw 350 s (roll-out 64 s, flight 55 s); rss 5205 / 6985 MB
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+GATE SIMWORKER-PAGE: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+SIMWORKER-PAGE FAIL  1294.9 s
+total           1294.9 s
+
+BATTERY: FAIL — never deliver red.
 
