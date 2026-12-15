@@ -3,6 +3,7 @@
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **planes-fuel-before**, started 19:57Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -269,27 +270,30 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 19:57Z a0-183e DONE (claude/ci-results-a0-183e): step 3 only
 - 288999f43: 10 PASS (CANDIDATES, PILOTCANFLY, LOAD, FLEX, HUB, NACELLE, LIGHTWING, RODROW, WATERTANK, BATTPLACE); FRAMES FAIL (1), MISSIONFEAS FAIL (2).
 - Step 4 on master 2d66eb3ff: FRAMES FAIL (1) and MISSIONFEAS FAIL (2), each with the very same rows word for word. Neither red is new in 183.
+## 19:58Z planes-cardopen-before DONE in 11 s (claude/ci-results-planes-cardopen-before): GATE CARDOPEN: FAIL (34), 34 cards opened, but every card is
+  "OPEN <card>: the load door threw: CAGE2 not loaded". That is the probe, not the fuel bug: _cage_design.js:3979 throws when window.CAGE2 (set by
+  _cage_gen.js) is missing, and _cardopen_check.js never requires ./_cage_gen.js (as _save_check.js and test_build.js do). planes-cardopen-after runs the
+  same probe, so it will end the same way; it runs as sent. Not fixed here (no code changes unless asked). The fuel jobs come next.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-cardopen-before |  |
-| 2 | planes-cardopen-after |  |
-| 3 | planes-fuel-before |  |
-| 4 | planes-fuel-after |  |
-| 5 | planes-sheets-1 |  |
-| 6 | reds-n182-6 | 2d66eb3ff |
-| 7 | reds-n182-7 | 2d66eb3ff |
-| 8 | reds-n182-8 | 2d66eb3ff |
-| 9 | reds-n182-9 | 2d66eb3ff |
-| 10 | pl-fcbis-6 |  |
-| 11 | deform-ws189-browser | a7d44154d |
-| 12 | deform-ws189-browser-master | c1d0e0def |
-| 13 | tcap3 |  |
+| 1 | planes-fuel-after |  |
+| 2 | planes-sheets-1 |  |
+| 3 | reds-n182-6 | 2d66eb3ff |
+| 4 | reds-n182-7 | 2d66eb3ff |
+| 5 | reds-n182-8 | 2d66eb3ff |
+| 6 | reds-n182-9 | 2d66eb3ff |
+| 7 | pl-fcbis-6 |  |
+| 8 | deform-ws189-browser | a7d44154d |
+| 9 | deform-ws189-browser-master | c1d0e0def |
+| 10 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-cardopen-after | 19:57 | end | GATE CARDOPEN: FAIL (34), 34 cards opened; every FAIL row: |
+| planes-cardopen-before | 19:57 | end | GATE CARDOPEN: FAIL (34), 34 cards opened; every FAIL row: |
 | pl-fcbis-5 | 19:50 | dropped |  |
 | a0-183m | 19:17 | end | GATE lines:; every PASS and FAIL row, in full (tag: OFFICIAL = 12, 41, 23, 1, 2, these count; BOAT LAB = 114-122, listed only):; official planes red here: |
 | a0-184f | 18:55 | end |  |
