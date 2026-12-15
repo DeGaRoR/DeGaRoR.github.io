@@ -70,7 +70,8 @@ async function page() {
     R.renderBufferDirect = rb; R.renderLists.get = get; return out; };
   const key = q => q.id + '|' + q.material.id + '|' + q.geometry.id + '|' + (q.group ? q.group.start : '');
   const pin = async (id, name) => {
-    PS.set(false); await P.frames(60); const off = (await lists(6)).pop(); PS.set(true); await P.frames(30); const on = await lists(6), last = on[on.length - 1]; const st = Object.assign({}, PS.stats); PS.set(false); await P.frames(10); const back = (await lists(4)).pop();
+    PS.set(false); await P.frames(60); const off = (await lists(6)).pop(); PS.set(true); await P.frames(30); const n0 = PS.stats.lists, on = await lists(6), last = on[on.length - 1], ran = PS.stats.lists - n0; const st = Object.assign({}, PS.stats); PS.set(false); const n1 = PS.stats.lists; await P.frames(10); const back = (await lists(4)).pop();
+    row(id + 'r', ran >= 6 && PS.stats.lists === n1, name + ': the switch really ran - ' + ran + ' lists gathered in 6 frames on, ' + (PS.stats.lists - n1) + ' after it went off');
     const at = new Map(off.map(q => [key(q), q])), now = last.map(q => at.get(key(q))), miss = now.filter(q => !q).length;
     // the page is paused; what still moves (an animal at the edge of the view, a LOD's step) may come or go: those draws are left out of both, and few
     const kn = new Set(last.map(key)), A = off.filter(q => kn.has(key(q))), B = now.filter(Boolean), strays = miss + off.length - A.length, bad = judge(A, B, progOf);

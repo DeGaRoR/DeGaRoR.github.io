@@ -14,9 +14,11 @@
 //
 //   ?progsort=1            on (OFF by default; without it and without set(), nothing of three is wrapped)
 //   PROG_SORT.set(b)       while the page runs (the paired sweeps)
-//   PROG_SORT.stats        of the last list gathered: { draws, held (ordered), before, after (stretches of one program), moved }
+//   PROG_SORT.stats        of the last list gathered: { draws, held (ordered), before, after (stretches of one program), moved }, and
+//                          lists: how many were gathered since the page opened - read it at both ends of a window: an arm in which it
+//                          did not grow measured nothing
 const PROG_SORT = (function () {
-  const S = { on: typeof location !== 'undefined' && /[?&]progsort=1(&|$)/.test(location.search || ''), stats: { draws: 0, held: 0, before: 0, after: 0, moved: 0 } };
+  const S = { on: typeof location !== 'undefined' && /[?&]progsort=1(&|$)/.test(location.search || ''), stats: { lists: 0, draws: 0, held: 0, before: 0, after: 0, moved: 0 } };
   let R = null;
   const seen = new WeakSet(), hooked = new WeakSet(), groups = new Map(), gid = [], count = [], tmp = [];
   // three's own numbers: LessEqualDepth 3, NoBlending 0, NormalBlending 1
@@ -44,7 +46,7 @@ const PROG_SORT = (function () {
       }
       i = j;
     }
-    groups.clear(); T.draws = n; T.held = held; T.before = before; T.after = after; T.moved = moved;
+    groups.clear(); T.lists++; T.draws = n; T.held = held; T.before = before; T.after = after; T.moved = moved;
     return e;
   };
   const progOf = m => R.properties.get(m).currentProgram;
