@@ -314,5 +314,7 @@ if (check(!!B, '6 the base aeroskin (' + BASE + ') loads from git - the old-save
     '7 the panel has the formula row, checked by the draw\'s own parser');
 }
 
-console.log('GATE LIVERYSTROKE: ' + (fails ? 'FAIL' : 'PASS') + ' (' + passes + ' passed, ' + fails + ' failed)');
+// (the verdict line stands alone: run_gates.js matches the whole line, a count after PASS read as a red)
+console.log('livery stroke: ' + passes + ' passed, ' + fails + ' failed');
+console.log('GATE LIVERYSTROKE: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
