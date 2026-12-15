@@ -1,6 +1,6 @@
-2026-12-15T16:15:48Z
-RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master) + light beside it: boatlab-gates-1 (running)
-QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 / 7 fwide4 (replaces fwide3) / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 planes-ws347-tow / 12 planes-matshare-1 / 13 gaugecull-m5 / 14 cabinfar-5 (ref 146a42a80) / 15 cabindraws-5 part 3 / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5   LIGHT, beside: boatlab-gates-1 (running) / engunits-e1-2 smoke / ring-census (ref now 9a82c2cff) / pilot-t42-ws333 / pilot-w11b
+2026-12-15T16:17:36Z
+RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master) + light beside it: engunits-e1-2 smoke (running)
+QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 / 7 fwide4 (replaces fwide3) / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 planes-ws347-tow / 12 planes-matshare-1 / 13 gaugecull-m5 / 14 cabinfar-5 (ref 146a42a80) / 15 cabindraws-5 part 3 / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5   LIGHT, beside: engunits-e1-2 smoke (running) / ring-census (ref 9a82c2cff) / pilot-t42-ws333 / pilot-w11b
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -14,3 +14,4 @@ Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 i
 - pilot-w11: exit 0, the OLD side (tools_old) threw STALE CORE in both passes, NEW side printed. Pushed.
 - a0-drive2: VEHICLE, DRIVE-TRIP, CARS PASS; TOW FAIL (ALTIPORT, same row as master a0-181m). Pushed.
 - pilot-w2why: exit 0, 16 lines, pushed.
+- boatlab-gates-1: b BOATLAB NO VERDICT (prints 'GATE BOATLAB PASS' without colon, 78 ok 0 failed), PARTS FAIL, BUILT PASS, COMMITHYGIENE PASS; m PARTS FAIL; PARTS FAIL rows identical (1672 vs 1695 both). Pushed.
