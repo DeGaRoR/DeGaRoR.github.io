@@ -908,6 +908,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const stripwHost = () => (typeof window !== 'undefined' && window.HOUSE_WORKER && window.HOUSE_WORKER.ok() ? window.HOUSE_WORKER : null);
   // a pavement strip's builder options, as standStrip resolves them (null: not a pavement strip). `data` is numbers only -
   // what the worker is sent; the two closures (heightAt, liftAt) are made from micro / lift on whichever thread builds
+  // BUMP-DETAIL (WS-298): the graphics row's rung (gfx_settings 'bumps': x1 gamer / ultra, x2 current, x4 retro / laptop / phone) widens a bumpy
+  // strip's rows - visual only, the wheels read world.terrainH. 1 without the settings (node rigs, gates: today's rows)
+  const bumpsK = () => { try { const B = typeof window !== 'undefined' && window.GFX && window.GFX.bumps ? window.GFX.bumps() : null; return B && B.k > 0 ? B.k : 1; } catch (e) { return 1; } };
   function stripSpec(a) {
     const LKp = PAV ? pavLookOf(a) : null; if (!PAV || !LKp || !LKp.cls) return null;
     const onPatch = !!(premisesR && premisesR.patchCovers && premisesR.patchCovers(a.x, a.z));
@@ -915,7 +918,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const micro = typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.has(a.id), lift = !!(onPatch && a.premises && premisesR.pavedAt && PAV.liftOver);
     const data = { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, shoulderW: shW, cls: RS.cls, seed: pavSeed(a.id), lift: 0.07, resU: 6, resV: 3,
       sinkD0: onPatch && a.premises && premisesR.pavedAt ? PAV.opaqueDepth(RS.cls, a.wid / 2, RS.recipe, 'strip') : null,
-      refineMin: micro ? STRIP_MICRO.REFINE_MIN : 0, refineMinV: micro ? STRIP_MICRO.REFINE_MIN_V : 0 };
+      refineMin: micro ? STRIP_MICRO.REFINE_MIN * bumpsK() : 0, refineMinV: micro ? STRIP_MICRO.REFINE_MIN_V * bumpsK() : 0 };
     return { LKp, RS, shW, onPatch, micro, lift, data };
   }
   const stripKey = SP => JSON.stringify([SP.data, SP.micro, SP.lift, world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);
@@ -3897,7 +3900,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // program; the water's body term is lit by directLight.color, which carries the shadow, so the darkening is the
     // upwelled light's and scales with the body's own reflectance: faint on the clear sea, plain in a silty harbour)
     if (WSH && WSH.proto && WSH.proto.shadow) water.receiveShadow = true;
-    if (WSH) WSH.watch(water, renderer);   // the perf rig's GPU timer round its draw
+    if (WSH) WSH.watch(water, renderer, 'sea');   // the perf rig's GPU timer round its draw
     // G3790 (PHONE-TESTFLIGHT): the test field has no sea - its ground is AT the sea plane's level everywhere, so the plane
     // is not drawn there (the mesh stays: the frame's water code keeps its one object)
     if (world.flat) water.visible = false;
@@ -3921,7 +3924,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const seaNear = new THREE.Mesh(wtag(seaGeo, 0, true), waterMat);
     seaNear.frustumCulled = false; seaNear.visible = false;
     if (WSH && WSH.proto && WSH.proto.shadow) seaNear.receiveShadow = true;   // (G2832 prototype c)
-    if (WSH) WSH.watch(seaNear, renderer);
+    if (WSH) WSH.watch(seaNear, renderer, 'sea');
     scene.add(seaNear);
     // THE SEA LANE IS MARKED (G396.2; the user: "we need to visualize the
     // limits and the touchdown points"). Buoys on the water: orange every
@@ -3935,23 +3938,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const geoB = new THREE.SphereGeometry(0.9, 20, 14);
       // BUOY-LOOK (the user 4 Nov: they "read as flat plain plastic while real buoys are nicely textured"): one small painted sheet, shared: chalked paint, rust and grime running down, scuffs, and
       // the green-brown weed at the waterline (the sphere rides 0.15 m over the level, so the line sits a little under the equator). White, so each buoy's own colour tints it. Opaque; no new system
-      const buoyMap = (() => {
-        if (typeof document === 'undefined' || !THREE.CanvasTexture) return null;
-        const c = document.createElement('canvas'); c.width = 256; c.height = 128;
-        const g = c.getContext('2d'); let sd = 7;
-        const rnd = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
-        g.fillStyle = '#e4e1da'; g.fillRect(0, 0, 256, 128);
-        for (let i = 0; i < 260; i++) { const v = rnd() > 0.5 ? 255 : 150; g.fillStyle = 'rgba(' + v + ',' + v + ',' + (v - 6) + ',' + (0.03 + 0.08 * rnd()) + ')'; g.beginPath(); g.arc(rnd() * 256, rnd() * 128, 2 + 12 * rnd(), 0, 6.3); g.fill(); }
-        for (let i = 0; i < 70; i++) { const x = rnd() * 256, y = rnd() * 40, l = 18 + 46 * rnd(); g.strokeStyle = (rnd() > 0.5 ? 'rgba(88,52,28,' : 'rgba(46,42,36,') + (0.1 + 0.28 * rnd()) + ')'; g.lineWidth = 0.6 + 1.8 * rnd(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 3, y + l); g.stroke(); }
-        for (let i = 0; i < 46; i++) { g.strokeStyle = 'rgba(38,34,30,' + (0.2 + 0.4 * rnd()) + ')'; g.lineWidth = 0.5 + rnd(); const x = rnd() * 256, y = 8 + rnd() * 60; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 3 + 10 * rnd(), y + (rnd() - 0.5) * 3); g.stroke(); }
-        const line = 71;
-        for (let x = 0; x < 256; x += 1) { const top = line - 3 - 7 * rnd() - 3 * Math.sin(x * 0.11) ; const w = g.createLinearGradient(0, top, 0, top + 12); w.addColorStop(0, 'rgba(58,66,40,0)'); w.addColorStop(1, 'rgba(46,56,34,0.88)'); g.fillStyle = w; g.fillRect(x, top, 1, 12); }
-        g.fillStyle = 'rgba(30,36,26,0.92)'; g.fillRect(0, line + 8, 256, 128 - line - 8);
-        const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace; return t;
-      })();
+      // (WS-190: the sheet is the runway kit's, rwy_kit.js buoySheet - the piers' fenders and float buoys wear it too)
+      const buoyMap = KIT && KIT.buoySheet ? KIT.buoySheet(THREE) : null;
       const matOf = {};
       // BUOY-DESAT (the user 5 Nov: "too saturated for the scene. Desaturate them a bit"): half way to their own grey; the lamps' option keeps the full colour
-      const buoyDull = c => { const g = 0.3 * c.r + 0.5 * c.g + 0.2 * c.b; c.r += (g - c.r) * 0.5; c.g += (g - c.g) * 0.5; c.b += (g - c.b) * 0.5; return c; };
+      const buoyDull = KIT && KIT.buoyDull ? KIT.buoyDull : (c => c);
       const mat = hex => matOf[hex] || (matOf[hex] = new THREE.MeshStandardMaterial({ userData: { progOwner: 'water / buoys / body' }, color: buoyDull(C(hex)), map: buoyMap, emissive: C(hex), emissiveIntensity: 0, roughness: 0.78 }));  // pre-ok: 0 here; seaUpdate drives it x P
       const matP = hex => { const m = mat(hex); if (!buoyMats.includes(m)) buoyMats.push(m); return m; };
       // THE BUOYS POOLED (WS-138 step 1, rwy_kit.js; no look change): a lane's buoys of one colour are ONE merged mesh (its
@@ -4216,7 +4207,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           for (const k of names) mg.setAttribute(k, new THREE.BufferAttribute(out[k], lakeGeos[0].attributes[k].itemSize));
           mg.setIndex(new THREE.BufferAttribute(idx, 1)); mg.computeBoundingSphere();
           const m = new THREE.Mesh(mg, lakeMat); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'lakes'; scene.add(m);
-          if (typeof WATER !== 'undefined' && WATER.watch) WATER.watch(m, renderer);   // G2830: the mirror's WATER SEEN query (and the rig's timer) round the lakes' draws too
+          if (typeof WATER !== 'undefined' && WATER.watch) { WATER.watch(m, renderer, 'lakes'); if (WATER.setLakeMesh) WATER.setLakeMesh(m, lakeQuads); }   // G2830: the mirror's WATER SEEN query (and the rig's timer) round the lakes' draws too
         }
         console.log('island lakes: ' + n + ' surfaces, one quad each in one mesh, the field cuts the edge; ' + seaSkipped + ' on the coast left to the sea, ' + filled + ' filled by the premises');
       }
@@ -9567,6 +9558,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (ATMO_ON && typeof FMIST !== 'undefined' && FMIST.ON) FMIST.update(day, camera.position, world, typeof SOIL_WET !== 'undefined' ? SOIL_WET.at(day) : null);   // FOREST-MIST (?fmist only)
     // THE CLOUDS every frame (C1/C4): the drift, the eye (the probe's and the in-cloud slab's), the shadow's scalars - not gated on the sun's move below
     if (ATMO_ON && typeof CLOUDS !== 'undefined' && CLOUDS.ready) { CLOUDS.S.inShed = false; CLOUDS.update(day, camera, world); }
+    try { if (PAV && PAV.roadLodTick) { const pm = typeof window !== 'undefined' && window.GFX && window.GFX.get ? window.GFX.get().pavlod : 'full', RL = PAV.ROADLOD;
+      PAV.roadLodTick(camera.position, pm === 'coarse' || (pm === 'auto' && isFinite(RL.auto)), pm === 'auto' ? RL.auto * ((STRIPLOD && STRIPLOD.k) || 1) : RL.near); } } catch (e) { PAV.ROADLOD.err = String(e && e.message || e); PAV.ROADLOD.set.forEach(L => { L.g.setIndex(L.fullAttr); L.g.setDrawRange(0, Infinity); }); PAV.ROADLOD.set.clear(); }   // ROAD-FAR-LOD
     try { stripLodApply(camera.position); } catch (e) { if (STRIPLOD) { STRIPLOD.err = String(e && e.message || e); STRIPLOD.meshes.forEach(pm => { const L = pm.userData.stripLod; if (L && pm.geometry !== L.near) pm.geometry = L.near; L.no = true; }); } }   // PAV-FAR-LOD: the far strips' form (gfx 'pavlod'; 'full' touches nothing)
     if (rigCur.manual) return;                                                          // the hand-placed sun: the LIGHT stops following the almanac; the weather does not
     // A clock cut (Codex, NIGHTVISIBILITY) or a P switch (G2620, the pre-exposure) must not fade yesterday's cube under
