@@ -1,2 +1,3 @@
 GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
 GATE WALKSKIP: PASS
+GATE WALKSKIP-SELFTEST: PASS
