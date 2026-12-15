@@ -1,5 +1,43 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T11:47:22Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; echo "side b (gates): cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE,COVERBOOT,FADES,GFX,NOCONES,PREMISES,ROCKMAP,SWAY,TREES,WORLDRAIL,WORLDRENDER,HWCOV,BOOT,GARAGEFIRST,FLIGHTREC,UISMOKE --jobs=1"; (cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE,COVERBOOT,FADES,GFX,NOCONES,PREMISES,ROCKMAP,SWAY,TREES,WORLDRAIL,WORLDRENDER,HWCOV,BOOT,GARAGEFIRST,FLIGHTREC,UISMOKE --jobs=1) 2>&1 | tee $W/ci/a0-181a/b_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
+a0-181a (A0 Assist, URGENT hotfix 181, the Dylan train): two sides, each run ALONE one after the other (20 s with no running node or chrome first; the queue held). built files committed on both sides: --no-build, as given; nothing built or committed.
+side b: 36bf18521 (claude/a0-cand-181, hotfix 181); side m: c1d0e0def9b1 (master, hotfix 180; the JOB's full SHA c1d0e0def379c57e... is not an object - its tail is 06a71cedc's, a paste slip - so the master tip with the same 9-char prefix and the named hotfix 180 is used). On each: cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE,COVERBOOT,FADES,GFX,NOCONES,PREMISES,ROCKMAP,SWAY,TREES,WORLDRAIL,WORLDRENDER,HWCOV,BOOT,GARAGEFIRST,FLIGHTREC,UISMOKE --jobs=1; then FRAMECOST alone --no-build --jobs=1 --verbose (every row: b_framecost.log, m_framecost.log). WORLDRENDER re-run once alone on each side where it is red.
+
+# runs and exits
+side b (gates): cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE,COVERBOOT,FADES,GFX,NOCONES,PREMISES,ROCKMAP,SWAY,TREES,WORLDRAIL,WOR
+=== CMD exit=1 2026-12-15T12:15:03Z
+side m (gates): cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE,COVERBOOT,FADES,GFX,NOCONES,PREMISES,ROCKMAP,SWAY,TREES,WORLDRAIL,WOR
+=== CMD exit=1 2026-12-15T12:39:49Z
+side b (framecost): cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose
+=== CMD exit=1 2026-12-15T12:46:22Z
+side m (framecost): cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose
+=== CMD exit=1 2026-12-15T12:53:06Z
+WORLDRENDER: not red on side b - no re-run
+=== CMD exit=0 2026-12-15T12:53:28Z
+WORLDRENDER: not red on side m - no re-run
+=== CMD exit=0 2026-12-15T12:53:51Z
+=== CMD exit=0 2026-12-15T12:53:51Z
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+
+# the gates by name, b | m (the 17-gate run)
+BOOT           b: PASS 0.1  |  m: PASS 0.0
+BUILT          b: PASS 3.7  |  m: PASS 3.2
+COMMITHYGIENE  b: PASS 1.4  |  m: PASS 0.8
+COVERBOOT      b: PASS 356.2  |  m: PASS 314.0
+FADES          b: PASS 0.7  |  m: PASS 0.6
+FLIGHTREC      b: PASS 2.0  |  m: PASS 1.6
+GARAGEFIRST    b: PASS 0.2  |  m: PASS 0.2
+GFX            b: PASS 0.8  |  m: PASS 1.0
+HWCOV          b: PASS 0.1  |  m: PASS 0.1
+NOCONES        b: PASS 786.2  |  m: PASS 710.2
+PREMISES       b: PASS 107.8  |  m: PASS 104.6
+ROCKMAP        b: FAIL 328.2  |  m: FAIL 298.8
+SWAY           b: PASS 0.2  |  m: PASS 0.2
+TREES          b: PASS 14.6  |  m: PASS 14.5
+UISMOKE        b: FAIL 0.8  |  m: FAIL 0.9
+WORLDRAIL      b: PASS 0.1  |  m: PASS 0.1
+WORLDRENDER    b: PASS 12.4  |  m: PASS 11.4
+
+## side b: every GATE line and FAIL row, verbatim
 GATE FLIGHTREC: PASS
 GATE SWAY: PASS
 GATE UISMOKE: FAIL
@@ -18,7 +56,26 @@ FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms an
 GATE ROCKMAP: FAIL
 GATE NOCONES: PASS
 GATE BUILT: PASS
-=== CMD 2026-12-15T12:15:03Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; echo "side m (gates): cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE,COVERBOOT,FADES,GFX,NOCONES,PREMISES,ROCKMAP,SWAY,TREES,WORLDRAIL,WORLDRENDER,HWCOV,BOOT,GARAGEFIRST,FLIGHTREC,UISMOKE --jobs=1"; (cd /workspace/wt-a0181-m/flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE,COVERBOOT,FADES,GFX,NOCONES,PREMISES,ROCKMAP,SWAY,TREES,WORLDRAIL,WORLDRENDER,HWCOV,BOOT,GARAGEFIRST,FLIGHTREC,UISMOKE --jobs=1) 2>&1 | tee $W/ci/a0-181a/m_gates.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
+FLIGHTREC PASS     2.0 s
+SWAY      PASS     0.2 s
+UISMOKE   FAIL     0.8 s
+BOOT      PASS     0.1 s
+HWCOV     PASS     0.1 s
+WORLDRENDER PASS    12.4 s
+TREES     PASS    14.6 s
+GFX       PASS     0.8 s
+WORLDRAIL PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+FADES     PASS     0.7 s
+COMMITHYGIENE PASS     1.4 s
+PREMISES  PASS   107.8 s
+COVERBOOT PASS   356.2 s
+ROCKMAP   FAIL   328.2 s
+NOCONES   PASS   786.2 s
+BUILT     PASS     3.7 s
+BATTERY: FAIL — never deliver red.
+
+## side m: every GATE line and FAIL row, verbatim
 GATE FLIGHTREC: PASS
 GATE SWAY: PASS
 GATE UISMOKE: FAIL
@@ -37,76 +94,108 @@ FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms an
 GATE ROCKMAP: FAIL
 GATE NOCONES: PASS
 GATE BUILT: PASS
-=== CMD 2026-12-15T12:39:49Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; echo "side b (framecost): cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose"; (cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose) 2>&1 | tee $W/ci/a0-181a/b_framecost.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (18)
-=== CMD 2026-12-15T12:46:22Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; echo "side m (framecost): cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose"; (cd /workspace/wt-a0181-m/flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose) 2>&1 | tee $W/ci/a0-181a/m_framecost.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (18)
-=== CMD 2026-12-15T12:53:06Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; if ! grep -qE '^GATE WORLDRENDER: FAIL' ci/a0-181a/b_gates.log; then echo "WORLDRENDER: not red on side b - no re-run"; e=0; else echo "side b (WORLDRENDER_rerun): WORLDRENDER red on side b - re-run once alone: cd flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER --jobs=1"; (cd flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER --jobs=1) 2>&1 | tee $W/ci/a0-181a/b_WORLDRENDER_rerun.log; e=${PIPESTATUS[0]}; fi; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T12:53:28Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; if ! grep -qE '^GATE WORLDRENDER: FAIL' ci/a0-181a/m_gates.log; then echo "WORLDRENDER: not red on side m - no re-run"; e=0; else echo "side m (WORLDRENDER_rerun): WORLDRENDER red on side m - re-run once alone: cd flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER --jobs=1"; (cd /workspace/wt-a0181-m/flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER --jobs=1) 2>&1 | tee $W/ci/a0-181a/m_WORLDRENDER_rerun.log; e=${PIPESTATUS[0]}; fi; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
+FLIGHTREC PASS     1.6 s
+SWAY      PASS     0.2 s
+UISMOKE   FAIL     0.9 s
+BOOT      PASS     0.0 s
+HWCOV     PASS     0.1 s
+WORLDRENDER PASS    11.4 s
+TREES     PASS    14.5 s
+GFX       PASS     1.0 s
+WORLDRAIL PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+FADES     PASS     0.6 s
+COMMITHYGIENE PASS     0.8 s
+PREMISES  PASS   104.6 s
+COVERBOOT PASS   314.0 s
+ROCKMAP   FAIL   298.8 s
+NOCONES   PASS   710.2 s
+BUILT     PASS     3.2 s
+BATTERY: FAIL — never deliver red.
 
-# parsed table (ID STATUS | first failing line)
-FLIGHTREC PASS
-SWAY PASS
-UISMOKE FAIL (2/2 shards: FAIL FAIL) | MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altip
-BOOT PASS
-HWCOV PASS
-WORLDRENDER PASS
-TREES PASS
-GFX PASS
-WORLDRAIL PASS
-GARAGEFIRST PASS
-FADES PASS
-COMMITHYGIENE PASS
-PREMISES PASS
-COVERBOOT PASS
-ROCKMAP FAIL (2/2 shards: FAIL FAIL) | FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.64 ms (max 6.5), total 2681 ms, instances 55485]
-NOCONES PASS
-BUILT PASS
-FRAMECOST FAIL (2/2 shards: FAIL (18) FAIL (18)) | FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+## FAIL rows by name: on both / b only / m only
+### on both
+### b only
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.64 ms (max 6.5), total 2681 ms, instances 55485]
+### m only
+FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.71 ms (max 7.8), total 2786 ms, instances 55485]
+
+## a gate red on one side only: its last 3 lines before its GATE line (a red check may print without a FAIL prefix)
+
+## WORLDRENDER re-run (once alone, on each side where it is red)
+=== CMD 2026-12-15T12:53:06Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; if ! grep -qE '^GATE WORLDRENDER: FAIL' ci/a0-181a/b_gates.log; then echo "WORLDRENDER: not red on side b - no re-run"; e=0; else echo "side b (WORLDRENDER_rerun): WORLDRENDER red on side b - re-run once alone: cd flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER --jobs=1"; (cd flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER --jobs=1) 2>&1 | tee $W/ci/a0-181a/b_WORLDRENDER_rerun.log; e=${PIPESTATUS[0]}; fi; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
+WORLDRENDER: not red on side b - no re-run
+=== CMD 2026-12-15T12:53:28Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; if ! grep -qE '^GATE WORLDRENDER: FAIL' ci/a0-181a/m_gates.log; then echo "WORLDRENDER: not red on side m - no re-run"; e=0; else echo "side m (WORLDRENDER_rerun): WORLDRENDER red on side m - re-run once alone: cd flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER --jobs=1"; (cd /workspace/wt-a0181-m/flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER --jobs=1) 2>&1 | tee $W/ci/a0-181a/m_WORLDRENDER_rerun.log; e=${PIPESTATUS[0]}; fi; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
+WORLDRENDER: not red on side m - no re-run
+
+## FRAMECOST alone: GATE lines and FAIL rows, b then m
+### b_framecost
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
+FRAMECOST FAIL   370.1 s
 BATTERY: FAIL — never deliver red.
-=== CMD exit=1 2026-12-15T12:15:03Z
+### m_framecost
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
+FRAMECOST FAIL   381.0 s
 BATTERY: FAIL — never deliver red.
-=== CMD exit=1 2026-12-15T12:39:49Z
-BATTERY: FAIL — never deliver red.
-=== CMD exit=1 2026-12-15T12:46:22Z
-BATTERY: FAIL — never deliver red.
-=== CMD exit=1 2026-12-15T12:53:06Z
-=== CMD exit=0 2026-12-15T12:53:28Z
+
+## FRAMECOST: every row that differs b against m (< b, > m; the whole rows are in b_framecost.log / m_framecost.log)
+<   ok   cub: the page booted, rolled out and rendered its views  (garage 231.4 s, roll-out 49.3 s, total 357.6 s wall; 559 programs; page errors 290)
+>   ok   cub: the page booted, rolled out and rendered its views  (garage 250.9 s, roll-out 46.7 s, total 364.6 s wall; 559 programs; page errors 290)
+<   ok   cessna: the page booted, rolled out and rendered its views  (garage 255.1 s, roll-out 84.9 s, total 369.6 s wall; 569 programs; page errors 232)
+>   ok   cessna: the page booted, rolled out and rendered its views  (garage 280.6 s, roll-out 77.0 s, total 380.5 s wall; 569 programs; page errors 232)
+
+## FRAMECOST: the counter rows (build, view, counter: baseline now verdict) that differ b against m (< b, > m)
+< cub boot boot/garage:ring/world.grHeight 596577 809612 ALLOW
+< cub boot boot/garage:ring/world.terrainH 948144 1477082 ALLOW
+> cub boot boot/garage:ring/world.grHeight 596577 809609 ALLOW
+> cub boot boot/garage:ring/world.terrainH 948144 1477078 ALLOW
+< cub boot boot/garage:scripts/world.grHeight 41574 2712 down
+> cub boot boot/garage:scripts/world.grHeight 41574 2710 down
+< cub boot boot/rollout:click/world.grHeight 2625 2215 down
+< cub boot boot/rollout:click/world.terrainH 5743 5458 down
+> cub boot boot/rollout:click/world.grHeight 2625 2213 down
+> cub boot boot/rollout:click/world.terrainH 5743 5454 down
+< cessna boot boot/garage:scripts/world.grHeight 41574 2712 down
+> cessna boot boot/garage:scripts/world.grHeight 41574 2710 down
+< cessna boot boot/rollout:click/world.grHeight 2643 2224 down
+< cessna boot boot/rollout:click/world.terrainH 5811 5528 down
+> cessna boot boot/rollout:click/world.grHeight 2643 2220 down
+> cessna boot boot/rollout:click/world.terrainH 5811 5524 down
+
+FINISHED
