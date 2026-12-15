@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:27:45Z)
+# WORKER-3 status (2026-12-15T15:28:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -498,6 +498,8 @@ QUEUE PLACES (WORKER-3, 15:24Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3
 QUEUE PLACES (WORKER-3, 15:26Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1 / 5 fwide2 / 6 rev40-b
 [15:27Z] * World · map reds: rev40-b is withdrawn. It never started here, and nothing will be pushed to claude/ci-results-rev40-b from this worker.
 QUEUE PLACES (WORKER-3, 15:27Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1 / 5 fwide2
+[15:28Z] * World · rocks & ground: fwide2 is withdrawn. It never started here; nothing was run or pushed for it. pavemin1 (17ff2855e) stays, now 3rd.
+QUEUE PLACES (WORKER-3, 15:28Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1
 
 ## Running now
 a0-181r
@@ -520,8 +522,7 @@ a0-181r
 15. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
 16. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
 17. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
-18. fwide2 - claude/field-wide-2 (8590941bb)
-19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+18. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
