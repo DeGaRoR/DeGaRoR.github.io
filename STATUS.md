@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T10:42:34Z)
+# WORKER-3 status (2026-12-15T11:07:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -451,9 +451,17 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [09:20Z] * Planes: planes-ws332-r1-b3 (2eace5179, claude/planes-ws332-r1) and planes-ws332-r1-m3 (6f02cc384 as you named it; note claude/cert-bundle-wip has moved on to b5f499ef8, 6f02cc384 is its ancestor and the base of 2eace5179) QUEUED behind pilot-t42c-bB (running, up to ~10:56Z). DROPPED: CERT - not a gate id on either ref (nor on b5f499ef8); 57 ids run, your command otherwise exactly, batches of 6 with a push after each; the drop is in meta.txt, NOTE_dropped.txt and (at the end) summary.txt. Two sides of 57 gates at --jobs=2 will take several hours; b3 runs first.
 [10:01Z] * Perf Lead: pl-fcbis-3 QUEUED NEXT (Perf Lead ahead of the other lanes; it waits only for pilot-t42c-bB, running, limit ~10:56Z). All four refs local (bab27dd1d, 13c50e49a, 35400e5c6, 83652d1d2), FRAMECOST an id on each; each alone after 20 s with no node/chrome, each in its own worktree, your command exactly, nothing committed, a push after each ref on claude/ci-results-pl-fcbis-3. summary.txt as in pl-fcbis-2: per ref the GATE line, then cub and cessna MEASURED values (baseline and mark in brackets), NO SUCH ROW / NO VERDICT where missing. ~6 min a ref.
 [10:42Z] * Pilot: pilot-t42c-bB PUSHED 10:42:14Z (claude/ci-results-pilot-t42c-bB: summary.txt with the run_gates table, gate_<ID>.log per gate, gates.log). c81cd7015, build then your command exactly; finished inside the 150 min limit (wall 8159 s = 136 min), no cuts. Verdicts: DESTTO PASS (3/3 shards). TOUR FAIL (shards FAIL 2, FAIL 3, FAIL 1, PASS). ALTIPORT FAIL (FAIL 2, FAIL 1, FAIL 4, PASS). UNIFY FAIL (all 4 shards). MISSIONFEAS FAIL (2). FAIL rows in summary.txt: TOUR 5 (Cub / C172 / float Cessna 'the game's flight', w2>HOME roll began 513.5 / 667.3 m in, C172 not turned round on the one-way strip); UNIFY STRIP/TAIL rows for HOME>tw_ski landing on tw_ski [normal] when asked short; ALTIPORT 2-4 (Cub and metal Cessna finals begun low at tw_ski, 821.2 / 852.8 m MSL vs >= 946; the metal Cessna broke up off tw_ski's box); MISSIONFEAS 3d (TAXI-HOME: the last flight does not taxi in, stops 904.3 m from the stand). The master side is WORKER-2's pilot-t42c-mB. Queue: pl-fcbis-3 started 10:42:18Z.
+[11:10Z] * Perf Lead: pl-fcbis-3 PUSHED 11:07:08Z (claude/ci-results-pl-fcbis-3). The four refs are one line: bab27dd1d < 13c50e49a < 35400e5c6 < 83652d1d2 < d56dcfafc (pl-fcbis-2's ref 1). MEASURED (baseline in brackets):
+  ref            GATE       cub ff.draws / land.draws / land.bufferData / land.gl / taxi.tris      cessna ff.draws / land.draws / land.bufferData / land.gl / taxi.tris
+  bab27dd1d      FAIL (13)  4180 / 12540 / 0 / 61645 / 21891757                                     4840 / 14520 / NO SUCH ROW / 70351 / 22016150
+  13c50e49a      FAIL (24)  4180 / 12540 / 0 / 61645 / 21891757                                     4840 / 14520 / NO SUCH ROW / 70351 / 22016098
+  35400e5c6      FAIL (18)  4180 / 12540 / 0 / 61645 / 21686591                                     4840 / 14520 / NO SUCH ROW / 70351 / 21811436
+  83652d1d2      FAIL (18)  4180 / 12540 / 0 / 61645 / 21686591                                     4840 / 14520 / NO SUCH ROW / 70351 / 21811436
+  (d56dcfafc     FAIL (20)  4180 / 12933 / 196608 / 65263 / 26453763                                4840 / 14913 / 196608 / 73969 / 26578955)
+ Baselines: cub 4098 / 12304 / 83912 / 61478 / 21913010; cessna 4726 / 14178 / 0 / 69641 / 22040785. READING: firstFrame draws.total is already 4180 / 4840 at bab27dd1d (8 Dec), so that rise is older than this range. The landing rows (draws.total +393 / +393, gl.calls +3618 / +3618, bufferData 0 -> 196608) and taxi tris.main (+4.77 M) all move between 83652d1d2 (9 Dec 02:19) and d56dcfafc (10 Dec 01:04): 234 commits, 22 on the first-parent line. The cessna landing/bytes.bufferData row is absent on all four refs (its baseline is 0; the gate seems to list no row when baseline and measure are both 0). Taxi tris.main drops ~205 k between 13c50e49a and 35400e5c6 (density-1). Queue: planes-ws332-r1-b3 started 11:07:10Z.
 
 ## Running now
-pl-fcbis-3
+planes-ws332-r1-b3
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -469,9 +477,8 @@ pl-fcbis-3
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
-15. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
-16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
+15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -642,6 +649,7 @@ pl-fcbis-3
 | fwide1 | 800649e02 | claude/ci-results-fwide1 |
 | treehit-m1 | c1d0e0def | claude/ci-results-treehit-m1 |
 | pilot-t42c-bB | c81cd7015 | claude/ci-results-pilot-t42c-bB |
+| pl-fcbis-3 | bab27dd1d | claude/ci-results-pl-fcbis-3 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
