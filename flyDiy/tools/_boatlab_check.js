@@ -124,6 +124,7 @@ function cards() {
     ok(bow > 0.1 && roll < 6, c + ': B3 deck ' + bow.toFixed(2) + ' m over the water, roll ' + roll.toFixed(1) + ' deg');
     ok(!wet, c + ': B3 the propellers stay dry');
   }
-  console.log((fail ? 'GATE BOATLAB: FAIL' : 'GATE BOATLAB: PASS') + ' (' + pass + ' ok, ' + fail + ' failed)');
+  console.log('BOATLAB: ' + pass + ' ok, ' + fail + ' failed');
+  console.log(fail ? 'GATE BOATLAB: FAIL' : 'GATE BOATLAB: PASS');
   process.exit(fail ? 1 : 0);
 }
