@@ -55,7 +55,7 @@ const M=t=>(t/1e6).toFixed(2);
 // nearest distance, lies under that slope in every column it spans (conservative: patches only partly hidden count as seen)
 const NC=1440,DS=[];for(let d=60;d<70000;d*=1.02)DS.push(d);
 const horizon=E=>{const R=[];for(let c=0;c<NC;c++){const a=c/NC*2*Math.PI,ca=Math.cos(a),sa=Math.sin(a),r=new Float64Array(DS.length);let m=-1e9;for(let k=0;k<DS.length;k++){const x=E[0]+ca*DS[k],z=E[2]+sa*DS[k];
-  if(x>FH.bounds.x0&&x<FH.bounds.x0+FH.side&&z>FH.bounds.z0&&z<FH.bounds.z0+FH.side){const v=(I.terrainH(x,z)-E[1])/DS[k];if(v>m)m=v;}r[k]=m;}R.push(r);}return R;};
+  if(x>FH.bounds.x0&&x<FH.bounds.x0+FH.side&&z>FH.bounds.z0&&z<FH.bounds.z0+FH.side){const v=(W.terrainH(x,z)-E[1])/DS[k];if(v>m)m=v;}r[k]=m;}R.push(r);}return R;};
 const hidden=(R,E,n)=>{const[x,z,s]=box(n),dx=Math.max(x-E[0],0,E[0]-x-s),dz=Math.max(z-E[2],0,E[2]-z-s),d0=Math.hypot(dx,dz);if(d0<200)return false;
   const d1=Math.hypot(Math.max(Math.abs(x-E[0]),Math.abs(x+s-E[0])),Math.max(Math.abs(z-E[2]),Math.abs(z+s-E[2]))),dy=n.hi-E[1],sl=dy>0?dy/d0:dy/d1;
   let k=Math.floor(Math.log(d0/60)/Math.log(1.02))-1;if(k<0)return false;k=Math.min(k,DS.length-1);
