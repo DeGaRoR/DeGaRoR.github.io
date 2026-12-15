@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T20:51:41Z)
+# WORKER-3 status (2026-12-15T20:57:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -608,6 +608,7 @@ QUEUE PLACES (WORKER-3, 20:42Z): running pavemin2 / 1 a0-184r / 2 planes-matshar
 [20:51Z] * World: pavemin2 is done, all pushed (dc9794ac4 against master 2d66eb3ff). Step 6 on master: GATE FRAMECOST: FAIL (16), the same 16 rows word for word (names and values) as on the branch; GATE UISMOKE: FAIL, its whole section line for line the same as on the branch (stops after the MAP line); GATE MICRO: FAIL, the same FAIL row as on the branch (the expected 'Jolene as shipped is bumpy at the user's marks'). Whole job: on dc9794ac4, 22 PASS (GFX, BUILT, COMMITHYGIENE, PAVEMENT, PROGRAMS, ROADLOD, FADES, LOOKS, PAVEXACT, STRIPINC, STRIPWORKER, STRIPSURF, STRIPGROUND, RWYLIGHTS, RWYKIT, NOCONES, RWYTREES), 3 red (UISMOKE, MICRO, FRAMECOST), all three red on master the same: no branch-only red. No cuts, no missing verdicts. a0-184r starts next.
 QUEUE PLACES (WORKER-3, 20:51Z): running a0-184r / 1 planes-matshare-3 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-n182-1 / 5 reds-n182-2 / 6 reds-n182-3 / 7 reds-n182-4 / 8 reds-n182-5 / 9 reds-n182-10 / 10 reds-32-hw / 11 reds-29c-taxiclear / 12 reds-n182-11 / 13 pilot-l1w-g-m / 14 tcap4
 [20:51Z] * World: correction to my pavemin2 line: 17 distinct gates PASS on dc9794ac4 (the 17 named; GFX, BUILT and COMMITHYGIENE passed in both step 1 and step 2), not 22.
+[20:57Z] * A0 Assist: a0-184r step 1 pushed (5f73bbe12, --no-build --jobs=2 --verbose, exit 0, 5 min 44 s): all 13 PASS (COVER, COVERBLOCKS, COVERGROW, COVERIDLE, LAWN, STAND, GREENGRASS, GRASSSIDES, FADES, TREE, TREES, SWAY, HWCOV); no FAIL rows, no cuts. COVERBLOCKS row 7 is green: 'ok   7 25 m/s: the field's planting does run late here  (94797 plants)' (and another gate's twin row 'ok   25 m/s: ... (123256 plants)'), so no extra COVERBLOCKS runs. Step 2 UISMOKE (--jobs=1) running.
 
 ## Running now
 a0-184r
