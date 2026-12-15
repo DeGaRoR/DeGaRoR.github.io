@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 19:17Z
+# WORKER-2 status, 2026-12-15 19:49Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -260,21 +260,26 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - OPENORDER --rows 12,114,41,118,23,121,1,119,2,117 on a7ac8b81e: GATE OPENORDER: FAIL (1), the one red on 121 Boat lab: Four bare engines (after B-ITES / Piper Cub: spec 4, errors 1 "prop: through the wing (1 of 288 points)" | absent, drawn 2 differ: engines.y +0.072 m). It holds nothing.
 - All five official planes PASS: 12 DC-3-alike, 41 Super Petrel LS, 23 B-ITES, 1 Piper Cub, 2 Jodel D112. Boat lab 114, 118, 119, 117 PASS. No master step (none of the five red).
 - a0-183e step 3 re-run started 19:17:48.
+## 19:52Z a0-183e step 3 pushed; * Planes: two cardopen jobs ahead of the fuel jobs
+- a0-183e step 3 (288999f43): 10 PASS; FRAMES FAIL (1) (IDENTITY arch:Chinook-alike pilPaxA.band ...) and MISSIONFEAS FAIL (2) (3d TAXI-HOME rows). Step 4 on master 2d66eb3ff: FRAMES FAIL (1), the same row word for word (not new in 183); MISSIONFEAS on master running.
+- planes-cardopen-before (32f264999) and planes-cardopen-after (99c58d841): _cardopen_check.js --json=cards.json, no build, one at a time; partial push every 3 min, then the whole log + cards.json. The probe was read: it opens the cards, lets them stand, writes cards.json. They go before planes-fuel-before / -after, inside planes-sheets-1's place; nobody else moves.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-fuel-before |  |
-| 2 | planes-fuel-after |  |
-| 3 | planes-sheets-1 |  |
-| 4 | reds-n182-6 | 2d66eb3ff |
-| 5 | reds-n182-7 | 2d66eb3ff |
-| 6 | reds-n182-8 | 2d66eb3ff |
-| 7 | reds-n182-9 | 2d66eb3ff |
-| 8 | pl-fcbis-5 |  |
-| 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | tcap3 |  |
+| 1 | planes-cardopen-before |  |
+| 2 | planes-cardopen-after |  |
+| 3 | planes-fuel-before |  |
+| 4 | planes-fuel-after |  |
+| 5 | planes-sheets-1 |  |
+| 6 | reds-n182-6 | 2d66eb3ff |
+| 7 | reds-n182-7 | 2d66eb3ff |
+| 8 | reds-n182-8 | 2d66eb3ff |
+| 9 | reds-n182-9 | 2d66eb3ff |
+| 10 | pl-fcbis-5 |  |
+| 11 | deform-ws189-browser | a7d44154d |
+| 12 | deform-ws189-browser-master | c1d0e0def |
+| 13 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
