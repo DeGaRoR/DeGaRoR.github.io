@@ -84,7 +84,8 @@ GATE CITYHOST: PASS
 GATE WORLDRENDER: PASS
 
 == node tools/_flightrec_check.js
-  (not run yet)
+##### node tools/_flightrec_check.js exit 0 (17:43:46)
+GATE FLIGHTREC: PASS
 
 == node tools/_program_check.js
   (not run yet)
