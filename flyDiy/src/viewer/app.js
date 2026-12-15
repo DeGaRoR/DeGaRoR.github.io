@@ -10716,11 +10716,13 @@
     gearHandSeen = h;
   }
   // SKIS: THE WHEEL-SKIS' KEY UNDER THE AUTOPILOT - the same rule as the gear's: a press flips them from where they are
-  let skiHandSeen = null;
+  // (WS-247 reopened: 'not read yet' is undefined, not null - the selector itself starts null (the surface's rule), and the
+  // first press, null -> 1, was taken for the first reading and lost: under the autopilot the key's first DOWN did nothing)
+  let skiHandSeen;
   function skiKeyUnderAP() {
-    if (manual || !INP || typeof INP.ski !== 'function' || !sim.ctl || !('ski' in sim.ctl)) { skiHandSeen = null; return; }
+    if (manual || !INP || typeof INP.ski !== 'function' || !sim.ctl || !('ski' in sim.ctl)) { skiHandSeen = undefined; return; }
     const h = INP.ski();
-    if (skiHandSeen !== null && h !== skiHandSeen) sim.ctl.ski = h === null ? null : h;
+    if (skiHandSeen !== undefined && h !== skiHandSeen) sim.ctl.ski = h === null ? null : h;
     skiHandSeen = h;
   }
   // WATER TANKS: THE DUMP KEY WHOEVER FLIES. The valve is the pilot's whatever the autopilot does with the stick (a
