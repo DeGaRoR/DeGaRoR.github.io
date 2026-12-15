@@ -354,9 +354,11 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       const full = F.CR.gaps(); F.CR.set({ budgetMs: 0 }); F.camera.position.x += 40; F.CR.update(); const gone = F.CR.gaps();
       F.CR.set({ budgetMs: 1e9, blockBudget: 0 }); F.CR.update(); const wait = F.CR.gaps(); F.CR.set({ blockBudget: 1e9 }); run(); const back = F.CR.gaps();
       F.camera.position.x += 400; F.CR.set({ budgetMs: 0 }); F.CR.update(); const far = F.CR.gaps();
+      // (all the above takes less than the event's second: the far case held for a good one)
+      { const t1 = Date.now(), n0 = ev.length; while (Date.now() - t1 < 2300) F.CR.update(); ev.held = ev.length - n0; }
       ok(full.c > 20 && full.m === 0 && full.l === 0 && full.d === null && gone.m > 0 && gone.m < gone.c && gone.d > 10 && wait.m === 0 && wait.l > 0 && back.m === 0 && back.l === 0 && far.m === far.c && far.d < 20,
         'GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump', [full, gone, wait, back, far].map(g => g.c + '/' + g.m + '/' + g.l + ' at ' + g.d).join(', '));
-      ok(ev.length >= 1 && ev.length <= 8 && ['c', 'm', 'l', 'd', 'v', 'h', 'k', 'w', 'r'].every(k => k in ev[0]), "GRASS-GAPS: the flight log's 'grass' event, at most one a second", ev.length + ' events, ' + JSON.stringify(ev[0])); }
+      ok(ev.held >= 1 && ev.held <= 3 && ['c', 'm', 'l', 'd', 'v', 'h', 'k', 'w', 'r'].every(k => k in ev[0]), "GRASS-GAPS: the flight log's 'grass' event, at most one a second", ev.held + ' in 2.3 s, ' + JSON.stringify(ev[ev.length - 1])); }
     ok(md === 0.1 && bad.length === 0 && /sparse: S\.fieldSparse/.test(gs), '8o GRASS-TRIO: the menu ships it on every rung with tufts, the distance untouched, the far row not on top of it; \'fine\' is the carpet as before', 'menu default ' + md + '; rungs wrong: ' + (bad.join(', ') || 'none'));
   } catch (e) { ok(false, '8o GRASS-TRIO runs', (e && e.message || String(e)).slice(0, 200)); } }
 { let Fd;
