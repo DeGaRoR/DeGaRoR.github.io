@@ -8,7 +8,7 @@
 // (P.engUnits is never written in E0), the cowl layer's engineFaces runs through them, the engine layer counts the
 // engines from them, and the tree shows one part per unit, named by its kind.
 //
-//   node tools/_engunits_check.js [--verbose] [--no-ab] [--base=<git ref>]  -> "GATE ENGUNITS: PASS|FAIL"
+//   node tools/_engunits_check.js [--verbose] [--no-ab] [--jobs=N] [--base=<git ref>]  -> "GATE ENGUNITS: PASS|FAIL"
 //
 //   1 THE MAPPING: engMount 0-8 and their row variants give the expected units, named by the user's kinds
 //   2 THE COUNT: the engines the list stands for = the old table's, except the two it had wrong (the tandem 2, the
@@ -29,6 +29,20 @@ const T = __dirname, ROOT = path.join(T, '..'), REPO = path.join(ROOT, '..');
 const VERBOSE = process.argv.includes('--verbose'), NO_AB = process.argv.includes('--no-ab');
 const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0def').slice(7);
 const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_cage_parts.js'];
+// --worker: one card through the load chain (stdin {raw|file, ov}), its spec hash and errors on stdout - the A/B's pool
+if (process.argv.includes('--worker')) {
+  const job = JSON.parse(fs.readFileSync(0, 'utf8'));
+  if (job.ov) process.env.FLYDIY_LAYER_OVERRIDE = job.ov; else delete process.env.FLYDIY_LAYER_OVERRIDE;
+  let out;
+  try {
+    const r = require(path.join(T, '_load_build.js')).gameSpecFull(job.raw || JSON.parse(fs.readFileSync(path.join(ROOT, job.file), 'utf8')));
+    out = { h: crypto.createHash('sha1').update(JSON.stringify(r.spec)).digest('hex'), errors: r.errors || [],
+            carried: !!(r.spec && r.spec.cage && r.spec.cage.engUnits != null) };
+  } catch (e) { out = { err: String(e.message || e).slice(0, 200) }; }
+  process.stdout.write('\u0001' + JSON.stringify(out));
+  process.exit(0);
+}
+const JOBS = Math.max(1, +((process.argv.find(a => a.startsWith('--jobs=')) || '').slice(7)) || 2);
 let fails = 0;
 const check = (ok, line, why) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line + (!ok && why ? '  <- ' + why : '')); return ok; };
 
@@ -127,6 +141,7 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
 }
 
 // ---- 5 the official cards, A/B ------------------------------------------------------------------------------------
+(async () => {
 if (NO_AB) console.log('SKIP 5 the official cards A/B (--no-ab)');
 else {
   const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes;
@@ -157,23 +172,30 @@ else {
     catch (e) { baseOk = false; }
   }
   if (check(baseOk, '5 the base layers (' + BASE + ': ' + E0_LAYERS.join(', ') + ') load from git', 'git show failed')) {
-    const LB = require(path.join(T, '_load_build.js'));
-    const run = (c, ov) => {
-      const prev = process.env.FLYDIY_LAYER_OVERRIDE;
-      if (ov) process.env.FLYDIY_LAYER_OVERRIDE = ov; else delete process.env.FLYDIY_LAYER_OVERRIDE;
-      try {
-        const r = LB.gameSpecFull(c.raw || JSON.parse(fs.readFileSync(path.join(ROOT, c.file), 'utf8')));
-        return { h: crypto.createHash('sha1').update(JSON.stringify(r.spec)).digest('hex'), spec: r.spec, errors: r.errors || [] };
-      } catch (e) { return { err: String(e.message || e).slice(0, 200) }; }
-      finally { if (prev == null) delete process.env.FLYDIY_LAYER_OVERRIDE; else process.env.FLYDIY_LAYER_OVERRIDE = prev; }
-    };
-    const t0 = Date.now(), diff = [], errd = [], broke = [], carried = [];
+    // (a POOL of --jobs workers, default 2 - the CPU token's count: each card's two sides are two jobs; the chain's own
+    // cache keys on the layers read, so a second run with nothing changed answers from it)
+    const { spawn } = require('child_process');
+    const work = job => new Promise(res => {
+      const ch = spawn(process.execPath, [__filename, '--worker'], { cwd: ROOT, stdio: ['pipe', 'pipe', 'pipe'] });
+      let o = '';
+      ch.stdout.on('data', d => { o += d; });
+      ch.on('close', () => { try { res(JSON.parse(o.slice(o.indexOf('\u0001') + 1))); } catch (e) { res({ err: 'worker: ' + o.slice(-200) }); } });
+      ch.stdin.end(JSON.stringify(job));
+    });
+    const all = cards.concat(LAYOUTS), jobs = [];
+    for (const c of all) for (const ov of [null, dir]) jobs.push({ c, job: { raw: c.raw, file: c.file, ov } });
+    const t0 = Date.now(), res = new Array(jobs.length);
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(JOBS, jobs.length) }, async () => {
+      while (next < jobs.length) { const i = next++; res[i] = await work(jobs[i].job); }
+    }));
+    const diff = [], errd = [], broke = [], carried = [];
     const FIXED = /no fin to stand on|no wing to sit on|the over-the-wing mount needs|not drawn/;
-    for (const c of cards.concat(LAYOUTS)) {
-      const A = run(c, null), B = run(c, dir);
+    for (let i = 0; i < all.length; i++) {
+      const c = all[i], A = res[2 * i], B = res[2 * i + 1];
       if (A.err || B.err) { broke.push(c.label + ': ' + (A.err || B.err)); continue; }
       if (A.h !== B.h) diff.push(c.label);
-      if (A.spec && A.spec.cage && A.spec.cage.engUnits != null) carried.push(c.label);
+      if (A.carried) carried.push(c.label);
       const ea = A.errors.join('\n'), eb = B.errors.join('\n');
       if (ea !== eb && !(A.errors.filter(e => !FIXED.test(e)).join('\n') === B.errors.filter(e => !FIXED.test(e)).join('\n'))) errd.push(c.label);
       if (VERBOSE) console.log('     ' + c.label + ': ' + A.h.slice(0, 10) + (A.h === B.h ? ' = ' : ' != ') + B.h.slice(0, 10) + (ea !== eb ? '  (errors: ' + A.errors.join(' | ') + ' / base ' + B.errors.join(' | ') + ')' : ''));
@@ -190,3 +212,4 @@ else {
 
 console.log(fails ? '\nGATE ENGUNITS: FAIL (' + fails + ')' : '\nGATE ENGUNITS: PASS');
 process.exit(fails ? 1 : 0);
+})().catch(e => { console.log('FAIL the gate threw: ' + (e && e.stack || e)); console.log('\nGATE ENGUNITS: FAIL (thrown)'); process.exit(1); });
