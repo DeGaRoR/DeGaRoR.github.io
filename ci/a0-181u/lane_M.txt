@@ -2,3 +2,5 @@ SIDE m: ROUTE 1/3 (red or no verdict on b) start 15:50:16
 SHARD side m ROUTE 1/3: exit 1, 992 s, mem 4096 | GATE ROUTE: FAIL
 SIDE m: ROUTE 2/3 (red or no verdict on b) start 16:06:51
 SHARD side m ROUTE 2/3: exit 1, 696 s, mem 4096 | GATE ROUTE: FAIL
+SIDE m: DESTTO 1/3 (red or no verdict on b) start 16:18:30
+SHARD side m DESTTO 1/3: exit 137, 1 s, mem 4096 OOM | 

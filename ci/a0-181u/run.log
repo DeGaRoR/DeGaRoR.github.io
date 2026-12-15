@@ -5,3 +5,4 @@ LANE B (DESTTO) start 15:16:48, after one of a0-181t's lanes ended
 === CMD exit=137 2026-12-15T15:50:15Z
 === CMD 2026-12-15T15:50:15Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv2.sh
 DRIVER v2 15:50:16: side m only for a shard red on b, in a third lane (A0 Assist)
+/tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv2.sh: line 13: 14680 Killed                  ( cd $T/flyDiy && node --max-old-space-size=4096 tools/$F --shard=$3/3 ) > $f 2>&1
