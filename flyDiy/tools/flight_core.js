@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: fea845d34e974ca7
+// body-sha256: abecaf69e1a39ee6
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -29035,32 +29035,72 @@ function placeAtStand(sim, a, st) {
 // moves it vertically so the lowest contact (node minus radius, over the ground at its own x, z) is 1 cm
 // clear - the clearance sim.reset() leaves on the design floor. The GAME's placement step (app.js
 // applyRoute); the gates' spawn datums are untouched. Returns the vertical shift (m).
-function seatOnGround(sim, groundH, refs) {
+function seatOnGround(sim, groundH, refs, opt) {
   if (typeof groundH !== 'function') return 0;
   const P = sim.p, R = sim.r;
   const clr = i => P[i * 3 + 1] - (R[i] || 0) - groundH(P[i * 3], P[i * 3 + 2]);
   const M = refs && refs.mains, tw = refs && refs.tw;
   if (M && M.length && tw != null && tw >= 0) {
-    for (let it = 0; it < 3; it++) {           // the ground under the wheel moves as it swings: three passes
-      let ax = 0, ay = 0, az = 0, cM = 0;
-      for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; cM += clr(i); }
-      ax /= M.length; ay /= M.length; az /= M.length; cM /= M.length;
-      // G3800: a twin boom's two tail contacts stand for one at their middle (the pitch about the mains, no roll)
-      const t2 = refs.tw2 != null && refs.tw2 >= 0 ? refs.tw2 : tw;
-      let ux = 0.5 * (P[tw * 3] + P[t2 * 3]) - ax, uz = 0.5 * (P[tw * 3 + 2] + P[t2 * 3 + 2]) - az;
-      const L = Math.hypot(ux, uz);
-      if (L < 0.2) break;
-      ux /= L; uz /= L;
-      const hT = 0.5 * (P[tw * 3 + 1] + P[t2 * 3 + 1]) - ay, Rr = Math.hypot(L, hT), want = hT - (0.5 * (clr(tw) + clr(t2)) - cM);
-      if (Math.abs(want) >= Rr) break;
-      const th = Math.asin(want / Rr) - Math.atan2(hT, L);
-      if (!(Math.abs(th) < 0.35) || Math.abs(th) < 1e-5) break;   // 20 deg: past that it is not a stand
-      const cs = CORE_MATH.cos(th), sn = CORE_MATH.sin(th);
-      for (let i = 0; i < sim.n; i++) {
-        const s = (P[i * 3] - ax) * ux + (P[i * 3 + 2] - az) * uz, h = P[i * 3 + 1] - ay;
-        const s2 = s * cs - h * sn, h2 = s * sn + h * cs;
-        P[i * 3] += (s2 - s) * ux; P[i * 3 + 2] += (s2 - s) * uz; P[i * 3 + 1] = ay + h2;
+    const pitchPass = () => {
+      for (let it = 0; it < 3; it++) {           // the ground under the wheel moves as it swings: three passes
+        let ax = 0, ay = 0, az = 0, cM = 0;
+        for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; cM += clr(i); }
+        ax /= M.length; ay /= M.length; az /= M.length; cM /= M.length;
+        // G3800: a twin boom's two tail contacts stand for one at their middle (the pitch about the mains, no roll)
+        const t2 = refs.tw2 != null && refs.tw2 >= 0 ? refs.tw2 : tw;
+        let ux = 0.5 * (P[tw * 3] + P[t2 * 3]) - ax, uz = 0.5 * (P[tw * 3 + 2] + P[t2 * 3 + 2]) - az;
+        const L = Math.hypot(ux, uz);
+        if (L < 0.2) break;
+        ux /= L; uz /= L;
+        const hT = 0.5 * (P[tw * 3 + 1] + P[t2 * 3 + 1]) - ay, Rr = Math.hypot(L, hT), want = hT - (0.5 * (clr(tw) + clr(t2)) - cM);
+        if (Math.abs(want) >= Rr) break;
+        const th = Math.asin(want / Rr) - Math.atan2(hT, L);
+        if (!(Math.abs(th) < 0.35) || Math.abs(th) < 1e-5) break;   // 20 deg: past that it is not a stand
+        const cs = CORE_MATH.cos(th), sn = CORE_MATH.sin(th);
+        for (let i = 0; i < sim.n; i++) {
+          const s = (P[i * 3] - ax) * ux + (P[i * 3 + 2] - az) * uz, h = P[i * 3 + 1] - ay;
+          const s2 = s * cs - h * sn, h2 = s * sn + h * cs;
+          P[i * 3] += (s2 - s) * ux; P[i * 3 + 2] += (s2 - s) * uz; P[i * 3 + 1] = ay + h2;
+        }
       }
+    };
+    pitchPass();
+    // SPAWN-SEAT (14 Dec): opt.roll - THE MAINS ON THEIR GROUND ACROSS THE SLOPE TOO. The pitch above levels the third
+    // wheel against the mains' MEAN; on a cross-fall (Jolene's w6 spawn: 9.5 %) one main stood 18 cm up and the
+    // airframe rocked onto it at the first step. The roll turns the airframe about the axis through the
+    // mains' centroid along the body (the heading's own axis) until the outermost two mains clear their ground
+    // alike, then the pitch again; three passes. Opt-in (the page's starts): the gates' line-up datums are untouched.
+    if (opt && opt.roll && M.length >= 2) for (let k = 0; k < 3; k++) {
+      // the axis: the BODY's own (the solver's heading axis, refs.noseFrame -> refs.tailMid), through the mains' centroid -
+      // turning about it leaves the heading exactly the strip's (a horizontal axis swung the nose of a taildragger sat
+      // 11 deg tail-down by tan 11 x sin 5.4 = 1 deg; the mains-to-tailwheel line still by 0.6). Without those refs, the
+      // line from the mains' centroid to the third wheel
+      let ax = 0, ay = 0, az = 0;
+      for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; }
+      ax /= M.length; ay /= M.length; az /= M.length;
+      const avg = ids => { const o = [0, 0, 0]; for (const i of ids) { o[0] += P[i * 3]; o[1] += P[i * 3 + 1]; o[2] += P[i * 3 + 2]; } return o.map(v => v / ids.length); };
+      const nf = refs.noseFrame, tm = refs.tailMid, body = Array.isArray(nf) && nf.length && Array.isArray(tm) && tm.length;
+      const n0 = body ? avg(nf) : null, t0 = body ? avg(tm) : null;
+      let kx = body ? t0[0] - n0[0] : P[tw * 3] - ax, ky = body ? t0[1] - n0[1] : P[tw * 3 + 1] - ay, kz = body ? t0[2] - n0[2] : P[tw * 3 + 2] - az;
+      const L = Math.hypot(kx, ky, kz);
+      if (Math.hypot(kx, kz) < 0.2) break;
+      kx /= L; ky /= L; kz /= L;
+      const hL = Math.hypot(kx, kz), lx = -kz / hL, lz = kx / hL, lat = i => (P[i * 3] - ax) * lx + (P[i * 3 + 2] - az) * lz;
+      let iL = M[0], iR = M[0]; for (const i of M) { if (lat(i) < lat(iL)) iL = i; if (lat(i) > lat(iR)) iR = i; }
+      if (lat(iR) - lat(iL) < 0.2) break;
+      // Rodrigues about k through the centroid: v' = v c + (k x v) s + k (k.v)(1 - c)
+      const rot = (x, y, z, c, sn) => { const vx = x - ax, vy = y - ay, vz = z - az, d = kx * vx + ky * vy + kz * vz;
+        return [ax + vx * c + (ky * vz - kz * vy) * sn + kx * d * (1 - c), ay + vy * c + (kz * vx - kx * vz) * sn + ky * d * (1 - c),
+                az + vz * c + (kx * vy - ky * vx) * sn + kz * d * (1 - c)]; };
+      const gap = (c, sn) => { const q = rot(P[iR * 3], P[iR * 3 + 1], P[iR * 3 + 2], c, sn), w = rot(P[iL * 3], P[iL * 3 + 1], P[iL * 3 + 2], c, sn);
+        return (q[1] - (R[iR] || 0) - groundH(q[0], q[2])) - (w[1] - (R[iL] || 0) - groundH(w[0], w[2])); };
+      const g0 = gap(1, 0), e = 1e-3, dg = (gap(CORE_MATH.cos(e), CORE_MATH.sin(e)) - g0) / e;
+      if (!(Math.abs(dg) > 1e-6)) break;
+      const ph = -g0 / dg;
+      if (!(Math.abs(ph) < 0.35) || Math.abs(ph) < 1e-5) break;
+      const cs = CORE_MATH.cos(ph), sn = CORE_MATH.sin(ph);
+      for (let i = 0; i < sim.n; i++) { const q = rot(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], cs, sn); P[i * 3] = q[0]; P[i * 3 + 1] = q[1]; P[i * 3 + 2] = q[2]; }
+      pitchPass();
     }
   }
   let minC = Infinity;
@@ -30304,6 +30344,10 @@ function makePilot(sim, def, world, opts) {
   // water over its terrain). Every other build - a fixed gear, a land retract - is untouched (AMPHG false)
   const AMPHG = GEAR && !!(def.parts && def.parts.amph);
   const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);   // SKIS-PC6: a hydraulic wheel-ski
+  // WS-247 REOPENED (the user 15 Dec: "the skis were also never retracting or extending"): the selector last WRITTEN by this
+  // pilot - it writes ctl.ski only when its own choice changes (or nobody has chosen: a reset left null), so the player's
+  // press under the autopilot (app.js skiKeyUnderAP, the key and the cockpit's selector) holds until the pilot's next decision
+  let skiSet;
   // GEAR-LEVER: an amphibian on FLOATS (the take-off from the water waits for the wheels up; the hull amphibian keeps its
   // validated run)
   const AMPHF_TO = AMPHG && !!(def.spec && def.spec.gear && def.spec.gear.type === 'floats');
@@ -33168,7 +33212,9 @@ function makePilot(sim, def, world, opts) {
       else if (ph === 'GLIDE' && agl < 150) want = skiOn(cg[0], cg[2]);
       else if (to && Number.isFinite(to.x) && (ph === 'DOWNWIND' || ph === 'BASE' || ph === 'FINAL' || ph === 'CROSSWIND' ||
                ph === 'FLARE' || (ph === 'INBOUND' && Math.hypot(to.x - cg[0], to.z - cg[2]) < 6000))) want = skiOn(to.x, to.z);
-      sim.ctl.ski = want;
+      // (WS-247: it wrote want EVERY step, the nulls too - the player's press lasted one step under the autopilot, the
+      // player's mode by default; the gear writes only a choice. An autopilot-only flight writes the same values as before)
+      if (want !== skiSet || (sim.ctl.ski == null && want != null)) { sim.ctl.ski = want; skiSet = want; }
     }
     // RETRACT-1: THE GEAR, by the phase (RETRACT-STUDY §3.6). UP after a positive climb (15 m over the field, climbing at
     // 1 m/s) in the climb-out and the go-around, and anywhere en route; DOWN for the circuit (downwind, base, final), on an
