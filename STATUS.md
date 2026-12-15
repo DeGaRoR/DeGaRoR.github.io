@@ -1,6 +1,6 @@
-2026-12-15T18:32:18Z
-RUNNING: fwrow7 since 2026-12-15T18:31:53Z (alone; pilot-t42f-td paused with SIGSTOP)
-QUEUE PLACES: HEAVY: 1 fwrow7 (running, 6 runs M,B,M,B,M,B) / 2 planes-arch2 motorglider + caravan (ls4, archaeopteryx done and pushed) / 3 engunits-e0-2 / 4 draw-who-1 re-run / 5 progsort-p1 / 6 floatkit-2 / 7 gaugecull-b6 / 8 gaugecull-b5 batch 2 / 9 gaugecull-m5 / 10 cabinfar-5 / 11 cabindraws-5 part 3 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (paused during fwrow7, resumes after)
+2026-12-15T18:39:24Z
+RUNNING: planes-arch2 motorglider + caravan since 2026-12-15T18:38:41Z + light: pilot-t42f-td shard 0 (resumed 18:38:41Z)
+QUEUE PLACES: HEAVY: 1 planes-arch2 motorglider + caravan (running) / 2 engunits-e0-2 / 3 draw-who-1 re-run / 4 progsort-p1 / 5 floatkit-2 / 6 gaugecull-b6 / 7 gaugecull-b5 batch 2 / 8 gaugecull-m5 / 9 cabinfar-5 / 10 cabindraws-5 part 3 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -38,3 +38,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - draw-why-2: WITHDRAWN by its owner, dropped unrun.
 - townppl1 DONE: 17 PASS; FAIL PREMRASTER, PREMCOOK, ASSETS, NOCONES (re-run alone), FRAMECOST (18).
 - pilot-l1w-b2: GATE ONEWAYLAND: PASS. Pushed.
+- fwrow7 (M c1d0e0def x3, B 97480bbfe x3, alone): planting row M FAIL 3/3 (0 plants); B ok 2/3 (1348, 1369), FAIL 1/3 (run2, 0 plants). Pushed.
