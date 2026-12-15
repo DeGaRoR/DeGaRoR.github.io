@@ -1,0 +1,25 @@
+FRAMECOST FAIL rows by check name: same (both) 16, branch only 0, master only 0
+
+-- same (both): check | branch | master
+  cub boot/garage:firstFrame/bytes.uniforms | 676536 -> 686252 | 676536 -> 686252
+  cub boot/garage:firstFrame/draws.total | 4098 -> 4180 | 4098 -> 4180
+  cub boot/garage:firstFrame/three.frustumTests | 4557 -> 4654 | 4557 -> 4654
+  cub boot/garage:landing/bytes.bufferData | 83912 -> 196608 | 83912 -> 196608
+  cub boot/garage:landing/bytes.uniforms | 1949792 -> 2030484 | 1949792 -> 2030484
+  cub boot/garage:landing/draws.total | 12304 -> 12933 | 12304 -> 12933
+  cub boot/garage:landing/gl.calls | 61478 -> 65263 | 61478 -> 65263
+  cub boot/garage:landing/three.frustumTests | 13681 -> 14346 | 13681 -> 14346
+  cessna boot/garage:firstFrame/draws.total | 4726 -> 4840 | 4726 -> 4840
+  cessna boot/garage:firstFrame/three.frustumTests | 5363 -> 5489 | 5363 -> 5489
+  cessna boot/garage:landing/bytes.bufferData | 0 -> 196608 | 0 -> 196608
+  cessna boot/garage:landing/bytes.uniforms | 2093728 -> 2169208 | 2093728 -> 2169208
+  cessna boot/garage:landing/draws.total | 14178 -> 14913 | 14178 -> 14913
+  cessna boot/garage:landing/gl.calls | 69641 -> 73969 | 69641 -> 73969
+  cessna boot/garage:landing/three.frustumTests | 16089 -> 16851 | 16089 -> 16851
+  cessna boot/garage:restore/three.updateMatrixWorld | 944 -> 962 | 944 -> 962
+
+-- branch only: check | branch | master
+  none
+
+-- master only: check | branch | master
+  none

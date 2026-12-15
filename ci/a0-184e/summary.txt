@@ -1,9 +1,35 @@
-job a0-184e @ c1ef6f9cabbfcf867e0272b8c2c4032b7f6dee0a — PARTIAL: FRAMECOST b FAIL (16)
+job a0-184e @ c1ef6f9cabbfcf867e0272b8c2c4032b7f6dee0a — DONE: FRAMECOST b 16 = m 16, same rows and numbers
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-184e PARTIAL: FRAMECOST on b done; m running. b = c1ef6f9cabbfcf867e0272b8c2c4032b7f6dee0a, m = 5714c1ee1e6f3133d46c15c690925af4e31b8947, both built+committed, --no-build, each alone.
-b: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST, 22:21:06Z-22:26:07Z: GATE FRAMECOST: FAIL (16). Its 16 FAIL rows are word for word in the FRAMECOST section below.
+a0-184e DONE: FRAMECOST alone on b (c1ef6f9cabbfcf867e0272b8c2c4032b7f6dee0a), then alone on m (5714c1ee1e6f3133d46c15c690925af4e31b8947); both built+committed, --no-build.
+b: 22:21:06Z-22:26:07Z, GATE FRAMECOST: FAIL (16). m: 22:26:07Z-22:31:07Z, GATE FRAMECOST: FAIL (16).
+FAIL rows by name: on both 16 (every number identical on both sides), b only 0, m only 0. Full table:
+FRAMECOST FAIL rows by check name: same (both) 16, branch only 0, master only 0
+
+-- same (both): check | branch | master
+  cub boot/garage:firstFrame/bytes.uniforms | 676536 -> 686252 | 676536 -> 686252
+  cub boot/garage:firstFrame/draws.total | 4098 -> 4180 | 4098 -> 4180
+  cub boot/garage:firstFrame/three.frustumTests | 4557 -> 4654 | 4557 -> 4654
+  cub boot/garage:landing/bytes.bufferData | 83912 -> 196608 | 83912 -> 196608
+  cub boot/garage:landing/bytes.uniforms | 1949792 -> 2030484 | 1949792 -> 2030484
+  cub boot/garage:landing/draws.total | 12304 -> 12933 | 12304 -> 12933
+  cub boot/garage:landing/gl.calls | 61478 -> 65263 | 61478 -> 65263
+  cub boot/garage:landing/three.frustumTests | 13681 -> 14346 | 13681 -> 14346
+  cessna boot/garage:firstFrame/draws.total | 4726 -> 4840 | 4726 -> 4840
+  cessna boot/garage:firstFrame/three.frustumTests | 5363 -> 5489 | 5363 -> 5489
+  cessna boot/garage:landing/bytes.bufferData | 0 -> 196608 | 0 -> 196608
+  cessna boot/garage:landing/bytes.uniforms | 2093728 -> 2169208 | 2093728 -> 2169208
+  cessna boot/garage:landing/draws.total | 14178 -> 14913 | 14178 -> 14913
+  cessna boot/garage:landing/gl.calls | 69641 -> 73969 | 69641 -> 73969
+  cessna boot/garage:landing/three.frustumTests | 16089 -> 16851 | 16089 -> 16851
+  cessna boot/garage:restore/three.updateMatrixWorld | 944 -> 962 | 944 -> 962
+
+-- branch only: check | branch | master
+  none
+
+-- master only: check | branch | master
+  none
 
 ==== framecost_b ====
 FRAMECOST      FAIL   ((exit code 1))
@@ -30,5 +56,26 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 GATE FRAMECOST: FAIL (16)
 
 ==== framecost_m ====
-(still running)
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
 
