@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T20:50:37Z
+# WORKER-1 status, 2026-12-15T21:01:20Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: [run_gates] 2/9 jobs done · running SIMWORKER-PLACE 1057 s
+- last progress: [run_gates] 3/9 jobs done · running TAKEOFF 364 s, LINEUP 364 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -27,6 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-planeload-1  ref=7e4849f107123605a8cd5f009cba495e3fb3a58a build
+- garage-cam-1  ref=b604554803d88920dfe3bfb78b4cbd3404bde189 build
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -272,6 +273,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:40Z 15 Dec: a0-183b RETRACT (the Beaver's gear): on b d708c22b8 run DIRECTLY, no timer: GATE RETRACT: PASS, 1370 s (pushed, retract_b.log). On master 2d66eb3ff through run_gates, alone: PASS, 1727 s (under the 1800 s timer), so the direct master run was redundant and was stopped. Master side now: WINGFLEX alone on 2d66eb3ff (running). boat121-1 STEP 0 DONE and pushed (claude/ci-results-boat121-1 23540541f, ci/boat121-1/step0/): branch a516f72d0 exit 0, 122 s -> t_branch.json; master a0c0713c1 exit 0, 126 s -> t_master.json; both logs.
 - 20:40Z 15 Dec: pilot-t42f-m1 (master 2d66eb3ff), TAILWHEEL: the gate has FINISHED but run_gates holds its GATE line until the gates ahead of it print. PARTIAL pushed now (claude/ci-results-pilot-t42f-m1 0d883126f, TAILWHEEL_partial.txt + TAILWHEEL_live.out): its own output copied at 20:10Z, 88 of b1's 103 lines, already shows the SAME FAIL row as t42f-b1, word for word: 'I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)'; 76 rows ok, 1 FAIL so far. The GATE line and the last ~14 rows are pushed as soon as run_gates prints them.
 - 20:50Z 15 Dec: a0-183b DONE, claude/ci-results-a0-183b 7d7da621f. Last: master 2d66eb3ff WINGFLEX alone FAIL (1), the SAME row as b, word for word: 'arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %) [NEW]' (933 s). Whole job on d708c22b8: TRAILER, UISMOKE (REDS pins), GARAGEFIRST, PREMISES, STOL, HANDLE, COOL, PROCURE, RETRACT (direct, 1370 s) PASS; TOW FAIL 1 of 3 (ALTIPORT, as master); TAXICLEAR FAIL shards 0 (rows 1, 11b) and 1 (11c), 2 and 3 PASS (all as master); ARCHETYPES FAIL shards 2 and 3 (Caravan-alike x2, Archaeopteryx-alike, LS4-alike); LAZY FAIL (same row on master 2d66eb3ff); BETA FAIL 3, master 2 of them (b only: 'the full list starts with the same official roster ...'); WINGFLEX FAIL 1 (same on master). The summary.txt holds every FAIL row in full.
+- 21:01Z 15 Dec: RECEIVED garage-cam-1 (Garage): b60455480 (claude/ci/garage-cam-1), build first (not committed), node only: run_gates --no-build --jobs=2 --verbose --only=ROLLANIM,GARAGEBUGS,COMMITHYGIENE (GARAGEBUGS in run_gates IS its node half, --only=node; GARAGEBUGS-PAGE not run; BUILT left out); whole logs pushed (gates.log + gates/<G>.log). Queued in normal (arrival) order: after garage-planeload-1, before r39fix-m and pilot-needk-10c (A0's last two); garage-light-slots-6 and 6u are well ahead of it.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
