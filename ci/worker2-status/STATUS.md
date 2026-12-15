@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 08:36Z
+# WORKER-2 status, 2026-12-15 08:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -115,11 +115,14 @@ RUNNING since 06:12Z pilot-t42c-mB (* Pilot): master c1d0e0def, built, TOUR,DEST
 DONE 08:10Z pilot-t42c-mB (* Pilot; master c1d0e0def, built): TOUR FAIL (shards 2/4/1 FAIL, 1 PASS), ALTIPORT FAIL (3 shards FAIL, 1 PASS), UNIFY FAIL (4 shards: STRIP x4, TAIL x1 rows), MISSIONFEAS FAIL (2: TAXI-HOME, stops on the stand); DESTTO NO VERDICT (cut): shards 0,2 PASS, shard 1 hit run_gates' 1800 s shard timeout. The 150 min cap did not fire (wall 6990 s). gates/*.log + verdict_table.txt pushed.
 QUEUE EMPTY 08:12Z: worker-2 idle
 RUNNING since 08:36Z planes-ws347-b (* Planes; 7d24ec203, ready due before Wed 12:00), then planes-ws347-m (c1d0e0def): the same 22 gates, all ids present on both refs; -m ends with compare_with_ws347-b.txt; run.log pushed every 30 min while each runs
+QUEUED 08:50Z garage-ls-probe (* Garage, a probe): 9997ff6b1 built, _rollout_probe.js on / lightslots=0 / lightslots=0&linkguard=0, then master 06a71cedc with the probe copied in; four probe_*.txt + each "after:" line in summary.txt. After planes-ws347-b and -m.
+QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-ls-probe
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-ws347-m | c1d0e0def |
+| 2 | garage-ls-probe | 9997ff6b1 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
