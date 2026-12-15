@@ -42,6 +42,11 @@ const sOn = born('motorglider'), sOff = born('motorglider', { engOn: 0 });
      `A engOn 0 writes one entry flagged none (${JSON.stringify({ type: e0.type, none: e0.none })}) and no vessel (${sOff.energy.vessels.length})`);
   ok(!sOn.engines.some(e => 'none' in e) && sOn.energy.vessels.length > 0, `A with the engine on: no flag, its vessel kept (${sOn.energy.vessels.length})`);
   const others = D.ARCHETYPES.map(a => { try { return [a.key, born(a.key)]; } catch (e) { return [a.key, null]; } }).filter(([, s]) => s);
+// ---- C2: NO PROPELLER, NO STRIKE (15 Dec: the LS4 was 'damaged' from its first step, its arrival never counted) ----------
+{ const at = def => { const W0 = L.flatWorld(0), s = C.makeSim(def, W0.W); s.reset(0); for (let i = 0; i < 120; i++) s.step(1 / 60);
+    const D = s.damage(); return { strike: D.propStrike, what: D.noseAt && D.noseAt.what, seized: Array.from(s.eng || []).some(e => e.seized), damaged: !!(D.structural && D.structural.damaged) }; };
+  const q = at(dOff);
+  ok(!q.strike && q.what !== 'prop' && !q.seized && !q.damaged, `C2 standing on the ground for 2 s: no propeller strike (${q.strike}), no engine seized (${q.seized}), not damaged (${q.damaged})`); }
   // (the LS4-alike, 15 Nov, is the sailplane this was built for: the one card that flies it)
   const leak = others.filter(([k, s]) => s.engines.some(e => e.none) !== (k === 'ls4'));
   ok(others.length > 10 && !leak.length, `A latent: of the ${others.length} cards only the LS4-alike flies it (${leak.map(x => x[0]).join(', ') || 'none other'})`); }
