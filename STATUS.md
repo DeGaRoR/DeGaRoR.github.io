@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T20:26:30Z
+# WORKER-1 status, 2026-12-15T20:29:13Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: [run_gates] 1/9 jobs done · running SKISEL 935 s
+- last progress: [run_gates] 1/9 jobs done · running SKISEL 1115 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -264,6 +264,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:10Z 15 Dec: a0-183b master side 2d66eb3ff, BETA alone (pushed, m_BETA.log): FAIL with 2 rows, both the SAME as b's ('every beta row's pictures are current ... 50, 106, 107, 111 build 2026-12-07' and 'the garage booted in beta and the probe ran ([476.5 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms)'); b's third row 'the full list starts with the same official roster and categorizes extra rows as WIP' is ONLY on b. Now: RETRACT on master through run_gates (may be cut at 1800 s), RETRACT direct on b (since 20:04Z), then WINGFLEX on master; then RETRACT direct on master.
 - 20:25Z 15 Dec: World rocks & ground: gtrio1 DROPPED unrun (older commit); REPLACED in its place by gtrio2 (2c40e0e45, carries its own built files: no build): cd flyDiy && node tools/run_gates.js --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS,SWAY,STAND,MATLIB,FRAMECOST,BUILT,COMMITHYGIENE --jobs=1, with --verbose ADDED so FRAMECOST's whole list and COVER's lines are in the log (no verdict changes). COVERBLOCKS alone: the call starts only when no other node or chrome runs, and no lane runs beside it. All 14 gates exist (none skipped). summary.txt: every FAIL line, FRAMECOST's whole list, COVER's lines with '8o' or 'GRASS-GAPS', and 'gtrio2 DONE' last. micro-afb39-1 stays. Order: pilot-t42f-m1 (running), pilot-t42f-b2, gtrio2, planes-ws347-tow1, micro-afb39-1, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, boat121-1, r39fix-m, pilot-needk-10c.
 - 20:26Z 15 Dec: RECEIVED garage-light-slots-6 (Garage): 8d871e487 (claude/ci/light-slots-6), build.js first (not committed), node only. Placed as A0 Integration's words quoted by Garage say (LIGHT-SLOTS right after any a0- job, ahead of everything else): NEXT after pilot-t42f-m1 (running; not cut), before pilot-t42f-b2. Step 1 on its own: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1, no timer, its log pushed as soon as it ends; step 2: run_gates --no-build --jobs=2 --only=ROUNDTRIP,OPENORDER,GFX,UISMOKE,COMMITHYGIENE,PROGRAMS,HULLWARM,GARAGEFIRST,FRAMECOST,BOOT,BUILD,LIGHT with --verbose ADDED so every gate's whole log is pushed (step2_gates.log + gates/<G>.log); BUILT left out. All ids and _linkframe_check.js present. I hold NO logs of these gates on a0c0713c1 (boat121-1's side B, queued, runs other gates on it).
+- 20:29Z 15 Dec: boat121-1 STEP 0 added (Planes seaplanes): script read first (it only reads the builds and writes one JSON). RUN AT ONCE, 20:29Z, not waiting for the job's queue place: on a516f72d0 (claude/scratch-engy) cd flyDiy && node tools/_scratch_engy.js /workspace/DeGaRoR.github.io t_branch.json; then the same script copied outside the repository, on B a0c0713c145a's flyDiy -> t_master.json. t_branch.json, t_master.json, both logs and step0.txt pushed to claude/ci-results-boat121-1 under ci/boat121-1/step0/ as soon as they exist; the job (steps 1-5, unchanged, still queued after planes-alt-tow-1) copies them in again so they stay in its final tree.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
