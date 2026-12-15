@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 08:48Z
+# WORKER-2 status, 2026-12-15 09:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -117,12 +117,15 @@ QUEUE EMPTY 08:12Z: worker-2 idle
 RUNNING since 08:36Z planes-ws347-b (* Planes; 7d24ec203, ready due before Wed 12:00), then planes-ws347-m (c1d0e0def): the same 22 gates, all ids present on both refs; -m ends with compare_with_ws347-b.txt; run.log pushed every 30 min while each runs
 QUEUED 08:50Z garage-ls-probe (* Garage, a probe): 9997ff6b1 built, _rollout_probe.js on / lightslots=0 / lightslots=0&linkguard=0, then master 06a71cedc with the probe copied in; four probe_*.txt + each "after:" line in summary.txt. After planes-ws347-b and -m.
 QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-ls-probe
+QUEUED 09:45Z pl-cenf-1 (Perf Lead): side b e2ac46eea then side m c1d0e0def, each alone after 20 s idle; FLIGHTREC,STAND,COVER,LAWN,COVERBLOCKS,BUILT,COMMITHYGIENE (all ids present both sides); summary: GATE lines and FAIL rows by name labelled (side b)/(side m), plus same / b only / m only.
+QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-ls-probe -> pl-cenf-1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-ws347-m | c1d0e0def |
-| 2 | garage-ls-probe | 9997ff6b1 |
+| 1 | pl-cenf-1 |  |
+| 2 | planes-ws347-m | c1d0e0def |
+| 3 | garage-ls-probe | 9997ff6b1 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
