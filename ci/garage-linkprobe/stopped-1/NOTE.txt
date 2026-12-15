@@ -1,0 +1,1 @@
+Stopped by WORKER-4 at 16:36:18Z after ~4 min (started 16:32Z): rev40's owner (confirmed by A0 Integration) asked that nothing run beside a rev40 batch. Not a verdict; the probe will run again in full later.
