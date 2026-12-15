@@ -617,3 +617,5 @@ GATE FRAMECOST
   wall 277.9 s
   HINT: stand/taxi draws.shadow/main, uniforms up after an app.js / viewer edit? run `node tools/parked_cook.js --check` first - a STALE cook captures the parked aeroplanes live (re-cook with parked_cook.js; the train re-cooks on its final build)
 GATE FRAMECOST: FAIL (16)
+
+pavemin2 DONE
