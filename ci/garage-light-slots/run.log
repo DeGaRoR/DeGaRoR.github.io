@@ -28,3 +28,5 @@ GATE ROUNDTRIP: FAIL (18)
 ##### 3 UISMOKE exit 1 (06:16:18)
 GATE UISMOKE: FAIL
 ##### 4. stills (06:16:21)
+##### still after exit 0
+##### still before exit 0
