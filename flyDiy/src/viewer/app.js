@@ -1091,12 +1091,19 @@
     const g = buildWorldSceneSteps(scene, world, renderer, camera, worldShed());
     let n = 0, worst = 0;
     const t00 = performance.now();
+    // WORLD-SPLIT (PERF-LEAD 16 Dec, A0's ask): the step's seconds by what ran in them, for the flight log - each piece of work under the label that
+    // OPENED it (digits out: one row a kind), the sleeps on a worker and the pauses between slices apart. One 'worldsplit' event at the end
+    const WS = { by: {}, sleep: {}, pause: 0, cur: 'start', end: 0, slept: null };
+    const wsKey = l => String(l || '?').replace(/[0-9]+/g, '#').slice(0, 48), wsAdd = (o, k, ms) => { const e = o[k] || (o[k] = [0, 0, 0]); e[0]++; e[1] += ms; if (ms > e[2]) e[2] = ms; };
+    const wsSay = () => { try { const top = o => Object.entries(o).sort((a, b) => b[1][1] - a[1][1]).slice(0, 40).map(([k, e]) => [k, e[0], Math.round(e[1]), Math.round(e[2])]);
+      if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('worldsplit', performance.now() - t00, JSON.stringify({ work: top(WS.by), sleep: top(WS.sleep), pause: Math.round(WS.pause) })); } catch (e) {} };
     return new Promise(res => {
       const tick = () => {
         if (WF) { window.FLYDIY_WORLD_ASYNC = false; res(); return; }   // built meanwhile by a synchronous door (none today: the screen owns the first build)
         const t0 = performance.now(); let r = null, lab = '';
+        if (WS.end) { if (WS.slept) wsAdd(WS.sleep, WS.slept, t0 - WS.end); else WS.pause += t0 - WS.end; }
         const SL = gfSliceMs(); LAB.gfS.deadline = t0 + SL;   // (?boot=garagefirst: the slice is the garage's budget; 40 ms under a screen, as before)
-        try { do { r = g.next(); n++; if (!r.done) { lab = r.value; if (lab === 'pavement program' && LAB.paveFirst) paveFirstHand();
+        try { do { const ws0 = performance.now(); r = g.next(); n++; wsAdd(WS.by, WS.cur, performance.now() - ws0); if (!r.done) WS.cur = wsKey(r.value); if (!r.done) { lab = r.value; if (lab === 'pavement program' && LAB.paveFirst) paveFirstHand();
           else if (LAB.groundFirst && (lab === 'ground programs' || lab === 'premises made')) groundWarmHand(lab);
           else if (LAB.groundFirst && (lab === 'ring lod' || lab === 'far terrain' || lab === 'water')) groundFirstHand(lab); } } while (!r.done && !window.FLYDIY_WORLD_WAIT && performance.now() - t0 < SL); }
         catch (e) { console.error('world build:', e); window.FLYDIY_WORLD_ASYNC = false; window.FLYDIY_WORLD_WAIT = null; res(); return; }
@@ -1107,6 +1114,7 @@
             if ((G.sl || (G.sl = [])).length < 90) G.sl.push([k, Math.round(t0), Math.round(ms)]); } }   // (...and each one's start on the page's clock: the CPU profile is cut by it, tools/perf/profile_window.py)
         geoFlush();   // G1230: the slice's draw-only geometry uploaded now, its CPU copy freed (assets.js GPU_ONLY_GEO.flush)
         if (r.done) {
+          const wsUp = performance.now();
           window.FLYDIY_WORLD_ASYNC = false; window.FLYDIY_WORLD_WAIT = null;
           // PERF-WORLDBUILD (23 Nov 2026): UNDER A HOST'S BUDGET THE WORLD'S TEXTURES AND ITS WAITING GEOMETRY GO UP BEFORE THE
           // WORLD IS HANDED OVER (worldPreUpload, below): behind a live garage the frame after worldBuilt drew the world for
@@ -1114,7 +1122,9 @@
           // (PERF-LEAD's row, 23 Nov 17:42: texture calls 516 ms, bufferData 177 ms under renderBufferDirect). No budget: as before.
           const fin = () => {
           if (WF) { res(); return; }   // (a synchronous door built it while the uploads ran: none today)
+          const wsB = performance.now(); wsAdd(WS.sleep, 'the uploads before the hand-over', wsB - wsUp);
           worldBuilt(r.value);
+          wsAdd(WS.by, 'the hand-over', performance.now() - wsB); wsSay();
           // (PERF-WORLDBUILD, 23 Nov 2026: under a host's budget the flush is capped a call - assets.js - so what is left goes up
           //  a tick at a time from here; a flush that uploads nothing ends it)
           if (window.FLYDIY_WORLD_BUDGET && typeof GPU_ONLY_GEO === 'function' && GPU_ONLY_GEO.flush && GPU_ONLY_GEO.pending) {
@@ -1128,6 +1138,7 @@
         }
         BOOT.phase('world', 'laying out the world' + (lab ? ': ' + lab : ''), Math.min(0.95, n / WORLD_YIELDS));
         const wt = window.FLYDIY_WORLD_WAIT; window.FLYDIY_WORLD_WAIT = null;
+        WS.slept = wt && typeof wt.then === 'function' ? wsKey(lab) : null; WS.end = performance.now();
         if (wt && typeof wt.then === 'function') Promise.race([wt, new Promise(r2 => setTimeout(r2, 250))]).then(() => setTimeout(tick, 0));
         else setTimeout(tick, 0);
       };
