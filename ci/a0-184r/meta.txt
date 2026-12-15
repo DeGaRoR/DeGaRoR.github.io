@@ -1,0 +1,8 @@
+job: a0-184r
+ref: 5f73bbe1213e55a2a3bc6705d846c43b82248124
+sha: 5f73bbe1213e55a2a3bc6705d846c43b82248124
+start: 2026-12-15T20:51:54Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/a0184r.sh
+out: claude/ci-results-a0-184r (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

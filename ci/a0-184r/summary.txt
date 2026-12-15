@@ -1,0 +1,32 @@
+a0-184r: side b = 5f73bbe12 (claude/a0-cand-184r), side m = a0c0713c1 (master, hotfix 183); both built, --no-build. Steps 1-3 on b (--verbose); then each red gate alone on m; COVERBLOCKS row 7 red -> twice more alone on b (cb_again_1/2.log).
+Verdicts from GATE lines only; a cut or a missing GATE line is named as NO VERDICT.
+
+GATE            | step | side b                           | side m
+COVER           | 1    | PASS                             | -
+COVERBLOCKS     | 1    | PASS                             | -
+COVERGROW       | 1    | PASS                             | -
+COVERIDLE       | 1    | PASS                             | -
+LAWN            | 1    | PASS                             | -
+STAND           | 1    | PASS                             | -
+GREENGRASS      | 1    | PASS                             | -
+GRASSSIDES      | 1    | PASS                             | -
+FADES           | 1    | PASS                             | -
+TREE            | 1    | PASS                             | -
+TREES           | 1    | PASS                             | -
+SWAY            | 1    | PASS                             | -
+HWCOV           | 1    | PASS                             | -
+UISMOKE         | 2    | (not run yet)                    | -
+CARDS           | 3    | (not run yet)                    | -
+LIVERYSET       | 3    | (not run yet)                    | -
+PARKED          | 3    | (not run yet)                    | -
+
+cuts, missing verdicts and exits:
+  step1.log:407:##### step 1, b exit 0 (20:57:14)
+
+== FAIL rows in full, side b:
+
+== FAIL rows in full, side m:
+
+== red gates run on both, FAIL rows by name: < b only / > m only
+
+== each red gate's whole section, side b (some gates print rows without the word FAIL):
