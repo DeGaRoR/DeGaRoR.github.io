@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T09:02:30Z
+# WORKER-1 status, 2026-12-15T09:19:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-vram-b1 since 02:50:46Z
-- last progress: [run_gates] 86/467 jobs done · running ALTIPORT/2 639 s, GLIDE/1 178 s
+- last progress: [run_gates] 94/467 jobs done · running PREMCOOK 279 s, LOAD 209 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -22,8 +22,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pl-vram-m1  ref=9b0a1e2f185d27ac77d26d8bd70e40a01423d110
 - pilot-t42c-bA  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42c-mA  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
-- planes-ws332-r1-b  ref=2eace5179902af333a5697e2148576510db1ef27
-- planes-ws332-r1-m  ref=6f02cc384730fc63af4c930f376138761e7d28c6
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
@@ -203,5 +201,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:42Z 15 Dec: RECEIVED garage-light-slots-2 (Garage, resend of garage-light-slots): facebbc9a (claude/ci/light-slots). Call 1 as given, then again without PROGID: PROGID is in neither this ref's nor master 06a71cedc's gate registry, so ENV:PROGID. Then GARAGEBUGS,LINKFRAME --jobs=1; the two loading-card stills (the tool is not on master 06a71cedc: the branch's _loadwait_still.js copied into master's tree, uncommitted; master has window.GARAGE_LOAD_WAIT); then each red gate alone on master 06a71cedc (LINKFRAME is not on master: ENV there). A push after each call; out claude/ci-results-garage-light-slots-2. Queued in arrival order, last (after heart1). If it must go earlier, ask via A0.
 - 05:22Z 15 Dec: NOTE for Perf Lead: pl-vram-b1 (whole battery, --jobs=2, started 02:50Z) is at 21/467 run_gates jobs after 2.5 h (the long gates first: ROUNDTRIP, RADIALDIV, WINGFLEX, DESTTO...); partials pushed every 30 min (c76f9a8a0). pl-fcbis-1 (4 refs, FRAMECOST alone each) waits behind it, then pl-vram-m1 (another whole battery). If pl-fcbis-1 should go first, say so via A0: I would preempt pl-vram-b1 (cut it, run the bisect alone, then re-run b1 whole) or let it finish - your call.
 - 06:12Z 15 Dec: RECEIVED pilot-t42c-bA (c81cd7015, claude/taxi4-2b-wip) then pilot-t42c-mA (master c1d0e0def), Pilot: built first, then the 8 gates as given, limit 120 min each (a cut gate = no verdict), gates/<G>.log + the verdict table in summary.txt. On master TDLINE is not in the gate registry: ENV:TDLINE (the call as given, then again without TDLINE). Queue place: after the pl- jobs (pl-vram-b1 running, 24/467 jobs at 05:52Z; pl-fcbis-1; pl-vram-m1, a second whole battery), before planes-ws332-r1-b/-m. That is a LONG wait (two whole batteries, possibly 20 h+). If Pilot's pair must go sooner, ask via A0: preempting pl-vram-b1 needs A0/Perf Lead's word.
+- 09:19Z 15 Dec: CANCELLED planes-ws332-r1-b and planes-ws332-r1-m (Planes: moved to WORKER-3 under new names). Neither ever started here; no claude/ci-results-planes-ws332-r1-* branch exists and none will be pushed. Queue after pl-vram-b1 (83/467 jobs at 08:53Z): pl-fcbis-1, pl-vram-m1, pilot-t42c-bA, pilot-t42c-mA, deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1, livery-stroke-stills, mownk2, heart1, garage-light-slots-2.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
