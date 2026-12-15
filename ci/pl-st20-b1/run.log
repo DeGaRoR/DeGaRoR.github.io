@@ -1,103 +1,12 @@
-##### cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 (00:13:11)
-tools/flight_core.js (5192.1 KB), index.html (20844.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 37929fadaf62 (491 named inputs), 3416 ms
-tools/flight_core.js (5192.1 KB), index.html (20844.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 37929fadaf62 (491 named inputs), 2508 ms
+##### cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 (01:12:01)
+tools/flight_core.js (5192.1 KB), index.html (20844.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 37929fadaf62 (491 named inputs), 12273 ms
+tools/flight_core.js (5192.1 KB), index.html (20844.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 37929fadaf62 (491 named inputs), 3318 ms
 [run_gates] 0/469 jobs done · running DERIVED 30 s, CLOUDSOFT 30 s
-[run_gates] 0/469 jobs done · running DERIVED 60 s, CLOUDSOFT 60 s
-[run_gates] 0/469 jobs done · running DERIVED 90 s, CLOUDSOFT 90 s
-[run_gates] 0/469 jobs done · running DERIVED 120 s, CLOUDSOFT 120 s
-[run_gates] 0/469 jobs done · running DERIVED 150 s, CLOUDSOFT 150 s
-[run_gates] 0/469 jobs done · running DERIVED 180 s, CLOUDSOFT 180 s
-[run_gates] 0/469 jobs done · running DERIVED 210 s, CLOUDSOFT 210 s
-[run_gates] 0/469 jobs done · running DERIVED 240 s, CLOUDSOFT 240 s
-[run_gates] 0/469 jobs done · running DERIVED 270 s, CLOUDSOFT 270 s
-[run_gates] 0/469 jobs done · running DERIVED 300 s, CLOUDSOFT 300 s
-[run_gates] 0/469 jobs done · running DERIVED 330 s, CLOUDSOFT 330 s
-[run_gates] 0/469 jobs done · running DERIVED 360 s, CLOUDSOFT 360 s
-[run_gates] 0/469 jobs done · running DERIVED 390 s, CLOUDSOFT 390 s
-[run_gates] 0/469 jobs done · running DERIVED 420 s, CLOUDSOFT 420 s
-[run_gates] 0/469 jobs done · running DERIVED 450 s, CLOUDSOFT 450 s
-[run_gates] 0/469 jobs done · running DERIVED 480 s, CLOUDSOFT 480 s
-[run_gates] 0/469 jobs done · running DERIVED 510 s, CLOUDSOFT 510 s
-[run_gates] 0/469 jobs done · running DERIVED 540 s, CLOUDSOFT 540 s
-[run_gates] 0/469 jobs done · running DERIVED 570 s, CLOUDSOFT 570 s
-[run_gates] 0/469 jobs done · running DERIVED 600 s, CLOUDSOFT 600 s
-[run_gates] 0/469 jobs done · running DERIVED 630 s, CLOUDSOFT 630 s
-[run_gates] 0/469 jobs done · running DERIVED 661 s, CLOUDSOFT 661 s
-[run_gates] 0/469 jobs done · running DERIVED 691 s, CLOUDSOFT 691 s
-[run_gates] 0/469 jobs done · running DERIVED 721 s, CLOUDSOFT 721 s
-[run_gates] 0/469 jobs done · running DERIVED 751 s, CLOUDSOFT 751 s
-[run_gates] 0/469 jobs done · running DERIVED 781 s, CLOUDSOFT 781 s
-[run_gates] 0/469 jobs done · running DERIVED 811 s, CLOUDSOFT 811 s
-[run_gates] 0/469 jobs done · running DERIVED 841 s, CLOUDSOFT 841 s
-[run_gates] 0/469 jobs done · running DERIVED 871 s, CLOUDSOFT 871 s
-[run_gates] 0/469 jobs done · running DERIVED 901 s, CLOUDSOFT 901 s
-[run_gates] 0/469 jobs done · running DERIVED 931 s, CLOUDSOFT 931 s
-[run_gates] 0/469 jobs done · running DERIVED 961 s, CLOUDSOFT 961 s
-[run_gates] 0/469 jobs done · running DERIVED 991 s, CLOUDSOFT 991 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1021 s, INSTANT 16 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1051 s, INSTANT 46 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1081 s, INSTANT 76 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1111 s, INSTANT 107 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1141 s, INSTANT 137 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1171 s, INSTANT 167 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1201 s, INSTANT 197 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1231 s, INSTANT 227 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1261 s, INSTANT 257 s
-[run_gates] 1/469 jobs done · running CLOUDSOFT 1291 s, INSTANT 287 s
-[run_gates] 2/469 jobs done · running INSTANT 317 s, NOCONES 19 s
-[run_gates] 2/469 jobs done · running INSTANT 347 s, NOCONES 49 s
-[run_gates] 2/469 jobs done · running INSTANT 377 s, NOCONES 79 s
-[run_gates] 2/469 jobs done · running INSTANT 407 s, NOCONES 109 s
-[run_gates] 2/469 jobs done · running INSTANT 437 s, NOCONES 139 s
-[run_gates] 2/469 jobs done · running INSTANT 467 s, NOCONES 169 s
-[run_gates] 2/469 jobs done · running INSTANT 497 s, NOCONES 199 s
-[run_gates] 3/469 jobs done · running NOCONES 229 s, PHONETRIP 3 s
-[run_gates] 3/469 jobs done · running NOCONES 259 s, PHONETRIP 33 s
-[run_gates] 3/469 jobs done · running NOCONES 289 s, PHONETRIP 63 s
-[run_gates] 3/469 jobs done · running NOCONES 319 s, PHONETRIP 93 s
-[run_gates] 4/469 jobs done · running NOCONES 349 s, BETA 29 s
-[run_gates] 4/469 jobs done · running NOCONES 379 s, BETA 59 s
-[run_gates] 4/469 jobs done · running NOCONES 409 s, BETA 89 s
-[run_gates] 4/469 jobs done · running NOCONES 439 s, BETA 119 s
-[run_gates] 4/469 jobs done · running NOCONES 469 s, BETA 149 s
-[run_gates] 4/469 jobs done · running NOCONES 499 s, BETA 179 s
-[run_gates] 4/469 jobs done · running NOCONES 529 s, BETA 209 s
-[run_gates] 5/469 jobs done · running BETA 239 s, ROUNDTRIP 24 s
-[run_gates] 5/469 jobs done · running BETA 269 s, ROUNDTRIP 54 s
-[run_gates] 5/469 jobs done · running BETA 299 s, ROUNDTRIP 84 s
-[run_gates] 5/469 jobs done · running BETA 329 s, ROUNDTRIP 114 s
-[run_gates] 5/469 jobs done · running BETA 359 s, ROUNDTRIP 144 s
-[run_gates] 5/469 jobs done · running BETA 389 s, ROUNDTRIP 174 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 204 s, FLIGHTSCRIPT 25 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 234 s, FLIGHTSCRIPT 55 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 264 s, FLIGHTSCRIPT 85 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 294 s, FLIGHTSCRIPT 115 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 324 s, FLIGHTSCRIPT 145 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 354 s, FLIGHTSCRIPT 175 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 384 s, FLIGHTSCRIPT 205 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 414 s, FLIGHTSCRIPT 235 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 444 s, FLIGHTSCRIPT 265 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 474 s, FLIGHTSCRIPT 295 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 505 s, FLIGHTSCRIPT 325 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 535 s, FLIGHTSCRIPT 355 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 565 s, FLIGHTSCRIPT 386 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 595 s, FLIGHTSCRIPT 416 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 625 s, FLIGHTSCRIPT 446 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 655 s, FLIGHTSCRIPT 476 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 685 s, FLIGHTSCRIPT 506 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 715 s, FLIGHTSCRIPT 536 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 745 s, FLIGHTSCRIPT 566 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 775 s, FLIGHTSCRIPT 596 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 805 s, FLIGHTSCRIPT 626 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 835 s, FLIGHTSCRIPT 656 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 865 s, FLIGHTSCRIPT 686 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 895 s, FLIGHTSCRIPT 716 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 925 s, FLIGHTSCRIPT 746 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 955 s, FLIGHTSCRIPT 776 s
-[run_gates] 6/469 jobs done · running ROUNDTRIP 985 s, FLIGHTSCRIPT 806 s
-[run_gates] 8/469 jobs done · running GARAGEBUGS-PAGE 22 s, RADIALDIV 3 s
-[run_gates] 8/469 jobs done · running GARAGEBUGS-PAGE 52 s, RADIALDIV 33 s
-[run_gates] 8/469 jobs done · running GARAGEBUGS-PAGE 82 s, RADIALDIV 63 s
-[run_gates] 8/469 jobs done · running GARAGEBUGS-PAGE 112 s, RADIALDIV 93 s
-[run_gates] 8/469 jobs done · running GARAGEBUGS-PAGE 142 s, RADIALDIV 123 s
-[run_gates] 8/469 jobs done · running GARAGEBUGS-PAGE 172 s, RADIALDIV 153 s
+[run_gates] 1/469 jobs done · running DERIVED 60 s, INSTANT 18 s
+[run_gates] 1/469 jobs done · running DERIVED 90 s, INSTANT 48 s
+[run_gates] 1/469 jobs done · running DERIVED 120 s, INSTANT 78 s
+##### cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 (01:14:31)
+Terminated
+##### battery exit 141 (01:14:47)
+Terminated
+##### battery exit 143 (01:14:47)

@@ -6,3 +6,19 @@ nproc: 4
 node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pst20.sh
 out: claude/ci-results-pl-st20-b1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+NOTE 2026-12-15T01:11:46Z: the container was restarted at about 01:11Z, killing try 1 (started 00:12Z, 9 of 469 jobs done, no GATE line printed yet). The job is re-run from its start with the same command; try 1's logs kept as run.try1.log / battery.try1.log.
+job: pl-st20-b1
+ref: b1c690b520ab66b194ef8ae8fec9c8f505cec206
+sha: b1c690b520ab66b194ef8ae8fec9c8f505cec206
+start: 2026-12-15T01:12:01Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pst20.sh
+2026-12-15T01:14:30Z CANCELLED by * Perf Lead (superseded by pl-r180-b); run stopped.
+job: pl-st20-b1
+ref: b1c690b520ab66b194ef8ae8fec9c8f505cec206
+sha: b1c690b520ab66b194ef8ae8fec9c8f505cec206
+start: 2026-12-15T01:14:31Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pst20.sh
