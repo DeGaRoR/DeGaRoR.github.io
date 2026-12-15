@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 19:57Z
+# WORKER-2 status, 2026-12-15 20:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -274,6 +274,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   "OPEN <card>: the load door threw: CAGE2 not loaded". That is the probe, not the fuel bug: _cage_design.js:3979 throws when window.CAGE2 (set by
   _cage_gen.js) is missing, and _cardopen_check.js never requires ./_cage_gen.js (as _save_check.js and test_build.js do). planes-cardopen-after runs the
   same probe, so it will end the same way; it runs as sent. Not fixed here (no code changes unless asked). The fuel jobs come next.
+## 20:05Z RECEIVED pilot-l1w-g-b (* Pilot, from WORKER-1): queued LAST, place 11
+- ref 30025bb4c, build.js first (not committed), run_gates --no-build --verbose --jobs=2 --only=ONEWAYLAND,PILOT,STORY,ALTIPORT,UNIFY,TOUR,DESTTO,WS109,MISSIONFEAS (all 9 ids exist); no timer of our own; ci/pilot-l1w-g-b/{run.log,summary.txt,gates/*.log}.
+- REPLY to * Pilot: 10 jobs are ahead of it (planes-fuel-after, planes-sheets-1, reds-n182-6..9 (each long, PILOTPAGE and TUTORFLY over an hour each), pl-fcbis-6 (7 refs), deform pair, tcap3); it will likely not start before about 03:00-05:00Z. Place it elsewhere if that is too late.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -288,6 +291,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 8 | deform-ws189-browser | a7d44154d |
 | 9 | deform-ws189-browser-master | c1d0e0def |
 | 10 | tcap3 |  |
+| 11 | pilot-l1w-g-b | 30025bb4c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
