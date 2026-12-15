@@ -1,9 +1,8 @@
-# WORKER-2 status, 2026-12-15 19:50Z
+# WORKER-2 status, 2026-12-15 19:57Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-183e**, started 19:17Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -267,6 +266,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 7 refs 65bfca70b 2b422062d c5dbb1c98 58785f053 491c8afa1 c628c9d99 267dcba17, each alone after 20 s of quiet: build.js + run_gates --jobs=2 --only=FRAMECOST, plus --verbose (prints the full table even if the gate passes; nothing else changes); cap 2400 s. Push after EACH ref to claude/ci-results-pl-fcbis-6.
 - summary.txt per ref: the GATE line, then for cub and cessna boot/garage firstFrame and landing draws.total / bytes.bufferData / links with numbers ("NO SUCH ROW" where the ref has none, e.g. firstFrame/links).
 - Same place as pl-fcbis-5: after reds-n182-6..9, per A0 Integration's order (a0- > Planes jobs > reds-n182 > pl- > deform pair > the rest).
+## 19:57Z a0-183e DONE (claude/ci-results-a0-183e): step 3 only
+- 288999f43: 10 PASS (CANDIDATES, PILOTCANFLY, LOAD, FLEX, HUB, NACELLE, LIGHTWING, RODROW, WATERTANK, BATTPLACE); FRAMES FAIL (1), MISSIONFEAS FAIL (2).
+- Step 4 on master 2d66eb3ff: FRAMES FAIL (1) and MISSIONFEAS FAIL (2), each with the very same rows word for word. Neither red is new in 183.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -292,6 +294,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | a0-183m | 19:17 | end | GATE lines:; every PASS and FAIL row, in full (tag: OFFICIAL = 12, 41, 23, 1, 2, these count; BOAT LAB = 114-122, listed only):; official planes red here: |
 | a0-184f | 18:55 | end |  |
 | a0-183d-r | 18:44 | end |  |
+| a0-183e | 19:56 | end |  |
 | a0-183d | 18:15 | end |  |
 | pl-fcbis-4 | 17:18 | end |  |
 | pl-cenf-1 | 17:00 | end |  |
