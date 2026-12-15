@@ -1820,6 +1820,9 @@ var COVER_RING = (() => {
           const cap = Math.ceil(n * 1.25), ia = (k, N) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * k), N); a.setUsage(THREE.DynamicDrawUsage); return a; };
           m = new THREE.InstancedMesh(part.geo, part.mat, 0);
           m.instanceMatrix = ia(16, 16); if (hasCol) m.instanceColor = ia(3, 3);
+          // CENSUS-FIELD (A0 15 Dec): the field's and the lawn's tufts are tree-library models whose material's owner is the forest's;
+          // the flight log's census names them by this label instead, so a log's 'trees' never holds the grass
+          if (FIELD) m.userData.censusOwner = LAWN ? 'cover / lawn / tufts' : 'cover / grass field / tufts';
           // the prototype's buffers shared, the instanced aRand per mesh: a thin geometry wrapper
           const geo = part.geo, g2 = new THREE.BufferGeometry(); g2.index = geo.index; for (const k in geo.attributes) g2.setAttribute(k, geo.attributes[k]);
           g2.setAttribute('aRand', ia(1, 1));
