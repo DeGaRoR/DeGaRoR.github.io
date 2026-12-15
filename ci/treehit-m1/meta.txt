@@ -1,0 +1,10 @@
+job: treehit-m1
+ref: c1d0e0def9b15d6478be9ded99686492009dfd5b
+sha: c1d0e0def9b15d6478be9ded99686492009dfd5b
+start: 2026-12-15T08:18:30Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/treehit.sh
+exit: 0
+end: 2026-12-15T08:25:30Z
+out: claude/ci-results-treehit-m1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
