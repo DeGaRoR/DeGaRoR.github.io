@@ -222,6 +222,11 @@
         { v: 'x1', label: 'fine', why: 'a bumpy strip drawn on rows 0.3 m along and 5 cm across: the drawn ground within about a centimetre of what the wheels feel - RELOADS the page' },
         { v: 'x2', label: 'medium', why: 'rows 0.6 m x 10 cm: fewer triangles on a bumpy strip, the drawn ground within about 2 cm of the felt - RELOADS the page' },
         { v: 'x4', label: 'light', why: 'rows 0.75 m x 20 cm (along no wider than on a plain strip): fewer still, within about 5 cm of the felt (the smallest bumps soften to the eye; the wheels feel them all) - RELOADS the page' } ] },
+    // TREE-CAP (A0 15 Dec): its own row, so a custom set's 'far' forest is never pulled in against the player's choice
+    // unseen - 'auto' (every preset) keeps the bands row's budget (CAPS), 'off' draws the row's edges whatever the forest
+    { k: 'treecap', label: 'tree budget', free: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: 'the forest detail edges come in only where the trees around you would go past the budget (a dense forest edge, a wide screen); everywhere else the forest detail row is drawn as set' },
+        { v: 'off', label: 'off', why: 'the forest detail row is drawn as set everywhere, however many trees stand near you (a dense forest edge on the far row can cost the frame several times over)' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
@@ -665,7 +670,9 @@
       if (W.TREE_FILL.get() !== S.density) W.TREE_FILL.set(S.density);
       applied.density = S.density;
     }
-    if (W.TREE_LOD && applied.bands !== S.bands) { W.TREE_LOD.set(BANDS[S.bands]); if (W.TREE_LOD.fade) W.TREE_LOD.fade(FADE[S.bands]); if (W.TREE_LOD.cap) W.TREE_LOD.cap(CAPS[S.bands] || [0, 0, 0]); applied.bands = S.bands; }
+    if (W.TREE_LOD && applied.bands !== S.bands) { W.TREE_LOD.set(BANDS[S.bands]); if (W.TREE_LOD.fade) W.TREE_LOD.fade(FADE[S.bands]); applied.bands = S.bands; }
+    { const ck = S.bands + '|' + (S.treecap || 'auto');   // TREE-CAP: the bands row's budget, or none when the player turned it off
+      if (W.TREE_LOD && W.TREE_LOD.cap && applied.treecap !== ck) { W.TREE_LOD.cap(S.treecap === 'off' ? [0, 0, 0] : (CAPS[S.bands] || [0, 0, 0])); applied.treecap = ck; } }
     if (rig && world && world.sun && applied.shadows !== S.shadows) {
       const sh = SHADOWS[S.shadows];
       // castShadow off/on is what changes the light's shadow count and
@@ -831,7 +838,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist', 'planeMat'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -1069,7 +1076,7 @@
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
     { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist', 'planeMat'] },
-    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'canopy', 'sway'] },
+    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'treecap', 'canopy', 'sway'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },

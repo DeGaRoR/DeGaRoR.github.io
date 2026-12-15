@@ -152,6 +152,11 @@ console.log('GATE GFX');
      'ultra: the sun casts again, 4096 map, 200, smoothest');
   ok(w.TREE_LOD.get().join('/') === '60/270/270' && w.TREE_LOD.cap().join('/') === '1000000/3000000/2000000',
      'TREE-CAP (A0 15 Dec, the user\'s 5K log): the far row keeps its edges 60/270/270 and caps its rungs at 1 / 3 / 2 M triangles (' + w.TREE_LOD.cap().join('/') + ')');
+  G.set('treecap', 'off');
+  ok(w.TREE_LOD.cap().join('/') === '0/0/0' && G.get().preset === 'ultra' && w.TREE_LOD.get().join('/') === '60/270/270',
+     'TREE-CAP (A0 15 Dec): the tree budget row off draws the bands row as set (no budget), a free row: the preset stays ultra');
+  G.set('treecap', 'auto');
+  ok(w.TREE_LOD.cap().join('/') === '1000000/3000000/2000000', 'TREE-CAP: the tree budget row back on auto gives the far row its budget again');
   // RE-PINNED 12 Dec (NO-SKY, the user 12 Dec: the alps lighting "very old sandbox, to be properly retired"): the 'lighting'
   // row left the menu; a stored or set 'alps' is IGNORED - off an island the rig stays on the world's golden hour, the
   // shadow choice untouched (was: the row change re-asserted the shadows over the alps row's own)
