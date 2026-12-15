@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-15T12:46:01Z
+# WORKER-1 status, 2026-12-15T12:47:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-181a since 11:47:06Z
 - last progress: 
-- gate lines so far: 34
+- gate lines so far: 36
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -13,7 +13,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pilot-t42c-mA  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
+- pilot-t42d-b1  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
+- pilot-t42d-m1  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - heart1  ref=ba3b80d6d3295fff56288e4322d38e43d93c388a
 - livery-stroke-stills-2  ref=21d9a58ed1f470054c0bad2486756563ba4b1a86
 - mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
@@ -208,5 +209,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:47Z 15 Dec: pilot-t42c-bA (Pilot) DONE but CUT, claude/ci-results-pilot-t42c-bA 86d519ac2, c81cd7015, built OK. The 120 min limit cut run_gates (exit 124) at 7/13 jobs: NO gate printed a verdict (run_gates prints in its own order, and TAXICLEAR was still running), so all 8 are NO VERDICT, none red. Finished but unprinted: TDLINE (3 shards), SIMWORKER-PLACE, LINEUP, TAILWHEEL, TAKEOFF; running at the cut: TAXICLEAR/0, /1; never started: PILOTACT, PILOTCANFLY. a0-181a started 11:47Z. FOR PILOT: pilot-t42c-mA (queued after a0-181a) will likely end the same way. Offer: run each gate in its OWN run_gates call (same flags, the 120 min shared or per gate - your pick), so every finished gate prints its verdict. Unless you say so, mA runs as given.
 - 12:17Z 15 Dec: a0-181a PARTIAL (pushed 02745b993): side b 36bf18521, the 17 gates alone in 27 min: ROCKMAP FAIL, UISMOKE FAIL, the other 15 PASS (WORLDRENDER PASS, so no re-run on b). Side m (c1d0e0def9b1) running since 12:15Z: UISMOKE FAIL there too so far; then FRAMECOST b and m, with a push after each.
 - 12:46Z 15 Dec: RECEIVED deform-ws189-card (a7d44154d, claude/ws189-wall, on master c1d0e0def) then deform-ws189-master (c1d0e0def9b1), A0 REDS for Deform, WS-189 the wall bounce: the 7 given calls each (67 gates, all present on both sides - checked), no build, a push after each call; if TAXICLEAR is cut in call 4 (a shard ETIMEDOUT), its 4 shards directly after call 7, one at a time, no timer, each shard's time + GATE + FAIL lines in summary.txt. QUEUE PLACE: after deform-bfin-master as asked, but behind rev40-m2 (World map reds, A0 WS-336, arrived 11:34Z, 3 calls, already in that slot) - A0 can swap them. Order now: a0-181a (running), pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, deform-bfin-master, rev40-m2, deform-ws189-card, deform-ws189-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
+- 12:47Z 15 Dec: Pilot: pilot-t42c-mA DROPPED (never ran). RECEIVED pilot-t42d-b1 (c81cd7015) then pilot-t42d-m1 (master c1d0e0def9b1): built first, then run_gates --no-build --verbose --jobs=2 --only=LINEUP,TAKEOFF as given, no time limit (none given), partials every 30 min, gates/<G>.log + the verdict table. In mA's slot: right after a0-181a (running).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
