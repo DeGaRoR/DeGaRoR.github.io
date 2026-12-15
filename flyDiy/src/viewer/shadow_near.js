@@ -180,6 +180,11 @@ var SHADOW_NEAR = (function () {
     .map(([x, y]) => `texture( shadowMap, vec3( shadowCoord.xy + vec2( ${x.toFixed(1)}, ${y.toFixed(1)} ) * pcfR, shadowCoord.z ) )`).join(' +\n') + '\n) * 0.25;';
   // (pcfR: the radius in TEXELS on both axes - three's `radius` is in texelSize.x units, and the near map is a 2 x 1 atlas)
   const PCF_GRID_R = 'vec2 pcfR = radius * vec2( 1.0, texelSize.y / texelSize.x );\n';
+  // SHADOW-READ (15 Dec, ?shadread=1, off): A LOOKUP THAT CAN BE SKIPPED. texture() on a shadow sampler is SampleCmp to D3D, a gradient
+  // instruction: inside an `if` that changes from pixel to pixel the compiler may not branch round it and runs it for every pixel (flattened),
+  // so the frustum test and the near box's test save nothing and every lit pixel takes four taps of each map, whatever the two say. The same
+  // tap with its gradients given (textureGrad, 0: the maps have no mips, so the same texels) is SampleCmpLevelZero, which a branch may skip
+  const READ = { on: typeof location !== 'undefined' && /[?&]shadread=1/.test(location.search || ''), grad: 0, rule: false };
   const pcf = { bias: false, grid: false };
   function patchPCF(SC) {
     let f = SC.shadowmap_pars_fragment || '';
@@ -191,14 +196,25 @@ var SHADOW_NEAR = (function () {
     const noise = typeof location !== 'undefined' && /[?&]pcf=noise/.test(location.search || '');
     const a = f.indexOf(PCF_NOISE_A), b = a >= 0 ? f.indexOf(') * 0.2;', a) : -1;
     if (!noise && a >= 0 && b > a) { f = f.slice(0, a) + PCF_GRID_R + PCF_GRID + f.slice(b + ') * 0.2;'.length); pcf.grid = true; }
+    if (READ.on) f = f.replace(/texture\( shadowMap, (vec3\( shadowCoord\.xy \+ vec2\( -?[\d.]+, -?[\d.]+ \) \* pcfR, shadowCoord\.z \)) \)/g, (m, c) => { READ.grad++; return `textureGrad( shadowMap, ${c}, vec2( 0.0 ), vec2( 0.0 ) )`; });
     SC.shadowmap_pars_fragment = f;
   }
+  // (SHADOW-READ's rule: both lookups behind an `if` of their own; uNearP.x 2 = live, and the far map is the empty one of the 'near' tier -
+  // laptop aside, every preset under Gamer - whose answer is 1.0 everywhere: not read at all)
+  function readRule(R) {
+    const out = R.replace(/float sFar = \( directLight\.visible && receiveShadow \) \? (getShadow\(.*?vDirectionalShadowCoord\[ 0 \] \)) : 1\.0;/, (m, g) => `float sFar = 1.0;\n\t\t\tif ( uNearP.x < 1.5 && directLight.visible && receiveShadow ) sFar = ${g};`)
+      .replace(/float sNear = \( inNear && receiveShadow \) \? (getShadow\(.*? \)) : 1\.0;/, (m, g) => `float sNear = 1.0;\n\t\t\tif ( inNear && receiveShadow ) sNear = ${g};`);
+    READ.rule = /sFar = 1\.0;/.test(out) && /sNear = 1\.0;/.test(out);
+    return READ.rule ? out : R;
+  }
+  // (the far map is empty when its camera is off FAR_LAYER, render_world's SUNW.EMPTY: the 'near' tier)
+  function farIsEmpty() { const c = READ.rule && READ.on && S.farSkip !== false && FARH.L && FARH.L.shadow && FARH.L.shadow.camera; return !!(c && !c.layers.isEnabled(FAR_LAYER)); }
   function install() {
     if (installed || typeof THREE === 'undefined' || !THREE.ShaderChunk) return false;
     const SC = THREE.ShaderChunk;
     if (!SC.lights_fragment_begin || SC.lights_fragment_begin.indexOf(KEY) < 0) return false;
     patchPCF(SC);
-    SC.lights_fragment_begin = SC.lights_fragment_begin.replace(KEY, RULE);
+    SC.lights_fragment_begin = SC.lights_fragment_begin.replace(KEY, () => READ.on ? readRule(RULE) : RULE);
     // the black light's own iteration: no BRDF for it when the near map is live
     const RE = 'RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );';
     const dir0 = SC.lights_fragment_begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )');
@@ -446,7 +462,7 @@ var SHADOW_NEAR = (function () {
     L = L || madeL;
     if (!L) return 0;
     const live = S.on ? 1 : 0;
-    nearScalars[0] = live; L.visible = !!live; L.castShadow = !!live;
+    nearScalars[0] = live && farIsEmpty() ? 2 : live; L.visible = !!live; L.castShadow = !!live;
     const far = !live;   // the craft is on the far map only while the near map is off
     if (craftGroup && far !== craftFar) { craftFar = far; craftGroup.traverse(m => { if (isUi(m)) return; if (far) m.layers.enable(FAR_LAYER); else m.layers.disable(FAR_LAYER); }); }
     return live;
@@ -795,7 +811,7 @@ var SHADOW_NEAR = (function () {
       return um.apply(this, arguments);
     };
   }
-  const API = { S, pcf, C1, AIM, EYES, FARH, HOOK, PARKSH, POSED, posed, HOLD, CACHE, due, layout, NEAR_LAYER, FAR_LAYER, CRAFT_LAYER, install, inject, make, tag, tagCraft, follow, aim, aimPoint, drawnPoint, farLight, hook, eyes, apply, setNear, unprune, get installed() { return installed; } };
+  const API = { S, pcf, READ, C1, AIM, EYES, FARH, HOOK, PARKSH, POSED, posed, HOLD, CACHE, due, layout, NEAR_LAYER, FAR_LAYER, CRAFT_LAYER, install, inject, make, tag, tagCraft, follow, aim, aimPoint, drawnPoint, farLight, hook, eyes, apply, setNear, unprune, get installed() { return installed; } };
   if (typeof window !== 'undefined') { window.SHADOW_NEAR = API; API.install(); eyesInit(); }
   return API;
 })();
