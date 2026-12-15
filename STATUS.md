@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T14:44:18Z
+# WORKER-1 status, 2026-12-15T14:52:33Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -31,6 +31,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - gaugecull-b1  ref=77df172451c6712fe822089f133c1843a8156828 build
+- engunits-e1-1  ref=70d8b246ed7b20b0c8ddc65bab1325127f92b4aa
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -225,5 +226,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:31Z 15 Dec: RECEIVED a0-181t (A0 Assist, URGENT hotfix 181): TAXICLEAR's 4 shards directly via _taxiclear_check.js (no run_gates, no timer), two lanes side by side (b 36bf18521 | m c1d0e0def9b1), each one shard at a time at 6144 MB; an OOM shard is re-run alone at 8192 and said so; a push after every finished shard; summary: GATE per shard/side, FAIL rows by name both / b only / m only; killed/unfinished = NO VERDICT. Queued right after a0-181m (running), ahead of everything else. a0-181m LINEUP: its run_gates call was already running, so it finishes (as A0 Assist allows).
 - 14:34Z 15 Dec: RECEIVED gaugecull-b1 (Planes fleet fixes): 77df17245 (claude/planes-gaugecull), built first (not pushed); batch 1 GAUGECULL --jobs=1, batch 2 the 11 node gates --jobs=2, a push after each batch; --verbose ADDED so every gate's FULL log is kept (gates/<G>.log), no timer of mine (GAUGECULL may take its 50 min), kill/timeout = NO VERDICT. All 12 gates present. Queued in arrival order: after sea-sweep-1, before deform-bfin-master (A0: last).
 - 14:44Z 15 Dec: DROPPED boatlab-fly (a74653342) and boatlab-cards (fc48991b1) per Planes seaplanes (A0 Integration waived the card gates for the nine cards; the take-offs run on the box). Neither started; nothing pushed. sea-sweep-1 stays where it is.
+- 14:52Z 15 Dec: RECEIVED engunits-e1-1 (Livery, engine programme E1, for A0): 70d8b246e, no build; bash ci/engunits-e1/run.sh <out> from the repo root (run.sh, mk.js, probe.js read first: fixture builds, the ENGUNITS check --no-ab, plane_shot stills on dev.html), out = an empty folder outside the checkout, copied whole (with any *_FAIL.png) into ci/engunits-e1-1/out/; pushed as smoke.log / gate_noab.log appear, then with the stills. Queued in arrival order: after gaugecull-b1, before deform-bfin-master. If A0 needs it sooner, A0 says so.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
