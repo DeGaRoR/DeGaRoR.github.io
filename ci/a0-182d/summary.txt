@@ -1,0 +1,78 @@
+job a0-182d @ 9154e530f15b4fadb698ccc7c1e3d006f24b09d2 — PARTIAL: step 2
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-182d PARTIAL (step 2 done; step 3 UISMOKE running).
+BUILD: 9154e530f15b4fadb698ccc7c1e3d006f24b09d2 (claude/a0-cand-182dsrc) + node flyDiy/tools/build.js: build id bd15775a85b9 (version.json {"build":"bd15775a85b9","date":"2026-12-15T20:39:02.873Z"}).
+NO candidate commit and NO branch claude/a0-cand-182d: my user's standing orders let me push ONLY to claude/ci-results-<id> and never commit a build. The build stayed uncommitted; only the 5 built files changed (dev.html, index.html, sw.js, tools/flight_core.js, version.json). sha256 in built_sha256.txt:
+    924f84aeb5b423afc75c0a9d624e61a2f7ba9def7a3efc60d1a54b68d36fedb8  flyDiy/index.html
+    95760fd1be66baecec6d0725f640ccbc4507aac6c54640fbda40f79878cf797f  flyDiy/dev.html
+    5ff4e4b7132825ca49cc8133752b6d2081b4635d75bdac66def02a6cc25f1554  flyDiy/sw.js
+    c11b9bd6b58965647d64d59100aa9a9f1618b49a741169b8bf20f57c7be1b940  flyDiy/version.json
+    2f939b80c159f50f2763f5dba1e7559d082778c4dbb6feba00d69aebac42642b  flyDiy/tools/flight_core.js
+
+STEP 2 on the UNCOMMITTED built tree, alone (pilot-t42f-td stopped): 13 gates --jobs=2, 20:39:22Z-21:33:17Z, exit 1. Every GATE line, word for word:
+  GATE FLIGHTREC: PASS
+  GATE SIMWORKER-START: PASS - 10 checks
+  GATE GFX
+  GATE GFX: PASS
+  GATE PROGRAMS
+  GATE PROGRAMS: PASS
+  GATE BUILD: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE JOIN: PASS
+  GATE SIMWORKER: PASS
+  GATE SIMWORKER-PAGE: FAIL (4)
+  GATE SIMWORKER-PLACE: FAIL (12)
+  GATE PAVEMENT: PASS
+  GATE MICRO: PASS
+  GATE BUILT: PASS
+  Reds: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12): each will run alone on master a0c0713c1 after step 5.
+  SIMWORKER-START: its own line 'PASS - 10 checks'; the runner's table says FAIL only because it wants a line ending ': PASS' (run_gates.js line 1809); exit 0, no FAIL row.
+  BUILT and COMMITHYGIENE ran on the uncommitted build (no built commit to see).
+
+==== build ====
+(still running)
+
+==== s2 ====
+FLIGHTREC      PASS
+SIMWORKER-START NO VERDICT   ((exit code 0))
+GFX            PASS
+PROGRAMS       PASS
+BUILD          PASS
+COMMITHYGIENE  PASS
+JOIN           PASS
+SIMWORKER      PASS
+SIMWORKER-PAGE FAIL   ((exit code 1))
+SIMWORKER-PLACE FAIL   ((exit code 1))
+PAVEMENT       PASS
+MICRO          PASS
+BUILT          PASS
+
+counts: PASS 10, FAIL 2, NO VERDICT 1, SKIP 0, total 13
+
+---- SIMWORKER-PAGE (FAIL): every line with FAIL, word for word ----
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+GATE SIMWORKER-PAGE: FAIL (4)
+
+---- SIMWORKER-PLACE (FAIL): every line with FAIL, word for word ----
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+GATE SIMWORKER-PLACE: FAIL (12)
+
+==== s3_UISMOKE ====
+(still running)
+
