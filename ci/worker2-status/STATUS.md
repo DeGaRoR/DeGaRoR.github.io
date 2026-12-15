@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-15 02:26Z
+# WORKER-2 status, 2026-12-15 03:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
+- **garage-shed-glass-4**, started 03:41Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -104,6 +105,7 @@ DONE 01:45Z pl-r180-a (9bf6232e5): side b 05241ed3d and side m c1d0e0def give th
 RUNNING since 01:45Z rockviews2 (World · rocks & ground); queue then empty
 DONE 02:27Z rockviews2 (World · rocks & ground; 15 files in ci/rockviews2/): all 5 censuses exit 0, no memory kills, 4 eyes x chase/air each; tris.shadow reads "?" in every row (the census JSON carries no shadow triangle field the extract knows). rockLook new vs classic on 174fae882 (gamer): tw_ski chase tris.main 26.49M -> 24.56M, others within 0.5 %. step 6 scatter (stride 8, 5087 cells): classic rockyShare 0.094 (n 61839), new 0.205 (n 8817), ratio 0.143, cellsMore 0.
 QUEUE EMPTY 02:27Z: worker-2 idle, waiting for jobs
+RUNNING since 03:42Z garage-shed-glass-4 (* Garage): f7881736e (shed-glass rebased onto c1d0e0def); CMD 1 the 8 gates as sent, CMD 2 each red gate alone on master c1d0e0def; summary with every FAIL line by check name. WORKER-3's garage-hwstep-flight-2 / garage-shed-glass-3 were never in my queue (nothing to drop here).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
