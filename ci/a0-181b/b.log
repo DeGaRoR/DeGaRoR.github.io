@@ -44,3 +44,5 @@ GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), 
   FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4889 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 GATE SKISARDENT: FAIL (3)
 (exit code 1)
+=== SKISEL ===
+GATE SKISEL: PASS
