@@ -680,6 +680,35 @@ function editorInit(api) {
     },
   };
 
+  // THE PANEL FOLLOWS THE ENGINES (the first E0 stills: another plane loaded with Engine 2 selected kept the old plane's
+  // Engine 2 on screen). `unitDrawn` is the list the panel was drawn for; when it changed (a load, a tile, an undo) the
+  // selection is made again - title, panel and tree - and a unit that went away hands its selection to Engine 1. A single
+  // engine is '' whatever its mount: its panel is the one it always had. A slider in hand is never pulled out from under
+  // the pointer (the nacelle's lift renames its engines on the way): that redraw waits for the release.
+  let unitDrawn = '', unitHeld = false, unitLate = false;
+  const unitState = () => {
+    if (!CU || !PT.refreshUnitParts) return '';
+    const sig = PT.refreshUnitParts(CU.P);
+    return sig && PT.engineCount(CU.P) > 1 ? sig : '';
+  };
+  const unitSync = () => {                 // true = the panel was drawn again (and the caller is done)
+    const s = unitState();
+    if (/^engine#/.test(sel) && !PT.partByKey[sel]) { select('engine'); return true; }
+    if (s === unitDrawn) return false;
+    if (unitHeld) { unitLate = true; return false; }
+    unitDrawn = s;
+    if (!PT.partByKey[sel]) return false;
+    select(sel, rootPicked);
+    return true;
+  };
+  const unitHold = on => () => {
+    unitHeld = on;
+    if (!on && unitLate) { unitLate = false; setTimeout(applyVis, 0); }
+  };
+  window.addEventListener('pointerdown', unitHold(true), true);
+  window.addEventListener('pointerup', unitHold(false), true);
+  window.addEventListener('pointercancel', unitHold(false), true);
+
   const nameOf = p => {
     if (!p.count || !CU) return p.name;
     const n = p.count(CU.P);
@@ -759,6 +788,7 @@ function editorInit(api) {
     // a child of this column, so the parking loop below cannot see it — and
     // returning it later would drop it into a column that has moved on.
     returnRows();
+    unitDrawn = unitState();               // (ENGUNITS E0: what this panel is drawn for)
     groupsOf.length = 0;
     headParts.clear();
     // rows are PARKED, never destroyed: they are _cage_ui's elements and its
@@ -1605,6 +1635,7 @@ function editorInit(api) {
   // the part table, which is what `don't touch` became).
   function applyVis() {
     if (!CU) return;
+    if (unitSync()) return;                // (ENGUNITS E0: the engines changed - drawn again, and this pass ran in there)
     rebaseCheck();
     const P = CU.P, ex = CU.EXPERT && CU.EXPERT.on;
     // TWO WRITES, AND ONLY WHEN THE LAST ROW MOVED. applyVis runs at the end
@@ -1766,9 +1797,7 @@ function editorInit(api) {
   function paintTree() {
     if (!CU || !treeEl) return;
     // ENGUNITS E0: the engine units' parts follow the list (_cage_parts.js refreshUnitParts: a no-op while it is unchanged)
-    if (PT.refreshUnitParts) PT.refreshUnitParts(CU.P);
-    // (a unit that went away - another engine tile picked - hands its selection to Engine 1)
-    if (/^engine#/.test(sel) && !PT.partByKey[sel]) sel = 'engine';
+    if (unitSync()) return;
     const rows = [];
     // THE ROOTS ARE THE TREE'S TOP LEVEL, in registration order, and each
     // one that says so brings its branch with it. They were two hard-coded

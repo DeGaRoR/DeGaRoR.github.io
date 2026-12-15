@@ -15,6 +15,7 @@
 //     fin 1); the lost-engine reason reads the unit's mount (the tandem's pylon, the fin)
 //   3 THE TREE: refreshUnitParts adds one part per unit after unit 1's (before the fuel), claims no row, names
 //     Engine 1 by its kind only when there is more than one engine, and puts it all back on a single engine
+//   3b THE PANEL FOLLOWS: a changed engine list redraws the selection (never under a slider in hand); a lost unit's goes to Engine 1
 //   4 NEVER WRITTEN: no code writes a cage's engUnits (a static scan), and no card's spec carries one
 //   5 THE OFFICIAL CARDS, A/B (the user's condition, ~1-3 min): every official plane (builds/lists/official_planes.json)
 //     and a set of engine layouts on the Cessna floats (every engMount and its variants) through THE GAME'S LOAD CHAIN
@@ -119,6 +120,37 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   PT.refreshUnitParts({ engOn: 0, engMount: 4 });
   check(order().join() === before && PT.partByKey.engine.name === eName && !gen().length,
     '3 the tree goes back to the declared table exactly (engine off, or one engine): no part left, the name restored');
+}
+
+// ---- 3b the panel follows the engines ---------------------------------------------------------------------------------
+// the editor's own block (src/viewer/editor.js, 'let unitDrawn' to its listeners), run here with a stand-in for the page:
+// a load that takes the selected unit away, one that makes it another engine, a slider in hand, a single engine
+{
+  const ED = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'editor.js'), 'utf8');
+  const i = ED.indexOf("  let unitDrawn = ''"), j = ED.indexOf('  const nameOf = p =>', i);
+  if (check(i > 0 && j > i, '3b the editor has the block that redraws a changed engine list')) {
+    const rig = new Function('PT', 'P0', 'sel0', `
+      const CU = { P: P0 }, on = {}, late = [], log = []; let sel = sel0; const rootPicked = false;
+      const window = { addEventListener: (k, f) => { on[k] = f; } }, setTimeout = f => late.push(f);
+      const applyVis = () => { if (!unitSync()) log.push('-'); };
+      const select = k => { sel = k; log.push(k + ': ' + PT.partByKey[k].name); unitDrawn = unitState(); applyVis(); };
+      ${ED.slice(i, j)}
+      return { load: P => { log.length = 0; CU.P = P; applyVis(); return log.join(' > '); }, down: () => on.pointerdown(),
+               up: () => { log.length = 0; on.pointerup(); while (late.length) late.shift()(); return log.join(' > '); } };`);
+    const on = m => Object.assign({ engOn: 1 }, m), start = (m, sel) => { PT.refreshUnitParts(on(m)); const r = rig(PT, on(m), sel); r.load(on(m)); return r; };
+    const gone = start({ engMount: 4 }, 'engine#2').load(on({ engMount: 6 }));
+    check(/^engine: Engines 1-4 /.test(gone), '3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn', gone);
+    const other = start({ engMount: 4 }, 'engine#2').load(on({ engMount: 5 }));
+    check(/^engine#2: Engines 2-3 · wing/.test(other), '3b ...a plane whose second unit is another: drawn again under its new name', other);
+    const r = start({ engMount: 4 }, 'engine#2');
+    check(r.load(on({ engMount: 4, cw_cowlLen: 1 })) === '-', '3b the same engines: nothing is drawn again');
+    const nac = l => on({ engMount: 5, engNacOver: 1, engNacLift: l }), d = start(nac(0), 'engine');
+    d.down(); const held = d.load(nac(0.3)), freed = d.up();
+    check(held === '-' && /^engine: /.test(freed), '3b a slider in hand is not pulled away: the redraw waits for the release', held + ' / ' + freed);
+    const one = start({ engMount: 0 }, 'engine');
+    check([1, 2, 8, 0].every(m => one.load(on({ engMount: m })) === '-'), '3b a single engine, any mount: the panel it always had');
+    PT.refreshUnitParts(on({ engMount: 0 }));
+  }
 }
 
 // ---- 4 never written ----------------------------------------------------------------------------------------------
