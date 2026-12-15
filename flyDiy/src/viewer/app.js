@@ -3414,9 +3414,11 @@
   // curDef is only read on the GARAGE path: the generated payload is a function
   // of the very fiche the sim is running, so it must be that object and not a
   // second call to the builder.
+  // SKIS: the weight the gear layer sizes a new ski for (its rows at 0: the core's pDesign rule)
+  function noteGross(d) { try { if (d && d.parts && d.parts.designGross > 0) window.FLYDIY_LAST_GROSS = d.parts.designGross; } catch (e) {} }
   function buildModel(key, curDef) {
-    // SKIS: the weight the gear layer sizes a new ski for (its rows at 0: the core's pDesign rule)
-    try { if (curDef && curDef.parts && curDef.parts.designGross > 0) window.FLYDIY_LAST_GROSS = curDef.parts.designGross; } catch (e) {}
+    noteGross(curDef);
+    if (key === 'gen') window.FLYDIY_GEN_MODELS = (window.FLYDIY_GEN_MODELS || 0) + 1;   // (GATE PLANELOAD counts them)
     // the generated model is never cached — the whole point is that a slider
     // rebuilds it. Everything else decodes once and is kept forever.
     if (key !== 'gen' && modelCache[key]) return modelCache[key];
@@ -9742,8 +9744,15 @@
       m.geometry.computeVertexNormals();
     }
   }
-  function setAircraft(key) {
+  // PLANE-LOAD (A0 15 Dec, the user's 1660: 10-11 s of JavaScript per opening): `bare` - everything of the new aeroplane but
+  // its drawn model. A load stands it three times (garage.js loadSpec: the file's, the join's, the sync's); CAGE_VISUAL is
+  // frozen only in the third, so the first two dressed the new frame in the PREVIOUS aeroplane's meshes and threw them
+  // away. What is read between them - def, sim, the CG / mass / propeller / tip joint doors, the pod's frame, the gross
+  // weight - is the NEW def's and is published either way. modelOwed: the stand has no model yet (loadSpec pays it)
+  let modelOwed = false;
+  function setAircraft(key, bare) {
     def = AIRCRAFT[key]();
+    modelOwed = false;
     // G2675 (BELLY-POD-2): the garage's aeroplane is the frame its belly pod's section and mesh hang under
     if (key === 'gen' && typeof window !== 'undefined' && window.CAGE_POD && window.CAGE_POD.frame) try { window.CAGE_POD.frame(def); } catch (e) {}
     sim = makeSim(def, world);
@@ -9791,7 +9800,8 @@
         if (P.inst && window.CAGE_CHAR) window.CAGE_CHAR.dispose(P.inst);
       }
     }
-    model = buildModel(key, def);
+    if (bare === true && key === 'gen') { model = null; modelOwed = true; noteGross(def); }
+    else model = buildModel(key, def);
     buildFloatMeshes();          // H2: after the model, which says whether the floats are drawn parts
     buildWaterFx();              // H2: the spray and the wakes, per float
     // H2 (G389): THE AEROPLANE'S OWN CG, model frame, design pose — the float
@@ -23104,7 +23114,8 @@
     // later (under load, after the roll-out screen has lifted) - it used to rebuild the aeroplane and
     // walk the flight back into the shed. Measured on Jolene headless: every roll-out ended in the
     // garage 5 s after it began. A late spec waits for the next visit to the garage.
-    apply(spec) { genSpec = spec; LAST_BAL = null; if (typeof carPreload === 'function') carPreload(); $('selAc').value = 'gen'; if (rolledOut) { specPending = true; return; } setAircraft('gen'); enterGarage(); },
+    apply(spec, bare) { genSpec = spec; LAST_BAL = null; if (typeof carPreload === 'function') carPreload(); $('selAc').value = 'gen'; if (rolledOut) { specPending = true; return; } setAircraft('gen', bare === true); enterGarage(); },
+    modelOwed: () => modelOwed,   // PLANE-LOAD: the stand is bare (setAircraft)
     resolved: () => (curKey === 'gen' ? def.spec : null),
     ledger: () => (curKey === 'gen' && def && def.parts ? def.parts.ledger : null),   // G2806: the bill by section
     shake: () => shakeOf(),

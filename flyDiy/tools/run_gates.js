@@ -667,6 +667,7 @@ const GATES = [
   { id: 'COMPSTEPS', file: '_compsteps_check.js', tier: 'core', wall: 300 },
   // PERF-LEAD (23 Nov): ?boot=garagefirst - the page without it boots as before; the background run's own logic on fakes
   { id: 'GARAGEFIRST', file: '_garagefirst_check.js', tier: 'core' },
+  { id: 'PLANELOAD', file: '_planeload_check.js', tier: 'core', wall: 2400 },   // PLANE-LOAD (A0 15 Dec, the user's 1660: 10-11 s of JavaScript an opening): one drawn model an opening, the same aeroplane as the full way; two pages in node, one after the other
   { id: 'STAND', file: '_stand_check.js', tier: 'core' },   // A1-STAND G600-G604: the shed merged, the near registry, the exterior glass, the ring's keys
   // B10 G1035-G1039: the roll-out shot on the real three and every archetype - out past the door, the wheels at
   // distance / radius, no allocation a frame, the skip, the stand's first frame at the cut; ~40 s

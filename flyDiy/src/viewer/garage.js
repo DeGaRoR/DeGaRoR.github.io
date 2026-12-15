@@ -921,8 +921,9 @@ function garageInit(api) {
     if (ok) wipRefused = false;
     return ok;
   };
-  function rebuild() {
-    api.apply(spec);
+  // (PLANE-LOAD: `bare` - the new aeroplane without its drawn model, when a sync that makes it follows in the same load)
+  function rebuild(bare) {
+    api.apply(spec, bare === true);
     writeWip();
   }
   // REF-WIZARD: the reference section, the blueprint desk and the wizard edit THIS build's block through ref_block.js;
@@ -1122,9 +1123,9 @@ function garageInit(api) {
     // clampSpec runs inside the build, so an out-of-envelope or partial file
     // is pulled straight rather than refused — what flies is the honest
     // readout of what the file asked for.
-    rebuild();
-    const E = ed();
-    if (E) {
+    const E = ed(), bare = !!(E && typeof window.BUILD_SYNC === 'function' && api.modelOwed && join()) && !window.FLYDIY_LOAD_FULL;   // (FLYDIY_LOAD_FULL: GATE PLANELOAD's control)
+    rebuild(bare);
+    if (E) { try {
       // G1985 (JOIN-PARITY): THE PREVIOUS AEROPLANE'S DATUM IS NOT THIS ONE'S. The join publishes its firewall /
       // deck datum (CAGE_DATUM) and the float layer stands the step on it - so the first build of a loaded floatplane
       // placed its floats off whatever aeroplane was open before (the user's Cessna on floats: the step 1.20 m from
@@ -1140,7 +1141,7 @@ function garageInit(api) {
       // aeroplane rebuilt from it (app.js publishes its CG), the editor built again on its own wing and datum - then the
       // sync below, as before. node's load path (tools/_load_build.js) runs the same two rounds; GATE JOINPARITY.
       { const J = join();
-        if (J && E.build) { try { spec = merge(spec, JSON.parse(JSON.stringify(J.export()))); rebuild(); E.build(); } catch (e) {} } }
+        if (J && E.build) { try { spec = merge(spec, JSON.parse(JSON.stringify(J.export()))); rebuild(bare); E.build(); } catch (e) {} } }
       // ...and then straight back out through the join (G65), which also
       // FREEZES THE VISUAL. That is the declared G46 gap closed — "the visual
       // is not in the save, a reload flies the generated skin until the next
@@ -1156,7 +1157,10 @@ function garageInit(api) {
       // file did not carry are cleared by the same call, so an image never
       // outlives the build it was loaded with.
       if (E.decalImagesFrom) { try { E.decalImagesFrom(wipImages || {}); } catch (e) {} }
-    }
+    } finally {
+      // PLANE-LOAD: the sync made no model (the same build again: nothing to sync; an export that failed; a throw above)
+      if (bare && api.modelOwed()) rebuild();
+    } }
     // EDITOR-WINS 1a: a new aeroplane on the stand starts a fresh edit history (its base: the first press after this)
     try { if (typeof window !== 'undefined' && window.EDIT_HISTORY) window.EDIT_HISTORY.loaded(); } catch (e) {}
     syncRibbon();
