@@ -1,6 +1,6 @@
-2026-12-15T22:08:37Z
-RUNNING: a0-184d step 1 since 22:08Z (c1ef6f9ca, alone) | light: t42f shard 1 PAUSED, pilot-ls4-a2 held
-QUEUE PLACES: 1 a0-184d step 1 (running) / 2 a0-184e (FRAMECOST b then m) / 3 a0-184d steps 3-4 / 4 cabinfar-5 (5f8ed6f53, build first) / 5 engunits-e0-3 / 6 engunits-ab-1 part 1 / 7 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 8 gaugecull-m5 (+ DMGGLASS) / 9 tree-sheets-1 / 10 draw-who-1 re-run / 11 progsort-p1 / 12 deform-ws189-card / 13 deform-ws189-master / 14 floatkit-2 / 15 cabindraws-5 part 3 / 16 engunits-ab-1 part 2 stills / 17 planes-ws332-r1-b5 / 18 planes-ws332-r1-m5 / 19 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after the a0 jobs), then t42f shard 1
+2026-12-15T22:25:12Z
+RUNNING: a0-184e since 22:21Z (FRAMECOST b, then m; alone) | light: t42f shard 1 PAUSED, pilot-ls4-a2 held
+QUEUE PLACES: 1 a0-184e (running) / 2 a0-184d steps 3-4 / 3 a0-184ls (build uncommitted; 10 gates, FRAMECOST, reds on c1ef6f9ca) / 4 cabinfar-5 (5f8ed6f53, build first) / 5 engunits-e0-3 (905b51a3d) / 6 engunits-ab-1 part 1 / 7 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 8 gaugecull-m5 (+ DMGGLASS) / 9 tree-sheets-1 / 10 draw-who-1 re-run / 11 progsort-p1 / 12 deform-ws189-card / 13 deform-ws189-master / 14 floatkit-2 / 15 cabindraws-5 part 3 / 16 engunits-ab-1 part 2 stills / 17 planes-ws332-r1-b5 / 18 planes-ws332-r1-m5 / 19 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after the a0 jobs), then t42f shard 1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
