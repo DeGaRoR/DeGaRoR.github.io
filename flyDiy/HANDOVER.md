@@ -322073,3 +322073,17 @@ GATES (box): SKISEL PASS, SNOWFLY PASS; SKISARDENT FAIL (3: the two take-offs ne
   - UISMOKE stops at the stale map pin on master and on b. With REDS' pins on top (claude/reds-28 68e5ab5c6, tools only, not in this hotfix) it PASSES whole, on master and on b.
 - Run sharded gates with --jobs=2: run_gates shards only above 1, and five of them were cut at 1800 s at --jobs=1.
 - Box: final BUILT and COMMITHYGIENE run on the landed SHA.
+
+## HOTFIX 182 (15 Dec 2026): FAR TREES SIZED TO THE CARD, AN EVEN 20 WHEN 30 DOES NOT HOLD, A TENTH OF THE TUFTS ON MOWN GROUND
+
+- perf-lead-v3b-st20-2 e2ac46eea (Perf Lead), four changes:
+  - VRAM-3 / 3b (the user's GTX 1060 3GB held 4.3 GB in the shed): the far trees' impostor arrays are sized to the layers the forest takes (the distinct parts). The graphics menu has a "far trees" row: auto, 1024 or 512. Auto is 1024, and 512 with the 2048 decal atlas on a card whose name says 3 GB or less; potato and laptop keep their own. It reloads when it differs from what the forest was built with. The flight log's header says the size, the row and the card's GB.
+  - STEADY-20 (the user 14 Dec): under the 30 cap, where 70 % of 10 s of frames miss 33 ms, an even 20 replaces the uneven 30, only where a 20 holds; a 20 that misses is left at once. It is a band-aid: the target stays a steady 30, and time at 20 is a cost (log_read section 7). New GATE STEADY20.
+  - FR-POSE: the flight recorder's pose is empty from a sim's reset to the flight's first solver step (a w6 spawn's log kept w3's heading through the load).
+  - CENSUS-FIELD: the grass field's tufts count as cover in the log's census, not as forest.
+- mown-k-1 86d8bb974 (rocks & ground, WS-341, the user's pick from the stills): with no lawn on the mown ground, the grass field keeps a tenth of its tufts there (?mownk= the rig). It clears both taxi triangle rows of FRAMECOST (cub and cessna taxi/tris.main): 18 fall to 16.
+- Gates on cloud workers, side b 0ad8f007c (build 53679bb1e351), against hotfix 181's candidate 36bf18521, whose code is hotfix 181's:
+  - PASS on b: WORLDRENDER TREE HWCOV COVER COVERBLOCKS COVERGROW LAWN STAND GREENGRASS GFX FLIGHTREC PACE PACECADENCE STEADY20 BUILD JOIN BUILT COMMITHYGIENE.
+  - FRAMECOST FAIL 16, every row also on 181's side; nothing is new on b.
+  - UISMOKE stops at the stale map pin, as on master; with REDS' pins on top (68e5ab5c6, not in this hotfix) it PASSES whole.
+- After the gates only HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
