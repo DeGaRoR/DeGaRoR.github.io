@@ -321841,6 +321841,25 @@ TRAP: a new dial read by `castOf` must go into `CAST_KEYS` and into the planting
 THE GUARD: a shape a batch does not hold is left out, counted in `stat().noShape` and said once in the console; it should stay 0.
 GATE COVER row 20: every change of rung against a ring that began there, a half-planted cell, a crash scar, ten changes without a leak, and the fault put back. No count in FRAMECOST moved.
 
+## THE GARAGE CUTS A DRAWN TAIL BY THE CORE'S OWN LIMITS (tail-env-1, * Planes · seaplanes, 10 Dec 2026)
+The bench refused the stock Super Petrel (row 41) before any test: "CANNOT MEASURE THIS BUILD, the drawn vTaper 0.235 is outside the
+flown envelope 0.35-1 and flies clamped". Not true: the core flies a tail marked "as drawn" (tail.drawn) down to a taper of 0.15
+(GEN_TAIL_ENVELOPE.drawnTaperLo), the join's list read the plain 0.35. ONE HOME NOW: genTailEnv(big, drawn) in 60_gen_spec.js gives a
+tail's limits, clampSpec cuts the tapers by it and the join's cageTailCuts (pure, _cage_join.js) says the cuts by it. Nothing flown
+moves; a 0.235 fin NOT marked "as drawn" is still refused. GATE JOIN's TAIL-ENV rows: 8 limits x small / big x drawn / not, 272
+probes, the garage's word against the core's cut (with the old rule 16 disagree). NOT IN IT: how "big" is decided (the garage by the
+span asked, the core by the span flown). The Petrel is now MEASURED, not certified: its wing breaks before 5.7 g and its three tanks
+do not fit (both seen in the game behind the refusal).
+TAIL-MSG (tail-msg-1, 13 Dec, row 13 of the 12 Dec resume): the LS4-alike (hChord 0.355) and the Electric trainer (0.353) were
+refused the same way for a number NO part of them reads: a conventional, T or twin-boom stab's truss and strips take the mean chord
+as Sh / hSpan (61_gen_frame P4, 62_gen_aero), so hChord 0.40, 0.60 and 1.60 build the same aeroplane (Sh +5 % does not). The chord
+lines are now said only where the flown plane USES the stored chord: hChord on a V without its panel area (Svt) or an inverted V on
+booms without ivS; vChord on twin booms (where the fin stands) or a fin whose rake is not measured. The cut itself and the stored
+value are unchanged (the certificate key does not move). GATE JOIN: every probe now also builds the plane with the key at the two
+ends of its envelope and requires a line only where the builds differ (272/272), the V with and without Svt and twin booms both ways,
+and EVERY OFFICIAL PLANE as the game loads it: each tail line must name a value its built plane uses. Behind the refusal the LS4-alike's
+wing does not solve and the trainer's wing breaks and its tanks do not fit (the 36-plane sweep lists them by cause).
+
 ## THE PROPELLER HINTS SAID COARSER WHERE FINER HELPS (prop-advice-1, * Planes · seaplanes, 10 Dec 2026)
 Four hints told a player short of climb or stuck at the hump to fit "a coarser propeller", which makes both worse: the bench's
 water take-off (benchHydroVerdict), its "Cannot fly a circuit" issue and fix, and the plaque's climb row. They now say "a finer
@@ -322030,3 +322049,74 @@ GATES (cloud rf33, WORKER-3, -3-3 on 1c521efd8): ROADLOD PAVEMENT GFX PREMISES B
     - PASS on both sides: FLIGHTREC (with the new row), BUILT, COMMITHYGIENE.
     - ROUNDTRIP FAIL (18) and FRAMECOST FAIL (18) on both sides, row for row identical.
 - Box: final BUILT and COMMITHYGIENE run on the landed SHA.
+
+## WS-247 REOPENED (15 Dec 2026): THE WHEEL-SKIS ANSWER THE PLAYER UNDER THE AUTOPILOT
+ON master c1d0e0def (hotfix 180). * Planes, the user 15 Dec via A0: "The skis were also never retracting or extending, can we look at that?" (hotfix 73 relayed the selector to the worker; the user still saw nothing).
+WHY: the player flies with the autopilot on (the 3080 log: pilot.manual false). Two faults on that path, none with the hand taken (GATE SKISEL tested only that): (1) 43_pilot.js (the SKISEL block) wrote sim.ctl.ski = want EVERY step, the nulls too - the press made by app.js skiKeyUnderAP lasted one step; (2) skiKeyUnderAP used null for "not read yet" while the input's selector itself starts null (the surface's rule): the first press (null -> 1) was taken for the first reading and dropped.
+WHAT: the pilot writes ctl.ski only when its own choice changes, or when nobody has chosen (null after a reset) - an autopilot-only flight writes the same values as before; the player's press holds until the pilot's next decision. skiKeyUnderAP's "not read yet" is undefined. The gear's rule (writes only a choice) was already right.
+GATE SKISEL: a third run SIMW+AP (the worker, the autopilot flying) and law 5 (the drawn main skis - app.js model.skiRigs, the matrix three draws - move by the solver's travel out.skiDy within 3 cm (the spring's own settling), more than 5 cm, down then up). Master 180 fails SIMW+AP (the key and the selector: out.ski stays 0, the drawn skis do not move); the branch passes all three runs (box, 937 s). The travel is 9 cm (prot 3 + drop 6) over 15 s - hard to see from the chase view; A0 asks the user.
+GATES (box): SKISEL PASS, SNOWFLY PASS; SKISARDENT FAIL (3: the two take-offs never leave TAXI at 150 s, the packed landing overruns into the bank) - MASTER'S OWN: master 180 fails the same three rows with the same numbers (box, 1223 s). Note: the worker loads the BUILT tools/flight_core.js - a src-only test of a core change tests nothing.
+
+## HOTFIX 181 (15 Dec 2026): TREES FILLED BY TIME, A START SEATED ON ITS STRIP, THE TAIL MESSAGES, THE SKIS UNDER THE AUTOPILOT, PLAIN SHED GLASS, NO STEP-DOWN SCREEN IN FLIGHT
+
+- tree-pace-1 36fd5cf67 (World, A0 14 Dec): the tree fill is paced by time, not by frame: a budget per 60th of a second, at most 10 ms a frame, 2 to 6 builds a step. A slow machine drains the trees as fast as a 60 fps one. At 60 fps and above nothing changes; ?treepace=0 is the old budget.
+- mapreds-spawnseat-1 1caef2963 (World · map reds, the user's 1660 log, w6): a start on a strip's spawn identity is seated on its wheels, on the strip's heading, from the first frame (applyRoute, 39c_placement seatOnGround with the opt-in roll). It stood 2 m up through the load and fell at the reveal. New GATE SPAWNSEAT.
+- tail-msg-1 869eace98 (Planes, seaplanes): the garage calls a drawn tail cut only by the core's own limits (genTailEnv) and only where the flown aeroplane uses the value. Nothing flown and no stored value changes. GATE JOIN builds both ends of each envelope.
+- ws247-ski-1 95574daa2 (Planes, WS-247): the wheel-skis answer the player under the autopilot (its own entry is above). GATE SKISEL: a third run and law 5.
+- shed-glass-1 f7881736e (Garage, the user 14 Dec): retro and current build the plain shed glass, with no transmission pass (shedGlass false). GATE GFX's frozen budgets re-pinned for that lever, the user's yes; no other value moved.
+- hwstep-flight-1 c8dd65794 (Garage, the user's GTX 1060 log): the automatic step-down never puts up a screen in flight. It is recorded (S.hwPending) and applied at the next garage, with the note. GATE HWCOV 2g0.
+- Gates on cloud workers, side b 36bf18521 (build b25061b60362), master side c1d0e0def (hotfix 180), compared by check name. Master was run only where b was red or cut.
+  - PASS on b: SPAWNSEAT SKISEL SNOWFLY HONESTY GAMEPREM STORESPOT FLIGHTSCRIPT RWYTREES JOIN BUILD, and with a0-181a (both sides) BOOT COVERBOOT FADES FLIGHTREC GARAGEFIRST GFX HWCOV NOCONES PREMISES SWAY TREES WORLDRAIL WORLDRENDER BUILT COMMITHYGIENE.
+  - FAIL on both sides with the same rows and numbers: TAKEOFF 1 (turn-around at East Point), DESTTO 1 (store:cub outside, Pilot's), ROUTE 3 (fly:jodel hands, fly:metal WP1 climb and hands), LINEUP 6, TOW 1, CONTACT 6, SKISARDENT 3, TAXICLEAR 3 (1, 11b, 11c), PILOTMATRIX 6. ROUNDTRIP 18, the same row names. ROCKMAP 1 (the cost round mt_strip). FRAMECOST 18, the same rows.
+  - ARCHETYPES FAIL 4 on both sides, the same rows: Caravan-alike (the circuit completes; full stop inside 700 s), Archaeopteryx-alike (rejected take-off), LS4-alike (capsized).
+  - OPENORDER FAIL 8 on both sides, the same rows with the same numbers (order-dependent, Garage's). tail-msg-1 takes the false bench error off the Electric trainer and the LS4-alike (3 aeroplanes with errors on b, 5 on master).
+  - UISMOKE stops at the stale map pin on master and on b. With REDS' pins on top (claude/reds-28 68e5ab5c6, tools only, not in this hotfix) it PASSES whole, on master and on b.
+- Run sharded gates with --jobs=2: run_gates shards only above 1, and five of them were cut at 1800 s at --jobs=1.
+- Box: final BUILT and COMMITHYGIENE run on the landed SHA.
+
+## HOTFIX 182 (15 Dec 2026): FAR TREES SIZED TO THE CARD, AN EVEN 20 WHEN 30 DOES NOT HOLD, A TENTH OF THE TUFTS ON MOWN GROUND
+
+- perf-lead-v3b-st20-2 e2ac46eea (Perf Lead), four changes:
+  - VRAM-3 / 3b (the user's GTX 1060 3GB held 4.3 GB in the shed): the far trees' impostor arrays are sized to the layers the forest takes (the distinct parts). The graphics menu has a "far trees" row: auto, 1024 or 512. Auto is 1024, and 512 with the 2048 decal atlas on a card whose name says 3 GB or less; potato and laptop keep their own. It reloads when it differs from what the forest was built with. The flight log's header says the size, the row and the card's GB.
+  - STEADY-20 (the user 14 Dec): under the 30 cap, where 70 % of 10 s of frames miss 33 ms, an even 20 replaces the uneven 30, only where a 20 holds; a 20 that misses is left at once. It is a band-aid: the target stays a steady 30, and time at 20 is a cost (log_read section 7). New GATE STEADY20.
+  - FR-POSE: the flight recorder's pose is empty from a sim's reset to the flight's first solver step (a w6 spawn's log kept w3's heading through the load).
+  - CENSUS-FIELD: the grass field's tufts count as cover in the log's census, not as forest.
+- mown-k-1 86d8bb974 (rocks & ground, WS-341, the user's pick from the stills): with no lawn on the mown ground, the grass field keeps a tenth of its tufts there (?mownk= the rig). It clears both taxi triangle rows of FRAMECOST (cub and cessna taxi/tris.main): 18 fall to 16.
+- Gates on cloud workers, side b 0ad8f007c (build 53679bb1e351), against hotfix 181's candidate 36bf18521, whose code is hotfix 181's:
+  - PASS on b: WORLDRENDER TREE HWCOV COVER COVERBLOCKS COVERGROW LAWN STAND GREENGRASS GFX FLIGHTREC PACE PACECADENCE STEADY20 BUILD JOIN BUILT COMMITHYGIENE.
+  - FRAMECOST FAIL 16, every row also on 181's side; nothing is new on b.
+  - UISMOKE stops at the stale map pin, as on master; with REDS' pins on top (68e5ab5c6, not in this hotfix) it PASSES whole.
+- After the gates only HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## HOTFIX 182b (15 Dec 2026): THE LONG TREE-PLANTING STEPS ONLY WHILE THE AIRCRAFT STANDS STILL
+- tree-pace-2 3936ff172 (World), alone, on hotfix 182: repairs a regression hotfix 181 (tree-pace-1) shipped. 181 let a slow machine plant trees for up to 10 ms a frame; that filled the ring sooner but made the moving frames heavier on the user's GTX 1660. The longer step is now only taken while the aircraft stands still (under 2 m/s for 1 s, its own ground speed, not the camera's); moving, it is FILL.budgetMs (4 ms) a frame, as before 181.
+- The user's 1660 log replayed through the real streamer, two laps each (planting step, p95 of the steps with work):
+  - taxi: 10.9 ms, as with ?treepace=0 (10.8-11.0); 181 was 17.4-18.2. Frame p50 73 ms against 77-79.
+  - low flight: 9.4-9.8 ms, as with ?treepace=0 (9.3-10.2); 181 was 14.8-16.3.
+  - The price, as before 181: a taxi that starts with 1.5 km of trees standing does not finish the ring while it rolls (181 did in 101-110 s).
+- Gates (cloud WORKER-3, job treepace2, on 3936ff172): WORLDRENDER (new row S5: 24, 17 and 13 fps, taxi and flight) TREES SWAY BOOT BUILD JOIN BUILT COMMITHYGIENE PASS. The counter-proof (181's behaviour) fails on S5 alone. FRAMECOST FAIL 16, the same rows and numbers as master 2d66eb3ff.
+- ?treepace=0 is no longer needed; it still switches the long steps off altogether, for an A/B.
+- After the gates only the built files and HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## BOAT-LAB (boatlab-1, 15 Dec 2026): nine flying-boat prototypes as cards in their own "Boat lab" section, never on the beta
+THE USER, 15 Dec: "Basic testing in nodes will suffice, I'll test them, and they should not appear in the beta". Rows 114-122 of builds/lists/plane_lists.json, class 'boatlab', files builds/boatlab/<cfg>.json: aftBlade, seawind, pylonTractor, be103, tandem, rodBoat, twoStep, fourBare, pushAft.
+- Each card is tools/hull_matrix.js --one=classic:<cfg> --fitonly=1 --save on bugReports/cessnaFloatsWOrks.json: the tiles through designApply, the game's load chain, the hull fit. Two configurations are new: fourBare (the four with no cowl and no nacelle, its engines on a 0.10 m pylon: standing on the skin, a disc grazed the wing) and pushAft (the push-pull without its nose engine: the Pusher tile's faired nose, the push-pull's twin booms).
+- garage.js: 'boatlab' is in PLAYER_CLASSES and keeps its own class (the other unlisted rows still read as work in progress). Under ?beta=1 planeLists returns official_planes.json's rows only, so the beta needed nothing new.
+- A row's `say` is its line for the player (the Fleet's tile and its sheet print it); its `note` stays the developer's. Each prototype's `say` gives its own result in the node take-off test, good or bad: nothing was tuned to pass.
+- The node take-off test (hull_matrix.js): fourBare off the water in 14 s, pylonTractor, tandem and twoStep 26 s, aftBlade 37 s, seawind and rodBoat 42 s. be103 (the twin on the hull) floats level but does not lift off within 90 s. pushAft (the twin-boom pusher) TURNS OVER on the water: its engine and booms put the CG aft of what this hull carries (the hull fit ends at its stops, 25 deg bow up). Both ship with that on their card (A0, 15 Dec); GATE BOATLAB's OVER row holds pushAft's line true both ways.
+- Gates on WORKER-5 (claude/ci-results-boatlab-gates-1, f2a746a9d): BOATLAB 78 ok / 0 failed, BUILT and COMMITHYGIENE PASS; PARTS FAIL with master 180's two rows word for word (1672 vs 1695 both sides). PLANELISTS and FLEET PASS on the box (0fad92dc7).
+- GATE BOATLAB (_boatlab_check.js): each card loads and joins with no error line, is finite, floats level with dry propellers; the list holds nine, the normal game and dev.html show nine, the beta shows none.
+- Uncertified, with no baked picture. A0 waived the every-card-gate rule for this class only (15 Dec).
+
+## HOTFIX 183 (15 Dec 2026): THE BOAT LAB'S NINE PROTOTYPES, THE GARAGE CAR DRIVES FASTER
+
+- boatlab-2 291d348ac (Planes, seaplanes; the user 15 Dec): nine flying-boat prototypes as cards, rows 114-122, in their own "Boat lab" section, never on the beta. Its own entry is above. 117 (the twin on the hull) does not lift off within 90 s and 122 (the twin-boom pusher) turns over on the water; their cards say so.
+  - THE USER'S RULING for these nine: basic node tests are enough, the user tests them. A red that is only on one of their rows does not hold a landing; it is listed here. Official planes keep every rule.
+- drive-fast-1 8faccd24e (A0; the user 11 Dec, "the driver drives really slowly"): the garage car cruises at 25 m/s (was 20) and takes 3 m/s2 of side acceleration in bends of 60 m radius and wider (2.2 under 30 m, as before). vehicle_drive.js has a new tune row, aLatWide; absent = as before, so the tow car, the trailers and the traffic do not change. GATE DRIVE-TRIP drives the game's tune. HOME to Cedar Harbour takes 16.9 min (was 18.4), the body 0.45 m off the road at worst (was 0.46).
+- After these gates only hotfix 182b came in (render_world.js and its gate, the planting step) with the built files; BUILT COMMITHYGIENE BUILD JOIN WORLDRENDER BOATLAB PLANELISTS ran again on the rebuilt tree.
+- Gates on a7ac8b81e (build d678a68f3007, on hotfix 182), on the box: BUILT COMMITHYGIENE BUILD JOIN BOATLAB PLANELISTS FLEET DRIVE-TRIP VEHICLE CARS PASS.
+- Gates on cloud workers:
+  - Card set on a7ac8b81e: PASS MEDIA PLANEFICHE NAMES CARDS STICKERFIT LIVERY LIVERYFRAME LIVERYTEXT LIVERYSTICKERS LIVERYSET PERFBENCH ENGINEDIALS STORY WIRES CLIP FIN GEOPARITY TIPROW TAILSKIN WEARTAB WEARPRICE TANKMOUNT DASH DESIGN DEFAULT MUDCOAT MISSIONS CONTRACTS BENCH WEIGHT. FAIL with master's rows only: PARTS 2 (1672 vs 1695), DESIGNCHECK 1 (the mosquito's boom, 4.1 mm). HITBOX: red once on a stopwatch row with two jobs running (arch:jodel e, 219 ms against 138), PASS alone on the same commit (94 ms against 126). Master alone: PASS on one worker, FAIL on another (the same stopwatch row, arch:cub, 128 ms against 123). Noise.
+  - On the same tree plus ws333-beaver-gear-1 (288999f43): UISMOKE whole (with REDS' pins, 68e5ab5c6, not in this hotfix), GARAGEFIRST, PREMISES, TRAILER PASS. FAIL with master's rows only, the same numbers: TOW 1 (ALTIPORT), TAXICLEAR 3 (1, 11b, 11c), LAZY 1 (the route drawing's first fetch).
+  - OPENORDER FAIL 8 with master's eight rows and numbers (36 official planes, on 288999f43). That list never opens a boat, so the boats were also opened between official planes (--rows 12,114,41,118,23,121,1,119,2,117): the five official planes (12, 41, 23, 1, 2) and boats 114, 117, 118, 119 PASS; boat 121 (Four bare engines) FAIL 1: opened first it stands with its engines 7 cm lower and the note "prop: through the wing (1 of 288 points)", opened again they are right. A boat row only: it does not hold the landing.
+  - DERIVED: NO VERDICT (cut on WORKER-2, as on older masters). Settled by identity instead (A0's call): its roster is the official planes only (PLAYER in _derived_check.js, no 'boatlab'), and between 2d66eb3ff and this tree flight_core.js is byte-identical, no src/core or tools/_cage_* file changed, no existing plane's file or list row changed. garage.js differs only in which classes the plane list shows.
