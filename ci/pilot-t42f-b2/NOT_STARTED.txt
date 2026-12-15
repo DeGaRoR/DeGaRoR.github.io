@@ -1,0 +1,4 @@
+pilot-t42f-b2 (Pilot): TAXICLEAR 4 shards on cf58b78d92fdf78161dbe1ec973a925055105130, at 22:40Z 15 Dec: NOT STARTED. No shard has run, none is running, so there is no partial to push.
+It is queued on WORKER-1 in the order A0 Integration set at 22:17Z (via A0 Assist): garage-light-slots-8 (running since 22:16), garage-light-slots-9 (A0's LIGHT-SLOTS place), gtrio3, boat121-1, garage-cam-3, then pilot-t42f-b2 first of "the rest in its old order".
+Rough start: not before about 02:00Z, likely later (light-slots-8 ~1 h, -9 ~1 h plus master re-runs, gtrio3 13 gates --jobs=1 alone, boat121-1 several steps, garage-cam-3 short).
+If hotfix 185 needs it sooner, A0 Integration sets the order; I move it the moment A0 says so. This file is replaced by the real results when the job runs.
