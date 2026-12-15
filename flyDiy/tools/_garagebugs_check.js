@@ -228,7 +228,8 @@ if (!ONLY || ONLY === 'page') {
           const an = dots.map(d => (d.getAnimations ? d.getAnimations() : []).map(a => a.playState + ':' + Object.keys((a.effect && a.effect.getKeyframes && a.effect.getKeyframes()[0]) || {}).filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).join('+')).join(','));
           const r = e.getBoundingClientRect();
           return { name: (e.querySelector('b') || {}).textContent || '', dots: dots.length, an, px: parseFloat(cs.fontSize), edge: cs.borderLeftWidth,
-                   box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight }; };
+                   box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight,
+                   view: (c => c ? [Math.round(c.left), Math.round(c.top), Math.round(c.right), Math.round(c.bottom)] : null)(document.getElementById('c') && document.getElementById('c').getBoundingClientRect()) }; };
         U.applySpec = function () { if (!lw.atBuild) lw.atBuild = { shown: !!document.getElementById('gLoadWait'), frames, look: look() }; return orig.apply(this, arguments); };
         const dt = new DataTransfer(); dt.items.add(new File([txt], 'load_wait_probe.json', { type: 'application/json' }));
         inp.files = dt.files; frames = 0; requestAnimationFrame(tick);
@@ -281,7 +282,8 @@ if (!ONLY || ONLY === 'page') {
     const lk = (lw.atBuild && lw.atBuild.look) || {};
     ok(lk.px >= 17 && lk.edge === '5px' && lk.name === 'load_wait_probe', 'WS-248: the card is 17 px, amber-edged, with the plane’s name', JSON.stringify(lk).slice(0, 220));
     ok(lk.dots === 3 && (lk.an || []).length === 3 && lk.an.every(a => a === 'running:opacity'), 'WS-248: ...three dots, each pulsing on opacity alone (a compositor animation)', JSON.stringify(lk.an || null));
-    ok(lk.box && lk.box[0] < lk.vw / 2 && lk.box[1] > lk.vh / 2, 'WS-248: ...in the bottom-left corner, off the middle of the view (GATE CARDS)', JSON.stringify(lk.box || null));
+    { const V = lk.view || [0, 0, lk.vw, lk.vh], b = lk.box, cx = b ? (b[0] + b[2]) / 2 : NaN, cy = b ? (b[1] + b[3]) / 2 : NaN;
+      ok(!!b && Math.abs(cx - (V[0] + V[2]) / 2) <= 4 && Math.abs(cy - (V[1] + V[3]) / 2) <= 4, 'the user 14 Dec (via A0): ...centred on the 3D view (was the bottom-left corner)', JSON.stringify({ box: b || null, view: V })); }
     ok(lw.anLeft === 0, 'WS-248: ...and no dot animation left once the card is gone', 'left ' + lw.anLeft);
   }
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
