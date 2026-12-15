@@ -2181,6 +2181,25 @@
   // disposing a prop mesh's geometry would take out every future instance of
   // that prop as well. props.js marks them; everything else is the room's own
   // and is disposed here, or a few slider drags leak a shed each.
+  // TRANS-FREE (PERF-LEAD 15 Dec, A0's GO for Dylan): THE SHED GLASS'S TARGET IS NOT THE FLIGHT'S. three r186 draws a transmissive material
+  // (the shed's window glass, transmission 0.90 - hangar.js) through its own TRANSMISSION target: the drawing buffer's size, half float,
+  // mipmapped, max(4, ...) samples - kept in the scene's render state for the whole session. The 5120 x 1440 gamer log (15 Dec) held it
+  // live in flight: 225 MB (4x colour) + 84 MB (4x depth) + 79 MB (the mipmapped texture), ~390 MB (~110 MB at 1080p). Freed when the
+  // flight shows (the roll-out's reveal), through the glass's own uniform (its texture's .renderTarget); three allocates it again the
+  // next time the glass draws (setRenderTarget re-inits a disposed target), so the shed looks the same. FLYDIY_TRANSFREE: the count
+  function freeShedTransmission() {
+    const R = (typeof window !== 'undefined' && (window.FLYDIY_TRANSFREE || (window.FLYDIY_TRANSFREE = { seen: 0, freed: 0, px: 0 }))) || { seen: 0, freed: 0, px: 0 };
+    const glassRT = () => { const g = hangar && hangar.mats && hangar.mats.glass, P = renderer && renderer.properties; if (!g || !P) return null;
+      const u = P.get(g).uniforms, t = u && u.transmissionSamplerMap && u.transmissionSamplerMap.value; return t && t.renderTarget && t.renderTarget.isRenderTarget ? t.renderTarget : null; };
+    // live(): the target holds GL storage now (a probe's word: false in flight after the reveal, true again once the shed glass draws)
+    if (!R.live) R.live = () => { try { const rt = glassRT(); return !!(rt && renderer.properties.get(rt).__webglFramebuffer !== undefined); } catch (e) { return null; } };
+    try {
+      const P = renderer && renderer.properties, rt = glassRT();
+      if (!P) return R;
+      if (rt) { R.seen++; if (P.get(rt).__webglFramebuffer !== undefined) { R.px = rt.width * rt.height; rt.dispose(); R.freed++; } }
+    } catch (e) { R.err = String(e && e.message || e); }
+    return R;
+  }
   function disposeHangar() {
     if (!hangar) return;
     if (hangar.disposeGroundShadow) hangar.disposeGroundShadow();
@@ -16954,7 +16973,7 @@
       if (!G.running && !G.done && G.armed && GF_BOOT) gfRun();   // (24 Nov: Go inside the run's start delay BEGINS it - the old path froze the garage 28 s and never linked the crash's programs)
       if (G.running) { gfJoin(() => rollOut(after, sync)); return; }
       if (!G.done) { G.done = true; G.why = 'Go before the background load began'; } }
-    const reveal = () => { flRevealStart(); if (after) after(); };
+    const reveal = () => { flRevealStart(); freeShedTransmission(); if (after) after(); };   // TRANS-FREE: the shed glass's target, freed as the flight shows
     rollHold = false;   // G690: a screen cut short (a roll-in over it) must not hold the next flight
     if (!screenCan()) {
       if (sync && window.CAGE_UI) syncBuild();
