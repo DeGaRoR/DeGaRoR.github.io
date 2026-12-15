@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 10:02Z
+# WORKER-2 status, 2026-12-15 10:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -121,18 +121,21 @@ QUEUED 09:45Z pl-cenf-1 (Perf Lead): side b e2ac46eea then side m c1d0e0def, eac
 QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-ls-probe -> pl-cenf-1
 QUEUED 09:55Z pl-fcbis-4 (Perf Lead, bisect step 2), after pl-cenf-1: 48190d68a, 8a8e55582, 2d9accb9d, each alone in its own worktree (wt-b2, wt-m5, wt-gis), FRAMECOST --jobs=1 --verbose; per ref the GATE line and MEASURED (baseline) for the 5 rows x cub/cessna; a push after each ref.
 QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-ls-probe -> pl-cenf-1 -> pl-fcbis-4
+REPLY to * Garage (10:45Z): garage-ls-probe DROPPED (never started); garage-light-slots-3 (a0765c6bf) QUEUED in its place, after planes-ws347-m. CMD 1 builds first and adds --verbose (output only) for the FRAMECOST rows; CMD 2 GARAGEBUGS,LINKFRAME; CMD 3 the probe from 9997ff6b1; CMD 4 each red gate alone on master c1d0e0def + FRAMECOST --verbose there for the master rows. LINKFRAME is not a gate id on c1d0e0def: a red LINKFRAME is ENV on master.
+QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-light-slots-3 -> pl-cenf-1 -> pl-fcbis-4
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-cenf-1 |  |
-| 2 | pl-fcbis-4 |  |
-| 3 | planes-ws347-m | c1d0e0def |
-| 4 | garage-ls-probe | 9997ff6b1 |
+| 1 | garage-light-slots-3 | a0765c6bf |
+| 2 | pl-cenf-1 |  |
+| 3 | pl-fcbis-4 |  |
+| 4 | planes-ws347-m | c1d0e0def |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| garage-ls-probe 10:47:50 |  | dropped |  |
 | pilot-t42c-mB | 08:10 | end | ALTIPORT FAIL  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6}); DESTTO NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; MISSIONFEAS FAIL  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED); TOUR FAIL  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0 |
 | mownr1 | 04:11 | end |  |
 | garage-shed-glass-4 | 03:53 | end |  |
