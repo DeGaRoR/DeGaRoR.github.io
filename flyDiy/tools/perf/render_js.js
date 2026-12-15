@@ -53,7 +53,7 @@ function readProfile(prof, frames) {
 // frozen = both flags off (the visit does nothing at all); top = the topmost objects whose WHOLE subtree is frozen and walks as three's
 // own (what a static-walk switch can stop at with no change), and the visits under them; auto = still composed every frame, by name
 function visits(S) { const V = {}, A = {}, has = Object.prototype.hasOwnProperty;
-  const stopper = o => has.call(o, 'updateMatrixWorld') && /^\s*(function\s*\w*\s*)?\(?[^)]*\)?\s*(=>)?\s*\{\s*\}\s*$/.test(String(o.updateMatrixWorld));
+  const stopper = o => has.call(o, 'updateMatrixWorld') && (/^(stopWalk|heldWalk)$/.test(o.updateMatrixWorld.name) || /^\s*(function\s*\w*\s*)?\(?[^)]*\)?\s*(=>)?\s*\{\s*\}\s*$/.test(String(o.updateMatrixWorld)));
   const walk = (o, k, vis, path) => { const e = V[k] || (V[k] = { visited: 0, hidden: 0, stops: 0, tops: 0, frozen: 0, ft: 0, fv: 0, own: 0 }); vis = vis && o.visible; e.visited++; if (!vis) e.hidden++;
     const stop = stopper(o), own = has.call(o, 'updateMatrixWorld') && !stop, fz = !o.matrixAutoUpdate && !o.matrixWorldAutoUpdate; if (own) e.own++; if (stop) { e.stops++; return { n: 1, all: false, tops: 0, under: 0 }; } if (fz) e.frozen++;
     else { const key = k + ' > ' + (o.name || o.type).replace(/[0-9.]+/g, '#') + (o.matrixAutoUpdate ? '' : ' (world only)') + (vis ? '' : ' (hidden)'); A[key] = (A[key] || 0) + 1; }
@@ -90,6 +90,14 @@ function visits(S) { const V = {}, A = {}, has = Object.prototype.hasOwnProperty
     const i0 = R.info.render.calls, G = await census();
     glMode('off'); await frames(60); const base = await frames(N), S = rec.scene;
     S.matrixWorldAutoUpdate = false; await frames(30); const off = await frames(N); S.matrixWorldAutoUpdate = true; await frames(30); const base2 = await frames(N);
+    if (W.WALK_SKIP && W.WALK_SKIP.on) { const K = W.WALK_SKIP, a = []; for (const on of [0, 1, 1, 0, 0, 1]) { K.set(!!on); glMode('off'); await frames(on ? 200 : 30); const r = await frames(N); a.push((on ? 'on ' : 'off ') + r.total); } await frames(1);
+      K.set(true); await frames(200); console.log('  MWFIX ' + PRESET + ' ' + name + ' (render ms, the switch in one page): ' + a.join(' | ') + ' | ' + JSON.stringify(K.stats));
+      // the walk alone, the box's noise kept out: the scene's own updateMatrixWorld, 300 calls an arm
+      const S1 = rec.scene, walk = () => { const a = []; for (let i = 0; i < 300; i++) { const t = ms(); S1.updateMatrixWorld(); a.push(ms() - t); } return r2(med(a)); }, w = [];
+      for (const on of [0, 1, 1, 0]) { K.set(!!on); await frames(on ? 200 : 5); w.push((on ? 'on ' : 'off ') + walk()); } K.set(true); await frames(200);
+      { const roots = []; for (const c of S1.children) { if (c.name === 'premises') roots.push(...c.children); else roots.push(c); } const by = {}; for (const c of roots) { let n = 0, au = 0; c.traverse(o => { n++; if (o.matrixAutoUpdate) au++; }); const b = []; for (let i = 0; i < 60; i++) { const t = ms(); c.updateMatrixWorld(true); b.push(ms() - t); } const k = c.name || c.type, e = by[k] || (by[k] = [0, 0, 0]); e[0] += med(b); e[1] += n; e[2] += au; }
+        console.log('  THE WALK BY GROUP, the switch on (ms, objects, composed): ' + Object.entries(by).sort((x, y) => y[1][0] - x[1][0]).slice(0, 12).map(([k, e]) => k + ' ' + e[0].toFixed(3) + ' / ' + e[1] + ' / ' + e[2]).join(' | ')); }
+      console.log('  MWFIX the walk alone (ms): ' + w.join(' | ') + ' | ' + JSON.stringify(K.stats)); }
     // THE CEILINGS (A0 15 Dec): children arrays cut for the arm, given back after it. hidden = every topmost hidden subtree out of the
     // graph (three's cull stops at a hidden object already: this one can only win the walk); undrawn = every subtree nothing of which
     // was drawn (a perfect cell cull: the most any detaching can win, walk and cull together); undrawnwalk = that, the walk off too
