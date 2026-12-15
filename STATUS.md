@@ -1,6 +1,6 @@
-2026-12-15T20:07:17Z
+2026-12-15T20:13:35Z
 RUNNING: a0-183r since 2026-12-15T20:06:42Z (RETRACT direct, alone) | light pilot-t42f-td shard 1 PAUSED
-QUEUE PLACES: 1 a0-183r (running; master a0c0713c1 after if red) / 2 cabinfar-5 (held for a0-183r) / 3 gaugecull-b5 batch 2 / 4 gaugecull-m5 (+ DMGGLASS) / 5 draw-who-1 re-run (e07f03282) / 6 progsort-p1 (f51c8d720) / 7 deform-ws189-card / 8 deform-ws189-master / 9 engunits-ab-1 part 1 / 10 floatkit-2 / 11 cabindraws-5 part 3 / 12 engunits-ab-1 part 2 stills / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5
+QUEUE PLACES: 1 a0-183r (running; master a0c0713c1 after if red) / 2 cabinfar-5 (held for a0-183r) / 3 gaugecull-b5 batch 2 / 4 gaugecull-m5 (+ DMGGLASS) / 5 draw-who-1 re-run (e07f03282) / 6 progsort-p1 (f51c8d720) / 7 deform-ws189-card / 8 deform-ws189-master / 9 engunits-ab-1 part 1 / 10 floatkit-2 / 11 beta-boatlab-1 (seaplanes for A0 Assist; ALONE; behind A0's list by A0's rule for new non-a0 jobs - A0 can move it up; needs the clone unshallowed first) / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
