@@ -639,8 +639,8 @@ const GATES = [
   // terrainH at the stand and the taxi (the Cub, the metal Cessna) and per boot step; tools/perf/framecost_baseline.json.
   // Two page runs in parallel child processes (weight 2; ~3 min and ~3.6 GB each on a 4-core cloud box)
   { id: 'FRAMECOST', file: '_framecost_check.js', tier: 'core', weight: 2, wall: 180 },
-  // WS-299 GAUGECULL: the panel's moving parts under 4 px are not drawn outside the cockpit; the cockpit draws what it did (two node pages, ON and ?gaugecull=0, compared)
-  { id: 'GAUGECULL', file: '_gaugecull_check.js', tier: 'core', weight: 2, wall: 600 },
+  // CABIN-FAR (WS-299): the cabin simplified outside the cockpit; the cockpit view draws what it did (node pages, on and ?cabinfar=0)
+  { id: 'CABINFAR', file: '_cabinfar_check.js', tier: 'core', weight: 2, wall: 600 },
   { id: 'ROUNDTRIP', file: '_roundtrip_check.js', tier: 'core', wall: 800 },
   { id: 'HOUSEWORKER', file: '_houseworker_check.js', tier: 'core', wall: 520 },   // C2a G830-G833: the houses generated in a worker, bit-identical to the inline build; no generation on the page's thread in the town step; a warm IndexedDB cache builds 0   // B8/B9 G1020-G1026: the one loading, the round trips keyed on their inputs, the setup screen from the rail's registry
   // PERF-WORLDBUILD (22 Nov 2026): Codex's two exact pavement short-cuts (the polygon bound, the refinement's height reuse) are

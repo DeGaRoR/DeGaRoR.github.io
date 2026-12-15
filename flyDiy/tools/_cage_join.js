@@ -2840,6 +2840,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
     // rigid body and the covering to the frame by them (app.js brkCage). Metadata only: nothing drawn moves
     const layers = [];
     let layObj = 0;
+    const seatIds = [], seatGrps = new Set();   // CABIN-FAR (WS-299): the seats' objects, and their groups
     mount.updateMatrixWorld(true);
     const inv = new THREE.Matrix4().copy(mount.matrixWorld).invert();
     const tmp = new THREE.Matrix4(), nm = new THREE.Matrix3(),
@@ -2984,6 +2985,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       if (!part) for (let a = o; a && a !== mount; a = a.parent) if (a.name === 'cageLayer:cowl') { dbrTag = 'cowl'; break; }
       let layTag = '';
       const layId = layObj++;
+      if (!part) for (let a = o; a && a !== mount; a = a.parent) if (a.name && /^edSeat\d+$/.test(a.name)) { seatIds.push(layId); seatGrps.add(a); break; }
       if (!part) for (let a = o; a && a !== mount; a = a.parent) if (a.name && a.name.lastIndexOf('cageLayer:', 0) === 0) { layTag = a.name.slice(10); break; }
       const ranges = (matList.length > 1 && geo.groups && geo.groups.length)
         ? geo.groups
@@ -3224,6 +3226,41 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
         if (!part) layers.push([layTag, key, lv0, G3.pos.length / 3, layId]);
       }
     });
+    // CABIN-FAR (WS-299, the user 15 Dec: "the seats get a low LOD" from outside the cockpit): the same seats built once
+    // more by the same generator at its lowest level (2, the phone's), in the model's frame, a flat colour a corner.
+    // Beside the snapshot, never in its buckets: src/viewer/cabin_far.js draws them outside the cockpit view only.
+    let seatFar = { ids: seatIds, pos: null, nrm: null, col: null };
+    try {
+      const SG = window.SEAT_GEN, sp = [], sn = [], sc = [];
+      if (SG && SG.build) for (const a of seatGrps) {
+        const q = a.userData && a.userData.seatArgs; if (!q) continue;
+        const g2 = new THREE.Group(), f0 = SG.force;
+        SG.force = 2;
+        try { SG.build(g2, q.A, q.P, Object.assign({}, q.g), q.SP, q.sbs); } finally { SG.force = f0; }
+        g2.updateMatrixWorld(true);
+        const M0 = new THREE.Matrix4().multiplyMatrices(inv, a.matrixWorld), M1 = new THREE.Matrix4(), N1 = new THREE.Matrix3();
+        g2.traverse(o => {
+          if (!o.isMesh || !o.geometry) return;
+          M1.multiplyMatrices(M0, o.matrixWorld); N1.getNormalMatrix(M1);
+          const gp = o.geometry.attributes.position, gn = o.geometry.attributes.normal, ix = o.geometry.index;
+          const ml = Array.isArray(o.material) ? o.material : [o.material], nC = ix ? ix.count : gp.count;
+          const rg = ml.length > 1 && o.geometry.groups.length ? o.geometry.groups : [{ start: 0, count: nC, materialIndex: 0 }];
+          for (const r of rg) {
+            const mt = ml[r.materialIndex] || ml[0], hex = mt && mt.color ? mt.color.getHex() : 0x808080;
+            for (let i = r.start; i < Math.min(r.start + r.count, nC); i++) {
+              const vi = ix ? ix.getX(i) : i;
+              v.set(gp.getX(vi), gp.getY(vi), gp.getZ(vi)).applyMatrix4(M1);
+              const pm = mapP(-v.z, v.y); sp.push(pm[0], pm[1], v.x);
+              if (gn) { n.set(gn.getX(vi), gn.getY(vi), gn.getZ(vi)).applyMatrix3(N1).normalize(); const qm = mapN(-n.z, n.y), ql = Math.hypot(qm[0], qm[1], n.x) || 1; sn.push(qm[0] / ql, qm[1] / ql, n.x / ql); }
+              else sn.push(0, 1, 0);
+              sc.push(hex);
+            }
+          }
+          o.geometry.dispose();
+        });
+      }
+      if (sp.length) { seatFar.pos = new Float32Array(sp); seatFar.nrm = new Float32Array(sn); seatFar.col = new Uint32Array(sc); }
+    } catch (e) { console.warn('the far seats:', e && e.message); }
     // (THE RESTORE USED TO BE HERE, AND THAT WAS THE BUG WITH TEETH. It runs
     // `build()`, which puts the whole scene back into the view state — and
     // four things below still read that scene: the spinner's world position,
@@ -3742,6 +3779,7 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
              ...(gearSwing ? { gearSwing } : {}),
              ...(gearMech ? { gearMech } : {}),          // RETRACT GM3
              debris,                     // G1860: the static merge's non-member parts ([tag, bucket, v0, v1])
+             ...(seatIds.length ? { seatFar } : {}),   // CABIN-FAR: the low seats, and which objects are seats
              layers,                     // G1859: the static vertices' layers and objects ([layer, bucket, v0, v1, object])
              // G357: the capture's map in the model's x-y plane (row-major
              // 2x2, the identity when no frame) — every rotation the flight

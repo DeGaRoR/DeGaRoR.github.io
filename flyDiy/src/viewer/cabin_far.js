@@ -1,0 +1,280 @@
+// cabin_far.js - THE CABIN SEEN FROM OUTSIDE (CABIN-FAR, WS-299; the user, 15 Dec 2026, on the per-part census)
+//
+// The census (flydiy-notes/asks/WS-299-part-census.md): a flown aeroplane draws its cabin's insides in 104-124 draws, the
+// panel's hands and switches 52-70 of them, for a few dozen pixels behind glass. The user: keep the cabin, draw it
+// SIMPLIFIED outside the cockpit view - all the instruments one texture on the dash, only the pedals, the throttle and the
+// stick or yoke still models, the seats at a low level of detail, the full cabin back in the cockpit, a graphics option.
+//
+// WHAT IS MADE, once per flown model, on the first flight frame (under the roll-out screen):
+//   THE PICTURE   the panel of THIS build, drawn flat: every triangle of the crew layer's dash objects, of the dash's own
+//                 face and of the 'gauge' parts (hands, cards, switches, as captured) goes through a small z-buffer on the
+//                 CPU, seen square on from the pilot's side. The dials' pixels come from the panel's own canvases through the
+//                 triangles' uv. No program, no render target, no read-back.
+//   THE SWATCHES  a strip along the bottom of the same texture: one flat cell per cabin colour.
+//   ONE MESH      the dash's large faces (uv on the picture), the low seats (data.seatFar, the seat generator's level 2) and
+//                 the furniture over FURN_R (uv on a swatch). One draw.
+//   THE CONTROLS  the stick, yoke, wheel, pedals and throttles keep moving: one mesh each on their own moving group.
+// THE MATERIAL is the gauge faces' own (CAGE_PANEL.material('faces')) with this texture for a map: the same program. That
+// shader reads the panel lights' strength in the texture's alpha and the dimmer in emissiveIntensity, so the picture is lit
+// at night as the panel is; a swatch's alpha is 0 (no glow).
+//
+// THE SWITCH (frame(), after the eye is placed, before the render): the full cabin stays built, uploaded and posed and is
+// only hidden, so the cockpit view is whole on its first frame. Full also: in the shed, for a model's first frames (its
+// buffers go up under the screen, not at the first look inside), when the option says so, and once pieces of the aeroplane
+// have come loose. The liner, the glass and the people are not touched.
+// Dials: ?cabinfar=0 | 1 over the graphics row; window.CABIN_FAR.S, .stats().
+(function () {
+  'use strict';
+  const W = typeof window !== 'undefined' ? window : globalThis;
+  const KEEP = /^edCtl_(stick|yoke|wheel|sideStick|pedal|throttle)/;   // the controls that stay models
+  const TW = 1024, TH = 512, SWH = 32, PH = TH - SWH, CELL = 16;       // the texture; the swatch strip's height; a swatch
+  const FURN_R = 0.04;                 // m: furniture smaller than this (its half diagonal) goes
+  const PLATE_R = 0.06;                // m: a dash object this large keeps its front faces as geometry
+  const FRONT = 0.14, BACK = -0.12;    // m: the dash's slab, before and behind the dials' mean plane
+  const WARM = 4;                      // frames a new model is drawn full first
+  const q = /[?&]cabinfar=([01])/.exec((W.location && W.location.search) || '');
+  const S = { mode: 'simple', force: q ? (q[1] === '1' ? 'simple' : 'full') : null, last: null };
+
+  const hexOf = c => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
+
+  // a panel material's pixels, shrunk (a dial is ~500 px in the atlas, ~80 in the picture); null where there are none
+  function sampler(mat, cache) {
+    if (cache.has(mat)) return cache.get(mat);
+    let r = null;
+    try {
+      const im = mat && mat.map && mat.map.image;
+      if (im && im.width && typeof document !== 'undefined') {
+        const w = Math.min(1024, im.width), h = Math.max(1, Math.round(im.height * w / im.width));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+        g.drawImage(im, 0, 0, w, h);
+        const d = g.getImageData(0, 0, w, h);
+        if (d && d.data && d.data.length === w * h * 4) r = { w, h, d: d.data, flip: mat.map.flipY !== false };
+      }
+    } catch (e) { r = null; }
+    cache.set(mat, r); return r;
+  }
+
+  // the z-buffer: triangles in picture pixels (x right, y up, z toward the pilot)
+  function raster(L, buf, z) {
+    for (const t of L) {
+      const [x0, y0, z0, x1, y1, z1, x2, y2, z2] = t.p;
+      const A = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+      if (Math.abs(A) < 1e-6) continue;
+      const xa = Math.max(0, Math.floor(Math.min(x0, x1, x2))), xb = Math.min(TW - 1, Math.ceil(Math.max(x0, x1, x2)));
+      const ya = Math.max(0, Math.floor(Math.min(y0, y1, y2))), yb = Math.min(PH - 1, Math.ceil(Math.max(y0, y1, y2)));
+      for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) {
+        const px = x + 0.5, py = y + 0.5;
+        const b = ((px - x0) * (y2 - y0) - (x2 - x0) * (py - y0)) / A, c = ((x1 - x0) * (py - y0) - (px - x0) * (y1 - y0)) / A, a = 1 - b - c;
+        if (a < -1e-4 || b < -1e-4 || c < -1e-4) continue;
+        const zz = a * z0 + b * z1 + c * z2, i = y * TW + x;
+        if (zz < z[i] - (t.over ? 0.002 : 0)) continue;
+        let r = t.c[0], g = t.c[1], bl = t.c[2], al = t.glow || 0, op = t.op == null ? 1 : t.op;
+        if (t.s) {
+          const u = a * t.uv[0] + b * t.uv[2] + c * t.uv[4], v = a * t.uv[1] + b * t.uv[3] + c * t.uv[5], s = t.s;
+          const sx = Math.max(0, Math.min(s.w - 1, Math.floor(u * s.w))), vy = s.flip ? 1 - v : v, sy = Math.max(0, Math.min(s.h - 1, Math.floor(vy * s.h))), k = (sy * s.w + sx) * 4;
+          if (t.ink) op *= s.d[k + 3] / 255; else if (t.face) al = s.d[k + 3];
+          if (!t.dark) { r = r * s.d[k] / 255; g = g * s.d[k + 1] / 255; bl = bl * s.d[k + 2] / 255; }
+        }
+        if (op <= 0.004) continue;
+        const o = i * 4;
+        buf[o] = buf[o] * (1 - op) + r * t.k * op; buf[o + 1] = buf[o + 1] * (1 - op) + g * t.k * op; buf[o + 2] = buf[o + 2] * (1 - op) + bl * t.k * op;
+        if (!t.over) { buf[o + 3] = al; z[i] = zz; }
+      }
+    }
+  }
+
+  function build(THREE, m) {
+    const D = m.data, CP = W.CAGE_PANEL;
+    if (!D || !D.cage || !D.layers || !m.grp || !m.meshes || !CP || !CP.material) return null;
+    const t0 = W.performance ? performance.now() : 0, G = D.groups, MT = D.mats || m.mats || {};
+    const faces = CP.material('faces'); if (!faces) return null;
+    // ---- the crew layer's objects, and which buckets are the cabin's alone
+    const objs = new Map(), crewV = {};
+    for (const [lay, key, v0, v1, id] of D.layers) {
+      if (lay !== 'crew' || !G[key]) continue;
+      crewV[key] = (crewV[key] || 0) + (v1 - v0);
+      const rec = MT[key] || {};
+      if (rec.char) continue;
+      let o = objs.get(id); if (!o) objs.set(id, o = { id, runs: [] });
+      o.runs.push([key, v0, v1]);
+    }
+    const cabin = new Set();
+    for (const key in crewV) if (!(MT[key] || {}).char && crewV[key] === G[key].pos.length / 3) cabin.add(key);
+    const seatIds = new Set(D.seatFar && D.seatFar.pos ? D.seatFar.ids : []);
+    for (const o of objs.values()) {
+      const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      for (const [key, v0, v1] of o.runs) { const p = G[key].pos; for (let i = v0 * 3; i < v1 * 3; i++) { const k = i % 3; if (p[i] < lo[k]) lo[k] = p[i]; if (p[i] > hi[k]) hi[k] = p[i]; } }
+      o.c = [0, 1, 2].map(k => (lo[k] + hi[k]) / 2); o.r = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2; o.lo = lo; o.hi = hi;
+    }
+    // ---- the dash's frame: the dials' mean plane (n toward the pilot), u up, r to the pilot's right
+    let n = [0, 0, 0], c0 = [0, 0, 0], wA = 0;
+    for (const o of objs.values()) for (const [key, v0, v1] of o.runs) {
+      if ((MT[key] || {}).panel !== 'faces') continue;
+      const p = G[key].pos, nn = G[key].nrm;
+      for (let v = v0; v < v1; v++) { for (let k = 0; k < 3; k++) { n[k] += nn[v * 3 + k]; c0[k] += p[v * 3 + k]; } wA++; }
+    }
+    const nl = Math.hypot(n[0], n[1], n[2]), dash = wA > 0 && nl > 0.3 * wA;
+    let u = null, r = null, box = null; const onDash = new Set();
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const face = G.sdashFace || null;
+    let P = null;      // a model point -> [right, up, out] on the dash, metres
+    if (dash) {
+      n = n.map(x => x / nl); c0 = c0.map(x => x / wA);
+      u = [-n[1] * n[0], 1 - n[1] * n[1], -n[1] * n[2]]; const ul = Math.hypot(u[0], u[1], u[2]) || 1; u = u.map(x => x / ul);
+      r = [u[1] * n[2] - u[2] * n[1], u[2] * n[0] - u[0] * n[2], u[0] * n[1] - u[1] * n[0]];
+      P = (x, y, z) => { const d = [x - c0[0], y - c0[1], z - c0[2]]; return [dot(d, r), dot(d, u), dot(d, n)]; };
+      // the rectangle: the dash's own face, or the dials' spread where a build has none
+      const R = [1e9, 1e9, -1e9, -1e9], grow = q2 => { R[0] = Math.min(R[0], q2[0]); R[1] = Math.min(R[1], q2[1]); R[2] = Math.max(R[2], q2[0]); R[3] = Math.max(R[3], q2[1]); };
+      if (face) for (let v = 0; v < face.pos.length; v += 3) { const w = P(face.pos[v], face.pos[v + 1], face.pos[v + 2]); if (w[2] > BACK && w[2] < FRONT) grow(w); }
+      for (const o of objs.values()) for (const [key, v0, v1] of o.runs) if ((MT[key] || {}).panel === 'faces') for (let v = v0; v < v1; v++) grow(P(G[key].pos[v * 3], G[key].pos[v * 3 + 1], G[key].pos[v * 3 + 2]));
+      R[0] -= 0.02; R[1] -= 0.02; R[2] += 0.02; R[3] += 0.02; box = R;
+      for (const o of objs.values()) {
+        if (seatIds.has(o.id)) continue;
+        const w = P(o.c[0], o.c[1], o.c[2]); let out = -1e9, inn = 1e9;
+        for (let k = 0; k < 8; k++) { const d = P(k & 1 ? o.lo[0] : o.hi[0], k & 2 ? o.lo[1] : o.hi[1], k & 4 ? o.lo[2] : o.hi[2])[2]; out = Math.max(out, d); inn = Math.min(inn, d); }
+        if (w[0] > R[0] && w[0] < R[2] && w[1] > R[1] && w[1] < R[3] && inn > BACK - 0.1 && out < FRONT + 0.06 && w[2] > BACK && w[2] < FRONT) onDash.add(o.id);
+      }
+    }
+    // ---- colours: the cabin's own darkness (aeroskin.js AERO_CABIN_FS) is in the swatch, this shader has none
+    let dk = 1; try { const U = W.AEROSKIN.aeroSharedU(THREE); dk = 1 - Math.max(0, Math.min(1, U.uCabin.value.x)); } catch (e) {}
+    const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, enc = v => Math.round(255 * Math.min(1, v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055));
+    const shade = (hex, inside) => hexOf(hex).map(v => enc(lin(v) * (inside ? dk : 1)));
+    const cells = new Map(), MAXC = Math.floor(TW / CELL) * Math.floor(SWH / CELL);
+    const cellOf = (hex, inside) => { const k = shade(hex, inside).map(v => v >> 2).join(); let c = cells.get(k); if (!c) { if (cells.size >= MAXC) return cells.values().next().value; c = { i: cells.size, rgb: shade(hex, inside) }; cells.set(k, c); } return c; };
+    const uvCell = c => { const nx = Math.floor(TW / CELL), x = c.i % nx, y = Math.floor(c.i / nx); return [(x + 0.5) * CELL / TW, (y + 0.5) * CELL / TH]; };
+    // ---- the picture
+    const buf = new Float32Array(TW * TH * 4), tris = [], overs = [], sc = new Map();
+    const X = dash ? w => (w[0] - box[0]) / (box[2] - box[0]) * TW : null, Y = dash ? w => (w[1] - box[1]) / (box[3] - box[1]) * PH : null;
+    const addTris = (key, g, v0, v1, off) => {
+      const rec = MT[key] || {}; if (rec.char || rec.lamp) return;
+      const pk = rec.panel, mt = pk && pk !== 'gps' && pk !== 'gps2' ? CP.material(pk) : null;
+      const smp = mt ? sampler(mt, sc) : null, over = pk === 'ao' || (pk && rec.opacity < 1);
+      if (!pk && rec.opacity < 1) return;                       // a clear thing over the dash
+      if (over && !smp) return;                                  // an overlay without its pixels would be a solid block
+      const col = pk === 'gps' || pk === 'gps2' ? [16, 22, 26] : pk === 'ao' ? [0, 0, 0] : pk ? hexOf(rec.color == null ? 0xffffff : rec.color) : shade(rec.color == null ? 0x808080 : rec.color, rec.inside);
+      const p = g.pos, nn = g.nrm, uv = g.uv;
+      for (let v = v0; v + 2 < v1; v += 3) {
+        const q3 = [], z3 = []; let nk = 0;
+        for (let j = 0; j < 3; j++) { const i = (v + j) * 3, w = P(p[i] + off[0], p[i + 1] + off[1], p[i + 2] + off[2]); q3.push(X(w), Y(w), w[2]); z3.push(w[2]); nk += (nn[i] * n[0] + nn[i + 1] * n[1] + nn[i + 2] * n[2]) / 3; }
+        if (Math.max(z3[0], z3[1], z3[2]) < BACK - 0.1) continue;
+        (over ? overs : tris).push({ p: q3, c: col, s: smp, face: pk === 'faces', ink: over, dark: pk === 'ao', over, glow: pk === 'needle' ? 38 : pk === 'gps' || pk === 'gps2' ? 60 : 0,
+          op: over ? (pk === 'ao' ? 0.8 : 1) : 1, k: over || pk === 'faces' ? 1 : 0.62 + 0.38 * Math.max(0, nk), uv: smp && uv ? [uv[v * 2], uv[v * 2 + 1], uv[v * 2 + 2], uv[v * 2 + 3], uv[v * 2 + 4], uv[v * 2 + 5]] : [0, 0, 0, 0, 0, 0] });
+      }
+    };
+    const ctl = [], gaugeP = [];
+    for (const pt of D.parts || []) {
+      if (pt.kind === 'gauge') gaugeP.push(pt);
+      else if (pt.kind === 'ctlMove' && pt.ctl && /^edCtl_/.test(pt.ctl.name || '')) ctl.push(pt);
+    }
+    if (dash) {
+      if (face) addTris('sdashFace', face, 0, face.pos.length / 3, [0, 0, 0]);
+      for (const o of objs.values()) if (onDash.has(o.id)) for (const [key, v0, v1] of o.runs) addTris(key, G[key], v0, v1, [0, 0, 0]);
+      const near = pt => { const w = P(pt.pivot[0], pt.pivot[1], pt.pivot[2]); return w[0] > box[0] && w[0] < box[2] && w[1] > box[1] && w[1] < box[3] && w[2] > BACK && w[2] < FRONT + 0.06; };
+      for (const pt of gaugeP.concat(ctl.filter(p => !KEEP.test(p.ctl.name)))) if (pt.pivot && near(pt)) for (const key in pt.groups) addTris(key, pt.groups[key], 0, pt.groups[key].pos.length / 3, pt.pivot);
+      // the ground of the picture: the dash's own colour, so nothing shows through where no triangle fell
+      const bg = shade((MT.sdashFace && MT.sdashFace.color) || 0x2a2d33, 1);
+      for (let i = 0; i < TW * PH; i++) { buf[i * 4] = bg[0] * 0.8; buf[i * 4 + 1] = bg[1] * 0.8; buf[i * 4 + 2] = bg[2] * 0.8; }
+      const z = new Float32Array(TW * PH).fill(-1e9);
+      raster(tris, buf, z); raster(overs, buf, z);
+    }
+    // ---- the one mesh
+    const pos = [], nrm = [], uvs = [];
+    const tri = (p, nn, uv3) => {
+      // the faces' program draws front faces only: the corners in the order their own normals say
+      const e1 = [p[3] - p[0], p[4] - p[1], p[5] - p[2]], e2 = [p[6] - p[0], p[7] - p[1], p[8] - p[2]];
+      const gx = e1[1] * e2[2] - e1[2] * e2[1], gy = e1[2] * e2[0] - e1[0] * e2[2], gz = e1[0] * e2[1] - e1[1] * e2[0];
+      const s = gx * (nn[0] + nn[3] + nn[6]) + gy * (nn[1] + nn[4] + nn[7]) + gz * (nn[2] + nn[5] + nn[8]);
+      for (const j of s < 0 ? [0, 2, 1] : [0, 1, 2]) { pos.push(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]); nrm.push(nn[j * 3], nn[j * 3 + 1], nn[j * 3 + 2]); uvs.push(uv3[j * 2], uv3[j * 2 + 1]); }
+    };
+    const flat = (g, v0, v1, uv) => { for (let v = v0; v + 2 < v1; v += 3) tri(g.pos.subarray(v * 3, v * 3 + 9), g.nrm.subarray(v * 3, v * 3 + 9), [uv[0], uv[1], uv[0], uv[1], uv[0], uv[1]]); };
+    const faceMesh = m.meshes.sdashFace, faceAlone = !!(faceMesh && !(faceMesh.userData.still && faceMesh.userData.still.some(k => k !== 'sdashFace' && !cabin.has(k))));
+    const pict = (g, v0, v1, lift) => {
+      for (let v = v0; v + 2 < v1; v += 3) {
+        const p = g.pos.slice(v * 3, v * 3 + 9), nn = g.nrm.subarray(v * 3, v * 3 + 9), uv = [];
+        const k = (dot(nn.subarray(0, 3), n) + dot(nn.subarray(3, 6), n) + dot(nn.subarray(6, 9), n)) / 3;
+        if (k < 0.5) continue;
+        for (let j = 0; j < 3; j++) { const w = P(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]); uv.push(Math.max(0, Math.min(1, X(w) / TW)), (SWH + Math.max(0.5, Math.min(PH - 0.5, Y(w)))) / TH); for (let a = 0; a < 3; a++) p[j * 3 + a] += n[a] * lift; }
+        tri(p, nn, uv);
+      }
+    };
+    let nFurn = 0, nGone = 0;
+    if (dash && face) pict(face, 0, face.pos.length / 3, faceAlone ? 0 : 0.003);
+    for (const o of objs.values()) {
+      if (seatIds.has(o.id)) continue;
+      const on = onDash.has(o.id);
+      if (o.r < (on ? PLATE_R : FURN_R)) { nGone++; continue; }
+      for (const [key, v0, v1] of o.runs) {
+        const rec = MT[key] || {};
+        if (!cabin.has(key) || rec.panel || rec.lamp || rec.lampCup || rec.opacity < 1) continue;
+        if (on) pict(G[key], v0, v1, 0); else flat(G[key], v0, v1, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside)));
+      }
+      nFurn++;
+    }
+    const SF = D.seatFar; let seatT = 0;
+    if (SF && SF.pos) for (let v = 0; v + 2 < SF.pos.length / 3; v += 3) { const uv = uvCell(cellOf(SF.col[v], 1)); tri(SF.pos.subarray(v * 3, v * 3 + 9), SF.nrm.subarray(v * 3, v * 3 + 9), [uv[0], uv[1], uv[0], uv[1], uv[0], uv[1]]); seatT++; }
+    // ---- the material: the faces', with this texture
+    const mat = faces.clone();
+    mat.onBeforeCompile = faces.onBeforeCompile; mat.customProgramCacheKey = faces.customProgramCacheKey;
+    mat.userData = Object.assign({}, faces.userData);
+    mat.name = 'cabinFar';
+    const mk = () => { const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nrm), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uvs), 2));
+      pos.length = nrm.length = uvs.length = 0; g.computeBoundingSphere();
+      const o = new THREE.Mesh(g, mat); o.castShadow = false; o.receiveShadow = true; o.visible = false; o.userData.cabinFar = 1; o.name = 'cabinFar'; return o; };
+    const far = []; let T = 0;
+    if (pos.length) { T += pos.length / 9; const o = mk(); m.grp.add(o); far.push(o); }
+    // ---- the controls that stay models: one mesh each, on the group that moves them
+    const live = [];
+    for (const pt of ctl) {
+      const cm = (m.ctlMoves || []).find(x => x.c === pt.ctl); if (!cm) continue;
+      for (const ch of cm.obj.children) if (ch.isMesh && !(ch.userData && ch.userData.pickPad)) live.push(ch);
+      if (!KEEP.test(pt.ctl.name)) continue;
+      for (const key in pt.groups) { const rec = MT[key] || {}; if (!(rec.opacity < 1)) flat(pt.groups[key], 0, pt.groups[key].pos.length / 3, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside))); }
+      if (pos.length) { T += pos.length / 9; const o = mk(); cm.obj.add(o); far.push(o); }
+    }
+    for (const g of m.gauges || []) for (const ch of g.obj.children) if (ch.isMesh && !(ch.userData && ch.userData.pickPad)) live.push(ch);
+    const seen = new Set();
+    for (const key of cabin) { const o = m.meshes[key]; if (!o || seen.has(o)) continue; if (!(o.userData.still && o.userData.still.some(k => !cabin.has(k) && !(k === 'sdashFace' && faceAlone && dash)))) { seen.add(o); live.push(o); } }
+    if (dash && faceAlone && !seen.has(faceMesh)) live.push(faceMesh);
+    // ---- the texture, written last: every swatch is known by now
+    for (const c of cells.values()) { const nx = Math.floor(TW / CELL), x0 = (c.i % nx) * CELL, y0 = Math.floor(c.i / nx) * CELL; c.x0 = x0; c.y0 = y0; }
+    const px = new Uint8Array(TW * TH * 4);
+    for (const c of cells.values()) for (let y = 0; y < CELL; y++) for (let x = 0; x < CELL; x++) { const o = ((c.y0 + y) * TW + c.x0 + x) * 4; px[o] = c.rgb[0]; px[o + 1] = c.rgb[1]; px[o + 2] = c.rgb[2]; }
+    for (let i = 0, o = SWH * TW * 4; i < TW * PH * 4; i++) px[o + i] = Math.max(0, Math.min(255, Math.round(buf[i])));
+    const tex = new THREE.DataTexture(px, TW, TH, THREE.RGBAFormat);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = 4; tex.name = 'cabin far'; tex.needsUpdate = true;
+    mat.map = tex;
+    return { far, live, hid: [], simple: false, warm: 0, mat, faces, tex, px,
+      info: { draws: far.length, tris: T, seatTris: seatT, live: live.length, dash, onDash: onDash.size, furniture: nFurn, gone: nGone, colours: cells.size, ms: W.performance ? +(performance.now() - t0).toFixed(1) : 0 } };
+  }
+
+  function show(F, simple) {
+    if (F.simple === simple) return;
+    F.simple = simple;
+    if (simple) { for (const o of F.live) if (o.visible) { o.visible = false; F.hid.push(o); } }
+    else { for (const o of F.hid) o.visible = true; F.hid = []; }
+    for (const o of F.far) o.visible = simple;
+  }
+
+  // after the eye is placed, before the render: full = the cockpit view, the shed, or pieces come loose
+  function frame(THREE, m, full, inShed) {
+    if (!m || !m.grp) return;
+    let F = m.cabinFar;
+    const want = (S.force || S.mode) === 'simple';
+    if (F === undefined) {
+      if (inShed || !want) return;
+      try { F = build(THREE, m); } catch (e) { console.warn('cabin far:', e && (e.stack || e.message)); F = null; }
+      m.cabinFar = F; S.last = F && F.info;
+    }
+    if (!F) return;
+    if (F.warm < WARM && !inShed) { F.warm++; full = true; }
+    show(F, want && !full && !inShed);
+    if (F.simple && F.mat.emissiveIntensity !== F.faces.emissiveIntensity) F.mat.emissiveIntensity = F.faces.emissiveIntensity;   // pre-ok: the faces' own drive, as cockpit.js set it this frame
+  }
+  // a model leaving: its texture and buffers with it
+  function drop(m) { const F = m && m.cabinFar; if (!F) return; show(F, false); for (const o of F.far) { if (o.parent) o.parent.remove(o); o.geometry.dispose(); } F.tex.dispose(); F.mat.dispose(); m.cabinFar = undefined; }
+
+  W.CABIN_FAR = { S, build, frame, drop, KEEP, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple }, m.cabinFar.info) : null) };
+})();
