@@ -113,10 +113,20 @@ const lastTrip = W => { const L = W.FLYDIY_TRIPS || []; return L[L.length - 1]; 
 
 // who asks for a new program over a stretch: the stack at its creation (the page's own files), program by program
 function watchLinks(W) {
-  const PA = W.FLYDIY_RENDERER.info.programs, push0 = PA.push, made = [];
+  const R = W.FLYDIY_RENDERER, PA = R.info.programs, push0 = PA.push, made = [];
+  // ...AND WHAT WAS BEING DRAWN (for Perf Lead): renderBufferDirect's own arguments - the object, its kind, its nearest named
+  // parent, its own material and the one the pass draws it with (a shadow pass's depth material), their sides. Read only
+  let cur = null;
+  const rbd0 = R.renderBufferDirect, mat = m => m ? (m.name || 'no name') + ' ' + m.type + ' side ' + m.side : 'none';
+  const drawn = () => { if (!cur) return ''; const [material, o] = cur; let n = o.parent, up = 0; while (n && !n.name) { n = n.parent; up++; }
+    const own = Array.isArray(o.material) ? o.material[0] : o.material;
+    return ' [drawing ' + (o.name || 'no name') + ' ' + o.type + (o.isSkinnedMesh ? ' skinned' : o.isInstancedMesh ? ' instanced' : o.isBatchedMesh ? ' batched' : ' plain') +
+      ', under ' + (n ? n.name + ' (' + (up + 1) + ' up)' : 'no named parent') + ', material ' + mat(own) + (own !== material ? ', drawn with ' + mat(material) : '') + ']'; };
+  const rbd = function (camera, scene, geometry, material, object) { const p = cur; cur = [material, object]; try { return rbd0.apply(this, arguments); } finally { cur = p; } };
+  R.renderBufferDirect = rbd;
   try { W.Error.stackTraceLimit = 80; Error.stackTraceLimit = 80; } catch (e) {}
-  PA.push = function (p) { made.push((p && p.name ? p.name : 'no name, key ' + String(p && p.cacheKey).slice(0, 160)) + ': ' + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l)).slice(0, 4).join(' < ')); return push0.apply(this, arguments); };
-  return { made, stop: () => { PA.push = push0; } };
+  PA.push = function (p) { made.push((p && p.name ? p.name : 'no name, key ' + String(p && p.cacheKey).slice(0, 160)) + ': ' + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l) && !/^R\.renderBufferDirect|^rbd /.test(l)).slice(0, 4).join(' < ') + drawn()); return push0.apply(this, arguments); };
+  return { made, stop: () => { PA.push = push0; if (R.renderBufferDirect === rbd) R.renderBufferDirect = rbd0; } };
 }
 // one trip: the press, until the page's log says the trip is done and no screen is up; its steps and its costs
 async function trip(ctx, kind, press) {
