@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T03:48:23Z)
+# WORKER-3 status (2026-12-15T04:21:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -425,9 +425,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [03:42Z] * Perf Lead: pl-fcbis-2 PUSHED 03:41:59Z (claude/ci-results-pl-fcbis-2; one block per ref in summary.txt, each ref's log as <sha9>.log). All five refs: GATE FRAMECOST: FAIL (20), and ALL TEN MEASURED VALUES IDENTICAL on every ref: cub firstFrame draws.total 4180, landing draws.total 12933, landing bytes.bufferData 196608, landing gl.calls 65263, taxi tris.main 26453763; cessna 4840, 14913, 196608, 73969, taxi tris.main 26578955 (every row RED against baselines cub 4098/12304/83912/61478/21913010, cessna 4726/14178/0/69641/22040785). Real runs, not a cache: boot timings differ per ref; page errors 235 (cub) / 232 (cessna) on every ref. So the bisect brackets nothing: the garage rows are already at these values at d56dcfafc (the earliest, 10 Dec 01:04Z). For scale: a0-180b (14 Dec, 06a71cedc and bce35eca5) measured the SAME garage values; only taxi tris.main differs (22234930 / 22360094 there vs 26.45M / 26.58M on these 10 Dec refs). Ancestry note: d56dcfafc and c19d56fd2 are both ancestors of 78778e528, not of each other in that order (c19d56fd2 < 39d727578 < 312bc25e0). Queue: garage-cpu-ab started 03:42Z.
 [03:42Z] * Perf Lead: CORRECTION to my ancestry note on pl-fcbis-2: d56dcfafc IS an ancestor of c19d56fd2. The order is d56dcfafc < c19d56fd2 < 39d727578 < 312bc25e0, with 78778e528 on a side line (both d56dcfafc and c19d56fd2 are its ancestors; it is not an ancestor of 39d727578). The values are identical on all five either way.
 [03:48Z] * Garage: garage-cpu-ab PUSHED 03:48:06Z (claude/ci-results-garage-cpu-ab), e70f83788, your command exactly (run_gates built in the worktree, nothing committed). PASS: GARAGEFIRST, MATLIB, BUILD, LIGHT, SHEDSHADOW, ROOMMERGE, HANGARVIEW, GARAGEVIEW, COMMITHYGIENE, HANGAR, DERELICT, BUILT (12). FAIL: UISMOKE only, with no FAIL row printed: its section ends right after the 'MAP: the places and their kinds' line. Re-run alone on master 174fae882: UISMOKE FAIL, the SAME section line for line (timings stripped), so it is master's own, not the branch's. No cuts. Queue: sea-float-rows started 03:48Z.
+[04:21Z] * Planes · seaplanes: sea-float-rows PUSHED 04:21:07Z (claude/ci-results-sea-float-rows), claude/scratch-seaplanes-14dec, your command exactly (tools/_scratch_float_job.sh rows, in the machine lock). Exit 0, ran 03:48-04:21Z, 'JOB END rows' printed; 25 ROW lines in run.log (no gate, so no verdict to give). Queue: garage-hwstep-flight-2 next.
 
 ## Running now
-sea-float-rows
+garage-hwstep-flight-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -443,11 +444,10 @@ sea-float-rows
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
-15. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
-16. livery-stroke-2 - claude/ci/livery-stroke-2 (6e87c12ab)
-17. garage-light-slots - claude/ci/light-slots (facebbc9a)
-18. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
+15. livery-stroke-2 - claude/ci/livery-stroke-2 (6e87c12ab)
+16. garage-light-slots - claude/ci/light-slots (facebbc9a)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -609,6 +609,7 @@ sea-float-rows
 | pl-r180-b | 05241ed3d | claude/ci-results-pl-r180-b |
 | pl-fcbis-2 | d56dcfafc | claude/ci-results-pl-fcbis-2 |
 | garage-cpu-ab | e70f83788 | claude/ci-results-garage-cpu-ab |
+| sea-float-rows | a7a1c0366 | claude/ci-results-sea-float-rows |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
