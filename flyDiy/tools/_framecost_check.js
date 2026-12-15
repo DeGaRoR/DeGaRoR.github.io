@@ -552,7 +552,14 @@ const ALLOW = [
   // perObjectFrustumCulled (G585) - each uploads its visible-instance list at every draw, per camera (main + cascades):
   // taxi ~588 K -> ~779 K bytes a frame (Cub, 23:55 fold measure); upTo = measured + 5 %. The fix is ticket debris-batch-uploads
   { key: 'taxi/bytes.texSubImage2D', build: 'cub', upTo: 818000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
-  { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' }
+  { key: 'taxi/bytes.texSubImage2D', build: 'cessna', upTo: 825000, why: 'the 131 debris (the user 26 Oct): G585 BatchedMesh visible-list uploads per draw (ticket debris-batch-uploads)', g: 'G2991' },
+  // LINK-FRAME (EDITOR-WINS 15 Dec, A0's call: "links moving into the seed boot step under the screen ... is the point of the fix"):
+  // upTo = the cloud census on light-slots facebbc9a (garage-light-slots, W3), before the guard's fogless fix (which only removes links)
+  { key: 'boot/garage:seed/links', build: 'cub', upTo: 18, why: 'LINK-FRAME (A0 item 18): the aeroplane on the stand has its programs linked in the seed boot step, under the screen, not in the garage\'s frames (the boot\'s links 567 -> 456 in all; compile 64 -> 13, spec 177 -> 88)', g: 'LINK-FRAME' },
+  { key: 'boot/garage:seed/links', build: 'cessna', upTo: 20, why: 'LINK-FRAME (A0 item 18): the aeroplane on the stand has its programs linked in the seed boot step, under the screen, not in the garage\'s frames (the boot\'s links 567 -> 456 in all; compile 64 -> 13, spec 177 -> 88)', g: 'LINK-FRAME' },
+  { key: 'boot/garage:seed/gl.calls', build: 'cub', upTo: 270, why: 'the same links\' GL calls (LINK-FRAME, A0 item 18)', g: 'LINK-FRAME' },
+  { key: 'boot/garage:seed/gl.calls', build: 'cessna', upTo: 292, why: 'the same links\' GL calls (LINK-FRAME, A0 item 18)', g: 'LINK-FRAME' },
+  { key: 'boot/garage:compile/bytes.bufferData', build: '*', upTo: 5782388, why: 'LINK-FRAME (A0 item 18): the link-frame compile\'s stand-ins and the room\'s depth variants upload once at the compile step (editor step -3.7 MB: moved, +0.4 MB net)', g: 'LINK-FRAME' }
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------

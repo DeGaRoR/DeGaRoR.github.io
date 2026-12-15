@@ -248,7 +248,11 @@ var PROG_WARM = (() => {
           const e = queue.shift(); e.t = now;
           try {
             renderer.setRenderTarget(e.rt);
-            renderer.compileAsync(standIn(e.o, e.m), opt.kinds && e.cam ? e.cam : camera, e.scene || (opt.shadowScene ? opt.shadowScene() : null)).then(() => { if (opt.firstUse) firstUse(e.m); if (!e.done) { e.done = true; G.stats.ready++; } if (e.w) e.w[2] = Math.round(performance.now() - e.t); }, () => { e.done = true; });
+            // (a shadow pass's draw (scene null) is keyed with NO fog - three's empty scene - so its stand-in compiles fogless: under the
+            //  lit scene's fog the guard linked the fogged twin, 'readied' the draw, and the pass linked its own key inside the frame -
+            //  GATE FRAMECOST's rollout:click links 1 -> 17 on light-slots: the flown model's casters in the roll-out shot's shadow pass)
+            const tgt = e.scene || (opt.shadowScene ? opt.shadowScene() : null), go = () => renderer.compileAsync(standIn(e.o, e.m), opt.kinds && e.cam ? e.cam : camera, tgt);
+            (!e.scene && tgt && tgt.fog ? fogless(tgt, go) : go()).then(() => { if (opt.firstUse) firstUse(e.m); if (!e.done) { e.done = true; G.stats.ready++; } if (e.w) e.w[2] = Math.round(performance.now() - e.t); }, () => { e.done = true; });
             G.stats.compiles++; n++;
             const p = props.get(e.m).currentProgram;   // (three's compile() has set it; a cached program answers at once)
             if (p && typeof p.isReady === 'function' && p.isReady()) { e.done = true; e.hit = true; G.stats.ready++; G.stats.hits = (G.stats.hits || 0) + 1; G.hitNow += e.now; }
