@@ -413,7 +413,7 @@ const ROLLANIM = (() => {
       const gens = [];
       // GARAGE-CAM (the user 15 Dec, a picture of a plank wall filling the shot): THE EYE IS IN THE SHED. eyeOk takes an eye
       // out in front of the door as legal - the tracking shot ends there - and in a shed 9 or 10 m deep the garage's 14 m
-      // stood 1-2 m outside, BESIDE the door, behind the parked leaf. So an eye less than S.margin inside the door plane is
+      // stood 1-2 m outside, BESIDE the door; in the club, its kit in the way sent the eye to 18 m, out behind the parked leaves. So an eye less than S.margin inside the door plane is
       // a bad one here, and where none of the four distances stands inside, nearer ones are tried
       const ks = [1, 1.15, 1.3, 0.9], inAt = k => !room || (cg[0] + o.front.dist * k * Math.cos(o.front.el) * Math.cos(o.front.az) - room.x0) * -room.axis > S.margin;
       if (o.front && !ks.some(inAt)) ks.push(0.8, 0.7, 0.6, 0.5);

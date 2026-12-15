@@ -34,7 +34,9 @@
 //           the club's own framing (14 m, -2.5) is untouched. The window's size is no input of it. The old test (sin for
 //           cos, a moved room only) is run beside it as the control and must leave the room. And THE ROLL-OUT SHOT's own
 //           fixed eye (rollanim.js plan, the aeroplane a box) in the player's sheds: inside the door plane, with the garage's
-//           framing and with the bare 14 m one (the picture: 1.2-2.2 m outside a 9 or 10 m deep timber shed, beside its door)
+//           framing, with the bare 14 m one, and in the club with its kit in the way. On the master: 1.7 m OUT of the club, right
+//           behind its parked door leaves (the picture: a corrugated leaf up close, the room past its edge), and 1.2-2.2 m out
+//           of a 9 or 10 m deep timber shed, beside its door
 //
 //   node tools/_garagebugs_check.js [--only=node|page] [--verbose]
 'use strict';
@@ -55,16 +57,18 @@ if (process.argv.includes('--child=shot')) {   // (its own process: rollanim.js 
   // the sheds a player holds: HW, HD, EAVE, the door's width and height
   const rooms = { 'club 15 x 12.5': [15, 12.5, 7, 25, 5.6], 'timber 9 x 11': [9, 11, 4, 13, 3.5], 'timber 9 x 10': [9, 10, 4, 13, 3.5], 'timber 8.5 x 9': [8.5, 9, 3.6, 12, 3.1], 'large 22 x 30': [22, 30, 9.5, 33, 7.6] };
   const planes = { Cub: [10.7, 6.8, 2], Cessna: [11, 8.3, 2.7], 'DC-3': [29, 19.7, 6] };   // span, length, height
-  for (const [rn, [HW, HD, EAVE, dw, dh]] of Object.entries(rooms)) for (const [pn, [sp, len, h]] of Object.entries(planes)) for (const bare of [0, 1]) {
+  // (bare 2: the club with its kit across the picture - the clutter sent the old shot to 1.3 x 14 m, behind the parked leaves)
+  const kit = () => { const g = new THREE.Group(); for (let i = 0; i < 8; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.6, 3, 0.6), new THREE.MeshBasicMaterial()); b.position.set(-10 + i * 0.9, 1.5, -8 + i * 0.3); g.add(b); } return g; };
+  for (const [rn, [HW, HD, EAVE, dw, dh]] of Object.entries(rooms)) for (const [pn, [sp, len, h]] of Object.entries(planes)) for (const bare of rn.startsWith('club') ? [0, 1, 2] : [0, 1]) {
     if (sp > dw) continue;
     const craft = new THREE.Group(), me = new THREE.Mesh(new THREE.BoxGeometry(len, h, sp), new THREE.MeshBasicMaterial()), cg = [0, 1.1, 0];
     me.position.set(1.2, h / 2, 0); craft.add(me);
     const F = { az: -2.5, el: 0.22, dist: sp > 18 ? 14 * sp / 18 : 14 };
     if (EAVE < 5) F.el = Math.max(0.03, Math.min(0.22, Math.asin((EAVE - 1.4 - cg[1]) / F.dist)));
-    if (!bare) fit(F, cg[0], cg[2], { HW, HD }, 0, 0);
+    if (bare !== 1) fit(F, cg[0], cg[2], { HW, HD }, 0, 0);
     const cam = new THREE.PerspectiveCamera(46, 16 / 9, 0.5, 500);
     cam.position.set(F.dist * Math.cos(F.el) * Math.cos(F.az), cg[1] + F.dist * Math.sin(F.el), F.dist * Math.cos(F.el) * Math.sin(F.az)); cam.lookAt(cg[0], cg[1], cg[2]); cam.updateMatrixWorld(true);
-    const P = RA.plan({ craft, camera: cam, hangar: { dims: { HW, HD, EAVE }, group: new THREE.Group(), doorAxis: -1, floorY: 0, door: { w: dw, h: dh, z: 0 } }, scene: new THREE.Group(), cg,
+    const P = RA.plan({ craft, camera: cam, hangar: { dims: { HW, HD, EAVE }, group: new THREE.Group(), doorAxis: -1, floorY: 0, door: { w: dw, h: dh, z: 0 } }, scene: bare === 2 ? kit() : new THREE.Group(), cg,
       wheels: [{ x: 0, y: 0, z: 1.2, R: 0.3 }, { x: 0, y: 0, z: -1.2, R: 0.3 }, { x: 4, y: 0, z: 0, R: 0.1 }], front: F, follow: false });
     const e = P.fixed && P.fixed.eye;
     rows.push({ room: rn, plane: pn, bare, into: e ? +(e[0] + HD).toFixed(2) : null, side: e ? +(HW - Math.abs(e[2])).toFixed(2) : null, out: P.fixed && P.fixed.out, tip: e ? +(Math.abs(e[2]) - sp / 2).toFixed(2) : null, over: e ? +(e[1] - h).toFixed(2) : null });
@@ -92,7 +96,7 @@ if (!ONLY || ONLY === 'node') {
     ok(C.out > 0, 'CONTROL the old test leaves the room (the row sees the fault)', C.out + ' of ' + C.n + ', worst ' + JSON.stringify(C.worst)); }
   const r = spawnSync(process.execPath, [__filename, '--child=shot'], { encoding: 'utf8' }), L = /^SHOT (.*)$/m.exec(r.stdout || ''), rows = L ? JSON.parse(L[1]) : [];
   // (the wing sweeping past on the roll: the eye 0.6 m beyond its tip, or 0.6 m over the whole aeroplane)
-  const cut = rows.filter(x => !x.bare && x.tip < 0.6 && x.over < 0.6 && /timber|club/.test(x.room));
+  const cut = rows.filter(x => x.bare !== 1 && x.tip < 0.6 && x.over < 0.6 && /timber|club/.test(x.room));
   const bad = rows.filter(x => !(x.into >= 0.6 && x.side >= 0.6)), near = rows.reduce((a, x) => Math.min(a, x.into), Infinity);
   ok(rows.length >= 20 && !bad.length, 'the roll-out shot\'s eye is inside the shed, not out beside its door', rows.length + ' shots' + (bad.length ? ', bad ' + JSON.stringify(bad) : '') + ', the nearest to the door plane ' + f3(near) + ' m' + (L ? '' : ' ' + String(r.stderr).slice(0, 300)));
   ok(rows.length >= 20 && !cut.length, 'the wing goes past that eye at 0.6 m or more (A0: it may pass close, never through the camera)', cut.length ? JSON.stringify(cut) : 'the nearest tip ' + f3(Math.min(...rows.filter(x => !x.bare && /timber|club/.test(x.room)).map(x => Math.max(x.tip, x.over)))) + ' m');
