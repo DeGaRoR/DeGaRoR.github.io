@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T17:39:14Z
+# WORKER-1 status, 2026-12-15T17:43:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42e-b3 since 17:21:57Z
-- last progress: [run_gates] 0/2 jobs done · running SIMWORKER-PLACE 991 s
+- last progress: [run_gates] 0/2 jobs done · running SIMWORKER-PLACE 1261 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
