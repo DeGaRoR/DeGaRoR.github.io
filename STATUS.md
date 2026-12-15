@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 20:05Z
+# WORKER-2 status, 2026-12-15 20:17Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -281,29 +281,34 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - planes-fuel-before was CUT at 20:04:55 (5 of 14 cards; caravan, beaver, rv, da62 pushed) and re-runs in full right after a0-182c (the cut log kept as cut_run.log).
 - a0-182c: b 7efab3fc8 (claude/spawnworker-wip) built here (not committed) in /workspace/wt; m a0c0713c1 (master, hotfix 183) in /workspace/wt-m133. 1 counter-proof _simworker_start_check.js --root=<m>/flyDiy --show (must be red); 2 b: 10 SIMWORKER/SPAWNSEAT/... gates --jobs=2 --verbose; 3 b: BOOT,UISMOKE,FLIGHTREC,PACE,FLEET --jobs=1; 4 each red alone on m (SIMWORKER-START is not on m: ENV there). Push after each step. Out claude/ci-results-a0-182c.
 - Queue: a0-182c (running) > planes-fuel-before (re-run) > planes-fuel-after > planes-sheets-1 > reds-n182-6..9 > pl-fcbis-6 > deform pair > tcap3 > pilot-l1w-g-b.
+## 20:12Z * Planes: the two CARDOPEN jobs re-queued on NEW refs (the probe now loads the panel first)
+- planes-cardopen-before bc26a49ea, planes-cardopen-after 10e74a2b6; same command, same out branches; the old-ref runs (34 x "CAGE2 not loaded") are kept in old_ref/ there.
+- Place: right after a0-182c, ahead of planes-fuel-before (re-run) and planes-fuel-after; nobody else moves.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-fuel-before |  |
-| 2 | planes-fuel-after |  |
-| 3 | planes-sheets-1 |  |
-| 4 | reds-n182-6 | 2d66eb3ff |
-| 5 | reds-n182-7 | 2d66eb3ff |
-| 6 | reds-n182-8 | 2d66eb3ff |
-| 7 | reds-n182-9 | 2d66eb3ff |
-| 8 | pl-fcbis-6 |  |
-| 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | tcap3 |  |
-| 12 | pilot-l1w-g-b | 30025bb4c |
+| 1 | planes-cardopen-before |  |
+| 2 | planes-cardopen-after |  |
+| 3 | planes-fuel-before |  |
+| 4 | planes-fuel-after |  |
+| 5 | planes-sheets-1 |  |
+| 6 | reds-n182-6 | 2d66eb3ff |
+| 7 | reds-n182-7 | 2d66eb3ff |
+| 8 | reds-n182-8 | 2d66eb3ff |
+| 9 | reds-n182-9 | 2d66eb3ff |
+| 10 | pl-fcbis-6 |  |
+| 11 | deform-ws189-browser | a7d44154d |
+| 12 | deform-ws189-browser-master | c1d0e0def |
+| 13 | tcap3 |  |
+| 14 | pilot-l1w-g-b | 30025bb4c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
 | planes-fuel-before | 20:04 | stopped |  |
-| planes-cardopen-after | 19:57 | end | GATE CARDOPEN: FAIL (34), 34 cards opened; every FAIL row: |
-| planes-cardopen-before | 19:57 | end | GATE CARDOPEN: FAIL (34), 34 cards opened; every FAIL row: |
+| planes-cardopen-after | 19:57 | end |  |
+| planes-cardopen-before | 19:57 | end |  |
 | pl-fcbis-5 | 19:50 | dropped |  |
 | a0-183m | 19:17 | end | GATE lines:; every PASS and FAIL row, in full (tag: OFFICIAL = 12, 41, 23, 1, 2, these count; BOAT LAB = 114-122, listed only):; official planes red here: |
 | a0-184f | 18:55 | end |  |
