@@ -1,6 +1,6 @@
-2026-12-15T21:10:04Z
-RUNNING: a0-182d since 20:40Z (build bd15775a85b9 uncommitted, alone) | light: pilot-t42f-td shard 1 PAUSED; pilot-ls4-a2 waits for a0-182d
-QUEUE PLACES: 1 a0-182d (running) / 2 cabinfar-5 (5f8ed6f53, build first) / 3 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 4 gaugecull-m5 (+ DMGGLASS) / 5 engunits-e0-3 / 6 tree-sheets-1 / 7 draw-who-1 re-run (e07f03282) / 8 progsort-p1 (f51c8d720) / 9 deform-ws189-card / 10 deform-ws189-master / 11 engunits-ab-1 part 1 / 12 floatkit-2 / 13 beta-boatlab-1 (alone; unshallow first) / 14 cabindraws-5 part 3 / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5 / 18 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after a0-182d; the one light job; memory guard) then pilot-t42f-td shard 1 resumes when no page gate runs
+2026-12-15T21:44:42Z
+RUNNING: beta-boatlab-1 (A0 Assist: next) - unshallowing the clone first (since 21:44Z) | light: t42f shard 1 PAUSED, pilot-ls4-a2 held (beta-boatlab-1 must run alone)
+QUEUE PLACES: 1 beta-boatlab-1 (A0 Assist 21:4xZ: next, alone) / 2 a0-184 job (announced by A0 Assist) / 3 cabinfar-5 (5f8ed6f53, build first) / 4 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 5 gaugecull-m5 (+ DMGGLASS) / 6 engunits-e0-3 / 7 tree-sheets-1 / 8 draw-who-1 re-run (e07f03282) / 9 progsort-p1 (f51c8d720) / 10 deform-ws189-card / 11 deform-ws189-master / 12 engunits-ab-1 part 1 / 13 floatkit-2 / 14 cabindraws-5 part 3 / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5 / 18 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after beta-boatlab-1), then t42f shard 1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -54,3 +54,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - gaugecull-b6 (9bbee7c80): GAUGECULL PASS (632 s), DMGGLASS PASS (154 s, browser part ran). Pushed.
 - a0-183r (288999f43, alone, direct): GATE RETRACT: PASS, 1359 s, 0 FAIL rows. Pushed.
 - a0-182cb (97f6c494c, build 4a49e3b577d8 UNCOMMITTED, no candidate branch - not allowed): BUILT, COMMITHYGIENE, BUILD, JOIN PASS; SPAWNSEAT and SIMWORKER-START print 'PASS - N checks' (runner table FAIL on format), rows all ok. Pushed.
+- a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
