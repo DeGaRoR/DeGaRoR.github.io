@@ -288,7 +288,8 @@ var PROG_WARM = (() => {
       } finally { renderer.setRenderTarget(prev); }
       return n;
     };
-    G.hitNow = 0; G.waitNow = 0; G.waitGround = 0;
+    G.hitNow = 0; G.waitNow = 0; G.waitGround = 0; G.heldLast = 0; G.flushes = 0;
+    G.linking = () => { let n = 0; for (const e of pend.values()) if (!e.done) n++; return n; };   // (the held draws' programs the driver has not finished)
     G.settle = camera => {
       G.waitNow = 0; G.waitGround = 0;
       if (!G.heldNow) return G;
@@ -304,6 +305,7 @@ var PROG_WARM = (() => {
       // (PERF-LEAD, the merge of 23 Nov: + ground, the ground family's share of them - what ?holdframe=ground still holds a frame for)
       if (G.heldNow > 0) { const FRg = (typeof window !== 'undefined' && window.FLIGHT_REC) || null; if (FRg && FRg.event) FRg.event('guardhold', null, { held: G.heldNow, ground: G.heldGround, hit: G.hitNow, new: newNow.slice() }); }   // (hit: the held draws whose program existed - settle())
       newNow.length = 0;
+      G.heldLast = G.heldNow; G.flushes = (G.flushes || 0) + 1;   // LIFT-WHOLE: how many draws the frame just drawn went without (the garage's screen lifts on 0)
       G.heldNow = 0; G.heldGround = 0; G.hitNow = 0;   // (heldGround: the ground family's held draws - ?holdframe=ground)
       return start(camera, now);   // (what settle() did not start: no hold callback set, or the pace's queue)
     };

@@ -18422,7 +18422,7 @@
     // B9: the way back is logged with the trips (GATE ROUNDTRIP: it stays instant, and nothing of the world runs in it)
     const trip = tripOpen('rollin');
     for (const s of steps) { const fn = s.fn; s.fn = () => { trip.steps.push({ id: s.id, ran: true }); return fn(); }; }
-    BOOT.show('garage', { steps, set: 'garage', deck: 'rollin', require: [], landingLabel: 'the last pieces', done: loopDone(() => { tripClose(trip); if (after) after(); }), idle: 20000, hard: 60000, quietFrames: 1 });
+    BOOT.show('garage', { steps, set: 'garage', deck: 'rollin', require: [], pending: [shedHeld], landingLabel: 'the last pieces', done: loopDone(() => { tripClose(trip); if (after) after(); }), idle: 20000, hard: 60000, quietFrames: 1 });
   }
   // G640: A SETTINGS CHANGE HAS A SCREEN TOO (the 2026-09-26 playtest: "progress bars for every loading
   // screen ... This includes possible setting changes"). A graphics row that re-keys the lit programs
@@ -24621,6 +24621,31 @@
                     drawnShed: craftDrawn(garageScene()).join(','), drawnWorld: craftDrawn(scene).join(','),
                     held: garageGuard ? garageGuard.stats.held : 0, ready: garageGuard ? garageGuard.stats.ready : 0 }) };
   const LKF_SC = [hangarScene];
+  // LIFT-WHOLE (A0 + Assist 16 Dec, on GATE FRAMECOST's landing row, 12 304 -> 3 446 draws): THE GARAGE'S SCREEN LIFTS ON A WHOLE
+  // GARAGE. The guard above leaves a draw out until its program is linked, and the loading screen only counted three quiet
+  // frames: it could lift on a room with pieces still missing, which then popped in one by one - on a card that links slowly, for
+  // seconds. So the screens that end in the shed (the boot's, the way back's, a settings change's) wait until the frame just
+  // drawn went without nothing (BOOT's opt.pending: the three quiet frames are counted from there). THE LIMIT, so that a link
+  // that never comes cannot keep the screen up: 15 s with no program finished, 90 s in all, or 30 frames that hold draws
+  // with nothing linking (a material made anew every frame); then it lifts as it did before, the missing pieces appear when
+  // their programs land, and the log says so ('liftheld', over: 1). ?liftwait=0 = off (GATE LINKFRAME 11's control)
+  const LIFT = { on: !(typeof location !== 'undefined' && /[?&]liftwait=0(&|$)/.test(location.search || '')), t0: 0, at: 0, ready: 0, n: 0, idle: 0, fl: -1, over: false, last: null };
+  const liftEnd = (held, t) => { LIFT.last = { ms: Math.round(t - LIFT.t0), links: LIFT.n, held, over: LIFT.over ? 1 : 0 };
+    if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('liftheld', LIFT.last.ms, { links: LIFT.n, held, over: LIFT.last.over }); };
+  function shedHeld() {
+    const G = garageGuard, held = LIFT.on && G && inGarage && !holdRender ? G.heldLast | 0 : 0, t = perfNow();
+    if (!held) { if (LIFT.t0 && !LIFT.over) liftEnd(0, t); LIFT.t0 = 0; LIFT.over = false; return false; }
+    if (LIFT.over) return false;
+    const linking = G.linking();
+    if (!LIFT.t0) { LIFT.t0 = LIFT.at = t; LIFT.ready = G.stats.ready; LIFT.n = linking; LIFT.idle = 0; LIFT.fl = G.flushes; }
+    if (G.stats.ready !== LIFT.ready && linking) { LIFT.ready = G.stats.ready; LIFT.at = t; }
+    if (linking) { LIFT.idle = 0; LIFT.n = Math.max(LIFT.n, linking); if (BOOT.shaders) BOOT.shaders(LIFT.n - linking, LIFT.n); }   // (the screen's shader block counts them; it re-arms the watchdog)
+    else LIFT.idle += G.flushes - LIFT.fl;
+    LIFT.fl = G.flushes;
+    if (t - LIFT.at > 15000 || t - LIFT.t0 > 90000 || LIFT.idle > 30) { LIFT.over = true; liftEnd(held, t); console.warn('flyDiy: the garage opens with ' + held + ' draw(s) still waiting for ' + linking + ' program(s)'); return false; }
+    return true;
+  }
+  if (typeof window !== 'undefined') window.FLYDIY_LIFT = LIFT;
   function linkFrameLayer(o) {
     LKF.pend.add(o);
     if (LKF.armed) return;
@@ -25718,6 +25743,7 @@
       if (PHONE_FLY) setTimeout(phoneFlyGo, 0);   // G3791: the phone's test flight rolls out as the screen lifts
       if (CAREER_DEV && STORY_PAGE) storyIntroBoot(); }),   // G3380 (STORY-INTRO): a New career's opening, as the screen lifts   // G820 (C1c): the physics worker's world made on its own thread while the player is in the shed
     require: ['sky', 'env', 'room', 'props', 'propTex', 'skin', 'crew', 'crewTex', 'crewBuild'],
+    pending: [shedHeld],   // LIFT-WHOLE: not before the garage is drawn whole
     // the program count rides on every step's log entry: what each step compiled
     probe: () => ({ programs: renderer.info && renderer.info.programs ? renderer.info.programs.length : -1 }) };
   BOOT.run(bootSteps, bootOpts);

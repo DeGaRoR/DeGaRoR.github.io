@@ -28,6 +28,9 @@
 //      99 s for the pavement's alone, whose key had moved by ONE number, the spot lights 1 -> 0): the Cub rolled out, back to
 //      the shed, the Cessna opened with its flood lamp alone (li_*Fit 0), rolled out - no material the first flight drew in the world
 //      is linked again for its light numbers or under the key it had, and the pavement gets no new program at all
+//   11 NOTHING IS MISSING WHEN THE GARAGE'S SCREEN LIFTS (A0 + Assist 16 Dec: the landing row's draws fell to 28 %): with a
+//      driver that takes 400 ms a link (tools/_lift_probe.js), no draw is held in the three frames before the boot's lift nor in
+//      the 30 after it, and the lift came before its limit; CONTROL ?liftwait=0: draws are held at the lift
 //   9  CONTROL ?linkguard=0&lightslots=0 (the old garage): A links inside frames, and the second roll-out links the world's
 //      materials again - the gate sees both faults it guards
 //
@@ -187,6 +190,10 @@ async function nightRun() {
   const S2 = F.second || {}, brief = S => S.ok ? 'again ' + S.again + ', pavement ' + S.pav2 + ' new (' + S.pav1 + ' drawn in the first), other variants ' + S.other + '; links ' + S.links1 + ' then ' + S.links2 + ' (' + S.inF2 + ' in frames); the aeroplane has ' + S.own1 + ' then ' + S.own2 + '; world lights ' + S.world1 + ' then ' + S.world2 : 'no second flight: ' + (S.why || '');
   ok(S2.ok && S2.mats1 > 20 && S2.pav1 > 0 && S2.own2 !== '2,1' && S2.own2 !== '0,0', '10a both flights flew, the first drew the world and its pavement, the second aeroplane has fewer lights than the share but not none (the row can see)', S2.ok ? S2.mats1 + ' and ' + S2.mats2 + ' materials, pavement ' + S2.pav1 + ', point,spot ' + S2.own1 + ' then ' + S2.own2 : S2.why);
   ok(S2.ok && S2.again === 0 && S2.pav2 === 0, '10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had', brief(S2) + (S2.again ? '; ' + S2.who.slice(0, 8).join('; ') : ''));
+  { const { lift } = require('./_lift_probe.js'), T = async q => { try { return await lift({ query: q, liftOnly: true }); } catch (e) { return { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; } };
+    const A = await T(XQ), b = A.boot, sum = a => (a || []).reduce((x, y) => x + y, 0);
+    ok(b.ok && b.last3.length === 3 && b.first30.length === 30 && sum(b.last3) + sum(b.first30) === 0 && !(A.lift && A.lift.over), '11 nothing is missing when the garage\'s screen lifts: no draw held in the 3 frames before it nor the 30 after, the limit not met', JSON.stringify(b) + ', the wait ' + JSON.stringify(A.lift));
+    if (!ONE) { const C = await T('liftwait=0'), c = C.boot; ok(c.ok && sum(c.last3) + sum(c.first30) > 0, '11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)', JSON.stringify(c)); } }
   if (!ONE) {
     const C = await run('linkguard=0&lightslots=0');
     ok(C.A > 0, '9 CONTROL ?linkguard=0&lightslots=0: the old garage links inside frames (the gate sees the fault)', C.A + ' in frames; lights ' + C.lights);
