@@ -1,8 +1,8 @@
-job a0-182d @ 9154e530f15b4fadb698ccc7c1e3d006f24b09d2 — PARTIAL: steps 2-3
+job a0-182d @ 9154e530f15b4fadb698ccc7c1e3d006f24b09d2 — STOPPED at A0 Assist's word: steps 2, 3, 4 branch
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-182d PARTIAL (steps 2-3 done; step 4 FRAMECOST running).
+a0-182d STOPPED at A0 Assist's word ("that tree no longer lands"): steps 2, 3 and step 4's branch side done; step 4's master side stopped 81 s in (nothing from it); step 5 and the reds on master skipped.
 BUILD: 9154e530f15b4fadb698ccc7c1e3d006f24b09d2 (claude/a0-cand-182dsrc) + node flyDiy/tools/build.js: build id bd15775a85b9 (version.json {"build":"bd15775a85b9","date":"2026-12-15T20:39:02.873Z"}).
 NO candidate commit and NO branch claude/a0-cand-182d: my user's standing orders let me push ONLY to claude/ci-results-<id> and never commit a build. The build stayed uncommitted; only the 5 built files changed (dev.html, index.html, sw.js, tools/flight_core.js, version.json). sha256 in built_sha256.txt:
     924f84aeb5b423afc75c0a9d624e61a2f7ba9def7a3efc60d1a54b68d36fedb8  flyDiy/index.html
@@ -32,6 +32,9 @@ STEP 2 on the UNCOMMITTED built tree, alone (pilot-t42f-td stopped): 13 gates --
   BUILT and COMMITHYGIENE ran on the uncommitted build (no built commit to see).
 
 STEP 3: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE, alone, 21:33:17Z-21:36:59Z, exit 0: GATE UISMOKE: PASS (222.1 s). It ran WHOLE: 80 lines, no cut, no timeout, no FAIL line.
+
+STEP 4 branch side: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST, alone, 21:36:59Z-21:42:49Z, exit 1: GATE FRAMECOST
+GATE FRAMECOST: FAIL (16). Its FAIL rows (16), word for word, are under the FRAMECOST section below. No master side to compare against (stopped).
 
 ==== build ====
 (still running)
@@ -81,5 +84,29 @@ UISMOKE        PASS
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s4_FRAMECOST_branch ====
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
+
+==== s4_FRAMECOST_master ====
 (still running)
 

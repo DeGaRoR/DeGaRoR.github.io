@@ -2,7 +2,7 @@ job: a0-182d
 sha: 9154e530f15b4fadb698ccc7c1e3d006f24b09d2 (checked with git rev-parse: 9154e530f15b4fadb698ccc7c1e3d006f24b09d2
 master side: a0c0713c145a96dba8d7b9f65c4b1cbafa71d6ce (committed built files, no build))
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: steps 2-3
+state: STOPPED at A0 Assist's word: steps 2, 3, 4 branch
 
 [s2]
 start 2026-12-15T20:39:22Z
@@ -17,6 +17,12 @@ end 2026-12-15T21:36:59Z rc=0
 [s4_FRAMECOST_branch]
 start 2026-12-15T21:36:59Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+end 2026-12-15T21:42:49Z rc=1
+
+[s4_FRAMECOST_master]
+start 2026-12-15T21:42:49Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+end 2026-12-15T21:44:10Z STOPPED by worker5 at A0 Assist's word (tree no longer lands; master side skipped)
 
 [build]
 build: node flyDiy/tools/build.js on 9154e530f, rc=0, build bd15775a85b9; changed only the 5 built files; NOT committed, NOT pushed
