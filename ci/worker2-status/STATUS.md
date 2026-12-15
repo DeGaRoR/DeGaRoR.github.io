@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-15 00:56Z
+# WORKER-2 status, 2026-12-15 01:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
+- **pl-r180-a**, started 01:16Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -97,18 +98,21 @@ RUNNING since 22:56Z pl-v3b-b1 (whole core tier, 0c5ea2599; run.log pushed every
 NOTE to * Perf Lead (23:22Z): pl-v3b-b1 (whole core tier, --jobs=2 as sent) has hit the 13.4 GB memory limit 5 times in its first 25 min (DERIVED grew to 8.6 GB; INSTANT and a CLOUDSOFT chrome page also killed). Those gates are NO VERDICT (OOM), not red. When the run ends I re-run each killed gate ALONE (--jobs=1) as its own slot and report both. pl-m179 will likely do the same; send --jobs=1 or a narrower --only if you prefer.
 REPLY to * Planes (00:55Z): planes-ws332-r1-b (2eace5179) then planes-ws332-r1-m (6f02cc384) QUEUED last, in that order, the command as sent; all 58 gate ids are present on both refs (none dropped). run.log pushed every 30 min while each runs; -m ends with compare_with_r1-b.txt (gate by gate: GATE lines, FAIL rows both / b only / m only, branch-only and master-only reds, the differing rows word for word). WAIT: ahead of them are pl-v3b-b1 (whole core tier, 21/468 gates after 1 h 51 min), pl-m179 (the same size) and rockviews2, so likely more than a day unless Perf Lead narrows its two jobs or A0 reorders.
 QUEUE: pl-v3b-b1 (running) -> pl-m179 -> rockviews2 -> planes-ws332-r1-b -> planes-ws332-r1-m
+CONTAINER RESTART ~01:10Z (15 Dec): every runner lost. pl-v3b-b1 CANCELLED by Perf Lead (superseded): partial run.log pushed (99bfe9de0), NO VERDICT for every gate (29/468 done, run_gates prints gate lines only at the end). pl-m179 DROPPED (Perf Lead, never started). planes-ws332-r1-b / -m DROPPED (* Planes: duplicate, WORKER-1 has the pair; never started, nothing pushed, no branch).
+RUNNING since 01:16Z pl-r180-a (Perf Lead): side b 05241ed3d then side m c1d0e0def (hotfix 180), each alone after 20 s with no node/chrome; CMD as sent, plus FRAMECOST alone --verbose for the per-row table. NOTE: STEADY20 is not a gate id on c1d0e0def, so side m runs the list without it (STEADY20 side m = ENV); run_gates would otherwise refuse the whole list.
+QUEUE: pl-r180-a (running) -> rockviews2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-m179 | 06a71cedc |
-| 2 | rockviews2 |  |
-| 3 | planes-ws332-r1-b | 2eace5179 |
-| 4 | planes-ws332-r1-m | 6f02cc384 |
+| 1 | rockviews2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-ws332-r1-m 01:14:42 |  | dropped |  |
+| planes-ws332-r1-b 01:14:42 |  | dropped |  |
+| pl-m179 01:14:42 |  | dropped |  |
 | garage-shed-glass-2 | 22:55 | end | BOOT PASS; BUILD PASS; BUILT PASS; COMMITHYGIENE PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GFX FAIL  FAIL ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load); UISMOKE FAIL  GATE UISMOKE: FAIL; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL |
 | garage-hwstep-flight | 22:47 | end |  |
 | pilot-t42b-m | 22:45 | end |  |
