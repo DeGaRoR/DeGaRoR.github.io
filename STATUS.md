@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 14:19Z
+# WORKER-2 status, 2026-12-15 14:31Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -156,6 +156,8 @@ a0-181c RE-PLAN (A0 Assist, 14:07Z): side m's first run STOPPED (it had FLIGHTSC
 QUEUE PLACES (14:10Z): 1 a0-182b (running, ~12 min) / 2 a0-181c re-plan / 3 pl-cenf-1 / 4 pl-fcbis-4 / 5 reds-29b-taxiclear-master / 6 reds-29b-taxiclear / 7 reds-28c-uismoke / 8 reds-28c-uismoke-master / 9 deform-ws189-browser / 10 deform-ws189-browser-master
 DONE 14:20Z a0-182b (A0 Assist; claude/ci-results-a0-182b): FRAMECOST b 0ad8f007c FAIL (16) | m 36bf18521 FAIL (18); the 16 the same; m only: cub and cessna taxi/tris.main RED (on b 18.39M / 18.52M, down). Row diff: 28 rows differ; the clear ones taxi/tris.main (-3.8M), stand/tris.main (-0.37M), boot/garage:town/gl.calls 1982 (b, = baseline) vs 3741 ALLOW (m); the rest a few units.
 RUNNING since 14:20Z the a0-181c re-plan (step 1: m PILOTMATRIX).
+DROPPED 14:25Z reds-29b-taxiclear-master (* A0 REDS: the result already exists in claude/ci-results-pl-r180-b, side m, c1d0e0def, 4 shards, no cut). NOTE to * Pilot, who said they read it: read that branch instead.
+QUEUE PLACES (14:25Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 / 4 reds-29b-taxiclear / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 deform-ws189-browser / 8 deform-ws189-browser-master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -178,6 +180,7 @@ RUNNING since 14:20Z the a0-181c re-plan (step 1: m PILOTMATRIX).
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-29b-taxiclear-master 14:31:47 |  | dropped |  |
 | a0-181c side m |  | stopped |  |
 | a0-182b | 14:19 | end |  |
 | pilot-t42d-m2 14:05:15 |  | dropped |  |
