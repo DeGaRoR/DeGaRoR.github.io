@@ -1,6 +1,6 @@
-2026-12-15T20:39:29Z
+2026-12-15T20:45:04Z
 RUNNING: a0-182d since 20:40Z (build bd15775a85b9 uncommitted; step 2, alone) | light pilot-t42f-td shard 1 PAUSED
-QUEUE PLACES: 1 a0-182d (running; NO candidate commit/branch: see notes) / 2 cabinfar-5 (5f8ed6f53, build first) / 3 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 4 gaugecull-m5 (+ DMGGLASS) / 5 draw-who-1 re-run (e07f03282) / 6 progsort-p1 (f51c8d720) / 7 deform-ws189-card / 8 deform-ws189-master / 9 engunits-e0-3 / 10 engunits-ab-1 part 1 / 11 floatkit-2 / 12 beta-boatlab-1 (alone; unshallow first) / 13 cabindraws-5 part 3 (cabin tree 5f8ed6f53) / 14 engunits-ab-1 part 2 stills / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5
+QUEUE PLACES: 1 a0-182d (running) / 2 cabinfar-5 (5f8ed6f53, build first) / 3 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 4 gaugecull-m5 (+ DMGGLASS) / 5 engunits-e0-3 / 6 tree-sheets-1 / 7 draw-who-1 re-run (e07f03282) / 8 progsort-p1 (f51c8d720) / 9 deform-ws189-card / 10 deform-ws189-master / 11 engunits-ab-1 part 1 / 12 floatkit-2 / 13 beta-boatlab-1 (alone; unshallow first) / 14 cabindraws-5 part 3 (cabin tree 5f8ed6f53) / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -15,6 +15,7 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - cabinfar-5: its run on fd76874b0 was STOPPED at 20:29:49Z (about 30 s in) for the urgent a0 jobs; that ref is replaced by 5f8ed6f53 (fleet fixes, build first), which runs in cabinfar-5's place. Nothing pushed from the stopped run.
 - fleet fixes: gaugecull-b5 batch 2 + two cabin_draws counting runs (5f8ed6f53's tool) after it; cabindraws-5 part 3 cabin tree -> 5f8ed6f53 (build first).
 - * Livery relays A0 (21:30): engunits-e0-3 takes engunits-ab-1's place; ab-1 part 1 right after.
+- ORDER (A0 21:40 relayed by * World · piers): tree-sheets-1 after every a0- job and engunits-e0-3, before draw-who-1 and progsort-p1. So e0-3 moves up ahead of draw-who-1 too. Order: a0-182d, cabinfar-5, gaugecull-b5 b2, gaugecull-m5, engunits-e0-3, tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card, -master, engunits-ab-1 p1, floatkit-2, beta-boatlab-1, cabindraws-5 p3, ab-1 stills, ws332 b5, m5.
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
