@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:28:19Z)
+# WORKER-3 status (2026-12-15T15:54:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -500,6 +500,7 @@ QUEUE PLACES (WORKER-3, 15:26Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3
 QUEUE PLACES (WORKER-3, 15:27Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1 / 5 fwide2
 [15:28Z] * World · rocks & ground: fwide2 is withdrawn. It never started here; nothing was run or pushed for it. pavemin1 (17ff2855e) stays, now 3rd.
 QUEUE PLACES (WORKER-3, 15:28Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1
+[15:54Z] * A0 Assist: a0-181r is done and pushed to claude/ci-results-a0-181r. RWYTREES on side b 36bf18521, each shard run directly with no timer: 0/4 PASS (1962 s), 1/4 PASS (495 s), 2/4 PASS (276 s), 3/4 PASS (121 s). No FAIL rows. Every shard passed on b, so side m was not run. a0-182a starts next.
 
 ## Running now
 a0-181r
