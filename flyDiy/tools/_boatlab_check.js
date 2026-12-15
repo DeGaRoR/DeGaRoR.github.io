@@ -9,6 +9,9 @@
 //   B3 it FLOATS: dropped 0.2 m on the sea at idle (hull_matrix.js's SETTLE, 10 s at 60 Hz), it neither diverges nor
 //      capsizes, the water carries its weight (lift / weight within 5 %), the deck stays over the water and it sits level
 //      (roll under 6 deg); the propellers stay dry
+//      A PROTOTYPE THAT DOES NOT FLOAT IS SHIPPED AND SAID, never hidden (the ruling on this class: ship it with a line on
+//      its card): OVER names it, its player's line must say it in so many words, and the day it floats the row here is
+//      stale and the gate says so. Any other card that fails B3 is red
 // and for the list:
 //   L1 the nine rows are there, class 'boatlab', each its own file, named "Boat lab: ...", the developer's note and the
 //      player's line (`say`, what the Fleet prints) both saying uncertified
@@ -20,6 +23,9 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const T = __dirname, ROOT = path.join(T, '..');
+// the twin-boom pusher: its engine and booms put the CG aft of what this hull carries (the hull fit ends at the stops:
+// "rests 25.0 deg bow UP with the afterbody at its shallowest"); it sits on its tail and goes over
+const OVER = { pushAft: 'turns over on the water' };
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ok   ' + m); } else { fail++; console.log('  FAIL ' + m); } };
 
@@ -107,6 +113,12 @@ function cards() {
     }
     if (div) { ok(false, c + ': B3 the settle diverged'); continue; }
     const LW = Fy / n, roll = rl / n;
+    if (OVER[c]) {
+      const row = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes.find(p => p.file === file);
+      ok(upMin < 0.5, c + ': B3 known not to float (up axis ' + upMin.toFixed(2) + ')' + (upMin < 0.5 ? '' : ' - it does now: take it out of OVER'));
+      ok(!!row && String(row.say || '').includes(OVER[c]), c + ': B3 and its card says so: "' + (row && row.say) + '"');
+      continue;
+    }
     ok(upMin >= 0.5, c + ': B3 upright (up axis ' + upMin.toFixed(2) + ')');
     ok(Math.abs(LW - 1) < 0.05, c + ': B3 the water carries it (lift/weight ' + LW.toFixed(3) + ')');
     ok(bow > 0.1 && roll < 6, c + ': B3 deck ' + bow.toFixed(2) + ' m over the water, roll ' + roll.toFixed(1) + ' deg');
