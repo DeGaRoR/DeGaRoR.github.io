@@ -88,7 +88,8 @@ GATE WORLDRENDER: PASS
 GATE FLIGHTREC: PASS
 
 == node tools/_program_check.js
-  (not run yet)
+##### node tools/_program_check.js exit 0 (17:43:53)
+GATE PROGRAMS: PASS
 
 == node tools/_water_check.js
   (not run yet)
