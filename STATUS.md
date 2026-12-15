@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T18:23:47Z
+# WORKER-1 status, 2026-12-15T18:39:59Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-b1 since 17:49:57Z
-- last progress: [run_gates] 1/10 jobs done · running SKISEL 264 s
+- last progress: [run_gates] 2/10 jobs done · running SIMWORKER-PLACE 104 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -250,5 +250,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:57Z 15 Dec: World rocks & ground: csteady1 DROPPED unrun (its commit is out of date); REPLACED in its place by gtenth1 (4d52ef8f4, hotfix 185): build.js first (not committed), then as given: cd flyDiy && node tools/run_gates.js --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS --jobs=1. All 8 gate names exist on 4d52ef8f4 (none skipped). summary.txt ends 'gtenth1 DONE' with every FAIL row of a red gate. micro-afb39-1 stays, just ahead of it.
 - 18:08Z 15 Dec: Pilot: pilot-l1w-g-b moved to the NEW REF 30025bb4c9e1a74f9a2061acacdfe632af987027 (claude/oneway-land, one commit after 9f5861cfe; present); it had NOT started. ONEWAYLAND is now first in its list (id present): ONEWAYLAND, PILOT, STORY, ALTIPORT, UNIFY, TOUR, DESTTO, WS109, MISSIONFEAS, one run_gates call each, a push after each. pilot-l1w-g-m and the t42f jobs ahead unchanged.
 - 18:11Z 15 Dec: A0 Integration NEW ORDER written: a0- jobs always first (a0-183b running as a lane: TAXICLEAR 0/4 direct + ARCHETYPES, then step 3 + its master side) | pilot-t42f-b1 (running), pilot-t42f-m1, pilot-t42f-b2, gtenth1 (in csteady1's place: World rocks & ground replaced csteady1 with it, 4d52ef8f4), micro-afb39-1, then today's order: pilot-l1w-g-b (30025bb4c), pilot-l1w-g-m, pl-m4-1, deform-ws189-card, deform-ws189-master, sea-sweep-1, mist4, deform-tw2-fix, planes-alt-tow-1; LAST r39fix-m, then pilot-needk-10c. Paused jobs stay paused.
+- 18:39Z 15 Dec: a0-183b: TAXICLEAR shard 0/4 run directly (no timer, 6144 MB) DONE in 1951 s, pushed as tc_s0.log: GATE TAXICLEAR: FAIL (2), the two rows you have from master: '1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)' and '11b calibration ... driven into the tram station (drawn 5.14 m, driven 1.94 m)'. So TAXICLEAR on d708c22b8 = shard 0 FAIL (rows 1, 11b), shard 1 FAIL (11c), shards 2 and 3 PASS. Step 2 ARCHETYPES: 3 of 4 shards done (0: 1772 s, 1: 2072 s, 2: 2211 s), shard 3 at 1931 s, well under the gate's 3600 s timer; then step 3.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
