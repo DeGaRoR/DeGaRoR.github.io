@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 22:01Z
+# WORKER-2 status, 2026-12-15 22:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -303,30 +303,25 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:46Z a0-182c DONE 21:44. On master: LAZY FAIL (1), LINEUP FAIL (6), SIMWORKER-EDGES FAIL (10), each the same rows as b; UISMOKE FAIL with no FAIL row, as on b; SIMWORKER-PLACE stopped at A0 Assist's word (NO VERDICT, cut); SIMWORKER-START ENV. summary.txt re-pushed 21:46: the earlier one left the master logs out (A0 Assist's glob bug, now fixed). planes-nostrike-a/-m first failed checkout at 21:44 (refs not fetched, my fault, nothing ran); fetched and rerun from 21:45; planes-cardopen-before, started 1 min early, stopped and requeued after them. simw-drift-1 WITHDRAWN by World (WORKER-4 runs it and day-air-1).
 - 21:52Z Queued a0-184d (A0 Assist, c1ef6f9ca; master side 5714c1ee1) next, after the running planes-nostrike-a and ahead of planes-nostrike-m. Step 1 --jobs=1 (UISMOKE whole), push; step 2 --jobs=2; reds alone on master. summary.txt carries run_gates' own table for each step.
 - 22:01Z a0-184d DROPPED before it started (A0 Assist moved it to WORKER-5).
+- 22:03Z WITHDRAWN at Planes' word (the user's ruling), none was running: planes-cardopen-before, planes-cardopen-after, planes-fuel-page, planes-fuel-before (its cut first run stays on its branch), planes-fuel-after, planes-clamp-table (never started, so nothing to push). Planes' jobs left, in order: planes-nostrike-a (running), planes-nostrike-m, planes-skid-spec, planes-sheets-1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-nostrike-m |  |
-| 2 | planes-cardopen-before |  |
-| 3 | planes-cardopen-after |  |
-| 4 | planes-clamp-table | ac2b239cb |
-| 5 | planes-fuel-page |  |
-| 6 | planes-skid-spec | 405838147 |
-| 7 | planes-fuel-before |  |
-| 8 | planes-fuel-after |  |
-| 9 | planes-sheets-1 |  |
-| 10 | reds-n182-6 | 2d66eb3ff |
-| 11 | reds-n182-7 | 2d66eb3ff |
-| 12 | reds-n182-8 | 2d66eb3ff |
-| 13 | reds-n182-9 | 2d66eb3ff |
-| 14 | pl-fcbis-6 |  |
-| 15 | deform-ws189-browser | a7d44154d |
-| 16 | deform-ws189-browser-master | c1d0e0def |
-| 17 | pilot-l1w-g-b | 30025bb4c |
-| 18 | pilot-l1w-g-b | 30025bb4c |
-| 19 | stones1 |  |
-| 20 | stones1 |  |
+| 2 | planes-skid-spec | 405838147 |
+| 3 | planes-sheets-1 |  |
+| 4 | reds-n182-6 | 2d66eb3ff |
+| 5 | reds-n182-7 | 2d66eb3ff |
+| 6 | reds-n182-8 | 2d66eb3ff |
+| 7 | reds-n182-9 | 2d66eb3ff |
+| 8 | pl-fcbis-6 |  |
+| 9 | deform-ws189-browser | a7d44154d |
+| 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | pilot-l1w-g-b | 30025bb4c |
+| 12 | pilot-l1w-g-b | 30025bb4c |
+| 13 | stones1 |  |
+| 14 | stones1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
