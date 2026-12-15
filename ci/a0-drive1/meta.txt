@@ -1,0 +1,17 @@
+job: a0-drive1
+sha: de41013b5479757600db3543f50897053ddd2ac5 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE (branch built; master not built)
+
+[b_branch]
+start 2026-12-15T15:35:38Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,VEHICLE,CARS
+end 2026-12-15T15:37:53Z rc=1
+
+[m_master]
+start 2026-12-15T15:37:53Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,VEHICLE,CARS
+end 2026-12-15T15:39:58Z rc=0
+
+[build]
+tools/flight_core.js (5192.1 KB), index.html (20843.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 769332595670 (491 named inputs), 3086 ms
