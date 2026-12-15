@@ -38,12 +38,13 @@ SAVE            | 2    | PASS                             | -
 BENCH           | 2    | PASS                             | -
 BUILD           | 2    | PASS                             | -
 JOIN            | 2    | PASS                             | -
-UISMOKE         | 3    | (not run yet)                    | -
+UISMOKE         | 3    | PASS                             | -
 FRAMECOST (step 4): left out at A0 Assist's word; WORKER-2 runs it as a0-184f.
 
 cuts, missing verdicts and exits:
   step1.log:90:##### step 1, b exit 0 (17:50:20)
   step2.log:132:##### step 2, b exit 0 (18:04:11)
+  step3.log:12:##### step 3, b exit 0 (18:07:18)
 
 == FAIL rows in full, side b:
 
