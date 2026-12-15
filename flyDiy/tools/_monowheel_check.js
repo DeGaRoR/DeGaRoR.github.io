@@ -32,6 +32,10 @@
 //    the drawn wheel is narrow.
 // I. THE SUNK WHEEL (s1Sink): gear.sink reaches the spec, the skin is cut square round the tyre with no well's box, the
 //    drag counts the share outside, and it parks on the sunk wheel, the nose skid and one wingtip skid.
+// J. THE DRAWN AEROPLANE ON ITS LATTICE (WS-347, the user 15 Dec: the Archaeopteryx 'dips below ground with its front skid'):
+//    on every monowheel build (the Archaeopteryx and the LS4 archetypes, the Archaeopteryx card, the motor glider on one wheel
+//    with a tail skid and with a nose skid) the join's snapshot calibration does not throw (it took refs.mains[1]), the drawn
+//    main axle within 10 mm of its node and the drawn tyre on the ground (tools/ground_gap.js).
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), { spawn } = require('child_process');
 const T = __dirname;
@@ -216,6 +220,29 @@ function probe(args) {
     const tail = row ? row.options.find(o => o.value === 'tail') : null, fx = tail && tail.writes.cage.s1X;
     ok(typeof fx === 'function' && fx({ s1X: 0 }) === 0.86 && fx({ s1X: 1.1 }) === 1.1,
        'F leaving the single wheel for a pair brings the pair\'s half track back (0 -> 0.86), a pair keeps its own'); }
+
+  console.log('J. THE DRAWN AEROPLANE ON ITS LATTICE');
+  // (WS-347, the user 15 Dec on the Archaeopteryx: "it directly dips below ground with its front skid"): the join's snapshot
+  // calibration took refs.mains[1] - a monowheel has ONE main (refs.mains [AXLEC], 11 Nov) - threw, and the catch left the
+  // offset [0, 0]: every monowheel drew 2 m forward and 0.31 m under its lattice (the main wheel 24 cm, the nose 53 cm into
+  // the ground in the page, the physics on it). tools/ground_gap.js, the snapshot posed by poseModel's arithmetic: on every
+  // monowheel build the calibration does not throw, the drawn main axle is within 10 mm of its node, the drawn tyre on the ground
+  { const fN = path.join(TMP, 'mg_mono_nose.json');
+    fs.writeFileSync(fN, JSON.stringify({ name: 'motorglider monowheel nose skid', spec: born('motorglider', { s1Z: 0.95 }, MONO).spec }));
+    const builds = ['archaeopteryx', 'ls4', path.join(T, '..', 'builds', 'archaeopteryx_2026-11-10.json'), fT, fN];
+    const out = await new Promise(res => {
+      const p = spawn(process.execPath, [path.join(T, 'ground_gap.js'), ...builds.flatMap(b => ['--build', b]), '--json'], { cwd: path.join(T, '..') });
+      let s = ''; p.stdout.on('data', d => s += d); p.stderr.on('data', d => s += d); p.on('close', () => res(s)); });
+    const i0 = out.indexOf('\n['), rows = (() => { try { return JSON.parse(out.slice(i0 + 1)); } catch (e) { return null; } })();
+    ok(!/cage visual calibration|snapshot threw/.test(out), 'J the snapshot calibration does not throw on a monowheel' +
+       (/cage visual calibration|snapshot threw/.test(out) ? ' (' + (out.match(/(cage visual calibration|snapshot threw)[^\n]*/) || [''])[0].slice(0, 120) + ')' : ''));
+    ok(rows && rows.length === builds.length, `J ground_gap measured every monowheel build (${rows ? rows.length : 0} of ${builds.length})`);
+    for (const r of rows || []) {
+      const m = (r.wheels || []).find(w => /^mains/.test(w.kind));
+      const ax = m ? Math.max(Math.abs(m.axleDx), Math.abs(m.axleDy), Math.abs(m.axleDz)) : Infinity;
+      ok(m && ax < 10 && Math.abs(m.drawnMm) < 15, `J ${r.build}: the drawn main axle ${m ? m.axleDx + ' / ' + m.axleDy + ' / ' + m.axleDz : '-'} mm from its node (< 10), ` +
+         `the drawn tyre ${m ? m.drawnMm : '-'} mm over the ground (< 15)`);
+    } }
 
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log(`(${((Date.now() - t0) / 1000).toFixed(0)} s)`);

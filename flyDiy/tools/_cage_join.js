@@ -2527,8 +2527,11 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
       const fr = genFrame(RS.spec);
       const cg0 = fr.cg0;
       const mains = fr.refs.mains.map(i => fr.nodes[i].p);
-      const mfx = (mains[0][0] + mains[1][0]) / 2,
-            mfy = (mains[0][1] + mains[1][1]) / 2;
+      // (WS-347, the user 15 Dec on the Archaeopteryx: "it directly dips below ground with its front skid"): THE MAINS' MEAN
+      // OVER AS MANY MAINS AS THE FRAME HAS - a monowheel publishes ONE (61_gen_frame refs.mains [GAL], 11 Nov); mains[1] threw,
+      // the catch below left off [0, 0] and beta 0, and the whole drawn aeroplane stood 2 m forward and 0.31 m under its lattice
+      const mfx = mains.reduce((q, m) => q + m[0], 0) / mains.length,
+            mfy = mains.reduce((q, m) => q + m[1], 0) / mains.length;
       const G2 = window.CAGE_GEAR;
       const cm = G2.contacts.filter(c => c.st && !isSingle(c));
       // G396.2: ON FLOATS THE STEP KEEL IS THE MAINS. The frame's refs.mains
