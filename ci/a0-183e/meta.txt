@@ -3,3 +3,6 @@ steps (cwd flyDiy): ONLY step 3 (A0 Assist 18:00Z: steps 1 and 2 DROPPED, run on
 all 50 gate ids present on 288999f438958598ef8909ae57fbf3b58ef59121. no pausing in the re-run
 node v22.23.5; nproc 4
 step 3: 1782 s (pauses included), memory kills 0
+step 4: gates red in step 3: FRAMES
+MISSIONFEAS
+step 4 m FRAMES: 9 s, memory kills 0
