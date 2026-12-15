@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-15T21:04:14Z
+# WORKER-1 status, 2026-12-15T21:05:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: [run_gates] 5/9 jobs done · running TAKEOFF 514 s, PILOTCANFLY 30 s
-- gate lines so far: 1
+- last progress: [run_gates] 6/9 jobs done · running TAKEOFF 604 s, JOIN 78 s
+- gate lines so far: 2
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -27,7 +27,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-planeload-1  ref=7e4849f107123605a8cd5f009cba495e3fb3a58a build
-- garage-cam-2  ref=42a91ae73ad817d4f0fb494e14c334b9a9fd0a4b build
+- garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -275,6 +275,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:50Z 15 Dec: a0-183b DONE, claude/ci-results-a0-183b 7d7da621f. Last: master 2d66eb3ff WINGFLEX alone FAIL (1), the SAME row as b, word for word: 'arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %) [NEW]' (933 s). Whole job on d708c22b8: TRAILER, UISMOKE (REDS pins), GARAGEFIRST, PREMISES, STOL, HANDLE, COOL, PROCURE, RETRACT (direct, 1370 s) PASS; TOW FAIL 1 of 3 (ALTIPORT, as master); TAXICLEAR FAIL shards 0 (rows 1, 11b) and 1 (11c), 2 and 3 PASS (all as master); ARCHETYPES FAIL shards 2 and 3 (Caravan-alike x2, Archaeopteryx-alike, LS4-alike); LAZY FAIL (same row on master 2d66eb3ff); BETA FAIL 3, master 2 of them (b only: 'the full list starts with the same official roster ...'); WINGFLEX FAIL 1 (same on master). The summary.txt holds every FAIL row in full.
 - 21:01Z 15 Dec: RECEIVED garage-cam-1 (Garage): b60455480 (claude/ci/garage-cam-1), build first (not committed), node only: run_gates --no-build --jobs=2 --verbose --only=ROLLANIM,GARAGEBUGS,COMMITHYGIENE (GARAGEBUGS in run_gates IS its node half, --only=node; GARAGEBUGS-PAGE not run; BUILT left out); whole logs pushed (gates.log + gates/<G>.log). Queued in normal (arrival) order: after garage-planeload-1, before r39fix-m and pilot-needk-10c (A0's last two); garage-light-slots-6 and 6u are well ahead of it.
 - 21:02Z 15 Dec: Garage: garage-cam-1 DROPPED unrun; REPLACED in its place by garage-cam-2: claude/ci/garage-cam-2 tip resolved to 42a91ae73ad817d4f0fb494e14c334b9a9fd0a4b (one commit on b60455480, checked), build first (not committed), the same gates: run_gates --no-build --jobs=2 --verbose --only=ROLLANIM,GARAGEBUGS (node half),COMMITHYGIENE, whole logs; out claude/ci-results-garage-cam-2.
+- 21:05Z 15 Dec: Garage: garage-cam-2 DROPPED unrun (garage-cam-1 already dropped); REPLACED in the same place by garage-cam-3: e8a8f6f53 (claude/ci/garage-cam-3, matches the tip), build first (not committed), the same gates: run_gates --no-build --jobs=2 --verbose --only=ROLLANIM,GARAGEBUGS (node half),COMMITHYGIENE, whole logs; out claude/ci-results-garage-cam-3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
