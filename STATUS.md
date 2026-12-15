@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T08:42:28Z
+# WORKER-1 status, 2026-12-15T09:02:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-vram-b1 since 02:50:46Z
-- last progress: [run_gates] 79/467 jobs done · running TERRAINMATCH 579 s, ENGCONFIG 266 s
+- last progress: [run_gates] 86/467 jobs done · running ALTIPORT/2 639 s, GLIDE/1 178 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
