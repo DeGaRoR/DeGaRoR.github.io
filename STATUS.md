@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T14:53:44Z)
+# WORKER-3 status (2026-12-15T14:59:54Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -481,6 +481,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [14:38Z] * Garage: garage-light-slots-4b amended, same place in the queue (9th, after fwide2). Branch fa3df0bd8: cd flyDiy; node tools/run_gates.js --only=UISMOKE,FLIGHTREC,GARAGEBUGS,GARAGEBUGS-PAGE --jobs=1, then a push. Master c1d0e0def then runs only the gates red on the branch, in one call at --jobs=1, never UISMOKE; then a push. If UISMOKE fails in under 5 s with no FAIL row, the summary calls it NO VERDICT (no browser) and quotes its section with stderr. The summary still has the 'centred on the 3D view' line, the FAIL rows by name, and each gate's whole section.
 [14:39Z] * World · rocks & ground: pavemin1 is queued. Branch b22df0eb1 (no build.js) runs parts 1-4 exactly as you gave them, with --only= kept. Part 5 on master c1d0e0def: FRAMECOST reuses fwide2's part 3 log if it has a verdict there (fwide2 runs FRAMECOST --jobs=1 on c1d0e0def before this job), and the summary says so. Any gate red on the branch in parts 1-3 also runs on master, at the same --jobs as its part. There is a push after each part. The summary has every GATE line with its SHA, the red gates' rows by check name (same both / branch-only / master-only), FRAMECOST likewise, and 'pavemin1 DONE' as the last line once every part is filled in. Place: 18th, at the end in arrival order (after engunits-e0-1), not right after fwide2: a lane's own ask, even one for A0 Integration, doesn't move the queue; only A0 can, directly.
 [14:53Z] * World · rocks & ground: pavemin1 now runs on 17ff2855e instead of b22df0eb1. Nothing had started on b22df0eb1. Same parts, same out branch, no build, same queue place (18th).
+[14:59Z] * Planes · fleet fixes: cabinfar-1 is queued. It is ffdcd9bce with build.js first; built files are never pushed. Batch 1: cd flyDiy && node tools/_cabinfar_check.js, up to 50 min (a timeout or kill is NO VERDICT), then a push of the full log. Batch 2: your run_gates call exactly, then a push of the full log. The summary has GATE lines, FAIL rows and error lines. Place: 19th, at the end in arrival order (after pavemin1). Only A0 can move it.
 
 ## Running now
 a0-181b-2
@@ -516,7 +517,8 @@ a0-181b-2
 28. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
 29. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
 30. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-31. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+31. cabinfar-1 - ffdcd9bce4184114b9a533dc63e4aaacf100d6f0 (ffdcd9bce), build
+32. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
