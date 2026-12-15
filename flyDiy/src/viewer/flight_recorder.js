@@ -909,7 +909,7 @@
                 if (group) n = Math.min(n, group.count); if (g.drawRange) n = Math.min(n, g.drawRange.count);
                 const inst = object.isInstancedMesh ? object.count : (g.isInstancedBufferGeometry ? (isFinite(g.instanceCount) ? g.instanceCount : 1) : 1);
                 const tr = object.isMesh || object.isSkinnedMesh ? n / 3 * inst : 0;
-                const ow = (OWN && material && OWN(material)[0]) || nameOf(object);
+                const ow = (object.userData && object.userData.censusOwner) || (OWN && material && OWN(material)[0]) || nameOf(object);   // CENSUS-FIELD: a mesh's own label first (cover_ring's grass field / lawn)
                 if (inSh) { const r = cen.sh.get(ow) || [0, 0]; r[0]++; r[1] += tr; cen.sh.set(ow, r); cen.sd++; cen.st += tr; }
                 else {
                   const rt = renderer.getRenderTarget ? renderer.getRenderTarget() : null;
@@ -1079,6 +1079,8 @@
       if (R && R.domElement) H.canvas = { w: R.domElement.width, h: R.domElement.height, cssW: R.domElement.clientWidth, cssH: R.domElement.clientHeight, pixelRatio: R.getPixelRatio ? R.getPixelRatio() : null };
       if (rec.gpuInfo) H.gpu = Object.assign({}, rec.gpuInfo);   // (GARAGE-LINK: asked once, in wrapGL - no GL call here)
       try { if (W.GFX && W.GFX.get) H.gfx = W.GFX.get(); } catch (e) {}
+      // VRAM-3b: the far trees' cards this load builds (px), the row and the card's memory by its name (GB) - the 1024 / 512 choice
+      try { if (W.GFX && W.GFX.budget) { const b = W.GFX.budget(); H.farTrees = { px: 8 * (b.impTile > 0 ? b.impTile : 128), row: b.farTrees || null, cardGB: b.card || null }; } } catch (e) {}
       try { if (W.FLYDIY_PACE && W.FLYDIY_PACE.state) H.pace = W.FLYDIY_PACE.state(); } catch (e) {}
       try { if (W.FLYDIY_AA && W.FLYDIY_AA.tier) H.aa = W.FLYDIY_AA.tier(); } catch (e) {}
       try { if (W.POST_FX && W.POST_FX.catcher) H.catcher = W.POST_FX.catcher.summary(); } catch (e) {}   // G1357: the frame catcher's count and its own cost
