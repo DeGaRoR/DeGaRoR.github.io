@@ -1,6 +1,6 @@
-2026-12-15T22:51:41Z
-RUNNING: a0-184d step 3 (c1ef6f9ca) + light: pilot-t42f-td shard 1 RESUMED 22:51:23Z (A0 23:55; memory guard)
-QUEUE PLACES: 1 a0-184d steps 3-4 (running) / 2 a0-184ls / 3 cabinfar-5 (5f8ed6f53, build first) / 4 engunits-e0-3 (905b51a3d) / 5 engunits-ab-1 part 1 / 6 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 7 gaugecull-m5 (+ DMGGLASS) / 8 tree-sheets-1 / 9 draw-who-1 re-run / 10 progsort-p1 / 11 deform-ws189-card / 12 deform-ws189-master / 13 floatkit-2 / 14 cabindraws-5 part 3 / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5 / 18 pilot-ls4-tow2 (only if nothing better)   LIGHT: pilot-t42f-td shard 1 (running)
+2026-12-15T23:23:33Z
+RUNNING: a0-184ls since 23:23Z (build uncommitted; 10 gates) + light: pilot-t42f-td shard 1 (running since 22:51:23Z)
+QUEUE PLACES: 1 a0-184ls (running) / 2 cabinfar-5 (5f8ed6f53, build first) / 3 engunits-e0-3 (905b51a3d) / 4 engunits-ab-1 part 1 / 5 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 6 gaugecull-m5 (+ DMGGLASS) / 7 tree-sheets-1 / 8 draw-who-1 re-run / 9 progsort-p1 / 10 deform-ws189-card / 11 deform-ws189-master / 12 floatkit-2 / 13 cabindraws-5 part 3 / 14 engunits-ab-1 part 2 stills / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5 / 17 pilot-ls4-tow2 (only if nothing better)   LIGHT: pilot-t42f-td shard 1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -62,3 +62,5 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - beta-boatlab-1 (53a041fad, alone, full history): GATE BETA: FAIL, 1 row: 'pictures are current' (50, 106, 107, 111); WIP row ok. Pushed.
 - a0-185cam (e8a8f6f53, build 4804e22b7e87 uncommitted): GARAGEBUGS-PAGE PASS, GARAGEBUGS PASS. Pushed.
 - a0-184e (c1ef6f9ca vs 5714c1ee1): FRAMECOST FAIL (16) both, identical rows and numbers. Pushed.
+- a0-184fin (5bd83b5d7): BUILT PASS, COMMITHYGIENE PASS. Pushed.
+- a0-184d (c1ef6f9ca vs 5714c1ee1): step 1 all 9 PASS; step 3 SIMWORKER-PAGE FAIL (4), rest PASS; step 4 master the same 4 rows. Pushed.
