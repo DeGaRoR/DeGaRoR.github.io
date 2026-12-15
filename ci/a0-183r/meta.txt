@@ -1,0 +1,10 @@
+job: a0-183r
+sha: 288999f438958598ef8909ae57fbf3b58ef59121 (checked with git rev-parse: 288999f438958598ef8909ae57fbf3b58ef59121)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: GATE RETRACT: PASS
+
+[branch]
+start 2026-12-15T20:06:42Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_retract_check.js
+end 2026-12-15T20:29:21Z rc=0
+

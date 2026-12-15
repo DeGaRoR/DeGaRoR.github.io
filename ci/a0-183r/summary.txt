@@ -1,0 +1,12 @@
+job a0-183r @ 288999f438958598ef8909ae57fbf3b58ef59121 — DONE: GATE RETRACT: PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-183r DONE: 288999f43 (claude/a0-cand-183, built; no build here). cd flyDiy && node --max-old-space-size=6144 tools/_retract_check.js, run directly (no runner timer), 20:06:42Z-20:29:21Z (1359 s), exit 0, ALONE (no other node or chrome process; pilot-t42f-td stopped with SIGSTOP).
+Verdict line: GATE RETRACT: PASS
+FAIL rows: 0 (none).
+Green, so the master side was not run.
+
+==== branch ====
+(no gate sections: probe output, see the log)
+
