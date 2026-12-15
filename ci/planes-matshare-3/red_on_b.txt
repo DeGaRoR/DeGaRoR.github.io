@@ -1,1 +1,1 @@
-red on b: none
+red on b: DMGPAGEW,FRAMECOST,UNIFY
