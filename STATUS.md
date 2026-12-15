@@ -1,6 +1,6 @@
-2026-12-15T22:03:41Z
-RUNNING: a0-185cam since 22:00Z (build 4804e22b7e87 uncommitted) | light: t42f shard 1 PAUSED, pilot-ls4-a2 held
-QUEUE PLACES: 1 a0-185cam (running; reds alone on master 5714c1ee1) / 2 a0-184d step 1 / 3 a0-184e (FRAMECOST b then m) / 4 a0-184d steps 3-4 / 5 cabinfar-5 (5f8ed6f53, build first) / 6 engunits-e0-3 / 7 engunits-ab-1 part 1 / 8 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 9 gaugecull-m5 (+ DMGGLASS) / 10 tree-sheets-1 / 11 draw-who-1 re-run / 12 progsort-p1 / 13 deform-ws189-card / 14 deform-ws189-master / 15 floatkit-2 / 16 cabindraws-5 part 3 / 17 engunits-ab-1 part 2 stills / 18 planes-ws332-r1-b5 / 19 planes-ws332-r1-m5 / 20 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after the a0 jobs), then t42f shard 1
+2026-12-15T22:08:37Z
+RUNNING: a0-184d step 1 since 22:08Z (c1ef6f9ca, alone) | light: t42f shard 1 PAUSED, pilot-ls4-a2 held
+QUEUE PLACES: 1 a0-184d step 1 (running) / 2 a0-184e (FRAMECOST b then m) / 3 a0-184d steps 3-4 / 4 cabinfar-5 (5f8ed6f53, build first) / 5 engunits-e0-3 / 6 engunits-ab-1 part 1 / 7 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 8 gaugecull-m5 (+ DMGGLASS) / 9 tree-sheets-1 / 10 draw-who-1 re-run / 11 progsort-p1 / 12 deform-ws189-card / 13 deform-ws189-master / 14 floatkit-2 / 15 cabindraws-5 part 3 / 16 engunits-ab-1 part 2 stills / 17 planes-ws332-r1-b5 / 18 planes-ws332-r1-m5 / 19 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after the a0 jobs), then t42f shard 1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -57,3 +57,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - a0-182cb (97f6c494c, build 4a49e3b577d8 UNCOMMITTED, no candidate branch - not allowed): BUILT, COMMITHYGIENE, BUILD, JOIN PASS; SPAWNSEAT and SIMWORKER-START print 'PASS - N checks' (runner table FAIL on format), rows all ok. Pushed.
 - a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
 - beta-boatlab-1 (53a041fad, alone, full history): GATE BETA: FAIL, 1 row: 'pictures are current' (50, 106, 107, 111); WIP row ok. Pushed.
+- a0-185cam (e8a8f6f53, build 4804e22b7e87 uncommitted): GARAGEBUGS-PAGE PASS, GARAGEBUGS PASS. Pushed.
