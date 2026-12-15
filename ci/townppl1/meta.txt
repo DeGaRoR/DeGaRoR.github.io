@@ -1,7 +1,7 @@
 job: townppl1
 sha: df4649597984f70cd1fc79482bca15b59b456276 (checked with git rev-parse: df4649597984f70cd1fc79482bca15b59b456276)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: batches 1-5 of 6
+state: PARTIAL: batches 1-5; batch 4 NOCONES = NO VERDICT (browser killed by memory), re-run queued
 
 [batch1]
 start 2026-12-15T16:57:00Z
