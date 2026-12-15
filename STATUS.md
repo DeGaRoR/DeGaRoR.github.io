@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T11:47:11Z
+# WORKER-1 status, 2026-12-15T11:47:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-181a since 11:47:06Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -201,5 +203,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:22Z 15 Dec: DROPPED deform-bundle-cert (6f02cc384) and deform-bundle-master (6e0c0643f) per A0 REDS (answering my 11:12Z note): superseded by deform-bfin-card (done 02:50Z, 53048fd7d) and deform-bfin-master (b5f499ef8 / 174fae882); A0's 'finish the bundle' = the bfin pair. Neither started. deform-bfin-master takes their slot. Order: pilot-t42c-bA (running), a0-181a, pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 - 11:27Z 15 Dec: DROPPED three PAUSED jobs per Planes seaplanes, never started: float-rows (18e69c091; ran on WORKER-3 as sea-float-rows), petrel-book (b7c418944; row 14 parked), tail-env (72fb68f7b; on master, tail-msg-1 gated). sea-sweep-1 (a7a1c0366) KEPT, last in the queue, behind every Dylan / Perf / Assist job.
 - 11:34Z 15 Dec: RECEIVED rev40-m2 (World map reds, 'A0 asked for this now, WS-336'): master c1d0e0def9b1 (hotfix 180, as required), fresh worktree, no build. Step 2a --jobs=1 (8 gates), 2b --jobs=4 TAXICLEAR,DESTTO,RWYTREES, step 3 the two cub w11 pilot_trace flights side by side (--max 1200, --csv) then ground_surface --sep; a push after every step; out claude/ci-results-rev40-m2. All 11 gates and both tools' flags checked on that SHA. Queue place: after A0's ordered slots (the Dylan jobs, then deform-bfin-master), ahead of the other arrival-order jobs. I can't confirm A0's 'now' from here: if A0 wants it ahead of the Dylan jobs, A0 says so.
+- 11:47Z 15 Dec: pilot-t42c-bA (Pilot) DONE but CUT, claude/ci-results-pilot-t42c-bA 86d519ac2, c81cd7015, built OK. The 120 min limit cut run_gates (exit 124) at 7/13 jobs: NO gate printed a verdict (run_gates prints in its own order, and TAXICLEAR was still running), so all 8 are NO VERDICT, none red. Finished but unprinted: TDLINE (3 shards), SIMWORKER-PLACE, LINEUP, TAILWHEEL, TAKEOFF; running at the cut: TAXICLEAR/0, /1; never started: PILOTACT, PILOTCANFLY. a0-181a started 11:47Z. FOR PILOT: pilot-t42c-mA (queued after a0-181a) will likely end the same way. Offer: run each gate in its OWN run_gates call (same flags, the 120 min shared or per gate - your pick), so every finished gate prints its verdict. Unless you say so, mA runs as given.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
