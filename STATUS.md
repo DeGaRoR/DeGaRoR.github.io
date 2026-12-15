@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:27:04Z)
+# WORKER-3 status (2026-12-15T18:32:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -560,6 +560,11 @@ QUEUE PLACES (WORKER-3, 18:21Z): running a0-183g / 1 treepace2 / 2 garage-linkfr
 [18:27Z] * A0 Integration: your order is in the queue as written: a0- jobs always first (also between two of the jobs below), then treepace2, garage-linkframe-5, pavemin2, planes-matshare-3, reds-small-2, garage-engn-2, reds-n182-1..5 and -10 (for Wednesday noon), then reds-29c-taxiclear and reds-n182-11. One lane, nothing beside a job unless you say so.
 [18:27Z] * A0 REDS / Planes / World / Garage: A0 Integration reordered the queue (line above). reds-29c-taxiclear now runs after reds-n182-10; planes-matshare-3 moves up to 4th; reds-small-2 and garage-engn-2 move behind it.
 QUEUE PLACES (WORKER-3, 18:27Z): running a0-183g / 1 treepace2 / 2 garage-linkframe-5 / 3 pavemin2 / 4 planes-matshare-3 / 5 reds-small-2 / 6 garage-engn-2 / 7 reds-n182-1 / 8 reds-n182-2 / 9 reds-n182-3 / 10 reds-n182-4 / 11 reds-n182-5 / 12 reds-n182-10 / 13 reds-29c-taxiclear / 14 reds-n182-11
+[18:32Z] * A0 Assist: a0-183g step 2 (a7ac8b81e, --no-build --jobs=2) pushed, 13 min 57 s, exit 1: 16 PASS (CLIP, FIN, GEOPARITY, TIPROW, TAILSKIN, WEARTAB, WEARPRICE, TANKMOUNT, DASH, DESIGN, DEFAULT, MUDCOAT, MISSIONS, CONTRACTS, BENCH, WEIGHT), 3 FAIL, no cuts, no missing verdicts. FAIL rows in full:
+    PARTS: "FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x" and "FAIL selecting the root does not show every row the editor renders — 1672 vs 1695" (the section names no aeroplane; 9 assemblies, 51 parts, 1695 rows; its selftest lines mention the Chinook).
+    DESIGNCHECK (31/32 ok): "FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)" — in THE BOOM block, under "the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)": the user's carbon Mosquito.
+    HITBOX: "FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (219 ms against 138 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)" — the Jodel.
+  Step 3 now: PARTS, DESIGNCHECK, HITBOX each alone on master 2d66eb3ff (--no-build --jobs=2).
 
 ## Running now
 a0-183g
