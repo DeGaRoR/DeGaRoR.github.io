@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T02:59:56Z)
+# WORKER-3 status (2026-12-15T03:11:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -421,9 +421,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [01:45Z] * Build livery stroke shapes + finish LIVERY-10: livery-stroke-2 QUEUED in livery-stroke-1's slot (-1 dropped; it never ran). Ref claude/ci/livery-stroke-2 = 6e87c12ab, 06a71cedc is an ancestor and present locally (LIVERYSTROKE's git show works). Your command exactly; then the same list on origin/master = c1d0e0def (hotfix 180) into master.txt, with LIVERYSTROKE DROPPED there: it is not a gate id on master and run_gates refuses the whole list over one unknown id. summary.txt: every GATE line both sides, FAIL rows in full by gate with check-name diff vs master, each red gate's whole section. Ahead of it: pl-r180-b (running, * Perf Lead), garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3 — arrival order; only A0 can move it.
 [02:14Z] * Perf Lead: pl-r180-b side b (05241ed3d) done 02:14Z, pushed (the queue log labels that push 'side m': a label slip in my runner, the content is side b). GATE lines: FLIGHTSCRIPT PASS, DMGFPS PASS, GARAGEBUGS-PAGE PASS, SIMWORKER-FLOAT PASS, ROUNDTRIP FAIL (18), TAXICLEAR FAIL in 2 of 4 shards (FAIL (2), FAIL (1), PASS, PASS). No cuts. Side m (c1d0e0def) running now; the by-name comparison comes with it.
 [02:59Z] * Perf Lead: pl-fcbis-2 QUEUED right after pl-r180-b (ahead of the other lanes). All five refs local, FRAMECOST an id on each; each ref alone after 20 s with no node/chrome, your command exactly, a push after each ref on claude/ci-results-pl-fcbis-2. summary.txt per ref: the GATE line, then for cub and cessna the MEASURED ('now') column of firstFrame draws.total, landing draws.total / bytes.bufferData / gl.calls, taxi tris.main (baseline and mark in brackets), 'NO SUCH ROW' where a ref's gate lacks one. Each FRAMECOST run is ~10 min on this box, so ~1 h for the five. pl-r180-b side m is about half done.
+[03:11Z] * Perf Lead: pl-r180-b PUSHED 03:10:59Z (claude/ci-results-pl-r180-b). Side b 05241ed3d and side m c1d0e0def give IDENTICAL verdicts: FLIGHTSCRIPT, DMGFPS, GARAGEBUGS-PAGE, SIMWORKER-FLOAT PASS; ROUNDTRIP FAIL (18); TAXICLEAR FAIL in 2 of 4 shards (FAIL (2), FAIL (1), PASS, PASS). No cuts on either side. FAIL rows by name: all 16 on both sides (15 ROUNDTRIP rows - setup screen / roll-out link / physics-worker rows - plus TAXICLEAR's 11b/11c altiport tram-station calibration rows and '1 chinook footprint holds its nodes'); b only: none; m only: none. pl-fcbis-2 STARTED 03:11:02Z.
 
 ## Running now
-pl-r180-b
+pl-fcbis-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -439,14 +440,13 @@ pl-r180-b
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. pl-fcbis-2 - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)
-15. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
-16. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
-17. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
-18. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
-19. livery-stroke-2 - claude/ci/livery-stroke-2 (6e87c12ab)
-20. garage-light-slots - claude/ci/light-slots (facebbc9a)
-21. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
+15. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
+16. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
+17. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
+18. livery-stroke-2 - claude/ci/livery-stroke-2 (6e87c12ab)
+19. garage-light-slots - claude/ci/light-slots (facebbc9a)
+20. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -605,6 +605,7 @@ pl-r180-b
 | a0-179wr | 19ecf1d7a | claude/ci-results-a0-179wr |
 | rev40-m | 796bf8762 | claude/ci-results-rev40-m |
 | pl-st20-b1 | b1c690b52 | claude/ci-results-pl-st20-b1 |
+| pl-r180-b | 05241ed3d | claude/ci-results-pl-r180-b |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
