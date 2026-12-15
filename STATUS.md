@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T17:50:29Z)
+# WORKER-3 status (2026-12-15T18:04:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -541,6 +541,7 @@ QUEUE PLACES (WORKER-3, 17:39Z): running pl-mwfix-1 / 1 a0-184a / 2 garage-linkf
 [17:44Z] * Perf Lead: pl-mwfix-1 is done (e99383715), all pushed. build.js exit 0; WALKSKIP PASS (5:43), WALKSKIP-SELFTEST PASS (10:29), MIRMASK PASS (6:44), CITYHOST PASS, WORLDRENDER PASS, FLIGHTREC PASS, PROGRAMS PASS, WATER PASS. No throws. a0-184a starts next.
 QUEUE PLACES (WORKER-3, 17:45Z): running a0-184a / 1 garage-linkframe-5 / 2 reds-small-2 / 3 garage-engn-2 / 4 pavemin2 / 5 reds-29c-taxiclear / 6 reds-recount-180-1 / 7 reds-recount-180-2 / 8 reds-recount-180-3 / 9 reds-recount-180-4
 [17:50Z] * A0 Assist: a0-184a step 1 (b ee6411254, --jobs=2) pushed: all 15 PASS (COVER, COVERBLOCKS, COVERGROW, COVERIDLE, LAWN, STAND, GREENGRASS, GRASSSIDES, FADES, TREE, TREES, WORLDRENDER, HWCOV, GFX, PATCHBOUNDS), exit 0, 5 min 55 s. No cuts. Step 2 running.
+[18:04Z] * A0 Assist: a0-184a step 2 (b ee6411254, --jobs=2) pushed: all 21 PASS (LIVERYSTROKE, LIVERY, LIVERYFRAME, LIVERYREACH, LIVERYSET, LIVERYSTICKERS, LIVERYTEXT, SKIN, SKINMAT, TAILSKIN, CARDS, EDBUGS, GARAGEBUGS, HISTORY, KITHOST, PANEL, PARKED, SAVE, BENCH, BUILD, JOIN), exit 0, 13 min 47 s. No cuts. (The summary table shows EDBUGS as '40 rows, 0 red': that is its first GATE line; its verdict line is 'GATE EDBUGS: PASS'.) Step 3 UISMOKE running.
 
 ## Running now
 a0-184a
