@@ -1,11 +1,12 @@
 job: engunits-e1-2
 sha: 2374da32cbe8a6e816ed63acc83c5e1eb15f1a83 (checked with git rev-parse: 2374da32cbe8a6e816ed63acc83c5e1eb15f1a83)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: first still (ui) pushed, full run in progress
+state: DONE (smoke + full run)
 
 [full]
 start 2026-12-15T16:37:44Z
 cmd: bash ci/engunits-e1/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-e1-2
+end 2026-12-15T16:56:19Z rc=0
 
 [smoke]
 start 2026-12-15T16:16:37Z

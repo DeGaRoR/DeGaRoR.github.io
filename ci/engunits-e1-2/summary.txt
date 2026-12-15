@@ -1,10 +1,40 @@
-job engunits-e1-2 @ 2374da32cbe8a6e816ed63acc83c5e1eb15f1a83 — PARTIAL: first still (ui) pushed, full run in progress
+job engunits-e1-2 @ 2374da32cbe8a6e816ed63acc83c5e1eb15f1a83 — DONE (smoke + full run)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ==== full ====
-(still running)
+(no gate sections: probe output, see the log)
 
 ==== smoke ====
 (no gate sections: probe output, see the log)
 
-PARTIAL: smoke part done (GATE ENGUNITS: PASS --no-ab); full run in progress; the first still ui/e1_own_s.png is in out/ui/. More stills follow.
+==== engunits-e1-2 full run (bash ci/engunits-e1/run.sh <out>), 16:37:44Z-16:56:19Z, exit 0 ====
+Node part (re-run inside the full run): smoke exit 0; gate_noab.log: GATE ENGUNITS: PASS
+Browser: Playwright's Chromium (/opt/pw-browsers/chromium-1243), SwiftShader, 1920x1080. No install was needed.
+
+stills.txt (each plane_shot's exit):
+ui_own exit 0
+stills_own exit 6
+stills_shared exit 6
+stills_tandemJoined exit 6
+stills_tandemOwn exit 6
+stills_tandem exit 6
+stills_nocowl exit 6
+
+Every FAIL line the stills printed, word for word:
+[ 112.3 s] FAIL e1_nocowl orbit:215/12/13: the aeroplane is cut off at the left edge
+[ 134.0 s] FAIL e1_nocowl orbit:35/12/13: the aeroplane is cut off at the left edge
+[ 110.0 s] FAIL e1_own orbit:215/12/13: the aeroplane is cut off at the left edge
+[ 130.0 s] FAIL e1_own orbit:35/12/13: the aeroplane is cut off at the left edge
+[  97.8 s] FAIL e1_shared orbit:215/12/13: the aeroplane is cut off at the left edge
+[ 118.6 s] FAIL e1_shared orbit:35/12/13: the aeroplane is cut off at the left edge
+[  92.3 s] FAIL e1_tandem s: the aeroplane is cut off at the right edge
+[ 117.2 s] FAIL e1_tandem orbit:215/12/13: the aeroplane is cut off at the left and right edge
+[ 141.2 s] FAIL e1_tandem orbit:35/12/13: the aeroplane is cut off at the left edge
+[  94.2 s] FAIL e1_tandemJoined s: the aeroplane is cut off at the right edge
+[ 118.7 s] FAIL e1_tandemJoined orbit:215/12/13: the aeroplane is cut off at the left and right edge
+[ 143.1 s] FAIL e1_tandemJoined orbit:35/12/13: the aeroplane is cut off at the left edge
+[  91.0 s] FAIL e1_tandemOwn s: the aeroplane is cut off at the right edge
+[ 114.6 s] FAIL e1_tandemOwn orbit:215/12/13: the aeroplane is cut off at the left and right edge
+[ 137.1 s] FAIL e1_tandemOwn orbit:35/12/13: the aeroplane is cut off at the left edge
+
+The whole <out> folder is under ci/engunits-e1-2/out/, every *_FAIL.png included (16 MB).
