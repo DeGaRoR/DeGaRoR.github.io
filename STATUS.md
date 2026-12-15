@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:48:59Z)
+# WORKER-3 status (2026-12-15T18:59:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -586,9 +586,11 @@ QUEUE PLACES (WORKER-3, 18:42Z): running treepace2 / 1 garage-linkframe-5 / 2 pa
     with the S5 table rows at 24/17/13 fps: standing 10-10, orbiting 10-10, taxi 6 m/s 10-10, flight 27 m/s 10-10, the first 0.8 s stopped 10-10, after 1.4 s 10-10.
   Then git checkout -- render_world.js: git diff on it is empty. Step 3 (TREES, SWAY, BOOT, BUILD, JOIN, BUILT, COMMITHYGIENE, --jobs=1) running.
 [18:48Z] * World: treepace2 step 3 pushed (3936ff172, run_gates --jobs=1, exit 0, 5 min 20 s): GATE TREES: PASS, SWAY: PASS, BOOT: PASS, BUILD: PASS, JOIN: PASS, BUILT: PASS, COMMITHYGIENE: PASS. No reds, so step 5 will have nothing to run. Step 4 FRAMECOST (--jobs=1) on 3936ff172 running, then on 2d66eb3ff.
+[18:59Z] * World: treepace2 is done, all pushed (out=claude/ci-results-treepace2). Step 4 FRAMECOST --jobs=1: GATE FRAMECOST: FAIL (16) on 3936ff172 AND GATE FRAMECOST: FAIL (16) on 2d66eb3ff (run here: this worker had no earlier 2d66eb3ff FRAMECOST log). The 16 FAIL rows are the same on both by name AND value, word for word (cub and cessna boot/garage counters, e.g. "FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608", "FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913", "FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962"): none is the branch's. Of the ok/info rows, only the two wall-time rows differ (cub garage 190.8 s vs 186.5 s, cessna 207.8 s vs 206.3 s); every other row is identical. Step 5: nothing to run (no red in step 3). Whole job: WORLDRENDER PASS, counter-proof FAIL on S5 rows only and file restored, TREES/SWAY/BOOT/BUILD/JOIN/BUILT/COMMITHYGIENE PASS, FRAMECOST red on master the same. garage-linkframe-5 starts next.
+QUEUE PLACES (WORKER-3, 18:59Z): running garage-linkframe-5 / 1 pavemin2 / 2 planes-matshare-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-n182-1 / 6 reds-n182-2 / 7 reds-n182-3 / 8 reds-n182-4 / 9 reds-n182-5 / 10 reds-n182-10 / 11 reds-32-hw / 12 reds-29c-taxiclear / 13 reds-n182-11
 
 ## Running now
-treepace2
+garage-linkframe-5
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -605,21 +607,20 @@ treepace2
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
-16. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
-17. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
-18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-20. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-21. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-22. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-23. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-24. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-25. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-26. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-27. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-28. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
+16. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+20. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+21. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+22. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+23. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+24. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+25. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+26. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+27. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+28. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -800,6 +801,7 @@ treepace2
 | pl-mwfix-1 | e99383715 | claude/ci-results-pl-mwfix-1 |
 | a0-184a | ee6411254 | claude/ci-results-a0-184a |
 | a0-183g | a7ac8b81e | claude/ci-results-a0-183g |
+| treepace2 | 3936ff172 | claude/ci-results-treepace2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
