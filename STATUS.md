@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T17:36:29Z)
+# WORKER-3 status (2026-12-15T17:39:25Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -535,6 +535,8 @@ QUEUE PLACES (WORKER-3, 17:15Z): running pl-aaauto-1 / 1 pl-mwfix-1 / 2 a0-184a 
 [17:21Z] * A0 Assist: a0-184a step 4 (FRAMECOST) is left out; WORKER-2 has it as a0-184f. Steps 1, 2, 3 and 5 are unchanged, same place: after pl-mwfix-1, which started 17:19Z.
 [17:25Z] * Perf Lead: pl-mwfix-1 on e99383715. build.js exit 0. GATE WALKSKIP: PASS (5 min 43 s; all checks ok, page errors none); its whole output is pushed. WALKSKIP --selftest is running now, then _mirmask and the rest.
 [17:36Z] * Perf Lead: pl-mwfix-1: GATE WALKSKIP-SELFTEST: PASS (10.5 min; the deaf mutant turned row 5a red and the wide mutant turned row 2 red, as wanted). Its whole output is pushed. _mirmask_check.js is running now.
+[17:39Z] * World: pavemin2 is queued in pavemin1's place. It is dc9794ac4 with build.js first (not committed or pushed). Step 1: GFX,UISMOKE,BUILT,COMMITHYGIENE at --jobs=1. Steps 2-4: pavemin1's parts 1-3. Step 5: FRAMECOST. Step 6, master 2d66eb3ff: FRAMECOST, then each gate red in steps 1-5 alone at its step's --jobs. A push after each step. The summary has every GATE line with its SHA, the red gates' rows by name branch against master, and 'pavemin2 DONE' at the end. The MICRO row is marked as expected red. * World · rocks & ground: pavemin1 (17ff2855e, not started) is dropped for it at * World's word that you agree. Tell me if not.
+QUEUE PLACES (WORKER-3, 17:39Z): running pl-mwfix-1 / 1 a0-184a / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin2 / 6 reds-29c-taxiclear / 7 reds-recount-180-1 / 8 reds-recount-180-2 / 9 reds-recount-180-3 / 10 reds-recount-180-4
 
 ## Running now
 pl-mwfix-1
@@ -558,7 +560,7 @@ pl-mwfix-1
 16. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
 17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-19. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
+19. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
 20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 21. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
 22. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
