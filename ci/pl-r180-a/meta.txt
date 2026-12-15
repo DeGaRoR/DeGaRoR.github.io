@@ -1,0 +1,7 @@
+job: pl-r180-a (Perf Lead, in place of pl-v3b-b1 and pl-m179): two sides, each alone, one after the other, 20 s with no node or chrome first
+worktree: /workspace/wt; nproc 4; node v22.23.5
+CMD 1 (as sent): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=GFX,STEADY20,PACE,PACECADENCE,FLIGHTREC,MICRO,WORLDRENDER,TREE,BUILD,BUILT,COMMITHYGIENE,UISMOKE,POSEBACK,FRAMECOST,PAGERIG,SIMWORKER
+  side m runs the same list WITHOUT STEADY20: the gate id is not in run_gates.js on c1d0e0def (only on 05241ed3d), and run_gates refuses a whole list with an unknown id. STEADY20 on side m = ENV (gate not on this ref)
+CMD 2 (added, for the per-row table asked): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+caps: CMD 1 7200 s, CMD 2 2400 s (a cut = NO VERDICT (cut)); built files are rebuilt, never committed
+side b: 05241ed3d (FR-POSE (A0 14 Dec: the w6 spawn's log kept w3's heading through the l), start 2026-12-15T01:16:38Z
