@@ -1,0 +1,17 @@
+SIDE b = 36bf18521: 9305 s, ===== EXIT 1, memory kills 0
+  b | GATE FLIGHTSCRIPT: PASS
+  b | GATE OPENORDER: 36 rows
+  b | GATE PILOTMATRIX: FAIL (6 regressed)
+  b | NO VERDICT sign: [spawn error] ETIMEDOUT after 1800000 ms
+  b | NO VERDICT sign: (exit code null)
+  b | NO VERDICT sign: [spawn error] ETIMEDOUT after 1800000 ms
+  b | NO VERDICT sign: (exit code null)
+  b | NO VERDICT sign: [spawn error] ETIMEDOUT after 1800000 ms
+  b | NO VERDICT sign: (exit code null)
+  b | NO VERDICT sign: [spawn error] ETIMEDOUT after 1800000 ms
+  b | NO VERDICT sign: (exit code null)
+  OPENORDER FAIL rows (side b):
+  every FAIL row by name (side b):
+    TAXICLEAR: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+    TAXICLEAR: FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+

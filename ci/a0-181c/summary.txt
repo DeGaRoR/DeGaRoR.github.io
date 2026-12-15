@@ -1,17 +1,44 @@
-SIDE b = 36bf18521: 9305 s, ===== EXIT 1, memory kills 0
-  b | GATE FLIGHTSCRIPT: PASS
-  b | GATE OPENORDER: 36 rows
-  b | GATE PILOTMATRIX: FAIL (6 regressed)
-  b | NO VERDICT sign: [spawn error] ETIMEDOUT after 1800000 ms
-  b | NO VERDICT sign: (exit code null)
-  b | NO VERDICT sign: [spawn error] ETIMEDOUT after 1800000 ms
-  b | NO VERDICT sign: (exit code null)
-  b | NO VERDICT sign: [spawn error] ETIMEDOUT after 1800000 ms
-  b | NO VERDICT sign: (exit code null)
-  b | NO VERDICT sign: [spawn error] ETIMEDOUT after 1800000 ms
-  b | NO VERDICT sign: (exit code null)
-  OPENORDER FAIL rows (side b):
-  every FAIL row by name (side b):
+a0-181c (A0 Assist, hotfix 181), RE-PLAN: side b = 36bf18521 (a0-cand-181), side m = c1d0e0def (master 180)
+
+== the first run (--jobs=1, sharding off) ==
+side b, first run (FLIGHTSCRIPT,TAXICLEAR,ROUTE,OPENORDER,PILOTMATRIX,RWYTREES): ===== EXIT 1
+  GATE FLIGHTSCRIPT: PASS
+  GATE OPENORDER: 36 rows
+  GATE PILOTMATRIX: FAIL (6 regressed)
+  NO VERDICT (cut): TAXICLEAR: [spawn error] ETIMEDOUT after 1800000 ms
+  NO VERDICT (cut): TAXICLEAR: (exit code null)
+  NO VERDICT (cut): ROUTE: [spawn error] ETIMEDOUT after 1800000 ms
+  NO VERDICT (cut): ROUTE: (exit code null)
+  NO VERDICT (cut): OPENORDER: [spawn error] ETIMEDOUT after 1800000 ms
+  NO VERDICT (cut): OPENORDER: (exit code null)
+  NO VERDICT (cut): RWYTREES: [spawn error] ETIMEDOUT after 1800000 ms
+  NO VERDICT (cut): RWYTREES: (exit code null)
+  every FAIL / REGRESSED row:
     TAXICLEAR: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
     TAXICLEAR: FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+    PILOTMATRIX: REGRESSED cub:HOME:x2: verdict true -> warn
+    PILOTMATRIX: REGRESSED cub:HOME:x4: verdict warn -> false
+    PILOTMATRIX: REGRESSED cub:HOME:x4: swing 15 -> 25.1
+    PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+    PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+    PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+  OPENORDER aeroplanes with 1 or more errors (the gate prints the count only; any error text it prints follows):
+    8 Chinook after Jodel D112: 36 s, 1 errors, 10 layers drawn
+    13 STOL Cub after Twin busher floats 4b: 30 s, 1 errors, 11 layers drawn
+    21 pusherLight after mosquito: 26 s, 1 errors, 11 layers drawn
+side m, first run, STOPPED by the re-plan: GATE FLIGHTSCRIPT: PASS
+  GATE FLIGHTSCRIPT: PASS
 
+== the re-plan (--jobs=2, sharding on) ==
+step 1, side m PILOTMATRIX: ===== EXIT 1
+  GATE PILOTMATRIX: FAIL (6 regressed)
+  every FAIL / REGRESSED row:
+    PILOTMATRIX: REGRESSED cub:HOME:x2: verdict true -> warn
+    PILOTMATRIX: REGRESSED cub:HOME:x4: verdict warn -> false
+    PILOTMATRIX: REGRESSED cub:HOME:x4: swing 15 -> 25.1
+    PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
+    PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
+    PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
+step 2, side m OPENORDER: not run yet
+step 3, side b OPENORDER: not run yet
+step 4, side m ARCHETYPES: not run yet
