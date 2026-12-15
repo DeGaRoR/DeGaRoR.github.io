@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T22:47:17Z)
+# WORKER-3 status (2026-12-15T23:12:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -630,6 +630,7 @@ QUEUE PLACES (WORKER-3, 22:05Z): running planes-matshare-3 / 1 tcap4 / 2 reds-sm
     FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
     FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
   Part (2) on b: 16 PASS, 3 FAIL (DMGPAGEW, FRAMECOST, UNIFY). Now those three on master 2d66eb3ff (run_gates --jobs=2 --only=DMGPAGEW,FRAMECOST,UNIFY -> m_gates.log), then part (3).
+[23:12Z] * Planes: planes-matshare-3 part (2) on master 2d66eb3ff pushed (run_gates --jobs=2 --only=DMGPAGEW,FRAMECOST,UNIFY, exit 1, 25 min 36 s): all three red on master too, with the same FAIL rows word for word as on a8d6b5191: DMGPAGEW ('THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames ... tear:120'), FRAMECOST (the same 16 rows and values), UNIFY (the same STRIP and TAIL rows). So part (2) has no branch-only red. Part (3), the four render_js counts on 766a1fbe1, running.
 
 ## Running now
 planes-matshare-3
