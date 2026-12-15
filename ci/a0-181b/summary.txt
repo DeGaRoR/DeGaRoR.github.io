@@ -14,12 +14,13 @@ ROUNDTRIP    | FAIL (18)                          | (skipped)
 SKISEL       | PASS                               | (skipped)
 SNOWFLY      | PASS                               | (skipped)
 SKISARDENT   | FAIL (3)                           | (skipped)
-ARCHETYPES   | (not run)                          | (skipped)
+ARCHETYPES   | PASS PASS FAIL (3) FAIL (1)        | (skipped)
 CONTACT      | FAIL                               | (skipped)
 
 cuts and kills:
   b.log:17:[spawn error] ETIMEDOUT after 1800000 ms
   b.log:18:(exit code null)
+  b2_archetypes.log:271:##### side b, ARCHETYPES exit 1 (15:21:03)
   b2_four.log:64:##### side b, the four exit 0 (14:27:03)
 
 == FAIL rows in full, side b, by gate:
@@ -55,6 +56,7 @@ FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down
   FAIL POWDER, TAKE-OFF downhill: off in null m (null m of the strip left), 15 m over the lift-off point at null m, no damage
   FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
   FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4889 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+--- ARCHETYPES
 --- CONTACT
   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43170, mean -0.3, p5 -10.1, p95 8 mm)
@@ -259,6 +261,12 @@ GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), 
   FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage
   FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 4889 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
 GATE SKISARDENT: FAIL (3)
+--- ARCHETYPES (b2_archetypes.log)
+=== ARCHETYPES ===
+--- shard 0/4 (1335.0 s) ---
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
 --- CONTACT (b.log)
 === CONTACT ===
 ok   SINK.liftIn is a metre or two  (1.5)
