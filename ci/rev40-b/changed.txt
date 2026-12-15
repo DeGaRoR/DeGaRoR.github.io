@@ -1,0 +1,22 @@
+rev40-b step 1 changes vs e79a64b60 (git status after the 7 cooks)
+ADDED: (none)
+DELETED: (none)
+MODIFIED:
+  flyDiy/dev.html
+  flyDiy/index.html
+  flyDiy/src/core/city_packs.json
+  flyDiy/src/core/premises_packs.json
+  flyDiy/src/viewer/fleet_spots_pack.js
+  flyDiy/sw.js
+  flyDiy/version.json
+
+Copied under tree/: flyDiy/src/core/city_packs.json flyDiy/src/core/premises_packs.json flyDiy/src/viewer/fleet_spots_pack.js
+
+Built files modified, NOT copied (size bytes, sha256):
+  flyDiy/dev.html 154939 c04e4b55782b77d77852e91b0d2323034dabb9607981f8d32270c9649a27fe85
+  flyDiy/index.html 21363528 08820804168817a6d98f35131fd762610cb0e9ecce5e899ce19604551c1ffdf7
+  flyDiy/sw.js 40321 72c8e507c6c657ac87b2f50884e417c717a5a3f5cf691d818b5ee76798c6d93d
+  flyDiy/version.json 59 6ca692d62c7e27ba97319664f7d5b0db00486cc57af0746e8fff3aea0477b93d
+
+Rewritten by the cooks but byte-identical to the commit (not changed): flyDiy/src/viewer/map_pack.js flyDiy/src/core/townkit_pack.json flyDiy/media/townkit/townkit_jolene_7eb989fc6c07.bin flyDiy/career_core.1c7dec93.js flyDiy/route_draw.551be74d.js flyDiy/tools/flight_core.js
+Ignored cache written: flyDiy/tools/.joincache/ (2 json)

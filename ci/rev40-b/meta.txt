@@ -1,0 +1,8 @@
+job: rev40-b
+sha: e79a64b60222cf1605f3a19e8adfd83de688b7d7 (job ref e79a64b60, tip of claude/afb41-rev40-wip3)
+node: v22.23.5
+cpus: 4
+mem: 15 GiB, no swap
+clone: full (unshallow)
+step1 cooks: 2026-12-15T15:24:16Z .. 15:34:48Z, all exit 0 (cooks.log)
+  commands (from flyDiy/): node tools/build.js; node tools/premises_cook.js --island jolene; node tools/town_kit.js --table; node tools/city_cook.js --island jolene; node tools/map_bake.js; node tools/fleet_spots.js --cook; node tools/build.js
