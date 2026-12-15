@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 17:55Z
+# WORKER-2 status, 2026-12-15 18:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,8 +6,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
 - **planes-ws347-m**, started 10:52Z
-- **a0-183d**, started 17:18Z: OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows nam
 - **a0-183e**, started 17:22Z
+- **a0-183d-r**, started 18:15Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -216,24 +216,29 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   node --max-old-space-size=6144 tools/_openorder_check.js --shard=2/4 (then 3/4); push after each (ci/a0-183d-r/ on claude/ci-results-a0-183d).
 - then a0-184f (FRAMECOST b ee6411254 / m 2d66eb3ff, alone); then a0-183e STEP 3 ONLY (+ its red gates alone on master 2d66eb3ff); steps 1 and 2 DROPPED (A0 runs them on the PC).
 - Queue: a0-183d (DERIVED) > a0-183d-r > a0-184f > a0-183e (step 3) > pl-fcbis-5 > deform-ws189-browser > deform-ws189-browser-master > tcap3.
+## 18:17Z a0-183d DONE (claude/ci-results-a0-183d, c55403263)
+- step 1 OPENORDER: shards 0,1 FAIL (2) / FAIL (3) (5 rows, all OTHER AEROPLANE, the same as master's); shards 2,3 NO VERDICT (memory kills 17:46) -> being re-run now as a0-183d-r.
+- step 2 DERIVED: NO VERDICT. It ran ALONE and died at 1773.6 s ("exit code null", just under the 1800 s limit) while on list:11 of 42; the box's memory-kill count went 2 -> 3 at that moment, so it was most likely the memory killer, not the time limit. Compared before it died: list:1 Piper Cub, list:2 Jodel D112, list:8 Chinook, list:9 Stearman-alike, list:10 Tiger Moth-alike, with no FAIL rows. run_gates' summary line says "DERIVED FAIL" for the dead process; there is no GATE verdict line.
+- step 3 (DERIVED on master) not run: DERIVED gave no FAIL verdict.
+- a0-183d-r started 18:15:56 (shard 2/4, then 3/4, --max-old-space-size=6144, alone).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-183d-r | 288999f43 |
-| 2 | a0-184f |  |
-| 3 | pl-fcbis-5 |  |
-| 4 | reds-29b-taxiclear-master | c1d0e0def |
-| 5 | deform-ws189-browser | a7d44154d |
-| 6 | deform-ws189-browser-master | c1d0e0def |
-| 7 | pilot-t42d-b2 | c81cd7015 |
-| 8 | pilot-t42d-m2 | c1d0e0def |
-| 9 | garage-light-slots-4 | fa3df0bd8 |
-| 10 | tcap3 |  |
+| 1 | a0-184f |  |
+| 2 | pl-fcbis-5 |  |
+| 3 | reds-29b-taxiclear-master | c1d0e0def |
+| 4 | deform-ws189-browser | a7d44154d |
+| 5 | deform-ws189-browser-master | c1d0e0def |
+| 6 | pilot-t42d-b2 | c81cd7015 |
+| 7 | pilot-t42d-m2 | c1d0e0def |
+| 8 | garage-light-slots-4 | fa3df0bd8 |
+| 9 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-183d | 18:15 | end | DERIVED NO VERDICT  no GATE line (0 of 1 shard verdicts); OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
 | pl-fcbis-4 | 17:18 | end |  |
 | pl-cenf-1 | 17:00 | end |  |
 | reds-29b-taxiclear, reds-29b-taxiclear-master, reds-28c-uismoke 16:31:42 |  | dropped |  |
