@@ -134,7 +134,11 @@ async function child(mode, idbDir, outFile) {
   // snapshot waits for every holder's (120 virtual s at most; the entries still pending are named)
   const airPending = () => [...R.houses].filter(([, h]) => h.isObject && h.plot && h.plot.rec && h.plot.rec.kind === 'aircraft' && h.grp && h.grp.parent && !(h.grp.userData.obst || []).length).map(([id]) => id);
   const airT0 = W.performance.now();
-  await P.until(() => !airPending().length, 120000);
+  // ...and it is the PREMISES' TICK that registers them (tickPost: hitPendingStep, one a tick), which the page leaves alone in
+  // the shed, where the loading ends: NOTHING TICKS THE WORLD IN THE SHED (GATE ROUNDTRIP holds it). Waiting alone therefore
+  // waited for nothing (120 virtual s, four or five of them still pending in every child; af_park1 in or out by the clock
+  // of its load, so cold / warm / partial differed from local there). So the gate gives the ticks a flight's first frames would
+  await P.until(() => { if (airPending().length) R.tick(0); return !airPending().length; }, 120000);
   out.airWait = { pending: airPending(), ms: Math.round(W.performance.now() - airT0) };
   const DET = !!process.env.HOUSEWORKER_DETAIL;
   for (const [id, h] of R.houses) out.entries[id] = { d: DET ? digestEntry(W, h, true).d : digestEntry(W, h), parts: DET ? digestEntry(W, h, true).parts : undefined, kind: h.plot && h.plot.isItem ? 'item' : h.plot && h.plot.isFence ? 'fence' : h.plot && h.plot.isObject ? 'object' : h.plot && h.plot.isPark ? 'park' : 'house', failed: !!h.failed };
@@ -217,6 +221,7 @@ function verdict(res, ok) {
     if (L && L.obst && C.obst) {
       const ids = Object.keys(L.obst).sort(), bad = ids.filter(id => C.obst[id] !== L.obst[id]);
       ok(!bad.length, m + ': G844 every entry has the obstacles of the page own build (' + (ids.length - bad.length) + ' / ' + ids.length + '; ' + JSON.stringify(C.hit) + ' vs local ' + JSON.stringify(L.hit) + (bad.length ? '; differ: ' + bad.slice(0, 6).join(', ') : '') + '; parked aeroplanes waited ' + (C.airWait ? C.airWait.ms : '?') + ' / local ' + (L.airWait ? L.airWait.ms : '?') + ' ms' + ((C.airWait && C.airWait.pending.length) || (L.airWait && L.airWait.pending.length) ? ', STILL PENDING ' + JSON.stringify([(C.airWait || {}).pending, (L.airWait || {}).pending]) : '') + ')');
+      if (m === 'cold') ok(!(L.airWait && L.airWait.pending.length) && !['cold', 'warm', 'partial'].some(k => res[k] && res[k].airWait && res[k].airWait.pending.length), 'every parked aeroplane registered its obstacle once the premises ticked (still pending: ' + JSON.stringify(['local', 'cold', 'warm', 'partial'].filter(k => res[k]).map(k => k + ' ' + ((res[k].airWait && res[k].airWait.pending) || []).join(' '))) + ')');
       if (m === 'cold') ok(C.hit && C.hit.base > 0, 'cold: G844 the worker rasterised the bags, the page only its props (' + (C.hit ? C.hit.base : 0) + ' over the worker raster, ' + (C.hit ? C.hit.walk : 0) + ' whole walks)');
     }
     const town = sumCalls(C.calls, /:town$/), all = sumCalls(C.calls);
