@@ -1,0 +1,16 @@
+job: pilot-t42f-td
+sha: cf58b78d9 (checked with git rev-parse: cf58b78d92fdf78161dbe1ec973a925055105130)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: shard 0 PASS
+
+[shard0]
+start 2026-12-15T18:12:42Z
+cmd: cd flyDiy && node tools/_tdline_check.js --shard=0/2
+end 2026-12-15T19:13:36Z rc=0
+
+[shard1]
+start 2026-12-15T19:13:36Z
+cmd: cd flyDiy && node tools/_tdline_check.js --shard=1/2
+
+[build]
+tools/flight_core.js (5224.7 KB), index.html (20895.6 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 46b3f99efe1a (491 named inputs), 3599 ms

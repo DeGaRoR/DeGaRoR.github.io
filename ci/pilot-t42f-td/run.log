@@ -1,0 +1,13 @@
+################ shard0 ################
+start 2026-12-15T18:12:42Z
+cmd: cd flyDiy && node tools/_tdline_check.js --shard=0/2
+end 2026-12-15T19:13:36Z rc=0
+
+GATE TDLINE: PASS
+SHARD 0/2: 20 of 40 heavy jobs
+
+################ shard1 ################
+start 2026-12-15T19:13:36Z
+cmd: cd flyDiy && node tools/_tdline_check.js --shard=1/2
+
+

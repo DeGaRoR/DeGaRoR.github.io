@@ -1,0 +1,15 @@
+job pilot-t42f-td @ cf58b78d9 — PARTIAL: shard 0 PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+pilot-t42f-td PARTIAL: shard 0 of 2 done (cf58b78d9, built, not committed); shard 1 running.
+shard 0: cd flyDiy && node tools/_tdline_check.js --shard=0/2, 18:12:42Z-19:13:36Z, exit 0, no timer.
+  Its own lines: "GATE TDLINE: PASS" (printed twice in the log), last line "SHARD 0/2: 20 of 40 heavy jobs".
+  Note: frozen with SIGSTOP 18:31:51Z-18:38:41Z (6 min 50 s) so fwrow7 could run alone; it ran beside planes-arch2 and engunits-e0-2 (heavy) otherwise.
+
+==== shard0 ====
+(no gate sections: probe output, see the log)
+
+==== shard1 ====
+(still running)
+
