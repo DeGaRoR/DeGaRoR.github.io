@@ -9,3 +9,4 @@ Step 1 (--jobs=1, 10 gates), what printed before the stop: GATE FLIGHTREC: PASS 
 ==== s1 ====
 (still running)
 
+a0-184ls DONE (stopped)
