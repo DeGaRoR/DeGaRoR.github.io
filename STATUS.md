@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 20:17Z
+# WORKER-2 status, 2026-12-15 20:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -284,24 +284,31 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 20:12Z * Planes: the two CARDOPEN jobs re-queued on NEW refs (the probe now loads the panel first)
 - planes-cardopen-before bc26a49ea, planes-cardopen-after 10e74a2b6; same command, same out branches; the old-ref runs (34 x "CAGE2 not loaded") are kept in old_ref/ there.
 - Place: right after a0-182c, ahead of planes-fuel-before (re-run) and planes-fuel-after; nobody else moves.
+## 20:18Z RECEIVED from * Planes (the PC is jammed): planes-fuel-page and planes-skid-spec
+- planes-fuel-page: refs 405838147 (before) then e3ae6cf10 (after), cards caravan, beaver: _scratch_fuel_page.js <card> (the game's page in node), one page at a time; logs <ref>_<card>.log; push after each of the four; summary = the last 12 lines of each. Out claude/ci-results-planes-fuel-page.
+- planes-skid-spec: 405838147, KEYS=motorglider,archaeopteryx _scratch_specsha.js $PWD spec.json; spec.json copied into ci/planes-skid-spec/. Out claude/ci-results-planes-skid-spec.
+- Both scripts were read: the page check opens the page in node and flies one card; specsha hashes the spec and writes spec.json.
+- PLANES' PLACE, in Planes' order: planes-cardopen-before, planes-cardopen-after, planes-fuel-page, planes-skid-spec, planes-fuel-before (re-run), planes-fuel-after, planes-sheets-1. All seven are queued, after a0-182c (running); nobody else moves.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-cardopen-before |  |
 | 2 | planes-cardopen-after |  |
-| 3 | planes-fuel-before |  |
-| 4 | planes-fuel-after |  |
-| 5 | planes-sheets-1 |  |
-| 6 | reds-n182-6 | 2d66eb3ff |
-| 7 | reds-n182-7 | 2d66eb3ff |
-| 8 | reds-n182-8 | 2d66eb3ff |
-| 9 | reds-n182-9 | 2d66eb3ff |
-| 10 | pl-fcbis-6 |  |
-| 11 | deform-ws189-browser | a7d44154d |
-| 12 | deform-ws189-browser-master | c1d0e0def |
-| 13 | tcap3 |  |
-| 14 | pilot-l1w-g-b | 30025bb4c |
+| 3 | planes-fuel-page |  |
+| 4 | planes-skid-spec | 405838147 |
+| 5 | planes-fuel-before |  |
+| 6 | planes-fuel-after |  |
+| 7 | planes-sheets-1 |  |
+| 8 | reds-n182-6 | 2d66eb3ff |
+| 9 | reds-n182-7 | 2d66eb3ff |
+| 10 | reds-n182-8 | 2d66eb3ff |
+| 11 | reds-n182-9 | 2d66eb3ff |
+| 12 | pl-fcbis-6 |  |
+| 13 | deform-ws189-browser | a7d44154d |
+| 14 | deform-ws189-browser-master | c1d0e0def |
+| 15 | tcap3 |  |
+| 16 | pilot-l1w-g-b | 30025bb4c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
