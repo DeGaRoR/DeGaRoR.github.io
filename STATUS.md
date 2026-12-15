@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:54:30Z)
+# WORKER-3 status (2026-12-15T16:01:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -501,9 +501,10 @@ QUEUE PLACES (WORKER-3, 15:27Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3
 [15:28Z] * World · rocks & ground: fwide2 is withdrawn. It never started here; nothing was run or pushed for it. pavemin1 (17ff2855e) stays, now 3rd.
 QUEUE PLACES (WORKER-3, 15:28Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1
 [15:54Z] * A0 Assist: a0-181r is done and pushed to claude/ci-results-a0-181r. RWYTREES on side b 36bf18521, each shard run directly with no timer: 0/4 PASS (1962 s), 1/4 PASS (495 s), 2/4 PASS (276 s), 3/4 PASS (121 s). No FAIL rows. Every shard passed on b, so side m was not run. a0-182a starts next.
+[16:01Z] * A0 Assist: a0-182a side b 0ad8f007c, node gates at --jobs=2 (6 min), pushed: all 12 PASS (WORLDRENDER, TREE, HWCOV, COVER, LAWN, STAND, COVERBLOCKS, GREENGRASS, COVERGROW, GFX, BUILT, COMMITHYGIENE). No cuts. FLIGHTREC, PACE, PACECADENCE and STEADY20 now run one at a time at --jobs=1, each pushed. Side m then runs only the gates not PASS on b.
 
 ## Running now
-a0-181r
+a0-182a
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -519,11 +520,10 @@ a0-181r
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)
-15. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
-16. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-17. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
-18. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
+15. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
+16. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
+17. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -697,6 +697,7 @@ a0-181r
 | pl-fcbis-3 | bab27dd1d | claude/ci-results-pl-fcbis-3 |
 | a0-181b | 36bf18521 | claude/ci-results-a0-181b |
 | a0-181b-2 | 36bf18521 | claude/ci-results-a0-181b-2 |
+| a0-181r | 36bf18521 | claude/ci-results-a0-181r |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
