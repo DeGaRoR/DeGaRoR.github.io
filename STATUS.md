@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 18:22Z
+# WORKER-2 status, 2026-12-15 18:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -235,21 +235,23 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 19:00Z RECEIVED planes-sheets-1 (* Planes), queued LAST (arrival order)
 - ref 724067c8e (claude/scratch-hinge-sheet), no build; 3 plane_shot.js runs (hinge_cub, hinge_c172, pilot), one at a time, push after each; PNGs + summary.txt, probe json left out. The two scratch probe scripts were read: they only draw in the page.
 - It is a browser job, so it runs ALONE in the queue, not beside anything (A0 Integration's one-lane rule), even though it has no timing in it.
+## 19:08Z A0 Integration: planes-sheets-1 moved right after the a0- jobs, ahead of reds-n182-6..9
+- Each sheet is pushed as soon as its run ends: hinge_cub, then hinge_c172, then pilot. The pilot run's six sheets come from one probe, so they land together when that probe returns.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-184f |  |
 | 2 | a0-183e |  |
-| 3 | reds-n182-6 | 2d66eb3ff |
-| 4 | reds-n182-7 | 2d66eb3ff |
-| 5 | reds-n182-8 | 2d66eb3ff |
-| 6 | reds-n182-9 | 2d66eb3ff |
-| 7 | pl-fcbis-5 |  |
-| 8 | deform-ws189-browser | a7d44154d |
-| 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | tcap3 |  |
-| 11 | planes-sheets-1 |  |
+| 3 | planes-sheets-1 |  |
+| 4 | reds-n182-6 | 2d66eb3ff |
+| 5 | reds-n182-7 | 2d66eb3ff |
+| 6 | reds-n182-8 | 2d66eb3ff |
+| 7 | reds-n182-9 | 2d66eb3ff |
+| 8 | pl-fcbis-5 |  |
+| 9 | deform-ws189-browser | a7d44154d |
+| 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
