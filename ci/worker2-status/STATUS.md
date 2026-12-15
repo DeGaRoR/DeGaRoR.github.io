@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 22:03Z
+# WORKER-2 status, 2026-12-15 22:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -304,24 +304,28 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:52Z Queued a0-184d (A0 Assist, c1ef6f9ca; master side 5714c1ee1) next, after the running planes-nostrike-a and ahead of planes-nostrike-m. Step 1 --jobs=1 (UISMOKE whole), push; step 2 --jobs=2; reds alone on master. summary.txt carries run_gates' own table for each step.
 - 22:01Z a0-184d DROPPED before it started (A0 Assist moved it to WORKER-5).
 - 22:03Z WITHDRAWN at Planes' word (the user's ruling), none was running: planes-cardopen-before, planes-cardopen-after, planes-fuel-page, planes-fuel-before (its cut first run stays on its branch), planes-fuel-after, planes-clamp-table (never started, so nothing to push). Planes' jobs left, in order: planes-nostrike-a (running), planes-nostrike-m, planes-skid-spec, planes-sheets-1.
+- 22:19Z Queued for Planes after the nostrike pair, ahead of planes-skid-spec and planes-sheets-1: planes-limits (6d7c163e4, static; replaces planes-clamp-table; run.log + clamp_table.json), planes-genfuel-a (e4c594cb2), planes-genfuel-m (6d7c163e4 scratch master: GENFUEL expected red, BUILT/COMMITHYGIENE don't count). The genfuel pair runs with --verbose added for whole logs; all 27 gate ids are on both refs.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-nostrike-m |  |
-| 2 | planes-skid-spec | 405838147 |
-| 3 | planes-sheets-1 |  |
-| 4 | reds-n182-6 | 2d66eb3ff |
-| 5 | reds-n182-7 | 2d66eb3ff |
-| 6 | reds-n182-8 | 2d66eb3ff |
-| 7 | reds-n182-9 | 2d66eb3ff |
-| 8 | pl-fcbis-6 |  |
-| 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | pilot-l1w-g-b | 30025bb4c |
-| 12 | pilot-l1w-g-b | 30025bb4c |
-| 13 | stones1 |  |
-| 14 | stones1 |  |
+| 2 | planes-limits | 6d7c163e4 |
+| 3 | planes-genfuel-a | e4c594cb2 |
+| 4 | planes-genfuel-m | 6d7c163e4 |
+| 5 | planes-skid-spec | 405838147 |
+| 6 | planes-sheets-1 |  |
+| 7 | reds-n182-6 | 2d66eb3ff |
+| 8 | reds-n182-7 | 2d66eb3ff |
+| 9 | reds-n182-8 | 2d66eb3ff |
+| 10 | reds-n182-9 | 2d66eb3ff |
+| 11 | pl-fcbis-6 |  |
+| 12 | deform-ws189-browser | a7d44154d |
+| 13 | deform-ws189-browser-master | c1d0e0def |
+| 14 | pilot-l1w-g-b | 30025bb4c |
+| 15 | pilot-l1w-g-b | 30025bb4c |
+| 16 | stones1 |  |
+| 17 | stones1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
