@@ -1593,6 +1593,32 @@ function unitName(units, i) {
 // mounting point, simple or mirror, pusher / puller / both, what it wears, how many, type, tuning) through the editor's
 // panel provider CAGE_ENGUNIT_PANEL. refreshUnitParts(P) splices them into CAGE_PARTS and partByKey in place, so every
 // reader of the table sees them; it returns the units' signature and does nothing while it is unchanged.
+// ENGUNITS E1: A UNIT'S OWN ROWS ARE FLAT KEYS. Unit i (from the second on) may wear ITS OWN LOOK: 'eu2_own' 1, and then
+// 'eu2_<row>' stands for <row> on that unit, a row it does not carry reading Engine 1's. Flat and not a nested list: the
+// cage is saved, loaded, undone, hashed and change-tracked (CAGE_CHAIN) one key at a time, and an edit inside a nested
+// value would be seen by none of them. Every key ABSENT = the unit is Engine 1's, to the bit: no saved build holds one.
+// unitP is a unit's effective P: the shared rows with its own laid over (CAGE_CHAIN.over, so the chain records the rows
+// read and not a copy of all); with no own look it is P itself. UNIT_LOOK: the rows a unit may own - the cowl's part
+// (its size, shape, inlets, scoop, tail cone). The engine's type and its propeller stay the aeroplane's (E4 is held).
+const unitKey = (i, row) => 'eu' + (i + 1) + '_' + row;
+const UNIT_KEY_RE = /^eu(\d+)_(.+)$/;
+const unitLook = () => cagePartParams(partByKey.cowl);
+const unitOwns = (P, i) => i > 0 && !!(P && +P[unitKey(i, 'own')] > 0);
+function unitP(P, i, over) {
+  if (!unitOwns(P, i)) return P;
+  const o = {};
+  for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v != null) o[row] = v; }
+  return (over || ((p, x) => Object.assign({}, p, x)))(P, o);
+}
+// "its own" starts from what is drawn now: every look row at Engine 1's value; "same as Engine 1" drops the unit's keys
+function unitOwn(P, i, on) {
+  if (!(i > 0)) return P;
+  if (!on) { for (const k of Object.keys(P)) { const m = UNIT_KEY_RE.exec(k); if (m && +m[1] === i + 1) delete P[k]; } return P; }
+  P[unitKey(i, 'own')] = 1;
+  for (const row of unitLook()) if (P[row] != null && P[unitKey(i, row)] == null) P[unitKey(i, row)] = P[row];
+  return P;
+}
+
 let unitSig = '';
 function refreshUnitParts(P) {
   const units = P && +P.engOn ? engUnitsOf(P) : [];
@@ -1622,7 +1648,8 @@ function refreshUnitParts(P) {
 const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               partByKey, sectionOwner, paramOwner, expertGroup, EXPERT, HIDDEN,
               CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
-              engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts };
+              engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts,
+              unitKey, unitLook, unitOwns, unitP, unitOwn, UNIT_KEY_RE };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.CAGE_PARTS = API;

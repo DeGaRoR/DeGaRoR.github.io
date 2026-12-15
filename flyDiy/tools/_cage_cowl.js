@@ -577,8 +577,8 @@ function engineFaces(mesh, FS, P) {
   const over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
   const one = (m, extra) => mountFaces(mesh, FS, over(P, Object.assign({ engMount: m }, extra || {})));
   const out = [];
-  for (const u of units) {
-    const s = u.src || {};
+  for (let i = 0; i < units.length; i++) {
+    const u = units[i], s = u.src || {}, n0 = out.length;
     if (s.both) {
       // HULL-B15: THE TANDEM - the over-the-wing mount's face twice, back to back: the front unit pulls (its block
       // forward of the face), the rear one pushes (aft of it), a hand's gap between their plates; one pylon (the first)
@@ -588,6 +588,7 @@ function engineFaces(mesh, FS, P) {
       // the four: one wing unit, a station per engine a side (inner, outer), each drawn as the pair at that station
       for (const at of u.at) out.push(...one(s.mount, { [s.each]: at }));
     } else out.push(...one(s.mount));
+    if (i > 0) for (let k = n0; k < out.length; k++) out[k].unit = i;   // (E1: the list's unit a face is; absent = unit 1)
   }
   return out;
 }
@@ -824,6 +825,17 @@ function noseSampleZ(AF, z, halfW) {
     if (x1 >= 0.9 * halfW) return zs;
   }
   return Math.max(AF.z0 + 0.01, z - 0.08);
+}
+// ENGUNITS E1: the same for an AFT face, its body lying forward of it
+function aftSampleZ(AF, z, halfW) {
+  for (const d of [0.04, 0.06, 0.08, 0.11, 0.15, 0.20, 0.28]) {
+    const zs = z + d;
+    if (zs > AF.z1 - 0.01) break;
+    let x1 = 0;
+    for (let k = 0; k < 48; k++) x1 = Math.max(x1, Math.abs(AF.surf(zs, -Math.PI + k / 48 * Math.PI * 2)[0]));
+    if (x1 >= 0.9 * halfW) return zs;
+  }
+  return Math.min(AF.z1 - 0.01, z + 0.08);
 }
 function noseProfile(AF, z, N) {
   if (!AF) return null;
@@ -1441,16 +1453,20 @@ function cowlPlace(ctx, again) {
   window.CAGE_COOL_OPEN = null; window.CAGE_COWL_SHELLS = null;
   if (!P.cowlOn) { birthPreset = null; return null; }
 
-  LIVE_P = P;
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
   const units = engineFaces(mesh, FS, P);
   if (!units.length) { if (stat) stat.textContent += '  ·  cowl: no engine face on this body'; return null; }
-  const station = units[0].face;
   const AF = GG ? GG.cageAirframe(mesh, FS) : null;
+  // ENGUNITS E1: ONE SHELL PER LOOK. `shell` is the layer's own build, to one station off one set of rows; Engine 1's runs
+  // as it always did (the last, so the cowl module holds its values for the layers after this one), and a unit with its
+  // own look (_cage_parts.js unitOwns: eu2_own) runs it first, off ITS rows and to ITS face. `own` is that unit's index
+  const shell = (P, u0, own) => {
+  LIVE_P = P;
+  const station = u0.face;
   // SIZE from the cap, SHAPE from the first dense slice behind it (a
   // synthetic face has no body behind it and stays round)
   const prof = AF && !station.synthetic
-    ? noseProfile(AF, noseSampleZ(AF, station.z, station.halfW), 180) : null;
+    ? noseProfile(AF, (own && u0.aft ? aftSampleZ : noseSampleZ)(AF, station.z, station.halfW), 180) : null;
   const face = Object.assign({}, station,
     prof ? { uv: prof.uv, waist: prof.waist } : { uv: null, waist: 0 });
 
@@ -1460,7 +1476,8 @@ function cowlPlace(ctx, again) {
   // staleness the manifest's own comments warn about twice. It runs here, with
   // the firewall just measured and the panel's values not yet copied, so the
   // cowl this frame draws is the cowl the new engine asked for.
-  const forEng = cowlForEngine(P, face, stat, again) || { birth: false, styled: false };
+  // (a unit's own look is never born: it starts from what Engine 1 wears, unitOwn)
+  const forEng = (own ? null : cowlForEngine(P, face, stat, again)) || { birth: false, styled: false };
   // A BIRTH SEEDS THE SECTION ONCE (G213): sealed is the default now, so a
   // newborn would otherwise wear the bench's own section against a nose
   // that is not that shape. Written into the PANEL's rows (they are the
@@ -1582,14 +1599,18 @@ function cowlPlace(ctx, again) {
   // ENGINE-COOLING (futureDesigns/ENGINE-COOLING-2026-11.md): the openings, measured off the cowl this frame draws (m2,
   // per cowl: every engine wears the same one); its own global (CAGE_COOL_OPEN, as CAGE_BOOMS), the join carries them to spec.cooling, the core decides which way each
   // faces (genCoolOpen) and what air they pass (genCooling)
-  if (CW.coolOpenings) { try { window.CAGE_COOL_OPEN = CW.coolOpenings(aps); } catch (e) { window.CAGE_COOL_OPEN = null; } }
+  let open = null;
+  if (CW.coolOpenings) { try { open = CW.coolOpenings(aps); } catch (e) { open = null; } }
+  if (!own) window.CAGE_COOL_OPEN = open;
 
+  if (!own) {
   group = new THREE.Group();
   // NAMED for the editor (G76/G77): the part table says which layer a
   // part lives in, and G79's raycast resolves a hit to a part through
   // that. One string, no behaviour.
   group.name = 'cageLayer:cowl';
   group.userData.xray = XRAY ? 1 : 0;
+  }
   const cowl = new THREE.Group();
   CW.buildSurface(cowl, M, aps);
   // the folded aft edge and its inner return — guarded like buildDetail is,
@@ -1675,6 +1696,27 @@ function cowlPlace(ctx, again) {
   // both put a grey blob between the cage's nose and the cowl. Same move the
   // gear layer makes with `stubAirframe`: the stub exists so the module can be
   // developed alone, and integration is exactly the moment it goes away.
+  return { cowl, M, aps, open, face, mode, forEng, markScoop, XRAY };
+  };
+  const PTU = window.CAGE_PARTS, over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
+  const ownShells = {};
+  for (const u of units) {
+    const i = u.unit || 0;
+    if (!i || i in ownShells || !PTU.unitOwns(P, i)) continue;
+    const PU = PTU.unitP(P, i, over);
+    if (!+PU.cowlOn) { ownShells[i] = null; continue; }      // (its own look, and no cowl in it)
+    // the cowl module's set is one object for every build: put back after, so Engine 1's rows land on what they always did
+    const was = Object.assign({}, CW.P), read = {};
+    for (const row of PTU.unitLook()) read[row] = PU[row];
+    try { ownShells[i] = shell(PU, u, i); }
+    finally {
+      for (const k of Object.keys(CW.P)) if (!(k in was)) delete CW.P[k];
+      Object.assign(CW.P, was); CW.__eyeDet0 = null;
+    }
+    // what the fit decided goes back on the unit's own rows, as syncFitted puts Engine 1's on the panel
+    for (const row of PTU.unitLook()) if (PU[row] !== read[row] && PU[row] != null) P[PTU.unitKey(i, row)] = PU[row];
+  }
+  const { cowl, M, aps, face, mode, forEng, markScoop, XRAY } = shell(P, units[0], 0);
   group.add(cowl);
   // (the nose cone and the propeller are the ENGINE's children now — G29;
   // _cage_eng.js builds them on the crank)
@@ -1695,15 +1737,21 @@ function cowlPlace(ctx, again) {
   // ENGINE-COOLING 3: each unit's shell (the engine layer reads the heads against unit 0's), and the area each unit's
   // openings are worth against unit 0's (a clone scaled to another kind of face scales its openings by sx sy)
   const shells = [], unitK = [];
+  // (E1: an own cowl's openings against Engine 1's, the factor the core scales them by; its inlets, which is what it reads)
+  const openRatio = (a, b) => { const t = o => o ? (+o.face || 0) + (+o.scoop || 0) + (+o.nacInlet || 0) : 0; return t(b) > 0 ? t(a) / t(b) : 1; };
   units.forEach((u, k) => {
     const f = u.face;
-    const c = k === 0 ? cowl : cowl.clone();
-    shells.push(c); unitK.push({ aft: !!u.aft, k: 1 });
+    // E1: a unit with its own look wears its own shell (the pair's second side a clone of it), or none if its cowl is off
+    const own = u.unit && u.unit in ownShells ? ownShells[u.unit] : undefined;
+    if (own === null) { unitK.push({ aft: !!u.aft, k: 0 }); return; }
+    const c = own ? (own.used ? own.cowl.clone() : own.cowl) : k === 0 ? cowl : cowl.clone();
+    if (own) own.used = 1;
+    shells.push(c); unitK.push({ aft: !!u.aft, k: own ? openRatio(own.open, window.CAGE_COOL_OPEN) : 1 });
     // ENGINE-COOLING 3 (the user 12 Nov: "this pusher-puller inline should allow for a scoop on the aft engine as
     // well"): the aft cowl is the nose cowl turned round, so a scoop facing the flight on the nose faces the rear
     // propeller there. `scoopAft` 1 turns the AFT cowl's scoop on its own (its mouth at the other end: into the air
     // on a push-pull's rear engine); the nose cowl keeps its own. Absent / 0: the clone as it was
-    if (k > 0 && u.aft && +CW.P.scoopOn && +CW.P.scoopAft) {
+    if (!own && k > 0 && u.aft && +CW.P.scoopOn && +CW.P.scoopAft) {
       for (const ch of c.children.slice()) if (ch.userData && ch.userData.coolScoop) c.remove(ch);
       const sg = new THREE.Group();
       markScoop(sg, CW.P.scoopRev ? 0 : 1);
@@ -1729,7 +1777,7 @@ function cowlPlace(ctx, again) {
     // A pair's second side is the same kind and stays a plain clone.
     {
       const f0 = units[0].face;
-      if (k > 0 && u.kind !== units[0].kind && f0.halfW > 0 && f0.halfH > 0 && f.halfW > 0 && f.halfH > 0) {
+      if (!own && k > 0 && u.kind !== units[0].kind && f0.halfW > 0 && f0.halfH > 0 && f.halfW > 0 && f.halfH > 0) {
         const sx = f.halfW / f0.halfW, sy = f.halfH / f0.halfH;
         c.scale.set(sx, sy, Math.sqrt(sx * sy));
         unitK[k].k = sx * sy;
