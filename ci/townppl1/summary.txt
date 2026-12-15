@@ -1,4 +1,4 @@
-job townppl1 @ df4649597984f70cd1fc79482bca15b59b456276 — PARTIAL: batch 1 of 6
+job townppl1 @ df4649597984f70cd1fc79482bca15b59b456276 — PARTIAL: batches 1-2 of 6
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ==== batch1 ====
@@ -12,6 +12,24 @@ CITYCOOK       PASS
 counts: PASS 6, FAIL 0, NO VERDICT 0, SKIP 0, total 6
 
 ==== batch2 ====
+PROPS          PASS
+LODS           PASS
+PROPFIT        PASS
+PREMRASTER     FAIL   ((exit code 1))
+PREMCOOK       FAIL   ((exit code 1))
+LIFE           PASS
+
+counts: PASS 4, FAIL 2, NO VERDICT 0, SKIP 0, total 6
+
+---- PREMRASTER (FAIL): every line with FAIL, word for word ----
+FAIL the raster against the analytic ground, 175041 points: p50 0.000 mm, p99 2.98 mm, p99.9 22.1 mm, worst 96.4 mm (micro w6:micro)
+GATE PREMRASTER: FAIL
+
+---- PREMCOOK (FAIL): every line with FAIL, word for word ----
+  FAIL ...and the analytic ground's within PREMRASTER's tolerances: p99 0.99 mm, p99.9 3.7 mm, worst 43.5 mm at (773.8, -582.4))
+GATE PREMCOOK: FAIL
+
+==== batch3 ====
 (still running)
 
 Batches (owner: < 9 min each, FRAMECOST alone last): 1 TOWNKIT,CITYHOST,KITHOST,CITYCOOK,METKIT,PREMISES / 2 PREMCOOK,PREMRASTER,PROPS,PROPFIT,LIFE,LODS / 3 GFX,PROGRAMS,COMPSTEPS,ASSETS,MEDIA,WORLDRENDER / 4 NOCONES alone (its own wall hint is 1200 s, it cannot fit 9 min) / 5 COMMITHYGIENE,BUILT / 6 FRAMECOST alone.
