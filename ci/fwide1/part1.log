@@ -1,0 +1,44 @@
+tools/flight_core.js (5192.1 KB), index.html (20846.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 516a15e823c8 (491 named inputs), 2328 ms
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+[run_gates] 1/7 jobs done · running COVER 30 s, GREENGRASS 29 s
+=== COVER ===
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+=== GREENGRASS ===
+  ok   12g cover lean on plain: the imagery is green, more tufts  (60753 tufts, green / red 1.85)
+  ok   12h off plain the two rungs read the same ground  (15220 tufts, green / red 0.83; green sets 60753 / 60753)
+GATE GREENGRASS: PASS
+[run_gates] 6/7 jobs done · running LAWN 19 s
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== FADES ===
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base c1d0e0def)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 800649e029's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+GFX       PASS     0.5 s
+COVER     PASS    43.1 s
+GREENGRASS PASS    40.4 s
+LAWN      PASS    24.4 s
+FADES     PASS     0.6 s
+COMMITHYGIENE PASS     0.9 s
+BUILT     PASS     2.9 s
+total            112.8 s
+wall              65.4 s  (jobs 2)
+
+BATTERY: PASS

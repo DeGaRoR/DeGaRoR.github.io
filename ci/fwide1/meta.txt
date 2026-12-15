@@ -1,0 +1,8 @@
+job: fwide1
+ref: claude/field-wide
+sha: 800649e029f28b233f3edb245e846ca79e5ed93e
+start: 2026-12-15T07:25:58Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/fwide1.sh
+out: claude/ci-results-fwide1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

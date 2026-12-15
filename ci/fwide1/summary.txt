@@ -1,0 +1,36 @@
+fwide1: 800649e02 (claude/field-wide, (built)); master side c1d0e0def (hotfix 180). No build.js. Verdicts from GATE lines only; a cut / kill / missing GATE line is NO VERDICT.
+NOTE: the job's '--only BUILT,...' (a space) is not read by run_gates (only '--only='; as written it would run the whole battery): part 1 ran with '--only=' and the same list.
+
+== PART 1 (800649e02): node flyDiy/tools/run_gates.js --jobs=2 --only=BUILT,COMMITHYGIENE,GFX,COVER,FADES,LAWN,GREENGRASS
+GATE GFX: PASS
+GATE COVER: PASS
+GATE GREENGRASS: PASS
+GATE LAWN: PASS
+GATE FADES: PASS
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+
+== PART 2 (800649e02): node flyDiy/tools/run_gates.js --jobs=1 --only=FRAMECOST
+  (not run yet)
+
+== PART 3 (master c1d0e0def): node flyDiy/tools/run_gates.js --jobs=1 --only=FRAMECOST
+  (not run yet)
+
+== PART 4, the census on 800649e02 (fcpatch: )
+
+-- w_g100.json ()
+  (missing or empty)
+
+-- w_g050.json ()
+  (missing or empty)
+
+-- w_g035.json ()
+  (missing or empty)
+
+-- w_c035.json ()
+  (missing or empty)
+
+-- w_c100.json ()
+  (missing or empty)
+
+== each red gate's whole section (parts 1-3):
