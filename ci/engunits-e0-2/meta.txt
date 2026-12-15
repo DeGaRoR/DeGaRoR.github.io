@@ -2,7 +2,7 @@ job: engunits-e0-2
 sha: a8c603a274d005f09bf48bd880fcee1b959e3541 (checked with git rev-parse: a8c603a274d005f09bf48bd880fcee1b959e3541
 c1d0e0def9b15d6478be9ded99686492009dfd5b)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: step 1 both sides, step 2 branch
+state: PARTIAL: steps 1-2, step 3 branch
 
 [s1_branch]
 start 2026-12-15T18:53:44Z
@@ -22,6 +22,11 @@ end 2026-12-15T19:16:44Z rc=0
 [s3_branch]
 start 2026-12-15T19:16:44Z
 cmd: cd flyDiy && node tools/run_gates.js --verbose --only=ENGUNITS,COWL,NACLAG,ENGID,DESIGN,ENGDRAWN,JOIN,SAVE,HISTORY,BENCH,EDBUGS,GARAGEBUGS,GARAGEBUGS-PAGE,GARAGEFIRST,UISMOKE,GARAGETAPS,PHONETAP,SKINMAT,LIVERYREACH --jobs=2
+end 2026-12-15T19:34:59Z rc=1
+
+[s3_master]
+start 2026-12-15T19:34:59Z
+cmd: cd flyDiy && node tools/run_gates.js --verbose --only=COWL,NACLAG,ENGID,DESIGN,ENGDRAWN,JOIN,SAVE,HISTORY,BENCH,EDBUGS,GARAGEBUGS,GARAGEBUGS-PAGE,GARAGEFIRST,UISMOKE,GARAGETAPS,PHONETAP,SKINMAT,LIVERYREACH --jobs=2
 
 [build]
 build: node flyDiy/tools/build.js on both trees, rc=0 both (not committed)
