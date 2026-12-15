@@ -1,0 +1,8 @@
+job: tcap2
+ref: 987672bcde2e1544482dd78d4e48717bf9216aa3
+sha: 987672bcde2e1544482dd78d4e48717bf9216aa3
+start: 2026-12-15T06:20:50Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/tcap2.sh
+out: claude/ci-results-tcap2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
