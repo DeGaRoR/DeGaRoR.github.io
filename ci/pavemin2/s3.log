@@ -1,0 +1,47 @@
+##### step 3 (dc9794ac4): cd flyDiy && node tools/run_gates.js --only=PAVEXACT,STRIPINC,STRIPWORKER,STRIPSURF,STRIPGROUND,RWYLIGHTS,RWYKIT,NOCONES --jobs=1 (19:27:57)
+tools/flight_core.js (5196.2 KB), index.html (20870.1 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 646abbb98b01 (491 named inputs), 2435 ms
+=== STRIPSURF ===
+(24.2 s)
+GATE STRIPSURF: PASS
+=== PAVEXACT ===
+  the polygon queries (old / new): {"checks":0,"rejected":0,"exact":17506701,"enabled":false} / {"checks":17506644,"rejected":12628553,"exact":4878148,"enabled":true}
+  heap peak in the world step, MB (old -> new): JS heap 696 -> 813, during the strips 696 -> 813, typed arrays 2712 -> 2709
+GATE PAVEXACT: PASS
+=== STRIPWORKER ===
+7c. the far strips set full (from auto): 26 of 26 on their refined vertices, 0 still coarse (1 world ticks, 21 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+=== STRIPINC ===
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 26 strips stood in 12528 ms; the full repaint 39208 ms; 26 of 26 strips the same
+GATE STRIPINC: PASS
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  53 ok, 0 failed
+GATE RWYKIT: PASS
+=== RWYLIGHTS ===
+  the procedural world: 274 lights on 8 strips - 274 elevated, 0 flush, 0 left out
+  162 checks
+GATE RWYLIGHTS: PASS
+=== NOCONES ===
+  ok   11 no page exception from the load through the frames (0)
+  .    561 s
+GATE NOCONES: PASS
+=== STRIPGROUND ===
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+
+──────── summary ────────
+STRIPSURF PASS    24.4 s
+PAVEXACT  PASS   408.8 s
+STRIPWORKER PASS   620.1 s
+STRIPINC  PASS   371.9 s
+RWYKIT    PASS    13.6 s
+RWYLIGHTS PASS     7.8 s
+NOCONES   PASS   561.0 s
+STRIPGROUND PASS     5.2 s
+total           2012.8 s
+
+BATTERY: PASS
+##### step 3 (dc9794ac4) exit 0 (20:01:33)

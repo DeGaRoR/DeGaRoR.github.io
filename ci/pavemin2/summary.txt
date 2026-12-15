@@ -18,7 +18,15 @@ MICRO's row 'Jolene as shipped is bumpy at the user's marks' is expected red on 
   dc9794ac4 GATE FADES: PASS
   dc9794ac4 GATE LOOKS: PASS
 
-== STEP 3 (dc9794ac4): (not run yet)
+== STEP 3 (dc9794ac4): cd flyDiy && node tools/run_gates.js --only=PAVEXACT,STRIPINC,STRIPWORKER,STRIPSURF,STRIPGROUND,RWYLIGHTS,RWYKIT,NOCONES --jobs=1 (19:27:57)
+  dc9794ac4 GATE PAVEXACT: PASS
+  dc9794ac4 GATE STRIPINC: PASS
+  dc9794ac4 GATE STRIPWORKER: PASS
+  dc9794ac4 GATE STRIPSURF: PASS
+  dc9794ac4 GATE STRIPGROUND: PASS
+  dc9794ac4 GATE RWYLIGHTS: PASS
+  dc9794ac4 GATE RWYKIT: PASS
+  dc9794ac4 GATE NOCONES: PASS
 
 == STEP 4 (dc9794ac4): (not run yet)
 
@@ -30,6 +38,7 @@ MICRO's row 'Jolene as shipped is bumpy at the user's marks' is expected red on 
 cuts and exits:
   s1.log:35:##### step 1 (dc9794ac4) exit 1 (19:25:30)
   s2.log:103:##### step 2 (dc9794ac4) exit 1 (19:27:55)
+  s3.log:47:##### step 3 (dc9794ac4) exit 0 (20:01:33)
 
 == red gates, FAIL rows by name, branch against master (same both / branch-only / master-only):
 --- UISMOKE (step 1)
