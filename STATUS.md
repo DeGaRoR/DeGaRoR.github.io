@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T13:56:10Z
+# WORKER-1 status, 2026-12-15T14:01:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - livery-stroke-stills-2 since 13:55:55Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -11,6 +13,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pl-m45-1  ref=7182abf9be6339b62024e7aed230593b50e14475
 - mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - rev40-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
@@ -208,5 +211,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:08Z 15 Dec: pilot-t42d-b1 (Pilot) DONE, claude/ci-results-pilot-t42d-b1 3c2d5b271, c81cd7015, built OK, 14 min. TAKEOFF FAIL (1: turn-around cub East Point, never off the strip - 5.4 s, -5.6 m past an end). LINEUP FAIL (3: jolene w17 no drop and no bounce after the first second 0.39 m/s; jolene HOME cub calm air leaves by the V's right arm for 31 (G772); jolene HOME cub stand to roll 242 s vs 190). The master side pilot-t42d-m1 (c1d0e0def9b1) started 13:07Z.
 - 13:19Z 15 Dec: pilot-t42d-m1 (Pilot) DONE, claude/ci-results-pilot-t42d-m1 0d2cfa7fd, master c1d0e0def9b1, built OK, 12 min. TAKEOFF FAIL (1: the same turn-around cub East Point row; 7.5 s, -5.7 m on m vs 5.4 s, -5.6 m on b). LINEUP FAIL (6) on m vs (3) on b. ON BOTH: w17 no drop/no bounce 0.39 m/s; HOME cub calm air leaves by the V's right arm (G772); HOME cub stand to roll (281 s m / 242 s b, vs 190). MASTER ONLY (green on b c81cd7015): w18 straight onto the hold (HOLD>TAXI); w18 roll inside 8 s of the skip; HOME cub the skip's roll begins where the taxi's did (94.42 m, 3.53 deg). Nothing red on b that is not red on m. heart1 started 13:19Z.
 - 13:56Z 15 Dec: heart1 (World rocks & ground) DONE, claude/ci-results-heart1 26bcd8428, ba3b80d6d, 5 steps exit 0, fcpatch ok (in for every step), eyes heart + tw_ski measured in each. tris.main, heartk 1 / 0.5 / 0.25: GAMER heart chase 27311450 / 22616292 / 20446605 (coverRing Material 7839552 / 4877376 / 3566528, grass1 2983376 / 1512940 / 762564); taxi 22360094 / 22117596 / 21957708; stand 19508058 / 19590945 / 19600015. CURRENT heartk 1 / 0.25: heart chase 15684013 / 13023539; taxi 15163858 / 14931490. tw_ski chase and every air view unchanged with heartk (air: no coverRing keys). livery-stroke-stills-2 started 13:55Z.
+- 14:01Z 15 Dec: RECEIVED pl-m45-1 (Perf Lead): three sides each ALONE (20 s quiet first), own worktree, build.js then run_gates --jobs=2 --only=WATER,GFX,SHEDSHADOW,STAND,FLIGHTREC,UISMOKE,BUILT,COMMITHYGIENE: side 5 7182abf9b, side 4 fa61122b8, side m master c1d0e0def9b1 (all present, all 8 gates on each). Summary: each side's GATE lines + FAIL rows labelled (side 5/4/m). Queue place (pl- rule): right after livery-stroke-stills-2 (running since 13:55Z), before mownk2. Out claude/ci-results-pl-m45-1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
