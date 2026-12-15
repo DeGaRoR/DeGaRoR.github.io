@@ -1,0 +1,5 @@
+pilot-t42f-m1 (master 2d66eb3ff), TAILWHEEL, read from the gate's own output file before run_gates prints it in order.
+TAILWHEEL has FINISHED (it is no longer in run_gates' running list), but its GATE line is held by run_gates until LINEUP, TAKEOFF etc. ahead of it are printed.
+The last copy of its output (TAILWHEEL_live.out, 20:10:24Z, 88 of t42f-b1's 103 lines) already holds, word for word, the same FAIL row as t42f-b1 (cf58b78d9):
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+76 rows ok, 1 FAIL so far; the remaining ~14 rows and the GATE line come with run_gates' print (pushed then).
