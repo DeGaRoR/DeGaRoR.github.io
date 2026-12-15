@@ -31,7 +31,13 @@ treepace2 (* World). b = 3936ff172 (claude/tree-pace-2-w), build.js first (built
   after git checkout: git diff on flyDiy/src/viewer/render_world.js is empty
 
 == step 3: run_gates --only=TREES,SWAY,BOOT,BUILD,JOIN,BUILT,COMMITHYGIENE --jobs=1 (b)
-  (not run yet)
+  3936ff172  GATE TREES: PASS
+  3936ff172  GATE SWAY: PASS
+  3936ff172  GATE BOOT: PASS
+  3936ff172  GATE BUILD: PASS
+  3936ff172  GATE JOIN: PASS
+  3936ff172  GATE BUILT: PASS
+  3936ff172  GATE COMMITHYGIENE: PASS
 
 == step 4: FRAMECOST --jobs=1, b then m (no earlier 2d66eb3ff FRAMECOST log on this worker, so m was run here)
 
@@ -44,3 +50,4 @@ treepace2 (* World). b = 3936ff172 (claude/tree-pace-2-w), build.js first (built
 exits and cuts:
   s1.log:18:##### step 1 exit 0 (18:43:17)
   s2.log:20:##### step 2 (counter-proof) exit 1 (18:43:27)
+  s3.log:43:##### step 3 exit 0 (18:48:50)
