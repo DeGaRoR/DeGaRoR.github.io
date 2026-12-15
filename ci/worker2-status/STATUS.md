@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 18:19Z
+# WORKER-2 status, 2026-12-15 18:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -228,6 +228,10 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 4. then the rest in today's order: deform-ws189-browser, deform-ws189-browser-master, tcap3.
 - Heavy gates run ALONE: one lane only, nothing beside OPENORDER or any browser job.
 - The old "Running now" entries (bump1, pl-v3b-b1, planes-ws347-m) are gone: they ended long ago.
+## 18:52Z A0 Assist: shard 3/4 back here
+- a0-183d-r runs OPENORDER shard 2/4 (running) then shard 3/4, same tree 288999f43, same way, push after each. The watcher that would have cut shard 3 is stopped.
+- DERIVED is NOT re-run (A0 Assist settles it another way).
+- Queue unchanged: a0-183d-r > a0-184f > a0-183e (step 3) > reds-n182-6..9 > pl-fcbis-5 > deform pair > tcap3.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
