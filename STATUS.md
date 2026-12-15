@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T18:39:59Z
+# WORKER-1 status, 2026-12-15T18:41:54Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-b1 since 17:49:57Z
-- last progress: [run_gates] 2/10 jobs done · running SIMWORKER-PLACE 104 s
+- last progress: [run_gates] 2/10 jobs done · running SIMWORKER-PLACE 224 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -18,6 +18,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-t42f-m1  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - gtenth1  ref=4d52ef8f4fd98c04b160484d31e2f24a059cd472 build
+- planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
 - pilot-l1w-g-b  ref=30025bb4c9e1a74f9a2061acacdfe632af987027 build
 - pilot-l1w-g-m  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
@@ -251,5 +252,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:08Z 15 Dec: Pilot: pilot-l1w-g-b moved to the NEW REF 30025bb4c9e1a74f9a2061acacdfe632af987027 (claude/oneway-land, one commit after 9f5861cfe; present); it had NOT started. ONEWAYLAND is now first in its list (id present): ONEWAYLAND, PILOT, STORY, ALTIPORT, UNIFY, TOUR, DESTTO, WS109, MISSIONFEAS, one run_gates call each, a push after each. pilot-l1w-g-m and the t42f jobs ahead unchanged.
 - 18:11Z 15 Dec: A0 Integration NEW ORDER written: a0- jobs always first (a0-183b running as a lane: TAXICLEAR 0/4 direct + ARCHETYPES, then step 3 + its master side) | pilot-t42f-b1 (running), pilot-t42f-m1, pilot-t42f-b2, gtenth1 (in csteady1's place: World rocks & ground replaced csteady1 with it, 4d52ef8f4), micro-afb39-1, then today's order: pilot-l1w-g-b (30025bb4c), pilot-l1w-g-m, pl-m4-1, deform-ws189-card, deform-ws189-master, sea-sweep-1, mist4, deform-tw2-fix, planes-alt-tow-1; LAST r39fix-m, then pilot-needk-10c. Paused jobs stay paused.
 - 18:39Z 15 Dec: a0-183b: TAXICLEAR shard 0/4 run directly (no timer, 6144 MB) DONE in 1951 s, pushed as tc_s0.log: GATE TAXICLEAR: FAIL (2), the two rows you have from master: '1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)' and '11b calibration ... driven into the tram station (drawn 5.14 m, driven 1.94 m)'. So TAXICLEAR on d708c22b8 = shard 0 FAIL (rows 1, 11b), shard 1 FAIL (11c), shards 2 and 3 PASS. Step 2 ARCHETYPES: 3 of 4 shards done (0: 1772 s, 1: 2072 s, 2: 2211 s), shard 3 at 1931 s, well under the gate's 3600 s timer; then step 3.
+- 18:41Z 15 Dec: RECEIVED planes-ws347-tow1 (Planes; moved here from WORKER-4 by A0 Integration, after csteady1 = right after gtenth1, which stands in its place; before micro-afb39-1). A timing ratio, run ALONE: each run waits until no node or chrome is running, then 10 s; no build, nothing committed. B = 7d24ec203 (claude/planes-archaeo-skid, full 7d24ec203ad5), M = c1d0e0def9b1; in each tree's flyDiy: node tools/_tow_check.js --shard=0/3, in the order M B B M M B B M, one at a time; logs M1..M4.log, B1..B4.log; summary: every run's PERF row and GATE TOW line in run order; no GATE line = NO VERDICT. A push after each run. While it runs I start no lane beside it (an a0- job would wait for it unless A0 says otherwise).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
