@@ -1,0 +1,67 @@
+job a0-drive2 @ 8faccd24ebd8e9033f791680c45c3fc9a90952f0 — DONE (branch only, built)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== b_branch ====
+VEHICLE        PASS
+DRIVE-TRIP     PASS
+TOW            FAIL   ((exit code 1))
+CARS           PASS
+
+counts: PASS 3, FAIL 1, NO VERDICT 0, SKIP 0, total 4
+
+---- TOW (FAIL): every line with FAIL, word for word ----
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+GATE TOW: FAIL
+
+==== ref_a0-181m_m_cmd1 ====
+(still running)
+
+==== a0-drive2: branch 8faccd24e (built) only ====
+TOW ran whole (--jobs=1, unsharded) and finished under its cut: TOW       FAIL  1528.0 s
+
+== DRIVE-TRIP, VEHICLE, CARS by name vs a0-drive1's master side (c1d0e0def, m_master.log) ==
+Status changes:
+  none
+Same status, different numbers/text:
+  VEHICLE LONG: ok / ok, numbers differ
+  DRIVE-TRIP GRAPH: ok / ok, numbers differ
+  DRIVE-TRIP PLAIN: ok / ok, numbers differ
+  DRIVE-TRIP TRIP: ok / ok, numbers differ
+  DRIVE-TRIP PERF: ok / ok, numbers differ
+  DRIVE-TRIP RUNWAY: ok / ok, numbers differ
+  DRIVE-TRIP CARPLACES: ok / ok, numbers differ
+Identical rows: 24
+Rows only on the branch:
+  none
+Rows only on master:
+  none
+
+== TOW by name vs claude/ci-results-a0-181m side m (c1d0e0def, m_cmd1.log, copied here as ref_a0-181m_m_cmd1.log; 3 shards there) ==
+Status changes:
+  none
+Same status, different numbers/text:
+  TOW PERF: ok / ok, numbers differ
+Identical rows: 10
+Rows only on the branch:
+  none
+Rows only on master:
+  none
+The one TOW FAIL row (ALTIPORT) is word for word the same on both sides.
+
+== TRIP, PLAIN, RUNWAY, CARPLACES in full ==
+-- branch 8faccd24e
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 16.2 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.63 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 16.9 min, 12.08 km, 69 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.86 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.233 m rms; the body's corners off the road 0.45 m at most (3 corner-samples past 0.3 m, the worst at -2818, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 66 s, 0.04 m off, 0 U-turns, x-track 1.48 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 104 s, 0.04 m off, 0 U-turns, x-track 0.01 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 94 s, 0.16 m off, 0 U-turns, x-track 0.79 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 548 s, 0.06 m off, 0 U-turns, x-track 3.69 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 550 s, 0.62 m off, 0 U-turns, x-track 3.53 m; 91 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 10 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> r57 37.8 m, w4 -> r45 240.8 m, w1 -> r46 56.8 m, w20 -> r59 29.2 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 11 roads
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 12.1 min, 0.24 m from the stop, 66 km/h at most, 0.00 m off the road at worst
+-- master c1d0e0def (a0-drive1)
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 17.8 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.63 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 18.4 min, 12.08 km, 71 km/h at most, 0.63 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.88 m max on the streets (the town's 90 deg corners; < 2.5), 1.48 m on the airfield's taxiways (the body on the pavement rules there), 0.217 m rms; the body's corners off the road 0.46 m at most (4 corner-samples past 0.3 m, the worst at -2819, -8533 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 69 s, 0.04 m off, 0 U-turns, x-track 1.48 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 123 s, 0.04 m off, 0 U-turns, x-track 0.01 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 109 s, 0.15 m off, 0 U-turns, x-track 0.79 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 601 s, 0.06 m off, 0 U-turns, x-track 3.67 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 602 s, 0.63 m off, 0 U-turns, x-track 3.53 m; 73 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 10 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> r57 37.8 m, w4 -> r45 240.8 m, w1 -> r46 56.8 m, w20 -> r59 29.2 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 11 roads
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 13.2 min, 0.24 m from the stop, 64 km/h at most, 0.00 m off the road at worst
+
+== TOW PERF rows ==
+-- branch
+ok   PERF     the glider's frame 6.828 ms without the line, 9.681 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+-- master (a0-181m)
+ok   PERF     the glider's frame 8.351 ms without the line, 10.523 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
