@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T20:32:55Z
+# WORKER-1 status, 2026-12-15T20:40:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: [run_gates] 2/9 jobs done · running SIMWORKER-PLACE 6 s
+- last progress: [run_gates] 2/9 jobs done · running SIMWORKER-PLACE 487 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -269,6 +269,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:29Z 15 Dec: boat121-1 STEP 0 added (Planes seaplanes): script read first (it only reads the builds and writes one JSON). RUN AT ONCE, 20:29Z, not waiting for the job's queue place: on a516f72d0 (claude/scratch-engy) cd flyDiy && node tools/_scratch_engy.js /workspace/DeGaRoR.github.io t_branch.json; then the same script copied outside the repository, on B a0c0713c145a's flyDiy -> t_master.json. t_branch.json, t_master.json, both logs and step0.txt pushed to claude/ci-results-boat121-1 under ci/boat121-1/step0/ as soon as they exist; the job (steps 1-5, unchanged, still queued after planes-alt-tow-1) copies them in again so they stay in its final tree.
 - 20:32Z 15 Dec: RECEIVED garage-light-slots-6u (Garage): b3d1fb983 (claude/ci/light-slots-6u = job 6's tree + claude/reds-28's two test files _map_smoke.js, test_ui_smoke.js; checked), build first (not committed), then run_gates --no-build --jobs=1 --verbose --only=UISMOKE; whole log pushed. Queued right behind garage-light-slots-6 (which has not started); UISMOKE DROPPED from garage-light-slots-6's step 2 as asked (now 11 gates).
 - 20:32Z 15 Dec: RECEIVED garage-planeload-1 (Garage; a measurement, no A0 priority): 7e4849f10 (claude/wip/planeload-probe = light-slots' tree + one file, _planeload_probe.js, read first: the page in node, four openings under V8's profiler, writes planeload_<n>.txt), build first (not committed), then cd flyDiy && mkdir -p ../pl && node --max-old-space-size=8192 tools/_planeload_probe.js ../pl > planeload.log 2>&1, with nothing else running (it waits for no node or chrome; no lane beside); pushes planeload.log and pl/*.txt. Queued in arrival order with the other short jobs: after boat121-1, before r39fix-m and pilot-needk-10c (A0's last two).
+- 20:40Z 15 Dec: a0-183b RETRACT (the Beaver's gear): on b d708c22b8 run DIRECTLY, no timer: GATE RETRACT: PASS, 1370 s (pushed, retract_b.log). On master 2d66eb3ff through run_gates, alone: PASS, 1727 s (under the 1800 s timer), so the direct master run was redundant and was stopped. Master side now: WINGFLEX alone on 2d66eb3ff (running). boat121-1 STEP 0 DONE and pushed (claude/ci-results-boat121-1 23540541f, ci/boat121-1/step0/): branch a516f72d0 exit 0, 122 s -> t_branch.json; master a0c0713c1 exit 0, 126 s -> t_master.json; both logs.
+- 20:40Z 15 Dec: pilot-t42f-m1 (master 2d66eb3ff), TAILWHEEL: the gate has FINISHED but run_gates holds its GATE line until the gates ahead of it print. PARTIAL pushed now (claude/ci-results-pilot-t42f-m1 0d883126f, TAILWHEEL_partial.txt + TAILWHEEL_live.out): its own output copied at 20:10Z, 88 of b1's 103 lines, already shows the SAME FAIL row as t42f-b1, word for word: 'I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)'; 76 rows ok, 1 FAIL so far. The GATE line and the last ~14 rows are pushed as soon as run_gates prints them.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
