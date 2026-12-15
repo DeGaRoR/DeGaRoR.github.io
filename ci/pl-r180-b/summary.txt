@@ -14,4 +14,33 @@ GATE GARAGEBUGS-PAGE: PASS
 GATE SIMWORKER-FLOAT: PASS
 
 == side m:
-  (not run yet)
+GATE FLIGHTSCRIPT: PASS
+GATE TAXICLEAR: FAIL (2)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE DMGFPS: PASS
+GATE ROUNDTRIP: FAIL (18)
+GATE GARAGEBUGS-PAGE: PASS
+GATE SIMWORKER-FLOAT: PASS
+
+== FAIL rows by name (the text before its values):
+-- both:
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station
+  FAIL G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)
+  FAIL LIVE: a pick on the setup screen shows in the rail
+  FAIL a graphics row picked while it waited is compiled BEFORE the lift
+  FAIL a touch on the setup screen holds the auto-start
+  FAIL after the lift, nothing links (30 frames)
+  FAIL every graphics option that does not reload is on the setup screen
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers
+  FAIL roll-out 1 after the boot runs NO step and links nothing
+  FAIL roll-out 3 with no change runs NO step and links nothing
+  FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)
+  FAIL the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)
+  FAIL the physics worker (the default candidate) flew every flight: placed, live, the world version held
+  FAIL touched: the load finishes and the screen WAITS, Fly lit (60 frames on)
+FAIL 1 chinook footprint holds its nodes
+-- b only:
+-- m only:
