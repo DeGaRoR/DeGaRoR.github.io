@@ -17463,13 +17463,22 @@
     if (!G.children.length) return null;
     return compileSliced(G, aa && aa.target ? aa.target() : null, scene, false, craftInWorldNow, 1);   // (a program a group: a new skin source is the long part of a task)
   }
+  // what the shadow passes of a scene draw with: point lights distance, the rest depth (shader_warm.js's own scan, for a group without its lights)
+  function shadowKinds(sc) {
+    const kinds = { depth: false, distance: false };
+    sc.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
+    return kinds;
+  }
   function compileCraftLinks() {
     const inW = craftInWorldNow, KG =(window.FLOWN_BAKE && FLOWN_BAKE.FB.noKeptCompile) ? new THREE.Group() : keptGroup().KG;   // (?fbake=nokeptcompile)
     const jobs = [compileSliced(craft, aa && aa.target ? aa.target() : null, scene, false, inW)];
     try { for (const q of shadowFoldProto(model).children.slice()) KG.add(q); } catch (e) { console.warn('craft compile: the shadow fold', e && e.message); }   // (the fold's own programs: shadowFoldProto)
     if (KG.children.length) jobs.push(compileSliced(KG, aa && aa.target ? aa.target() : null, scene, false, inW));
     if (typeof PROG_WARM !== 'undefined' && PROG_WARM.depthVariants) {
-      try { const { helper } = inW(() => PROG_WARM.depthVariants(THREE, renderer, KG.children.length ? [craft, KG] : [craft])); jobs.push(compileSliced(helper, PLAIN_RT(), scene, true, inW)); }
+      // (kinds: depthVariants looks for shadow-casting lights in the groups it is given, and the craft and the stand-ins hold none - the sun is the
+      // scene's - so without them this made NO depth program: the craft's came from the scene's own compile, the fold's from its first shadow)
+      const kinds = shadowKinds(scene);
+      try { const { helper } = inW(() => PROG_WARM.depthVariants(THREE, renderer, KG.children.length ? [craft, KG] : [craft], { kinds })); jobs.push(compileSliced(helper, PLAIN_RT(), scene, true, inW)); }
       catch (e) { console.warn('craft depth compile:', e && e.message); }
     }
     return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000)
@@ -17518,6 +17527,9 @@
     return shaderProgress(envReady.then(() => compileSliced(gs, aa && aa.target ? aa.target() : null, null, false, inS))
       .then(() => cube ? compileSliced(gs, cube, null, false, f => inS(() => probeCompileDress(f))) : null)
       .then(() => compileDepthVariants(gs, true, inS))
+      // ...and the shadow fold's, which the world gives the aeroplane later and the next shot brings back here (ROUNDTRIP's roll-out 3, A0 REDS 15 Dec)
+      .then(() => { const P = typeof PROG_WARM !== 'undefined' ? shadowFoldProto(model) : null; if (!P || !P.children.length) return null;
+        const { helper } = PROG_WARM.depthVariants(THREE, renderer, [P], { kinds: shadowKinds(gs) }); return helper.children.length ? compileSliced(helper, PLAIN_RT(), gs, true, inS) : null; })
       .catch(e => console.warn('craft shed compile:', e && e.message)), 'garage', 60000);
   }
   // The village pool exists before its first update but can still be unarmed.
