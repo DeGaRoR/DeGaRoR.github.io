@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T23:12:51Z)
+# WORKER-3 status (2026-12-15T23:38:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -631,6 +631,8 @@ QUEUE PLACES (WORKER-3, 22:05Z): running planes-matshare-3 / 1 tcap4 / 2 reds-sm
     FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
   Part (2) on b: 16 PASS, 3 FAIL (DMGPAGEW, FRAMECOST, UNIFY). Now those three on master 2d66eb3ff (run_gates --jobs=2 --only=DMGPAGEW,FRAMECOST,UNIFY -> m_gates.log), then part (3).
 [23:12Z] * Planes: planes-matshare-3 part (2) on master 2d66eb3ff pushed (run_gates --jobs=2 --only=DMGPAGEW,FRAMECOST,UNIFY, exit 1, 25 min 36 s): all three red on master too, with the same FAIL rows word for word as on a8d6b5191: DMGPAGEW ('THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames ... tear:120'), FRAMECOST (the same 16 rows and values), UNIFY (the same STRIP and TAIL rows). So part (2) has no branch-only red. Part (3), the four render_js counts on 766a1fbe1, running.
+[23:38Z] * Planes: planes-matshare-3 is done, all pushed (out=claude/ci-results-planes-matshare-3). Part (3) on 766a1fbe1, render_js.js --preset retro --frames 60, one at a time, all four exit 0; each log's DRAWS BY FAMILY tables (two a log, one per measured view) are in summary.txt whole. The aircraft/skin rows (ms | draws | us a draw | GL calls a draw | material changes | program changes): C172 matshare=0: 3.93/3.71 ms, 209 draws, 16.9/17.0 GL calls a draw, 99 material changes, 23 program changes; C172 default: 3.99/3.85 ms, 209, 15.6/15.7, 87, 21; Cub matshare=0: 3.52/3.83 ms, 189, 17.1, 92, 22; Cub default: 3.55/3.25 ms, 189, 15.9, 83, 21. Whole job: (1) GATE MATSHARE: FAIL (1) = NO VERDICT (the 'off' arm OOM-killed; self-tests all red as they should); (2) 16 PASS, 3 red (DMGPAGEW, FRAMECOST, UNIFY), all three red on master 2d66eb3ff with the same rows: no branch-only red. tcap4 starts next.
+QUEUE PLACES (WORKER-3, 23:38Z): running tcap4 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-n182-1 / 4 reds-n182-2 / 5 reds-n182-3 / 6 reds-n182-4 / 7 reds-n182-5 / 8 reds-n182-10 / 9 reds-32-hw / 10 reds-29c-taxiclear / 11 reds-n182-11 / 12 pilot-l1w-g-m
 
 ## Running now
 planes-matshare-3
