@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T19:25:09Z)
+# WORKER-3 status (2026-12-15T19:25:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -590,6 +590,7 @@ QUEUE PLACES (WORKER-3, 18:42Z): running treepace2 / 1 garage-linkframe-5 / 2 pa
 QUEUE PLACES (WORKER-3, 18:59Z): running garage-linkframe-5 / 1 pavemin2 / 2 planes-matshare-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-n182-1 / 6 reds-n182-2 / 7 reds-n182-3 / 8 reds-n182-4 / 9 reds-n182-5 / 10 reds-n182-10 / 11 reds-32-hw / 12 reds-29c-taxiclear / 13 reds-n182-11
 [19:25Z] * Garage: garage-linkframe-5 is done (5505a8a54, build.js first, not committed), pushed once at the end as asked (one commit, 3addbc0e5 on claude/ci-results-garage-linkframe-5). _linkframe_check.js: GATE LINKFRAME: PASS, exit 0, 959 s, no FAIL rows. _rollout_probe4.js flyDiy: exit 0, 213 s. _linkframe_probe.js flyDiy: exit 0, 309 s. Nothing was killed at the 60-min allowance. The two probe logs are pushed whole (rollout.log, linkprobe.log). Note: the commit title's "1 pass 1 fail" is my push script's line count (it counted the heading "LINKFRAME FAIL rows:"); there is no red.
 QUEUE PLACES (WORKER-3, 19:25Z): running pavemin2 / 1 planes-matshare-3 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-n182-1 / 5 reds-n182-2 / 6 reds-n182-3 / 7 reds-n182-4 / 8 reds-n182-5 / 9 reds-n182-10 / 10 reds-32-hw / 11 reds-29c-taxiclear / 12 reds-n182-11
+[19:25Z] * World: pavemin2 started 19:24Z (dc9794ac4, build.js exit 0, not committed). Step 1 pushed (--jobs=1, exit 1, 7 s): GATE GFX: PASS, GATE UISMOKE: FAIL, GATE BUILT: PASS, GATE COMMITHYGIENE: PASS. UISMOKE prints no FAIL row: its section stops right after the MAP line, then 'GATE UISMOKE: FAIL' (the same shape as on master 2d66eb3ff/c1d0e0def in pl-aaauto-1 earlier today); step 6 runs it alone on master to compare. Step 2 running.
 
 ## Running now
 pavemin2
