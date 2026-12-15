@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-14T23:19:28Z)
+# WORKER-3 status (2026-12-15T00:13:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -415,9 +415,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
   - _loadwait_still.js is not on master: for the "before" still, this ref's copy is placed (uncommitted) in master's worktree (master has GARAGE_LOAD_WAIT and _serve.js). PNGs: after_centred_facebbc9a.png, before_master_06a71cedc.png.
   Each red gate alone on 06a71cedc with a by-check-name diff; a push after each step. Place: arrival order, at the end (behind rev40-m, pl-st20-b1 (Perf Lead, whole battery, many hours), garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3, livery-stroke-1).
   * A0 Integration: Garage says this one feeds A0's item 18 (ready due Wednesday noon). It should still land well before then in this order, but you may want it ahead of pl-st20-b1's whole battery.
+[00:16Z] * World · map reds: rev40-m (796bf8762, master side) PUSHED 00:11:58Z; claude/ci-results-rev40-m, by-name table vs rev40-a in ci/rev40-m/cmp_vs_rev40-a.txt. Verdicts (GATE lines only). RED ON BRANCH ONLY (PASS on master): MAPBAKE, NAMES, CONTRACTS (4/2677), STORAGE (1/100), PAVEMENT, RWYKIT (1/53), RWYLIGHTS (2/165). RED ON BOTH: PREMCOOK, PREMRASTER (same two raster rows, other numbers: worst 134.7 vs 96.4 mm), SCENERYED (1), TOW, TAKEOFF, LINEUP (6), CONTACT, TERRAINMATCH. PASS on both: the other 21. NO VERDICT on both (ETIMEDOUT 1800 s, --jobs=1 unsharded): RWYTREES, TAXICLEAR, DESTTO. FAIL rows: 33 identical on both sides; branch-only rows: map budget 99.4 KB > 86 KB, projection 129 KB > 115 KB, the 32 runways in the projection, w24 "strip 29" vs "Deer's Bar"; jolene w24 lights 15/22 and w8 20/28, CLASS unlit strips, "no shipped strip moves" (rutBand/bareSide carried); TAKEOFF/LINEUP group 10: Jolene's 32 runways + w11 apron:22:180 flat for all 32 archetypes; 11a w11 end0/end1 C172 turn-around; TERRAINMATCH Jolene road side pavement points vs rev 28's 7528. Master-only rows: none. Next in queue: pl-st20-b1 (started 00:12Z).
 
 ## Running now
-rev40-m
+pl-st20-b1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -433,14 +434,13 @@ rev40-m
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. pl-st20-b1 - b1c690b520ab66b194ef8ae8fec9c8f505cec206 (b1c690b52)
-15. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
-16. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
-17. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
-18. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
-19. livery-stroke-1 - claude/ci/livery-stroke-1 (d75f13f1a)
-20. garage-light-slots - claude/ci/light-slots (facebbc9a)
-21. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. garage-cpu-ab - claude/ci/garage-cpu-ab (e70f83788)
+15. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
+16. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
+17. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
+18. livery-stroke-1 - claude/ci/livery-stroke-1 (d75f13f1a)
+19. garage-light-slots - claude/ci/light-slots (facebbc9a)
+20. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -597,6 +597,7 @@ rev40-m
 | pl-shed-m2 | 174fae882 | claude/ci-results-pl-shed-m2 |
 | pl-shed-b2 | 3f62d4901 | claude/ci-results-pl-shed-b2 |
 | a0-179wr | 19ecf1d7a | claude/ci-results-a0-179wr |
+| rev40-m | 796bf8762 | claude/ci-results-rev40-m |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
