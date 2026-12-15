@@ -767,6 +767,10 @@ const ENG_ITEMS = [
    { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) }],
   ['engNacLift', 'nacelle pylon height', 0, 1.0, 0.01,
    { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && +P.engNacOver > 0, dim: 'm' }],
+  // ENGUNITS E1m: the mount of an engine bolted to the wing itself - the tubes to the spar the frame hangs it on, or none
+  // drawn (WING-BARE, absent). An engine whose nacelle houses it keeps its plate: the nacelle's firewall
+  ['engSparMount', 'engine mount', 0, 1, 1, ['none drawn', 'tubes to the wing spar'],
+   { absent: 0, when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) && !(+P.engNacOver > 0) }],
   ['engRotate',  'rotation (pair)', 0, 2, 1,
    ['same hand', 'counter-rotating, tops inward', 'counter-rotating, tops outward'],
    { when: P => +P.engOn && [3, 5, 6].includes(Math.round(P.engMount)) }],
@@ -810,6 +814,10 @@ const ENG_ITEMS = [
    { when: P => +P.engOn && ([2, 7].includes(Math.round(P.engMount)) || (+P.engNacOver > 0 && +P.engNacLift > 0.02)) }],
   ['engPylonFair', 'pylon', 0, 3, 1, ['bars + cables', 'fairing', 'wing-section fairing', 'blended fairing'],
    { when: P => +P.engOn && ([2, 7].includes(Math.round(P.engMount)) || (+P.engNacOver > 0 && +P.engNacLift > 0.02)) }],
+  // ENGUNITS E1m (the user: "every pylon either simple tubes or the aerodynamic fairing"): the single blade and the rear
+  // fuselage's stubs as bare tubes. The V legs have theirs above (bars + cables); absent = the fairing, as ever
+  ['engPylonTube', 'pylon drawn as', 0, 1, 1, ['an aerodynamic fairing', 'simple tubes'],
+   { absent: 0, when: P => +P.engOn && pylonTubeable(P) }],
   // G250: the label says what the row is — the THRUST LINE. It moves the
   // engine vertically, so the CG line in the room does not move (the user
   // read "the engine stand barely moves the CG" off exactly this slider);
@@ -888,6 +896,15 @@ const ENG_SEC = {
 //                2  a WING-SECTION fairing (a symmetric 18 % aerofoil, chord fore / aft), the cables hidden.
 // The fairing tapers from the feet's spread to the plate's width; cage metres, the layer's own frame.
 const PYLON_R = 0.021, PYLON_RAIL = 0.016, PYLON_CABLE = 0.0022;
+// ENGUNITS E1m: what the last placement drew as engine mounts (CAGE_ENG.mounts, GATE MOUNTMATCH): { unit, role, a, b }, the
+// layer's own metres; `b` is the airframe's end of a leg or a brace
+let MOUNTS = [], MOUNT_UNIT = 0;
+const mountMember = (role, a, b) => { MOUNTS.push({ unit: MOUNT_UNIT, role, a: a.slice(), b: b.slice() }); };
+// the pylons that can be drawn either way: one blade (over the wing, or under a lifted nacelle), the rear fuselage's stubs
+function pylonTubeable(P) {
+  const m = Math.round(+P.engMount || 0), ov = Math.round(+P.engNacOver || 0), blade = Math.round(+P.engPylonForm || 0) === 1;
+  return ([2, 7].includes(m) && blade) || ([3, 5, 6].includes(m) && (ov === 2 || (ov === 1 && blade && +P.engNacLift > 0.02)));
+}
 // HULL-B16: THE BLENDED FAIRING (engPylonFair 3, the user: "you keep that one because it's great, but another option
 // would be ... an aero-fitted one ... the nuclear power plant chimney shape ... a flat surface at the bottom and a flat
 // surface at the top ... wider at the base"): the fin section held up the height, and a FILLET at each end - a quarter
@@ -1153,7 +1170,8 @@ function pylonHug(bag, jbag, C, o) {
 // - the V legs' mount (engPylonForm 0) or ONE blade (1, drawPylonBlade). `C` the caster (pylonCaster), null = the old
 // flat ends at the feet and the plate
 function drawPylonMount(group, f, P, GK, aft, C) {
-  if (Math.round(+P.engPylonForm || 0) === 1) return drawPylonBlade(group, f, P, GK, aft, C);
+  if (Math.round(+P.engPylonForm || 0) === 1)
+    return +P.engPylonTube > 0 ? drawPylonTubes(group, f, P, GK, aft, C) : drawPylonBlade(group, f, P, GK, aft, C);
   const style = Math.max(0, Math.min(3, Math.round(+P.engPylonFair || 0)));
   const ch = f.chord || 1.4, Lp = Math.max(0.30, 0.42 * ch), ox = f.x || 0;
   // the plate stands UNDER the engine: a pusher's block hangs aft of its face, a tractor's forward of it
@@ -1173,7 +1191,7 @@ function drawPylonMount(group, f, P, GK, aft, C) {
   if (style === 0) {
     GK.tube(bars, top.fL, top.fR, PYLON_RAIL, 10); GK.tube(bars, top.rL, top.rR, PYLON_RAIL, 10);
     GK.tube(bars, top.fL, top.rL, PYLON_RAIL, 10); GK.tube(bars, top.fR, top.rR, PYLON_RAIL, 10);
-    for (const k of ['fL', 'fR', 'rL', 'rR']) GK.tube(bars, top[k], foot[k], PYLON_R, 12);
+    for (const k of ['fL', 'fR', 'rL', 'rR']) { GK.tube(bars, top[k], foot[k], PYLON_R, 12); mountMember('leg', top[k], foot[k]); }
     const mb = bars.mesh(group, matOf('emMount')); if (mb) mb.name = 'engPylon';
     // the bracing cables between the pillars: each side's plane, the front and the rear pairs
     for (const [a, b] of [[top.fL, foot.rL], [top.rL, foot.fL], [top.fR, foot.rR], [top.rR, foot.fR],
@@ -1246,6 +1264,38 @@ function pylonMeshes(group, fair, jb, blendTop) {
   // engine mount on rubber - its joints are the fairing's own skin, not the black puck band
   const j = jb.mesh(group, blendTop && m ? m.material : matOf('emPuck'));
   if (j) j.name = blendTop ? 'engPylon' : 'engPylonJoint';
+}
+// ENGUNITS E1m: THE SINGLE PILLAR AS BARE TUBES - the frame's own members (61_gen_frame, pylonForm 'blade': a narrow root
+// fitting, 0.06 a side, at the front and the rear station; each side's end of the plate tied to all four): four legs, an X in
+// each side's plane, the rails and the root's own frame. Each foot drops onto what stands under it (the caster's rays)
+const PYLON_ROOT = 0.06;                        // 61_gen_frame BLADE_ROOT
+function drawPylonTubes(group, f, P, GK, aft, C) {
+  const ch = f.chord || 1.4, Lp = Math.max(0.30, 0.42 * ch), ox = f.x || 0, xt = 0.06, ft = f.foot;
+  const y0 = f.yc - f.halfH, zc = f.z + (aft ? -1 : 1) * (Lp / 2 - 0.05) + (+f.pylonFwd || 0), zF = zc + Lp / 2, zR = zc - Lp / 2;
+  const yF = ft.yF != null ? ft.yF : ft.y, yR = ft.yR != null ? ft.yR : ft.y;
+  if (y0 < Math.max(ft.y, yF, yR) + 0.03) return;                             // (HULL-B79: in the wing, no pylon)
+  const bag = GK.Bag(), tube = (role, a, b, r) => { GK.tube(bag, a, b, r, 10); mountMember(role, a, b); };
+  const down = (x, z, y) => { const h = C && C.cast([x, y0, z], [0, -1, 0], ['body', 'wing'], 3); return h ? y0 - h.t - 0.005 : y - 0.005; };
+  const S = [-1, 1].map(s => ({ tF: [ox + s * xt, y0, zF], tR: [ox + s * xt, y0, zR],
+    fF: [ox + s * PYLON_ROOT, down(ox + s * PYLON_ROOT, ft.zF, yF), ft.zF], fR: [ox + s * PYLON_ROOT, down(ox + s * PYLON_ROOT, ft.zR, yR), ft.zR] }));
+  for (const q of S) {
+    tube('leg', q.tF, q.fF, PYLON_R); tube('leg', q.tR, q.fR, PYLON_R);
+    tube('brace', q.tF, q.fR, 0.7 * PYLON_R); tube('brace', q.tR, q.fF, 0.7 * PYLON_R);
+    tube('rail', q.tF, q.tR, PYLON_RAIL); tube('rail', q.fF, q.fR, PYLON_RAIL);
+  }
+  for (const k of ['tF', 'tR', 'fF', 'fR']) tube('rail', S[0][k], S[1][k], PYLON_RAIL);
+  const m = bag.mesh(group, matOf('emMount')); if (m) m.name = 'engPylon';
+}
+// ...and a rear-fuselage nacelle's stub: the mount plate's four corners to the body's side, high and low at two stations
+function drawStubTubes(group, f, GK) {
+  const sd = Math.sign(f.x || 1), w = 0.6 * f.halfW, h = 0.55 * f.halfH, z = f.z, F = f.side.feet.map(p => [sd * p[0], p[1], p[2]]);
+  const iT = [f.x - sd * w, f.yc + h, z], iB = [f.x - sd * w, f.yc - h, z], oT = [f.x + sd * w, f.yc + h, z], oB = [f.x + sd * w, f.yc - h, z];
+  const bag = GK.Bag(), tube = (role, a, b, r) => { GK.tube(bag, a, b, r, 10); mountMember(role, a, b); };
+  tube('leg', iT, F[0], PYLON_R); tube('leg', iB, F[1], PYLON_R);             // square to the body at the plate's station
+  tube('leg', oT, F[2], PYLON_R); tube('leg', oB, F[3], PYLON_R);             // ...aft and in: what holds the thrust
+  tube('brace', iT, F[1], 0.7 * PYLON_R); tube('brace', iT, F[2], 0.7 * PYLON_R); tube('brace', iB, F[3], 0.7 * PYLON_R);
+  for (const [a, b] of [[iT, iB], [oT, oB], [iT, oT], [iB, oB]]) tube('rail', a, b, PYLON_RAIL);
+  const m = bag.mesh(group, matOf('emMount')); if (m) m.name = 'engPylon';
 }
 // HULL-B14: THE SINGLE BLADE - one symmetric wing-section post on the mount's centreline, 12 % thick
 // (HULL-B38: a vertical prism under the plate - its chord the mean of the feet's spread and the plate's - hugging what
@@ -1605,7 +1655,7 @@ function engPlace(ctx, prev) {
   battDispose(); BATT_REC = null;   // WS-252: the last build's battery, wherever it stood
   // OPEN-ORDER (10 Dec): AND THE LAST BUILD'S ENGINE. A build with the engine off returned below with it still standing: the LS4 was
   // refused for the Super Petrel's propeller, and after the Cub it flew with the Cub's engine place in its spec (+2.2 kg, CG 12 mm forward)
-  window.CAGE_ENG = null; window.CAGE_COOL_HEADS = null;
+  window.CAGE_ENG = null; window.CAGE_COOL_HEADS = null; MOUNTS = [];
   if (!P.engOn) return null;
 
   const FS = (CG2 && CG2.CAGE_UNIT || 1) * (P.planeScale || 1);
@@ -1781,6 +1831,20 @@ function engPlace(ctx, prev) {
   // WING-BARE: a nacelle on the wing itself (not a pod housing the engine, not a pylon) - drawn without the bench mount
   const wingBare = u => !!(u && u.kind === 'nacelle' && u.face && !u.face.over && !u.face.podSized);
   let MBare = null;
+  // ENGUNITS E1m: THE WING ENGINE ON ITS SPAR (the parked spar anchor, flydiy-notes/PARKED-WING-SPAR-ANCHOR-2026-12-01.md; its
+  // blocker went with G2880 - the engine is placed again over the wing this build publishes): the bench's own truss, its
+  // four airframe ends the spar's fittings (_cage_cowl.js sparFittings) instead of a plate's corners, turned into the
+  // unit's frame. null when a fitting is not behind the engine (a block slid back over the spar): nothing drawn, as before
+  const sparMesh = u => {
+    const f = u.face, t = (+P.engTilt || 0) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), q = u.aft ? -1 : 1;
+    const o = [(f.x || 0) + q * ax.x, f.yc + ax.y + (P.engY || 0), f.z - q * zFw];
+    const L = f.spar.map(p => { const x = p[0] - o[0], y = p[1] - o[1], z = p[2] - o[2]; return [q * x, c * y + s * z, q * (c * z - s * y)]; });
+    if (L.some(p => p[2] > R.place.zAft - 0.04)) return null;
+    const top = L.slice().sort((a, b) => b[1] - a[1]), pts = [top.slice(0, 2), top.slice(2)].map(r => r.sort((a, b) => a[0] - b[0])).flat();
+    let m; try { m = EM.engMeshBuild(Object.assign({}, spec, { fwOn: 0, fwShape: undefined, mount: 1, mountPts: pts })); } catch (e) { return null; }
+    for (const p of f.spar) mountMember('leg', [o[0], o[1], f.z], p);
+    return m;
+  };
   units.forEach((u, k) => {
     const f = u.face, sfx = k ? '#' + k : '';
     const ug = new THREE.Group();
@@ -1795,7 +1859,10 @@ function engPlace(ctx, prev) {
     // a unit whose face is synthetic when the first unit's is not draws
     // its own mount plate, sized to its face
     let MU = M;
-    if (wingBare(u)) {
+    MOUNT_UNIT = k;
+    const onSpar = wingBare(u) && f.spar ? sparMesh(u) : null;
+    if (onSpar) MU = onSpar;
+    else if (wingBare(u)) {
       // WING-BARE (the user 1 Dec, the Lazair: "2 plates meaning nothing, and struts meaning nothing either" - "park the
       // mount. Just remove the visuals for now"): an engine bolted on the wing itself draws NO bench mount - no plate, no
       // mount tubes, no braces, and so nothing on the plate's plane (battery, ECU, services: G32's fwPlane). DRAWING
@@ -1864,6 +1931,7 @@ function engPlace(ctx, prev) {
         const sg = Math.sign(p[0]);
         GK.tube(bag, p, [0.25 * sg * xt, yF + (p[1] > yP ? 0.22 : -0.22), zL], PYLON_R, 10);
         GK.tube(bag, p, [0.25 * sg * xt, yF, zM], 0.8 * PYLON_R, 10);
+        if (!+P.cowlOn) { mountMember('leg', p, [0.25 * sg * xt, yF + (p[1] > yP ? 0.22 : -0.22), zL]); mountMember('brace', p, [0.25 * sg * xt, yF, zM]); }
       }
       GK.tube(bag, plate[0], plate[1], PYLON_RAIL, 8); GK.tube(bag, plate[2], plate[3], PYLON_RAIL, 8);
       GK.tube(bag, plate[0], plate[2], PYLON_RAIL, 8); GK.tube(bag, plate[1], plate[3], PYLON_RAIL, 8);
@@ -1887,7 +1955,8 @@ function engPlace(ctx, prev) {
     // HULL-B30: A NACELLE ON THE REAR FUSELAGE stands on a STUB PYLON - a short wing-section blade from the fuselage's
     // side (its root flared into the skin, 18 % thick) to the nacelle's inboard flank (16 %, a small fillet), its chord
     // the nacelle's mount station over 0.85 m; the frame's stub truss (61_gen_frame pylonAt 'body') inside it
-    if (u.kind === 'nacelle' && f.side && window.GEAR_KIT) {
+    if (u.kind === 'nacelle' && f.side && f.side.feet && window.GEAR_KIT) drawStubTubes(group, f, window.GEAR_KIT);
+    else if (u.kind === 'nacelle' && f.side && window.GEAR_KIT) {
       const GK = window.GEAR_KIT, bag = GK.Bag(), sd = Math.sign(f.x || 1);
       const x0 = sd * (f.side.x - 0.04), x1 = (f.x || 0) - sd * 0.6 * f.halfW, y0 = f.side.y, y1 = f.yc;
       const C0 = 0.95, C1 = 0.75, NR = 10, NS = 24, path = [], rows = [];
@@ -2081,7 +2150,7 @@ function engPlace(ctx, prev) {
                       propFitCheck,                                // G477: the disc's clearance, per unit (the join calls it)
                       get propFit() { return unitOut.map(u => u.propFit); },
                       mount: ['nose', 'pusher', 'wingTop', 'wing'][mountK] || 'nose',
-                      units: unitOut,
+                      units: unitOut, mounts: MOUNTS,             // ENGUNITS E1m: the mount members as drawn
                       spec, quads: M.stats && M.stats.quads };
   if (stat) {
     const head = R.arch === 'electric'

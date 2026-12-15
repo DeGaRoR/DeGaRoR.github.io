@@ -573,6 +573,34 @@ const podPlate = (P, face) => {
   // FIREWALL, cut to the pod's own section 6 mm inside its skin (_cage_eng.js podOutline -> _eng_mesh.js fwShape).
   return (w > 0 && h > 0) ? Object.assign(face, { halfW: w, halfH: h, podSized: true }) : face;
 };
+// ENGUNITS E1m: WHERE A MOUNT TOUCHES THE STRUCTURE (the study's rule: the frame says what holds the engine, the drawing draws
+// that). Both are read only when their row asks for tubes, so a face without it is the face it was.
+// sparFittings: a wing engine's four bolts on the spar the frame hangs it on - the front one, a pusher's the rear one - at its
+// station, inside the drawn skins (0.62 of the half depth, 0.11 m either side: the cutaway's own fittings, wing_struct.js)
+function sparFittings(W, x, aft) {
+  const le = W.leAt && W.leAt(x), te = W.teAt && W.teAt(x), pt = W.def && W.def.parts;
+  if (!le || !te || !W.overAt || !W.underAt) return null;
+  const sf = aft ? (pt && pt.sparRear != null ? pt.sparRear : 0.65) : (pt && pt.sparFront != null ? pt.sparFront : 0.15);
+  const z = le.z - sf * (le.z - te.z) + (aft ? -0.012 : 0.012), out = [];
+  for (const k of [0.62, -0.62]) for (const dx of [-0.11, 0.11]) {
+    const o = W.overAt(x + dx, z), u = W.underAt(x + dx, z);
+    if (!o || !u) return null;
+    out.push([x + dx, 0.5 * (o.y + u.y) + k * 0.5 * (o.y - u.y), z]);
+  }
+  return out;
+}
+// stubFeet: a rear-fuselage nacelle's four feet on the body's side, high and low, at two stations (the frame's stub truss
+// runs to the side corners of the two rings either side of the engine)
+function stubFeet(AF, P, z) {
+  if (!(+P.engPylonTube > 0)) return null;
+  const feet = [];
+  for (const dz of [0.02, -0.48]) for (const a of [0.72, 0.36]) {
+    const zc = Math.min(AF.z1 - 1e-3, Math.max(AF.z0 + 1e-3, z + dz)), s = AF.surf(zc, a * Math.PI);
+    if (!s || !isFinite(s[0]) || !isFinite(s[1])) return null;
+    feet.push([Math.abs(s[0]), s[1], zc]);
+  }
+  return { feet };
+}
 // ENGUNITS E0: engineFaces runs through the engine UNIT LIST (_cage_parts.js engUnitsOf, loaded before this layer:
 // the tree and the drawing read one list) - the same faces in the same order as the old switch on engMount.
 function engineFaces(mesh, FS, P) {
@@ -765,7 +793,7 @@ function mountFaces(mesh, FS, P) {
         // (the hub one blade radius + 0.10 off the side: the disc clears the body - a 0.30 stub put a 912's blade through it)
         const xN = s * (xS + Math.max(0.30 + wN, 0.5 * (+P.cw_propD || 1.7) + 0.10));
         out.push({ face: { z, yc, x: xN, halfW: wN, halfH: hN, uv: null, waist: 0, synthetic: 1, chord: 0.9, over: true,
-                           side: { x: xS, y: Math.min(yc, side[1] + 0.5 * (top[1] - side[1])), z: z - 0.25 } },
+                           side: Object.assign({ x: xS, y: Math.min(yc, side[1] + 0.5 * (top[1] - side[1])), z: z - 0.25 }, stubFeet(AF, P, z)) },
                    aft, kind: 'nacelle' });
       }
       return out;
@@ -796,6 +824,8 @@ function mountFaces(mesh, FS, P) {
                      uv: null, waist: 0, synthetic: 1 };
       const gf = aft ? null : nacGearFit(mesh, FS, P, W, face);
       if (gf) Object.assign(face, { yc: face.yc + gf.dy, halfW: gf.halfW, halfH: gf.halfH, gearFit: gf });
+      const sp = +P.engSparMount > 0 ? sparFittings(W, s * x, aft) : null;
+      if (sp) face.spar = sp;
       // PROPER-COWLS: a pod's own size, unless the nacelle is fitted round its gear (HULL's gearFit wins)
       out.push({ face: gf ? face : podPlate(P, face), aft, kind: 'nacelle' });
     }
