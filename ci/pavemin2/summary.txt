@@ -37,6 +37,8 @@ MICRO's row 'Jolene as shipped is bumpy at the user's marks' is expected red on 
 == STEP 6 (master 2d66eb3ff):
   step 6 master 2d66eb3ff, FRAMECOST: cd flyDiy && node tools/run_gates.js --only=FRAMECOST --jobs=1 (20:44:10)
   2d66eb3ff GATE FRAMECOST: FAIL (16)
+  step 6 master 2d66eb3ff, UISMOKE alone: cd flyDiy && node tools/run_gates.js --only=UISMOKE --jobs=1 (20:48:50)
+  2d66eb3ff GATE UISMOKE: FAIL
 
 cuts and exits:
   s1.log:35:##### step 1 (dc9794ac4) exit 1 (19:25:30)
@@ -45,10 +47,13 @@ cuts and exits:
   s4.log:97:##### step 4 (dc9794ac4) exit 0 (20:38:27)
   s5.log:438:##### step 5 (dc9794ac4) exit 1 (20:43:09)
   m_FRAMECOST.log:438:##### step 6 master 2d66eb3ff, FRAMECOST exit 1 (20:48:46)
+  m_UISMOKE.log:20:##### step 6 master 2d66eb3ff, UISMOKE alone exit 1 (20:48:53)
 
 == red gates, FAIL rows by name, branch against master (same both / branch-only / master-only):
 --- UISMOKE (step 1)
- branch rows (master not run yet):
+ same (both):
+ branch-only:
+ master-only:
 --- MICRO (step 2)
  branch rows (master not run yet):
    FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.2, w11:0.45, w12:0.49, w13:0.39, w15:0.25, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w2:0.4, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w3, w4, w5, w6, w7, w8, w9, xw_rough published; the mine strip and the rest flat
@@ -113,6 +118,7 @@ FAIL Jolene as shipped is bumpy at the user's marks (16 Nov) only: mn_strip:0.4,
   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- UISMOKE
 
 == each red gate's whole section, branch (some gates print rows without the word FAIL):
 --- UISMOKE
