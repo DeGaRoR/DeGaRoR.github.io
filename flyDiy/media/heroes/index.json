@@ -1,7 +1,7 @@
 {
  "what": "flydiy-heroes",
  "v": 1,
- "baked": "2026-12-09",
+ "baked": "2026-12-15",
  "view": "hero:38/-12/35/0.84/1000x800",
  "heroes": {
   "arch:c172": "arch_c172.webp",
@@ -92,6 +92,15 @@
   "list:97": "cand_ls4_2026-11.webp",
   "list:9": "cand_stearman_2026-10.webp",
   "list:113": "list_113.webp",
-  "design:c172stol": "list_113.webp"
+  "design:c172stol": "list_113.webp",
+  "list:114": "list_114.webp",
+  "list:115": "list_115.webp",
+  "list:116": "list_116.webp",
+  "list:117": "list_117.webp",
+  "list:118": "list_118.webp",
+  "list:119": "list_119.webp",
+  "list:120": "list_120.webp",
+  "list:121": "list_121.webp",
+  "list:122": "list_122.webp"
  }
 }
