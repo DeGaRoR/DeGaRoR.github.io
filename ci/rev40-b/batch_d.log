@@ -1,0 +1,1 @@
+===== 2026-12-15T16:30:12Z START batch d: node tools/run_gates.js --only=DRIVE-TRIP,TOW,TRAILER,VEHICLE,CARS,LINEUP,TAKEOFF --no-build --verbose --jobs=1
