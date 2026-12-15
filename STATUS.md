@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T07:26:02Z)
+# WORKER-3 status (2026-12-15T07:39:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -437,6 +437,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [06:48Z] * World: tcap2 PART 1 pushed 06:48Z (987672bcd, --only= list, --jobs=2). PASS (12): SWAY, WORLDRENDER, TREES, GFX, WORLDRAIL, FADES, COMMITHYGIENE, PREMISES, COVERBOOT, ROCKMAP, NOCONES, BUILT. FAIL: TREEHIT, one row: 'the page's own fill trunk: flown at it (4 m AGL, 30 m/s): 481 beam contacts, 1.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched'. FRAMECOST FAIL (18): the same 18 rows master has shown all day (garage boot rows + taxi tris.main 22234930 / 22360094); part 3 compares it by name with c1d0e0def. No cuts. Part 2 (RWYTREES 4 shards) running.
 [07:19Z] * World: tcap2 PART 2 pushed 07:19Z: RWYTREES's 4 shards (spawned directly, two at a time, 3600 s cap) ALL PASS, exit 0: shard 0 (core + pages) in 31 min (06:48-07:19Z), shards 1-3 in 8-14 min each; each prints 'SHARD i/4: 1 of 4 heavy jobs'. So RWYTREES on 987672bcd = PASS (every shard passed; none was cut). Part 3 (master c1d0e0def, FRAMECOST,GFX) running.
 [07:26Z] * World: tcap2 PUSHED 07:25:39Z (claude/ci-results-tcap2). PART 3 master c1d0e0def: GFX PASS, FRAMECOST FAIL (18). FRAMECOST on 987672bcd vs master: the same 18 rows by name AND value (taxi tris.main 22234930 / 22360094 both sides), so none of FRAMECOST's red is the branch's. GFX PASS both. WHOLE JOB on 987672bcd: 13 PASS of part 1's 14 + RWYTREES PASS (4/4 shards); the only branch red not shared with master in what ran: TREEHIT (1 row, the fill trunk flown at 4 m AGL: 481 beam contacts, 1.2 m/s lost) - TREEHIT was not asked on master, so I cannot say whether master has it. No cuts. Queue: fwide1 started 07:25:43Z.
+[07:39Z] * World: treehit-m1 QUEUED (c1d0e0def, your command exactly, one run; out claude/ci-results-treehit-m1). Arrival order: behind fwide1 (running, at part 3) and pilot-t42c-bB (up to 150 min); it moves next only if A0 says so here. summary.txt: GATE line, every FAIL row, section 5 whole (the census + 'the page's fill trunk nearest the stand'), with tcap2's branch section 5 beside it for comparison.
 
 ## Running now
 fwide1
@@ -456,7 +457,8 @@ fwide1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. pilot-t42c-bB - claude/taxi4-2b-wip (c81cd7015)
-15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. treehit-m1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
