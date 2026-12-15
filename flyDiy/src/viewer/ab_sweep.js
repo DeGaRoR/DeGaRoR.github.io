@@ -159,7 +159,14 @@
     const hide = re => { let hid = []; return [() => { const S = sceneOf(), M = new Set(); hid = []; S.traverse(o => { if (o.isMesh && !(o.userData && o.userData.censusOwner)) for (const m of [].concat(o.material)) if (m && m.visible) M.add(m); });
       for (const m of M) if (re.test([].concat((m.userData && m.userData.progOwner) || '')[0])) { m.visible = false; hid.push(m); } ev('hidden', String(re), { materials: hid.length }); }, () => { for (const m of hid) m.visible = true; hid = []; }]; };
     const both = (q, r) => [async () => { await q[0](); return r[0](); }, async () => { await q[1](); return r[1](); }], aa8 = rowPair('aa', 'msaa');
-    const T = SET === 'grass'
+    // &abset=js (A0 15 Dec): the three cuts of the render call's JavaScript, each alone, then together, bases between; the page is opened with
+    // the switches on (?mwfix=1&unicache=1&progsort=1) so their hooks are in, and each arm sets all three
+    const JSW = [['mwfix', W.WALK_SKIP], ['unicache', W.UNI_CACHE], ['progsort', W.PROG_SORT]].filter(q => q[1] && typeof q[1].set === 'function');
+    const js = (...on) => [() => { for (const [n, o] of JSW) o.set(on.includes(n)); }, () => {}], all = JSW.map(q => q[0]);
+    if (SET === 'js') ev('switches', all.join(' ') || 'none');
+    const T = SET === 'js'
+      ? [['base', ...js()], ...all.map(n => [n, ...js(n)]), ['all', ...js(...all)], ['base 2', ...js()], ['all 2', ...js(...all)], ...all.slice().reverse().map(n => [n + ' 2', ...js(n)]), ['base 3', ...js()]]
+      : SET === 'grass'
       ? [['base 8x', ...aa8], ['field off, 8x', ...both(grass, rowPair('aa', 'msaa'))], ['4x', ...rowPair('aa', 'msaa4')], ['field off, 4x', ...both(grass, rowPair('aa', 'msaa4'))], ['field off, 4x 2', ...both(grass, rowPair('aa', 'msaa4'))], ['4x 2', ...rowPair('aa', 'msaa4')], ['field off, 8x 2', ...both(grass, rowPair('aa', 'msaa'))], ['base 8x 2', ...aa8]]
       : [['base'], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'],
         ['clouds off', ...rowPair('clouds', 'off')], ['ground plain', ...rowPair('ground', 'plain')], ['post off', ...rowsPair({ bloom: 'off', look: 'off', lens: 'off', rays: 'off', eye: 'off', glare: 'off' })], ['base 3'],

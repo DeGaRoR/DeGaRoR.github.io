@@ -32,8 +32,24 @@ function glWrap(gl) {
 }
 function glMode(mode) { for (const G of glSets) for (const n of G.hot) {
   if (mode === 'rec') delete G.o[n];
+  else if (mode === 'uni' && /^uniform/.test(n)) G.o[n] = function (loc, a, b, c, d) { if (!loc) return; const mtx = /^uniformMatrix/.test(n), v = mtx ? b : a, arr = v !== null && typeof v === 'object', now = arr ? Array.from(v) : [a, b, c, d], U = G.uni || (G.uni = { last: new Map(), by: {} });
+    const k = (loc.name || '?').replace(/\[0\]$/, '[]'), e = U.by[k] || (U.by[k] = { n: 0, same: 0, fl: 0, f: n }), was = U.last.get(loc); e.n++; e.fl += arr ? now.length : 1; let eq = !!was && was.length === now.length; for (let i = 0; eq && i < now.length; i++) if (was[i] !== now[i]) eq = false; if (eq) e.same++; U.last.set(loc, now); };
   else if (mode === 'count') G.o[n] = function () { G.calls++; G.by[n] = (G.by[n] || 0) + 1; };
   else G.o[n] = function () {}; } }
+
+// THE ARRAYS CACHED (the ceiling of "send an array only when it changed"): three keeps the last value of a single uniform and compares;
+// an ARRAY uniform (PureArrayUniform) goes out at every material change. Here each array of every program gets the same compare
+function arrayCache(R, on) {
+  let n = 0; const FL = { 5126: 1, 35664: 2, 35665: 3, 35666: 4, 35674: 4, 35675: 9, 35676: 16 };
+  const walk = u => { if (u.seq) { u.seq.forEach(walk); return; } const w = FL[u.type]; if (!w || !(u.size > 1) || !u.setValue) return; n++;
+    if (!on) { if (u.__sv) { u.setValue = u.__sv; u.__sv = null; } return; } if (u.__sv) return; const sv = u.__sv = u.setValue, c = new Float32Array(u.size * w).fill(NaN);
+    u.setValue = function (gl, v, t) { let eq = true, k = 0; const m = Math.min(v.length, c.length);
+      if (typeof v[0] === 'number') { for (let i = 0; i < m; i++) { const f = Math.fround(v[i]); if (c[i] !== f) { c[i] = f; eq = false; } } }
+      else for (let i = 0; i < v.length && k < c.length; i++) { const q = v[i]; if (!q) continue; if (w >= 9 || q.elements) { const e = q.elements; for (let j = 0; j < w; j++, k++) { const f = Math.fround(e[j]); if (c[k] !== f) { c[k] = f; eq = false; } } }
+        else { const a = q.isColor ? q.r : q.x, b = q.isColor ? q.g : q.y, d = q.isColor ? q.b : q.z; let f = Math.fround(a); if (c[k] !== f) { c[k] = f; eq = false; } k++; f = Math.fround(b); if (c[k] !== f) { c[k] = f; eq = false; } k++;
+          if (w > 2) { f = Math.fround(d); if (c[k] !== f) { c[k] = f; eq = false; } k++; } if (w > 3) { f = Math.fround(q.w); if (c[k] !== f) { c[k] = f; eq = false; } k++; } } }
+      if (!eq) sv.call(this, gl, v, t); }; };
+  for (const P of R.info.programs) walk(P.getUniforms()); return n; }
 
 function readProfile(prof, frames) {
   const by = new Map(prof.nodes.map(n => [n.id, n])), par = new Map(); for (const n of prof.nodes) for (const c of n.children || []) par.set(c, n.id);
@@ -114,6 +130,11 @@ function visits(S) { const V = {}, A = {}, has = Object.prototype.hasOwnProperty
       console.log('  DRAWS BY FAMILY (a frame): ms | draws | us a draw | GL calls a draw | material changes | program changes');
       for (const [k, e] of Object.entries(T).sort((x, y) => y[1].ms - x[1].ms).slice(0, 22)) console.log('    ' + r2(e.ms / 120).toFixed(2).padStart(6) + ' ' + String(r2(e.n / 120)).padStart(7) + ' ' + r2(e.ms * 1000 / e.n).toFixed(1).padStart(6) + ' ' + r2(F[k] ? F[k].gl / F[k].n : 0).toFixed(1).padStart(6) + ' ' + String(r2(e.mat / 120)).padStart(7) + ' ' + String(r2(e.prog / 120)).padStart(7) + '  ' + k);
       const by = {}; for (const G of glSets) for (const k in G.by) by[k] = (by[k] || 0) + G.by[k]; console.log('  GL CALLS BY METHOD (a frame): ' + Object.entries(by).sort((x, y) => y[1] - x[1]).slice(0, 18).map(([k, v]) => k + ' ' + Math.round(v / 40)).join(', ')); glMode('off'); }
+    { const a = []; let n = 0; const cnt = async () => { glMode('count'); await frames(3); for (const G of glSets) G.calls = 0; await frames(10); const c = Math.round(glSets.reduce((q, G) => q + G.calls, 0) / 10); glMode('off'); return c; };
+      for (const on of [0, 1, 1, 0]) { n = arrayCache(R, on); await frames(20); const r = await frames(N); a.push((on ? 'cached ' : 'as three ') + r.total + ' ms, ' + await cnt() + ' GL calls'); } console.log('  THE ARRAY UNIFORMS (' + n + ' in ' + R.info.programs.length + ' programs) sent only when changed: ' + a.join(' | ')); }
+    { for (const G of glSets) G.uni = null; glMode('uni'); await frames(10); for (const G of glSets) if (G.uni) G.uni.by = {}; await frames(20); const by = {}; for (const G of glSets) if (G.uni) for (const k in G.uni.by) { const e = G.uni.by[k], t = by[k] || (by[k] = { n: 0, same: 0, fl: 0, f: e.f }); t.n += e.n; t.same += e.same; t.fl += e.fl; }
+      const L = Object.entries(by), S2 = q => Math.round(L.reduce((a, [, e]) => a + e[q], 0) / 20); console.log('  UNIFORMS SENT (a frame): ' + S2('n') + ', the same as that program already held ' + S2('same') + ' | by name: calls, same, floats a call, how');
+      for (const [k, e] of L.sort((x, y) => y[1].same - x[1].same).slice(0, 40)) console.log('    ' + String(r2(e.n / 20)).padStart(8) + String(r2(e.same / 20)).padStart(8) + String(r2(e.fl / e.n)).padStart(7) + '  ' + e.f.padEnd(17) + k); glMode('off'); }
     await post('Profiler.start'); await frames(N); const pr = (await post('Profiler.stop')).profile, rd = readProfile(pr, N); glMode('rec');
     const sum = Object.values(G).reduce((a, g) => { for (const k in g) a[k] = (a[k] || 0) + g[k]; return a; }, {});
     log('VIEW ' + PRESET + ' ' + name + ': render ' + base.total + ' / ' + base2.total + ' ms a frame (the scene ' + base.scene + ' / ' + base2.scene + '; ' + base.renders + ' renders), matrix walk off ' + off.total + ' (scene ' + off.scene + '); GL calls ' + calls + '; objects ' + JSON.stringify(sum));

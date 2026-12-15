@@ -399,6 +399,7 @@ const MANIFEST = {
     ['src/viewer', 'house_tarr.js'],
     // THE NEAR RING (G3416, CITY-B): the list the town's per-frame walks visit (render_premises, scenery_life, townkit.js)
     ['src/viewer', 'town_ring.js'],
+    ['src/viewer', 'uniform_cache.js'],   // ?unicache=1 (PERF-LEAD 15 Dec): an array uniform goes to the card only when it changed
     ['src/viewer', 'walk_skip.js'],   // ?mwfix=1 (PERF-LEAD 15 Dec): the standing scenery out of three's matrix walk
     ['src/viewer', 'render_premises.js'],
   ].filter(([d, f]) => fs.existsSync(path.join(ROOT, d, f))),

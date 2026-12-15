@@ -841,6 +841,8 @@ const GATES = [
   // pages (the skip, the old every-frame pose) hold bit-identical skins when it is shown for a call and on the stand after
   // the roll-out; the idle garage uploads no more skin than before
   { id: 'MIRMASK', file: '_mirmask_check.js', tier: 'full', weight: 2, wall: 600 },   // MIR-MASK (PERF-LEAD 15 Dec): the mask judged by the draws of the real page's own capture (node page)
+  { id: 'UNICACHE', file: '_unicache_check.js', tier: 'full', weight: 2, wall: 900 },   // ?unicache=1 (PERF-LEAD 15 Dec): an array uniform only when it changed; every program holds what three would have sent (node page)
+  { id: 'HULLWALK', file: '_hullwalk_check.js', tier: 'full', weight: 2, wall: 600 },   // ?hullwalk=1 (PERF-LEAD 15 Dec): the aeroplane's own reflection draws the same without the whole scene's matrix walk (node page)
   { id: 'WALKSKIP', file: '_walkskip_check.js', tier: 'full', weight: 2, wall: 900 },   // ?mwfix=1 (PERF-LEAD 15 Dec): the standing scenery out of the matrix walk; doors, trams, LOD swaps, late parts, a broken plane as before (node page)
   { id: 'POSEHIDDEN', file: '_posehidden_check.js', tier: 'full', wall: 300 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 5.6 min a core run for a narrow check; the nightly --all runs it
   // THE CONTROL HARDWARE (G241): every control surface's nose turns INSIDE

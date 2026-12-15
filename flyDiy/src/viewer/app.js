@@ -225,6 +225,7 @@
       RZ ? { reversedDepthBuffer: true } : { logarithmicDepthBuffer: true }));
   const TSL_ON = !!renderer.isWebGPURenderer;
   if (typeof window !== 'undefined') { window.FLYDIY_TSL_ON = TSL_ON; window.FLYDIY_RENDERER = renderer; }   // the graphics menu's tone/exposure rows drive it
+  if (typeof window !== 'undefined' && window.UNI_CACHE) window.UNI_CACHE.start(renderer, canvas);   // ?unicache=1 (PERF-LEAD 15 Dec; off by default): an array uniform only when it changed
   // THE PERF LAB'S SWITCHES (PERF-LEAD, 22 Nov 2026). Each is OPT-IN by the URL and changes nothing without it: one
   // question each for a same-build A/B on the box (tools/perf/load_matrix.sh), not features.
   //   ?shaderlogs=0  three's FIRST USE of a program (getUniforms) reads its info log, both shaders' logs and LINK_STATUS
