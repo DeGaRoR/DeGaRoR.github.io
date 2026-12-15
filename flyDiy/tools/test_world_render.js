@@ -475,6 +475,9 @@ for (const m of trees.slice(0, 5))
 //  S3 the ring follows the EYE: the camera parked 6 km from the aircraft gets its own chunks, ready, within N frames
 //  S4 a flight at 60 m/s for 4 km at 30 frames a second keeps the dense band built: no chunk inside uThin.x unready,
 //     no new part the eye could see waiting more than STREAM_MAX_FR frames
+//  S5 (TREE-PACE-2, A0 15 Dec) the long steps of a slow frame rate are a STANDING aircraft's: at 40 ms a frame the step may take more than
+//     FILL.budgetMs while it stands (the camera orbiting included), never while it moves or within a second of its last move - on the page's
+//     clock, faked here (the user's 1660 log: the taxi's step went 4.7 / 12 -> 10.8 / 19 ms when every slow frame had them)
 {
   const TF = PLACE.fill, cam = camera, out = [];
   // the stub's add() sets no parent, so dropPart's `m.parent.remove(m)` never ran here: S1 would hold by construction
@@ -529,6 +532,18 @@ for (const m of trees.slice(0, 5))
     out.push(`S4 60 m/s for 4 km: nearest unready chunk ${lowM >= 1e9 ? 'none' : Math.round(lowM) + ' m'} (dense band ${THIN} m), near parts' worst wait ${s4.nearMaxFr || 0} frames / ${s4.nearMaxMs.toFixed(0)} ms, parts ${s4.n}, urgent ${s4.urgent}`);
     chk(lowM > THIN, `S4 a chunk inside the dense band (${THIN} m) was unready in flight (nearest ${Math.round(lowM)} m)`);
     chk((s4.nearMaxFr || 0) <= MAXFR, `S4 a part the eye could see waited ${s4.nearMaxFr} frames (> ${MAXFR})`);
+    // S5: 25 fps on a faked clock - the step's allowance (ringStat().paceMs) standing, taxiing at 6 m/s, stopped again
+    { const real = performance.now, DT = 40; let vt = real.call(performance) + 1000, ax = x;
+      performance.now = () => vt;
+      const run = (n, v, orbit) => { const a = []; for (let i = 0; i < n; i++) { vt += DT; ax += v * DT / 1000; const w = orbit ? i * 0.1 : 0; frame([ax, y, 0], [ax - 30 * Math.cos(w), y + 8, 30 * Math.sin(w)]); a.push(WF.ringStat().paceMs); } return a; };
+      try {
+        const B = WF.ringStat().budgetMs; run(40, 0);
+        const still = run(20, 0), orbit = run(20, 0, true), taxi = run(100, 6), justStopped = run(20, 0), after = run(20, 0).slice(10);
+        const lo = a => Math.min(...a), hi = a => Math.max(...a);
+        out.push(`S5 25 fps, the step's allowance (budget ${B} ms): standing ${lo(still)}-${hi(still)}, the camera orbiting ${lo(orbit)}-${hi(orbit)}, taxiing at 6 m/s ${lo(taxi)}-${hi(taxi)}, the first 0.8 s stopped ${lo(justStopped)}-${hi(justStopped)}, after 1.2 s ${lo(after)}-${hi(after)} ms`);
+        chk(lo(still) > 2 * B && lo(orbit) > 2 * B && lo(after) > 2 * B, 'S5 a standing aircraft lost the long steps (the ring fills slower after a reveal)');
+        chk(hi(taxi) <= B && hi(justStopped) <= B, `S5 a moving aircraft's frame may plant ${hi(taxi)} ms (just stopped ${hi(justStopped)}), over the ${B} ms budget`);
+      } finally { delete performance.now; if (performance.now !== real) performance.now = real; } }
   }
   console.log(out.join('\n'));
 }
