@@ -1,4 +1,6 @@
 # verbatim: GATE lines and FAIL lines, in run order
 === CMD 2026-12-15T15:14:33Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv.sh
+=== CMD 2026-12-15T15:50:15Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv2.sh
 
 # parsed table (ID STATUS | first failing line)
+=== CMD exit=137 2026-12-15T15:50:15Z

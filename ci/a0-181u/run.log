@@ -1,3 +1,7 @@
 === CMD 2026-12-15T15:14:33Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv.sh
 LANE A (ROUTE) start 15:14:48, after a0-uismoke's last side
 LANE B (DESTTO) start 15:16:48, after one of a0-181t's lanes ended
+=== STOPPED driver v1 2026-12-15T15:50:15Z at A0 Assist's ask (side m only for the red shard, started at once); driver v2 adopts the two b shards running (route 2/3, destto 1/3)
+=== CMD exit=137 2026-12-15T15:50:15Z
+=== CMD 2026-12-15T15:50:15Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv2.sh
+DRIVER v2 15:50:16: side m only for a shard red on b, in a third lane (A0 Assist)
