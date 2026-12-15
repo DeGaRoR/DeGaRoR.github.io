@@ -1,0 +1,14 @@
+job: planes-arch2
+sha: b297e60ed1790873acf571053573efdf95c34646 (checked with git rev-parse: b297e60ed1790873acf571053573efdf95c34646)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: ls4 done
+
+[archaeopteryx]
+start 2026-12-15T18:10:11Z
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_probe_arch_join.js --cards=archaeopteryx
+
+[ls4]
+start 2026-12-15T18:10:13Z
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_probe_arch_join.js --cards=ls4
+end 2026-12-15T18:12:41Z rc=0
+

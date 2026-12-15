@@ -1,0 +1,27 @@
+job planes-arch2 @ b297e60ed1790873acf571053573efdf95c34646 — PARTIAL: ls4 done
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+planes-arch2 @ b297e60ed, in flyDiy: node --max-old-space-size=4096 tools/_probe_arch_join.js --cards=<card>; two at a time (archaeopteryx+ls4, then motorglider+caravan); no timer.
+Every line containing FLIGHT, THREW, rejected-takeoff or committed-takeoff, word for word, per card:
+
+== archaeopteryx: not finished yet
+  BAKE FLIGHT outcome rejected-takeoff phase STOPPED t 27 s nan false
+  BAKE   22.1 s  rejected-takeoff  not accelerating (-0.91 m/s^2 at V=10.4) — thrust is going nowhere
+
+== ls4: end 2026-12-15T18:12:41Z rc=0
+  BAKE FLIGHT outcome capsized phase STOPPED t 100 s nan false
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
+
+== motorglider: not finished yet
+
+== caravan: not finished yet
+
+==== archaeopteryx ====
+(still running)
+
+==== ls4 ====
+
+counts: PASS 0, FAIL 0, NO VERDICT 0, SKIP 0, total 0
+

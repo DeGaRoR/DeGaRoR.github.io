@@ -1,0 +1,17 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+=== ls4
+  BAKE engines [{"type":"e811_velis","mount":"nose"}] nEngines 1
+  BAKE gear {"type":"taildragger"} hangX undefined tailArm undefined
+  BAKE settled: mass 581.0 kg, nose axis [0.974,-0.226,0.001], stats {"smax":0.0026214228244878144,"bad":false}
+  BAKE shakedown {"mass":580.99,"W":5699.509,"engineName":"Pipistrel E-811 (certified)","hp":77.243,"engineMass":53,"engineFamily":"electric","engineCooling":"liquid","coolKW":8.64,"burnKgH":0,"drawKW":64,"cooling":{"kind":"bare","bareA":0,"needKgS":0.54,"passKgS":0,"margin":0,"taxi":0},"powerLoad":7.522,"onWheels":true,"restsOn":"TW","gearStrain":0.002,"restChassisStrain":0.001,"springStrain":0.002,"susTravel":0.002,"susShift":0.192,"gearFolded":false,"noseOver":25.006,"powerOver":0,"groundThrCap":1,"Vs":24.487,"VCruise":52.8,"LD":9.756,"LDbest":20.004,"VbestLD":28.357,"alphaCruise":2.19,"Sw":9.614,"wingLoad":60.429,"planes":[{"Sw":9.614,"AR":23.402,"cBar":0.669,"span":15,"xAC":1.75,"a3d":5.357,"eAR":56.125,"aStall":0.261}],"liftSplit":[1],"xLEmac":1.525,"span":15,"braceDCdA":0,"cgX":1.347,"npX":1.852,"staticMargin":0.755,"cBar":0.669,"cgEmptyX":1.284,"dEpsDa":0.306,"cnBeta":0.064,"TORun":365,"thrCruise
+  BAKE FLIGHT outcome capsized phase STOPPED t 100 s nan false
+  BAKE   85.8 s  wont-climb  airborne 62 s and still at -0.3 m with -1796 m of strip left — cannot climb out, putting it back down
+  BAKE   85.9 s  capsized  on its back in PUTDOWN at 18.9 m/s (bank 175 deg)
+  BAKE   87.7 s  out-of-energy  the engine seized at t=88 s — engines stopped
+  BAKE   99.8 s  in-the-water  under the water at t=100 s — the flight is over
+  JOINED engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] nEngines 1
+  JOINED gear {"type":"taildragger","mono":true,"ul":true,"track":null,"x":1.504,"y":0.033,"twX":5.89,"twY":0.488,"wheelR":0.155} hangX undefined tailArm 5.481
+  JOINED settled: mass 481.7 kg, nose axis [0.997,-0.075,0], stats {"smax":0.004058848773310766,"bad":false}
+  JOINED shakedown {"mass":481.706,"W":4725.533,"engineName":"none (sailplane)","hp":0,"engineMass":0,"engineFamily":"four","engineCooling":"air","coolKW":0,"burnKgH":0,"drawKW":0,"cooling":{"kind":"bare","bareA":0.026,"needKgS":0,"passKgS":0.45,"margin":null,"taxi":null},"powerLoad":481705741.582,"onWheels":true,"restsOn":"TW","gearStrain":0.003,"restChassisStrain":0.001,"springStrain":0.001,"susTravel":0.001,"susShift":0.105,"gearFolded":false,"noseOver":20.204,"powerOver":0,"groundThrCap":1,"Vs":21.223,"VCruise":33.1,"LD":22.753,"LDbest":24.345,"VbestLD":27.921,"alphaCruise":2.012,"Sw":10.623,"wingLoad":45.344,"planes":[{"Sw":10.623,"AR":21.18,"cBar":0.735,"span":15,"xAC":1.692,"a3d":5.314,"eAR":51.76,"aStall":0.263}],"liftSplit":[1],"xLEmac":1.47,"span":15,"braceDCdA":0,"cgX":1.652,"npX":1.92,"staticMargin":0.364,"cBar":0.735,"cgEmptyX":1.773,"dEpsDa":0.295,"cnBeta":0.072,"TORun":2823,"thrCruise":0.95,
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere

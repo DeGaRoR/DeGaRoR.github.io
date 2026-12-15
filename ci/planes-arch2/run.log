@@ -1,0 +1,41 @@
+################ archaeopteryx ################
+start 2026-12-15T18:10:11Z
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_probe_arch_join.js --cards=archaeopteryx
+
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+=== archaeopteryx
+  BAKE engines [{"type":"eppg_direct_130","mount":"pusher"}] nEngines 1
+  BAKE gear {"type":"tricycle","mono":true} hangX undefined tailArm undefined
+  BAKE settled: mass 193.1 kg, nose axis [0.999,-0.05,0.001], stats {"smax":0.008625494359252214,"bad":false}
+  BAKE shakedown {"mass":193.069,"W":1894.009,"engineName":"e-PPG 12 kW direct drive","hp":16.092,"engineMass":7,"engineFamily":"electric","engineCooling":"air","coolKW":1.32,"burnKgH":0,"drawKW":13.333,"cooling":{"kind":"bare","bareA":0,"needKgS":0.08,"passKgS":0,"margin":0,"taxi":0},"powerLoad":11.998,"onWheels":true,"restsOn":"WB","gearStrain":0.004,"restChassisStrain":0.008,"springStrain":0.001,"susTravel":0.001,"susShift":0.005,"gearFolded":false,"noseOver":-18.297,"powerOver":0,"groundThrCap":1,"Vs":12.948,"VCruise":24.6,"LD":9.245,"LDbest":14.213,"VbestLD":15.061,"alphaCruise":2.237,"Sw":11.602,"wingLoad":16.641,"planes":[{"Sw":11.602,"AR":14.567,"cBar":0.913,"span":13,"xAC":0.474,"a3d":5.071,"eAR":40.374,"aStall":0.27}],"liftSplit":[1],"xLEmac":0.176,"span":13,"braceDCdA":0,"cgX":0.839,"npX":0.719,"staticMargin":-0.132,"cBar":0.913,"cgEmptyX":1.043,"dEpsDa":0.312,"cnBeta":0.108,"TORun":119,"thrCr
+  BAKE FLIGHT outcome rejected-takeoff phase STOPPED t 27 s nan false
+  BAKE   17.7 s  rotate-pull  the nose will not come up at 14.4 m/s on the stop - full back stick
+  BAKE   22.1 s  rejected-takeoff  not accelerating (-0.91 m/s^2 at V=10.4) — thrust is going nowhere
+  JOINED engines [{"type":"eppg_direct_130","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"sense":1}] nEngines 1
+  JOINED gear {"type":"tricycle","mono":true,"ul":true,"track":null,"x":1.837,"y":0.002,"twX":0.362,"twY":-0.118,"wheelR":0.2} hangX [1.6702,1.8844] tailArm 5.115
+  JOINED settled: mass 166.1 kg, nose axis [0.991,0.123,0.047], stats {"smax":0.03737301959515098,"bad":false}
+  JOINED shakedown {"mass":166.143,"W":1629.865,"engineName":"e-PPG 12 kW direct drive","hp":16.092,"engineMass":7,"engineFamily":"electric","engineCooling":"air","coolKW":1.32,"burnKgH":0,"drawKW":13.333,"cooling":{"kind":"bare","bareA":0,"needKgS":0.08,"passKgS":0,"margin":0,"taxi":0},"powerLoad":10.324,"onWheels":true,"restsOn":"AXLEC","gearStrain":0.022,"restChassisStrain":0.009,"springStrain":0.022,"susTravel":0.004,"susShift":0.211,"gearFolded":false,"noseOver":-46.558,"powerOver":0,"groundThrCap":1,"Vs":11.452,"VCruise":25,"LD":15.95,"LDbest":17.277,"VbestLD":15.131,"alphaCruise":-3.438,"Sw":12.814,"wingLoad":12.965,"planes":[{"Sw":12.814,"AR":13.188,"cBar":1.014,"span":13,"xAC":1.222,"a3d":5.002,"eAR":37.017,"aStall":0.274}],"liftSplit":[1],"xLEmac":0.825,"span":13,"braceDCdA":0,"cgX":1.318,"npX":1.539,"staticMargin":0.218,"cBar":1.014,"cgEmptyX":1.601,"dEpsDa":0.361,"cnBeta":0.112,"TORun":99,"thrC
+
+################ ls4 ################
+start 2026-12-15T18:10:13Z
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_probe_arch_join.js --cards=ls4
+end 2026-12-15T18:12:41Z rc=0
+
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+=== ls4
+  BAKE engines [{"type":"e811_velis","mount":"nose"}] nEngines 1
+  BAKE gear {"type":"taildragger"} hangX undefined tailArm undefined
+  BAKE settled: mass 581.0 kg, nose axis [0.974,-0.226,0.001], stats {"smax":0.0026214228244878144,"bad":false}
+  BAKE shakedown {"mass":580.99,"W":5699.509,"engineName":"Pipistrel E-811 (certified)","hp":77.243,"engineMass":53,"engineFamily":"electric","engineCooling":"liquid","coolKW":8.64,"burnKgH":0,"drawKW":64,"cooling":{"kind":"bare","bareA":0,"needKgS":0.54,"passKgS":0,"margin":0,"taxi":0},"powerLoad":7.522,"onWheels":true,"restsOn":"TW","gearStrain":0.002,"restChassisStrain":0.001,"springStrain":0.002,"susTravel":0.002,"susShift":0.192,"gearFolded":false,"noseOver":25.006,"powerOver":0,"groundThrCap":1,"Vs":24.487,"VCruise":52.8,"LD":9.756,"LDbest":20.004,"VbestLD":28.357,"alphaCruise":2.19,"Sw":9.614,"wingLoad":60.429,"planes":[{"Sw":9.614,"AR":23.402,"cBar":0.669,"span":15,"xAC":1.75,"a3d":5.357,"eAR":56.125,"aStall":0.261}],"liftSplit":[1],"xLEmac":1.525,"span":15,"braceDCdA":0,"cgX":1.347,"npX":1.852,"staticMargin":0.755,"cBar":0.669,"cgEmptyX":1.284,"dEpsDa":0.306,"cnBeta":0.064,"TORun":365,"thrCruise
+  BAKE FLIGHT outcome capsized phase STOPPED t 100 s nan false
+  BAKE   85.8 s  wont-climb  airborne 62 s and still at -0.3 m with -1796 m of strip left — cannot climb out, putting it back down
+  BAKE   85.9 s  capsized  on its back in PUTDOWN at 18.9 m/s (bank 175 deg)
+  BAKE   87.7 s  out-of-energy  the engine seized at t=88 s — engines stopped
+  BAKE   99.8 s  in-the-water  under the water at t=100 s — the flight is over
+  JOINED engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}] nEngines 1
+  JOINED gear {"type":"taildragger","mono":true,"ul":true,"track":null,"x":1.504,"y":0.033,"twX":5.89,"twY":0.488,"wheelR":0.155} hangX undefined tailArm 5.481
+  JOINED settled: mass 481.7 kg, nose axis [0.997,-0.075,0], stats {"smax":0.004058848773310766,"bad":false}
+  JOINED shakedown {"mass":481.706,"W":4725.533,"engineName":"none (sailplane)","hp":0,"engineMass":0,"engineFamily":"four","engineCooling":"air","coolKW":0,"burnKgH":0,"drawKW":0,"cooling":{"kind":"bare","bareA":0.026,"needKgS":0,"passKgS":0.45,"margin":null,"taxi":null},"powerLoad":481705741.582,"onWheels":true,"restsOn":"TW","gearStrain":0.003,"restChassisStrain":0.001,"springStrain":0.001,"susTravel":0.001,"susShift":0.105,"gearFolded":false,"noseOver":20.204,"powerOver":0,"groundThrCap":1,"Vs":21.223,"VCruise":33.1,"LD":22.753,"LDbest":24.345,"VbestLD":27.921,"alphaCruise":2.012,"Sw":10.623,"wingLoad":45.344,"planes":[{"Sw":10.623,"AR":21.18,"cBar":0.735,"span":15,"xAC":1.692,"a3d":5.314,"eAR":51.76,"aStall":0.263}],"liftSplit":[1],"xLEmac":1.47,"span":15,"braceDCdA":0,"cgX":1.652,"npX":1.92,"staticMargin":0.364,"cBar":0.735,"cgEmptyX":1.773,"dEpsDa":0.295,"cnBeta":0.072,"TORun":2823,"thrCruise":0.95,
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
+
