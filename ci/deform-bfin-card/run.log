@@ -2242,3 +2242,592 @@ total           4743.2 s
 wall            4016.5 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-15T01:09:10Z
+=== CMD 2026-12-15T01:09:10Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGFLEX,WIRES,STICKERFIT,LIVERYFRAME,LIVERYSTICKERS,LIVERYSET,CLIP,GEOPARITY,STOL,DESIGNCHECK; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
+[run_gates] 0/10 jobs done · running WINGFLEX 30 s, STOL 30 s
+[run_gates] 0/10 jobs done · running WINGFLEX 60 s, STOL 60 s
+[run_gates] 0/10 jobs done · running WINGFLEX 90 s, STOL 90 s
+[run_gates] 0/10 jobs done · running WINGFLEX 120 s, STOL 120 s
+[run_gates] 0/10 jobs done · running WINGFLEX 150 s, STOL 150 s
+[run_gates] 0/10 jobs done · running WINGFLEX 180 s, STOL 180 s
+[run_gates] 0/10 jobs done · running WINGFLEX 210 s, STOL 210 s
+[run_gates] 0/10 jobs done · running WINGFLEX 240 s, STOL 240 s
+[run_gates] 0/10 jobs done · running WINGFLEX 270 s, STOL 270 s
+[run_gates] 0/10 jobs done · running WINGFLEX 300 s, STOL 300 s
+[run_gates] 0/10 jobs done · running WINGFLEX 330 s, STOL 330 s
+[run_gates] 0/10 jobs done · running WINGFLEX 360 s, STOL 360 s
+[run_gates] 0/10 jobs done · running WINGFLEX 390 s, STOL 390 s
+[run_gates] 0/10 jobs done · running WINGFLEX 420 s, STOL 420 s
+[run_gates] 0/10 jobs done · running WINGFLEX 450 s, STOL 450 s
+[run_gates] 0/10 jobs done · running WINGFLEX 480 s, STOL 480 s
+[run_gates] 0/10 jobs done · running WINGFLEX 510 s, STOL 510 s
+[run_gates] 0/10 jobs done · running WINGFLEX 541 s, STOL 541 s
+[run_gates] 0/10 jobs done · running WINGFLEX 571 s, STOL 571 s
+[run_gates] 0/10 jobs done · running WINGFLEX 601 s, STOL 601 s
+=== STOL ===
+1. OFF IS THE BITS (34 cards against fixtures/stol_baseline.json.gz)
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 fly, floatplane fly, pusherPod fly, motorglider def fly, radial def fly, etrainer def fly, ttail def fly, vtail fly, mw5 fly, archaeopteryx def fly, ls4 def, da62 def fly, twinBush def fly, skymaster def fly, p38 def fly, pushPull def fly, trimotor def fly, fourEngine def fly, beaver def fly
+  ok   the fixture holds the six validated builds as the game ships them (cub jodel metal floats twinFloats rufus)
+  ok   the wing layer's PAGE.defaults are the STOL rows' "off" (wgSlat 0, wgSlatSpan 1, wgVG 0, wgFence 0, wgCuff 0, wgCuffSpan 0.4, wgDroop 0, wgFowlerGrow 0)
+  ok   the hull-types rows' "off" here is the core's (genStolCageOff drops all 12)
+  ok   the neutral engine dials here are the core's (genStolCageOff drops all 40)
+  ok   cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  FAIL a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  FAIL a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  FAIL a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  ok   the certificate fingerprint: stol null === absent (no certificate withdrawn)
+  ok   ...and a slat IS a different aeroplane
+  ok   the procurement fingerprint: the same rule
+  FAIL the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+2. THE SPEC
+  ok   the tips are APPENDED (every saved wgTip index keeps its meaning): square clipped rounded elliptic hoerner winglet endplate drooped upturned
+  ok   GEN_SLATS: none, slot, auto (the cage index)
+  ok   genStolOf clamps every field and drops what it does not know: {"slat":"slot","slatSpan":1,"vg":1,"fences":2,"cuff":1,"cuffSpan":0.2,"droop":0.5,"grow":1}
+  ok   an unknown slat or a non-object is "off"
+  ok   genStolCage: a P without the rows says nothing (undefined)
+  ok   ...the default rows say null (STATED, A3)
+  ok   ...and a set of rows the record: {"slat":"auto","slatSpan":0.6,"vg":1,"fences":1,"droop":0.25,"grow":1}
+  ok   the droop row: index 0 / 1 / 2 -> droop 0 / 0.25 / 0.50 of a plain flap's travel (10.0 / 20.0 deg)
+  ok   the join: no rows -> no key; default rows -> null; a slat -> the record
+  ok   genStolLocked: nothing locked without a shop; the pack named when it is missing; ungated options never lock
+  ok   the Leading-edge tiles: greyed without the pack, live with it, live with no shop at all
+  ok   design row wgSlat: every tile has its drawing
+  ok   design row wgVG: every tile has its drawing
+  ok   design row wgFence: every tile has its drawing
+  ok   design row wgCuff: every tile has its drawing
+  ok   design row wgDroop: every tile has its drawing
+  ok   design row wgFowlerGrow: every tile has its drawing
+  ok   the wgSlat tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgVG tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgFence tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgCuff tiles are the row's twin and write it alone, every value (0 1)
+  ok   the wgDroop tiles are the row's twin and write it alone, every value (0 1 2)
+  ok   the wgFowlerGrow tiles are the row's twin and write it alone, every value (0 1)
+  ok   the Wing tips row offers Endplate and Drooped, in table order (and the lab upturned tip hidden with the switch off)
+3. THE PHYSICS (the Savannah-alike, as baked)
+       clean      CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+       slot       CLmax 2.04 at 25.75 deg, Vs 61.9 km/h, D(2 deg) 436.9 N, D(12 deg) 1014.4 N
+       auto slat  CLmax 2.15 at 27.50 deg, Vs 60.5 km/h, D(2 deg) 402.8 N, D(12 deg) 979.4 N
+       VGs        CLmax 1.72 at 20.50 deg, Vs 66.8 km/h, D(2 deg) 403.8 N, D(12 deg) 983.6 N
+       cuff       CLmax 1.58 at 18.00 deg, Vs 69.9 km/h, D(2 deg) 405.9 N, D(12 deg) 998.1 N
+       fences x2  CLmax 1.59 at 19.25 deg, Vs 69.5 km/h, D(2 deg) 407.7 N, D(12 deg) 987.3 N
+       endplate   CLmax 1.56 at 17.50 deg, Vs 70.5 km/h, D(2 deg) 413.1 N, D(12 deg) 975.1 N
+       (square)   CLmax 1.56 at 18.00 deg, Vs 70.1 km/h, D(2 deg) 398.7 N, D(12 deg) 978.8 N
+  ok   the fixed slot: Vs x0.883 (in 0.80..0.92 - the 701 / Storch class)
+  ok   ...its stall attitude moves by its dAs (7.75 deg, 8.0 declared)
+  ok   the automatic slat out-lifts the fixed slot once it is out (Vs 0.863)
+  ok   the fixed slot pays its gap drag at cruise (D x1.096 at 2 deg)
+  ok   the automatic slat pays only its seam at cruise (D x1.0102)
+  ok   ...a seam that is a tenth of the fixed slot's gap drag (4.1 N of 38.2 N)
+  ok   VGs: Vs x0.953 (the kit sheets' 3-5 mph on a Cub: 0.92..0.98)
+  ok   ...for under 2 % of cruise drag (x1.0128)
+  ok   the cuff: no worse a stall (x0.997) and its nose camber lifts below it
+  ok   fences price their area (CdA 0.0161 m2)
+  ok   the endplate: span efficiency up (eAR 16.17 vs square 14.94), its plates priced (CdA 0.0305 m2)
+  ok   ...and at climb alpha the endplate wing is the cheaper one (D(12) 975.1 vs 978.8 N)
+  ok   slot: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   auto: the analytic stall moves with the measured one (analytic/measured 1.006 vs 1.022 clean)
+  ok   VGs: the analytic stall moves with the measured one (analytic/measured 1.014 vs 1.022 clean)
+  ok   the automatic slat's strips carry its gain as `sa` (deploys), not as a fixed dAs
+  ok   droop and growth do nothing flaps-up (clean CLmax and drag the same bits)
+  ok   drooped ailerons: + 0.095 CLmax flaps-down, and their drag
+  ok   Fowler growth: the same CLmax to within 8 % (2.14 vs 2.17 - the stand-in dCl was fitted to it) on a steeper lift curve, the grown chord's (0.0807 vs 0.0772 /deg)
+  ok   growth swaps the Fowler's stand-in camber for the slotted row's and grows the flapped strips only
+  ok   everything at once is capped (the stall moves 12.25 deg, cap 12.6)
+3b. TODAY'S PHYSICS (G2822): the stall angle as flown, the design check, the ladder, the damage layer
+  ok   no STOL strip: the wing's stall angle is the section's own, the same bits
+  ok   the fixed slot's wing stalls 6.92 deg later, area-weighted (8.02 on the slatted strips)
+  ok   fixed slot: CLmax +31 % (published 25..45), the stall 7.8 deg later (6..11), Vs x0.883
+  ok   automatic slat: CLmax +38 % (published 25..50), the stall 9.5 deg later (6..12), Vs x0.863
+  ok   VGs: CLmax +10 % (published 6..18), the stall 2.5 deg later (1..4), Vs x0.953
+  ok   ctl.flare: the slatted wing's stall is further from the stop (1.05 x Vs pass, clean 1 pass)
+  ok   no drooped aileron, no ctl.droop row
+       drooped 10 deg: 0.83 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 83 % of the undrooped roll moment, pb/2V 0.226 (the cruise roll damping)
+       drooped 20 deg: 0.71 x the undrooped roll, warn - full aileron at 93.02 km/h, full flap: 71 % of the undrooped roll moment, pb/2V 0.194 (the cruise roll damping)
+  ok   drooping ailerons keep 83 % / 71 % of their roll at 10 / 20 deg (>= 60 %, less the further they droop)
+  ok   Vref 80.5 km/h on the slot (clean 90.7), 1.30 x the measured Vs0
+  ok   the touchdown attitude 15.03 deg is solved under the slatted wing's own cap (21.71)
+  ok   damage ON; the body's axial CdA is the clean one net of its cooling term (0.4694 m2) and the fences + endplates' 0.0467 m2 ride the strips (0.0467)
+  ok   an endplate alone: its plate's drag on each tip strip, no stall-angle term
+  ok   the right wing let go (18 members, 2 break groups): every right STOL strip parts with it, every left one stays on the core
+  ok   the devices' drawing (4280 vertices) hangs on wing nodes, one side each (0 astray): it comes off with its wing
+  ok   Fowler growth: the flapped lift slope x1.049 on the reference area, the grown area's c'/c x1.053 (within 10 %)
+4. THE DRAWING
+  ok   the fixed slot stands proud of the leading edge (588 vertices)
+  ok   ...over its own span: inboard edge at 2.30 m, half the 4.60 m semispan
+  ok   the VG row: 70 vanes, each a two-faced blade
+  ok   ...standing on the upper skin
+  ok   two fences a side, drawn at the strips' stations (1.74, 2.85 m)
+  ok   the endplate stands at the tip, outboard of the skin
+  ok   ...a plate 0.88 m tall, above and below the chord
+  ok   the drooped tip bends down (0.183 m below the Hoerner tip at the very end)
+  ok   drooping ailerons ride the flap lever (drive2 flap, 14.0 deg at full flap, the flap's own sense each side)
+5. THE BENCH (the makers' figures; Vs km/h, rolls m; measured / published (gap))
+   ICP Savannah S (Rotax 912, 100 hp) at 600 kg, devices {"slat":"slot"} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   77.3 ( +49 %)   with   67.7 ( +30 %)   sheet 52
+     Vs0 flaps  without   65.6 ( +46 %)   with   59.3 ( +32 %)   sheet 45
+     TO roll    without  162.0 (+170 %)   with  163.0 (+172 %)   sheet 60
+     LDG roll~  without   94.9 ( +36 %)   with   72.6 (  +4 %)   sheet 70
+     src: ICP data (perf_study REAL.savannah): Vs 52 km/h clean / 45 flaps, TO run 60 m, landing 70 m at 600 kg; the family flies a slatted wing (the classic) or a VG wing (the VG / S) - measured here with the fixed slot
+  ok   savannah Vs1: the devices move it toward the sheet (gap 49 -> 30 %) and not 15 % past it
+  ok   savannah Vs0: the devices move it toward the sheet (gap 46 -> 32 %) and not 15 % past it
+  ok   savannah LDG: the devices move it toward the sheet (gap 36 -> 4 %) and not 15 % past it
+  ok   savannah: the take-off roll is not lengthened past the devices' drag (162 -> 163 m)
+   Piper PA-18-150 Super Cub at 794 kg, devices {"vg":1} (lands flapless - the trim solver's verdict)
+     Vs1 clean  without   75.2 (  -1 %)   with   71.1 (  -6 %)   sheet 76
+     Vs0 flaps  without   66.5 (  -4 %)   with   63.4 (  -8 %)   sheet 69
+     TO roll    without  110.0 ( +80 %)   with  108.0 ( +77 %)   sheet 61
+     LDG roll~  without   89.8 ( -16 %)   with   80.3 ( -25 %)   sheet 107
+     src: POH PA-18-150: stall 47 mph flaps up / 43 mph flaps 50 deg at 1750 lb, ground roll 200 ft, landing roll 350 ft; the usual Micro VG kit
+  ok   supercub: the kit buys 4.1 km/h of clean stall (its claim: 3-8)
+  ok   supercub: the stock aeroplane is the POH's (Vs1 -1 %)
+  ok   supercub: the take-off roll is not lengthened past the devices' drag (110 -> 108 m)
+   Just Aircraft Highlander (Rotax 912 ULS) at 599 kg, devices {"vg":1,"droop":0.35}
+     Vs1 clean  without   64.9 (     -)   with   61.4 (     -)   sheet -
+     Vs0 flaps  without   56.7 ( +26 %)   with   53.2 ( +18 %)   sheet 45
+     TO roll    without  102.0 (+240 %)   with   97.0 (+223 %)   sheet 30
+     LDG roll~  without   51.0 ( +11 %)   with   44.9 (  -2 %)   sheet 46
+     src: Just Aircraft: stall 28 mph (flaps; no clean figure published), take-off 100 ft, landing 150 ft at 1320 lb; VGs and drooping ailerons stand in for its STOL kit
+  ok   highlander Vs0: the devices move it toward the sheet (gap 26 -> 18 %) and not 15 % past it
+  ok   highlander LDG: the devices move it toward the sheet (gap 11 -> 2 %) and not 15 % past it
+  ok   highlander: the take-off roll is not lengthened past the devices' drag (102 -> 97 m)
+6. THE USER'S CUB WITH A STOL KIT (tools/fixtures/test_copies/stol_cub_kit.json, flown)
+  ok   the editor's rows (wgSlat 1, wgVG 1, wgTip 7, wgDroop 1) join to the kit: {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the game's snapshot: both ailerons ride the flap lever, 10.0 deg, each with its own side's flap sense
+     stock / kit             Vs1 km/h      Vs0 km/h      Vref km/h     TO (plaque) m   lift-off run m   landing roll m   lands
+     stock (master's lap)     57.6          51.8          67.3          158            105.5             93.0           flaps
+     STOL kit (flown here)    48.2  -16 %   42.4  -18 %   65.7   -2 %   116  -27 %     100.1   -5 %      77.0  -17 %    flaps   [completed, 387 s, 178 s wall]
+     the kit's design check: pitch.sm 0.024 (warn), ctl.elevator 0.077, ctl.flare 1.18 (warn), ctl.aileron 0.417, ctl.droop 0.99, ctl.rudder 11.6
+  ok   the kit's clean stall 16 % lower (the slot's -12..-17 % and the VGs' -6..-8 %, not simply added: 12..25 %)
+  ok   the elevator holds 55.6 km/h at the touchdown (the slatted stall 42.4; ctl.flare 1.18 warn): the ladder's Vs0 is the held 50.6, flaps down
+  ok   an approach no faster than the stock one: Vref 65.7 km/h (stock 67.3; R/STOL claims 15-25 mph slower - on this Cub the elevator decides)
+  ok   the kit's drooped ailerons keep their roll on the approach: 0.99 x, pass
+  ok   the pilot flies the kit's whole circuit: completed
+  ok   a shorter lift-off run (100.1 vs 105.5 m)
+  ok   the landing roll held to the stock one's neighbourhood (77 vs 93 m, <= +25 %: the touchdown is the elevator's, not the wing's)
+7. THE WEIGHTS AND PRICES (GEN_STOL.cost, the ledger's 'stol' row)
+  ok   no device, no row: the plain Savannah-alike's ledger has no 'stol'
+  ok   a fixed slot bills 3.68 kg and 1288 at its catalogue line (0.8 kg / 280 per metre)
+  ok   the automatic slat over the same span weighs and costs its tracks: 5.52 kg, 1932
+  ok   a VG row is grams and a kit price: 0.63 kg, 1100
+  ok   two fences a side: 1 kg, 360
+  ok   the droop's mixer and rods: 3 kg, 900
+  ok   the two tips bill their own: endplates 3 kg, drooped tips 1.2 kg
+  ok   the slat's mass on the front spar (x 0.71 m), the droop's on the rear (x 1.43 m)
+  ok   a full kit (full-span slot, VGs, droop, drooped tips): 12.2 kg, 5176 on a 61004 airframe
+8. THE SHOWCASE STOL CUB (builds/candidates/stol_cub_showcase.json)
+  ok   the editor's rows join to the showcase: rotax915_carbon, wheel radius 0.390 m, {"slat":"slot","slatSpan":1,"vg":1,"droop":0.25}, tip drooped
+  ok   the bigger tail: elevator chord 0.66 (stock 0.41), stab span 3.54 m (stock 2.84)
+  ok   the take-off run halved and more: plaque 56 m (stock 158)
+  ok   the clean stall 49.2 km/h (stock 57.6)
+  ok   the elevator holds the slatted stall in the flare on its own tank: the ladder's Vs0 42.6 km/h, the wing's 42.6, flaps down
+       on the stock's tank ({"litres":45,"tank":"nose"}) the elevator holds 43.5 km/h, the wing's 43.4
+  ok   a slower approach: Vref 56.6 km/h (stock 67.3)
+  ok   the kit is billed: 13.6 kg, 5596
+  ok   the design check: warn (ctl.flare 1.1, roll.spiral 15.61)
+9. THE STOL LAW AT THE TOUCH (the showcase: bush calm, expert in gusts, expert across 2 m/s)
+     bush   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":29,"sink":1.32,"V":11.2,"offCentre":0,"pastAim":15,"k":1,"three":true,"onStrip":true,"tdIn":25,"stopLeft":1047},"touches":1,"td":{"bank":-0.8,"sink":1.32,"V":11.3}}
+     gust   {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":1.2,"Vref":14.8,"stol":true},"landing":{"run":28,"sink":1.41,"V":11.8,"offCentre":1,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":30,"stopLeft":1042},"touches":1,"td":{"bank":-1.6,"sink":1.41,"V":11.8}}
+     xwind  {"outcome":"completed","ga":0,"appr":{"technique":"short","gust":0,"Vref":14.2,"stol":true},"landing":{"run":28,"sink":1.32,"V":11.3,"offCentre":0.2,"pastAim":16,"k":1,"three":true,"onStrip":true,"tdIn":26,"stopLeft":1047},"touches":1,"td":{"bank":-1,"sink":1.32,"V":11.3}}
+  ok   bush: the STOL law flew it and landed first time (completed)
+  ok   bush (calm): three-point, one touch, 1.32 m/s at 11.3 m/s (three true, 1 touch(es)); roll 29 m
+  ok   gust: the STOL law flew it and landed first time (completed)
+  ok   gust: the day reads 1.2 m/s of gust - over stolGustMax 0.75, the gusty branch armed
+  ok   gust: one touch (1), bank -1.6 deg at the touch (< 5), 1.41 m/s (<= 1.6) at 11.8 m/s; roll 28 m
+  ok   xwind: the STOL law flew it and landed first time (completed)
+  ok   xwind 2 m/s: one touch (1), bank -1 deg at the touch (< 5), 1.32 m/s (<= 1.6) at 11.3 m/s; roll 28 m
+     [section 9: 151 s wall]
+SELFTEST (each break must be caught)
+  ok   selftest: an empty stol key on one strip moves the def hash
+  ok   selftest: an inserted tip is caught by the append rule
+  ok   selftest: a slot with no dAs fails the Vs band
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 fly, floatplane fly, pusherPod fly, motorglider def fly, radial def fly, etrainer def fly, ttail def fly, vtail fly, mw5 fly, archaeopteryx def fly, ls4 def, da62 def fly, twinBush def fly, skymaster def fly, p38 def fly, pushPull def fly, trimotor def fly, fourEngine def fly, beaver def fly | jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m) | metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m) | floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m) | twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m) | rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m) | a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec) | a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec) | a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec) | the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+(134 checks)
+GATE STOL: FAIL
+(exit code 1)
+[run_gates] 1/10 jobs done · running WINGFLEX 631 s, DESIGNCHECK 18 s
+[run_gates] 1/10 jobs done · running WINGFLEX 661 s, DESIGNCHECK 48 s
+[run_gates] 1/10 jobs done · running WINGFLEX 691 s, DESIGNCHECK 78 s
+[run_gates] 1/10 jobs done · running WINGFLEX 721 s, DESIGNCHECK 108 s
+[run_gates] 1/10 jobs done · running WINGFLEX 751 s, DESIGNCHECK 138 s
+[run_gates] 1/10 jobs done · running WINGFLEX 781 s, DESIGNCHECK 168 s
+[run_gates] 1/10 jobs done · running WINGFLEX 811 s, DESIGNCHECK 198 s
+[run_gates] 2/10 jobs done · running DESIGNCHECK 228 s, STICKERFIT 20 s
+[run_gates] 2/10 jobs done · running DESIGNCHECK 258 s, STICKERFIT 50 s
+[run_gates] 2/10 jobs done · running DESIGNCHECK 288 s, STICKERFIT 80 s
+[run_gates] 2/10 jobs done · running DESIGNCHECK 318 s, STICKERFIT 110 s
+[run_gates] 4/10 jobs done · running STICKERFIT 140 s, LIVERYSET 9 s
+[run_gates] 4/10 jobs done · running STICKERFIT 170 s, LIVERYSET 39 s
+[run_gates] 5/10 jobs done · running LIVERYSET 69 s, GEOPARITY 5 s
+[run_gates] 6/10 jobs done · running GEOPARITY 35 s, LIVERYFRAME 25 s
+[run_gates] 7/10 jobs done · running LIVERYFRAME 55 s, CLIP 22 s
+=== LIVERYFRAME ===
+the Chinook: the old flown frame put the livery up to 4 mm along and 158 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+  the Carbon Cub SS: the old flown frame put the livery up to 5 mm along and 170 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 63 ok, 0 failed
+GATE LIVERYFRAME: PASS
+=== STICKERFIT ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook (chinook_modified_2026-12-04.json): 1248 fin faces (fin -0.05-1.42 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Stearman-alike (stearman_2026-10.json): 1344 fin faces (fin -0.11-1.38 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 1376 fin faces (fin 0.02-1.34 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Camel-alike (camel_2026-10.json): 1376 fin faces (fin -0.05-0.92 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   DC-3-alike (dc3_2026-10.json): 1760 fin faces (fin 0.35-3.60 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 1744 fin faces (fin -0.36-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Super Petrel LS (superpetrel_V4_2.json): 1328 fin faces (fin 0.27-1.85 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Carbon Cub SS (carbon_cub_ss.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 1968 fin faces (fin 0.21-1.95 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Electric trainer (electric_trainer.json): 1536 fin faces (fin -0.23-1.11 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 floats (career) (cessnaFloatsWOrks.json): 2272 fin faces (fin -0.71-1.23 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Rufus (rufus_2026-10-18_certified.json): 1232 fin faces (fin -0.30-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Client Cub (cub_2026-09-20.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 2976 fin faces (fin 0.19-1.77 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   STOL Cub (stol_cub_showcase.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   ugly bi (ugly_bi.json): 1360 fin faces (fin -0.06-1.54 m up), 0 fin marking(s), nose; cells:rows x cols 1:nose 2:nose
+  ok   mosquito (mosquito.json): 1488 fin faces (fin -0.06-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 1232 fin faces (fin -0.45-0.79 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   twinBoomFail (flydiy-build (4).json): 4256 fin faces (fin -0.12-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   B-ITES (B-ITES.json): 1872 fin faces (fin -0.06-1.36 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 1488 fin faces (fin -0.72-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Pawnee (pawnee (1).json): 1872 fin faces (fin -0.38-1.27 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   sailPlane (sailPlane.json): 1872 fin faces (fin -0.05-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 1376 fin faces (fin 0.50-2.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 1888 fin faces (fin -0.36-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 2400 fin faces (fin -0.84-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   LS4-alike (ls4_2026-11.json): 1328 fin faces (fin 0.06-1.14 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Beaver (beaver_2026-12-04.json): 2016 fin faces (fin -0.12-2.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 1328 fin faces (fin -0.31-0.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Lazair (lazair_2026-12-04.json): 0 fin faces (no fin span), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Mini-Max (minimax_2026-12-04.json): 1248 fin faces (fin 0.20-1.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 1328 fin faces (fin -0.29-1.47 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 1376 fin faces (fin -0.07-1.55 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Garage Touring Prototype (garage_touring_prototype_2026-12-04.json): 1360 fin faces (fin -0.06-1.52 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 1248 fin faces (fin 0.34-1.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Pipistrel Starter (pipistrel_starter_2026-12-04.json): 1872 fin faces (fin -0.06-1.25 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Risen (risen_2026-12-04.json): 0 fin faces (no fin span), 0 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  FIT: 42 cards, 42 with every cell on the fin; FULL: 42 at 120 mm for every count
+GATE STICKERFIT: PASS
+=== LIVERYSET ===
+ok     the donor's livery (the Carbon Cub SS) holds its kit layers and section tints, and neither the paint job nor the wear
+  ok     cub: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     cub: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     cub: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     jodel: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     jodel: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     jodel: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     metal: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     metal: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     metal: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     floats: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     floats: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     floats: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     twin: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     twin: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     twin: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     rufus: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     rufus: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     rufus: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     OPS an old save opens as one "Livery 1", unmodified, and the envelope writes nothing (latent)
+  ok     OPS an edit marks the worn livery modified
+  ok     OPS save-as adds a named livery, worn, unmodified
+  ok     OPS wearing "Livery 1" again gives back the plane's own colours
+  ok     OPS remove: never the worn one, never the last, the other goes
+  ok     OPS the round trip through the envelope is exact (1592 bytes for two liveries)
+  ok     OPS a locked registration's measured width never reads as an edit; an unlocked one does
+  ok     OPS a hand-edited list is cleaned, never a throw
+  ok     SWATCH the Cessna T-RUEX: the white body, the cheat line's red, the lower band's grey (#f4f4f0 #c8102e #8e959e; 15 patterns read)
+  ok     SWATCH every chip follows its livery: the first layer's colour moves the second chip, the next layer's the third, the body tint the first
+  ok     SWATCH no layer on: the global tone, the paint's trim and base - as before
+  ok     SWATCH livery_ui.js draws the card's chips from liverySwatch (never paint.trim / paint.base again)
+  ok     DOOR garage.js: the envelope spreads liveries / livery in only when present; the unwrap hands them back
+  selftest the swap takes the donor's paint job: red (ok)
+  selftest the swap drops the plane's wear: red (ok)
+  selftest the swap drops a section's wear: red (ok)
+  selftest a measured width reads as an edit: red (ok)
+  selftest the key sees the registration: red (ok)
+  selftest the key loses the paint job: red (ok)
+  selftest the card's chips skip the liveries: red (ok)
+  selftest the envelope always writes: red (ok)
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 67 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== CLIP ===
+GATE CLIP — fittings against the drawn skin, at rest and posed
+  stock: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 298034 queries — 4925 ms (build 2927, trees 104)
+  rod: 52 fitting objects, 47 skins (fuselage 4928 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 356578 queries — 4040 ms (build 2396, trees 68)
+  twin: 64 fitting objects, 68 skins (fuselage 4352 t, orient 0 flipped/0 turned), 6 poses [rest +full -full flex tail+ tail-], 566373 queries — 4607 ms (build 2208, trees 118)
+  stock+ifr: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 299400 queries — 3550 ms (build 2164, trees 69)
+  stock+panel: 49 fitting objects, 50 skins (fuselage 5184 t, orient 64 flipped/2 turned), 4 poses [rest +full -full flex], 322936 queries — 3893 ms (build 2403, trees 61)
+  c172: 50 fitting objects, 63 skins (fuselage 6346 t, orient 0 flipped/0 turned), 4 poses [rest +full -full flex], 329073 queries — 4770 ms (build 3025, trees 88)
+  GAP  c172/rest: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 88.4 mm INTO cageLayer:cowl (allow 1.5 mm), 26% of 656 v buried, at (0.01, -0.47, 3.13) — DECLARED: the 172's nose strut enters the lower cowl, as on the type; the refit cowl now encloses the strut; physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/rest: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/+full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/-full: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 0.98, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/flex: lamp nav [light] 35.7 mm INTO cageLayer:wing (allow 17.8 mm), 31% of 225 v buried, at (5.46, 1.25, 1.94) — DECLARED: the wingtip pod sits half sunk in the refit tip; the user judged it on the picture (18 Nov): looks good, realistic
+  GAP  c172/rest: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/+full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/-full: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  GAP  c172/flex: edLegT [gear] 21.1 mm INTO fuselage (allow 1.5 mm), 23% of 118 v buried, at (-0.00, -0.54, 3.05) — DECLARED: the 172's nose strut enters the lower cowl, as on the type (the oleo rides up into it, anchored high on the firewall); physics-bound (only s2AxZ, the nosewheel's station, clears it); the honest fix is a strut boot where a leg passes the skin (garage gap)
+  ---- summary ----
+  stock: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  rod: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  twin: 0 NEW red, 2 known, 0 declared, worst 30.4 mm
+  stock+ifr: 0 NEW red, 4 known, 0 declared, worst 6.5 mm
+  stock+panel: 0 NEW red, 0 known, 0 declared, worst 0.0 mm
+  c172: 0 NEW red, 0 known, 12 declared, worst 88.4 mm
+  ok   no NEW fitting inside a skin or another layer at rest, at full travel or under flex (0 new, 6 known in the baseline)
+  ok   WS-124: no part drawn on the wing stays at its jig place under the flex pose (0 left behind)
+  DECLARED GAP: 12 lines, not counted
+  wall 25785 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== GEOPARITY ===
+GEOPARITY - every flown strip against the drawn sheet at its station
+  tolerance: mean |dx| 0.05 m (fin 0.05), mean |dh| 0.03 m, worst |dx| 0.15 m, worst |dh| 0.05 m
+  ok     cub: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.046/+0.157
+  ok     cub: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.184
+  ok     jodel: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           cessna fin position: retired 8 Dec (the dorsal strip, WS-238)
+  ok     cessna: the surfaces - fin 1.49 m2 (rudder 0.45), stab 3.18 m2 (elevator 0.47): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.015/-0.008 stab +0.018/-0.000 fin +0.299/+0.160
+  ok     cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326
+  ok     floats: the surfaces - fin 1.55 m2 (rudder 0.55), stab 2.65 m2 (elevator 0.27): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.030/+0.007 stab +0.026/+0.000 fin +0.174/+0.232
+  ok     floats: wing mean +0.031/-0.003 worst +0.075/-0.005 chord +0.015 | stab mean -0.006/+0.000 worst -0.086/+0.000 chord -0.192 | fin mean -0.034/+0.000 worst -0.074/+0.000 chord +0.274
+  ok     twinFloats: the surfaces - fin 1.71 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/-0.000 fin +0.034/+0.091
+  ok     twinFloats: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/-0.000 worst +0.124/-0.000 chord -0.154 | fin mean +0.011/+0.000 worst +0.042/+0.000 chord -0.167
+  ok     mosquito2: the surfaces - fin 0.93 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.003/-0.001 stab +0.066/+0.000 fin -0.042/+0.111
+  ok     mosquito2: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.011 | stab mean +0.015/+0.000 worst +0.135/+0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.051/+0.000 chord +0.158
+  ok     mosquito3: the surfaces - fin 1.43 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.054/+0.124
+  ok     mosquito3: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.003/+0.000 worst -0.058/+0.000 chord -0.173
+  ok     cub boom +0.8: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.045/+0.158
+  ok     cub boom +0.8: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.055/+0.000 chord +0.186
+  ok     cub boom -0.6: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.048/+0.157
+  ok     cub boom -0.6: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.183
+  ok     cub fin swept 25: the surfaces - fin 0.99 m2 (rudder 0.60), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin +0.011/+0.156
+  ok     cub fin swept 25: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.057/+0.000 chord +0.189
+  ok     cub turtledeck: the surfaces - fin 0.94 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.007/+0.002 stab +0.066/+0.000 fin -0.044/+0.111
+  ok     cub turtledeck: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/+0.000 worst +0.134/+0.000 chord -0.350 | fin mean -0.006/+0.000 worst -0.051/+0.000 chord +0.160
+  ok     mosquito boom 3.6: the surfaces - fin 1.44 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.064/+0.123
+  ok     mosquito boom 3.6: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean +0.001/+0.000 worst +0.059/+0.000 chord -0.197
+  ok     mosquito boom 6.0: the surfaces - fin 1.42 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.055/+0.127
+  ok     mosquito boom 6.0: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.059/+0.000 chord +0.168
+  ok     jodel fin upright: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel fin upright: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           join errors: prop: through the wing (24 of 288 points) / prop: through the wing (24 of 288 points)
+  ok     twin rod inclined: the surfaces - fin 1.74 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/+0.002 fin +0.036/+0.082
+  ok     twin rod inclined: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/+0.002 worst +0.124/+0.002 chord -0.154 | fin mean +0.010/+0.000 worst +0.041/+0.000 chord -0.213
+SELF-TEST
+  ok     cub, fin moved 0.5 m aft after the join: the doctored build goes RED (fin mean dx +0.480; fin worst dx +0.515)
+  ok     cub, stab raised 0.15 m after the join: the doctored build goes RED (stab mean dh +0.175; stab worst dh +0.175)
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== DESIGNCHECK ===
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.033(warn) pitch.Vh=0.362 pitch.short=0.66 ctl.elevator=0.166 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.038 roll.spiral=15.16(warn) yaw.dutch=0.214 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.6
+           warn pitch.sm: as drawn 0.177, at the worst loading corner (full cabin · reserves) 0.033 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.03 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.16 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.021(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 ctl.flare=1 yaw.Vv=0.032 yaw.cnb=0.115 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.067(warn) roll.mode=0.11 ctl.aileron=0.28 ctl.rudder=16.48
+           warn pitch.sm: as drawn 0.045, at the worst loading corner (solo · reserves) 0.021 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.48 s), damping 0.067 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.281 pitch.Vh=0.593 pitch.short=0.5 ctl.elevator=0.388 ctl.flare=1 yaw.Vv=0.038 yaw.cnb=0.155 roll.clb=-0.075 roll.spiral=- yaw.dutch=0.195 roll.mode=0.1 ctl.aileron=0.196 ctl.rudder=19.22
+  ok     floats: PASS pitch.sm=0.202 pitch.Vh=0.455 pitch.short=0.43 ctl.elevator=0.157 ctl.flare=1 yaw.Vv=0.039 yaw.cnb=0.143 roll.clb=-0.061 roll.spiral=36.09 yaw.dutch=0.182 roll.mode=0.1 ctl.aileron=0.241 ctl.rudder=22.42
+  ok     twinFloats: WARN pitch.sm=0.023(warn) pitch.Vh=0.324 pitch.short=0.78 ctl.elevator=0.148 ctl.flare=1 yaw.Vv=0.019(warn) yaw.cnb=0.054 roll.clb=-0.028 roll.spiral=14.75(warn) yaw.dutch=0.177 roll.mode=0.09 ctl.aileron=0.179 ctl.rudder=13.34
+           warn pitch.sm: as drawn 0.039, at the worst loading corner (solo · reserves) 0.023 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.04 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.75 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: WARN pitch.sm=0.138 pitch.Vh=0.405 pitch.short=0.57 ctl.elevator=0.175 ctl.flare=1 yaw.Vv=0.022 yaw.cnb=0.071 roll.clb=-0.036 roll.spiral=18.68(warn) yaw.dutch=0.197 roll.mode=0.06 ctl.aileron=0.25 ctl.rudder=15.99
+           mosquito_3: PASS pitch.sm=0.274 pitch.Vh=0.593 pitch.short=0.56 ctl.elevator=0.284 ctl.flare=1 yaw.Vv=0.04 yaw.cnb=0.131 roll.clb=-0.167 roll.spiral=- yaw.dutch=0.174 roll.mode=0.06 ctl.aileron=0.153 ctl.rudder=15.44
+THE USER'S RUFUS (nose-heavy: the elevator runs out before the stall) - ctl.flare catches it
+  ok     rufus: ctl.flare warn (1.1 x Vs; flown 1.16) -> it is nose-heavy for its elevator: the CG 0.15 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.021) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+  ok     the wing 0.4 m aft of the CG: ctl.flare fail (1.35) -> it is nose-heavy for its elevator: the CG 0.34 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+  ok     the engine 0.8 m forward: ctl.elevator pass (0.086), ctl.flare warn (1.18 x Vs) -> it is nose-heavy for its elevator: the CG 0.2 m further aft (a lighter engine, or the wing moved forward by about that) - near the stall a bigger elevator barely helps
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0755 0.0839 0.0902 0.0960 0.1001
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3935 0.4274 0.4509 0.4702 0.4802
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0438 0.0449 0.0457 0.0465 0.0473
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0205 -0.0473 -0.0743 -0.1018 -0.1295
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0536 0.0418 0.0299 0.0180 0.0058
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.149 0.164 0.177 0.186 0.189
+DATA AND DETERMINISM
+  ok     13 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+THE MARGINS ARE THE GARAGE CG COLOURS
+  ok     cub: pitch.sm warn = the garage CG colour orange (worst corner 0.031, drawn 0.175 green)
+  ok     jodel: pitch.sm warn = the garage CG colour orange (worst corner 0.021, drawn 0.045 orange)
+  ok     cessna: pitch.sm pass = the garage CG colour green (worst corner 0.281, drawn 0.317 green)
+  ok     the Cub row follows GEN_MARGIN_BANDS: the orange edge raised over its margin -> pass becomes warn
+  ok     the pitch.sm row carries no margin number of its own (only GEN_MARGIN_BANDS)
+
+DESIGNCHECK: 31/32 ok, 1 FAIL
+GATE DESIGNCHECK: FAIL
+(exit code 1)
+=== WIRES ===
+the stock build: stab skin steel, tail brace wires 6.02 m, billed 0.0241 m2
+  ok     1. the stock (fabric) stab pays its four wires, the old sum: length x wireD x 1.0
+  ok     1. ...and genTailBraced says so
+  ok     2. a alloy stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a alloy stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a carbon stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a carbon stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     2. a glass stab pays no brace wires (0 m2, none exposed)
+  ok     2. ...its frame is the wire-braced one's own (the members stand, the masses and the stiffness the same)
+  ok     3. ...and the row "wires" on a glass stab bills them
+  ok     3. ...the body row differs by exactly that
+  ok     3. the row "none" on a fabric stab takes them off, and nothing else
+a biplane: flying / landing wires 25.12 m; truss 0.1459 m2 round, 0.0806 streamline
+  ok     4. the biplane has its wires (25.1 m)
+  ok     4. streamline wires take (cdRound - cdStream) x length x wireD off the truss, the struts untouched
+  ok     4. a round cable is the Cd 1.0 it always was
+  ok     4. ...the structure the same
+  ok     4. the resolved spec states it only when set
+  ok     5. clampSpec deletes anything but the stated values (absent = the default)
+  ok     5. the stock spec carries no tail.brace
+  ok     5. genStolCageOff drops the two rows at 0
+  ok     5. ...and keeps them when set
+  ok     6. the bench certificate (benchFingerprint): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the certificate rule (certStrip -> certMajorOf): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement (procureFp): wireSection null and tail.brace null hash as the absent keys (f93de098)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the procurement, first scheme (procureFpP1): wireSection null and tail.brace null hash as the absent keys (ebad83e1)
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== WINGFLEX ===
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  Cub                            braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  Jodel                          cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.38 % (band <= 2) | linearity 1.81
+  metal Cessna                   braced     semi 5.50 m | park-jig -0.12 % | 1 g-park 5.1 cm = 0.93 % (band <= 1) | linearity 1.86
+  Cessna floats                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 3.1 cm = 0.57 % (band <= 1) | linearity 1.84
+  twin floatplane                braced     semi 5.90 m | park-jig -0.08 % | 1 g-park 1.6 cm = 0.27 % (band <= 1) | linearity 1.68
+  Super Petrel                   braced     semi 4.58 m | park-jig -0.30 % | 1 g-park 8.2 cm = 1.80 % (band <= 1) | linearity 1.83
+  arch cub                       braced     semi 5.35 m | park-jig -0.04 % | 1 g-park 1.4 cm = 0.26 % (band <= 1) | linearity 1.82
+  arch pietenpol                 braced     semi 4.40 m | park-jig -0.08 % | 1 g-park 1.3 cm = 0.30 % (band <= 1) | linearity 1.70
+  arch tigermoth                 braced     semi 4.47 m | park-jig -0.01 % | 1 g-park 1.1 cm = 0.25 % (band <= 1) | linearity 2.32
+  arch stearman                  braced     semi 4.90 m | park-jig -0.03 % | 1 g-park 0.9 cm = 0.19 % (band <= 1) | linearity 1.83
+  arch camel                     braced     semi 4.26 m | park-jig 0.00 % | 1 g-park 1.1 cm = 0.26 % (band <= 1) | linearity 2.24
+  arch pittsAlike                braced     semi 3.25 m | park-jig -0.03 % | 1 g-park 1.1 cm = 0.35 % (band <= 1) | linearity 2.04
+  arch sesqui                    braced     semi 5.00 m | park-jig -0.06 % | 1 g-park 2.5 cm = 0.49 % (band <= 1) | linearity 1.87
+  arch jodel                     cantilever semi 4.15 m | park-jig -0.25 % | 1 g-park 5.7 cm = 1.37 % (band <= 2) | linearity 1.80
+  arch c172                      braced     semi 5.50 m | park-jig -0.17 % | 1 g-park 4.5 cm = 0.81 % (band <= 1) | linearity 1.78
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+  arch caravan                   braced     semi 7.00 m | park-jig -0.04 % | 1 g-park 4.0 cm = 0.57 % (band <= 1) | linearity 1.87
+  arch rv                        cantilever semi 4.90 m | park-jig -0.15 % | 1 g-park 6.0 cm = 1.23 % (band <= 2) | linearity 1.87
+  arch savannah                  braced     semi 4.60 m | park-jig -0.10 % | 1 g-park 1.6 cm = 0.36 % (band <= 1) | linearity 1.70
+  arch ul1                       braced     semi 4.70 m | park-jig -0.08 % | 1 g-park 1.4 cm = 0.30 % (band <= 1) | linearity 1.72
+  arch floatplane                braced     semi 5.90 m | park-jig -0.19 % | 1 g-park 2.8 cm = 0.47 % (band <= 1) | linearity 1.60
+  arch pusherPod                 braced     semi 4.60 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.34 % (band <= 1) | linearity 1.80
+  arch motorglider               cantilever semi 6.50 m | park-jig -0.45 % | 1 g-park 18.3 cm = 2.81 % (band <= 2) | linearity 1.82
+  arch radial                    cantilever semi 5.50 m | park-jig -0.20 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.83
+  arch etrainer                  cantilever semi 4.50 m | park-jig -0.16 % | 1 g-park 6.0 cm = 1.33 % (band <= 2) | linearity 1.86
+  arch ttail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.2 cm = 1.31 % (band <= 2) | linearity 1.85
+  arch vtail                     cantilever semi 5.50 m | park-jig -0.18 % | 1 g-park 7.1 cm = 1.29 % (band <= 2) | linearity 1.84
+  arch mw5                       braced     semi 4.70 m | park-jig -0.13 % | 1 g-park 2.1 cm = 0.46 % (band <= 1) | linearity 1.73
+  arch archaeopteryx             cantilever semi 6.50 m | park-jig -31.45 % | 1 g-park 292.6 cm = 45.01 % (band <= 2) | linearity 2.18
+  arch ls4                       sailplane  semi 7.50 m | park-jig -0.88 % | 1 g-park 45.3 cm = 6.04 % (band <= 6) | linearity 1.84
+  arch da62                      cantilever semi 7.00 m | park-jig -0.65 % | 1 g-park 14.9 cm = 2.13 % (band <= 2) | linearity 1.84
+  arch twinBush                  braced     semi 8.00 m | park-jig -0.32 % | 1 g-park 5.6 cm = 0.70 % (band <= 1) | linearity 1.54
+  arch skymaster                 braced     semi 5.50 m | park-jig -0.09 % | 1 g-park 2.8 cm = 0.50 % (band <= 1) | linearity 2.83
+  arch p38                       cantilever semi 5.50 m | park-jig -0.44 % | 1 g-park 7.5 cm = 1.36 % (band <= 2) | linearity 1.68
+  arch pushPull                  braced     semi 5.50 m | park-jig -0.08 % | 1 g-park 2.7 cm = 0.49 % (band <= 1) | linearity 2.30
+  arch trimotor                  braced     semi 5.50 m | park-jig -0.36 % | 1 g-park 7.4 cm = 1.34 % (band <= 1) | linearity 1.72
+  arch fourEngine                braced     semi 5.50 m | park-jig -0.62 % | 1 g-park 7.5 cm = 1.35 % (band <= 1) | linearity 1.54
+  arch beaver                    braced     semi 7.30 m | park-jig -0.07 % | 1 g-park 4.5 cm = 0.61 % (band <= 1) | linearity 1.85
+  stock                          braced     semi 5.00 m | park-jig -0.07 % | 1 g-park 1.6 cm = 0.33 % (band <= 1) | linearity 1.78
+  KNOWN Super Petrel: 1 g - park 1.80 % of the semispan within the braced band (<= 1 %)  [baseline 1.790]
+  KNOWN arch tigermoth: linear: (2 g - park) / (1 g - park) 2.32 in [1.6, 2.3]  [baseline 2.321]
+  KNOWN arch pittsAlike: finite and settled (the tip's spread over the last second 3.9 mm)  [baseline 0.004]
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+  KNOWN arch motorglider: 1 g - park 2.81 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.813]
+  KNOWN arch archaeopteryx: finite and settled (the tip's spread over the last second 400.8 mm)  [baseline 1.208]
+  KNOWN arch archaeopteryx: 1 g - park 45.01 % of the semispan within the cantilever band (<= 2 %)  [baseline 43.770]
+  KNOWN arch archaeopteryx: parked -31.45 % off the jig within half the band (1.00 %)  [baseline 31.568]
+  KNOWN arch ls4: finite and settled (the tip's spread over the last second 63.3 mm)  [baseline 0.063]
+  KNOWN arch ls4: 1 g - park 6.04 % of the semispan within the sailplane band (<= 6 %)  [baseline 6.038]
+  KNOWN arch da62: finite and settled (the tip's spread over the last second 13.7 mm)  [baseline 0.014]
+  KNOWN arch da62: 1 g - park 2.13 % of the semispan within the cantilever band (<= 2 %)  [baseline 2.134]
+  KNOWN arch twinBush: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  KNOWN arch skymaster: linear: (2 g - park) / (1 g - park) 2.83 in [1.6, 2.3]  [baseline 2.827]
+  KNOWN arch trimotor: 1 g - park 1.34 % of the semispan within the braced band (<= 1 %)  [baseline 1.338]
+  KNOWN arch fourEngine: finite and settled (the tip's spread over the last second 6.2 mm)  [baseline 0.006]
+  KNOWN arch fourEngine: 1 g - park 1.35 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
+  KNOWN arch fourEngine: parked -0.62 % off the jig within half the band (0.50 %)  [baseline 0.622]
+  KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.54 in [1.6, 2.3]  [baseline 1.542]
+  CLEARED since the baseline (1): arch ls4|lin - run --rebase to drop them
+  39 wings measured, 19 findings: 18 known, 1 red
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+  3 members switched off
+  T-RUEX, carry-through out      braced     semi 5.50 m | park-jig -5.75 % | 1 g-park 93.4 cm = 16.99 % (band <= 1) | linearity 1.20
+  ok   SELFTEST: the planted defect is red on its band, its linearity and the lint
+  RED arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+STOL      FAIL   612.8 s
+LIVERYFRAME PASS    60.4 s
+STICKERFIT PASS   194.5 s
+LIVERYSET PASS    73.6 s
+LIVERYSTICKERS PASS     6.3 s
+CLIP      PASS    27.1 s
+GEOPARITY PASS    43.6 s
+DESIGNCHECK FAIL   333.0 s
+WIRES     PASS     0.9 s
+WINGFLEX  FAIL   821.0 s
+total           2173.2 s
+wall            1087.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

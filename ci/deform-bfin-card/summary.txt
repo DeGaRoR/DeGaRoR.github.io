@@ -77,6 +77,32 @@ GATE TRAILER: PASS
 GATE WINCH: PASS
 GATE WEIGHT: PASS
 GATE TANKMOUNT: PASS
+=== CMD 2026-12-15T01:09:10Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGFLEX,WIRES,STICKERFIT,LIVERYFRAME,LIVERYSTICKERS,LIVERYSET,CLIP,GEOPARITY,STOL,DESIGNCHECK; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 fly, floatplane fly, pusherPod fly, motorglider def fly, radial def fly, etrainer def fly, ttail def fly, vtail fly, mw5 fly, archaeopteryx def fly, ls4 def, da62 def fly, twinBush def fly, skymaster def fly, p38 def fly, pushPull def fly, trimotor def fly, fourEngine def fly, beaver def fly
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  FAIL a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  FAIL a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  FAIL a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  FAIL the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+GATE STOL: FAIL
+GATE LIVERYFRAME: PASS
+GATE STICKERFIT: PASS
+GATE LIVERYSET: PASS
+GATE LIVERYSTICKERS: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
+GATE GEOPARITY: PASS
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE WIRES: PASS
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX: FAIL (1)
 
 # parsed table (ID STATUS | first failing line)
 ENGINELESS PASS
@@ -119,10 +145,22 @@ TRAILER PASS
 WINCH PASS
 WEIGHT PASS
 TANKMOUNT PASS
+STOL FAIL | FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 f
+LIVERYFRAME PASS
+STICKERFIT PASS
+LIVERYSET PASS
+LIVERYSTICKERS PASS
+CLIP PASS
+GEOPARITY PASS
+DESIGNCHECK FAIL | FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+WIRES PASS
+WINGFLEX FAIL (1) | FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T18:10:22Z (written by hand after a container restart at ~20:04Z: run_gates had ended, FRAMES and ARCHETYPES red, the results pushed; the call was waiting in the hold between calls 1 and 2)
 BATTERY: PASS
 === CMD exit=0 2026-12-14T23:36:43Z
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T23:50:44Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-15T01:09:10Z
 BATTERY: FAIL — never deliver red.
