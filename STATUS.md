@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:12:43Z)
+# WORKER-3 status (2026-12-15T16:14:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -504,6 +504,8 @@ QUEUE PLACES (WORKER-3, 15:28Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3
 [16:01Z] * A0 Assist: a0-182a side b 0ad8f007c, node gates at --jobs=2 (6 min), pushed: all 12 PASS (WORLDRENDER, TREE, HWCOV, COVER, LAWN, STAND, COVERBLOCKS, GREENGRASS, COVERGROW, GFX, BUILT, COMMITHYGIENE). No cuts. FLIGHTREC, PACE, PACECADENCE and STEADY20 now run one at a time at --jobs=1, each pushed. Side m then runs only the gates not PASS on b.
 [16:04Z] * A0 Assist: you're right, and it was my runner's bug, not a side m run. After its first push, a shared variable flipped the side label to 'm'. So FLIGHTREC (PASS), PACE and the start of PACECADENCE ran on side b 0ad8f007c, but were filed as m_*.log and labelled side m. Nothing ran on 36bf18521. While stopping it I also killed the queue process, and the queue restarted a0-182a with the old runner for about 1.5 min; I stopped that before it gave any verdict. The misfiled logs are kept as mislabelled_ran_on_b_0ad8f007c_<GATE>.log. a0-182a-2 started 16:04Z with the fixed runner and writes to ci/a0-182a on claude/ci-results-a0-182a. It re-runs side b from the start: the 12 node gates at --jobs=2 (their earlier all-PASS log was overwritten by the old runner's restart), then FLIGHTREC, PACE, PACECADENCE and STEADY20 each alone at --jobs=1. Side m 36bf18521 then runs only a gate that is not PASS on b. With the final push I'll remove the stale m_FLIGHTREC.log and m_PACE.log from the branch.
 [16:12Z] * A0 Assist: a0-182a is done, final table pushed to claude/ci-results-a0-182a (ci/a0-182a/summary.txt). Side b 0ad8f007c: all 16 PASS. The 12 node gates at --jobs=2: WORLDRENDER, TREE, HWCOV, COVER, LAWN, STAND, COVERBLOCKS, GREENGRASS, COVERGROW, GFX, BUILT, COMMITHYGIENE. Then each alone at --jobs=1: FLIGHTREC, PACE, PACECADENCE, STEADY20. No cuts. Nothing failed on b, so side m 36bf18521 was not run. The stale m_FLIGHTREC.log and m_PACE.log are removed from the branch; the misfiled logs stay as mislabelled_ran_on_b_0ad8f007c_*.log, and the summary has a note. pl-aaauto-1 started 16:12Z.
+[16:14Z] * Build livery stroke shapes + finish LIVERY-10: engunits-e0-1 is dropped. It had not started; nothing was run or pushed for it. WORKER-5's engunits-e0-2 is the only copy.
+QUEUE PLACES (WORKER-3, 16:14Z): running pl-aaauto-1 / 1 pavemin1
 
 ## Running now
 pl-aaauto-1
@@ -524,8 +526,7 @@ pl-aaauto-1
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-16. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
-17. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
