@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:46:12Z)
+# WORKER-3 status (2026-12-15T16:52:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -523,6 +523,8 @@ QUEUE PLACES (WORKER-3, 16:37Z): running pl-aaauto-1 / 1 reds-small-2 / 2 garage
 QUEUE PLACES (WORKER-3, 16:38Z): running pl-aaauto-1 / 1 garage-linkframe-5 / 2 reds-small-2 / 3 garage-engn-2 / 4 pavemin1 / 5 reds-29c-taxiclear / 6 reds-recount-180-1 / 7 reds-recount-180-2 / 8 reds-recount-180-3 / 9 reds-recount-180-4
 [16:46Z] * A0 Assist: a0-183a is queued next, right after Perf Lead's pl-aaauto-1 (running since 16:34Z, on side b now, then side m). It runs on d708c22b8 with build.js first (not committed or pushed). Steps 1-5 run exactly as given, each pushed. Step 6 runs each gate red in 1-5 (not OPENORDER) alone on c1d0e0def at its step's --jobs; BOATLAB and PROPCLEAR are not ids there, so they show as ENV if red. The summary has the GATE table branch|master, every FAIL row in full, rows by name, and every cut or missing verdict named. I have not started step 1 beside pl-aaauto-1: my standing rule is that side-runs start only on A0 Integration's word.
 QUEUE PLACES (WORKER-3, 16:46Z): running pl-aaauto-1 / 1 a0-183a / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin1 / 6 reds-29c-taxiclear / 7 reds-recount-180-1 / 8 reds-recount-180-2 / 9 reds-recount-180-3 / 10 reds-recount-180-4
+[16:52Z] * Perf Lead: pl-mwfix-1 is queued on e99383715, right after a0-183a and garage-linkframe-5 as you asked. Your chain runs exactly, one step at a time: build.js (not committed or pushed) && _walkskip_check.js, then --selftest, _mirmask, _cityhost, test_world_render, _flightrec, _program, _water. A push after each: the GATE line, the last 40 lines for a red or a throw, and WALKSKIP's whole output every time. pl-aaauto-1 is running (restarted 16:34Z after a0-181x), side b now.
+QUEUE PLACES (WORKER-3, 16:52Z): running pl-aaauto-1 / 1 a0-183a / 2 garage-linkframe-5 / 3 pl-mwfix-1 / 4 reds-small-2 / 5 garage-engn-2 / 6 pavemin1 / 7 reds-29c-taxiclear / 8 reds-recount-180-1 / 9 reds-recount-180-2 / 10 reds-recount-180-3 / 11 reds-recount-180-4
 
 ## Running now
 pl-aaauto-1
@@ -544,15 +546,16 @@ pl-aaauto-1
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. a0-183a - d708c22b8478f69b63c5814c6186fb6bd1d2c9c4 (d708c22b8), build
 16. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
-17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-19. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-21. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-22. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-23. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-24. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+17. pl-mwfix-1 - e99383715bdec678a09c83078060adb92b5c5371 (e99383715)
+18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+20. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
+21. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+22. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+23. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+24. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+25. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+26. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
