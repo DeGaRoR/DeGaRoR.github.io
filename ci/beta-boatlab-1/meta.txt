@@ -1,0 +1,10 @@
+job: beta-boatlab-1
+sha: 53a041faddd46294bc842d1bf261cc1234d84d45 (checked with git rev-parse: 53a041faddd46294bc842d1bf261cc1234d84d45)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: BETA FAIL (1 row: pictures are current)
+
+[run]
+start 2026-12-15T21:53:12Z
+cmd: cd flyDiy && node tools/_beta_check.js --verbose
+end 2026-12-15T21:59:51Z rc=1
+

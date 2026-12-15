@@ -1,0 +1,14 @@
+job beta-boatlab-1 @ 53a041faddd46294bc842d1bf261cc1234d84d45 — DONE: BETA FAIL (1 row: pictures are current)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+job beta-boatlab-1 (53a041fad = a0c0713c1 + tools/_beta_check.js; built, no build) DONE
+cd flyDiy && node tools/_beta_check.js --verbose, 21:53:12Z-21:59:51Z, exit 1, ALONE (no other node or chrome process; light lane held), no timer. The clone was unshallowed first (git fetch --unshallow), so the 'pictures are current' row read full git history.
+Verdict: GATE BETA: FAIL
+Every FAIL row, word for word (one):
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+The WIP row is ok here: 'the full list starts with the same official roster and categorizes extra rows as WIP, the boat lab's nine as their own'. The probe did not time out: all three page boots ran.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
