@@ -223,13 +223,17 @@
     // &abset=relief (?pavsplit=1; World 16 Dec, f0046d2a9): the relief block's own parts beside the block whole, each twice, a base after every second
     const RELT = () => { const parts = ['relief', 'sets', 'holes', 'tracks', 'bumps', 'pebbles'].map(n => ['split ' + n, ...cut(n)]), o = [['base']]; let k = 1;
       [...parts, ...parts.slice().reverse().map(([n, x, y]) => [n + ' 2', x, y])].forEach((a, i) => { o.push(a); if (i % 2) o.push(['base ' + ++k]); }); return o; };
+    // &abset=rest (A0 16 Dec): what fills a strip's frame beside the pavement - each owner off alone, seen from behind, a base after every second
+    const RSTT = () => { const o = [['base']]; let k = 1;
+      [['terrain off', ...hide(/^terrain \//)], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['ground plain', ...rowPair('ground', 'plain')], ['shadows off', ...rowPair('shadows', 'off')], ['town and props off', ...hide(/^(town|props) \//)],
+        ['pavement off', ...hide(/^pavement \//)], ['aircraft off', ...hide(/^aircraft \//)], ['clouds off', ...noReload(rowPair('clouds', 'off'))], ['forest off 2', ...hide(/^forest \//)]].forEach((a, i) => { o.push(a); if (i % 2) o.push(['base ' + ++k]); }); return o; };
     const HIDT = () => [['base'], ['pavement off', ...hide(/^pavement \//)], ['base 2'], ['pavement off 2', ...hide(/^pavement \//)], ['base 3']];
     if (SET === 'js' || SET === 'plane') ev('switches', all.join(' ') || 'none');
     if (SP || CUTS.length) ev('switches', 'split ' + (SP ? SP.linked + ' linked, lost ' + SP.miss.length : 'none') + ', cuts ' + (CUTS.map(c => c[0]).join(' ') || 'none'));
     if (SET === 'plane') { js(...all)[0](); await wait(3); js()[0](); await wait(3); }   // (both forms made and drawn once before the first window)
     const T = SET === 'js' || SET === 'plane'
       ? [['base', ...js()], ...all.map(n => [n, ...js(n)]), ['all', ...js(...all)], ['base 2', ...js()], ['all 2', ...js(...all)], ...all.slice().reverse().map(n => [n + ' 2', ...js(n)]), ['base 3', ...js()]]
-      : SET === 'pave' ? PAVT() : SET === 'relief' ? RELT() : SET === 'sread' ? SRT() : SET === 'shadow' ? SHAT() : SET === 'w3' ? [...PAVT(), ...SHAT()] : SET === 'hid' ? HIDT()
+      : SET === 'pave' ? PAVT() : SET === 'relief' || SET === 'relief_lights' ? RELT() : SET === 'rest' ? RSTT() : SET === 'sread' ? SRT() : SET === 'shadow' ? SHAT() : SET === 'w3' ? [...PAVT(), ...SHAT()] : SET === 'hid' ? HIDT()
       : SET === 'grass'
       ? [['base 8x', ...aa8], ['field off, 8x', ...both(grass, rowPair('aa', 'msaa'))], ['4x', ...rowPair('aa', 'msaa4')], ['field off, 4x', ...both(grass, rowPair('aa', 'msaa4'))], ['field off, 4x 2', ...both(grass, rowPair('aa', 'msaa4'))], ['4x 2', ...rowPair('aa', 'msaa4')], ['field off, 8x 2', ...both(grass, rowPair('aa', 'msaa'))], ['base 8x 2', ...aa8]]
       : [['base'], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'],
@@ -238,6 +242,7 @@
         ['aircraft off', ...hide(/^aircraft \//)], ['mist off', ...rowPair('mist', 'off')], ['aa 8x', ...aa8], ['aa 4x', ...rowPair('aa', 'msaa4')], ['base 5'],
         ['pavement off 2', ...hide(/^pavement \//)], ['base 6'], ['shadows off 2', ...rowPair('shadows', 'off')], ['base 7']];   // (A0 15 Dec: both again, apart from each other and from their first windows)
     for (let i = 0; i < T.length; i++) { say((i + 1) + '/' + T.length + ' ' + T[i][0]); await segment('ladder: ' + T[i][0], T[i][1], T[i][2]); }
+    if (SET === 'relief_lights') await lightsRun(sceneOf(), 'strip');
   }
 
   const run = async () => {
