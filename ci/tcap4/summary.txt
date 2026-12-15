@@ -13,11 +13,38 @@ tcap4 (* World). b = a6b2ae9f2 (claude/tree-cap-w), build.js first (built files 
 
 == step 2: FRAMECOST --jobs=1, b then m
   a6b2ae9f2  GATE FRAMECOST: FAIL (16)
+  a0c0713c1  GATE FRAMECOST: FAIL (16)
+  rows by name, b vs m (only those whose text differs; < b  > m):
+    < ok   cub: the page booted, rolled out and rendered its views  (garage 190.4 s, roll-out 39.3 s, total 290.3 s wall; 559 programs; page errors 290)
+    > ok   cub: the page booted, rolled out and rendered its views  (garage 189.6 s, roll-out 38.9 s, total 284.4 s wall; 559 programs; page errors 290)
+    < ok   cessna: the page booted, rolled out and rendered its views  (garage 210.6 s, roll-out 63.1 s, total 294.4 s wall; 569 programs; page errors 232)
+    > ok   cessna: the page booted, rolled out and rendered its views  (garage 208.5 s, roll-out 61.0 s, total 289.3 s wall; 569 programs; page errors 232)
+    < ok   SELF-TEST b_uniformPerFrame_x1085 turns the gate red  (16 counters: bytes.uniforms 418482 -> 425908; gl.uniform1f 502.5 -> 522; gl.uniform3f 245.5 -> 277)
+    > ok   SELF-TEST b_uniformPerFrame_x1085 turns the gate red  (16 counters: bytes.uniforms 419832 -> 425896; gl.uniform1f 502.5 -> 522; gl.uniform3f 245.5 -> 277)
+    < ok   SELF-TEST c_matrixAutoUpdate_x15177 turns the gate red  (20 counters: three.updateMatrix 3928 -> 5907.5)
+    > ok   SELF-TEST c_matrixAutoUpdate_x15177 turns the gate red  (23 counters: three.updateMatrix 3927 -> 5808.5)
 
 == step 3: each gate red in step 1, alone on m
 
 == FAIL rows by name, the ref against master (< b only  > m only  = both):
 --- UISMOKE
+--- FRAMECOST
+  =   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  =   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  =   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  =   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  =   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  =   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  =   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  =   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  =   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  =   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  =   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  =   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  =   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  =   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  =   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  =   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
 
 == FAIL rows word for word (and each red section whole: some gates print rows without the word FAIL):
 --- b UISMOKE
@@ -49,7 +76,25 @@ tcap4 (* World). b = a6b2ae9f2 (claude/tree-cap-w), build.js first (built files 
   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+--- FRAMECOST fc_m
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
 exits and cuts:
   s1.log:60:##### step 1 exit 1 (23:44:28)
   fc_b.log:436:##### step 2 b exit 1 (23:49:28)
+  fc_m.log:438:##### step 2 m exit 1 (23:54:23)
