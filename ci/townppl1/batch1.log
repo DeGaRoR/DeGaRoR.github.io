@@ -1,0 +1,41 @@
+[run_gates] 1/6 jobs done · running PREMISES 30 s, TOWNKIT 6 s
+[run_gates] 1/6 jobs done · running PREMISES 60 s, TOWNKIT 36 s
+[run_gates] 2/6 jobs done · running PREMISES 90 s, KITHOST 20 s
+=== PREMISES ===
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== TOWNKIT ===
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  45.4 s
+GATE TOWNKIT: PASS
+=== KITHOST ===
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 933 ms
+  64/64 checks, 34.9 s
+GATE KITHOST: PASS
+[run_gates] 4/6 jobs done · running CITYHOST 15 s, METKIT 12 s
+=== CITYHOST ===
+  E allocation, bytes a tick over 20 000 ticks: the fixture far 0.11 / near 0.08, the pack metlakatla v2 far 0.08 / near 0.08; kit ring far 0.08, ring idle 0.08
+  105 checks (25.5 s)
+GATE CITYHOST: PASS
+[run_gates] 5/6 jobs done · running METKIT 42 s
+=== METKIT ===
+  G the host: 439 instances, 307 geometries, 36.8 MB, 433 looks, built in 888 ms; the obstacles: 429972 lod-1 triangles rasterised in 446 ms, 47029 cells of 1 m (56.3 s)
+  45 checks, 56.3 s
+GATE METKIT: PASS
+=== CITYCOOK ===
+9. negative controls
+  ok   a plot moved, a plot dropped, an archetype id past the pack, a second draw, a lot row on a missing piece and a bay taken out are each caught; the pack as shipped is not
+GATE CITYCOOK: PASS
+
+──────── summary ────────
+PREMISES  PASS   107.9 s
+TOWNKIT   PASS    46.0 s
+KITHOST   PASS    35.1 s
+CITYHOST  PASS    35.6 s
+METKIT    PASS    56.5 s
+CITYCOOK  PASS    24.0 s
+total            305.1 s
+wall             164.4 s  (jobs 2)
+
+BATTERY: PASS
