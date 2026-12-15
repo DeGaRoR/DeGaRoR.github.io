@@ -19,4 +19,22 @@ GATE WATER: PASS
 GATE BUILT: PASS
 
 == side m:
-  (not run yet)
+GATE PACECADENCE: PASS
+GATE FLIGHTREC: PASS
+GATE CLOUD: PASS
+GATE UISMOKE: FAIL
+GATE GFX: PASS
+GATE COVER: PASS
+GATE COVERBLOCKS: PASS
+GATE LAWN: PASS
+GATE STAND: PASS
+GATE SHADOWSKY: PASS
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+GATE BUILT: PASS
+  STEADY20: ENV (not an id on c1d0e0def)
+
+== FAIL rows by name (the text before its values):
+-- both (side b and side m):
+-- side b only:
+-- side m only:
