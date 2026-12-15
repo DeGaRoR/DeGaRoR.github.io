@@ -1,0 +1,8 @@
+job a0-181u
+ref 36bf18521636daf49ed5e77134be2682fcd3cd9b -> 36bf18521636daf49ed5e77134be2682fcd3cd9b
+start 2026-12-15T15:14:33Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-181u
+cmd:
+bash /tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv.sh
