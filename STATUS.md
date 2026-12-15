@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-15T19:11:55Z
-RUNNING: rev40-b since 2026-12-15T15:24Z (step 3 ground_surface --sep since 19:11Z)
+2026-12-15T19:15:23Z
+RUNNING: rev40-b since 2026-12-15T15:24Z (cut shards, no timer: TAXICLEAR --shard=0/4 since 19:15Z)
 QUEUE PLACES: 1 rev40-b / 2 pl-foldwarm-1 (pl-: ahead of the rest; runs alone when rev40-b ends) / 3 rev40-m2 / 4 reds-simw-1 / 5 planes-ws347-tow4 / 6 planes-pilot-sheet-1 / 7 deform-bfin-master  (WITHDRAWN, none started here: planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: 1 boatlab-pics-1 / 2 pilot-ft-new / 3 pilot-ft-old (light jobs wait while rev40-b and rev40-m2 run: nothing beside a rev40 batch; they start beside reds-simw-1 and the jobs after it, one at a time; expected start ~20:00Z) | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
 
