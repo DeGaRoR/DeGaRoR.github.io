@@ -1,0 +1,4 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-15T18:47:40Z: W=$PWD; O=$W/ci/a0-183k; mkdir -p $O; T=$W;  echo "RUN b1 $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T), nothing else running: cd flyDiy && node tools/run_gates.js --no-build --only=HITBOX --jobs=1 --verbose"; st=$(date +%s); (cd $T/flyDiy && node tools/run_gates.js --no-build --only=HITBOX --jobs=1 --verbose) > $O/b1.log 2>&1; e=$?; echo "RUN b1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE HITBOX' $O/b1.log | tail -1) | $(grep -E 'arch:jodel e' $O/b1.log | head -1 | sed 's/^ *//')"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183k >/dev/null 2>&1; exit $e
+
+# parsed table (ID STATUS | first failing line)
