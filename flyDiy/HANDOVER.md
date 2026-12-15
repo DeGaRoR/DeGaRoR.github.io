@@ -322087,3 +322087,13 @@ GATES (box): SKISEL PASS, SNOWFLY PASS; SKISARDENT FAIL (3: the two take-offs ne
   - FRAMECOST FAIL 16, every row also on 181's side; nothing is new on b.
   - UISMOKE stops at the stale map pin, as on master; with REDS' pins on top (68e5ab5c6, not in this hotfix) it PASSES whole.
 - After the gates only HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## TREE-CAP (World, 15 Dec 2026): A BUDGET ON THE DETAILED TREES, FOR THE FAR FOREST ROW'S WORST PLACES
+
+ON master 2d66eb3ff (hotfix 182). The user via A0, 15 Dec: "Trust you on the tree look, roll it in".
+- What: before the trees are dealt to their rungs, the triangles round the eye are counted per rung, and a rung that would go past its budget has its edge pulled in (render_world.js TREE_CAP / capApply; budgets in gfx_settings.js CAPS). The row's edges stay the most a tree gets.
+- Who it touches: the 'far' forest row (the Ultra preset, or a custom set): 1 / 3 / 2 M triangles. The 'mid' row (Retro, Current, Gamer): 2 / 3 / 2 M, above the worst seen at HOME, so EXPECT NO GAIN in ordinary places. 'near' (Laptop, Potato) and 'minimum': none. It counts triangles, not pixels: the screen's size does not change it.
+- Measured on the 3080 at 5120x1440, far row, density 128, at ONE place, the user's worst forest edge (-1614, -7910), not HOME: 38.1 ms a frame with it, 42.0 without (median of 4 windows each, alternated; p95 49-52 against 59 ms). Other presets and 1080p are not measured.
+- The look: 8 pairs of stills there and at tw_ski, no difference seen in the trees (one tw_ski rock was still growing in after the jump).
+- Off: the graphics menu's 'tree budget' row, auto / off; off draws the old count. ?treecap=0 is the A/B.
+- GATE GFX holds the budgets per row and the off switch.
