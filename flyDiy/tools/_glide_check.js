@@ -14,7 +14,11 @@
 //             its To), flies the circuit there and lands on the runway, within 20 m of its centreline, stopped on it, nothing
 //             broken, under 3 m/s at the touchdown (a forced landing: the 300 m case lands clean, no height for the flap, at
 //             2.7 m/s; the glider rows ask the normal landing's 1.5)
-// 7 flights, ~25 min in one process; run_gates shards it 4 ways (--shard=i/N). One row: ONLY=<row id> node tools/_glide_check.js
+//   ARRIVES   (e) THE SAILPLANE'S LANDING COUNTS (15 Dec): the LS4-alike, no engine, 360 m over Jolene: the circuit, the landing,
+//             and then THE GAME'S OWN RULES on it - app.js's flArrival (an arrival at all), the career's stop record, a timed
+//             challenge and a mission that fails on damage. Its missing propeller 'struck the ground' on the first step until
+//             then: damaged all flight, no landing of a sailplane ever counted
+// 8 flights, ~28 min in one process; run_gates shards it 4 ways (--shard=i/N). One row: ONLY=<row id> node tools/_glide_check.js
 'use strict';
 const fs = require('fs'), path = require('path');
 { const T = __dirname, src = fs.readFileSync(path.join(__dirname, 'arch_fly.js'), 'utf8');
@@ -105,6 +109,19 @@ if (go('NEAREST')) {
     const brk = sim.damage().broken.length, said = (R.ap.report.verdicts || []).find(v => v.code === 'out-of-energy');
     row(id, !R.bad && R.L && R.L.onStrip && Math.abs(R.L.offCentre) < 20 && R.L.stopLeft > 0 && R.L.sink < 3 && brk === 0 && R.G && R.G.field === near.name && !!said, 'the C172-alike 2.6 km out on its way to ' + To.name + ' (' + f(Math.hypot(To.x - H.x, To.z - H.z) / 1000, 1) + ' km), ' + what + ': ' + (said ? said.note : 'NOT SAID') + '; ' + words(R) + '; ' + brk + ' members broken');
   }
+}
+// ---- ARRIVES: the sailplane's landing counts, by the page's and the career's own rules ----
+if (go('ARRIVES')) {
+  const APP = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8'), m = /\n  function flArrival\(td\) \{[\s\S]*?\n  \}\n/.exec(APP);
+  const def = defOf('ls4'), sim = airborne(def, H, H.x, H.z, 360, hdgH, 27), R = fly(def, sim, H, H, 700);
+  const S = (sim.damage() || {}).structural || null, e0 = def.spec.engines[0] || {};
+  const arr = m ? new Function('ap', 'flWrecked', 'flStructural', m[0] + 'return flArrival();')(R.ap, () => false, () => S) : null;
+  const stop = C.careerStopRecord({ how: 'stopped', aero: H.id, slot: 's1', gear: 'mono', occupants: 1, row: { from: H.id, to: H.id, t: 300 }, structural: S });
+  const chal = C.contractSubOnStop({ kind: 'challenge' }, { do: 'fly', to: H.id, medals: [{ medal: 'bronze', le: 600 }] }, {}, stop);
+  const mis = C.missionRulesJudge({ rules: { damage: 'fail' } }, stop);
+  row('ARRIVES', e0.none === true && landed(R) && !!arr && !!arr.t && !arr.damaged && chal.st === 'done' && !mis.fail,
+    'the LS4-alike (no engine), 360 m over Jolene: ' + words(R) + '; the arrival ' + (arr && arr.t ? 'counts' : 'DOES NOT COUNT (' + (arr ? arr.damaged || 'no touchdown' : 'flArrival not found') + ')') +
+    ', the timed challenge ' + chal.st + (chal.why ? ' (' + chal.why + ')' : '') + ', the no-damage mission ' + (mis.fail ? 'FAILED: ' + mis.fail : 'passes'));
 }
 console.log('GATE GLIDE: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
