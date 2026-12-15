@@ -230,6 +230,10 @@
   //   ?shaderlogs=0  three's FIRST USE of a program (getUniforms) reads its info log, both shaders' logs and LINK_STATUS
   //                  before the uniform queries, because renderer.debug.checkShaderErrors is on by default and nothing
   //                  here ever turned it off. Off: a program that fails to link says nothing (a lab run only).
+  //   ?linkearly=1   LINK-EARLY (16 Dec, the user's GTX 1660 Ti logs): the world step behind the garage takes 95-161 s there and the
+  //                  driver links NOTHING for 90-137 s of it; then the pavement's one program (105-120 s), the world's and the
+  //                  aeroplane's queue up, half of it under the roll-out's screen. With the switch the pavement, the ground's
+  //                  family and the aeroplane are asked for as soon as the world's lights stand (the label 'pavement program')
   //   ?wcsliced=1    the 'worldCompile' step through compileSliced and the sliced depth variants, as 'frames' does,
   //                  in place of ONE synchronous renderer.compile of every key the prelinks did not meet (a long task
   //                  under the loading screen: the user's row 10, "the screen remains responsive").
@@ -278,7 +282,8 @@
       inputAt: -1e9, deadline: 0, restMs: GFN('gfrest', 12), busyMs: GFN('gfbusy', 3), delayMs: GFN('gfdelay', 1500), worstSlice: 0, slices: 0, why: null, err: null },
     coverK: GFN('coverbudget', 0), coverSet: null,   // (?coverbudget=K: see labCoverBudget)
     noLogs: LABQ('shaderlogs=0'), wcSliced: LABQ('wcsliced=1'), firstUse: LABQ('firstuse=1'), lampsFixed: LABQ('lampsfixed=1'), cubeLean: LABQ('cubelean=1'), cubeSkipped: 0, lateLinks: LABQ('latelinks=1'), lateSkipped: 0,
-    groundFirst: LABQ('groundfirst=1'), ground: { at: {}, n: 0, keys: [], keysCompile: null, same: null, err: null }, paveFirst: LABQ('pavefirst=1'), pave: { handed: false, at: 0, readyAt: 0, sig: null, sigCompile: null, err: null },
+    early: LABQ('linkearly=1') ? { on: true, lit: false, at: null, done: null, n: 0, sig: null, sigCompile: null, dropped: 0, err: null } : null,
+    groundFirst: LABQ('groundfirst=1') || LABQ('linkearly=1'), ground: { at: {}, n: 0, keys: [], keysCompile: null, same: null, err: null }, paveFirst: LABQ('pavefirst=1') || LABQ('linkearly=1'), pave: { handed: false, at: 0, readyAt: 0, sig: null, sigCompile: null, err: null },
     lateBg: LABQ('latelinks=bg'), bg: { armed: false, revealed: false, revealAt: 0, running: false, done: false, xrayRun: false, startedAt: 0, xrayMs: 0, ms: 0, xrayLinks: 0, scuffLinks: 0, twins: 0, noTwin: 0, err: null } };
   if (LAB.noLogs && renderer.debug) renderer.debug.checkShaderErrors = false;
   if (typeof window !== 'undefined') window.FLYDIY_LAB = LAB;
@@ -1095,7 +1100,7 @@
         if (WF) { window.FLYDIY_WORLD_ASYNC = false; res(); return; }   // built meanwhile by a synchronous door (none today: the screen owns the first build)
         const t0 = performance.now(); let r = null, lab = '';
         const SL = gfSliceMs(); LAB.gfS.deadline = t0 + SL;   // (?boot=garagefirst: the slice is the garage's budget; 40 ms under a screen, as before)
-        try { do { r = g.next(); n++; if (!r.done) { lab = r.value; if (lab === 'pavement program' && LAB.paveFirst) paveFirstHand();
+        try { do { r = g.next(); n++; if (!r.done) { lab = r.value; if (lab === 'pavement program' && LAB.paveFirst) { paveFirstHand(); if (LAB.early) craftFirstHand(); }
           else if (LAB.groundFirst && (lab === 'ground programs' || lab === 'premises made')) groundWarmHand(lab);
           else if (LAB.groundFirst && (lab === 'ring lod' || lab === 'far terrain' || lab === 'water')) groundFirstHand(lab); } } while (!r.done && !window.FLYDIY_WORLD_WAIT && performance.now() - t0 < SL); }
         catch (e) { console.error('world build:', e); window.FLYDIY_WORLD_ASYNC = false; window.FLYDIY_WORLD_WAIT = null; res(); return; }
@@ -17443,20 +17448,34 @@
     if (!G.children.length) return null;
     return compileSliced(G, aa && aa.target ? aa.target() : null, scene, false, craftInWorldNow, 1);   // (a program a group: a new skin source is the long part of a task)
   }
-  function compileCraftLinks() {
-    const inW = craftInWorldNow, KG =(window.FLOWN_BAKE && FLOWN_BAKE.FB.noKeptCompile) ? new THREE.Group() : keptGroup().KG;   // (?fbake=nokeptcompile)
+  function compileCraftLinks(quiet) {
+    const SP = quiet ? p => p : shaderProgress;   // (craftFirstHand: the garage or the step on screen owns the counter)
+    const m0 = model, inW = quiet ? Object.assign(fn => craftInWorldNow(fn), { dead: () => { const d = model !== m0; if (d && LAB.early && !LAB.early.dead) { LAB.early.dead = true; LAB.early.dropped++; } return d; } }) : craftInWorldNow, KG =(window.FLOWN_BAKE && FLOWN_BAKE.FB.noKeptCompile) ? new THREE.Group() : keptGroup().KG;   // (?fbake=nokeptcompile)
     const jobs = [compileSliced(craft, aa && aa.target ? aa.target() : null, scene, false, inW)];
     if (KG.children.length) jobs.push(compileSliced(KG, aa && aa.target ? aa.target() : null, scene, false, inW));
     if (typeof PROG_WARM !== 'undefined' && PROG_WARM.depthVariants) {
       try { const { helper } = inW(() => PROG_WARM.depthVariants(THREE, renderer, KG.children.length ? [craft, KG] : [craft])); jobs.push(compileSliced(helper, PLAIN_RT(), scene, true, inW)); }
       catch (e) { console.warn('craft depth compile:', e && e.message); }
     }
-    return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000)
+    return SP(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000)
       // (?latelinks=1: not at all - a measure; ?latelinks=bg: not under the boot's screen but behind the garage - lateBgArm)
       .then(() => { if (LAB.lateLinks) { LAB.lateSkipped++; return true; } if (LAB.lateBg && !lateBgRevealed()) { LAB.lateSkipped++; lateBgArm(); return true; } return false; })
       .then(late => late ? null : Promise.resolve().then(() => scuffPrelink(inW))
         .then(() => crashPrelink(inW)))   // ROW 14: the crash's own programs, after the scuff's (their keys follow its awake source)
-      .then(() => compileCraftShed());
+      .then(() => quiet && inW.dead() ? null : compileCraftShed(quiet));
+  }
+  // LINK-EARLY (?linkearly=1; OFF by default; PERF-LEAD 16 Dec): the aeroplane's programs asked for while the world is still being built. They need the
+  // world's lights, probe and fog (craftInWorldNow dresses each task) and nothing of its geometry. The cap is compileSliced's own (PACE_N), so no more
+  // programs link at a time than before. The 'craft' step is unchanged: it runs, finds the keys known and waits for what still links. An aeroplane
+  // changed meanwhile (a pick, an edit: a new model) drops what was not asked for yet - its own programs are the step's, as before
+  function craftFirstHand() {
+    const E = LAB.early; if (!E || E.at != null || !model || typeof renderer.compileAsync !== 'function') return;
+    const progs = () => (renderer.info && renderer.info.programs ? renderer.info.programs.length : 0), n0 = progs(), t0 = performance.now();
+    E.lit = true; E.at = Math.round(t0);
+    try { craftInWorldNow(() => craftLightsGuess(() => { E.sig = lightSig(scene); })); } catch (e) {}
+    gfEvent(null, 'the aeroplane\'s programs asked for early, lights ' + E.sig);
+    compileCraftLinks(true).catch(e => { E.err = String(e && e.message); console.warn('craft first:', e && e.message); })
+      .then(() => { E.done = Math.round(performance.now()); E.n = progs() - n0; gfEvent(Math.round(performance.now() - t0), 'the aeroplane\'s early programs ready' + (E.dropped ? ' (dropped: another aeroplane)' : '')); });
   }
   // the craft's programs STARTED, not awaited: the one loading's 'spec' fires it (the model it flies is built there); the
   // 'craft' step compiles again (known keys: no new source, no new link) and waits for what is still linking
@@ -17485,7 +17504,7 @@
   // G1085: dressed a task at a time (craftInShed) - the craft home in the shed, its mesh and lights shown, the cage
   // down - and with the room's key environment in place (shedEnvKey: the compile step's placeholder), so it can run
   // before the shed's own compile step and beside the world's
-  function compileCraftShed() {
+  function compileCraftShed(quiet) {
     if (RA_Q === '0' || typeof ROLLANIM === 'undefined' || !inGarage || !model || typeof renderer.compileAsync !== 'function') return;
     const gs = garageScene(); if (!gs) return;
     const envReady = gs === hangarScene ? pmremWarmBake().then(() => { shedEnvKey(); }) : Promise.resolve();
@@ -17494,7 +17513,7 @@
     // probeCompileDress, the craft's lights padded in). The prop library's materials (perf-lead-20's texture array and baked
     // records) linked their cube variants on the Go click - 4 programs, the census's rollout:click links 3 -> 7
     const cube = gs === hangarScene && typeof ensureEnvRT === 'function' ? ensureEnvRT() : null;
-    return shaderProgress(envReady.then(() => compileSliced(gs, aa && aa.target ? aa.target() : null, null, false, inS))
+    return (quiet ? p => p : shaderProgress)(envReady.then(() => compileSliced(gs, aa && aa.target ? aa.target() : null, null, false, inS))
       .then(() => cube ? compileSliced(gs, cube, null, false, f => inS(() => probeCompileDress(f))) : null)
       .then(() => compileDepthVariants(gs, true, inS))
       .catch(e => console.warn('craft shed compile:', e && e.message)), 'garage', 60000);
@@ -17596,7 +17615,7 @@
   // the world's programs keyed and linked twice). As a compile's dress it is re-applied in each task, and whatever it
   // found (the parent, the mesh's visibility - a model rebuilt meanwhile included) is put back before the task ends
   function craftInWorldNow(fn) {
-    if (!inGarage || !WF) return fn();
+    if (!inGarage || !(WF || (LAB.early && LAB.early.lit))) return fn();   // (?linkearly=1: from the label on, the world's lights stand in `scene`)
     const home = craft.parent, g = model && model.grp, vis = g ? g.visible : null;
     if (home !== scene) scene.add(craft);
     if (g) g.visible = true;
@@ -18145,6 +18164,7 @@
       return craftInWorld(() => {
         worldSettle();   // (in the one loading: the lights as the stand will have them, before their programs are keyed)
         if (LAB.paveFirst) LAB.pave.sigCompile = lightSig(scene);
+        if (LAB.early) { LAB.early.sigCompile = lightSig(scene); gfEvent(null, 'early programs: lights then ' + LAB.early.sig + ', the pavement ' + LAB.pave.sig + ', now ' + LAB.early.sigCompile); }
         if (LAB.groundFirst) { const B = LAB.ground; B.keysCompile = groundKeysNow(); B.same = B.keys.every(k => B.keysCompile.indexOf(k) >= 0); B.sig = B.sig || null; B.sigCompile = lightSig(scene); }   // (?groundfirst=1: the family's keys now, against the hand-overs')   // (?pavefirst=1: the light set this step keys with, against the early hand-over's)
         const tgt = aa && aa.target ? aa.target() : null, warn = e => console.warn('world compile:', e && e.message);
         return shaderProgress((LAB.wcSliced || gfLive())   // (?boot=garagefirst behind a live garage: the dress in every task too) (?wcsliced=1: the dress in every task, as 'frames' - craftInWorld's own hold spans tasks)
@@ -24731,6 +24751,7 @@
     return new Promise(res => {
       const tick = () => {
         const t0 = performance.now(); if (job) job.t = t0;
+        if (D.dead && D.dead()) { if (job) job.left = 0; res(sc); return; }   // (LINK-EARLY: the aeroplane this list was made from is gone)
         D(() => {
           const prev = renderer.getRenderTarget(), fog = litScene.fog;
           try {
