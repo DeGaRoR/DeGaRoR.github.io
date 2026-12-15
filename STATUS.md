@@ -1,6 +1,6 @@
-2026-12-15T16:38:36Z
-RUNNING: engunits-e1-2 full run since 16:37Z (stills, SwiftShader) + light beside it: draw-why-1 (running), then floatkit-3, pilot-land1way
-QUEUE PLACES: HEAVY: 1 engunits-e1-2 full (running) / 2 townppl1 / 3 draw-why-2 (ALONE; held unless draw-why-1 ends DRAW_WHY_OK) / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 (ref fd76874b0) / 7 fwide4 / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 gaugecull-m5 / 12 cabinfar-5 (ref fd76874b0) / 13 cabindraws-5 part 3 / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT, beside: draw-why-1 (running) / floatkit-3 / pilot-land1way
+2026-12-15T16:53:46Z
+RUNNING: engunits-e1-2 full run since 16:37Z (stills, SwiftShader) + light beside it: draw-why-1 (running), then floatkit-3, pilot-land1way, pilot-ts2
+QUEUE PLACES: HEAVY: 1 engunits-e1-2 full (running) / 2 townppl1 / 3 draw-why-2 (ALONE; held unless draw-why-1 ends DRAW_WHY_OK) / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 (ref fd76874b0) / 7 fwide4 / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 gaugecull-m5 / 12 cabinfar-5 (ref fd76874b0) / 13 cabindraws-5 part 3 / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT, beside: draw-why-1 (running) / floatkit-3 / pilot-land1way / pilot-ts2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
