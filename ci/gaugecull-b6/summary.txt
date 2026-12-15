@@ -1,0 +1,11 @@
+job gaugecull-b6 @ 9bbee7c8065cd20a6616f04529952096ad8d64d4 — PARTIAL: GAUGECULL PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+gaugecull-b6 PARTIAL: batch 1 GAUGECULL done (9bbee7c80, built in a fresh tree, not committed): GATE GAUGECULL: PASS, 632.0 s, 19:46:43Z-19:57:15Z, nothing heavy beside it (pilot-t42f-td paused). Batch 2 DMGGLASS follows after a0-183p (A0 Assist, alone).
+
+==== batch1_GAUGECULL ====
+GAUGECULL      PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
