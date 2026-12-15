@@ -1,0 +1,9 @@
+job a0-181f
+ref 04526ebb21d4ea1b64a00fd7ce453425736e2463 -> 04526ebb21d4ea1b64a00fd7ce453425736e2463
+start 2026-12-15T16:46:36Z
+nproc 4
+build 0
+cwd /workspace/wt-job-a0-181f
+cmd:
+W=$PWD; O=$W/ci/a0-181f; mkdir -p $O; echo "RUN $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE --jobs=2) > $O/gates.log 2>&1; e=$?; echo "RUN exit $e, $(( $(date +%s) - st )) s"; exit $e
+end 2026-12-15T16:46:39Z
