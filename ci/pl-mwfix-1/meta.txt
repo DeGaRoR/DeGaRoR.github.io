@@ -1,0 +1,8 @@
+job: pl-mwfix-1
+ref: e99383715bdec678a09c83078060adb92b5c5371
+sha: e99383715bdec678a09c83078060adb92b5c5371
+start: 2026-12-15T17:20:03Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/mwfix.sh
+out: claude/ci-results-pl-mwfix-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

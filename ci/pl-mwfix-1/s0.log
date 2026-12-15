@@ -1,0 +1,21 @@
+##### node tools/_walkskip_check.js (17:20:06)
+GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
+  ok   1a  ?mwfix=1 turns the switch on
+  ok   1b  the garage: 2419 objects drawn from, stops 0
+  ok   2  HOME: 228 stops, 6232 objects under them, 3349 visited of 10273, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10288 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":460}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":460}
+  ok   3c  on again: 228 stops, 6232 objects under them, 3396 visited of 10320, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 228 stops, 6247 objects under them, 4130 visited of 11083, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 228 stops, 6247 objects under them, 3792 visited of 10703, wrong 0, elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 52 frames
+  ok   5c  after: 228 stops, 6248 objects under them, 3785 visited of 10704, wrong 0, elsewhere 0
+  ok   6  a wing torn off (26 breaks): wrong or stray stops on any frame 0; after 228 stops, 6248 objects under them, 3801 visited of 10720, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2434 objects drawn from, stops 0
+  ok   7c  out again: 228 stops, 6248 objects under them, 3792 visited of 10711, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 228 stops, 6248 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+GATE WALKSKIP: PASS
+##### node tools/_walkskip_check.js exit 0 (17:25:49)
