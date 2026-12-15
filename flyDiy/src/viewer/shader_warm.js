@@ -200,16 +200,27 @@ var PROG_WARM = (() => {
     //  material, and a single entry per material let the next caster of another kind draw - unchecked - the moment the first
     //  caster's entry was ready: GATE LINKFRAME, the Cub's pilot and a cavity-baked part linked in the shadow pass)
     const kindKey = (m, o, sc) => m.uuid + '|' + kindOf(o) + '#' + depthState(m) + (sc ? 'r' + (renderer.shadowMap && renderer.shadowMap.enabled ? 1 : 0) : 's');
+    // (...and that state SNAPSHOT at the hold, put back for its compile only: the pass rewrites the shared depth material per caster,
+    //  so a compile after the frame read the LAST caster's side / maps - the probe's skinned double-sided twin no draw used)
+    const DS = ['side', 'map', 'alphaMap', 'displacementMap', 'displacementScale', 'displacementBias', 'alphaTest', 'alphaHash', 'alphaToCoverage', 'clippingPlanes', 'clipIntersection', 'wireframe'];
+    const dsSnap = m => { const o = {}; for (const k of DS) o[k] = m[k]; return o; };
+    const dsWith = (m, st, fn) => { if (!st) return fn(); const was = dsSnap(m); Object.assign(m, st); try { return fn(); } finally { Object.assign(m, was); } };
     const newKind = (m, key) => { let k = KINDS.get(m); if (!k) KINDS.set(m, k = new Set()); if (k.has(key)) return false; k.add(key); return true; };
+    // (the FRAME's scene: three runs the shadow pass inside render(scene), so a scene-null draw belongs to the scene being rendered -
+    //  only a guarded scene's pass is held, and compiled against THAT scene's lights. The roll-out shot draws the world's sun cascades
+    //  behind the open door: the guard held their casters (instanced, batched, impostor) against the shed's lights - 9 programs no
+    //  draw used, the casters a frame unshadowed; GATE FRAMECOST rollout:click, light-slots' probe)
+    let frameScene = null; const render0 = renderer.render;
+    if (opt.shadow && typeof render0 === 'function') renderer.render = function (sc) { const was = frameScene; frameScene = sc; try { return render0.apply(this, arguments); } finally { frameScene = was; } };
     renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
-      if (material && opt.on() && (scene ? opt.scenes().indexOf(scene) >= 0 : !!(opt.shadow && opt.shadow()))) {
+      if (material && opt.on() && (scene ? opt.scenes().indexOf(scene) >= 0 : !!(opt.shadow && opt.shadow() && frameScene && opt.scenes().indexOf(frameScene) >= 0))) {
         const dkey = opt.kinds && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial) ? kindKey(material, object, scene) : null, key = dkey || material;
         const e = pend.get(key);
         if (e) {
           if (!e.done) { G.stats.held++; G.heldNow++; e.now++; if (e.g) G.heldGround++; if (e.w) e.w[1] = ++e.frames; return; }
           pend.delete(key);
         } else if (dkey ? newKind(material, dkey) : props.get(material).programs === undefined) {
-          const n = { o: object, m: material, scene, cam: camera, rt: renderer.getRenderTarget(), done: false, t: 0, frames: 0, w: null, now: 1, g: !!(material.groundFamily || material.heavyLink) };
+          const n = { o: object, m: material, scene, fs: scene ? null : frameScene, ds: dkey ? dsSnap(material) : null, cam: camera, rt: renderer.getRenderTarget(), done: false, t: 0, frames: 0, w: null, now: 1, g: !!(material.groundFamily || material.heavyLink) };
           if (G.stats.what.length < 40) G.stats.what.push(n.w = [(object.name || object.type) + '/' + (material.name || material.type), 0, 0]);
           pend.set(key, n); queue.push(n); G.stats.held++; G.heldNow++; if (n.g) G.heldGround++;
           if (newNow.length < 12) newNow.push((object.name || object.type) + '/' + (material.name || material.type) + ((material.userData && material.userData.progOwner) ? ' <' + [].concat(material.userData.progOwner)[0] + '>' : ''));
@@ -251,8 +262,10 @@ var PROG_WARM = (() => {
             // (a shadow pass's draw (scene null) is keyed with NO fog - three's empty scene - so its stand-in compiles fogless: under the
             //  lit scene's fog the guard linked the fogged twin, 'readied' the draw, and the pass linked its own key inside the frame -
             //  GATE FRAMECOST's rollout:click links 1 -> 17 on light-slots: the flown model's casters in the roll-out shot's shadow pass)
-            const tgt = e.scene || (opt.shadowScene ? opt.shadowScene() : null), go = () => renderer.compileAsync(standIn(e.o, e.m), opt.kinds && e.cam ? e.cam : camera, tgt);
-            (!e.scene && tgt && tgt.fog ? fogless(tgt, go) : go()).then(() => { if (opt.firstUse) firstUse(e.m); if (!e.done) { e.done = true; G.stats.ready++; } if (e.w) e.w[2] = Math.round(performance.now() - e.t); }, () => { e.done = true; });
+            //  ...and through the FRAME's camera, not the light's: three gathers the frame's lights (shadowMapEnabled's key bit) by the
+            //  main camera's layers before the pass; compiled through the shadow camera the probe read the shadows-off twin (bit 10)
+            const tgt = e.scene || e.fs || (opt.shadowScene ? opt.shadowScene() : null), go = () => renderer.compileAsync(standIn(e.o, e.m), opt.kinds && e.cam && e.scene ? e.cam : camera, tgt);
+            dsWith(e.m, e.ds, () => !e.scene && tgt && tgt.fog ? fogless(tgt, go) : go()).then(() => { if (opt.firstUse) firstUse(e.m); if (!e.done) { e.done = true; G.stats.ready++; } if (e.w) e.w[2] = Math.round(performance.now() - e.t); }, () => { e.done = true; });
             G.stats.compiles++; n++;
             const p = props.get(e.m).currentProgram;   // (three's compile() has set it; a cached program answers at once)
             if (p && typeof p.isReady === 'function' && p.isReady()) { e.done = true; e.hit = true; G.stats.ready++; G.stats.hits = (G.stats.hits || 0) + 1; G.hitNow += e.now; }
