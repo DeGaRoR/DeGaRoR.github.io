@@ -115,7 +115,7 @@ const lastTrip = W => { const L = W.FLYDIY_TRIPS || []; return L[L.length - 1]; 
 function watchLinks(W) {
   const PA = W.FLYDIY_RENDERER.info.programs, push0 = PA.push, made = [];
   try { W.Error.stackTraceLimit = 80; Error.stackTraceLimit = 80; } catch (e) {}
-  PA.push = function (p) { made.push((p && p.name ? p.name + ': ' : '') + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l)).slice(0, 4).join(' < ')); return push0.apply(this, arguments); };
+  PA.push = function (p) { made.push((p && p.name ? p.name : 'no name, key ' + String(p && p.cacheKey).slice(0, 160)) + ': ' + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l)).slice(0, 4).join(' < ')); return push0.apply(this, arguments); };
   return { made, stop: () => { PA.push = push0; } };
 }
 // one trip: the press, until the page's log says the trip is done and no screen is up; its steps and its costs
@@ -176,8 +176,10 @@ async function childTrips() {
   const out = { errors: [], trips: [], shed: [], flight: null, simwBy: [] };
   // which flight flew inline, and why, caught at the call that decides it (the link clears its reason at the next flight)
   const LK = W.FLYDIY_SIMW; let saidAt = 'the boot';
-  if (LK) for (const door of ['frame', 'warm', 'leg']) { const f0 = LK[door]; LK[door] = function () { const n = LK.state().inline, r = f0.apply(LK, arguments), w = LK.state();
-    if (w.inline > n) out.simwBy.push(saidAt + ': flight ' + w.flights + ' inline from ' + door + '(), screen ' + W.BOOT.state + ' - ' + w.reason); return r; }; }
+  // (a flight the worker's own answer refuses is dropped between two calls: read at the next one, before it clears the reason)
+  let inl = LK ? LK.state().inline : 0;
+  const caught = at => { const w = LK.state(); if (w.inline > inl) out.simwBy.push(saidAt + ': flight ' + w.flights + ' inline, ' + at + ', screen ' + W.BOOT.state + ' - ' + w.reason); inl = w.inline; };
+  if (LK) for (const door of ['frame', 'warm', 'leg', 'shed', 'idle']) { const f0 = LK[door]; LK[door] = function () { caught('seen before ' + door + '()'); const r = f0.apply(LK, arguments); caught('from ' + door + '()'); return r; }; }
   else out.simwBy.push('no link when the child opened');
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   FC.bootMark.close();
