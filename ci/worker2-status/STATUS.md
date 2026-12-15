@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 17:00Z
+# WORKER-2 status, 2026-12-15 17:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,6 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
 - **planes-ws347-m**, started 10:52Z
+- **pl-fcbis-4**, started 17:00Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -190,11 +191,14 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 17:00Z pl-cenf-1 DONE (claude/ci-results-pl-cenf-1)
 - side b e2ac46eea: all 7 PASS (336 s); side m c1d0e0def: all 7 PASS (338 s); no FAIL rows on either side; 0 memory kills.
 - Queue: pl-fcbis-4 (next/running) > deform-ws189-browser > deform-ws189-browser-master.
+## 17:20Z queued a0-183d (A0 Assist, hotfix 183) right after pl-fcbis-4 (which was already running: ref 1 of 3 pushed)
+- ref 288999f43 (claude/a0-cand-183), no build; 1 OPENORDER --jobs=2; 2 DERIVED --jobs=2; 3 DERIVED on master 2d66eb3ff only if 2 is FAIL. Out claude/ci-results-a0-183d; push after each step; FAIL rows tagged BOAT LAB (list:114..122) / OTHER AEROPLANE.
+- Queue: pl-fcbis-4 (running) > a0-183d > deform-ws189-browser > deform-ws189-browser-master.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-fcbis-4 |  |
+| 1 | a0-183d | 288999f43 |
 | 2 | reds-29b-taxiclear-master | c1d0e0def |
 | 3 | deform-ws189-browser | a7d44154d |
 | 4 | deform-ws189-browser-master | c1d0e0def |
