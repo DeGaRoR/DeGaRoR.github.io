@@ -36,11 +36,11 @@ const RING = argv.includes('--ring') ? argv[argv.indexOf('--ring') + 1] : null; 
 function stage(ringFile, game) {   // game: the game's own ground plants (trees_pack.js: every species, its densities and sizes, as boxes) and mixes - grassland, borders and forest by the strip
   const B = boot(), { THREE, ctx } = B, real = () => Number(process.hrtime.bigint()) / 1e6;
   // the clock: a frame's start plus the real time spent since (the budgets are real ms, the eye's speed is the gate's)
-  const CK = { base: 1000, at: real(), ledger: false, slow: 1 };   // (slow: a machine that many times slower, for the budgets)
+  const CK = { base: 1000, ft: 1000, at: real(), ledger: false, slow: 1 };   // (slow: a machine that many times slower, for the budgets)
     // (ledger: the rings share the frame's planting ms, as in the page; off, none)
   ctx.performance = { now: () => CK.tick ? (CK.base += CK.tick) : CK.base + (real() - CK.at) * CK.slow };   // (tick: every look at the clock is that many ms later, on any machine)
-  ctx.document = ctx.document || {}; ctx.document.timeline = { get currentTime() { return CK.ledger ? CK.base : null; } };
-  const frame = dt => { CK.base += dt || DT; CK.at = real(); };
+  ctx.document = ctx.document || {}; ctx.document.timeline = { get currentTime() { return CK.ledger ? CK.ft : null; } };
+  const frame = dt => { CK.base += dt || DT; CK.ft = CK.base; CK.at = real(); };   // (ft: the page's clock stands still within a frame, as the browser's)
   B.load(path.join('src', 'viewer', 'trees.js'));
   const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
   const mat = () => new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.3, side: THREE.DoubleSide });
@@ -279,11 +279,12 @@ if (want('8')) {
   fs.writeFileSync(f, cut); let b; try { b = births(f); } finally { fs.unlinkSync(f); } ok(cut !== t && b.none > 0, '8 the control: the first swap forgotten, and plants are drawn with no birth', b.none + ' of ' + b.n);
 }
 if (want('9')) {
-  // 9. the game's plants and budgets, the clock ticking 0.25 ms a look (so the pauses fall on any machine alike), down and up over the strip at 25 m/s; then every
+  // 9. the game's plants and budgets, the clock ticking 0.1 ms a look (so the pauses fall on any machine alike), down and up over the strip at 25 m/s; then every
   // whole cell is held to the same cell of a second set of rings, planted at once from nothing at its tier
   const T = stage(null, true), W = T.set(false, true), V = T.set(true, true), raw = a => a ? Buffer.from(a.buffer, a.byteOffset, a.byteLength) : Buffer.alloc(0);
+  for (const X of [W, V]) X.R.cover.set({ grow: 0 });   // (a batched plant in its first 0.8 s stands at a part of its size: the grow's, not the planting's)
   W.eye(10, 2.5, 0); for (let i = 0; i < 200; i++) { T.frame(); W.update(); }
-  let paused = { cover: 0, grass: 0 }; const built0 = W.R.grass.stat().built; T.CK.tick = 0.25;
+  let paused = { cover: 0, grass: 0 }; const built0 = W.R.grass.stat().built; T.CK.tick = 0.1;
   for (let f = 1; f <= 240; f++) { T.frame(); T.CK.ledger = true; W.eye(10 + 2 * Math.sin(f / 40), 2.5 + (f > 120 ? 240 - f : f) / 15, 25 * f / 30); for (const n of ['cover', 'grass']) { W.R[n].update(); if (W.R[n].stat().pending != null) paused[n]++; } T.CK.ledger = false; }
   T.CK.tick = 0; const M = new T.THREE.Matrix4(), inst = c => { const o = []; for (let k = 0; k < c.inst.length; k += 2) { c.inst[k].getMatrixAt(c.inst[k + 1], M); o.push(...M.elements); } return o.join(); };
   for (const n of ['cover', 'grass']) { let cells = 0, plants = 0, bad = 0, tiers = new Set();

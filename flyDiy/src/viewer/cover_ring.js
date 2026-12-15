@@ -235,7 +235,7 @@ var COVER_RING = (() => {
       if (a > b || (a === b && LEDGER.n % 2 === (who === 'cover' ? 0 : 1))) return rest - LEDGER.ms / 4;   // (our frame: all but the other's quarter)
       return Math.min(rest, LEDGER.ms / 4 - LEDGER.by[who]); },
     add: (who, ms) => { if (ledgerTurn() === null) return; LEDGER.spent += ms; LEDGER.by[who] += ms; },
-    state: () => ({ ms: LEDGER.ms, spent: LEDGER.spent, by: Object.assign({}, LEDGER.by), wants: { cover: LEDGER.wants.cover[0], trees: LEDGER.wants.trees[0] } }) };
+    state: () => (ledgerTurn(), { ms: LEDGER.ms, spent: LEDGER.spent, by: Object.assign({}, LEDGER.by), wants: { cover: LEDGER.wants.cover[0], trees: LEDGER.wants.trees[0] } }) };
   const RING_WANT = new Map(), ringWant = (ring, level) => { RING_WANT.set(ring, level); ledgerApi.want('cover', Math.max(0, ...RING_WANT.values())); };   // (the cover's rings speak as one)
   const ledgerOpen = () => ledgerApi.left('cover') > 0, ledgerAdd = ms => ledgerApi.add('cover', ms);
   // THE COVER'S DENSITY, ONE TABLE PER 'ground cover' RUNG (density-1, 7 Dec; the user 6 Dec, WS-220 "Debris far too numerous: cut
@@ -2094,8 +2094,7 @@ var COVER_RING = (() => {
         try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };
       // COVER-STEADY: a block in the making first (one step a frame at least: it always ends, and what is planted shows before more is planted)
       const blockStep = () => { const tb = performance.now(); do { if (bpend.g.next().done) { bpend = null; STAT.blockN++; break; } } while (room()); const ms = performance.now() - tb; STAT.blockMs += ms; ledgerAdd(ms); };
-      if (bpend) blockStep();
-      const tp = performance.now();
+      const tp = bpend ? (blockStep(), performance.now()) : t0;
       if (pend && room()) step();
       while (!pend && queue.length && room() && cells.size < S.maxCells) { const [, cx, cz] = queue.shift();
         if (!FIELD) { pend = { key: cellKey(cx, cz), g: cellGen(cx, cz) }; step(); continue; }
