@@ -1,6 +1,6 @@
-2026-12-15T18:44:46Z
-RUNNING: planes-arch2 motorglider + caravan since 2026-12-15T18:38:41Z + light: pilot-t42f-td shard 0
-QUEUE PLACES: HEAVY: 1 planes-arch2 motorglider + caravan (running) / 2 engunits-e0-2 / 3 engunits-ab-1 part 1 (received, A0 order: right after e0-2) / 4 draw-who-1 re-run / 5 progsort-p1 / 6 floatkit-2 / 7 gaugecull-b6 / 8 gaugecull-b5 batch 2 / 9 gaugecull-m5 / 10 cabinfar-5 / 11 cabindraws-5 part 3 / 12 engunits-ab-1 part 2 stills (low priority, page-like) / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running)
+2026-12-15T18:54:13Z
+RUNNING: engunits-e0-2 since 2026-12-15T18:56Z (step 1 branch) + light: pilot-t42f-td shard 0
+QUEUE PLACES: HEAVY: 1 engunits-e0-2 (running) / 2 deform-ws189-card / 3 deform-ws189-master / 4 engunits-ab-1 part 1 / 5 draw-who-1 re-run / 6 progsort-p1 / 7 floatkit-2 / 8 gaugecull-b6 / 9 gaugecull-b5 batch 2 / 10 gaugecull-m5 / 11 cabinfar-5 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -8,6 +8,7 @@ Finished jobs:
 Note 15:35Z: the disk allowance ran out with full checkouts (3.8 GB each); worktrees are now sparse (flyDiy/ only, + ci/ for engunits) and made just before each job. No job lost.
 Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 is 11 other gates on 77df17245, so b6 does not replace it: b5 batch 2 runs right beside b6 (owner's word).
 Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 17:37Z) from page-in-node light jobs beside page gates. Rule from now: a light job that loads the game page (draw_why, cabin_draws, probes with pages) only runs beside a heavy job when the box has > 7 GiB free and the heavy job is not a page gate; both killed runs are re-run (NOCONES alone as townppl1 batch 4b; draw-who-1 before draw-why-2).
+- 18:5xZ A0 Integration: deform-ws189-card (a7d44154d) then deform-ws189-master (c1d0e0def) taken over from WORKER-1, right after engunits-e0-2, back to back; the full 7 calls + step 8 copied from WORKER-1's STATUS.md (67 gates, no build). Placed AHEAD of engunits-ab-1, which * Livery relayed as 'A0: right after e0-2': A0 can swap them.
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
@@ -39,3 +40,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - townppl1 DONE: 17 PASS; FAIL PREMRASTER, PREMCOOK, ASSETS, NOCONES (re-run alone), FRAMECOST (18).
 - pilot-l1w-b2: GATE ONEWAYLAND: PASS. Pushed.
 - fwrow7 (M c1d0e0def x3, B 97480bbfe x3, alone): planting row M FAIL 3/3 (0 plants); B ok 2/3 (1348, 1369), FAIL 1/3 (run2, 0 plants). Pushed.
+- planes-arch2 (b297e60ed): archaeopteryx BAKE rejected-takeoff 27 s, JOINED completed; ls4 BAKE capsized, JOINED rejected-takeoff 8 s; motorglider both completed; caravan BAKE completed, JOINED rejected-takeoff 8 s. Pushed.
