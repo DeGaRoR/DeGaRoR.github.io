@@ -701,8 +701,8 @@ function editorInit(api) {
     select(sel, rootPicked);
     return true;
   };
-  const unitHold = on => () => {
-    unitHeld = on;
+  const unitHold = on => e => {            // (a slider only: a menu's press may never be released to the page)
+    unitHeld = on && !!(e && e.target && e.target.type === 'range');
     if (!on && unitLate) { unitLate = false; setTimeout(applyVis, 0); }
   };
   window.addEventListener('pointerdown', unitHold(true), true);

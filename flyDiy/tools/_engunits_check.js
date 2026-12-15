@@ -135,8 +135,8 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
       const applyVis = () => { if (!unitSync()) log.push('-'); };
       const select = k => { sel = k; log.push(k + ': ' + PT.partByKey[k].name); unitDrawn = unitState(); applyVis(); };
       ${ED.slice(i, j)}
-      return { load: P => { log.length = 0; CU.P = P; applyVis(); return log.join(' > '); }, down: () => on.pointerdown(),
-               up: () => { log.length = 0; on.pointerup(); while (late.length) late.shift()(); return log.join(' > '); } };`);
+      return { load: P => { log.length = 0; CU.P = P; applyVis(); return log.join(' > '); }, down: type => on.pointerdown({ target: { type } }),
+               up: () => { log.length = 0; on.pointerup({}); while (late.length) late.shift()(); return log.join(' > '); } };`);
     const on = m => Object.assign({ engOn: 1 }, m), start = (m, sel) => { PT.refreshUnitParts(on(m)); const r = rig(PT, on(m), sel); r.load(on(m)); return r; };
     const gone = start({ engMount: 4 }, 'engine#2').load(on({ engMount: 6 }));
     check(/^engine: Engines 1-4 /.test(gone), '3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn', gone);
@@ -145,8 +145,10 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     const r = start({ engMount: 4 }, 'engine#2');
     check(r.load(on({ engMount: 4, cw_cowlLen: 1 })) === '-', '3b the same engines: nothing is drawn again');
     const nac = l => on({ engMount: 5, engNacOver: 1, engNacLift: l }), d = start(nac(0), 'engine');
-    d.down(); const held = d.load(nac(0.3)), freed = d.up();
+    d.down('range'); const held = d.load(nac(0.3)), freed = d.up();
     check(held === '-' && /^engine: /.test(freed), '3b a slider in hand is not pulled away: the redraw waits for the release', held + ' / ' + freed);
+    d.down('select-one');
+    check(/^engine: /.test(d.load(nac(0))), '3b ...and a menu pressed holds nothing back');
     const one = start({ engMount: 0 }, 'engine');
     check([1, 2, 8, 0].every(m => one.load(on({ engMount: m })) === '-'), '3b a single engine, any mount: the panel it always had');
     PT.refreshUnitParts(on({ engMount: 0 }));
