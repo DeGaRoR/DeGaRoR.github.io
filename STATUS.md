@@ -1,6 +1,6 @@
-2026-12-15T16:53:46Z
-RUNNING: engunits-e1-2 full run since 16:37Z (stills, SwiftShader) + light beside it: draw-why-1 (running), then floatkit-3, pilot-land1way, pilot-ts2
-QUEUE PLACES: HEAVY: 1 engunits-e1-2 full (running) / 2 townppl1 / 3 draw-why-2 (ALONE; held unless draw-why-1 ends DRAW_WHY_OK) / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 (ref fd76874b0) / 7 fwide4 / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 gaugecull-m5 / 12 cabinfar-5 (ref fd76874b0) / 13 cabindraws-5 part 3 / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT, beside: draw-why-1 (running) / floatkit-3 / pilot-land1way / pilot-ts2
+2026-12-15T16:55:06Z
+RUNNING: engunits-e1-2 full run since 16:37Z (stills, SwiftShader) + light beside it: floatkit-3 step 2 (running), then pilot-land1way, pilot-ts2
+QUEUE PLACES: HEAVY: 1 engunits-e1-2 full (running) / 2 townppl1 / 3 draw-why-2 (ALONE; released: draw-why-1 ended DRAW_WHY_OK) / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 (ref fd76874b0) / 7 fwide4 / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 gaugecull-m5 / 12 cabinfar-5 (ref fd76874b0) / 13 cabindraws-5 part 3 / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT, beside: floatkit-3 step 2 (running) / pilot-land1way / pilot-ts2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -22,3 +22,4 @@ Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 i
 - pilot-w11b: exit 0, OLD all + SOLIDS printed, no throw. Pushed.
 - planes-ws347-tow, planes-matshare-1: dropped unrun at the owner's word (WORKER-4 runs them)
 - a0-181v: ARCHETYPES FAIL on master, the same 4 rows as a0-181b (all four fail on master too). Pushed.
+- draw-why-1: DRAW_WHY_OK, 22 min, box peak 11.2 GiB. Pushed. draw-why-2 released.
