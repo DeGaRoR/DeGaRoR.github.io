@@ -31,7 +31,8 @@ function makeWindow(store) {
     requestAnimationFrame: () => 1,
     FLYDIY_AA: { _tier: 'full', setTier(t) { this._tier = t; log.push(['aa', t]); }, tier() { return this._tier; } },
     TREE_FILL: { _ng: 160,   /* gamer's density (THE LADDER 0-5, the user 9 Dec: dense on gamer) */ get() { return this._ng; }, set(ng) { this._ng = ng; log.push(['fill', ng]); return ng; } },
-    TREE_LOD: { _b: [10, 30, 30], get() { return this._b.slice(); }, set(b) { this._b = b.slice(); log.push(['bands', b.join('/')]); } },
+    TREE_LOD: { _b: [10, 30, 30], _c: [0, 0, 0], get() { return this._b.slice(); }, set(b) { this._b = b.slice(); log.push(['bands', b.join('/')]); },
+                cap(a) { if (a) { this._c = a.slice(); log.push(['cap', a.join('/')]); } return this._c.slice(); } },   // TREE-CAP (15 Dec): the rung budgets a bands row gives
     WORLD_RIG: { get: () => Object.assign({}, rig),
                  set(o) { Object.assign(rig, o); log.push(['rig', JSON.stringify(o)]); },
                  row(n) { rig.row = n; rig.shadowMap = 2048; rig.floor = 0.30; log.push(['row', n]); } },
@@ -139,6 +140,7 @@ console.log('GATE GFX');
   ok(w.FLYDIY_AA.tier() === 'msaa4' && w.TREE_FILL.get() === 100 && w.TREE_LOD.get().join('/') === '50/120/120' &&
      w.rig.shadowMap === 2048 && w.rig.worldShadow === false && w.rig.farShadow === false && w.rig.floor === 1.0 && w.WORLD.sun.castShadow === true,
      'USER 4 Dec + THE LADDER 0-5: retro uses soft AA (4x), 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts');
+  ok(w.TREE_LOD.cap().join('/') === '2000000/3000000/2000000', 'TREE-CAP (A0 15 Dec): the mid bands row gives its rung budgets 2 / 3 / 2 M (' + w.TREE_LOD.cap().join('/') + ')');
   G.set('shadows', 'off');
   ok(G.get().preset === 'custom', 'one option changed under a preset makes it custom');
   ok(w.WORLD.sun.castShadow === false && w.rig.farShadow === false, 'shadows off: the sun stops casting and the cascade is off');
@@ -148,6 +150,8 @@ console.log('GATE GFX');
      'picking a preset again rewrites every option');
   ok(w.WORLD.sun.castShadow === true && w.rig.shadowMap === 4096 && w.TREE_FILL.get() === 200 && w.FLYDIY_AA.tier() === 'full',
      'ultra: the sun casts again, 4096 map, 200, smoothest');
+  ok(w.TREE_LOD.get().join('/') === '60/270/270' && w.TREE_LOD.cap().join('/') === '1000000/3000000/2000000',
+     'TREE-CAP (A0 15 Dec, the user\'s 5K log): the far row keeps its edges 60/270/270 and caps its rungs at 1 / 3 / 2 M triangles (' + w.TREE_LOD.cap().join('/') + ')');
   // RE-PINNED 12 Dec (NO-SKY, the user 12 Dec: the alps lighting "very old sandbox, to be properly retired"): the 'lighting'
   // row left the menu; a stored or set 'alps' is IGNORED - off an island the rig stays on the world's golden hour, the
   // shadow choice untouched (was: the row change re-asserted the shadows over the alps row's own)

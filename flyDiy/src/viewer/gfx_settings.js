@@ -353,7 +353,13 @@
   // 15 to 45 m - and the L0/L1 window (-5..25 m) overlapped it: the "dotted transition sprite" the user saw in almost
   // every view. 12 m keeps the seam (the partition refreshes every window/3 m, render_world lodMove) and shows it
   // only on the trees that really stand at an edge.
-  const FADE = { near: 12, minimum: 15, mid: 12, far: 30 };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
+  const FADE = { near: 12, minimum: 15, mid: 12, far: 30 };
+  // TREE-CAP (A0 15 Dec, the user's 5K log): the most triangles each near rung may carry around the eye - L0, L1, and the
+  // last rung before the impostors - past which render_world pulls that rung's edge in (TREE_LOD.cap; 0 = no cap). The
+  // rows' edges stay the most a tree gets. 'far' at a forest-edge strip (-1614, -7910), density 128, node census: 18.3 M
+  // dealt -> 8.2 M, the edges 60/270/270 -> 60/147/193 (never under the 'mid' row's 50/120/120 there); 'mid' only bites
+  // past its own worst seen (HOME taxi at density 160: 1.82 / 2.66 M); near / minimum: none
+  const CAPS = { near: [0, 0, 0], minimum: [0, 0, 0], mid: [2e6, 3e6, 2e6], far: [1e6, 3e6, 2e6] };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
   const SHADOWS = { off: { on: false, map: 1024, far: false }, near: { on: true, map: 2048, far: false, world: false },   // near: map 2048 = the craft's 1024 (G655)
                     full: { on: true, map: 2048, far: true }, ultra: { on: true, map: 4096, far: true } };
 
@@ -659,7 +665,7 @@
       if (W.TREE_FILL.get() !== S.density) W.TREE_FILL.set(S.density);
       applied.density = S.density;
     }
-    if (W.TREE_LOD && applied.bands !== S.bands) { W.TREE_LOD.set(BANDS[S.bands]); if (W.TREE_LOD.fade) W.TREE_LOD.fade(FADE[S.bands]); applied.bands = S.bands; }
+    if (W.TREE_LOD && applied.bands !== S.bands) { W.TREE_LOD.set(BANDS[S.bands]); if (W.TREE_LOD.fade) W.TREE_LOD.fade(FADE[S.bands]); if (W.TREE_LOD.cap) W.TREE_LOD.cap(CAPS[S.bands] || [0, 0, 0]); applied.bands = S.bands; }
     if (rig && world && world.sun && applied.shadows !== S.shadows) {
       const sh = SHADOWS[S.shadows];
       // castShadow off/on is what changes the light's shadow count and
