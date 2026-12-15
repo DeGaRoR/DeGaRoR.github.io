@@ -1,0 +1,48 @@
+  ok   C: jsonFinite passes a finite record byte-identical
+  ok   C: jsonFinite refuses a NaN deep in a record
+  ok   C: jsonFinite refuses an Infinity
+  ok   C: jsonReadFinite sets aside a corrupt text
+  ok   C: jsonReadFinite sets aside a non-finite number
+  ok   C: jsonReadFinite reads a good record
+  [A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  ok   A: the page ran
+    A before {"eye":[-144.66803060000177,33.17881507968137,629.588335142318],"cT":0.03214414371323816,"hemiI":2.6782215767195523,"sunI":8.841156670395518,"setHemiI":2.6782215767195523,"setSunI":8.841156670395518,"camWind":[-0.39667821299009376,-0.15769706074594367,3.0820594473946117],"over":false,"outcome":null,"cg":[-151.58671829695257,31.72892910538088,615.3388016950302]}
+    A diverged {"eye":[-144.85691982855235,33.14356187307855,629.4727668868055],"cT":9.833951498403336e-9,"hemiI":3.009510792115148,"sunI":8.829613094104255,"setHemiI":3.009510792115148,"setSunI":8.829613094104255,"camWind":[-0.3946735403557333,-0.15690011508105947,6.140942531376847],"over":true,"outcome":"sim-diverged","cg":[null,null,null]}
+    A again {"eye":[-144.20145996871258,33.139481696416254,628.1925179571506],"cT":5.43805312798609e-12,"hemiI":3.020142266450757,"sunI":8.82927056183773,"setHemiI":3.020142266450757,"setSunI":8.82927056183773,"camWind":[-0.39458340251143276,-0.15686428131796715,1.3866227482855342],"over":false,"outcome":null,"cg":[-150.92780872315117,31.725781996080737,614.0447574774515]}
+  ok   A: the flight before the divergence is lit and finite
+  ok   DIVERGED: the flight ended sim-diverged  (sim-diverged)
+  ok   DIVERGED: the forced divergence is real (the sim CG is not finite)  ([null,null,null])
+  ok   DIVERGED: the eye, the light ease and the eye wind finite and lit
+  ok   AGAIN: the card's Fly - finite, lit, flying  ([-150.92780872315117,31.725781996080737,614.0447574774515])
+  ok   DRAWN before: no number in the drawn scene that is not finite  (0)
+  FAIL DRAWN diverged: no number in the drawn scene that is not finite  (13: matrix @ dmglook:pool < Scene x3 | matrix @ Group < craft x12 | uniform uCraftInv of ShaderMaterial @ Mesh < Mesh x16 | uniform uCraftInv of ShaderMaterial @ Mesh < Mesh x16 | matrix @ Group < Group x13 | matrix @ Group < Group x16 | matrix @ Group < Group x16 | matrix @ mixamorig6:LeftArm < mixamorig6:LeftShoulder x9 | matrix @ mixamorig6:RightArm < mixamorig6:RightShoulder x9 | matrix @ wreckWire < Scene x4 | bounding sphere @ wreckWire < Scene x1 | matrix @ wreckWire < Scene x4)
+      {"what":"bounding sphere","name":"wreckWire < Scene","n":1,"shown":true}
+  FAIL DRAWN again: no number in the drawn scene that is not finite  (7: matrix @ dmglook:pool < Scene x3 (hidden) | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ mixamorig6:LeftArm < mixamorig6:LeftShoulder x9 | matrix @ mixamorig6:RightArm < mixamorig6:RightShoulder x9)
+  FAIL DRAWN: no geometry measured on a position that is not finite  (BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5))
+  ok   SAVED: every flydiy.* record reads through jsonReadFinite  (15 / 15)
+  ok   SAVED: no record holds NaN or Infinity as text  ()
+  ok   SAVED: the logbook holds the diverged flight with a finite time  ({"from":"HOME","to":"CIRCUIT","outcome":"sim-diverged","t":3,"on":"2026-09-27","day":"2026-06-21 17:00:14 AKDT","occ":1,"payloadKg":122.4,"fp":"f35af7b1"})
+  [B] garage up
+  [B] rolled out
+  ok   B: the next load ran
+    B next {"eye":[-143.76938923607054,33.14050380604161,628.1042656547437],"cT":0.000017778645711260084,"hemiI":3.008554176454638,"sunI":8.829554125381838,"setHemiI":3.008554176454638,"setSunI":8.829554125381838,"camWind":[-0.3946016761134519,-0.15687154587960245,4.611631756632762],"over":false,"outcome":null,"cg":[-150.49573799050913,31.72680410570609,613.9565051750446]}
+  ok   NEXT BOOT: the world lit, the eye finite, the flight live
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    page error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+  FAIL DRAWN diverged: no number in the drawn scene that is not finite - 13: matrix @ dmglook:pool < Scene x3 | matrix @ Group < craft x12 | uniform uCraftInv of ShaderMaterial @ Mesh < Mesh x16 | uniform uCraftInv of ShaderMaterial @ Mesh < Mesh x16 | matrix @ Group < Group x13 | matrix @ Group < Group x16 | matrix @ Group < Group x16 | matrix @ mixamorig6:LeftArm < mixamorig6:LeftShoulder x9 | matrix @ mixamorig6:RightArm < mixamorig6:RightShoulder x9 | matrix @ wreckWire < Scene x4 | bounding sphere @ wreckWire < Scene x1 | matrix @ wreckWire < Scene x4
+  FAIL DRAWN again: no number in the drawn scene that is not finite - 7: matrix @ dmglook:pool < Scene x3 (hidden) | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ Group < Group x13 | matrix @ mixamorig6:LeftArm < mixamorig6:LeftShoulder x9 | matrix @ mixamorig6:RightArm < mixamorig6:RightShoulder x9
+  FAIL DRAWN: no geometry measured on a position that is not finite - BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5) || BufferGeometry < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+GATE SIMDIVERGE: FAIL (3)
