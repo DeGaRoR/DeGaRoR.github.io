@@ -46,6 +46,7 @@
   const SOFT = !/[?&]soft=0(&|$)/.test((W.location && W.location.search) || '') && (FORCE('soft') || !!(W.WELCOME && W.WELCOME.SOFT === true));
 
   // ---- the options: named steps over the handles ---------------------------
+  const PAVD_DEF = 'full';   // PAVE-MIN: the 'road and runway detail' row's default (the one line to flip; GATE GFX pins it)
   const OPTIONS = [
     // THE FRAME RATE (G586): the cap the frame clock (app.js FLYDIY_PACE) renders at - the game's time runs on
     // the wall clock at every one of them. `free`: not a picture's, so picking one does not make the preset 'custom'.
@@ -214,9 +215,10 @@
         { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m and a road past ~450 m drawn on coarse rows (bumps and ruts flattened, colours and marks the same): fewer triangles far off' } ] },
     // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): how much of the loose surfaces' relief the road and runway
     // program draws - pavement.js DETAIL_CUT cuts whole functions out of the shader text, so the program links faster (offline on a 3080:
-    // full ~48 s, low 25.8, min 16.6). VISUAL ONLY: the wheels feel every rut and hole on every rung. 'min' on every preset (no auto).
+    // full ~48 s, low 25.8, min 16.6). VISUAL ONLY: the wheels feel every rut and hole on every rung. One default for every preset (PAVD_DEF;
+    // no auto): 'full' until World's load / GPU proof shows a real gain, then 'min' (A0 for the user, 15 Dec).
     // The program is compiled with it, so a change RELOADS the page; ?pavdetail=full|low|min a rig over the row
-    { k: 'pavdetail', label: 'road and runway detail', free: true, reload: true, def: 'min', steps: [
+    { k: 'pavdetail', label: 'road and runway detail', free: true, reload: true, def: PAVD_DEF, steps: [
         { v: 'full', label: 'full', why: 'gravel, dirt, sand, mud, snow and grass surfaces with their drawn ruts, potholes, wheel tracks and tyre tread: the longest first load - RELOADS the page' },
         { v: 'low', label: 'low', why: 'the worn wheel tracks stay; the drawn ruts, potholes and tyre tread go (the wheels still feel them): a faster first load - RELOADS the page' },
         { v: 'min', label: 'min', why: 'the worn wheel tracks go too (the wheels still feel the ruts and potholes that are not drawn); concrete and asphalt look the same: the fastest first load - RELOADS the page' } ] },
@@ -577,8 +579,8 @@
     return S.bumps === 'auto' || !S.bumps ? (BUMPS_OF[S.preset] || BUMPS_OF[S.build] || 'x1') : S.bumps; };
   let BOOT_BUMPS = 'x1';   // set right after load() (the end of this file): read here, S would still be the default preset's
   // PAVE-MIN: the pavement program's rung, and the one this load compiles with (set after load(), like BOOT_BUMPS)
-  const pavRung = () => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); return q ? q[1] : S.pavdetail || 'min'; };
-  let BOOT_PAVD = 'min';
+  const pavRung = () => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); return q ? q[1] : S.pavdetail || PAVD_DEF; };
+  let BOOT_PAVD = PAVD_DEF;
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
   const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   // which preset the current options ARE, or 'custom'
