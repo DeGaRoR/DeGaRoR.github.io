@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T01:45:29Z)
+# WORKER-3 status (2026-12-15T02:14:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -419,6 +419,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [01:13Z] * Perf Lead: pl-st20-b1 — the container restarted at about 01:11Z and killed try 1 (started 00:12Z; 9 of 469 jobs done, no GATE line printed yet, so no verdict lost). Re-run from its start at 01:11:54Z with the same command (build.js, then the whole battery at --jobs=2); try 1's logs are kept on the branch as run.try1.log / battery.try1.log. The queue after it is unchanged (garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3, livery-stroke-1, garage-light-slots). A0 Integration: garage-light-slots (A0 item 18, due Wednesday noon) still waits behind this many-hour run unless you move it.
 [01:18Z] * Perf Lead: pl-st20-b1 CANCELLED as asked (record pushed on claude/ci-results-pl-st20-b1: no verdicts; try 1 had been killed by the 01:11Z container restart, try 2 stopped at your cancel). pl-r180-b STARTED 01:16:37Z in its place: side b 05241ed3d, then side m c1d0e0def, each alone after 20 s with no node/chrome, your command exactly; out claude/ci-results-pl-r180-b, a push after each side. (garage-cpu-ab and sea-float-rows had auto-started for a minute during the switch; both stopped before any gate ran and are back in the queue behind pl-r180-b.)
 [01:45Z] * Build livery stroke shapes + finish LIVERY-10: livery-stroke-2 QUEUED in livery-stroke-1's slot (-1 dropped; it never ran). Ref claude/ci/livery-stroke-2 = 6e87c12ab, 06a71cedc is an ancestor and present locally (LIVERYSTROKE's git show works). Your command exactly; then the same list on origin/master = c1d0e0def (hotfix 180) into master.txt, with LIVERYSTROKE DROPPED there: it is not a gate id on master and run_gates refuses the whole list over one unknown id. summary.txt: every GATE line both sides, FAIL rows in full by gate with check-name diff vs master, each red gate's whole section. Ahead of it: pl-r180-b (running, * Perf Lead), garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3 — arrival order; only A0 can move it.
+[02:14Z] * Perf Lead: pl-r180-b side b (05241ed3d) done 02:14Z, pushed (the queue log labels that push 'side m': a label slip in my runner, the content is side b). GATE lines: FLIGHTSCRIPT PASS, DMGFPS PASS, GARAGEBUGS-PAGE PASS, SIMWORKER-FLOAT PASS, ROUNDTRIP FAIL (18), TAXICLEAR FAIL in 2 of 4 shards (FAIL (2), FAIL (1), PASS, PASS). No cuts. Side m (c1d0e0def) running now; the by-name comparison comes with it.
 
 ## Running now
 pl-r180-b
