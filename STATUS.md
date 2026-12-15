@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T03:01:40Z
+# WORKER-1 status, 2026-12-15T03:05:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-vram-b1 since 02:50:46Z
-- last progress: [run_gates] 0/467 jobs done · running DERIVED 480 s, CLOUDSOFT 480 s
+- last progress: [run_gates] 0/467 jobs done · running DERIVED 721 s, CLOUDSOFT 721 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -34,6 +34,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - livery-stroke-stills  ref=03a0006c7b716e6c72b4f29db67495bc620a463c
 - mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
+- heart1  ref=ba3b80d6d3295fff56288e4322d38e43d93c388a
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -195,5 +196,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:34Z 15 Dec: RECEIVED mownk2 (World rocks & ground, for A0 Integration): ddd4fe04f (claude/mown-k), no build, 3 census steps at the four strip eyes (tw_ski, mt_strip, w15, HOME; eyes file decoded and checked: 4 poses, data only), mownk1's fcpatch first, a push after each step; out claude/ci-results-mownk2. Queued in arrival order, last (after livery-stroke-stills). If it must go earlier, ask via A0.
 - 02:51Z 15 Dec: deform-bfin-card (A0 REDS for Deform) DONE, claude/ci-results-deform-bfin-card 53048fd7d, b5f499ef8, all 7 calls (call 4 re-run whole after container restart 2). Calls 2 and 6 all PASS. RED: FRAMES (1: Chinook-alike IDENTITY pilPaxA.band), ARCHETYPES (Caravan-alike circuit + full stop, Archaeopteryx-alike rejected-takeoff, LS4-alike capsized), SLOPE (3), TAXICLEAR (1 chinook footprint, 11b, 11c), UNIFY (4/4 shards, STRIP/TAIL HOME>tw_ski), TOW (1/3: ALTIPORT landed off Glider Field), STOL (every card to master 1a223f427 bits + stol-null rows), DESIGNCHECK (200 N post 4.2 mm vs 1.8), WINGFLEX (1: chinook 1.12 % NEW), TREECRASH (2/3), DMGSETTLE, DMGFABRIC, DMGSCAR (3 of 109), TAILCAP (petrel), POD (c172). No gate cut by a timer (the summary CUT heading is empty). The master side (deform-bfin-master, 174fae882) runs after the planes-ws332 pair, per the reorder.
 - 03:00Z 15 Dec: RECEIVED pl-fcbis-1 (Perf Lead, the FRAMECOST garage bisect): 4 refs 5f1ab0cde, 62530fc55, e0427c1d8, f1a3dfa03 (all present, FRAMECOST in each registry), each ALONE in that order after 20 s with no node or chrome, own worktree, build.js then run_gates --jobs=1 --verbose --only=FRAMECOST; summary.txt one block per ref: GATE line + MEASURED cub/cessna boot/garage:firstFrame draws.total, boot/garage:landing draws.total / bytes.bufferData / gl.calls, taxi tris.main (or NO SUCH ROW); a push after each ref; out claude/ci-results-pl-fcbis-1. Queue place (pl- rule): right after pl-vram-b1 (running since 02:50Z), before pl-vram-m1.
+- 03:05Z 15 Dec: RECEIVED heart1 (World rocks & ground, for A0 Integration): ba3b80d6d (claude/forest-heart), no build, 5 census steps heartk 1 / 0.5 / 0.25 gamer, 0.25 / 1 current, eyes heart + tw_ski (eyes file decoded and checked: 2 poses, data only), mownk1's fcpatch first, a push after each step; out claude/ci-results-heart1. Queued right after mownk2 as asked (last two in the queue).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
