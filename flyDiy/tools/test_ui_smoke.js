@@ -1466,6 +1466,12 @@ try {
   // every item builds without a section throwing, holds the sections it declares, and reaches the controls the
   // fourteen old items reached; every old item's name still opens its new home; every row the graphics menu
   // mounted as one flat list is reached through the rail; the test mode without physics holds the solver.
+  // ONE GRAPHICS SCREEN (WS-297, c99a4d442, the user's ruling; hotfix 165; rows rewritten by REDS 13 Dec, A0's ask): the
+  // narrow settings column is retired - the rail's GRAPHICS mounts no gfx.* folds and no option rows, only the door
+  // ('graphics screen' > 'Open graphics settings', GFX.screen.open) and the rows the hosts still place there (the
+  // measured line, the storage line; the map row, the meter and the log where a host has no folds). Every option is
+  // reached ON THE SCREEN: each one on a page of GFX.screen.pages() (checked below; exactly one page = GATE GFX's row
+  // 'the screen: every option on exactly one page'), and both rails' graphics item opens that screen.
   {
     const R = sandbox.window.FLYDIY_RAIL, G = sandbox.window.GFX;
     if (!R) throw new Error('FLYDIY_RAIL is not published (G760)');
@@ -1490,7 +1496,7 @@ try {
       view: ['field of view', 'level horizon', 'lead the turn', 'small',   // G3646: 'free' with DEV on only (below)
              'show', 'large', 'north up', 'the three', 'frame rate', 'fps meter', 'screenshot'],
       sky: ['outside air', 'density altitude', 'wind', 'gusts', 'time of day', 'world'],
-      graphics: ['preset'].concat(G.OPTIONS.map(o => o.label)),
+      graphics: ['graphics screen', 'Open graphics settings'],   // WS-297: the door to the screen (its options: the screen's pages, below)
       audio: ['sound', 'master', 'engine', 'airframe', 'environment', 'music', 'interface', 'mute when unfocused', 'headset', 'music in flight'],   // G1600 (audio.js); G1722: the engine apart, 'aircraft' is the airframe
       dev: ['physics', 'enter the test mode', 'the world editor (F9)', 'the scenery editor', 'flight log', 'save log', 'previous session', 'the F8 panel'],
     };
@@ -1505,7 +1511,7 @@ try {
     for (const it of items) {
       const c = R.census(it.k);
       if (c.errors.length) throw new Error('the ' + it.k + ' rail: a section threw: ' + c.errors.join('; '));
-      const secs = it.k === 'graphics' ? G.GROUPS.map(g => 'gfx.' + g.k) : it.secs;
+      const secs = it.secs;   // (WS-297: graphics declares none - its folds left with the narrow column)
       if (c.sections.join() !== secs.join()) throw new Error('the ' + it.k + ' rail built sections ' + c.sections.join() + ', declared ' + secs.join());
       const have = new Set(c.rows.concat(c.pills));
       const miss = WANT[it.k].filter(x => !have.has(x));
@@ -1550,7 +1556,17 @@ try {
                           pills: (h, list) => { for (const o of list) flat.pills.push(o.label); return stubEl(); }, note: () => stubEl() });
       const lostR = flat.rows.filter(r => !reached.rows.includes(r)), lostP = flat.pills.filter(p => !reached.pills.includes(p));
       if (lostR.length || lostP.length) throw new Error('graphics rows lost on the way to the rail: ' + lostR.concat(lostP).join(', '));
-      console.log('graphics: ' + flat.rows.length + ' rows and ' + flat.pills.length + ' pills flat, every one reached through the rail (' + G.GROUPS.length + ' folds + the map, the meter, the log)');
+      console.log('graphics: ' + flat.rows.length + ' rows and ' + flat.pills.length + ' pills flat, every one reached through the rail (the door + the map, the meter, the log)');
+    }
+    // EVERY OPTION REACHABLE ON THE SCREEN (WS-297): the door opens GFX.screen; every option of the menu sits on one of its
+    // pages ('water' stands for the water and its mirror, as GATE GFX reads it); exactly one page is GATE GFX's row
+    {
+      const SCR = G.screen;
+      if (!SCR || typeof SCR.open !== 'function' || typeof SCR.pages !== 'function') throw new Error('GFX.screen (the one graphics screen, WS-297) is not published');
+      const onPage = new Set([].concat(...SCR.pages().map(c => c.rows)).map(k => k === 'waterDetail' ? 'water' : k));
+      const off = G.OPTIONS.map(o => o.k).filter(k => !onPage.has(k));
+      if (off.length) throw new Error('graphics options on no page of the screen (unreachable): ' + off.join(', '));
+      console.log('the graphics screen: ' + G.OPTIONS.length + ' options, every one on a page (' + SCR.pages().map(c => c.k).join(' ') + ')');
     }
     // AN OLD NAME OPENS ITS NEW HOME, its fold open (the day panel's door to the clouds, the refreshes)
     for (const [old, home] of [['clouds', 'sky'], ['camera', 'view'], ['engines', 'fly'], ['air', 'sky'], ['world', 'dev']]) {
@@ -1586,17 +1602,19 @@ try {
       R.open(null); R.dev(false);
       console.log('the test mode: entered from DEV, the solver held 60 frames, its way out offered, left');
     }
-    // THE SHED'S RAIL mirrors it where it mounts the same panels: the clouds a fold of `night`, the graphics
-    // in the same folds (editor.js is not executed here - its table is read, as GATE VIEW reads it)
+    // THE SHED'S RAIL mirrors it where it mounts the same panels: the clouds a fold of `night`, the graphics item opening
+    // the one graphics screen as the flight rail's does (WS-297) (editor.js is not executed here - its table is read, as GATE VIEW reads it)
     {
       const ed = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'editor.js'), 'utf8');
       const at = ed.indexOf('const RAIL = ['), st = ed.indexOf('[', at);
       let d = 0, en = -1; for (let i = st; i < ed.length; i++) { if (ed[i] === '[') d++; else if (ed[i] === ']' && !--d) { en = i + 1; break; } }
       const ER = vm.runInNewContext('(' + ed.slice(st, en) + ')');
       if (ER.some(t => t.k === 'clouds')) throw new Error('the shed rail still has a clouds item (a fold of night since G760)');
-      if (!/ED_HOME = \{ clouds: 'night' \}/.test(ed) || !/section: \(h, key, title, sub\) => edSection\(h, key, title, sub\)/.test(ed))
-        throw new Error('the shed rail does not route clouds to night, or mounts the graphics without its folds');
-      console.log('the shed rail: ' + ER.length + ' items (' + ER.map(t => t.k).join(' ') + '), the clouds a fold of night, the graphics in folds');
+      const toScreen = /if \(k === 'graphics' && (?:!flCensus && )?window\.GFX && window\.GFX\.screen\) \{[^}]*window\.GFX\.screen\.open\(\);/;
+      if (!/ED_HOME = \{ clouds: 'night' \}/.test(ed) || !toScreen.test(ed))
+        throw new Error('the shed rail does not route clouds to night, or its graphics item does not open the graphics screen');
+      if (!toScreen.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8'))) throw new Error('the flight rail\'s graphics item does not open the graphics screen');
+      console.log('the shed rail: ' + ER.length + ' items (' + ER.map(t => t.k).join(' ') + '), the clouds a fold of night; both rails\' graphics open the one screen');
     }
     // THE KEYS ARE WHERE THEY WERE: F8 the developer panel, F9 the WORLD rail
     for (const [f, key] of [['dev_panel.js', 'F8'], ['world_rail.js', 'F9']])
