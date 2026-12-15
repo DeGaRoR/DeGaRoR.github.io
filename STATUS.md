@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-15 04:11Z
+# WORKER-2 status, 2026-12-15 06:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
+- **pilot-t42c-mB**, started 06:12Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -110,6 +111,7 @@ QUEUE EMPTY 03:54Z: worker-2 idle
 RUNNING since 03:59Z mownr1 (World · rocks & ground): PART 1 d10ab1d8b BUILT,COMMITHYGIENE,GFX,COVER,LAWN,GREENGRASS; PART 2 FRAMECOST alone; PART 3 FRAMECOST alone on master c1d0e0def; all --no-build (built refs), FRAMECOST --verbose for the stand/taxi values
 DONE 04:11Z mownr1 (5d73444f6): PART 1 d10ab1d8b BUILT, COMMITHYGIENE, GFX, COVER, LAWN, GREENGRASS all PASS. FRAMECOST: branch FAIL (16), master c1d0e0def FAIL (18): 16 rows the same, 0 branch only, 2 master only (cub and cessna taxi/tris.main RED on master; on the branch taxi/tris.main is 18.39M cub / 18.52M cessna, down, vs 22.23M / 22.36M on master). stand/tris.main 19.00M vs 19.38M (cub), 19.14M vs 19.51M (cessna); draws.main the same on both.
 QUEUE EMPTY 04:11Z: worker-2 idle
+RUNNING since 06:12Z pilot-t42c-mB (* Pilot): master c1d0e0def, built, TOUR,DESTTO,UNIFY,ALTIPORT,MISSIONFEAS --jobs=2 --verbose, 150 min cap; gates/*.log + verdict_table.txt
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
