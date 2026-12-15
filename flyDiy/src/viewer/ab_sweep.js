@@ -62,7 +62,7 @@
     const sort = W.PROG_SORT && W.PROG_SORT.stats ? Object.assign({}, W.PROG_SORT.stats) : undefined;   // (the last list it sorted: before = after, or no draws = it did nothing)
     const pav = W.PAV_SPLIT || W.PAV_CUTS ? { cut: W.PAV_SPLIT ? W.PAV_SPLIT.value : undefined, linked: W.PAV_SPLIT ? W.PAV_SPLIT.linked : undefined, cuts: W.PAV_CUTS ? Object.fromEntries(Object.entries(W.PAV_CUTS).map(([k, o]) => [k, o.stats || o.on])) : undefined } : undefined;
     const near = W.SHADOW_NEAR && W.SHADOW_NEAR.READ && W.SHADOW_NEAR.READ.on ? W.SHADOW_NEAR.READ.flag : undefined;   // (1 = the far map read, 2 = not)
-    ev('end', cond, c1 || sort || cabin || pav || near !== undefined ? { near, pav, did: c1 ? Object.fromEntries(Object.keys(c1).map(k => [k, c1[k] - (c0 && c0[k] || 0)])) : undefined, sort, cabin } : null);
+    ev('end', cond, c1 || sort || cabin || pav || LITE || near !== undefined ? { near, lamps: LITE ? lampsOf(LITE.S) : undefined, pav, did: c1 ? Object.fromEntries(Object.keys(c1).map(k => [k, c1[k] - (c0 && c0[k] || 0)])) : undefined, sort, cabin } : null);
     try { if (undo) { const r = await undo(); if (typeof r === 'number') ev('undo', cond, { screenMs: r }); } } catch (e) { console.warn('absweep: undo ' + cond, e); }
     await raf(); await raf();
   }
@@ -74,6 +74,23 @@
       async () => { const g = G(), cap = g && g.budget ? g.budget().msaa : null; if (A() && A().setMsaaCap) A().setMsaaCap(cap == null ? null : cap); gset('aa', was); return settled(['aa']); }]; };
   const visPair = list => { let hid = []; return [() => { hid = list().filter(o => o.visible); for (const o of hid) o.visible = false; }, () => { for (const o of hid) o.visible = true; hid = []; }]; };
   const underProp = o => { for (let p = o; p; p = p.parent) if (p.name && /^~?prop:/.test(p.name)) return true; return false; };
+  // &abset=lights (A0 16 Dec): what the craft share's spare lamps cost (Garage's LIGHT-SLOTS: 2 point + 1 spot at intensity 0 for a plane with fewer). Two
+  // pages differ by more than the 0.3 ms asked about, so the group is shown and hidden inside ONE page; both forms linked and drawn before the first
+  // window (a light count is a program key). The counter: the point and spot lights the scene draws with, in every window's end event
+  let LITE = null;   // { S, g }
+  const lampsOf = S => { const n = { point: 0, spot: 0, spare: 0 }; S.traverseVisible(o => { if (o.isPointLight) n.point++; else if (o.isSpotLight) n.spot++; else return; if (o.parent === LITE.g) n.spare++; }); return n; };
+  const calm = async () => { const t0 = performance.now(); let ok = 0, last = t0; while (ok < 90 && performance.now() - t0 < 240000) { await raf(); const t = performance.now(); ok = t - last < 120 ? ok + 1 : 0; last = t; } return Math.round(performance.now() - t0); };
+  async function lightsRun(S, tag) {
+    let g = null; S.traverse(o => { if (!g && o.name === 'craftLightStandIns') g = o; });
+    if (!g) { say('no spare lamps in this scene - sweep not run'); ev('done', 'no craftLightStandIns in ' + tag); return false; }
+    LITE = { S, g }; const spare = v => { g.visible = v; };
+    for (const v of [false, true, false, true]) { spare(v); ev('warm', tag, { spare: v, ms: await calm(), lamps: lampsOf(S) }); }
+    const off = [() => { spare(false); return calm(); }, () => { spare(true); return calm(); }];
+    const T = [['spare on'], ['spare off', ...off], ['spare on 2'], ['spare off 2', ...off], ['spare on 3'], ['spare off 3', ...off], ['spare on 4'], ['spare off 4', ...off], ['spare on 5']];
+    for (let i = 0; i < T.length; i++) { say(tag + ' ' + (i + 1) + '/' + T.length + ' ' + T[i][0]); await segment(tag + ': ' + T[i][0], T[i][1], T[i][2]); }
+    LITE = null; return true;
+  }
+  const LIGHTS_SET = /[?&]abset=lights\b/.test(W.location.search || '');
   const meshesOf = root => { const a = []; if (root && root.traverse) root.traverse(o => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) a.push(o); }); return a; };
 
   async function garage() {
@@ -81,6 +98,7 @@
     for (;;) { const L = W.FLYDIY_LAB, p = P(); if (p && p.garage && p.garage() && p.garage().room && L && L.gfS && (L.gfS.done || !L.gf)) break; await wait(1); }
     await wait(10);
     const g = P().garage();
+    if (LIGHTS_SET) { let S = g.room; while (S && S.parent) S = S.parent; await lightsRun(S, 'shed'); return; }
     let glass = [];
     const T = [
       ['base'],
@@ -197,17 +215,21 @@
       const again = a => a.map(([n, x, y]) => [n + ' 2', x, y]).reverse(); [...cuts, ...both2, ...again(both2), ...again(cuts), hid(''), ...parts, ...again(parts.filter(p => !/marks|ruts/.test(p[0]))), hid(' 2')].forEach((a, i) => { o.push(a); if (i % 2) o.push(['base ' + ++k]); }); if (!/^base/.test(o[o.length - 1][0])) o.push(['base ' + ++k]); return o; };
     // &abset=sread (?shadread=1, shadow_near.js READ): the empty far map read / not read, bases between; the same page without the switch is the
     // other side of the pair (its taps cannot be skipped). The counter: the near flag's value (1 = the far map is read, 2 = not)
+    if (SET === 'lights') { await lightsRun(sceneOf(), 'strip'); return; }
     const farRead = [() => { W.SHADOW_NEAR.S.farSkip = false; }, () => { W.SHADOW_NEAR.S.farSkip = true; }];
     const SRT = () => { const R = W.SHADOW_NEAR && W.SHADOW_NEAR.READ; ev('shadread', R && R.on ? 'on' : 'off', R || {}); return R && R.on ? [['base'], ['far map read', ...farRead], ['base 2'], ['far map read 2', ...farRead], ['base 3'], ['shadows off', ...rowPair('shadows', 'off')], ['base 4']]
       : [['base'], ['base 2'], ['shadows off', ...rowPair('shadows', 'off')], ['base 3']]; };
     const SHAT = () => [['shadow base'], ['shadow maps held', ...hold], ['shadows off', ...rowPair('shadows', 'off')], ['shadow base 2'], ['shadows off 2', ...rowPair('shadows', 'off')], ['shadow maps held 2', ...hold], ['shadow base 3']];
+    // &abset=relief (?pavsplit=1; World 16 Dec, f0046d2a9): the relief block's own parts beside the block whole, each twice, a base after every second
+    const RELT = () => { const parts = ['relief', 'sets', 'holes', 'tracks', 'bumps', 'pebbles'].map(n => ['split ' + n, ...cut(n)]), o = [['base']]; let k = 1;
+      [...parts, ...parts.slice().reverse().map(([n, x, y]) => [n + ' 2', x, y])].forEach((a, i) => { o.push(a); if (i % 2) o.push(['base ' + ++k]); }); return o; };
     const HIDT = () => [['base'], ['pavement off', ...hide(/^pavement \//)], ['base 2'], ['pavement off 2', ...hide(/^pavement \//)], ['base 3']];
     if (SET === 'js' || SET === 'plane') ev('switches', all.join(' ') || 'none');
     if (SP || CUTS.length) ev('switches', 'split ' + (SP ? SP.linked + ' linked, lost ' + SP.miss.length : 'none') + ', cuts ' + (CUTS.map(c => c[0]).join(' ') || 'none'));
     if (SET === 'plane') { js(...all)[0](); await wait(3); js()[0](); await wait(3); }   // (both forms made and drawn once before the first window)
     const T = SET === 'js' || SET === 'plane'
       ? [['base', ...js()], ...all.map(n => [n, ...js(n)]), ['all', ...js(...all)], ['base 2', ...js()], ['all 2', ...js(...all)], ...all.slice().reverse().map(n => [n + ' 2', ...js(n)]), ['base 3', ...js()]]
-      : SET === 'pave' ? PAVT() : SET === 'sread' ? SRT() : SET === 'shadow' ? SHAT() : SET === 'w3' ? [...PAVT(), ...SHAT()] : SET === 'hid' ? HIDT()
+      : SET === 'pave' ? PAVT() : SET === 'relief' ? RELT() : SET === 'sread' ? SRT() : SET === 'shadow' ? SHAT() : SET === 'w3' ? [...PAVT(), ...SHAT()] : SET === 'hid' ? HIDT()
       : SET === 'grass'
       ? [['base 8x', ...aa8], ['field off, 8x', ...both(grass, rowPair('aa', 'msaa'))], ['4x', ...rowPair('aa', 'msaa4')], ['field off, 4x', ...both(grass, rowPair('aa', 'msaa4'))], ['field off, 4x 2', ...both(grass, rowPair('aa', 'msaa4'))], ['4x 2', ...rowPair('aa', 'msaa4')], ['field off, 8x 2', ...both(grass, rowPair('aa', 'msaa'))], ['base 8x 2', ...aa8]]
       : [['base'], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'],
