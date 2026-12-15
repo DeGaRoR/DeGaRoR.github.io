@@ -322103,3 +322103,5 @@ THE GATE (tools/_roundtrip_check.js):
   material, the pass's material). Read only.
 Box, trips:cub and setup: setup PASS (it was 8 red); trips:cub FAIL 4 (it was 5), each also red on master: roll-out 1 runs `restore`
 (Garage has the fix); roll-out 3 links 2, the first 40 frames link 3, and 19 MB uploaded against 16 (Perf Lead: craftShadowFold).
+Gates on the built b38bb23d9 (box, --jobs=1): BUILT COMMITHYGIENE BOOT WS087 SIMWORKER-FLOAT SKIP-AMPHIB PASS. Not run: SIMWORKER-PLACE / -EDGES / -PAGE (red on
+master from the air's rounded key, World - map reds' claude/day-air-wip). After the gates only this file changed.
