@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-15 03:59Z
+# WORKER-2 status, 2026-12-15 04:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
-- **mownr1**, started 03:59Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -109,6 +108,8 @@ RUNNING since 03:42Z garage-shed-glass-4 (* Garage): f7881736e (shed-glass rebas
 DONE 03:54Z garage-shed-glass-4 (9a95d763c; f7881736e on master c1d0e0def): BOOT, BUILD, BUILT, COMMITHYGIENE, GFX, GARAGEFIRST PASS; FRAMECOST FAIL (18) and UISMOKE FAIL, both FAIL alone on master c1d0e0def too, with the same FAIL lines word for word (UISMOKE has none: it stops after the MAP line). No branch-only red.
 QUEUE EMPTY 03:54Z: worker-2 idle
 RUNNING since 03:59Z mownr1 (World · rocks & ground): PART 1 d10ab1d8b BUILT,COMMITHYGIENE,GFX,COVER,LAWN,GREENGRASS; PART 2 FRAMECOST alone; PART 3 FRAMECOST alone on master c1d0e0def; all --no-build (built refs), FRAMECOST --verbose for the stand/taxi values
+DONE 04:11Z mownr1 (5d73444f6): PART 1 d10ab1d8b BUILT, COMMITHYGIENE, GFX, COVER, LAWN, GREENGRASS all PASS. FRAMECOST: branch FAIL (16), master c1d0e0def FAIL (18): 16 rows the same, 0 branch only, 2 master only (cub and cessna taxi/tris.main RED on master; on the branch taxi/tris.main is 18.39M cub / 18.52M cessna, down, vs 22.23M / 22.36M on master). stand/tris.main 19.00M vs 19.38M (cub), 19.14M vs 19.51M (cessna); draws.main the same on both.
+QUEUE EMPTY 04:11Z: worker-2 idle
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -117,7 +118,8 @@ RUNNING since 03:59Z mownr1 (World · rocks & ground): PART 1 d10ab1d8b BUILT,CO
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| garage-shed-glass-4 | 03:53 | end | BOOT PASS; BUILD PASS; BUILT PASS; COMMITHYGIENE PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GARAGEFIRST PASS; GFX PASS; UISMOKE FAIL  GATE UISMOKE: FAIL; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); UISMOKE FAIL  GATE UISMOKE: FAIL; GATE lines (CMD 1):; every FAIL line with its check name (gate: line):; master re-run (c1d0e0def, hotfix 180, the branch base): |
+| mownr1 | 04:11 | end | BUILT PASS; COMMITHYGIENE PASS; COVER PASS; FRAMECOST FAIL  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252; GFX PASS; GREENGRASS PASS; LAWN PASS; PART 1 (branch d10ab1d8b): ===== EXIT 0 2026-12-15T04:00:11Z; PART 2 (branch d10ab1d8b): ===== EXIT 1 2026-12-15T04:05:37Z; PART 3 (master c1d0e0def): ===== EXIT 1 2026-12-15T04:11:12Z; FRAMECOST FAIL rows, branch (PART 2) vs master (PART 3): same 16 / branch only 0 / master only 2; stand and taxi, per frame (counter, baseline, now, mark), branch = PART 2, master = PART 3: |
+| garage-shed-glass-4 | 03:53 | end |  |
 | rockviews2 | 02:26 | end | rockviews2 summary (worker-2); mv_gamer.json (cessna on 174fae882): exit 0, 484 s, OOM kills 0; mv_current.json (cessna, FRAMECOST_GFX={"preset":"current"} on 174fae882): exit 0, 408 s, OOM kills 0; mv_gamer_rocksnew.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 174fae882): exit 0, 430 s, OOM kills 0; sv_gamer_new.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 68dfa19c6): exit 0, 439 s, OOM kills 0; sv_current_new.json (cessna, FRAMECOST_GFX={"preset":"current","rockLook":"new"} on 68dfa19c6): exit 0, 420 s, OOM kills 0; step 6 rock_census --scatter 8 (on 68dfa19c6, _framecost_check.js  |
 | pl-r180-a | 01:44 | end |  |
 | planes-ws332-r1-m 01:14:42 |  | dropped |  |
