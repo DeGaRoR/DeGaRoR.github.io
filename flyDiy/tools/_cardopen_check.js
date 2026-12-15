@@ -13,7 +13,8 @@
 // node tools/_cardopen_check.js [--only=caravan,rv] [--shard=i/n] [--json out.json] [--selftest]
 'use strict';
 const fs = require('fs'), path = require('path'), T = __dirname;
-const D = require('./_cage_design.js'), C = require('./flight_core.js');
+const C = require('./flight_core.js');
+let D = null;   // the cards, with the panel's rows loaded (the bake composes the cage): _bake_joined.js loadPanel
 const arg = k => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : null; };
 const cl = o => JSON.parse(JSON.stringify(o)), f = (x, n) => x == null || !isFinite(x) ? '?' : (+x).toFixed(n == null ? 0 : n);
 const bays = s => [...new Set(((s.energy || {}).vessels || []).filter(v => v && +v.capacity > 0 && !v.unmounted).map(v => v.bay))].sort();
@@ -37,7 +38,7 @@ function stand(spec) {
   for (let i = 0; i < 600; i++) sim.step(1 / 60);
   const d = typeof sim.damage === 'function' ? sim.damage() : sim.damage, p = (d && d.prop) || d || {};
   const at = p.noseAt || p.propNoseAt || p.at || p.propAt || null;
-  return { litres: (S.fuel && S.fuel.litres) || 0, bays: bays(S), kg, fuelKg, cg, strike: at ? { t: at.t, bite: at.bite || 0 } : null,
+  return { litres: (S.fuel && S.fuel.litres) || 0, bays: bays(S), kg, fuelKg, cg, strike: at ? { t: at.t, bite: at.bite || 0, what: at.what, tier: at.tier } : null,
     seized: (sim.eng || []).some(e => e && e.seized), clear: C.genShakedown ? (C.genShakedown(def) || {}).propClear : null };
 }
 function measure(a) {
@@ -45,7 +46,10 @@ function measure(a) {
   try {
     const s0 = D.designBake(a.sel, a.over), asked = (s0.fuel && +s0.fuel.litres) || 0;
     m.card = stand(C.genMigrateSpec(cl(s0))); m.card.asked = asked;
-    m.open = stand(C.genMigrateSpec(require('./_load_build.js').gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec));
+    const sp = C.genMigrateSpec(require('./_load_build.js').gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec);
+    m.open = stand(sp);
+    // a sailplane (the LS4: engines[0].none) carries no tank whatever its card's starter litres say: GEN_NO_POWERPLANT
+    if (sp.engines && sp.engines[0] && sp.engines[0].none) { m.none = true; Object.assign(m.card, { litres: 0, bays: [], fuelKg: 0 }); }
   } catch (e) { m.threw = String((e && e.message) || e).slice(0, 300); }
   return m;
 }
@@ -57,6 +61,7 @@ if (process.argv.includes('--selftest')) {
     V({ strike: { t: 0.017, bite: 0.315 } }, 'PROP'), V({ seized: true }, 'PROP')].every(Boolean);
   console.log('GATE CARDOPEN selftest: ' + (ok ? 'PASS' : 'FAIL')); process.exit(ok ? 0 : 1);
 }
+D = require('./_bake_joined.js').loadPanel().D;
 const SHD = require('./_shard.js'), only = arg('only') ? arg('only').split(',') : null;
 const list = D.ARCHETYPES.filter(a => !only || only.includes(a.key)).filter(() => SHD.take()), out = [];
 let red = 0;
@@ -65,7 +70,7 @@ for (const a of list) {
   const m = measure(a), bad = judge(m); out.push(m); red += bad.length;
   const o = m.open, c = m.card;
   console.log((bad.length ? '  FAIL ' : '  ok   ') + a.key.padEnd(15) + (o ? f(c.litres) + ' -> ' + f(o.litres) + ' L, ' + (c.bays.join('+') || 'none') + ' -> ' + (o.bays.join('+') || 'none') + ', ' + f(c.kg) + ' -> ' + f(o.kg) + ' kg, CG ' + f(c.cg, 3) + ' -> ' + f(o.cg, 3) +
-    ' m, propeller ' + f(o.clear, 2) + ' m off the ground' + (c.asked > c.litres + 1 ? '  [the card asks ' + f(c.asked) + ' L: the core caps the tank]' : '') : ''));
+    ' m, propeller ' + f(o.clear, 2) + ' m off the ground' + (m.none ? '  [no engine]' : '') + (!m.none && c.asked > c.litres + 1 ? '  [the card asks ' + f(c.asked) + ' L: the core caps the tank]' : '') : ''));
   for (const b of bad) console.log('         ' + b[0] + '  ' + a.key + ': ' + b[1]);
 }
 if (arg('json')) fs.writeFileSync(arg('json'), JSON.stringify(out, null, 1));
