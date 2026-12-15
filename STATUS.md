@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T21:44:19Z
+# WORKER-1 status, 2026-12-15T21:47:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -25,6 +25,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-planeload-1  ref=7e4849f107123605a8cd5f009cba495e3fb3a58a build
+- garage-planeload-2  ref=dea879babc960859ced6351554c4a9c00c18da76 build
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
 - pl-hullwalk-1  ref=d05eebe8649f1af2c70ac4cfcbe0de477023ec8f
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
@@ -279,6 +280,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:26Z 15 Dec: a0-182cf (A0 Assist) DONE as a lane beside garage-light-slots-6, claude/ci-results-a0-182cf d2065f28a (5714c1ee1, claude/a0-cand-182c, no build, --jobs=1 --verbose): GATE BUILT: PASS; GATE COMMITHYGIENE: PASS; BATTERY: PASS, exit 0 in 4 s.
 - 21:31Z 15 Dec: RECEIVED pl-hullwalk-1 (Perf Lead): d05eebe86 (claude/perf-hullwalk), alone after 20 s with no node/chrome: build, _hullwalk_check.js, --selftest, then run_gates --jobs=2 --only=HULLWALK,WATER,PROGRAMS (all 3 gate ids present at the ref). summary.txt will hold the full output of both direct runs, then the gate verdict lines. QUEUED among the rest, after garage-cam-3 and before r39fix-m and pilot-needk-10c (A0 order).
 - 21:40Z 15 Dec: RECEIVED gtrio3 (World rocks & ground): 58b8f0dc2 (claude/grass-trio-2), build first (not committed), then run_gates --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS,SWAY,STAND,MATLIB,FRAMECOST,COMMITHYGIENE --jobs=1 (plus --verbose), the whole call alone (waits for no node/chrome; no lane beside it). All 13 gate names exist (none skipped). Any red gate is then re-run on 5714c1ee1 (hotfix 182c, --no-build), with the first part pushed as a partial before it. summary.txt: every FAIL line, FRAMECOST whole, COVER and GFX lines with GRASS-TRIO or GRASS-GAPS, ending gtrio3 DONE. It REPLACES gtrio2: gtrio2 DROPPED unrun, gtrio3 in its place (after pilot-t42f-b2).
+- 21:44Z 15 Dec: RECEIVED garage-planeload-2 (Garage): claude/ci/planeload-1 tip resolved to dea879bab (full SHA dea879babc960859ced6351554c4a9c00c18da76), build first (not committed), then alone (waits for no node/chrome): cd flyDiy && node tools/_planeload_check.js > planeload_gate.log 2>&1; planeload_gate.log pushed in ci/. QUEUED right behind garage-planeload-1 (normal order).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
