@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-15T22:02:21Z
+2026-12-15T22:02:35Z
 RUNNING: day-air-1 since 22:02Z (setup + build)
 QUEUE PLACES: 1 eastpoint-1 (running) / 2 day-air-1 / 3 planes-ws347-tow4 / 4 planes-pilot-sheet-1 / 5 rev40-m2 (moved back by its owner) / 6 deform-bfin-master  (WITHDRAWN, none started here: reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: 1 boatlab-pics-1 / 2 pilot-ft-new / 3 pilot-ft-old / 4 pilot-bvcut -- NONE STARTED YET; the lane opens beside day-air-1, planes-pilot-sheet-1 and deform-bfin-master (a light step that is running is let finish before an alone job starts) | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
+LIGHT: RUNNING boatlab-pics-1 step 1 since 22:02Z | queue after it: pilot-ft-new / pilot-ft-old / pilot-bvcut | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
