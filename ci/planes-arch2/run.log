@@ -27,6 +27,27 @@ end 2026-12-15T18:31:48Z rc=0
   FILE   31.2 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 15.9 m/s until clear
   FILE   376.5 s  slip  high on energy on the short final (+5.4 m at idle) — slipping it down
 
+################ caravan ################
+start 2026-12-15T18:38:45Z
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_probe_arch_join.js --cards=caravan
+end 2026-12-15T18:42:31Z rc=0
+
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+=== caravan
+  BAKE engines [{"type":"pt6a114a_hartzell3","mount":"nose"}] nEngines 1
+  BAKE gear {"type":"tricycle"} hangX undefined tailArm undefined
+  BAKE settled: mass 1782.4 kg, nose axis [0.999,-0.032,0], stats {"smax":0.006632596185700469,"bad":false}
+  BAKE shakedown {"mass":1782.473,"W":17486.065,"engineName":"P&W PT6A-114A","hp":674.534,"engineMass":160,"engineFamily":"turbine","engineCooling":"air","coolKW":25.15,"burnKgH":176.05,"drawKW":0,"cooling":null,"powerLoad":2.643,"onWheels":true,"restsOn":"AXLEL","gearStrain":0.006,"restChassisStrain":0.002,"springStrain":0,"susTravel":0.001,"susShift":0.007,"gearFolded":false,"noseOver":-12.682,"powerOver":0,"groundThrCap":1,"Vs":27.816,"VCruise":62,"LD":10.951,"LDbest":14.236,"VbestLD":43.494,"alphaCruise":1.753,"Sw":23.797,"wingLoad":74.904,"planes":[{"Sw":23.797,"AR":8.236,"cBar":1.708,"span":14,"xAC":0.71,"a3d":4.422,"eAR":18.62,"aStall":0.305}],"liftSplit":[1],"xLEmac":0.235,"span":14,"braceDCdA":0,"cgX":0.726,"npX":0.957,"staticMargin":0.135,"cBar":1.708,"cgEmptyX":0.544,"dEpsDa":0.343,"cnBeta":0.086,"TORun":118,"thrCruise":0.332,"stabTrim":-0.044,"climbGrad":0.406,"climbRate":15.774,"flyableCircu
+  BAKE FLIGHT outcome completed phase STOPPED t 302 s nan false
+  BAKE   182.8 s  slip  high on the final (18 m over the slope at idle) — slipping it down
+  BAKE   182.8 s  flap-drag  high on the final (18 m over the slope) - the take-off flap out as drag
+  JOINED engines [{"type":"pt6a114a_hartzell3","mount":"nose","place":{"dx":0,"dy":0},"x":-1.957982468856641,"y":0.45698653760285857,"sense":1}] nEngines 1
+  JOINED gear {"type":"tricycle","track":1.6,"x":1.651,"y":-0.33,"twX":0.082,"twY":-0.404,"wheelR":0.2} hangX undefined tailArm 7.699
+  JOINED settled: mass 1077.8 kg, nose axis [0.999,0.038,0.001], stats {"smax":0.005230873476929326,"bad":false}
+  JOINED shakedown {"mass":1077.822,"W":10573.431,"engineName":"P&W PT6A-114A","hp":674.534,"engineMass":160,"engineFamily":"turbine","engineCooling":"air","coolKW":25.15,"burnKgH":176.05,"drawKW":0,"cooling":{"kind":"measured","pushes":false,"inA":0.036,"outA":null,"bareA":0,"needA":0.024,"needKgS":0.96,"passKgS":1.37,"margin":1.42,"taxi":2.34,"cruise":3.31,"cdA":0.012,"limit":"inlet"},"powerLoad":1.598,"onWheels":true,"restsOn":"AXLER","gearStrain":0.005,"restChassisStrain":0.003,"springStrain":0.004,"susTravel":0.003,"susShift":0.006,"gearFolded":false,"noseOver":-27.551,"powerOver":0,"groundThrCap":1,"Vs":21.695,"VCruise":49,"LD":9.07,"LDbest":12.572,"VbestLD":32.6,"alphaCruise":-1.705,"Sw":23.094,"wingLoad":46.672,"planes":[{"Sw":23.094,"AR":8.487,"cBar":1.642,"span":14,"xAC":0.815,"a3d":4.444,"eAR":19.082,"aStall":0.303}],"liftSplit":[1],"xLEmac":0.323,"span":14,"braceDCdA":0,"cgX":1.036,"npX":1.229,
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
+
 ################ ls4 ################
 start 2026-12-15T18:10:13Z
 cmd: cd flyDiy && node --max-old-space-size=4096 tools/_probe_arch_join.js --cards=ls4
@@ -49,4 +70,29 @@ end 2026-12-15T18:12:41Z rc=0
   JOINED shakedown {"mass":481.706,"W":4725.533,"engineName":"none (sailplane)","hp":0,"engineMass":0,"engineFamily":"four","engineCooling":"air","coolKW":0,"burnKgH":0,"drawKW":0,"cooling":{"kind":"bare","bareA":0.026,"needKgS":0,"passKgS":0.45,"margin":null,"taxi":null},"powerLoad":481705741.582,"onWheels":true,"restsOn":"TW","gearStrain":0.003,"restChassisStrain":0.001,"springStrain":0.001,"susTravel":0.001,"susShift":0.105,"gearFolded":false,"noseOver":20.204,"powerOver":0,"groundThrCap":1,"Vs":21.223,"VCruise":33.1,"LD":22.753,"LDbest":24.345,"VbestLD":27.921,"alphaCruise":2.012,"Sw":10.623,"wingLoad":45.344,"planes":[{"Sw":10.623,"AR":21.18,"cBar":0.735,"span":15,"xAC":1.692,"a3d":5.314,"eAR":51.76,"aStall":0.263}],"liftSplit":[1],"xLEmac":1.47,"span":15,"braceDCdA":0,"cgX":1.652,"npX":1.92,"staticMargin":0.364,"cBar":0.735,"cgEmptyX":1.773,"dEpsDa":0.295,"cnBeta":0.072,"TORun":2823,"thrCruise":0.95,
   JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
   JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
+
+################ motorglider ################
+start 2026-12-15T18:38:43Z
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_probe_arch_join.js --cards=motorglider
+end 2026-12-15T18:45:01Z rc=0
+
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+=== motorglider
+  BAKE engines [{"type":"e811_velis","mount":"nose"}] nEngines 1
+  BAKE gear {"type":"taildragger"} hangX undefined tailArm undefined
+  BAKE settled: mass 277.9 kg, nose axis [0.979,-0.202,0.002], stats {"smax":0.0034213741382143922,"bad":false}
+  BAKE shakedown {"mass":277.851,"W":2725.72,"engineName":"Pipistrel E-811 (certified)","hp":77.243,"engineMass":53,"engineFamily":"electric","engineCooling":"liquid","coolKW":8.64,"burnKgH":0,"drawKW":64,"cooling":null,"powerLoad":3.597,"onWheels":true,"restsOn":"TW","gearStrain":0.004,"restChassisStrain":0.002,"springStrain":0.004,"susTravel":0.003,"susShift":0.174,"gearFolded":false,"noseOver":22.782,"powerOver":0.204,"groundThrCap":1,"Vs":15.296,"VCruise":34.3,"LD":10.465,"LDbest":17.949,"VbestLD":20.379,"alphaCruise":1.656,"Sw":11.781,"wingLoad":23.584,"planes":[{"Sw":11.781,"AR":14.345,"cBar":0.923,"span":13,"xAC":1.035,"a3d":5.018,"eAR":37.233,"aStall":0.273}],"liftSplit":[1],"xLEmac":0.748,"span":13,"braceDCdA":0,"cgX":0.803,"npX":1.224,"staticMargin":0.456,"cBar":0.923,"cgEmptyX":0.876,"dEpsDa":0.35,"cnBeta":0.122,"TORun":58,"thrCruise":0.275,"stabTrim":-0.063,"climbGrad":0.372,"climbRate":7.99,
+  BAKE FLIGHT outcome completed phase STOPPED t 388 s nan false
+  BAKE   10.8 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 21.3 m/s until clear
+  BAKE   233.1 s  vref-raised  the elevator cannot hold 19.9 m/s at this power — flying the approach faster
+  BAKE   270 s  slip  high on energy on the short final (+8.5 m at idle) — slipping it down
+  JOINED engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"x":-0.7484824179753922,"y":0.5538578365360275,"sense":1}] nEngines 1
+  JOINED gear {"type":"taildragger","track":1.6,"x":0.601,"y":-0.317,"twX":5.699,"twY":0.372,"wheelR":0.2} hangX undefined tailArm 5.143
+  JOINED settled: mass 304.4 kg, nose axis [0.995,-0.096,0.002], stats {"smax":0.0073828849711581835,"bad":false}
+  JOINED shakedown {"mass":304.389,"W":2986.06,"engineName":"Pipistrel E-811 (certified)","hp":77.243,"engineMass":53,"engineFamily":"electric","engineCooling":"liquid","coolKW":8.64,"burnKgH":0,"drawKW":64,"cooling":{"kind":"measured","pushes":false,"inA":0.025,"outA":null,"bareA":0,"needA":0.022,"needKgS":0.54,"passKgS":0.6,"margin":1.11,"taxi":2.24,"cruise":3.64,"cdA":0.01,"limit":"inlet"},"powerLoad":3.941,"onWheels":true,"restsOn":"AXLEL","gearStrain":0.008,"restChassisStrain":0.002,"springStrain":0.001,"susTravel":0.001,"susShift":0.106,"gearFolded":false,"noseOver":15.629,"powerOver":0.327,"groundThrCap":1,"Vs":15.939,"VCruise":35.9,"LD":9.952,"LDbest":17.287,"VbestLD":21.357,"alphaCruise":-2.329,"Sw":11.752,"wingLoad":25.9,"planes":[{"Sw":11.752,"AR":14.38,"cBar":0.923,"span":13,"xAC":1.066,"a3d":5.02,"eAR":37.313,"aStall":0.273}],"liftSplit":[1],"xLEmac":0.835,"span":13,"braceDCdA":0,"cgX":0.75,"n
+  JOINED FLIGHT outcome completed phase STOPPED t 349 s nan false
+  JOINED   10.7 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 22.2 m/s until clear
+  JOINED   208.5 s  vref-raised  the elevator cannot hold 20.7 m/s at this power — flying the approach faster
+  JOINED   211.9 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+  JOINED   244 s  slip  high on energy on the short final (+12.7 m at idle) — slipping it down
 

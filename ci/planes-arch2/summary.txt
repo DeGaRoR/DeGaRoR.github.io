@@ -1,4 +1,4 @@
-job planes-arch2 @ b297e60ed — PARTIAL: ls4 and archaeopteryx done; motorglider + caravan held while fwrow7 runs alone
+job planes-arch2 @ b297e60ed — DONE: all 4 cards (archaeopteryx, ls4, motorglider, caravan)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -16,15 +16,28 @@ Every line containing FLIGHT, THREW, rejected-takeoff or committed-takeoff, word
   JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
   JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
 
-== motorglider: not finished yet
+== motorglider: end 2026-12-15T18:45:01Z rc=0
+  BAKE FLIGHT outcome completed phase STOPPED t 388 s nan false
+  JOINED FLIGHT outcome completed phase STOPPED t 349 s nan false
 
-== caravan: not finished yet
+== caravan: end 2026-12-15T18:42:31Z rc=0
+  BAKE FLIGHT outcome completed phase STOPPED t 302 s nan false
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
 
 ==== archaeopteryx ====
 
 counts: PASS 0, FAIL 0, NO VERDICT 0, SKIP 0, total 0
 
+==== caravan ====
+
+counts: PASS 0, FAIL 0, NO VERDICT 0, SKIP 0, total 0
+
 ==== ls4 ====
+
+counts: PASS 0, FAIL 0, NO VERDICT 0, SKIP 0, total 0
+
+==== motorglider ====
 
 counts: PASS 0, FAIL 0, NO VERDICT 0, SKIP 0, total 0
 

@@ -1,0 +1,15 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+=== caravan
+  BAKE engines [{"type":"pt6a114a_hartzell3","mount":"nose"}] nEngines 1
+  BAKE gear {"type":"tricycle"} hangX undefined tailArm undefined
+  BAKE settled: mass 1782.4 kg, nose axis [0.999,-0.032,0], stats {"smax":0.006632596185700469,"bad":false}
+  BAKE shakedown {"mass":1782.473,"W":17486.065,"engineName":"P&W PT6A-114A","hp":674.534,"engineMass":160,"engineFamily":"turbine","engineCooling":"air","coolKW":25.15,"burnKgH":176.05,"drawKW":0,"cooling":null,"powerLoad":2.643,"onWheels":true,"restsOn":"AXLEL","gearStrain":0.006,"restChassisStrain":0.002,"springStrain":0,"susTravel":0.001,"susShift":0.007,"gearFolded":false,"noseOver":-12.682,"powerOver":0,"groundThrCap":1,"Vs":27.816,"VCruise":62,"LD":10.951,"LDbest":14.236,"VbestLD":43.494,"alphaCruise":1.753,"Sw":23.797,"wingLoad":74.904,"planes":[{"Sw":23.797,"AR":8.236,"cBar":1.708,"span":14,"xAC":0.71,"a3d":4.422,"eAR":18.62,"aStall":0.305}],"liftSplit":[1],"xLEmac":0.235,"span":14,"braceDCdA":0,"cgX":0.726,"npX":0.957,"staticMargin":0.135,"cBar":1.708,"cgEmptyX":0.544,"dEpsDa":0.343,"cnBeta":0.086,"TORun":118,"thrCruise":0.332,"stabTrim":-0.044,"climbGrad":0.406,"climbRate":15.774,"flyableCircu
+  BAKE FLIGHT outcome completed phase STOPPED t 302 s nan false
+  BAKE   182.8 s  slip  high on the final (18 m over the slope at idle) — slipping it down
+  BAKE   182.8 s  flap-drag  high on the final (18 m over the slope) - the take-off flap out as drag
+  JOINED engines [{"type":"pt6a114a_hartzell3","mount":"nose","place":{"dx":0,"dy":0},"x":-1.957982468856641,"y":0.45698653760285857,"sense":1}] nEngines 1
+  JOINED gear {"type":"tricycle","track":1.6,"x":1.651,"y":-0.33,"twX":0.082,"twY":-0.404,"wheelR":0.2} hangX undefined tailArm 7.699
+  JOINED settled: mass 1077.8 kg, nose axis [0.999,0.038,0.001], stats {"smax":0.005230873476929326,"bad":false}
+  JOINED shakedown {"mass":1077.822,"W":10573.431,"engineName":"P&W PT6A-114A","hp":674.534,"engineMass":160,"engineFamily":"turbine","engineCooling":"air","coolKW":25.15,"burnKgH":176.05,"drawKW":0,"cooling":{"kind":"measured","pushes":false,"inA":0.036,"outA":null,"bareA":0,"needA":0.024,"needKgS":0.96,"passKgS":1.37,"margin":1.42,"taxi":2.34,"cruise":3.31,"cdA":0.012,"limit":"inlet"},"powerLoad":1.598,"onWheels":true,"restsOn":"AXLER","gearStrain":0.005,"restChassisStrain":0.003,"springStrain":0.004,"susTravel":0.003,"susShift":0.006,"gearFolded":false,"noseOver":-27.551,"powerOver":0,"groundThrCap":1,"Vs":21.695,"VCruise":49,"LD":9.07,"LDbest":12.572,"VbestLD":32.6,"alphaCruise":-1.705,"Sw":23.094,"wingLoad":46.672,"planes":[{"Sw":23.094,"AR":8.487,"cBar":1.642,"span":14,"xAC":0.815,"a3d":4.444,"eAR":19.082,"aStall":0.303}],"liftSplit":[1],"xLEmac":0.323,"span":14,"braceDCdA":0,"cgX":1.036,"npX":1.229,
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere

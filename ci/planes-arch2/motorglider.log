@@ -1,0 +1,19 @@
+  ok     the stock 'chinook' is its file, verbatim (cage and build)
+=== motorglider
+  BAKE engines [{"type":"e811_velis","mount":"nose"}] nEngines 1
+  BAKE gear {"type":"taildragger"} hangX undefined tailArm undefined
+  BAKE settled: mass 277.9 kg, nose axis [0.979,-0.202,0.002], stats {"smax":0.0034213741382143922,"bad":false}
+  BAKE shakedown {"mass":277.851,"W":2725.72,"engineName":"Pipistrel E-811 (certified)","hp":77.243,"engineMass":53,"engineFamily":"electric","engineCooling":"liquid","coolKW":8.64,"burnKgH":0,"drawKW":64,"cooling":null,"powerLoad":3.597,"onWheels":true,"restsOn":"TW","gearStrain":0.004,"restChassisStrain":0.002,"springStrain":0.004,"susTravel":0.003,"susShift":0.174,"gearFolded":false,"noseOver":22.782,"powerOver":0.204,"groundThrCap":1,"Vs":15.296,"VCruise":34.3,"LD":10.465,"LDbest":17.949,"VbestLD":20.379,"alphaCruise":1.656,"Sw":11.781,"wingLoad":23.584,"planes":[{"Sw":11.781,"AR":14.345,"cBar":0.923,"span":13,"xAC":1.035,"a3d":5.018,"eAR":37.233,"aStall":0.273}],"liftSplit":[1],"xLEmac":0.748,"span":13,"braceDCdA":0,"cgX":0.803,"npX":1.224,"staticMargin":0.456,"cBar":0.923,"cgEmptyX":0.876,"dEpsDa":0.35,"cnBeta":0.122,"TORun":58,"thrCruise":0.275,"stabTrim":-0.063,"climbGrad":0.372,"climbRate":7.99,
+  BAKE FLIGHT outcome completed phase STOPPED t 388 s nan false
+  BAKE   10.8 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 21.3 m/s until clear
+  BAKE   233.1 s  vref-raised  the elevator cannot hold 19.9 m/s at this power — flying the approach faster
+  BAKE   270 s  slip  high on energy on the short final (+8.5 m at idle) — slipping it down
+  JOINED engines [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"x":-0.7484824179753922,"y":0.5538578365360275,"sense":1}] nEngines 1
+  JOINED gear {"type":"taildragger","track":1.6,"x":0.601,"y":-0.317,"twX":5.699,"twY":0.372,"wheelR":0.2} hangX undefined tailArm 5.143
+  JOINED settled: mass 304.4 kg, nose axis [0.995,-0.096,0.002], stats {"smax":0.0073828849711581835,"bad":false}
+  JOINED shakedown {"mass":304.389,"W":2986.06,"engineName":"Pipistrel E-811 (certified)","hp":77.243,"engineMass":53,"engineFamily":"electric","engineCooling":"liquid","coolKW":8.64,"burnKgH":0,"drawKW":64,"cooling":{"kind":"measured","pushes":false,"inA":0.025,"outA":null,"bareA":0,"needA":0.022,"needKgS":0.54,"passKgS":0.6,"margin":1.11,"taxi":2.24,"cruise":3.64,"cdA":0.01,"limit":"inlet"},"powerLoad":3.941,"onWheels":true,"restsOn":"AXLEL","gearStrain":0.008,"restChassisStrain":0.002,"springStrain":0.001,"susTravel":0.001,"susShift":0.106,"gearFolded":false,"noseOver":15.629,"powerOver":0.327,"groundThrCap":1,"Vs":15.939,"VCruise":35.9,"LD":9.952,"LDbest":17.287,"VbestLD":21.357,"alphaCruise":-2.329,"Sw":11.752,"wingLoad":25.9,"planes":[{"Sw":11.752,"AR":14.38,"cBar":0.923,"span":13,"xAC":1.066,"a3d":5.02,"eAR":37.313,"aStall":0.273}],"liftSplit":[1],"xLEmac":0.835,"span":13,"braceDCdA":0,"cgX":0.75,"n
+  JOINED FLIGHT outcome completed phase STOPPED t 349 s nan false
+  JOINED   10.7 s  vx-climb  ground ahead above the aeroplane — climbing at Vx 22.2 m/s until clear
+  JOINED   208.5 s  vref-raised  the elevator cannot hold 20.7 m/s at this power — flying the approach faster
+  JOINED   211.9 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+  JOINED   244 s  slip  high on energy on the short final (+12.7 m at idle) — slipping it down
