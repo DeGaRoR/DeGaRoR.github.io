@@ -47,7 +47,8 @@ const gpuName = H.gpu ? String(H.gpu.unmaskedRenderer || H.gpu.renderer || '').r
 console.log('# ' + path.basename(file) + '\n  build ' + (H.build || '?') + ', ' + gpuName + ', canvas ' + (H.canvas ? H.canvas.w + 'x' + H.canvas.h + ' x' + H.canvas.pixelRatio : '?') +
   ', ' + N + ' frames, saved ' + (H.saved || '?') + '\n  settings at the save: ' + (H.gfx ? Object.entries(H.gfx).filter(([k]) => !/^(build|pv|fpsOwn)$/.test(k)).map(([k, v]) => k + ' ' + v).join(', ') : '?'));
 // the settings as they changed: 'gfx' events ('preset = x', 'screen: k = v, ...'); the preset before the first is unknown
-const segs = [{ t: -Infinity, label: 'start', preset: '?' }];
+const urlPreset = (/[?&]gfx=([\w-]+)/.exec(H.url || '') || [])[1] || null;   // (opened with ?gfx=retro: the preset from the first frame)
+const segs = [{ t: -Infinity, label: urlPreset ? urlPreset + ' (address)' : 'start', preset: urlPreset || '?' }];
 for (const e of events) {
   if (e[1] === 'gfx' && typeof e[3] === 'string') {
     const s = e[3].replace(/^screen: /, ''), m = /(?:^|, )preset = ([\w-]+)/.exec(s), last = segs[segs.length - 1];
