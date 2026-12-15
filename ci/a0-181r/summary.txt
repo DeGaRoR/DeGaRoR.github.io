@@ -8,10 +8,10 @@ RWYTREES  2/4  GATE RWYTREES: PASS                      (exit 0, 276 s)
 RWYTREES  3/4  GATE RWYTREES: PASS                      (exit 0, 121 s)
 
 == side m, the GATE line per shard:
-RWYTREES 0/4: (not run yet)
-RWYTREES 1/4: (not run yet)
-RWYTREES 2/4: (not run yet)
-RWYTREES 3/4: (not run yet)
+RWYTREES 0/4: not run on m (PASS on b)
+RWYTREES 1/4: not run on m (PASS on b)
+RWYTREES 2/4: not run on m (PASS on b)
+RWYTREES 3/4: not run on m (PASS on b)
 
 == every FAIL row in full, side b:
 
