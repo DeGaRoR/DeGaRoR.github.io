@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-15 01:16Z
+# WORKER-2 status, 2026-12-15 01:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
-- **pl-r180-a**, started 01:16Z
+- **rockviews2**, started 01:44Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -101,15 +101,17 @@ QUEUE: pl-v3b-b1 (running) -> pl-m179 -> rockviews2 -> planes-ws332-r1-b -> plan
 CONTAINER RESTART ~01:10Z (15 Dec): every runner lost. pl-v3b-b1 CANCELLED by Perf Lead (superseded): partial run.log pushed (99bfe9de0), NO VERDICT for every gate (29/468 done, run_gates prints gate lines only at the end). pl-m179 DROPPED (Perf Lead, never started). planes-ws332-r1-b / -m DROPPED (* Planes: duplicate, WORKER-1 has the pair; never started, nothing pushed, no branch).
 RUNNING since 01:16Z pl-r180-a (Perf Lead): side b 05241ed3d then side m c1d0e0def (hotfix 180), each alone after 20 s with no node/chrome; CMD as sent, plus FRAMECOST alone --verbose for the per-row table. NOTE: STEADY20 is not a gate id on c1d0e0def, so side m runs the list without it (STEADY20 side m = ENV); run_gates would otherwise refuse the whole list.
 QUEUE: pl-r180-a (running) -> rockviews2
+DONE 01:45Z pl-r180-a (9bf6232e5): side b 05241ed3d and side m c1d0e0def give the same verdicts: 13 PASS (b also STEADY20 PASS; m: ENV, not a gate there); UISMOKE FAIL, MICRO FAIL ("Jolene as shipped is bumpy" row), FRAMECOST FAIL (18), the FAIL rows word for word identical. FRAMECOST per-row tables (--verbose) in summary.txt; compare_tables.txt: 9 rows differ, the clear one boot/garage:town/gl.calls 1982 on b (= baseline) vs 3741 ALLOW on m, for cub and cessna; ALLOWED 108 (b) vs 110 (m); the rest differ by a few units.
+RUNNING since 01:45Z rockviews2 (World · rocks & ground); queue then empty
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | rockviews2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-r180-a | 01:44 | end |  |
 | planes-ws332-r1-m 01:14:42 |  | dropped |  |
 | planes-ws332-r1-b 01:14:42 |  | dropped |  |
 | pl-m179 01:14:42 |  | dropped |  |
