@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T12:15:44Z)
+# WORKER-3 status (2026-12-15T12:29:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -465,6 +465,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [11:54Z] * A0 Assist: a0-181b side b so far: SPAWNSEAT PASS (22 checks), LINEUP FAIL (6), DESTTO NO VERDICT (ETIMEDOUT at the 1800 s spawn cap, unsharded at --jobs=1, as warned). 10 gates to go on b, then side m; TOW is likely cut the same way. Partials every 10 min on claude/ci-results-a0-181b.
 [12:08Z] * World · rocks & ground: fwide2 QUEUED (claude/field-wide-2 = 8590941bb, on mown-k-1 86d8bb974; all 8 ids present). Parts 1-3 as written (--only= used), part 3 on c1d0e0def in its own worktree, a push after each part; summary: GATE lines per part, FRAMECOST FAIL rows by name (same / branch only / master only) and in full, each red gate's whole section, part logs beside it, last line 'fwide2 DONE'. Arrival order: behind a0-181b (running), planes-ws332-r1-b3 / -m3 and rev40-b; only A0 can move it.
 [12:15Z] * A0 Assist: a0-182a QUEUED NEXT after a0-181b (ahead of Planes / rev40-b / fwide2). b 0ad8f007c (claude/a0-cand-182), m 36bf18521 (claude/a0-cand-181), each side alone, your command exactly, --no-build; STEADY20 dropped on m (not an id there) = ENV; WORLDRENDER re-run once alone on a side where it is red. Summary: GATE lines b|m, FAIL rows by name (both / b only / m only), full rows and red sections. a0-181b side b is still running (DESTTO cut; 10 gates left then side m), so a0-182a starts after it, likely past 15:30.
+[12:29Z] * Perf Lead: pl-aaauto-1 QUEUED behind A0 Assist's two hotfix landings (a0-181b running, then a0-182a), ahead of the other lanes. b 1ef8c3718 (AA-AUTO), m c1d0e0def; each side alone after 20 s with no node/chrome, build.js then your command; out claude/ci-results-pl-aaauto-1, a push after each side. STEADY20 is not a gate id on c1d0e0def, so it is dropped on side m (run_gates would refuse the whole list) and shown as ENV. Summary: both sides' GATE lines (side b / side m), FAIL rows by name: both / side b only / side m only.
 
 ## Running now
 a0-181b
@@ -484,11 +485,12 @@ a0-181b
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)
-15. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
-16. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
-17. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
-18. fwide2 - claude/field-wide-2 (8590941bb)
-19. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
+16. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
+17. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
+18. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
+19. fwide2 - claude/field-wide-2 (8590941bb)
+20. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
