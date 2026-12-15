@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T15:26:25Z
+# WORKER-1 status, 2026-12-15T15:27:47Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -25,7 +25,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - engunits-e1-1  ref=70d8b246ed7b20b0c8ddc65bab1325127f92b4aa
 - deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
 - deform-ws189-master  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
-- rev40-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
@@ -232,5 +231,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:23Z 15 Dec: RECEIVED pl-m4-1 (Perf Lead, replaces pl-m45-1, which stays dropped): side 4 fa61122b8 then side m c1d0e0def9b1, each ALONE with 20 s and no node or chrome running before it; each side: build.js (not committed) + run_gates --jobs=2 --only=WATER,GFX,SHEDSHADOW,STAND,FLIGHTREC,UISMOKE,BUILT,COMMITHYGIENE; both refs and all 8 gate ids present; out claude/ci-results-pl-m4-1, summary with each side's GATE lines and FAIL rows by gate, labelled (side 4) / (side m). Queued right after pilot-t42e-m3, before engunits-e1-1.
 - 15:20Z 15 Dec: WITHDRAWN gaugecull-b1 (Planes fleet fixes; it runs on WORKER-5 as gaugecull-b5): it had NOT started; removed from the queue, nothing pushed. Nothing else changes.
 - 15:26Z 15 Dec: WITHDRAWN deform-bfin-master (174fae882) per A0 REDS at A0 Integration's ask (it runs on WORKER-4): it had NOT started here; removed from the queue, nothing pushed. deform-ws189-card and -master stay in their places.
+- 15:27Z 15 Dec: WITHDRAWN rev40-m2 (c1d0e0def) per World map reds (WORKER-4 runs it and writes claude/ci-results-rev40-m2): it had NOT started here; removed from the queue; nothing pushed to that branch, nor will be.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
