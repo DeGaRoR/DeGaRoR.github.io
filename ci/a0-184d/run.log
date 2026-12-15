@@ -655,3 +655,215 @@ total            779.1 s
 
 BATTERY: PASS
 
+################ s3 ################
+start 2026-12-15T22:31:07Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SIMWORKER,SIMWORKER-FLOAT,SIMWORKER-PAGE,HONESTY
+end 2026-12-15T23:01:22Z rc=1
+
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 30 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 60 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 90 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 120 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 150 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 180 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 210 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 240 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 270 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 300 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 330 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 360 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 390 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 420 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 450 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 480 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 510 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 541 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 571 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 601 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 631 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 661 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 691 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 721 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 751 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 781 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 811 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 841 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 871 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 901 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 931 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 961 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 991 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 1021 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 1051 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 1081 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 1111 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 1141 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 1171 s
+[run_gates] 0/4 jobs done · running SIMWORKER-PAGE 1201 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 21 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 51 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 81 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 111 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 141 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 171 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 201 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 231 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 261 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 291 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 321 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 351 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 381 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 411 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 441 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 471 s
+[run_gates] 1/4 jobs done · running SIMWORKER-FLOAT 501 s
+[run_gates] 2/4 jobs done · running SIMWORKER 15 s, HONESTY 15 s
+[run_gates] 2/4 jobs done · running SIMWORKER 45 s, HONESTY 45 s
+[run_gates] 2/4 jobs done · running SIMWORKER 75 s, HONESTY 75 s
+=== SIMWORKER ===
+0 THE ROUTE (the worker's divert on the page)
+  ok   the worker's divert is the page's route (the world's own aerodromes: Jumbo Mine Street -> Strip 13); the same ids twice leave a page setTo alone; an unknown id changes nothing
+  ok   the mirror copies it every snapshot (route still out of the field merge), the host sends the two ids every snapshot
+1 THE BLOB (simHostSource in a worker-like global)
+  ok   the Blob imports sim_host.js and the built core by URL next to the page, versioned (src/viewer/sim_host.js?v=B1, tools/flight_core.js?v=c0re)
+  ok   the Blob's host flies 120 steps of the analytic world to the page's bits
+1b THE STALL (the Blob's host on a fake clock: a 60 Hz page, a 60 s freeze, the page back)
+  at the freeze: step 359, 2.064 m/s (60 s of that is 124 m); held after 15 steps, 0.525 m on; the page back: 58 steps in its first second (at most 1 a turn), stalls 1, 59.767 s let go
+  ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+  ok   the page back: the flight goes on from where it held at real time (58 steps in the first second, at most 1 a turn) - the 59.767 s lost not owed, no teleport
+the page's world (the whole boot): 6879 ms
+2 LOCKSTEP (600 steps a build, Jolene + premises, HOME's stand)
+  the host: init 6488 ms, the trimmed boot 79.0 MiB
+  ok   stock: the host's aeroplane is the page's (97:cc32d81a, 97 nodes, 70 substeps)
+  ok   stock: every step's FNV(p, v) equal, 0..600 (final d2307377, page 5680 ms)
+  ok   stock: the view's p at the newest snapshot is the page's, bit for bit
+  ok   stock: cgPos / cgVel / totalM are the solver's (-147.297, 31.592, 586.648; 497.25 kg)
+  ok   stock: axes and bodyOrigin are the solver's
+  ok   stock: wheels (3) and the strain are the solver's
+  ok   stock: out is the solver's (V 4.273 m/s, thrust -1.576 N)
+  ok   stock: fuel, eng and the levers are the solver's (fuel 32.384 kg, engine running)
+  ok   stock: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   stock: the world-version counter moved with the day (0 -> 1), no command late, step index 600
+  ok   the view interpolates at T less its delay (1.50 steps) in its ring of 5: alpha 0.500 halfway between the two newest, 0.750 between the 4th and 3rd newest 2.25 steps back, clamped to the ring's oldest and the newest snapshot
+  ok   cessnaMetal: the host's aeroplane is the page's (117:5fa5f20c, 117 nodes, 135 substeps)
+  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final b86f3a68, page 9629 ms)
+  ok   cessnaMetal: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cessnaMetal: cgPos / cgVel / totalM are the solver's (-147.787, 31.738, 589.334; 1069.44 kg)
+  ok   cessnaMetal: axes and bodyOrigin are the solver's
+  ok   cessnaMetal: wheels (3) and the strain are the solver's
+  ok   cessnaMetal: out is the solver's (V 3.717 m/s, thrust 1845.071 N)
+  ok   cessnaMetal: fuel, eng and the levers are the solver's (fuel 152.601 kg, engine running)
+  ok   cessnaMetal: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cessnaMetal: the world-version counter moved with the day (1 -> 2), no command late, step index 600
+  ok   cubPod: the host's aeroplane is the page's (101:d259ec85, 101 nodes, 76 substeps)
+  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 718d2247, page 4937 ms)
+  ok   cubPod: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cubPod: cgPos / cgVel / totalM are the solver's (-152.094, 31.750, 617.510; 492.00 kg)
+  ok   cubPod: axes and bodyOrigin are the solver's
+  ok   cubPod: wheels (2) and the strain are the solver's
+  ok   cubPod: the pod's 4 nodes are flown (r 0: not wheels) and its lowest is on the ground the mains stand on (-0.017 m)
+  ok   cubPod: out is the solver's (V 0.024 m/s, thrust 597.749 N)
+  ok   cubPod: fuel, eng and the levers are the solver's (fuel 32.383 kg, engine running)
+  ok   cubPod: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cubPod: the world-version counter moved with the day (2 -> 3), no command late, step index 600
+2c THE LOAD (cessnaMetal, 60 kg of mail + a passenger: 16 nodes, +20.0 kg)
+  ok   cessnaMetal loaded, aboard: every step's FNV(p, v) equal, 0..600 (final 9c7fa884)
+  ok   cessnaMetal loaded, aboard: the view's cgPos and totalM are the solver's (1089.44 kg, the load aboard)
+  ok   cessnaMetal loaded, delivered at step 300: every step's FNV(p, v) equal, 0..600 (final 750a47ac)
+  ok   cessnaMetal loaded, delivered at step 300: the view's cgPos and totalM are the solver's (1069.44 kg, nothing aboard)
+3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+  the page frozen 1.5 s: 14 steps while it was (held), 29 in the half second after; 1 stall, 1.269 s let go
+  ok   the worker thread holds through a 1.5 s page freeze (14 steps, <= 21) and goes on after it (29 steps in 0.5 s, 1.269 s let go)
+  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.039 / p99 1.882 ms
+  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 1.729 / p90 2.459 / max 9.267 ms
+  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 26.879 / p90 45.858 ms
+  the render thread's physics: take 0.037 / max 0.076 ms a snapshot, frame 0.048 / max 0.149 ms a frame
+  the host: 253 steps in 3.5 s + the freeze, step 6.745 ms (eased), dilation 0.977, dropped 0.000 s (0 turns), 253 snapshots, buffers allocated 0 (0 after the first second), 240 frames drawn
+  ok   the host's clock ran (253 steps, 253 snapshots)
+  ok   every action applied once and logged with its step (start@18, impulse@60, manual@90, hand@90, manual@138, setDay@168)
+  ok   the view: no stray step, the same aeroplane, not diverged
+  ok   the host's log replayed inline reproduces all 253 published snapshots to the bit
+4 THE BOOT
+  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (523 ms)
+  NB the page's own boot after its makeWorld: grid.ttype stamped in place (27_premises stampTtype) - never hand the host a boot a world was made on
+  ok   the trimmed boot: the height tree + cover / canopy / coast / lake / ttype, no albedo, tint, ori1, ndvi or far tree
+  decoded: trimmed 79.0 MiB of the whole boot's 180.9 MiB (ARCH §1.6 estimated 70-80 MB)
+5 THE BUILD
+  ok   tools/build.js MANIFEST.viewer.scripts carries sim_host.js and sim_view.js
+  ok   index.html publishes SIM_HOST (the starter, the Blob's source) and SIM_VIEW
+  ok   the host's thread raised nothing
+
+52 checks, 0 failed, 88.1 s
+GATE SIMWORKER: PASS
+=== SIMWORKER-PAGE ===
+== cub: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 603 ms (boot fetch 2732 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 266 s (roll-out 35 s, flight 42 s), simw 260 s (roll-out 34 s, flight 28 s); rss 5035 / 6924 MB
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+== cessna: inline vs ?simw=1, 40 s of flight from the roll-out at 2x
+  steps compared 1200 of the 1200 simw published (inline reached 2400, simw showed 2400, posted 2402)
+  page reads compared on 1200 frames (simw 1200 rows, inline 1200)
+  main-thread solver steps in flight: inline 2400, simw 0 (strays 0)
+  simw: phase live, placement true, world version sent 1202 seen 1201, wvBad 0, snapshots 1201, commands 3601, init 457 ms (boot fetch 3046 ms, 79.0 MiB), held 0 frames for it
+  phases: inline ends TAXI, simw ends TAXI; wall: inline 360 s (roll-out 62 s, flight 82 s), simw 324 s (roll-out 59 s, flight 51 s); rss 5040 / 6846 MB
+  FAIL step 2 differs: p, v, CG
+  FAIL page reads at step 2 differ: cgPos, axes, bodyOrigin
+GATE SIMWORKER-PAGE: FAIL (4)
+(exit code 1)
+=== SIMWORKER-FLOAT ===
+== THE START AS THE USER FLIES IT
+builds/pa18_floats_2026-10-23.json at SEA (go ok); the worker: {"phase":"live","reason":null,"live":true,"inline":null,"flights":1,"strays":0,"staleReady":0,"dead":null}
+  start: t 0.00 ROLL, cgPos 875.39,1.50,-3163.81, the drawn nodes' CG 875.39,1.50,-3163.81, gap 0.00 m
+  f100: t 1.67 ROLL, cgPos 875.17,1.15,-3164.07, the drawn nodes' CG 875.17,1.15,-3164.07, gap 0.00 m
+  f200: t 3.33 ROLL, cgPos 872.71,1.16,-3166.05, the drawn nodes' CG 872.71,1.16,-3166.05, gap 0.00 m
+  f300: t 5.00 ROLL, cgPos 867.34,1.15,-3170.98, the drawn nodes' CG 867.34,1.15,-3170.98, gap 0.00 m
+  f400: t 6.67 ROLL, cgPos 860.08,1.18,-3178.59, the drawn nodes' CG 860.08,1.18,-3178.59, gap 0.00 m
+  f500: t 8.33 ROLL, cgPos 851.02,1.23,-3187.62, the drawn nodes' CG 851.02,1.23,-3187.62, gap 0.00 m
+  f600: t 10.00 ROLL, cgPos 839.91,1.26,-3197.27, the drawn nodes' CG 839.91,1.26,-3197.27, gap 0.00 m
+PASS 1 WORKER: the flight is the worker's - live true, inline null, strays 0
+PASS 2 TIME: the page's sim.t ran 10.00 s over 600 frames (>= 9.00)
+PASS 3 MIRROR: the page's cgPos is the drawn pose's CG - the worst gap 0.00 m over 7 reads (<= 0.5)
+PASS 4 RUN: the aeroplane moved 48.77 m (> 5: the reads are of a flight, not of the start twice)
+  (superseded readies refused: 0; flights begun: 1)
+== THE RACE FORCED: the first init's ready held until a second flight began (Restart), then both released in order
+builds/pa18_floats_2026-10-23.json at SEA (go ok); the worker: {"phase":"live","reason":null,"live":true,"inline":null,"flights":2,"strays":0,"staleReady":1,"dead":null}; held 3 -> 5 messages, flights 1 -> 2
+  start: t 0.00 ROLL, cgPos 875.39,1.50,-3163.81, the drawn nodes' CG 875.39,1.50,-3163.81, gap 0.00 m
+  f100: t 1.67 ROLL, cgPos 875.17,1.15,-3164.07, the drawn nodes' CG 875.17,1.15,-3164.07, gap 0.00 m
+  f200: t 3.33 ROLL, cgPos 872.71,1.16,-3166.05, the drawn nodes' CG 872.71,1.16,-3166.05, gap 0.00 m
+  f300: t 5.00 ROLL, cgPos 867.34,1.15,-3170.98, the drawn nodes' CG 867.34,1.15,-3170.98, gap 0.00 m
+  f400: t 6.67 ROLL, cgPos 860.08,1.18,-3178.59, the drawn nodes' CG 860.08,1.18,-3178.59, gap 0.00 m
+  f500: t 8.33 ROLL, cgPos 851.02,1.23,-3187.62, the drawn nodes' CG 851.02,1.23,-3187.62, gap 0.00 m
+  f600: t 10.00 ROLL, cgPos 839.91,1.26,-3197.27, the drawn nodes' CG 839.91,1.26,-3197.27, gap 0.00 m
+PASS 1 WORKER: the flight is the worker's - live true, inline null, strays 0
+PASS 2 TIME: the page's sim.t ran 10.00 s over 600 frames (>= 9.00)
+PASS 3 MIRROR: the page's cgPos is the drawn pose's CG - the worst gap 0.00 m over 7 reads (<= 0.5)
+PASS 4 RUN: the aeroplane moved 48.77 m (> 5: the reads are of a flight, not of the start twice)
+  (superseded readies refused: 1; flights begun: 2)
+PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages held over 1 -> 2 flights, 1 refused (>= 1)
+GATE SIMWORKER-FLOAT: PASS
+=== HONESTY ===
+STAND: 22 placements (2 builds x every Jolene stand, HOME walked to HD 20 and 26): the lowest contact within 0.0 cm of 1 cm clear, settle <= 6.3 cm (the sag); the pre-G700 walked placement caught 4/4; TAS at rest in calm stock 0.00, cessnaMetal 0.00 km/h
+WIRING: applyRoute reads the walked stand's ground and seats the wheels
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+84 checks, 0 failed
+GATE HONESTY: PASS
+
+──────── summary ────────
+SIMWORKER PASS    88.4 s
+SIMWORKER-PAGE FAIL  1210.2 s
+SIMWORKER-FLOAT PASS   516.5 s
+HONESTY   PASS    75.3 s
+total           1890.4 s
+wall            1815.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+
+################ s4_m_SIMWORKER-PAGE ################
+start 2026-12-15T23:01:22Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+
+
