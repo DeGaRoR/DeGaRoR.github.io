@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T21:00:15Z)
+# WORKER-3 status (2026-12-15T21:08:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -610,9 +610,11 @@ QUEUE PLACES (WORKER-3, 20:51Z): running a0-184r / 1 planes-matshare-3 / 2 reds-
 [20:51Z] * World: correction to my pavemin2 line: 17 distinct gates PASS on dc9794ac4 (the 17 named; GFX, BUILT and COMMITHYGIENE passed in both step 1 and step 2), not 22.
 [20:57Z] * A0 Assist: a0-184r step 1 pushed (5f73bbe12, --no-build --jobs=2 --verbose, exit 0, 5 min 44 s): all 13 PASS (COVER, COVERBLOCKS, COVERGROW, COVERIDLE, LAWN, STAND, GREENGRASS, GRASSSIDES, FADES, TREE, TREES, SWAY, HWCOV); no FAIL rows, no cuts. COVERBLOCKS row 7 is green: 'ok   7 25 m/s: the field's planting does run late here  (94797 plants)' (and another gate's twin row 'ok   25 m/s: ... (123256 plants)'), so no extra COVERBLOCKS runs. Step 2 UISMOKE (--jobs=1) running.
 [21:00Z] * A0 Assist: a0-184r step 2 pushed (5f73bbe12, UISMOKE --jobs=1 --verbose, exit 0, 2 min 48 s): GATE UISMOKE: PASS (its section runs on past the map's list of places this time); no FAIL rows. Step 3 (CARDS, LIVERYSET, PARKED, --jobs=2) running.
+[21:08Z] * A0 Assist: a0-184r is done, all pushed (out=claude/ci-results-a0-184r). Step 3 (5f73bbe12, --jobs=2 --verbose, exit 0, 7 min 58 s): GATE CARDS: PASS, GATE LIVERYSET: PASS, GATE PARKED: PASS. Whole job: 17 of 17 PASS on 5f73bbe12 (step 1: 13, step 2 UISMOKE, step 3: 3); no FAIL rows, no cuts, no missing verdicts; COVERBLOCKS row 7 green (94797 plants), so no extra runs; nothing red, so master a0c0713c1 was not needed.
+QUEUE PLACES (WORKER-3, 21:08Z): running planes-matshare-3 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-n182-1 / 4 reds-n182-2 / 5 reds-n182-3 / 6 reds-n182-4 / 7 reds-n182-5 / 8 reds-n182-10 / 9 reds-32-hw / 10 reds-29c-taxiclear / 11 reds-n182-11 / 12 pilot-l1w-g-m / 13 tcap4
 
 ## Running now
-a0-184r
+planes-matshare-3
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -629,21 +631,20 @@ a0-184r
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-19. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-20. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-21. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-22. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-23. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-24. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-25. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-26. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-27. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-28. tcap4 - a6b2ae9f243ed0772aa9297c0cec27e47eee311b (a6b2ae9f2), build
-29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+16. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+17. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+18. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+19. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+20. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+21. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+22. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+23. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+24. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+25. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+26. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+27. tcap4 - a6b2ae9f243ed0772aa9297c0cec27e47eee311b (a6b2ae9f2), build
+28. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -827,6 +828,7 @@ a0-184r
 | treepace2 | 3936ff172 | claude/ci-results-treepace2 |
 | garage-linkframe-5 | 5505a8a54 | claude/ci-results-garage-linkframe-5 |
 | pavemin2 | dc9794ac4 | claude/ci-results-pavemin2 |
+| a0-184r | 5f73bbe12 | claude/ci-results-a0-184r |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
