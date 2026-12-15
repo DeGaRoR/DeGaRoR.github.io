@@ -112,7 +112,7 @@ const run = (arm, fault) => new Promise(res => { fs.mkdirSync(DIR, { recursive: 
   try { fs.unlinkSync(f); } catch (e) {}
   const ch = spawn(process.execPath, ['--max-old-space-size=4096', __filename, '--child', '1', '--arm', arm, '--out', f, '--card', CARD, '--section', SECTION].concat(fault ? ['--fault', fault] : []), { stdio: ['ignore', 'ignore', 'pipe'] });
   let err = ''; ch.stderr.on('data', d => { err = (err + d).slice(-1500); });
-  ch.on('exit', code => { try { res(JSON.parse(fs.readFileSync(f, 'utf8'))); } catch (e) { res({ arm, thrown: `exit ${code}: ${err.slice(-600)}` }); } }); });
+  ch.on('exit', (code, sig) => { try { res(JSON.parse(fs.readFileSync(f, 'utf8'))); } catch (e) { res({ arm, thrown: `exit ${code}${sig ? ' (killed, ' + sig + ')' : ''}: ${err.slice(-600)}` }); } }); });
 // the keys an identical pair of runs may differ in: whose lamp it is is named by the first of its twins; the clock and the
 // flight's own state in the shared blocks (wind, wet, time) belong to the frame, not to the material
 const SKIP = /^(u\.(uTime|uT|uClock|uWind|uSun|uDmg|uWet|uGust|uMoon)|ud\.(lampK|scuffClass))/;
@@ -145,10 +145,14 @@ function judge(on, off, pOn, pOff, q) { fails = 0;
   return fails; }
 if (arg('child', '')) child().catch(e => { console.error(e && e.stack || e); process.exit(2); });
 else (async () => {
-  const [on, off] = await Promise.all([run('on'), run('off')]), [pOn, pOff] = await Promise.all([run('paint-on'), run('paint-off')]);
+  // one page at a time: a page in node holds 5 GB and more, and two at once on a 15 GB worker had both dial-off arms killed (16 Dec)
+  const on = await run('on'), off = await run('off'), pOn = await run('paint-on'), pOff = await run('paint-off');
   let bad = judge(on, off, pOn, pOff);
   for (const r of [on, off]) if (r.errors && r.errors.length) console.log(`     (${r.arm}: page errors ${r.errors.length}, e.g. ${r.errors[0]})`);
-  if (argv.includes('--selftest')) for (const f of ['swap', 'write', 'dead']) { const r = await run('paint-on', f); const n = judge(Object.assign({}, r, { arm: f }), pOff, null, null, true);
+  // (a fault is red only against a reference that ran: a missing arm reads red by itself and proves nothing)
+  if (argv.includes('--selftest')) for (const f of ['swap', 'write', 'dead']) { if (pOff.thrown) { console.log(`FAIL selftest ${f}: the arm paint-off did not run`); bad++; continue; }
+    const r = await run('paint-on', f); if (r.thrown) { console.log(`FAIL selftest ${f}: the arm did not run - ${r.thrown}`); bad++; continue; }
+    const n = judge(Object.assign({}, r, { arm: f }), pOff, null, null, true);
     console.log(`${n ? 'ok  ' : 'FAIL'} selftest ${f}: ${n} row(s) red`); if (!n) bad++; }
   console.log(`GATE MATSHARE: ${bad ? 'FAIL (' + bad + ')' : 'PASS'}`); process.exit(bad ? 1 : 0);
 })();
