@@ -1,0 +1,7 @@
+job pilot-ts2 @ 5f88d5ad427c2d271f04ac523f1b65b6401735d9 — DONE (exit 0)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+Probe, no GATE line expected. build.js was run first (build cbe7f484422b, syntax OK; no 'manual edits' warning in its last lines). Exit 0, 1 min 19 s, 106 lines, no THREW/Error line.

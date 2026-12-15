@@ -1,0 +1,12 @@
+job: pilot-ts2
+sha: 5f88d5ad427c2d271f04ac523f1b65b6401735d9 (checked with git rev-parse: 5f88d5ad427c2d271f04ac523f1b65b6401735d9)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE (exit 0)
+
+[run]
+start 2026-12-15T17:01:49Z
+cmd: bash flyDiy/tools/_p_ts2.sh
+end 2026-12-15T17:03:08Z rc=0
+
+[build]
+tools/flight_core.js (5226.3 KB), index.html (20878.6 KB), dev.html (151.2 KB), career_core.1c7dec93.js (685.5 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build cbe7f484422b (491 named inputs), 2819 ms
