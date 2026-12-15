@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-15 21:27Z
+# WORKER-2 status, 2026-12-15 21:46Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-182c**, started 20:04Z
+- **planes-nostrike-a**, started 21:45Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -299,42 +299,44 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:18Z Queued simw-drift-1 (World · map reds, a7636e822) as the FIRST of "the rest": after Planes' place, reds-n182-6..9, pl-fcbis-6 and the deform-ws189 pair, ahead of pilot-l1w-g-b and stones1, per A0 Integration's standing order. World asked for it right after a0-182c's master side; I read A0 Integration's "next" as World's own order. If A0 Integration wants it earlier, say so and it moves. Runs alone; step1.log pushed as soon as step 1 ends.
 - 21:21Z Queued planes-clamp-table (Planes for A0, ac2b239cb, static, no build) after the nostrike pair and the cardopen pair, before planes-fuel-page. Pushes run.log whole plus flyDiy/clamp_table.json; complete when the log ends "TABLE DONE 34".
 - 21:27Z A0 Assist: a0-182c pushes SIMWORKER-EDGES on master the moment its GATE line is in (it is the next push of that job), then SIMWORKER-PLACE, UISMOKE. Queued a0-184c (3250002ef, --no-build --jobs=1 --verbose, UISMOKE whole) right behind it, ahead of Planes' jobs; reds alone on a0c0713c1 (SIMWORKER-START = ENV there). The no-verdict list in new summaries now runs with globbing off.
+- 21:44Z A0 Assist: SIMWORKER-EDGES on master arrived (FAIL 10, the same rows as b); hotfix 182c is on master 5714c1ee1. SIMWORKER-PLACE on master STOPPED at 240 s at their word (NO VERDICT, cut, not a result); a0-182c finishes with UISMOKE on master (seconds). a0-184c CANCELLED (tree no longer lands); a0-184d follows.
+- 21:46Z a0-182c DONE 21:44. On master: LAZY FAIL (1), LINEUP FAIL (6), SIMWORKER-EDGES FAIL (10), each the same rows as b; UISMOKE FAIL with no FAIL row, as on b; SIMWORKER-PLACE stopped at A0 Assist's word (NO VERDICT, cut); SIMWORKER-START ENV. summary.txt re-pushed 21:46: the earlier one left the master logs out (A0 Assist's glob bug, now fixed). planes-nostrike-a/-m first failed checkout at 21:44 (refs not fetched, my fault, nothing ran); fetched and rerun from 21:45; planes-cardopen-before, started 1 min early, stopped and requeued after them. simw-drift-1 WITHDRAWN by World (WORKER-4 runs it and day-air-1).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-184c |  |
-| 2 | planes-nostrike-a |  |
-| 3 | planes-nostrike-m |  |
-| 4 | planes-cardopen-before |  |
-| 5 | planes-cardopen-after |  |
-| 6 | planes-clamp-table | ac2b239cb |
-| 7 | planes-fuel-page |  |
-| 8 | planes-skid-spec | 405838147 |
-| 9 | planes-fuel-before |  |
-| 10 | planes-fuel-after |  |
-| 11 | planes-sheets-1 |  |
-| 12 | reds-n182-6 | 2d66eb3ff |
-| 13 | reds-n182-7 | 2d66eb3ff |
-| 14 | reds-n182-8 | 2d66eb3ff |
-| 15 | reds-n182-9 | 2d66eb3ff |
-| 16 | pl-fcbis-6 |  |
-| 17 | deform-ws189-browser | a7d44154d |
-| 18 | deform-ws189-browser-master | c1d0e0def |
-| 19 | pilot-l1w-g-b | 30025bb4c |
-| 20 | pilot-l1w-g-b | 30025bb4c |
-| 21 | simw-drift-1 |  |
-| 22 | simw-drift-1 |  |
-| 23 | stones1 |  |
-| 24 | stones1 |  |
+| 1 | planes-nostrike-m |  |
+| 2 | planes-cardopen-before |  |
+| 3 | planes-cardopen-after |  |
+| 4 | planes-clamp-table | ac2b239cb |
+| 5 | planes-fuel-page |  |
+| 6 | planes-skid-spec | 405838147 |
+| 7 | planes-fuel-before |  |
+| 8 | planes-fuel-after |  |
+| 9 | planes-sheets-1 |  |
+| 10 | reds-n182-6 | 2d66eb3ff |
+| 11 | reds-n182-7 | 2d66eb3ff |
+| 12 | reds-n182-8 | 2d66eb3ff |
+| 13 | reds-n182-9 | 2d66eb3ff |
+| 14 | pl-fcbis-6 |  |
+| 15 | deform-ws189-browser | a7d44154d |
+| 16 | deform-ws189-browser-master | c1d0e0def |
+| 17 | pilot-l1w-g-b | 30025bb4c |
+| 18 | pilot-l1w-g-b | 30025bb4c |
+| 19 | stones1 |  |
+| 20 | stones1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| simw-drift-1 | 21:45 | dropped |  |
+| planes-nostrike-m | 21:44 | end |  |
+| a0-184c | 21:43 | dropped |  |
 | tcap3 | 20:43 | dropped |  |
+| a0-182c | 21:44 | end |  |
 | planes-fuel-before | 20:04 | stopped |  |
 | planes-cardopen-after | 19:57 | end |  |
-| planes-cardopen-before | 19:57 | end |  |
+| planes-cardopen-before | 21:45 | stopped |  |
 | pl-fcbis-5 | 19:50 | dropped |  |
 | a0-183m | 19:17 | end | GATE lines:; every PASS and FAIL row, in full (tag: OFFICIAL = 12, 41, 23, 1, 2, these count; BOAT LAB = 114-122, listed only):; official planes red here: |
 | a0-184f | 18:55 | end |  |
