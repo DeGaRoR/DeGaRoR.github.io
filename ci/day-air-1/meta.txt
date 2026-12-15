@@ -1,0 +1,10 @@
+job: day-air-1
+sha steps 1-5: cf7fd0485eaa8660615616e67aa33951b3bdc15e
+sha step 6: a7636e822ac87f711507ac8b0d3e4e0f96c55898
+both built with node flyDiy/tools/build.js (not committed)
+start: 2026-12-15T22:02:52Z
+end: 2026-12-15T23:54:14Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+nothing ran beside it
+commands: see runs.txt (cwd flyDiy/, node tools/run_gates.js --no-build --only=<list> --jobs=<n> --verbose > stepN.log)

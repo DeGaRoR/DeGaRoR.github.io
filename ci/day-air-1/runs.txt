@@ -4,3 +4,4 @@ step3|--only=SIMWORKER-EDGES --jobs=1|exit 1|2026-12-15T22:56:26Z
 step3b|12773635c _simdiverge_check.js --show|exit 1|2026-12-15T23:05:41Z
 step4|--only=SIMWORKER-PAGE --jobs=1|exit 0|2026-12-15T23:26:58Z
 step5|--only=SIMWORKER-START,SPAWNSEAT,DMGSKIN,SIMWORKER-FLOAT --jobs=1|exit 0|2026-12-15T23:38:31Z
+step6|a7636e822 _simw_drift.js /tmp/simwdrift cub 62|exit 0|2026-12-15T23:54:14Z

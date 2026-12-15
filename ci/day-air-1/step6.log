@@ -1,0 +1,211 @@
+CHILD cub inline exit 0 in 315 s
+CHILD cub inline2 exit 0 in 320 s
+CHILD cub simw exit 0 in 301 s
+simw {"phase":"live","reason":null,"placeOk":true,"placeDiff":null,"wvSent":1862,"wvSeen":1861,"wvBad":0,"strays":0,"snaps":1861,"cmds":5581,"initMs":853.1334249999782,"bootFetchMs":4220.260406999994,"bootBytes":82827017,"readyWaitFrames":0,"errors":[],"flights":1,"inline":0}
+init {"cmd":"init","place":{"from":"HOME","to":"CIRCUIT","stand":{"x":-152.07,"z":617.56,"hdg":-1.4646,"elev":30.6},"seat":true,"lineup":false,"arrive":{"fieldId":"HOME","site":null,"plotId":null}},"pilot":{"kind":"auto","profile":"expert","shakedown":{"mass":479.42320142043025,"W":4703.141605934421,"engineName":"Continental A-65","hp":65.03956014483036,"engineMass":80,"engineFamily":"four","engineCooling":"air","coolKW":21.825,"burnKgH":14.549999999999999,"drawKW":0,"cooling":{"kind":"measured","pushes":false,"inA":0.063,"outA":null,"bareA":0,"needA":0.023,"needKgS":0.54,"passKgS":1.13,"margin":2.09,"taxi":4.14,"cruise":3.95,"cdA":0.011,"limit":"inlet"},"powerLoad":7.3712552845198935,"onWheels":true,"restsOn":"TW","gearStrain":0.03238876860810684,"restChassisStrain":0.002241477868759195,"springStrain":0.024568778255190663,"susTravel":0.019804101125304174,"susShift":0.10339413057725137,"gearFolded":false,"noseOver":23.25845756442361,"powerOver":0.013115450078332537,"groundThrCap":1,"Vs":16.03453485923948,"VCruise":31.3,"LD":8.1371322681038,"LDbest":9.392378779779305,"VbestLD":22.69015463027883,"alphaCruise":-3.437746770784939,"Sw":17.569800692218625,"wingLoad":27.28677517854593,"planes":[{"Sw":17.569800692218625,"AR":6.516294749473494,"cBar":1.7,"span":10.7,"xAC":0.7097533999999999,"a3d":4.237087432554444,"eAR":15.724871354874894,"aStall":0.29406144608823415}],"liftSplit":[1],"xLEmac":0.28475339999999993,"span":10.7,"braceDCdA":0,"cgX":0.6805663339591074,"npX":0.9658813629430887,"staticMargin":0.1678323699905772,"cBar":1.7,"cgEmptyX":0.7295923283677527,"dEpsDa":0.4069693728832757,"cnBeta":0.07992827478982695,"TORun":158,"thrCruise":0.677334052411024,"stabTrim":-0.06982973022621555,"climbGrad":0.1298022207935819,"climbRate":2.933530189934951,"flyableCircuit":true,"AR":6.516294749473494,"deckAngle":11.208410046154789,"gearType":"taildragger","gearFairing":null,"bracing":"strut","covering":"skin","propClear":0.31777627523893237,"engMount":"nose","nEngines":1,"mainDrop":0.4370995196467612,"mainBoundBy":"legDrop","cowlHalfW":0.3216291997352514,"cowlTop":0.308169148845522,"cowlBot":0.5599361502566409,"cowlEnclosed":true,"cowlOut":[],"vessels":[{"bay":"nose","bayName":"Nose bay","feed":"gravity","capacity":45,"needL":47.7,"roomL":187.70385583571056,"fill":0.2541237087945058,"fits":true,"kg":37.43899435140568}],"vesselFit":true,"energyKind":"fuel","energyMedium":"100LL avgas","energyKgL":0.72,"vesselName":"Welded aluminium","vesselKg":5.038994351405687,"energyKg":32.4,"energyL":47.7,"energyPrice":806,"enduranceFullH":2.2268041237113403,"enduranceCruiseH":3.323588244345284,"rangeKm":374.50192337282664,"propName":"2-blade wood 1.91 m","propPitch":"standard","propPitchAuto":null,"propD":1.91,"propBlades":2,"propDisc":2.865211039890231,"propTstatic":1214.657319372056,"propV0":77.40145485946486,"propMass":4.9937872056889505,"propThrust":1214.657319372056,"propTW":0.2582650962155599,"thirdLeg":0.20564103894883934,"camber":0,"ClMaxClean":1.661655845674434,"ClMaxFlap":2.2766543568134177,"VsFlap":13.809543877596687,"VsRatio":0.854322785469552,"VAppr":20.933498348779636,"ledger":{"fuselage":{"mass":40.87096531920718,"cost":1716.5805434067042,"payload":false,"mx":73.89371697577917},"engines":{"mass":99.39579311718929,"cost":15193.084248283014,"payload":false,"mx":-68.89797515135814},"wings":{"mass":72.32704788165134,"cost":3106.3523910427316,"payload":false,"mx":70.27637568891886},"bracing":{"mass":27.164562776650612,"cost":1140.9116366193257,"payload":false,"mx":26.537290371055345},"tail":{"mass":16.109044997706,"cost":557.7412667121962,"payload":false,"mx":79.91525852415819},"gear":{"mass":27.162382281490956,"cost":3737.6112889393767,"payload":false,"mx":41.86252996864152},"cabin":{"mass":80,"cost":0,"payload":true,"mx":49.62391680000002},"vessel":{"mass":5.038994351405687,"cost":806,"payload":false,"mx":-0.8566290397389669},"fuel":{"mass":32.4,"cost":0,"payload":true,"mx":-5.507999999999999},"panel":{"mass":4.500000000000001,"cost":4950,"payload":
+AT THE END, probe page|worker: 13 differ
+    AT THE END, probe page|worker.climate.version: 2 | 3
+    AT THE END, probe page|worker.v: 0 | 1862
+    AT THE END, probe page|worker.ctl: null | {"thr":0.0548473875586653,"de":0.3,"da":0,"dr":-0.0052264107380656,"brake":0,"flap":0,"eng":null,"brakeD":0,"wr":null,"twLock":1,"trim":0,"fuel":3}
+    AT THE END, probe page|worker.started: null | true
+    AT THE END, probe page|worker.steps: null | 3722
+    AT THE END, probe page|worker.pts.0.ob.0: 464 | 316
+    AT THE END, probe page|worker.pts.0.ob.1: 465 | 317
+    AT THE END, probe page|worker.pts.2.ob.0: 464 | 316
+    AT THE END, probe page|worker.pts.2.ob.1: 465 | 317
+    AT THE END, probe page|worker.pts.3.ob.0: 464 | 316
+    AT THE END, probe page|worker.pts.3.ob.1: 465 | 317
+    AT THE END, probe page|worker.pts.4.ob.0: 464 | 316
+    AT THE END, probe page|worker.pts.4.ob.1: 465 | 317
+
+================ cub inline|inline2 phases TAXI TAXI errors [] []
+the page at the start: 0 differ
+the page world at the end: 0 differ
+FIRST STEP THAT DIFFERS: null (steps 3720 / 3720)
+  CG apart at 1 s: 0.000e+0 mm  (TAXI / TAXI)
+  CG apart at 2 s: 0.000e+0 mm  (TAXI / TAXI)
+  CG apart at 5 s: 0.000e+0 mm  (TAXI / TAXI)
+  CG apart at 10 s: 0.000e+0 mm  (TAXI / TAXI)
+  CG apart at 20 s: 0.000e+0 mm  (TAXI / TAXI)
+  CG apart at 30 s: 0.000e+0 mm  (TAXI / TAXI)
+  CG apart at 45 s: 0.000e+0 mm  (TAXI / TAXI)
+  CG apart at 60 s: 0.000e+0 mm  (TAXI / TAXI)
+step 1 p nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 1 v nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 1 out: 0 differ
+step 1 ctl: 0 differ
+step 1 eng: 0 differ
+step 2 p nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 2 v nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 2 out: 0 differ
+step 2 ctl: 0 differ
+step 2 eng: 0 differ
+step 3 p nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 3 v nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 3 out: 0 differ
+step 3 ctl: 0 differ
+step 3 eng: 0 differ
+step 4 p nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 4 v nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 4 out: 0 differ
+step 4 ctl: 0 differ
+step 4 eng: 0 differ
+step 5 p nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 5 v nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 5 out: 0 differ
+step 5 ctl: 0 differ
+step 5 eng: 0 differ
+step 6 p nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 6 v nodes 97/97 differ 0 max 0.00e+0@n0x 0.00e+0@n0y 0.00e+0@n0z 0.00e+0@n1x 0.00e+0@n1y 0.00e+0@n1z
+step 6 out: 0 differ
+step 6 ctl: 0 differ
+step 6 eng: 0 differ
+
+================ cub inline|simw phases TAXI TAXI errors [] []
+the page at the start: 0 differ
+the page world at the end: 1 differ
+    the page world at the end.day.utc: 3673.066666666751 | 3673.1000000000845
+FIRST STEP THAT DIFFERS: 2 (steps 3720 / 1861)
+  CG apart at 1 s: 1.045e-4 mm  (TAXI / TAXI)
+  CG apart at 2 s: 4.357e-4 mm  (TAXI / TAXI)
+  CG apart at 5 s: 1.809e-3 mm  (TAXI / TAXI)
+  CG apart at 10 s: 1.618e-3 mm  (TAXI / TAXI)
+  CG apart at 20 s: 1.797e-3 mm  (TAXI / TAXI)
+  CG apart at 30 s: 1.468e-3 mm  (TAXI / TAXI)
+  CG apart at 45 s: 1.457e-3 mm  (TAXI / TAXI)
+  CG apart at 60 s: 1.567e-3 mm  (TAXI / TAXI)
+step 2 p nodes 97/97 differ 289 max 6.00e-10@n79x 5.97e-10@n89x 5.94e-10@n91x 5.93e-10@n90x 5.90e-10@n88x 3.91e-10@n85x
+step 2 v nodes 97/97 differ 291 max 5.75e-8@n79x 5.71e-8@n89x 5.68e-8@n91x 5.67e-8@n90x 5.64e-8@n88x 3.89e-8@n85x
+step 2 out: 50 differ
+    step 2 out.V: 0.4675398816960741 | 0.4675398801989991
+    step 2 out.alpha: 2.0936398189589065 | 2.0936398073655935
+    step 2 out.thrust: 584.773500449982 | 584.7736276715939
+    step 2 out.wash: 18.573924313001598 | 18.573924482436958
+    step 2 out.alt: 31.786954621058616 | 31.786954621081605
+    step 2 out.vs: -0.23281054928871395 | -0.23281054661401165
+    step 2 out.thrustPer.0: 584.773500449982 | 584.7736276715939
+    step 2 out.nz: 0.9217352338124891 | 0.9217352350833217
+    step 2 out.nzMin: 0.9217352338124891 | 0.9217352350833217
+    step 2 out.r: -0.0005532358147464222 | -0.0005532359308124679
+    step 2 out.pitch: 0.136600549976415 | 0.13660054997840076
+    step 2 out.roll: -0.0003196102673314415 | -0.00031961033948237365
+    step 2 out.hdg: -1.4647101494177956 | -1.46471014944098
+    step 2 out.rpm.0: 1560.34795379766 | 1560.347975148408
+    step 2 out.rpmEng.0: 1560.34795379766 | 1560.347975148408
+    step 2 out.propFx.Q.0: 105.75830980623239 | 0
+    step 2 out.propFx.rpm.0: 1560.34795379766 | 0
+    step 2 out.propFx.H.0: 111.62927607129063 | 0
+    step 2 out.propFx.tq.0: 105.75830980623239 | 0
+    step 2 out.propFx.gyro.0: -1.3877787807814457e-17 | 0
+    step 2 out.propFx.gyro.1: -1.6940782767468423 | 0
+    step 2 out.propFx.gyro.2: 1.3978048606272657 | 0
+    step 2 out.propFx.pf.0: -1.4515527339357607e-16 | 0
+    step 2 out.propFx.pf.1: 0.8217594289982725 | 0
+    step 2 out.propFx.pf.2: -1.627420850269225 | 0
+    step 2 out.propFx.swirl.0: 13.48377729226186 | 0
+    step 2 out.propFx.wakeR.0: 0.6752869760331529 | 0
+    step 2 out.propFx.rate.0: 0.013034916990445341 | 0
+    step 2 out.propFx.rate.1: 0.009946169962688458 | 0
+    step 2 out.propFx.rate.2: 0.021129022675692888 | 0
+    step 2 out.propFx.netF: 8.0408812243477e-13 | 0
+    step 2 out.propFx.mErr: 4.097759475601738e-16 | 0
+    step 2 out.energyFrac: 0.9999987374962959 | 0.999998737496009
+    step 2 out.Veas: 0.4594914965294225 | 0.45949154084934735
+    step 2 out.Vg: 0.233591219172474 | 0.2335912168375403
+    step 2 out.rho: 1.1831879029396268 | 1.1831881387639287
+    step 2 out.sigma: 0.9658676758690831 | 0.9658678683787172
+    step 2 out.easK: 0.9827856713796163 | 0.9827857693204136
+    step 2 out.densityAlt: 360.2717949040927 | 360.2697356653689
+    step 2 out.oatC: 25.493986035693695 | 25.493926295178596
+step 2 ctl: 0 differ
+step 2 eng: 0 differ
+step 4 p nodes 97/97 differ 291 max 3.05e-9@n88x 3.02e-9@n90x 3.02e-9@n91x 3.00e-9@n89x 2.97e-9@n79x 2.43e-9@n70y
+step 4 v nodes 97/97 differ 291 max 1.07e-7@n88x 1.07e-7@n90x 1.06e-7@n91x 1.06e-7@n89x 1.05e-7@n79x 9.39e-8@n74y
+step 4 out: 52 differ
+    step 4 out.V: 0.5593043100032941 | 0.5593043057847479
+    step 4 out.alpha: 1.8498497122605577 | 1.8498496838136431
+    step 4 out.thrust: 584.774050402665 | 584.7741776244874
+    step 4 out.wash: 18.573925045435065 | 18.5739252148704
+    step 4 out.alt: 31.77635969822575 | 31.776359698417362
+    step 4 out.vs: -0.38469069424823094 | -0.3846906871758876
+    step 4 out.thrustPer.0: 584.774050402665 | 584.7741776244874
+    step 4 out.nz: 0.8350508191427688 | 0.8350508219137555
+    step 4 out.nzMin: 0.8350508191427688 | 0.8350508219137555
+    step 4 out.r: -0.0028661984548251454 | -0.002866199068333826
+    step 4 out.pitch: 0.13635358239233242 | 0.1363535823929955
+    step 4 out.roll: -0.0003966201923445337 | -0.00039662028125776565
+    step 4 out.hdg: -1.4652123987684487 | -1.465212398899573
+    step 4 out.rpm.0: 1560.3480460924586 | 1560.348067443204
+    step 4 out.rpmEng.0: 1560.3480460924586 | 1560.348067443204
+    step 4 out.propFx.Q.0: 105.75841343749333 | 0
+    step 4 out.propFx.rpm.0: 1560.3480460924586 | 0
+    step 4 out.propFx.H.0: 111.62928267417786 | 0
+    step 4 out.propFx.tq.0: 105.75841343749333 | 0
+    step 4 out.propFx.gyro.1: 2.733634408966813 | 0
+    step 4 out.propFx.gyro.2: 2.5777149432159656 | 0
+    step 4 out.propFx.pf.0: 7.257770229767598e-17 | 0
+    step 4 out.propFx.pf.1: 1.5439389352224888 | 0
+    step 4 out.propFx.pf.2: -1.6037879895499079 | 0
+    step 4 out.propFx.swirl.0: 13.48377835568494 | 0
+    step 4 out.propFx.wakeR.0: 0.6752869760331529 | 0
+    step 4 out.propFx.rate.0: -0.0239061165968772 | 0
+    step 4 out.propFx.rate.1: 0.023948681982809358 | 0
+    step 4 out.propFx.rate.2: -0.007299781022362124 | 0
+    step 4 out.propFx.netF: 8.0408812243477e-13 | 0
+    step 4 out.propFx.mErr: 4.097759475601738e-16 | 0
+    step 4 out.twAng.0: 0.025864907953572647 | 0.025864907790547193
+    step 4 out.twFmax.0: 0.0030247721027546063 | 0
+    step 4 out.energyFrac: 0.9999965536421032 | 0.9999965536413201
+    step 4 out.Veas: 0.5496764986090814 | 0.5496765492419297
+    step 4 out.Vg: 0.38892562835369754 | 0.3889256231342277
+    step 4 out.rho: 1.1831889223592496 | 1.183189158183942
+    step 4 out.sigma: 0.9658685080483669 | 0.96586870055832
+    step 4 out.easK: 0.9827860947573317 | 0.9827861926982491
+    step 4 out.densityAlt: 360.2628932437689 | 360.2608340029878
+step 4 ctl: 0 differ
+step 4 eng: 0 differ
+step 6 p nodes 97/97 differ 291 max 6.75e-9@n88x 6.71e-9@n90x 6.70e-9@n91x 6.65e-9@n89x 6.61e-9@n79x 5.77e-9@n54y
+step 6 v nodes 97/97 differ 291 max 1.27e-7@n62y 1.13e-7@n66y 1.11e-7@n58y 1.10e-7@n53y 1.02e-7@n88x 1.01e-7@n90x
+step 6 out: 52 differ
+    step 6 out.V: 0.6057994963259492 | 0.6057994914691456
+    step 6 out.alpha: 1.744883526518372 | 1.7448834840542269
+    step 6 out.thrust: 584.7747858829722 | 584.7749131050734
+    step 6 out.wash: 18.573926024954343 | 18.573926194389642
+    step 6 out.alt: 31.76222172567961 | 31.762221726150976
+    step 6 out.vs: -0.44729909513930277 | -0.44729908580430233
+    step 6 out.thrustPer.0: 584.7747858829722 | 584.7749131050734
+    step 6 out.nz: 0.8227837858401547 | 0.8227837885216225
+    step 6 out.nzMin: 0.8206118370367439 | 0.8206118399164929
+    step 6 out.r: -0.006339828704537004 | -0.0063398300455030365
+    step 6 out.pitch: 0.134911450341275 | 0.1349114503509857
+    step 6 out.roll: -0.0006887677274087169 | -0.0006887678796551658
+    step 6 out.hdg: -1.4660315565118707 | -1.4660315568162483
+    step 6 out.rpm.0: 1560.3481695228334 | 1560.3481908735744
+    step 6 out.rpmEng.0: 1560.3481695228334 | 1560.3481908735744
+    step 6 out.propFx.Q.0: 105.75855202896543 | 0
+    step 6 out.propFx.rpm.0: 1560.3481695228334 | 0
+    step 6 out.propFx.H.0: 111.62929150454374 | 0
+    step 6 out.propFx.tq.0: 105.75855202896543 | 0
+    step 6 out.propFx.gyro.0: -2.220446049250313e-16 | 0
+    step 6 out.propFx.gyro.1: 5.587036138341088 | 0
+    step 6 out.propFx.gyro.2: 3.0125160422337367 | 0
+    step 6 out.propFx.pf.1: 2.157537756911299 | 0
+    step 6 out.propFx.pf.2: -1.5646488225443085 | 0
+    step 6 out.propFx.swirl.0: 13.483779777852982 | 0
+    step 6 out.propFx.wakeR.0: 0.6752869760331529 | 0
+    step 6 out.propFx.rate.0: -0.05098949265042363 | 0
+    step 6 out.propFx.rate.1: 0.025770746336352738 | 0
+    step 6 out.propFx.rate.2: 0.005224494124693414 | 0
+    step 6 out.propFx.netF: 8.0408812243477e-13 | 0
+    step 6 out.propFx.mErr: 4.1428493522647915e-16 | 0
+    step 6 out.twAng.0: 0.04615925350361689 | 0.046159250549202065
+    step 6 out.twFmax.0: 0.008578811373465627 | 0
+    step 6 out.energyFrac: 0.9999943697853615 | 0.9999943697840836
+    step 6 out.Veas: 0.5953716642066852 | 0.5953717187661375
+    step 6 out.Vg: 0.45721381370946973 | 0.4572138086033156
+    step 6 out.rho: 1.1831902856821013 | 1.1831905215073117
+    step 6 out.sigma: 0.9658696209649806 | 0.9658698134753565
+    step 6 out.easK: 0.982786660962073 | 0.982786758903149
+    step 6 out.densityAlt: 360.25098859986474 | 360.2489293563767
+step 6 ctl: 0 differ
+step 6 eng: 0 differ
