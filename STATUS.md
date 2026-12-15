@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-15T16:43:28Z
+# WORKER-1 status, 2026-12-15T16:46:24Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- pilot-t42e-b2 since 16:33:30Z
-- last progress: [run_gates] 0/6 jobs done · running TAILWHEEL 571 s
-- gate lines so far: 0
+- a0-181f since 16:46:18Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +13,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-t42e-b2  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-b3  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - pilot-t42e-m3  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
