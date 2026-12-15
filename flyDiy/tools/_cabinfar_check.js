@@ -16,9 +16,13 @@
 //   C5 THE GLASS MARK: the aeroplane-wide crack block holds the same values ON and OFF.
 //   C6 BACK TO THE CHASE: the first frame after the cockpit is simple again, the same draw count as before.
 //   C7 THE SOURCE: cabinFar runs after the eye is placed and before the render; the module makes no material of its own kind.
-//   C8 THE OPTION AND THE WRECK: the menu's 'full' draws OFF's count; the damage rule says full from the first broken member,
-//      a loose piece or a lasting bend of 3 % (never for less), and simple again once healed.
+//   C8 THE OPTION: the menu's 'full' draws OFF's count, simple again after.
 //   C9 WHAT IT HOLDS: a dash picture, the low seats, and a control mesh for the pedals, throttle and stick or yoke.
+//   C10 THE DAMAGE RULE, on made-up states of this airframe: a broken or loose gear, wing or tail member, and a bend under
+//      BEND metres at the cabin, keep the simple cabin; a broken member round it, a bend over BEND and a cabin node on a loose
+//      piece bring the full one; it holds when the bend eases under the threshold, and lets go on a clean state only.
+//   C11 A FIRM LANDING (2.7 m/s onto the wheels, flown by the solver) breaks nothing and never switches the cabin.
+//   C12 A CRASH (a trunk at 30 m/s) hurts the cabin: simple to full ONCE, full to the end; the next flight is simple again.
 // Usage: node tools/_cabinfar_check.js [--build builds/x.json[,...]]   (one final `GATE CABINFAR: PASS|FAIL`)
 'use strict';
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
@@ -28,7 +32,7 @@ const BUILDS = opt('build', 'builds/cub_2026-09-20_corrected.json,builds/cessna1
 // ---- one page (a child process): --page <build> <on|off> <out.json>
 async function page(build, mode, out) {
   const { openPage } = require('./_page_node.js');
-  const P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, build), 'utf8') }, query: 'simw=0' + (mode === 'off' ? '&cabinfar=0' : '') });
+  const P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, build), 'utf8') }, query: 'simw=0&damage=1' + (mode === 'off' ? '&cabinfar=0' : '') });
   const W = P.win, rec = {};
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   W.document.getElementById('bGo').click();
@@ -67,15 +71,41 @@ async function page(build, mode, out) {
   rec.back1 = await count(1);
   // the option, then a part come loose
   if (W.CABIN_FAR) { const C = W.CABIN_FAR.S; C.mode = 'full'; rec.optFull = await count(1); C.mode = 'simple'; rec.optBack = await count(1);
-    // the damage rule, on made-up states, then the full cabin it asks for
-    const B = W.CABIN_FAR.broken, st = (br, nPc, set, sS) => ({ br, nPc, set: new Float32Array(set), sS });
-    const D0 = st([], 1, [0, 0.004, -0.01], 'a'), D1 = st([], 1, [0, -0.04, 0], 'a');
-    rec.rule = [B(null), B(D0), B(st([3], 1, [0], 'a')), B(st([], 2, [0], 'a')), B(D1)]; D1.set[1] = 0; D1.sS = 'b'; rec.rule.push(B(D1));
-    W.CABIN_FAR.frame(THREE, m, true, false); rec.loose = farShown(); W.CABIN_FAR.frame(THREE, m, false, false); rec.healed = farShown(); }
+  }
   rec.programs = (R.info.programs || []).map(p => p.cacheKey).sort();
   rec.gauges = m.gauges.length; rec.errors = (P.errors || []).slice(0, 5).map(String);
   R.renderBufferDirect = orig;
+  if (mode === 'on') try { await damage(P, W, FP, m, rec, farShown); } catch (e) { rec.dmgError = String(e && e.stack || e).slice(0, 500); }
   fs.writeFileSync(out, JSON.stringify(rec)); process.exit(0);
+}
+
+// ---- C10-C12, on the ON page once its frames are recorded: the rule on made-up states, then two real flights
+async function damage(P, W, FP, m, rec, farShown) {
+  const CF = W.CABIN_FAR, X = m.cabinFar, sim = FP.sim(), world = FP.world(); let args = null;
+  const fr = CF.frame; CF.frame = function (...a) { args = a; return fr.apply(this, a); }; await P.frames(1); CF.frame = fr;
+  const def = args[5], toDef = args[6], nb = def.beams.length, nn = def.nodes.length;
+  let k = 0; const st = o => Object.assign({ br: [], nPc: 1, pc: null, set: new Float32Array(nb), sS: '1:0', vB: ++k, vD: 0, bend: null }, o), F0 = () => ({ far: X.far, grp: X.grp, hurt: null, hurtKey: '', zone: null });
+  const Z = (() => { const F = F0(); CF.hurt(F, st({}), def, toDef); return F.zone; })();
+  const of = sec => def.beams.findIndex((b, i) => b.sec === sec && !Z.beams.has(i)), zb = [...Z.beams].find(i => def.beams[i].L > 0.3), L = def.beams[zb].L, one = D => CF.hurt(F0(), D, def, toDef);
+  const bent = (bi, d) => { const D = st({}); D.set[bi] = d / def.beams[bi].L; return D; }, pc = i => { const a = new Int32Array(nn); a[i] = 1; return a; };
+  const gear = of('gear'), wing = of('wings'), tail = of('tail'), far = def.nodes.findIndex((n, i) => !Z.nodes.has(i) && /^S0/.test(n.tag || '') === false && i !== 0);
+  const F = F0(), held = [CF.hurt(F, bent(zb, CF.BEND * 1.2), def, toDef), CF.hurt(F, bent(zb, CF.BEND * 0.5), def, toDef), CF.hurt(F, st({ sS: '0:0' }), def, toDef), CF.hurt(F, bent(zb, CF.BEND * 0.5), def, toDef)];
+  rec.rule = { zone: Z.beams.size, x: [+Z.x0.toFixed(2), +Z.x1.toFixed(2)], fus: def.beams.filter(b => b.sec === 'fuselage').length, secs: [...new Set([...Z.beams].map(i => def.beams[i].sec))],
+    keep: { none: one(null), gear: one(st({ br: [gear] })), wing: one(st({ br: [wing] })), tail: one(st({ br: [tail] })), gearBent: one(bent(gear, 0.2)), small: one(bent(zb, CF.BEND * 0.8)), piece: one(st({ br: [tail], nPc: 2, pc: pc(far) })) },
+    full: { broken: one(st({ br: [zb] })), bent: one(bent(zb, -CF.BEND * 1.2)), kink: one(st({ bend: new Map([[zb, { dk: CF.BEND * 1.2 }]]) })), piece: one(st({ br: [tail], nPc: 2, pc: pc([...Z.nodes][0]) })) }, held, found: gear >= 0 && wing >= 0 && tail >= 0 };
+  const DS = () => (W.FLYDIY_DMG_STATE ? W.FLYDIY_DMG_STATE() : null), low = () => { let y = Infinity; for (let i = 1; i < sim.p.length; i += 3) y = Math.min(y, sim.p[i]); return y; };
+  const watch = async (T, end) => { const t0 = sim.t, r = { frames: 0, changes: 0, start: farShown() > 0, br: 0, hurt: null }; let was = r.start;
+    while (sim.t - t0 < T && r.frames < T * 60 + 900) { await P.frames(1); r.frames++; const now = farShown() > 0; if (now !== was) { r.changes++; was = now; } const D = DS(); if (D) { r.br = Math.max(r.br, D.br.length); r.sS = D.sS; } if (end && end()) break; }
+    r.end = was; r.secs = +(sim.t - t0).toFixed(2); r.hurt = (CF.stats(FP.model()) || {}).hurt || null; return r; };
+  const place = async o => { let ok = false; FP.place(o).then(() => { ok = true; }); await P.until(() => ok, 120000); };
+  FP.setManual(true); sim.ctl.thr = 0; FP.camMode('chase'); await P.frames(5);
+  { const c = sim.cgPos(), g = world.terrainH(c[0], c[2]); await place({ at: [c[0], g + 0.3 + c[1] - low(), c[2]], zeroV: true, dv: [0, -1.2, 0] }); rec.firm = await watch(3); }
+  { const [xA] = sim.axes(), hl = Math.hypot(xA[0], xA[2]), fx = -xA[0] / hl, fz = -xA[2] / hl, c = sim.cgPos(), g = world.terrainH(c[0], c[2]);
+    await place({ at: [c[0], g + 4 + c[1] - low(), c[2]], zeroV: true, dv: [30 * fx, 0, 30 * fz] });
+    const c2 = sim.cgPos(), tx = c2[0] + fx * 40, tz = c2[2] + fz * 40, gt = world.terrainH(tx, tz); world.treeHits.set('fill:cabinfar', [tx, tz, gt, 0.3, gt + 10]);
+    rec.crash = await watch(5); if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar'); }
+  if (!FP.over()) FP.endFlight('crashed'); await P.frames(5);
+  { const b = W.document.getElementById('bGo'); if (b) b.click(); let n = 0; for (; n < 600; n++) { await P.frames(1); const D = DS(); if (!FP.over() && !(D && D.br.length) && farShown() > 0) break; } const D = DS(); rec.again = { frames: n, over: FP.over(), br: D ? D.br.length : null, simple: farShown() > 0 }; }
 }
 
 const CHECKS = []; let FAIL = 0;
@@ -87,7 +117,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
   // C7: the source
   const app = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8'), mod = fs.readFileSync(path.join(ROOT, 'src/viewer/cabin_far.js'), 'utf8');
   const call = app.indexOf('    cabinFar();'), place = app.indexOf('storyIntroPlace();             // G3380'), rend = app.indexOf('THE ONLY RENDER TO THE DEFAULT FRAMEBUFFER');
-  check('C7', call > place && place > 0 && call < rend && !/new THREE\.\w*Material|ShaderMaterial/.test(mod) && /CABIN_FAR\.broken\(D\)/.test(app), 'cabinFar after the eye is placed, before the render; its material is the gauge faces\' clone');
+  check('C7', call > place && place > 0 && call < rend && !/new THREE\.\w*Material|ShaderMaterial/.test(mod) && /CABIN_FAR\.frame\(THREE, model, cam\.mode === 'cockpit', inGarage, D, def/.test(app), 'cabinFar after the eye is placed, before the render; its material is the gauge faces\' clone');
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cabinfar-'));
   for (const b of BUILDS) {
     const tag = path.basename(b, '.json'), A = path.join(tmp, tag + '_on.json'), B = path.join(tmp, tag + '_off.json');
@@ -105,8 +135,12 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C4 ' + tag, a.poseChase === o.poseChase && a.poseCockpit === o.poseCockpit && a.poseChase.length > 0, 'every gauge\'s pose is OFF\'s to the bit after the simple frames and in the cockpit');
     check('C5 ' + tag, a.crack === o.crack && typeof a.mark === 'number', 'the glass mark: the crack block the same ON and OFF', 'mark ' + a.mark + ' / ' + o.mark);
     check('C6 ' + tag, o.back1.main - a.back1.main === o.chase.main - a.chase.main, 'the first chase frame after the cockpit is simple again', 'OFF - ON ' + (o.back1.main - a.back1.main) + ' (was ' + (o.chase.main - a.chase.main) + ')');
-    check('C8 ' + tag, !!a.optFull && a.optFull.main - a.optBack.main === o.chase.main - a.chase.main && a.optFull.main === o.chase.main && JSON.stringify(a.rule) === '[false,false,true,true,true,false]' && a.loose === 0 && a.healed === a.farChase, 'the option full draws the full cabin, simple again after; broken, loose or bent: the full cabin until healed', a.optFull ? 'full ' + a.optFull.main + ' / ' + o.chase.main + ', simple ' + a.optBack.main + '; rule ' + JSON.stringify(a.rule) + '; simple meshes broken ' + a.loose + ', healed ' + a.healed : '-');
+    check('C8 ' + tag, !!a.optFull && a.optFull.main - a.optBack.main === o.chase.main - a.chase.main && a.optFull.main === o.chase.main, 'the option full draws the full cabin, simple again after', a.optFull ? 'full ' + a.optFull.main + ' / ' + o.chase.main + ', simple ' + a.optBack.main : '-');
     check('C9 ' + tag, !!I.dash && I.seatTris > 0 && a.farChase >= 4, 'a dash picture, the low seats, the moving controls', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, ' + a.farChase + ' draws, made in ' + I.ms + ' ms');
+    const Q = a.rule, all = (x, v) => !!x && Object.values(x).every(y => y === v);
+    check('C10 ' + tag, !!Q && Q.found && Q.zone > 0 && Q.zone < Q.fus && Q.secs.join() === 'fuselage' && all(Q.keep, false) && all(Q.full, true) && JSON.stringify(Q.held) === '[true,true,false,false]', 'the damage rule: only the fuselage round the cabin, broken or lastingly bent; held until the repair', a.dmgError || JSON.stringify(Q));
+    check('C11 ' + tag, !!a.firm && a.firm.start && a.firm.br === 0 && a.firm.changes === 0 && a.firm.end, 'a firm landing breaks nothing and keeps the simple cabin on every frame', a.dmgError || JSON.stringify(a.firm));
+    check('C12 ' + tag, !!a.crash && a.crash.start && !!a.crash.hurt && a.crash.changes === 1 && !a.crash.end && !!a.again && a.again.simple && a.again.br === 0, 'a crash switches the cabin to full once; the next flight is simple again', a.dmgError || JSON.stringify(a.crash) + ', next flight ' + JSON.stringify(a.again));
     if (a.errors.length || o.errors.length) console.log('   page errors: ON ' + JSON.stringify(a.errors).slice(0, 300) + ' | OFF ' + JSON.stringify(o.errors).slice(0, 300));
   }
   console.log('GATE CABINFAR: ' + (FAIL ? 'FAIL (' + FAIL + ')' : 'PASS'));

@@ -20,9 +20,12 @@
 //
 // THE SWITCH (frame(), after the eye is placed, before the render): the full cabin stays built, uploaded and posed and is
 // only hidden, so the cockpit view is whole on its first frame. Full also: in the shed, for a model's first frames (its
-// buffers go up under the screen, not at the first look inside), when the option says so, and from the first broken member
-// (the skin starts to ride the wreck there, app.js brkCageOn) or a lasting bend of BEND, until the aeroplane is healed: a
-// rigid simple cabin never stands in a bent skin (the user: "not to break deformation with plane merging"). The liner, the glass and the people are not touched.
+// buffers go up under the screen, not at the first look inside), when the option says so, and once the CABIN is hurt: a
+// rigid simple cabin never stands in a bent skin (the user: "not to break deformation with plane merging").
+// HURT (hurt()): a broken member of the fuselage's bays the cabin stands in, one of their nodes off the core piece, or a
+// LASTING bend there of BEND metres. Never the elastic flex (the state holds permanent sets only), never the gear, the
+// wings, the engine mount or the tail: an ordinary hard landing must not pop the cabin. It holds until the aeroplane is
+// repaired (the state clean again), so it cannot flicker at the threshold. The liner, the glass and the people are not touched.
 // Dials: ?cabinfar=0 | 1 over the graphics row; window.CABIN_FAR.S, .stats().
 (function () {
   'use strict';
@@ -32,7 +35,7 @@
   const FURN_R = 0.04;                 // m: furniture smaller than this (its half diagonal) goes
   const PLATE_R = 0.06;                // m: a dash object this large keeps its front faces as geometry
   const FRONT = 0.14, BACK = -0.12;    // m: the dash's slab, before and behind the dials' mean plane
-  const BEND = 0.03;                   // a member's permanent set that shows: the solver's kink (dmg_glass.js SET_HARD)
+  const BEND = 0.03;                   // m: a lasting bend at the cabin that shows from outside (a member's set over its length, or its kink)
   const WARM = 4;                      // frames a new model is drawn full first
   const q = /[?&]cabinfar=([01])/.exec((W.location && W.location.search) || '');
   const S = { mode: 'simple', force: q ? (q[1] === '1' ? 'simple' : 'full') : null, last: null };
@@ -248,7 +251,7 @@
     const tex = new THREE.DataTexture(px, TW, TH, THREE.RGBAFormat);
     tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = 4; tex.name = 'cabin far'; tex.needsUpdate = true;
     mat.map = tex;
-    return { far, live, hid: [], simple: false, warm: 0, mat, faces, tex, px,
+    return { far, live, hid: [], grp: m.grp, hurt: null, hurtKey: '', zone: null, simple: false, warm: 0, mat, faces, tex, px,
       info: { draws: far.length, tris: T, seatTris: seatT, live: live.length, dash, onDash: onDash.size, furniture: nFurn, gone: nGone, colours: cells.size, ms: W.performance ? +(performance.now() - t0).toFixed(1) : 0 } };
   }
 
@@ -260,18 +263,35 @@
     for (const o of F.far) o.visible = simple;
   }
 
-  // the damage state (app.js dmgNow) says the airframe is broken or visibly bent. The sets are read again only when they moved
-  let bentFor = null, bentS = '', bent = false;
-  function broken(D) {
-    if (!D) return false;
-    if ((D.br && D.br.length) || D.nPc > 1) return true;
-    if (!D.set) return false;
-    if (bentFor !== D || bentS !== D.sS) { bentFor = D; bentS = D.sS; bent = false; for (let i = 0; i < D.set.length; i++) if (Math.abs(D.set[i]) >= BEND) { bent = true; break; } }
-    return bent;
+  // the members round the cabin: the fuselage's own (beam.sec), with an end on a bay the simple cabin's mesh overlaps. toDef:
+  // the visual's frame into the def's (app.js wreckToDef)
+  function zoneOf(F, def, toDef) {
+    const rings = new Map(), N = def.nodes;
+    N.forEach((nd, i) => { const t = /^S(\d+)[BT][LR]$/.exec(nd.tag || ''); if (t) { const k = +t[1]; if (!rings.has(k)) rings.set(k, []); rings.get(k).push(i); } });
+    let x0 = Infinity, x1 = -Infinity;
+    for (const o of F.far) { if (o.parent !== F.grp) continue; const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const a = g.boundingBox.min, b = g.boundingBox.max;
+      for (let k = 0; k < 8; k++) { const x = toDef([k & 1 ? b.x : a.x, k & 2 ? b.y : a.y, k & 4 ? b.z : a.z])[0]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); } }
+    const nodes = new Set(), ks = [...rings.keys()].sort((a, b) => a - b), xr = k => rings.get(k).map(i => N[i].p[0]);
+    for (let j = 0; j + 1 < ks.length; j++) { const xs = xr(ks[j]).concat(xr(ks[j + 1])); if (Math.max(...xs) >= x0 && Math.min(...xs) <= x1) for (const i of rings.get(ks[j]).concat(rings.get(ks[j + 1]))) nodes.add(i); }
+    const beams = new Set(); def.beams.forEach((b, bi) => { if (b.sec === 'fuselage' && (!nodes.size || nodes.has(b.a) || nodes.has(b.b))) beams.add(bi); });
+    return { nodes, beams, x0, x1 };
+  }
+  // is the cabin hurt (the header)? D: app.js dmgNow's state. Looked at again only when the breaks or the sets moved
+  function hurt(F, D, def, toDef) {
+    if (!D || (!(D.br && D.br.length) && !(D.nPc > 1) && D.sS === '0:0')) { F.hurt = null; F.hurtKey = ''; return false; }   // whole, or repaired
+    if (F.hurt) return true;
+    const key = D.vB + '|' + (D.br ? D.br.length : 0) + '|' + D.nPc + '|' + D.sS + '|' + D.vD; if (key === F.hurtKey) return false;
+    F.hurtKey = key;
+    const Z = F.zone || (F.zone = zoneOf(F, def, toDef));
+    for (const bi of D.br || []) if (Z.beams.has(bi)) { F.hurt = 'member ' + bi + ' broken'; return true; }
+    if (D.pc && D.nPc > 1) for (const i of Z.nodes) if (D.pc[i] !== 0) { F.hurt = 'node ' + i + ' on a loose piece'; return true; }
+    for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
+      if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }
+    return false;
   }
 
-  // after the eye is placed, before the render: full = the cockpit view, or a broken or bent airframe
-  function frame(THREE, m, full, inShed) {
+  // after the eye is placed, before the render: full = the cockpit view; D, def, toDef: the damage (hurt(), above)
+  function frame(THREE, m, full, inShed, D, def, toDef) {
     if (!m || !m.grp) return;
     let F = m.cabinFar;
     const want = (S.force || S.mode) === 'simple';
@@ -281,6 +301,7 @@
       m.cabinFar = F; S.last = F && F.info;
     }
     if (!F) return;
+    if (!inShed && hurt(F, D, def, toDef)) full = true;
     if (F.warm < WARM && !inShed) { F.warm++; full = true; }
     show(F, want && !full && !inShed);
     if (F.simple && F.mat.emissiveIntensity !== F.faces.emissiveIntensity) F.mat.emissiveIntensity = F.faces.emissiveIntensity;   // pre-ok: the faces' own drive, as cockpit.js set it this frame
@@ -288,5 +309,5 @@
   // a model leaving: its texture and buffers with it
   function drop(m) { const F = m && m.cabinFar; if (!F) return; show(F, false); for (const o of F.far) { if (o.parent) o.parent.remove(o); o.geometry.dispose(); } F.tex.dispose(); F.mat.dispose(); m.cabinFar = undefined; }
 
-  W.CABIN_FAR = { S, build, frame, broken, drop, KEEP, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple }, m.cabinFar.info) : null) };
+  W.CABIN_FAR = { S, build, frame, hurt, drop, KEEP, BEND, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple, hurt: m.cabinFar.hurt }, m.cabinFar.info) : null) };
 })();

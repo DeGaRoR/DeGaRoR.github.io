@@ -22146,11 +22146,12 @@
   const flUp = new THREE.Vector3();
   // CABIN-FAR (WS-299, the user 15 Dec): outside the cockpit view the cabin is drawn simplified (src/viewer/cabin_far.js:
   // the panel one texture, the low seats, the pedals, throttle and stick or yoke still models); whole again in the cockpit,
-  // in the shed, and from the first broken or visibly bent member until the aeroplane is healed. It took GAUGECULL's place: no gauge is drawn outside.
+  // in the shed, and from a broken or lastingly bent member round the cabin until the repair. It took GAUGECULL's place: no gauge is drawn outside.
+  const cabinToDef = v => wreckToDef()(v);
   function cabinFar() {
     if (!window.CABIN_FAR || !model || model.gen) return;
     const D = inGarage ? null : dmgNow();
-    CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit' || CABIN_FAR.broken(D), inGarage);
+    CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef);
   }
   function flCamera() {
     if (!FL.ready) return;
