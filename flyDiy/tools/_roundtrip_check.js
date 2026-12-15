@@ -111,6 +111,13 @@ async function openCounted(extraHooks, query) {
 const inShed = W => !!(W.document.body && W.document.body.classList && W.document.body.classList.contains('mode-ws'));
 const lastTrip = W => { const L = W.FLYDIY_TRIPS || []; return L[L.length - 1]; };
 
+// who asks for a new program over a stretch: the stack at its creation (the page's own files), program by program
+function watchLinks(W) {
+  const PA = W.FLYDIY_RENDERER.info.programs, push0 = PA.push, made = [];
+  try { W.Error.stackTraceLimit = 80; Error.stackTraceLimit = 80; } catch (e) {}
+  PA.push = function (p) { made.push((p && p.name ? p.name + ': ' : '') + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l)).slice(0, 4).join(' < ')); return push0.apply(this, arguments); };
+  return { made, stop: () => { PA.push = push0; } };
+}
 // one trip: the press, until the page's log says the trip is done and no screen is up; its steps and its costs
 async function trip(ctx, kind, press) {
   const { P, W, snap } = ctx;
@@ -119,12 +126,13 @@ async function trip(ctx, kind, press) {
   let exportDiff = null;
   if (kind === 'rollout' && W.CAGE_JOIN && W.FLYDIY_TRIP_KEYS) { try { exportDiff = firstDiff(W.FLYDIY_TRIP_KEYS.snapshot, canon(W.CAGE_JOIN.export())); } catch (e) { exportDiff = 'export threw: ' + e.message; } }
   const n0 = (W.FLYDIY_TRIPS || []).length, a = snap(), f0 = P.frameNo;
+  const LW = watchLinks(W);
   press();
   const ok = await P.until(() => { const L = W.FLYDIY_TRIPS || []; const t = L[L.length - 1]; return L.length > n0 && t.kind === kind && t.done && W.BOOT.state === 'gone'; }, 900000);
-  FC.bootMark.close();
+  LW.stop(); FC.bootMark.close();
   const t = lastTrip(W), total = FC.diff(a, snap());
   const rows = {}; for (const [k, v] of Object.entries(FC.bootMark.rows)) rows[k] = pick(v);
-  return { kind, ok, frames: P.frameNo - f0, ms: t && t.ms, anim: t && t.anim, total: pick(total), exportDiff,
+  return { kind, ok, frames: P.frameNo - f0, ms: t && t.ms, anim: t && t.anim, total: pick(total), exportDiff, made: LW.made.slice(0, 12),
     ran: t ? t.steps.filter(s => s.ran).map(s => s.id) : [], skipped: t ? t.steps.filter(s => !s.ran).map(s => s.id) : [],
     why: t ? t.steps.filter(s => s.ran).map(s => s.id + ':' + s.why) : [], rows,
     keys: t ? t.steps.filter(s => s.ran && s.why === 'key').map(s => ({ id: s.id, diff: firstDiff(s.was, s.key) })) : [] };
@@ -165,7 +173,12 @@ async function childTrips() {
   const ctx = await openCounted(WHO ? { afterScript(name, P) { const G = P.win.GARAGE_SPEC; if (G && G.update && !G.__who) { G.__who = 1; const u = G.update;
     G.update = function (j) { const B = P.win.BOOT; try { const had = G.get(); for (const k of Object.keys(j || {})) { const d = firstDiff(canon(had[k]), canon(j[k])); if (d) WHO.push('   ' + k + ' ' + d.slice(0, 400)); } } catch (e) {} WHO.push((B ? B.state + ':' + (B.current ? B.current.id : '-') : '?') + ' f' + P.frameNo + ' ' + (new Error().stack || '').split('\n').slice(2, 7).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).join(' < ')); return u.apply(this, arguments); }; } } } : null);
   const { P, W } = ctx;
-  const out = { errors: [], trips: [], shed: [], flight: null };
+  const out = { errors: [], trips: [], shed: [], flight: null, simwBy: [] };
+  // which flight flew inline, and why, caught at the call that decides it (the link clears its reason at the next flight)
+  const LK = W.FLYDIY_SIMW; let saidAt = 'the boot';
+  if (LK) for (const door of ['frame', 'warm', 'leg']) { const f0 = LK[door]; LK[door] = function () { const n = LK.state().inline, r = f0.apply(LK, arguments), w = LK.state();
+    if (w.inline > n) out.simwBy.push(saidAt + ': flight ' + w.flights + ' inline from ' + door + '(), screen ' + W.BOOT.state + ' - ' + w.reason); return r; }; }
+  else out.simwBy.push('no link when the child opened');
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   FC.bootMark.close();
   ctx.wrapWorld();
@@ -180,11 +193,8 @@ async function childTrips() {
   // the first 40 frames of each flight: the world ticks (the counters can see), and what they link (the reveal)
   out.reveal = [];
   const fly = async label => { const T = ctx.T, a = ctx.snap(), p0 = new Set(W.FLYDIY_RENDERER.info.programs);
-    // who asks for a new program in these frames (the pass outside the world scene): the stack at its creation
-    const PA = W.FLYDIY_RENDERER.info.programs, push0 = PA.push, made = [];
-    try { W.Error.stackTraceLimit = 80; Error.stackTraceLimit = 80; } catch (e) {}
-    PA.push = function () { made.push((new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l)).slice(0, 4).join(' < ')); return push0.apply(this, arguments); };
-    T.watch = true; T.wu = 0; T.worldUmw = 0; try { await P.frames(40); } finally { PA.push = push0; } T.watch = false;
+    const LW = watchLinks(W);   // who asks for a new program in these frames (the pass outside the world scene)
+    T.watch = true; T.wu = 0; T.worldUmw = 0; try { await P.frames(40); } finally { LW.stop(); } T.watch = false;
     out.flight = out.flight || { frames: 40, worldUpdate: T.wu, worldUmw: T.worldUmw, at: label };
     const fresh = new Set(W.FLYDIY_RENDERER.info.programs.filter(p => !p0.has(p))), who = {}, keyDiffs = [];
     // who wears them: the objects of the world scene (and the craft) whose material holds a new program
@@ -193,10 +203,10 @@ async function childTrips() {
       if (ps.some(x => fresh.has(x)) && keyDiffs.length < 4 && pr.programs && pr.programs.size > 1) { const ks = [...pr.programs.keys()], ov = [...pr.programs.values()];
         const iN = ov.findIndex(x => fresh.has(x)), iO = ov.findIndex(x => !fresh.has(x)); if (iN >= 0 && iO >= 0) keyDiffs.push((m.name || m.type) + ': ' + firstDiff(ks[iO], ks[iN]).slice(0, 360)); }
       if (ps.some(x => fresh.has(x))) { let n = o, path = []; while (n && path.length < 3) { if (n.name) path.push(n.name); n = n.parent; } const k = tag + (path.reverse().join('/') || o.type) + ' | ' + (m.name || m.type) + (o.userData && o.userData.craft ? ' [craft]' : ''); who[k] = (who[k] || 0) + 1; } } }); }
-    out.reveal.push({ at: label, cost: pick(FC.diff(a, ctx.snap())), keyDiffs, made: made.slice(0, 12), who: Object.entries(who).sort((x, y) => y[1] - x[1]).slice(0, 25).map(([k, v]) => v + ' ' + k),
+    out.reveal.push({ at: label, cost: pick(FC.diff(a, ctx.snap())), keyDiffs, made: LW.made.slice(0, 12), who: Object.entries(who).sort((x, y) => y[1] - x[1]).slice(0, 25).map(([k, v]) => v + ' ' + k),
       progs: [...fresh].map(p => p.name + ' ' + String(p.cacheKey).slice(0, 50)).slice(0, 20) }); };
-  const said = at => { const w = W.FLYDIY_SIMW && W.FLYDIY_SIMW.state(); if (w) (out.simwBy = out.simwBy || []).push(at + ': flights ' + w.flights + ', inline ' + w.inline + (w.reason ? ' (' + w.reason + ')' : '')); };
-  said('after the boot');
+  const said = at => { const w = W.FLYDIY_SIMW && W.FLYDIY_SIMW.state(); saidAt = 'after ' + at; if (w) out.simwBy.push(at + ': flights ' + w.flights + ', inline ' + w.inline); };
+  said('the boot');
   out.trips.push(await trip(ctx, 'rollout', bGo)); await fly('after roll-out 1'); said('roll-out 1');
   out.trips.push(await trip(ctx, 'rollin', back));
   let slid = null;
@@ -364,6 +374,7 @@ async function main() {
         if (t.exportDiff && t.ran.includes('snapshot')) console.log('      the export against the build last committed: ' + t.exportDiff);
         for (const k of (t.keys || [])) if (k.id !== 'snapshot' && k.id !== 'spec') console.log('      ' + k.id + ' re-keyed: ' + k.diff);
         for (const [k, v] of Object.entries(t.rows)) console.log('      ' + k.padEnd(22) + fmt(v));
+        for (const d of (t.made || [])) console.log('      linked by: ' + d);
         ok(t.ok, n + ': done');
       }
       ok(t1.ran.length === 0 && !((t1.total.links || 0) > ALLOW.links1.max), 'roll-out 1 after the boot runs NO step and links nothing', 'ran ' + (t1.ran.join(' ') || 'none') + ', links ' + (t1.total.links || 0) +
