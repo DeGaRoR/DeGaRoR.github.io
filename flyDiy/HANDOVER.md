@@ -322057,6 +322057,37 @@ WHAT: the pilot writes ctl.ski only when its own choice changes, or when nobody 
 GATE SKISEL: a third run SIMW+AP (the worker, the autopilot flying) and law 5 (the drawn main skis - app.js model.skiRigs, the matrix three draws - move by the solver's travel out.skiDy within 3 cm (the spring's own settling), more than 5 cm, down then up). Master 180 fails SIMW+AP (the key and the selector: out.ski stays 0, the drawn skis do not move); the branch passes all three runs (box, 937 s). The travel is 9 cm (prot 3 + drop 6) over 15 s - hard to see from the chase view; A0 asks the user.
 GATES (box): SKISEL PASS, SNOWFLY PASS; SKISARDENT FAIL (3: the two take-offs never leave TAXI at 150 s, the packed landing overruns into the bank) - MASTER'S OWN: master 180 fails the same three rows with the same numbers (box, 1223 s). Note: the worker loads the BUILT tools/flight_core.js - a src-only test of a core change tests nothing.
 
+## HOTFIX 181 (15 Dec 2026): TREES FILLED BY TIME, A START SEATED ON ITS STRIP, THE TAIL MESSAGES, THE SKIS UNDER THE AUTOPILOT, PLAIN SHED GLASS, NO STEP-DOWN SCREEN IN FLIGHT
+
+- tree-pace-1 36fd5cf67 (World, A0 14 Dec): the tree fill is paced by time, not by frame: a budget per 60th of a second, at most 10 ms a frame, 2 to 6 builds a step. A slow machine drains the trees as fast as a 60 fps one. At 60 fps and above nothing changes; ?treepace=0 is the old budget.
+- mapreds-spawnseat-1 1caef2963 (World · map reds, the user's 1660 log, w6): a start on a strip's spawn identity is seated on its wheels, on the strip's heading, from the first frame (applyRoute, 39c_placement seatOnGround with the opt-in roll). It stood 2 m up through the load and fell at the reveal. New GATE SPAWNSEAT.
+- tail-msg-1 869eace98 (Planes, seaplanes): the garage calls a drawn tail cut only by the core's own limits (genTailEnv) and only where the flown aeroplane uses the value. Nothing flown and no stored value changes. GATE JOIN builds both ends of each envelope.
+- ws247-ski-1 95574daa2 (Planes, WS-247): the wheel-skis answer the player under the autopilot (its own entry is above). GATE SKISEL: a third run and law 5.
+- shed-glass-1 f7881736e (Garage, the user 14 Dec): retro and current build the plain shed glass, with no transmission pass (shedGlass false). GATE GFX's frozen budgets re-pinned for that lever, the user's yes; no other value moved.
+- hwstep-flight-1 c8dd65794 (Garage, the user's GTX 1060 log): the automatic step-down never puts up a screen in flight. It is recorded (S.hwPending) and applied at the next garage, with the note. GATE HWCOV 2g0.
+- Gates on cloud workers, side b 36bf18521 (build b25061b60362), master side c1d0e0def (hotfix 180), compared by check name. Master was run only where b was red or cut.
+  - PASS on b: SPAWNSEAT SKISEL SNOWFLY HONESTY GAMEPREM STORESPOT FLIGHTSCRIPT RWYTREES JOIN BUILD, and with a0-181a (both sides) BOOT COVERBOOT FADES FLIGHTREC GARAGEFIRST GFX HWCOV NOCONES PREMISES SWAY TREES WORLDRAIL WORLDRENDER BUILT COMMITHYGIENE.
+  - FAIL on both sides with the same rows and numbers: TAKEOFF 1 (turn-around at East Point), DESTTO 1 (store:cub outside, Pilot's), ROUTE 3 (fly:jodel hands, fly:metal WP1 climb and hands), LINEUP 6, TOW 1, CONTACT 6, SKISARDENT 3, TAXICLEAR 3 (1, 11b, 11c), PILOTMATRIX 6. ROUNDTRIP 18, the same row names. ROCKMAP 1 (the cost round mt_strip). FRAMECOST 18, the same rows.
+  - ARCHETYPES FAIL 4 on both sides, the same rows: Caravan-alike (the circuit completes; full stop inside 700 s), Archaeopteryx-alike (rejected take-off), LS4-alike (capsized).
+  - OPENORDER FAIL 8 on both sides, the same rows with the same numbers (order-dependent, Garage's). tail-msg-1 takes the false bench error off the Electric trainer and the LS4-alike (3 aeroplanes with errors on b, 5 on master).
+  - UISMOKE stops at the stale map pin on master and on b. With REDS' pins on top (claude/reds-28 68e5ab5c6, tools only, not in this hotfix) it PASSES whole, on master and on b.
+- Run sharded gates with --jobs=2: run_gates shards only above 1, and five of them were cut at 1800 s at --jobs=1.
+- Box: final BUILT and COMMITHYGIENE run on the landed SHA.
+
+## HOTFIX 182 (15 Dec 2026): FAR TREES SIZED TO THE CARD, AN EVEN 20 WHEN 30 DOES NOT HOLD, A TENTH OF THE TUFTS ON MOWN GROUND
+
+- perf-lead-v3b-st20-2 e2ac46eea (Perf Lead), four changes:
+  - VRAM-3 / 3b (the user's GTX 1060 3GB held 4.3 GB in the shed): the far trees' impostor arrays are sized to the layers the forest takes (the distinct parts). The graphics menu has a "far trees" row: auto, 1024 or 512. Auto is 1024, and 512 with the 2048 decal atlas on a card whose name says 3 GB or less; potato and laptop keep their own. It reloads when it differs from what the forest was built with. The flight log's header says the size, the row and the card's GB.
+  - STEADY-20 (the user 14 Dec): under the 30 cap, where 70 % of 10 s of frames miss 33 ms, an even 20 replaces the uneven 30, only where a 20 holds; a 20 that misses is left at once. It is a band-aid: the target stays a steady 30, and time at 20 is a cost (log_read section 7). New GATE STEADY20.
+  - FR-POSE: the flight recorder's pose is empty from a sim's reset to the flight's first solver step (a w6 spawn's log kept w3's heading through the load).
+  - CENSUS-FIELD: the grass field's tufts count as cover in the log's census, not as forest.
+- mown-k-1 86d8bb974 (rocks & ground, WS-341, the user's pick from the stills): with no lawn on the mown ground, the grass field keeps a tenth of its tufts there (?mownk= the rig). It clears both taxi triangle rows of FRAMECOST (cub and cessna taxi/tris.main): 18 fall to 16.
+- Gates on cloud workers, side b 0ad8f007c (build 53679bb1e351), against hotfix 181's candidate 36bf18521, whose code is hotfix 181's:
+  - PASS on b: WORLDRENDER TREE HWCOV COVER COVERBLOCKS COVERGROW LAWN STAND GREENGRASS GFX FLIGHTREC PACE PACECADENCE STEADY20 BUILD JOIN BUILT COMMITHYGIENE.
+  - FRAMECOST FAIL 16, every row also on 181's side; nothing is new on b.
+  - UISMOKE stops at the stale map pin, as on master; with REDS' pins on top (68e5ab5c6, not in this hotfix) it PASSES whole.
+- After the gates only HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
 ## BOAT-LAB (boatlab-1, 15 Dec 2026): nine flying-boat prototypes as cards in their own "Boat lab" section, never on the beta
 THE USER, 15 Dec: "Basic testing in nodes will suffice, I'll test them, and they should not appear in the beta". Rows 114-122 of builds/lists/plane_lists.json, class 'boatlab', files builds/boatlab/<cfg>.json: aftBlade, seawind, pylonTractor, be103, tandem, rodBoat, twoStep, fourBare, pushAft.
 - Each card is tools/hull_matrix.js --one=classic:<cfg> --fitonly=1 --save on bugReports/cessnaFloatsWOrks.json: the tiles through designApply, the game's load chain, the hull fit. Two configurations are new: fourBare (the four with no cowl and no nacelle, its engines on a 0.10 m pylon: standing on the skin, a disc grazed the wing) and pushAft (the push-pull without its nose engine: the Pusher tile's faired nose, the push-pull's twin booms).
