@@ -139,8 +139,9 @@ const ENGINES = {
   four: { sel: { engCount: 4 }, cage: { noseLen: 1.3 }, engine: 'rotax 582',
           note: 'two pairs of Rotax 582s on the wing, inner and outer (the big boats\' layout, at sport size)' },
   // BOAT-LAB (the user, 15 Dec, the nine prototypes as dev cards): THE FOUR BARE - the four with its cowl and nacelles
-  // off (cowlOn 0: the bare 582s on the wing, as an ultralight wears them)
-  fourBare: { sel: { engCount: 4 }, cage: { noseLen: 1.3, cowlOn: 0 }, engine: 'rotax 582',
+  // off (cowlOn 0: the bare 582s on the wing, as an ultralight wears them), each on the wing's top skin on a short pylon
+  // (engNacOver 1, engNacLift 0.10: the bare block sits lower than its nacelle did, and its disc grazed the wing's skin)
+  fourBare: { sel: { engCount: 4 }, cage: { noseLen: 1.3, cowlOn: 0, engNacOver: 1, engNacLift: 0.10 }, engine: 'rotax 582',
               note: 'two pairs of bare Rotax 582s on the wing, no cowl, no nacelle' },
   // BOAT-LAB: THE PUSH-PULL WITHOUT ITS NOSE ENGINE - the pod's aft pusher (the Pusher tile: the boat's own faired
   // nose) with the push-pull's twin booms and stab bridge (its rows, outboard of the disc by its radius + 0.30 m)
