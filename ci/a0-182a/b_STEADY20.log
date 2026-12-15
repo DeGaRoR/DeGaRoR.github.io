@@ -1,0 +1,14 @@
+##### side b, STEADY20 alone (0ad8f007c), alone: cd flyDiy && node tools/run_gates.js --no-build --only=STEADY20 --jobs=1 (16:11:45)
+[box] alone from 16:12:05
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+
+──────── summary ────────
+STEADY20  PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
+[box] alone end 16:12:05
+##### side b, STEADY20 alone exit 0 (16:12:05)
