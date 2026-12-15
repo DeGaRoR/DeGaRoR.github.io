@@ -70,7 +70,16 @@
     };
     return H;
   };
-  const IMP_HOLD = { make, TRIES, bad, empty, floorOf, FLOOR, THIN_FLOOR };
+  // TREE-SHEETS (A0 15 Dec, the user's 1660 at 4.4 GB of its 6): ONLY THE SHEETS A TREE CAN BE PLANTED WITH ARE MADE. The
+  // forest's mix deals each tree one series: 'rungs' (the full tree), 'stand' (the tree inside a wood) or 'snag' (the dead
+  // one); TREE_MIX.furnished is the living trees' share of 'rungs' - 1 by the user's ruling (only full trees show), so no
+  // 'stand' was ever dealt, yet 19 of the 57 sheets were 'stand's. The two rules side by side, so they cannot part ways:
+  //   made(ser, furnished)          is this series' sheet made, for a list planted at this `furnished`
+  //   deal(r, dead, furnished, st)  which series (0 / 1 / 2) a tree of hash r is; st: its list was made WITH the stand sheets
+  // A dial moved without its replant (TREE_MIX.apply) deals no 'stand' from a list that has none. GATE TREESHEETS
+  const made = (ser, furnished) => ser !== 'stand' || furnished < 1;
+  const deal = (r, dead, furnished, st) => r < dead ? 2 : (!st || (r - dead) / Math.max(1e-6, 1 - dead) < furnished) ? 0 : 1;
+  const IMP_HOLD = { make, made, deal, TRIES, bad, empty, floorOf, FLOOR, THIN_FLOOR };
   if (typeof window !== 'undefined') window.IMP_HOLD = IMP_HOLD;
   if (typeof globalThis !== 'undefined') globalThis.IMP_HOLD = IMP_HOLD;
   if (typeof module !== 'undefined' && module.exports) module.exports = IMP_HOLD;

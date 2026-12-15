@@ -4684,11 +4684,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       log: (kind, text) => { console.warn('impostor bake: ' + text);
         try { if (typeof window !== 'undefined' && window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event(kind, null, text); } catch (e) {} },
       retryOn: () => !(typeof window !== 'undefined' && window.FLYDIY_BAKE_RETRY === false) });
-    IMPA.grow = need => {
+    // exact: the caller has counted every sheet it will take (reserveSheets) - the arrays at that, no spare and no 1.25 step
+    IMPA.grow = (need, exact) => {
       if (need <= IMPA.cap) return true;
       if (need > IMPA_MAX) { console.error('impostor layers: ' + need + ' wanted, ' + IMPA_MAX + ' the most'); return false; }
       if (IMPA.stub) { IMPA.cap = need; return true; }
-      const cap = Math.min(IMPA_MAX, Math.max(need + 4, Math.ceil(IMPA.cap * 1.25), 8));
+      const cap = exact ? need : Math.min(IMPA_MAX, Math.max(need + 4, Math.ceil(IMPA.cap * 1.25), 8));
       const col = impaArr(cap, true), nrm = impaArr(cap, false);
       if (IMPA.col && IMPA.used) {
         const N = IMP_G * IMP_TILE, box = new THREE.Box3(), at = new THREE.Vector3();
@@ -5574,7 +5575,33 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const sizeOf = (base, w) => (base || 1) * (1 + TREE_MIX.spread * (2 * w - 0.9));
     if (typeof window !== 'undefined') window.TREE_MIX = TREE_MIX;
     const SERIES = ['rungs', 'stand', 'snag'];        // index = series id
-    const seriesOf = (r, dead) => r < dead ? 2 : (r - dead) / Math.max(1e-6, 1 - dead) < TREE_MIX.furnished ? 0 : 1;
+    // TREE-SHEETS (A0 15 Dec): the deal and the sheets made are one rule (imp_hold.js made / deal). `stand`: the tree's list was
+    // made with its stand sheets (TREE_MIX.furnished < 1 when it was planted; TREE_MIX.apply replants both layers)
+    const IH = typeof IMP_HOLD !== 'undefined' ? IMP_HOLD : window.IMP_HOLD;
+    const standsMade = () => IH.made('stand', TREE_MIX.furnished);
+    const seriesOf = (r, dead, stand) => IH.deal(r, dead, TREE_MIX.furnished, stand);
+    // THE SHEETS COUNTED BEFORE THEY ARE RESERVED, for a list about to bake: one exact grow. The woodland baked first on the
+    // user's 1660 (15 Dec) grew one sheet at a time - 8, 13, 18 .. 59, 74 layers held for 61 - each step a copy of them all
+    // with both sizes alive (~1.4 GB at the last), and 13 layers (~140 MB) never filled.
+    // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log): the series of a tree without a stand / snag set of its own share
+    // the rungs' parts (ladderFor), and bakeImpostorAtlas caches by parts - so the layers taken are the DISTINCT parts not
+    // baked yet, not one a series. Counting one a series sized the arrays for 118 layers and 61 were taken
+    const reserveSheets = list => {
+      if (!canBake) return;
+      let want = IMPA.used; const seen = new Set();
+      for (const H of list) for (const S of H.series) if (S.made)
+        if (!seen.has(S.parts) && !ATLAS.get(S.parts)) { seen.add(S.parts); want++; }
+      if (seen.size) IMPA.grow(want, true);
+    };
+    // NO TREE WITHOUT ITS SHEET: a tree dealt a series whose sheet was not made has no picture past the near bands - it would
+    // simply not be there. Counted (TREE_FILL.sheetStat) and said once a species and series; GATE TREESHEETS fails on one
+    const SHEETMISS = new Map();
+    const sheetNeed = (key, si, n, layer) => {
+      if (!n || layer >= 0 || !canBake || IMPA.stub) return;
+      const k = key + ' ' + SERIES[si], was = SHEETMISS.get(k) || 0; SHEETMISS.set(k, was + n);
+      if (!was) { const t = 'a planted tree has no far picture: ' + k + ' (' + n + ' trees)'; console.error('trees: ' + t);
+        try { if (window.FLIGHT_REC && window.FLIGHT_REC.event) window.FLIGHT_REC.event('tree', null, t); } catch (e) {} }
+    };
     // reachable from the console so the bands can be tuned and A/B'd live:
     // TREE_LOD_R[0] = 450 puts every near tree on L0, which is the "before"
     if (typeof window !== 'undefined') window.TREE_LOD_R = LOD_R;
@@ -5829,7 +5856,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // their own memo: neither disposes a clone the other still draws.
     const ladderFor = (key, ser, memo) => {
       const S = treeList().find(e => e.key === key).sub;
-      const list = (S[ser] && S[ser].length) ? S[ser] : S.rungs;
+      const own = ser === 'rungs' || !!(S[ser] && S[ser].length);   // false: no set of its own (the dead trees' stand and snag)
+      const list = own ? (S[ser] || S.rungs) : S.rungs;
       const n = Math.min(list.length, LOD_R.length);
       const ladder = [];
       const once = (k, mk) => { if (!memo) return mk(); let v = memo.get(k); if (v === undefined) memo.set(k, v = mk()); return v; };
@@ -5840,7 +5868,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           depth: once('d' + q.mat.uuid + '|' + r + '|' + n, () => bandDepth(q.mat, r, n)) })) });
       }
       const B0 = treeBuild(THREE, key, 0, ser);
-      return { name: ser, ladder, parts: B0.parts, scaleY: B0.scaleY || 1 };
+      // `parts` is what the sheet is baked from, and its key: without a set of its own, the RUNGS' parts - one sheet, not the
+      // same picture three times (treeBuild hands a fallen-back series a parts array of its own). made: is its sheet made
+      return { name: ser, ladder, parts: own ? B0.parts : treeBuild(THREE, key, 0, 'rungs').parts, scaleY: B0.scaleY || 1, made: IH.made(ser, TREE_MIX.furnished) };
     };
     // The streamed fill below dresses its own material with this too, so it
     // lives outside the replant, with the registers.
@@ -6128,7 +6158,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const withLadder = key => {
             const col = treeList().find(e => e.key === key).col;
             const out = { series: SERIES.map(ser => ladderFor(key, ser, memo)),
-                          dead: (col.place && col.place.dead) || 0,
+                          dead: (col.place && col.place.dead) || 0, stand: standsMade(),
                           sink: (col.place && col.place.sink) || 0,
                           size: (col.place && col.place.size) || 1 };
             return Object.assign(out, { parts: out.series[0].parts });
@@ -6177,8 +6207,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const impQuadW = impQuad(CHW);
     // one atlas per SERIES per side: the far band of a dead tree is a dead tree
     const impMatsFor = (P, fallbackGeo) => {
-      const srcs = P ? P.series.map(S => S.parts) : [fallbackGeo];
-      return srcs.map((src, si) => {
+      const srcs = P ? P.series.map(S => S.parts) : [fallbackGeo], out = [];
+      srcs.forEach((src, si) => {
+        // TREE-SHEETS: no sheet for a series that is never dealt; and a series on the rungs' own parts takes the rungs' MATERIAL,
+        // not one of its own (a material writes its layer's row in the table: the snag's alpha cut over the rungs')
+        if (P && !P.series[si].made) { out.push(null); return; }
+        if (si && src === srcs[0]) { out.push(out[0]); return; }
         const gain = P ? impaOf(P.key) : 6;
         const at = bakeImpostorAtlas(src, P ? { key: P.key, series: SERIES[si] } : null),
               m = impostorMat(at, FAR_WOOD, si, P ? tintUniformsOf(src) : null, gain);
@@ -6189,12 +6223,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         plantedKit.push(m);                                            // the atlas is the cache's
         if (m.userData.depth) plantedKit.push(m.userData.depth);
         if (m.userData.farDepth) plantedKit.push(m.userData.farDepth);
-        return m;
+        out.push(m);
       });
+      return out;
     };
+    if (PROTO) reserveSheets(PROTO);
     // one group per prototype (the fallback keeps its two: cone and blob)
     const GROUPS = PROTO
       ? PROTO.map((P, gi) => ({ P, imp: impMatsFor(P, null), geo: null }))
+      : HOSTB ? [coneGeo, blobGeo].map(geo => ({ P: null, imp: [null], geo }))   // the game draws no cone (WS-171, below): no cone's sheet either
       : [{ P: null, imp: impMatsFor(null, coneGeo), geo: coneGeo },
          { P: null, imp: impMatsFor(null, blobGeo), geo: blobGeo }];
     // a placed tree with a key goes to that subject's group; anything else
@@ -6251,7 +6288,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         }
         const ser = new Uint8Array(n);
         const cnt = [0, 0, 0];
-        list.forEach((T, i) => { ser[i] = seriesOf(T.r, TREE_MIX.mixDead && T.mixDead >= 0 ? T.mixDead : P.dead); cnt[ser[i]]++; });
+        list.forEach((T, i) => { ser[i] = seriesOf(T.r, TREE_MIX.mixDead && T.mixDead >= 0 ? T.mixDead : P.dead, P.stand); cnt[ser[i]]++; });
+        cnt.forEach((c, si) => sheetNeed(P.key, si, c, layerOf(impM[si])));
         const rec = { n, mats: new Float32Array(n * 16), pos: new Float32Array(n * 3), ser,
                       buf: [], rungs: [], x: ox, z: oz, own: true, key: P.key };   // key: TREE_LOD.find's (G1110)
         const meshes = [], imps = [];
@@ -6414,6 +6452,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const seenT = new Set(), seenG = new Set(); let batch = [], bb = 0;
       const gbytes = g => { let b = 0; for (const k in g.attributes) { const at = g.attributes[k]; if (at && at.array) b += at.array.byteLength; } if (g.index && g.index.array) b += g.index.array.byteLength; return b; };
       for (const p of treePool()) for (const ser of SERIES) {
+        if (!standsMade() && ser === 'stand') continue;   // TREE-SHEETS: not baked, not drawn - not uploaded either
         let B0 = null; try { B0 = treeBuild(THREE, p.key, 0, ser); } catch (e) { B0 = null; }
         if (!B0 || !B0.parts) continue;
         tw.packs++;
@@ -6592,9 +6631,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // the fill's near band draws the CHEAPEST rung of whichever series the
       // instance was dealt, and its far band that series' own atlas
       const SHAPE = { list: [], real: false, kit: [] };
-      const shapeFallback = geo => { const at = bakeImpostorAtlas(geo); return {
+      const shapeFallback = geo => { const at = HOSTB ? null : bakeImpostorAtlas(geo); return {   // (the game draws no cone - WS-171: no sheet for one)
         dead: 0, series: [{ parts: [{ geo, mat: matF }],
-                            imp: impostorMat(at, FAR_FILL), scaleY: 1, atlas: at }],
+                            imp: at ? impostorMat(at, FAR_FILL) : null, scaleY: 1, atlas: at }],
         white: false,
       }; };
       function setShapes() {
@@ -6612,7 +6651,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const forKey = key => {
               const col = treeList().find(e => e.key === key).col;
               const sub = treeList().find(e => e.key === key).sub;
-              return { dead: (col.place && col.place.dead) || 0, white: true,
+              return { dead: (col.place && col.place.dead) || 0, stand: standsMade(), white: true,
                        sink: (col.place && col.place.sink) || 0,
                        size: (col.place && col.place.size) || 1,
                        h: (sub && sub.h) || 15,                    // the model's height, metres (W2: the canopy sizes it)
@@ -6628,15 +6667,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (real) {
           // FREEZE C (Perf Lead 8 Dec): the layers this pool will take, ONE grow up front - not a grow (a copy of every layer so
           // far, 30 ms in the first visit's freeze) every few sheets while the world loads
-          // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log): the series of a tree without a stand / snag set of its own share
-          // the rungs' parts, and bakeImpostorAtlas caches by parts - so the layers taken are the DISTINCT parts not baked yet, not
-          // one a series. Counting one a series sized the arrays for 118 layers and 61 were taken: 2 x 651 MB at a 1024 sheet
-          if (canBake) { let want = IMPA.used; const seen = new Set();
-            for (const H of real) for (const S of H.series) if (!seen.has(S.parts) && !ATLAS.get(S.parts)) { seen.add(S.parts); want++; }
-            IMPA.grow(want); }
+          // (reserveSheets: the sheets counted first - the woodland's own planting asks the same)
+          reserveSheets(real);
           for (const H of real) {
             H.series.forEach((S, si) => {
               for (const R of S.ladder) for (const q of R.parts) { chunkBounds(q.geo, CH); SHAPE.kit.push(q.mat, q.depth); }
+              if (!S.made) return;                       // TREE-SHEETS: never dealt, no sheet (S.imp stays null)
+              if (si && S.parts === H.series[0].parts) { S.imp = H.series[0].imp; S.impFill = H.series[0].impFill; return; }   // the rungs' sheet AND material (impMatsFor)
               const at = bakeImpostorAtlas(S.parts, { key: H.key, series: SERIES[si] });
               const gain = impaOf(H.key);
               S.imp = impostorMat(at, FAR_FILL, si, tintUniformsOf(S.parts), gain);
@@ -6657,7 +6694,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           for (const geo of [coneF, blobF]) {
             const sh = shapeFallback(geo);
             SHAPE.list.push(sh);
-            SHAPE.kit.push(sh.series[0].imp);
+            if (sh.series[0].imp) SHAPE.kit.push(sh.series[0].imp);
           }
         }
         return !!real;
@@ -6889,7 +6926,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           const ser = new Uint8Array(n), cnt = SH.series.map(() => 0);
           for (let i = 0; i < n; i++) {
             const md = r[i * FILL_REC + 6];
-            ser[i] = SH.series.length > 1 ? seriesOf(r[i * FILL_REC + 4], TREE_MIX.mixDead && md >= 0 ? md : SH.dead) : 0;
+            ser[i] = SH.series.length > 1 ? seriesOf(r[i * FILL_REC + 4], TREE_MIX.mixDead && md >= 0 ? md : SH.dead, SH.stand) : 0;
             cnt[ser[i]]++;
           }
           // one InstancedMesh per PART per series: a real tree is a bark part
@@ -6919,6 +6956,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               m.count = 0; m.visible = false; return m; }); }),
             at: 0 } : null);
           const lay = SH.series.map(S => layerOf(S.imp));   // each series' sheet in the arrays
+          if (SH.key) lay.forEach((l, si) => sheetNeed(SH.key, si, cnt[si], l));
           // G2932: a rung's parts share ONE matrix and ONE colour attribute (rungShared), so the build writes each tree once a
           // RUNG (P.one, its first part), not once a part - the same bytes, a half to a third of the writes
           for (const P of perSer) if (P) { P.ms = [].concat(...P.byRung); P.one = P.byRung.map(L => L[0]).filter(Boolean); }
@@ -7035,7 +7073,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // the mix dials (furnished, spread) are dealt at plant time: applying
       // them is a replant of both layers (W0c.31 - "furnished does not seem
       // to work": the dial moved a number nothing re-read)
-      TREE_MIX.apply = () => { plantWoodland(); staleAll(); };
+      // TREE-SHEETS: `furnished` taken below 1 (or back) changes which sheets the lists have - the fill's shapes are made again
+      // (the stand sheets bake then), and its chunks with them
+      TREE_MIX.apply = () => { plantWoodland();
+        if (SHAPE.real && SHAPE.list[0] && SHAPE.list[0].stand !== standsMade()) { if (setShapes()) evictAll(); } else staleAll(); };
       // G2890: THE EXCLUSIONS THE RING WAS WALKED WITH (27_premises.js treeExRegions: key -> world box). exRegrow() reads the
       // overlay's list now, and every chunk a region added or removed touches is walked again (the queue's head); returns
       // how many. The first call only takes the list.
@@ -7413,7 +7454,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
                     for (let o = 0; o < r.length; o += FILL_REC) {
                       const x = r[o], z = r[o + 2]; if (x < x0 || x > x1 || z < z0 || z > z1) continue;
                       const sp = r[o + 3], w = r[o + 4], can = r[o + 5], md = r[o + 6];
-                      const si = SH.series.length > 1 ? seriesOf(w, TREE_MIX.mixDead && md >= 0 ? md : SH.dead) : 0;
+                      const si = SH.series.length > 1 ? seriesOf(w, TREE_MIX.mixDead && md >= 0 ? md : SH.dead, SH.stand) : 0;
                       const s = fillSize(SH, kSz, sp, w, can), sy = s * (SH.white ? 1 : 0.9 + w * 0.25) * ((SH.series[si] && SH.series[si].scaleY) || 1);
                       out.push({ key: SH.key || '', ser: si, x, y: r[o + 1] - 0.05 - (SH.sink || 0) * sy, z, yaw: w * 6.283, s, sy, h: SH.h || 0, town: can < 0 ? 1 : 0 });
                     }
@@ -7429,6 +7470,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               out.push({ key: a.key, series: a.series, layer: a.layer, N: a.N, grid: IMP_G, tile: IMP_TILE, cy: a.cy, diam: a.diam,
                 tint: t ? { hue: num(t.uHue), sat: num(t.uSat), light: num(t.uLightB || t.uLight), flat: num(t.uFlat) } : null }); }
             return out; },
+          // TREE-SHEETS: the sheets made and held, and the planted trees that asked for one not made (none, ever)
+          sheetStat: () => ({ used: IMPA.used, held: IMPA.cap, px: IMP_G * IMP_TILE, stand: standsMade(), missing: Array.from(SHEETMISS, ([k, n]) => [k, n]) }),
           sheetRead: (layer, which) => { for (const a of ATLAS.values()) if (a && a.layer === layer && a.read) { const px = new Uint8Array(a.N * a.N * 4); a.read(px, which); return px; } return null; },
           set: ng => { FILL.ng = NG = Math.max(16, Math.min(400, ng | 0)); SP2 = CH / NG; staleAll(); return NG; },
           // the thinning ramp (metres): full density to d0, the base's quarter from d1
