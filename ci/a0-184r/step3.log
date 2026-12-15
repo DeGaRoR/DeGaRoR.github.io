@@ -1,0 +1,89 @@
+##### step 3, b (5f73bbe12): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CARDS,LIVERYSET,PARKED (21:00:08)
+[run_gates] 0/3 jobs done · running PARKED 30 s, LIVERYSET 30 s
+[run_gates] 0/3 jobs done · running PARKED 60 s, LIVERYSET 60 s
+[run_gates] 0/3 jobs done · running PARKED 90 s, LIVERYSET 90 s
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== LIVERYSET ===
+ok     the donor's livery (the Carbon Cub SS) holds its kit layers and section tints, and neither the paint job nor the wear
+  ok     cub: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     cub: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     cub: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     jodel: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     jodel: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     jodel: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     metal: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     metal: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     metal: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     floats: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (full -> bare)
+  ok     floats: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     floats: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     twin: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     twin: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     twin: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     rufus: KEY blind to a livery (colours, finish, decals, glass, reg, name) and sees the paint job (bare -> full)
+  ok     rufus: a section's own wear (wearM) is the plane's: kept through a swap, never in a livery
+  ok     rufus: FLY wearing the Carbon Cub's livery - the airframe, the masses and every other spec key the same, its job / wear / weather kept, the cert key the same
+  ok     OPS an old save opens as one "Livery 1", unmodified, and the envelope writes nothing (latent)
+  ok     OPS an edit marks the worn livery modified
+  ok     OPS save-as adds a named livery, worn, unmodified
+  ok     OPS wearing "Livery 1" again gives back the plane's own colours
+  ok     OPS remove: never the worn one, never the last, the other goes
+  ok     OPS the round trip through the envelope is exact (1592 bytes for two liveries)
+  ok     OPS a locked registration's measured width never reads as an edit; an unlocked one does
+  ok     OPS a hand-edited list is cleaned, never a throw
+  ok     SWATCH the Cessna T-RUEX: the white body, the cheat line's red, the lower band's grey (#f4f4f0 #c8102e #8e959e; 16 patterns read)
+  ok     SWATCH every chip follows its livery: the first layer's colour moves the second chip, the next layer's the third, the body tint the first
+  ok     SWATCH no layer on: the global tone, the paint's trim and base - as before
+  ok     SWATCH livery_ui.js draws the card's chips from liverySwatch (never paint.trim / paint.base again)
+  ok     DOOR garage.js: the envelope spreads liveries / livery in only when present; the unwrap hands them back
+  selftest the swap takes the donor's paint job: red (ok)
+  selftest the swap drops the plane's wear: red (ok)
+  selftest the swap drops a section's wear: red (ok)
+  selftest a measured width reads as an edit: red (ok)
+  selftest the key sees the registration: red (ok)
+  selftest the key loses the paint job: red (ok)
+  selftest the card's chips skip the liveries: red (ok)
+  selftest the envelope always writes: red (ok)
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+[run_gates] 2/3 jobs done · running PARKED 120 s
+[run_gates] 2/3 jobs done · running PARKED 150 s
+[run_gates] 2/3 jobs done · running PARKED 180 s
+[run_gates] 2/3 jobs done · running PARKED 210 s
+[run_gates] 2/3 jobs done · running PARKED 240 s
+[run_gates] 2/3 jobs done · running PARKED 270 s
+[run_gates] 2/3 jobs done · running PARKED 300 s
+[run_gates] 2/3 jobs done · running PARKED 330 s
+[run_gates] 2/3 jobs done · running PARKED 360 s
+[run_gates] 2/3 jobs done · running PARKED 390 s
+[run_gates] 2/3 jobs done · running PARKED 420 s
+[run_gates] 2/3 jobs done · running PARKED 450 s
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (b0cb5da36bc4): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 323338 tris under the Cub, 323338 under the metal Cessna; geometry f2b028710f5cb143 / f2b028710f5cb143, atlas d2b0981b81811951 / d2b0981b81811951 (32 s)
+  11 arch:c172: 322314 tris under the Cub, 322314 under the metal Cessna; geometry 7e2bd1fb8234b07d / 7e2bd1fb8234b07d, atlas 0999cb77178e82e5 / 0999cb77178e82e5 (27 s)
+  11b arch:c172: 1 inside-only buckets, 6062 triangles; in the cut 0; silhouette x 10773 / 10773, y 59164 / 59164, z 23233 / 23233; doctored 6062
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+
+──────── summary ────────
+CARDS     PASS     2.2 s
+LIVERYSET PASS    92.7 s
+PARKED    PASS   478.2 s
+total            573.1 s
+wall             478.2 s  (jobs 2)
+
+BATTERY: PASS
+##### step 3, b exit 0 (21:08:06)
