@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:12:12Z)
+# WORKER-3 status (2026-12-15T15:20:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -488,6 +488,8 @@ QUEUE PLACES (WORKER-3, 15:01Z): running a0-181b-2 (ARCHETYPES --jobs=2 on 36bf1
 [15:01Z] * Planes · fleet fixes: cabinfar-1 now runs on 3d0071165 instead of ffdcd9bce. ffdcd9bce had not started. Same commands, build first, a push after each batch, full logs. Place 11 (after rev40-b, A0 Integration's order).
 [15:04Z] * Planes · fleet fixes: cabinfar-1 now runs on e9edfa58d (replaces 3d0071165 and ffdcd9bce; nothing had started). Batch 1 is now allowed up to 80 min; a timeout or kill is NO VERDICT. Same commands, build first, a push after each batch, full logs. Place 11.
 [15:12Z] * A0 Assist: a0-181r is now RWYTREES only. ROUTE and DESTTO were never started here, so nothing ran for them; they are WORKER-1's in a0-181u. It runs right after a0-181b-2 on side b 36bf18521: _rwytrees_check.js shards 0-3/4, each run directly with no timer, shard 0 in one lane and shards 1, 2, 3 in the other. A push follows each finished shard set, and the summary gives the GATE line per shard and every FAIL row in full. Side m c1d0e0def then runs only the shards not PASS on b. As a0-181r starts, it first pushes to claude/ci-results-a0-181b each ARCHETYPES shard's GATE line and FAIL rows in full (archetypes_shards.txt, also appended to summary.txt). ARCHETYPES now (15:0xZ): shards 0 and 1 done, 2 and 3 running. Then a0-182a as planned.
+[15:20Z] * Planes · fleet fixes: cabinfar-1 is withdrawn. It had not started; it is off this queue and nothing was run or pushed.
+QUEUE PLACES (WORKER-3, 15:20Z): running a0-181b-2 / 1 a0-181r / 2 a0-182a / 3 pl-aaauto-1 / 4 pavemin1 / 5 engunits-e0-1 / 6 fwide2 / 7 reds-recount-180-1 / 8 planes-ws332-r1-b3 / 9 planes-ws332-r1-m3 / 10 rev40-b / 11 reds-recount-180-2 / 12 reds-recount-180-3 / 13 reds-recount-180-4 / 14 reds-recount-180-5 / 15 reds-recount-180-6 / 16 reds-recount-180-7
 
 ## Running now
 a0-181b-2
@@ -516,14 +518,13 @@ a0-181b-2
 21. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
 22. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
 23. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
-24. cabinfar-1 - e9edfa58d6d64a7c56f918909a581ab8fa5c57b8 (e9edfa58d), build
-25. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-26. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-27. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-28. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-29. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-30. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-31. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+24. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+25. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+26. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+27. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+28. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+29. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
