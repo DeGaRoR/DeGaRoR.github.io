@@ -154,3 +154,155 @@ wall             881.8 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### branch exit 1 (04:51:02)
+origin/master = c1d0e0def9b15d6478be9ded99686492009dfd5b (HANDOVER: hotfix 180 (bump-ladder-1 + shedscreen-1)); LIVERYSTROKE dropped from the list (not a gate id there)
+##### master: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --only=SKINMAT,SKIN,TAILSKIN,LIVERY,LIVERYREACH,LIVERYFRAME,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,EDBUGS,GARAGEBUGS,HISTORY,SAVE,BENCH,KITHOST,PARKED,CARDS,BETA,PANEL (04:51:16)
+tools/flight_core.js (5192.1 KB), index.html (20843.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 68c2aa9949dd (491 named inputs), 3270 ms
+[run_gates] 0/19 jobs done · running BETA 30 s, PARKED 30 s
+[run_gates] 0/19 jobs done · running BETA 60 s, PARKED 60 s
+[run_gates] 0/19 jobs done · running BETA 90 s, PARKED 90 s
+[run_gates] 0/19 jobs done · running BETA 120 s, PARKED 120 s
+[run_gates] 0/19 jobs done · running BETA 150 s, PARKED 150 s
+[run_gates] 0/19 jobs done · running BETA 180 s, PARKED 180 s
+[run_gates] 0/19 jobs done · running BETA 210 s, PARKED 210 s
+[run_gates] 0/19 jobs done · running BETA 240 s, PARKED 240 s
+[run_gates] 0/19 jobs done · running BETA 270 s, PARKED 270 s
+[run_gates] 0/19 jobs done · running BETA 300 s, PARKED 300 s
+[run_gates] 0/19 jobs done · running BETA 330 s, PARKED 330 s
+[run_gates] 0/19 jobs done · running BETA 360 s, PARKED 360 s
+[run_gates] 0/19 jobs done · running BETA 390 s, PARKED 390 s
+[run_gates] 1/19 jobs done · running PARKED 420 s, TAILSKIN 12 s
+[run_gates] 1/19 jobs done · running PARKED 450 s, TAILSKIN 42 s
+[run_gates] 1/19 jobs done · running PARKED 480 s, TAILSKIN 72 s
+[run_gates] 1/19 jobs done · running PARKED 510 s, TAILSKIN 102 s
+[run_gates] 1/19 jobs done · running PARKED 541 s, TAILSKIN 132 s
+[run_gates] 1/19 jobs done · running PARKED 571 s, TAILSKIN 162 s
+[run_gates] 1/19 jobs done · running PARKED 601 s, TAILSKIN 192 s
+[run_gates] 2/19 jobs done · running PARKED 631 s, BENCH 30 s
+[run_gates] 2/19 jobs done · running PARKED 661 s, BENCH 60 s
+[run_gates] 5/19 jobs done · running GARAGEBUGS 3 s, LIVERYSET 3 s
+[run_gates] 5/19 jobs done · running GARAGEBUGS 33 s, LIVERYSET 33 s
+[run_gates] 5/19 jobs done · running GARAGEBUGS 63 s, LIVERYSET 63 s
+=== SKIN ===
+still airframe: 16 buckets -> 13 meshes (merged 5 into 2), skipped {"moves":2,"lamp":2,"crew":2,"clear":2,"posed":1}
+
+GATE SKIN: PASS
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== TAILSKIN ===
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  MEMBER: 42 cards, 171 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== LIVERYREACH ===
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+[run_gates] 10/19 jobs done · running LIVERYSET 93 s, LIVERY 8 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+[run_gates] 15/19 jobs done · running LIVERYFRAME 12 s, KITHOST 5 s
+[run_gates] 18/19 jobs done · running LIVERYFRAME 42 s
+=== LIVERYFRAME ===
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 63 ok, 0 failed
+GATE LIVERYFRAME: PASS
+=== LIVERYSET ===
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 67 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== GARAGEBUGS ===
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+=== BETA ===
+BETA the beta rows' pictures on disk
+  ok   BETA: every beta row has a baked thumbnail and hero on disk (media/thumbs, media/heroes, its key)  (36 rows)
+  FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-07), 106 list:106 (build 2026-12-07), 107 list:107 (build 2026-12-07), 111 list:111 (build 2026-12-07))
+BETA the beta boot (?beta=1)
+  ok   BETA: the garage booted in beta and the probe ran
+  ok   BETA: the page is the beta (?beta=1 / flydiy.beta)
+  ok   BETA: the mode menu holds only Sandbox and Settings (story, career, garage-only, mission editor hidden)  (["sandbox","settings"])
+  ok   BETA: the plane list (Fleet, New Plane's real planes) is exactly official_planes.json's rows, in its order  (list [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111] / file [1,2,8,9,10,12,25,41,47,50,53,54,61,85,97,6,13,17,18,21,22,23,27,26,57,58,102,103,104,105,106,107,108,109,110,111])
+  ok   BETA: the Fleet displays the authored order  (list:1,list:2,list:8,list:9,list:10,list:12,list:25,list:41,list:47,list:50,list:53,list:54,list:61,list:85,list:97,list:6,list:13,list:17,list:18,list:21,list:22,list:23,list:27,list:26,list:57,list:58,list:102,list:103,list:104,list:105,list:106,list:107,list:108,list:109,list:110,list:111)
+  ok   BETA: Risen is displayed as work in progress
+  ok   BETA: the candidates picker is empty (no planes in progress)  (candidates 0)
+  ok   BETA: New Plane's official pool is empty and New Plane can ask the flag (its pools and authored recreations hidden)  (pool 0, isBeta true)
+  ok   BETA: a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+  ok   BETA: every beta row's thumbnail and hero resolve through PLANE_THUMB on the live paths (the lists' own keys)  (36 rows)
+  ok   BETA: the plaque's Retake picture shoots the stand as the row's picture, read first by the lists (thumb and hero)  ({"key":"design:cub","data":true,"hero":true,"changed":true,"bytes":5327,"note":"picture taken - the lists show it now"})
+BETA the normal page (no flag)
+  ok   BETA: the normal garage booted and the probe ran
+  ok   BETA: the normal page is not the beta
+  ok   BETA: the normal mode menu keeps its other rows  (["career","careerSkip","sandbox","garage","missions","settings"])
+  ok   the full list includes reproductions, originals and WIP  (["reproduction","original","story","wip"])
+  ok   the full list starts with the same official roster and categorizes extra rows as WIP
+  ok   BETA: the normal page offers the candidates and the official pool  (candidates 19, pool 3)
+  ok   BETA (normal): a fresh profile stands the plane list's row 1 itself (its own file, through the list's door)  (opened {"n":1,"file":"builds/cub_2026-09-20_corrected.json"} / row 1 "builds/cub_2026-09-20_corrected.json")
+BETA leaving it (?beta=0, the flag remembered)
+  ok   BETA: the ?beta=0 garage booted and the probe ran
+  ok   BETA: ?beta=0 is the normal game and clears the remembered flag  (beta false, flydiy.beta null)
+  ok   BETA: ...with the player lists and the candidates  (["reproduction","original","story","wip"], candidates 19)
+GATE BETA: FAIL
+(exit code 1)
+=== HISTORY ===
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== KITHOST ===
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 642 ms
+  64/64 checks, 28.8 s
+GATE KITHOST: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  281 checks
+GATE PARKED: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+SKIN      PASS     4.2 s
+CARDS     PASS     2.3 s
+SKINMAT   PASS     3.8 s
+TAILSKIN  PASS   192.4 s
+LIVERYREACH PASS     0.1 s
+LIVERY    PASS    29.4 s
+LIVERYFRAME PASS    58.4 s
+LIVERYSET PASS   110.8 s
+LIVERYTEXT PASS     0.2 s
+LIVERYSTICKERS PASS     4.6 s
+EDBUGS    PASS     3.0 s
+GARAGEBUGS PASS    74.6 s
+BETA      FAIL   408.4 s
+HISTORY   PASS     0.1 s
+SAVE      PASS     1.2 s
+BENCH     PASS    82.1 s
+KITHOST   PASS    28.9 s
+PARKED    PASS   687.8 s
+PANEL     PASS     1.1 s
+total           1693.4 s
+wall             857.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### master exit 1 (05:05:36)
