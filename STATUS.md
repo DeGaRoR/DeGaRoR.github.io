@@ -1,6 +1,6 @@
-2026-12-15T16:30:01Z
-RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master; 2/4 done) + light beside it: pilot-t42-ws333 / boatlab-gates-2 (running), then pilot-w11b, draw-why-1
-QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 draw-why-2 (ALONE; held unless draw-why-1 ends DRAW_WHY_OK) / 5 gaugecull-b6 / 6 gaugecull-b5 batch 2 / 7 cabindraws-5 parts 1+2 / 8 fwide4 (replaces fwide3) / 9 planes-arch2 / 10 engunits-e0-2 / 11 floatkit-2 / 12 planes-ws347-tow / 13 planes-matshare-1 / 14 gaugecull-m5 / 15 cabinfar-5 (ref 146a42a80) / 16 cabindraws-5 part 3 / 17 planes-ws332-r1-b5 / 18 planes-ws332-r1-m5   LIGHT, beside: boatlab-gates-2 / pilot-w11b / draw-why-1
+2026-12-15T16:31:33Z
+RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master; 2/4 done) + light beside it: pilot-w11b (running), then draw-why-1
+QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 draw-why-2 (ALONE; held unless draw-why-1 ends DRAW_WHY_OK) / 5 gaugecull-b6 / 6 gaugecull-b5 batch 2 / 7 cabindraws-5 parts 1+2 / 8 fwide4 (replaces fwide3) / 9 planes-arch2 / 10 engunits-e0-2 / 11 floatkit-2 / 12 planes-ws347-tow / 13 planes-matshare-1 / 14 gaugecull-m5 / 15 cabinfar-5 (ref 146a42a80) / 16 cabindraws-5 part 3 / 17 planes-ws332-r1-b5 / 18 planes-ws332-r1-m5   LIGHT, beside: pilot-w11b (running) / draw-why-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -17,3 +17,5 @@ Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 i
 - boatlab-gates-1: b BOATLAB NO VERDICT (prints 'GATE BOATLAB PASS' without colon, 78 ok 0 failed), PARTS FAIL, BUILT PASS, COMMITHYGIENE PASS; m PARTS FAIL; PARTS FAIL rows identical (1672 vs 1695 both). Pushed.
 - engunits-e1-2 smoke part: smoke exit 0, GATE ENGUNITS: PASS (--no-ab). Pushed as partial; full run queued.
 - ring-census (9a82c2cff): DONE, 7 viewpoints x 3 tolerances, 13 s. Pushed.
+- pilot-t42-ws333: GATE TDLINE: PASS (row E). Pushed.
+- boatlab-gates-2 (291d348ac): BOATLAB, BUILT, COMMITHYGIENE all PASS. Pushed.
