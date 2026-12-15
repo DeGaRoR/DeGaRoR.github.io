@@ -847,14 +847,16 @@ function gpClearWay(nodes, ids, parked, need, pre) {   // pre (G772): the new co
 // probably stop 5-10 meters before, then turn ... It should account for its own half width and a margin to be able to turn
 // within the runway, and not with the wing going farther than the runway end"). THE USABLE END of a strip is the nearer of
 // its end and the first solid thing standing on it (Cabin Lake Meadow: the user's shed covers the strip's last 5.9 m):
-// how far in from end T it lies, looked for over the strip's width in the last 60 m (a third of a short strip). `solid`
+// how far in from end T it lies, looked for in the last 60 m (a third of a short strip) over THE MIDDLE HALF OF ITS WIDTH:
+// what touches the edge does not end a strip (Jumbo Mine: the clinic's wall, 48.5 m in; w1 and w13: small props
+// 4-16 m in) - keeping the wing off it is the lane's business, as before. `solid`
 // is the distance to the nearest solid thing, 0 on a footprint (43_pilot solidAt; GATE TAXICLEAR's index)
 const GP_TURN_M = 7, GP_TURN_M_SHORT = 5;   // the margin past the swept wing: the user's 5-10 m, its low end under 300 m
 function stripEndIn(R, T, solid) {
   if (typeof solid !== 'function') return 0;
   const E = T === 0 ? R.end0 : R.end1, sg = T === 0 ? 1 : -1, L = Math.hypot(R.end1.x - R.end0.x, R.end1.z - R.end0.z);
   for (let s = Math.min(60, L / 3); s >= 0; s -= 0.5)
-    for (let v = -R.half; v <= R.half + 1e-9; v += Math.min(1, R.half))
+    for (let v = -0.5 * R.half; v <= 0.5 * R.half + 1e-9; v += Math.min(1, 0.5 * R.half))
       if (solid(E.x + R.dx * sg * s + R.nx * v, E.z + R.dz * sg * s + R.nz * v) < 0.25) return s + 0.25;
   return 0;
 }
