@@ -128,6 +128,10 @@ const SIM_LINK = (() => {
       premEdits: 0, prewarmed: false, worldMs: null, legs: 0, diverged: false,
     };
     let host = null, dead = null;          // the worker's handle; why there is none
+    // SIMW-LOG (PERF-LEAD 15 Dec, A0's ask): WHO FLIES, SAID IN THE FLIGHT LOG. The user's 1660 flew a whole evening on the page's own solver (28-85 ms a
+    // frame) and the log held no word of why; the flight event's `simw` is written before the worker can be live. One 'simw' event when the worker takes
+    // a flight and one when it does not or is dropped, with the reason. Never throws, nothing a frame
+    const tell = d => { try { const R = W.FLIGHT_REC; if (R && R.event) R.event('simw', null, d); } catch (e) {} };
     let worldSent = false;                 // the worker's world is made (kept across flights)
     let flight = null;                     // { ap, sim, def, epoch, view, ready, live, ... }
     let initTok = 0;                       // WS-161: each init's token, echoed in its ready (onReady takes only its flight's)
@@ -314,8 +318,9 @@ const SIM_LINK = (() => {
       for (const r of placeWait.values()) r(null);   // G1096: a placement the worker will not answer for this flight
       placeWait.clear();
       if (!flight) return;
+      const wasLive = !!flight.live;
       detach();
-      if (why) { flight.inline = why; st.reason = why; st.inline++; lastSim = null; }   // (the page's sim flies it: the worker's is not that one any more)
+      if (why) { tell({ flown: 'page', reason: String(why).slice(0, 300), wasLive, n: st.flights }); flight.inline = why; st.reason = why; st.inline++; lastSim = null; }   // (the page's sim flies it: the worker's is not that one any more)
       if (host && running) { post({ cmd: 'pause' }); running = false; }
       st.phase = flight.inline ? 'inline' : 'idle';
     }
@@ -325,7 +330,7 @@ const SIM_LINK = (() => {
                  inline: null, frames: 0, wv0: 0, sent: { started: null, manual: null, over: false }, lastStep: 0, shown: 0 };
       st.flights++; st.placeOk = null; st.placeDiff = null; st.reason = null; st.stepsPosted = 0; st.lastStep = 0;
       const why = eligible(S) || (start() ? null : dead);
-      if (why) { flight.inline = why; st.reason = why; st.inline++; st.phase = 'inline'; lastSim = null; return; }
+      if (why) { tell({ flown: 'page', reason: String(why).slice(0, 300), wasLive: false, n: st.flights }); flight.inline = why; st.reason = why; st.inline++; st.phase = 'inline'; lastSim = null; return; }
       const ls = S.lastStart;
       // G820 (C1c): the skip to line-up (placeLinedUp - from the button, or the 'lined up' start) is the host's too:
       // the stand the taxi would start from, the pose asked of a pilot planning from it
@@ -495,7 +500,7 @@ const SIM_LINK = (() => {
       def('ctl', { writable: true, value: ctlP });
       patch.set = null; patch.eng = [];
       F.live = true; F.shown = F.lastStep = 0; st.diverged = false; st.crashed = false; st.dmg = null;
-      st.phase = 'live';
+      st.phase = 'live'; tell({ flown: 'worker', n: st.flights });
       // step 0: the page's levers as they stand (the cockpit wrote under the hold), then who is flying
       const set = {};
       for (const k of Object.keys(realCtl)) set[k] = k === 'eng' ? copyEng(realCtl.eng) : realCtl[k];
