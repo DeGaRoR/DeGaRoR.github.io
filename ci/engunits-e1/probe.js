@@ -1,4 +1,0 @@
-var out=[],sh=window.CAGE_COWL_SHELLS||[],T=window.THREE;
-sh.forEach(function(c){c.updateWorldMatrix(true,true);var b=new T.Box3().setFromObject(c);out.push({min:b.min.toArray().map(function(v){return +v.toFixed(3)}),max:b.max.toArray().map(function(v){return +v.toFixed(3)}),scale:c.scale.toArray().map(function(v){return +v.toFixed(3)}),n:c.children.length})});
-var joins=[];window.__scene&&window.__scene.traverse(function(o){if(o.userData&&o.userData.nacJoin){o.updateWorldMatrix(true,false);var b=new T.Box3().setFromObject(o);joins.push({min:b.min.toArray().map(function(v){return +v.toFixed(3)}),max:b.max.toArray().map(function(v){return +v.toFixed(3)})})}});
-return {joins:joins,rows:{l1:window.CAGE_UI&&CAGE_UI.P.cw_cowlLen,l2:window.CAGE_UI&&CAGE_UI.P.eu2_cw_cowlLen},shells:out,cool:window.CAGE_COOL_OPEN,lost:window.CAGE_ENG_LOST};

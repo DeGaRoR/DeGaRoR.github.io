@@ -1,3 +1,0 @@
-580 checks
-GATE GAMEPREM: PASS
-exit 0

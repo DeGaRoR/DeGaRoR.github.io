@@ -1,3 +1,8 @@
+################ full ################
+start 2026-12-15T16:37:44Z
+cmd: bash ci/engunits-e1/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-e1-2
+
+
 ################ smoke ################
 start 2026-12-15T16:16:37Z
 cmd: bash ci/engunits-e1/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-e1-2 smoke

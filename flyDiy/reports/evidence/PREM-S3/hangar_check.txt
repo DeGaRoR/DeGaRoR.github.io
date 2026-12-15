@@ -1,3 +1,0 @@
-749 checks
-GATE HANGAR: PASS
-exit 0

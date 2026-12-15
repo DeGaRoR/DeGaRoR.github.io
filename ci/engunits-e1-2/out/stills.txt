@@ -1,0 +1,6 @@
+ui_own exit 0
+stills_own exit 6
+stills_shared exit 6
+stills_tandemJoined exit 6
+stills_tandemOwn exit 6
+stills_tandem exit 6
