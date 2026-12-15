@@ -1,6 +1,6 @@
-2026-12-15T16:57:25Z
-RUNNING: townppl1 since 16:57Z (build, 6 batches) + light beside it: floatkit-3 step 2 (running), then pilot-land1way, pilot-ts2
-QUEUE PLACES: HEAVY: 1 townppl1 (running) / 2 draw-why-2 (ALONE) / 3 gaugecull-b6 / 4 gaugecull-b5 batch 2 / 5 cabindraws-5 parts 1+2 (ref fd76874b0) / 6 fwide4 / 7 planes-arch2 / 8 engunits-e0-2 / 9 floatkit-2 / 10 gaugecull-m5 / 11 cabinfar-5 (ref fd76874b0) / 12 cabindraws-5 part 3 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT, beside: floatkit-3 step 2 (running) / pilot-land1way / pilot-ts2
+2026-12-15T17:03:30Z
+RUNNING: townppl1 since 16:57Z (batch 2 of 6); light lane empty
+QUEUE PLACES: HEAVY: 1 townppl1 (running) / 2 draw-why-2 (ALONE) / 3 gaugecull-b6 / 4 gaugecull-b5 batch 2 / 5 cabindraws-5 parts 1+2 (ref fd76874b0) / 6 fwide4 / 7 planes-arch2 / 8 engunits-e0-2 / 9 floatkit-2 / 10 gaugecull-m5 / 11 cabinfar-5 (ref fd76874b0) / 12 cabindraws-5 part 3 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -24,3 +24,6 @@ Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 i
 - a0-181v: ARCHETYPES FAIL on master, the same 4 rows as a0-181b (all four fail on master too). Pushed.
 - draw-why-1: DRAW_WHY_OK, 22 min, box peak 11.2 GiB. Pushed. draw-why-2 released.
 - engunits-e1-2: smoke exit 0, GATE ENGUNITS: PASS (--no-ab); stills: ui exit 0, 6 still runs exit 6 (15 views 'cut off at the edge', *_FAIL.png pushed). Pushed.
+- floatkit-3: STARTER PASS, FLOATKIT FAIL (threw: unresolved engPreset continental O-200); flights_1 DONE (3 rows). Pushed. (fk3 tree kept for floatkit-2 b side)
+- pilot-land1way: exit 0, 160-line table. Pushed.
+- pilot-ts2: exit 0, 106 lines. Pushed.
