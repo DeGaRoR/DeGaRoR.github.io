@@ -1,0 +1,10 @@
+job: garage-hwstep-flight-2
+ref: claude/ci/hwstep-flight
+sha: 0d741c68e2bda7f7cdc181aea86b7b83caf25a66
+start: 2026-12-15T04:21:26Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/garage.sh garage-hwstep-flight-2 HWCOV,GFX,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE 9b0a1e2f185d27ac77d26d8bd70e40a01423d110
+exit: 0
+end: 2026-12-15T04:21:56Z
+out: claude/ci-results-garage-hwstep-flight-2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
