@@ -168,13 +168,19 @@ function loadPanel() {
     // the chooser's two bakes, in a process of their own: the bake reads every drawing layer's rows (the engines' list), this
     // gate's panel holds the float layer's alone, and a layer loads once per process
     const child = require('child_process').spawnSync(process.execPath, ['-e', `
-      const D = require('./_bake_joined.js').loadPanel().D, NP = require('./_new_plane.js');
+      const L = require('./_bake_joined.js').loadPanel(), D = L.D, NP = require('./_new_plane.js');
       const cub = NP.fromArchetype(D.ARCHETYPES.find(a => a.key === 'cub'));
       const fl = NP.bake(NP.complete(Object.assign(NP.complete(cub).choices, { gear: 'floats' })).choices), land = NP.bake(NP.complete(cub).choices);
-      process.stdout.write('@@' + JSON.stringify({ b: { spec: fl.spec }, land: { spec: land.spec } }) + '@@');`], { cwd: T, encoding: 'utf8', maxBuffer: 1 << 26 });
+      const EP = L.W.ENG_PAGE, engines = EP && EP.presetNames ? EP.presetNames() : [];
+      process.stdout.write('@@' + JSON.stringify({ engines, cubEng: D.designPresetIndex('continental O-200'), b: { spec: fl.spec }, land: { spec: land.spec } }) + '@@');`], { cwd: T, encoding: 'utf8', maxBuffer: 1 << 26 });
     const said = /@@([\s\S]*)@@/.exec(child.stdout || '');
     if (!said) throw new Error("the chooser's bake said nothing: " + String(child.stderr || child.error || '').slice(0, 600));
-    const { b, land } = JSON.parse(said[1]);
+    const { b, land, engines, cubEng } = JSON.parse(said[1]);
+    ok(engines.length > 10 && cubEng >= 0 && engines[cubEng] === 'continental O-200', "the bake reads the engine panel's list (" + engines.length + " engines, the Cub's O-200 is no. " + cubEng + ')');
+    {
+      const src = fs.readFileSync(path.join(T, 'build.js'), 'utf8'), at = n => src.indexOf("'" + n + "'");
+      ok(at('_eng_page.js') > 0 && at('_eng_page.js') < at('_cage_eng.js') && at('_cage_eng.js') < at('_cage_float.js'), 'the page loads the engine list before the float kit (build.js)');
+    }
     ok(NP.FIT.propWater === CORE.GEN_AIDS.propWater, "the new aeroplane's fit reads the same clearance");
     const waterOf = s => { const d = CORE.buildGen(CORE.genMigrateSpec(clone(s))), A = CORE.genDesignAids(d, null, {}); return { w: Math.min(...A.prop.map(p => p.water)), d, A }; };
     // the chooser's Cub on floats, as new_plane.js generate() bears it: the bake, the birth load, the stance fit
@@ -203,7 +209,10 @@ function loadPanel() {
     const LB = require(path.join(T, '_load_build.js'));
     for (const f of ['builds/pa18_floats_2026-10-23.json', 'builds/client_cub_floats_2026-11-13.json', 'bugReports/cessnaFloatsWOrks.json', 'builds/candidates/Twin_busher_floats_4b.json', 'builds/candidates/pc6_floats_2026-11-13.json']) {
       const j = JSON.parse(fs.readFileSync(path.join(FLY, f), 'utf8')), a = j.spec || j, o = LB.gameSpecFull(j).spec;
-      const pick = x => JSON.stringify([x.prop && x.prop.D, x.prop && x.prop.pitch, x.prop && x.prop.blades, x.cage && x.cage.fltDrop, x.cage && x.cage.fltKit || 0, x.cage && x.cage.cw_propD]);
+      // (the propeller's size is the DRAWN one, the file's cage row: the load door's join writes it over the section's number. The
+      // PC-6 was saved with 2.70 m in its section and 2.54 m drawn; it opens at 2.54 on master and here - 15 Dec, full specs compared)
+      const D = a.cage && a.cage.cw_propD > 0 ? a.cage.cw_propD : a.prop.D;
+      const pick = x => JSON.stringify([x === a ? D : x.prop && x.prop.D, x.prop && x.prop.pitch, x.prop && x.prop.blades, x.cage && x.cage.fltDrop, x.cage && x.cage.fltKit || 0, x.cage && x.cage.cw_propD]);
       ok(pick(a) === pick(o), path.basename(f) + ' opened: ' + pick(o) + (pick(a) === pick(o) ? '' : ' (saved ' + pick(a) + ')'));
     }
   }
