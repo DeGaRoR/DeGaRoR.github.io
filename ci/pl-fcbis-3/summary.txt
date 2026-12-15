@@ -29,7 +29,17 @@ GATE FRAMECOST: FAIL (24)
   cessna  taxi tris.main                 22016098   (baseline 22040785)
 
 == ref 3: 35400e5c6 (density-1: GATE COVER 18 reads the live tally after each planting (a replant dro)
-  (not run yet)
+GATE FRAMECOST: FAIL (18)
+  cub     firstFrame draws.total             4180   (baseline 4098, RED)
+  cub     landing draws.total               12540   (baseline 12304, RED)
+  cub     landing bytes.bufferData              0   (baseline 83912, down)
+  cub     landing gl.calls                  61645   (baseline 61478)
+  cub     taxi tris.main                 21686591   (baseline 21913010, down)
+  cessna  firstFrame draws.total             4840   (baseline 4726, RED)
+  cessna  landing draws.total               14520   (baseline 14178, RED)
+  cessna  landing bytes.bufferData   NO SUCH ROW
+  cessna  landing gl.calls                  70351   (baseline 69641, RED)
+  cessna  taxi tris.main                 21811436   (baseline 22040785, down)
 
 == ref 4: 83652d1d2 (COVER-SLIDERS: one density slider per cover kind + the cover distance (the user )
   (not run yet)
