@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 14:00Z
+# WORKER-2 status, 2026-12-15 14:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -150,6 +150,8 @@ QUEUE PLACES (13:17Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-
 a0-181c side b DONE 13:49Z (pushed): FLIGHTSCRIPT PASS; PILOTMATRIX FAIL (6 regressed: cub HOME x2 verdict true->warn; x4 verdict warn->false, swing 15->25.1; calm:hamfist verdict true->warn, sink 0.82->2.04, swing 2.6->8.2); TAXICLEAR, ROUTE, OPENORDER, RWYTREES all NO VERDICT (cut) by run_gates' 1800 s timeout (OPENORDER: 33 planes reached, no FAIL row, 1 error each on Chinook, STOL Cub, pusherLight). Side m running since ~13:50, likely ~16:30.
 WITHDRAWN 14:00Z planes-ws347-m (* Planes: other master-180 runs cover it); not running, nothing pushed, no branch.
 QUEUE PLACES (14:00Z): 1 a0-181c (side m running) / 2 a0-182b / 3 pl-cenf-1 / 4 pl-fcbis-4 / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 reds-29b-taxiclear / 8 reds-29b-taxiclear-master / 9 deform-ws189-browser / 10 deform-ws189-browser-master / 11 pilot-t42d-b2 / 12 pilot-t42d-m2
+REORDER 14:07Z (A0 Integration) and WITHDRAWN pilot-t42d-b2 / -m2 (* Pilot: moved to WORKER-1; never started here).
+QUEUE PLACES (14:07Z): 1 a0-181c (side m running) / 2 a0-182b / 3 pl-cenf-1 / 4 pl-fcbis-4 / 5 reds-29b-taxiclear-master / 6 reds-29b-taxiclear / 7 reds-28c-uismoke / 8 reds-28c-uismoke-master / 9 deform-ws189-browser / 10 deform-ws189-browser-master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -158,19 +160,22 @@ QUEUE PLACES (14:00Z): 1 a0-181c (side m running) / 2 a0-182b / 3 pl-cenf-1 / 4 
 | 2 | garage-light-slots-3 | a0765c6bf |
 | 3 | pl-cenf-1 |  |
 | 4 | pl-fcbis-4 |  |
-| 5 | reds-28c-uismoke | 68e5ab5c6 |
-| 6 | reds-28c-uismoke-master | c1d0e0def |
-| 7 | reds-29b-taxiclear | b0ede3277 |
-| 8 | reds-29b-taxiclear-master | c1d0e0def |
-| 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | pilot-t42d-b2 | c81cd7015 |
-| 12 | pilot-t42d-m2 | c1d0e0def |
-| 13 | garage-light-slots-4 | fa3df0bd8 |
+| 5 | reds-29b-taxiclear-master | c1d0e0def |
+| 6 | reds-28c-uismoke | 68e5ab5c6 |
+| 7 | reds-28c-uismoke-master | c1d0e0def |
+| 8 | reds-29b-taxiclear | b0ede3277 |
+| 9 | reds-29b-taxiclear-master | c1d0e0def |
+| 10 | deform-ws189-browser | a7d44154d |
+| 11 | deform-ws189-browser-master | c1d0e0def |
+| 12 | pilot-t42d-b2 | c81cd7015 |
+| 13 | pilot-t42d-m2 | c1d0e0def |
+| 14 | garage-light-slots-4 | fa3df0bd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pilot-t42d-m2 14:05:15 |  | dropped |  |
+| pilot-t42d-b2 14:05:15 |  | dropped |  |
 | planes-ws347-m 14:00:57 |  | dropped |  |
 | garage-light-slots-4 13:35:03 |  | dropped |  |
 | garage-light-slots-3 11:44:42 |  | dropped |  |
