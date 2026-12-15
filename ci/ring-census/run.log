@@ -1,0 +1,145 @@
+header side 39195 patch 32 maxDepth 13 x0 -13824 z0 -29591 tris/patch 2304
+nodes 8781 leaves 6586 by depth {"4":103,"5":207,"6":821,"7":2577,"8":2349,"9":501,"10":28} all leaves 15.17 M
+aerodromes w2 598,-129 | xw_rough 634,-167 | HOME -301,221 | w3 -811,-2396 | SEA 360,-3660 | mk_sea -3980,-9420 | mn_strip 7249,-15429 | nv_strip 10030,-11660 | tw_ski 266,-7728 | w5 3055,-2837 | w6 -4180,-22110 | w7 -3553,-23721 | w4 -1403,-17698 | w8 4361,-16250 | w1 2645,-16039 | cb_sea 1890,-17803 | mt_strip 9317,-5961 | w9 4043,-20553 | w10 6584,-18675 | w11 194,-15933 | w12 -3867,-15814 | w13 3275,-6174 | w14 -4923,-13413 | w15 781,-9000 | w16 -617,-17238 | w17 10830,-5725 | w18 8102,149 | w19 6325,-6162 | w20 -8390,-19056 | w21 -8406,-19013 | w22 3778,-7838 | w23 -1601,-8018
+
+== HOME stand eye -301,34,221
+ tol 6: built 1.18 M (510 patches) | drawn mean 0.95 max 1.08 | in view 0.27 | in view, not behind hills 0.11 | hidden by hills, all round 0.67 | all-sea 0.23 | no rim rule 0.54 | true error 0.93 | both 0.20 | skirts 0.13
+   drawn, today: 4x4 cells 0.95 M (max 1.08) in 6.9 draws (max 12 of 16) | 8x8 0.46 M (max 0.82) in 14.7 draws (max 29 of 49) | 16x16 0.34 M (max 0.71) in 29.5 draws (max 63 of 112)
+   drawn, no rim: 4x4 cells 0.35 M (max 0.48) in 6.9 draws (max 12 of 16) | 8x8 0.18 M (max 0.39) in 14.7 draws (max 29 of 49) | 16x16 0.15 M (max 0.36) in 28.8 draws (max 63 of 109)
+   drawn, true error: 4x4 cells 0.81 M (max 0.87) in 6.9 draws (max 12 of 16) | 8x8 0.39 M (max 0.62) in 13.3 draws (max 26 of 43) | 16x16 0.28 M (max 0.52) in 21.9 draws (max 48 of 79)
+   drawn, both: 4x4 cells 0.13 M (max 0.19) in 6.9 draws (max 12 of 16) | 8x8 0.07 M (max 0.15) in 12.6 draws (max 26 of 40) | 16x16 0.06 M (max 0.14) in 18.9 draws (max 48 of 67)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.68 / 0.33 / 0.15 / 0.01  depth {"2":5,"3":21,"4":53,"5":84,"6":78,"7":140,"8":109,"9":20}
+ tol 2: built 2.51 M (1089 patches) | drawn mean 1.70 max 2.40 | in view 0.55 | in view, not behind hills 0.17 | hidden by hills, all round 1.76 | all-sea 0.35 | no rim rule 2.15 | true error 1.49 | both 1.01 | skirts 0.28
+   drawn, today: 4x4 cells 1.70 M (max 2.40) in 6.9 draws (max 12 of 16) | 8x8 0.86 M (max 1.95) in 14.7 draws (max 29 of 49) | 16x16 0.68 M (max 1.85) in 34.3 draws (max 81 of 133)
+   drawn, no rim: 4x4 cells 1.35 M (max 2.05) in 6.9 draws (max 12 of 16) | 8x8 0.70 M (max 1.73) in 14.7 draws (max 29 of 49) | 16x16 0.57 M (max 1.63) in 34.3 draws (max 81 of 133)
+   drawn, true error: 4x4 cells 1.14 M (max 1.40) in 6.9 draws (max 12 of 16) | 8x8 0.56 M (max 1.09) in 14.7 draws (max 29 of 49) | 16x16 0.43 M (max 0.99) in 30.8 draws (max 69 of 118)
+   drawn, both: 4x4 cells 0.68 M (max 0.94) in 6.9 draws (max 12 of 16) | 8x8 0.35 M (max 0.77) in 14.7 draws (max 29 of 49) | 16x16 0.28 M (max 0.71) in 30.8 draws (max 69 of 118)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.73 / 0.96 / 0.78 / 0.04  depth {"2":5,"3":14,"4":37,"5":188,"6":316,"7":320,"8":189,"9":20}
+ tol 1: built 4.17 M (1812 patches) | drawn mean 2.53 max 4.03 | in view 0.90 | in view, not behind hills 0.19 | hidden by hills, all round 3.32 | all-sea 0.52 | no rim rule 3.95 | true error 3.00 | both 2.76 | skirts 0.46
+   drawn, today: 4x4 cells 2.53 M (max 4.03) in 6.9 draws (max 12 of 16) | 8x8 1.36 M (max 3.41) in 14.7 draws (max 29 of 49) | 16x16 1.10 M (max 3.25) in 35.0 draws (max 81 of 136)
+   drawn, no rim: 4x4 cells 2.31 M (max 3.80) in 6.9 draws (max 12 of 16) | 8x8 1.26 M (max 3.25) in 14.7 draws (max 29 of 49) | 16x16 1.03 M (max 3.09) in 35.0 draws (max 81 of 136)
+   drawn, true error: 4x4 cells 2.05 M (max 2.87) in 6.9 draws (max 12 of 16) | 8x8 1.03 M (max 2.40) in 14.7 draws (max 29 of 49) | 16x16 0.82 M (max 2.30) in 32.9 draws (max 78 of 127)
+   drawn, both: 4x4 cells 1.82 M (max 2.64) in 6.9 draws (max 12 of 16) | 8x8 0.93 M (max 2.24) in 14.7 draws (max 29 of 49) | 16x16 0.75 M (max 2.14) in 32.9 draws (max 78 of 127)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.76 / 1.57 / 1.71 / 0.13  depth {"2":5,"3":13,"4":35,"5":130,"6":557,"7":613,"8":399,"9":60}
+
+== HOME taxi eye 299,33,221
+ tol 6: built 1.18 M (513 patches) | drawn mean 0.95 max 1.09 | in view 0.27 | in view, not behind hills 0.12 | hidden by hills, all round 0.64 | all-sea 0.23 | no rim rule 0.56 | true error 0.93 | both 0.21 | skirts 0.13
+   drawn, today: 4x4 cells 0.95 M (max 1.09) in 6.9 draws (max 12 of 16) | 8x8 0.51 M (max 0.84) in 14.9 draws (max 28 of 49) | 16x16 0.34 M (max 0.68) in 29.6 draws (max 63 of 112)
+   drawn, no rim: 4x4 cells 0.36 M (max 0.50) in 6.9 draws (max 12 of 16) | 8x8 0.20 M (max 0.44) in 14.9 draws (max 28 of 49) | 16x16 0.15 M (max 0.36) in 28.9 draws (max 63 of 109)
+   drawn, true error: 4x4 cells 0.81 M (max 0.87) in 6.9 draws (max 12 of 16) | 8x8 0.43 M (max 0.63) in 13.5 draws (max 27 of 43) | 16x16 0.28 M (max 0.51) in 22.0 draws (max 47 of 79)
+   drawn, both: 4x4 cells 0.13 M (max 0.19) in 6.9 draws (max 12 of 16) | 8x8 0.08 M (max 0.17) in 12.8 draws (max 27 of 40) | 16x16 0.06 M (max 0.15) in 19.2 draws (max 47 of 67)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.73 / 0.29 / 0.15 / 0.01  depth {"2":5,"3":21,"4":53,"5":83,"6":82,"7":140,"8":109,"9":20}
+ tol 2: built 2.54 M (1104 patches) | drawn mean 1.70 max 2.42 | in view 0.56 | in view, not behind hills 0.18 | hidden by hills, all round 1.75 | all-sea 0.36 | no rim rule 2.18 | true error 1.53 | both 1.06 | skirts 0.28
+   drawn, today: 4x4 cells 1.70 M (max 2.42) in 6.9 draws (max 12 of 16) | 8x8 0.93 M (max 2.08) in 14.9 draws (max 28 of 49) | 16x16 0.68 M (max 1.72) in 34.2 draws (max 81 of 133)
+   drawn, no rim: 4x4 cells 1.35 M (max 2.07) in 6.9 draws (max 12 of 16) | 8x8 0.75 M (max 1.84) in 14.9 draws (max 28 of 49) | 16x16 0.57 M (max 1.55) in 34.2 draws (max 81 of 133)
+   drawn, true error: 4x4 cells 1.17 M (max 1.44) in 6.9 draws (max 12 of 16) | 8x8 0.62 M (max 1.18) in 14.9 draws (max 28 of 49) | 16x16 0.43 M (max 0.98) in 30.8 draws (max 69 of 118)
+   drawn, both: 4x4 cells 0.72 M (max 0.98) in 6.9 draws (max 12 of 16) | 8x8 0.39 M (max 0.87) in 14.9 draws (max 28 of 49) | 16x16 0.29 M (max 0.74) in 30.8 draws (max 69 of 118)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.78 / 0.97 / 0.74 / 0.05  depth {"2":5,"3":14,"4":37,"5":185,"6":328,"7":318,"8":197,"9":20}
+ tol 1: built 4.23 M (1836 patches) | drawn mean 2.52 max 4.08 | in view 0.91 | in view, not behind hills 0.20 | hidden by hills, all round 3.33 | all-sea 0.52 | no rim rule 4.03 | true error 3.04 | both 2.82 | skirts 0.47
+   drawn, today: 4x4 cells 2.52 M (max 4.08) in 6.9 draws (max 12 of 16) | 8x8 1.43 M (max 3.58) in 14.9 draws (max 28 of 49) | 16x16 1.10 M (max 3.05) in 34.9 draws (max 81 of 136)
+   drawn, no rim: 4x4 cells 2.32 M (max 3.88) in 6.9 draws (max 12 of 16) | 8x8 1.33 M (max 3.43) in 14.9 draws (max 28 of 49) | 16x16 1.04 M (max 2.95) in 34.9 draws (max 81 of 136)
+   drawn, true error: 4x4 cells 2.05 M (max 2.91) in 6.9 draws (max 12 of 16) | 8x8 1.10 M (max 2.57) in 14.9 draws (max 28 of 49) | 16x16 0.82 M (max 2.15) in 32.9 draws (max 78 of 127)
+   drawn, both: 4x4 cells 1.84 M (max 2.70) in 6.9 draws (max 12 of 16) | 8x8 1.00 M (max 2.42) in 14.9 draws (max 28 of 49) | 16x16 0.76 M (max 2.05) in 32.9 draws (max 78 of 127)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.85 / 1.58 / 1.67 / 0.14  depth {"2":5,"3":13,"4":35,"5":126,"6":573,"7":612,"8":400,"9":72}
+
+== tw_ski eye 266,703,-7728
+ tol 6: built 1.90 M (825 patches) | drawn mean 1.39 max 1.66 | in view 0.44 | in view, not behind hills 0.24 | hidden by hills, all round 0.89 | all-sea 0.27 | no rim rule 1.22 | true error 1.40 | both 0.64 | skirts 0.21
+   drawn, today: 4x4 cells 1.39 M (max 1.66) in 6.6 draws (max 9 of 16) | 8x8 0.97 M (max 1.32) in 16.2 draws (max 19 of 49) | 16x16 0.71 M (max 1.12) in 35.4 draws (max 48 of 124)
+   drawn, no rim: 4x4 cells 0.90 M (max 1.05) in 6.6 draws (max 9 of 16) | 8x8 0.74 M (max 0.92) in 16.2 draws (max 19 of 49) | 16x16 0.53 M (max 0.71) in 33.9 draws (max 48 of 118)
+   drawn, true error: 4x4 cells 1.07 M (max 1.28) in 6.6 draws (max 9 of 16) | 8x8 0.72 M (max 1.17) in 15.4 draws (max 19 of 46) | 16x16 0.54 M (max 1.06) in 29.1 draws (max 38 of 97)
+   drawn, both: 4x4 cells 0.52 M (max 0.59) in 6.6 draws (max 9 of 16) | 8x8 0.46 M (max 0.54) in 14.1 draws (max 19 of 40) | 16x16 0.33 M (max 0.47) in 24.9 draws (max 38 of 79)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.44 / 0.47 / 0.72 / 0.26 / 0.00  depth {"2":5,"3":17,"4":48,"5":133,"6":187,"7":251,"8":160,"9":24}
+ tol 2: built 3.97 M (1725 patches) | drawn mean 2.67 max 3.26 | in view 0.88 | in view, not behind hills 0.40 | hidden by hills, all round 2.22 | all-sea 0.46 | no rim rule 3.52 | true error 2.92 | both 2.32 | skirts 0.44
+   drawn, today: 4x4 cells 2.67 M (max 3.26) in 6.6 draws (max 9 of 16) | 8x8 1.97 M (max 2.40) in 16.2 draws (max 19 of 49) | 16x16 1.43 M (max 1.88) in 37.3 draws (max 54 of 133)
+   drawn, no rim: 4x4 cells 2.34 M (max 2.84) in 6.6 draws (max 9 of 16) | 8x8 1.82 M (max 2.40) in 16.2 draws (max 19 of 49) | 16x16 1.30 M (max 1.84) in 37.3 draws (max 54 of 133)
+   drawn, true error: 4x4 cells 2.14 M (max 2.56) in 6.6 draws (max 9 of 16) | 8x8 1.60 M (max 1.79) in 16.2 draws (max 19 of 49) | 16x16 1.15 M (max 1.56) in 36.0 draws (max 51 of 127)
+   drawn, both: 4x4 cells 1.73 M (max 2.03) in 6.6 draws (max 9 of 16) | 8x8 1.40 M (max 1.74) in 16.2 draws (max 19 of 49) | 16x16 0.99 M (max 1.35) in 34.5 draws (max 51 of 121)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.79 / 0.87 / 1.70 / 0.62 / 0.00  depth {"2":5,"3":14,"4":32,"5":150,"6":465,"7":601,"8":378,"9":80}
+ tol 1: built 6.12 M (2658 patches) | drawn mean 3.92 max 4.84 | in view 1.33 | in view, not behind hills 0.52 | hidden by hills, all round 3.76 | all-sea 0.65 | no rim rule 5.82 | true error 5.34 | both 4.97 | skirts 0.68
+   drawn, today: 4x4 cells 3.92 M (max 4.84) in 6.6 draws (max 9 of 16) | 8x8 2.89 M (max 3.81) in 16.2 draws (max 19 of 49) | 16x16 2.08 M (max 2.91) in 38.0 draws (max 54 of 136)
+   drawn, no rim: 4x4 cells 3.71 M (max 4.64) in 6.6 draws (max 9 of 16) | 8x8 2.79 M (max 3.81) in 16.2 draws (max 19 of 49) | 16x16 2.00 M (max 2.91) in 38.0 draws (max 54 of 136)
+   drawn, true error: 4x4 cells 3.59 M (max 4.48) in 6.6 draws (max 9 of 16) | 8x8 2.66 M (max 3.45) in 16.2 draws (max 19 of 49) | 16x16 1.89 M (max 2.60) in 37.3 draws (max 54 of 133)
+   drawn, both: 4x4 cells 3.36 M (max 4.15) in 6.6 draws (max 9 of 16) | 8x8 2.55 M (max 3.45) in 16.2 draws (max 19 of 49) | 16x16 1.79 M (max 2.57) in 37.3 draws (max 54 of 133)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.92 / 1.40 / 2.65 / 1.15 / 0.00  depth {"2":5,"3":13,"4":35,"5":86,"6":603,"7":1047,"8":722,"9":143,"10":4}
+
+== HOME 300 m eye -301,331,221
+ tol 6: built 1.18 M (510 patches) | drawn mean 0.95 max 1.08 | in view 0.27 | in view, not behind hills 0.23 | hidden by hills, all round 0.15 | all-sea 0.23 | no rim rule 0.54 | true error 0.93 | both 0.20 | skirts 0.13
+   drawn, today: 4x4 cells 0.95 M (max 1.08) in 6.9 draws (max 12 of 16) | 8x8 0.46 M (max 0.82) in 14.7 draws (max 29 of 49) | 16x16 0.34 M (max 0.71) in 29.5 draws (max 63 of 112)
+   drawn, no rim: 4x4 cells 0.35 M (max 0.48) in 6.9 draws (max 12 of 16) | 8x8 0.18 M (max 0.39) in 14.7 draws (max 29 of 49) | 16x16 0.15 M (max 0.36) in 28.8 draws (max 63 of 109)
+   drawn, true error: 4x4 cells 0.81 M (max 0.87) in 6.9 draws (max 12 of 16) | 8x8 0.39 M (max 0.62) in 13.3 draws (max 26 of 43) | 16x16 0.28 M (max 0.52) in 21.9 draws (max 48 of 79)
+   drawn, both: 4x4 cells 0.13 M (max 0.19) in 6.9 draws (max 12 of 16) | 8x8 0.07 M (max 0.15) in 12.6 draws (max 26 of 40) | 16x16 0.06 M (max 0.14) in 18.9 draws (max 48 of 67)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.68 / 0.33 / 0.15 / 0.01  depth {"2":5,"3":21,"4":53,"5":84,"6":78,"7":140,"8":109,"9":20}
+ tol 2: built 2.51 M (1089 patches) | drawn mean 1.70 max 2.40 | in view 0.55 | in view, not behind hills 0.36 | hidden by hills, all round 0.88 | all-sea 0.35 | no rim rule 2.15 | true error 1.49 | both 1.01 | skirts 0.28
+   drawn, today: 4x4 cells 1.70 M (max 2.40) in 6.9 draws (max 12 of 16) | 8x8 0.86 M (max 1.95) in 14.7 draws (max 29 of 49) | 16x16 0.68 M (max 1.85) in 34.3 draws (max 81 of 133)
+   drawn, no rim: 4x4 cells 1.35 M (max 2.05) in 6.9 draws (max 12 of 16) | 8x8 0.70 M (max 1.73) in 14.7 draws (max 29 of 49) | 16x16 0.57 M (max 1.63) in 34.3 draws (max 81 of 133)
+   drawn, true error: 4x4 cells 1.14 M (max 1.40) in 6.9 draws (max 12 of 16) | 8x8 0.56 M (max 1.09) in 14.7 draws (max 29 of 49) | 16x16 0.43 M (max 0.99) in 30.8 draws (max 69 of 118)
+   drawn, both: 4x4 cells 0.68 M (max 0.94) in 6.9 draws (max 12 of 16) | 8x8 0.35 M (max 0.77) in 14.7 draws (max 29 of 49) | 16x16 0.28 M (max 0.71) in 30.8 draws (max 69 of 118)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.73 / 0.96 / 0.78 / 0.04  depth {"2":5,"3":14,"4":37,"5":188,"6":316,"7":320,"8":189,"9":20}
+ tol 1: built 4.17 M (1812 patches) | drawn mean 2.53 max 4.03 | in view 0.90 | in view, not behind hills 0.47 | hidden by hills, all round 2.02 | all-sea 0.52 | no rim rule 3.95 | true error 3.00 | both 2.76 | skirts 0.46
+   drawn, today: 4x4 cells 2.53 M (max 4.03) in 6.9 draws (max 12 of 16) | 8x8 1.36 M (max 3.41) in 14.7 draws (max 29 of 49) | 16x16 1.10 M (max 3.25) in 35.0 draws (max 81 of 136)
+   drawn, no rim: 4x4 cells 2.31 M (max 3.80) in 6.9 draws (max 12 of 16) | 8x8 1.26 M (max 3.25) in 14.7 draws (max 29 of 49) | 16x16 1.03 M (max 3.09) in 35.0 draws (max 81 of 136)
+   drawn, true error: 4x4 cells 2.05 M (max 2.87) in 6.9 draws (max 12 of 16) | 8x8 1.03 M (max 2.40) in 14.7 draws (max 29 of 49) | 16x16 0.82 M (max 2.30) in 32.9 draws (max 78 of 127)
+   drawn, both: 4x4 cells 1.82 M (max 2.64) in 6.9 draws (max 12 of 16) | 8x8 0.93 M (max 2.24) in 14.7 draws (max 29 of 49) | 16x16 0.75 M (max 2.14) in 32.9 draws (max 78 of 127)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.76 / 1.57 / 1.71 / 0.13  depth {"2":5,"3":13,"4":35,"5":130,"6":557,"7":613,"8":399,"9":60}
+
+== over water 60 m eye 2426,60,-1346
+ tol 6: built 1.35 M (585 patches) | drawn mean 1.05 max 1.26 | in view 0.31 | in view, not behind hills 0.17 | hidden by hills, all round 0.59 | all-sea 0.23 | no rim rule 0.76 | true error 1.02 | both 0.32 | skirts 0.15
+   drawn, today: 4x4 cells 1.05 M (max 1.26) in 6.9 draws (max 12 of 16) | 8x8 0.69 M (max 0.84) in 15.9 draws (max 28 of 49) | 16x16 0.42 M (max 0.73) in 30.8 draws (max 60 of 112)
+   drawn, no rim: 4x4 cells 0.51 M (max 0.72) in 6.9 draws (max 12 of 16) | 8x8 0.34 M (max 0.56) in 15.9 draws (max 28 of 49) | 16x16 0.23 M (max 0.53) in 30.1 draws (max 60 of 109)
+   drawn, true error: 4x4 cells 0.86 M (max 0.93) in 6.9 draws (max 12 of 16) | 8x8 0.57 M (max 0.79) in 15.1 draws (max 25 of 46) | 16x16 0.33 M (max 0.45) in 25.9 draws (max 49 of 91)
+   drawn, both: 4x4 cells 0.21 M (max 0.29) in 6.9 draws (max 12 of 16) | 8x8 0.15 M (max 0.23) in 13.5 draws (max 25 of 40) | 16x16 0.10 M (max 0.21) in 22.1 draws (max 49 of 76)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.27 / 0.41 / 0.54 / 0.13 / 0.00  depth {"2":5,"3":21,"4":46,"5":104,"6":100,"7":180,"8":109,"9":20}
+ tol 2: built 2.85 M (1239 patches) | drawn mean 1.90 max 2.73 | in view 0.63 | in view, not behind hills 0.21 | hidden by hills, all round 1.92 | all-sea 0.38 | no rim rule 2.51 | true error 1.96 | both 1.53 | skirts 0.32
+   drawn, today: 4x4 cells 1.90 M (max 2.73) in 6.9 draws (max 12 of 16) | 8x8 1.22 M (max 2.09) in 15.9 draws (max 28 of 49) | 16x16 0.84 M (max 1.84) in 35.4 draws (max 78 of 133)
+   drawn, no rim: 4x4 cells 1.58 M (max 2.40) in 6.9 draws (max 12 of 16) | 8x8 1.02 M (max 1.93) in 15.9 draws (max 28 of 49) | 16x16 0.73 M (max 1.73) in 35.4 draws (max 78 of 133)
+   drawn, true error: 4x4 cells 1.46 M (max 1.84) in 6.9 draws (max 12 of 16) | 8x8 0.94 M (max 1.29) in 15.9 draws (max 28 of 49) | 16x16 0.60 M (max 1.22) in 32.1 draws (max 66 of 118)
+   drawn, both: 4x4 cells 1.07 M (max 1.45) in 6.9 draws (max 12 of 16) | 8x8 0.72 M (max 1.19) in 15.9 draws (max 28 of 49) | 16x16 0.47 M (max 1.11) in 31.3 draws (max 66 of 115)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.27 / 0.76 / 1.16 / 0.62 / 0.04  depth {"2":5,"3":14,"4":35,"5":179,"6":372,"7":353,"8":245,"9":36}
+ tol 1: built 4.76 M (2067 patches) | drawn mean 2.86 max 4.59 | in view 1.03 | in view, not behind hills 0.22 | hidden by hills, all round 3.77 | all-sea 0.57 | no rim rule 4.60 | true error 3.72 | both 3.52 | skirts 0.53
+   drawn, today: 4x4 cells 2.86 M (max 4.59) in 6.9 draws (max 12 of 16) | 8x8 1.87 M (max 3.72) in 15.9 draws (max 28 of 49) | 16x16 1.35 M (max 3.36) in 36.1 draws (max 78 of 136)
+   drawn, no rim: 4x4 cells 2.70 M (max 4.43) in 6.9 draws (max 12 of 16) | 8x8 1.79 M (max 3.65) in 15.9 draws (max 28 of 49) | 16x16 1.30 M (max 3.35) in 36.1 draws (max 78 of 136)
+   drawn, true error: 4x4 cells 2.45 M (max 3.55) in 6.9 draws (max 12 of 16) | 8x8 1.56 M (max 2.77) in 15.9 draws (max 28 of 49) | 16x16 1.09 M (max 2.56) in 35.4 draws (max 76 of 133)
+   drawn, both: 4x4 cells 2.27 M (max 3.37) in 6.9 draws (max 12 of 16) | 8x8 1.47 M (max 2.74) in 15.9 draws (max 28 of 49) | 16x16 1.03 M (max 2.54) in 35.4 draws (max 76 of 133)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.27 / 1.10 / 1.87 / 1.42 / 0.09  depth {"2":5,"3":13,"4":34,"5":113,"6":617,"7":687,"8":471,"9":123,"10":4}
+
+== air 300 m, 8 km out eye 8000,313,0
+ tol 6: built 1.35 M (588 patches) | drawn mean 0.80 max 1.31 | in view 0.31 | in view, not behind hills 0.15 | hidden by hills, all round 0.75 | all-sea 0.25 | no rim rule 0.69 | true error 1.10 | both 0.37 | skirts 0.15
+   drawn, today: 4x4 cells 0.80 M (max 1.31) in 6.9 draws (max 12 of 16) | 8x8 0.60 M (max 1.08) in 16.3 draws (max 32 of 49) | 16x16 0.45 M (max 0.95) in 32.4 draws (max 71 of 112)
+   drawn, no rim: 4x4 cells 0.49 M (max 0.68) in 6.9 draws (max 12 of 16) | 8x8 0.36 M (max 0.58) in 15.6 draws (max 32 of 46) | 16x16 0.27 M (max 0.53) in 30.3 draws (max 71 of 103)
+   drawn, true error: 4x4 cells 0.63 M (max 1.07) in 6.9 draws (max 12 of 16) | 8x8 0.48 M (max 0.97) in 15.6 draws (max 29 of 46) | 16x16 0.37 M (max 0.90) in 26.7 draws (max 50 of 88)
+   drawn, both: 4x4 cells 0.28 M (max 0.36) in 6.9 draws (max 12 of 16) | 8x8 0.22 M (max 0.31) in 14.1 draws (max 28 of 40) | 16x16 0.18 M (max 0.27) in 22.7 draws (max 49 of 71)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.17 / 0.42 / 0.52 / 0.24 / 0.01  depth {"2":5,"3":21,"4":49,"5":87,"6":121,"7":176,"8":109,"9":20}
+ tol 2: built 2.76 M (1200 patches) | drawn mean 1.65 max 2.69 | in view 0.61 | in view, not behind hills 0.19 | hidden by hills, all round 1.95 | all-sea 0.38 | no rim rule 2.28 | true error 1.91 | both 1.35 | skirts 0.31
+   drawn, today: 4x4 cells 1.65 M (max 2.69) in 6.9 draws (max 12 of 16) | 8x8 1.16 M (max 2.25) in 16.3 draws (max 32 of 49) | 16x16 0.85 M (max 2.06) in 37.1 draws (max 89 of 133)
+   drawn, no rim: 4x4 cells 1.42 M (max 2.24) in 6.9 draws (max 12 of 16) | 8x8 0.99 M (max 1.97) in 16.3 draws (max 32 of 49) | 16x16 0.73 M (max 1.87) in 36.3 draws (max 89 of 130)
+   drawn, true error: 4x4 cells 1.22 M (max 1.85) in 6.9 draws (max 12 of 16) | 8x8 0.90 M (max 1.49) in 16.3 draws (max 32 of 49) | 16x16 0.64 M (max 1.32) in 32.9 draws (max 74 of 115)
+   drawn, both: 4x4 cells 0.95 M (max 1.33) in 6.9 draws (max 12 of 16) | 8x8 0.70 M (max 1.15) in 15.6 draws (max 32 of 46) | 16x16 0.49 M (max 1.04) in 30.8 draws (max 74 of 106)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.24 / 0.70 / 1.03 / 0.72 / 0.07  depth {"2":5,"3":14,"4":38,"5":165,"6":384,"7":345,"8":213,"9":36}
+ tol 1: built 4.49 M (1947 patches) | drawn mean 2.54 max 4.41 | in view 0.97 | in view, not behind hills 0.22 | hidden by hills, all round 3.56 | all-sea 0.57 | no rim rule 4.22 | true error 3.34 | both 2.96 | skirts 0.50
+   drawn, today: 4x4 cells 2.54 M (max 4.41) in 6.9 draws (max 12 of 16) | 8x8 1.74 M (max 3.85) in 16.3 draws (max 32 of 49) | 16x16 1.30 M (max 3.61) in 37.6 draws (max 92 of 136)
+   drawn, no rim: 4x4 cells 2.41 M (max 4.16) in 6.9 draws (max 12 of 16) | 8x8 1.65 M (max 3.73) in 16.3 draws (max 32 of 49) | 16x16 1.24 M (max 3.55) in 37.6 draws (max 92 of 136)
+   drawn, true error: 4x4 cells 2.09 M (max 3.27) in 6.9 draws (max 12 of 16) | 8x8 1.41 M (max 2.71) in 16.3 draws (max 32 of 49) | 16x16 1.02 M (max 2.51) in 37.1 draws (max 89 of 133)
+   drawn, both: 4x4 cells 1.91 M (max 2.92) in 6.9 draws (max 12 of 16) | 8x8 1.28 M (max 2.63) in 16.3 draws (max 32 of 49) | 16x16 0.93 M (max 2.42) in 36.4 draws (max 89 of 130)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.27 / 0.95 / 1.55 / 1.45 / 0.28  depth {"2":5,"3":13,"4":34,"5":122,"6":598,"7":629,"8":435,"9":107,"10":4}
+
+== air 1000 m eye 0,1033,0
+ tol 6: built 1.19 M (516 patches) | drawn mean 0.96 max 1.10 | in view 0.27 | in view, not behind hills 0.26 | hidden by hills, all round 0.05 | all-sea 0.23 | no rim rule 0.56 | true error 0.94 | both 0.21 | skirts 0.13
+   drawn, today: 4x4 cells 0.96 M (max 1.10) in 6.9 draws (max 12 of 16) | 8x8 0.46 M (max 0.83) in 14.5 draws (max 28 of 49) | 16x16 0.34 M (max 0.69) in 29.3 draws (max 62 of 112)
+   drawn, no rim: 4x4 cells 0.37 M (max 0.50) in 6.9 draws (max 12 of 16) | 8x8 0.19 M (max 0.42) in 14.6 draws (max 28 of 49) | 16x16 0.15 M (max 0.37) in 28.6 draws (max 62 of 109)
+   drawn, true error: 4x4 cells 0.82 M (max 0.88) in 6.9 draws (max 12 of 16) | 8x8 0.39 M (max 0.63) in 13.1 draws (max 26 of 43) | 16x16 0.28 M (max 0.52) in 21.9 draws (max 47 of 79)
+   drawn, both: 4x4 cells 0.14 M (max 0.20) in 6.9 draws (max 12 of 16) | 8x8 0.07 M (max 0.17) in 12.5 draws (max 26 of 40) | 16x16 0.06 M (max 0.15) in 19.1 draws (max 47 of 67)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.73 / 0.29 / 0.15 / 0.01  depth {"2":5,"3":21,"4":53,"5":82,"6":86,"7":140,"8":109,"9":20}
+ tol 2: built 2.52 M (1095 patches) | drawn mean 1.71 max 2.42 | in view 0.56 | in view, not behind hills 0.44 | hidden by hills, all round 0.55 | all-sea 0.35 | no rim rule 2.16 | true error 1.56 | both 1.06 | skirts 0.28
+   drawn, today: 4x4 cells 1.71 M (max 2.42) in 6.9 draws (max 12 of 16) | 8x8 0.87 M (max 1.96) in 14.5 draws (max 28 of 49) | 16x16 0.68 M (max 1.78) in 34.1 draws (max 80 of 133)
+   drawn, no rim: 4x4 cells 1.36 M (max 2.06) in 6.9 draws (max 12 of 16) | 8x8 0.71 M (max 1.75) in 14.5 draws (max 28 of 49) | 16x16 0.57 M (max 1.61) in 34.1 draws (max 80 of 133)
+   drawn, true error: 4x4 cells 1.20 M (max 1.46) in 6.9 draws (max 12 of 16) | 8x8 0.57 M (max 1.16) in 14.5 draws (max 28 of 49) | 16x16 0.44 M (max 1.00) in 30.6 draws (max 68 of 118)
+   drawn, both: 4x4 cells 0.72 M (max 0.99) in 6.9 draws (max 12 of 16) | 8x8 0.36 M (max 0.83) in 14.5 draws (max 28 of 49) | 16x16 0.29 M (max 0.76) in 30.7 draws (max 68 of 118)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.79 / 0.95 / 0.74 / 0.04  depth {"2":5,"3":14,"4":37,"5":187,"6":320,"7":319,"8":193,"9":20}
+ tol 1: built 4.24 M (1839 patches) | drawn mean 2.57 max 4.09 | in view 0.91 | in view, not behind hills 0.60 | hidden by hills, all round 1.50 | all-sea 0.53 | no rim rule 4.03 | true error 3.08 | both 2.86 | skirts 0.47
+   drawn, today: 4x4 cells 2.57 M (max 4.09) in 6.9 draws (max 12 of 16) | 8x8 1.38 M (max 3.47) in 14.5 draws (max 28 of 49) | 16x16 1.12 M (max 3.21) in 34.8 draws (max 80 of 136)
+   drawn, no rim: 4x4 cells 2.37 M (max 3.88) in 6.9 draws (max 12 of 16) | 8x8 1.29 M (max 3.32) in 14.5 draws (max 28 of 49) | 16x16 1.05 M (max 3.10) in 34.8 draws (max 80 of 136)
+   drawn, true error: 4x4 cells 2.09 M (max 2.96) in 6.9 draws (max 12 of 16) | 8x8 1.06 M (max 2.49) in 14.5 draws (max 28 of 49) | 16x16 0.84 M (max 2.28) in 32.8 draws (max 77 of 127)
+   drawn, both: 4x4 cells 1.88 M (max 2.73) in 6.9 draws (max 12 of 16) | 8x8 0.96 M (max 2.34) in 14.5 draws (max 28 of 49) | 16x16 0.77 M (max 2.17) in 32.8 draws (max 77 of 127)
+   by distance <3 / 3-6 / 6-12 / 12-24 / >24 km: 0.00 / 0.85 / 1.59 / 1.67 / 0.12  depth {"2":5,"3":13,"4":35,"5":126,"6":573,"7":610,"8":409,"9":68}
+DONE
+pipeline status 0 0 (124 = stopped at 45 min)

@@ -1,0 +1,11 @@
+job ring-census @ 9a82c2cff13e7493da4c4745c9ac96c6d7b90031 — DONE (ends with DONE, 7 x 3)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+==== ring-census @ 9a82c2cff (no gate, no build) ====
+Ran 13 s, exit 0 (pipeline status 0 0), no timer hit.
+ring_census.txt ends with: DONE
+Viewpoints ('== ' lines): 7; tolerance rows (' tol '): 21 = 7 x 3 as expected. No thrown error (the only 'error' words are the 'true error' columns).
+Both files of out/ are under ci/ring-census/out/.

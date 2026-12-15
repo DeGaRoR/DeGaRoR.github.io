@@ -1,0 +1,10 @@
+job: ring-census
+sha: 9a82c2cff13e7493da4c4745c9ac96c6d7b90031 (checked with git rev-parse: 9a82c2cff13e7493da4c4745c9ac96c6d7b90031)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE (ends with DONE, 7 x 3)
+
+[run]
+start 2026-12-15T16:18:02Z
+cmd: mkdir -p out && timeout 2700 node --max-old-space-size=4096 flyDiy/tools/perf/ring_census.js flyDiy out/ring_census.txt 2>&1 | tee out/ring_census.log; echo "pipeline status ${PIPESTATUS[*]} (124 = stopped at 45 min)"
+end 2026-12-15T16:18:15Z rc=0
+
