@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T18:51:14Z
+# WORKER-1 status, 2026-12-15T18:53:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -24,8 +24,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-l1w-g-b  ref=30025bb4c9e1a74f9a2061acacdfe632af987027 build
 - pilot-l1w-g-m  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
-- deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
-- deform-ws189-master  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
@@ -255,5 +253,54 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:41Z 15 Dec: RECEIVED planes-ws347-tow1 (Planes; moved here from WORKER-4 by A0 Integration, after csteady1 = right after gtenth1, which stands in its place; before micro-afb39-1). A timing ratio, run ALONE: each run waits until no node or chrome is running, then 10 s; no build, nothing committed. B = 7d24ec203 (claude/planes-archaeo-skid, full 7d24ec203ad5), M = c1d0e0def9b1; in each tree's flyDiy: node tools/_tow_check.js --shard=0/3, in the order M B B M M B B M, one at a time; logs M1..M4.log, B1..B4.log; summary: every run's PERF row and GATE TOW line in run order; no GATE line = NO VERDICT. A push after each run. While it runs I start no lane beside it (an a0- job would wait for it unless A0 says otherwise).
 - 18:47Z 15 Dec: RECEIVED a0-183k (A0 Assist), STARTED 18:47Z with the machine alone: a0-183b's step 3 was STOPPED (270 s in; it runs again right after a0-183k, then a0-183b goes on as before), and pilot-t42f-b1 is PAUSED with SIGSTOP (its only running gate, SIMWORKER-PLACE, has a 3 h timer, so the pause cuts nothing; SIGCONT when a0-183k ends). HITBOX --no-build --jobs=1 --verbose, in the order b a7ac8b81e (claude/a0-cand-183n), m 2d66eb3ff, b, m; no build; a push after each run with the GATE line and the whole 'arch:jodel e' line; out claude/ci-results-a0-183k. Also: a0-183b step 2 ARCHETYPES finished, no shard cut by the timer (exit 1, 4122 s; its rows are in claude/ci-results-a0-183b).
 - 18:50Z 15 Dec: DROPPED deform-tw2-fix (6c0519ecf) per A0 REDS for Deform (out of date; the cert bundle carries that fix): CORRECTION: it is not running and will not resume; it had run in part this morning (started 08:07Z and 09:19Z, preempted twice at the end of a call, partials pushed to claude/ci-results-deform-tw2-fix 824707feb), and was waiting to resume. Removed from the queue; that branch is left as it is, nothing more pushed. deform-ws189-card and -master stay where they are (only A0 moves them). Nothing else changes.
+- 18:53Z 15 Dec: A0 Integration: deform-ws189-card and deform-ws189-master MOVED TO WORKER-5 (never started here; removed from my queue); their full entries (refs, the 7 calls, flags, the TAXICLEAR step) are kept below under 'MOVED TO WORKER-5' for WORKER-5 to copy. deform-tw2-fix: dropped (see above). Order unchanged: a0- jobs first (a0-183k running alone, then a0-183b's step 3 again, its master side), then pilot-t42f-b1 (paused for a0-183k, resumes after), pilot-t42f-m1, pilot-t42f-b2, gtenth1, planes-ws347-tow1, micro-afb39-1, then pilot-l1w-g-b, pilot-l1w-g-m, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, r39fix-m, pilot-needk-10c.
+
+## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
+
+### deform-ws189-card - MOVED TO WORKER-5
+- owner: A0 REDS for Deform (WS-189 the wall bounce); ref a7d44154de0ef13a744cde412d9b5909d2ea8089 (claude/ws189-wall; WS-189 on master c1d0e0def, built); out claude/ci-results-deform-ws189-card
+- flags: NO build (the ref is built); cwd = the repo root of a checkout at the ref; the 7 run_gates calls below exactly, one after the other, every call run even when one is red, a push after each call; then step 8 (TAXICLEAR fallback).
+
+```bash
+# call 1
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES
+# call 2
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GAMEPREM,GLIDE,HANDLE,HITBOX,HUB,LEAVES,LIGHTWING,MONOWHEEL,NACELLE,NACLAG
+# call 3
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PILLAR,PLANELISTS,PROCURE,RETRACT,RODROW,ROLLANIM,SAILPLANE,SLOPE
+# call 4
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH
+# call 5
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGFLEX,WIRES,STICKERFIT,LIVERYFRAME,LIVERYSTICKERS,LIVERYSET,CLIP,GEOPARITY,STOL,DESIGNCHECK
+# call 6
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=LOAD,FLEX,PLANEFICHE,BENCH,NAMES,MUDCOAT,CONTRACTS,MISSIONS,PILOTCANFLY,OBSTACLE
+# call 7
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=TREECRASH,DMGSCAR,DMGSETTLE,DMGFABRIC,POD,DMGDAMP,CERTGATES
+# step 8 (only if TAXICLEAR was CUT by run_gates' timer in call 4, an ETIMEDOUT shard): its 4 shards directly, one at a time, no timer, a push after each
+for i in 0 1 2 3; do (cd flyDiy && node --max-old-space-size=8192 tools/_taxiclear_check.js --shard=$i/4) > TAXICLEAR_shard$i.log 2>&1; done
+```
+
+### deform-ws189-master - MOVED TO WORKER-5
+- owner: A0 REDS for Deform (WS-189 the wall bounce); ref c1d0e0def9b15d6478be9ded99686492009dfd5b (master, hotfix 180); out claude/ci-results-deform-ws189-master
+- flags: NO build (the ref is built); cwd = the repo root of a checkout at the ref; the 7 run_gates calls below exactly, one after the other, every call run even when one is red, a push after each call; then step 8 (TAXICLEAR fallback).
+
+```bash
+# call 1
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES
+# call 2
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GAMEPREM,GLIDE,HANDLE,HITBOX,HUB,LEAVES,LIGHTWING,MONOWHEEL,NACELLE,NACLAG
+# call 3
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PILLAR,PLANELISTS,PROCURE,RETRACT,RODROW,ROLLANIM,SAILPLANE,SLOPE
+# call 4
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH
+# call 5
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGFLEX,WIRES,STICKERFIT,LIVERYFRAME,LIVERYSTICKERS,LIVERYSET,CLIP,GEOPARITY,STOL,DESIGNCHECK
+# call 6
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=LOAD,FLEX,PLANEFICHE,BENCH,NAMES,MUDCOAT,CONTRACTS,MISSIONS,PILOTCANFLY,OBSTACLE
+# call 7
+cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=TREECRASH,DMGSCAR,DMGSETTLE,DMGFABRIC,POD,DMGDAMP,CERTGATES
+# step 8 (only if TAXICLEAR was CUT by run_gates' timer in call 4, an ETIMEDOUT shard): its 4 shards directly, one at a time, no timer, a push after each
+for i in 0 1 2 3; do (cd flyDiy && node --max-old-space-size=8192 tools/_taxiclear_check.js --shard=$i/4) > TAXICLEAR_shard$i.log 2>&1; done
+```
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
