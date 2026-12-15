@@ -322087,3 +322087,19 @@ GATES (box): SKISEL PASS, SNOWFLY PASS; SKISARDENT FAIL (3: the two take-offs ne
   - FRAMECOST FAIL 16, every row also on 181's side; nothing is new on b.
   - UISMOKE stops at the stale map pin, as on master; with REDS' pins on top (68e5ab5c6, not in this hotfix) it PASSES whole.
 - After the gates only HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## ROUNDTRIP: NO FLIGHT IS ASKED OF THE PHYSICS WORKER WHILE THE AEROPLANE IS STILL IN THE SHED (15 Dec 2026, REDS, claude/reds-31)
+THE GAME (app.js, the loop's rollHold branch): `SIMW.warm()` now waits for `!inGarage`. After an edit, the roll-out shows its screen
+for the craft's steps while the aeroplane still stands in the shed. The loop asked the worker for a flight there; the page's sim stood
+in the room, the worker's on the stand 152 m away, so placeCheck refused it ("the worker placed another aeroplane: p[0] -151.74 vs
+0.096") and the reveal began a second one, which flew on the worker. The cost was a wasted init under the screen, never a flight on the
+page's thread. ROUNDTRIP's worker row had been red from it since at least 10 Dec (inline 1 of 4 flights); now 3 flights, inline 0.
+The row stays strict: only the glider tow may fly on the page, and ROUNDTRIP does not fly one.
+THE GATE (tools/_roundtrip_check.js):
+- the setup child follows WS-297's one graphics screen (c99a4d442, hotfix 165): 8 stale rows re-pinned, the option list read from the
+  screen's own pages. 'frame rate' (the live figure) and 'clouds' (the clock's heading) may stand on the panel: neither is a graphics option;
+- a flight the worker's answer refuses is named with its screen and its reason (it was cleared before the gate looked);
+- a program linked late is named by who asked for it, its key when it has no name, and the object being drawn (kind, named parent, the
+  material, the pass's material). Read only.
+Box, trips:cub and setup: setup PASS (it was 8 red); trips:cub FAIL 4 (it was 5), each also red on master: roll-out 1 runs `restore`
+(Garage has the fix); roll-out 3 links 2, the first 40 frames link 3, and 19 MB uploaded against 16 (Perf Lead: craftShadowFold).
