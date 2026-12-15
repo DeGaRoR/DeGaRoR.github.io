@@ -815,7 +815,9 @@ function cageJoinSpec(P, M, T) {
     if (co && typeof co === 'object')
       spec.cooling = Object.assign({ face: +co.face || 0, scoop: +co.scoop || 0, scoopAlt: +co.scoopAlt || 0, scoopRev: co.scoopRev ? 1 : 0,
                        nacInlet: +co.nacInlet || 0, exit: +co.exit || 0, gills: +co.gills || 0,
-                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0 })) : null }, heads);
+                       units: Array.isArray(co.units) ? co.units.map(u => ({ aft: u.aft ? 1 : 0, k: +u.k || 1, turned: u.scoopTurned ? 1 : 0,
+                         ...(u.bare ? { bare: 1 } : u.own ? { own: { face: +u.own.face || 0, scoop: +u.own.scoop || 0, scoopAlt: +u.own.scoopAlt || 0, scoopRev: u.own.scoopRev ? 1 : 0,
+                           nacInlet: +u.own.nacInlet || 0, exit: +u.own.exit || 0, gills: +u.own.gills || 0 } } : {}) })) : null }, heads);   // (ENGUNITS E1)
     else if (hd && typeof hd === 'object' && (P.cowlOn != null && !+P.cowlOn))
       spec.cooling = Object.assign({ face: 0, scoop: 0, scoopAlt: 0, scoopRev: 0, nacInlet: 0, exit: 0, gills: 0, units: null }, heads);
   }

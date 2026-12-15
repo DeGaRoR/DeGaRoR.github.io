@@ -743,15 +743,18 @@ function genCoolOpen(S, k) {
   const mouth = genRadMouth(W0r, H0r);
   const radA = rm === 1 ? 2 * mouth : rm === 2 ? mouth + genRadMouth(oilK * W0r, oilK * H0r) : 0;
   const parts = [];
-  const C = S.cooling && typeof S.cooling === 'object' ? S.cooling : null;
+  const C0 = S.cooling && typeof S.cooling === 'object' ? S.cooling : null;
   const n = v => Math.max(0, +v || 0);
+  // ENGUNITS E1: an engine with ITS OWN cowl brings its own openings (units[k].own), one whose own choice is no cowl is
+  // bare (units[k].bare); neither (every build before) is the aeroplane's one cowl, as below
+  const U = (C0 && Array.isArray(C0.units) && C0.units[ki]) || {}, C = C0 && U.own ? Object.assign({}, C0, U.own) : C0;
   // the heads in the wind: measured against the drawn skin when the join could (headsOut / headsAll), else the
   // generator's own reach against its cowl loft (genHeadsFrontal)
-  if (!cowlOn) return { kind: 'bare', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, radA: radA / nEng, exitSized: true, parts,
+  if (!cowlOn || U.bare) return { kind: 'bare', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, radA: radA / nEng, exitSized: true, parts,
                         bareA: C && C.headsAll != null ? n(C.headsAll) : genHeadsFrontal(S) };
   if (!C) return { kind: 'legacy', k: ki, pushes, nEng, nBody, inA: 0, outA: 0, bareA: 0, radA: radA / nEng, exitSized: true, parts };
   // this engine's unit: its cowl's area factor (a clone scaled to another kind of face) and its scoop turned on its own
-  const U = (Array.isArray(C.units) && C.units[ki]) || {}, kf = +U.k > 0 ? +U.k : 1, turned = !!+U.turned;
+  const kf = +U.k > 0 ? +U.k : 1, turned = !!+U.turned;
   let inA = 0, outA = 0;
   const put = (A, faces, what) => { if (!(A > 0)) return; parts.push({ what, A, faces }); if (faces === 'fwd') inA += A; else outA += A; };
   put(kf * n(C.face), pushes ? 'aft' : 'fwd', 'the cowl\'s front openings');

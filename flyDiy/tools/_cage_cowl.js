@@ -1752,16 +1752,14 @@ function cowlPlace(ctx, again) {
   // ENGINE-COOLING 3: each unit's shell (the engine layer reads the heads against unit 0's), and the area each unit's
   // openings are worth against unit 0's (a clone scaled to another kind of face scales its openings by sx sy)
   const shells = [], unitK = [];
-  // (E1: an own cowl's openings against Engine 1's, the factor the core scales them by; its inlets, which is what it reads)
-  const openRatio = (a, b) => { const t = o => o ? (+o.face || 0) + (+o.scoop || 0) + (+o.nacInlet || 0) : 0; return t(b) > 0 ? t(a) / t(b) : 1; };
   units.forEach((u, k) => {
     const f = u.face;
     // E1: a unit with its own look wears its own shell (the pair's second side a clone of it), or none if its cowl is off
     const own = u.unit && u.unit in ownShells ? ownShells[u.unit] : undefined;
-    if (own === null) { unitK.push({ aft: !!u.aft, k: 0 }); return; }
+    if (own === null) { unitK.push({ aft: !!u.aft, k: 1, bare: 1 }); return; }
     const c = own ? (own.used ? own.cowl.clone() : own.cowl) : k === 0 ? cowl : cowl.clone();
     if (own) own.used = 1;
-    shells.push(c); unitK.push({ aft: !!u.aft, k: own ? openRatio(own.open, window.CAGE_COOL_OPEN) : 1 });
+    shells.push(c); unitK.push(Object.assign({ aft: !!u.aft, k: 1 }, own && own.open ? { own: own.open } : {}));
     // ENGINE-COOLING 3 (the user 12 Nov: "this pusher-puller inline should allow for a scoop on the aft engine as
     // well"): the aft cowl is the nose cowl turned round, so a scoop facing the flight on the nose faces the rear
     // propeller there. `scoopAft` 1 turns the AFT cowl's scoop on its own (its mouth at the other end: into the air
