@@ -29,8 +29,8 @@
   const GS = () => W.GARAGE_SPEC || null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const PREF = 'flydiy.fleet.ui';
-  // the list's classes, in the list's order; the last four reach the developer only (GARAGE_SPEC.planeLists filters)
-  // (BOAT-LAB, the user 15 Dec: the boat lab's prototypes in their own section, never on the beta - a developer's class)
+  // the list's classes, in the list's order; next / legacy / archive reach the developer only (GARAGE_SPEC.planeLists filters)
+  // (BOAT-LAB, the user 15 Dec: the boat lab's prototypes in their own section, the normal game's, never the beta's)
   const CLASSES = [['reproduction', 'Reproductions'], ['story', 'Story'], ['original', 'Originals'], ['wip', 'Work in progress'],
     ['cand', 'Candidates'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['boatlab', 'Boat lab'], ['archive', 'Archive']];
   const CLASS_WORD = { reproduction: 'Reproduction', story: 'Story', original: 'Original', wip: 'Work in progress', cand: 'Candidate',

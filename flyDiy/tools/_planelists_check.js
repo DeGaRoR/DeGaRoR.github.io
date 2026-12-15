@@ -98,7 +98,7 @@ const ALIKES = { cub: 'Piper Cub', jodel: 'Jodel D112', c172: 'Cessna 172', chin
   stearman: 'Stearman-alike', camel: 'Camel-alike', floatplane: 'Ultralight twin on floats', ls4: 'LS4-alike',
   archaeopteryx: 'Archaeopteryx-alike' };
 const ARCH_KEYS = require('./_cage_design.js').ARCHETYPES.map(a => a.key);
-const PLAYER = ['reproduction', 'story', 'original', 'wip'], ALL = PLAYER.concat(['next', 'legacy', 'boatlab', 'archive']);   // (boatlab: BOAT-LAB, the developer's prototypes, never the beta's)
+const PLAYER = ['reproduction', 'story', 'original', 'wip'], ALL = PLAYER.concat(['next', 'legacy', 'boatlab', 'archive']);   // (boatlab: BOAT-LAB, the boat lab's uncertified prototypes - the normal game shows them, the beta never; off the canon's player table, GATE BOATLAB holds them)
 const named = [];
 // REAL-FIGURES' set (tools/real_refs.js PLANES): a known entry is not dropped, a live one is not superseded either
 const RF = require('./real_refs.js').PLANES;
@@ -175,7 +175,7 @@ function pageRows(S) {
   const need = (src, re, what) => { if (!re.test(S[src])) bad.push(src + ': ' + what); };
   need('garage', /const LISTS_FILE = 'builds\/lists\/plane_lists\.json'/, 'the lists are read from the repo file');
   need('garage', /!p\.official && !p\.hide && labOk\(p\) && typeof p\.file === 'string'/, "an official pool row is off the candidate cards (and a lab row, SEA-OFF, and a hidden test plane or next version)");
-  need('garage', /const PLAYER_CLASSES = \['reproduction', 'story', 'original', 'wip'\];/, "the player's four classes");
+  need('garage', /const PLAYER_CLASSES = \['reproduction', 'story', 'original', 'wip', 'boatlab'\];/, "the player's four classes and the boat lab (BOAT-LAB 15 Dec: the normal game's, never the beta's - GATE BOATLAB)");
   need('garage', /\(dev \|\| \(PLAYER_CLASSES\.includes\(p\.list\) && labOk\(p\) && !p\.rides\)\)/, 'a row whose file rides another branch is the dev\'s until it lands (it would not open)');
   if (/gfStock/.test(S.garage)) bad.push("garage: the stock-designs shelf is back (the user 10 Nov: no duplicated planes)");
   need('garage', /\.filter\(p => p && p\.official && labOk\(p\)\)/, 'a lab row is off the official pool (SEA-OFF)');

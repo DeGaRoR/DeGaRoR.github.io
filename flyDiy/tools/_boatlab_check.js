@@ -13,7 +13,7 @@
 //   L1 the nine rows are there, class 'boatlab', each its own file, named "Boat lab: ...", the note saying uncertified
 //   L2 NEVER ON THE BETA: no boatlab row is on official_planes.json (the beta's whole list, garage.js planeLists under
 //      ?beta=1), and garage.js's planeLists itself, run under ?beta=1 (dev page and player page), returns none of them;
-//      the player game's classes (PLAYER_CLASSES) do not include it (a developer's class, like the test planes)
+//      the normal game (index.html, player or dev) and dev.html DO list all nine, in their own class (the user tests them there)
 //
 //   node tools/_boatlab_check.js            (~1 min)
 'use strict';
@@ -39,7 +39,7 @@ ok(!rows.some(p => OFF.includes(p.n)), 'no boatlab row on official_planes.json')
 {
   const src = fs.readFileSync(path.join(ROOT, 'src/viewer/garage.js'), 'utf8');
   const m = src.match(/const PLAYER_CLASSES = (\[[^\]]*\]);/);
-  ok(!!m && !JSON.parse(m[1].replace(/'/g, '"')).includes('boatlab'), 'the player game\'s classes leave it out: ' + (m ? m[1] : 'PLAYER_CLASSES not found'));
+  ok(!!m && JSON.parse(m[1].replace(/'/g, '"')).includes('boatlab'), 'the normal game\'s classes hold it: ' + (m ? m[1] : 'PLAYER_CLASSES not found'));
   // garage.js's planeLists, cut out and run as the page runs it, against the real list files
   const a = src.indexOf('  const LISTS_FILE = '), b = src.indexOf('  // CAR (13 Nov;');
   ok(a > 0 && b > a, 'planeLists found in garage.js');
@@ -53,7 +53,7 @@ ok(!rows.some(p => OFF.includes(p.n)), 'no boatlab row on official_planes.json')
     vm.createContext(box);
     return vm.runInContext('(function(){' + body.replace(/window\.location/g, 'window.location') + '; return planeLists(); })()', box);
   };
-  const cases = [['/flyDiy/dev.html', '?beta=1', true, 0], ['/flyDiy/index.html', '?beta=1', false, 0], ['/flyDiy/index.html', '', false, 0], ['/flyDiy/dev.html', '', true, CARDS.length]];
+  const cases = [['/flyDiy/dev.html', '?beta=1', true, 0], ['/flyDiy/index.html', '?beta=1', false, 0], ['/flyDiy/index.html', '', false, CARDS.length], ['/flyDiy/dev.html', '', true, CARDS.length]];
   Promise.all(cases.map(c => run(c[0], c[1], c[2]).then(l => [c, l]))).then(res => {
     for (const [c, l] of res) {
       const n = l.filter(p => p.list === 'boatlab').length;
