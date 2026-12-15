@@ -1,6 +1,6 @@
-2026-12-15T17:38:22Z
-RUNNING: townppl1 since 16:57Z (batch 6 of 6: FRAMECOST); light lane empty (memory: see note)
-QUEUE PLACES: HEAVY: 1 townppl1 (running) / 2 fwide4 (holds release 184) / 3 townppl1 batch 4b: NOCONES re-run alone (first run's browser was killed by memory) / 4 planes-arch2 / 5 engunits-e0-2 / 6 draw-who-1 re-run (alone-ish) / 7 draw-why-2 (ALONE) / 8 floatkit-2 / 9 gaugecull-b6 / 10 gaugecull-b5 batch 2 / 11 gaugecull-m5 / 12 cabinfar-5 (ref fd76874b0) / 13 cabindraws-5 part 3 / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: (empty)
+2026-12-15T17:39:45Z
+RUNNING: fwide4 since 2026-12-15T17:39:29Z (part 1 of 3); light lane empty
+QUEUE PLACES: HEAVY: 1 fwide4 (running; holds release 184) / 2 townppl1 batch 4b: NOCONES alone / 3 planes-arch2 / 4 engunits-e0-2 / 5 draw-who-1 re-run / 6 draw-why-2 (ALONE) / 7 floatkit-2 / 8 gaugecull-b6 / 9 gaugecull-b5 batch 2 / 10 gaugecull-m5 / 11 cabinfar-5 (ref fd76874b0) / 12 cabindraws-5 part 3 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -30,3 +30,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - pilot-ts2: exit 0, 106 lines. Pushed.
 - cabindraws-5 parts 1+2: 4 runs exit 0, 4 JSON pushed; part 3 queued.
 - draw-who-1 (d1c94183b): NO VERDICT, killed by the memory limit at 17:37Z (my scheduling); re-run queued.
+- townppl1 batches 1-6: PASS except PREMRASTER, PREMCOOK, ASSETS, FRAMECOST (18 rows) FAIL; NOCONES NO VERDICT (killed), re-run 4b pending. Pushed.
