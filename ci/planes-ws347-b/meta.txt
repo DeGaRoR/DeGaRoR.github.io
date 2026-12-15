@@ -8,3 +8,4 @@ build: 0 (built output not committed)
 commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
   node flyDiy/tools/run_gates.js --only=MONOWHEEL,ARCHETYPES,NEWPLANE,PARKED,CONTACT,FRAMECOST,GLIDE,TOW,SAILPLANE,ENGINELESS,HUB,LIGHTWING,NACELLE,PLANELISTS,RODROW,STOL,TANKMOUNT,ULTRALIGHT,UNIFY,WATERTANK,WINCH,DASH --jobs=2
 from * Planes, for a ready due before Wed 12:00. All 22 gate ids present on both refs (none dropped). Command as sent (run_gates builds itself; built files never committed). A gate killed for lack of memory = NO VERDICT (OOM).
+end: 2026-12-15T10:51:58Z
