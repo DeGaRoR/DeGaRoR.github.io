@@ -1,11 +1,16 @@
-job gaugecull-b6 @ 9bbee7c8065cd20a6616f04529952096ad8d64d4 — PARTIAL: GAUGECULL PASS
+job gaugecull-b6 @ 9bbee7c8065cd20a6616f04529952096ad8d64d4 — DONE: GAUGECULL PASS, DMGGLASS PASS
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-gaugecull-b6 PARTIAL: batch 1 GAUGECULL done (9bbee7c80, built in a fresh tree, not committed): GATE GAUGECULL: PASS, 632.0 s, 19:46:43Z-19:57:15Z, nothing heavy beside it (pilot-t42f-td paused). Batch 2 DMGGLASS follows after a0-183p (A0 Assist, alone).
+gaugecull-b6 DONE (9bbee7c80, built in a fresh tree, not committed). Batch 1: GATE GAUGECULL: PASS, 632.0 s, 19:46:43Z-19:57:15Z. Batch 2: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=DMGGLASS, 20:04:05Z-20:06:39Z: GATE DMGGLASS: PASS, 153.8 s; its browser part ran (no NOT RUN line); no other browser or page job beside it (pilot-t42f-td paused, a0-183p finished before).
 
 ==== batch1_GAUGECULL ====
 GAUGECULL      PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
+
+==== batch2_DMGGLASS ====
+DMGGLASS       PASS
 
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 

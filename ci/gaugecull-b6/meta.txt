@@ -1,12 +1,17 @@
 job: gaugecull-b6
 sha: 9bbee7c8065cd20a6616f04529952096ad8d64d4 (checked with git rev-parse: 9bbee7c8065cd20a6616f04529952096ad8d64d4)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: GAUGECULL PASS
+state: DONE: GAUGECULL PASS, DMGGLASS PASS
 
 [batch1_GAUGECULL]
 start 2026-12-15T19:46:43Z
 cmd: node flyDiy/tools/run_gates.js --no-build --jobs=1 --only=GAUGECULL
 end 2026-12-15T19:57:15Z rc=0
+
+[batch2_DMGGLASS]
+start 2026-12-15T20:04:05Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=DMGGLASS
+end 2026-12-15T20:06:39Z rc=0
 
 [build]
 build: node flyDiy/tools/build.js in a fresh sparse tree at 9bbee7c80, rc=0, not committed
