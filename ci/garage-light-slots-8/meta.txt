@@ -1,0 +1,9 @@
+job garage-light-slots-8
+ref 74b40f73e6ff9de6bffe95ffe250e35ec9fb96c5 -> 74b40f73e6ff9de6bffe95ffe250e35ec9fb96c5
+start 2026-12-15T22:16:58Z
+nproc 4
+build 1
+cwd /workspace/wt-job-garage-light-slots-8
+cmd:
+W=$PWD; O=$W/ci/garage-light-slots-8; mkdir -p $O; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (step 1 alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 1 $(git rev-parse --short=9 HEAD) start $(date -u +%T), alone: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1); e=$?; cp flyDiy/linkframe.log $O/linkframe.log; echo "STEP 1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE ' $O/linkframe.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-light-slots-8 >/dev/null 2>&1; exit $e
+W=$PWD; O=$W/ci/garage-light-slots-8; echo "STEP 2 start $(date -u +%T): cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=PROGRAMS,FRAMECOST,COMMITHYGIENE"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=PROGRAMS,FRAMECOST,COMMITHYGIENE) > $O/gates.log 2>&1; e=$?; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s"; exit $e
