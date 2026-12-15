@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-15T01:41:29Z
+# WORKER-1 status, 2026-12-15T02:01:31Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-bfin-card since 00:01:18Z
-- last progress: [run_gates] 10/12 jobs done · running LOAD 511 s
-- gate lines so far: 71
+- last progress: [run_gates] 0/11 jobs done · running DMGSCAR 480 s
+- gate lines so far: 83
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
