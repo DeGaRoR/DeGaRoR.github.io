@@ -66,3 +66,11 @@ a0-182c: b 7efab3fc8 (spawnworker-wip, built here) / m a0c0713c1 (master, hotfix
       FAIL 1 ls4: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
       FAIL 1 etrainer: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
 
+== step3.log (===== EXIT 1 2026-12-15T21:06:17Z)
+  GATE PACE: PASS
+  GATE FLIGHTREC: PASS
+  GATE UISMOKE: FAIL
+  GATE BOOT: PASS
+  GATE FLEET: PASS
+  every FAIL row, in full:
+
