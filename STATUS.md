@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-15T23:51:22Z
-RUNNING: day-air-1 since 22:02Z (step 6: build + _simw_drift.js on a7636e822 since 23:38Z)
+2026-12-15T23:54:21Z
+RUNNING: a0-185d since 23:54Z (setup + build of side b)
 QUEUE PLACES: 1 day-air-1 (running, step 6) / 2 a0-185d / 3 pl-foldwarm-3 / 4 pose-hold-1 (all 7 steps on acdee2bdd) / 5 planes-ws347-tow4 / 6 planes-pilot-sheet-1 / 7 deform-bfin-master / 8 rev40-m2 (end)  (WITHDRAWN, none started here: planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: RUNNING pilot-ft-new since 22:15Z (build + _p_ft.sh) | queue after it: pilot-ft-old / pilot-bvcut | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core) | then (in Pilot's place): pilot-w11-new, pilot-w11-old before pilot-ft-old; boatlab-pics-2 last
 
@@ -13,3 +13,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pl-foldwarm-2 DONE: ROUNDTRIP FAIL (5) on both cand 522521dd4 and base 2d66eb3ff, same rows; first-40-frames links cand 1/0/0, base 3/0/0 -> claude/ci-results-pl-foldwarm-2
 - eastpoint-1 DONE 22:0xZ: CONTACT FAIL, TERRAINMATCH FAIL (both red on master a0c0713c1 too; by name 21 on both, 0 only branch, 2 only master); PAVEMENT PAVEXACT PATCHWORKER PASS -> claude/ci-results-eastpoint-1
 - boatlab-pics-1 (light) done: thumbs 0, heroes 0, look 1 -> claude/ci-results-boatlab-pics-1
+- day-air-1: runs done 23:54Z (summary being written) -> claude/ci-results-day-air-1
