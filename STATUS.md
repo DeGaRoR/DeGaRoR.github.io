@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T15:00:20Z
+# WORKER-1 status, 2026-12-15T15:01:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -14,24 +14,23 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - a0-181t  ref=36bf18521636daf49ed5e77134be2682fcd3cd9b
+- pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-t42e-b2  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-b3  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - pilot-t42e-m3  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
-- pl-m45-1  ref=7182abf9be6339b62024e7aed230593b50e14475
-- rev40-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
+- engunits-e1-1  ref=70d8b246ed7b20b0c8ddc65bab1325127f92b4aa
+- gaugecull-b1  ref=77df172451c6712fe822089f133c1843a8156828 build
 - deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
 - deform-ws189-master  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
+- rev40-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
+- sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
-- pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
-- sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
-- gaugecull-b1  ref=77df172451c6712fe822089f133c1843a8156828 build
-- engunits-e1-1  ref=70d8b246ed7b20b0c8ddc65bab1325127f92b4aa
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -228,5 +227,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:44Z 15 Dec: DROPPED boatlab-fly (a74653342) and boatlab-cards (fc48991b1) per Planes seaplanes (A0 Integration waived the card gates for the nine cards; the take-offs run on the box). Neither started; nothing pushed. sea-sweep-1 stays where it is.
 - 14:52Z 15 Dec: RECEIVED engunits-e1-1 (Livery, engine programme E1, for A0): 70d8b246e, no build; bash ci/engunits-e1/run.sh <out> from the repo root (run.sh, mk.js, probe.js read first: fixture builds, the ENGUNITS check --no-ab, plane_shot stills on dev.html), out = an empty folder outside the checkout, copied whole (with any *_FAIL.png) into ci/engunits-e1-1/out/; pushed as smoke.log / gate_noab.log appear, then with the stills. Queued in arrival order: after gaugecull-b1, before deform-bfin-master. If A0 needs it sooner, A0 says so.
 - 15:01Z 15 Dec: A0 Assist's three changes DONE. (1) a0-181m cmd2 ROUNDTRIP STOPPED at 14:59Z (killed, 17 min in; covered by your other cloud run on the same master): pushed claude/ci-results-a0-181m cd9b35aa8 with cmd1's verdicts (LINEUP FAIL 6, TOW FAIL 1 of 3 shards, SKISARDENT FAIL 3, CONTACT FAIL) and ROUNDTRIP = NO VERDICT (exit 137). (2) a0-181t started 14:59Z, SIDE b ONLY (36bf18521): lane A = shard 0, lane B = shards 1, 2, 3 in turn, 6144 MB, no timer, a push after each shard, an OOM shard re-run alone at 8192. (3) RECEIVED a0-uismoke, started 14:59Z in a third lane beside a0-181t: UISMOKE --no-build --jobs=1 --verbose, sides m 68e5ab5c6 (claude/reds-28; your corrected SHA), then b181 31c06a932, then b182 26285809d (all present), out claude/ci-results-a0-uismoke, a push after each side; summary per side: GATE line, seconds, last 15 lines before the verdict. Then the queue as A0 Integration ordered (pilot-t42e-b2 next).
+- 15:06Z 15 Dec: A0 Integration NEW QUEUE ORDER done (replaces the 14:30Z one): a0-181t (running, side b) with a0-uismoke beside it (running) and any further a0- job; then pilot-t42e-b2, -b3, -m2, -m3; then Perf Lead's replacement for pl-m45-1 on fa61122b8 once it arrives (slotted there; pl-m45-1 itself DROPPED, never started: its ref carries a withdrawn change); engunits-e1-1; gaugecull-b1; deform-ws189-card, -master; rev40-m2; sea-sweep-1; then mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c; deform-bfin-master LAST. PAUSED jobs stay paused.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
