@@ -1,0 +1,125 @@
+################ b ################
+start 2026-12-15T16:26:17Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=BOATLAB,BUILT,COMMITHYGIENE
+end 2026-12-15T16:30:56Z rc=0
+
+[run_gates] 2/3 jobs done · running BOATLAB 30 s
+[run_gates] 2/3 jobs done · running BOATLAB 60 s
+[run_gates] 2/3 jobs done · running BOATLAB 90 s
+[run_gates] 2/3 jobs done · running BOATLAB 120 s
+[run_gates] 2/3 jobs done · running BOATLAB 150 s
+[run_gates] 2/3 jobs done · running BOATLAB 180 s
+[run_gates] 2/3 jobs done · running BOATLAB 210 s
+[run_gates] 2/3 jobs done · running BOATLAB 240 s
+[run_gates] 2/3 jobs done · running BOATLAB 270 s
+=== BOATLAB ===
+L1 the list
+  ok   the boat lab holds 9 rows (9 cards)
+  ok   aftBlade: row 114 "Boat lab: Aft blade pusher", named and noted uncertified
+  ok   seawind: row 115 "Boat lab: Fin tractor on tip floats", named and noted uncertified
+  ok   pylonTractor: row 116 "Boat lab: Pylon tractor", named and noted uncertified
+  ok   be103: row 117 "Boat lab: Twin on the hull", named and noted uncertified
+  ok   tandem: row 118 "Boat lab: Tandem pylon push-pull", named and noted uncertified
+  ok   rodBoat: row 119 "Boat lab: Rod boat", named and noted uncertified
+  ok   twoStep: row 120 "Boat lab: Two-step hull", named and noted uncertified
+  ok   fourBare: row 121 "Boat lab: Four bare engines", named and noted uncertified
+  ok   pushAft: row 122 "Boat lab: Twin-boom pusher", named and noted uncertified
+L2 never on the beta
+  ok   no boatlab row on official_planes.json
+  ok   the normal game's classes hold it: ['reproduction', 'story', 'original', 'wip', 'boatlab']
+  ok   planeLists found in garage.js
+  ok   /flyDiy/dev.html?beta=1 (dev): 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html?beta=1: 0 boat lab rows of 36 (want 0)
+  ok   /flyDiy/index.html: 9 boat lab rows of 53 (want 9)
+  ok   /flyDiy/dev.html (dev): 9 boat lab rows of 115 (want 9)
+card aftBlade
+  ok   aftBlade: B1 loads, joins, 0 error lines
+  ok   aftBlade: B2 the joined spec is finite
+  ok   aftBlade: B2 built, 137 finite nodes, 783 kg
+  ok   aftBlade: B3 upright (up axis 1.00)
+  ok   aftBlade: B3 the water carries it (lift/weight 1.002)
+  ok   aftBlade: B3 deck 0.40 m over the water, roll 2.3 deg
+  ok   aftBlade: B3 the propellers stay dry
+card seawind
+  ok   seawind: B1 loads, joins, 0 error lines
+  ok   seawind: B2 the joined spec is finite
+  ok   seawind: B2 built, 144 finite nodes, 849 kg
+  ok   seawind: B3 upright (up axis 1.00)
+  ok   seawind: B3 the water carries it (lift/weight 1.004)
+  ok   seawind: B3 deck 0.50 m over the water, roll 2.7 deg
+  ok   seawind: B3 the propellers stay dry
+card pylonTractor
+  ok   pylonTractor: B1 loads, joins, 0 error lines
+  ok   pylonTractor: B2 the joined spec is finite
+  ok   pylonTractor: B2 built, 133 finite nodes, 913 kg
+  ok   pylonTractor: B3 upright (up axis 1.00)
+  ok   pylonTractor: B3 the water carries it (lift/weight 0.998)
+  ok   pylonTractor: B3 deck 0.30 m over the water, roll 2.4 deg
+  ok   pylonTractor: B3 the propellers stay dry
+card be103
+  ok   be103: B1 loads, joins, 0 error lines
+  ok   be103: B2 the joined spec is finite
+  ok   be103: B2 built, 142 finite nodes, 1024 kg
+  ok   be103: B3 upright (up axis 1.00)
+  ok   be103: B3 the water carries it (lift/weight 1.000)
+  ok   be103: B3 deck 0.58 m over the water, roll 0.0 deg
+  ok   be103: B3 the propellers stay dry
+card tandem
+  ok   tandem: B1 loads, joins, 0 error lines
+  ok   tandem: B2 the joined spec is finite
+  ok   tandem: B2 built, 136 finite nodes, 856 kg
+  ok   tandem: B3 upright (up axis 1.00)
+  ok   tandem: B3 the water carries it (lift/weight 0.998)
+  ok   tandem: B3 deck 0.32 m over the water, roll 0.7 deg
+  ok   tandem: B3 the propellers stay dry
+card rodBoat
+  ok   rodBoat: B1 loads, joins, 0 error lines
+  ok   rodBoat: B2 the joined spec is finite
+  ok   rodBoat: B2 built, 133 finite nodes, 754 kg
+  ok   rodBoat: B3 upright (up axis 1.00)
+  ok   rodBoat: B3 the water carries it (lift/weight 1.000)
+  ok   rodBoat: B3 deck 0.40 m over the water, roll 0.4 deg
+  ok   rodBoat: B3 the propellers stay dry
+card twoStep
+  ok   twoStep: B1 loads, joins, 0 error lines
+  ok   twoStep: B2 the joined spec is finite
+  ok   twoStep: B2 built, 133 finite nodes, 912 kg
+  ok   twoStep: B3 upright (up axis 1.00)
+  ok   twoStep: B3 the water carries it (lift/weight 0.998)
+  ok   twoStep: B3 deck 0.36 m over the water, roll 2.3 deg
+  ok   twoStep: B3 the propellers stay dry
+card fourBare
+  ok   fourBare: B1 loads, joins, 0 error lines
+  ok   fourBare: B2 the joined spec is finite
+  ok   fourBare: B2 built, 142 finite nodes, 994 kg
+  ok   fourBare: B3 upright (up axis 1.00)
+  ok   fourBare: B3 the water carries it (lift/weight 1.001)
+  ok   fourBare: B3 deck 0.28 m over the water, roll 1.1 deg
+  ok   fourBare: B3 the propellers stay dry
+card pushAft
+  ok   pushAft: B1 loads, joins, 0 error lines
+  ok   pushAft: B2 the joined spec is finite
+  ok   pushAft: B2 built, 161 finite nodes, 773 kg
+  ok   pushAft: B3 known not to float (up axis -1.00)
+  ok   pushAft: B3 and its card says so: "Prototype, uncertified. One pusher behind the cabin, the tail on twin booms. In the basic test it turns over on the water."
+BOATLAB: 78 ok, 0 failed
+GATE BOATLAB: PASS
+=== COMMITHYGIENE ===
+note: 10 commit(s) since origin/master (merge-base c1d0e0def)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build 7de4cc8bbe32 (491 named inputs) in /tmp/flydiy-built-hJBSf1
+  the working tree's outputs = the fresh build (7 files)
+  HEAD 291d348ac2's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BOATLAB   PASS   279.3 s
+COMMITHYGIENE PASS     1.1 s
+BUILT     PASS     4.6 s
+total            285.0 s
+wall             279.3 s  (jobs 2)
+
+BATTERY: PASS
+

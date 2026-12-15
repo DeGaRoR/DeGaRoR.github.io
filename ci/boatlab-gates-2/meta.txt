@@ -1,0 +1,10 @@
+job: boatlab-gates-2
+sha: 291d348ac2c600532ac7d4a01e8841d2ee3456ec (checked with git rev-parse: 291d348ac2c600532ac7d4a01e8841d2ee3456ec)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: BOATLAB, BUILT, COMMITHYGIENE PASS
+
+[b]
+start 2026-12-15T16:26:17Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=2 --only=BOATLAB,BUILT,COMMITHYGIENE
+end 2026-12-15T16:30:56Z rc=0
+

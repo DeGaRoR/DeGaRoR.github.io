@@ -1,0 +1,11 @@
+job boatlab-gates-2 @ 291d348ac2c600532ac7d4a01e8841d2ee3456ec — DONE: BOATLAB, BUILT, COMMITHYGIENE PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== b ====
+BOATLAB        PASS
+COMMITHYGIENE  PASS
+BUILT          PASS
+
+counts: PASS 3, FAIL 0, NO VERDICT 0, SKIP 0, total 3
+
+Exact SHA: 291d348ac2c600532ac7d4a01e8841d2ee3456ec (head of claude/boatlab-1, 'GATE BOATLAB: the verdict alone on its line, as run_gates reads it'). BOATLAB now prints 'GATE BOATLAB: PASS' in the contract form. COMMITHYGIENE against origin/master = c1d0e0def9b15d6478be9ded99686492009dfd5b.
