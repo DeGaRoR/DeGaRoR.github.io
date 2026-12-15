@@ -9,3 +9,7 @@
   JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
   JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
 === rv
+  JOINED settled: mass 566.7 kg, nose axis [0.999,0.033,-0.002], stats {"smax":0.00935134800616313,"bad":false}
+  JOINED FUEL {"litres":22,"tank":"nose"} [["nose",22]]
+  JOINED FLIGHT outcome completed phase STOPPED t 333 s nan false
+=== da62

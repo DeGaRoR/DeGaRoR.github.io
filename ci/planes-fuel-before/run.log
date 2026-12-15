@@ -16,3 +16,13 @@
   JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
   JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
 === rv
+  JOINED engines [{"type":"io360_mccauley","mount":"nose","place":{"dx":0,"dy":0},"x":-0.9851803097698446,"y":0.5538578365360275,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":5.92},"sense":1}] nEngines 1
+  JOINED gear {"type":"tricycle","track":1.6,"x":1.651,"y":-0.289,"twX":0.082,"twY":-0.394,"wheelR":0.2} hangX undefined tailArm 5.143
+  JOINED settled: mass 566.7 kg, nose axis [0.999,0.033,-0.002], stats {"smax":0.00935134800616313,"bad":false}
+  JOINED shakedown {"mass":566.695,"W":5559.274,"engineName":"Lycoming IO-360-L2A","hp":179.697,"engineMass":138,"engineFamily":"four","engineCooling":"air","coolKW":60.3,"burnKgH":40.2,"drawKW":0,"cooling":{"kind":"measured","pushes":false,"inA":0.042,"outA":null,"bareA":0.158,"needA":0,"needKgS":1.5,"passKgS":5.33,"margin":3.55,"taxi":5.56,"cruise":6.63,"cdA":0,"limit":"inlet"},"powerLoad":3.154,"onWheels":true,"restsOn":"AXLEL","gearStrain":0.009,"restChassisStrain":0.002,"springStrain":0.009,"susTravel":0.008,"susShift":0.02,"gearFolded":false,"noseOver":-51.401,"powerOver":0,"groundThrCap":1,"Vs":21.633,"VCruise":48.4,"LD":9.484,"LDbest":13.331,"VbestLD":32.188,"alphaCruise":-1.9,"Sw":12.443,"wingLoad":45.543,"planes":[{"Sw":12.443,"AR":7.718,"cBar":1.278,"span":9.8,"xAC":0.795,"a3d":4.478,"eAR":19.649,"aStall":0.301}],"liftSplit":[1],"xLEmac":0.475,"span":9.8,"braceDCdA":0,"cgX":0.492,"npX":0.982,"st
+  JOINED FUEL {"litres":22,"tank":"nose"} [["nose",22]]
+  JOINED FLIGHT outcome completed phase STOPPED t 333 s nan false
+  JOINED   7.9 s  rotate-pull  the nose will not come up at 27.0 m/s on the stop - full back stick
+  JOINED   204 s  vref-raised  the elevator cannot hold 27.9 m/s at this power — flying the approach faster
+  JOINED   205 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
+=== da62
