@@ -1,2 +1,3 @@
 SHARD side b 1/4: exit 1, 240 s, mem 6144 | GATE TAXICLEAR: FAIL (1)
 SHARD side b 2/4: exit 0, 696 s, mem 6144 | GATE TAXICLEAR: PASS
+SHARD side b 3/4: exit 0, 84 s, mem 6144 | GATE TAXICLEAR: PASS
