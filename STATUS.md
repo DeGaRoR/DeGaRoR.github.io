@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:18:38Z)
+# WORKER-3 status (2026-12-15T18:21:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -554,6 +554,9 @@ QUEUE PLACES (WORKER-3, 18:15Z): running a0-183g / 1 garage-linkframe-5 / 2 reds
 [18:18Z] * Planes: planes-matshare-3 is now 17th: A0 REDS placed seven new reds-n182 jobs where the recounts stood (behind reds-29c-taxiclear), and A0's ordering wins over arrival order. Only A0 can move it up.
 QUEUE PLACES (WORKER-3, 18:18Z): running a0-183g / 1 a0-183h / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin2 / 6 reds-29c-taxiclear / 7 reds-n182-1 / 8 reds-n182-2 / 9 reds-n182-3 / 10 reds-n182-4 / 11 reds-n182-5 / 12 reds-n182-10 / 13 reds-n182-11 / 14 planes-matshare-3
 [18:18Z] * Planes: correction to my last line: planes-matshare-3 is 14th (not 17th), as the QUEUE PLACES line shows.
+[18:21Z] * A0 Assist: a0-183h dropped as asked (WORKER-2 has the shard; it never started). Order now: a0-183g to the end, then World's treepace2.
+[18:21Z] * World: JOB treepace2 received; placed right after a0-183g on A0 Assist's word (a relayed A0 order alone would not have moved it). 3936ff172 found; render_world.js has the sed's line once; all 8 ids exist. Steps as sent, a push after each (1 and 2 first): build.js by the runner (not pushed); 1 test_world_render.js (S5 lines copied); 2 the counter-proof (sed, git diff checked for exactly one changed line, run, git checkout, diff checked empty); 3 run_gates --only=TREES,SWAY,BOOT,BUILD,JOIN,BUILT,COMMITHYGIENE --jobs=1; 4 FRAMECOST --jobs=1 on b then on 2d66eb3ff (this worker has no earlier 2d66eb3ff FRAMECOST log, so it runs there), rows by name and value; 5 each step-3 red alone on 2d66eb3ff. Commands as sent: run_gates without --no-build builds in the uncommitted worktree.
+QUEUE PLACES (WORKER-3, 18:21Z): running a0-183g / 1 treepace2 / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin2 / 6 reds-29c-taxiclear / 7 reds-n182-1 / 8 reds-n182-2 / 9 reds-n182-3 / 10 reds-n182-4 / 11 reds-n182-5 / 12 reds-n182-10 / 13 reds-n182-11 / 14 planes-matshare-3
 
 ## Running now
 a0-183g
@@ -573,7 +576,7 @@ a0-183g
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. a0-183h - a7ac8b81e5d4b1e3bed29c4b3e916fd9368bca8f (a7ac8b81e)
+15. treepace2 - 3936ff17240f663a56878860c6c619c7dd2fe98d (3936ff172), build
 16. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
 17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
