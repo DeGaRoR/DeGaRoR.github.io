@@ -3,3 +3,4 @@ STOPPED side m DESTTO 1/3 (whole shard) 16:18:31: A0 Assist asked for --only sto
 ADD 1 side m DESTTO --only store:cub: exit 1, 225 s | GATE DESTTO: FAIL
 ADD 2 side b 752f00e20 start 16:20:53: node tools/run_gates.js --no-build --only=JOIN,BUILD --jobs=1
 ADD 2 side b JOIN,BUILD: exit 0, 371 s | GATE BUILD: PASS;GATE JOIN: PASS;BUILD     PASS     2.0 s;JOIN      PASS   368.9 s;
+ADD 3 side m: not run (JOIN and BUILD PASS on b)
