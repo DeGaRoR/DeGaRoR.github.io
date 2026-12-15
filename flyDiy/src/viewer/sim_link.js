@@ -330,7 +330,11 @@ const SIM_LINK = (() => {
       // G820 (C1c): the skip to line-up (placeLinedUp - from the button, or the 'lined up' start) is the host's too:
       // the stand the taxi would start from, the pose asked of a pilot planning from it
       const lined = !!(ls && ls.skipped && ls.stand);
-      const place = { from: S.fromId, to: S.destId, stand: (ls && (ls.taxi || lined) && ls.stand) ? JSON.parse(JSON.stringify(ls.stand)) : false, seat: true, lineup: lined };
+      // 182c: a taxi start stands where the page put it (`at`: the stand, a tie-down spot, the parking when the front is taken)
+      const at = lined ? ls.stand : (ls && ls.taxi) ? (ls.at || ls.stand) : null;
+      const place = { from: S.fromId, to: S.destId, stand: at ? JSON.parse(JSON.stringify(at)) : false, seat: true, lineup: lined };
+      // 182c: the water lane the page put it on - an amphibian's choice of "on the water" is the page's, the host cannot know it
+      if (!ls && S.lastSea) place.water = S.lastSea;
       // ...and the SITE the page's skip plans on: lastStart's, taken when the flight began - an editor's edit since
       // (a parked aeroplane moved: the site's way out round them) is not in it, and the page's pilot plans on it
       if (lined && ls.stSite) { try { place.site = typeof structuredClone === 'function' ? structuredClone(ls.stSite) : JSON.parse(JSON.stringify(ls.stSite)); } catch (e) { place.site = null; } }
