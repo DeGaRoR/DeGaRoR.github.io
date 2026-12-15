@@ -1,0 +1,41 @@
+job pilot-l1w-x @ 914c5a50df7d8ebf6ffa4e36e46e369a2b82b4f1 — DONE: GATE ONEWAYLAND: FAIL (28)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+Probe gate run (the job's command, no run_gates). Gate line: GATE ONEWAYLAND: FAIL (28)
+Every FAIL row, word for word:
+  FAIL 1 C172 0 kt at w2 lands the named way  (wind 0.0, downhill -0.1%, steeper approach 4.8 deg, climb-out 5.0%, one-way)
+  FAIL 1 C172 1 kt at w2 lands the named way  (wind 0.0, downhill -0.1%, steeper approach 4.8 deg, climb-out 5.0%, one-way)
+  FAIL 3 the story's final at w2, 0 kt, is on the named way  (way -1, named 1)
+  FAIL 1 Cub 0 kt at mn_strip lands the named way  (wind 0.0, approach needs 25.7 deg, climb-out 9.3%, one-way)
+  FAIL 3 the story's final at mn_strip, 0 kt, is on the named way  (way 1, named -1)
+  FAIL 3 the story's final at nv_strip, 0 kt, is on the named way  (way 1, named -1)
+  FAIL 3 the story's final at w5, 0 kt, is on the named way  (way 1, named -1)
+  FAIL 1 Cub 0 kt at w4 lands the named way  (wind 0.0, downhill -21.1%, approach needs 10.4 deg, climb-out 9.5%, one-way)
+  FAIL 3 the story's final at w4, 0 kt, is on the named way  (way 1, named -1)
+  FAIL 3 the story's final at w23, 0 kt, is on the named way  (way -1, named 1)
+  FAIL 3 the story's final at w2, 1 kt, is on the named way  (way -1, named 1)
+  FAIL 1 Cub 1 kt at mn_strip lands the named way  (wind -0.3, approach needs 25.7 deg, climb-out 9.3%, one-way)
+  FAIL 3 the story's final at mn_strip, 1 kt, is on the named way  (way 1, named -1)
+  FAIL 3 the story's final at nv_strip, 1 kt, is on the named way  (way 1, named -1)
+  FAIL 3 the story's final at w5, 1 kt, is on the named way  (way 1, named -1)
+  FAIL 1 Cub 1 kt at w4 lands the named way  (wind -0.5, downhill -21.1%, approach needs 10.4 deg, climb-out 9.5%, one-way)
+  FAIL 3 the story's final at w4, 1 kt, is on the named way  (way 1, named -1)
+  FAIL 3 the story's final at w23, 1 kt, is on the named way  (way -1, named 1)
+  FAIL 1 Jodel 0 kt at w2 lands the named way  (wind 0.0, downhill -0.1%, climb-out 5.0%, one-way)
+  FAIL 1 Jodel 1 kt at w2 lands the named way  (wind 0.0, downhill -0.1%, climb-out 5.0%, one-way)
+  FAIL 1 STOL Cessna 0 kt at mn_strip lands the named way  (wind 0.0, approach needs 25.7 deg, climb-out 9.3%, one-way)
+  FAIL 1 STOL Cessna 0 kt at w13 lands the named way  (wind 0.0, approach needs 7.5 deg, climb-out 11.6%, one-way)
+  FAIL 1 STOL Cessna 1 kt at mn_strip lands the named way  (wind -0.3, approach needs 25.7 deg, climb-out 9.3%, one-way)
+  FAIL 1 STOL Cessna 1 kt at w13 lands the named way  (wind -0.2, approach needs 7.5 deg, climb-out 11.6%, one-way)
+  FAIL 1 PC-6 0 kt at mn_strip lands the named way  (wind 0.0, strip 250 m for a 226 m run, approach needs 25.7 deg, one-way)
+  FAIL 1 PC-6 1 kt at mn_strip lands the named way  (wind -0.3, strip 250 m for a 226 m run, approach needs 25.7 deg, one-way)
+  FAIL 2 the reason names the go-around the aeroplane cannot climb  (0 of 160)
+  FAIL 4 calibration: the same 30 % go-around turns a two-way strip round and not a one-way  (two-way -999.5 / -0.5, one-way -999.5 / -500.5)
+
+run.log = whole stdout+stderr (30 lines).
+(The owner said this side, master's own code under the gate, is EXPECTED to be red.)
+
+==== run ====
+(no gate sections: probe output, see the log)
+
