@@ -1,0 +1,47 @@
+planes-matshare-3 (* Planes, hotfix 185). b = a8d6b5191 (claude/planes-matshare, on hotfix 182, built; no build.js), m = 2d66eb3ff (master, hotfix 182), counts = 766a1fbe1 (claude/scratch-matshare-count).
+Verdicts from GATE lines only; a timeout, crash or missing GATE line is NO VERDICT. Commands run as sent (run_gates without --no-build, so it builds in the uncommitted worktree).
+
+== (1) gate.log, word for word (b, node --max-old-space-size=4096 tools/_matshare_check.js --selftest --keep <ci>/arms; timer 75 min):
+  (not run yet)
+
+== (2) GATE lines (the last GATE line of each section is its verdict):
+GATE             | b a8d6b5191                        | m 2d66eb3ff (red on b only)
+DMGUPLOAD        | (not run yet)                      | -
+DMGSCUFF         | (not run yet)                      | -
+DMGHEAL          | (not run yet)                      | -
+DMGSKIN          | (not run yet)                      | -
+DMGGLASS         | (not run yet)                      | -
+DMGPAGEW         | (not run yet)                      | -
+SKINMAT          | (not run yet)                      | -
+PROGRAMS         | (not run yet)                      | -
+LIGHT            | (not run yet)                      | -
+PANEL            | (not run yet)                      | -
+LIVERYFRAME      | (not run yet)                      | -
+LIVERYSTICKERS   | (not run yet)                      | -
+ROOMMERGE        | (not run yet)                      | -
+FLOWNBAKE        | (not run yet)                      | -
+GARAGEBUGS-PAGE  | (not run yet)                      | -
+FRAMECOST        | (not run yet)                      | -
+UNIFY            | (not run yet)                      | -
+BUILT            | (not run yet)                      | -
+COMMITHYGIENE    | (not run yet)                      | -
+
+every GATE line, labelled:
+
+cuts, crashes and exits:
+
+== FAIL rows word for word, b:
+
+== FAIL rows word for word, m:
+
+== each red gate's whole section (some gates print rows without the word FAIL):
+
+== (3) DRAWS BY FAMILY, each count log (766a1fbe1, node tools/perf/render_js.js --preset retro --frames 60 ...):
+--- c172_before.log ()
+  (not run yet)
+--- c172_after.log ()
+  (not run yet)
+--- cub_before.log ()
+  (not run yet)
+--- cub_after.log ()
+  (not run yet)
