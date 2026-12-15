@@ -61,3 +61,41 @@ model: ok
   fly:dest-air: ok (249 s)
 [spawn error] ETIMEDOUT after 1800000 ms
 (exit code null)
+=== OPENORDER ===
+GATE OPENORDER: 36 rows
+  the page up, 232 s
+      1 Piper Cub after the page's own: 27 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 39 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 36 s, 1 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 48 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 59 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 69 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 49 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 132 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 35 s, 0 errors, 11 layers drawn
+     50 Cessna 172 after Carbon Cub SS: 58 s, 0 errors, 12 layers drawn
+     53 Ruckus Solo 103 after Cessna 172: 34 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 22 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 34 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 47 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 36 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 68 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 30 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 65 s, 0 errors, 14 layers drawn
+     18 mosquito after ugly bi: 44 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 26 s, 1 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 27 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 36 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 46 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 30 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 47 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 115 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 41 s, 0 errors, 11 layers drawn
+    103 Christen Eagle after Beaver: 47 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 43 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 28 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 52 s, 0 errors, 13 layers drawn
+    107 Chinook STOL after Spitfire (WIP): 44 s, 0 errors, 10 layers drawn
+    108 Garage Touring Prototype after Chinook STOL: 43 s, 0 errors, 12 layers drawn
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)

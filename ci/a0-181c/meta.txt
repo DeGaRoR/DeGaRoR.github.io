@@ -5,3 +5,4 @@ queue: run ahead of everything; planes-ws347-m (15 min into a ~2 h 15 min run wh
 all 6 gate ids present on both refs; node v22.23.5; nproc 4
 side b: 36bf18521 (hotfix 181: rebuild for tree-pace-1 + spawnseat-1 + tail-msg-1 + ws247), start 2026-12-15T11:14:19Z
 worker-2 2026-12-15T12:37:49Z: the 5400 s per-side cap was mine, not asked for, and would have cut side b during OPENORDER (TAXICLEAR and ROUTE each took run_gates' full 1800 s timeout). Removed for both sides; run_gates' own 1800 s per-gate timeout still bounds every gate.
+A0 Assist confirmed 12:55:41: side m = c1d0e0def9b15d6478be9ded99686492009dfd5b was meant (the first SHA a paste slip)
