@@ -1,0 +1,249 @@
+#!/usr/bin/env node
+// GATE ENGUNITS (ENGUNITS E0, CONFIG-GENERIC-STUDY v3 section 1) - THE ENGINE UNITS ARE A LIST, AND NOTHING MOVED.
+//
+// The user, 15 Dec: the engines become "a properly managed dynamic number", a list of units, each mounted at one of
+// their kinds (nose, back, pylon on the fuselage, pylon on the wing, wing, fin; a pylon on two legs is the double
+// pylon) - and "the cub, Jodel, Cessna, etc. and all the other official planes should keep working. No long tests,
+// just good design." E0 gives the editor the list's SHAPE: _cage_parts.js engUnitsOf DERIVES the units from engMount
+// (P.engUnits is never written in E0), the cowl layer's engineFaces runs through them, the engine layer counts the
+// engines from them, and the tree shows one part per unit, named by its kind.
+//
+//   node tools/_engunits_check.js [--verbose] [--no-ab] [--jobs=N] [--base=<git ref>]  -> "GATE ENGUNITS: PASS|FAIL"
+//
+//   1 THE MAPPING: engMount 0-8 and their row variants give the expected units, named by the user's kinds
+//   2 THE COUNT: the engines the list stands for = the old table's, except the two it had wrong (the tandem 2, the
+//     fin 1); the lost-engine reason reads the unit's mount (the tandem's pylon, the fin)
+//   3 THE TREE: refreshUnitParts adds one part per unit after unit 1's (before the fuel), claims no row, names
+//     Engine 1 by its kind only when there is more than one engine, and puts it all back on a single engine
+//   3b THE PANEL FOLLOWS: a changed engine list redraws the selection (never under a slider in hand); a lost unit's goes to Engine 1
+//   4 NEVER WRITTEN: no code writes a cage's engUnits (a static scan), and no card's spec carries one
+//   5 THE OFFICIAL CARDS, A/B (the user's condition, ~1-3 min): every official plane (builds/lists/official_planes.json)
+//     and a set of engine layouts on the Cessna floats (every engMount and its variants) through THE GAME'S LOAD CHAIN
+//     (_load_build.js) with this tree's layers, against the same with E0's three layers (_cage_cowl.js, _cage_eng.js,
+//     _cage_parts.js) read at the BASE (master before E0, c1d0e0def; --base= to move it, with a written reason, when
+//     a later change to those three files lands): the spec the game flies is byte-identical, every card. The errors
+//     may differ only by the two reasons E0 fixed. --no-ab skips it (a dev loop; the battery never passes it).
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
+const { execFileSync } = require('child_process');
+const T = __dirname, ROOT = path.join(T, '..'), REPO = path.join(ROOT, '..');
+const VERBOSE = process.argv.includes('--verbose'), NO_AB = process.argv.includes('--no-ab');
+const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0def').slice(7);
+const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_cage_parts.js'];
+// --worker: one card through the load chain (stdin {raw|file, ov}), its spec hash and errors on stdout - the A/B's pool
+if (process.argv.includes('--worker')) {
+  const job = JSON.parse(fs.readFileSync(0, 'utf8'));
+  if (job.ov) process.env.FLYDIY_LAYER_OVERRIDE = job.ov; else delete process.env.FLYDIY_LAYER_OVERRIDE;
+  let out;
+  try {
+    const r = require(path.join(T, '_load_build.js')).gameSpecFull(job.raw || JSON.parse(fs.readFileSync(path.join(ROOT, job.file), 'utf8')));
+    out = { h: crypto.createHash('sha1').update(JSON.stringify(r.spec)).digest('hex'), errors: r.errors || [],
+            carried: !!(r.spec && r.spec.cage && r.spec.cage.engUnits != null) };
+  } catch (e) { out = { err: String(e.message || e).slice(0, 200) }; }
+  process.stdout.write('\u0001' + JSON.stringify(out));
+  process.exit(0);
+}
+const JOBS = Math.max(1, +((process.argv.find(a => a.startsWith('--jobs=')) || '').slice(7)) || 2);
+let fails = 0;
+const check = (ok, line, why) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line + (!ok && why ? '  <- ' + why : '')); return ok; };
+
+const PT = require(path.join(T, '_cage_parts.js'));
+const names = P => { const U = PT.engUnitsOf(P); return U.map((u, i) => PT.unitName(U, i)).join(' + '); };
+
+// ---- 1 the mapping ----------------------------------------------------------------------------------------------
+const MAP = [
+  [{ engMount: 0 }, 'Engine 1 · nose · puller'],
+  [{ engMount: 1 }, 'Engine 1 · back · pusher'],
+  [{ engMount: 2 }, 'Engine 1 · double pylon on the wing · pusher'],
+  [{ engMount: 2, engAim: 1 }, 'Engine 1 · double pylon on the wing · puller'],
+  [{ engMount: 2, engAim: 2 }, 'Engine 1 · double pylon on the wing · pusher'],
+  [{ engMount: 2, engPylonForm: 1 }, 'Engine 1 · pylon on the wing · pusher'],
+  [{ engMount: 2, engPylonAt: 1 }, 'Engine 1 · double pylon on the fuselage · pusher'],
+  [{ engMount: 2, engPylonAt: 1, engPylonForm: 1, engAim: 1 }, 'Engine 1 · pylon on the fuselage · puller'],
+  [{ engMount: 3 }, 'Engines 1-2 · wing · puller (mirror)'],
+  [{ engMount: 3, engAim: 2 }, 'Engines 1-2 · wing · pusher (mirror)'],
+  [{ engMount: 3, engNacOver: 1 }, 'Engines 1-2 · wing · puller (mirror)'],
+  [{ engMount: 3, engNacOver: 1, engNacLift: 0.3 }, 'Engines 1-2 · pylon on the wing · puller (mirror)'],
+  [{ engMount: 3, engNacOver: 2 }, 'Engines 1-2 · pylon on the fuselage · puller (mirror)'],
+  [{ engMount: 4 }, 'Engine 1 · nose · puller + Engine 2 · back · pusher'],
+  [{ engMount: 5 }, 'Engine 1 · nose · puller + Engines 2-3 · wing · puller (mirror)'],
+  [{ engMount: 6 }, 'Engines 1-4 · wing · puller (mirror, 2 per wing)'],
+  [{ engMount: 7 }, 'Engines 1-2 · double pylon on the wing · push-pull'],
+  [{ engMount: 7, engPylonAt: 1, engPylonForm: 1 }, 'Engines 1-2 · pylon on the fuselage · push-pull'],
+  [{ engMount: 8 }, 'Engine 1 · fin · puller'],
+  [{}, 'Engine 1 · nose · puller'],
+];
+const bad1 = MAP.filter(([P, want]) => names(P) !== want).map(([P, want]) => JSON.stringify(P) + ' gave "' + names(P) + '", want "' + want + '"');
+check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row variants name their units by the user\'s kinds', bad1.slice(0, 3).join(' | '));
+{
+  const U6 = PT.engUnitsOf({ engMount: 6, engNacAt: 0.3, engNacAt2: 0.6 }), U3 = PT.engUnitsOf({ engMount: 3, engNacAt: 0.4 });
+  check(U6.length === 1 && U6[0].count === 2 && U6[0].at.join() === '0.3,0.6' && U3[0].at.join() === '0.4',
+    '1 the four is ONE wing unit, 2 per wing at engNacAt and engNacAt2; the pair\'s station is engNacAt', JSON.stringify(U6));
+  const U8 = PT.engUnitsOf({ engMount: 8, engFinFwd: 0.4 });
+  check(U8[0].carrier === 'nacelle' && PT.engUnitsOf({ engMount: 8 })[0].carrier === 'direct', '1 the fin engine: in a nacelle when engFinFwd > 0');
+  const own = [{ kind: 'nose', stack: 'pull', count: 1 }];
+  check(PT.engUnitsOf({ engMount: 4, engUnits: own }) !== own && PT.engUnitsOf({ engMount: 4, engUnits: own }).length === 1,
+    '1 a cage that carries its own list (E1 on) is read as it is, not derived');
+}
+
+// ---- 2 the count --------------------------------------------------------------------------------------------------
+{
+  const OLD = m => ({ 3: 2, 4: 2, 5: 3, 6: 4 })[m] || 1;
+  const rows = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(m => [m, PT.engineCount({ engMount: m }), m === 7 ? 2 : OLD(m)]);
+  const bad = rows.filter(r => r[1] !== r[2]);
+  check(!bad.length, '2 the engine count from the list: ' + rows.map(r => r[0] + ':' + r[1]).join(' ') + ' (the tandem 2, was 1 in the old table)', JSON.stringify(bad));
+  const src = fs.readFileSync(path.join(T, '_cage_eng.js'), 'utf8');
+  check(/PTU\.engineCount\(P\)/.test(src) && /srcM\.includes\(8\) \? 'no fin to stand on'/.test(src),
+    '2 the engine layer counts from the list and says the fin\'s own reason (no more "no wing to hang the nacelles on" for a fin or a tandem)');
+}
+
+// ---- 3 the tree -----------------------------------------------------------------------------------------------------
+{
+  const gen = () => PT.CAGE_PARTS.filter(p => p.generated);
+  const order = () => PT.CAGE_PARTS.map(p => p.key);
+  const before = order().join(), eName = PT.partByKey.engine.name;
+  const rows = [];
+  for (const m of [0, 1, 2, 3, 4, 5, 6, 7, 8]) {
+    PT.refreshUnitParts({ engOn: 1, engMount: m });
+    const U = PT.engUnitsOf({ engMount: m }), G = gen(), ks = order();
+    const okN = G.length === U.length - 1 && G.every((p, j) => p.name === PT.unitName(U, j + 1) && PT.partByKey[p.key] === p &&
+      p.parent === 'power' && !p.groups && !p.place && p.panel === 'CAGE_ENGUNIT_PANEL');
+    const okAt = G.every(p => ks.indexOf(p.key) > ks.indexOf('prop') && ks.indexOf(p.key) < ks.indexOf('energy'));
+    const many = PT.engineCount({ engMount: m }) > 1;
+    const okE = PT.partByKey.engine.name === (many ? PT.unitName(U, 0) : eName);
+    rows.push([m, okN && okAt && okE, G.map(p => p.name).join(', ') || '-', PT.partByKey.engine.name]);
+  }
+  const bad = rows.filter(r => !r[1]);
+  if (VERBOSE) for (const r of rows) console.log('     engMount ' + r[0] + ': Engine part "' + r[3] + '"; generated: ' + r[2]);
+  check(!bad.length, '3 the tree: one part per further unit, after unit 1\'s rows and before the fuel, claiming no row; Engine 1 named by its kind only with more than one engine', JSON.stringify(bad));
+  PT.refreshUnitParts({ engOn: 1, engMount: 4 });
+  PT.refreshUnitParts({ engOn: 0, engMount: 4 });
+  check(order().join() === before && PT.partByKey.engine.name === eName && !gen().length,
+    '3 the tree goes back to the declared table exactly (engine off, or one engine): no part left, the name restored');
+}
+
+// ---- 3b the panel follows the engines ---------------------------------------------------------------------------------
+// the editor's own block (src/viewer/editor.js, 'let unitDrawn' to its listeners), run here with a stand-in for the page:
+// a load that takes the selected unit away, one that makes it another engine, a slider in hand, a single engine
+{
+  const ED = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'editor.js'), 'utf8');
+  const i = ED.indexOf("  let unitDrawn = ''"), j = ED.indexOf('  const nameOf = p =>', i);
+  if (check(i > 0 && j > i, '3b the editor has the block that redraws a changed engine list')) {
+    const rig = new Function('PT', 'P0', 'sel0', `
+      const CU = { P: P0 }, on = {}, late = [], log = []; let sel = sel0; const rootPicked = false;
+      const window = { addEventListener: (k, f) => { on[k] = f; } }, setTimeout = f => late.push(f);
+      const applyVis = () => { if (!unitSync()) log.push('-'); };
+      const select = k => { sel = k; log.push(k + ': ' + PT.partByKey[k].name); unitDrawn = unitState(); applyVis(); };
+      ${ED.slice(i, j)}
+      return { load: P => { log.length = 0; CU.P = P; applyVis(); return log.join(' > '); }, down: type => on.pointerdown({ target: { type } }),
+               up: () => { log.length = 0; on.pointerup({}); while (late.length) late.shift()(); return log.join(' > '); } };`);
+    const on = m => Object.assign({ engOn: 1 }, m), start = (m, sel) => { PT.refreshUnitParts(on(m)); const r = rig(PT, on(m), sel); r.load(on(m)); return r; };
+    const gone = start({ engMount: 4 }, 'engine#2').load(on({ engMount: 6 }));
+    check(/^engine: Engines 1-4 /.test(gone), '3b Engine 2 selected, a plane without one loaded: Engine 1 is selected and drawn', gone);
+    const other = start({ engMount: 4 }, 'engine#2').load(on({ engMount: 5 }));
+    check(/^engine#2: Engines 2-3 · wing/.test(other), '3b ...a plane whose second unit is another: drawn again under its new name', other);
+    const r = start({ engMount: 4 }, 'engine#2');
+    check(r.load(on({ engMount: 4, cw_cowlLen: 1 })) === '-', '3b the same engines: nothing is drawn again');
+    const nac = l => on({ engMount: 5, engNacOver: 1, engNacLift: l }), d = start(nac(0), 'engine');
+    d.down('range'); const held = d.load(nac(0.3)), freed = d.up();
+    check(held === '-' && /^engine: /.test(freed), '3b a slider in hand is not pulled away: the redraw waits for the release', held + ' / ' + freed);
+    d.down('select-one');
+    check(/^engine: /.test(d.load(nac(0))), '3b ...and a menu pressed holds nothing back');
+    const one = start({ engMount: 0 }, 'engine');
+    check([1, 2, 8, 0].every(m => one.load(on({ engMount: m })) === '-'), '3b a single engine, any mount: the panel it always had');
+    PT.refreshUnitParts(on({ engMount: 0 }));
+  }
+}
+
+// ---- 4 never written ----------------------------------------------------------------------------------------------
+{
+  const files = [];
+  for (const d of [T, path.join(ROOT, 'src', 'viewer'), path.join(ROOT, 'src', 'core')])
+    for (const f of fs.readdirSync(d)) if (/\.js$/.test(f) && !/_check\.js$/.test(f)) files.push(path.join(d, f));
+  const hits = [];
+  for (const f of files) {
+    const lines = fs.readFileSync(f, 'utf8').split('\n');
+    lines.forEach((l, i) => {
+      const code = l.replace(/\/\/.*$/, '');
+      // a cage's list written or carried: P.engUnits = / cage.engUnits = / engUnits: in a cage literal. The join's
+      // MEASURED stations (M.engUnits, the drawn engines' positions) are another thing of the same name
+      if (/\bengUnits\s*[:=][^=]/.test(code) && !/\bM\.engUnits\b/.test(code) && !/engUnits:\s*\[\s*\{\s*x:/.test(code))
+        hits.push(path.relative(ROOT, f) + ':' + (i + 1) + ' ' + l.trim().slice(0, 90));
+    });
+  }
+  check(!hits.length, '4 no code writes a cage\'s engUnits in E0 (static scan of tools, src/viewer, src/core)', hits.slice(0, 3).join(' | '));
+}
+
+// ---- 5 the official cards, A/B ------------------------------------------------------------------------------------
+(async () => {
+if (NO_AB) console.log('SKIP 5 the official cards A/B (--no-ab)');
+else {
+  const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes;
+  const OFF = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds', 'lists', 'official_planes.json'), 'utf8')).rows;
+  const cards = OFF.map(n => LIST.find(p => p.n === n)).filter(Boolean).map(p => ({ label: '#' + p.n + ' ' + p.name, file: p.file }));
+  check(cards.length === OFF.length && cards.every(c => c.file && fs.existsSync(path.join(ROOT, c.file))),
+    '5 every official row has its card file (' + cards.length + ' of ' + OFF.length + ')', cards.filter(c => !c.file || !fs.existsSync(path.join(ROOT, c.file))).map(c => c.label).join(', '));
+  // the engine layouts, on the Cessna floats (a high wing: every mount has its wing; the rows as the tiles write them)
+  const FLOATS = 'bugReports/cessnaFloatsWOrks.json';
+  const PYL = { wgPos: 0, cowlOn: 0, engPylonH: 1.0 };
+  const LAYOUTS = [
+    ['back', { engMount: 1, rearAperture: 1 }], ['double pylon on the wing', Object.assign({ engMount: 2 }, PYL)],
+    ['pylon on the wing', Object.assign({ engMount: 2, engPylonForm: 1 }, PYL)], ['pylon on the fuselage', Object.assign({ engMount: 2, engPylonAt: 1 }, PYL)],
+    ['wing pair', { engMount: 3 }], ['wing pair on its skin, lifted', { engMount: 3, engNacOver: 1, engNacLift: 0.3 }],
+    ['rear fuselage stubs', { engMount: 3, engNacOver: 2 }], ['push-pull', { engMount: 4, rearAperture: 1 }],
+    ['three', { engMount: 5 }], ['four', { engMount: 6 }], ['tandem', Object.assign({ engMount: 7 }, PYL)],
+    ['fin', { engMount: 8 }], ['fin, nacelle', { engMount: 8, engFinFwd: 0.4 }],
+  ].map(([label, cage]) => ({ label: 'layout ' + label, raw: (() => {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, FLOATS), 'utf8')), sp = j.spec || j;
+    sp.cage = Object.assign({}, sp.cage, cage);
+    return j;
+  })() }));
+  // the base copies of E0's three layers
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'engunits_base_'));
+  let baseOk = true;
+  for (const f of E0_LAYERS) {
+    try { fs.writeFileSync(path.join(dir, f), execFileSync('git', ['show', BASE + ':flyDiy/tools/' + f], { cwd: REPO, maxBuffer: 64 << 20 })); }
+    catch (e) { baseOk = false; }
+  }
+  if (check(baseOk, '5 the base layers (' + BASE + ': ' + E0_LAYERS.join(', ') + ') load from git', 'git show failed')) {
+    // (a POOL of --jobs workers, default 2 - the CPU token's count: each card's two sides are two jobs; the chain's own
+    // cache keys on the layers read, so a second run with nothing changed answers from it)
+    const { spawn } = require('child_process');
+    const work = job => new Promise(res => {
+      const ch = spawn(process.execPath, [__filename, '--worker'], { cwd: ROOT, stdio: ['pipe', 'pipe', 'pipe'] });
+      let o = '';
+      ch.stdout.on('data', d => { o += d; });
+      ch.on('close', () => { try { res(JSON.parse(o.slice(o.indexOf('\u0001') + 1))); } catch (e) { res({ err: 'worker: ' + o.slice(-200) }); } });
+      ch.stdin.end(JSON.stringify(job));
+    });
+    const all = cards.concat(LAYOUTS), jobs = [];
+    for (const c of all) for (const ov of [null, dir]) jobs.push({ c, job: { raw: c.raw, file: c.file, ov } });
+    const t0 = Date.now(), res = new Array(jobs.length);
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(JOBS, jobs.length) }, async () => {
+      while (next < jobs.length) { const i = next++; res[i] = await work(jobs[i].job); }
+    }));
+    const diff = [], errd = [], broke = [], carried = [];
+    const FIXED = /no fin to stand on|no wing to sit on|the over-the-wing mount needs|not drawn/;
+    for (let i = 0; i < all.length; i++) {
+      const c = all[i], A = res[2 * i], B = res[2 * i + 1];
+      if (A.err || B.err) { broke.push(c.label + ': ' + (A.err || B.err)); continue; }
+      if (A.h !== B.h) diff.push(c.label);
+      if (A.carried) carried.push(c.label);
+      const ea = A.errors.join('\n'), eb = B.errors.join('\n');
+      if (ea !== eb && !(A.errors.filter(e => !FIXED.test(e)).join('\n') === B.errors.filter(e => !FIXED.test(e)).join('\n'))) errd.push(c.label);
+      if (VERBOSE) console.log('     ' + c.label + ': ' + A.h.slice(0, 10) + (A.h === B.h ? ' = ' : ' != ') + B.h.slice(0, 10) + (ea !== eb ? '  (errors: ' + A.errors.join(' | ') + ' / base ' + B.errors.join(' | ') + ')' : ''));
+    }
+    const n = cards.length + LAYOUTS.length;
+    check(!broke.length, '5 every card and layout loads through the game\'s chain, both sides', broke.slice(0, 3).join(' | '));
+    check(!diff.length, '5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, ' + (n - diff.length - broke.length) + ' of ' + n +
+      ' (' + cards.length + ' official planes + ' + LAYOUTS.length + ' engine layouts), ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s', diff.slice(0, 6).join(', '));
+    check(!errd.length, '5 the join\'s errors are the base\'s, but for the lost-engine reasons E0 fixed', errd.slice(0, 4).join(', '));
+    check(!carried.length, '5 no card\'s spec carries a cage engUnits', carried.join(', '));
+  }
+  try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
+}
+
+console.log(fails ? '\nGATE ENGUNITS: FAIL (' + fails + ')' : '\nGATE ENGUNITS: PASS');
+process.exit(fails ? 1 : 0);
+})().catch(e => { console.log('FAIL the gate threw: ' + (e && e.stack || e)); console.log('\nGATE ENGUNITS: FAIL (thrown)'); process.exit(1); });
