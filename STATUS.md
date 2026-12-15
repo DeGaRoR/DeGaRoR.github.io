@@ -1,11 +1,10 @@
-# WORKER-2 status, 2026-12-15 01:45Z
+# WORKER-2 status, 2026-12-15 02:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
-- **rockviews2**, started 01:44Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -103,6 +102,8 @@ RUNNING since 01:16Z pl-r180-a (Perf Lead): side b 05241ed3d then side m c1d0e0d
 QUEUE: pl-r180-a (running) -> rockviews2
 DONE 01:45Z pl-r180-a (9bf6232e5): side b 05241ed3d and side m c1d0e0def give the same verdicts: 13 PASS (b also STEADY20 PASS; m: ENV, not a gate there); UISMOKE FAIL, MICRO FAIL ("Jolene as shipped is bumpy" row), FRAMECOST FAIL (18), the FAIL rows word for word identical. FRAMECOST per-row tables (--verbose) in summary.txt; compare_tables.txt: 9 rows differ, the clear one boot/garage:town/gl.calls 1982 on b (= baseline) vs 3741 ALLOW on m, for cub and cessna; ALLOWED 108 (b) vs 110 (m); the rest differ by a few units.
 RUNNING since 01:45Z rockviews2 (World · rocks & ground); queue then empty
+DONE 02:27Z rockviews2 (World · rocks & ground; 15 files in ci/rockviews2/): all 5 censuses exit 0, no memory kills, 4 eyes x chase/air each; tris.shadow reads "?" in every row (the census JSON carries no shadow triangle field the extract knows). rockLook new vs classic on 174fae882 (gamer): tw_ski chase tris.main 26.49M -> 24.56M, others within 0.5 %. step 6 scatter (stride 8, 5087 cells): classic rockyShare 0.094 (n 61839), new 0.205 (n 8817), ratio 0.143, cellsMore 0.
+QUEUE EMPTY 02:27Z: worker-2 idle, waiting for jobs
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -111,6 +112,7 @@ RUNNING since 01:45Z rockviews2 (World · rocks & ground); queue then empty
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| rockviews2 | 02:26 | end | rockviews2 summary (worker-2); mv_gamer.json (cessna on 174fae882): exit 0, 484 s, OOM kills 0; mv_current.json (cessna, FRAMECOST_GFX={"preset":"current"} on 174fae882): exit 0, 408 s, OOM kills 0; mv_gamer_rocksnew.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 174fae882): exit 0, 430 s, OOM kills 0; sv_gamer_new.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 68dfa19c6): exit 0, 439 s, OOM kills 0; sv_current_new.json (cessna, FRAMECOST_GFX={"preset":"current","rockLook":"new"} on 68dfa19c6): exit 0, 420 s, OOM kills 0; step 6 rock_census --scatter 8 (on 68dfa19c6, _framecost_check.js  |
 | pl-r180-a | 01:44 | end |  |
 | planes-ws332-r1-m 01:14:42 |  | dropped |  |
 | planes-ws332-r1-b 01:14:42 |  | dropped |  |
