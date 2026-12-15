@@ -52,10 +52,10 @@
   const now = () => perf.now();
   const q = (W.location && W.location.search) || '';
   let OFF = /[?&]rec=0/.test(q), NOGPU = /[?&]recgpu=0/.test(q);
-  const PASSQ = /[?&]recgpu=pass(?::(\d+))?(?:&|$)/.exec(q) || (/[?&]absweep=(garage|strip|lake)\b/.test(q) && !/[?&]recgpu=/.test(q) ? ['recgpu=pass', null] : null);   // (AB-SWEEP: a sweep times its passes - one switch on the user's machines)   // PERF-TRACE 9: the GPU's time by pass, one frame in N (4) - see THE GPU'S TIME BY PASS
-  // AB-SWEEP (PERF-LEAD 14 Dec, after Codex's studies): ?absweep=garage|strip|lake loads the paired A/B sweep (src/viewer/ab_sweep.js,
+  const PASSQ = /[?&]recgpu=pass(?::(\d+))?(?:&|$)/.exec(q) || (/[?&]absweep=(garage|strip|lake|ladder)\b/.test(q) && !/[?&]recgpu=/.test(q) ? ['recgpu=pass', null] : null);   // (AB-SWEEP: a sweep times its passes - one switch on the user's machines)   // PERF-TRACE 9: the GPU's time by pass, one frame in N (4) - see THE GPU'S TIME BY PASS
+  // AB-SWEEP (PERF-LEAD 14 Dec, after Codex's studies): ?absweep=garage|strip|lake|ladder loads the paired A/B sweep (src/viewer/ab_sweep.js,
   // on demand: never in the page's own list) - it marks its segments in this log ('absweep' events). Nothing without the switch.
-  if (/[?&]absweep=(garage|strip|lake)\b/.test(q) && W.document && W.addEventListener) {
+  if (/[?&]absweep=(garage|strip|lake|ladder)\b/.test(q) && W.document && W.addEventListener) {
     const absw = () => { const s = W.document.createElement('script'); s.src = (typeof W.FLYDIY_ASSET_BASE === 'string' ? W.FLYDIY_ASSET_BASE : '') + 'src/viewer/ab_sweep.js?t=' + Date.now(); (W.document.body || W.document.head).appendChild(s); };
     if (W.document.readyState === 'complete') absw(); else W.addEventListener('load', absw);
   }
@@ -891,7 +891,8 @@
           const flush = () => {
             const top = (m, n, f) => Array.from(m.entries()).sort((a, b) => b[1][1] - a[1][1]).slice(0, n).map(([k, v]) => [k].concat(f(v)));
             const M = renderer.info && renderer.info.memory;
-            event('census', cen.t0, null, { main: top(cen.main, 30, v => [v[0], Math.round(v[1]), Math.round(v[2] / 1024), Math.round(v[3] / 1024)]).map(r => r[0].split(' | ').concat(r.slice(1))),
+            const mr = W.WATER && W.WATER.mirror;   // (A0 15 Dec: how often the mirror ran, and why it did not - the counters since the page opened)
+            event('census', cen.t0, null, { mir: mr && mr.captures ? { cap: mr.captures, kept: mr.kept, unseen: mr.skipped, own: mr.ownSkip, dots: mr.dotsSkip } : undefined, main: top(cen.main, 30, v => [v[0], Math.round(v[1]), Math.round(v[2] / 1024), Math.round(v[3] / 1024)]).map(r => r[0].split(' | ').concat(r.slice(1))),
               passes: Object.fromEntries(Array.from(cen.pass.entries()).map(([k, v]) => [k, [v[0], Math.round(v[1]), v[2], v[3], v[4]]])),
               shadow: top(cen.sh, 12, v => [v[0], Math.round(v[1])]),
               tot: { draws: cen.d, tris: Math.round(cen.tr), shDraws: cen.sd, shTris: Math.round(cen.st), geoMB: +(cen.gb / 1048576).toFixed(1), texMB: +(cen.tb / 1048576).toFixed(1) },

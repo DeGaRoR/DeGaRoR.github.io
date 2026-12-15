@@ -1,5 +1,5 @@
 // ab_sweep.js - THE PAIRED A/B SWEEPS (PERF-LEAD 14 Dec, A0's job 2 after Codex's studies e43239648: #3 the garage's own
-// budget, #1 the water's mirror, and the strip). Nothing without ?absweep=<garage|strip|lake>.
+// budget, #1 the water's mirror, and the strip). Nothing without ?absweep=<garage|strip|lake|ladder>.
 //
 // Why in the page: the user runs them on the GTX 1060 and the 1660 Ti, where no rig runs. The page steps through the pairs
 // itself, the camera held still, and marks each segment in the game's own flight log ('absweep' events: start / end, the
@@ -17,12 +17,14 @@
 //   lake    flying: paused; the nearest water within 2 km of the aeroplane (a ring search of the world's waterH), the free eye
 //           300 m short of it at 40 m, looking at it: base | mirror off
 //           (sky only) | mirror live | base  (the mirror's own switches: WS-280)
+//   ladder  flying: paused, the eye at ?abat=<x>,<z>,<heading>[,<metres up>[,<pitch>[,<turn>]]], the afternoon: each suspect off in turn, a base
+//           every three (A0 15 Dec, what sets 43 ms at w15 with the grass nearly gone); &abset=grass: the field and the AA, alone and together
 // Each sweep ends with an 'absweep' 'done' event and a line on screen: "sweep done - save the log".
 (function () {
   'use strict';
   const W = typeof window !== 'undefined' ? window : null;
   if (!W || !W.location) return;
-  const m = /[?&]absweep=(garage|strip|lake)\b/.exec(W.location.search || '');
+  const m = /[?&]absweep=(garage|strip|lake|ladder)\b/.exec(W.location.search || '');
   if (!m) return;
   const KIND = m[1], SETTLE = 4, WIN = 15;
   const raf = () => new Promise(r => requestAnimationFrame(r));
@@ -142,8 +144,32 @@
     for (let i = 0; i < T2.length; i++) { say((i + 1) + '/' + T2.length + ' ' + T2[i][0]); await segment('lake: ' + T2[i][0], T2[i][1], T2[i][2]); }
   }
 
+  // THE LADDER (PERF-LEAD 15 Dec, A0's ask): what a frame is made of at one place - each suspect off alone, by its menu row or by its
+  // materials' owner (PROGRAMS' word: the material hidden, not the object, so no matrix walk or cull changes with it)
+  async function ladder() {
+    const a = (/[?&]abat=([-\d.,]+)/.exec(W.location.search) || [])[1]; if (!a) { say('?abat= missing - sweep not run'); ev('done', 'no place'); return; }
+    const [x, z, hdg, up, pitch, turn] = a.split(',').map(Number), SET = (/[?&]abset=(\w+)/.exec(W.location.search) || [])[1] || 'all';
+    await flying();
+    const p = P(), H = p.world().terrainH(x, z), d = (v, o) => Number.isFinite(v) ? v : o;
+    try { W.DAY_CLOCK.preset('afternoon'); W.DAY_CLOCK.rate(0); } catch (e) {}
+    await p.place({ at: [x, H + 2, z], zeroV: true });
+    await at(x, H + d(up, 2.2), z, Math.atan2(Math.cos(hdg), -Math.sin(hdg)) + d(turn, 0.7), d(pitch, -0.12)); await wait(20);   // (the rings planted, the textures in)
+    const field = () => W.TREE_FILL && W.TREE_FILL.grass && W.TREE_FILL.grass(), sceneOf = () => { let o = field() && field().root; while (o && o.parent) o = o.parent; return o; };
+    const grass = [() => { field().set({ off: true }); }, () => { field().set({ off: false }); }];
+    const hide = re => { let hid = []; return [() => { const S = sceneOf(), M = new Set(); hid = []; S.traverse(o => { if (o.isMesh && !(o.userData && o.userData.censusOwner)) for (const m of [].concat(o.material)) if (m && m.visible) M.add(m); });
+      for (const m of M) if (re.test([].concat((m.userData && m.userData.progOwner) || '')[0])) { m.visible = false; hid.push(m); } ev('hidden', String(re), { materials: hid.length }); }, () => { for (const m of hid) m.visible = true; hid = []; }]; };
+    const both = (q, r) => [async () => { await q[0](); return r[0](); }, async () => { await q[1](); return r[1](); }], aa8 = rowPair('aa', 'msaa');
+    const T = SET === 'grass'
+      ? [['base 8x', ...aa8], ['field off, 8x', ...both(grass, rowPair('aa', 'msaa'))], ['4x', ...rowPair('aa', 'msaa4')], ['field off, 4x', ...both(grass, rowPair('aa', 'msaa4'))], ['field off, 4x 2', ...both(grass, rowPair('aa', 'msaa4'))], ['4x 2', ...rowPair('aa', 'msaa4')], ['field off, 8x 2', ...both(grass, rowPair('aa', 'msaa'))], ['base 8x 2', ...aa8]]
+      : [['base'], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'],
+        ['clouds off', ...rowPair('clouds', 'off')], ['ground plain', ...rowPair('ground', 'plain')], ['post off', ...rowsPair({ bloom: 'off', look: 'off', lens: 'off', rays: 'off', eye: 'off', glare: 'off' })], ['base 3'],
+        ['terrain off', ...hide(/^terrain \//)], ['pavement off', ...hide(/^pavement \//)], ['town and props off', ...hide(/^(town|props) \//)], ['base 4'],
+        ['aircraft off', ...hide(/^aircraft \//)], ['mist off', ...rowPair('mist', 'off')], ['aa 8x', ...aa8], ['aa 4x', ...rowPair('aa', 'msaa4')], ['base 5']];
+    for (let i = 0; i < T.length; i++) { say((i + 1) + '/' + T.length + ' ' + T[i][0]); await segment('ladder: ' + T[i][0], T[i][1], T[i][2]); }
+  }
+
   const run = async () => {
-    try { ev('begin', KIND); if (KIND === 'garage') await garage(); else if (KIND === 'strip') await strip(); else await lake(); ev('done', KIND); say('sweep done - save the log (the log button) and send it'); }
+    try { ev('begin', KIND); if (KIND === 'garage') await garage(); else if (KIND === 'ladder') await ladder(); else if (KIND === 'strip') await strip(); else await lake(); ev('done', KIND); say('sweep done - save the log (the log button) and send it'); }
     catch (e) { ev('done', 'error: ' + String(e && e.message || e).slice(0, 160)); say('stopped by an error: ' + (e && e.message)); }
   };
   if (document.readyState === 'complete') run(); else W.addEventListener('load', run);
