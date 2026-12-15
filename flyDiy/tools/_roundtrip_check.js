@@ -112,7 +112,45 @@ const inShed = W => !!(W.document.body && W.document.body.classList && W.documen
 const lastTrip = W => { const L = W.FLYDIY_TRIPS || []; return L[L.length - 1]; };
 
 // who asks for a new program over a stretch: the stack at its creation (the page's own files), program by program
+// WHY A DRAW HAD TO LINK (for Perf Lead): the key of the program it made, field by field, against the closest program of its
+// own kind. The fields' names and the masks' bits are read off vendor/three.min.js (its getProgramCacheKey), so they follow
+// three's version. The page's keys are remembered from its opening: a key linked before and RELEASED since is said so (three
+// drops a program with its last material, and the next draw links the same one again)
+const KEY_LAYOUT = (() => { try {
+  const t = fs.readFileSync(path.join(ROOT, 'vendor', 'three.min.js'), 'utf8'), a = t.search(/\w+\.push\(\w+\.precision\)/), b = t.indexOf('.mask)', t.indexOf('.mask)', a) + 1), src = t.slice(a, b);
+  const at = src.indexOf('.disableAll()'), fields = [...src.slice(0, at).matchAll(/\.push\(\w+\.(\w+)\)/g)].map(m => m[1]);
+  const bits = part => { const o = {}; for (const m of part.matchAll(/\w+\.(\w+)(?:>0)?&&\w+\.enable\((\d+)\)/g)) o[m[2]] = m[1]; return o; };
+  const two = src.slice(at).split('.mask)'); return fields.length > 20 && two.length === 2 ? { fields, masks: [bits(two[0]), bits(two[1])] } : null; } catch (e) { return null; } })();
+function readKey(key) {
+  const a = String(key).split(','), off = a.findIndex(x => /^(high|medium|low)p$/.test(x)); if (off < 0 || !KEY_LAYOUT) return null;
+  const n = KEY_LAYOUT.fields.length, o = { kind: a.slice(0, off).join(','), f: {} };
+  KEY_LAYOUT.fields.forEach((k, i) => { o.f[k] = a[off + i]; });
+  KEY_LAYOUT.masks.forEach((B, j) => { const m = +a[off + n + j]; for (const b of Object.keys(B)) o.f['is ' + B[b]] = (m >> b) & 1 ? 'yes' : 'no'; });
+  o.f['output of the page'] = a[off + n + 2]; o.f['custom key'] = a.slice(off + n + 3).join(',');
+  return o;
+}
+function keyGap(a, b) { const A = readKey(a), B = readKey(b); if (!A || !B || A.kind !== B.kind) return null;
+  return Object.keys(A.f).filter(k => A.f[k] !== B.f[k]).map(k => { const x = String(B.f[k]), y = String(A.f[k]); let i = 0; while (i < x.length && x[i] === y[i]) i++;
+    const cut = v => (i > 40 ? '...' : '') + v.slice(i > 40 ? i - 20 : 0, i + 80); return k + ': ' + cut(x) + ' -> ' + cut(y); }); }
+function linkLedger(W) {
+  if (W.__linkLedger || !W.FLYDIY_RENDERER) return W.__linkLedger || null;
+  const PA = W.FLYDIY_RENDERER.info.programs, push0 = PA.push, seen = new Map();
+  const say = p => seen.set(p.cacheKey, (seen.get(p.cacheKey) || 0) + 1);
+  for (const p of PA) say(p);
+  PA.push = function (p) { say(p); return push0.apply(this, arguments); };
+  return (W.__linkLedger = { seen });
+}
+function whyLinked(W, p) {
+  const L = linkLedger(W), key = String(p.cacheKey), n = L && L.seen.get(p.cacheKey) || 0, out = [];
+  if (n) out.push('THE SAME KEY WAS LINKED ' + n + ' TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go');
+  let best = null; for (const q of W.FLYDIY_RENDERER.info.programs) { const g = keyGap(key, q.cacheKey); if (g && (!best || g.length < best.g.length)) best = { g, q }; }
+  if (!best) out.push('no other program of its kind is alive');
+  else { out.push('the closest of its kind alive (' + (best.q.name || 'no name') + ') differs in ' + best.g.length + ': ' + best.g.join(' | ')); out.push('that one whole: ' + String(best.q.cacheKey).slice(0, 1200)); }
+  out.push('its key whole: ' + key.slice(0, 1200));
+  return out.map(l => '\n          ' + l).join('');
+}
 function watchLinks(W) {
+  linkLedger(W);
   const R = W.FLYDIY_RENDERER, PA = R.info.programs, push0 = PA.push, made = [];
   // ...AND WHAT WAS BEING DRAWN (for Perf Lead): renderBufferDirect's own arguments - the object, its kind, its nearest named
   // parent, its own material and the one the pass draws it with (a shadow pass's depth material), their sides. Read only
@@ -125,7 +163,7 @@ function watchLinks(W) {
   const rbd = function (camera, scene, geometry, material, object) { const p = cur; cur = [material, object]; try { return rbd0.apply(this, arguments); } finally { cur = p; } };
   R.renderBufferDirect = rbd;
   try { W.Error.stackTraceLimit = 80; Error.stackTraceLimit = 80; } catch (e) {}
-  PA.push = function (p) { made.push((p && p.name ? p.name : 'no name, key ' + String(p && p.cacheKey).slice(0, 160)) + ': ' + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l) && !/^R\.renderBufferDirect|^rbd /.test(l)).slice(0, 4).join(' < ') + drawn()); return push0.apply(this, arguments); };
+  PA.push = function (p) { made.push((p && p.name ? p.name : 'no name, key ' + String(p && p.cacheKey).slice(0, 160)) + ': ' + (new Error().stack || '').split('\n').slice(2, 30).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).filter(l => !/three\.min|_fake_gl|_page_node|_framecost|_roundtrip/.test(l) && !/^R\.renderBufferDirect|^rbd /.test(l)).slice(0, 4).join(' < ') + drawn() + (cur && p ? whyLinked(W, p) : '')); return push0.apply(this, arguments); };
   return { made, stop: () => { PA.push = push0; if (R.renderBufferDirect === rbd) R.renderBufferDirect = rbd0; } };
 }
 // one trip: the press, until the page's log says the trip is done and no screen is up; its steps and its costs
@@ -191,7 +229,9 @@ async function childTrips() {
   const caught = at => { const w = LK.state(); if (w.inline > inl) out.simwBy.push(saidAt + ': flight ' + w.flights + ' inline, ' + at + ', screen ' + W.BOOT.state + ' - ' + w.reason); inl = w.inline; };
   if (LK) for (const door of ['frame', 'warm', 'leg', 'shed', 'idle']) { const f0 = LK[door]; LK[door] = function () { caught('seen before ' + door + '()'); const r = f0.apply(LK, arguments); caught('from ' + door + '()'); return r; }; }
   else out.simwBy.push('no link when the child opened');
+  linkLedger(W);
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
+  linkLedger(W);
   FC.bootMark.close();
   ctx.wrapWorld();
   const boot = lastTrip(W) && W.FLYDIY_TRIPS.find(t => t.kind === 'boot');
