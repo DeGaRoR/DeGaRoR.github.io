@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T17:23:35Z
+# WORKER-1 status, 2026-12-15T17:39:14Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42e-b3 since 17:21:57Z
-- last progress: [run_gates] 0/2 jobs done · running SIMWORKER-PLACE 60 s
+- last progress: [run_gates] 0/2 jobs done · running SIMWORKER-PLACE 991 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -241,5 +241,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:19Z 15 Dec: RECEIVED micro-afb39-1 (89384ba2a, one test file, no build of mine; run_gates --only=MICRO --jobs=1 as given) and csteady1 (317f3cf3a, build.js first, not committed; run_gates --only=COVERBLOCKS,COVERGROW,COVER,COVERIDLE,FADES --jobs=1 as given), World rocks & ground; both refs and all gate ids present. Queued in arrival order, in that order, at the END of the queue (after pilot-t42e-b2..m3, pl-m4-1, deform-ws189-card/-master, sea-sweep-1, mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c, as A0 Integration ordered); each summary.txt ends '<id> DONE' with every FAIL row of a red gate. If A0 wants them sooner, A0 says so.
 - 17:22Z 15 Dec: a0-183b per A0 Assist: a first partial pushed (claude/ci-results-a0-183b exists now), and a watcher pushes whenever step 1/4/5's logs grow. Step 1 at 17:21Z: 7 of 8 shard jobs done, only TAXICLEAR/0 still running (1100 s in); run_gates prints verdicts in registry order, so TOW and TRAILER (done) print only after TAXICLEAR/0 ends. Steps 4 (UISMOKE, REDS' pins) and 5 (NEW: LAZY,GARAGEFIRST,PREMISES --jobs=1) STARTED 17:22Z beside step 1 in a side tree at the same ref d708c22b8, built the same way (not committed); master 2d66eb3ff alone for a red step-5 gate. Then steps 2, 3 and the c1d0e0def master side as before.
 - 17:22Z 15 Dec: pilot-t42e-b2 DONE, claude/ci-results-pilot-t42e-b2 242038173, c81cd7015 built: PILOTACT PASS (301.7 s); TAILWHEEL FAIL (1) 'I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)'; TAXICLEAR CUT by the run_gates timer (ETIMEDOUT 1800 s, NO VERDICT on 1 shard; 1 shard FAIL (2), 2 PASS): rows '1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)', '11b calibration ... driven into the tram station (drawn 5.14 m, driven 1.94 m)', '11c the user's Cub from the altiport apron after the slope roll-on: airborne (t 150 s, TAXI>STOP>HOLD>LINEUP)', '11c calibration ... into the tram station (wing -0.01 m)'. pilot-t42e-b3 started 17:22Z.
+- 17:39Z 15 Dec: a0-183b (d708c22b8, pushed as they came): step 1 TRAILER PASS (329.5 s); TOW FAIL on 1 of 3 shards, the ALTIPORT row ('pushed off Skyline Altiport ... landed OFF it 324 m in, -132 m left'); TAXICLEAR: shard 0/4 CUT at 1800 s (no verdict), the other three have verdicts (1 FAIL (1): 11c tram station; 2 PASS). Step 4 UISMOKE (REDS' pins) PASS 239.4 s. Step 5: GARAGEFIRST PASS, PREMISES PASS (93.8 s), LAZY FAIL (1) 'default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'; master 2d66eb3ff LAZY alone: the SAME row, FAIL (1), 177 s. Per A0 Assist: TAXICLEAR shard 0/4 STARTED 17:38:50Z directly (6144 MB, no timer) in the job tree beside step 2 ARCHETYPES (running since 17:32Z) -> tc_s0.log; and any ARCHETYPES shard the 3600 s timer cuts is then run directly the same way (arch_s<i>.log). Then step 3 and its master side.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
