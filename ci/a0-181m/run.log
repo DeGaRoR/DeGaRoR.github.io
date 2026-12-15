@@ -219,3 +219,4 @@ CMD1 exit 1
 CMD2 5f9489b81: cd flyDiy && node tools/run_gates.js --no-build --only=ROUNDTRIP --jobs=1
 === STOPPED 2026-12-15T14:59:08Z by A0 Assist: ROUNDTRIP is covered by an existing cloud run on the same master; no verdict here
 CMD2 exit 137
+=== CMD exit=137 2026-12-15T14:59:11Z
