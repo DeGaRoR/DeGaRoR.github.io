@@ -78,22 +78,258 @@ GATE FRAMECOST: FAIL (18)
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 
-== PART 4, the census on 800649e02 (fcpatch: )
+== PART 4, the census on 800649e02 (fcpatch: fcpatch ok)
 
--- w_g100.json ()
-  (missing or empty)
+-- w_g100.json (w_g100 exit 0, 126107 bytes, K=1 )
+  views:
+    stand  tris.main 19508058, tris.shadow (no such key), tris.other 34
+    taxi   tris.main 22360094, tris.shadow (no such key), tris.other 32
+  eyes:
+    tw_ski  chase tris.main 26494934, tris.shadow (no such key), tris.other 32
+    tw_ski  air   tris.main 6694611, tris.shadow (no such key), tris.other 34
+    w15     chase tris.main 27403196, tris.shadow (no such key), tris.other 9648374
+    w15     air   tris.main 7668597, tris.shadow (no such key), tris.other 7964546
+    HOME    chase tris.main 19826167, tris.shadow (no such key), tris.other 34
+    HOME    air   tris.main 8464361, tris.shadow (no such key), tris.other 34
+  coverRing tris keys by detail:
+    detail.stand tris:
+      coverRing/k:cover:Material                       2530192
+      coverRing/k:cover:grass1                         968880
+      coverRing/k:cover:-                              81176
+      coverRing/k:cover:grass1 #inst                   22020
+      coverRing/k:cover:- #inst                        5093
+      coverRing/k:cover:Material #inst                 1189
+    detail.taxi tris:
+      coverRing/k:cover:grass1                         4293916
+      coverRing/k:cover:Material                       1217216
+      coverRing/k:cover:grass1 #inst                   97589
+      coverRing/k:cover:-                              46408
+      coverRing/k:cover:- #inst                        4444
+      coverRing/k:cover:Material #inst                 572
+    tw_ski.chaseDetail tris:
+      coverRing/k:cover:grass1                         13380752
+      coverRing/k:cover:-                              481344
+      coverRing/k:cover:grass1 #inst                   304108
+      coverRing/k:cover:Material                       53200
+      coverRing/k:cover:- #inst                        25366
+      coverRing/k:cover:Material #inst                 25
+    tw_ski.airDetail tris: no coverRing key
+    w15.chaseDetail tris:
+      coverRing/k:cover:grass1                         13211924
+      coverRing/k:cover:Material                       1091664
+      coverRing/k:cover:grass1 #inst                   300271
+      coverRing/k:cover:-                              98674
+      coverRing/k:cover:- #inst                        6838
+      coverRing/k:cover:Material #inst                 513
+    w15.airDetail tris: no coverRing key
+    HOME.chaseDetail tris:
+      coverRing/k:cover:Material                       3470768
+      coverRing/k:cover:grass1                         1845360
+      coverRing/k:cover:-                              49488
+      coverRing/k:cover:grass1 #inst                   41940
+      coverRing/k:cover:- #inst                        6052
+      coverRing/k:cover:Material #inst                 1631
+    HOME.airDetail tris: no coverRing key
 
--- w_g050.json ()
-  (missing or empty)
+-- w_g050.json (w_g050 exit 0, 126099 bytes, K=0.5 )
+  views:
+    stand  tris.main 19254838, tris.shadow (no such key), tris.other 34
+    taxi   tris.main 21983542, tris.shadow (no such key), tris.other 32
+  eyes:
+    tw_ski  chase tris.main 25376102, tris.shadow (no such key), tris.other 32
+    tw_ski  air   tris.main 6694611, tris.shadow (no such key), tris.other 34
+    w15     chase tris.main 26575644, tris.shadow (no such key), tris.other 9648374
+    w15     air   tris.main 7668597, tris.shadow (no such key), tris.other 7964546
+    HOME    chase tris.main 19679867, tris.shadow (no such key), tris.other 34
+    HOME    air   tris.main 8464361, tris.shadow (no such key), tris.other 34
+  coverRing tris keys by detail:
+    detail.stand tris:
+      coverRing/k:cover:Material                       2530192
+      coverRing/k:cover:grass1                         715660
+      coverRing/k:cover:-                              81176
+      coverRing/k:cover:grass1 #inst                   16265
+      coverRing/k:cover:- #inst                        5093
+      coverRing/k:cover:Material #inst                 1189
+    detail.taxi tris:
+      coverRing/k:cover:grass1                         3917364
+      coverRing/k:cover:Material                       1217216
+      coverRing/k:cover:grass1 #inst                   89031
+      coverRing/k:cover:-                              46408
+      coverRing/k:cover:- #inst                        4444
+      coverRing/k:cover:Material #inst                 572
+    tw_ski.chaseDetail tris:
+      coverRing/k:cover:grass1                         12261920
+      coverRing/k:cover:-                              481344
+      coverRing/k:cover:grass1 #inst                   278680
+      coverRing/k:cover:Material                       53200
+      coverRing/k:cover:- #inst                        25366
+      coverRing/k:cover:Material #inst                 25
+    tw_ski.airDetail tris: no coverRing key
+    w15.chaseDetail tris:
+      coverRing/k:cover:grass1                         12384372
+      coverRing/k:cover:Material                       1091664
+      coverRing/k:cover:grass1 #inst                   281463
+      coverRing/k:cover:-                              98674
+      coverRing/k:cover:- #inst                        6838
+      coverRing/k:cover:Material #inst                 513
+    w15.airDetail tris: no coverRing key
+    HOME.chaseDetail tris:
+      coverRing/k:cover:Material                       3470768
+      coverRing/k:cover:grass1                         1699060
+      coverRing/k:cover:-                              49488
+      coverRing/k:cover:grass1 #inst                   38615
+      coverRing/k:cover:- #inst                        6052
+      coverRing/k:cover:Material #inst                 1631
+    HOME.airDetail tris: no coverRing key
 
--- w_g035.json ()
-  (missing or empty)
+-- w_g035.json (w_g035 exit 0, 126107 bytes, K=0.35 )
+  views:
+    stand  tris.main 19144266, tris.shadow (no such key), tris.other 34
+    taxi   tris.main 21854666, tris.shadow (no such key), tris.other 32
+  eyes:
+    tw_ski  chase tris.main 25045442, tris.shadow (no such key), tris.other 32
+    tw_ski  air   tris.main 6694611, tris.shadow (no such key), tris.other 34
+    w15     chase tris.main 26261264, tris.shadow (no such key), tris.other 9648374
+    w15     air   tris.main 7668597, tris.shadow (no such key), tris.other 7964546
+    HOME    chase tris.main 19615319, tris.shadow (no such key), tris.other 34
+    HOME    air   tris.main 8464361, tris.shadow (no such key), tris.other 34
+  coverRing tris keys by detail:
+    detail.stand tris:
+      coverRing/k:cover:Material                       2530192
+      coverRing/k:cover:grass1                         605088
+      coverRing/k:cover:-                              81176
+      coverRing/k:cover:grass1 #inst                   13752
+      coverRing/k:cover:- #inst                        5093
+      coverRing/k:cover:Material #inst                 1189
+    detail.taxi tris:
+      coverRing/k:cover:grass1                         3788488
+      coverRing/k:cover:Material                       1217216
+      coverRing/k:cover:grass1 #inst                   86102
+      coverRing/k:cover:-                              46408
+      coverRing/k:cover:- #inst                        4444
+      coverRing/k:cover:Material #inst                 572
+    tw_ski.chaseDetail tris:
+      coverRing/k:cover:grass1                         11931260
+      coverRing/k:cover:-                              481344
+      coverRing/k:cover:grass1 #inst                   271165
+      coverRing/k:cover:Material                       53200
+      coverRing/k:cover:- #inst                        25366
+      coverRing/k:cover:Material #inst                 25
+    tw_ski.airDetail tris: no coverRing key
+    w15.chaseDetail tris:
+      coverRing/k:cover:grass1                         12069992
+      coverRing/k:cover:Material                       1091664
+      coverRing/k:cover:grass1 #inst                   274318
+      coverRing/k:cover:-                              98674
+      coverRing/k:cover:- #inst                        6838
+      coverRing/k:cover:Material #inst                 513
+    w15.airDetail tris: no coverRing key
+    HOME.chaseDetail tris:
+      coverRing/k:cover:Material                       3470768
+      coverRing/k:cover:grass1                         1634512
+      coverRing/k:cover:-                              49488
+      coverRing/k:cover:grass1 #inst                   37148
+      coverRing/k:cover:- #inst                        6052
+      coverRing/k:cover:Material #inst                 1631
+    HOME.airDetail tris: no coverRing key
 
--- w_c035.json ()
-  (missing or empty)
+-- w_c035.json (w_c035 exit 0, 125608 bytes, K=0.35 GFX {"preset":"current"})
+  views:
+    stand  tris.main 12490685, tris.shadow (no such key), tris.other 34
+    taxi   tris.main 15146698, tris.shadow (no such key), tris.other 34
+  eyes:
+    tw_ski  chase tris.main 15871417, tris.shadow (no such key), tris.other 34
+    tw_ski  air   tris.main 6263223, tris.shadow (no such key), tris.other 32
+    w15     chase tris.main 15311273, tris.shadow (no such key), tris.other 7923074
+    w15     air   tris.main 7200805, tris.shadow (no such key), tris.other 6916790
+    HOME    chase tris.main 13026940, tris.shadow (no such key), tris.other 34
+    HOME    air   tris.main 7839110, tris.shadow (no such key), tris.other 34
+  coverRing tris keys by detail:
+    detail.stand tris:
+      coverRing/k:cover:Material                       285152
+      coverRing/k:cover:grass1                         91476
+      coverRing/k:cover:-                              37448
+      coverRing/k:cover:grass1 #inst                   2079
+      coverRing/k:cover:- #inst                        1792
+      coverRing/k:cover:Material #inst                 134
+    detail.taxi tris:
+      coverRing/k:cover:grass1                         636020
+      coverRing/k:cover:Material                       527744
+      coverRing/k:cover:-                              16932
+      coverRing/k:cover:grass1 #inst                   14455
+      coverRing/k:cover:- #inst                        1117
+      coverRing/k:cover:Material #inst                 248
+    tw_ski.chaseDetail tris:
+      coverRing/k:cover:grass1                         4439160
+      coverRing/k:cover:-                              113842
+      coverRing/k:cover:grass1 #inst                   100890
+      coverRing/k:cover:- #inst                        5868
+    tw_ski.airDetail tris: no coverRing key
+    w15.chaseDetail tris:
+      coverRing/k:cover:grass1                         4797584
+      coverRing/k:cover:Material                       436240
+      coverRing/k:cover:grass1 #inst                   109036
+      coverRing/k:cover:-                              30016
+      coverRing/k:cover:- #inst                        2244
+      coverRing/k:cover:Material #inst                 205
+    w15.airDetail tris: no coverRing key
+    HOME.chaseDetail tris:
+      coverRing/k:cover:Material                       1068256
+      coverRing/k:cover:grass1                         382272
+      coverRing/k:cover:-                              17964
+      coverRing/k:cover:grass1 #inst                   8688
+      coverRing/k:cover:- #inst                        1803
+      coverRing/k:cover:Material #inst                 502
+    HOME.airDetail tris: no coverRing key
 
--- w_c100.json ()
-  (missing or empty)
+-- w_c100.json (w_c100 exit 0, 125618 bytes, K=1 GFX {"preset":"current"})
+  views:
+    stand  tris.main 12501773, tris.shadow (no such key), tris.other 34
+    taxi   tris.main 15163858, tris.shadow (no such key), tris.other 34
+  eyes:
+    tw_ski  chase tris.main 15975257, tris.shadow (no such key), tris.other 34
+    tw_ski  air   tris.main 6263223, tris.shadow (no such key), tris.other 32
+    w15     chase tris.main 15359761, tris.shadow (no such key), tris.other 7923074
+    w15     air   tris.main 7200805, tris.shadow (no such key), tris.other 6916790
+    HOME    chase tris.main 13027776, tris.shadow (no such key), tris.other 34
+    HOME    air   tris.main 7839110, tris.shadow (no such key), tris.other 34
+  coverRing tris keys by detail:
+    detail.stand tris:
+      coverRing/k:cover:Material                       285152
+      coverRing/k:cover:grass1                         102564
+      coverRing/k:cover:-                              37448
+      coverRing/k:cover:grass1 #inst                   2331
+      coverRing/k:cover:- #inst                        1792
+      coverRing/k:cover:Material #inst                 134
+    detail.taxi tris:
+      coverRing/k:cover:grass1                         653180
+      coverRing/k:cover:Material                       527744
+      coverRing/k:cover:-                              16932
+      coverRing/k:cover:grass1 #inst                   14845
+      coverRing/k:cover:- #inst                        1117
+      coverRing/k:cover:Material #inst                 248
+    tw_ski.chaseDetail tris:
+      coverRing/k:cover:grass1                         4543000
+      coverRing/k:cover:-                              113842
+      coverRing/k:cover:grass1 #inst                   103250
+      coverRing/k:cover:- #inst                        5868
+    tw_ski.airDetail tris: no coverRing key
+    w15.chaseDetail tris:
+      coverRing/k:cover:grass1                         4846072
+      coverRing/k:cover:Material                       436240
+      coverRing/k:cover:grass1 #inst                   110138
+      coverRing/k:cover:-                              30016
+      coverRing/k:cover:- #inst                        2244
+      coverRing/k:cover:Material #inst                 205
+    w15.airDetail tris: no coverRing key
+    HOME.chaseDetail tris:
+      coverRing/k:cover:Material                       1068256
+      coverRing/k:cover:grass1                         383108
+      coverRing/k:cover:-                              17964
+      coverRing/k:cover:grass1 #inst                   8707
+      coverRing/k:cover:- #inst                        1803
+      coverRing/k:cover:Material #inst                 502
+    HOME.airDetail tris: no coverRing key
 
 == each red gate's whole section (parts 1-3):
 --- part2 FRAMECOST

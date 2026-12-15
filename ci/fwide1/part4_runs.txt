@@ -1,0 +1,5 @@
+w_g100 exit 0, 126107 bytes, K=1 
+w_g050 exit 0, 126099 bytes, K=0.5 
+w_g035 exit 0, 126107 bytes, K=0.35 
+w_c035 exit 0, 125608 bytes, K=0.35 GFX {"preset":"current"}
+w_c100 exit 0, 125618 bytes, K=1 GFX {"preset":"current"}

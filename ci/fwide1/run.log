@@ -26,3 +26,5 @@ fcpatch ok
 ##### census w_c035: K=0.35 FRAMECOST_GFX={"preset":"current"} (08:03:09)
 ##### census w_c035 exit 0 (08:10:25)
 ##### census w_c100: K=1 FRAMECOST_GFX={"preset":"current"} (08:10:25)
+##### census w_c100 exit 0 (08:18:02)
+##### _framecost_check.js restored: 0 changes left

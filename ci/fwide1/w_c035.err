@@ -1,0 +1,1526 @@
+WHAT 830
+  114 craft | aeroskin:scuff
+  96 craft | MeshPhysicalMaterial
+  76 groundRing | MeshStandardMaterial
+  63 I:Mesh | MeshStandardMaterial
+  57 craft | MeshStandardMaterial
+  54 premises:patch/premises:patch/premises:patch | MeshLambertMaterial
+  40 I:coverRing | MeshStandardMaterial
+  30 Mesh | MeshStandardMaterial
+  18 premises:patch/premises:patchfar/premises:patchfar | MeshLambertMaterial
+  17 shed:HOME | MeshStandardMaterial
+  16 premises:roads/roads:batches/roads:batch | MeshStandardMaterial
+  14 premises:houses/houses:hlod/houses:near | MeshStandardMaterial
+  11 Object_6/Object_9/animal:bird:Object_9+Object_10 | matlib:arr
+  11 houses:hlod/houses:far/houses:far | MeshStandardMaterial
+  10 I:coverRing | grass1
+  8 Mesh | MeshLambertMaterial
+  8 premises/premises:roads/poles:r2 | MeshStandardMaterial
+  7 premises:roads/roads:batches/roads:batch | powerline
+  6 I:treeRungs | Bark_Mat
+  6 premises/premises:roads/pave:merged | pavement
+  5 houses:hlod/houses:near/houses:town | MeshStandardMaterial
+  4 I:treeRungs | Brunches_Mat
+  4 I:treeRungs | BarkMat.003
+  3 I:coverRing | Material
+  3 craft/craftShadowFold | craftShadowFold
+  3 rocks:HOME/rocks:ring:HOME | rocks:ring
+  3 premises/premises:houses | MeshBasicMaterial
+  3 craft | ShaderMaterial
+  2 I:treeRungs | M_Branch.007
+  2 I:treeRungs | M_Bark.007
+  2 I:treeRungs | M_Branch.001
+  2 I:treeRungs | M_Bark.001
+  2 I:treeRungs | M_Branch.003
+  2 I:treeRungs | M_Bark.003
+  2 I:treeRungs | Tree_1Mat
+  2 I:treeRungs | Tree_0Mat
+  2 craft/craftStill | MeshPhysicalMaterial
+  2 premises/premises:roads/poles:r39 | MeshStandardMaterial
+  1 Mesh | ShaderMaterial
+  1 Armature/Ch20/char:ch20:Ch20 | char:ch20:Ch20_body
+  1 Armature/Ch22_Shirt/char:ch22:Ch22_Shirt | char:ch22:Ch22_body
+  1 Armature/Ch22_Pants/char:ch22:Ch22_Pants | char:ch22:Ch22_body
+  1 Armature/Ch22_Body/char:ch22:Ch22_Body | char:ch22:Ch22_body
+  1 Armature/Ch22_Sneakers/char:ch22:Ch22_Sneakers | char:ch22:Ch22_body
+  1 Armature/Ch22_Hair/char:ch22:Ch22_Hair | char:ch22:Ch22_hair
+  1 Armature/Ch22_Eyelashes/char:ch22:Ch22_Eyelashes | char:ch22:Ch22_hair
+  1 I:treeRungs | M_Branch.009
+  1 I:treeRungs | M_Bark.009
+  1 I:treeRungs | M_Branch
+  1 I:treeRungs | M_Bark
+  1 ground:tier | MeshLambertMaterial
+  1 premises:traffic/traffic:r2:0/prop:auto_pickup_white_l2 | matlib:arr
+  1 kit:buoys mk_sea:16738816 | MeshStandardMaterial
+  1 kit:buoys mk_sea:16052970 | MeshStandardMaterial
+  1 kit:buoys mk_sea:3523690 | MeshStandardMaterial
+  1 I:kit:static (near) | MeshStandardMaterial
+  1 I:kit:static | MeshStandardMaterial
+  1 premises:roads/rail:r5/rail:r5:0 | guardrail
+  1 premises:roads/rail:r2/rail:r2:0 | guardrail
+  1 premises:roads/rail:r25/rail:r25:2 | guardrail
+  (framecost: 70 more warm frames for both cover rings to go idle)
+  (framecost: 90 more warm frames for both cover rings to go idle)
+  (framecost: 120 more warm frames for both cover rings to go idle)
+EYE tw_ski main 701 / air 418 (63 s wall)
+  (framecost: 30 more warm frames for both cover rings to go idle)
+EYE w15 main 639 / air 384 (25 s wall)
+  (framecost: 107 more warm frames for both cover rings to go idle)
+EYE HOME main 733 / air 406 (35 s wall)
+DETAIL {
+ "stand": {
+  "main": {
+   "Mesh": 129,
+   "craft": 271,
+   "char": 7,
+   "treeRungs": 34,
+   "coverRing": 47,
+   "craftStill": 2,
+   "ground": 1,
+   "premises": 125,
+   "groundRing": 81,
+   "roads": 38,
+   "poles": 12,
+   "cabin": 18,
+   "prop": 2,
+   "kit": 13,
+   "shed": 12,
+   "rail": 75,
+   "tram": 6,
+   "carriage": 8,
+   "animalFar": 10,
+   "animal": 11,
+   "shell": 7,
+   "houses": 31,
+   "life": 6,
+   "propInst": 21,
+   "lakes": 1,
+   "pavement": 18,
+   "pave": 10,
+   "road": 1,
+   "rocks": 3,
+   "contact": 1,
+   "cloudComposite": 1,
+   "propDisc": 1
+  },
+  "shadow": {},
+  "mats": {
+   "uuid": 284,
+   "sig": 236,
+   "byFam": {
+    "Mesh": [
+     7,
+     6
+    ],
+    "craft": [
+     152,
+     109
+    ],
+    "char": [
+     3,
+     3
+    ],
+    "treeRungs": [
+     16,
+     15
+    ],
+    "coverRing": [
+     14,
+     14
+    ],
+    "craftStill": [
+     2,
+     2
+    ],
+    "ground": [
+     1,
+     1
+    ],
+    "premises": [
+     6,
+     6
+    ],
+    "groundRing": [
+     1,
+     1
+    ],
+    "roads": [
+     3,
+     3
+    ],
+    "poles": [
+     3,
+     3
+    ],
+    "cabin": [
+     10,
+     10
+    ],
+    "prop": [
+     2,
+     2
+    ],
+    "kit": [
+     6,
+     6
+    ],
+    "shed": [
+     12,
+     12
+    ],
+    "rail": [
+     1,
+     1
+    ],
+    "tram": [
+     1,
+     1
+    ],
+    "carriage": [
+     4,
+     4
+    ],
+    "animalFar": [
+     10,
+     10
+    ],
+    "animal": [
+     1,
+     1
+    ],
+    "shell": [
+     7,
+     7
+    ],
+    "houses": [
+     18,
+     18
+    ],
+    "life": [
+     2,
+     2
+    ],
+    "propInst": [
+     7,
+     7
+    ],
+    "lakes": [
+     1,
+     1
+    ],
+    "pavement": [
+     1,
+     1
+    ],
+    "pave": [
+     1,
+     1
+    ],
+    "road": [
+     1,
+     1
+    ],
+    "rocks": [
+     1,
+     1
+    ],
+    "contact": [
+     1,
+     1
+    ],
+    "cloudComposite": [
+     1,
+     1
+    ],
+    "propDisc": [
+     1,
+     1
+    ]
+   },
+   "leaf": [
+    18,
+    17,
+    17
+   ]
+  },
+  "names": {
+   "craft | aeroskin:scuff": 114,
+   "craft | MeshPhysicalMaterial": 96,
+   "I:- | MeshStandardMaterial": 90,
+   "premises:patch | MeshLambertMaterial map": 87,
+   "groundRing | MeshStandardMaterial map": 81,
+   "craft | MeshStandardMaterial": 49,
+   "I:coverRing | MeshStandardMaterial map": 33,
+   "premises:patchfar | MeshLambertMaterial map": 33,
+   "- | MeshStandardMaterial map": 28,
+   "houses:far | MeshStandardMaterial": 15,
+   "roads:batch | MeshStandardMaterial": 13,
+   "roads:batch | MeshStandardMaterial map": 13,
+   "roads:batch | powerline": 12,
+   "S:animal:bird:Object_9+Object_10 | matlib:arr": 11,
+   "I:coverRing | grass1 map": 10,
+   "pave:merged | pavement": 10,
+   "- | MeshLambertMaterial map": 9,
+   "craft | MeshStandardMaterial map": 8,
+   "shed:HOME | MeshStandardMaterial map": 8,
+   "carriage | MeshStandardMaterial map": 8,
+   "houses:near | MeshStandardMaterial map": 8,
+   "cabin:admiralty | MeshStandardMaterial map": 7,
+   "cabin:chatham | MeshStandardMaterial map": 7,
+   "I:treeRungs | Bark_Mat map": 6,
+   "tram:tw_l_tram | MeshStandardMaterial": 6,
+   "shell:coarse | MeshStandardMaterial map": 6,
+   "houses:town | MeshStandardMaterial": 5,
+   "I:treeRungs | Brunches_Mat map": 4,
+   "I:treeRungs | BarkMat.003 map": 4,
+   "I:coverRing | Material map": 4,
+   "poles:r2 | MeshStandardMaterial": 3,
+   "shed:HOME | MeshStandardMaterial": 3,
+   "poles:r2 | MeshStandardMaterial map": 3,
+   "houses:near | MeshStandardMaterial": 3,
+   "rocks:ring:HOME | rocks:ring": 3,
+   "premises:houses | MeshBasicMaterial": 3,
+   "craft | ShaderMaterial": 3,
+   "I:treeRungs | M_Branch.007 map": 2,
+   "I:treeRungs | M_Bark.007 map": 2,
+   "I:treeRungs | M_Branch.001 map": 2,
+   "I:treeRungs | M_Bark.001 map": 2,
+   "I:treeRungs | M_Branch.003 map": 2,
+   "I:treeRungs | M_Bark.003 map": 2,
+   "I:treeRungs | Tree_1Mat map": 2,
+   "I:treeRungs | Tree_0Mat map": 2,
+   "craftStill | MeshPhysicalMaterial": 2,
+   "cabin:admiralty | MeshStandardMaterial": 2,
+   "cabin:chatham | MeshStandardMaterial": 2,
+   "- | ShaderMaterial": 1,
+   "S:char:ch20:Ch20 | char:ch20:Ch20_body map": 1,
+   "S:char:ch22:Ch22_Shirt | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Body | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Pants | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Sneakers | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Hair | char:ch22:Ch22_hair map": 1,
+   "S:char:ch22:Ch22_Eyelashes | char:ch22:Ch22_hair map": 1,
+   "I:treeRungs | M_Branch.009 map": 1,
+   "I:treeRungs | M_Bark.009 map": 1,
+   "I:treeRungs | M_Branch map": 1,
+   "I:treeRungs | M_Bark map": 1,
+   "ground:tier | MeshLambertMaterial map": 1,
+   "poles:r39 | MeshStandardMaterial": 1,
+   "prop:auto_pickup_white_l2 | matlib:arr": 1,
+   "kit:buoys SEA:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys SEA:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys SEA:3523690 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:3523690 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:3523690 | MeshStandardMaterial map": 1,
+   "I:kit:static (near) | MeshStandardMaterial": 1,
+   "I:kit:static | MeshStandardMaterial": 1,
+   "poles:r39 | MeshStandardMaterial map": 1,
+   "rail:r5:1 | guardrail": 1,
+   "rail:r5:0 | guardrail": 1,
+   "rail:r2:0 | guardrail": 1,
+   "rail:r25:19 | guardrail": 1,
+   "rail:r25:9 | guardrail": 1
+  },
+  "tris": {
+   "pavement:w2": 1507282,
+   "premises/premises:roads/road:merged": 1425304,
+   "treeRungs": 1244411,
+   "premises/premises:roads/pave:merged": 1222454,
+   "Mesh:MeshLambertMaterial": 801792,
+   "Mesh:MeshStandardMaterial": 687850,
+   "premises/premises:ground/premises:patch/premises:patch": 677920,
+   "propInstances/propInst:pole_b_l2#0": 481000,
+   "craft": 387875,
+   "propInstances/propInst:pole_c_l2#0": 342080,
+   "propInstances/propInst:pole_a_l2#0": 338042,
+   "coverRing/k:cover:Material": 285152,
+   "Mesh:MeshStandardMaterial #inst": 242453,
+   "pavement:w3": 237402,
+   "coverRing/k:cover:grass1": 91476,
+   "premises/premises:ground/premises:patch/premises:patchfar": 84128,
+   "premises/premises:roads/rail:r25/rail:r25:1": 76414,
+   "premises/premises:roads/roads:batches/roads:batch": 72536,
+   "premises/premises:tram/tram:tw_l_tram/cabin:admiralty": 67852,
+   "premises/premises:tram/tram:tw_l_tram/cabin:chatham": 67852,
+   "premises/premises:roads/rail:r1/rail:r1:6": 62680,
+   "craft/crewFrame/flCrew2/char:ch22": 54961,
+   "pavement:HOME": 52948,
+   "craft/crewFrame/flCrew1/char:ch20": 49867,
+   "groundRing": 48768,
+   "premises/premises:roads/rail:r5/rail:r5:0": 47202,
+   "premises/premises:roads/rail:r36/rail:r36:0": 46112,
+   "coverRing/k:cover:-": 37448,
+   "premises/premises:houses/houses:hlod/houses:near": 33508,
+   "propInstances/propInst:fence_old#0": 31152,
+   "craft/craftStill": 29868,
+   "premises/premises:roads/rail:r1/rail:r1:1": 29658,
+   "premises/premises:roads/rail:r3/rail:r3:1": 29108,
+   "premises/premises:roads/rail:r1/rail:r1:4": 28890,
+   "premises/premises:roads/rail:r1/rail:r1:2": 25838,
+   "premises/premises:roads/rail:r25/rail:r25:3": 20686,
+   "kit:sock fabrics": 19920,
+   "premises/premises:roads/rail:r1/rail:r1:5": 19848,
+   "premises/premises:roads/rail:r1/rail:r1:0": 19080,
+   "pavement:w20": 18088,
+   "animalFar:doe_l2": 16848,
+   "kit:buoys SEA:16738816": 16640,
+   "kit:buoys mk_sea:16738816": 16640,
+   "premises/premises:roads/rail:r35/rail:r35:0": 16578,
+   "pavement:w9": 16320,
+   "premises/premises:roads/rail:r1/rail:r1:7": 15810,
+   "kit:buoys cb_sea:16738816": 15600,
+   "animalFar:elk_l2": 15554,
+   "pavement:w15": 15552,
+   "Mesh:MeshPhysicalMaterial": 15488,
+   "pavement:w7": 15120,
+   "premises/premises:roads/rail:r25/rail:r25:0": 14398,
+   "premises/premises:roads/rail:r36/rail:r36:1": 14074,
+   "premises/premises:roads/rail:r41/rail:r41:0": 14066,
+   "premises/premises:houses/houses:hlod/houses:far": 13874,
+   "premises/premises:roads/rail:r49/rail:r49:1": 13848,
+   "kit:static": 13724,
+   "pavement:w14": 13440,
+   "premises/premises:roads/rail:r49/rail:r49:0": 13090,
+   "premises/premises:roads/rail:r35/rail:r35:1": 12872,
+   "premises/premises:roads/rail:r36/rail:r36:4": 12644,
+   "pavement:w21": 12104,
+   "premises/premises:roads/rail:r5/rail:r5:1": 11452,
+   "premises/premises:roads/rail:r36/rail:r36:3": 11452,
+   "premises/premises:roads/rail:r34/rail:r34:0": 10364,
+   "propInstances/propInst:person_john_l1#0": 10044,
+   "propInstances/propInst:person_charles_l1#0": 10000,
+   "propInstances/propInst:person_koky_l1#0": 10000,
+   "premises/premises:roads/rail:r3/rail:r3:0": 9706,
+   "ground:tier": 8192,
+   "propInstances/propInst:person_andrew#0": 7954,
+   "rocks:HOME/rocks:ring:HOME": 7520,
+   "premises/premises:roads/rail:r1/rail:r1:3": 7422,
+   "kit:sock masts": 7080,
+   "premises/premises:tram/tram:tw_l_tram": 6912,
+   "premises/premises:life/life:drum_steel_l1#0": 6783,
+   "premises/premises:roads/rail:r49/rail:r49:2": 6436,
+   "premises/premises:roads/rail:r25/rail:r25:2": 6208,
+   "premises/premises:roads/rail:r41/rail:r41:1": 6094,
+   "premises/premises:roads/rail:r36/rail:r36:5": 6094,
+   "premises/premises:roads/rail:r34/rail:r34:1": 4892,
+   "pavement:w23": 4620,
+   "premises/premises:life/life:drum_steel#0": 4419,
+   "premises/premises:roads/rail:r3/rail:r3:2": 3928,
+   "premises/premises:roads/poles:r2/poles:r2:cable0": 3840,
+   "premises/premises:roads/poles:r39/poles:r39:cable0": 3752,
+   "premises/premises:roads/poles:r2/poles:r2:cable1": 3744,
+   "premises/premises:roads/poles:r2/poles:r2:cable2": 3744,
+   "propInstances/propInst:jerrycan_l1#0": 3672,
+   "pavement:w6": 3416,
+   "premises/premises:roads/rail:r36/rail:r36:2": 3410,
+   "kit:static (near)": 3368,
+   "premises/premises:roads/rail:r3/rail:r3:3": 3296,
+   "propInstances/propInst:planter_l1#0": 3278,
+   "premises/premises:roads/rail:r25/rail:r25:13": 3182,
+   "pavement:w11": 3180,
+   "premises/premises:roads/rail:r34/rail:r34:4": 3130,
+   "kit:buoys SEA:16052970": 3120,
+   "kit:buoys mk_sea:16052970": 3120,
+   "kit:buoys cb_sea:16052970": 3120,
+   "pavement:w16": 3060,
+   "premises/premises:houses": 3056,
+   "premises/premises:roads/rail:r49/rail:r49:3": 2954,
+   "pavement:w1": 2880,
+   "premises/premises:roads/rail:r25/rail:r25:6": 2840,
+   "premises/premises:roads/rail:r1/rail:r1:8": 2840,
+   "shed:HOME": 2839,
+   "premises/premises:roads/rail:r41/rail:r41:2": 2788,
+   "propInstances/propInst:stool_wood2_l1#0": 2736,
+   "animalFar:bear_l2": 2700,
+   "premises/premises:roads/rail:r30/rail:r30:0": 2664,
+   "propInstances/propInst:bottle_propane_l1#0": 2620,
+   "propInstances/propInst:picnic_table_l1#0": 2553,
+   "premises/premises:roads/rail:r3/rail:r3:4": 2498,
+   "premises/premises:roads/rail:r35/rail:r35:2": 2498,
+   "pavement:w4": 2496,
+   "premises/premises:roads/rail:r25/rail:r25:12": 2446,
+   "propInstances/propInst:bags_stack_l1#0": 2400,
+   "pavement:tw_ski": 2376,
+   "pavement:w8": 2336,
+   "premises/premises:roads/rail:r36/rail:r36:13": 2332,
+   "premises/premises:roads/rail:r36/rail:r36:6": 2332,
+   "premises/premises:roads/rail:r35/rail:r35:5": 2332,
+   "premises/premises:roads/rail:r28/rail:r28:0": 2270,
+   "premises/premises:roads/rail:r37/rail:r37:0": 2270,
+   "pavement:w12": 2196,
+   "premises/premises:roads/rail:r36/rail:r36:8": 2156,
+   "premises/premises:roads/rail:r2/rail:r2:0": 2104,
+   "kit:buoys SEA:3523690": 2080,
+   "kit:buoys mk_sea:3523690": 2080,
+   "kit:buoys cb_sea:3523690": 2080,
+   "coverRing/k:cover:grass1 #inst": 2079,
+   "premises/premises:roads/rail:r36/rail:r36:10": 2042,
+   "premises/premises:roads/rail:r25/rail:r25:8": 1928,
+   "premises/premises:roads/rail:r36/rail:r36:9": 1928,
+   "premises/premises:roads/rail:r25/rail:r25:9": 1814,
+   "coverRing/k:cover:- #inst": 1792,
+   "premises/premises:animals/animals/animal:bird": 1782,
+   "premises/premises:roads/rail:r49/rail:r49:4": 1762,
+   "premises/premises:life/life:beacons": 1760,
+   "propInstances/propInst:pallet_one#0": 1656,
+   "shed:w1/shell:coarse/shell:coarse:openings": 1652,
+   "premises/premises:roads/rail:r42/rail:r42:0": 1648,
+   "premises/premises:roads/rail:r36/rail:r36:7": 1648,
+   "premises/premises:roads/rail:r34/rail:r34:2": 1648,
+   "propInstances/propInst:bin_metal_l1#0": 1606,
+   "premises/premises:roads/rail:r36/rail:r36:12": 1586,
+   "premises/premises:roads/rail:r35/rail:r35:4": 1534,
+   "premises/premises:roads/rail:r37/rail:r37:1": 1472,
+   "premises/premises:roads/rail:r25/rail:r25:15": 1358,
+   "premises/premises:roads/rail:r25/rail:r25:11": 1306,
+   "propInstances/propInst:chair_wood#0": 1246,
+   "Mesh:ShaderMaterial": 1216,
+   "premises/premises:life/life:barrel_plastic_l1#0": 1200,
+   "premises/premises:life/life:barrel_plastic_l2#0": 1200,
+   "premises/premises:roads/rail:r35/rail:r35:3": 1192,
+   "craft/propDisc": 1152,
+   "premises/premises:roads/rail:r25/rail:r25:14": 1130,
+   "premises/premises:roads/rail:r36/rail:r36:11": 1078,
+   "propInstances/propInst:chair_plastic#0": 1048,
+   "premises/premises:roads/rail:r25/rail:r25:19": 1016,
+   "premises/premises:roads/rail:r21/rail:r21:0": 1016,
+   "premises/premises:roads/rail:r41/rail:r41:4": 1016,
+   "premises/premises:roads/rail:r36/rail:r36:14": 1016,
+   "premises/premises:roads/rail:r41/rail:r41:3": 964,
+   "premises/premises:roads/rail:r2/rail:r2:1": 902,
+   "premises/premises:roads/rail:r34/rail:r34:5": 902,
+   "premises/premises:life/life:jerrycan_l2#0": 880,
+   "premises/premises:roads/rail:r25/rail:r25:21": 850,
+   "premises/premises:roads/rail:r34/rail:r34:3": 850,
+   "propInstances/propInst:pallets_three_l2#0": 800,
+   "premises/premises:houses/prop:truck_fire_small/prop:truck_fire_small_l1": 700,
+   "premises/premises:roads/poles:r2": 540,
+   "lakes": 514,
+   "treeRungs #inst": 388,
+   "propInstances/propInst:pole_b_l2#0 #inst": 296,
+   "craft #inst": 271,
+   "shed:w1/shell:coarse": 220,
+   "premises/premises:traffic/traffic:r2:0/prop:auto_pickup_white_l2": 200,
+   "premises/premises:roads/poles:r39": 180,
+   "propInstances/propInst:pole_a_l2#0 #inst": 173,
+   "propInstances/propInst:pole_c_l2#0 #inst": 160,
+   "coverRing/k:cover:Material #inst": 134,
+   "animalFar:doe_l2 #inst": 108,
+   "animalFar:elk_l2 #inst": 88,
+   "premises/premises:ground/premises:patch/premises:patch #inst": 87,
+   "groundRing #inst": 81,
+   "propInstances/propInst:person_andrew#1": 60,
+   "propInstances/propInst:person_andrew#2": 59,
+   "propInstances/propInst:fence_old#0 #inst": 59,
+   "premises/premises:roads/roads:batches/roads:batch #inst": 38,
+   "premises/premises:ground/premises:patch/premises:patchfar #inst": 33,
+   "premises/premises:life/life:beacons #inst": 22,
+   "premises/premises:carprints": 20,
+   "premises/premises:life/life:drum_steel_l1#0 #inst": 17,
+   "premises/premises:houses/houses:hlod/houses:near #inst": 16,
+   "premises/premises:houses/houses:hlod/houses:far #inst": 15,
+   "premises/premises:tram/tram:tw_l_tram/cabin:admiralty #inst": 13,
+   "premises/premises:tram/tram:tw_l_tram/cabin:chatham #inst": 13,
+   "shed:HOME #inst": 12,
+   "animalFar:bear_l2 #inst": 12,
+   "premises/premises:animals/animals/animal:bird #inst": 11,
+   "premises/premises:roads/pave:merged #inst": 10,
+   "premises/premises:carprints #inst": 10,
+   "Mesh:MeshLambertMaterial #inst": 9,
+   "contact:blobs": 8,
+   "craft/crewFrame/flCrew2/char:ch22 #inst": 6,
+   "premises/premises:roads/poles:r2 #inst": 6,
+   "premises/premises:tram/tram:tw_l_tram #inst": 6,
+   "shed:w1/shell:coarse #inst": 6,
+   "contact:blobs #inst": 4,
+   "premises/premises:carprints:traffic": 4,
+   "premises/premises:life/life:drum_steel#0 #inst": 3,
+   "premises/premises:life/life:barrel_plastic_l2#0 #inst": 3,
+   "rocks:HOME/rocks:ring:HOME #inst": 3,
+   "premises/premises:houses #inst": 3,
+   "craft/craftStill #inst": 2,
+   "premises/premises:roads/poles:r39 #inst": 2,
+   "propInstances/propInst:bags_stack_l1#0 #inst": 2,
+   "propInstances/propInst:jerrycan_l1#0 #inst": 2,
+   "premises/premises:life/life:jerrycan_l2#0 #inst": 2,
+   "propInstances/propInst:person_john_l1#0 #inst": 2,
+   "propInstances/propInst:person_charles_l1#0 #inst": 2,
+   "propInstances/propInst:person_koky_l1#0 #inst": 2,
+   "propInstances/propInst:bottle_propane_l1#0 #inst": 2,
+   "propInstances/propInst:pallets_three_l2#0 #inst": 2,
+   "premises/premises:carprints:traffic #inst": 2,
+   "cloudComposite": 2,
+   "Mesh:ShaderMaterial #inst": 1,
+   "craft/crewFrame/flCrew1/char:ch20 #inst": 1,
+   "ground:tier #inst": 1,
+   "premises/premises:traffic/traffic:r2:0/prop:auto_pickup_white_l2 #inst": 1,
+   "kit:buoys SEA:16738816 #inst": 1,
+   "kit:buoys mk_sea:16738816 #inst": 1,
+   "kit:buoys cb_sea:16738816 #inst": 1,
+   "kit:buoys SEA:16052970 #inst": 1,
+   "kit:buoys mk_sea:16052970 #inst": 1,
+   "kit:buoys cb_sea:16052970 #inst": 1,
+   "kit:buoys SEA:3523690 #inst": 1,
+   "kit:buoys mk_sea:3523690 #inst": 1,
+   "kit:buoys cb_sea:3523690 #inst": 1,
+   "kit:static (near) #inst": 1,
+   "kit:static #inst": 1,
+   "premises/premises:roads/rail:r5/rail:r5:1 #inst": 1,
+   "premises/premises:roads/rail:r5/rail:r5:0 #inst": 1,
+   "premises/premises:roads/rail:r2/rail:r2:0 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:19 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:9 #inst": 1,
+   "premises/premises:roads/rail:r21/rail:r21:0 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:8 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:3 #inst": 1,
+   "premises/premises:roads/rail:r2/rail:r2:1 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:21 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:2 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:15 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:11 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:14 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:6 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:13 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:12 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:0 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:1 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:3 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:4 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:1 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:7 #inst": 1,
+   "premises/premises:roads/rail:r28/rail:r28:0 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:0 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:0 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:0 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:2 #inst": 1,
+   "premises/premises:roads/rail:r42/rail:r42:0 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:3 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:1 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:2 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:6 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:4 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:8 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:2 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:3 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:0 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:1 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:4 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:4 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:12 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:1 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:4 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:2 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:8 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:13 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:11 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:5 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:9 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:0 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:3 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:6 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:7 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:14 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:10 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:4 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:5 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:0 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:5 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:1 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:2 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:0 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:3 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:1 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:3 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:2 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:4 #inst": 1,
+   "premises/premises:roads/rail:r37/rail:r37:0 #inst": 1,
+   "premises/premises:roads/rail:r37/rail:r37:1 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:1 #inst": 1,
+   "premises/premises:roads/rail:r30/rail:r30:0 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:3 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:2 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:5 #inst": 1,
+   "premises/premises:roads/poles:r39/poles:r39:cable0 #inst": 1,
+   "premises/premises:roads/poles:r2/poles:r2:cable0 #inst": 1,
+   "premises/premises:roads/poles:r2/poles:r2:cable1 #inst": 1,
+   "premises/premises:roads/poles:r2/poles:r2:cable2 #inst": 1,
+   "kit:sock fabrics #inst": 1,
+   "kit:sock masts #inst": 1,
+   "shed:w1/shell:coarse/shell:coarse:openings #inst": 1,
+   "premises/premises:houses/prop:truck_fire_small/prop:truck_fire_small_l1 #inst": 1,
+   "premises/premises:life/life:barrel_plastic_l1#0 #inst": 1,
+   "propInstances/propInst:picnic_table_l1#0 #inst": 1,
+   "propInstances/propInst:person_andrew#1 #inst": 1,
+   "propInstances/propInst:planter_l1#0 #inst": 1,
+   "propInstances/propInst:chair_wood#0 #inst": 1,
+   "propInstances/propInst:bin_metal_l1#0 #inst": 1,
+   "propInstances/propInst:person_andrew#0 #inst": 1,
+   "propInstances/propInst:person_andrew#2 #inst": 1,
+   "propInstances/propInst:stool_wood2_l1#0 #inst": 1,
+   "propInstances/propInst:chair_plastic#0 #inst": 1,
+   "propInstances/propInst:pallet_one#0 #inst": 1,
+   "Mesh:MeshPhysicalMaterial #inst": 1,
+   "lakes #inst": 1,
+   "pavement:w16 #inst": 1,
+   "pavement:w4 #inst": 1,
+   "pavement:w11 #inst": 1,
+   "pavement:w6 #inst": 1,
+   "pavement:w12 #inst": 1,
+   "pavement:tw_ski #inst": 1,
+   "pavement:w23 #inst": 1,
+   "pavement:w1 #inst": 1,
+   "pavement:w8 #inst": 1,
+   "pavement:w3 #inst": 1,
+   "pavement:w15 #inst": 1,
+   "pavement:w7 #inst": 1,
+   "pavement:w20 #inst": 1,
+   "pavement:w21 #inst": 1,
+   "pavement:w9 #inst": 1,
+   "pavement:w14 #inst": 1,
+   "pavement:HOME #inst": 1,
+   "pavement:w2 #inst": 1,
+   "premises/premises:roads/road:merged #inst": 1,
+   "cloudComposite #inst": 1,
+   "craft/propDisc #inst": 1
+  }
+ },
+ "taxi": {
+  "main": {
+   "Mesh": 144,
+   "craft": 271,
+   "char": 7,
+   "treeRungs": 61,
+   "coverRing": 39,
+   "craftStill": 2,
+   "ground": 1,
+   "premises": 195,
+   "groundRing": 87,
+   "roads": 41,
+   "poles": 9,
+   "cabin": 18,
+   "prop": 13,
+   "kit": 15,
+   "rail": 81,
+   "tram": 6,
+   "trees": 8,
+   "carriage": 8,
+   "animalFar": 10,
+   "animal": 15,
+   "shell": 7,
+   "houses": 20,
+   "propInst": 6,
+   "life": 1,
+   "lakes": 1,
+   "pavement": 19,
+   "pave": 10,
+   "road": 1,
+   "yard": 1,
+   "rocks": 5,
+   "contact": 1,
+   "cloudComposite": 1,
+   "propDisc": 1
+  },
+  "shadow": {},
+  "mats": {
+   "uuid": 343,
+   "sig": 230,
+   "byFam": {
+    "Mesh": [
+     7,
+     6
+    ],
+    "craft": [
+     152,
+     109
+    ],
+    "char": [
+     3,
+     3
+    ],
+    "treeRungs": [
+     31,
+     17
+    ],
+    "coverRing": [
+     14,
+     14
+    ],
+    "craftStill": [
+     2,
+     2
+    ],
+    "ground": [
+     1,
+     1
+    ],
+    "premises": [
+     68,
+     16
+    ],
+    "groundRing": [
+     1,
+     1
+    ],
+    "roads": [
+     3,
+     3
+    ],
+    "poles": [
+     3,
+     3
+    ],
+    "cabin": [
+     10,
+     10
+    ],
+    "prop": [
+     5,
+     5
+    ],
+    "kit": [
+     6,
+     6
+    ],
+    "rail": [
+     1,
+     1
+    ],
+    "tram": [
+     1,
+     1
+    ],
+    "trees": [
+     5,
+     5
+    ],
+    "carriage": [
+     4,
+     4
+    ],
+    "animalFar": [
+     10,
+     10
+    ],
+    "animal": [
+     1,
+     1
+    ],
+    "shell": [
+     7,
+     7
+    ],
+    "houses": [
+     7,
+     7
+    ],
+    "propInst": [
+     3,
+     3
+    ],
+    "life": [
+     1,
+     1
+    ],
+    "lakes": [
+     1,
+     1
+    ],
+    "pavement": [
+     1,
+     1
+    ],
+    "pave": [
+     1,
+     1
+    ],
+    "road": [
+     1,
+     1
+    ],
+    "yard": [
+     1,
+     1
+    ],
+    "rocks": [
+     1,
+     1
+    ],
+    "contact": [
+     1,
+     1
+    ],
+    "cloudComposite": [
+     1,
+     1
+    ],
+    "propDisc": [
+     1,
+     1
+    ]
+   },
+   "leaf": [
+    38,
+    24,
+    24
+   ]
+  },
+  "names": {
+   "craft | aeroskin:scuff": 114,
+   "I:- | MeshStandardMaterial": 96,
+   "craft | MeshPhysicalMaterial": 96,
+   "premises:patch | MeshLambertMaterial map": 95,
+   "groundRing | MeshStandardMaterial map": 87,
+   "premises:houses | MeshStandardMaterial map": 62,
+   "craft | MeshStandardMaterial": 49,
+   "- | MeshStandardMaterial map": 37,
+   "premises:patchfar | MeshLambertMaterial map": 33,
+   "I:coverRing | MeshStandardMaterial map": 18,
+   "I:coverRing | grass1 map": 18,
+   "houses:far | MeshStandardMaterial": 18,
+   "S:animal:bird:Object_9+Object_10 | matlib:arr": 15,
+   "roads:batch | MeshStandardMaterial": 14,
+   "roads:batch | MeshStandardMaterial map": 14,
+   "roads:batch | powerline": 13,
+   "I:treeRungs | Bark_Mat map": 11,
+   "pave:merged | pavement": 10,
+   "- | MeshLambertMaterial map": 9,
+   "craft | MeshStandardMaterial map": 8,
+   "carriage | MeshStandardMaterial map": 8,
+   "I:treeRungs | Brunches_Mat map": 7,
+   "cabin:admiralty | MeshStandardMaterial map": 7,
+   "cabin:chatham | MeshStandardMaterial map": 7,
+   "tram:tw_l_tram | MeshStandardMaterial": 6,
+   "shell:coarse | MeshStandardMaterial map": 6,
+   "I:treeRungs | M_Bark.007 map": 5,
+   "I:treeRungs | M_Bark.001 map": 5,
+   "I:treeRungs | M_Branch.001 map": 4,
+   "I:trees:cell | tree_stump_01 map": 4,
+   "I:treeRungs | M_Bark.009 map": 3,
+   "I:treeRungs | M_Branch.009 map": 3,
+   "I:treeRungs | M_Branch.007 map": 3,
+   "I:treeRungs | M_Bark map": 3,
+   "I:treeRungs | M_Bark.003 map": 3,
+   "I:treeRungs | M_Branch.003 map": 3,
+   "I:treeRungs | BarkMat.003 map": 3,
+   "I:coverRing | Material map": 3,
+   "rocks:ring:HOME | rocks:ring": 3,
+   "craft | ShaderMaterial": 3,
+   "I:treeRungs | M_Branch map": 2,
+   "I:treeRungs | Tree_1Mat map": 2,
+   "I:treeRungs | Tree_0Mat map": 2,
+   "craftStill | MeshPhysicalMaterial": 2,
+   "poles:r2 | MeshStandardMaterial": 2,
+   "cabin:admiralty | MeshStandardMaterial": 2,
+   "cabin:chatham | MeshStandardMaterial": 2,
+   "prop:auto_pickup_white_l2 | matlib:arr": 2,
+   "poles:r2 | MeshStandardMaterial map": 2,
+   "premises:houses | MeshStandardMaterial": 2,
+   "prop:boat_tirola_l3 | matlib:arr": 2,
+   "- | ShaderMaterial": 1,
+   "S:char:ch20:Ch20 | char:ch20:Ch20_body map": 1,
+   "S:char:ch22:Ch22_Sneakers | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Pants | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Body | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Shirt | char:ch22:Ch22_body map": 1,
+   "S:char:ch22:Ch22_Eyelashes | char:ch22:Ch22_hair map": 1,
+   "S:char:ch22:Ch22_Hair | char:ch22:Ch22_hair map": 1,
+   "I:treeRungs | BirchBranchAtlas map": 1,
+   "I:treeRungs | BirchBark map": 1,
+   "ground:tier | MeshLambertMaterial map": 1,
+   "poles:r39 | MeshStandardMaterial": 1,
+   "prop:auto_pickup_bronze_l2 | matlib:arr": 1,
+   "prop:auto_semi_tarp_l3 | matlib:arr": 1,
+   "prop:auto_boxtruck_white_l2 | matlib:arr": 1,
+   "kit:buoys SEA:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:16738816 | MeshStandardMaterial map": 1,
+   "kit:buoys SEA:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:16052970 | MeshStandardMaterial map": 1,
+   "kit:buoys SEA:3523690 | MeshStandardMaterial map": 1,
+   "kit:buoys mk_sea:3523690 | MeshStandardMaterial map": 1,
+   "kit:buoys cb_sea:3523690 | MeshStandardMaterial map": 1,
+   "I:kit:static (near) | MeshStandardMaterial": 1,
+   "I:kit:static | MeshStandardMaterial": 1,
+   "poles:r39 | MeshStandardMaterial map": 1,
+   "rail:r4:0 | guardrail": 1,
+   "rail:r8:1 | guardrail": 1
+  },
+  "tris": {
+   "treeRungs": 2093274,
+   "pavement:w2": 1507282,
+   "premises/premises:roads/road:merged": 1402264,
+   "premises/premises:roads/pave:merged": 1222454,
+   "premises/premises:ground/premises:patch/premises:patch": 877184,
+   "pavement:xw_rough": 811072,
+   "Mesh:MeshLambertMaterial": 801792,
+   "Mesh:MeshStandardMaterial": 742176,
+   "coverRing/k:cover:grass1": 636020,
+   "coverRing/k:cover:Material": 527744,
+   "propInstances/propInst:pole_b_l2#0": 492375,
+   "craft": 387875,
+   "propInstances/propInst:pole_c_l2#0": 352770,
+   "propInstances/propInst:pole_a_l2#0": 332180,
+   "Mesh:MeshStandardMaterial #inst": 254935,
+   "pavement:w3": 237402,
+   "premises/premises:ground/premises:patch/premises:patchfar": 84128,
+   "premises/premises:roads/roads:batches/roads:batch": 79968,
+   "premises/premises:roads/rail:r25/rail:r25:1": 76414,
+   "premises/premises:tram/tram:tw_l_tram/cabin:admiralty": 67852,
+   "premises/premises:tram/tram:tw_l_tram/cabin:chatham": 67852,
+   "premises/premises:roads/rail:r1/rail:r1:6": 62680,
+   "craft/crewFrame/flCrew2/char:ch22": 54961,
+   "groundRing": 53952,
+   "pavement:HOME": 52948,
+   "craft/crewFrame/flCrew1/char:ch20": 49867,
+   "premises/premises:roads/rail:r5/rail:r5:0": 47202,
+   "premises/premises:roads/rail:r36/rail:r36:0": 46112,
+   "premises/premises:houses/houses:hlod/houses:far": 42020,
+   "propInstances/propInst:fence_old#0": 35904,
+   "craft/craftStill": 29868,
+   "premises/premises:roads/rail:r1/rail:r1:1": 29658,
+   "premises/premises:roads/rail:r3/rail:r3:1": 29108,
+   "premises/premises:roads/rail:r1/rail:r1:4": 28890,
+   "premises/premises:roads/rail:r1/rail:r1:2": 25838,
+   "premises/premises:roads/rail:r25/rail:r25:3": 20686,
+   "kit:sock fabrics (near)": 19920,
+   "kit:sock fabrics": 19920,
+   "premises/premises:roads/rail:r1/rail:r1:5": 19848,
+   "premises/premises:lots/yard:z_harbour:r8:0": 19560,
+   "premises/premises:roads/rail:r1/rail:r1:0": 19080,
+   "pavement:w20": 18088,
+   "coverRing/k:cover:-": 16932,
+   "animalFar:doe_l2": 16848,
+   "kit:buoys SEA:16738816": 16640,
+   "kit:buoys mk_sea:16738816": 16640,
+   "premises/premises:roads/rail:r35/rail:r35:0": 16578,
+   "pavement:w9": 16320,
+   "premises/premises:roads/rail:r1/rail:r1:7": 15810,
+   "kit:buoys cb_sea:16738816": 15600,
+   "animalFar:elk_l2": 15554,
+   "pavement:w15": 15552,
+   "Mesh:MeshPhysicalMaterial": 15488,
+   "pavement:w7": 15120,
+   "coverRing/k:cover:grass1 #inst": 14455,
+   "premises/premises:roads/rail:r25/rail:r25:0": 14398,
+   "premises/premises:roads/rail:r36/rail:r36:1": 14074,
+   "premises/premises:roads/rail:r41/rail:r41:0": 14066,
+   "premises/premises:roads/rail:r49/rail:r49:1": 13848,
+   "kit:static": 13724,
+   "pavement:w14": 13440,
+   "premises/premises:roads/rail:r49/rail:r49:0": 13090,
+   "premises/premises:roads/rail:r35/rail:r35:1": 12872,
+   "premises/premises:roads/rail:r36/rail:r36:4": 12644,
+   "premises/premises:trees/trees:cell": 12205,
+   "pavement:w21": 12104,
+   "premises/premises:roads/rail:r5/rail:r5:1": 11452,
+   "premises/premises:roads/rail:r36/rail:r36:3": 11452,
+   "premises/premises:roads/rail:r34/rail:r34:0": 10364,
+   "rocks:HOME/rocks:ring:HOME": 10264,
+   "premises/premises:roads/rail:r3/rail:r3:0": 9706,
+   "ground:tier": 8192,
+   "premises/premises:roads/rail:r1/rail:r1:3": 7422,
+   "kit:sock masts (near)": 7080,
+   "kit:sock masts": 7080,
+   "premises/premises:tram/tram:tw_l_tram": 6912,
+   "premises/premises:roads/rail:r49/rail:r49:2": 6436,
+   "premises/premises:roads/rail:r25/rail:r25:2": 6208,
+   "premises/premises:roads/rail:r41/rail:r41:1": 6094,
+   "premises/premises:roads/rail:r36/rail:r36:5": 6094,
+   "rocks:xw_rough/rocks:ring:xw_rough": 5864,
+   "premises/premises:roads/rail:r34/rail:r34:1": 4892,
+   "pavement:w23": 4620,
+   "premises/premises:roads/rail:r3/rail:r3:2": 3928,
+   "premises/premises:roads/poles:r2/poles:r2:cable0": 3840,
+   "premises/premises:roads/rail:r25/rail:r25:5": 3752,
+   "premises/premises:roads/poles:r39/poles:r39:cable0": 3752,
+   "premises/premises:roads/poles:r2/poles:r2:cable1": 3744,
+   "pavement:w6": 3416,
+   "premises/premises:roads/rail:r36/rail:r36:2": 3410,
+   "kit:static (near)": 3368,
+   "premises/premises:roads/rail:r3/rail:r3:3": 3296,
+   "premises/premises:houses": 3222,
+   "premises/premises:roads/rail:r25/rail:r25:13": 3182,
+   "pavement:w11": 3180,
+   "premises/premises:roads/rail:r34/rail:r34:4": 3130,
+   "kit:buoys SEA:16052970": 3120,
+   "kit:buoys mk_sea:16052970": 3120,
+   "kit:buoys cb_sea:16052970": 3120,
+   "pavement:w16": 3060,
+   "premises/premises:roads/rail:r49/rail:r49:3": 2954,
+   "pavement:w1": 2880,
+   "premises/premises:roads/rail:r25/rail:r25:6": 2840,
+   "premises/premises:roads/rail:r1/rail:r1:8": 2840,
+   "premises/premises:roads/rail:r25/rail:r25:20": 2788,
+   "premises/premises:roads/rail:r41/rail:r41:2": 2788,
+   "animalFar:bear_l2": 2700,
+   "premises/premises:roads/rail:r30/rail:r30:0": 2664,
+   "premises/premises:roads/rail:r3/rail:r3:4": 2498,
+   "premises/premises:roads/rail:r35/rail:r35:2": 2498,
+   "pavement:w4": 2496,
+   "premises/premises:roads/rail:r25/rail:r25:12": 2446,
+   "premises/premises:animals/animals/animal:bird": 2430,
+   "pavement:tw_ski": 2376,
+   "pavement:w8": 2336,
+   "premises/premises:roads/rail:r36/rail:r36:13": 2332,
+   "premises/premises:roads/rail:r36/rail:r36:6": 2332,
+   "premises/premises:roads/rail:r35/rail:r35:5": 2332,
+   "premises/premises:roads/rail:r28/rail:r28:0": 2270,
+   "premises/premises:roads/rail:r37/rail:r37:0": 2270,
+   "pavement:w12": 2196,
+   "premises/premises:roads/rail:r36/rail:r36:8": 2156,
+   "premises/premises:roads/rail:r2/rail:r2:0": 2104,
+   "kit:buoys SEA:3523690": 2080,
+   "kit:buoys mk_sea:3523690": 2080,
+   "kit:buoys cb_sea:3523690": 2080,
+   "premises/premises:roads/rail:r36/rail:r36:10": 2042,
+   "premises/premises:roads/rail:r25/rail:r25:18": 1928,
+   "premises/premises:roads/rail:r25/rail:r25:8": 1928,
+   "premises/premises:roads/rail:r36/rail:r36:9": 1928,
+   "premises/premises:roads/rail:r8/rail:r8:0": 1814,
+   "premises/premises:roads/rail:r25/rail:r25:9": 1814,
+   "premises/premises:roads/rail:r49/rail:r49:4": 1762,
+   "premises/premises:life/life:beacons": 1760,
+   "shed:w1/shell:coarse/shell:coarse:openings": 1652,
+   "premises/premises:roads/rail:r42/rail:r42:0": 1648,
+   "premises/premises:roads/rail:r36/rail:r36:7": 1648,
+   "premises/premises:roads/rail:r34/rail:r34:2": 1648,
+   "premises/premises:roads/rail:r36/rail:r36:12": 1586,
+   "premises/premises:roads/rail:r35/rail:r35:4": 1534,
+   "premises/premises:roads/rail:r37/rail:r37:1": 1472,
+   "premises/premises:roads/rail:r25/rail:r25:15": 1358,
+   "premises/premises:roads/rail:r25/rail:r25:11": 1306,
+   "Mesh:ShaderMaterial": 1216,
+   "propInstances/propInst:pallets_three_l2#0": 1200,
+   "premises/premises:roads/rail:r35/rail:r35:3": 1192,
+   "craft/propDisc": 1152,
+   "premises/premises:roads/rail:r25/rail:r25:14": 1130,
+   "coverRing/k:cover:- #inst": 1117,
+   "premises/premises:roads/rail:r36/rail:r36:11": 1078,
+   "premises/premises:roads/rail:r8/rail:r8:1": 1016,
+   "premises/premises:roads/rail:r25/rail:r25:19": 1016,
+   "premises/premises:roads/rail:r21/rail:r21:0": 1016,
+   "premises/premises:roads/rail:r41/rail:r41:4": 1016,
+   "premises/premises:roads/rail:r36/rail:r36:14": 1016,
+   "premises/premises:roads/rail:r4/rail:r4:0": 964,
+   "premises/premises:roads/rail:r41/rail:r41:3": 964,
+   "premises/premises:roads/rail:r2/rail:r2:1": 902,
+   "premises/premises:roads/rail:r34/rail:r34:5": 902,
+   "premises/premises:roads/rail:r25/rail:r25:21": 850,
+   "premises/premises:roads/rail:r34/rail:r34:3": 850,
+   "rocks:w2/rocks:ring:w2": 776,
+   "treeRungs #inst": 632,
+   "lakes": 514,
+   "propInstances/propInst:tyre_l2#0": 400,
+   "premises/premises:roads/poles:r2": 360,
+   "propInstances/propInst:pole_b_l2#0 #inst": 303,
+   "premises/premises:lots/yard:z_village:r10:0/prop:boat_tirola": 278,
+   "premises/premises:lots/yard:z_village:r8:0/prop:boat_tirola": 278,
+   "craft #inst": 271,
+   "premises/premises:houses/prop:machine_loader_rusty/prop:machine_loader_rusty_l3": 249,
+   "coverRing/k:cover:Material #inst": 248,
+   "shed:w1/shell:coarse": 220,
+   "premises/premises:lots/yard:z_village:r9:1/prop:auto_pickup_bronze": 212,
+   "premises/premises:traffic/traffic:r2:0/prop:auto_pickup_white_l2": 200,
+   "premises/premises:lots/yard:z_village:r8:2/prop:auto_pickup_white": 200,
+   "premises/premises:lots/yard:site:s1/i1/prop:auto_boxtruck_white": 200,
+   "premises/premises:lots/yard:z_village:r8:7/prop:auto_hatch_lime": 200,
+   "premises/premises:lots/yard:z_village:r9:7/prop:auto_sedan_navy": 200,
+   "premises/premises:lots/yard:z_village:r9:4/prop:auto_rally_pink": 200,
+   "premises/premises:lots/yard:z_harbour:r8:0/prop:auto_coupe_red": 200,
+   "premises/premises:lots/yard:site:s2/i1/prop:auto_semi_tarp": 199,
+   "premises/premises:houses/prop:auto_sedan_rusty/prop:auto_sedan_rusty_l2": 198,
+   "premises/premises:roads/poles:r39": 180,
+   "propInstances/propInst:pole_a_l2#0 #inst": 170,
+   "propInstances/propInst:pole_c_l2#0 #inst": 165,
+   "animalFar:doe_l2 #inst": 108,
+   "premises/premises:ground/premises:patch/premises:patch #inst": 95,
+   "animalFar:elk_l2 #inst": 88,
+   "groundRing #inst": 87,
+   "propInstances/propInst:fence_old#0 #inst": 68,
+   "premises/premises:houses #inst": 65,
+   "premises/premises:houses/houses:hlod/houses:near": 60,
+   "premises/premises:roads/roads:batches/roads:batch #inst": 41,
+   "premises/premises:ground/premises:patch/premises:patchfar #inst": 33,
+   "premises/premises:life/life:beacons #inst": 22,
+   "premises/premises:carprints": 20,
+   "premises/premises:houses/houses:hlod/houses:far #inst": 18,
+   "premises/premises:animals/animals/animal:bird #inst": 15,
+   "premises/premises:tram/tram:tw_l_tram/cabin:admiralty #inst": 13,
+   "premises/premises:tram/tram:tw_l_tram/cabin:chatham #inst": 13,
+   "animalFar:bear_l2 #inst": 12,
+   "premises/premises:trees/trees:cell #inst": 10,
+   "premises/premises:roads/pave:merged #inst": 10,
+   "premises/premises:carprints #inst": 10,
+   "Mesh:MeshLambertMaterial #inst": 9,
+   "contact:blobs": 8,
+   "craft/crewFrame/flCrew2/char:ch22 #inst": 6,
+   "premises/premises:tram/tram:tw_l_tram #inst": 6,
+   "shed:w1/shell:coarse #inst": 6,
+   "premises/premises:roads/poles:r2 #inst": 4,
+   "contact:blobs #inst": 4,
+   "premises/premises:carprints:traffic": 4,
+   "propInstances/propInst:pallets_three_l2#0 #inst": 3,
+   "rocks:HOME/rocks:ring:HOME #inst": 3,
+   "craft/craftStill #inst": 2,
+   "premises/premises:roads/poles:r39 #inst": 2,
+   "premises/premises:houses/houses:hlod/houses:near #inst": 2,
+   "premises/premises:carprints:traffic #inst": 2,
+   "cloudComposite": 2,
+   "Mesh:ShaderMaterial #inst": 1,
+   "craft/crewFrame/flCrew1/char:ch20 #inst": 1,
+   "ground:tier #inst": 1,
+   "premises/premises:traffic/traffic:r2:0/prop:auto_pickup_white_l2 #inst": 1,
+   "premises/premises:lots/yard:z_village:r9:1/prop:auto_pickup_bronze #inst": 1,
+   "premises/premises:lots/yard:z_village:r8:2/prop:auto_pickup_white #inst": 1,
+   "premises/premises:lots/yard:site:s2/i1/prop:auto_semi_tarp #inst": 1,
+   "premises/premises:lots/yard:site:s1/i1/prop:auto_boxtruck_white #inst": 1,
+   "kit:buoys SEA:16738816 #inst": 1,
+   "kit:buoys mk_sea:16738816 #inst": 1,
+   "kit:buoys cb_sea:16738816 #inst": 1,
+   "kit:buoys SEA:16052970 #inst": 1,
+   "kit:buoys mk_sea:16052970 #inst": 1,
+   "kit:buoys cb_sea:16052970 #inst": 1,
+   "kit:buoys SEA:3523690 #inst": 1,
+   "kit:buoys mk_sea:3523690 #inst": 1,
+   "kit:buoys cb_sea:3523690 #inst": 1,
+   "kit:static (near) #inst": 1,
+   "kit:static #inst": 1,
+   "premises/premises:roads/rail:r4/rail:r4:0 #inst": 1,
+   "premises/premises:roads/rail:r8/rail:r8:1 #inst": 1,
+   "premises/premises:roads/rail:r8/rail:r8:0 #inst": 1,
+   "premises/premises:roads/rail:r5/rail:r5:1 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:5 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:20 #inst": 1,
+   "premises/premises:roads/rail:r5/rail:r5:0 #inst": 1,
+   "premises/premises:roads/rail:r2/rail:r2:0 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:18 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:19 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:9 #inst": 1,
+   "premises/premises:roads/rail:r21/rail:r21:0 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:8 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:3 #inst": 1,
+   "premises/premises:roads/rail:r2/rail:r2:1 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:21 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:2 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:15 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:11 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:14 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:6 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:13 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:12 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:0 #inst": 1,
+   "premises/premises:roads/rail:r25/rail:r25:1 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:3 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:4 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:1 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:7 #inst": 1,
+   "premises/premises:roads/rail:r28/rail:r28:0 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:0 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:0 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:0 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:2 #inst": 1,
+   "premises/premises:roads/rail:r42/rail:r42:0 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:3 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:1 #inst": 1,
+   "premises/premises:roads/rail:r3/rail:r3:2 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:6 #inst": 1,
+   "premises/premises:roads/rail:r41/rail:r41:4 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:8 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:2 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:3 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:0 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:1 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:4 #inst": 1,
+   "premises/premises:roads/rail:r49/rail:r49:4 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:12 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:1 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:4 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:2 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:8 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:13 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:11 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:5 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:9 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:0 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:3 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:6 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:7 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:14 #inst": 1,
+   "premises/premises:roads/rail:r36/rail:r36:10 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:4 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:5 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:0 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:5 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:1 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:2 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:0 #inst": 1,
+   "premises/premises:roads/rail:r35/rail:r35:3 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:1 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:3 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:2 #inst": 1,
+   "premises/premises:roads/rail:r34/rail:r34:4 #inst": 1,
+   "premises/premises:roads/rail:r37/rail:r37:0 #inst": 1,
+   "premises/premises:roads/rail:r37/rail:r37:1 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:1 #inst": 1,
+   "premises/premises:roads/rail:r30/rail:r30:0 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:3 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:2 #inst": 1,
+   "premises/premises:roads/rail:r1/rail:r1:5 #inst": 1,
+   "premises/premises:roads/poles:r39/poles:r39:cable0 #inst": 1,
+   "premises/premises:roads/poles:r2/poles:r2:cable0 #inst": 1,
+   "premises/premises:roads/poles:r2/poles:r2:cable1 #inst": 1,
+   "premises/premises:houses/prop:auto_sedan_rusty/prop:auto_sedan_rusty_l2 #inst": 1,
+   "premises/premises:lots/yard:z_village:r8:7/prop:auto_hatch_lime #inst": 1,
+   "premises/premises:lots/yard:z_village:r9:7/prop:auto_sedan_navy #inst": 1,
+   "premises/premises:lots/yard:z_village:r9:4/prop:auto_rally_pink #inst": 1,
+   "premises/premises:lots/yard:z_harbour:r8:0/prop:auto_coupe_red #inst": 1,
+   "kit:sock fabrics (near) #inst": 1,
+   "kit:sock fabrics #inst": 1,
+   "kit:sock masts (near) #inst": 1,
+   "kit:sock masts #inst": 1,
+   "shed:w1/shell:coarse/shell:coarse:openings #inst": 1,
+   "premises/premises:houses/prop:machine_loader_rusty/prop:machine_loader_rusty_l3 #inst": 1,
+   "premises/premises:lots/yard:z_village:r10:0/prop:boat_tirola #inst": 1,
+   "premises/premises:lots/yard:z_village:r8:0/prop:boat_tirola #inst": 1,
+   "propInstances/propInst:tyre_l2#0 #inst": 1,
+   "Mesh:MeshPhysicalMaterial #inst": 1,
+   "lakes #inst": 1,
+   "pavement:w16 #inst": 1,
+   "pavement:w4 #inst": 1,
+   "pavement:w11 #inst": 1,
+   "pavement:w6 #inst": 1,
+   "pavement:w12 #inst": 1,
+   "pavement:tw_ski #inst": 1,
+   "pavement:w23 #inst": 1,
+   "pavement:w1 #inst": 1,
+   "pavement:w8 #inst": 1,
+   "pavement:w3 #inst": 1,
+   "pavement:w15 #inst": 1,
+   "pavement:xw_rough #inst": 1,
+   "pavement:w7 #inst": 1,
+   "pavement:w20 #inst": 1,
+   "pavement:w21 #inst": 1,
+   "pavement:w9 #inst": 1,
+   "pavement:w14 #inst": 1,
+   "pavement:HOME #inst": 1,
+   "pavement:w2 #inst": 1,
+   "premises/premises:roads/road:merged #inst": 1,
+   "premises/premises:lots/yard:z_harbour:r8:0 #inst": 1,
+   "rocks:xw_rough/rocks:ring:xw_rough #inst": 1,
+   "rocks:w2/rocks:ring:w2 #inst": 1,
+   "cloudComposite #inst": 1,
+   "craft/propDisc #inst": 1
+  }
+ },
+ "scene": {
+  "uuid": 1480,
+  "sig": 656,
+  "byFam": {
+   "contact": [
+    1,
+    1
+   ],
+   "Mesh": [
+    9,
+    8
+   ],
+   "cloudComposite": [
+    1,
+    1
+   ],
+   "groundRing": [
+    1,
+    1
+   ],
+   "kit": [
+    8,
+    7
+   ],
+   "lakes": [
+    1,
+    1
+   ],
+   "treeRungs": [
+    33,
+    15
+   ],
+   "Points": [
+    1,
+    1
+   ],
+   "shed": [
+    55,
+    50
+   ],
+   "shell": [
+    25,
+    21
+   ],
+   "propInst": [
+    11,
+    11
+   ],
+   "premises": [
+    942,
+    243
+   ],
+   "prop": [
+    51,
+    51
+   ],
+   "parked": [
+    3,
+    3
+   ],
+   "winch": [
+    13,
+    13
+   ],
+   "houses": [
+    44,
+    44
+   ],
+   "yard": [
+    1,
+    1
+   ],
+   "fence": [
+    2,
+    2
+   ],
+   "lots": [
+    5,
+    5
+   ],
+   "slab": [
+    2,
+    2
+   ],
+   "trees": [
+    12,
+    12
+   ],
+   "rail": [
+    1,
+    1
+   ],
+   "poles": [
+    3,
+    3
+   ],
+   "road": [
+    1,
+    1
+   ],
+   "pave": [
+    1,
+    1
+   ],
+   "roads": [
+    3,
+    3
+   ],
+   "tram": [
+    1,
+    1
+   ],
+   "carriage": [
+    4,
+    4
+   ],
+   "cabin": [
+    10,
+    10
+   ],
+   "animal": [
+    14,
+    13
+   ],
+   "wakes": [
+    1,
+    1
+   ],
+   "life": [
+    4,
+    3
+   ],
+   "pavement": [
+    1,
+    1
+   ],
+   "rocks": [
+    8,
+    8
+   ],
+   "cover": [
+    27,
+    25
+   ],
+   "coverRing": [
+    22,
+    22
+   ],
+   "ground": [
+    1,
+    1
+   ],
+   "animalFar": [
+    10,
+    10
+   ],
+   "scar": [
+    1,
+    1
+   ],
+   "dust": [
+    1,
+    1
+   ],
+   "craft": [
+    160,
+    114
+   ],
+   "craftStill": [
+    2,
+    2
+   ],
+   "propDisc": [
+    1,
+    1
+   ],
+   "char": [
+    3,
+    3
+   ],
+   "lensGlow": [
+    4,
+    1
+   ],
+   "craftShadowFold": [
+    3,
+    3
+   ],
+   "pattern": [
+    31,
+    8
+   ]
+  },
+  "leaf": [
+   55,
+   37,
+   35
+  ]
+ },
+ "patch": {
+  "tris0": 8536320,
+  "trisAll": 11524480,
+  "blocks": 297,
+  "sunk": 311675,
+  "sinkDeep": 0
+ }
+}
