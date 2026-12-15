@@ -1,0 +1,10 @@
+job: a0-183p
+sha: a0c0713c145a96dba8d7b9f65c4b1cbafa71d6ce (checked with git rev-parse: a0c0713c145a96dba8d7b9f65c4b1cbafa71d6ce)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: BETA FAIL (1 row: WIP), beta boot all ok
+
+[run1]
+start 2026-12-15T19:57:18Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BETA
+end 2026-12-15T20:04:02Z rc=1
+
