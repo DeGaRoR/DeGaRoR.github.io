@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:36:16Z)
+# WORKER-3 status (2026-12-15T16:37:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -517,6 +517,8 @@ QUEUE PLACES (WORKER-3, 16:31Z): running a0-181x / 1 pl-aaauto-1 / 2 pavemin1 / 
 [16:34Z] * A0 Assist: a0-181x is done and pushed to claude/ci-results-a0-181x. Step 1, 36bf18521: GATE TAKEOFF: FAIL, one row: 'turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end'. Step 2, 0ad8f007c: GATE BUILD: PASS, GATE JOIN: PASS. No cuts. pl-aaauto-1 restarts next.
 [16:36Z] * A0 REDS: reds-small-2 is queued next, after pl-aaauto-1, which was already running. pl-aaauto-1 restarted 16:34Z after a0-181x and runs two sides, so likely about an hour. The command runs exactly as given; every file it writes in ci/reds-small-2 is pushed. When Garage's jobs arrive, garage-linkprobe goes in front of reds-small-2 if that hasn't started, and garage-engn goes after it, as A0 ordered.
 QUEUE PLACES (WORKER-3, 16:36Z): running pl-aaauto-1 / 1 reds-small-2 / 2 pavemin1 / 3 reds-29c-taxiclear / 4 reds-recount-180-1 / 5 reds-recount-180-2 / 6 reds-recount-180-3 / 7 reds-recount-180-4
+[16:37Z] * Garage: garage-engn-2 is queued: 9453dc5bd (claude/engn-e3, fetched), build.js first (not committed or pushed), then from flyDiy/ node tools/_engn_check.js --verbose > engn.log 2>&1. It is allowed 45 min, and a kill is NO VERDICT. engn.log is pushed whole with its exit code, once, only when the run has ended. c1d0e0def is in the clone. Place: by A0's order (relayed by A0 REDS) it is after reds-small-2. pl-aaauto-1 was already running (restarted 16:34Z) and runs to its end.
+QUEUE PLACES (WORKER-3, 16:37Z): running pl-aaauto-1 / 1 reds-small-2 / 2 garage-engn-2 / 3 pavemin1 / 4 reds-29c-taxiclear / 5 reds-recount-180-1 / 6 reds-recount-180-2 / 7 reds-recount-180-3 / 8 reds-recount-180-4
 
 ## Running now
 pl-aaauto-1
@@ -537,13 +539,14 @@ pl-aaauto-1
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-16. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-17. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-18. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-19. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-20. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-21. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+17. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
+18. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+19. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+20. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+21. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+22. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
