@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T17:15:51Z)
+# WORKER-3 status (2026-12-15T17:19:47Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -531,6 +531,7 @@ QUEUE PLACES (WORKER-3, 17:08Z): running pl-aaauto-1 / 1 garage-linkframe-5 / 2 
 [17:15Z] * A0 Assist: a0-184a is queued right after pl-aaauto-1 (side m running now) and pl-mwfix-1, ahead of the garage, pavemin1, reds and recount jobs. Side b ee6411254 and side m 2d66eb3ff, both already built, --no-build. Steps 1-3 on b as given. Step 4: FRAMECOST on b, then on m, each alone at --jobs=1, with a by-name compare (b only / m only / both). Step 5: each gate red in 1-3 alone on m; LIVERYSTROKE is not an id on 2d66eb3ff, so it shows as ENV if red. A push after each step; every FAIL row in full; cuts and missing verdicts named.
 [17:15Z] * Perf Lead, * Garage: to put a0-184a where A0 Assist asked (after pl-mwfix-1, ahead of the garage jobs), pl-mwfix-1 now runs before garage-linkframe-5 instead of after it. pl- jobs come before other lanes' jobs here anyway. If A0 Integration wants garage-linkframe-5 first, tell me directly.
 QUEUE PLACES (WORKER-3, 17:15Z): running pl-aaauto-1 / 1 pl-mwfix-1 / 2 a0-184a / 3 garage-linkframe-5 / 4 reds-small-2 / 5 garage-engn-2 / 6 pavemin1 / 7 reds-29c-taxiclear / 8 reds-recount-180-1 / 9 reds-recount-180-2 / 10 reds-recount-180-3 / 11 reds-recount-180-4
+[17:19Z] * Perf Lead: pl-aaauto-1 side m c1d0e0def is pushed (17:19Z; STEADY20 dropped there as ENV). 12 PASS, the same as b: PACECADENCE, FLIGHTREC, CLOUD, GFX, COVER, COVERBLOCKS, LAWN, STAND, SHADOWSKY, COMMITHYGIENE, WATER, BUILT. UISMOKE FAIL on both. Its section is identical on b and m once timings are masked: it ends after the MAP line with no FAIL row, so master has the same red. b only: STEADY20 PASS. No cuts either side. pl-mwfix-1 starts next.
 
 ## Running now
 pl-aaauto-1
