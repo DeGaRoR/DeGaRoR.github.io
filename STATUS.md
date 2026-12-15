@@ -1,6 +1,6 @@
-2026-12-15T20:45:04Z
-RUNNING: a0-182d since 20:40Z (build bd15775a85b9 uncommitted; step 2, alone) | light pilot-t42f-td shard 1 PAUSED
-QUEUE PLACES: 1 a0-182d (running) / 2 cabinfar-5 (5f8ed6f53, build first) / 3 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 4 gaugecull-m5 (+ DMGGLASS) / 5 engunits-e0-3 / 6 tree-sheets-1 / 7 draw-who-1 re-run (e07f03282) / 8 progsort-p1 (f51c8d720) / 9 deform-ws189-card / 10 deform-ws189-master / 11 engunits-ab-1 part 1 / 12 floatkit-2 / 13 beta-boatlab-1 (alone; unshallow first) / 14 cabindraws-5 part 3 (cabin tree 5f8ed6f53) / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5
+2026-12-15T20:57:30Z
+RUNNING: a0-182d since 20:40Z (build bd15775a85b9 uncommitted; step 2, alone) | light: pilot-t42f-td shard 1 PAUSED; pilot-ls4-a waits for a0-182d
+QUEUE PLACES: 1 a0-182d (running) / 2 cabinfar-5 (5f8ed6f53, build first) / 3 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 4 gaugecull-m5 (+ DMGGLASS) / 5 engunits-e0-3 / 6 tree-sheets-1 / 7 draw-who-1 re-run (e07f03282) / 8 progsort-p1 (f51c8d720) / 9 deform-ws189-card / 10 deform-ws189-master / 11 engunits-ab-1 part 1 / 12 floatkit-2 / 13 beta-boatlab-1 (alone; unshallow first) / 14 cabindraws-5 part 3 / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5 / 18 pilot-ls4-tow   LIGHT: pilot-ls4-a (starts after a0-182d, as the one light job, memory guard; TDLINE shard 1 stays paused, so not beside it) then pilot-t42f-td shard 1 resumes when no page gate runs
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
