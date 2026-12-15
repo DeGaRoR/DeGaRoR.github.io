@@ -1,0 +1,103 @@
+== OLD all
+w2         1758 C172   bad 0/14 no path 0 drawn 13.20 driven 13.20 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+xw_rough   1000 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+HOME       2325 C172   bad 0/14 no path 0 drawn 6.54 driven 6.54 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+w3          543 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+mn_strip    250 C172   bad 5/14 no path 5 drawn 3.00 driven 0.12 | U-turn in 15.3/15.3 solid in ?/? half 5.5 Rg 5.3 disc 3.8 3.8 3.4
+nv_strip    150 C172   bad 0/12 no path 3 drawn 14.35 driven 13.53 | U-turn in 9.2/9.2 solid in ?/? half 5.5 Rg 5.3 
+tw_ski      334 C172   bad 0/14 no path 0 drawn 4.99 driven 4.99 | U-turn in 23.6/23.6 solid in ?/? half 5.5 Rg 5.3 
+w5          310 C172   bad 0/14 no path 0 drawn 10.39 driven 10.39 | U-turn in 21.8/21.8 solid in ?/? half 5.5 Rg 5.3 
+w6          294 C172   bad 0/14 no path 5 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.1/18.1 solid in ?/? half 5.5 Rg 5.3 
+w7         1020 C172   bad 8/14 no path 0 drawn -1.51 driven -1.51 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 disc Infinity Infinity
+w4          216 C172   bad 0/14 no path 4 drawn 1000000000.00 driven 1000000000.00 | U-turn in 13.3/13.3 solid in ?/? half 5.5 Rg 5.3 
+w8          390 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+w1          383 C172   bad 0/14 no path 0 drawn 5.59 driven 2.70 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+mt_strip    210 C172   bad 0/14 no path 4 drawn 1000000000.00 driven 1000000000.00 | U-turn in 12.9/12.9 solid in ?/? half 5.5 Rg 5.3 
+w9         1566 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+w11         235 C172   bad 8/14 no path 4 drawn 3.09 driven -1.25 | U-turn in 14.4/14.4 solid in ?/? half 5.5 Rg 5.3 disc Infinity Infinity
+w12         324 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 22.9/22.9 solid in ?/? half 5.5 Rg 5.3 
+w13         344 C172   bad 0/14 no path 0 drawn 4.07 driven 4.07 | U-turn in 24.4/24.4 solid in ?/? half 5.5 Rg 5.3 disc 4.7 5.2
+w14        1629 C172   bad 0/14 no path 0 drawn 16.66 driven 16.66 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+w15         746 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+w16         176 C172   bad 0/14 no path 4 drawn 3.80 driven 3.80 | U-turn in 10.8/10.8 solid in ?/? half 5.5 Rg 5.3 
+w17         217 C172   bad 0/14 no path 4 drawn 9.61 driven 9.61 | U-turn in 13.3/13.3 solid in ?/? half 5.5 Rg 5.3 
+w18         151 C172   bad 0/12 no path 3 drawn 1000000000.00 driven 1000000000.00 | U-turn in 9.3/9.3 solid in ?/? half 5.5 Rg 5.3 
+w20        1335 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+w21        1002 C172   bad 0/14 no path 0 drawn 17.88 driven 17.88 | U-turn in 27.0/27.0 solid in ?/? half 5.5 Rg 5.3 
+w23         378 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 26.8/26.8 solid in ?/? half 5.5 Rg 5.3 
+w24         248 C172   bad 0/14 no path 5 drawn 1000000000.00 driven 1000000000.00 | U-turn in 15.2/15.2 solid in ?/? half 5.5 Rg 5.3 
+w2         1758 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+xw_rough   1000 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+HOME       2325 Cub    bad 0/14 no path 0 drawn 6.69 driven 6.69 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+w3          543 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+mn_strip    250 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 15.3/15.3 solid in ?/? half 5.3 Rg 11.3 
+nv_strip    150 Cub    bad 0/12 no path 12 drawn 1000000000.00 driven 1000000000.00 | U-turn in 9.2/9.2 solid in ?/? half 5.3 Rg 11.3 
+tw_ski      334 Cub    bad 0/14 no path 0 drawn 5.14 driven 3.55 | U-turn in 23.6/23.6 solid in ?/? half 5.3 Rg 11.3 disc 10.4
+w5          310 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 21.8/21.8 solid in ?/? half 5.3 Rg 11.3 
+w6          294 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.1/18.1 solid in ?/? half 5.3 Rg 11.3 
+w7         1020 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+w4          216 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 13.3/13.3 solid in ?/? half 5.3 Rg 11.3 
+w8          390 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+w1          383 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+mt_strip    210 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 12.9/12.9 solid in ?/? half 5.3 Rg 11.3 
+w9         1566 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+w11         235 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 14.4/14.4 solid in ?/? half 5.3 Rg 11.3 
+w12         324 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 22.9/22.9 solid in ?/? half 5.3 Rg 11.3 
+w13         344 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 24.4/24.4 solid in ?/? half 5.3 Rg 11.3 
+w14        1629 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+w15         746 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+w16         176 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 10.8/10.8 solid in ?/? half 5.3 Rg 11.3 
+w17         217 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 13.3/13.3 solid in ?/? half 5.3 Rg 11.3 
+w18         151 Cub    bad 0/12 no path 12 drawn 1000000000.00 driven 1000000000.00 | U-turn in 9.3/9.3 solid in ?/? half 5.3 Rg 11.3 
+w20        1335 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+w21        1002 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 5.3 Rg 11.3 
+w23         378 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 26.8/26.8 solid in ?/? half 5.3 Rg 11.3 
+w24         248 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 15.2/15.2 solid in ?/? half 5.3 Rg 11.3 
+w2         1758 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+xw_rough   1000 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+HOME       2325 Jodel  bad 0/14 no path 0 drawn 7.89 driven 7.89 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+w3          543 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+mn_strip    250 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 15.3/15.3 solid in ?/? half 4.2 Rg 9.2 
+nv_strip    150 Jodel  bad 0/12 no path 12 drawn 1000000000.00 driven 1000000000.00 | U-turn in 9.2/9.2 solid in ?/? half 4.2 Rg 9.2 
+tw_ski      334 Jodel  bad 0/14 no path 0 drawn 6.34 driven 5.53 | U-turn in 23.6/23.6 solid in ?/? half 4.2 Rg 9.2 
+w5          310 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 21.8/21.8 solid in ?/? half 4.2 Rg 9.2 
+w6          294 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.1/18.1 solid in ?/? half 4.2 Rg 9.2 
+w7         1020 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+w4          216 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 13.3/13.3 solid in ?/? half 4.2 Rg 9.2 
+w8          390 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+w1          383 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+mt_strip    210 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 12.9/12.9 solid in ?/? half 4.2 Rg 9.2 
+w9         1566 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+w11         235 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 14.4/14.4 solid in ?/? half 4.2 Rg 9.2 
+w12         324 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 22.9/22.9 solid in ?/? half 4.2 Rg 9.2 
+w13         344 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 24.4/24.4 solid in ?/? half 4.2 Rg 9.2 
+w14        1629 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+w15         746 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+w16         176 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 10.8/10.8 solid in ?/? half 4.2 Rg 9.2 
+w17         217 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 13.3/13.3 solid in ?/? half 4.2 Rg 9.2 
+w18         151 Jodel  bad 0/12 no path 12 drawn 1000000000.00 driven 1000000000.00 | U-turn in 9.3/9.3 solid in ?/? half 4.2 Rg 9.2 
+w20        1335 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+w21        1002 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in ?/? half 4.2 Rg 9.2 
+w23         378 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 26.8/26.8 solid in ?/? half 4.2 Rg 9.2 
+w24         248 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 15.2/15.2 solid in ?/? half 4.2 Rg 9.2 
+== SOLIDS
+mn_strip len 250 half 9 end 0 in 42.5..48.5 v -9.0..-9.0 {"id":"mn_s_mine/clinic","tag":"item","x":7239.0968436069,"z":-15338.098213516796,"yaw":7.891692653589793,"c":-0.03770208197869642,"s":0.9992890237636
+w1 len 383 half 9 end 1 in 4..5 v -8.5..-8.0 {"id":"ob:o88","tag":"prop","x":2729.15,"z":-15872.06,"yaw":0,"c":1,"s":0,"top":0.8556,"y0":193.840000416854,"ylo":0,"r":0.4190031942599006}
+w1 len 383 half 9 end 1 in 4..5 v 7.5..8.5 {"id":"ob:o89","tag":"prop","x":2714.21,"z":-15865.44,"yaw":0,"c":1,"s":0,"top":0.8556,"y0":193.85014280011274,"ylo":0,"r":0.4190031942599006}
+w11 len 235 half 3.5 end 1 in 0..6 v -3.5..3.5 {"id":"s82/i1","tag":"item","x":209.98,"z":-15816.3,"yaw":3.2812189937493397,"c":-0.9902680687415703,"s":-0.13917310096006552,"top":6.59,"cell":1,"y0"
+w13 len 344 half 12 end 1 in 16..16.5 v -12.0..-11.5 {"id":"ob:o102","tag":"prop","x":3373.49,"z":-6297.22,"yaw":0.2618,"c":0.9659256678396477,"s":0.2588196364430847,"top":0.74599,"y0":671.8360033852302,
+/tmp/claude-0/s/667929134728/scratchpad/w11b/flyDiy/tools/_p_solids.js:12
+ console.log('w7 to',id,'sg',sg,'dEnd',dEnd,'drawn',q.drawn.d.toFixed(2),'driven',q.driven.d.toFixed(2),'ids',(q.ids||[]).join('>'),'what',q.driven.s?nm(q.driven.s):Object.keys(q.driven).join());}}
+                                                                                                                          ^
+
+TypeError: (q.ids || []).join is not a function
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/w11b/flyDiy/tools/_p_solids.js:12:123)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5

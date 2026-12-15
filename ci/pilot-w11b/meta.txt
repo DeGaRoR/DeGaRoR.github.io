@@ -1,0 +1,13 @@
+job: pilot-w11b
+sha: ef357f37333b347c6fa4ca0908403f746a381290 (checked with git rev-parse: ef357f37333b347c6fa4ca0908403f746a381290)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE (exit 0)
+
+[run]
+start 2026-12-15T16:30:58Z
+cmd: bash flyDiy/tools/_p_w11b.sh
+end 2026-12-15T16:32:13Z rc=0
+
+[build]
+WARNING: manual edits detected in generated tools/flight_core.js — they are being overwritten. Edit src/core/ instead.
+tools/flight_core.js (5226.1 KB), index.html (20878.4 KB), dev.html (151.2 KB), career_core.1c7dec93.js (685.5 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build ed9ceba0184f (491 named inputs), 3269 ms

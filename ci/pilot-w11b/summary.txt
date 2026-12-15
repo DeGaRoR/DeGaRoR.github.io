@@ -1,0 +1,7 @@
+job pilot-w11b @ ef357f37333b347c6fa4ca0908403f746a381290 — DONE (exit 0)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+Probe, no GATE line expected. Exit 0. Build: the expected 'manual edits detected' warning; build ed9ceba0184f, syntax OK. Both sections printed: '== OLD all' (line 1, no throw this time) and '== SOLIDS' (line 83). 103 lines in run.log.
