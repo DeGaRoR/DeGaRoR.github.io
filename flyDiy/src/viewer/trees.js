@@ -473,8 +473,9 @@
     'float _ft = clamp((_fd - uFadeNear) / max(1.0, uFadeReach - uFadeNear), 0.0, 1.0);',
     'float _fk = pow(1.0 - _ft, 1.0 + 2.0 * uFadeTaper) * uFadeAgl;',
     'float _fw = uFadeWide.z < 1.0 ? mix(1.0, uFadeWide.z, smoothstep(uFadeWide.x, uFadeWide.y, distance(_fp, cameraPosition))) : 1.0;',   // FIELD-WIDE
-    '_fk *= _fw;',
-    'float _fg = clamp((_fk * (1.0 + uFadeBand) - aRand) / max(1e-3, uFadeBand), 0.0, 1.0);',
+    // (the share thins by the draw, aRand / _fw: the same tufts kept as _fk x _fw would, each at the height the distance alone gives it. Until
+    //  15 Dec _fk itself was cut, and the shrink band, a fixed 0.25 of the draw, then took most of the kept ones: at K 0.1 none stood over half height)
+    'float _fg = clamp((_fk * (1.0 + uFadeBand) - aRand / _fw) / max(1e-3, uFadeBand), 0.0, 1.0);',
     '#ifdef USE_INSTANCING',
     '_fg *= clamp((uFadeNow - aBorn) / max(1e-3, uFadeGrow), 0.0, 1.0);',
     '#endif',

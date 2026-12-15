@@ -296,6 +296,14 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
       return F.wideK !== md || Object.keys(D).some(q => JSON.stringify(F[q]) !== JSON.stringify(D[q])); });
     ok(md === 0.35 && bad.length === 0 && DN.full.field.reach === 90 && DN.lean.field.reach === 50, '8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched',
        'menu default ' + md + '; reach full ' + DN.full.field.reach + ' lean ' + DN.lean.field.reach + '; rungs changed otherwise: ' + (bad.join(', ') || 'none'));
+    // the height: the shader's own line, read out of trees.js and run - of the tufts kept at the share w, the mean size is the one at w = 1, at any w
+    // (the distance's share _fk 0.8: the field's at 21 m, where the thinning begins - near 15, reach 90; 0.4 at 35 m, 0.1 at 55 m)
+    const ts = require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'trees.js'), 'utf8'), gl = /'float _fg = clamp\(\((.+?)\) \/ max\(1e-3, uFadeBand\), 0\.0, 1\.0\);'/.exec(ts), cutK = /'_fk \*= _fw;'/.test(ts);
+    const line = gl ? new Function('_fk', '_fw', 'aRand', 'uFadeBand', 'return Math.max(0, Math.min(1, (' + gl[1] + ') / uFadeBand));') : () => NaN;
+    const mean = (fk, w) => { let n = 0, t = 0; for (let i = 0; i < 20000; i++) { const g = line(cutK ? fk * w : fk, w, (i + 0.5) / 20000, 0.25); if (g > 0) { n++; t += g; } } return [t / n, n / 20000]; };
+    const hts = [0.8, 0.4, 0.1].map(fk => { const a = mean(fk, 1); return [0.35, 0.2, 0.1].map(w => { const b = mean(fk, w); return [b[0] / a[0], b[1] / (fk * 1.25 * w)]; }); }).flat();
+    ok(hts.every(h => Math.abs(h[0] - 1) < 0.01 && Math.abs(h[1] - 1) < 0.01), '8n FIELD-WIDE: the tufts kept stand as tall as they would with none thinned (the shader\'s own fade line, shares 0.35 / 0.2 / 0.1)',
+       'mean height against today ' + hts.map(h => h[0].toFixed(2)).join(' ') + '; kept against the share ' + hts.map(h => h[1].toFixed(2)).join(' '));
     ok(d0 === 1 && u0 && u0[2] === 1 && uB[0] === 20 && uB[1] === 45 && Math.abs(uB[2] - 0.35) < 1e-6 && nearA.length > 0 && nearA === nearB
        && s1 > 100 && shown > 0.315 && shown < 0.385 && cover > 0.9 && cover < 1.1 && farB < farA && farB <= farLaw * 1.1 && C.map(key).join(';') === A.map(key).join(';'),
        '8n FIELD-WIDE: the ring alone plants today\'s; at 0.35 the near ring is today\'s exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly',
