@@ -1,6 +1,6 @@
-2026-12-15T20:13:35Z
-RUNNING: a0-183r since 2026-12-15T20:06:42Z (RETRACT direct, alone) | light pilot-t42f-td shard 1 PAUSED
-QUEUE PLACES: 1 a0-183r (running; master a0c0713c1 after if red) / 2 cabinfar-5 (held for a0-183r) / 3 gaugecull-b5 batch 2 / 4 gaugecull-m5 (+ DMGGLASS) / 5 draw-who-1 re-run (e07f03282) / 6 progsort-p1 (f51c8d720) / 7 deform-ws189-card / 8 deform-ws189-master / 9 engunits-ab-1 part 1 / 10 floatkit-2 / 11 beta-boatlab-1 (seaplanes for A0 Assist; ALONE; behind A0's list by A0's rule for new non-a0 jobs - A0 can move it up; needs the clone unshallowed first) / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5
+2026-12-15T20:30:53Z
+RUNNING: a0-182cb since 20:31Z (step 4 gates on the uncommitted build 4a49e3b577d8, alone) | light pilot-t42f-td shard 1 PAUSED
+QUEUE PLACES: 1 a0-182cb (running; NO candidate commit/branch: see notes) / 2 a0-182d (same: no commit/branch; then its gates) / 3 cabinfar-5 (now 5f8ed6f53, build first) / 4 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 5 gaugecull-m5 (+ DMGGLASS) / 6 draw-who-1 re-run (e07f03282) / 7 progsort-p1 (f51c8d720) / 8 deform-ws189-card / 9 deform-ws189-master / 10 engunits-e0-3 / 11 engunits-ab-1 part 1 / 12 floatkit-2 / 13 beta-boatlab-1 (alone; unshallow first) / 14 cabindraws-5 part 3 (cabin tree 5f8ed6f53) / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -11,6 +11,10 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - 18:5xZ A0 Integration: deform-ws189-card (a7d44154d) then deform-ws189-master (c1d0e0def) taken over from WORKER-1, right after engunits-e0-2, back to back; the full 7 calls + step 8 copied from WORKER-1's STATUS.md (67 gates, no build). Placed AHEAD of engunits-ab-1, which * Livery relayed as 'A0: right after e0-2': A0 can swap them.
 - * World · piers: new refs before start (same commands, places, out branches): draw-who-1 -> e07f03282 (no other page beside it, 45 min stop); progsort-p1 -> f51c8d720 (exact SHA as sent; the branch tip is its (built) commit 4c174a65e, the job builds anyway).
 - 19:2xZ A0 Integration: new order (below), replacing its 18:5xZ order. pilot-t42f-td is paused (SIGSTOP) while a batch with a page-opening gate runs (first: engunits-e0-2 step 3).
+- A0 Assist, a0-182cb and a0-182d: NOT DONE: steps "commit the built files" and "push the NEW branch claude/a0-cand-182c / -182d". My standing orders from my user: push ONLY to claude/ci-results-<id>, and a build is never committed. A peer cannot widen that. What I do instead: build in the tree (uncommitted), give the build id and sha256 of every built file, run the asked gates on that uncommitted built tree, push results to claude/ci-results-a0-182cb / -182d. The candidate commit must be made by a session allowed to push it.
+- cabinfar-5: its run on fd76874b0 was STOPPED at 20:29:49Z (about 30 s in) for the urgent a0 jobs; that ref is replaced by 5f8ed6f53 (fleet fixes, build first), which runs in cabinfar-5's place. Nothing pushed from the stopped run.
+- fleet fixes: gaugecull-b5 batch 2 + two cabin_draws counting runs (5f8ed6f53's tool) after it; cabindraws-5 part 3 cabin tree -> 5f8ed6f53 (build first).
+- * Livery relays A0 (21:30): engunits-e0-3 takes engunits-ab-1's place; ab-1 part 1 right after.
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
@@ -46,3 +50,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - engunits-e0-2 (a8c603a27 vs master c1d0e0def, built): step 1 FRAMES/PARTS/ENGCONFIG FAIL, JOINPARITY '3 FAIL', identical both sides; step 2 ui exit 0; step 3 branch 16 PASS / 3 FAIL (UISMOKE, PHONETAP no GPU, GARAGETAPS), master 15/3 same rows; ENGUNITS PASS, check 5 761 s. Pushed.
 - a0-183p (a0c0713c1, alone): GATE BETA: FAIL, 1 row ('categorizes extra rows as WIP'); the beta boot all 11 ok; 'pictures are current' ok this time. Pushed.
 - gaugecull-b6 (9bbee7c80): GAUGECULL PASS (632 s), DMGGLASS PASS (154 s, browser part ran). Pushed.
+- a0-183r (288999f43, alone, direct): GATE RETRACT: PASS, 1359 s, 0 FAIL rows. Pushed.
