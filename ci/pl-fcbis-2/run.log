@@ -1,0 +1,5 @@
+##### ref 1 d56dcfafc: waiting for 20 s with no node / chrome (03:11:20)
+##### ref 1 d56dcfafc: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST (03:11:40)
+##### ref 1 exit 1 (03:16:53)
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (20)
