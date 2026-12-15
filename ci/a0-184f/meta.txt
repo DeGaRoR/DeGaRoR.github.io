@@ -1,0 +1,5 @@
+job: a0-184f (A0 Assist, hotfix 184): side b ee6411254 (claude/a0-cand-184) then side m 2d66eb3ff (master, hotfix 182), each alone, 20 s with no node or chrome first
+CMD (each side, as sent): cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose; cap 2400 s (a cut = NO VERDICT (cut))
+node v22.23.5; nproc 4
+side b: ee6411254 (hotfix 184: rebuild for reds-28 + reds-30 + field-wide-3 + livery-stro), start 2026-12-15T18:45:07Z
+side b: 300 s, ===== EXIT 1, memory kills 0
