@@ -1,6 +1,31 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T16:33:49Z: ( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42e-b2 >/dev/null 2>&1; done ) & PP=$!; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TAXICLEAR,TAILWHEEL,PILOTACT; e=$?; kill $PP 2>/dev/null; exit $e
-GATE PILOTACT: PASS
-
-# parsed table (ID STATUS | first failing line)
 PILOTACT PASS
+TAXICLEAR CUT (1/3 shards: FAIL (2)) | FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2) || [spawn error] ETIMEDOUT after 1800000 ms
+TAILWHEEL FAIL (1) | FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-15T17:21:51Z
+
+pilot-t42e-b2 (Pilot; replaces pilot-t42d-b2/-b3/-m2/-m3 on W2/W3): c81cd7015 (claude/taxi4-2b-wip), built first (node flyDiy/tools/build.js; nothing of it committed), then as given: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TAXICLEAR,TAILWHEEL,PILOTACT (no time limit). Run alone (the queue is serial). Each gate's log: gates/<GATE>.log (a shard: <GATE>_<n>.log).
+
+# build
+=== build exit=0
+
+# the run_gates verdict table
+PILOTACT  PASS   301.7 s
+TAXICLEAR FAIL  1800.1 s  [4 shards]
+TAILWHEEL FAIL   780.5 s
+BATTERY: FAIL — never deliver red.
+
+# CUT by the run_gates timer (ETIMEDOUT) - no verdict, NOT red
+TAXICLEAR: [spawn error] ETIMEDOUT after 1800000 ms
+
+# every GATE line and FAIL row, verbatim
+GATE PILOTACT: PASS
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  FAIL 11c the user's Cub from the altiport apron after the slope roll-on: airborne  (t 150 s, TAXI>STOP>HOLD>LINEUP)
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+GATE TAXICLEAR: FAIL (2)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+  FAIL I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
