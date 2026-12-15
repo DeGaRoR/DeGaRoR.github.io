@@ -1,0 +1,10 @@
+job: garage-cpu-ab
+ref: claude/ci/garage-cpu-ab
+sha: e70f83788b6295e70e9eb4a254394f67f9cddb9d
+start: 2026-12-15T03:42:18Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/gcpu.sh
+exit: 0
+end: 2026-12-15T03:48:04Z
+out: claude/ci-results-garage-cpu-ab (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

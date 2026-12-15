@@ -1,0 +1,110 @@
+##### branch: cd flyDiy; node tools/run_gates.js --only=HANGAR,ROOMMERGE,SHEDSHADOW,HANGARVIEW,GARAGEVIEW,MATLIB,LIGHT,DERELICT,GARAGEFIRST,UISMOKE,BUILD,BUILT,COMMITHYGIENE --jobs=2 (03:42:19)
+tools/flight_core.js (5192.1 KB), index.html (20832.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 22b6dea4eafe (490 named inputs), 3187 ms
+=== UISMOKE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altiport), Cannery Runway (strip), Old Community Runway (strip), New Community Runway (strip), Mountainside Strip (altiport), Hiking Strip (strip), Cabin Strip (strip), Cabin Lake (seaplane), Ardent Altiport (altiport), Cove Land (strip), Cove Sea (seaplane), Cabin Lake Meadow (strip), The Ridge (strip), Bear Hilltop (strip), Forest Air Club (airfield), Plateau Wild Strip (strip), Top of the World Strip (altiport), Barely A Strip (strip), Sand Bar (strip), High Lake (seaplane), Pacific Airfield (airfield), Pacific Airfield Gravel (strip), Long Lake (seaplane), Glider Field (strip)
+GATE UISMOKE: FAIL
+(exit code 1)
+[run_gates] 1/13 jobs done · running SHEDSHADOW 30 s, ROOMMERGE 29 s
+[run_gates] 1/13 jobs done · running SHEDSHADOW 60 s, ROOMMERGE 59 s
+[run_gates] 1/13 jobs done · running SHEDSHADOW 90 s, ROOMMERGE 89 s
+[run_gates] 1/13 jobs done · running SHEDSHADOW 120 s, ROOMMERGE 119 s
+[run_gates] 1/13 jobs done · running SHEDSHADOW 150 s, ROOMMERGE 149 s
+[run_gates] 1/13 jobs done · running SHEDSHADOW 180 s, ROOMMERGE 179 s
+[run_gates] 1/13 jobs done · running SHEDSHADOW 210 s, ROOMMERGE 209 s
+[run_gates] 1/13 jobs done · running SHEDSHADOW 240 s, ROOMMERGE 239 s
+[run_gates] 1/13 jobs done · running SHEDSHADOW 270 s, ROOMMERGE 269 s
+=== GARAGEFIRST ===
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+GATE GARAGEFIRST: PASS
+[run_gates] 9/13 jobs done · running MATLIB 30 s, DERELICT 0 s
+=== MATLIB ===
+  materials by uuid -> the families' records: props 1127 -> 300, trees 317 -> 92, strip stones 19 -> 7
+  wall 44.6 s
+GATE MATLIB: PASS
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+=== SHEDSHADOW ===
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [836 vs 4164 draws (20 %)]
+GATE SHEDSHADOW: PASS
+=== ROOMMERGE ===
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+=== HANGARVIEW ===
+  PASS 4 NO READBACK in hangar_view.js (the distance reaches the mesh by a vertex fetch)
+  PASS 4b no control byte in the room's sources, and ?roompolish=0 / ?roomdirt=0 are word boundaries (HANGAR-BS: a backspace byte never matched)
+GATE HANGARVIEW: PASS
+=== GARAGEVIEW ===
+  PASS 5n the scene's first load never starts while a roll-out shot plays (its fetch, build and links wait for the shed)
+  PASS 5f app.js asks for the room's scene by its world, field and shed, behind the room (gviewTick, GARAGE_VIEW.find)
+GATE GARAGEVIEW: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 174fae882)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== DERELICT ===
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD e70f83788b's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+UISMOKE   FAIL     0.9 s
+GARAGEFIRST PASS     0.2 s
+MATLIB    PASS    44.9 s
+BUILD     PASS     2.0 s
+LIGHT     PASS     8.7 s
+SHEDSHADOW PASS   270.5 s
+ROOMMERGE PASS   278.9 s
+HANGARVIEW PASS     0.1 s
+GARAGEVIEW PASS     7.7 s
+COMMITHYGIENE PASS     1.0 s
+HANGAR    PASS     1.5 s
+DERELICT  PASS     5.6 s
+BUILT     PASS     3.5 s
+total            625.5 s
+wall             315.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### branch exit 1 (03:47:37)
+##### master 174fae882, UISMOKE alone: cd flyDiy; node tools/run_gates.js --only=UISMOKE --jobs=2 (03:47:54)
+##### master UISMOKE exit 1 (03:47:58)
+tools/flight_core.js (5192.1 KB), index.html (20824.6 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 61a5b2c8d628 (490 named inputs), 3260 ms
+=== UISMOKE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altiport), Cannery Runway (strip), Old Community Runway (strip), New Community Runway (strip), Mountainside Strip (altiport), Hiking Strip (strip), Cabin Strip (strip), Cabin Lake (seaplane), Ardent Altiport (altiport), Cove Land (strip), Cove Sea (seaplane), Cabin Lake Meadow (strip), The Ridge (strip), Bear Hilltop (strip), Forest Air Club (airfield), Plateau Wild Strip (strip), Top of the World Strip (altiport), Barely A Strip (strip), Sand Bar (strip), High Lake (seaplane), Pacific Airfield (airfield), Pacific Airfield Gravel (strip), Long Lake (seaplane), Glider Field (strip)
+GATE UISMOKE: FAIL
+(exit code 1)
+
+──────── summary ────────
+UISMOKE   FAIL     0.8 s
+total              0.8 s
+wall               0.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
