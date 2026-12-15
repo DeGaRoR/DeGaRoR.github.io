@@ -49,7 +49,7 @@
   };
 
   const winOf = cond => (KIND === 'strip' ? 20 : WIN);   // (the strip's windows: 20 s, ABBA x2 - see strip())
-  const counts = () => { const U = W.UNI_CACHE, K = W.WALK_SKIP, R = W.FLYDIY_RENDERER; if (!U && !K) return null; return { frame: R && R.info ? R.info.render.frame : 0, uniSent: U ? U.stats.sent : 0, uniKept: U ? U.stats.kept : 0, walkSweeps: K ? K.stats.sweeps : 0 }; };
+  const counts = () => { const U = W.UNI_CACHE, K = W.WALK_SKIP, R = W.FLYDIY_RENDERER, Q = W.PROG_SORT, H = W.HOUSE_LOOSE; if (!U && !K && !Q && !H) return null; return { sortLists: Q && Q.stats ? Q.stats.lists || 0 : 0, houseSkipped: H && H.stats ? H.stats.skipped || 0 : 0, frame: R && R.info ? R.info.render.frame : 0, uniSent: U ? U.stats.sent : 0, uniKept: U ? U.stats.kept : 0, walkSweeps: K ? K.stats.sweeps : 0 }; };
   async function segment(cond, apply, undo) {
     let ok = true;
     let screenMs = null;
@@ -171,7 +171,7 @@
     // &abset=js (A0 15 Dec): the three cuts of the render call's JavaScript, each alone, then together, bases between; the page is opened with
     // the switches on (?mwfix=1&unicache=1&progsort=1) so their hooks are in, and each arm sets all three
     const CF = W.CABIN_FAR, GC = W.GAUGE_CULL, PSW = [['simple cabin', CF && CF.S && { set: b => { CF.S.force = b ? 'simple' : 'full'; } }], ['gauge cull', GC && { set: b => { GC.on = b; } }]].filter(q => q[1]);
-    const JSW = SET === 'plane' ? PSW : [['mwfix', W.WALK_SKIP], ['unicache', W.UNI_CACHE], ['progsort', W.PROG_SORT]].filter(q => q[1] && typeof q[1].set === 'function');
+    const JSW = SET === 'plane' ? PSW : [['mwfix', W.WALK_SKIP], ['unicache', W.UNI_CACHE], ['progsort', W.PROG_SORT], ['houses loose', W.HOUSE_LOOSE]].filter(q => q[1] && typeof q[1].set === 'function');
     const js = (...on) => [() => { for (const [n, o] of JSW) o.set(on.includes(n)); }, () => {}], all = JSW.map(q => q[0]);
     // (the clouds row with the forest mist on 'automatic' changes the mist's method and RELOADS the page - gfx_settings.js; the w3 ladder of 15 Dec died
     // there: the mist keeps its method for the window)
