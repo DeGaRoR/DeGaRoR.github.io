@@ -1,0 +1,60 @@
+##### step 1 (a6b2ae9f2): cd flyDiy && node tools/run_gates.js --only=GFX,TREES,WORLDRENDER,FADES,SWAY,COVERBOOT,BUILT,COMMITHYGIENE,UISMOKE --jobs=1 (23:40:07)
+tools/flight_core.js (5196.2 KB), index.html (20874.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 53019c86409d (491 named inputs), 2789 ms
+=== SWAY ===
+  ok    5d still and swaying are ONE program (the same text, the same cache key): no compile more on a first visit
+  ok    5a' (the detector: a loader that does not mark the rigid kinds is caught)  (16 of 16 sway)
+GATE SWAY: PASS
+=== UISMOKE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altiport), Cannery Runway (strip), Old Community Runway (strip), New Community Runway (strip), Mountainside Strip (altiport), Hiking Strip (strip), Cabin Strip (strip), Cabin Lake (seaplane), Ardent Altiport (altiport), Cove Land (strip), Cove Sea (seaplane), Cabin Lake Meadow (strip), The Ridge (strip), Bear Hilltop (strip), Forest Air Club (airfield), Plateau Wild Strip (strip), Top of the World Strip (altiport), Barely A Strip (strip), Sand Bar (strip), High Lake (seaplane), Pacific Airfield (airfield), Pacific Airfield Gravel (strip), Long Lake (seaplane), Glider Field (strip)
+GATE UISMOKE: FAIL
+(exit code 1)
+=== WORLDRENDER ===
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== TREES ===
+  551,223 vertices · 552,017 triangles · 11.03 MB
+  reach: Metlakatla cut, 3 of 48 collections unreached (birch_autumn, grass_scan, maple); the town on, 2 (birch_autumn, grass_scan)
+GATE TREES: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== FADES ===
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== COMMITHYGIENE ===
+note: 6 commit(s) since origin/master (merge-base a0c0713c1)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== COVERBOOT ===
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 25149 inst, 203 live cells; rocks' ring 638 inst, 348 live cells; stand cards none
+GATE COVERBOOT: PASS
+=== BUILT ===
+  build inputs moved since a0c0713c1: 2 committed (flyDiy/src/viewer/gfx_settings.js, flyDiy/src/viewer/render_world.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+SWAY      PASS     0.1 s
+UISMOKE   FAIL     0.7 s
+WORLDRENDER PASS     7.3 s
+TREES     PASS    10.0 s
+GFX       PASS     0.5 s
+FADES     PASS     0.5 s
+COMMITHYGIENE PASS     0.8 s
+COVERBOOT PASS   235.8 s
+BUILT     PASS     3.1 s
+total            258.8 s
+
+BATTERY: FAIL — never deliver red.
+##### step 1 exit 1 (23:44:28)

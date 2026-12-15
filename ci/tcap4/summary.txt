@@ -1,0 +1,36 @@
+tcap4 (* World). b = a6b2ae9f2 (claude/tree-cap-w), build.js first (built files not pushed); m = a0c0713c1 (master, hotfix 183). Verdicts from GATE lines only; a cut or no GATE line is NO VERDICT. UISMOKE is known red on master (it stops at the map's list of places).
+
+== step 1: run_gates --only=GFX,TREES,WORLDRENDER,FADES,SWAY,COVERBOOT,BUILT,COMMITHYGIENE,UISMOKE --jobs=1 (b)
+  a6b2ae9f2  GATE GFX: PASS
+  a6b2ae9f2  GATE TREES: PASS
+  a6b2ae9f2  GATE WORLDRENDER: PASS
+  a6b2ae9f2  GATE FADES: PASS
+  a6b2ae9f2  GATE SWAY: PASS
+  a6b2ae9f2  GATE COVERBOOT: PASS
+  a6b2ae9f2  GATE BUILT: PASS
+  a6b2ae9f2  GATE COMMITHYGIENE: PASS
+  a6b2ae9f2  GATE UISMOKE: FAIL
+
+== step 2: FRAMECOST --jobs=1, b then m
+
+== step 3: each gate red in step 1, alone on m
+
+== FAIL rows by name, the ref against master (< b only  > m only  = both):
+--- UISMOKE
+
+== FAIL rows word for word (and each red section whole: some gates print rows without the word FAIL):
+--- b UISMOKE
+  (whole section:)
+  | === UISMOKE ===
+  | the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+  | the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+  | the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+  | the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+  | the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+  | the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+  | the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+  | MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altiport), Cannery Runway (strip), Old Community Runway (strip), New Community Runway (strip), Mountainside Strip (altiport), Hiking Strip (strip), Cabin Strip (strip), Cabin Lake (seaplane), Ardent Altiport (altiport), Cove Land (strip), Cove Sea (seaplane), Cabin Lake Meadow (strip), The Ridge (strip), Bear Hilltop (strip), Forest Air Club (airfield), Plateau Wild Strip (strip), Top of the World Strip (altiport), Barely A Strip (strip), Sand Bar (strip), High Lake (seaplane), Pacific Airfield (airfield), Pacific Airfield Gravel (strip), Long Lake (seaplane), Glider Field (strip)
+  | GATE UISMOKE: FAIL
+
+exits and cuts:
+  s1.log:60:##### step 1 exit 1 (23:44:28)
