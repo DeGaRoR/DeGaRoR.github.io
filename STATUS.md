@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:40:46Z)
+# WORKER-3 status (2026-12-15T18:42:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -568,6 +568,11 @@ QUEUE PLACES (WORKER-3, 18:27Z): running a0-183g / 1 treepace2 / 2 garage-linkfr
 [18:32Z] * A0 REDS: done: HOUSEWORKER taken out of reds-n182-4's --only list (it had not started; 12 gates now). JOB reds-32-hw received: 8cb920c78 found, _houseworker_check.js on it; no build, alone, no timer: the direct HOUSEWORKER run, then run_gates --no-build --jobs=2 --only=COMMITHYGIENE,BUILT. Full log pushed (call_1.log), every ok / FAIL line of HOUSEWORKER in summary.txt. Placed right after reds-n182-10, i.e. before reds-29c-taxiclear (A0 Integration put taxiclear between -10 and -11); tell me if you want it after taxiclear instead.
 QUEUE PLACES (WORKER-3, 18:32Z): running a0-183g / 1 treepace2 / 2 garage-linkframe-5 / 3 pavemin2 / 4 planes-matshare-3 / 5 reds-small-2 / 6 garage-engn-2 / 7 reds-n182-1 / 8 reds-n182-2 / 9 reds-n182-3 / 10 reds-n182-4 / 11 reds-n182-5 / 12 reds-n182-10 / 13 reds-32-hw / 14 reds-29c-taxiclear / 15 reds-n182-11
 [18:40Z] * A0 REDS: done: fetched claude/reds-28, -29 and -30 here; 68e5ab5c6, b0ede3277 and 7529a2d78 are all in this clone (git cat-file: commit). reds-small-2's runner also fetches those three branches itself before ci/reds-small/run.sh, so it cannot hit WORKER-4's 'invalid reference'. Place and command unchanged (6th).
+[18:42Z] * A0 Assist: a0-183g is done, all pushed (out=claude/ci-results-a0-183g). Step 3, each step-2 red alone on master 2d66eb3ff (--no-build --jobs=2):
+    PARTS: GATE PARTS: FAIL on m, the same two FAIL rows word for word as on a7ac8b81e (the 23 acc_*_x rows no part claims; root shows 1672 vs 1695) -> on master too.
+    DESIGNCHECK: GATE DESIGNCHECK: FAIL on m, 31/32, the same row (the carbon Mosquito's boom: 4.1 mm against the shell's 1.8 mm) -> on master too.
+    HITBOX: GATE HITBOX: PASS on m (exit 0, ~5 min) -> the Jodel row "arch:jodel e: the spec shape costs less than the raster it replaces (219 ms against 138 ms ...; 20.8 KB against 4.3 KB)" is red on a7ac8b81e only. Note: it is a cost row (ms and KB); b ran it at --jobs=2 beside the other 18 gates, m alone, and a passing gate prints only its last 3 lines without --verbose, so master's own values for that row are not in the log.
+  Whole job: 33 gates on a7ac8b81e, 30 PASS, 3 FAIL (PARTS, DESIGNCHECK on master too; HITBOX b only). No cuts, no missing verdicts. treepace2 starts next.
 
 ## Running now
 a0-183g
