@@ -1,0 +1,10 @@
+job: draw-why-1
+sha: 9f4886d5ef336814b424d09a94c5b38c1a8dbc2a (checked with git rev-parse: 9f4886d5ef336814b424d09a94c5b38c1a8dbc2a)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: DRAW_WHY_OK
+
+[run]
+start 2026-12-15T16:32:15Z
+cmd: mkdir -p out && timeout 3600 node --max-old-space-size=6144 flyDiy/tools/perf/draw_why.js --preset retro 2>&1 | tee out/draw_why.log; echo "pipeline status ${PIPESTATUS[*]} (124 = stopped at 60 min)"
+end 2026-12-15T16:54:17Z rc=0
+

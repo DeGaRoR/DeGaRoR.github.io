@@ -1,0 +1,13 @@
+job draw-why-1 @ 9f4886d5ef336814b424d09a94c5b38c1a8dbc2a — DONE: DRAW_WHY_OK
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+==== draw-why-1 @ 9f4886d5e (light, beside engunits-e1-2's browser stills and a0-181v's last minutes) ====
+Ran 22 min (16:32:15Z-16:54:17Z), exit pipeline status 0 0 (124 = stopped at 60 min)
+Log ends with: 16:54:17 DRAW_WHY_OK
+No FAILED / THREW line. Last line before it (page errors) word for word:
+16:54:17 page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+Machine memory peak during the run (whole box): 11202 MiB of 16087; the 12 GiB watchdog did not fire.
+Milliseconds here are under load (shared CPU): use draw-why-2 (alone) for times. out/draw_why.log is under ci/draw-why-1/out/.

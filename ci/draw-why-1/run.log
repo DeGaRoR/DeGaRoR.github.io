@@ -1,0 +1,299 @@
+16:36:49 garage after 273 s
+16:38:06 rolled out after 350 s, preset [object Object]
+16:38:59 settled after 403 s
+16:38:59 taxi pin
+
+  (1) BY WHAT CHANGED - retro taxi
+      6.93 ms   110.1 draws   62.9 us   19.2 gl  other | program
+      4.99 ms   137.0 draws   36.4 us   20.3 gl  other | material
+      3.30 ms   509.1 draws    6.5 us    2.9 gl  other | same material, new geometry
+      1.37 ms    31.0 draws   44.3 us   22.7 gl  house | program
+      1.11 ms    40.0 draws   27.8 us   16.9 gl  house | material
+      0.80 ms   123.0 draws    6.5 us    4.0 gl  patch | same material, new geometry
+      0.53 ms     9.0 draws   59.0 us   18.1 gl  prop | program
+      0.50 ms    39.0 draws   12.8 us   10.9 gl  stone | same material, new geometry
+      0.28 ms    10.0 draws   28.1 us    8.6 gl  prop | material
+      0.26 ms    42.0 draws    6.3 us    2.2 gl  house | same material, new geometry
+      0.25 ms     3.0 draws   82.3 us   29.0 gl  patch | program
+      0.21 ms     6.0 draws   35.0 us   17.0 gl  stone | material
+      0.18 ms    40.0 draws    4.5 us    2.5 gl  other | same
+      0.17 ms    15.0 draws   11.2 us   10.6 gl  prop | same
+      0.15 ms     2.0 draws   73.9 us   18.0 gl  stone | program
+      0.06 ms     7.0 draws    8.4 us    5.0 gl  prop | same material, new geometry
+  (2) BY OWNER AND OBJECT
+      1.99 ms    64.0 draws   31.1 us   19.3 gl  house | town / houses / finish slots | premises:houses >
+      0.67 ms    91.0 draws    7.3 us    4.3 gl  patch | terrain / premises patch / ground | premises:patch
+      0.37 ms    27.0 draws   13.7 us   11.6 gl  stone | terrain / strip stones / stones | rocks:HOME [batch]
+      0.32 ms    30.0 draws   10.8 us    3.5 gl  house | town / houses / finish slots | roads:batch
+      0.32 ms     8.0 draws   39.9 us   17.4 gl  stone | terrain / strip stones / stones | rocks:w# [batch]
+      0.28 ms    34.0 draws    8.2 us    4.6 gl  patch | terrain / premises patch / ground | premises:patchfar
+      0.28 ms    15.0 draws   18.4 us   12.3 gl  prop | props / prop library / texture array | animal:bird:Object_#+Object_#
+      0.26 ms    15.0 draws   17.1 us    4.7 gl  house | town / houses / texture-array walls | houses:far
+      0.16 ms     4.0 draws   39.3 us   13.8 gl  prop | props / prop library / baked record | animalFar:elk_l# [inst]
+      0.11 ms     1.0 draws  108.2 us   33.0 gl  patch | terrain / premises patch / ground | ground:tier
+      0.10 ms     1.0 draws   95.1 us   30.0 gl  house | town / houses / kit walls | townkit:plain [batch]
+      0.08 ms     3.0 draws   27.9 us    9.3 gl  prop | props / prop library / baked record | animalFar:bear_l# [inst]
+      0.08 ms     7.0 draws   11.9 us   12.0 gl  stone | terrain / strip stones / stones | rocks:xw_rough [batch]
+      0.08 ms     2.0 draws   41.3 us   14.0 gl  prop | props / prop library / texture array | prop:auto_pickup_white_l# >
+      0.08 ms     3.0 draws   27.0 us    6.3 gl  prop | props / prop library / baked record | animalFar:doe_l# [inst]
+      0.07 ms     3.0 draws   21.9 us    6.3 gl  stone | terrain / strip stones / shade ring | rocks:ring:HOME
+      0.06 ms     1.0 draws   62.8 us   21.0 gl  prop | props / prop library / texture array | propInst:tyre_l### [inst]
+      0.06 ms     1.0 draws   61.8 us   22.0 gl  house | town / houses / kit walls | townkit:glass [batch]
+      0.06 ms     1.0 draws   60.9 us   13.0 gl  prop | props / prop library / texture array | prop:machine_loader_rusty_l# >
+      0.06 ms     1.0 draws   55.0 us   21.0 gl  prop | props / prop library / texture array | prop:auto_rally_pink_l# >
+      0.04 ms     2.0 draws   17.9 us    8.5 gl  prop | props / prop library / texture array | prop:boat_tirola_l# >
+      0.03 ms     1.0 draws   34.8 us   10.0 gl  prop | props / prop library / texture array | propInst:fence_old## [inst]
+      0.03 ms     1.0 draws   28.8 us    6.0 gl  prop | props / prop library / texture array | propInst:pallets_three_l### [inst]
+      0.03 ms     1.0 draws   26.7 us   10.0 gl  prop | props / prop library / texture array | prop:auto_sedan_rusty_l# >
+      0.01 ms     1.0 draws   11.6 us    5.0 gl  prop | props / prop library / texture array | prop:auto_pickup_bronze_l# >
+      0.01 ms     1.0 draws   10.8 us    4.0 gl  stone | terrain / strip stones / shade ring | rocks:ring:xw_rough
+      0.01 ms     1.0 draws    9.3 us    5.0 gl  prop | props / prop library / texture array | prop:auto_coupe_red_l# >
+      0.01 ms     1.0 draws    8.9 us    5.0 gl  prop | props / prop library / texture array | prop:auto_hatch_lime_l# >
+      0.01 ms     1.0 draws    8.8 us    5.0 gl  prop | props / prop library / texture array | prop:auto_boxtruck_white_l# >
+      0.01 ms     1.0 draws    8.3 us    5.0 gl  house | town / houses / finish slots | cabin:admiralty >
+      0.01 ms     1.0 draws    7.8 us    5.0 gl  prop | props / prop library / texture array | prop:auto_semi_tarp_l# >
+      0.01 ms     1.0 draws    7.8 us    5.0 gl  prop | props / prop library / texture array | prop:auto_sedan_navy_l# >
+      0.01 ms     1.0 draws    7.4 us    5.0 gl  house | town / houses / finish slots | cabin:chatham >
+      0.01 ms     1.0 draws    7.3 us    4.0 gl  stone | terrain / strip stones / shade ring | rocks:ring:w#
+  (3) SELF TIME INSIDE patch draws: 1.11 ms a frame
+     30%  Jd.renderBufferDirect three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determi
+      9%  Sy three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s
+      8%  d three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X
+      8%  og three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,
+      7%  renderer.renderBufferDirect flight_recorder.js:901:50  
+      4%  __patch draw_why.js:92:158  
+      3%  o three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B
+      3%  a three.min.js:7:139939  (o,l){if(o.isInterleavedBufferAttribute&&(o=o.data),o.isGLBufferAttrib
+      2%  setValue three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.
+      2%  my three.min.js:4120:2089  (s,t){let e=this.cache;e[0]!==t&&(s.uniform1f(this.addr,t),e[0]=t)}fun
+      2%  setValue three.min.js:4120:9504  (t,e,n,i){let r=this.map[e];r!==void 0&&r.setValue(t,n,i)}setOptional(
+      2%  f three.min.js:3825:15037  (L,F,z,D){let B=r.attributes,X=F.attributes,W=0,st=z.getAttributes();f
+  (3) SELF TIME INSIDE house draws: 3.19 ms a frame
+     21%  Jd.renderBufferDirect three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determi
+     13%  og three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,
+      9%  r three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color)
+      6%  upload three.min.js:4120:9638  (t,e,n,i){for(let r=0,a=e.length;r!==a;++r){let o=e[r],l=n[o.id];l.nee
+      4%  setValue three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.
+      3%  toArray three.min.js:3:65935  (t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2
+      3%  d three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X
+      3%  Sy three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s
+      3%  lg three.min.js:4222:47213  (M,N){M.ambientLightColor.needsUpdate=N,M.lightProbe.needsUpdate=N,M.s
+      3%  e three.min.js:4222:9440  (g,m){g.matrixAutoUpdate===!0&&g.updateMatrix(),m.value.copy(g.matrix)
+      3%  _y three.min.js:4120:2352  (s,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!=
+      2%  renderer.renderBufferDirect flight_recorder.js:901:50  
+  (3) SELF TIME INSIDE prop draws: 1.1 ms a frame
+     15%  Jd.renderBufferDirect three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determi
+     13%  og three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,
+      7%  r three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color)
+      5%  Sy three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s
+      4%  xt three.min.js:4198:28208  (w,y,O){let G=s.TEXTURE_2D;(y.isDataArrayTexture||y.isCompressedArrayT
+      3%  setValue three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.
+      3%  upload three.min.js:4120:9638  (t,e,n,i){for(let r=0,a=e.length;r!==a;++r){let o=e[r],l=n[o.id];l.nee
+      3%  e three.min.js:4171:12605  (a){let o=s.get(a);return o===void 0&&(o={},s.set(a,o)),o}function n(a
+      3%  toArray three.min.js:3:65935  (t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2
+      3%  lg three.min.js:4222:47213  (M,N){M.ambientLightColor.needsUpdate=N,M.lightProbe.needsUpdate=N,M.s
+      2%  d three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X
+      2%  st three.min.js:4198:24018  (w,y){let O=n.get(w);if(w.isVideoTexture&&P(w),w.isRenderTargetTexture
+  (3) SELF TIME INSIDE stone draws: 0.92 ms a frame
+     14%  Jd.renderBufferDirect three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determi
+      9%  og three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,
+      6%  e three.min.js:4171:12605  (a){let o=s.get(a);return o===void 0&&(o={},s.set(a,o)),o}function n(a
+      5%  renderer.renderBufferDirect flight_recorder.js:901:50  
+      5%  W three.min.js:4198:23693  (w){let y=[];return y.push(w.wrapS),y.push(w.wrapT),y.push(w.wrapR||0)
+      5%  d three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X
+      5%  xt three.min.js:4198:28208  (w,y,O){let G=s.TEXTURE_2D;(y.isDataArrayTexture||y.isCompressedArrayT
+      5%  Sy three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s
+      4%  setValue three.min.js:4120:9504  (t,e,n,i){let r=this.map[e];r!==void 0&&r.setValue(t,n,i)}setOptional(
+      3%  r three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color)
+      2%  __stone draw_why.js:92:216  
+      2%  st three.min.js:4198:24018  (w,y){let O=n.get(w);if(w.isVideoTexture&&P(w),w.isRenderTargetTexture
+  passes (draws): 192x108 cam11 1, 2048x546 cam11 1, 150x75 cam16 2, 300x150 cam20 1106, screen cam13 1, 150x75 cam40911 2, 75x37 cam40911 2, 37x18 cam40911 2, 18x9 cam40911 2, 9x4 cam40911 1, screen cam40911 1, 64x36 cam40911 1
+  (4) house: 113 draws, 71 materials (71 distinct by every uniform and state), 9 programs (9 distinct by source), 71 mergeable groups (42 draws fewer at most)
+      program 41: 17 draws, 1 materials, 36 uniforms, town / houses / finish slots
+      program 37: 60 draws, 46 materials, 68 uniforms, town / houses / finish slots | states 1 | differ in diffuse x2, map x9, mapTransform x8, normalMap x8, normalMapTransform x7, normalScale x6, roughnessMap x9, roughnessMapTransform x7, roughness x2, metalness x3, uSag x2, uSagL x3, uSagY0 x4, uSagY1 x4, uDirtY0 x10, uDirtGain x2, uAgeDesat x2, uAgeDark x2, uWander x2, uCloudMode x2
+      program 134: 1 draws, 1 materials, 46 uniforms, town / houses / kit walls
+      program 135: 1 draws, 1 materials, 45 uniforms, town / houses / kit walls
+      program 36: 17 draws, 17 materials, 66 uniforms, town / houses / finish slots | states 1 | differ in map x2, mapTransform x2, normalMap x2, normalMapTransform x2, normalScale x2, roughnessMap x2, roughnessMapTransform x2, uSagL x2, uSagY0 x3, uSagY1 x3, uDirtY0 x9, uDirtOwn x2, uDirtGain x2
+      program 104: 2 draws, 2 materials, 45 uniforms, town / houses / finish slots | states 1 | differ in uSagY0 x2, uSagY1 x2
+      program 116: 8 draws, 1 materials, 45 uniforms, town / houses / texture-array walls
+      program 117: 6 draws, 1 materials, 44 uniforms, town / houses / texture-array walls
+      program 118: 1 draws, 1 materials, 45 uniforms, town / houses / texture-array walls
+  (4) prop: 41 draws, 19 materials (19 distinct by every uniform and state), 5 programs (5 distinct by source), 21 mergeable groups (20 draws fewer at most)
+      program 53: 10 draws, 3 materials, 40 uniforms, props / prop library / texture array | states 1 | differ in mlMap x2, mlArm x2
+      program 102: 10 draws, 10 materials, 50 uniforms, props / prop library / baked record | states 1 | differ in map x10, normalMap x6, normalScale x2
+      program 57: 15 draws, 1 materials, 43 uniforms, props / prop library / texture array
+      program 101: 3 draws, 3 materials, 40 uniforms, props / prop library / texture array | states 1 | differ in mlNor x2, mlArm x2
+      program 106: 3 draws, 2 materials, 40 uniforms, props / prop library / texture array | states 1 | differ in mlMap x2, mlNor x2
+  (4) patch: 126 draws, 3 materials (3 distinct by every uniform and state), 2 programs (2 distinct by source), 3 mergeable groups (123 draws fewer at most)
+      program 22: 57 draws, 2 materials, 60 uniforms, terrain / premises patch / ground | states 2 | differ in uTier x2
+      program 21: 69 draws, 1 materials, 66 uniforms, terrain / premises patch / ground
+  (4) stone: 47 draws, 8 materials (8 distinct by every uniform and state), 2 programs (2 distinct by source), 11 mergeable groups (36 draws fewer at most)
+      program 71: 42 draws, 7 materials, 41 uniforms, terrain / strip stones / stones | states 1 | differ in map x7
+      program 70: 5 draws, 1 materials, 18 uniforms, terrain / strip stones / shade ring
+  (5) ARMS, ms of the whole render call
+      4.13 ms saved  (base 47.53 / 48.22, arm 39.61 / 47.88)  nothing changed (the noise)
+      2.04 ms saved  (base 41.05 / 48.61, arm 45.08 / 40.51)  every opaque draw sorted by program, then material
+           program changes a frame 155 -> 85
+           house: no two materials are equal
+      1.39 ms saved  (base 45.43 / 41.16, arm 42.98 / 40.83)  house: one draw kept per mergeable group (42 objects out: the CEILING of merging)
+      3.04 ms saved  (base 41.2 / 40.17, arm 36.66 / 38.63)  house: one material per program and state (62 fewer; WRONG picture, the CEILING of packing)
+      2.70 ms saved  (base 40 / 37.62, arm 37.8 / 34.43)  house: not drawn at all
+           prop: no two materials are equal
+      1.57 ms saved  (base 41.2 / 39.31, arm 38.96 / 38.4)  prop: one draw kept per mergeable group (20 objects out: the CEILING of merging)
+     -0.99 ms saved  (base 41.33 / 39.03, arm 41.62 / 40.73)  prop: one material per program and state (14 fewer; WRONG picture, the CEILING of packing)
+      0.41 ms saved  (base 39.67 / 37.36, arm 37.88 / 38.33)  prop: not drawn at all
+           patch: no two materials are equal
+      1.50 ms saved  (base 36.69 / 35.95, arm 33.02 / 36.62)  patch: one draw kept per mergeable group (123 objects out: the CEILING of merging)
+     -0.66 ms saved  (base 37.23 / 34.93, arm 38.1 / 35.37)  patch: not drawn at all
+           stone: no two materials are equal
+      1.92 ms saved  (base 35.33 / 36.58, arm 32.55 / 35.51)  stone: one draw kept per mergeable group (36 objects out: the CEILING of merging)
+     -1.91 ms saved  (base 36.39 / 35.3, arm 36.17 / 39.34)  stone: one material per program and state (6 fewer; WRONG picture, the CEILING of packing)
+      1.12 ms saved  (base 38.05 / 36.82, arm 36.19 / 36.44)  stone: not drawn at all
+16:46:51 air
+
+  (1) BY WHAT CHANGED - retro air
+      5.91 ms    91.0 draws   65.0 us   20.5 gl  other | program
+      4.50 ms   132.0 draws   34.1 us   20.9 gl  other | material
+      3.11 ms   504.5 draws    6.2 us    2.9 gl  other | same material, new geometry
+      1.33 ms    31.0 draws   42.9 us   22.7 gl  house | program
+      1.07 ms    40.0 draws   26.8 us   16.9 gl  house | material
+      0.79 ms   123.0 draws    6.4 us    4.0 gl  patch | same material, new geometry
+      0.47 ms     8.0 draws   59.2 us   19.1 gl  prop | program
+      0.36 ms    31.0 draws   11.6 us   10.7 gl  stone | same material, new geometry
+      0.26 ms    10.0 draws   26.0 us    8.6 gl  prop | material
+      0.25 ms    42.0 draws    5.9 us    2.2 gl  house | same material, new geometry
+      0.18 ms     6.0 draws   29.2 us   17.0 gl  stone | material
+      0.17 ms     2.0 draws   83.7 us   25.5 gl  patch | program
+      0.15 ms    15.0 draws    9.7 us   10.6 gl  prop | same
+      0.14 ms     2.0 draws   68.5 us   18.0 gl  stone | program
+      0.10 ms    22.0 draws    4.4 us    2.8 gl  other | same
+      0.05 ms     6.0 draws    8.1 us    5.0 gl  prop | same material, new geometry
+  (2) BY OWNER AND OBJECT
+      1.91 ms    64.0 draws   29.9 us   19.3 gl  house | town / houses / finish slots | premises:houses >
+      0.67 ms    91.0 draws    7.4 us    4.3 gl  patch | terrain / premises patch / ground | premises:patch
+      0.49 ms    25.0 draws   19.6 us   13.4 gl  stone | terrain / strip stones / stones | rocks:HOME [batch]
+      0.31 ms    30.0 draws   10.4 us    3.5 gl  house | town / houses / finish slots | roads:batch
+      0.29 ms    34.0 draws    8.4 us    4.5 gl  patch | terrain / premises patch / ground | premises:patchfar
+      0.25 ms    15.0 draws   16.5 us    4.7 gl  house | town / houses / texture-array walls | houses:far
+      0.25 ms    15.0 draws   16.4 us   12.3 gl  prop | props / prop library / texture array | animal:bird:Object_#+Object_#
+      0.15 ms     4.0 draws   37.1 us   13.8 gl  prop | props / prop library / baked record | animalFar:elk_l# [inst]
+      0.10 ms     1.0 draws   99.2 us   30.0 gl  house | town / houses / kit walls | townkit:plain [batch]
+      0.09 ms     8.0 draws   11.3 us   12.0 gl  stone | terrain / strip stones / stones | rocks:xw_rough [batch]
+      0.08 ms     2.0 draws   38.1 us   14.0 gl  prop | props / prop library / texture array | prop:auto_pickup_white_l# >
+      0.07 ms     3.0 draws   25.0 us    6.3 gl  prop | props / prop library / baked record | animalFar:doe_l# [inst]
+      0.07 ms     3.0 draws   24.2 us    9.3 gl  prop | props / prop library / baked record | animalFar:bear_l# [inst]
+      0.07 ms     1.0 draws   65.8 us   24.0 gl  prop | props / prop library / texture array | prop:machine_loader_rusty_l# >
+      0.06 ms     1.0 draws   63.3 us   22.0 gl  house | town / houses / kit walls | townkit:glass [batch]
+      0.06 ms     3.0 draws   20.6 us    6.3 gl  stone | terrain / strip stones / shade ring | rocks:ring:HOME
+      0.05 ms     1.0 draws   53.5 us   21.0 gl  prop | props / prop library / texture array | prop:auto_rally_pink_l# >
+      0.05 ms     1.0 draws   47.2 us    6.0 gl  prop | props / prop library / texture array | propInst:pallets_three_l### [inst]
+      0.04 ms     1.0 draws   38.1 us   10.0 gl  prop | props / prop library / texture array | propInst:fence_old## [inst]
+      0.03 ms     2.0 draws   17.2 us    8.5 gl  prop | props / prop library / texture array | prop:boat_tirola_l# >
+      0.03 ms     1.0 draws   25.6 us   10.0 gl  prop | props / prop library / texture array | prop:auto_hatch_lime_l# >
+      0.01 ms     1.0 draws   13.6 us   12.0 gl  stone | terrain / strip stones / stones | rocks:w# [batch]
+      0.01 ms     1.0 draws   11.5 us    5.0 gl  prop | props / prop library / texture array | prop:auto_pickup_bronze_l# >
+      0.01 ms     1.0 draws    9.9 us    5.0 gl  prop | props / prop library / texture array | prop:auto_coupe_red_l# >
+      0.01 ms     1.0 draws    9.3 us    4.0 gl  stone | terrain / strip stones / shade ring | rocks:ring:xw_rough
+      0.01 ms     1.0 draws    8.3 us    5.0 gl  prop | props / prop library / texture array | prop:auto_boxtruck_white_l# >
+      0.01 ms     1.0 draws    7.5 us    5.0 gl  prop | props / prop library / texture array | prop:auto_sedan_navy_l# >
+      0.01 ms     1.0 draws    7.4 us    5.0 gl  prop | props / prop library / texture array | prop:auto_semi_tarp_l# >
+      0.01 ms     1.0 draws    7.4 us    4.0 gl  stone | terrain / strip stones / shade ring | rocks:ring:w#
+      0.01 ms     1.0 draws    7.0 us    5.0 gl  house | town / houses / finish slots | cabin:admiralty >
+      0.01 ms     1.0 draws    7.0 us    5.0 gl  house | town / houses / finish slots | cabin:chatham >
+  (3) SELF TIME INSIDE patch draws: 1.02 ms a frame
+     23%  Jd.renderBufferDirect three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determi
+     15%  o three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B
+     10%  d three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X
+      7%  Sy three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s
+      7%  og three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,
+      5%  renderer.renderBufferDirect flight_recorder.js:901:50  
+      3%  __patch draw_why.js:92:158  
+      3%  a three.min.js:7:139939  (o,l){if(o.isInterleavedBufferAttribute&&(o=o.data),o.isGLBufferAttrib
+      2%  P three.min.js:4198:13737  (U,pt,$){$===void 0&&(Q===null?$=s.TEXTURE0+X-1:$=Q);let mt=et[$];mt==
+      2%  renderer.renderBufferDirect shader_warm.js:173:44  
+      2%  setValue three.min.js:4120:9504  (t,e,n,i){let r=this.map[e];r!==void 0&&r.setValue(t,n,i)}setOptional(
+      2%  $y three.min.js:4120:6992  (s,t,e){let n=this.cache,i=t.length,r=qh(e,i);De(n,r)||(s.uniform1iv(t
+  (3) SELF TIME INSIDE house draws: 3.08 ms a frame
+     18%  Jd.renderBufferDirect three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determi
+     13%  og three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,
+      7%  r three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color)
+      5%  upload three.min.js:4120:9638  (t,e,n,i){for(let r=0,a=e.length;r!==a;++r){let o=e[r],l=n[o.id];l.nee
+      4%  o three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B
+      4%  _y three.min.js:4120:2352  (s,t){let e=this.cache;if(t.x!==void 0)(e[0]!==t.x||e[1]!==t.y||e[2]!=
+      3%  d three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X
+      3%  toArray three.min.js:3:65935  (t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2
+      3%  lg three.min.js:4222:47213  (M,N){M.ambientLightColor.needsUpdate=N,M.lightProbe.needsUpdate=N,M.s
+      3%  i three.min.js:4222:9674  (g,m,S,b,x){m.isNodeMaterial?m.uniformsNeedUpdate=!1:m.isMeshBasicMate
+      3%  e three.min.js:4222:9440  (g,m){g.matrixAutoUpdate===!0&&g.updateMatrix(),m.value.copy(g.matrix)
+      3%  setValue three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.
+  (3) SELF TIME INSIDE prop draws: 1.08 ms a frame
+     16%  Jd.renderBufferDirect three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determi
+     12%  og three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,
+      6%  r three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color)
+      5%  setValue three.min.js:4120:8664  (t,e,n){let i=this.seq;for(let r=0,a=i.length;r!==a;++r){let o=i[r];o.
+      4%  Sy three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s
+      4%  o three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B
+      4%  upload three.min.js:4120:9638  (t,e,n,i){for(let r=0,a=e.length;r!==a;++r){let o=e[r],l=n[o.id];l.nee
+      3%  e three.min.js:4171:12605  (a){let o=s.get(a);return o===void 0&&(o={},s.set(a,o)),o}function n(a
+      3%  e three.min.js:4222:9440  (g,m){g.matrixAutoUpdate===!0&&g.updateMatrix(),m.value.copy(g.matrix)
+      3%  xt three.min.js:4198:28208  (w,y,O){let G=s.TEXTURE_2D;(y.isDataArrayTexture||y.isCompressedArrayT
+      2%  toArray three.min.js:3:65935  (t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2
+      2%  W three.min.js:4198:23693  (w){let y=[];return y.push(w.wrapS),y.push(w.wrapT),y.push(w.wrapR||0)
+  (3) SELF TIME INSIDE stone draws: 0.79 ms a frame
+     11%  Jd.renderBufferDirect three.min.js:4222:29624  (M,N,H,V,k,yt){N===null&&(N=Ot);let At=k.isMesh&&k.matrixWorld.determi
+     10%  og three.min.js:4222:41896  (M,N,H,V,k){N.isScene!==!0&&(N=Ot),Y.resetTextureUnits();let yt=N.fog,
+      6%  d three.min.js:3825:14575  (L,F,z,D){let B=D.wireframe===!0,X=n[F.id];X===void 0&&(X={},n[F.id]=X
+      6%  o three.min.js:3825:14217  (L,F,z,D,B){let X=!1,W=d(L,D,z,F);r!==W&&(r=W,c(r.object)),X=f(L,D,z,B
+      5%  r three.min.js:4222:10436  (g,m){g.opacity.value=m.opacity,m.color&&g.diffuse.value.copy(m.color)
+      5%  e three.min.js:4171:12605  (a){let o=s.get(a);return o===void 0&&(o={},s.set(a,o)),o}function n(a
+      5%  xt three.min.js:4198:28208  (w,y,O){let G=s.TEXTURE_2D;(y.isDataArrayTexture||y.isCompressedArrayT
+      5%  setValue three.min.js:4120:9504  (t,e,n,i){let r=this.map[e];r!==void 0&&r.setValue(t,n,i)}setOptional(
+      4%  Sy three.min.js:4120:3322  (s,t){let e=this.cache,n=t.elements;if(n===void 0){if(De(e,t))return;s
+      3%  W three.min.js:4198:23693  (w){let y=[];return y.push(w.wrapS),y.push(w.wrapT),y.push(w.wrapR||0)
+      3%  __stone draw_why.js:92:216  
+      3%  get _fake_gl.js:144:49  
+  passes (draws): 192x108 cam11 1, 2048x546 cam11 1, 150x75 cam16 2, 300x150 cam20 1049, screen cam13 1, 150x75 cam40911 2, 75x37 cam40911 2, 37x18 cam40911 2, 18x9 cam40911 2, 9x4 cam40911 1, screen cam40911 1, 64x36 cam40911 1
+  (4) house: 113 draws, 71 materials (71 distinct by every uniform and state), 9 programs (9 distinct by source), 71 mergeable groups (42 draws fewer at most)
+      program 41: 17 draws, 1 materials, 36 uniforms, town / houses / finish slots
+      program 37: 60 draws, 46 materials, 68 uniforms, town / houses / finish slots | states 1 | differ in diffuse x2, map x9, mapTransform x8, normalMap x8, normalMapTransform x7, normalScale x6, roughnessMap x9, roughnessMapTransform x7, roughness x2, metalness x3, uSag x2, uSagL x3, uSagY0 x4, uSagY1 x4, uDirtY0 x10, uDirtGain x2, uAgeDesat x2, uAgeDark x2, uWander x2, uCloudMode x2
+      program 134: 1 draws, 1 materials, 46 uniforms, town / houses / kit walls
+      program 135: 1 draws, 1 materials, 45 uniforms, town / houses / kit walls
+      program 36: 17 draws, 17 materials, 66 uniforms, town / houses / finish slots | states 1 | differ in map x2, mapTransform x2, normalMap x2, normalMapTransform x2, normalScale x2, roughnessMap x2, roughnessMapTransform x2, uSagL x2, uSagY0 x3, uSagY1 x3, uDirtY0 x9, uDirtOwn x2, uDirtGain x2
+      program 104: 2 draws, 2 materials, 45 uniforms, town / houses / finish slots | states 1 | differ in uSagY0 x2, uSagY1 x2
+      program 116: 8 draws, 1 materials, 45 uniforms, town / houses / texture-array walls
+      program 117: 6 draws, 1 materials, 44 uniforms, town / houses / texture-array walls
+      program 118: 1 draws, 1 materials, 45 uniforms, town / houses / texture-array walls
+  (4) prop: 39 draws, 18 materials (18 distinct by every uniform and state), 5 programs (5 distinct by source), 19 mergeable groups (20 draws fewer at most)
+      program 53: 9 draws, 3 materials, 40 uniforms, props / prop library / texture array | states 1 | differ in mlMap x2, mlArm x2
+      program 102: 10 draws, 10 materials, 50 uniforms, props / prop library / baked record | states 1 | differ in map x10, normalMap x6, normalScale x2
+      program 57: 15 draws, 1 materials, 43 uniforms, props / prop library / texture array
+      program 106: 3 draws, 2 materials, 40 uniforms, props / prop library / texture array | states 1 | differ in mlMap x2, mlNor x2
+      program 101: 2 draws, 2 materials, 40 uniforms, props / prop library / texture array | states 1 | differ in mlNor x2
+  (4) patch: 125 draws, 2 materials (2 distinct by every uniform and state), 2 programs (2 distinct by source), 2 mergeable groups (123 draws fewer at most)
+      program 21: 69 draws, 1 materials, 66 uniforms, terrain / premises patch / ground
+      program 22: 56 draws, 1 materials, 60 uniforms, terrain / premises patch / ground
+  (4) stone: 39 draws, 8 materials (8 distinct by every uniform and state), 2 programs (2 distinct by source), 10 mergeable groups (29 draws fewer at most)
+      program 71: 34 draws, 7 materials, 41 uniforms, terrain / strip stones / stones | states 1 | differ in map x7
+      program 70: 5 draws, 1 materials, 18 uniforms, terrain / strip stones / shade ring
+  (5) ARMS, ms of the whole render call
+      0.62 ms saved  (base 37.12 / 35.36, arm 34.5 / 36.75)  nothing changed (the noise)
+      2.41 ms saved  (base 36.42 / 36.7, arm 34.11 / 34.19)  every opaque draw sorted by program, then material
+           program changes a frame 134 -> 81
+           house: no two materials are equal
+      0.77 ms saved  (base 40.03 / 37.52, arm 39.65 / 36.37)  house: one draw kept per mergeable group (42 objects out: the CEILING of merging)
+      0.42 ms saved  (base 39.89 / 37.35, arm 38.9 / 37.5)  house: one material per program and state (62 fewer; WRONG picture, the CEILING of packing)
+      3.22 ms saved  (base 34.59 / 36.18, arm 32.45 / 31.89)  house: not drawn at all
+           prop: no two materials are equal
+      1.36 ms saved  (base 36.3 / 34.45, arm 34.68 / 33.36)  prop: one draw kept per mergeable group (20 objects out: the CEILING of merging)
+     -0.06 ms saved  (base 33 / 34.43, arm 33.99 / 33.58)  prop: one material per program and state (13 fewer; WRONG picture, the CEILING of packing)
+      1.20 ms saved  (base 34.91 / 36.01, arm 34.57 / 33.95)  prop: not drawn at all
+           patch: no two materials are equal
+      3.12 ms saved  (base 38.26 / 35.85, arm 34.08 / 33.79)  patch: one draw kept per mergeable group (123 objects out: the CEILING of merging)
+      4.54 ms saved  (base 42.87 / 36.13, arm 36.02 / 33.9)  patch: not drawn at all
+           stone: no two materials are equal
+     -1.23 ms saved  (base 37.19 / 34.62, arm 36.05 / 38.21)  stone: one draw kept per mergeable group (29 objects out: the CEILING of merging)
+     -0.29 ms saved  (base 36.05 / 36.62, arm 37.59 / 35.65)  stone: one material per program and state (6 fewer; WRONG picture, the CEILING of packing)
+     -1.03 ms saved  (base 36.84 / 35.08, arm 36.24 / 37.74)  stone: not drawn at all
+16:54:17 page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+16:54:17 DRAW_WHY_OK
+pipeline status 0 0 (124 = stopped at 60 min)
