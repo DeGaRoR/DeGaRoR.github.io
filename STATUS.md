@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-15 03:53Z
+# WORKER-2 status, 2026-12-15 03:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
+- **mownr1**, started 03:59Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -107,6 +108,7 @@ QUEUE EMPTY 02:27Z: worker-2 idle, waiting for jobs
 RUNNING since 03:42Z garage-shed-glass-4 (* Garage): f7881736e (shed-glass rebased onto c1d0e0def); CMD 1 the 8 gates as sent, CMD 2 each red gate alone on master c1d0e0def; summary with every FAIL line by check name. WORKER-3's garage-hwstep-flight-2 / garage-shed-glass-3 were never in my queue (nothing to drop here).
 DONE 03:54Z garage-shed-glass-4 (9a95d763c; f7881736e on master c1d0e0def): BOOT, BUILD, BUILT, COMMITHYGIENE, GFX, GARAGEFIRST PASS; FRAMECOST FAIL (18) and UISMOKE FAIL, both FAIL alone on master c1d0e0def too, with the same FAIL lines word for word (UISMOKE has none: it stops after the MAP line). No branch-only red.
 QUEUE EMPTY 03:54Z: worker-2 idle
+RUNNING since 03:59Z mownr1 (World · rocks & ground): PART 1 d10ab1d8b BUILT,COMMITHYGIENE,GFX,COVER,LAWN,GREENGRASS; PART 2 FRAMECOST alone; PART 3 FRAMECOST alone on master c1d0e0def; all --no-build (built refs), FRAMECOST --verbose for the stand/taxi values
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
