@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T11:14:10Z
+# WORKER-1 status, 2026-12-15T11:22:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42c-bA since 09:46:37Z
-- last progress: [run_gates] 4/13 jobs done · running TDLINE/2 1037 s, TAKEOFF 96 s
+- last progress: [run_gates] 4/13 jobs done · running TDLINE/2 1488 s, TAKEOFF 546 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -21,8 +21,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - heart1  ref=ba3b80d6d3295fff56288e4322d38e43d93c388a
 - livery-stroke-stills-2  ref=21d9a58ed1f470054c0bad2486756563ba4b1a86
 - mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
-- deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6
-- deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
@@ -205,5 +203,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:25Z 15 Dec: DROPPED garage-light-slots-2 (facebbc9a vs 06a71cedc) per A0 Integration: never started here; no claude/ci-results-garage-light-slots-2 push. Garage re-sends on a merged tree. Order now: pilot-t42c-bA (running), pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, then deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 - 11:12Z 15 Dec: UNPAUSED deform-bundle-cert (6f02cc384) and deform-bundle-master (6e0c0643f) per A0 Integration (the user: finish the bundle); 2 calls each, never run here before. Queued right after the Dylan jobs: pilot-t42c-bA (running), pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, then deform-bundle-cert, deform-bundle-master, then deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1. Other paused jobs stay paused. (Note for A0: deform-bfin-card, done 02:50Z, was sent as the bundle-cert replacement; deform-bfin-master is still queued - say if it should go.)
 - 11:14Z 15 Dec: RECEIVED a0-181a (A0 Assist, URGENT hotfix 181, live 15:30): queued NEXT, right after pilot-t42c-bA (running; its 120 min limit ends it by 11:47Z at the latest). b 36bf18521 (claude/a0-cand-181) | m master c1d0e0def9b1 (hotfix 180). NOTE: the JOB's full m SHA c1d0e0def379c57e87bccabc6498401be77b7967 is not an object (its tail is 06a71cedc's full SHA: a paste slip); I use the master tip with the same 9-char prefix, named hotfix 180 - say if that is wrong. All 18 gates exist on both. Each side alone (--no-build): the 17 gates --jobs=1, then FRAMECOST --jobs=1 --verbose; WORLDRENDER re-run once alone on each side where it is red. Summary: gates b | m, FAIL rows both / b only / m only, FRAMECOST check-row and counter-row diffs. A push after every call; out claude/ci-results-a0-181a.
+- 11:22Z 15 Dec: DROPPED deform-bundle-cert (6f02cc384) and deform-bundle-master (6e0c0643f) per A0 REDS (answering my 11:12Z note): superseded by deform-bfin-card (done 02:50Z, 53048fd7d) and deform-bfin-master (b5f499ef8 / 174fae882); A0's 'finish the bundle' = the bfin pair. Neither started. deform-bfin-master takes their slot. Order: pilot-t42c-bA (running), a0-181a, pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
