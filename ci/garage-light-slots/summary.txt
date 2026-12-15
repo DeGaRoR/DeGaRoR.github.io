@@ -16,6 +16,34 @@ GATE BUILT: PASS
 GATE LINKFRAME: PASS
 GATE GARAGEBUGS: PASS
 
+== FRAMECOST on master 06a71cedc (alone): GATE FRAMECOST: FAIL (18) 
+  by check name: only on branch / only on master:
+    <   FAIL cessna boot/garage:compile/bytes.bufferData rose 1686848 -> 5782388
+    >   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    <   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 203808
+    >   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    >   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    >   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    >   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    <   FAIL cessna boot/garage:seed/gl.calls rose 0 -> 292
+    <   FAIL cessna boot/garage:seed/links rose 0 -> 20
+    <   FAIL cub boot/garage:compile/bytes.bufferData rose 1686848 -> 5782388
+    >   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    >   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    <   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 203808
+    >   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    >   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    >   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    >   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    <   FAIL cub boot/garage:seed/gl.calls rose 0 -> 270
+    <   FAIL cub boot/garage:seed/links rose 0 -> 18
+
+== ROUNDTRIP on master 06a71cedc (alone): GATE ROUNDTRIP: FAIL (18) 
+  by check name: only on branch / only on master:
+
+== UISMOKE on master 06a71cedc (alone): GATE UISMOKE: FAIL 
+  by check name: only on branch / only on master:
+
 == stills: 
 
 == FAIL rows by gate (branch):
