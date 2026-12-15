@@ -1,6 +1,6 @@
-2026-12-15T16:19:12Z
-RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master; 2/4 done) + light beside it: pilot-t42-ws333 (running), then boatlab-gates-2, pilot-w11b
-QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 / 7 fwide4 (replaces fwide3) / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 planes-ws347-tow / 12 planes-matshare-1 / 13 gaugecull-m5 / 14 cabinfar-5 (ref 146a42a80) / 15 cabindraws-5 part 3 / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5   LIGHT, beside: pilot-t42-ws333 (running) / boatlab-gates-2 (291d348ac) / pilot-w11b
+2026-12-15T16:30:01Z
+RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master; 2/4 done) + light beside it: pilot-t42-ws333 / boatlab-gates-2 (running), then pilot-w11b, draw-why-1
+QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 draw-why-2 (ALONE; held unless draw-why-1 ends DRAW_WHY_OK) / 5 gaugecull-b6 / 6 gaugecull-b5 batch 2 / 7 cabindraws-5 parts 1+2 / 8 fwide4 (replaces fwide3) / 9 planes-arch2 / 10 engunits-e0-2 / 11 floatkit-2 / 12 planes-ws347-tow / 13 planes-matshare-1 / 14 gaugecull-m5 / 15 cabinfar-5 (ref 146a42a80) / 16 cabindraws-5 part 3 / 17 planes-ws332-r1-b5 / 18 planes-ws332-r1-m5   LIGHT, beside: boatlab-gates-2 / pilot-w11b / draw-why-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
