@@ -63,7 +63,8 @@ const bootClock = log => { const B = (log.header || {}).boot; return B && B.t0 ?
 // the pending share: sweep the brackets [t, readyT); each instant's wall time is split between the programs pending in it
 function shares(rows) {
   const ev = [];
-  for (const r of rows) if (r.readyT != null && r.readyT > r.t) { ev.push([r.t, 1, r]); ev.push([r.readyT, -1, r]); }
+  // (a blind bracket - see POLL_GAP - is swept over its SURE part only: the poll gap is not queue time anyone saw)
+  for (const r of rows) { const e = shareEnd(r); if (e != null && e > r.t) { ev.push([r.t, 1, r]); ev.push([e, -1, r]); } }
   ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const live = new Set(); let last = 0, busy = 0, peak = 0;
   for (const r of rows) { r.share = r.readyT != null ? 0 : null; r.crowdInt = 0; }
@@ -73,7 +74,7 @@ function shares(rows) {
     if (live.size > peak) peak = live.size;
   }
   // the CROWD: how many OTHER programs were in flight, on average, while this one was (0 = it linked alone)
-  for (const r of rows) r.crowd = r.readyT != null && r.readyT > r.t ? r.crowdInt / (r.readyT - r.t) : null;
+  for (const r of rows) { const e = shareEnd(r); r.crowd = e != null && e > r.t ? r.crowdInt / (e - r.t) : null; }
   return { busyMs: busy, peak };
 }
 
@@ -108,11 +109,21 @@ function flight(rows, t0, t1, N, binMs) {
 
 function who(r) { return r.own && r.own.length ? r.own.join(' + ') : 'UNOWNED ' + ((r.mat && r.mat.join(' | ')) || r.name || r.type || '(no three program)') + (r.obj && r.obj.length ? ' @' + r.obj[0] : ''); }
 
+// AN UPPER BOUND (Perf Lead 14 Dec, the user's 1660 Ti log): three polls a program's COMPLETION_STATUS only while something
+// awaits it, so 'submit -> first seen ready' is the true link only where a poll saw it pending shortly before. The blur disc's
+// key 550a3ad4 read 122.5 s: submitted at 193 s, never polled, first asked at 316 s by the next compile step - its twin linked
+// in 1 s. BLIND = first seen ready - last seen pending (or the submit, never polled); over POLL_GAP the link ended somewhere in
+// that unseen window: the pending time is printed '<=' and its sure part (submit -> last seen pending) is kept apart
+const POLL_GAP = 2000;
+const blindMs = r => r.readyT != null ? r.readyT - (r.pendT != null ? r.pendT : r.t) : null;
+const isBound = r => { const b = blindMs(r); return b != null && b > POLL_GAP; };
+const shareEnd = r => r.readyT == null ? null : (isBound(r) ? (r.pendT != null ? r.pendT : r.t) : r.readyT);
+const surePendMs = r => r.readyT == null ? null : (isBound(r) ? (r.pendT != null ? r.pendT : r.t) - r.t : r.readyT - r.t);
 function report(log, opt) {
   const o = opt || {}, TOP = o.top || 25, T0 = bootClock(log);
   const rows = programs(log), st = steps(log), sh = shares(rows), PN = paceN(log);
   const bt = t => t == null ? null : s1(t - T0);
-  const brief = r => ({ n: r.n, who: who(r), name: r.name || r.type, submit: bt(r.t), pendingUntil: bt(r.pendT), ready: bt(r.readyT), via: r.via, pendingS: r.readyT != null ? s1(r.readyT - r.t) : null,
+  const brief = r => ({ n: r.n, who: who(r), name: r.name || r.type, submit: bt(r.t), pendingUntil: bt(r.pendT), ready: bt(r.readyT), via: r.via, pendingS: r.readyT != null ? s1(r.readyT - r.t) : null, bound: isBound(r), surePendingS: s1(surePendMs(r)), blindS: s1(blindMs(r)),
     shareS: s1(r.share), crowd: r1(r.crowd), kb: r.vs != null ? Math.round((r.vs + r.fs) / 1024) : null, ctx: r.ctx, step: r.step, drawn: bt(r.useT), waitMs: r1(r.waitMs) });
   // per step
   const gates = st.map(S => {
@@ -156,7 +167,7 @@ function report(log, opt) {
       g.programs++; if (r.defs) g.variants.add(r.defs.join(' ')); if (r.fp) g.sources.add(r.fp);
       if (r.vs != null) g.kb += (r.vs + r.fs) / 1024 / ows.length;
       if (r.share != null) g.shareS += r.share / 1000 / ows.length;
-      if (r.readyT != null) g.maxPendingS = Math.max(g.maxPendingS, (r.readyT - r.t) / 1000);
+      if (r.readyT != null) g.maxPendingS = Math.max(g.maxPendingS, surePendMs(r) / 1000);   // (a blind bracket: its sure part, not the poll gap)
       if (r.ctx && r.ctx !== 'compile') g.late++; if (r.blocked) g.blocked++; if (r.waitMs) g.waitMs += r.waitMs; if (r.useT == null) g.neverDrawn++; if (ows.length > 1) g.shared++;
     }
   }
@@ -174,7 +185,7 @@ function report(log, opt) {
       drawn: rows.filter(r => r.useT != null).length, neverDrawn: rows.filter(r => r.useT == null).length, late: rows.filter(r => r.ctx && r.ctx !== 'compile').length,
       lateAfterReveal: reveal != null ? rows.filter(r => r.t > reveal).length : null, drawnBeforeReady: rows.filter(r => r.blocked).length, linkWaitMs: Math.round(rows.reduce((a, r) => a + (r.waitMs || 0), 0)) },
     gates, heavy: rows.filter(r => r.share != null).sort((a, b) => b.share - a.share).slice(0, TOP).map(brief),
-    longestPending: rows.filter(r => r.readyT != null).sort((a, b) => (b.readyT - b.t) - (a.readyT - a.t)).slice(0, TOP).map(brief),
+    longestPending: rows.filter(r => r.readyT != null).sort((a, b) => surePendMs(b) - surePendMs(a)).slice(0, TOP).map(brief),
     owners, unowned: unowned.map(brief), rawGL: raw.map(brief),
     late: rows.filter(r => r.ctx && r.ctx !== 'compile').map(brief), waited: rows.filter(r => r.waitMs > 1).sort((a, b) => b.waitMs - a.waitMs).slice(0, TOP).map(brief),
     neverDrawn: rows.filter(r => r.useT == null).map(r => ({ n: r.n, who: who(r), kb: r.vs != null ? Math.round((r.vs + r.fs) / 1024) : null, shareS: s1(r.share), step: r.step, rt: r.rt })),
@@ -211,10 +222,11 @@ function text(R) {
     if (g.last) L.push('  ' + ' '.repeat(62) + '  last: #' + g.last.n + ' ready ' + g.last.ready + ' (submitted ' + g.last.submit + ', pending ' + g.last.pendingS + ' s, ' + g.last.kb + ' KB)  ' + g.last.who);
   }
   const tab = (title, list) => { if (!list.length) return; L.push(''); L.push(title);
-    L.push('  ' + lp('#', 5) + lp('submit', 8) + lp('ready', 8) + lp('pend s', 8) + lp('share s', 8) + lp('crowd', 6) + lp('KB', 6) + '  ' + pad('made in', 26) + 'owner');
-    for (const b of list) L.push('  ' + lp(b.n, 5) + lp(b.submit, 8) + lp(b.ready, 8) + lp(b.pendingS, 8) + lp(b.shareS, 8) + lp(b.crowd, 6) + lp(b.kb, 6) + '  ' + pad((b.ctx || '') + ' ' + (b.step || ''), 26) + b.who); };
+    L.push('  ' + lp('#', 5) + lp('submit', 8) + lp('ready', 8) + lp('pend s', 9) + lp('sure s', 7) + lp('share s', 8) + lp('crowd', 6) + lp('KB', 6) + '  ' + pad('made in', 26) + 'owner');
+    for (const b of list) L.push('  ' + lp(b.n, 5) + lp(b.submit, 8) + lp(b.ready, 8) + lp(b.bound ? '<=' + b.pendingS : b.pendingS, 9) + lp(b.bound ? b.surePendingS : '', 7) + lp(b.shareS, 8) + lp(b.crowd, 6) + lp(b.kb, 6) + '  ' + pad((b.ctx || '') + ' ' + (b.step || ''), 26) + b.who); };
   tab('THE HEAVY ONES (by pending share: the wall time of the link queue each one stands for - an estimate; crowd = the others in flight with it, on average)', R.heavy.slice(0, 15));
-  tab('THE LONGEST PENDING (submit to seen ready: long with a small crowd = heavy; long in a big crowd = it waited its turn)', R.longestPending.slice(0, 10));
+  tab('THE LONGEST PENDING (by the sure part: submit to seen ready - long with a small crowd = heavy; long in a big crowd = it waited its turn)', R.longestPending.slice(0, 10));
+  if ([...R.heavy, ...R.longestPending].some(b => b.bound)) L.push('  <= : no poll saw it for over ' + POLL_GAP / 1000 + ' s before it was first seen ready - the link ended somewhere in that window (an UPPER BOUND, not a link time); sure s = submit -> last seen pending. Only a linkwait is a held page');
   if (R.largest && R.largest.length) { L.push(''); L.push('THE LARGEST SOURCES (vertex + fragment text, KB; the whole load: ' + R.totals.sourceMB + ' MB in ' + R.totals.links + ' links, ' + R.totals.distinctSourceMB + ' MB distinct)');
     for (const b of R.largest) L.push('  ' + lp(b.kb, 6) + ' KB  #' + lp(b.n, 4) + '  ' + b.who); }
   L.push(''); L.push('BY OWNER');

@@ -269,6 +269,10 @@
   if (typeof window !== 'undefined') window.FLYDIY_REAL_PAGE = REAL_PAGE;
   // ?mirpace ON BY DEFAULT ON A REAL PAGE (the user, 23 Nov 22:10: "turn on all switches leading to good results"): ?mirpace=0 off
   if (REAL_PAGE && typeof window !== 'undefined' && window.WATER && window.WATER.mirror && !LABQ('mirpace=0') && !/[?&]mirpace=/.test(location.search || '')) window.WATER.mirror.pace = true;
+  // WS-280 (14 Dec, A0 on PERF-LEAD's films): the mirror's own + dots ON on a real page - a capture only for the water that can read it, none for a few
+  // dots of water (water.js); ?mirdots=0 turns both off, ?mirown=0 own (and so dots). The node page keeps them off (its gates' numbers unchanged)
+  if (REAL_PAGE && typeof window !== 'undefined' && window.WATER && window.WATER.mirror && !/[?&]mirdots=0(?:&|$)/.test(location.search || '')) {
+    const own0 = /[?&]mirown=0(?:&|$)/.test(location.search || ''); window.WATER.mirror.own = !own0; window.WATER.mirror.dots = !own0; }
   const GF_DEFAULT = REAL_PAGE && !!renderer && typeof renderer.compileAsync === 'function' && !LABQ('boot=loadfirst');
   const LAB = { gf: LABQ('boot=garagefirst') || GF_DEFAULT, gfS: { armed: false, running: false, done: false, fast: false, joining: false, warm: !LABQ('gfwarm=0'), bufWarm: !LABQ('gfbuf=0'), cloudEarly: !LABQ('gfcloud=late'), step: null, log: [], passed: {}, waits: {}, t0: 0, ms: 0, revealAt: 0,
       inputAt: -1e9, deadline: 0, restMs: GFN('gfrest', 12), busyMs: GFN('gfbusy', 3), delayMs: GFN('gfdelay', 1500), worstSlice: 0, slices: 0, why: null, err: null },
@@ -10891,6 +10895,7 @@
   // WHAT (rigs, parts, bindings) instead of reasoning about a screenshot
   window.FLIGHT_PROBE = { ap: () => ap, endFlight, model: () => model, sim: () => sim, def: () => def,
                           pickAt, camera,                                       // S1 (G451.1): the garage picker, for the headless rig
+                          garage: () => ({ craft, room: hangar && hangar.group, scene: hangarScene, aa }),   // AB-SWEEP (14 Dec): the shed's parts, for ?absweep=garage (ab_sweep.js)
                           world: () => world,                                   // W2: the world that booted (an island, or the analytic one)
                           setManual, manual: () => manual, input: () => INP,     // G200
                           nextLeg: () => (flNextLeg ? (flNextLeg(), true) : false),   // G820 (C1c): Fly on's own chain, for a rig that cannot fly a circuit first
@@ -17144,6 +17149,30 @@
       poll();
     });
 
+  // THE SHED'S SCREEN WAITS FOR THE SHED (PERF-LEAD 14 Dec, the A/B sweep on the 3080): programsReady polls EVERY program
+  // the renderer holds, and in the shed the world's own programs are linking behind it (REVEAL: worldPrelinkGfx, started
+  // when the shed's previous settings screen went) - a second shadows click in the shed held its screen 24 s, the world's
+  // links, not the shed's. In the shed the screen waits for the programs of the shed's own materials, every key of each
+  // (the programs map and the current one), re-read at each poll (a program keyed meanwhile is waited for too)
+  const programsReadyIn = (sc, capMs) => (typeof renderer.compileAsync !== 'function' || !renderer.properties || !sc || !sc.traverse) ? programsReady(capMs)
+    : new Promise(res => {
+      const t0 = performance.now();
+      const poll = () => {
+        let ok = true; const seen = new Set();
+        sc.traverse(o => {
+          if (!ok || !o.material) return;
+          for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+            if (!m || seen.has(m)) continue; seen.add(m);
+            const pp = renderer.properties.get(m); if (!pp) continue;
+            if (pp.currentProgram && pp.currentProgram.isReady && !pp.currentProgram.isReady()) { ok = false; return; }
+            if (pp.programs) for (const p of pp.programs.values()) if (p && p.isReady && !p.isReady()) { ok = false; return; }
+          }
+        });
+        if (ok || performance.now() - t0 > capMs) res(); else setTimeout(poll, 10);
+      };
+      poll();
+    });
+
   // ---- B9 (G1020-G1022): ONE LOADING FOR THE WHOLE GAME, THEN INSTANT ROUND TRIPS -------------------------------------
   // The user (2026-09-28): "no impact on performance below 30 fps. Maybe a slightly longer loading upfront is the way to
   // go". THE FIRST BOOT builds the shed AND the world under its one screen: the world's steps below ride the garage
@@ -18367,10 +18396,10 @@
       // G879: what joined the scene while it compiled (the settings freeze's two real links: the cover's grass1 and a plain
       // Standard, first keyed on the first frame), linked; then every program's first draw, a slice a task, under the
       // screen (warmDrawSliced); then the frames
-      { id: 'frames', label: 'first light', w: 2, fn: () => Promise.resolve(programsReady(20000))
+      { id: 'frames', label: 'first light', w: 2, fn: () => Promise.resolve(garage ? programsReadyIn(sc, 20000) : programsReady(20000))
           .then(() => garage ? null : shaderProgress(compileSliced(sc, aa && aa.target ? aa.target() : null).then(() => compileDepthVariants(scene, true))
             .catch(e => console.warn('settings catch-up compile:', e && e.message)), 'world', 60000))
-          .then(() => programsReady(20000))
+          .then(() => garage ? programsReadyIn(sc, 20000) : programsReady(20000))
           .then(() => warmDrawSliced(sc, aa && aa.target ? aa.target() : null, 'first light'))
           .then(() => garage ? null : worldViewWarmDraw())
           .catch(e => console.warn('settings warm draw:', e && e.message))
