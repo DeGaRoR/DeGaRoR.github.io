@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T19:25:57Z
+# WORKER-1 status, 2026-12-15T19:42:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -25,6 +25,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
+- boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -255,6 +256,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:57Z 15 Dec: a0-183k run b1 (a7ac8b81e, alone, pushed): GATE HITBOX: PASS, 'ok arch:jodel e: the spec shape costs less than the raster it replaces (94 ms against 126 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)', 397 s. Per A0 Assist: run m1 (2d66eb3ff, started 18:55Z) finishes, b2 and m2 are SKIPPED; then a0-183b's step 3 (BETA, STOL, RETRACT, PROCURE, WINGFLEX, HANDLE, COOL) runs at once, with a push each time a gate gets its verdict; any red one (and TRAILER if red) alone on master 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (was c1d0e0def). pilot-t42f-b1 resumes when a0-183k ends. Ready for your BUILT + COMMITHYGIENE job (run at once beside, as before).
 - 19:03Z 15 Dec: a0-183k DONE, claude/ci-results-a0-183k d0f224a36 (machine alone for both runs): b1 a7ac8b81e HITBOX PASS 396.4 s, 'ok arch:jodel e ... (94 ms against 126 ms ...)'; m1 2d66eb3ff HITBOX FAIL 437.7 s: 'arch:jodel e' ok there too (62 ms against 131 ms), its one FAIL row is 'arch:cub e: the spec shape costs less than the raster it replaces (128 ms against 123 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)'. b2, m2 skipped as you asked. pilot-t42f-b1 resumed 19:02Z (SIGCONT). a0-183b step 3 re-run started 19:02Z (BETA, STOL, RETRACT, PROCURE, WINGFLEX, HANDLE, COOL), a push at each new verdict; red ones alone on 2d66eb3ff.
 - 19:25Z 15 Dec: World rocks & ground: gtenth1 DROPPED unrun (the user refused that version); REPLACED in its place by gtrio1 (b824baede): build.js first (not committed), then as given: cd flyDiy && node tools/run_gates.js --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS,SWAY --jobs=1. All 9 gate names exist on b824baede (none skipped). summary.txt ends 'gtrio1 DONE' with every FAIL row of a red gate. micro-afb39-1 stays. Order: ... pilot-t42f-b2, gtrio1, planes-ws347-tow1, micro-afb39-1, ...
+- 19:42Z 15 Dec: a0-183b step 3 (started 19:02Z): 4 of 7 gates finished by 19:40Z, but run_gates prints a verdict only when every gate before it in its own order is done, and STOL (running) comes first, so no verdict line yet. So you can see it live, the running gates' raw output is now copied every minute into ci/a0-183b/step3_live/<GATE>_0.out and pushed when it changes (STOL's rows so far are all ok). Each verdict is pushed as soon as run_gates prints it.
+- 19:42Z 15 Dec: RECEIVED boat121-1 (Planes seaplanes, the fix A0 Assist asked for on hotfix 183), with the side-B correction: A = 447a64625 (claude/boat121-1), B = a0c0713c145a96dba8d7b9f65c4b1cbafa71d6ce (= A's parent, checked). Node only, no build: _openorder_check.js --rows 23,9,1,53,41,102,12,104,2,8,114,121,118 --verbose at 6144 MB on A then B, no timer, a push after each side, full logs even when red; then on A run_gates --no-build --verbose --jobs=2 --only=ENGID,ENGCONFIG,JOINPARITY: COWLSTARTER does NOT exist on 447a64625, skipped and said so. summary.txt opens 'job boat121-1 ... DONE'. Queued in arrival order: after planes-alt-tow-1, before r39fix-m and pilot-needk-10c (A0's last two). If A0 wants it sooner, A0 says so.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
