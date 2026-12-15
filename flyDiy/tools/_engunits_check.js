@@ -158,6 +158,12 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   const Q3 = PT.unitP(back, 1);
   check(PT.unitOwns(back, 1) && LOOK.every(k => Q3[k] === Q2[k]), '4b saved and loaded: the same rows (the absent ones absent)',
     LOOK.filter(k => Q3[k] !== Q2[k]).slice(0, 5).join(' '));
+  { const w = { kind: 'pylonWing' }, n = { kind: 'nose' }, go = (Q, u, k) => Object.assign({}, Q, PT.wearWrites(Q, u, k, { cw_lidLen: 0.05 }));
+    const all = ['none', 'cowl', 'closed', 'open'], Q0 = { cowlOn: 1, cw_aftMode: 0, cw_lidLen: 0.2 };
+    check(all.every(a => all.every(b => PT.wearKind(go(go(Q0, w, a), w, b), w) === b)), '4b what it wears: every choice reads back as itself, from every other');
+    check(go(Q0, w, 'closed').cw_lidLen === 0.05 && go(Object.assign(go(Q0, w, 'closed'), { cw_lidLen: 0.3 }), w, 'open').cw_lidLen === 0.3,
+      '4b a nacelle starts from the pod shape, and opening it keeps the shape the player gave it');
+    check(PT.wearKind(go(Q0, n, 'cowl'), n) === 'cowl' && PT.wearKind(Object.assign({}, Q0, { cw_aftMode: 1 }), n) === 'cowl', '4b on the body there is a cowl or none'); }
   PT.unitOwn(P, 1, false);
   check(!Object.keys(P).some(k => PT.UNIT_KEY_RE.test(k)), '4b "the same as Engine 1" leaves no key behind');
   const plain = G.cageToSpec(Object.assign(G.cageDefaults ? G.cageDefaults() : {}, P0));

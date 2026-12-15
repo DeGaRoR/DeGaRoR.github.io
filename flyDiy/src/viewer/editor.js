@@ -687,6 +687,18 @@ function editorInit(api) {
           if (off) pick.title = 'switch the cowl of ' + one + ' on first';
           pick.onchange = () => { touched = true; PT.unitOwn(P, p.unit, pick.value === '1'); CU.syncSliders(); CU.build(); render(); };
           vl.appendChild(pick);
+          if (own && !off) {
+            // ...and what it is: the nacelle's kinds, presets over the cowl rows below (PT.wearKind / wearWrites)
+            const Q = PT.unitP(P, p.unit), wear = document.createElement('select'); wear.id = 'edUnitWear'; wear.style.cssText = 'width:100%;margin-top:.3em';
+            PT.WEAR_KINDS.forEach(([val, t]) => { if (val !== 'none' && val !== 'cowl' && !PT.unitOffBody(u)) return;
+              const o = document.createElement('option'); o.value = val; o.textContent = t; wear.appendChild(o); });
+            wear.value = PT.wearKind(Q, u);
+            wear.onchange = () => { touched = true;
+              const D = window.CAGE_DESIGN, w = PT.wearWrites(PT.unitP(P, p.unit), u, wear.value, D && D.NACELLE_POD);
+              for (const k in w) P[PT.unitKey(p.unit, k)] = w[k];
+              CU.syncSliders(); CU.build(); render(); };
+            vl.appendChild(wear);
+          }
         }
         box.append(hd, vl);
       });
@@ -698,7 +710,7 @@ function editorInit(api) {
   let unitDrawn = '';
   const unitState = () => {
     const p = PT.partByKey[sel], P = CU && CU.P;
-    return p && p.unit && P ? [p.key, p.name, PT.unitOwns(P, p.unit) ? 1 : 0, +P.cowlOn ? 1 : 0].join('|') : '';
+    return p && p.unit && P ? [p.key, p.name, PT.unitOwns(P, p.unit) ? 1 : 0, +P.cowlOn ? 1 : 0, PT.wearKind(PT.unitP(P, p.unit), PT.engUnitsOf(P)[p.unit])].join('|') : '';
   };
   // a unit's row moved from the loaded design's (or, own since the load, from Engine 1's loaded value)
   const unitMoved = (m, P) => {
