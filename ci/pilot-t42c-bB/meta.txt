@@ -1,0 +1,8 @@
+job: pilot-t42c-bB
+ref: claude/taxi4-2b-wip
+sha: c81cd7015fab75079d42ff301285b20e959801e8
+start: 2026-12-15T08:25:54Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pt42c.sh
+out: claude/ci-results-pilot-t42c-bB (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
