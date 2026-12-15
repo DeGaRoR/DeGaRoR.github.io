@@ -1,0 +1,56 @@
+##### SIDE b e2ac46eea
+tools/flight_core.js (5192.1 KB), index.html (20854.7 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 70588691e0d8 (491 named inputs), 3116 ms
+tools/flight_core.js (5192.1 KB), index.html (20854.7 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 70588691e0d8 (491 named inputs), 3197 ms
+=== FLIGHTREC ===
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+GATE FLIGHTREC: PASS
+[run_gates] 1/7 jobs done · running COVER 30 s, COVERBLOCKS 29 s
+=== COVER ===
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+[run_gates] 5/7 jobs done · running COVERBLOCKS 59 s, COMMITHYGIENE 0 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 89 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 119 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 149 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 179 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 209 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 239 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 269 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 299 s
+=== COVERBLOCKS ===
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (56884 drawn, 0 without, 108 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (1427 of 56884)
+GATE COVERBLOCKS: PASS
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== COMMITHYGIENE ===
+note: 6 commit(s) since origin/master (merge-base c1d0e0def)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  build inputs moved since bce35eca5: 6 committed (flyDiy/src/viewer/app.js, flyDiy/src/viewer/cover_ring.js, flyDiy/src/viewer/flight_recorder.js, flyDiy/src/viewer/gfx_settings.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+FLIGHTREC PASS     1.3 s
+COVER     PASS    34.5 s
+COVERBLOCKS PASS   328.2 s
+LAWN      PASS    21.6 s
+STAND     PASS     0.1 s
+COMMITHYGIENE PASS     1.2 s
+BUILT     PASS     3.7 s
+total            390.6 s
+wall             329.5 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0

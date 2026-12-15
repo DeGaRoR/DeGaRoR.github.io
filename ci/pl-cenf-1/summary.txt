@@ -1,0 +1,10 @@
+SIDE b = e2ac46eea (e2ac46eeabd643ce866f7c18f1a9c07c11315ccd): 336 s, ===== EXIT 0, memory kills 0
+  (side b) GATE FLIGHTREC: PASS
+  (side b) GATE COVER: PASS
+  (side b) GATE COVERBLOCKS: PASS
+  (side b) GATE LAWN: PASS
+  (side b) GATE STAND: PASS
+  (side b) GATE COMMITHYGIENE: PASS
+  (side b) GATE BUILT: PASS
+  FAIL rows by name:
+

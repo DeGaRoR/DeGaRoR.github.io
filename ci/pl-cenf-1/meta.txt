@@ -1,0 +1,5 @@
+job: pl-cenf-1 (Perf Lead): two sides, each alone, one after the other, 20 s with no node or chrome first
+worktree: /workspace/wt; nproc 4; node v22.23.5
+CMD (each side, as sent): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=FLIGHTREC,STAND,COVER,LAWN,COVERBLOCKS,BUILT,COMMITHYGIENE
+all 7 gate ids present on both refs; cap 7200 s per side (a cut = NO VERDICT (cut)); built files rebuilt, never committed
+side b: e2ac46eea (CENSUS-FIELD (A0 15 Dec: the grass field's tufts, tree-library models,), start 2026-12-15T16:48:17Z
