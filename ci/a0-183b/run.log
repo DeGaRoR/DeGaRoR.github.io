@@ -4,3 +4,6 @@ tools/flight_core.js (5196.2 KB), index.html (20866.6 KB), dev.html (151.2 KB), 
 === CMD 2026-12-15T16:47:05Z: W=$PWD; O=$W/ci/a0-183b; mkdir -p $O; echo "STEP 1 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=TAXICLEAR,TOW,TRAILER --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=TAXICLEAR,TOW,TRAILER --jobs=2) > $O/step1.log 2>&1; e=$?; echo "STEP 1 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; exit $e
 STEP 1 d708c22b8: cd flyDiy && node tools/run_gates.js --no-build --only=TAXICLEAR,TOW,TRAILER --jobs=2
 STEP 1 exit 1, 2735 s
+=== CMD exit=1 2026-12-15T17:32:43Z
+=== CMD 2026-12-15T17:32:43Z: W=$PWD; O=$W/ci/a0-183b; mkdir -p $O; echo "STEP 2 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2) > $O/step2.log 2>&1; e=$?; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; exit $e
+STEP 2 a5b7d7de1: cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2
