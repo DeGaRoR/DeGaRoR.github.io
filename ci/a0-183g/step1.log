@@ -1,0 +1,80 @@
+##### step 1, b (a7ac8b81e): cd flyDiy && node tools/run_gates.js --no-build --only=MEDIA,PLANEFICHE,NAMES,CARDS,STICKERFIT,LIVERY,LIVERYFRAME,LIVERYTEXT,LIVERYSTICKERS,LIVERYSET,PERFBENCH,ENGINEDIALS,STORY,WIRES --jobs=2 (18:14:44)
+[run_gates] 1/14 jobs done · running STICKERFIT 30 s, LIVERYSET 25 s
+[run_gates] 1/14 jobs done · running STICKERFIT 60 s, LIVERYSET 55 s
+[run_gates] 1/14 jobs done · running STICKERFIT 90 s, LIVERYSET 85 s
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+[run_gates] 4/14 jobs done · running STICKERFIT 120 s, NAMES 7 s
+=== MEDIA ===
+  4727 references from 112 manifests, 4727 files in media/ · index.html 20.39 MiB, 6.87 MiB gzipped (budget 7), +0.6 KB over 5b059c24 (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21385104 B (20883.9 KB, 7033.5 KB gzipped) · the career core career_core.5ff457aa.js 685.5 KB (217.7 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+[run_gates] 6/14 jobs done · running STICKERFIT 150 s, LIVERY 22 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+[run_gates] 8/14 jobs done · running LIVERYFRAME 26 s, LIVERYTEXT 0 s
+=== LIVERYFRAME ===
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 72 ok, 0 failed
+GATE LIVERYFRAME: PASS
+=== STICKERFIT ===
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  FIT: 42 cards, 42 with every cell on the fin; FULL: 42 at 120 mm for every count
+GATE STICKERFIT: PASS
+=== LIVERYSET ===
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 76 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== WIRES ===
+  ok     6. ...and a streamline wire, or a tail stated unbraced, is another aeroplane
+  ok     6. the Tiger Moth, Stearman and Camel cards state streamline wire (their bpWireSec row: tigermoth stearman camel)
+GATE WIRES: PASS
+=== PLANEFICHE ===
+selftest: 59 of 59 caught
+GATE PLANEFICHE: PASS
+=== PERFBENCH ===
+  FAIL 6 cold AND warm: a second launch with the cache kept
+  selftest cold: red (ok)
+GATE PERFBENCH: PASS
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== NAMES ===
+  selftest: 11 of 11 as they must be
+(13.5 s)
+GATE NAMES: PASS
+
+──────── summary ────────
+CARDS     PASS     2.1 s
+MEDIA     PASS     1.4 s
+LIVERY    PASS    26.0 s
+LIVERYFRAME PASS    52.1 s
+STICKERFIT PASS   180.0 s
+LIVERYSET PASS   102.7 s
+LIVERYTEXT PASS     0.2 s
+LIVERYSTICKERS PASS     4.6 s
+ENGINEDIALS PASS     0.3 s
+WIRES     PASS     1.0 s
+PLANEFICHE PASS    12.5 s
+PERFBENCH PASS     0.7 s
+STORY     PASS     3.8 s
+NAMES     PASS    13.5 s
+total            400.9 s
+wall             206.4 s  (jobs 2)
+
+BATTERY: PASS
+##### step 1, b exit 0 (18:18:11)

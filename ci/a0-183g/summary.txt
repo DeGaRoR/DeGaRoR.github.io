@@ -1,0 +1,48 @@
+a0-183g: side b = a7ac8b81e (claude/a0-cand-183n), side m = 2d66eb3ff (master, hotfix 182); both built, --no-build. Steps 1-2 on b; step 3 = each gate red in 1-2 alone on m.
+Verdicts from GATE lines only; a cut or a missing GATE line is named as NO VERDICT.
+
+GATE            | step | side b                           | side m
+MEDIA           | 1    | PASS                             | -
+PLANEFICHE      | 1    | PASS                             | -
+NAMES           | 1    | PASS                             | -
+CARDS           | 1    | PASS                             | -
+STICKERFIT      | 1    | PASS                             | -
+LIVERY          | 1    | PASS                             | -
+LIVERYFRAME     | 1    | PASS                             | -
+LIVERYTEXT      | 1    | PASS                             | -
+LIVERYSTICKERS  | 1    | PASS                             | -
+LIVERYSET       | 1    | PASS                             | -
+PERFBENCH       | 1    | PASS                             | -
+ENGINEDIALS     | 1    | PASS                             | -
+STORY           | 1    | PASS                             | -
+WIRES           | 1    | PASS                             | -
+PARTS           | 2    | (not run yet)                    | -
+CLIP            | 2    | (not run yet)                    | -
+FIN             | 2    | (not run yet)                    | -
+GEOPARITY       | 2    | (not run yet)                    | -
+TIPROW          | 2    | (not run yet)                    | -
+TAILSKIN        | 2    | (not run yet)                    | -
+WEARTAB         | 2    | (not run yet)                    | -
+WEARPRICE       | 2    | (not run yet)                    | -
+TANKMOUNT       | 2    | (not run yet)                    | -
+DASH            | 2    | (not run yet)                    | -
+DESIGN          | 2    | (not run yet)                    | -
+DEFAULT         | 2    | (not run yet)                    | -
+MUDCOAT         | 2    | (not run yet)                    | -
+MISSIONS        | 2    | (not run yet)                    | -
+CONTRACTS       | 2    | (not run yet)                    | -
+DESIGNCHECK     | 2    | (not run yet)                    | -
+BENCH           | 2    | (not run yet)                    | -
+HITBOX          | 2    | (not run yet)                    | -
+WEIGHT          | 2    | (not run yet)                    | -
+
+cuts, missing verdicts and exits:
+  step1.log:80:##### step 1, b exit 0 (18:18:11)
+
+== FAIL rows in full, side b:
+
+== FAIL rows in full, side m:
+
+== red gates run on both, FAIL rows by name: < b only / > m only
+
+== each red gate's whole section, side b (some gates print rows without the word FAIL):
