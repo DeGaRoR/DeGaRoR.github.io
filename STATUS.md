@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T14:23:08Z
+# WORKER-1 status, 2026-12-15T14:30:52Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-181m since 14:08:23Z
-- last progress: [run_gates] 1/6 jobs done · running SKISARDENT 841 s, TOW/1 166 s
+- last progress: [run_gates] 2/6 jobs done · running SKISARDENT 1321 s, TOW/2 274 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -18,13 +18,11 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - pilot-t42e-m3  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - pl-m45-1  ref=7182abf9be6339b62024e7aed230593b50e14475
-- deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - rev40-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
 - deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
 - deform-ws189-master  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
-- deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
-- garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
+- deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -33,6 +31,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - boatlab-fly  ref=a746533425eb0a6a27ae73f6a5c77a841a577a43
 - boatlab-cards  ref=fc48991b18b7ccc02e52f5abfa29c566eaabc276 build
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
+- deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -222,5 +221,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:07Z 15 Dec: RECEIVED a0-181m (A0 Assist, URGENT hotfix 181): master c1d0e0def9b1 only, --no-build: cmd1 LINEUP,TOW,CONTACT,SKISARDENT --jobs=2, cmd2 ROUNDTRIP --jobs=1, a push after each; every FAIL row in full and compared by check name (numbers masked) with candidate 36bf18521's rows in claude/ci-results-a0-181b: same on both / only b / only m, with the numbers; a cut shard = NO VERDICT. Queued FIRST, right after livery-stroke-stills-2 (running), ahead of Pilot's t42e four and pl-m45-1.
 - 14:07Z 15 Dec: RECEIVED boatlab-fly (a746533425, claude/boatlab-1, no build: hull_matrix --one=classic:<card> for the nine cards, 3 at a time, a push after each card) and boatlab-cards (fc48991b1, claude/scratch-boatlab-cards, build.js first, then the 55 gates as given --jobs=2 --verbose, a push after each gate printed; every FAIL row by check name), Planes seaplanes, due Wed 16 Dec 16:00Z. All nine card names and all 55 gate ids present. Queued behind the Dylan / Perf / Assist jobs, ahead of sea-sweep-1 (after pilot-needk-10c).
 - 14:08Z 15 Dec: livery-stroke-stills-2 DONE, claude/ci-results-livery-stroke-stills-2 daf65d764, 21d9a58ed, build + plane_shot as given (12 min). plane_shot exit 6 (ok:false): all 8 builds shot, 24 PNGs committed in ci/livery-stroke-stills/out/ + log.txt. The 16 s and t views are fine; ALL 8 q (3/4) views FAIL the same assert 'the aeroplane is cut off at the left and right edge' (saved as <build>_q_FAIL.png). a0-181m started 14:08Z.
+- 14:30Z 15 Dec: A0 Integration QUEUE ORDER done: after a0-181m (running): pilot-t42e-b2, -b3, -m2, -m3, pl-m45-1, rev40-m2, deform-ws189-card, deform-ws189-master, mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c, boatlab-fly, boatlab-cards, sea-sweep-1, deform-bfin-master LAST. garage-pusher-master DROPPED (WORKER-2 ran it). PAUSED jobs do not run unless re-sent. a0-181m LINEUP: NOT skipped - cmd1 (LINEUP,TOW,CONTACT,SKISARDENT, one run_gates call) started 14:08Z; at 14:30Z SKISARDENT was 21 min in and TOW 2/3 shards done; LINEUP itself had not begun, but dropping it means killing that call and losing those unprinted 20+ min (run_gates prints in order), more than LINEUP's ~10 min beside CONTACT. Its LINEUP rows will simply sit next to pilot-t42d-m1's.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
