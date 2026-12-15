@@ -1654,6 +1654,7 @@ function make(THREE, scene, world, rec0, opts) {
       for (const c of out) {
         const m = new THREE.Mesh(c.geo, list[0].material);
         m.renderOrder = c.order; m.receiveShadow = true; m.name = k + ':merged'; m.userData.pavMerged = true;
+        if (o.game && k === 'road' && PAV.roadLod) PAV.roadLod(THREE, c.geo);   // ROAD-FAR-LOD: the far roads' coarse rows (pavement.js)
         G.roads.add(m); made.push(m);
       }
       for (const m of list) { G.roads.remove(m); m.geometry.dispose(); }
@@ -3456,12 +3457,13 @@ function make(THREE, scene, world, rec0, opts) {
       shell.color.setScalar(CITY.city.lod.farGain); shell.name = 'city:shell';
       CITY.farMats = { shell };
       try {
-        const TO = { pack: KT.pack, city: CITY.city, tarr: T, HG, farMats: CITY.farMats, propGeo: cityPropGeo, onCell: cityCell, far: CITY_FAR,
+        const TO = { pack: KT.pack, city: CITY.city, tarr: T, HG, farMats: CITY.farMats, propGeo: cityPropGeo, onCell: cityCell, far: CITY_FAR, camera: o.camera,   /* PROP-VIEW (WS-301): the props as the camera sees them */
                                                 lotMats: cityLotMats(), lotGround: cityLotGround,
                                                 band: { W0: HLOD.fadeW || 40, W1: 120 } };
         CITY.host = window.TOWNKIT.townSteps ? yield* window.TOWNKIT.townSteps(THREE, TO, due) : window.TOWNKIT.town(THREE, TO);
       } catch (e) { CITY.status = 'error'; CITY.err = String((e && e.message) || e); console.warn('city host: the host', e); return; }
       root.add(CITY.host.group); CITY.host.freeze(); stats.town = 1;
+      if (CITY.host.setPropK && CITY.propK) CITY.host.setPropK(CITY.propK);   // (PROP-VIEW: the scenery row set before the host was built)
     }
     // THIS composition: a pack plot it sows with another seed (an edit) is left out of the pack's draw - its kit rows, its props,
     // its lot rows, its far shell's range (v2 §5.1) - and builds unique
@@ -5500,6 +5502,8 @@ function make(THREE, scene, world, rec0, opts) {
     geoPending: () => GEO.pending, geoDist, geoLaterSteps,   // G2063 (TOWN-GEO): the town's patch and roads, later (render_world drives them)
     life: LIFE,       // SCENERY LIFE: .set(rec.life), .stats, .items(cat), .masts()
     drainNear, stream, prewarm, streamState: STREAM, cellLive, hwWait, hw: HWQ,   // G830: the house worker's pending answer (a promise, or null); its queue's state   // G591/G592: the aircraft-centred stream, its dials and state; a cell with nothing queued
+    // PROP-VIEW (WS-301): the town kit's props by the scenery row (gfx_settings apply): k x a kind's size is its reach; Infinity = every row to propFar
+    setPropK: k => { CITY.propK = k; if (CITY.host && CITY.host.setPropK) CITY.host.setPropK(k); }, propView: () => (CITY.host && CITY.host.propView) || null, propMissing: cam => (CITY.host && CITY.host.propMissing ? CITY.host.propMissing(cam) : -1),
     detail: DETAIL, hlod: HLOD,   // the distant houses' detail cull: px (0 = off), area, hyst (PERF 2026-09-23)
     kit: KIT, kitSet,             // C3b: the town kit's look review (?kitab=...): .host (.stats, .rungs(), .setBand), kitSet('kit' | 'unique' | toggle)
     kitTown: KT, kitTownStats: ktStats, kitOf, city: CITY, cityStats,   // G3417: the town host from its pack (?cityhost=1)

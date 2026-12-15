@@ -501,6 +501,13 @@ function session(script) {
       //  check protects, `if (garage) setTimeout(worldPrelinkGfx, 0);` inside that done(), is there as before: the wrapper is accepted.)
       && /done: (?:loopDone\()?\(\) => \{[^\n]*if \(garage\) setTimeout\(worldPrelinkGfx, 0\);/.test(ss),
       '  app.js: a world setting changed in the shed starts the world\'s link from the shed (worldPrelinkGfx: re-keyed only, per-task dress, no hold) - the roll-out\'s worldCompile finds it linked (REVEAL)'); }
+  // THE SHED'S SCREEN WAITS FOR THE SHED (PERF-LEAD 14 Dec: a second shadows click in the shed held its screen 24 s on the world's
+  // links, started behind it by REVEAL's worldPrelinkGfx): in the shed both of the screen's program waits read the shed scene's own
+  // materials (programsReadyIn), never every program the renderer holds; the world's screen keeps programsReady
+  { const ss = (app.match(/function settleScreen\(what\) \{[\s\S]*?\n  \}\n/) || [''])[0], pr = (app.match(/const programsReadyIn = [\s\S]*?\n    \}\);\n/) || [''])[0];
+    verdict((ss.match(/garage \? programsReadyIn\(sc, 20000\) : programsReady\(20000\)/g) || []).length === 2 && !/[^n]programsReady\(20000\)\)?\s*$/m.test(ss.replace(/garage \? programsReadyIn\(sc, 20000\) : programsReady\(20000\)/g, ''))
+      && /sc\.traverse\(/.test(pr) && /renderer\.properties\.get\(m\)/.test(pr) && /pp\.programs\.values\(\)/.test(pr) && /pp\.currentProgram/.test(pr) && !/renderer\.info\.programs/.test(pr),
+      '  app.js: in the shed the settings screen waits for the shed\'s own programs (programsReadyIn over the shed scene\'s materials, every key) - not the world\'s links REVEAL started behind it (the 24 s screen, 14 Dec)'); }
   verdict(/if \(FR\) FR\.push\(0\); script\(1 \/ 60\); if \(FR\) FR\.pop\(\);/.test(loop) && /if \(FR\) FR\.push\(1\); sim\.step\(1 \/ 60\); if \(FR\) FR\.pop\(\);/.test(loop) && FR.SLOTS[0] === 'script' && FR.SLOTS[1] === 'solver',
     '  app.js: the pilot\'s script and each solver step pushed (slots 0 and 1 are script and solver)');
   const laps = ['other', 'world', 'scene', 'hud', 'mirror', 'render'].filter(k => loop.indexOf('FR.lap(FR.S.' + k + ')') < 0);
