@@ -1,0 +1,4 @@
+##### side b: waiting for 20 s with no node / chrome (16:12:52)
+##### side b (1ef8c3718): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=GFX,CLOUD,COVER,FLIGHTREC,SHADOWSKY,WATER,STEADY20,PACECADENCE,UISMOKE,LAWN,STAND,COVERBLOCKS,BUILT,COMMITHYGIENE (16:13:12)
+##### side b: waiting for 20 s with no node / chrome (16:34:35)
+##### side b (1ef8c3718): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=GFX,CLOUD,COVER,FLIGHTREC,SHADOWSKY,WATER,STEADY20,PACECADENCE,UISMOKE,LAWN,STAND,COVERBLOCKS,BUILT,COMMITHYGIENE (16:34:55)

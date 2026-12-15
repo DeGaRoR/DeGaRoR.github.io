@@ -1,0 +1,16 @@
+job: pl-aaauto-1
+ref: 1ef8c3718b101af135f1af6cd04b0d308019ee3f
+sha: 1ef8c3718b101af135f1af6cd04b0d308019ee3f
+start: 2026-12-15T16:12:35Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/paaauto.sh
+try 1 stopped 2026-12-15T16:17:13Z after 4 min of side b (no verdict) for A0 Assist's URGENT a0-181x; re-run from the start next (b.try1.log kept)
+job: pl-aaauto-1
+ref: 1ef8c3718b101af135f1af6cd04b0d308019ee3f
+sha: 1ef8c3718b101af135f1af6cd04b0d308019ee3f
+start: 2026-12-15T16:34:35Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/paaauto.sh
+out: claude/ci-results-pl-aaauto-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
