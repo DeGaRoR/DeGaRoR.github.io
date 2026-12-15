@@ -1,0 +1,9 @@
+job: garage-engn
+sha: 9453dc5bd066f3777643262a2b5b907cbcac2de0
+start: 2026-12-15T16:31:04Z
+end: 2026-12-15T16:31:05Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/) node tools/_engn_check.js --verbose > engn.log 2>&1

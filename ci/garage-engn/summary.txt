@@ -1,0 +1,3 @@
+garage-engn exit 1
+NO VERDICT (no GATE ENGN line)
+FAIL rows:
