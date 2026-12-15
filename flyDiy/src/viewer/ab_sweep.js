@@ -58,8 +58,9 @@
     ev('start', cond, { ok, screenMs, view: [innerWidth, innerHeight, devicePixelRatio], gfx: gget() });
     const st0 = counts(); await wait(winOf(cond));
     const c0 = st0, c1 = counts();   // (what the switches did in this window: an arm whose counter stands still did nothing)
+    let cabin; try { const C = W.CABIN_FAR && W.CABIN_FAR.stats ? W.CABIN_FAR.stats(W.FLIGHT_PROBE.model()) : null; if (C) cabin = { simple: C.simple, hurt: C.hurt }; } catch (e) {}
     const sort = W.PROG_SORT && W.PROG_SORT.stats ? Object.assign({}, W.PROG_SORT.stats) : undefined;   // (the last list it sorted: before = after, or no draws = it did nothing)
-    ev('end', cond, c1 || sort ? { did: c1 ? Object.fromEntries(Object.keys(c1).map(k => [k, c1[k] - (c0 && c0[k] || 0)])) : undefined, sort } : null);
+    ev('end', cond, c1 || sort || cabin ? { did: c1 ? Object.fromEntries(Object.keys(c1).map(k => [k, c1[k] - (c0 && c0[k] || 0)])) : undefined, sort, cabin } : null);
     try { if (undo) { const r = await undo(); if (typeof r === 'number') ev('undo', cond, { screenMs: r }); } } catch (e) { console.warn('absweep: undo ' + cond, e); }
     await raf(); await raf();
   }
@@ -156,7 +157,10 @@
     const p = P(), H = p.world().terrainH(x, z), d = (v, o) => Number.isFinite(v) ? v : o;
     try { W.DAY_CLOCK.preset('afternoon'); W.DAY_CLOCK.rate(0); } catch (e) {}
     await p.place({ at: [x, H + 2, z], zeroV: true });
-    await at(x, H + d(up, 2.2), z, Math.atan2(Math.cos(hdg), -Math.sin(hdg)) + d(turn, 0.7), d(pitch, -0.12)); await wait(20);   // (the rings planted, the textures in)
+    // &abset=plane: the aeroplane seen as the chase view sees it (14 m behind, 4 m up, a little to the side), for the cuts of its own draws
+    if (SET === 'plane') { const c = Math.cos(hdg), n = Math.sin(hdg); await at(x - 13 * c + 5 * n, H + d(up, 4), z - 13 * n - 5 * c, Math.atan2(13 * c - 5 * n, -(13 * n + 5 * c)), d(pitch, -0.16)); }
+    else await at(x, H + d(up, 2.2), z, Math.atan2(Math.cos(hdg), -Math.sin(hdg)) + d(turn, 0.7), d(pitch, -0.12));
+    await wait(20);   // (the rings planted, the textures in)
     const field = () => W.TREE_FILL && W.TREE_FILL.grass && W.TREE_FILL.grass(), sceneOf = () => { let o = field() && field().root; while (o && o.parent) o = o.parent; return o; };
     const grass = [() => { field().set({ off: true }); }, () => { field().set({ off: false }); }];
     const hide = re => { let hid = []; return [() => { const S = sceneOf(), M = new Set(); hid = []; S.traverse(o => { if (o.isMesh && !(o.userData && o.userData.censusOwner)) for (const m of [].concat(o.material)) if (m && m.visible) M.add(m); });
@@ -164,13 +168,15 @@
     const both = (q, r) => [async () => { await q[0](); return r[0](); }, async () => { await q[1](); return r[1](); }], aa8 = rowPair('aa', 'msaa');
     // &abset=js (A0 15 Dec): the three cuts of the render call's JavaScript, each alone, then together, bases between; the page is opened with
     // the switches on (?mwfix=1&unicache=1&progsort=1) so their hooks are in, and each arm sets all three
-    const JSW = [['mwfix', W.WALK_SKIP], ['unicache', W.UNI_CACHE], ['progsort', W.PROG_SORT]].filter(q => q[1] && typeof q[1].set === 'function');
+    const CF = W.CABIN_FAR, GC = W.GAUGE_CULL, PSW = [['simple cabin', CF && CF.S && { set: b => { CF.S.force = b ? 'simple' : 'full'; } }], ['gauge cull', GC && { set: b => { GC.on = b; } }]].filter(q => q[1]);
+    const JSW = SET === 'plane' ? PSW : [['mwfix', W.WALK_SKIP], ['unicache', W.UNI_CACHE], ['progsort', W.PROG_SORT]].filter(q => q[1] && typeof q[1].set === 'function');
     const js = (...on) => [() => { for (const [n, o] of JSW) o.set(on.includes(n)); }, () => {}], all = JSW.map(q => q[0]);
     // (the clouds row with the forest mist on 'automatic' changes the mist's method and RELOADS the page - gfx_settings.js; the w3 ladder of 15 Dec died
     // there: the mist keeps its method for the window)
     const noReload = q => { let was; return [() => { if (W.FMIST) { was = W.FMIST.automatic; W.FMIST.automatic = false; } return q[0](); }, async () => { const r = await q[1](); if (W.FMIST) W.FMIST.automatic = was; return r; }]; };
-    if (SET === 'js') ev('switches', all.join(' ') || 'none');
-    const T = SET === 'js'
+    if (SET === 'js' || SET === 'plane') ev('switches', all.join(' ') || 'none');
+    if (SET === 'plane') { js(...all)[0](); await wait(3); js()[0](); await wait(3); }   // (both forms made and drawn once before the first window)
+    const T = SET === 'js' || SET === 'plane'
       ? [['base', ...js()], ...all.map(n => [n, ...js(n)]), ['all', ...js(...all)], ['base 2', ...js()], ['all 2', ...js(...all)], ...all.slice().reverse().map(n => [n + ' 2', ...js(n)]), ['base 3', ...js()]]
       : SET === 'grass'
       ? [['base 8x', ...aa8], ['field off, 8x', ...both(grass, rowPair('aa', 'msaa'))], ['4x', ...rowPair('aa', 'msaa4')], ['field off, 4x', ...both(grass, rowPair('aa', 'msaa4'))], ['field off, 4x 2', ...both(grass, rowPair('aa', 'msaa4'))], ['4x 2', ...rowPair('aa', 'msaa4')], ['field off, 8x 2', ...both(grass, rowPair('aa', 'msaa'))], ['base 8x 2', ...aa8]]
