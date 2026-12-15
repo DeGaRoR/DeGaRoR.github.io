@@ -1,0 +1,21 @@
+##### branch 6e87c12ab: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --only=LIVERYSTROKE,SKINMAT,SKIN,TAILSKIN,LIVERY,LIVERYREACH,LIVERYFRAME,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,EDBUGS,GARAGEBUGS,HISTORY,SAVE,BENCH,KITHOST,PARKED,CARDS,BETA,PANEL (04:36:16)
+tools/flight_core.js (5192.1 KB), index.html (20858.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 6f82962fa4a5 (491 named inputs), 3156 ms
+[run_gates] 0/20 jobs done · running BETA 30 s, PARKED 30 s
+[run_gates] 0/20 jobs done · running BETA 60 s, PARKED 60 s
+[run_gates] 0/20 jobs done · running BETA 90 s, PARKED 90 s
+[run_gates] 0/20 jobs done · running BETA 120 s, PARKED 120 s
+[run_gates] 0/20 jobs done · running BETA 150 s, PARKED 150 s
+[run_gates] 0/20 jobs done · running BETA 180 s, PARKED 180 s
+[run_gates] 0/20 jobs done · running BETA 210 s, PARKED 210 s
+[run_gates] 0/20 jobs done · running BETA 240 s, PARKED 240 s
+[run_gates] 0/20 jobs done · running BETA 270 s, PARKED 270 s
+[run_gates] 0/20 jobs done · running BETA 300 s, PARKED 300 s
+[run_gates] 0/20 jobs done · running BETA 330 s, PARKED 330 s
+[run_gates] 0/20 jobs done · running BETA 360 s, PARKED 360 s
+[run_gates] 0/20 jobs done · running BETA 390 s, PARKED 390 s
+[run_gates] 1/20 jobs done · running PARKED 420 s, TAILSKIN 15 s
+[run_gates] 1/20 jobs done · running PARKED 450 s, TAILSKIN 45 s
+[run_gates] 1/20 jobs done · running PARKED 480 s, TAILSKIN 75 s
+[run_gates] 1/20 jobs done · running PARKED 510 s, TAILSKIN 105 s
+[run_gates] 1/20 jobs done · running PARKED 541 s, TAILSKIN 135 s
+[run_gates] 1/20 jobs done · running PARKED 571 s, TAILSKIN 165 s
