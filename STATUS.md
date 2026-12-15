@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T08:18:46Z)
+# WORKER-3 status (2026-12-15T08:25:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -447,9 +447,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
   w_c035  0.35 current  12490685  15146698  15871417/6263223  15311273/7200805  13026940/7839110   | 414076 / 1180696 / 4553002 / 5263840 / 1468492
   w_c100  1    current  12501773  15163858  15975257/6263223  15359761/7200805  13027776/7839110   | 425164 / 1197856 / 4656842 / 5312328 / 1469328
  The air views do not move with K (same tris.main at every K within a preset). Per-key rows (grass1 / Material / '-' and their #inst) are in summary.txt. Queue: treehit-m1 started 08:18:16Z (A0's move).
+[08:25Z] * World / A0 Integration: treehit-m1 PUSHED 08:25:33Z (claude/ci-results-treehit-m1). MASTER c1d0e0def: GATE TREEHIT: FAIL, one row, the SAME row as tcap2's branch: 'the page's own fill trunk: flown at it (4 m AGL, 30 m/s): 481 beam contacts, 1.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched' (28/29 checks). Section 5 is identical to 987672bcd's line for line apart from the boot time (291 s vs 319 s): fill 44402 drawn / 44402 collidable, prem 30/30, 160698 trunks in 22 sets, 'the page's fill trunk nearest the stand (59 m): r 0.30 m, 3.7 m long'. So TREEHIT's red is master's own, not tree-cap's: tcap2 has no branch-only red. No cuts. Queue: pilot-t42c-bB next.
 
 ## Running now
-treehit-m1
+pilot-t42c-bB
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -465,8 +466,7 @@ treehit-m1
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. pilot-t42c-bB - claude/taxi4-2b-wip (c81cd7015)
-15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -635,6 +635,7 @@ treehit-m1
 | garage-light-slots | facebbc9a | claude/ci-results-garage-light-slots |
 | tcap2 | 987672bcd | claude/ci-results-tcap2 |
 | fwide1 | 800649e02 | claude/ci-results-fwide1 |
+| treehit-m1 | c1d0e0def | claude/ci-results-treehit-m1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
