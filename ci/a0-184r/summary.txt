@@ -15,13 +15,14 @@ TREE            | 1    | PASS                             | -
 TREES           | 1    | PASS                             | -
 SWAY            | 1    | PASS                             | -
 HWCOV           | 1    | PASS                             | -
-UISMOKE         | 2    | (not run yet)                    | -
+UISMOKE         | 2    | PASS                             | -
 CARDS           | 3    | (not run yet)                    | -
 LIVERYSET       | 3    | (not run yet)                    | -
 PARKED          | 3    | (not run yet)                    | -
 
 cuts, missing verdicts and exits:
   step1.log:407:##### step 1, b exit 0 (20:57:14)
+  step2.log:82:##### step 2, b exit 0 (21:00:05)
 
 == FAIL rows in full, side b:
 
