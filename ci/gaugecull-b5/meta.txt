@@ -1,0 +1,11 @@
+job: gaugecull-b5
+sha: 77df172451c6712fe822089f133c1843a8156828 (checked with git rev-parse: 77df172451c6712fe822089f133c1843a8156828)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: batch 1 (GAUGECULL) running
+
+[batch1]
+start 2026-12-15T15:18:20Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=GAUGECULL
+
+[build]
+2026-12-15T15:19Z node flyDiy/tools/build.js -> build ff023873a02e, syntax OK (built files not committed)

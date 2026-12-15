@@ -1,0 +1,6 @@
+job gaugecull-b5 @ 77df172451c6712fe822089f133c1843a8156828 — batch 1 (GAUGECULL) running
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== batch1 ====
+(still running)
+
