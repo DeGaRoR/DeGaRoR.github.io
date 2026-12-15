@@ -1,6 +1,6 @@
-2026-12-15T20:05:48Z
-RUNNING: gaugecull-b6 DMGGLASS since 20:04:05Z | light pilot-t42f-td shard 1 PAUSED (page gates)
-QUEUE PLACES: 1 gaugecull-b6 DMGGLASS (running) / 2 a0-183r (A0 Assist; RETRACT direct, ALONE; master a0c0713c1 too if red) / 3 cabinfar-5 (held for a0-183r) / 4 gaugecull-b5 batch 2 / 5 gaugecull-m5 (+ DMGGLASS) / 6 draw-who-1 re-run (e07f03282) / 7 progsort-p1 (f51c8d720) / 8 deform-ws189-card / 9 deform-ws189-master / 10 engunits-ab-1 part 1 / 11 floatkit-2 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5
+2026-12-15T20:07:17Z
+RUNNING: a0-183r since 2026-12-15T20:06:42Z (RETRACT direct, alone) | light pilot-t42f-td shard 1 PAUSED
+QUEUE PLACES: 1 a0-183r (running; master a0c0713c1 after if red) / 2 cabinfar-5 (held for a0-183r) / 3 gaugecull-b5 batch 2 / 4 gaugecull-m5 (+ DMGGLASS) / 5 draw-who-1 re-run (e07f03282) / 6 progsort-p1 (f51c8d720) / 7 deform-ws189-card / 8 deform-ws189-master / 9 engunits-ab-1 part 1 / 10 floatkit-2 / 11 cabindraws-5 part 3 / 12 engunits-ab-1 part 2 stills / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -45,3 +45,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - planes-arch2 (b297e60ed): archaeopteryx BAKE rejected-takeoff 27 s, JOINED completed; ls4 BAKE capsized, JOINED rejected-takeoff 8 s; motorglider both completed; caravan BAKE completed, JOINED rejected-takeoff 8 s. Pushed.
 - engunits-e0-2 (a8c603a27 vs master c1d0e0def, built): step 1 FRAMES/PARTS/ENGCONFIG FAIL, JOINPARITY '3 FAIL', identical both sides; step 2 ui exit 0; step 3 branch 16 PASS / 3 FAIL (UISMOKE, PHONETAP no GPU, GARAGETAPS), master 15/3 same rows; ENGUNITS PASS, check 5 761 s. Pushed.
 - a0-183p (a0c0713c1, alone): GATE BETA: FAIL, 1 row ('categorizes extra rows as WIP'); the beta boot all 11 ok; 'pictures are current' ok this time. Pushed.
+- gaugecull-b6 (9bbee7c80): GAUGECULL PASS (632 s), DMGGLASS PASS (154 s, browser part ran). Pushed.
