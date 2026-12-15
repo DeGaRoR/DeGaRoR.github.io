@@ -1,0 +1,30 @@
+===== STEP 1 2026-12-15T17:22:40Z: --only=MEDIA,PLANEFICHE,DRIVE-TRIP,VEHICLE,CARS,NAMES,CARDS,STICKERFIT,LIVERY,LIVERYFRAME,LIVERYTEXT,LIVERYSTICKERS,LIVERYSET,PERFBENCH,ENGINEDIALS,STORY,WIRES --jobs=2
+[run_gates] 1/17 jobs done · running STICKERFIT 860 s, LIVERYSET 851 s
+[run_gates] 1/17 jobs done · running STICKERFIT 890 s, LIVERYSET 881 s
+[run_gates] 1/17 jobs done · running STICKERFIT 920 s, LIVERYSET 911 s
+[run_gates] 1/17 jobs done · running STICKERFIT 950 s, LIVERYSET 941 s
+[run_gates] 1/17 jobs done · running STICKERFIT 1010 s, LIVERYSET 1002 s
+[run_gates] 1/17 jobs done · running STICKERFIT 1040 s, LIVERYSET 1032 s
+[run_gates] 2/17 jobs done · running STICKERFIT 1070 s, DRIVE-TRIP 9 s
+[run_gates] 2/17 jobs done · running STICKERFIT 1100 s, DRIVE-TRIP 39 s
+[run_gates] 2/17 jobs done · running STICKERFIT 1130 s, DRIVE-TRIP 70 s
+[run_gates] 2/17 jobs done · running STICKERFIT 1413 s, DRIVE-TRIP 352 s
+=== VEHICLE ===
+ok   LIST      the user's statuses (15 Nov): van x3 + roadster validated, UTV + Dune Bug candidates, the Conquer selectable with no garage build
+ok   LIST      the Fleet's Vehicles tab (fleet_screen.js) reads the garage's vehicleLists door (VEHICLE_KIND.layers) and heads the layers: Validated, Candidates
+GATE VEHICLE: PASS
+=== DRIVE-TRIP ===
+ok   CAR-LIVERY the normal decal projector uses the moving car mesh in the garage axes
+ok   PAGE    lazy: 5 of 5 files in MANIFEST.lazy, none in MANIFEST.core; app.js hooks 11 of 11 (loop, target, camera, hud, map, trip, picker, pause, restart, refill, ?drive=1)
+GATE DRIVE-TRIP: PASS
+=== CARS ===
+13 props (5 levels), 1 car(s)
+GATE CARS: PASS
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== MEDIA ===
+  4727 references from 112 manifests, 4727 files in media/ · index.html 20.39 MiB, 6.87 MiB gzipped (budget 7), +1.1 KB over d708c22b (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21385574 B (20884.3 KB, 7033.7 KB gzipped) · the career core career_core.5ff457aa.js 685.5 KB (217.7 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+[run_gates] 9/17 jobs done · running NAMES 7 s, LIVERY 2 s

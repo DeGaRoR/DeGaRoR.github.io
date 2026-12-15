@@ -1,0 +1,5 @@
+a0-183e: FIRST ATTEMPT STOPPED (17:46Z), NO VERDICT for all of it.
+It ran as a second lane beside a0-183d. Its memory pause (SIGSTOP above 72% rss) was too slow: the box had 2 memory kills at about 17:46:10-17:46:24,
+and they hit a0-183d's OPENORDER shards 2 and 3 ("exit code null"). The lane was stopped to protect a0-183d; its step 1 had 2 of 17 gates done, and its
+gates had been paused for long spells (the gate timers keep running through a pause), so nothing from it counts. Logs: first_attempt/.
+a0-183e will be re-run IN FULL, alone in the queue, right after a0-184f (no second lane).
