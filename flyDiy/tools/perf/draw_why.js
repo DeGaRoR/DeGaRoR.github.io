@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+// draw_why.js - WHY A DRAW COSTS WHAT IT COSTS, AND WHICH DRAWS COULD BE ONE (* World piers 15 Dec 2026, A0's ask: a house draw
+// is 26 us of three's own JavaScript, a ground draw 7). Beside render_js.js (PERF-LEAD): the same page in node, the same views, every
+// GL call an empty function - so three's JS alone, no driver. It only reads: the arms below are put back, nothing of the game changes.
+//   node tools/perf/draw_why.js --preset retro [--frames 160] [--agl 120] [--query ...] [--views air,taxi]
+// Prints, a view: (1) each family's draws by what changed since the draw before it (nothing / the material / the program); (2) by
+// full owner and object name; (3) V8's self time inside each family's draws; (4) its materials: programs, programs whose sources are
+// equal, materials whose every uniform and state is equal (one could stand for all, no pixel changed), and for each program the
+// uniforms its materials differ in; (5) ARMS, each against a base measured round it: opaque draws sorted by program, the equal
+// materials shared, one draw kept per mergeable group, one material per program (a WRONG picture: the ceiling of packing what differs
+// into a texture array or an attribute), the family not drawn at all.
+// ALONE in its token: it is a timing.
+'use strict';
+const fs = require('fs'), path = require('path'), { Session } = require('inspector');
+const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
+const PRESET = opt('preset', 'retro'), N = +opt('frames', 160), AGL = +opt('agl', 120), SIZE = opt('size', '1920x1080').split('x').map(Number), VIEWS = opt('views', 'air,taxi').split(',');
+const ROOT = path.join(__dirname, '..', '..'), BUILD = opt('build', 'builds/cessna172r_2026-11-08.json');
+const FAMS = { house: 'town / houses', prop: 'props / prop library', patch: 'terrain / premises patch', stone: 'terrain / strip stones' };
+const { openPage } = require('../_page_node.js');
+const log = s => console.log(new Date().toTimeString().slice(0, 8) + ' ' + s), ms = () => Number(process.hrtime.bigint()) / 1e6, hr = process.hrtime.bigint;
+const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : NaN; }, r2 = v => Math.round(v * 100) / 100;
+const SRC = fs.readFileSync(path.join(ROOT, 'vendor', 'three.min.js'), 'utf8');
+
+// the GL, as render_js.js has it (empty functions while 'off'), and each program's sources kept for the equality test
+const glSets = [], shSrc = new Map(), prSh = new Map();
+const HOT = /^(uniform|bind|draw|enable|disable|vertexAttrib|bufferSubData|bufferData|tex|compressedTex|useProgram|active|blend|depth|stencil|color|cull|front|polygonOffset|viewport|scissor|clear|pixelStore|sample|generateMipmap|invalidate|blit|framebuffer|multiDraw)/;
+function glWrap(gl) {
+  const o = Object.create(gl), names = new Set((SRC.match(/\.[A-Z][A-Z0-9_]{2,}\b/g) || []).map(s => s.slice(1)));
+  for (const n of names) { const v = gl[n]; if (typeof v === 'number') o[n] = v; }
+  const hot = new Set((SRC.match(/\.[a-z][A-Za-z0-9]+(?=\()/g) || []).map(s => s.slice(1)).filter(n => HOT.test(n) && !/^(bind|clear|clearDepth|colorSpace)$/.test(n) || n === 'clear'));
+  o.shaderSource = function (s, t) { shSrc.set(s, String(t)); return gl.shaderSource.apply(this, arguments); };
+  o.attachShader = function (p, s) { (prSh.get(p) || prSh.set(p, []).get(p)).push(s); return gl.attachShader.apply(this, arguments); };
+  const G = { o, gl, hot: [...hot].filter(n => typeof gl[n] === 'function'), calls: 0, by: {} }; glSets.push(G); return o;
+}
+function glMode(mode) { for (const G of glSets) for (const n of G.hot) {
+  if (mode === 'rec') delete G.o[n];
+  else if (mode === 'count') G.o[n] = function () { G.calls++; G.by[n] = (G.by[n] || 0) + 1; };
+  else G.o[n] = function () {}; } }
+
+const owner = m => String([].concat((m.userData && m.userData.progOwner) || m.type)[0]);
+const famOf = m => { const k = owner(m); for (const f in FAMS) if (k.startsWith(FAMS[f])) return f; return 'other'; };
+const nameOf = o => { let s = o.name || ''; for (let p = o.parent; !s && p; p = p.parent) s = p.name ? p.name + ' >' : ''; return (s || o.type).replace(/[0-9]+/g, '#').slice(0, 60); };
+const SKIP = new Set(['receiveShadow']);   // set per object by three, not the material's
+function val(v, d) {
+  if (v === null || v === undefined) return 'n'; const t = typeof v; if (t === 'number' || t === 'boolean' || t === 'string') return String(v); if (t !== 'object') return t;
+  if (v.isTexture) return 'T' + v.id; if (v.isWebGLRenderTarget) return 'R' + v.texture.id; if (d > 4) return '~';
+  if (v.elements) return 'M' + Array.prototype.join.call(v.elements, ','); if (ArrayBuffer.isView(v)) return 'A' + Array.prototype.join.call(v, ',');
+  if (Array.isArray(v)) return '[' + v.map(x => val(x, d + 1)).join(';') + ']'; if (v.isColor) return 'C' + v.r + ',' + v.g + ',' + v.b;
+  if (v.toArray) { try { return 'V' + v.toArray().join(','); } catch (e) {} }
+  return '{' + Object.keys(v).filter(k => k[0] !== '_').map(k => k + ':' + val(v[k], d + 1)).join(';') + '}'; }
+const STATE = ['side', 'transparent', 'depthWrite', 'depthTest', 'depthFunc', 'blending', 'blendSrc', 'blendDst', 'blendEquation', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits', 'alphaTest', 'alphaToCoverage', 'colorWrite', 'stencilWrite', 'premultipliedAlpha', 'forceSinglePass', 'wireframe', 'dithering', 'toneMapped', 'visible', 'shadowSide'];
+
+(async () => {
+  const t0 = ms(), rec = { on: false, depth: 0, t: 0 }; let R = null;
+  const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, BUILD), 'utf8') };
+  const P = await openPage({ quiet: true, storage, query: opt('query', ''), width: SIZE[0], height: SIZE[1], glWrap, hooks: {
+    afterScript(name, P) { const W = P.win; if (name === 'src/viewer/gfx_settings.js' && W.GFX) W.GFX.set('preset', PRESET); },
+    beforeScript(name, P) { if (name !== 'src/viewer/app.js') return;
+      Object.defineProperty(P.win, 'FLYDIY_RENDERER', { configurable: true, get: () => R, set: v => { R = v; if (!v || v.__rj) return; v.__rj = true; const r0 = v.render;
+        v.render = function __timedRender(a, b) { if (!rec.on || rec.depth) return r0.call(this, a, b); rec.depth = 1; const t = ms(); try { return r0.call(this, a, b); } finally { rec.t += ms() - t; if (a && a.children && a.children.length > 20) rec.scene = a; rec.depth = 0; } }; } }); } } });
+  const W = P.win;
+  await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000); log('garage after ' + Math.round((ms() - t0) / 1000) + ' s');
+  W.document.getElementById('bGo').click();
+  await P.until(() => { const T = W.FLYDIY_TRIPS, t = T && T[T.length - 1]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); }, 900000);
+  log('rolled out after ' + Math.round((ms() - t0) / 1000) + ' s, preset ' + (W.GFX.get ? W.GFX.get('preset') : '?'));
+  const FP = W.FLIGHT_PROBE, pause = W.document.getElementById('bPause'); if (pause) pause.click();
+  await P.frames(+opt('settle', 900)); log('settled after ' + Math.round((ms() - t0) / 1000) + ' s');
+  const sess = new Session(); sess.connect(); const post = (m, p) => new Promise((ok, no) => sess.post(m, p, (e, r) => e ? no(e) : ok(r)));
+  await post('Profiler.enable'); await post('Profiler.setSamplingInterval', { interval: 100 });
+  const frames = async n => { const tot = []; rec.on = true; for (let i = 0; i < n; i++) { rec.t = 0; await P.frames(1); tot.push(rec.t); } rec.on = false; return med(tot); };
+  const progOf = m => R.properties.get(m).currentProgram, calls = () => glSets.reduce((q, G) => q + G.calls, 0);
+
+  const view = async name => {
+    FP.camSettle && FP.camSettle(); glMode('rec'); await P.frames(240); glMode('off'); await frames(60);
+    const rb = R.renderBufferDirect;
+    // ---- (1) (2): a clock round every draw, by what changed since the one before
+    const T = {}, O = {}; let lm = null, lp = null, lg = null; const add = (M, k, d, gl) => { const e = M[k] || (M[k] = { ms: 0, n: 0, gl: 0 }); if (d >= 0) { e.ms += d; e.n++; } else { e.gl += gl; e.gn = (e.gn || 0) + 1; } };
+    let timing = true;
+    R.renderBufferDirect = function (a, b, c, m, o) { const g0 = calls(), t = hr(), r = rb.apply(this, arguments), d = Number(hr() - t) / 1e6, pr = progOf(m), f = famOf(m);
+      const cls = pr !== lp ? 'program' : m !== lm ? 'material' : c !== lg ? 'same material, new geometry' : 'same'; lm = m; lp = pr; lg = c;
+      const gl = calls() - g0; add(T, f + ' | ' + cls, timing ? d : -1, gl); if (f !== 'other') add(O, f + ' | ' + owner(m) + ' | ' + nameOf(o) + (o.isInstancedMesh ? ' [inst]' : o.isBatchedMesh ? ' [batch]' : ''), timing ? d : -1, gl); return r; };
+    await frames(20); for (const k in T) delete T[k]; for (const k in O) delete O[k]; await frames(N); timing = false; glMode('count'); await frames(6); glMode('off'); R.renderBufferDirect = rb;
+    const tab = (M, n) => Object.entries(M).filter(e => e[1].n).sort((x, y) => y[1].ms - x[1].ms).slice(0, n).forEach(([k, e]) => console.log('    ' + r2(e.ms / N).toFixed(2).padStart(6) + ' ms ' + r2(e.n / N).toFixed(1).padStart(7) + ' draws ' + r2(e.ms * 1000 / e.n).toFixed(1).padStart(6) + ' us ' + r2(e.gl / (e.gn || 1)).toFixed(1).padStart(6) + ' gl  ' + k));
+    console.log('\n  (1) BY WHAT CHANGED - ' + PRESET + ' ' + name); tab(T, 30); console.log('  (2) BY OWNER AND OBJECT'); tab(O, 46);
+    // ---- what is drawn, once: object, material, geometry, the pass
+    const D = []; R.renderBufferDirect = function (cam, sc, geo, m, o, grp) { D.push({ cam, geo, m, o, grp, f: famOf(m), p: progOf(m), rt: R.getRenderTarget() }); return rb.apply(this, arguments); };
+    await P.frames(1); R.renderBufferDirect = rb;
+    const sigM = new Map(), sigOf = m => { let s = sigM.get(m); if (s) return s; const u = R.properties.get(m).uniforms || {}, U = {}; for (const k in u) if (!SKIP.has(k)) U[k] = val(u[k] && u[k].value, 0); const st = STATE.map(k => m[k]).join(','); const p = progOf(m);
+      s = { U, st, key: (p ? p.id : '-') + '|' + st + '|' + Object.keys(U).sort().map(k => k + '=' + U[k]).join('&') }; sigM.set(m, s); return s; };
+    for (const d of D) if (d.f !== 'other') sigOf(d.m);   // (read now: the next frame may move a shared clock)
+    // ---- (3) self time by function inside each family's draws
+    const named = { house: function __house(t, a) { return rb.apply(t, a); }, prop: function __prop(t, a) { return rb.apply(t, a); }, patch: function __patch(t, a) { return rb.apply(t, a); }, stone: function __stone(t, a) { return rb.apply(t, a); } };
+    R.renderBufferDirect = function (a, b, c, m) { const f = named[famOf(m)]; return f ? f(this, arguments) : rb.apply(this, arguments); };
+    await frames(20); await post('Profiler.start'); await frames(N * 2); const prof = (await post('Profiler.stop')).profile; R.renderBufferDirect = rb;
+    { const by = new Map(prof.nodes.map(n => [n.id, n])), par = new Map(); for (const n of prof.nodes) for (const c of n.children || []) par.set(c, n.id); const S = {}, LN = SRC.split('\n');
+      prof.samples.forEach((id, i) => { const dt = (prof.timeDeltas[i + 1] || prof.timeDeltas[i]) / 1000; let f = null; for (let p = id; p != null; p = par.get(p)) { const q = /^__(house|prop|patch|stone)$/.exec(by.get(p).callFrame.functionName); if (q) { f = q[1]; break; } } if (!f) return;
+        const cf = by.get(id).callFrame, file = (cf.url || '(v8)').split(/[\\/]/).pop(), k = (cf.functionName || '(anon)') + ' ' + file + ':' + (cf.lineNumber + 1) + ':' + (cf.columnNumber + 1) + '  ' + (file === 'three.min.js' ? (LN[cf.lineNumber] || '').slice(cf.columnNumber, cf.columnNumber + 70) : ''); (S[f] = S[f] || {})[k] = (S[f][k] || 0) + dt; });
+      for (const f in S) { const tot = Object.values(S[f]).reduce((a, b) => a + b, 0); console.log('  (3) SELF TIME INSIDE ' + f + ' draws: ' + r2(tot / N / 2) + ' ms a frame'); Object.entries(S[f]).sort((a, b) => b[1] - a[1]).slice(0, 12).forEach(([k, v]) => console.log('    ' + (100 * v / tot).toFixed(0).padStart(3) + '%  ' + k)); } }
+    // ---- (4) the materials
+    const srcKey = new Map(), srcOf = p => { if (!p) return '-'; let s = srcKey.get(p); if (s === undefined) srcKey.set(p, s = (prSh.get(p.program) || []).map(x => shSrc.get(x) || '?').join('\n@@\n')); return s; };
+    const passes = new Map(); for (const d of D) { const k = (d.rt ? d.rt.width + 'x' + d.rt.height : 'screen') + ' cam' + (d.cam.id || 0); passes.set(k, (passes.get(k) || 0) + 1); }
+    console.log('  passes (draws): ' + [...passes].map(([k, v]) => k + ' ' + v).join(', '));
+    const groupKey = d => [d.cam.id, d.rt ? d.rt.texture.id : 0, sigOf(d.m).key, d.o.renderOrder, d.o.castShadow, d.o.receiveShadow, d.o.isInstancedMesh ? 'i' + d.geo.id : d.o.isBatchedMesh ? 'b' : 'm', Object.keys(d.geo.attributes).sort().map(k => k + d.geo.attributes[k].itemSize).join()].join('#');
+    const plan = {};
+    for (const f in FAMS) { const L = D.filter(d => d.f === f); if (!L.length) { console.log('  (4) ' + f + ': nothing drawn'); continue; }
+      const mats = new Set(L.map(d => d.m)), sigs = new Map(); for (const m of mats) { const k = sigOf(m).key; (sigs.get(k) || sigs.set(k, []).get(k)).push(m); }
+      const progs = new Set(L.map(d => d.p)), srcs = new Map(); for (const p of progs) { const k = srcOf(p); (srcs.get(k) || srcs.set(k, []).get(k)).push(p); }
+      const groups = new Map(); for (const d of L) { const k = groupKey(d); (groups.get(k) || groups.set(k, []).get(k)).push(d); }
+      plan[f] = { L, mats, sigs, groups };
+      console.log('  (4) ' + f + ': ' + L.length + ' draws, ' + mats.size + ' materials (' + sigs.size + ' distinct by every uniform and state), ' + progs.size + ' programs (' + srcs.size + ' distinct by source), ' + groups.size + ' mergeable groups (' + (L.length - groups.size) + ' draws fewer at most)');
+      for (const [, v] of srcs) if (v.length > 1) console.log('      same source, ' + v.length + ' programs: ' + [...new Set(L.filter(d => v.includes(d.p)).map(d => owner(d.m)))].join(' + '));
+      for (const [, v] of sigs) if (v.length > 1) console.log('      equal materials x' + v.length + ': ' + owner(v[0]) + ' "' + (v[0].name || '') + '" on ' + [...new Set(L.filter(d => v.includes(d.m)).map(d => nameOf(d.o)))].slice(0, 5).join(', '));
+      for (const p of progs) { const M = [...mats].filter(m => progOf(m) === p); const vary = {}; for (const m of M) for (const [k, v] of Object.entries(sigOf(m).U)) (vary[k] = vary[k] || new Set()).add(v); const sts = new Set(M.map(m => sigOf(m).st));
+        console.log('      program ' + (p ? p.id : '-') + ': ' + L.filter(d => d.p === p).length + ' draws, ' + M.length + ' materials, ' + (p && p.getUniforms ? p.getUniforms().seq.length : '?') + ' uniforms, ' + [...new Set(M.map(owner))].slice(0, 3).join(' + ') + (M.length > 1 ? ' | states ' + sts.size + ' | differ in ' + Object.entries(vary).filter(e => e[1].size > 1).map(([k, v]) => k + ' x' + v.size).join(', ') : '')); } }
+    // ---- (5) the arms: base, arm, arm, base
+    const arm = async (label, on, off) => { const b1 = await frames(N); await on(); await frames(20); const a1 = await frames(N), a2 = await frames(N); await off(); await frames(20); const b2 = await frames(N);
+      console.log('    ' + r2((b1 + b2) / 2 - (a1 + a2) / 2).toFixed(2).padStart(6) + ' ms saved  (base ' + r2(b1) + ' / ' + r2(b2) + ', arm ' + r2(a1) + ' / ' + r2(a2) + ')  ' + label); };
+    const swap = map => { let was = []; return [() => { was = []; rec.scene.traverse(o => { if (!o.material) return; const a = Array.isArray(o.material), n = a ? o.material.map(m => map.get(m) || m) : map.get(o.material); if (n && (!a || n.some((m, i) => m !== o.material[i]))) { was.push([o, o.material]); o.material = n; } }); }, () => { for (const [o, m] of was) o.material = m; }]; };
+    const hide = objs => { let was = []; return [() => { was = objs.map(o => [o, o.layers.mask]); for (const o of objs) o.layers.mask = 0; }, () => { for (const [o, m] of was) o.layers.mask = m; }]; };
+    console.log('  (5) ARMS, ms of the whole render call');
+    await arm('nothing changed (the noise)', () => {}, () => {});
+    { const pid = m => { const p = progOf(m); return p ? p.id : 0; }; let n0 = 0, n1 = 0; const cnt = async () => { let l = null, n = 0; R.renderBufferDirect = function (a, b, c, m) { const p = progOf(m); if (p !== l) { n++; l = p; } return rb.apply(this, arguments); }; await P.frames(1); R.renderBufferDirect = rb; return n; };
+      const by = (s, t) => s.groupOrder - t.groupOrder || s.renderOrder - t.renderOrder || pid(s.material) - pid(t.material) || s.material.id - t.material.id || (s.materialVariant || 0) - (t.materialVariant || 0) || s.z - t.z || s.id - t.id;
+      n0 = await cnt(); await arm('every opaque draw sorted by program, then material', () => R.setOpaqueSort(by), () => R.setOpaqueSort(null)); R.setOpaqueSort(by); await P.frames(2); n1 = await cnt(); R.setOpaqueSort(null); console.log('           program changes a frame ' + n0 + ' -> ' + n1); }
+    for (const f in plan) { const { L, mats, sigs, groups } = plan[f], eq = new Map(), one = new Map(), first = new Map();
+      for (const [, v] of sigs) for (const m of v.slice(1)) eq.set(m, v[0]); for (const m of mats) { const k = (progOf(m) ? progOf(m).id : 0) + '|' + sigOf(m).st; if (first.has(k)) one.set(m, first.get(k)); else first.set(k, m); }
+      if (eq.size) await arm(f + ': the ' + eq.size + ' equal materials shared', ...swap(eq)); else console.log('           ' + f + ': no two materials are equal');
+      const keep = new Set([...groups.values()].map(v => v[0].o)), extra = [...new Set(L.map(d => d.o))].filter(o => !keep.has(o));
+      if (extra.length) await arm(f + ': one draw kept per mergeable group (' + extra.length + ' objects out: the CEILING of merging)', ...hide(extra));
+      if (one.size) await arm(f + ': one material per program and state (' + one.size + ' fewer; WRONG picture, the CEILING of packing)', ...swap(one));
+      await arm(f + ': not drawn at all', ...hide([...new Set(L.map(d => d.o))])); }
+  };
+  const at = { x: 263.5, z: 727.6 }, g = FP.world().terrainH(at.x, at.z);
+  if (VIEWS.includes('taxi')) { await FP.place({ pose: { x: at.x, z: at.z, y: g, hdg: 0.716 } }); log('taxi pin'); await view('taxi'); }
+  if (VIEWS.includes('air')) { await FP.place({ at: [at.x, g + AGL, at.z], zeroV: true }); log('air'); await P.frames(300); await view('air'); }
+  if (P.errors.length) log('page errors: ' + P.errors.slice(0, 3).join(' | ').slice(0, 400));
+  log('DRAW_WHY_OK'); process.exit(0);
+})().catch(e => { console.log('FAILED ' + (e && e.stack || e)); process.exit(1); });
