@@ -8,3 +8,13 @@ SIDE b = e2ac46eea (e2ac46eeabd643ce866f7c18f1a9c07c11315ccd): 336 s, ===== EXIT
   (side b) GATE BUILT: PASS
   FAIL rows by name:
 
+SIDE m = c1d0e0def (c1d0e0def9b15d6478be9ded99686492009dfd5b): 338 s, ===== EXIT 0, memory kills 0
+  (side m) GATE FLIGHTREC: PASS
+  (side m) GATE COVER: PASS
+  (side m) GATE COVERBLOCKS: PASS
+  (side m) GATE LAWN: PASS
+  (side m) GATE STAND: PASS
+  (side m) GATE COMMITHYGIENE: PASS
+  (side m) GATE BUILT: PASS
+  FAIL rows by name:
+

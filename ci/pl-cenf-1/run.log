@@ -54,3 +54,60 @@ wall             329.5 s  (jobs 2)
 BATTERY: PASS
 Terminated
 ===== EXIT 0
+##### SIDE m c1d0e0def
+tools/flight_core.js (5192.1 KB), index.html (20843.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 68c2aa9949dd (491 named inputs), 3150 ms
+tools/flight_core.js (5192.1 KB), index.html (20843.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 68c2aa9949dd (491 named inputs), 3365 ms
+=== FLIGHTREC ===
+PASS CENSUS the owner's draws, triangles, geometry and texture KB, each buffer counted once (runway ["screen","runway",2,2000,35,256]; want 2 draws, 2000 tris, 35 KB, 256 KB)
+PASS CENSUS instances multiply the triangles; the shadow pass apart, each render target its own pass (passes {"screen":[2,2000,0,0,0],"water mirror":[1,1000,512,256,0]}, town ["water mirror","town/house",1,1000,4,0], shadow ["town/house",1,1000], tot {"draws":3,"tris":3000,"shDraws":1,"shTris":1000,"geoMB":0,"texMB":0.3})
+GATE FLIGHTREC: PASS
+[run_gates] 1/7 jobs done · running COVER 30 s, COVERBLOCKS 28 s
+=== COVER ===
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+[run_gates] 4/7 jobs done · running COVERBLOCKS 58 s, BUILT 3 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 88 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 118 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 148 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 178 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 208 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 238 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 269 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 299 s
+[run_gates] 6/7 jobs done · running COVERBLOCKS 329 s
+=== COVERBLOCKS ===
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (56884 drawn, 0 without, 108 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (1427 of 56884)
+GATE COVERBLOCKS: PASS
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base c1d0e0def)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  the working tree's outputs = the fresh build (7 files)
+  HEAD c1d0e0def9's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+FLIGHTREC PASS     1.7 s
+COVER     PASS    31.6 s
+COVERBLOCKS PASS   329.8 s
+LAWN      PASS    25.4 s
+STAND     PASS     0.1 s
+COMMITHYGIENE PASS     0.8 s
+BUILT     PASS     3.6 s
+total            393.0 s
+wall             331.6 s  (jobs 2)
+
+BATTERY: PASS
+Terminated
+===== EXIT 0
