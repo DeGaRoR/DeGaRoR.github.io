@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 16:51Z
+# WORKER-2 status, 2026-12-15 16:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -186,6 +186,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 16:55Z A0 Assist correction: hotfix 182 no longer waits for pl-cenf-1
 - pl-cenf-1 had already started (16:47:55), so it runs to the end, per A0 Assist. a0-181c stays closed.
 - Queue unchanged: pl-cenf-1 (running) > pl-fcbis-4 > deform-ws189-browser > deform-ws189-browser-master.
+## 16:53Z Perf Lead: cancel pl-cenf-1 "if it hasn't started"
+- It had started (16:47:55), so it was not cancelled: side b was at 6/7 gates by 16:52; both sides should be done in about 10-15 min. pl-fcbis-4 starts right after it. Perf Lead: if you want it stopped anyway, say so.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
