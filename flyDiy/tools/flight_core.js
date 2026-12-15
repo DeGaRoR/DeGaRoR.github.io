@@ -1,5 +1,9 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
+<<<<<<< HEAD
 // body-sha256: 909d73e3ee8f05e0
+=======
+// body-sha256: a88347cdd31c06be
+>>>>>>> e79a64b60222cf1605f3a19e8adfd83de688b7d7
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -1466,7 +1470,7 @@ var GAME_NAMES = {
     // (SCENERY-SHIP-23, the user's Jolene AFB (23) save, 30 Nov: the strips they named; w11 'strip 20' and w14 'strip 23' carry the
     //  editor's numbers and stay off this table - the record's own name shows, so the user's own naming in the editor reaches the game;
     //  SCENERY-CLEANUP 1 Dec: the user named them - below)
-    w9:       'Cove Land',                    // 527 m of concrete by the cove
+    w9:       'Cove Land',                    // 1 566 m of gravel by the cove (the user's rev 39; was 527 m of concrete)
     w10:      'Cove Sea',                     // the cove's 2.15 km seaplane lane
     // (SCENERY-CLEANUP, the user 1 Dec: "give them names" - the two strips that carried the editor's numbers)
     w11:      'Cabin Lake Meadow',            // 235 m of grass in the woods, 2.5 km west of Cabin Lake and the Cabin Strip (was strip 20)
@@ -1483,6 +1487,8 @@ var GAME_NAMES = {
     w21:      'Pacific Airfield Gravel',
     w22:      'Long Lake',
     w23:      'Glider Field',
+    // (map rev 40, the user's Jolene AFB (41) save; the user 14 Dec: "I'd rather call this one Deer's Bar" - was strip 29)
+    w24:      'Deer\'s Bar',                   // 248 x 5 m of grass, 900 m from The Ridge; an elk and a bear beside it
   },
 };
 
@@ -8544,7 +8550,13 @@ function fleetSpots(aero, site, opts) {
     const along = as.some(a => Math.abs(a) <= R.len / 2 + margin);
     if (along && !(cs.every(c => c >= keep) || cs.every(c => c <= -keep))) return no(sp, 'runway');
     if (o.wet) { const w = C.map(q => !!o.wet(q[0], q[1])); if (water ? !w.every(Boolean) : w.some(Boolean)) return no(sp, 'water'); }
-    if (o.ground && !water) { const h = C.concat([[sp.x, sp.z]]).map(q => o.ground(q[0], q[1])); const d = Math.max(...h) - Math.min(...h); if (d > F.flatTol) return no(sp, 'flat', d); }
+    // (map rev 40, 14 Dec: the box's corners alone missed a bump INSIDE it - Cabin Lake Meadow's apron:22:180, its corners 0.54 m apart on
+    //  the altiport's bumpy grass, a Cub's footprint inside it 0.81 m: GATE TAXICLEAR 10 tests every archetype footprint that fits the spot,
+    //  its corners and the mount - so does the cook now, the same points, and a spot it stands is flat for every one of them)
+    if (o.ground && !water) { const P = C.concat([[sp.x, sp.z]]);
+      for (const ft of Object.values(GP_PARKED_FOOT).concat([GP_PARKED_DEFAULT])) if (ft[0] <= sp.half + 1e-9 && ft[1] <= sp.fwd + 1e-9 && ft[2] <= sp.aft + 1e-9)
+        for (const q of fleetSpotPts({ x: sp.x, z: sp.z, ry: sp.ry, half: ft[0], fwd: ft[1], aft: ft[2] }, 1e9)) P.push(q);
+      const h = P.map(q => o.ground(q[0], q[1])); const d = Math.max(...h) - Math.min(...h); if (d > F.flatTol) return no(sp, 'flat', d); }
     const pts = fleetSpotPts(sp, F.step, true);
     for (const q of pts) { const d = Math.min(hangarD(q[0], q[1]), solid ? solid(q[0], q[1], margin + 1) : Infinity); if (d < margin) return no(sp, 'solid', d); }
     if (plotBoxes.length) for (const q of pts) { const d = plotD(q[0], q[1]); if (d < F.gap + 0.05) return no(sp, 'plot', d); }
@@ -62247,10 +62259,13 @@ const PREM_STORE = {
   // (AFB-0220-B2's cook), tw_ski 2 (SKYLINE-RESORT's parking area), xw_rough 0 (AFB-0220's 02R/20L, a lane: no row)
   //  (train L40U: w4 12 and xw_rough 0 as the pack cooks them, the rest as SCENERY-SHIP-23/30)
   // (SCENERY-CLEANUP, the user's 1 Dec clean-up: the summit's glider hangar back off Skyline Altiport's parking - the cook stands tw_ski 1)
-  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 7, w6: 3, w7: 12, w8: 12, w4: 12, w1: 3, cb_sea: 12, mt_strip: 0,
-           w9: 12, w10: 0, w11: 12, w12: 0, w13: 12, w14: 12, w15: 3, w16: 1, w17: 0, w18: 12, w19: 0, xw_rough: 0,
+  // (map rev 40, 14 Dec, the user's AFB (41) save as cooked: w4 12 -> 11 - their new gravel road r66 runs 13 m past an apron row's
+  //  spot; w1 3 -> 4 - r46's bed as they re-drew it frees a ring spot; w11 12 -> 9 - Cabin Lake Meadow made an altiport, its apron
+  //  re-cut, and the cook's flat test now the census's (25_airfield fleetSpots: every footprint's corners); w24 Deer's Bar new, 1)
+  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 7, w6: 3, w7: 12, w8: 12, w4: 11, w1: 4, cb_sea: 12, mt_strip: 0,
+           w9: 12, w10: 0, w11: 9, w12: 0, w13: 12, w14: 12, w15: 3, w16: 1, w17: 0, w18: 12, w19: 0, xw_rough: 0,
            // (AFB39, 10 Dec, the user's AFB (39) save as cooked: Skyline's one spot went with its car park; w11, w13 and w15 reshaped; w20-w23 new)
-           w20: 12, w21: 12, w22: 0, w23: 12 },
+           w20: 12, w21: 12, w22: 0, w23: 12, w24: 1 },
   kinds: ['floor', 'inside', 'outside', 'long', 'away'],
 };
 // THE OUTSIDE WEAR (GQ7): visible chalking and streaks after ~10 flown hours
@@ -64436,10 +64451,10 @@ const CONTRACT_FIELDS = {
   w7:       { id: 'w7',       name: GAME_NAMES.fields.w7,        x: -3554, z: -23721, len: 1020, surf: 'dirt', lit: true },   // (rev 27: the user's North East strip)
   // (G3020, rev 28: 'I have fixed the altiports ... I have added a few runways; they need integrating in the trunk')
   w4:       { id: 'w4',       name: GAME_NAMES.fields.w4,        x: -1404, z: -17699, len: 216,  surf: 'gravel', alti: true, lit: true, glide: 'papi' },
-  w8:       { id: 'w8',       name: GAME_NAMES.fields.w8,        x: 4361,  z: -16251, len: 392,  surf: 'dirt', lit: true },
+  w8:       { id: 'w8',       name: GAME_NAMES.fields.w8,        x: 4359,  z: -16248, len: 390,  surf: 'dirt', lit: true },   // (map rev 40, the user's AFB (41): resized)
   // (G2745, the user's save 17, 18 Oct: the Cabin Strip - the story's start, an S of gravel up a lake valley)
   w1:       { id: 'w1',       name: GAME_NAMES.fields.w1,        x: 2646,  z: -16040, len: 383,  surf: 'gravel', lit: true },   // (22 Oct, the user: no PAPI at the Cabin Strip - a bush strip, no glideslope lights)
-  cb_sea:   { id: 'cb_sea',   name: GAME_NAMES.fields.cb_sea,          x: 1890,  z: -17804, len: 1400, surf: 'water', lit: false },   // (CABIN-LAKE 26 Oct: the lake below the Cabin Strip; no job flies there yet - CABIN-LAKE-JOBS)
+  cb_sea:   { id: 'cb_sea',   name: GAME_NAMES.fields.cb_sea,          x: 1459,  z: -18066, len: 1384, surf: 'water', lit: false },   // (CABIN-LAKE 26 Oct: the lake below the Cabin Strip; no job flies there yet - CABIN-LAKE-JOBS; map rev 40, the user's AFB (41): the lane moved ~500 m)
   // (OBSERVATORY-SITE 13 Nov: the observatory's altiport on Mount Ardent, 210 m landed uphill to 1 039 m - in no provider's
   //  fields yet: the Game coordinator joins it to the jobs; OBSERVATORY-2 15 Nov: SNOW-MUD's powder - surf 'snow', skis)
   mt_strip: { id: 'mt_strip', name: GAME_NAMES.fields.mt_strip,      x: 9317,  z: -5962,  len: 210,  surf: 'snow', alti: true, lit: true },
@@ -64449,7 +64464,7 @@ const CONTRACT_FIELDS = {
   //  `fields` yet, so no job flies there: their story is the story session's, asked later; w11 / w14 named by the user 1 Dec, SCENERY-CLEANUP)
   w9:       { id: 'w9', name: GAME_NAMES.fields.w9, x: 4044, z: -20553, len: 1566, surf: 'gravel', lit: true, glide: 'papi' },
   w10:      { id: 'w10',      name: GAME_NAMES.fields.w10,       x: 6585,  z: -18675, len: 2150, surf: 'water', lit: false },
-  w11:      { id: 'w11',      name: GAME_NAMES.fields.w11,       x: 194,   z: -15933, len: 235,  surf: 'grass', lit: true, glide: 'papi' },
+  w11:      { id: 'w11',      name: GAME_NAMES.fields.w11,       x: 194,   z: -15935, len: 235,  surf: 'grass', alti: true, lit: true, glide: 'papi' },   // (map rev 40, the user's AFB (41): an altiport)
   w12:      { id: 'w12',      name: GAME_NAMES.fields.w12,       x: -3868, z: -15815, len: 324,  surf: 'grass', lit: true, glide: 'papi' },
   w13:      { id: 'w13',      name: GAME_NAMES.fields.w13,       x: 3276,  z: -6175,  len: 344,  surf: 'grass', lit: true },
   w14:      { id: 'w14',      name: GAME_NAMES.fields.w14,       x: -4923, z: -13413, len: 1629, surf: 'asphalt', lit: true, glide: 'papi' },
@@ -64464,6 +64479,8 @@ const CONTRACT_FIELDS = {
   w21:      { id: 'w21', name: GAME_NAMES.fields.w21, x: -8407, z: -19014, len: 1002, surf: 'sand', lit: false },
   w22:      { id: 'w22', name: GAME_NAMES.fields.w22, x: 3779, z: -7838, len: 2127, surf: 'water', lit: false },
   w23:      { id: 'w23', name: GAME_NAMES.fields.w23, x: -1602, z: -8019, len: 378, surf: 'grass', lit: false },
+  // (map rev 40, the user's Jolene AFB (41) save: + w24 Deer's Bar - in no provider's fields either)
+  w24:      { id: 'w24', name: GAME_NAMES.fields.w24, x: -4719, z: -15535, len: 248, surf: 'grass', lit: false },
 };
 
 // ---- THE VALIDATED DESIGNS (the user's five; HANDOVER G1985's LB.VALIDATED, _treecrash_lib's BUILDS) -------

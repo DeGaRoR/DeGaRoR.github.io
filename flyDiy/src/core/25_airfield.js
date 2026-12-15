@@ -1343,7 +1343,13 @@ function fleetSpots(aero, site, opts) {
     const along = as.some(a => Math.abs(a) <= R.len / 2 + margin);
     if (along && !(cs.every(c => c >= keep) || cs.every(c => c <= -keep))) return no(sp, 'runway');
     if (o.wet) { const w = C.map(q => !!o.wet(q[0], q[1])); if (water ? !w.every(Boolean) : w.some(Boolean)) return no(sp, 'water'); }
-    if (o.ground && !water) { const h = C.concat([[sp.x, sp.z]]).map(q => o.ground(q[0], q[1])); const d = Math.max(...h) - Math.min(...h); if (d > F.flatTol) return no(sp, 'flat', d); }
+    // (map rev 40, 14 Dec: the box's corners alone missed a bump INSIDE it - Cabin Lake Meadow's apron:22:180, its corners 0.54 m apart on
+    //  the altiport's bumpy grass, a Cub's footprint inside it 0.81 m: GATE TAXICLEAR 10 tests every archetype footprint that fits the spot,
+    //  its corners and the mount - so does the cook now, the same points, and a spot it stands is flat for every one of them)
+    if (o.ground && !water) { const P = C.concat([[sp.x, sp.z]]);
+      for (const ft of Object.values(GP_PARKED_FOOT).concat([GP_PARKED_DEFAULT])) if (ft[0] <= sp.half + 1e-9 && ft[1] <= sp.fwd + 1e-9 && ft[2] <= sp.aft + 1e-9)
+        for (const q of fleetSpotPts({ x: sp.x, z: sp.z, ry: sp.ry, half: ft[0], fwd: ft[1], aft: ft[2] }, 1e9)) P.push(q);
+      const h = P.map(q => o.ground(q[0], q[1])); const d = Math.max(...h) - Math.min(...h); if (d > F.flatTol) return no(sp, 'flat', d); }
     const pts = fleetSpotPts(sp, F.step, true);
     for (const q of pts) { const d = Math.min(hangarD(q[0], q[1]), solid ? solid(q[0], q[1], margin + 1) : Infinity); if (d < margin) return no(sp, 'solid', d); }
     if (plotBoxes.length) for (const q of pts) { const d = plotD(q[0], q[1]); if (d < F.gap + 0.05) return no(sp, 'plot', d); }

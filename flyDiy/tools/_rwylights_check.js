@@ -86,7 +86,10 @@ function places(name, W) {
     // (AFB39, 10 Dec, the user's AFB (39) save, AS MEASURED on 3c7f1b93d: their gravel road r62 and the areas a68 / a69 run along the Glider Field's
     //  edge, 6 of w23's 26 lights left out - 20 stand (the strip is unlit, its kit 'auto' on grass; the law is held all the same). And two
     //  declarations GO, the 80 % holds again: tw_ski's (the save removes the launch pad and its path: 20 of 24), w14's (68 of 68, all flush))
-    const KEEP = { 'jolene w4': 16, 'jolene w5': 15, 'jolene w18': 14, 'jolene w23': 20 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
+    // (AFB41, map rev 40, 14 Dec, the user's AFB (41) save, AS MEASURED on 294c7b867: their new gravel road r67 (the save's r59) runs along
+    //  Hiking Strip w8's edge - 8 of its 28 lights left out, 20 stand; r64 along Deer's Bar w24's - 7 of 22 left out, 1 flush, 15 stand
+    //  (w24 is unlit, its kit 'auto' on grass; the law is held all the same))
+    const KEEP = { 'jolene w4': 16, 'jolene w5': 15, 'jolene w18': 14, 'jolene w23': 20, 'jolene w8': 20, 'jolene w24': 15 }, keepMin = KEEP[name + ' ' + a.id] != null ? KEEP[name + ' ' + a.id] : 0.8 * was;
     check(pts.length >= keepMin, name + ' ' + a.id + ': the strip keeps its lights (' + pts.length + ' of ' + was + ', ' + L.inset.length + ' flush' + (KEEP[name + ' ' + a.id] != null ? '; declared ' + keepMin + ', the shipped scenery' : '') + ')', pts.length + ' of ' + was);
     if (VERBOSE) console.log('         ' + name + ' ' + a.id + ': ' + (pts.length - L.inset.length) + ' elevated, ' + L.inset.length + ' flush' + (L.inset.length ? ' (' + per[a.id].insetWhys.join('; ') + ')' : '') +
       ', ' + L.cut.length + ' left out' + (L.cut.length ? ' (' + per[a.id].whys.join('; ') + ')' : ''));
