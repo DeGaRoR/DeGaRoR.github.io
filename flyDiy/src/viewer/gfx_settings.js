@@ -231,6 +231,11 @@
         { v: 'x1', label: 'fine', why: 'a bumpy strip drawn on rows 0.3 m along and 5 cm across: the drawn ground within about a centimetre of what the wheels feel - RELOADS the page' },
         { v: 'x2', label: 'medium', why: 'rows 0.6 m x 10 cm: fewer triangles on a bumpy strip, the drawn ground within about 2 cm of the felt - RELOADS the page' },
         { v: 'x4', label: 'light', why: 'rows 0.75 m x 20 cm (along no wider than on a plain strip): fewer still, within about 5 cm of the felt (the smallest bumps soften to the eye; the wheels feel them all) - RELOADS the page' } ] },
+    // TREE-CAP (A0 15 Dec): its own row, so a custom set's 'far' forest is never pulled in against the player's choice
+    // unseen - 'auto' (every preset) keeps the bands row's budget (CAPS), 'off' draws the row's edges whatever the forest
+    { k: 'treecap', label: 'tree budget', free: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: 'the forest detail edges come in only where the trees around you would go past the budget (a dense forest edge, a wide screen); everywhere else the forest detail row is drawn as set' },
+        { v: 'off', label: 'off', why: 'the forest detail row is drawn as set everywhere, however many trees stand near you (a dense forest edge on the far row can cost the frame several times over)' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
@@ -380,7 +385,13 @@
   // 15 to 45 m - and the L0/L1 window (-5..25 m) overlapped it: the "dotted transition sprite" the user saw in almost
   // every view. 12 m keeps the seam (the partition refreshes every window/3 m, render_world lodMove) and shows it
   // only on the trees that really stand at an edge.
-  const FADE = { near: 12, minimum: 15, mid: 12, far: 30 };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
+  const FADE = { near: 12, minimum: 15, mid: 12, far: 30 };
+  // TREE-CAP (A0 15 Dec, the user's 5K log): the most triangles each near rung may carry around the eye - L0, L1, and the
+  // last rung before the impostors - past which render_world pulls that rung's edge in (TREE_LOD.cap; 0 = no cap). The
+  // rows' edges stay the most a tree gets. 'far' at a forest-edge strip (-1614, -7910), density 128, node census: 18.3 M
+  // dealt -> 8.2 M, the edges 60/270/270 -> 60/147/193 (never under the 'mid' row's 50/120/120 there); 'mid' only bites
+  // past its own worst seen (HOME taxi at density 160: 1.82 / 2.66 M); near / minimum: none
+  const CAPS = { near: [0, 0, 0], minimum: [0, 0, 0], mid: [2e6, 3e6, 2e6], far: [1e6, 3e6, 2e6] };   // 'minimum' (the user's fallback, 2026-09-30): 30 / 60 m, 15 m window
   const SHADOWS = { off: { on: false, map: 1024, far: false }, near: { on: true, map: 2048, far: false, world: false },   // near: map 2048 = the craft's 1024 (G655)
                     full: { on: true, map: 2048, far: true }, ultra: { on: true, map: 4096, far: true } };
 
@@ -722,6 +733,8 @@
       applied.density = S.density;
     }
     if (W.TREE_LOD && applied.bands !== S.bands) { W.TREE_LOD.set(BANDS[S.bands]); if (W.TREE_LOD.fade) W.TREE_LOD.fade(FADE[S.bands]); applied.bands = S.bands; }
+    { const ck = S.bands + '|' + (S.treecap || 'auto');   // TREE-CAP: the bands row's budget, or none when the player turned it off
+      if (W.TREE_LOD && W.TREE_LOD.cap && applied.treecap !== ck) { W.TREE_LOD.cap(S.treecap === 'off' ? [0, 0, 0] : (CAPS[S.bands] || [0, 0, 0])); applied.treecap = ck; } }
     if (rig && world && world.sun && applied.shadows !== S.shadows) {
       const sh = SHADOWS[S.shadows];
       // castShadow off/on is what changes the light's shadow count and
@@ -890,7 +903,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'treecap', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'fieldWide', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -1156,7 +1169,7 @@
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
     { k: 'display', label: 'Display', rows: ['fps', 'steady', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
-    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'canopy', 'sway'] },
+    { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'treecap', 'canopy', 'sway'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
     { k: 'effects', label: 'Effects', rows: ['bloom', 'rays', 'lens', 'look', 'eye'] },
