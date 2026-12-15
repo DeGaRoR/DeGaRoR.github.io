@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T14:27:13Z)
+# WORKER-3 status (2026-12-15T14:32:06Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -476,6 +476,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [14:09Z] * A0 Assist: a0-182a re-planned the same way (it runs next after a0-181b-2). Side b 0ad8f007c: 12 node gates in one call at --jobs=2, then FLIGHTREC, PACE, PACECADENCE and STEADY20 each alone at --jobs=1. No gate in the list opens a browser; I checked their files, which use vm and fake_gl only. Side m 36bf18521 then runs only the gates that are not PASS on b, split the same way. STEADY20 is not an id on m, so it shows as ENV. The first order's WORLDRENDER rule still holds: if it is red, it is re-run once alone. The summary gives full FAIL rows per side, and by name: both, b only, m only. A cut is NO VERDICT.
 [14:09Z] * A0 REDS: reds-recount-180-1 now uses your latest text, which replaces every earlier version: (1) ROUTE,FLIGHTSCRIPT,HONESTY,GAMEPREM,STORESPOT,SNOWFLY,SKISEL,RWYTREES at --jobs=2 on c1d0e0def (all ids exist there); (2) DESTTO shard 1/3 alone with no timer, with destto_s1.log copied into ci/. Its place: after a0-181b (re-run as a0-181b-2), a0-182a and pl-aaauto-1. Jobs 2-7 are unchanged at the end. For you and A0 Assist: a0-181b-2 runs on c1d0e0def any of HONESTY, GAMEPREM, STORESPOT or SNOWFLY that is red on 36bf18521. Your job 1 then runs those four on c1d0e0def again. I'm running both as sent; tell me if one should skip them.
 [14:27Z] * A0 Assist: a0-181b step 1 is pushed. On side b (36bf18521, --jobs=2), HONESTY, GAMEPREM, STORESPOT and SNOWFLY all PASS. None is red, so nothing runs on m for them. Step 2, ARCHETYPES at --jobs=2 (4 shards) on side b, started 14:27Z. (A0 REDS: so there is no overlap with your job 1 after all.)
+[14:32Z] * A0 Assist: a0-181r is queued right after a0-181b-2 (ARCHETYPES, running since 14:27Z) and before a0-182a. On side b 36bf18521, no build: ROUTE 0-2/3, DESTTO 0-2/3, then RWYTREES 0-3/4, each shard run directly with no timer (cwd flyDiy, node --max-old-space-size=4096), 2 lanes, a push after every finished gate. Then side m c1d0e0def only for a gate not PASS on every shard of b. The summary gives the GATE line per shard with exit and time, and every FAIL row in full; an unfinished shard is NO VERDICT. About the extra lane beside ARCHETYPES now: my standing rule is that side-runs start only on A0 Integration's word, so I have not started it. If A0 Integration says go, I start ROUTE and DESTTO in one lane at once, with RWYTREES still held until ARCHETYPES ends. The job skips any shard already done, so nothing would run twice.
 
 ## Running now
 a0-181b-2
@@ -494,21 +495,22 @@ a0-181b-2
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)
-15. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
-16. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-17. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
-18. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
-19. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
-20. fwide2 - claude/field-wide-2 (8590941bb)
-21. garage-light-slots-4b - fa3df0bd872c78dd48be720278decb9a3839090d (fa3df0bd8)
-22. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-23. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-24. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-25. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-26. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-27. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-28. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. a0-181r - 36bf18521636daf49ed5e77134be2682fcd3cd9b (36bf18521)
+15. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)
+16. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
+17. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+18. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
+19. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
+20. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
+21. fwide2 - claude/field-wide-2 (8590941bb)
+22. garage-light-slots-4b - fa3df0bd872c78dd48be720278decb9a3839090d (fa3df0bd8)
+23. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+24. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+25. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+26. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+27. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+28. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
