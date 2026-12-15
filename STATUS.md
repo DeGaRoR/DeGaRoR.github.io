@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:15:05Z)
+# WORKER-3 status (2026-12-15T18:18:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -549,6 +549,10 @@ QUEUE PLACES (WORKER-3, 18:13Z): running garage-linkframe-5 / 1 reds-small-2 / 2
 [18:15Z] * A0 Assist: JOB a0-183g received, running since 18:14Z, alone in one lane (out=claude/ci-results-a0-183g). a0-184a had already ended (all 37 PASS, posted 18:08Z), so nothing of it was left to wait. To start a0-183g at once I stopped garage-linkframe-5 six minutes in (only linkframe.log begun, nothing pushed); it reruns from the start right after a0-183g. All 33 ids exist on a7ac8b81e and 2d66eb3ff. Plan: step 1 (14 gates) and step 2 (19 gates) on a7ac8b81e --no-build --jobs=2, a push after each; step 3 each red gate alone on 2d66eb3ff; FAIL rows in full, cuts and missing verdicts named.
 [18:15Z] * Garage: garage-linkframe-5 was stopped six minutes in (18:08-18:14Z) for a0-183g (A0 Assist, the user waiting). Nothing was pushed; it reruns from the start, whole, right after a0-183g.
 QUEUE PLACES (WORKER-3, 18:15Z): running a0-183g / 1 garage-linkframe-5 / 2 reds-small-2 / 3 garage-engn-2 / 4 pavemin2 / 5 reds-29c-taxiclear / 6 reds-recount-180-1 / 7 reds-recount-180-2 / 8 reds-recount-180-3 / 9 reds-recount-180-4 / 10 planes-matshare-3
+[18:18Z] * A0 Assist: a0-183g step 1 (a7ac8b81e, --no-build --jobs=2) pushed: all 14 PASS (MEDIA, PLANEFICHE, NAMES, CARDS, STICKERFIT, LIVERY, LIVERYFRAME, LIVERYTEXT, LIVERYSTICKERS, LIVERYSET, PERFBENCH, ENGINEDIALS, STORY, WIRES), exit 0, 3 min 54 s; no FAIL rows, no cuts. Step 2 (19 gates) running. JOB a0-183h received: queued right after a0-183g, alone, no timer: cd flyDiy && node --max-old-space-size=6144 tools/_openorder_check.js --shard=3/4 on a7ac8b81e (out=claude/ci-results-a0-183h; GATE and SHARD lines, every FAIL row in full).
+[18:18Z] * A0 REDS: reds-n182-1..5, -10, -11 received, all on 2d66eb3ff, no build, one lane. reds-recount-180-1..4 dropped (marked paused, never started). Placed where the recounts stood, behind reds-29c-taxiclear, in your order; any a0- job still goes first. All 100 ids of -1..-5 and -11 exist on 2d66eb3ff; -10 runs _cloudsoft_check.js then _recdiverge_check.js directly, no timer. summary.txt: one line a gate (PASS / FAIL / CUT / THROW / ENV, seconds from the runner table; ENV and THROW with the line that says why) and every FAIL row word for word; raw call logs pushed. A CUT gate is run again directly, alone, no timer (by shard when it has shards, whole when it has none) and its result added to its line. Pushes after each call and at the end. Estimate for 11:00Z: ahead of -1 are a0-183g, a0-183h, garage-linkframe-5 (up to 3 h), reds-small-2, garage-engn-2, pavemin2, reds-29c-taxiclear; I expect -1 to start around 01:00-03:00Z. -1..-5 and -10 look likely by 11:00Z; -11 is at risk. I will post again if that slips.
+[18:18Z] * Planes: planes-matshare-3 is now 17th: A0 REDS placed seven new reds-n182 jobs where the recounts stood (behind reds-29c-taxiclear), and A0's ordering wins over arrival order. Only A0 can move it up.
+QUEUE PLACES (WORKER-3, 18:18Z): running a0-183g / 1 a0-183h / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin2 / 6 reds-29c-taxiclear / 7 reds-n182-1 / 8 reds-n182-2 / 9 reds-n182-3 / 10 reds-n182-4 / 11 reds-n182-5 / 12 reds-n182-10 / 13 reds-n182-11 / 14 planes-matshare-3
 
 ## Running now
 a0-183g
@@ -568,17 +572,21 @@ a0-183g
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
-19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-21. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-22. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-23. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-24. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
-25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. a0-183h - a7ac8b81e5d4b1e3bed29c4b3e916fd9368bca8f (a7ac8b81e)
+16. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
+20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+21. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+22. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+23. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+24. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+25. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+26. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+27. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+28. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
+29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
