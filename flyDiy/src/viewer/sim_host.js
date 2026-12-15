@@ -113,7 +113,7 @@ function simHostProbe(world, pts, t, H, opts) {
 }
 // the core names the worker's Blob picks out of the imported bundle
 const SIM_HOST_CORE = ['ISLAND_GEN', 'makeWorld', 'buildGen', 'makeSim', 'makePilot', 'PILOT_STYLES',
-                       'navMake', 'NAV_FIXES', 'siteOf', 'placeAtStand', 'placeAtAerodrome', 'seatOnGround', 'placeAtLineup',
+                       'navMake', 'NAV_FIXES', 'siteOf', 'placeAtStand', 'placeAtAerodrome', 'seatOnGround', 'placeStart', 'placeAtLineup',
                        'stripSurface', 'stripGear'];
 const SIM_HOST_DT = 1 / 60;
 const SIM_HOST_CATCH = 4;          // steps owed per turn at most (G586's frame owed 4)
@@ -507,8 +507,9 @@ function makeSimHost(CORE, init, keptWorld) {
     // G1375 (app.js applyRoute): the water lane the page's route names, the old SEA when it names land
     const wet = a => a && (typeof CORE.stripSurface === 'function' ? CORE.stripSurface(a).cls === 'water' : a.kind === 'water');
     const gearK = typeof CORE.stripGear === 'function' ? CORE.stripGear(def && def.spec && def.spec.gear ? def : sim) : 'floats';
-    if (sim.hydro && (wet(from) || gearK === 'floats')) {
-      const sea = wet(from) ? from : ((world.aerodromes || []).find(wet) || aeroById('SEA') || { hdg: Math.PI / 2, spawn: [0, 1285], elev: 0 });
+    // `PL.water`: the lane the page chose (182c: an amphibian started "on the water" from a land strip)
+    if (sim.hydro && (wet(from) || gearK === 'floats' || PL.water)) {
+      const sea = wet(from) ? from : ((PL.water && (world.aerodromes || []).find(a => a.id === PL.water)) || (world.aerodromes || []).find(wet) || aeroById('SEA') || { hdg: Math.PI / 2, spawn: [0, 1285], elev: 0 });
       CORE.placeAtAerodrome(sim, sea);
       ap.setRoute(sea, (PL.to == null || PL.to === 'CIRCUIT' || to === from) ? sea : to);
       return;
@@ -518,15 +519,16 @@ function makeSimHost(CORE, init, keptWorld) {
     const stand = (st && PL.stand !== false) ? (PL.stand && typeof PL.stand === 'object' ? PL.stand : st.stand) : null;
     const stSite = (st && stand && stand !== st.stand) ? Object.assign({}, st, { stand }) : st;
     if (PL.lineup && PL.stand && typeof PL.stand === 'object' && lineup(from, to, PL.stand, PL.site || stSite)) return;   // (G820: the page's site, as its skip read it)
+    // 182c: the page's own start (39c_placement placeStart: the stand or the spawn, then seated); `seat`, the page's word that
+    // its aeroplane was seated (sim_link always says so) - a gate that asks for no seat keeps the bare datum
+    const ground = PL.seat && typeof world.terrainH === 'function' ? (x, z) => world.terrainH(x, z) : null;
     if (stand) {
-      CORE.placeAtStand(sim, from, stand);
-      // app.js applyRoute (G700): the wheels on the ground under the walked stand
-      if (PL.seat && typeof CORE.seatOnGround === 'function') CORE.seatOnGround(sim, (x, z) => world.terrainH(x, z), def.refs);
+      CORE.placeStart(sim, from, stand, ground, def.refs);
       ap.setRoute(from, to);
       arriveOn(ap, PL.arrive);   // TAXI-HOME
       ap.departFrom(from, to, stSite);
     } else {
-      CORE.placeAtAerodrome(sim, from);
+      CORE.placeStart(sim, from, null, ground, def.refs);
       ap.setRoute(from, to);
     }
   }
