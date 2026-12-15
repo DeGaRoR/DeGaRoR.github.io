@@ -1,0 +1,13 @@
+a0-182f (A0 Assist): 04526ebb2 (claude/a0-cand-181f), no build: cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE --jobs=2. Full log: gates.log.
+
+RUN 2d66eb3ff: cd flyDiy && node tools/run_gates.js --no-build --only=BUILT,COMMITHYGIENE --jobs=2
+RUN exit 0, 4 s
+
+-- BUILT,COMMITHYGIENE: gates.log
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+COMMITHYGIENE PASS     1.9 s
+BUILT     PASS     4.2 s
+BATTERY: PASS
+
+FINISHED
