@@ -22,5 +22,7 @@ THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stoppe
   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
 GATE TAKEOFF: FAIL
 
-== step2: 
-  (not run yet)
+== step2: step 2 (0ad8f007c): cd flyDiy && node tools/run_gates.js --no-build --only=BUILD,JOIN --jobs=2 (16:27:42)
+GATE BUILD: PASS
+GATE JOIN: PASS
+##### step 2 exit 0 (16:34:01)
