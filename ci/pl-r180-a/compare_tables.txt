@@ -1,0 +1,21 @@
+pl-r180-a: FRAMECOST per-row tables, side b (05241ed3d) vs side m (c1d0e0def), from the --verbose runs; every line of the gate's section that differs (memory lines aside, which differ by a few MiB in 2 lines)
+the 18 FAIL rows: identical word for word on both sides; the 16 other gate verdicts: identical (STEADY20 runs on b only: PASS)
+
+  b:     stand/grow.texSubImage2D                      104597104   15081872  down
+  m:     stand/grow.texSubImage2D                      104597104   15089296  down
+  b:     boot/garage:settle/gl.calls                       40211      49145  ALLOW
+  m:     boot/garage:settle/gl.calls                       40211      49144  ALLOW
+  b:     boot/garage:town/gl.calls                          1982       1982  
+  m:     boot/garage:town/gl.calls                          1982       3741  ALLOW
+  b:     boot/rollout:click/world.grHeight                  2625       2217  down
+  m:     boot/rollout:click/world.grHeight                  2625       2213  down
+  b:     boot/garage:settle/gl.calls                       40211      49128  ALLOW
+  m:     boot/garage:settle/gl.calls                       40211      49127  ALLOW
+  b:     boot/garage:town/gl.calls                          1982       1982  
+  m:     boot/garage:town/gl.calls                          1982       3741  ALLOW
+  b:     boot/rollout:click/world.grHeight                  2643       2217  down
+  m:     boot/rollout:click/world.grHeight                  2643       2220  down
+  b:     boot/rollout:landing/world.grHeight              131944      20018  down
+  m:     boot/rollout:landing/world.grHeight              131944      20019  down
+  b:   ALLOWED: 108 rises admitted by the ALLOW list
+  m:   ALLOWED: 110 rises admitted by the ALLOW list
