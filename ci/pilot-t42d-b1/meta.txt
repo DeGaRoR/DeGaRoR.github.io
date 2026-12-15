@@ -1,0 +1,9 @@
+job pilot-t42d-b1
+ref c81cd7015fab75079d42ff301285b20e959801e8 -> c81cd7015fab75079d42ff301285b20e959801e8
+start 2026-12-15T12:54:14Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-t42d-b1
+cmd:
+( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42d-b1 >/dev/null 2>&1; done ) & PP=$!; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=LINEUP,TAKEOFF; e=$?; kill $PP 2>/dev/null; exit $e
+end 2026-12-15T13:07:45Z
