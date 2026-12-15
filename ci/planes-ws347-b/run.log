@@ -188,3 +188,138 @@ GATE STOL: PASS
 [run_gates] 12/33 jobs done · running ULTRALIGHT 507 s, UNIFY/0 99 s
 [run_gates] 12/33 jobs done · running ULTRALIGHT 537 s, UNIFY/0 129 s
 [run_gates] 12/33 jobs done · running ULTRALIGHT 567 s, UNIFY/0 159 s
+[run_gates] 12/33 jobs done · running ULTRALIGHT 597 s, UNIFY/0 189 s
+[run_gates] 12/33 jobs done · running ULTRALIGHT 627 s, UNIFY/0 219 s
+[run_gates] 12/33 jobs done · running ULTRALIGHT 657 s, UNIFY/0 249 s
+[run_gates] 13/33 jobs done · running UNIFY/0 279 s, UNIFY/1 9 s
+[run_gates] 13/33 jobs done · running UNIFY/0 309 s, UNIFY/1 39 s
+[run_gates] 13/33 jobs done · running UNIFY/0 339 s, UNIFY/1 69 s
+[run_gates] 13/33 jobs done · running UNIFY/0 369 s, UNIFY/1 99 s
+[run_gates] 13/33 jobs done · running UNIFY/0 399 s, UNIFY/1 129 s
+[run_gates] 13/33 jobs done · running UNIFY/0 429 s, UNIFY/1 159 s
+[run_gates] 13/33 jobs done · running UNIFY/0 459 s, UNIFY/1 189 s
+[run_gates] 13/33 jobs done · running UNIFY/0 489 s, UNIFY/1 219 s
+[run_gates] 13/33 jobs done · running UNIFY/0 519 s, UNIFY/1 249 s
+[run_gates] 13/33 jobs done · running UNIFY/0 549 s, UNIFY/1 279 s
+[run_gates] 13/33 jobs done · running UNIFY/0 579 s, UNIFY/1 309 s
+[run_gates] 13/33 jobs done · running UNIFY/0 609 s, UNIFY/1 339 s
+[run_gates] 13/33 jobs done · running UNIFY/0 639 s, UNIFY/1 369 s
+[run_gates] 13/33 jobs done · running UNIFY/0 669 s, UNIFY/1 399 s
+[run_gates] 13/33 jobs done · running UNIFY/0 699 s, UNIFY/1 429 s
+[run_gates] 13/33 jobs done · running UNIFY/0 729 s, UNIFY/1 459 s
+[run_gates] 13/33 jobs done · running UNIFY/0 759 s, UNIFY/1 489 s
+[run_gates] 13/33 jobs done · running UNIFY/0 789 s, UNIFY/1 519 s
+[run_gates] 13/33 jobs done · running UNIFY/0 819 s, UNIFY/1 549 s
+[run_gates] 14/33 jobs done · running UNIFY/0 849 s, UNIFY/2 1 s
+[run_gates] 14/33 jobs done · running UNIFY/0 879 s, UNIFY/2 31 s
+[run_gates] 14/33 jobs done · running UNIFY/0 909 s, UNIFY/2 61 s
+[run_gates] 14/33 jobs done · running UNIFY/0 940 s, UNIFY/2 91 s
+[run_gates] 15/33 jobs done · running UNIFY/2 121 s, UNIFY/3 27 s
+[run_gates] 15/33 jobs done · running UNIFY/2 151 s, UNIFY/3 57 s
+[run_gates] 15/33 jobs done · running UNIFY/2 181 s, UNIFY/3 87 s
+[run_gates] 15/33 jobs done · running UNIFY/2 211 s, UNIFY/3 117 s
+[run_gates] 15/33 jobs done · running UNIFY/2 241 s, UNIFY/3 147 s
+[run_gates] 16/33 jobs done · running UNIFY/3 177 s, HUB 19 s
+[run_gates] 17/33 jobs done · running UNIFY/3 208 s, RODROW 30 s
+[run_gates] 17/33 jobs done · running UNIFY/3 238 s, RODROW 60 s
+[run_gates] 17/33 jobs done · running UNIFY/3 268 s, RODROW 90 s
+[run_gates] 18/33 jobs done · running RODROW 120 s, WATERTANK 5 s
+[run_gates] 18/33 jobs done · running RODROW 150 s, WATERTANK 35 s
+[run_gates] 19/33 jobs done · running RODROW 180 s, SAILPLANE 17 s
+[run_gates] 20/33 jobs done · running RODROW 210 s, GLIDE/0 1 s
+[run_gates] 20/33 jobs done · running RODROW 240 s, GLIDE/0 31 s
+[run_gates] 20/33 jobs done · running RODROW 270 s, GLIDE/0 61 s
+[run_gates] 20/33 jobs done · running RODROW 300 s, GLIDE/0 91 s
+[run_gates] 20/33 jobs done · running RODROW 330 s, GLIDE/0 121 s
+[run_gates] 20/33 jobs done · running RODROW 360 s, GLIDE/0 151 s
+[run_gates] 22/33 jobs done · running GLIDE/1 27 s, GLIDE/2 6 s
+[run_gates] 22/33 jobs done · running GLIDE/1 57 s, GLIDE/2 36 s
+[run_gates] 22/33 jobs done · running GLIDE/1 87 s, GLIDE/2 66 s
+[run_gates] 22/33 jobs done · running GLIDE/1 117 s, GLIDE/2 96 s
+[run_gates] 22/33 jobs done · running GLIDE/1 147 s, GLIDE/2 126 s
+[run_gates] 22/33 jobs done · running GLIDE/1 177 s, GLIDE/2 156 s
+[run_gates] 22/33 jobs done · running GLIDE/1 207 s, GLIDE/2 187 s
+[run_gates] 22/33 jobs done · running GLIDE/1 237 s, GLIDE/2 217 s
+[run_gates] 22/33 jobs done · running GLIDE/1 267 s, GLIDE/2 247 s
+[run_gates] 23/33 jobs done · running GLIDE/1 297 s, GLIDE/3 19 s
+[run_gates] 23/33 jobs done · running GLIDE/1 327 s, GLIDE/3 49 s
+[run_gates] 23/33 jobs done · running GLIDE/1 357 s, GLIDE/3 79 s
+[run_gates] 23/33 jobs done · running GLIDE/1 387 s, GLIDE/3 109 s
+[run_gates] 24/33 jobs done · running GLIDE/1 417 s, NACELLE 4 s
+=== GLIDE ===
+--- shard 0/4 (174.7 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.3: burn 262 m, downwind 199 m, base 124 m, final 91 m; landed on the runway 874 m in (360 past the aim), 1.6 m off the centreline, sink 0.22 m/s, 1039 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.5 m off the centreline, sink 2.70 m/s, 81 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 1/4 (417.9 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 15.5: burn 356 m, downwind 122 m, base 73 m, final 55 m; landed on the runway 918 m in (404 past the aim), 0.4 m off the centreline, sink 0.36 m/s, 1298 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 148 m; landed on the runway 106 m in (88 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 2/4 (257.7 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 66 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+--- shard 3/4 (135.4 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.3: downwind 199 m, base 113 m, final 81 m; landed on the runway 720 m in (348 past the aim), 1.7 m off the centreline, sink 0.58 m/s, 610 m left (completed)
+GATE GLIDE: PASS
+=== UNIFY ===
+--- shard 0/4 (942.2 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (578.2 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (252.5 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (293.0 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+=== MONOWHEEL ===
+  ok   J mg_mono_nose.json: the drawn main axle 0.4 / 0.1 / 0 mm from its node (< 10), the drawn tyre 3.6 mm over the ground (< 15)
+(505 s)
+GATE MONOWHEEL: PASS
+=== HUB ===
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+[run_gates] 26/33 jobs done · running NACELLE 34 s, CONTACT 8 s
+[run_gates] 26/33 jobs done · running NACELLE 64 s, CONTACT 38 s

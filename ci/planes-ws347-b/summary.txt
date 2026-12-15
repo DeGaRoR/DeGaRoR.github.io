@@ -1,3 +1,7 @@
-PARTIAL 3 (2026-12-15T10:08:44Z): the run is still going; this is its run.log so far (worker-2 pushes one every 30 min; the final push replaces this).
-[run_gates] 12/33 jobs done · running ULTRALIGHT 567 s, UNIFY/0 159 s
-GATE lines so far: 1
+PARTIAL 4 (2026-12-15T10:38:48Z): the run is still going; this is its run.log so far (worker-2 pushes one every 30 min; the final push replaces this).
+[run_gates] 26/33 jobs done · running NACELLE 64 s, CONTACT 38 s
+GATE lines so far: 11
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
+  GATE UNIFY: FAIL
