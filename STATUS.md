@@ -1,6 +1,6 @@
-2026-12-15T16:06:59Z
-RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master) + light beside it: a0-drive2 (running), then pilot-w2why, engunits-e1-2 smoke part
-QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 / 7 fwide4 (replaces fwide3) / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 planes-ws347-tow / 12 gaugecull-m5 / 13 cabinfar-5 (ref 146a42a80) / 14 cabindraws-5 part 3 (8 render runs, ~64 min; owner: may go behind shorter jobs) / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5   LIGHT, beside: a0-drive2 (running) / pilot-w2why / engunits-e1-2 smoke
+2026-12-15T16:08:16Z
+RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master) + light beside it: a0-drive2 (running), then pilot-w2why, engunits-e1-2 smoke, ring-census
+QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 / 7 fwide4 (replaces fwide3) / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 planes-ws347-tow / 12 gaugecull-m5 / 13 cabinfar-5 (ref 146a42a80) / 14 cabindraws-5 part 3 / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5   LIGHT, beside: a0-drive2 (running) / pilot-w2why / engunits-e1-2 smoke / ring-census
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
