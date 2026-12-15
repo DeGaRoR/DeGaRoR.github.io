@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T04:21:51Z
+# WORKER-1 status, 2026-12-15T04:41:54Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-vram-b1 since 02:50:46Z
-- last progress: [run_gates] 11/467 jobs done · running RADIALDIV 1564 s, TOW/2 412 s
+- last progress: [run_gates] 17/467 jobs done · running RETRACT 875 s, WINGFLEX 196 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
