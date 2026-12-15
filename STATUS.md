@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-15 19:11Z
+# WORKER-2 status, 2026-12-15 19:17Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-183m**, started 18:57Z
+- **a0-183e**, started 19:17Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -256,30 +256,33 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - before a1fc1e0c7, after 2bab0e1e6 (they differ only in _cage_ui.js, _load_build.js); no build; _probe_arch_join.js --joined --half, 14 cards (caravan, beaver, rv first). The probe was read: it only loads and flies cards.
 - They run ONE AFTER THE OTHER, not side by side (A0 Integration's one-lane rule). Each pushes run.log + summary.txt (lines matching ===|FUEL|settled|FLIGHT|rejected|THREW) every time a card finishes.
 - planes-sheets-1 moves right behind them; nobody else's order changes. The STATUS table now sorts by the real wait chain.
+## 19:18Z a0-183m DONE (claude/ci-results-a0-183m, 320219d0b)
+- OPENORDER --rows 12,114,41,118,23,121,1,119,2,117 on a7ac8b81e: GATE OPENORDER: FAIL (1), the one red on 121 Boat lab: Four bare engines (after B-ITES / Piper Cub: spec 4, errors 1 "prop: through the wing (1 of 288 points)" | absent, drawn 2 differ: engines.y +0.072 m). It holds nothing.
+- All five official planes PASS: 12 DC-3-alike, 41 Super Petrel LS, 23 B-ITES, 1 Piper Cub, 2 Jodel D112. Boat lab 114, 118, 119, 117 PASS. No master step (none of the five red).
+- a0-183e step 3 re-run started 19:17:48.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-183e |  |
-| 2 | planes-fuel-before |  |
-| 3 | planes-fuel-after |  |
-| 4 | planes-sheets-1 |  |
-| 5 | reds-n182-6 | 2d66eb3ff |
-| 6 | reds-n182-7 | 2d66eb3ff |
-| 7 | reds-n182-8 | 2d66eb3ff |
-| 8 | reds-n182-9 | 2d66eb3ff |
-| 9 | pl-fcbis-5 |  |
-| 10 | deform-ws189-browser | a7d44154d |
-| 11 | deform-ws189-browser-master | c1d0e0def |
-| 12 | tcap3 |  |
+| 1 | planes-fuel-before |  |
+| 2 | planes-fuel-after |  |
+| 3 | planes-sheets-1 |  |
+| 4 | reds-n182-6 | 2d66eb3ff |
+| 5 | reds-n182-7 | 2d66eb3ff |
+| 6 | reds-n182-8 | 2d66eb3ff |
+| 7 | reds-n182-9 | 2d66eb3ff |
+| 8 | pl-fcbis-5 |  |
+| 9 | deform-ws189-browser | a7d44154d |
+| 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-183m | 19:17 | end | GATE lines:; every PASS and FAIL row, in full (tag: OFFICIAL = 12, 41, 23, 1, 2, these count; BOAT LAB = 114-122, listed only):; official planes red here: |
 | a0-184f | 18:55 | end |  |
-| a0-183d-r | 18:44 | end | GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
-| a0-183e | 18:57 | stopped |  |
-| a0-183d | 18:15 | end | DERIVED NO VERDICT  no GATE line (0 of 1 shard verdicts); OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
+| a0-183d-r | 18:44 | end |  |
+| a0-183d | 18:15 | end |  |
 | pl-fcbis-4 | 17:18 | end |  |
 | pl-cenf-1 | 17:00 | end |  |
 | floatkit-1 | 16:11 | dropped |  |
