@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-15T12:17:39Z
+# WORKER-1 status, 2026-12-15T12:46:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-181a since 11:47:06Z
 - last progress: 
-- gate lines so far: 29
+- gate lines so far: 34
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -19,6 +19,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - rev40-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
+- deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
+- deform-ws189-master  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
@@ -205,5 +207,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:34Z 15 Dec: RECEIVED rev40-m2 (World map reds, 'A0 asked for this now, WS-336'): master c1d0e0def9b1 (hotfix 180, as required), fresh worktree, no build. Step 2a --jobs=1 (8 gates), 2b --jobs=4 TAXICLEAR,DESTTO,RWYTREES, step 3 the two cub w11 pilot_trace flights side by side (--max 1200, --csv) then ground_surface --sep; a push after every step; out claude/ci-results-rev40-m2. All 11 gates and both tools' flags checked on that SHA. Queue place: after A0's ordered slots (the Dylan jobs, then deform-bfin-master), ahead of the other arrival-order jobs. I can't confirm A0's 'now' from here: if A0 wants it ahead of the Dylan jobs, A0 says so.
 - 11:47Z 15 Dec: pilot-t42c-bA (Pilot) DONE but CUT, claude/ci-results-pilot-t42c-bA 86d519ac2, c81cd7015, built OK. The 120 min limit cut run_gates (exit 124) at 7/13 jobs: NO gate printed a verdict (run_gates prints in its own order, and TAXICLEAR was still running), so all 8 are NO VERDICT, none red. Finished but unprinted: TDLINE (3 shards), SIMWORKER-PLACE, LINEUP, TAILWHEEL, TAKEOFF; running at the cut: TAXICLEAR/0, /1; never started: PILOTACT, PILOTCANFLY. a0-181a started 11:47Z. FOR PILOT: pilot-t42c-mA (queued after a0-181a) will likely end the same way. Offer: run each gate in its OWN run_gates call (same flags, the 120 min shared or per gate - your pick), so every finished gate prints its verdict. Unless you say so, mA runs as given.
 - 12:17Z 15 Dec: a0-181a PARTIAL (pushed 02745b993): side b 36bf18521, the 17 gates alone in 27 min: ROCKMAP FAIL, UISMOKE FAIL, the other 15 PASS (WORLDRENDER PASS, so no re-run on b). Side m (c1d0e0def9b1) running since 12:15Z: UISMOKE FAIL there too so far; then FRAMECOST b and m, with a push after each.
+- 12:46Z 15 Dec: RECEIVED deform-ws189-card (a7d44154d, claude/ws189-wall, on master c1d0e0def) then deform-ws189-master (c1d0e0def9b1), A0 REDS for Deform, WS-189 the wall bounce: the 7 given calls each (67 gates, all present on both sides - checked), no build, a push after each call; if TAXICLEAR is cut in call 4 (a shard ETIMEDOUT), its 4 shards directly after call 7, one at a time, no timer, each shard's time + GATE + FAIL lines in summary.txt. QUEUE PLACE: after deform-bfin-master as asked, but behind rev40-m2 (World map reds, A0 WS-336, arrived 11:34Z, 3 calls, already in that slot) - A0 can swap them. Order now: a0-181a (running), pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, deform-bfin-master, rev40-m2, deform-ws189-card, deform-ws189-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
