@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 15:06Z
+# WORKER-2 status, 2026-12-15 15:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -168,6 +168,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 15:05Z queued floatkit-1 (Planes · seaplanes), last place
 - ref d2c5a85fb (claude/scratch-floatkit), out claude/ci-results-floatkit-1. Steps: build.js (uncommitted) / run_gates FLOATKIT,STARTER,TUTORLOCK,FLOATSCLASSIC --jobs=2 --verbose / _scratch_float_switch.js x2 -> ci/floatkit-1/flights_1.log, flights_2.log. Every step runs; push after each. All 4 gate ids exist on that ref (none dropped). The scratch script was read: it only reads files and runs flights (it writes only with its dump option, which is not used).
 - Queue: a0-181c re-plan (running) > pl-cenf-1 > pl-fcbis-4 > reds-29b-taxiclear > reds-28c-uismoke > deform-ws189-browser > deform-ws189-browser-master > gaugecull-m1 > floatkit-1.
+## 15:20Z gaugecull-m1 WITHDRAWN (Planes · fleet fixes; it never started; it is now gaugecull-m5 on WORKER-5)
+- a0-181c re-plan step 2 (m OPENORDER) pushed 15:15:54: FAIL on all 4 shards (2/3/1/2), none cut; step 3 (b OPENORDER) running.
+- Queue: a0-181c re-plan > pl-cenf-1 > pl-fcbis-4 > reds-29b-taxiclear > reds-28c-uismoke > deform-ws189-browser > deform-ws189-browser-master > floatkit-1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -184,12 +187,12 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 10 | pilot-t42d-b2 | c81cd7015 |
 | 11 | pilot-t42d-m2 | c1d0e0def |
 | 12 | garage-light-slots-4 | fa3df0bd8 |
-| 13 | gaugecull-m1 | c1d0e0def |
-| 14 | floatkit-1 | d2c5a85fb |
+| 13 | floatkit-1 | d2c5a85fb |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| gaugecull-m1 15:20:30 |  | dropped |  |
 | reds-28c-uismoke-master 14:59:08 |  | dropped |  |
 | reds-29b-taxiclear-master 14:31:47 |  | dropped |  |
 | a0-181c side m |  | stopped |  |
