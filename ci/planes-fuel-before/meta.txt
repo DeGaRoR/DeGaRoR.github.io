@@ -1,0 +1,5 @@
+job: planes-fuel-before (* Planes, game bug: new planes lose their fuel tanks); ref a1fc1e0c7738ac611a0286a6041eb646104e428f (SCRATCH, never lands: the fuel probes (before)); no build; one lane
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_probe_arch_join.js --joined --half --cards=caravan,beaver,rv,da62,savannah,camel,spitfire,pittsAlike,mw5,twinBush,p38,pushPull,trimotor,fourEngine
+pushed each time a card finishes (a new '=== card' line or the end); summary.txt = lines matching ===|FUEL|settled|FLIGHT|rejected|THREW
+start: 2026-12-15T19:57:43Z
+node v22.23.5

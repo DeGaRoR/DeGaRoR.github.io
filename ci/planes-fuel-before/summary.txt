@@ -1,0 +1,6 @@
+=== caravan
+  JOINED settled: mass 1077.8 kg, nose axis [0.999,0.038,0.001], stats {"smax":0.005230873476929326,"bad":false}
+  JOINED FUEL {"litres":46,"tank":"nose"} [["nose",46]]
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
+=== beaver
