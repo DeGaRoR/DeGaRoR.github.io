@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T22:16:41Z
+# WORKER-1 status, 2026-12-15T22:17:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - garage-light-slots-8 since 22:16:35Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -284,6 +286,9 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:50Z 15 Dec: RECEIVED garage-light-slots-7 (Garage): b9e13fbb0 (claude/ci/light-slots-7; only tools/_linkframe_check.js differs from -6), build first (not committed), then alone (waits for no node/chrome): cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1; linkframe.log pushed in ci/. QUEUED right behind garage-light-slots-6 (LIGHT-SLOTS place), ahead of -6u. garage-light-slots-6 left as it is: its step 1 (linkframe) is running since 21:14, then its other steps.
 - 21:55Z 15 Dec: Garage: garage-light-slots-7 DROPPED unrun; REPLACED in its place (right behind garage-light-slots-6, ahead of -6u) by garage-light-slots-8: 74b40f73e (claude/ci/light-slots-8, light-slots merged with master 5714c1ee1), build first (not committed). Step 1 alone: _linkframe_check.js > linkframe.log, pushed as soon as it ends. Step 2: run_gates --jobs=2 --only=PROGRAMS,FRAMECOST,COMMITHYGIENE (plus --verbose), logs pushed. All 3 gate ids present. garage-light-slots-6 runs on to its end.
 - 22:14Z 15 Dec: RECEIVED garage-cg-label-1 (Garage): af31f16c3 (claude/ci/cg-label-1), build first (not committed), then alone (waits for no node/chrome): cd flyDiy && node tools/_roundtrip_check.js --only trips:cub > roundtrip_cub.log 2>&1; roundtrip_cub.log pushed whole, its LINKED ... BEFORE AND RELEASED lines at the top of summary.txt. QUEUED LAST, behind everything waiting (after pilot-needk-10c).
+- 22:17Z 15 Dec: a0-182cf: nothing of it was running; it finished at 21:25Z (both GATE lines pushed, d2065f28a). The Running line was stale: it showed the last JOBSTART, a lane's. Fixed: Running now shows the latest job started and not done. The queue runner never waited on it (lanes run beside it).
+- 22:17Z 15 Dec: garage-light-slots-6 STOPPED by the A0 order (the older tree), claude/ci-results-garage-light-slots-6 faee4d561. Step 1 LINKFRAME FAIL (1722 s): row 9b CONTROL, the same switches: the second roll-out links the world again, the pavement with it. Step 2 (run_gates --jobs=2, 11 gates) killed at 2015 s with 3/14 jobs done but no verdict printed (run_gates prints in registry order, and OPENORDER shards 2 and 3 were still running), so no gate of step 2 has a verdict. The live outputs of OPENORDER/2 and /3 are pushed in step2_live/.
+- 22:17Z 15 Dec: NEW ORDER (A0 Integration via A0 Assist): 1 garage-light-slots-8 (74b40f73e) STARTED 22:16:35, LINKFRAME pushed as soon as it has its GATE line, then PROGRAMS, FRAMECOST, COMMITHYGIENE. 2 gtrio3. 3 boat121-1, then garage-cam-3. 4 the rest in its old order: garage-light-slots-6u, pilot-t42f-b2, planes-ws347-tow1, micro-afb39-1, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, garage-planeload-1, garage-planeload-2, pl-hullwalk-1, r39fix-m, pilot-needk-10c, garage-cg-label-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
