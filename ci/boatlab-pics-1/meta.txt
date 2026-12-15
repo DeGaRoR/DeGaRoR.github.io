@@ -1,0 +1,9 @@
+job: boatlab-pics-1
+sha: 5d8b267fb2d9e16bf90ad6d71f914642d573c1ea
+start: 2026-12-15T21:47:55Z
+end: 2026-12-15T22:15:33Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/) 1: node tools/thumb_bake.js --secs 5400 --keys list:114,list:115,list:116,list:117,list:118,list:119,list:120,list:121,list:122 --keep /tmp/boat_thumbs ; 2: same + --hero --keep /tmp/boat_heroes ; 3: CHROME=/opt/pw-browsers/chromium node tools/_scratch_fleet_look.js fleet_look (CHROME set as a fallback path; playwright's own chromium is the same binary)

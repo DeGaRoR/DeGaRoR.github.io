@@ -1,2 +1,3 @@
 step1 thumbs exit 0
 step2 heroes exit 0
+step3 look exit 1

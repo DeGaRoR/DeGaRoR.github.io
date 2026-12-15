@@ -1,0 +1,15 @@
+ok    nine tiles: list:114 Boat lab: Aft blade pusher | list:115 Boat lab: Fin tractor on tip floats | list:116 Boat lab: Pylon tractor | list:117 Boat lab: Twin on the hull | list:118 Boat lab: Tandem pylon push-pull | list:119 Boat lab: Rod boat | list:120 Boat lab: Two-step hull | list:121 Boat lab: Four bare engines | list:122 Boat lab: Twin-boom pusher
+FAIL  the section head "Boat lab"
+ok    pictures: media/thumbs/list_114.webp 240, media/thumbs/list_115.webp 240, media/thumbs/list_116.webp 240, media/thumbs/list_117.webp 240, media/thumbs/list_118.webp 240, media/thumbs/list_119.webp 240, media/thumbs/list_120.webp 240, media/thumbs/list_121.webp 240, media/thumbs/list_122.webp 240
+shot section
+  card 117: Select a plane to see its fiche here.
+shot card_117
+  card 122: Select a plane to see its fiche here.
+shot card_122
+  card 121: Select a plane to see its fiche here.
+shot card_121
+ok    row 121 loads onto the stand
+shot loaded_121
+ok    the beta shows no boat lab (0)
+shot beta_all
+FLEET LOOK: FAIL 1
