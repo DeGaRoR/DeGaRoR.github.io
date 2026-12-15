@@ -1,0 +1,37 @@
+GATE CARDOPEN: FAIL (34), 34 cards opened
+
+every FAIL row:
+  FAIL cub            
+  FAIL pietenpol      
+  FAIL tigermoth      
+  FAIL stearman       
+  FAIL camel          
+  FAIL pittsAlike     
+  FAIL sesqui         
+  FAIL jodel          
+  FAIL c172           
+  FAIL chinook        
+  FAIL caravan        
+  FAIL rv             
+  FAIL spitfire       
+  FAIL roadster       
+  FAIL savannah       
+  FAIL ul1            
+  FAIL floatplane     
+  FAIL pusherPod      
+  FAIL motorglider    
+  FAIL radial         
+  FAIL etrainer       
+  FAIL ttail          
+  FAIL vtail          
+  FAIL mw5            
+  FAIL archaeopteryx  
+  FAIL ls4            
+  FAIL da62           
+  FAIL twinBush       
+  FAIL skymaster      
+  FAIL p38            
+  FAIL pushPull       
+  FAIL trimotor       
+  FAIL fourEngine     
+  FAIL beaver         

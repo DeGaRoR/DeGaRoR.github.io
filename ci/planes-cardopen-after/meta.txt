@@ -1,0 +1,6 @@
+job: planes-cardopen-after (* Planes, game bug: new planes lose their fuel tanks); ref 99c58d8411a00fde753f8e5c9b834fb2933ac335 (SCRATCH, never lands: GATE CARDOPEN on the fuel probes (afte); no build; one lane
+cmd: cd flyDiy && node --max-old-space-size=4096 tools/_cardopen_check.js --json=cards.json
+partial push every 3 min while it runs; at the end run.log + cards.json (flyDiy/cards.json copied here)
+start: 2026-12-15T19:57:28Z
+node v22.23.5
+end: 2026-12-15T19:57:38Z
