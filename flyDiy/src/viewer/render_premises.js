@@ -3415,6 +3415,12 @@ function make(THREE, scene, world, rec0, opts) {
     return m;
   }
   // a near prop's draw: props.js's parts of the key (its first level) once it has landed; asked again as they land
+  // TOWN-PEOPLE (A0 15 Dec): the town's people on the houses' ladder - their own cuts (pier_lods: l1 from 30 m, l2 from 90 m) and none
+  // past 200 m (HOUSE_PROP_GONE, the houses' people). The people only: every other town prop keeps its full cut (townkit o.propLevels)
+  function cityPropLevels(key) {
+    if (!/^person_/.test(key) || typeof propLevels !== 'function') return null;
+    const lv = propLevels(key); return lv && lv.length ? { levels: lv, gone: 200 } : null;
+  }
   function cityPropGeo(key) {
     if (typeof propReady !== 'function' || typeof propBuild !== 'function') return null;
     if (!propReady(key)) { if (!CITY.props.has(key) && typeof propWarm === 'function') { CITY.props.add(key); propWarm(key).then(() => { if (CITY.host) CITY.host.propsAgain(); }).catch(() => {}); } return null; }
@@ -3457,7 +3463,7 @@ function make(THREE, scene, world, rec0, opts) {
       shell.color.setScalar(CITY.city.lod.farGain); shell.name = 'city:shell';
       CITY.farMats = { shell };
       try {
-        const TO = { pack: KT.pack, city: CITY.city, tarr: T, HG, farMats: CITY.farMats, propGeo: cityPropGeo, onCell: cityCell, far: CITY_FAR, camera: o.camera,   /* PROP-VIEW (WS-301): the props as the camera sees them */
+        const TO = { pack: KT.pack, city: CITY.city, tarr: T, HG, farMats: CITY.farMats, propGeo: cityPropGeo, propLevels: cityPropLevels, onCell: cityCell, far: CITY_FAR, camera: o.camera,   /* PROP-VIEW (WS-301): the props as the camera sees them */
                                                 lotMats: cityLotMats(), lotGround: cityLotGround,
                                                 band: { W0: HLOD.fadeW || 40, W1: 120 } };
         CITY.host = window.TOWNKIT.townSteps ? yield* window.TOWNKIT.townSteps(THREE, TO, due) : window.TOWNKIT.town(THREE, TO);
