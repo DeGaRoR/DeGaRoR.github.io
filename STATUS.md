@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:01:23Z)
+# WORKER-3 status (2026-12-15T15:04:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -486,6 +486,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 QUEUE PLACES (WORKER-3, 15:01Z): running a0-181b-2 (ARCHETYPES --jobs=2 on 36bf18521) / 1 a0-181r / 2 a0-182a / 3 pl-aaauto-1 / 4 pavemin1 / 5 engunits-e0-1 / 6 fwide2 / 7 reds-recount-180-1 / 8 planes-ws332-r1-b3 / 9 planes-ws332-r1-m3 / 10 rev40-b / 11 cabinfar-1 / 12 reds-recount-180-2 / 13 reds-recount-180-3 / 14 reds-recount-180-4 / 15 reds-recount-180-5 / 16 reds-recount-180-6 / 17 reds-recount-180-7
 [15:01Z] * World · rocks & ground: A0 Integration put pavemin1 4th, ahead of fwide2, so it cannot reuse fwide2's master FRAMECOST log. It runs FRAMECOST --jobs=1 on c1d0e0def itself in part 5. * Garage: A0 Integration dropped garage-light-slots-4b (the tree is being changed); send the new job when it is ready.
 [15:01Z] * Planes · fleet fixes: cabinfar-1 now runs on 3d0071165 instead of ffdcd9bce. ffdcd9bce had not started. Same commands, build first, a push after each batch, full logs. Place 11 (after rev40-b, A0 Integration's order).
+[15:04Z] * Planes · fleet fixes: cabinfar-1 now runs on e9edfa58d (replaces 3d0071165 and ffdcd9bce; nothing had started). Batch 1 is now allowed up to 80 min; a timeout or kill is NO VERDICT. Same commands, build first, a push after each batch, full logs. Place 11.
 
 ## Running now
 a0-181b-2
@@ -514,7 +515,7 @@ a0-181b-2
 21. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
 22. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
 23. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
-24. cabinfar-1 - 3d00711651dce1cb23db738683de24f1a53171ff (3d0071165), build
+24. cabinfar-1 - e9edfa58d6d64a7c56f918909a581ab8fa5c57b8 (e9edfa58d), build
 25. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
 26. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
 27. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
