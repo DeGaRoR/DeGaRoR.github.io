@@ -5,3 +5,4 @@ side b: ee6411254 (hotfix 184: rebuild for reds-28 + reds-30 + field-wide-3 + li
 side b: 300 s, ===== EXIT 1, memory kills 0
 side m: 2d66eb3ff (HANDOVER: hotfix 182 (far trees by card, steady 20, recorder pose, mow), start 2026-12-15T18:50:32Z
 side m: 307 s, ===== EXIT 1, memory kills 0
+end: 2026-12-15T18:55:42Z
