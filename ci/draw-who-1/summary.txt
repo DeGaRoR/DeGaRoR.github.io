@@ -1,0 +1,13 @@
+job draw-who-1 @ d1c94183b2c73568786abfb47260272ab6a2d2f8 — NO VERDICT: killed by the memory limit; re-run queued
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+==== draw-who-1 @ d1c94183b: NO VERDICT (killed) ====
+The process was killed by the container's memory limit (exit 137 = SIGKILL) at 17:37:17Z, 9 min in, right after '17:34:09 taxi pin'.
+Kernel line: Memory cgroup out of memory: Killed process 20113 (node) total-vm:47741812kB, anon-rss:4834796kB
+Cause: my scheduling - it ran as a light job beside townppl1's FRAMECOST batch, whose two page processes held ~9 GB. Not a fault of the script: no FAILED / THREW line; no 'BY CASE -' block yet.
+It will be re-run with enough memory (queued before draw-why-2, nothing heavy beside it) and pushed to this same branch.
+
+Its log so far, whole: out/draw_who.log
