@@ -6,3 +6,4 @@ step 3: 1782 s (pauses included), memory kills 0
 step 4: gates red in step 3: FRAMES
 MISSIONFEAS
 step 4 m FRAMES: 9 s, memory kills 0
+step 4 m MISSIONFEAS: 547 s, memory kills 0

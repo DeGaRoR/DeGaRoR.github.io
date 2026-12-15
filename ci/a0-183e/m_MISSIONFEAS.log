@@ -1,0 +1,33 @@
+===== MASTER 2d66eb3ff 2026-12-15T19:47:45Z: --only=MISSIONFEAS --jobs=2
+[run_gates] 0/1 jobs done · running MISSIONFEAS 30 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 60 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 90 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 120 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 150 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 180 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 210 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 240 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 270 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 300 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 330 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 360 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 390 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 420 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 450 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 480 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 510 s
+[run_gates] 0/1 jobs done · running MISSIONFEAS 541 s
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+  (545 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+MISSIONFEAS FAIL   545.8 s
+total            545.8 s
+wall             545.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1
