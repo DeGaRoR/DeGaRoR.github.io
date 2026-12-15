@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T14:07:15Z
+# WORKER-1 status, 2026-12-15T14:08:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -31,6 +31,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
+- boatlab-fly  ref=a746533425eb0a6a27ae73f6a5c77a841a577a43
+- boatlab-cards  ref=fc48991b18b7ccc02e52f5abfa29c566eaabc276 build
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -219,5 +221,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:04Z 15 Dec: A0 Integration ORDER RULE noted: after the running job, (1) any a0-181* from A0 Assist, (2) Pilot's pilot-t42d-b2, -b3, -m2 (TAILWHEEL,PILOTACT only), -m3 as Pilot sends them, (3) the rest in today's order. None of (1)/(2) has reached me yet; when one does it goes ahead of every job not yet started (pl-m45-1 included). Now: livery-stroke-stills-2 running, then pl-m45-1, mownk2, deform-bfin-master, rev40-m2, deform-ws189-card/-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 - 14:05Z 15 Dec: RECEIVED Pilot's pilot-t42e-b2 (TAXICLEAR,TAILWHEEL,PILOTACT), -b3 (SIMWORKER-PLACE,PILOTCANFLY) on c81cd7015, -m2 (TAILWHEEL,PILOTACT), -m3 (SIMWORKER-PLACE,PILOTCANFLY) on master c1d0e0def9b1, replacing pilot-t42d-b2/-b3/-m2/-m3: built first, then run_gates --no-build --verbose --jobs=2 as given, NO time limit on any (so TAXICLEAR in b2 cannot be cut by a limit here), partials every 30 min. Queued NEXT in that order per A0's rule (only an a0-181* job may go before them). DROPPED mownk2 (World rocks & ground withdrew it: superseded by mown-k-1; never started). Order: livery-stroke-stills-2 (running), pilot-t42e-b2, -b3, -m2, -m3, pl-m45-1, deform-bfin-master, rev40-m2, deform-ws189-card/-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 - 14:07Z 15 Dec: RECEIVED a0-181m (A0 Assist, URGENT hotfix 181): master c1d0e0def9b1 only, --no-build: cmd1 LINEUP,TOW,CONTACT,SKISARDENT --jobs=2, cmd2 ROUNDTRIP --jobs=1, a push after each; every FAIL row in full and compared by check name (numbers masked) with candidate 36bf18521's rows in claude/ci-results-a0-181b: same on both / only b / only m, with the numbers; a cut shard = NO VERDICT. Queued FIRST, right after livery-stroke-stills-2 (running), ahead of Pilot's t42e four and pl-m45-1.
+- 14:07Z 15 Dec: RECEIVED boatlab-fly (a746533425, claude/boatlab-1, no build: hull_matrix --one=classic:<card> for the nine cards, 3 at a time, a push after each card) and boatlab-cards (fc48991b1, claude/scratch-boatlab-cards, build.js first, then the 55 gates as given --jobs=2 --verbose, a push after each gate printed; every FAIL row by check name), Planes seaplanes, due Wed 16 Dec 16:00Z. All nine card names and all 55 gate ids present. Queued behind the Dylan / Perf / Assist jobs, ahead of sea-sweep-1 (after pilot-needk-10c).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
