@@ -1,6 +1,6 @@
-2026-12-15T18:09:36Z
-RUNNING: townppl1 batch 4b: NOCONES re-run alone since 2026-12-15T18:02:02Z
-QUEUE PLACES: HEAVY: 1 townppl1 batch 4b NOCONES (running, alone) / 2 planes-arch2 (starts right after) / 3 engunits-e0-2 / 4 draw-who-1 re-run / 5 progsort-p1 (takes draw-why-2's place) / 6 floatkit-2 / 7 gaugecull-b6 / 8 gaugecull-b5 batch 2 / 9 gaugecull-m5 / 10 cabinfar-5 (ref fd76874b0) / 11 cabindraws-5 part 3 (rig 418c75efc) / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5   LIGHT (after NOCONES): pilot-l1w-b2 (~1 min) / pilot-t42f-td (no timer)
+2026-12-15T18:10:38Z
+RUNNING: planes-arch2 since 18:10Z (archaeopteryx + ls4, then motorglider + caravan) + light beside it: pilot-l1w-b2, then pilot-t42f-td
+QUEUE PLACES: HEAVY: 1 planes-arch2 (running) / 2 engunits-e0-2 / 3 draw-who-1 re-run / 4 progsort-p1 / 5 floatkit-2 / 6 gaugecull-b6 / 7 gaugecull-b5 batch 2 / 8 gaugecull-m5 / 9 cabinfar-5 (ref fd76874b0) / 10 cabindraws-5 part 3 (rig 418c75efc) / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5   LIGHT: pilot-l1w-b2 (running) / pilot-t42f-td (no timer)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -36,3 +36,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - pilot-l1w-b (fix): GATE ONEWAYLAND: FAIL (2) (w2 story final, 0 and 1 kt). Pushed.
 - pilot-l1w-x (mutant, expected red): GATE ONEWAYLAND: FAIL (28). Pushed.
 - draw-why-2: WITHDRAWN by its owner, dropped unrun.
+- townppl1 DONE: 17 PASS; FAIL PREMRASTER, PREMCOOK, ASSETS, NOCONES (re-run alone), FRAMECOST (18).
