@@ -1,0 +1,9 @@
+job: reds-small-1
+sha: 12e63654d426c6ee7e27c72914d6bd36f8292dfc
+start: 2026-12-15T16:31:23Z
+end: 2026-12-15T16:31:23Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (repo root) bash ci/reds-small/run.sh ci/reds-small-1 ../wt-reds-small
