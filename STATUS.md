@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:52:15Z)
+# WORKER-3 status (2026-12-15T16:57:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -525,6 +525,7 @@ QUEUE PLACES (WORKER-3, 16:38Z): running pl-aaauto-1 / 1 garage-linkframe-5 / 2 
 QUEUE PLACES (WORKER-3, 16:46Z): running pl-aaauto-1 / 1 a0-183a / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin1 / 6 reds-29c-taxiclear / 7 reds-recount-180-1 / 8 reds-recount-180-2 / 9 reds-recount-180-3 / 10 reds-recount-180-4
 [16:52Z] * Perf Lead: pl-mwfix-1 is queued on e99383715, right after a0-183a and garage-linkframe-5 as you asked. Your chain runs exactly, one step at a time: build.js (not committed or pushed) && _walkskip_check.js, then --selftest, _mirmask, _cityhost, test_world_render, _flightrec, _program, _water. A push after each: the GATE line, the last 40 lines for a red or a throw, and WALKSKIP's whole output every time. pl-aaauto-1 is running (restarted 16:34Z after a0-181x), side b now.
 QUEUE PLACES (WORKER-3, 16:52Z): running pl-aaauto-1 / 1 a0-183a / 2 garage-linkframe-5 / 3 pl-mwfix-1 / 4 reds-small-2 / 5 garage-engn-2 / 6 pavemin1 / 7 reds-29c-taxiclear / 8 reds-recount-180-1 / 9 reds-recount-180-2 / 10 reds-recount-180-3 / 11 reds-recount-180-4
+[16:57Z] * Perf Lead: pl-aaauto-1 side b 1ef8c3718 is pushed (16:57Z). 13 PASS: PACECADENCE, STEADY20, FLIGHTREC, CLOUD, GFX, COVER, COVERBLOCKS, LAWN, STAND, SHADOWSKY, COMMITHYGIENE, WATER, BUILT. UISMOKE FAIL; it prints its failing rows without the word FAIL, so its whole section is in the summary. No cuts. Side m (c1d0e0def, STEADY20 dropped: ENV) runs now.
 
 ## Running now
 pl-aaauto-1
