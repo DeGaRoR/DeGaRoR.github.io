@@ -5218,7 +5218,7 @@ html.phone #phFlyOk:active { filter:brightness(.82); }
     </div>
   </aside>
 </div>
-<script>window.FLYDIY_BUILD='9e137e51e922';window.FLYDIY_BUILD_DATE='2026-12-15T14:49:40.290Z';</script>
+<script>window.FLYDIY_BUILD='53679bb1e351';window.FLYDIY_BUILD_DATE='2026-12-15T12:14:43.555Z';</script>
 <script>
 // ===========================================================================
 // THE NAMES (G3240 NAMES, 2026-10-22; GAME-PLAN-2026-10-15 §R and §13). The user, 15 Oct: "Everything should have a
@@ -7518,7 +7518,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = MENU_MUSIC
   // ---- THE RUN ----------------------------------------------------------------------------------------------------
   const nav = W.navigator || {};
   const API = W.WELCOME = {
-    ORDER, LABEL, KEY, cleanGpu, gpuClass, isSoftware, memClass, mobileWhy, decide, isRig, probe,
+    ORDER, LABEL, KEY, cleanGpu, gpuClass, isSoftware, memClass, vramGB, mobileWhy, decide, isRig, probe,
     MODES, READY, decideMode, mode: null,   // G2210: mode = decideMode's answer for this load
     // (GATE BETA's door: the mode menu itself, opened on this page as at a start - the gate reads its rows and removes it)
     menu: () => showMenu(API.env || probe(), API.decision || {}, W.localStorage),
@@ -41655,32 +41655,72 @@ function placeAtStand(sim, a, st) {
 // moves it vertically so the lowest contact (node minus radius, over the ground at its own x, z) is 1 cm
 // clear - the clearance sim.reset() leaves on the design floor. The GAME's placement step (app.js
 // applyRoute); the gates' spawn datums are untouched. Returns the vertical shift (m).
-function seatOnGround(sim, groundH, refs) {
+function seatOnGround(sim, groundH, refs, opt) {
   if (typeof groundH !== 'function') return 0;
   const P = sim.p, R = sim.r;
   const clr = i => P[i * 3 + 1] - (R[i] || 0) - groundH(P[i * 3], P[i * 3 + 2]);
   const M = refs && refs.mains, tw = refs && refs.tw;
   if (M && M.length && tw != null && tw >= 0) {
-    for (let it = 0; it < 3; it++) {           // the ground under the wheel moves as it swings: three passes
-      let ax = 0, ay = 0, az = 0, cM = 0;
-      for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; cM += clr(i); }
-      ax /= M.length; ay /= M.length; az /= M.length; cM /= M.length;
-      // G3800: a twin boom's two tail contacts stand for one at their middle (the pitch about the mains, no roll)
-      const t2 = refs.tw2 != null && refs.tw2 >= 0 ? refs.tw2 : tw;
-      let ux = 0.5 * (P[tw * 3] + P[t2 * 3]) - ax, uz = 0.5 * (P[tw * 3 + 2] + P[t2 * 3 + 2]) - az;
-      const L = Math.hypot(ux, uz);
-      if (L < 0.2) break;
-      ux /= L; uz /= L;
-      const hT = 0.5 * (P[tw * 3 + 1] + P[t2 * 3 + 1]) - ay, Rr = Math.hypot(L, hT), want = hT - (0.5 * (clr(tw) + clr(t2)) - cM);
-      if (Math.abs(want) >= Rr) break;
-      const th = Math.asin(want / Rr) - Math.atan2(hT, L);
-      if (!(Math.abs(th) < 0.35) || Math.abs(th) < 1e-5) break;   // 20 deg: past that it is not a stand
-      const cs = CORE_MATH.cos(th), sn = CORE_MATH.sin(th);
-      for (let i = 0; i < sim.n; i++) {
-        const s = (P[i * 3] - ax) * ux + (P[i * 3 + 2] - az) * uz, h = P[i * 3 + 1] - ay;
-        const s2 = s * cs - h * sn, h2 = s * sn + h * cs;
-        P[i * 3] += (s2 - s) * ux; P[i * 3 + 2] += (s2 - s) * uz; P[i * 3 + 1] = ay + h2;
+    const pitchPass = () => {
+      for (let it = 0; it < 3; it++) {           // the ground under the wheel moves as it swings: three passes
+        let ax = 0, ay = 0, az = 0, cM = 0;
+        for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; cM += clr(i); }
+        ax /= M.length; ay /= M.length; az /= M.length; cM /= M.length;
+        // G3800: a twin boom's two tail contacts stand for one at their middle (the pitch about the mains, no roll)
+        const t2 = refs.tw2 != null && refs.tw2 >= 0 ? refs.tw2 : tw;
+        let ux = 0.5 * (P[tw * 3] + P[t2 * 3]) - ax, uz = 0.5 * (P[tw * 3 + 2] + P[t2 * 3 + 2]) - az;
+        const L = Math.hypot(ux, uz);
+        if (L < 0.2) break;
+        ux /= L; uz /= L;
+        const hT = 0.5 * (P[tw * 3 + 1] + P[t2 * 3 + 1]) - ay, Rr = Math.hypot(L, hT), want = hT - (0.5 * (clr(tw) + clr(t2)) - cM);
+        if (Math.abs(want) >= Rr) break;
+        const th = Math.asin(want / Rr) - Math.atan2(hT, L);
+        if (!(Math.abs(th) < 0.35) || Math.abs(th) < 1e-5) break;   // 20 deg: past that it is not a stand
+        const cs = CORE_MATH.cos(th), sn = CORE_MATH.sin(th);
+        for (let i = 0; i < sim.n; i++) {
+          const s = (P[i * 3] - ax) * ux + (P[i * 3 + 2] - az) * uz, h = P[i * 3 + 1] - ay;
+          const s2 = s * cs - h * sn, h2 = s * sn + h * cs;
+          P[i * 3] += (s2 - s) * ux; P[i * 3 + 2] += (s2 - s) * uz; P[i * 3 + 1] = ay + h2;
+        }
       }
+    };
+    pitchPass();
+    // SPAWN-SEAT (14 Dec): opt.roll - THE MAINS ON THEIR GROUND ACROSS THE SLOPE TOO. The pitch above levels the third
+    // wheel against the mains' MEAN; on a cross-fall (Jolene's w6 spawn: 9.5 %) one main stood 18 cm up and the
+    // airframe rocked onto it at the first step. The roll turns the airframe about the axis through the
+    // mains' centroid along the body (the heading's own axis) until the outermost two mains clear their ground
+    // alike, then the pitch again; three passes. Opt-in (the page's starts): the gates' line-up datums are untouched.
+    if (opt && opt.roll && M.length >= 2) for (let k = 0; k < 3; k++) {
+      // the axis: the BODY's own (the solver's heading axis, refs.noseFrame -> refs.tailMid), through the mains' centroid -
+      // turning about it leaves the heading exactly the strip's (a horizontal axis swung the nose of a taildragger sat
+      // 11 deg tail-down by tan 11 x sin 5.4 = 1 deg; the mains-to-tailwheel line still by 0.6). Without those refs, the
+      // line from the mains' centroid to the third wheel
+      let ax = 0, ay = 0, az = 0;
+      for (const i of M) { ax += P[i * 3]; ay += P[i * 3 + 1]; az += P[i * 3 + 2]; }
+      ax /= M.length; ay /= M.length; az /= M.length;
+      const avg = ids => { const o = [0, 0, 0]; for (const i of ids) { o[0] += P[i * 3]; o[1] += P[i * 3 + 1]; o[2] += P[i * 3 + 2]; } return o.map(v => v / ids.length); };
+      const nf = refs.noseFrame, tm = refs.tailMid, body = Array.isArray(nf) && nf.length && Array.isArray(tm) && tm.length;
+      const n0 = body ? avg(nf) : null, t0 = body ? avg(tm) : null;
+      let kx = body ? t0[0] - n0[0] : P[tw * 3] - ax, ky = body ? t0[1] - n0[1] : P[tw * 3 + 1] - ay, kz = body ? t0[2] - n0[2] : P[tw * 3 + 2] - az;
+      const L = Math.hypot(kx, ky, kz);
+      if (Math.hypot(kx, kz) < 0.2) break;
+      kx /= L; ky /= L; kz /= L;
+      const hL = Math.hypot(kx, kz), lx = -kz / hL, lz = kx / hL, lat = i => (P[i * 3] - ax) * lx + (P[i * 3 + 2] - az) * lz;
+      let iL = M[0], iR = M[0]; for (const i of M) { if (lat(i) < lat(iL)) iL = i; if (lat(i) > lat(iR)) iR = i; }
+      if (lat(iR) - lat(iL) < 0.2) break;
+      // Rodrigues about k through the centroid: v' = v c + (k x v) s + k (k.v)(1 - c)
+      const rot = (x, y, z, c, sn) => { const vx = x - ax, vy = y - ay, vz = z - az, d = kx * vx + ky * vy + kz * vz;
+        return [ax + vx * c + (ky * vz - kz * vy) * sn + kx * d * (1 - c), ay + vy * c + (kz * vx - kx * vz) * sn + ky * d * (1 - c),
+                az + vz * c + (kx * vy - ky * vx) * sn + kz * d * (1 - c)]; };
+      const gap = (c, sn) => { const q = rot(P[iR * 3], P[iR * 3 + 1], P[iR * 3 + 2], c, sn), w = rot(P[iL * 3], P[iL * 3 + 1], P[iL * 3 + 2], c, sn);
+        return (q[1] - (R[iR] || 0) - groundH(q[0], q[2])) - (w[1] - (R[iL] || 0) - groundH(w[0], w[2])); };
+      const g0 = gap(1, 0), e = 1e-3, dg = (gap(CORE_MATH.cos(e), CORE_MATH.sin(e)) - g0) / e;
+      if (!(Math.abs(dg) > 1e-6)) break;
+      const ph = -g0 / dg;
+      if (!(Math.abs(ph) < 0.35) || Math.abs(ph) < 1e-5) break;
+      const cs = CORE_MATH.cos(ph), sn = CORE_MATH.sin(ph);
+      for (let i = 0; i < sim.n; i++) { const q = rot(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], cs, sn); P[i * 3] = q[0]; P[i * 3 + 1] = q[1]; P[i * 3 + 2] = q[2]; }
+      pitchPass();
     }
   }
   let minC = Infinity;
@@ -42924,6 +42964,10 @@ function makePilot(sim, def, world, opts) {
   // water over its terrain). Every other build - a fixed gear, a land retract - is untouched (AMPHG false)
   const AMPHG = GEAR && !!(def.parts && def.parts.amph);
   const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);   // SKIS-PC6: a hydraulic wheel-ski
+  // WS-247 REOPENED (the user 15 Dec: "the skis were also never retracting or extending"): the selector last WRITTEN by this
+  // pilot - it writes ctl.ski only when its own choice changes (or nobody has chosen: a reset left null), so the player's
+  // press under the autopilot (app.js skiKeyUnderAP, the key and the cockpit's selector) holds until the pilot's next decision
+  let skiSet;
   // GEAR-LEVER: an amphibian on FLOATS (the take-off from the water waits for the wheels up; the hull amphibian keeps its
   // validated run)
   const AMPHF_TO = AMPHG && !!(def.spec && def.spec.gear && def.spec.gear.type === 'floats');
@@ -45788,7 +45832,9 @@ function makePilot(sim, def, world, opts) {
       else if (ph === 'GLIDE' && agl < 150) want = skiOn(cg[0], cg[2]);
       else if (to && Number.isFinite(to.x) && (ph === 'DOWNWIND' || ph === 'BASE' || ph === 'FINAL' || ph === 'CROSSWIND' ||
                ph === 'FLARE' || (ph === 'INBOUND' && Math.hypot(to.x - cg[0], to.z - cg[2]) < 6000))) want = skiOn(to.x, to.z);
-      sim.ctl.ski = want;
+      // (WS-247: it wrote want EVERY step, the nulls too - the player's press lasted one step under the autopilot, the
+      // player's mode by default; the gear writes only a choice. An autopilot-only flight writes the same values as before)
+      if (want !== skiSet || (sim.ctl.ski == null && want != null)) { sim.ctl.ski = want; skiSet = want; }
     }
     // RETRACT-1: THE GEAR, by the phase (RETRACT-STUDY §3.6). UP after a positive climb (15 m over the field, climbing at
     // 1 m/s) in the climb-out and the go-around, and anywhere en route; DOWN for the circuit (downwind, base, final), on an
@@ -77296,7 +77342,7 @@ if (typeof module !== 'undefined' && typeof require === 'function' && typeof __f
 })();
 </script>
 <script type="text/x-flydiy">window.BOOT&&BOOT.phase('core','reading the model')</script>
-<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='fea845d34e97';window.FLYDIY_BUILD='9e137e51e922';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
+<script type="text/x-flydiy">window.FLYDIY_CORE_SHA='abecaf69e1a3';window.FLYDIY_BUILD='53679bb1e351';window.FLYDIY_AUDIO_SRC={"engine_worklet":"src/viewer/audio/engine_worklet.js?v=26807db6","prop_worklet":"src/viewer/audio/prop_worklet.js?v=48283511","airframe_worklet":"src/viewer/audio/airframe_worklet.js?v=d627c4b0"};window.FLYDIY_MUSIC=[{"id":"fma238392","file":"media/audio/music/holiznacc0_yet_again.ae80f04f.mp3","title":"Yet Again","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/yet-again-lofi-peaceful/","station":"lofi","contexts":["garage","welcome"],"lufs":-16,"durationS":135.9},{"id":"fma275835","file":"media/audio/music/holiznacc0_break_from_reality.6cd41edd.mp3","title":"Break From Reality","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/break-from-reality-lofi-peaceful-mp3/","station":"lofi","contexts":["garage","welcome","cruise"],"lufs":-16,"durationS":207},{"id":"fma275843","file":"media/audio/music/holiznacc0_the_best_of_times.4c1984ae.mp3","title":"The Best Of Times","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":168},{"id":"fma267057","file":"media/audio/music/holiznacc0_faded_in_the_sunlight.4ce1349b.mp3","title":"Faded in the Sunlight","artist":"HoliznaCC0","album":"Summer Air ( Lo-fi )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/faded-in-the-sunlight/","station":"lofi","contexts":["garage","welcome"],"lufs":-17.2,"durationS":178.2},{"id":"fma265836","file":"media/audio/music/holiznacc0_peaceful_drift.55118944.mp3","title":"Peaceful Drift","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/peaceful-drift-lofi-nostalgic-calm/","station":"lofi","contexts":["garage"],"lufs":-17.4,"durationS":128.3},{"id":"fma265847","file":"media/audio/music/holiznacc0_ease_into_night.32448511.mp3","title":"Ease into Night","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ease-into-night-lofi-relax-chill/","station":"lofi","contexts":["garage"],"lufs":-17.9,"durationS":151.8},{"id":"fma268742","file":"media/audio/music/holiznacc0_washed_up.eca2e877.mp3","title":"Washed Up","artist":"HoliznaCC0","album":"OCEAN MEMORY ( Lo-fi Chill )","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/washed-up/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":234.6},{"id":"fma275832","file":"media/audio/music/holiznacc0_down_time.c1f35243.mp3","title":"Down Time","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/down-time-lofi-peaceful-mp3/","station":"lofi","contexts":["garage"],"lufs":-16,"durationS":130.3},{"id":"fma275836","file":"media/audio/music/holiznacc0_ocean_breeze.1c28251e.mp3","title":"Ocean Breeze","artist":"HoliznaCC0","album":"Public Domain Lofi","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/","station":"lofi","contexts":["garage","cruise"],"lufs":-16,"durationS":197.6},{"id":"fma164357","file":"media/audio/music/loyalty_freak_music_traveling_in_your_mind.993d471f.mp3","title":"Traveling in your mind","artist":"Loyalty Freak Music","album":"TO CHILL AND STAY AWAKE","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/TO_CHILL_AND_STAY_AWAKE/Loyalty_Freak_Music_-_TO_CHILL_AND_STAY_AWAKE_-_05_Traveling_in_your_mind/","station":"lofi","contexts":["cruise","welcome","garage"],"lufs":-18.2,"durationS":236.6},{"id":"fma171982","file":"media/audio/music/loyalty_freak_music_beach.b048753f.mp3","title":"Beach","artist":"Loyalty Freak Music","album":"MELODIES WITH A BEAT","licence":"CC0","source":"https://freemusicarchive.org/music/Loyalty_Freak_Music/MELODIES_WITH_A_BEAT/Loyalty_Freak_Music_-_MELODIES_WITH_A_BEAT_-_08_Beach/","station":"lofi","contexts":["garage"],"lufs":-17.3,"durationS":161},{"id":"fma279362","file":"media/audio/music/holiznacc0_kodama.566d47aa.mp3","title":"Kodama","artist":"HoliznaCC0","album":"Nature Spirit","licence":"CC0","source":"https://freemusicarchive.org/music/holiznacc0/nature-spirit/kodama/","station":"jazz","contexts":["garage"],"lufs":-18.7,"durationS":150.7},{"id":"fma278622","file":"media/audio/music/ketsa_as_above_so_below.89e379ac.mp3","title":"As Above So Below","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/as-above-so-below-1/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":233.4},{"id":"fma279012","file":"media/audio/music/ketsa_time_runs_like_the_thames.6ff984d7.mp3","title":"Time Runs Like The Thames","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/vintage-modernity/time-runs-like-the-thames/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":274},{"id":"fmaia_shreveport_stomp","file":"media/audio/music/jelly_roll_morton_shreveport_stomp.e54398f1.mp3","title":"Shreveport Stomp","artist":"Jelly Roll Morton","album":"1924","licence":"Public domain","source":"https://archive.org/details/shreveport-stomp-jelly-roll-morton-1924","station":"jazz","contexts":["garage"],"lufs":-21,"durationS":171},{"id":"fmaia_wolverine_blues","file":"media/audio/music/benson_orchestra_of_chicago_jelly_roll_morton_wolverine_blues.1d938bf6.mp3","title":"Wolverine Blues","artist":"Benson Orchestra of Chicago (Jelly Roll Morton)","album":"1923, Library of Congress National Jukebox","licence":"Public domain","source":"https://archive.org/details/loc-jukebox-67806-wolverine-blues","station":"jazz","contexts":["garage"],"lufs":-17.5,"durationS":184.8},{"id":"fma278664","file":"media/audio/music/tommaso_croce_generic_sloppy_dub.9cc4f5ec.mp3","title":"Generic Sloppy Dub","artist":"Tommaso Croce","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Dilating_Times/backwards/generic-sloppy-dub/","station":"dubambient","contexts":["garage","cruise"],"lufs":-17.4,"durationS":316.7},{"id":"fma278757","file":"media/audio/music/1000_handz_greenery.6b82d1b4.mp3","title":"Greenery","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/greenery/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":209.4},{"id":"fma278845","file":"media/audio/music/guided_levitation_return_to_our_home.763873e2.mp3","title":"Return To Our Home","artist":"Guided Levitation","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/guided-levitation/eternal/return-to-our-home/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":430.2},{"id":"fma279307","file":"media/audio/music/matthew_c_wright_calming_royalty_free_piano_a_season_of_change.1228ba10.mp3","title":"Calming Royalty Free Piano - \"A Season of Change\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/calming-royalty-free-piano-a-season-of-change/","station":"classical","contexts":["garage","welcome"],"lufs":-17.6,"durationS":151},{"id":"fma279308","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_autumn_sunshine.cfc128af.mp3","title":"Gentle Royalty Free Piano - \"Autumn Sunshine\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-autumn-sunshine/","station":"classical","contexts":["garage","welcome"],"lufs":-18.7,"durationS":186.2},{"id":"fma279304","file":"media/audio/music/matthew_c_wright_gentle_royalty_free_piano_rustling.3ea1a7a8.mp3","title":"Gentle Royalty Free Piano - \"Rustling\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/slow-royalty-free-piano-away-for-autumn/gentle-royalty-free-piano-rustling/","station":"classical","contexts":["garage","welcome"],"lufs":-17,"durationS":161.1},{"id":"fmaia_goldberg_14","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_13.e46289fd.mp3","title":"Goldberg Variations, BWV 988: Variatio 13","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":254.5},{"id":"fmaia_goldberg_20","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_19.024a83f6.mp3","title":"Goldberg Variations, BWV 988: Variatio 19","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.2,"durationS":85},{"id":"fmaia_goldberg_25","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_24_canone_a.38d27e77.mp3","title":"Goldberg Variations, BWV 988: Variatio 24, Canone all'Ottava","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16.4,"durationS":165.5},{"id":"fmaia_goldberg_27","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_variatio_26.cb2b4f50.mp3","title":"Goldberg Variations, BWV 988: Variatio 26","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-16,"durationS":122.8},{"id":"fmaia_goldberg_31","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria_da_capo.b65c85c5.mp3","title":"Goldberg Variations, BWV 988: Aria da capo","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-17.2,"durationS":170.1},{"id":"fmaia_goldberg_01","file":"media/audio/music/kimiko_ishizaka_j_s_bach_goldberg_variations_bwv_988_aria.8a525c07.mp3","title":"Goldberg Variations, BWV 988: Aria","artist":"Kimiko Ishizaka (J. S. Bach)","album":"The Open Goldberg Variations","licence":"CC0","source":"https://archive.org/details/OpenGoldbergVariations","station":"classical","contexts":["garage","welcome"],"lufs":-19.6,"durationS":299.5},{"id":"fma278391","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_i_m_callin_late.73576f4b.mp3","title":"Peaceful Royalty Free Guitar - \"I'm Callin' Late\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-im-callin-late/","station":"roots","contexts":["garage","cruise"],"lufs":-19.2,"durationS":138.8},{"id":"fma279039","file":"media/audio/music/mr_smith_ranchero.03b7fda8.mp3","title":"Ranchero","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/synchromatic/ranchero/","station":"roots","contexts":["garage","cruise"],"lufs":-16.5,"durationS":114.2},{"id":"fma278388","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_a_cloudy_life.5400048e.mp3","title":"Calming Royalty Free Guitar - \"A Cloudy Life\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-a-cloudy-life/","station":"roots","contexts":["garage"],"lufs":-19,"durationS":170.8},{"id":"fma237449","file":"media/audio/music/mr_smith_ships.d2277b62.mp3","title":"Ships","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/ships/","station":"roots","contexts":["garage","cruise"],"lufs":-16.6,"durationS":82.1},{"id":"fma248055","file":"media/audio/music/mr_smith_quidi_vidi.94325e9a.mp3","title":"Quidi Vidi","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/quidi-vidi/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.9},{"id":"fma248226","file":"media/audio/music/mr_smith_in_the_mist.4ca7d4da.mp3","title":"In the Mist","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/in-the-mist/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":54.7},{"id":"fma256748","file":"media/audio/music/maarten_schellekens_whispers_of_the_glen.a0af8efe.mp3","title":"Whispers of the Glen","artist":"Maarten Schellekens","album":null,"licence":"CC0","source":"https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/whispers-of-the-glen/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":161.6},{"id":"fma273704p1","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_1.cc7cdbdd.mp3","title":"Ghostman Blues, part 1","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":161},{"id":"fma273704p3","file":"media/audio/music/daniel_william_lawrence_ghostman_blues_full_album_part_3.0ee810e4.mp3","title":"Ghostman Blues, part 3","artist":"Daniel William Lawrence","album":"Ghostman Blues - Full Album (Traditional, Instrumental Blues)","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/ghostman-blues-full-album-traditional-instrumental-blues/ghostman-blues-full-album-traditional-instrumental-blues-album/","station":"blues","contexts":["garage"],"lufs":-16.1,"durationS":178.9},{"id":"fma271999p2","file":"media/audio/music/daniel_william_lawrence_a_land_of_corn_and_wine_part_2.1a3e2a6e.mp3","title":"A Land of Corn and Wine, part 2","artist":"Daniel William Lawrence","album":"A Land of Corn and Wine","licence":"CC0","source":"https://freemusicarchive.org/music/daniel-william-lawrence/a-land-of-corn-and-wine/a-land-of-corn-and-wine-traditional-instrumental-blues-full-album/","station":"blues","contexts":["garage"],"lufs":-16,"durationS":355.7},{"id":"fma277192","file":"media/audio/music/ketsa_time_falls_like_autumn_leaves.0b326725.mp3","title":"Time falls like Autumn Leaves","artist":"Ketsa","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/Ketsa/soul-sighs/time-falls-like-autumn-leaves/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":159.7},{"id":"fma279132","file":"media/audio/music/1000_handz_neighbor.194f378e.mp3","title":"Neighbor","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/neighbor/","station":"jazz","contexts":["garage","cruise"],"lufs":-16,"durationS":129.9},{"id":"fma279302","file":"media/audio/music/1000_handz_busted_tape.8ac88609.mp3","title":"Busted Tape","artist":"1000 Handz","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-chillstudylounge-instrumentals/busted-tape/","station":"jazz","contexts":["garage"],"lufs":-16,"durationS":66},{"id":"fma277908","file":"media/audio/music/pamela_yuen_beloved.95635664.mp3","title":"Beloved","artist":"Pamela Yuen","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/pamela-yuen/ambient-music-1/beloved-1/","station":"dubambient","contexts":["garage","cruise"],"lufs":-16,"durationS":211.7},{"id":"fma233918","file":"media/audio/music/mr_smith_the_newfie.010088ef.mp3","title":"The Newfie","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/the-newfie/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":87.3},{"id":"fma237242","file":"media/audio/music/mr_smith_da_rock.f15eeafe.mp3","title":"Da Rock","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/da-rock/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":119},{"id":"fma237915","file":"media/audio/music/mr_smith_nfld.ba344a97.mp3","title":"NFLD","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/a-new-roar/nfld/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":105.5},{"id":"fma246044","file":"media/audio/music/mr_smith_the_newfie_pt_2.6d0e2be2.mp3","title":"The Newfie Pt 2","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/the-newfie-pt-2/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":85.4},{"id":"fma250186","file":"media/audio/music/mr_smith_sun_glitter.0a050709.mp3","title":"Sun Glitter","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/sun-glitter/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":66.5},{"id":"fma252236","file":"media/audio/music/mr_smith_birchy_nap.e91e17e6.mp3","title":"Birchy Nap","artist":"Mr Smith","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/mr-smith/kerplunk/birchy-nap/","station":"roots","contexts":["garage","cruise"],"lufs":-16,"durationS":55.2},{"id":"fma278389","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_brown_hair_and_chacos.53071383.mp3","title":"Quiet Royalty Free Guitar - \"Brown Hair and Chacos\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-brown-hair-and-chacos/","station":"roots","contexts":["garage","cruise"],"lufs":-18.5,"durationS":151},{"id":"fma278390","file":"media/audio/music/matthew_c_wright_slow_royalty_free_guitar_how_about_forever.19ea0bdb.mp3","title":"Slow Royalty Free Guitar - \"How About Forever\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/slow-royalty-free-guitar-how-about-forever/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":189.2},{"id":"fma278392","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_just_a_flight_away.b39b38a7.mp3","title":"Relaxing Royalty Free Guitar - \"Just a Flight Away\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-just-a-flight-away/","station":"roots","contexts":["garage","cruise"],"lufs":-17.9,"durationS":124.3},{"id":"fma278394","file":"media/audio/music/matthew_c_wright_peaceful_royalty_free_guitar_montana.ac8ceebf.mp3","title":"Peaceful Royalty Free Guitar - \"Montana\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/peaceful-royalty-free-guitar-montana/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":156},{"id":"fma278395","file":"media/audio/music/matthew_c_wright_soothing_royalty_free_guitar_old_steel.a75dce3f.mp3","title":"Soothing Royalty Free Guitar - \"Old Steel\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/soothing-royalty-free-guitar-old-steel/","station":"roots","contexts":["garage","cruise"],"lufs":-20.6,"durationS":131.9},{"id":"fma278396","file":"media/audio/music/matthew_c_wright_relaxing_royalty_free_guitar_so_proud_of_you.dd50ab59.mp3","title":"Relaxing Royalty Free Guitar - \"So Proud of You\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/relaxing-royalty-free-guitar-so-proud-of-you/","station":"roots","contexts":["garage","cruise"],"lufs":-19.5,"durationS":205.4},{"id":"fma278397","file":"media/audio/music/matthew_c_wright_quiet_royalty_free_guitar_this_here_house.560c1a4a.mp3","title":"Quiet Royalty Free Guitar - \"This Here House\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/quiet-royalty-free-guitar-this-here-house/","station":"roots","contexts":["garage","cruise"],"lufs":-22,"durationS":157},{"id":"fma278398","file":"media/audio/music/matthew_c_wright_calming_royalty_free_guitar_time_to_let_go.c14ebc99.mp3","title":"Calming Royalty Free Guitar - \"Time to Let Go\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/calming-royalty-free-guitar-time-to-let-go/","station":"roots","contexts":["garage","cruise"],"lufs":-20.4,"durationS":178.8},{"id":"fma278399","file":"media/audio/music/matthew_c_wright_simple_royalty_free_guitar_village_on_the_lake.b92784aa.mp3","title":"Simple Royalty Free Guitar - \"Village on the Lake\"","artist":"Matthew C. Wright","album":null,"licence":"CC-BY 4.0","source":"https://freemusicarchive.org/music/matthew-c-wright/simple-royalty-free-guitar-endless-skyway/simple-royalty-free-guitar-village-on-the-lake/","station":"roots","contexts":["garage","cruise"],"lufs":-18.9,"durationS":130.3}];window.FLYDIY_AUDIO_MEDIA={"amb.forest.day":["media/audio/sfx/amb_forest_day_288899.157bf96e.mp3"],"amb.forest.night":["media/audio/sfx/amb_forest_night_333221.3df54da1.mp3"],"amb.wind.light":["media/audio/sfx/amb_wind_light_160469.4d45c6a1.mp3"],"amb.wind.clear":["media/audio/sfx/amb_wind_clear_156414.f23315bb.mp3"],"amb.wind.mountain":["media/audio/sfx/amb_wind_mountain_165526.140f3920.mp3"],"amb.wind.storm":["media/audio/sfx/amb_wind_storm_157280.9fdd2a2c.mp3"],"amb.shore.surf":["media/audio/sfx/amb_shore_surf_155641.27350310.mp3"],"amb.shore.rocks":["media/audio/sfx/amb_shore_rocks_155895.6ee71344.mp3"],"amb.lake.near":["media/audio/sfx/amb_lake_near_135046.22d12339.mp3"],"amb.lake.lap":["media/audio/sfx/amb_lake_lap_428088.0018a69a.mp3"],"amb.stream":["media/audio/sfx/amb_stream_264180.4ff25da2.mp3"],"amb.harbour":["media/audio/sfx/amb_harbour_339440.fc5b7cd1.mp3"],"amb.village":["media/audio/sfx/amb_village_435819.20299c23.mp3"],"amb.airfield":["media/audio/sfx/amb_airfield_319102.6b4237cf.mp3"],"amb.hangar":["media/audio/sfx/amb_hangar_427861.f9afe454.mp3"],"amb.rain.roof":["media/audio/sfx/amb_rain_roof_329578.c0aba715.mp3"],"amb.frogs.night":["media/audio/sfx/amb_frogs_night_135561.9aa1f6e9.mp3"],"amb.loons":["media/audio/sfx/amb_loons_39339.7d136ae5.mp3"],"amb.meadow":["media/audio/sfx/amb_meadow_639459.3facef88.mp3"],"bird.eagle":["media/audio/sfx/bird_eagle_381200.1d11590c.mp3","media/audio/sfx/bird_eagle_392212.13114290.mp3","media/audio/sfx/bird_eagle_nps-golden-eagle.ca760fa8.mp3"],"bird.gull":["media/audio/sfx/bird_gull_166710.bb2f19eb.mp3","media/audio/sfx/bird_gull_263786.51e3ecb8.mp3","media/audio/sfx/bird_gull_73497.919ce49c.mp3"],"bird.crow":["media/audio/sfx/bird_crow_182090.1a94cd39.mp3","media/audio/sfx/bird_crow_361470.92582da1.mp3","media/audio/sfx/bird_crow_75162.543a2c22.mp3","media/audio/sfx/bird_crow_nps-raven.8c13e1ca.mp3"],"bird.owl":["media/audio/sfx/bird_owl_465697.2ee834d0.mp3","media/audio/sfx/bird_owl_479588.817cca9b.mp3","media/audio/sfx/bird_owl_558396.fc398755.mp3"],"dog":["media/audio/sfx/dog_160366.86fe02dc.mp3"],"gnd.gravel":["media/audio/sfx/gnd_gravel_251661.0e48f11b.mp3"],"mech.creak":["media/audio/sfx/mech_creak_119468.101f6d88.mp3","media/audio/sfx/mech_creak_238289.6d8b72b3.mp3"],"mech.door":["media/audio/sfx/mech_door_345066.66dbaf6d.mp3"],"mech.switch":["media/audio/sfx/mech_switch_361371.9ced067b.mp3","media/audio/sfx/mech_switch_423957.6b08a0c1.mp3"],"water.drip":["media/audio/sfx/water_drip_166986.f81c294b.mp3"],"ui.click":["media/audio/sfx/ui_click_528561.bdd8b52e.mp3"],"vehicle.pickup":["media/audio/sfx/vehicle_pickup_450227.be208f91.mp3"],"amb.rain.outside":["media/audio/sfx/amb_rain_outside_523391.da71d15a.mp3"],"amb.birds.open":["media/audio/sfx/amb_birds_open_456766.c24bacac.mp3"],"amb.lake.shore":["media/audio/sfx/amb_lake_shore_352356.21fc75ef.mp3"],"amb.sea.open":["media/audio/sfx/amb_sea_open_460061.6c0c2f0e.mp3"],"bird.loon":["media/audio/sfx/bird_loon_39339.3c306d67.mp3","media/audio/sfx/bird_loon_nps-loon.ebce31d5.mp3","media/audio/sfx/bird_loon_nps-loon.c47baae3.mp3"],"tram.bell":["media/audio/sfx/tram_bell_497561.9e7279e8.mp3"],"tram.hum":["media/audio/sfx/tram_hum_442493.2b3fe7d3.mp3"],"boat.idle":["media/audio/sfx/boat_idle_637743.0d3d93e0.mp3"],"animal.bear":["media/audio/sfx/animal_bear_nps-grizzly-vocal.def683e6.mp3","media/audio/sfx/animal_bear_nps-grizzly-vocal.98163160.mp3","media/audio/sfx/animal_bear_nps-grizzly-roar.02f72aba.mp3"],"animal.elk":["media/audio/sfx/animal_elk_nps-elk-bugle-1.10ba252d.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.d2390a80.mp3","media/audio/sfx/animal_elk_nps-elk-bugle-2.c7320d85.mp3"],"animal.deer":["media/audio/sfx/animal_deer_351113.97a7d90b.mp3","media/audio/sfx/animal_deer_351113.5b6da753.mp3"],"animal.whale.blow":["media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.58dfd4e5.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.d2504229.mp3","media/audio/sfx/animal_whale_blow_nps-humpback-trumpet.7663f71d.mp3"],"animal.orca.blow":["media/audio/sfx/animal_orca_blow_nps-porpoise.b8a0c8fc.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.5d0de2ec.mp3","media/audio/sfx/animal_orca_blow_nps-porpoise.45872e4e.mp3"],"bird.thrush":["media/audio/sfx/bird_thrush_nps-varied-thrush.603dc854.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dc4d4664.mp3","media/audio/sfx/bird_thrush_nps-varied-thrush.dba365b7.mp3"],"mill.stamp":["media/audio/sfx/mill_stamp_322871.33f9ef7a.mp3"]};window.FLYDIY_VOICE={"voice":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"voices":{"norman":{"name":"norman","id":"en_US-norman-medium","who":"male, US, low and even","role":"Norman, the host","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/norman/medium","dataset":"LibriVox readings by one reader, ~15.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (1200 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"john":{"name":"john","id":"en_US-john-medium","who":"male, US","role":"Chief Walt Brennan (the interview)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/john/medium","dataset":"LibriVox readings by one reader, ~12.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"fine-tuned (600 epochs) from en_US-kristin-medium, itself trained from scratch on public-domain LibriVox","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"kristin":{"name":"kristin","id":"en_US-kristin-medium","who":"female, US","role":"Officer Dana Hale (recorded messages)","quality":"medium","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium","dataset":"LibriVox readings by one reader, ~11.5 h, compiled by Bryce Beattie","datasetLicence":"public domain","datasetUrl":"https://librivox.org","lineage":"trained from scratch (2000 epochs, medium)","credit":null,"render":{"lufs":-20,"kbps":48,"takes":"whole"}},"libritts":{"name":"libritts","id":"en_US-libritts-high","who":"US, 904 speakers (LibriTTS)","role":"the residents who phone in","quality":"high","engine":"Piper 1.2.0 (rhasspy/piper) + piper-phonemize 1.1.0 - MIT; a render tool only, nothing of it ships","modelLicence":"MIT (the rhasspy/piper-voices repository)","modelUrl":"https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts/high","dataset":"LibriTTS train-clean-360 (Zen et al. 2019; from LibriSpeech, from LibriVox)","datasetLicence":"CC BY 4.0","datasetUrl":"http://www.openslr.org/60/","lineage":"trained from scratch on train-clean-360","credit":"LibriTTS corpus by Heiga Zen et al. (Google), CC BY 4.0, http://www.openslr.org/60/","render":{"lufs":-20,"kbps":48,"takes":"whole"}}},"script":{"file":"media/audio/voice/radio_script.96bc74e6.json","items":352,"seconds":2085.9,"bytes":12743609}}</script>
 <script type="text/x-flydiy" src="src/models/pa18_model.js?v=d854feec"></script>
 <script type="text/x-flydiy" src="src/models/c172_model.js?v=52c3ced6"></script>
 <script type="text/x-flydiy" src="src/models/d112_model.js?v=3678040d"></script>
@@ -162447,12 +162493,23 @@ function cageTailCuts(P, M, CORE) {
     // (G3801: a V from the booms flies its own panels - ivS on the reach the booms or ivReach give - and the
     // tip-to-tip hSpan is a reading, not what the frame builds: an outward one's runs past the stab envelope)
     if (key === 'hSpan' && typeof M.ivAngle === 'number' && M.ivAngle >= 20) continue;
+    // TAIL-MSG (12 Dec): a chord is said only where the flown aeroplane USES the stored one. The stab's truss and its
+    // strips take the mean chord as Sh / hSpan and the fin's as Sv over its own height (61_gen_frame P4, 62_gen_aero),
+    // so a conventional, T or twin-boom stab flies the chord DRAWN whatever hChord is cut to (the LS4-alike's 0.355 m
+    // and the Electric trainer's 0.353 were refused for a number no part of them reads). hChord is read by a V without
+    // its own panel area (Svt: with it the chord is Svt over the span) and an inverted V from the booms without its own
+    // area (ivS); vChord by twin booms (where the fin stands) and by the fin's rake when the rake is not measured. GATE
+    // JOIN builds both sides.
+    if (key === 'hChord' && !((cageTailIsV(M) && !(M.Svt > 0)) || (typeof M.ivAngle === 'number' && M.ivAngle >= 20 && !(M.ivS > 0)))) continue;
+    if (key === 'vChord' && !(M.boomX > 0 || typeof M.vSweep !== 'number')) continue;
     if (v < r[0] - 1e-9 || v > r[1] + 1e-9)
       out.push(`tail: the drawn ${key} ${v.toFixed(3)}${unit} is outside the flown envelope ` +
                `${r[0]}–${r[1]}${unit} and flies clamped — the drawn tail is not the flown tail`);
   }
   return out;
 }
+// a V tail, by the join's own rule (cageJoinSpec: a cant of 20 deg or more either way)
+function cageTailIsV(M) { return typeof M.tailCant === 'number' && Math.abs(M.tailCant) >= 20; }
 
 // G185: the SECOND plane, from its own rows — the fields of the first plus
 // its position band, cabane height, stagger, nudge and its own controls
@@ -175477,7 +175534,7 @@ if (!window.CAGE_UI_LAZY) CAGE_UI_BOOT();
                 if (group) n = Math.min(n, group.count); if (g.drawRange) n = Math.min(n, g.drawRange.count);
                 const inst = object.isInstancedMesh ? object.count : (g.isInstancedBufferGeometry ? (isFinite(g.instanceCount) ? g.instanceCount : 1) : 1);
                 const tr = object.isMesh || object.isSkinnedMesh ? n / 3 * inst : 0;
-                const ow = (OWN && material && OWN(material)[0]) || nameOf(object);
+                const ow = (object.userData && object.userData.censusOwner) || (OWN && material && OWN(material)[0]) || nameOf(object);   // CENSUS-FIELD: a mesh's own label first (cover_ring's grass field / lawn)
                 if (inSh) { const r = cen.sh.get(ow) || [0, 0]; r[0]++; r[1] += tr; cen.sh.set(ow, r); cen.sd++; cen.st += tr; }
                 else {
                   const rt = renderer.getRenderTarget ? renderer.getRenderTarget() : null;
@@ -175647,6 +175704,8 @@ if (!window.CAGE_UI_LAZY) CAGE_UI_BOOT();
       if (R && R.domElement) H.canvas = { w: R.domElement.width, h: R.domElement.height, cssW: R.domElement.clientWidth, cssH: R.domElement.clientHeight, pixelRatio: R.getPixelRatio ? R.getPixelRatio() : null };
       if (rec.gpuInfo) H.gpu = Object.assign({}, rec.gpuInfo);   // (GARAGE-LINK: asked once, in wrapGL - no GL call here)
       try { if (W.GFX && W.GFX.get) H.gfx = W.GFX.get(); } catch (e) {}
+      // VRAM-3b: the far trees' cards this load builds (px), the row and the card's memory by its name (GB) - the 1024 / 512 choice
+      try { if (W.GFX && W.GFX.budget) { const b = W.GFX.budget(); H.farTrees = { px: 8 * (b.impTile > 0 ? b.impTile : 128), row: b.farTrees || null, cardGB: b.card || null }; } } catch (e) {}
       try { if (W.FLYDIY_PACE && W.FLYDIY_PACE.state) H.pace = W.FLYDIY_PACE.state(); } catch (e) {}
       try { if (W.FLYDIY_AA && W.FLYDIY_AA.tier) H.aa = W.FLYDIY_AA.tier(); } catch (e) {}
       try { if (W.POST_FX && W.POST_FX.catcher) H.catcher = W.POST_FX.catcher.summary(); } catch (e) {}   // G1357: the frame catcher's count and its own cost
@@ -191398,29 +191457,6 @@ const PAVEMENT = (() => {
   const STATIC_ON = MICRO_SHADER_ON && typeof location !== 'undefined' && /[?&]pavstatic=1(?:&|$)/.test(location.search || '') && !/[?&]pave=old(?:&|$)/.test(location.search || '');
   const STATIC_U = { value: null }; let staticCache = null, staticReference = false;
   if (FIELD_ON && NOISE_ON) throw Error('Use one runway cache experiment at a time');
-  // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): the graphics row 'road and runway detail'. A rung CUTS whole
-  // functions of the loose surfaces' relief out of the shader text - each body becomes its own "nothing here" return - so the one pavement
-  // program links faster (offline D3DCompile on the 3080's text: full ~48 s, low 25.8, min 16.6). An #ifdef or a uniform would leave them
-  // to the linker: the TEXT is the win. 'full' is the text as it was, byte for byte. Paved classes never reach these five. VISUAL ONLY: the
-  // wheels, the pilot and the dust read STRIP_MICRO and world.terrainH, so on low / min they still feel the ruts and holes no longer drawn.
-  // The rung is this load's (GFX.pavdetail(), a change reloads); ?pavdetail=full|low|min the rig; 'full' where there is no GFX (node, benches)
-  const DETAIL_CUT = { full: [], low: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles'], min: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles', 'pvWays'] };
-  const DETAIL_NONE = { pvTread: 'return 0.0;', pvBand: 'return 0.0;', pvRuts2: 'return vec4(0.0, 0.0, 9.0, w);', pvHoles: 'return vec4(0.0);', pvWays: 'return vec4(0.0, 0.0, -1.0, 9.0);' };
-  const DETAIL_Q = (/[?&]pavdetail=(full|low|min)(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || null;
-  const detail = () => { if (DETAIL_Q) return DETAIL_Q;
-    const g = typeof window !== 'undefined' && window.GFX && window.GFX.pavdetail ? window.GFX.pavdetail().rung : null; return DETAIL_CUT[g] ? g : 'full'; };
-  const detailKey = () => { const d = detail(); return d === 'full' ? '' : ':detail-' + d; };
-  function detailText(src, rung) {
-    let s = src; const miss = [];
-    for (const fn of DETAIL_CUT[rung || detail()]) {
-      const m = new RegExp('\\n(?:float|vec4) ' + fn + '\\([^)]*\\) *\\{').exec(s); if (!m) { miss.push(fn); continue; }
-      const a = m.index + m[0].length; let d = 1, b = a;
-      for (; b < s.length; b++) { const c = s[b]; if (c === '{') d++; else if (c === '}' && !--d) break; }
-      s = s.slice(0, a) + ' ' + DETAIL_NONE[fn] + ' ' + s.slice(b);
-    }
-    if (miss.length) console.error('pavement: the detail rung lost ' + miss.join(', '));
-    return s;
-  }
   const CLASSES = ['concrete', 'asphalt', 'gravel', 'dirt', 'sand', 'grass', 'snow', 'mud'];   // (SNOW-MUD: snow 6, mud 7 - the shader reads the index)
   // what each class reaches for in the library (keys of PAVEMENT_TEX_SETS), and its own numbers.
   // lanes: the concrete's paving lanes; hexRot: degrees a hex tile may turn (a brushed finish is
@@ -193508,7 +193544,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     Object.assign(sh.uniforms, sh._pavU);
     const G = tableGLSL();
     sh.vertexShader = G.vertex + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + G.vertexBody);
-    sh.fragmentShader = detailText(G.common) + '\n' + sh.fragmentShader
+    sh.fragmentShader = G.common + '\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + G.map)
       .replace('#include <roughnessmap_fragment>', G.rough)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + G.normal)
@@ -193817,7 +193853,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '') + detailKey();
+    m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '');
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     return (TAB.mat = m);
@@ -193847,7 +193883,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (typeof ATMO !== 'undefined') ATMO.inject(sh);
     Object.assign(sh.uniforms, sh._pavU);
     sh.vertexShader = GLSL.vertex + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + GLSL.vertexBody);
-    sh.fragmentShader = detailText(GLSL.common) + '\n' + sh.fragmentShader
+    sh.fragmentShader = GLSL.common + '\n' + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + GLSL.map)
       .replace('#include <roughnessmap_fragment>', GLSL.rough)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + GLSL.normal)
@@ -194091,7 +194127,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       return tableMat(THREE);
     }
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hook(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
-    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY + detailKey();
+    m.customProgramCacheKey = () => 'pavement:' + hook.toString().length + PT.key + MICRO_KEY;
     m.heavyLink = true;   // BOOT-PROGRAMS: the boot's heaviest link (34 s cold, 10 Nov naming run) - paced links key it first
     if (PT.want && !PT.scene) m.onBeforeRender = PT.catch;
     if (PT.mode === 't1') { m.userData.pavNM = [m.uniforms.uMarkN.value, m.uniforms.uSegN.value]; m.uniforms.uMarkN.value = 0; m.uniforms.uSegN.value = 0; }
@@ -194412,7 +194448,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     microWayReference: on => { wayReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
     microStaticStats: () => ({ enabled: STATIC_ON && !staticReference, reference: staticReference, ...(staticCache ? staticCache.stats : {}) }),
     microStaticReference: on => { staticReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
-    setSoilWet, WET, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, DETAIL_CUT, detail, detailText, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
+    setSoilWet, WET, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
   return api;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAVEMENT;
@@ -201222,7 +201258,7 @@ var COVER_RING = (() => {
           root: 0.6, rootH: 0.8,   // (VEG-ROOT 10 Nov ~21:30: the field is grass_reed, MID; 22:20 its fade to 80 %) G2571: the root gradient's strength (0 = none) and the share of the tuft's height it fades out by (VEG-ROOT 9 Nov: on, the cover's row)
           lakeMargin: 0.03,      // G2572: how far ABOVE a lake's water the ground must stand for a tuft (m; render_world okAt; the sea keeps 0.3)
           tufts: 70, cards: 3, variants: 2, block: 2, sizeFade: 1, sizeMax: 1, hRef: 0.3, blotch: 0.05, clumpM: 4, clumpAmp: 0.3, hK: 1, sigmaK: 1, tier: 1, trunc: 1, minAlb: 0.06,
-          colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
+          colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, mownK: 0.1, tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
           stripH: 0.07, stripDens: 0,   // WS-119 (the user 30 Nov: "the very short grass on the central part of the grass runway does not look good, you may remove it"): 0 = none on a grass strip's running surface (1 = before); the lawn's stripDens likewise
           green: 1, greenDens: 0.8, greenLo: 1.05, greenSpan: 0.3, plainGreen: 1,   // GRASS ON GREEN (15 Nov): green 0 = today's (the A/B)
           feather: 0,
@@ -201237,7 +201273,8 @@ var COVER_RING = (() => {
     // THE FIELD SHIPS OFF until its cost is cut (A0, train 43: the dials early, the field behind its editor switch - VEGETATION > the
     // grass field > 'the field'; the world look keeps the user's choice). ?grassfield=1 / 0 forces it for a rig; FIELD_ON the default
     if (ROCKS) { try { const m = /[?&]rocklayer=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {} }   // ?rocklayer=0: the rocks as before (the first ring's, to 220 m)
-    if (FIELD && !LAWN) { S.on = FIELD_ON; try { const m = /[?&]grassfield=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {} }
+    if (FIELD && !LAWN) { S.on = FIELD_ON; try { const m = /[?&]grassfield=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {}
+      try { const m = /[?&]mownk=([0-9.]+)/.exec(location.search); if (m && isFinite(+m[1])) S.mownK = Math.max(0, Math.min(1, +m[1])); } catch (e) {} }   // MOWN-K's rig (above the lawn's take)
     // the lawn's own dials over the field's (its cards a square metre of FULLY cut ground, the mown lengths, a short reach - a card is
     // small - and the size fade's reference at the lawn's own length, so an 8 cm card is drawn to the whole reach). ?lawn=1 / 0 forces it
     if (LAWN) { Object.assign(S, LAWN_DEF, { on: LAWN_ON }); try { const m = /[?&]lawn=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {} }
@@ -202030,6 +202067,12 @@ var COVER_RING = (() => {
         // (the stream is drawn the same: the wild grass is today's tuft for tuft). The TALL band beside a soft strip stays the field's
         // tufts (GRASS-CARDS 17 Nov: 40 cm cards read as dark blocks there; the user validated the tufts) unless the lawn's tallCards
         if (lawnTake) keep *= 1 - cut * (1 - tl * (1 - lawnTall));
+        // MOWN-K (WS-341 study, 14 Dec: covertris1 - with the lawn Ultra's alone (c19d56fd2) the field filled Gamer's mown ground with its
+        // short tufts, 4.29 M triangles at the Cessna's taxi against SUZANNE's 42 k + its lawn's 1.16 M): with NO lawn on that ground, the
+        // field keeps mownK of its tufts on the mown part (the tall band beside a soft strip untouched); default 0.1, the user's pick
+        // (15 Dec, from the S3 stills: the mown ground reads as mown grass, not a bristle of dark tufts; Gamer's HOME taxi 4.29 M -> 0.45 M,
+        // -0.18 ms GPU at 5K); 1 = before, ?mownk= the rig
+        else if (S.mownK < 1 && cut > 0) keep *= 1 - cut * (1 - tl) * (1 - S.mownK);
         if (rA >= keep) continue;
         // THE LENGTH (GRASS-STUDY §4.4): the type's median x a lognormal x the clump field (wild); cut: its own length, uniform
         let nz = Math.sqrt(-2 * Math.log(Math.max(1e-9, rH1))) * Math.cos(6.2831853 * rH2); nz = Math.max(-2.5, Math.min(2.5, nz));
@@ -202650,6 +202693,9 @@ var COVER_RING = (() => {
           const cap = Math.ceil(n * 1.25), ia = (k, N) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * k), N); a.setUsage(THREE.DynamicDrawUsage); return a; };
           m = new THREE.InstancedMesh(part.geo, part.mat, 0);
           m.instanceMatrix = ia(16, 16); if (hasCol) m.instanceColor = ia(3, 3);
+          // CENSUS-FIELD (A0 15 Dec): the field's and the lawn's tufts are tree-library models whose material's owner is the forest's;
+          // the flight log's census names them by this label instead, so a log's 'trees' never holds the grass
+          if (FIELD) m.userData.censusOwner = LAWN ? 'cover / lawn / tufts' : 'cover / grass field / tufts';
           // the prototype's buffers shared, the instanced aRand per mesh: a thin geometry wrapper
           const geo = part.geo, g2 = new THREE.BufferGeometry(); g2.index = geo.index; for (const k in geo.attributes) g2.setAttribute(k, geo.attributes[k]);
           g2.setAttribute('aRand', ia(1, 1));
@@ -202948,7 +202994,7 @@ var COVER_RING = (() => {
         if (FIELD && S.block !== was.block) { const nb = Math.max(1, S.block | 0); S.block = was.block; api.replant(); B = S.block = nb; }   // the old blocks emptied under the old grain, then the new one
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
-                    : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
+                    : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'mownK', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
                             : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant();
         if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();   // COVER-BLACK (the three are PLANT keys: replanted just above, every id let go)
@@ -209647,7 +209693,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           ' bake ' + (atlas.bakeMs != null ? atlas.bakeMs.toFixed(1) : '?') + ' ms read ' + (bakeNow() - tRead0).toFixed(1) + ' ms try ' + (tries || 0));
         if (--BAKE_EV.inFlight <= 0) {
           BAKE_EV.inFlight = 0; const st = IMPA.H.stat();
-          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.used + ' layers, ' + BAKE_EV.judged + ' sheets judged, bake ' +
+          bakeEvent('impostor atlas settled #' + (++BAKE_EV.seq) + ': ' + IMPA.used + ' layers (of ' + IMPA.cap + ' held, ' + (IMP_G * IMP_TILE) + ' px), ' + BAKE_EV.judged + ' sheets judged, bake ' +
             BAKE_EV.bakeMs.toFixed(0) + ' ms in all, ' + st.retries + ' retries, ' + st.held + ' held, ' + st.gaveUp + ' given up');
         }
       };
@@ -211280,6 +211326,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       })();
       FILL.rdyS = FILL.rdyS || 1.2;        // the cards' dissolve over a chunk that just went ready, s
       FILL.urgentMs = FILL.urgentMs || 8;  // the step's budget while an edited chunk waits or a card stands in near the eye
+      // TREE-PACE (A0 14 Dec, Perf Lead's read of the user's 1060 log: at 20-30 fps 330 chunks took 211 s to drain, trees at 8 km waited
+      // 218 s): the step's budget was FILL.budgetMs A FRAME, so a slow frame rate got a smaller share of the clock - 4 ms a frame is 24 %
+      // of the clock at 60 fps and 10 % at 25. It is now paced by TIME: budgetMs per 60th of a second since the last step (the share of the
+      // clock a 60 fps machine gives it), up to paceMaxMs a frame; at 60 fps and above nothing changes. The builds a step scale with it
+      FILL.paceMaxMs = FILL.paceMaxMs || 10;
+      FILL.pace = !(typeof location !== 'undefined' && /[?&]treepace=0(?:&|$)/.test(location.search || ''));   // ?treepace=0: the old per-frame budget (the A/B)
       FILL.urgentR = FILL.urgentR || 1200; // ...within this of the eye (the roll-out waits for 1.5 km: never at the reveal)
       // STALE, NOT EVICTED (G2931): an edit (a vegetation polygon, a mix dial, the density, a species' size) used to evict
       // every chunk - the trees went at once and grew back over minutes. Now a built part carries the generation it was
@@ -211344,7 +211396,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (real) {
           // FREEZE C (Perf Lead 8 Dec): the layers this pool will take, ONE grow up front - not a grow (a copy of every layer so
           // far, 30 ms in the first visit's freeze) every few sheets while the world loads
-          if (canBake) { let want = IMPA.used; for (const H of real) want += H.series.length; IMPA.grow(want); }
+          // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log): the series of a tree without a stand / snag set of its own share
+          // the rungs' parts, and bakeImpostorAtlas caches by parts - so the layers taken are the DISTINCT parts not baked yet, not
+          // one a series. Counting one a series sized the arrays for 118 layers and 61 were taken: 2 x 651 MB at a 1024 sheet
+          if (canBake) { let want = IMPA.used; const seen = new Set();
+            for (const H of real) for (const S of H.series) if (!seen.has(S.parts) && !ATLAS.get(S.parts)) { seen.add(S.parts); want++; }
+            IMPA.grow(want); }
           for (const H of real) {
             H.series.forEach((S, si) => {
               for (const R of S.ladder) for (const q of R.parts) { chunkBounds(q.geo, CH); SHAPE.kit.push(q.mat, q.depth); }
@@ -212154,7 +212211,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // camera's: in the scenery editor's free camera a hillside 3 km from the parked aeroplane waited behind the whole of
       // the aircraft's ring. The eye (uCam, set before this call in worldUpdate) centres the ring and orders the queue; the
       // trunks the solver collides with stay the aircraft's (hitPass, cg). The roll-out's prewarm and ringReady keep cg.
-      let eyeFwd = [0, 0, -1], urgentNow = false, rdyDirty = true, rdyLast = 0, lastEye = null;
+      let eyeFwd = [0, 0, -1], urgentNow = false, rdyDirty = true, rdyLast = 0, lastEye = null, paceLast = 0, paceK = 1;
       const FRrec = () => (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
       fillUpdate = cg => {
         const t = performance.now();
@@ -212165,7 +212222,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // the eye (a teleport, an edit, a free camera flown somewhere new), the step may spend FILL.urgentMs; the reveal
         // waits for 1.5 km of ring, so a roll-out never starts urgent and a steady flight stays on FILL.budgetMs
         lastEye = eye;
-        fillStep(eye, urgentNow ? Math.max(FILL.budgetMs, FILL.urgentMs) : FILL.budgetMs, cg);
+        // TREE-PACE: the frame's share of the clock (1 at 60 fps or faster, 2.4 at 25 fps; a stall over 0.25 s counts as 0.25 s)
+        paceK = FILL.pace && paceLast ? Math.max(1, Math.min(250, t - paceLast) * 0.06) : 1; paceLast = t;
+        const paced = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
+        fillStep(eye, urgentNow ? Math.max(paced, FILL.urgentMs) : paced, cg);
         rdyFrame(eye);
         LAT.frame++;
         STAT.frameMax = Math.max(STAT.frameMax || 0, performance.now() - t);
@@ -212327,7 +212387,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             else dropPart(b);              // evicted during its last slices: built, and gone at once
             built++;
             cur = null;
-            if (built >= 2) break;         // two builds a step at most
+            if (built >= Math.min(6, Math.max(2, Math.round(2 * paceK)))) break;   // two builds a step at most at 60 fps (TREE-PACE: more on a slower frame)
           }
           if (performance.now() - t0 >= budgetMs) break;
         }
@@ -212402,7 +212462,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         return !!loose || !cur;
       };
       const ringStat = () => { let base = 0, fill = 0; for (const [, c2] of chunks) { if (c2.base) base++; if (c2.fill) fill++; }
-        return { live: chunks.size, base, fill, queued: queue.length, busy: !!cur || queue.length > 0, budgetMs: FILL.budgetMs, trees: STAT.trees, gens: STAT.gens }; };
+        return { live: chunks.size, base, fill, queued: queue.length, busy: !!cur || queue.length > 0, budgetMs: FILL.budgetMs, paceK: +paceK.toFixed(2), paceMaxMs: FILL.paceMaxMs, trees: STAT.trees, gens: STAT.gens }; };
       const prewarm = (cg, o) => {
         const budget = (o && o.budgetMs) || 60;
         if (TREE_STATE.v === 'pending') return Object.assign({ phase: 'trees', done: false, trees: 'pending' }, ringStat());
@@ -251620,7 +251680,6 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
   const SOFT = !/[?&]soft=0(&|$)/.test((W.location && W.location.search) || '') && (FORCE('soft') || !!(W.WELCOME && W.WELCOME.SOFT === true));
 
   // ---- the options: named steps over the handles ---------------------------
-  const PAVD_DEF = 'full';   // PAVE-MIN: the 'road and runway detail' row's default (the one line to flip; GATE GFX pins it)
   const OPTIONS = [
     // THE FRAME RATE (G586): the cap the frame clock (app.js FLYDIY_PACE) renders at - the game's time runs on
     // the wall clock at every one of them. `free`: not a picture's, so picking one does not make the preset 'custom'.
@@ -251631,6 +251690,11 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
         { v: 60, label: '60', why: 'capped at 60 fps' },
         { v: 30, label: '30', why: 'capped at 30 fps: every frame the same length, two physics steps each - the even frame, the default on every preset but ultra' },
         { v: 'off', label: 'uncapped', why: 'every refresh of the screen drawn (a 144 Hz screen draws up to 144)' } ] },
+    // STEADY-20 (the user, 14 Dec): under the 30 cap, a machine that misses most refreshes (33 / 50 / 33 / 50 ms - a judder at
+    // 22-24 fps) runs an even 20 instead, and tries 30 again (app.js FLYDIY_PACE, STEADY-20). `free`: not the picture's
+    { k: 'steady', label: 'steady 20', free: true, steps: [
+        { v: 'on',  label: 'on', why: 'at the 30 cap, when most frames miss 33 ms for 10 s, every frame is held to 50 ms (an even 20) instead of 33 / 50 by turns; 30 is tried again after 10 s, doubling to 5 min - the default' },
+        { v: 'off', label: 'off', why: 'the 30 cap stays: frames that miss 33 ms show at 50, the others at 33' } ] },
     { k: 'aa', label: 'anti-aliasing', steps: [
         { v: 'off',  label: 'off', why: 'the canvas’s 4x MSAA, none under the clouds - the cheapest frame' },
         { v: 'msaa4', label: 'soft', why: '4x MSAA in the target (G1250: half the 8x memory)' },
@@ -251787,15 +251851,6 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
         { v: 'auto',   label: 'auto', why: 'full relief wherever you could see it; only strips kilometres away, and roads past a few hundred metres, are drawn simpler' },
         { v: 'full',   label: 'full', why: 'every strip’s and road’s surface at its full relief at any distance' },
         { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m and a road past ~450 m drawn on coarse rows (bumps and ruts flattened, colours and marks the same): fewer triangles far off' } ] },
-    // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): how much of the loose surfaces' relief the road and runway
-    // program draws - pavement.js DETAIL_CUT cuts whole functions out of the shader text, so the program links faster (offline on a 3080:
-    // full ~48 s, low 25.8, min 16.6). VISUAL ONLY: the wheels feel every rut and hole on every rung. One default for every preset (PAVD_DEF;
-    // no auto): 'full' until World's load / GPU proof shows a real gain, then 'min' (A0 for the user, 15 Dec).
-    // The program is compiled with it, so a change RELOADS the page; ?pavdetail=full|low|min a rig over the row
-    { k: 'pavdetail', label: 'road and runway detail', free: true, reload: true, def: PAVD_DEF, steps: [
-        { v: 'full', label: 'full', why: 'gravel, dirt, sand, mud, snow and grass surfaces with their drawn ruts, potholes, wheel tracks and tyre tread: the longest first load - RELOADS the page' },
-        { v: 'low', label: 'low', why: 'the worn wheel tracks stay; the drawn ruts, potholes and tyre tread go (the wheels still feel them): a faster first load - RELOADS the page' },
-        { v: 'min', label: 'min', why: 'the worn wheel tracks go too (the wheels still feel the ruts and potholes that are not drawn); concrete and asphalt look the same: the fastest first load - RELOADS the page' } ] },
     // BUMP-DETAIL (WS-298; THE USER 14 Dec via A0: OK to the bump detail ladder): how fine a bumpy strip's ribbon is drawn - render_world
     // stripSpec's rows, STRIP_MICRO.REFINE_MIN x the rung along and REFINE_MIN_V x the rung across. VISUAL ONLY: the wheels, the pilot, the
     // dust and the puddles read world.terrainH, never the mesh; the plain unrefined form is never used for a near strip (every rung refines).
@@ -251843,6 +251898,15 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
         { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
         { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+    // VRAM-3b (the user, 14 Dec ~21:20: "the option for the 512 impostors ... it is visible. But if it helps much, why not having it,
+    // at least as an option"): the far trees' cards - the impostor sheets the forest is drawn with past the near trees. 512 browns and
+    // speckles the far stands (the 3080 pair, 14 Dec) and saves ~600 MB of graphics memory (2 x 395 -> 2 x 99 MB at Jolene's 74 layers,
+    // 666 MB live). auto: 1024, but 512 (and the 2048 decal atlas) where the card is short of memory - its name says 3 GB or less - and
+    // the preset's own on potato / laptop; the player's pick always wins
+    { k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: '1024 px cards; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
+        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards, on every card - the full look - RELOADS the page' },
+        { v: '512', label: '512', why: 'the far trees from 512 px cards: ~600 MB less graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -252032,8 +252096,11 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     // garage in 120.5 s - the flown bake 38.5 s (+31.3 s again at the roll-out for a second build): retro flies the live aeroplane
     // (no bake: the stand +2-3 ms of render CPU on the box, the taxi at the 30 cap - HANDOVER G1529). townBoot stays 4000: at 1500
     // the houses not built under the screen streamed in during the taxi (0.3 builds a frame, 217-250 ms hitches - measured)
-    retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false },
-    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
+    // THE GARAGE LADDER (the user 14 Dec, via A0: "new hangar windows look ok"): retro and current take the shed's plain
+    // see-through panes too (shedGlass false: no transmission pass, the room is not drawn a second time a frame); gamer and
+    // ultra keep the transmission glass. The garage's 4 samples stay on every preset ("4x seems OK": no 2-sample cap)
+    retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false, shedGlass: false },
+    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, shedGlass: false },
     gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
     ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
   };
@@ -252052,7 +252119,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -252145,16 +252212,32 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
   };
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
-  const budget = () => Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
   // BUMP-DETAIL (WS-298): the rung by the preset (A0 14 Dec, the user's OK: today's on gamer and ultra, twice as wide on current, four times on
   // retro, laptop and the phone - potato); a custom mix takes its build's. BOOT_BUMPS: the rung this load's strips are built with
   const BUMPS_OF = { ultra: 'x1', gamer: 'x1', current: 'x2', retro: 'x4', potato: 'x4', laptop: 'x4' }, BUMPS_K = { x1: 1, x2: 2, x4: 4 };
   const bumpsRung = () => { const q = /[?&]bumps=(x1|x2|x4)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
     return S.bumps === 'auto' || !S.bumps ? (BUMPS_OF[S.preset] || BUMPS_OF[S.build] || 'x1') : S.bumps; };
   let BOOT_BUMPS = 'x1';   // set right after load() (the end of this file): read here, S would still be the default preset's
-  // PAVE-MIN: the pavement program's rung, and the one this load compiles with (set after load(), like BOOT_BUMPS)
-  const pavRung = () => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); return q ? q[1] : S.pavdetail || PAVD_DEF; };
-  let BOOT_PAVD = PAVD_DEF;
+  // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
+  // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
+  // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
+  // A card whose name says 3 GB or less (welcome.js vramGB; ?vram=N for a test) takes the small card's levers - the 512 sheet and
+  // the 2048 decal atlas, what laptop / potato already build - UNDER THE 'far trees' ROW'S auto only (VRAM-3b, the user 14 Dec: an
+  // option, not forced): 1024 / 512 picked are the player's on any card and preset; resolution, AA, shadows and every row stay theirs
+  const SMALL_CARD = { impTile: 64, aeroAtlas: 2048 };
+  const cardGB = () => { try { const q = /[?&]vram=(\d{1,2})(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return +q[1];
+    const E = W.WELCOME && W.WELCOME.env; return E && typeof W.WELCOME.vramGB === 'function' ? W.WELCOME.vramGB(E.gpu) : 0; } catch (e) { return 0; } };
+  let BOOT_FT = null;   // VRAM-3b: the 'far trees' row this load's forest was built with (the first budget() - render_world's, at load)
+  const budget = () => {
+    const b = Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
+    const gb = cardGB(), ft = S.farTrees || 'auto';
+    if (gb > 0 && gb <= 3) b.card = gb;
+    if (ft === 'auto' && gb > 0 && gb <= 3) { for (const k in SMALL_CARD) b[k] = b[k] == null ? SMALL_CARD[k] : Math.min(b[k], SMALL_CARD[k]); }
+    else if (ft === '1024') b.impTile = 128;
+    else if (ft === '512') b.impTile = 64;
+    b.farTrees = ft; if (BOOT_FT == null) BOOT_FT = ft;
+    return b;
+  };
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
   const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   // which preset the current options ARE, or 'custom'
@@ -252181,6 +252264,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
+    if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20
     // G1522 (POTATO-DEEP): the shed's window glass to the budget (shedGlass false: no transmission pass) - built that way, switched
     // live when the preset changes in the shed (three re-keys the material when transmission crosses 0)
     { const H = typeof W.FLYDIY_SHED === 'function' ? W.FLYDIY_SHED() : null, g = H && H.mats && H.mats.glass;
@@ -252350,12 +252434,12 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
   const reloadCheck = ks => {
     // the aircraft skin (planeMat) and the rocks' picture (rockTex) are decided when their materials are made: reload when
     // the row and what this load built differ (BOOT_MAT), never under a ?planemat= / ?rockcliff= rig
+    // VRAM-3b: the far trees' sheets are sized when the forest is built - reload when the row and what this load built differ
+    if (ks.includes('farTrees') && W.location && BOOT_FT != null && BOOT_FT !== (S.farTrees || 'auto')) { W.location.reload(); return; }
     if (ks.some(k => k === 'planeMat' || k === 'rockTex') && W.location && (BOOT_MAT.planeMat !== S.planeMat && !/[?&]planemat=/.test(W.location.search || '') ||
         BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
     // BUMP-DETAIL: the strips were built with BOOT_BUMPS - the row's own change reloads when the rung differs (never under a ?bumps= rig)
     if (ks.includes('bumps') && bumpsRung() !== BOOT_BUMPS && W.location && !/[?&]bumps=/.test(W.location.search || '')) { W.location.reload(); return; }
-    // PAVE-MIN: the pavement's program was compiled with BOOT_PAVD (never under a ?pavdetail= rig)
-    if (ks.includes('pavdetail') && pavRung() !== BOOT_PAVD && W.location) { W.location.reload(); return; }
     // colour management is decided at construction: store the choice for the
     // page's loader (flydiy.cm) and reload when it differs from what runs
     if (W.THREE && W.THREE.ColorManagement) {
@@ -252397,6 +252481,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     const med = f[f.length >> 1], p90 = f[Math.floor(f.length * 0.9)];
     let pace = '';
     if (PC && PC.state) { const st = PC.state(); if (!st.legacy) pace = ' · ' + (st.mode === 'auto' ? 'auto, holding ' + st.cap : st.mode === 'off' ? 'uncapped' : 'capped at ' + st.cap) + (st.cap ? ' fps' : '')
+      + (st.steady && st.steady.cap ? ' · held to a steady 20 (the 30 missed - a fallback; tries 30 again in ' + st.steady.holdUpS + ' s)' : '')   // STEADY-20: said, never hidden
       // G612: the step-debt guard - the game's time slower than the wall's (the solver cannot keep up)
       + (st.dilation != null && st.dilation < 0.97 ? ' · the game at ' + Math.round(100 * st.dilation) + ' % speed' : ''); }
     // G620: A FREEZE IS KEPT, and said: the history holds every interval (it dropped any of 250 ms or more, so a
@@ -252412,9 +252497,9 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist', 'planeMat'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -252489,6 +252574,11 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
   // no timer, no reading.
   if (!('own' in S)) S.own = false;           // (keys in S before load(): load() reads back only the keys S has)
   if (!('hw' in S)) S.hw = null;
+  // HW-FLIGHT (A0 14 Dec, the user's GTX 1060 log: retro -> potato at 900 s, 12 fps ON THE RUNWAY, put up a 67 s settings
+  // screen mid-flight): THE STEP NEVER PUTS UP A SCREEN IN FLIGHT. A step measured on the ground (the stand, the taxi, a
+  // landing) is RECORDED here and applied at the next garage (the shed's first tick) or roll-out screen (applyPending), with
+  // the quiet note; the aeroplane flying keeps its preset. Saved, so a reload in between still applies it in the garage
+  if (!('hwPending' in S)) S.hwPending = null;
   const HW = (() => {
     const ORDER = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];   // GATE GFX holds welcome.js's ORDER to the presets
     const P = { FLOOR_FPS: 15, WIN_MS: 8000, SETTLE_MS: 5000, TICK_MS: 1000, MIN_FRAMES: 12, READINGS: 2 };
@@ -252581,7 +252671,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       el.hidden = false;
       clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, L.reload ? 30000 : 15000);
     }
-    function step(to, r) {
+    function step(to, r, applied) {
       const from = S.preset;
       const L = { from, to, kind: r.kind, fps: +r.fps.toFixed(2), medMs: +(r.medMs || 0).toFixed(1), gpuMs: r.gpuMs === r.gpuMs ? +r.gpuMs.toFixed(1) : null,
                   workMs: r.workMs === r.workMs ? +r.workMs.toFixed(1) : null, gpu: gpuName(), at: new Date().toISOString(), t: Math.round(performance.now()) };
@@ -252589,7 +252679,9 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       // (POTATO-DEEP's list: shedGlass and the msaa cap are live, town reloads by its own rule)
       { const BT = ['mipSkip', 'townBoot', 'parked', 'forestK', 'impTile', 'aeroAtlas', 'flownBake', 'islandHalf', 'islandColour', 'patchTolPx', 'cabinFar', 'shedLamps'], a = BUDGETS[S.build] || {}, b = BUDGETS[to] || {};
         const ch = BT.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])); if (ch.length) L.reload = ch; }
-      st.stepped.push(r.kind); st.last = L;
+      if (applied) L.applied = applied;      // (HW-FLIGHT: measured in flight, applied here)
+      if (st.stepped.indexOf(r.kind) < 0) st.stepped.push(r.kind);
+      st.last = L;
       set('preset', to);                     // (saved, applied, logged as a 'gfx' event - S.own untouched: not the player's pick)
       S.hw = L; save();
       try { W.localStorage.setItem('flydiy.hwclass', JSON.stringify(L)); } catch (e) {}
@@ -252598,10 +252690,21 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       if (typeof W.FLYDIY_SETTLE === 'function') W.FLYDIY_SETTLE('preset');   // the new programs under the settings screen
       st.since = 0;
     }
+    // HW-FLIGHT: the step measured in flight, applied now (the garage, or the roll-out screen: app.js may call it there) -
+    // unless the player chose since (a pick in the menu, a custom mix: never lowered) or the preset already moved off its 'from'
+    function applyPending(where) {
+      const Pd = S.hwPending;
+      if (!Pd) return null;
+      S.hwPending = null; save();
+      if (explicit() || S.preset !== Pd.from || !PRESETS[Pd.to]) return null;
+      step(Pd.to, { kind: Pd.kind, fps: Pd.fps, medMs: Pd.medMs, gpuMs: Pd.gpuMs == null ? NaN : Pd.gpuMs, workMs: Pd.workMs == null ? NaN : Pd.workMs }, where || 'garage');
+      return st.last;
+    }
     function tick() {
       st.ticks++;
       if (st.held) { st.kind = null; return; }   // (the self-test holds it: its variants are not the player's frame)
       const k = kindNow(), t = performance.now();
+      if (k === 'shed' && S.hwPending) applyPending('garage');
       if (k !== st.kind) { st.kind = k; st.since = t; st.below = 0; return; }
       if (!k || !st.since || t - st.since < P.SETTLE_MS + P.WIN_MS) return;
       // the SHED with the player's hands on the editor (a slider dragged, a click, the wheel) in the window: the frames are the
@@ -252613,7 +252716,17 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       // G1997b THE PLATEAU (A0, the laptop's ?diag: its card changed state mid-run, ~3x): a step needs TWO readings running under the
       // floor in the same state - one slow window (a clock ramp, a transient) is not a machine's class
       st.below = d.to ? (st.below || 0) + 1 : 0;
-      if (d.to && st.below >= P.READINGS) { st.below = 0; step(d.to, r); }
+      if (d.to && st.below >= P.READINGS) {
+        st.below = 0;
+        if (k === 'shed') step(d.to, r);
+        else {                                // HW-FLIGHT: in flight, recorded only - no preset change, no screen
+          st.stepped.push(k);
+          S.hwPending = { to: d.to, from: S.preset, kind: k, fps: +r.fps.toFixed(2), medMs: +(r.medMs || 0).toFixed(1), gpuMs: r.gpuMs === r.gpuMs ? +r.gpuMs.toFixed(1) : null,
+                          workMs: r.workMs === r.workMs ? +r.workMs.toFixed(1) : null, at: new Date().toISOString() };
+          save();
+          if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('hwstep-pending', null, S.hwPending);
+        }
+      }
       else st.since = t - P.SETTLE_MS;       // (judged: the next reading is a fresh window, WIN_MS on)
     }
     function start() {
@@ -252622,7 +252735,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
       if (st.on && !st.iv && typeof setInterval === 'function') st.iv = setInterval(tick, P.TICK_MS);
     }
     return {
-      P, ORDER, decide, measure, start, tick, explicit, offWhy,
+      P, ORDER, decide, measure, start, tick, explicit, offWhy, applyPending, pending: () => S.hwPending || null,
       reveal: () => { st.kind = null; st.since = 0; },
       hold: on => { st.held = !!on; return st.held; },   // diag.js (?diag) holds it while it measures   // (app.js flRevealStart: the flight's first frames are not a reading)
       last: () => S.hw || null,
@@ -252651,7 +252764,7 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist', 'planeMat'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'canopy', 'sway'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
@@ -252866,7 +252979,6 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
 
   load();
   BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
-  BOOT_PAVD = pavRung();      // PAVE-MIN: the pavement program's rung, the same way
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
@@ -252874,7 +252986,6 @@ if (typeof window !== 'undefined') window.ROUTE_DRAW = ROUTE_DRAW;
     OPTIONS, PRESETS, PRESET_LABEL, DEFAULT, BANDS, SHADOWS, GROUPS,
     get: () => Object.assign({}, S),
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
-    pavdetail: () => ({ rung: BOOT_PAVD }),   // PAVE-MIN: this load's rung (pavement.js detail())
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
     setMany, screen: SCR,   // THE GRAPHICS SCREEN (the user 9 Dec): GFX.screen.open({ noReload, after }) - the rungs, the categories, Apply
@@ -282729,7 +282840,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     arriveSet(ap, lastStart.arrive);   // TAXI-HOME
     if (stand) {
       placeAtStand(sim, from, stand);
-      if (stGround && typeof seatOnGround === 'function') seatOnGround(sim, stGround, def.refs);   // G700: the wheels on the ground under them
+      if (stGround && typeof seatOnGround === 'function') seatOnGround(sim, stGround, def.refs, { roll: true });   // G700: the wheels on the ground under them (SPAWN-SEAT: across the slope too)
       ap.setRoute(from, to);      // frame + altRef, so the HUD has them at once
       // G193: the whole SITE, not its taxiOut list — the pilot builds the
       // pattern (the taxi graph, the hold, the two touchdown targets) from it
@@ -282740,6 +282851,13 @@ window.FLYDIY_WORLD_COMPOSE = function () {
       // put the aeroplane on the apron with the pilot already in ROLL: it took off across the grass
     } else {
       placeAtAerodrome(sim, from);   // HOME is a bit-exact no-op
+      // SPAWN-SEAT (14 Dec, the user's 1660 log: a Cub started at w6 - no site, no stand, so this branch - stood 2.07 m up
+      // through the 25 s load and fell 1.3 m onto the strip at the reveal): placeAtAerodrome lifts the airframe by the
+      // record's ONE height (spawnElev, else elev) and nothing seated it; a strip's ground runs a metre or more off that
+      // datum along its profile. The wheels go onto the ground under them now, as on a stand (G700) and on the line-up
+      // (G771): the third wheel pitched onto its own ground, the lowest contact 1 cm over world.terrainH. The heading is
+      // the strip's (placeAtAerodrome's; seatOnGround pitches and, asked, rolls the mains level on their ground). GATE SPAWNSEAT
+      if (stGround && typeof seatOnGround === 'function') seatOnGround(sim, stGround, def.refs, { roll: true });
       ap.setRoute(from, to);
     }
   }
@@ -284846,11 +284964,13 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     gearHandSeen = h;
   }
   // SKIS: THE WHEEL-SKIS' KEY UNDER THE AUTOPILOT - the same rule as the gear's: a press flips them from where they are
-  let skiHandSeen = null;
+  // (WS-247 reopened: 'not read yet' is undefined, not null - the selector itself starts null (the surface's rule), and the
+  // first press, null -> 1, was taken for the first reading and lost: under the autopilot the key's first DOWN did nothing)
+  let skiHandSeen;
   function skiKeyUnderAP() {
-    if (manual || !INP || typeof INP.ski !== 'function' || !sim.ctl || !('ski' in sim.ctl)) { skiHandSeen = null; return; }
+    if (manual || !INP || typeof INP.ski !== 'function' || !sim.ctl || !('ski' in sim.ctl)) { skiHandSeen = undefined; return; }
     const h = INP.ski();
-    if (skiHandSeen !== null && h !== skiHandSeen) sim.ctl.ski = h === null ? null : h;
+    if (skiHandSeen !== undefined && h !== skiHandSeen) sim.ctl.ski = h === null ? null : h;
     skiHandSeen = h;
   }
   // WATER TANKS: THE DUMP KEY WHOEVER FLIES. The valve is the pilot's whatever the autopilot does with the stick (a
@@ -297537,11 +297657,57 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     // every 5 min; 60 held 20 s past a trial still forgets the backoff (G990)
     const HOLD_MAX = 300000;
     function setCap(c, now) { if (c === P.cap) return; P.cap = c; P.iv = []; P.work = []; P.strikes = P.goods = 0; P.t0 = now; tellScale(); }
+    // STEADY-20 (the user, 14 Dec, via A0 - the 1660 Ti log's mark 5: "feels choppy even though fps says 22"): at the 30 cap a frame
+    // that misses its refresh waits for the next one, so a machine that cannot hold 33 ms delivers 33 / 50 / 33 / 50 ms - 22-24 on
+    // the meter, a judder in the motion. Where 70 % of the rendered frames of the last 10 s missed (an interval over 1.25 x 33.3 ms),
+    // the cap goes to an EVEN 20: every frame 50 ms, three solver steps each (the game's time unchanged). Back to 30 by a trial: 60
+    // frames at 30 past a 0.3 s settle, kept where under 30 % miss; the first after 10 s at 20, a missed one holds 20 s, doubling to 5 min (G1295's
+    // law), and 30 held 30 s past its trial forgets the doubling. Only under the player's 30 (mode 30: every preset but ultra); never
+    // a screen, never the picture's size (the render scale is not told: tellScale reads the 30); the menu's 'steady 20' row turns it off
+    // ONLY WHERE A 20 HOLDS (GATE PACE's runaway: 15 ms + 16 ms solver steps, capped at 30 - a third step at 20 makes a 63 ms frame that
+    // misses 20 too, 15 fps): the frame's work (an EMA, end()) plus one solver step must fit 46 ms; and at 20, frames that land past
+    // 62.5 ms (30 % of a 40-frame batch) leave it at once, the next try held 10 s doubling - a 20 that judders is no steady 20
+    const ST = { on: !(W.location && /[?&]steady=0(&|$)/.test(W.location.search || '')), cap: 0, win: [], holdUp: 0, tries: 0, trial: null, upT: -1e9,
+                 work: 0, noUntil: 0, at: { n: 0, over: 0 }, stats: { down: 0, up: 0, failed: 0, cantHold: 0 } };
+    const stWork = w => { if (w > 0 && w < 250) ST.work = ST.work ? ST.work + 0.1 * (w - ST.work) : w; };
+    const ST_FIT = 46, ST_OVER = 1.25 * 1000 / 20;
+    const ST_MISS = 1.25 * 1000 / 30, ST_WIN = 10000, ST_SHARE = 0.7, ST_TRIAL = 60, ST_KEEP = 0.3, ST_HOLD = 10000;
+    const stEvent = (kind, d) => { try { if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('pace', null, Object.assign({ to: kind }, d)); } catch (e) {} };
+    function steadyTick(ts, dms) {
+      if (!ST.on || P.mode !== 30) { if (ST.cap) { ST.cap = 0; P.due = 0; } ST.win = []; ST.trial = null; return; }
+      if (dms >= 250 || P.hiddenT >= ts - dms) return;              // a stall, a tab away: no reading
+      if (ST.cap === 20) {
+        ST.at.n++; if (dms > ST_OVER) ST.at.over++;
+        if (ST.at.n >= 40) { const bad = ST.at.over / ST.at.n >= 0.3; ST.at.n = ST.at.over = 0;
+          if (bad) { ST.stats.cantHold++; ST.cap = 0; P.due = 0; ST.win = []; ST.noUntil = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries)); ST.tries++;
+            stEvent(30, { cantHold: true, holdS: Math.round((ST.noUntil - ts) / 1000) }); return; } }
+        if (ts < ST.holdUp) return;
+        ST.cap = 0; ST.trial = { t: ts, n: 0, miss: 0 }; P.due = 0; return;   // a trial of 30
+      }
+      const miss = dms > ST_MISS;
+      if (ST.trial) {
+        if (ts - ST.trial.t > 300) { ST.trial.n++; if (miss) ST.trial.miss++; }
+        if (ST.trial.n < ST_TRIAL) return;
+        const share = ST.trial.miss / ST.trial.n; ST.trial = null;
+        if (share < ST_KEEP) { ST.stats.up++; ST.upT = ts; ST.win = []; stEvent(30, { missed: +share.toFixed(2), tries: ST.tries }); return; }
+        ST.stats.failed++; ST.tries++; ST.cap = 20; P.due = 0; ST.at.n = ST.at.over = 0; ST.holdUp = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries));
+        stEvent(20, { missed: +share.toFixed(2), trial: true, holdS: Math.round((ST.holdUp - ts) / 1000) }); return;
+      }
+      if (ST.tries && ts - ST.upT > 30000) ST.tries = 0;           // 30 held 30 s past its trial: the doubling starts over
+      ST.win.push(ts, miss ? 1 : 0); while (ST.win.length && ts - ST.win[0] > ST_WIN) ST.win.splice(0, 2);
+      const n = ST.win.length / 2;
+      if (n < 100 || ts - ST.win[0] < ST_WIN - 1000) return;         // a full window first (100 frames at least)
+      let m = 0; for (let i = 1; i < ST.win.length; i += 2) m += ST.win[i];
+      if (m / n >= ST_SHARE && ts >= ST.noUntil && ST.work > 0 && ST.work + (P.stepMs || 0) <= ST_FIT) {   // missed - and a 20 would hold (above)
+        ST.stats.down++; ST.cap = 20; P.due = 0; ST.win = []; ST.at.n = ST.at.over = 0; ST.holdUp = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries));
+        stEvent(20, { missed: +(m / n).toFixed(2), frames: n, holdS: Math.round((ST.holdUp - ts) / 1000) });
+      }
+    }
     // the frame at time ts (ms, rAF's own): null when the cap says this refresh is not ours, else P with
     // P.dt (s, the real time since the last rendered frame, 0.25 at most) and P.steps (solver steps owed)
     function frame(ts) {
       if (P.legacy || typeof ts !== 'number') { P.dt = 1 / 60; P.steps = 1; return P; }
-      const cap = capOf(), iv = cap ? 1000 / cap : 0;
+      const cap = (ST.cap && P.mode === 30) ? ST.cap : capOf(), iv = cap ? 1000 / cap : 0;   // STEADY-20: the even 20 under the 30 (above)
       if (iv && P.lastT && ts < P.due - 2) return null;
       const dms = P.lastT ? ts - P.lastT : 1000 / 60;
       if (iv) P.due = (P.due && ts - P.due < iv) ? P.due + iv : ts + iv;
@@ -297587,6 +297753,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
         P.hist.push(dms); if (P.hist.length > 120) P.hist.shift();
         if (dms >= 250) { P.frz.n++; P.frz.lastT = ts; if (dms > P.frz.maxMs) P.frz.maxMs = dms; }
       }
+      if (hadT) steadyTick(ts, dms);
       return P;
     }
     // the sim is not running (the shed, a pause): nothing is owed across the gap
@@ -297597,6 +297764,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     // frames sees each one; it is no reading of the pace: nothing here counts it)
     function end(workMs, physMs, steps, now, ran, held) {
       if (P.legacy || held) return;
+      stWork(workMs);   // STEADY-20: would a 20 hold
       if (ran == null) ran = steps;
       if (ran > 0 && physMs > 0) { const s = physMs / ran; P.stepMs = P.stepMs ? P.stepMs + 0.1 * (s - P.stepMs) : s; P.lastPhys = physMs; }
       if (P.mode !== 'auto') return;
@@ -297636,6 +297804,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
       P.mode = (mode === 'auto' || mode === 'off') ? mode : (+mode === 30 ? 30 : 60);
       P.cap = P.mode === 'auto' ? 60 : (P.mode === 'off' ? 60 : P.mode);
       P.iv = []; P.work = []; P.strikes = P.goods = 0; P.trial = null; P.holdUp = 0; P.trials = 0; P.upT = -1e9; P.due = 0;
+      ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; ST.holdUp = 0; ST.noUntil = 0;   // STEADY-20: a new cap starts clean
       tellScale();
       return P.mode;
     }
@@ -297643,6 +297812,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
     // owns the sim's time, its step's cost and its dilation (ARCH §2.3) - the page's own are what its frames owed
     const wk = () => { const f = api.worker; const w = f ? f() : null; return w && w.live ? w : null; };
     const api = { frame, hold, end, set, tellScale, worker: null,
+      steady: on => { ST.on = !!on; if (!ST.on) { ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; P.due = 0; } return ST.on; },   // STEADY-20: the menu's row
       recent: () => (P.legacy ? null : P.hist.slice()),   // the RENDERED frames' intervals (ms), for the menu's readout - freezes included (G620)
       freezes: () => ({ n: P.frz.n, maxMs: P.frz.maxMs, agoS: P.frz.n ? (performance.now() - P.frz.lastT) / 1000 : null, away: P.frz.away }),   // G620: the stalls of 250 ms or more, kept
       get dt() { return P.dt; }, get steps() { return P.steps; },
@@ -297655,7 +297825,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
       budgetMs: () => 1000 / (capOf() || 60),
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
-                      simw: !!wk() }) };
+                      simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
     W.FLYDIY_PACE = api;
     return api;
   })();
@@ -297736,6 +297906,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
   // hook never saw running (a divergence in the flight's first frames)
   let FR_HOOKS = null;
   const FR_R2D = 180 / Math.PI;
+  let frStepped = false;   // FR-POSE: a solver step ran since the sim's last reset (the recorder's pose is this flight's)
   const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
     frame(R, cg) {
       R.garage = inGarage; R.running = running; R.held = holdRender; R.manual = manual;
@@ -297755,7 +297926,11 @@ window.FLYDIY_WORLD_COMPOSE = function () {
       // the solver flies (under the worker the page sim's own ctl, which sim_link mirrors the worker's into every frame:
       // wp.ctl, past sim.ctl's proxy). Under the worker every one of them came in the snapshot's meta already - no new
       // field crosses the thread. `+x` keeps a missing field a NaN (never an undefined stored into a double field)
-      if (o && !inGarage) {
+      // FR-POSE (A0 14 Dec: the w6 spawn's log kept w3's heading through the load): sim.reset() leaves sim.out as the last STEP wrote it
+      // (GARAGE-RATTLE, above), so until this flight's first solver step the pose is the last flight's - NaN until then. Each sim's reset
+      // is wrapped once (the probe's own: nothing else changes) to say so; the loop says a step ran (frStepped, below)
+      if (sim && !sim.__frPose) { const r0 = sim.reset; if (typeof r0 === 'function') { sim.reset = function () { frStepped = false; return r0.apply(this, arguments); }; } sim.__frPose = true; frStepped = false; }
+      if (o && !inGarage && frStepped) {
         R.hdg = (+o.hdg * FR_R2D + 450) % 360; R.pitch = +o.pitch * FR_R2D; R.bank = +o.roll * FR_R2D; R.beta = +o.beta * FR_R2D; R.ias = +o.Veas;
         const wx = +o.windX, wz = +o.windZ, ws = Math.sqrt(wx * wx + wz * wz);
         R.wspd = ws; R.wdir = ws > 0.05 ? (Math.atan2(wx, -wz) * FR_R2D + 540) % 360 : NaN;   // FROM (the vector blows TOWARD atan2(x, -z))
@@ -297994,7 +298169,7 @@ window.FLYDIY_WORLD_COMPOSE = function () {
         }
         if (kPair >= 0) POSE_LERP.took(sim);                             // G1100: ...and after it
       }
-      physMs = perfNow() - t2; simDt = sw ? sw.simDt : nStep / 60; ran = sw ? sw.ran : nStep;
+      physMs = perfNow() - t2; simDt = sw ? sw.simDt : nStep / 60; ran = sw ? sw.ran : nStep; if (ran > 0) frStepped = true;   // FR-POSE
       if (simRate > 1) {
         // (G820: under the worker the page's physMs is its post-and-mirror, not the solver: 2x drops when the WORKER cannot
         // hold it - its dilation under 0.9 of the set rate, 30 frames running)

@@ -380,7 +380,7 @@ var COVER_RING = (() => {
           root: 0.6, rootH: 0.8,   // (VEG-ROOT 10 Nov ~21:30: the field is grass_reed, MID; 22:20 its fade to 80 %) G2571: the root gradient's strength (0 = none) and the share of the tuft's height it fades out by (VEG-ROOT 9 Nov: on, the cover's row)
           lakeMargin: 0.03,      // G2572: how far ABOVE a lake's water the ground must stand for a tuft (m; render_world okAt; the sea keeps 0.3)
           tufts: 70, cards: 3, variants: 2, block: 2, sizeFade: 1, sizeMax: 1, hRef: 0.3, blotch: 0.05, clumpM: 4, clumpAmp: 0.3, hK: 1, sigmaK: 1, tier: 1, trunc: 1, minAlb: 0.06,
-          colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
+          colour: 1, match: 1, vary: 0.05, cutH: 0.08, cutSigma: 0.1, cutDens: 1.2, mownK: 0.1, tallH: 0.4, tallSigma: 0.3, minH: 0.3,   // tallH: the cut beside a soft strip (GRASS TO THE EDGE, the user: "taller grass on the strip side"); minH: THE SHORTEST GRASS - a floor on every mown height (the user, 16 Nov eve: "no grass should be smaller than 30 cm I think, even mown"; 0 = as before); a grass strip's running surface (stripH) is the runway's, not floored
           stripH: 0.07, stripDens: 0,   // WS-119 (the user 30 Nov: "the very short grass on the central part of the grass runway does not look good, you may remove it"): 0 = none on a grass strip's running surface (1 = before); the lawn's stripDens likewise
           green: 1, greenDens: 0.8, greenLo: 1.05, greenSpan: 0.3, plainGreen: 1,   // GRASS ON GREEN (15 Nov): green 0 = today's (the A/B)
           feather: 0,
@@ -395,7 +395,8 @@ var COVER_RING = (() => {
     // THE FIELD SHIPS OFF until its cost is cut (A0, train 43: the dials early, the field behind its editor switch - VEGETATION > the
     // grass field > 'the field'; the world look keeps the user's choice). ?grassfield=1 / 0 forces it for a rig; FIELD_ON the default
     if (ROCKS) { try { const m = /[?&]rocklayer=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {} }   // ?rocklayer=0: the rocks as before (the first ring's, to 220 m)
-    if (FIELD && !LAWN) { S.on = FIELD_ON; try { const m = /[?&]grassfield=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {} }
+    if (FIELD && !LAWN) { S.on = FIELD_ON; try { const m = /[?&]grassfield=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {}
+      try { const m = /[?&]mownk=([0-9.]+)/.exec(location.search); if (m && isFinite(+m[1])) S.mownK = Math.max(0, Math.min(1, +m[1])); } catch (e) {} }   // MOWN-K's rig (above the lawn's take)
     // the lawn's own dials over the field's (its cards a square metre of FULLY cut ground, the mown lengths, a short reach - a card is
     // small - and the size fade's reference at the lawn's own length, so an 8 cm card is drawn to the whole reach). ?lawn=1 / 0 forces it
     if (LAWN) { Object.assign(S, LAWN_DEF, { on: LAWN_ON }); try { const m = /[?&]lawn=([01])/.exec(location.search); if (m) S.on = m[1] === '1'; } catch (e) {} }
@@ -1188,6 +1189,12 @@ var COVER_RING = (() => {
         // (the stream is drawn the same: the wild grass is today's tuft for tuft). The TALL band beside a soft strip stays the field's
         // tufts (GRASS-CARDS 17 Nov: 40 cm cards read as dark blocks there; the user validated the tufts) unless the lawn's tallCards
         if (lawnTake) keep *= 1 - cut * (1 - tl * (1 - lawnTall));
+        // MOWN-K (WS-341 study, 14 Dec: covertris1 - with the lawn Ultra's alone (c19d56fd2) the field filled Gamer's mown ground with its
+        // short tufts, 4.29 M triangles at the Cessna's taxi against SUZANNE's 42 k + its lawn's 1.16 M): with NO lawn on that ground, the
+        // field keeps mownK of its tufts on the mown part (the tall band beside a soft strip untouched); default 0.1, the user's pick
+        // (15 Dec, from the S3 stills: the mown ground reads as mown grass, not a bristle of dark tufts; Gamer's HOME taxi 4.29 M -> 0.45 M,
+        // -0.18 ms GPU at 5K); 1 = before, ?mownk= the rig
+        else if (S.mownK < 1 && cut > 0) keep *= 1 - cut * (1 - tl) * (1 - S.mownK);
         if (rA >= keep) continue;
         // THE LENGTH (GRASS-STUDY §4.4): the type's median x a lognormal x the clump field (wild); cut: its own length, uniform
         let nz = Math.sqrt(-2 * Math.log(Math.max(1e-9, rH1))) * Math.cos(6.2831853 * rH2); nz = Math.max(-2.5, Math.min(2.5, nz));
@@ -1808,6 +1815,9 @@ var COVER_RING = (() => {
           const cap = Math.ceil(n * 1.25), ia = (k, N) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * k), N); a.setUsage(THREE.DynamicDrawUsage); return a; };
           m = new THREE.InstancedMesh(part.geo, part.mat, 0);
           m.instanceMatrix = ia(16, 16); if (hasCol) m.instanceColor = ia(3, 3);
+          // CENSUS-FIELD (A0 15 Dec): the field's and the lawn's tufts are tree-library models whose material's owner is the forest's;
+          // the flight log's census names them by this label instead, so a log's 'trees' never holds the grass
+          if (FIELD) m.userData.censusOwner = LAWN ? 'cover / lawn / tufts' : 'cover / grass field / tufts';
           // the prototype's buffers shared, the instanced aRand per mesh: a thin geometry wrapper
           const geo = part.geo, g2 = new THREE.BufferGeometry(); g2.index = geo.index; for (const k in geo.attributes) g2.setAttribute(k, geo.attributes[k]);
           g2.setAttribute('aRand', ia(1, 1));
@@ -2106,7 +2116,7 @@ var COVER_RING = (() => {
         if (FIELD && S.block !== was.block) { const nb = Math.max(1, S.block | 0); S.block = was.block; api.replant(); B = S.block = nb; }   // the old blocks emptied under the old grain, then the new one
         // what the planting reads (a replant); the fade's dials (near, reach, taper, AGL, the size fade's strength) are live
         const PLANT = LAWN ? ['cell', 'dens', 'cutH', 'cutSigma', 'tallH', 'tallSigma', 'stripH', 'stripSigma', 'stripDens', 'lean', 'hRef', 'sizeMax', 'colour', 'match', 'vary', 'tier', 'trunc', 'minCut', 'lawnWet', 'tallCards', 'lakeMargin']
-                    : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
+                    : FIELD ? ['cell', 'cards', 'variants', 'tufts', 'sizeMax', 'lakeMargin', 'hK', 'sigmaK', 'blotch', 'clumpM', 'clumpAmp', 'tier', 'hRef', 'colour', 'match', 'vary', 'cutH', 'tallH', 'tallSigma', 'minH', 'cutSigma', 'cutDens', 'mownK', 'stripH', 'stripDens', 'trunc', 'weeds', 'weedsH', 'weedsD', 'green', 'greenDens', 'greenLo', 'greenSpan', 'plainGreen', 'feather', 'cutFloor', 'texGrass', 'minAlb']
                             : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant();
         if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();   // COVER-BLACK (the three are PLANT keys: replanted just above, every id let go)

@@ -70,7 +70,7 @@ const ok = (cond, msg) => { checks++; if (!cond) fails.push(msg); return !!cond;
         const st = dims ? C.standFor(site, dims, gH) : site.stand;
         ok(st.elev !== undefined, `${a.id} ${nm}: the stand carries no elev (placeAtStand would read the runway's)`);
         C.placeAtStand(sim, a, st);
-        C.seatOnGround(sim, gH, def.refs);
+        C.seatOnGround(sim, gH, def.refs, { roll: true });   // (SPAWN-SEAT 14 Dec: the page rolls the mains level across the slope too)
         const c0 = clearance(sim), s = settle(sim);
         nStands++;
         worstC = Math.max(worstC, Math.abs(c0 - 0.01)); worstDrop = Math.max(worstDrop, s.drop);
@@ -110,7 +110,7 @@ const ok = (cond, msg) => { checks++; if (!cond) fails.push(msg); return !!cond;
   const ar = i0 >= 0 && i1 > i0 ? app.slice(i0, i1) : '';
   ok(ar.length > 0, 'applyRoute is not where the gate expects it');
   ok(/standFor\(st, shedD, stGround\)/.test(ar), 'applyRoute does not hand standFor the world\'s ground');
-  ok(/seatOnGround\(sim, stGround, def\.refs\)/.test(ar), 'applyRoute does not seat the wheels on their ground');
+  ok(/seatOnGround\(sim, stGround, def\.refs, \{ roll: true \}\)/.test(ar), 'applyRoute does not seat the wheels on their ground (pitched and rolled: SPAWN-SEAT)');
   console.log('WIRING: applyRoute reads the walked stand\'s ground and seats the wheels');
 }
 

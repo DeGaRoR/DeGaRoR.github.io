@@ -57,6 +57,11 @@
         { v: 60, label: '60', why: 'capped at 60 fps' },
         { v: 30, label: '30', why: 'capped at 30 fps: every frame the same length, two physics steps each - the even frame, the default on every preset but ultra' },
         { v: 'off', label: 'uncapped', why: 'every refresh of the screen drawn (a 144 Hz screen draws up to 144)' } ] },
+    // STEADY-20 (the user, 14 Dec): under the 30 cap, a machine that misses most refreshes (33 / 50 / 33 / 50 ms - a judder at
+    // 22-24 fps) runs an even 20 instead, and tries 30 again (app.js FLYDIY_PACE, STEADY-20). `free`: not the picture's
+    { k: 'steady', label: 'steady 20', free: true, steps: [
+        { v: 'on',  label: 'on', why: 'at the 30 cap, when most frames miss 33 ms for 10 s, every frame is held to 50 ms (an even 20) instead of 33 / 50 by turns; 30 is tried again after 10 s, doubling to 5 min - the default' },
+        { v: 'off', label: 'off', why: 'the 30 cap stays: frames that miss 33 ms show at 50, the others at 33' } ] },
     { k: 'aa', label: 'anti-aliasing', steps: [
         { v: 'off',  label: 'off', why: 'the canvas’s 4x MSAA, none under the clouds - the cheapest frame' },
         { v: 'msaa4', label: 'soft', why: '4x MSAA in the target (G1250: half the 8x memory)' },
@@ -270,6 +275,15 @@
         { v: 'full', label: 'full', why: 'the whole skin: paint, decals, weathering (dirt, scuffs, peel), the large-scale field and the ribs, tapes and rivets - RELOADS the page' },
         { v: 'balanced', label: 'balanced', why: 'the full skin without the weathering - its costliest part (the phone: 109 -> 60 ms) - RELOADS the page' },
         { v: 'simple', label: 'simple', why: 'the phone’s skin: paint, decals and registration, the detail maps, the lights, reflections and varnish; no weathering, field or ribs - RELOADS the page' } ] },
+    // VRAM-3b (the user, 14 Dec ~21:20: "the option for the 512 impostors ... it is visible. But if it helps much, why not having it,
+    // at least as an option"): the far trees' cards - the impostor sheets the forest is drawn with past the near trees. 512 browns and
+    // speckles the far stands (the 3080 pair, 14 Dec) and saves ~600 MB of graphics memory (2 x 395 -> 2 x 99 MB at Jolene's 74 layers,
+    // 666 MB live). auto: 1024, but 512 (and the 2048 decal atlas) where the card is short of memory - its name says 3 GB or less - and
+    // the preset's own on potato / laptop; the player's pick always wins
+    { k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: '1024 px cards; 512 on a graphics card with 3 GB or less, and on the potato / laptop presets - RELOADS the page' },
+        { v: '1024', label: '1024', why: 'the far trees drawn from 1024 px cards, on every card - the full look - RELOADS the page' },
+        { v: '512', label: '512', why: 'the far trees from 512 px cards: ~600 MB less graphics memory, the far forest a little browner and speckled - RELOADS the page' } ] },
     // DEBRIS-NEW (debris-1; the same call: old / new so the user can swap)
     { k: 'debrisLook', label: 'fallen wood', free: true, def: 'classic', steps: [
         { v: 'classic', label: 'classic', why: 'the sticks and logs as they were: thrown evenly at each ground’s rate (the muskeg’s the highest)' },
@@ -459,8 +473,11 @@
     // garage in 120.5 s - the flown bake 38.5 s (+31.3 s again at the roll-out for a second build): retro flies the live aeroplane
     // (no bake: the stand +2-3 ms of render CPU on the box, the taxi at the 30 cap - HANDOVER G1529). townBoot stays 4000: at 1500
     // the houses not built under the screen streamed in during the taxi (0.3 builds a frame, 217-250 ms hitches - measured)
-    retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false },
-    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
+    // THE GARAGE LADDER (the user 14 Dec, via A0: "new hangar windows look ok"): retro and current take the shed's plain
+    // see-through panes too (shedGlass false: no transmission pass, the room is not drawn a second time a frame); gamer and
+    // ultra keep the transmission glass. The garage's 4 samples stay on every preset ("4x seems OK": no 2-sample cap)
+    retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false, shedGlass: false },
+    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, shedGlass: false },
     gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
     ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
   };
@@ -479,7 +496,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false }, PRESETS[DEFAULT]);   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -572,7 +589,6 @@
   };
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
-  const budget = () => Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
   // BUMP-DETAIL (WS-298): the rung by the preset (A0 14 Dec, the user's OK: today's on gamer and ultra, twice as wide on current, four times on
   // retro, laptop and the phone - potato); a custom mix takes its build's. BOOT_BUMPS: the rung this load's strips are built with
   const BUMPS_OF = { ultra: 'x1', gamer: 'x1', current: 'x2', retro: 'x4', potato: 'x4', laptop: 'x4' }, BUMPS_K = { x1: 1, x2: 2, x4: 4 };
@@ -582,6 +598,26 @@
   // PAVE-MIN: the pavement program's rung, and the one this load compiles with (set after load(), like BOOT_BUMPS)
   const pavRung = () => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); return q ? q[1] : S.pavdetail || PAVD_DEF; };
   let BOOT_PAVD = PAVD_DEF;
+  // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
+  // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
+  // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
+  // A card whose name says 3 GB or less (welcome.js vramGB; ?vram=N for a test) takes the small card's levers - the 512 sheet and
+  // the 2048 decal atlas, what laptop / potato already build - UNDER THE 'far trees' ROW'S auto only (VRAM-3b, the user 14 Dec: an
+  // option, not forced): 1024 / 512 picked are the player's on any card and preset; resolution, AA, shadows and every row stay theirs
+  const SMALL_CARD = { impTile: 64, aeroAtlas: 2048 };
+  const cardGB = () => { try { const q = /[?&]vram=(\d{1,2})(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return +q[1];
+    const E = W.WELCOME && W.WELCOME.env; return E && typeof W.WELCOME.vramGB === 'function' ? W.WELCOME.vramGB(E.gpu) : 0; } catch (e) { return 0; } };
+  let BOOT_FT = null;   // VRAM-3b: the 'far trees' row this load's forest was built with (the first budget() - render_world's, at load)
+  const budget = () => {
+    const b = Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
+    const gb = cardGB(), ft = S.farTrees || 'auto';
+    if (gb > 0 && gb <= 3) b.card = gb;
+    if (ft === 'auto' && gb > 0 && gb <= 3) { for (const k in SMALL_CARD) b[k] = b[k] == null ? SMALL_CARD[k] : Math.min(b[k], SMALL_CARD[k]); }
+    else if (ft === '1024') b.impTile = 128;
+    else if (ft === '512') b.impTile = 64;
+    b.farTrees = ft; if (BOOT_FT == null) BOOT_FT = ft;
+    return b;
+  };
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
   const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   // which preset the current options ARE, or 'custom'
@@ -608,6 +644,7 @@
   const apply = () => {
     const AA = W.FLYDIY_AA, world = W.WORLD, rig = W.WORLD_RIG;
     if (W.FLYDIY_PACE && applied.fps !== S.fps) { W.FLYDIY_PACE.set(S.fps); applied.fps = S.fps; }   // G586: the frame cap
+    if (W.FLYDIY_PACE && typeof W.FLYDIY_PACE.steady === 'function' && applied.steady !== S.steady) { W.FLYDIY_PACE.steady(S.steady !== 'off'); applied.steady = S.steady; }   // STEADY-20
     // G1522 (POTATO-DEEP): the shed's window glass to the budget (shedGlass false: no transmission pass) - built that way, switched
     // live when the preset changes in the shed (three re-keys the material when transmission crosses 0)
     { const H = typeof W.FLYDIY_SHED === 'function' ? W.FLYDIY_SHED() : null, g = H && H.mats && H.mats.glass;
@@ -777,6 +814,8 @@
   const reloadCheck = ks => {
     // the aircraft skin (planeMat) and the rocks' picture (rockTex) are decided when their materials are made: reload when
     // the row and what this load built differ (BOOT_MAT), never under a ?planemat= / ?rockcliff= rig
+    // VRAM-3b: the far trees' sheets are sized when the forest is built - reload when the row and what this load built differ
+    if (ks.includes('farTrees') && W.location && BOOT_FT != null && BOOT_FT !== (S.farTrees || 'auto')) { W.location.reload(); return; }
     if (ks.some(k => k === 'planeMat' || k === 'rockTex') && W.location && (BOOT_MAT.planeMat !== S.planeMat && !/[?&]planemat=/.test(W.location.search || '') ||
         BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
     // BUMP-DETAIL: the strips were built with BOOT_BUMPS - the row's own change reloads when the rung differs (never under a ?bumps= rig)
@@ -824,6 +863,7 @@
     const med = f[f.length >> 1], p90 = f[Math.floor(f.length * 0.9)];
     let pace = '';
     if (PC && PC.state) { const st = PC.state(); if (!st.legacy) pace = ' · ' + (st.mode === 'auto' ? 'auto, holding ' + st.cap : st.mode === 'off' ? 'uncapped' : 'capped at ' + st.cap) + (st.cap ? ' fps' : '')
+      + (st.steady && st.steady.cap ? ' · held to a steady 20 (the 30 missed - a fallback; tries 30 again in ' + st.steady.holdUpS + ' s)' : '')   // STEADY-20: said, never hidden
       // G612: the step-debt guard - the game's time slower than the wall's (the solver cannot keep up)
       + (st.dilation != null && st.dilation < 0.97 ? ' · the game at ' + Math.round(100 * st.dilation) + ' % speed' : ''); }
     // G620: A FREEZE IS KEPT, and said: the history holds every interval (it dropped any of 250 ms or more, so a
@@ -839,7 +879,7 @@
   // menu mounts before and after the grouping). The groups are the host's collapsible sections when it gives
   // H.section, and are ordered by what a player reaches for: the cost first, the picture's parts after it.
   const GROUPS = [
-    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist', 'planeMat'] },
+    { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
     { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
@@ -916,6 +956,11 @@
   // no timer, no reading.
   if (!('own' in S)) S.own = false;           // (keys in S before load(): load() reads back only the keys S has)
   if (!('hw' in S)) S.hw = null;
+  // HW-FLIGHT (A0 14 Dec, the user's GTX 1060 log: retro -> potato at 900 s, 12 fps ON THE RUNWAY, put up a 67 s settings
+  // screen mid-flight): THE STEP NEVER PUTS UP A SCREEN IN FLIGHT. A step measured on the ground (the stand, the taxi, a
+  // landing) is RECORDED here and applied at the next garage (the shed's first tick) or roll-out screen (applyPending), with
+  // the quiet note; the aeroplane flying keeps its preset. Saved, so a reload in between still applies it in the garage
+  if (!('hwPending' in S)) S.hwPending = null;
   const HW = (() => {
     const ORDER = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];   // GATE GFX holds welcome.js's ORDER to the presets
     const P = { FLOOR_FPS: 15, WIN_MS: 8000, SETTLE_MS: 5000, TICK_MS: 1000, MIN_FRAMES: 12, READINGS: 2 };
@@ -1008,7 +1053,7 @@
       el.hidden = false;
       clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, L.reload ? 30000 : 15000);
     }
-    function step(to, r) {
+    function step(to, r, applied) {
       const from = S.preset;
       const L = { from, to, kind: r.kind, fps: +r.fps.toFixed(2), medMs: +(r.medMs || 0).toFixed(1), gpuMs: r.gpuMs === r.gpuMs ? +r.gpuMs.toFixed(1) : null,
                   workMs: r.workMs === r.workMs ? +r.workMs.toFixed(1) : null, gpu: gpuName(), at: new Date().toISOString(), t: Math.round(performance.now()) };
@@ -1016,7 +1061,9 @@
       // (POTATO-DEEP's list: shedGlass and the msaa cap are live, town reloads by its own rule)
       { const BT = ['mipSkip', 'townBoot', 'parked', 'forestK', 'impTile', 'aeroAtlas', 'flownBake', 'islandHalf', 'islandColour', 'patchTolPx', 'cabinFar', 'shedLamps'], a = BUDGETS[S.build] || {}, b = BUDGETS[to] || {};
         const ch = BT.filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])); if (ch.length) L.reload = ch; }
-      st.stepped.push(r.kind); st.last = L;
+      if (applied) L.applied = applied;      // (HW-FLIGHT: measured in flight, applied here)
+      if (st.stepped.indexOf(r.kind) < 0) st.stepped.push(r.kind);
+      st.last = L;
       set('preset', to);                     // (saved, applied, logged as a 'gfx' event - S.own untouched: not the player's pick)
       S.hw = L; save();
       try { W.localStorage.setItem('flydiy.hwclass', JSON.stringify(L)); } catch (e) {}
@@ -1025,10 +1072,21 @@
       if (typeof W.FLYDIY_SETTLE === 'function') W.FLYDIY_SETTLE('preset');   // the new programs under the settings screen
       st.since = 0;
     }
+    // HW-FLIGHT: the step measured in flight, applied now (the garage, or the roll-out screen: app.js may call it there) -
+    // unless the player chose since (a pick in the menu, a custom mix: never lowered) or the preset already moved off its 'from'
+    function applyPending(where) {
+      const Pd = S.hwPending;
+      if (!Pd) return null;
+      S.hwPending = null; save();
+      if (explicit() || S.preset !== Pd.from || !PRESETS[Pd.to]) return null;
+      step(Pd.to, { kind: Pd.kind, fps: Pd.fps, medMs: Pd.medMs, gpuMs: Pd.gpuMs == null ? NaN : Pd.gpuMs, workMs: Pd.workMs == null ? NaN : Pd.workMs }, where || 'garage');
+      return st.last;
+    }
     function tick() {
       st.ticks++;
       if (st.held) { st.kind = null; return; }   // (the self-test holds it: its variants are not the player's frame)
       const k = kindNow(), t = performance.now();
+      if (k === 'shed' && S.hwPending) applyPending('garage');
       if (k !== st.kind) { st.kind = k; st.since = t; st.below = 0; return; }
       if (!k || !st.since || t - st.since < P.SETTLE_MS + P.WIN_MS) return;
       // the SHED with the player's hands on the editor (a slider dragged, a click, the wheel) in the window: the frames are the
@@ -1040,7 +1098,17 @@
       // G1997b THE PLATEAU (A0, the laptop's ?diag: its card changed state mid-run, ~3x): a step needs TWO readings running under the
       // floor in the same state - one slow window (a clock ramp, a transient) is not a machine's class
       st.below = d.to ? (st.below || 0) + 1 : 0;
-      if (d.to && st.below >= P.READINGS) { st.below = 0; step(d.to, r); }
+      if (d.to && st.below >= P.READINGS) {
+        st.below = 0;
+        if (k === 'shed') step(d.to, r);
+        else {                                // HW-FLIGHT: in flight, recorded only - no preset change, no screen
+          st.stepped.push(k);
+          S.hwPending = { to: d.to, from: S.preset, kind: k, fps: +r.fps.toFixed(2), medMs: +(r.medMs || 0).toFixed(1), gpuMs: r.gpuMs === r.gpuMs ? +r.gpuMs.toFixed(1) : null,
+                          workMs: r.workMs === r.workMs ? +r.workMs.toFixed(1) : null, at: new Date().toISOString() };
+          save();
+          if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('hwstep-pending', null, S.hwPending);
+        }
+      }
       else st.since = t - P.SETTLE_MS;       // (judged: the next reading is a fresh window, WIN_MS on)
     }
     function start() {
@@ -1049,7 +1117,7 @@
       if (st.on && !st.iv && typeof setInterval === 'function') st.iv = setInterval(tick, P.TICK_MS);
     }
     return {
-      P, ORDER, decide, measure, start, tick, explicit, offWhy,
+      P, ORDER, decide, measure, start, tick, explicit, offWhy, applyPending, pending: () => S.hwPending || null,
       reveal: () => { st.kind = null; st.since = 0; },
       hold: on => { st.held = !!on; return st.held; },   // diag.js (?diag) holds it while it measures   // (app.js flRevealStart: the flight's first frames are not a reading)
       last: () => S.hw || null,
@@ -1078,7 +1146,7 @@
     { v: 'full',   label: 'full', why: 'the wind’s ripples, the near sea lifted by the swell and the foam, with the reflections of auto', set: { water: 'full', mirror: 'auto' } } ];
   const waterOf = v => { const w = WATER.find(x => x.set.water === v.water && x.set.mirror === v.mirror); return w ? w.v : 'custom'; };
   const SCREEN = [
-    { k: 'display', label: 'Display', rows: ['fps', 'aa', 'scale', 'drawDist', 'planeMat'] },
+    { k: 'display', label: 'Display', rows: ['fps', 'steady', 'aa', 'scale', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'ground',  label: 'Ground & forest', rows: ['ground', 'terrain', 'cover', 'lawn', 'density', 'bands', 'canopy', 'sway'] },
     { k: 'sky',     label: 'Sky & light', rows: ['shadows', 'clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'water',   label: 'Water', rows: ['water', 'waterDetail', 'mirror'] },
