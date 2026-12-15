@@ -108,7 +108,14 @@ const STATE = ['side', 'transparent', 'depthWrite', 'depthTest', 'depthFunc', 'b
     for (const [g, L] of [...B].sort((a, b) => b[1].length - a[1].length)) { const u = g.userData || {}, D = u.detail, c = D ? D.c : g.position, prim = Object.keys(u).filter(k => /^(string|number|boolean)$/.test(typeof u[k])).map(k => k + '=' + String(u[k]).slice(0, 40)).join(' ');
       console.log('    ' + String(L.length).padStart(3) + ' draws  "' + (g.name || '') + '" under ' + (g.parent && g.parent.name) + ' at ' + Math.round(c.x) + ',' + Math.round(c.z) + ' ' + Math.round(Math.hypot(c.x - eye[0], c.y - eye[1], c.z - eye[2])) + ' m' + (D ? ' R ' + r2(D.R) + ' keep ' + D.keep.length : '') + ' lod1 ' + (u.lod1 ? u.lod1.length : 0) + ' meshes ' + g.children.filter(x => x.isMesh).length + ' | ' + prim);
       const M = new Map(); for (const [o, m] of L) { const k = '[' + caseAt.get(o) + '] ' + owner(m).split(' / ').pop() + ' mat "' + (m.name || '') + '" mesh "' + (o.name || '') + '" parent "' + (o.parent && o.parent.name || '') + '"' + (o.userData.merged ? ' MERGED' : '') + ': ' + whyMat(m); const e = M.get(k) || M.set(k, [0, 0]).get(k); e[0]++; e[1] += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }
-      for (const [k, e] of M) console.log('          x' + e[0] + ' (' + Math.round(e[1]) + ' tris) ' + k); } };
+      for (const [k, e] of M) console.log('          x' + e[0] + ' (' + Math.round(e[1]) + ' tris) ' + k); }
+    // THE SWITCH for the GPU arm (tools/perf/house_loose.js), proved here: on, the loose house draws go and not one other does
+    new Function('window', 'module', fs.readFileSync(path.join(__dirname, 'house_loose.js'), 'utf8'))(W, undefined); const HL = W.HOUSE_LOOSE;
+    const tally = async () => { const base = R.renderBufferDirect, own = Object.prototype.hasOwnProperty.call(R, 'renderBufferDirect'), t = { loose: 0, shadow: 0, rest: 0, tris: 0 };
+      const was = HL.on; if (was) HL.set(false); const raw = R.renderBufferDirect; R.renderBufferDirect = function (a, sc, g, m, o) { if (sc === null) t.shadow++; else if (HL.loose(o, m)) { t.loose++; t.tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } else t.rest++; return raw.apply(this, arguments); }; if (was) HL.set(true);
+      await P.frames(4); if (was) HL.set(false); R.renderBufferDirect = raw; if (was) HL.set(true); void base; void own; return t; };
+    const a = await tally(); HL.set(true); const b = await tally(); HL.set(false); const c = await tally(), say = t => 'loose ' + t.loose / 4 + ', others ' + t.rest / 4 + ', shadow ' + t.shadow / 4;
+    console.log('\n  THE SWITCH - ' + PRESET + ' ' + name + ', draws a frame: off ' + say(a) + ' (' + Math.round(a.tris / 4) + ' tris) | on ' + say(b) + ' | off again ' + say(c) + ' | ' + (a.loose > 0 && b.loose === 0 && c.loose === a.loose ? 'the loose draws go and come back' : 'NOT AS MEANT')); };
   const view = async name => {
     if (+opt('who', 0)) return who(name);
     FP.camSettle && FP.camSettle(); glMode('rec'); await P.frames(240); glMode('off'); await frames(60);
