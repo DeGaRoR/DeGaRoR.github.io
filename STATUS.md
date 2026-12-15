@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-15T20:22:40Z
-RUNNING: rev40-b since 2026-12-15T15:24Z (cut shards, no timer: RWYTREES --shard=0/4 since 20:20Z)
+2026-12-15T21:00:25Z
+RUNNING: pl-foldwarm-2 since 21:00Z (setup)
 QUEUE PLACES: 1 rev40-b (last cut shard running) / 2 pl-foldwarm-2 / 3 eastpoint-1 (ref a599fa8eebc8a4af = branch tip) / 4 rev40-m2 / 5 reds-simw-1 / 6 planes-ws347-tow4 / 7 planes-pilot-sheet-1 / 8 deform-bfin-master  (WITHDRAWN, none started here: pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: 1 boatlab-pics-1 / 2 pilot-ft-new / 3 pilot-ft-old (light jobs wait while rev40-b and rev40-m2 run: nothing beside a rev40 batch; they start beside reds-simw-1 and the jobs after it, one at a time; expected start ~20:00Z) | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
 
@@ -9,3 +9,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 ## Finished jobs
 - garage-engn (light) 16:31Z: NO VERDICT, crash: STALE CORE (ref's tools/flight_core.js not built from its src/core; no build asked). Resend with build for a verdict. -> claude/ci-results-garage-engn
 - garage-linkprobe (light): WITHDRAWN by * Garage 16:4xZ; one run stopped by me at 16:36Z beside rev40-b, no verdict -> claude/ci-results-garage-linkprobe (note only)
+- rev40-b: all runs done 21:00Z (summary being written) -> claude/ci-results-rev40-b
