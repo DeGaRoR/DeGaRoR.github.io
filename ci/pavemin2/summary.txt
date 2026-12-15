@@ -28,7 +28,8 @@ MICRO's row 'Jolene as shipped is bumpy at the user's marks' is expected red on 
   dc9794ac4 GATE RWYKIT: PASS
   dc9794ac4 GATE NOCONES: PASS
 
-== STEP 4 (dc9794ac4): (not run yet)
+== STEP 4 (dc9794ac4): cd flyDiy && node tools/run_gates.js --only=RWYTREES --jobs=2 (20:01:36)
+  dc9794ac4 GATE RWYTREES: PASS
 
 == STEP 5 (dc9794ac4): (not run yet)
 
@@ -39,6 +40,7 @@ cuts and exits:
   s1.log:35:##### step 1 (dc9794ac4) exit 1 (19:25:30)
   s2.log:103:##### step 2 (dc9794ac4) exit 1 (19:27:55)
   s3.log:47:##### step 3 (dc9794ac4) exit 0 (20:01:33)
+  s4.log:97:##### step 4 (dc9794ac4) exit 0 (20:38:27)
 
 == red gates, FAIL rows by name, branch against master (same both / branch-only / master-only):
 --- UISMOKE (step 1)
