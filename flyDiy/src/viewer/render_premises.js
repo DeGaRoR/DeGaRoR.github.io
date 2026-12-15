@@ -2314,7 +2314,7 @@ function make(THREE, scene, world, rec0, opts) {
     // G1437 (METLA-TAXI): ...AND OUT OF THE FRAME'S WALKS. An unposed car still stood in the scene graph - its LOD ladder
     // re-composed by updateMatrixWorld and its LOD updated by the render's projectObject every frame, for a car that
     // draws nothing there (its last level is empty at the reach). Hidden and its matrices held until the eye comes back
-    if (pose !== t.shown) { t.shown = pose; for (const c of t.cars) { c.grp.visible = pose; c.grp.matrixWorldAutoUpdate = pose; } }
+    if (pose !== t.shown) { t.shown = pose; for (const c of t.cars) { c.grp.visible = pose; c.grp.matrixWorldAutoUpdate = pose; if (typeof WALK_SKIP !== 'undefined') WALK_SKIP.hold(c.grp, !pose); } }
     // G3416 (CITY-B): A ROAD OUT OF REACH WAITS. Its cars were advanced every frame (the one-ahead sort, a Map and two arrays a
     // road a frame) for a road nothing of which is drawn. Its time is kept and paid when the eye comes back: each car runs on
     // at its own speed for the time it waited, round the road's ends as it would have (the following law resumes there).
@@ -2338,7 +2338,7 @@ function make(THREE, scene, world, rec0, opts) {
       if (!pose) continue;
       const a = t.pr.at(c.s), tx = a.tg[0] * c.dir, tz = a.tg[1] * c.dir;
       // (G2917) a car past the draw reach is not posed (its last level is empty there): an island road's far cars cost nothing
-      if (eye) { const w0 = F.toWorld(a.p[0], a.p[1]), far = Math.hypot(w0[0] - eye.x, w0[1] - eye.z) > tReach(t); if (far !== !!c.far) { c.far = far; c.grp.visible = !far; c.grp.matrixWorldAutoUpdate = !far; } if (far) continue; }
+      if (eye) { const w0 = F.toWorld(a.p[0], a.p[1]), far = Math.hypot(w0[0] - eye.x, w0[1] - eye.z) > tReach(t); if (far !== !!c.far) { c.far = far; c.grp.visible = !far; c.grp.matrixWorldAutoUpdate = !far; if (typeof WALK_SKIP !== 'undefined') WALK_SKIP.hold(c.grp, far); } if (far) continue; }
       const rx = -tz, rz = tx;                                    // the right-hand side of the direction of travel (x right, z toward the viewer, y up)
       const w = F.toWorld(a.p[0] + rx * off, a.p[1] + rz * off);
       const ry = Math.atan2(tx, tz) + (F.yaw || 0);
@@ -3601,6 +3601,7 @@ function make(THREE, scene, world, rec0, opts) {
     if (RISE.list.length) riseTick();
     t1 = tmNow(); TM.ms[TMI.rise] += t1 - t; t = t1;
     if (++freezeTick % 60 === 0) freezeStatic(true);
+    if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (?mwfix=1: what stands frozen leaves three's matrix walk)
     if (freezeTick % 10 === 5 && FAR.cells.size && o.eye) farTick(o.eye());   /* (G3088) */
     t1 = tmNow(); TM.ms[TMI.freeze] += t1 - t; t = t1;
     if (PWR && PWR.cull && freezeTick % 20 === 0 && o.eye) { const e = o.eye(); if (e) stats.cables = PWR.cull(e); }
