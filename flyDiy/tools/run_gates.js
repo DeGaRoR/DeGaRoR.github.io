@@ -716,6 +716,7 @@ const GATES = [
   // full game too; the tank identical to the unsliced shaping's; the still pair counts where the tank could be seen
   { id: 'FLYTANK', file: '_flytank_check.js', tier: 'core', wall: 3600 },
   { id: 'FLYPOSE', file: '_flypose_check.js', tier: 'core', wall: 600 },   // FLY-POSE (23 Dec): the flight's capture takes the crew's dressed pose, never a moment of the idle clip; the live pilot unchanged; the off switch's captures differ (teeth)
+  { id: 'PLANELOAD', file: '_planeload_check.js', tier: 'core', wall: 2400 },   // PLANE-LOAD (A0 15 Dec, the user's 1660: 10-11 s of JavaScript an opening): one drawn model an opening, the same aeroplane as the full way; two pages in node, one after the other
   { id: 'STAND', file: '_stand_check.js', tier: 'core' },   // A1-STAND G600-G604: the shed merged, the near registry, the exterior glass, the ring's keys
   // B10 G1035-G1039: the roll-out shot on the real three and every archetype - out past the door, the wheels at
   // distance / radius, no allocation a frame, the skip, the stand's first frame at the cut; ~40 s
