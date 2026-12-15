@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 16:11Z
+# WORKER-2 status, 2026-12-15 16:32Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -174,6 +174,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 16:10Z floatkit-1 DROPPED (Planes · seaplanes; it never started; it runs on WORKER-5 as floatkit-2; nothing pushed)
 - a0-181c re-plan step 3 (b OPENORDER) pushed 15:53:47: the same 8 FAIL rows as master; step 4 (m ARCHETYPES) running.
 - Queue: a0-181c re-plan > pl-cenf-1 > pl-fcbis-4 > reds-29b-taxiclear > reds-28c-uismoke > deform-ws189-browser > deform-ws189-browser-master.
+## 16:32Z A0 REDS withdrawals (none had started)
+- DROPPED reds-29b-taxiclear (b0ede3277): now on WORKER-3 as reds-29c-taxiclear.
+- reds-29b-taxiclear-master (c1d0e0def): was already dropped; master verdict is in claude/ci-results-pl-r180-b.
+- DROPPED reds-28c-uismoke (68e5ab5c6): WORKER-1 and WORKER-4 cover it.
+- Queue: a0-181c re-plan (step 4, m ARCHETYPES, running) > pl-cenf-1 (waiting on the worktree lock) > pl-fcbis-4 > deform-ws189-browser > deform-ws189-browser-master.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -183,17 +188,16 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 3 | pl-cenf-1 |  |
 | 4 | pl-fcbis-4 |  |
 | 5 | reds-29b-taxiclear-master | c1d0e0def |
-| 6 | reds-29b-taxiclear | b0ede3277 |
-| 7 | reds-29b-taxiclear-master | c1d0e0def |
-| 8 | deform-ws189-browser | a7d44154d |
-| 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | pilot-t42d-b2 | c81cd7015 |
-| 11 | pilot-t42d-m2 | c1d0e0def |
-| 12 | garage-light-slots-4 | fa3df0bd8 |
+| 6 | deform-ws189-browser | a7d44154d |
+| 7 | deform-ws189-browser-master | c1d0e0def |
+| 8 | pilot-t42d-b2 | c81cd7015 |
+| 9 | pilot-t42d-m2 | c1d0e0def |
+| 10 | garage-light-slots-4 | fa3df0bd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-29b-taxiclear, reds-29b-taxiclear-master, reds-28c-uismoke 16:31:42 |  | dropped |  |
 | floatkit-1 16:11:34 |  | dropped |  |
 | gaugecull-m1 15:20:30 |  | dropped |  |
 | reds-28c-uismoke-master 14:59:08 |  | dropped |  |
