@@ -46,7 +46,7 @@
   const SOFT = !/[?&]soft=0(&|$)/.test((W.location && W.location.search) || '') && (FORCE('soft') || !!(W.WELCOME && W.WELCOME.SOFT === true));
 
   // ---- the options: named steps over the handles ---------------------------
-  const PAVD_DEF = 'full';   // PAVE-MIN: the 'road and runway detail' row's default (the one line to flip; GATE GFX pins it)
+  const PAVD_DEF = 'min';   // PAVE-MIN: the 'road and runway detail' row's default (the one line to flip; GATE GFX pins it)
   const OPTIONS = [
     // THE FRAME RATE (G586): the cap the frame clock (app.js FLYDIY_PACE) renders at - the game's time runs on
     // the wall clock at every one of them. `free`: not a picture's, so picking one does not make the preset 'custom'.
@@ -216,7 +216,8 @@
     // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): how much of the loose surfaces' relief the road and runway
     // program draws - pavement.js DETAIL_CUT cuts whole functions out of the shader text, so the program links faster (offline on a 3080:
     // full ~48 s, low 25.8, min 16.6). VISUAL ONLY: the wheels feel every rut and hole on every rung. One default for every preset (PAVD_DEF;
-    // no auto): 'full' until World's load / GPU proof shows a real gain, then 'min' (A0 for the user, 15 Dec).
+    // no auto): 'min' (A0 for the user, 15 Dec: the default if the gain is real) - World's cold loads on the 3080 at 5120x1440, full / min / min / full:
+    // Fly to flying 161 / 138 / 127 / 154 s, the longest freeze the same (3.3-3.6 s). A player's own pick stays.
     // The program is compiled with it, so a change RELOADS the page; ?pavdetail=full|low|min a rig over the row
     { k: 'pavdetail', label: 'road and runway detail', free: true, reload: true, def: PAVD_DEF, steps: [
         { v: 'full', label: 'full', why: 'gravel, dirt, sand, mud, snow and grass surfaces with their drawn ruts, potholes, wheel tracks and tyre tread: the longest first load - RELOADS the page' },

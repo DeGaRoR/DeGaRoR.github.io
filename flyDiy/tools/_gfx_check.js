@@ -244,10 +244,10 @@ console.log('GATE GFX');
     const own = rungOf('gamer', 'x4'), rig = rungOf('ultra', 'x1', '?bumps=x2');
     ok(Object.keys(want).every(p => got[p] === want[p]) && own.rung === 'x4' && own.k === 4 && rig.rung === 'x2' && rig.k === 2,
        'auto picks the rung by the preset (' + Object.keys(got).map(p => p + ' ' + got[p]).join(', ') + '); a player\'s pick stays (gamer + light: ' + own.rung + '); ?bumps= rigs over the row (' + rig.rung + ')'); }
-  // PAVE-MIN (A0 for the user, 15 Dec): road and runway detail - a free reload row, one default on every preset (DEF: full until
-  // World's load / GPU proof, then min), every rung selectable; a pick
+  // PAVE-MIN (A0 for the user, 15 Dec): road and runway detail - a free reload row, one default on every preset (DEF: min since
+  // World's load proof of 15 Dec, ~25 s sooner to flying; full before), every rung selectable; a pick
   // stays; ?pavdetail= rigs over it; a change reloads the page only when the rung this load compiled differs
-  { const O = G.OPTIONS.find(o => o.k === 'pavdetail'), DEF = 'full', other = DEF === 'full' ? 'min' : 'full';
+  { const O = G.OPTIONS.find(o => o.k === 'pavdetail'), DEF = 'min', other = DEF === 'full' ? 'min' : 'full';
     ok(O && O.free && O.reload && G.get().pavdetail === DEF && O.def === DEF && O.steps.map(x => x.v).join(',') === 'full,low,min' && O.steps.filter(x => x.v !== 'full').every(x => /still feel/.test(x.why)) &&
        Object.keys(G.PRESETS).every(p => !('pavdetail' in G.PRESETS[p])) && G.GROUPS.find(g => g.k === 'terrain').rows.includes('pavdetail'),
        'the road and runway detail: a free reload row, ' + DEF + ' by default, full / low / min selectable, set by no preset, its text says the wheels still feel what is not drawn (PAVE-MIN)');
