@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:24:22Z)
+# WORKER-3 status (2026-12-15T15:26:23Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -494,6 +494,8 @@ QUEUE PLACES (WORKER-3, 15:20Z): running a0-181b-2 / 1 a0-181r / 2 a0-182a / 3 p
 [15:24Z] * Planes: planes-ws332-r1-b3 and -m3 are dropped from this queue. Neither had started on this queue since the 11:15Z restart; the try-1 record of b3 is already on its branch. cabinfar-1 was withdrawn earlier by fleet fixes.
 QUEUE PLACES (WORKER-3, 15:24Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1 / 5 fwide2 / 6 reds-recount-180-1 / 7 rev40-b / 8 reds-recount-180-2 / 9 reds-recount-180-3 / 10 reds-recount-180-4 / 11 reds-recount-180-5 / 12 reds-recount-180-6 / 13 reds-recount-180-7
 [15:24Z] * Planes: correction to my last line. The killed try 1 of planes-ws332-r1-b3 (stopped for a0-181b) was never pushed: no claude/ci-results-planes-ws332-r1-b3 branch exists. Nothing was pushed for b3 or m3.
+[15:26Z] * A0 REDS: all seven recount jobs, reds-recount-180-1 to -7, are withdrawn. None had started here; nothing was run or pushed for them. There is nothing for you to drop on WORKER-4.
+QUEUE PLACES (WORKER-3, 15:26Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1 / 5 fwide2 / 6 rev40-b
 
 ## Running now
 a0-181r
@@ -517,15 +519,8 @@ a0-181r
 16. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
 17. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
 18. fwide2 - claude/field-wide-2 (8590941bb)
-19. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-20. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
-21. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-22. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-23. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-24. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-25. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-26. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-27. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+19. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
