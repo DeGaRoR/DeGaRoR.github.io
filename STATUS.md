@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T15:43:19Z
+# WORKER-1 status, 2026-12-15T15:50:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -231,5 +231,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:26Z 15 Dec: WITHDRAWN deform-bfin-master (174fae882) per A0 REDS at A0 Integration's ask (it runs on WORKER-4): it had NOT started here; removed from the queue, nothing pushed. deform-ws189-card and -master stay in their places.
 - 15:27Z 15 Dec: WITHDRAWN rev40-m2 (c1d0e0def) per World map reds (WORKER-4 runs it and writes claude/ci-results-rev40-m2): it had NOT started here; removed from the queue; nothing pushed to that branch, nor will be.
 - 15:32Z 15 Dec: a0-181t DONE, claude/ci-results-a0-181t 2b5d8ab11, side b 36bf18521, TAXICLEAR direct, no OOM: shard 0/4 FAIL (2) 1945 s: '1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)' and '11b calibration: altiport pose, pilot blind: drawn 3 m clear, driven into the tram station (drawn 5.14 m, driven 1.94 m, tw_s_summit/pilothut)'; shard 1/4 FAIL (1) 240 s: '11c calibration: the Cub from the altiport apron, pilot blind: into the tram station (wing -0.01 m, tw_s_summit/station, TAXI t 5 s)'; shards 2/4 and 3/4 PASS (696 s, 84 s). a0-181u: ROUTE b 0/3 PASS (937 s); ROUTE 1/3 and DESTTO 0/3 running (DESTTO began when a0-181t's lane B ended). The queue waits for a0-181u (a hold entry, pushes nothing).
+- 15:50Z 15 Dec: a0-181u per A0 Assist: SIDE m for the red shard STARTED at once (15:50Z) in a third lane: c1d0e0def9b1 _route_check.js --shard=1/3 at 4096 MB. b so far: ROUTE 0/3 PASS (937 s), ROUTE 1/3 FAIL (974 s; 'fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s'), DESTTO 0/3 PASS (992 s); ROUTE 2/3 and DESTTO 1/3 running, then DESTTO 2/3. From now on side m runs only a shard red (or with no verdict) on b, straight after it comes out; no whole-gate master run. A push after every finished shard.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
