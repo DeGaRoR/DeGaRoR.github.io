@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 17:19Z
+# WORKER-2 status, 2026-12-15 17:23Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,6 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pl-v3b-b1**, started 22:56Z
 - **planes-ws347-m**, started 10:52Z
 - **a0-183d**, started 17:18Z
+- **a0-183e**, started 17:22Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -197,16 +198,23 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 17:19Z pl-fcbis-4 DONE (claude/ci-results-pl-fcbis-4)
 - 48190d68a FAIL (18), 8a8e55582 FAIL (18): the 10 asked rows identical on both. 2d9accb9d FAIL (21): every asked row RED, e.g. taxi/tris.main cub 28481213 / cessna 28605745 (baselines 21913010 / 22040785), landing/bytes.bufferData 196608 on both planes.
 - Queue: a0-183d (running) > deform-ws189-browser > deform-ws189-browser-master.
+## 17:25Z three new jobs (A0 Assist x2, Perf Lead x1)
+- a0-183e (A0 Assist, hotfix 183): STARTED 17:22:39 as a SECOND LANE beside a0-183d, in /workspace/wt-m133; tree 288999f43, no build; steps 1-3 (17 / 21 / 12 gates, --jobs=2), step 4 = each red gate alone on master 2d66eb3ff (ENV if the gate is not on master). All 50 ids exist on 288999f43. The lane pauses (SIGSTOP) if memory rss > 72% of the limit (resumes at 65%) and for the whole of a0-184f; a0-183d is never paused. Pauses are logged in pauses.txt. Out claude/ci-results-a0-183e.
+- a0-184f (A0 Assist, hotfix 184): FRAMECOST --no-build --jobs=1 --verbose, b ee6411254 then m 2d66eb3ff, each alone (cap 2400 s), then FAIL rows by name: b only / m only / both, plus the whole row diff. Out claude/ci-results-a0-184f.
+- pl-fcbis-5 (Perf Lead): 7 refs (65bfca70b 2b422062d c5dbb1c98 58785f053 491c8afa1 c628c9d99 267dcba17), each alone, as pl-fcbis-4 (build.js + FRAMECOST --jobs=1 --verbose, cap 2400 s), rows: firstFrame draws.total + three.frustumTests, landing draws.total / bytes.bufferData / gl.calls, cub and cessna. FRAMECOST exists on all 7. Worktrees wt-b2 / wt-m5 / wt-gis in turn, reset and cleaned before each. Push after each ref. "Alone" means it also waits for the a0-183e lane to finish.
+- Queue: a0-183d (running) | a0-183e (second lane, running) > a0-184f > pl-fcbis-5 > deform-ws189-browser > deform-ws189-browser-master.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | reds-29b-taxiclear-master | c1d0e0def |
-| 2 | deform-ws189-browser | a7d44154d |
-| 3 | deform-ws189-browser-master | c1d0e0def |
-| 4 | pilot-t42d-b2 | c81cd7015 |
-| 5 | pilot-t42d-m2 | c1d0e0def |
-| 6 | garage-light-slots-4 | fa3df0bd8 |
+| 1 | a0-184f |  |
+| 2 | pl-fcbis-5 |  |
+| 3 | reds-29b-taxiclear-master | c1d0e0def |
+| 4 | deform-ws189-browser | a7d44154d |
+| 5 | deform-ws189-browser-master | c1d0e0def |
+| 6 | pilot-t42d-b2 | c81cd7015 |
+| 7 | pilot-t42d-m2 | c1d0e0def |
+| 8 | garage-light-slots-4 | fa3df0bd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
