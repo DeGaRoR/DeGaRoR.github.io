@@ -1,0 +1,8 @@
+
+
+GATE lines:
+  GATE OPENORDER: FAIL (1)
+every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):
+  [OTHER AEROPLANE list:21] OPENORDER: FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+shard time and partition lines:
+  SHARD 2/4: 1 of 4 heavy jobs
