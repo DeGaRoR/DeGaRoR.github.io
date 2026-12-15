@@ -1,0 +1,11 @@
+──────── summary ────────
+TOUR      FAIL  2252.1 s  [4 shards]
+ALTIPORT  FAIL   768.0 s  [4 shards]
+UNIFY     FAIL   812.8 s  [4 shards]
+DESTTO    FAIL  1800.1 s  [3 shards]
+MISSIONFEAS FAIL   535.1 s
+total           6168.1 s
+wall            6990.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-15T08:10:05Z
