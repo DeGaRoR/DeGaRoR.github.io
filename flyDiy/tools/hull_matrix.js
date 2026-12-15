@@ -138,6 +138,15 @@ const ENGINES = {
                   note: 'one engine on a pylon over the wing, pulling (the Seabird / Osprey class)' },
   four: { sel: { engCount: 4 }, cage: { noseLen: 1.3 }, engine: 'rotax 582',
           note: 'two pairs of Rotax 582s on the wing, inner and outer (the big boats\' layout, at sport size)' },
+  // BOAT-LAB (the user, 15 Dec, the nine prototypes as dev cards): THE FOUR BARE - the four with its cowl and nacelles
+  // off (cowlOn 0: the bare 582s on the wing, as an ultralight wears them)
+  fourBare: { sel: { engCount: 4 }, cage: { noseLen: 1.3, cowlOn: 0 }, engine: 'rotax 582',
+              note: 'two pairs of bare Rotax 582s on the wing, no cowl, no nacelle' },
+  // BOAT-LAB: THE PUSH-PULL WITHOUT ITS NOSE ENGINE - the pod's aft pusher (the Pusher tile: the boat's own faired
+  // nose) with the push-pull's twin booms and stab bridge (its rows, outboard of the disc by its radius + 0.30 m)
+  pushAft: { sel: { engMount: 'pusher' }, engine: 'rotax 912 (flat)',
+             cage: { boomStyle: 0, boomTwin: 1, taperOn: 1, stMount: 3, stX: 0, stCant: 0, finOn: 1, boomX: 1.25 },
+             note: 'one Rotax 912 behind the cabin pushing, the tail on twin booms, the nose faired (the push-pull without its nose engine)' },
   pusher: { sel: { engMount: 'pusher' }, cage: {},
             note: 'a pusher on the pod\'s aft bulkhead, the tail on a rod (SeaRey, Aventura)' },
   nose: { sel: {}, cage: {},

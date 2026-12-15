@@ -98,7 +98,7 @@ const ALIKES = { cub: 'Piper Cub', jodel: 'Jodel D112', c172: 'Cessna 172', chin
   stearman: 'Stearman-alike', camel: 'Camel-alike', floatplane: 'Ultralight twin on floats', ls4: 'LS4-alike',
   archaeopteryx: 'Archaeopteryx-alike' };
 const ARCH_KEYS = require('./_cage_design.js').ARCHETYPES.map(a => a.key);
-const PLAYER = ['reproduction', 'story', 'original', 'wip'], ALL = PLAYER.concat(['next', 'legacy', 'archive']);
+const PLAYER = ['reproduction', 'story', 'original', 'wip'], ALL = PLAYER.concat(['next', 'legacy', 'boatlab', 'archive']);   // (boatlab: BOAT-LAB, the developer's prototypes, never the beta's)
 const named = [];
 // REAL-FIGURES' set (tools/real_refs.js PLANES): a known entry is not dropped, a live one is not superseded either
 const RF = require('./real_refs.js').PLANES;

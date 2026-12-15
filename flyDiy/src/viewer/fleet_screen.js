@@ -29,11 +29,12 @@
   const GS = () => W.GARAGE_SPEC || null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const PREF = 'flydiy.fleet.ui';
-  // the list's classes, in the list's order; the last three reach the developer only (GARAGE_SPEC.planeLists filters)
+  // the list's classes, in the list's order; the last four reach the developer only (GARAGE_SPEC.planeLists filters)
+  // (BOAT-LAB, the user 15 Dec: the boat lab's prototypes in their own section, never on the beta - a developer's class)
   const CLASSES = [['reproduction', 'Reproductions'], ['story', 'Story'], ['original', 'Originals'], ['wip', 'Work in progress'],
-    ['cand', 'Candidates'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['archive', 'Archive']];
+    ['cand', 'Candidates'], ['next', 'Next versions'], ['legacy', 'Test planes'], ['boatlab', 'Boat lab'], ['archive', 'Archive']];
   const CLASS_WORD = { reproduction: 'Reproduction', story: 'Story', original: 'Original', wip: 'Work in progress', cand: 'Candidate',
-    next: 'Next version', legacy: 'Test plane', archive: 'Archived' };
+    next: 'Next version', legacy: 'Test plane', boatlab: 'Boat lab prototype', archive: 'Archived' };
   const CERT = [['certified', 'Certified', 'ok'], ['changed', 'Changed since cert', 'warn'], ['tested', 'Tested', ''],
     ['none', 'No certificate', ''], ['grounded', 'Broken, grounded', 'bad']];
   const CERT_OF = {}; for (const c of CERT) CERT_OF[c[0]] = c;
