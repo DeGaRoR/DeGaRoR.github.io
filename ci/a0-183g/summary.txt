@@ -33,13 +33,14 @@ MISSIONS        | 2    | PASS                             | -
 CONTRACTS       | 2    | PASS                             | -
 DESIGNCHECK     | 2    | FAIL                             | FAIL
 BENCH           | 2    | PASS                             | -
-HITBOX          | 2    | FAIL                             | -
+HITBOX          | 2    | FAIL                             | PASS
 WEIGHT          | 2    | PASS                             | -
 
 cuts, missing verdicts and exits:
   step1.log:80:##### step 1, b exit 0 (18:18:11)
   step2.log:280:##### step 2, b exit 1 (18:32:14)
   m_DESIGNCHECK.log:71:##### step 3, m, DESIGNCHECK alone exit 1 (18:36:43)
+  m_HITBOX.log:23:##### step 3, m, HITBOX alone exit 0 (18:42:16)
   m_PARTS.log:25:##### step 3, m, PARTS alone exit 1 (18:32:23)
 
 == FAIL rows in full, side b:
@@ -65,6 +66,8 @@ DESIGNCHECK: 31/32 ok, 1 FAIL
 == red gates run on both, FAIL rows by name: < b only / > m only
 --- PARTS
 --- DESIGNCHECK
+--- HITBOX
+  <   FAIL arch:jodel e: the spec shape costs less than the raster it replaces
 
 == each red gate's whole section, side b (some gates print rows without the word FAIL):
 --- PARTS

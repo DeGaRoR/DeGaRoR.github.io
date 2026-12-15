@@ -1,0 +1,23 @@
+##### step 3, m, HITBOX alone (2d66eb3ff): cd flyDiy && node tools/run_gates.js --no-build --only=HITBOX --jobs=2 (18:36:47)
+[run_gates] 0/1 jobs done · running HITBOX 30 s
+[run_gates] 0/1 jobs done · running HITBOX 60 s
+[run_gates] 0/1 jobs done · running HITBOX 90 s
+[run_gates] 0/1 jobs done · running HITBOX 120 s
+[run_gates] 0/1 jobs done · running HITBOX 150 s
+[run_gates] 0/1 jobs done · running HITBOX 180 s
+[run_gates] 0/1 jobs done · running HITBOX 210 s
+[run_gates] 0/1 jobs done · running HITBOX 240 s
+[run_gates] 0/1 jobs done · running HITBOX 270 s
+[run_gates] 0/1 jobs done · running HITBOX 300 s
+=== HITBOX ===
+  ok   Cub d: 1 cm into arch:cub's drawn wing - contact  (8 node-steps)
+89/89 checks
+GATE HITBOX: PASS
+
+──────── summary ────────
+HITBOX    PASS   329.0 s
+total            329.0 s
+wall             329.0 s  (jobs 2)
+
+BATTERY: PASS
+##### step 3, m, HITBOX alone exit 0 (18:42:16)
