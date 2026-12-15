@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T10:02:39Z
+# WORKER-1 status, 2026-12-15T10:13:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42c-bA since 09:46:37Z
-- last progress: [run_gates] 1/13 jobs done · running SIMWORKER-PLACE 198 s
+- last progress: [run_gates] 1/13 jobs done · running SIMWORKER-PLACE 828 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -21,7 +21,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-t42c-mA  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - garage-light-slots-2  ref=facebbc9af467c74a7e7ee6fd524e507001c3b00
 - heart1  ref=ba3b80d6d3295fff56288e4322d38e43d93c388a
-- livery-stroke-stills  ref=03a0006c7b716e6c72b4f29db67495bc620a463c
+- livery-stroke-stills-2  ref=21d9a58ed1f470054c0bad2486756563ba4b1a86
 - mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
@@ -201,5 +201,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 09:19Z 15 Dec: CANCELLED planes-ws332-r1-b and planes-ws332-r1-m (Planes: moved to WORKER-3 under new names). Neither ever started here; no claude/ci-results-planes-ws332-r1-* branch exists and none will be pushed. Queue after pl-vram-b1 (83/467 jobs at 08:53Z): pl-fcbis-1, pl-vram-m1, pilot-t42c-bA, pilot-t42c-mA, deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1, livery-stroke-stills, mownk2, heart1, garage-light-slots-2.
 - 09:22Z 15 Dec: A0 Integration QUEUE CHANGE done. pl-vram-b1 STOPPED at 09:21Z (whole-tier, replaced by Perf Lead's pl-r180-a/b shards on W2/W3): partial pushed (4881e8632) then run_gates killed at 94/467 jobs; final push b504d581d. NO gate verdict printed: run_gates prints in registry order only once every earlier gate is done, so none of the 94 finished jobs has a verdict (none red, none green). pl-vram-m1 DROPPED, never run. New order: pl-fcbis-1 (STARTED 09:21Z), pilot-t42c-bA, pilot-t42c-mA, garage-light-slots-2, heart1, livery-stroke-stills, mownk2, then deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1. Paused jobs stay paused.
 - 09:47Z 15 Dec: pl-fcbis-1 (Perf Lead) DONE, claude/ci-results-pl-fcbis-1 a6276eff0, 4 refs each alone (about 6 min each), FRAMECOST FAIL on all (14 / 21 / 20 / 20 rows). MEASURED cub | cessna: firstFrame draws.total 4180 | 4840 on ALL FOUR (already at 5f1ab0cde). The STEP is 5f1ab0cde -> 62530fc55 (world-bench-2): landing draws.total 12540 -> 12933 | 14520 -> 14913, landing bytes.bufferData 0 -> 196608 | (no row at 5f1ab0cde, the baseline is 0) -> 196608, landing gl.calls 61759 -> 65263 | 70465 -> 73969, taxi tris.main 21895369 -> 26475117 | 22020762 -> 26598139. e0427c1d8 and f1a3dfa03 hold the landing values; taxi tris.main 26453763 | 26578955 on both. Per-ref logs ref1..ref4.log.
+- 10:13Z 15 Dec: RECEIVED livery-stroke-stills-2 (21d9a58ed, claude/ci/livery-stroke-stills-2): replaces livery-stroke-stills (03a0006c7, never started here; dropped). The given build + plane_shot command exactly, SwiftShader on Playwright's preinstalled Chromium (nothing installed); every PNG in ci/livery-stroke-stills/out + ci/livery-stroke-stills/log.txt committed to claude/ci-results-livery-stroke-stills-2 (run.log/meta/summary in ci/livery-stroke-stills-2/). Takes the old job's place in A0's order: after heart1, before mownk2 (pilot-t42c-bA running since 09:46Z).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
