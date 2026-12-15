@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 16:48Z
+# WORKER-2 status, 2026-12-15 16:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -183,6 +183,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-181c step 4 (m ARCHETYPES) STOPPED at A0 Assist's word: NO VERDICT (stopped). At the stop 3 of 4 shards had ended (shard 2 at ~1800 s, may be cut) and shard 3 was at 1658 s; run_gates prints results only at its end, so there is no GATE line. Final push e314e69b0. (The 16:48:00 driver line saying "2/4" is wrong: it was 3/4.)
 - pl-cenf-1 started 16:47:55: side b e2ac46eea, then side m c1d0e0def; pushes after each side with every FAIL row word for word, plus the live log every 15 min.
 - Queue: pl-cenf-1 (running) > pl-fcbis-4 > deform-ws189-browser > deform-ws189-browser-master.
+## 16:55Z A0 Assist correction: hotfix 182 no longer waits for pl-cenf-1
+- pl-cenf-1 had already started (16:47:55), so it runs to the end, per A0 Assist. a0-181c stays closed.
+- Queue unchanged: pl-cenf-1 (running) > pl-fcbis-4 > deform-ws189-browser > deform-ws189-browser-master.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
