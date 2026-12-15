@@ -1,0 +1,14 @@
+// SCRATCH, never lands: the GAME'S PAGE in node: a stock card put on the stand as the player's pick does (GARAGE_SPEC.set ->
+// loadSpec -> applySpec -> join), its fuel, then the roll-out, the flown aeroplane's fuel, and full throttle by hand.
+const C=require('./flight_core.js'),k=process.argv[2];const BAKED=JSON.parse(require('child_process').execFileSync(process.execPath,['-e',`const {D}=require('./_bake_joined.js').loadPanel(),a=D.ARCHETYPES.find(x=>x.key==='${k}');process.stdout.write('\\u0001'+JSON.stringify(D.designBake(a.sel,a.over)))`],{cwd:__dirname,maxBuffer:1<<27}).toString().split('\u0001')[1]);
+(async()=>{const P=await require('./_page_node.js').openPage({quiet:true,query:'simw=0'}),W=P.win,c1=s=>JSON.parse(JSON.stringify(s));
+await P.until(()=>W.BOOT&&W.BOOT.state==='gone'&&W.GARAGE_SPEC&&W.CAGE_UI&&W.CAGE_JOIN,900000);await P.frames(20);
+const say=(t,s)=>{const v=((s.energy||{}).vessels||[]).map(q=>q.bay+' '+Math.round(q.capacity)+' L');let kg,cg;try{const d=C.buildGen(C.genMigrateSpec(c1(s)));kg=d.nodes.reduce((a,n)=>a+n.m,0);cg=d.nodes.reduce((a,n)=>a+n.m*n.p[0],0)/kg}catch(e){console.log(e.message)}console.log('  '+k+' '+t.padEnd(9)+' litres '+(s.fuel&&s.fuel.litres)+' ['+v.join(', ')+'] '+(+kg).toFixed(0)+' kg cg x '+(+cg).toFixed(3)+' engine '+((s.engines||[])[0]||{}).type+' prop '+JSON.stringify(s.prop||null))};
+const s0=BAKED;say('card',s0);
+W.GARAGE_SPEC.set(W.JSON.parse(JSON.stringify(s0)));await P.frames(120);await new Promise(r=>setTimeout(r,1500));await P.frames(60);say('garage',c1(W.GARAGE_SPEC.get()));
+W.document.getElementById('bGo').click();await P.until(()=>{const T=W.FLYDIY_TRIPS,t=T&&T[T.length-1];return T?!!(t&&t.kind==='rollout'&&t.done&&W.BOOT.state==='gone'):W.BOOT.set==='rollout'},900000);await P.frames(30);
+const F=W.FLIGHT_PROBE,sim=F.sim(),def=F.def();say('flown',c1(def.spec));let m=0;for(const q of (sim.m||def.m||[]))m+=q;console.log('  flown mass in the sim',m.toFixed(0),'params',JSON.stringify(Object.fromEntries(Object.entries(def.params||{}).filter(([q,v])=>/fuel|eng|power|prop|thr|Tst|burn/i.test(q)&&typeof v!=='object')).slice?{}:Object.fromEntries(Object.entries(def.params||{}).filter(([q,v])=>/fuel|eng|power|prop|thr|burn/i.test(q)&&typeof v!=='object'))));
+console.log('  sim fuel fields',Object.keys(sim).filter(q=>/fuel|eng|thr|run/i.test(q)).join(' '));
+F.setManual(true,'probe');await P.frames(30);const t0=sim.t,v=()=>{const n=def.nodes.length;let x=0,z=0;for(let i=0;i<n;i++){x+=sim.v[3*i];z+=sim.v[3*i+2]}return Math.hypot(x,z)/n};let row=[];
+for(let i=0;i<900;i++){sim.ctl.thr=1;if('brk' in sim.ctl)sim.ctl.brk=0;await P.frames(1);if(i%90===0)row.push((sim.t-t0).toFixed(1)+' s '+v().toFixed(2)+' m/s')}
+console.log('  full throttle by hand:',row.join(' | '),'ctl',JSON.stringify(sim.ctl).slice(0,300));console.log('PAGE DONE');P.close();process.exit(0)})().catch(e=>{console.log('FAIL',e&&e.stack||e);process.exit(1)});
