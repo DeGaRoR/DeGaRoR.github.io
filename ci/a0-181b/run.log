@@ -1,1 +1,11 @@
 ##### side b (36bf18521), alone: cd flyDiy && node tools/run_gates.js --no-build --only=SPAWNSEAT,HONESTY,GAMEPREM,LINEUP,DESTTO,STORESPOT,TOW,ROUNDTRIP,SKISEL,SNOWFLY,SKISARDENT,ARCHETYPES,CONTACT --jobs=1 (11:14:11)
+##### side b exit 143 (14:07:42)
+GATE LINEUP: FAIL (6)
+GATE SPAWNSEAT: PASS - 22 checks
+GATE TOW: FAIL
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+GATE SKISARDENT: FAIL (3)
+GATE SKISEL: PASS
+GATE ROUNDTRIP
+GATE ROUNDTRIP: FAIL (18)
+GATE CONTACT: FAIL
