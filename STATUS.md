@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T23:42:05Z)
+# WORKER-3 status (2026-12-15T23:43:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -635,6 +635,7 @@ QUEUE PLACES (WORKER-3, 22:05Z): running planes-matshare-3 / 1 tcap4 / 2 reds-sm
 QUEUE PLACES (WORKER-3, 23:38Z): running tcap4 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-n182-1 / 4 reds-n182-2 / 5 reds-n182-3 / 6 reds-n182-4 / 7 reds-n182-5 / 8 reds-n182-10 / 9 reds-32-hw / 10 reds-29c-taxiclear / 11 reds-n182-11 / 12 pilot-l1w-g-m
 [23:42Z] * A0 Assist: JOB a0-185b received: 6fc66c872 and master 5bd83b5d7 (hotfix 184) found; all 10 ids exist on both. Queued right after tcap4 (running since 23:38Z), ahead of reds-small-2 and the reds-n182 set. Plan: build.js on 6fc66c872 by the runner (uncommitted); 1 the 8 gates --no-build --jobs=2 --verbose, push; 2 WS087 then SKIP-AMPHIB, each alone (--jobs=1 --verbose), a push after each; 3 each red gate alone on 5bd83b5d7 except SIMWORKER-PLACE, -EDGES and -PAGE; every FAIL row word for word (and each red section whole), no GATE line = NO VERDICT. out=claude/ci-results-a0-185b
 QUEUE PLACES (WORKER-3, 23:42Z): running tcap4 / 1 a0-185b / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-n182-1 / 5 reds-n182-2 / 6 reds-n182-3 / 7 reds-n182-4 / 8 reds-n182-5 / 9 reds-n182-10 / 10 reds-32-hw / 11 reds-29c-taxiclear / 12 reds-n182-11 / 13 pilot-l1w-g-m
+[23:43Z] * A0 Assist: a0-185b updated before it started: side b is now d59bd52bf (claude/a0-cand-185src, with map reds' air fix); all 15 ids exist on it and on 5bd83b5d7. Step 1 = SIMWORKER, SIMWORKER-START, SIMWORKER-FLOAT, SPAWNSEAT, HONESTY, SIMWORKER-PLACE, SIMWORKER-EDGES, SIMWORKER-PAGE, CLIMATE, DAY, ATMOS, BUILD, JOIN (--jobs=2 --verbose); step 2 WS087 then SKIP-AMPHIB alone; step 3 each red gate alone on 5bd83b5d7, with SIMWORKER-PLACE/-PAGE run there only if red and SIMWORKER-EDGES only if it shows more than 4 FAIL rows. The summary carries the build id and the sha256 of the built flyDiy/tools/flight_core.js (the file itself is not pushed). Still right after tcap4.
 
 ## Running now
 tcap4
@@ -654,7 +655,7 @@ tcap4
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. a0-185b - 6fc66c87289f0e015424a5471dfdf05a92ce8d8f (6fc66c872), build
+15. a0-185b - d59bd52bf9438a6be65e69f8af9195c0fe80e999 (d59bd52bf), build
 16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
 18. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
