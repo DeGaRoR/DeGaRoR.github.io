@@ -39,6 +39,25 @@ step 1, side m PILOTMATRIX: ===== EXIT 1
     PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: verdict true -> warn
     PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: sink 0.82 -> 2.04
     PILOTMATRIX: REGRESSED cub:HOME:calm:hamfist: swing 2.6 -> 8.2
-step 2, side m OPENORDER: not run yet
+step 2, side m OPENORDER: ===== EXIT 1
+  GATE OPENORDER: FAIL (2)
+  GATE OPENORDER: FAIL (3)
+  GATE OPENORDER: FAIL (1)
+  GATE OPENORDER: FAIL (2)
+  every FAIL / REGRESSED row:
+    OPENORDER: FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    OPENORDER: FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+    OPENORDER: FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    OPENORDER: FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+    OPENORDER: FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+    OPENORDER: FAIL 21 pusherLight: the same after mosquito and after twinBoomFail - spec 1, errors 1, notes 0, drawn 2 differ
+    OPENORDER: FAIL 107 Chinook STOL: the same after Spitfire (WIP) and after Garage Touring Prototype - spec 1, errors 1, notes 0, drawn 2 differ
+    OPENORDER: FAIL 104 Lazair: the same after Christen Eagle and after Mini-Max - spec 2, errors 0, notes 0, drawn 2 differ
+  OPENORDER aeroplanes with 1 or more errors (the gate prints the count only; any error text it prints follows):
+    8 Chinook after Jodel D112: 33 s, 1 errors, 10 layers drawn
+    61 Electric trainer after Ruckus Back-Country: 40 s, 1 errors, 11 layers drawn
+    97 LS4-alike after Archaeopteryx-alike: 47 s, 1 errors, 10 layers drawn
+    13 STOL Cub after Twin busher floats 4b: 34 s, 1 errors, 11 layers drawn
+    21 pusherLight after mosquito: 30 s, 1 errors, 11 layers drawn
 step 3, side b OPENORDER: not run yet
 step 4, side m ARCHETYPES: not run yet

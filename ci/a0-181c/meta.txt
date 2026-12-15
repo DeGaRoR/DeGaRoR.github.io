@@ -11,3 +11,5 @@ side m: c1d0e0def (HANDOVER: hotfix 180 (bump-ladder-1 + shedscreen-1)), start 2
 RE-PLAN 2026-12-15T14:19:42Z (A0 Assist: --jobs=1 had turned sharding off): side m's first run STOPPED (kept as m_gates_stopped.log: its GATE lines so far count, the gate it was on has no verdict). Then, each alone, --no-build --jobs=2 as sent: 1 m PILOTMATRIX, 2 m OPENORDER, 3 b OPENORDER, 4 m ARCHETYPES. No time cap of worker-2's; run_gates' own per-shard 1800 s timeout only.
 step 1: side m c1d0e0def PILOTMATRIX, start 2026-12-15T14:20:03Z
 step 1: 1195 s, ===== EXIT 1, memory kills 0
+step 2: side m c1d0e0def OPENORDER, start 2026-12-15T14:40:22Z
+step 2: 2129 s, ===== EXIT 1, memory kills 0
