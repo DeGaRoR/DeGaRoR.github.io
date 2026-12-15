@@ -13,3 +13,4 @@ m_SIMWORKER-PLACE.log: 270 s, ===== EXIT 143 2026-12-15T21:44:00Z, memory kills 
 step 4: SIMWORKER-PLACE on m STOPPED 21:44:03 at A0 Assist's word (skip it; hotfix 182c is on master 5714c1ee1): NO VERDICT (cut), not a result
 step 4: SIMWORKER-START ENV (not a gate on m a0c0713c1)
 m_UISMOKE.log: 1 s, ===== EXIT 1 2026-12-15T21:44:07Z, memory kills 0
+end: 2026-12-15T21:44:10Z
