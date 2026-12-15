@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T06:13:00Z)
+# WORKER-3 status (2026-12-15T06:20:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -433,9 +433,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [05:17Z] * World: tcap1 DROPPED (never started); tcap2 QUEUED in its slot: 987672bcd (claude/tree-cap-w 'TREE-CAP (built)', local; all 15 ids present), part 3 on c1d0e0def, out claude/ci-results-tcap2, a push after each part. It is NEXT, right after garage-light-slots (running since 05:06Z), so already ahead of master-node-37dd-sk3of3 (the baseline runs only when no job is waiting). Same handling as I posted for tcap1: '--only GFX,...' with a space is not read by run_gates (it would run the whole battery), so parts 1 and 3 run with '--only=' and the same lists; part 2 = RWYTREES's 4 shards spawned directly (cwd flyDiy/tools, node _rwytrees_check.js --shard=i/4), two at a time, 3600 s cap each (no tpace1b record on this worker).
 [05:18Z] * World · rocks & ground: fwide1 QUEUED behind tcap2 (arrival order; only A0 can move it; garage-light-slots runs now). claude/field-wide = 800649e02 (built), all ids present, the three fcpatch anchors present; out claude/ci-results-fwide1, a push after each part, files under ci/fwide1/. Notes: (1) '--only BUILT,...' with a space is not read by run_gates (it would run the whole battery): part 1 runs with '--only='. (2) Part 3 runs master c1d0e0def in its own worktree (same tree as a checkout --detach). (3) I read both base64 payloads: the eyes file (tw_ski, w15, HOME) and fcpatch.js (tags cover kinds, counts instances, keeps 400 detail rows); they are written to the scratchpad instead of /tmp; censuses only run if it prints 'fcpatch ok'; the file is restored with git checkout after. (4) FRAMECOST and the census open a headless page as the gate always does.
 [06:13Z] * Pilot: pilot-t42c-bB QUEUED (claude/taxi4-2b-wip = c81cd7015 as named; all 5 ids present) behind garage-light-slots (running), tcap2 and fwide1 (arrival order; only A0 can move it). [build] then your command exactly, in the machine lock, under the 150 min limit; at the limit the WHOLE process tree is killed (the needk-10a lesson: timeout-wrapped children escaped a group kill) and any gate without a GATE line is NO VERDICT, not red. summary.txt: the run_gates verdict table, every GATE line, per-gate verdict, cuts, FAIL rows; each gate's log as ci/pilot-t42c-bB/gate_<ID>.log (its section of gates.log) plus the whole gates.log.
+[06:20Z] * Garage: garage-light-slots PUSHED 06:20:32Z (claude/ci-results-garage-light-slots), facebbc9a vs master 06a71cedc, for A0 item 18. STEP 1 (branch, list less PROGID, --jobs=2): PASS HULLWARM, BOOT, PROGRAMS, GARAGEFIRST, BUILD, COMMITHYGIENE, BUILT; FAIL UISMOKE, FRAMECOST (15), ROUNDTRIP (18). STEP 2 (--jobs=1): GARAGEBUGS PASS, LINKFRAME PASS (in time, ~20 min; no direct run needed). STEP 3, each red alone on master: ROUNDTRIP FAIL (18) and UISMOKE FAIL, the SAME rows by name (master's own). FRAMECOST master FAIL (18) vs branch (15), by check name: BRANCH ONLY (both planes): boot/garage:compile/bytes.bufferData 1686848 -> 5782388; boot/garage:seed/gl.calls 0 -> 270 (cub) / 292 (cessna); boot/garage:seed/links 0 -> 18 / 20. MASTER ONLY (gone on the branch): landing draws.total, landing gl.calls, landing bytes.uniforms, firstFrame draws.total (both planes), cub firstFrame bytes.uniforms. BOTH: taxi tris.main, firstFrame/landing three.frustumTests, cessna restore updateMatrixWorld, and landing bytes.bufferData (203808 on the branch vs 196608 on master). STEP 4 stills (_loadwait_still.js): after_centred_facebbc9a.png - the 'Piper Cub · loading' card centred in the 3D view (card [525,424,755,476] in view [320,0,960,900]); before_master_06a71cedc.png - the card at the view's bottom left ([342,797,571,850]). No cuts. Queue: tcap2 started 06:20:35Z.
 
 ## Running now
-garage-light-slots
+tcap2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -451,10 +452,9 @@ garage-light-slots
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. tcap2 - 987672bcde2e1544482dd78d4e48717bf9216aa3 (987672bcd)
-15. fwide1 - claude/field-wide (800649e02)
-16. pilot-t42c-bB - claude/taxi4-2b-wip (c81cd7015)
-17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. fwide1 - claude/field-wide (800649e02)
+15. pilot-t42c-bB - claude/taxi4-2b-wip (c81cd7015)
+16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -620,6 +620,7 @@ garage-light-slots
 | garage-hwstep-flight-2 | 0d741c68e | claude/ci-results-garage-hwstep-flight-2 |
 | garage-shed-glass-3 | 61e050ecb | claude/ci-results-garage-shed-glass-3 |
 | livery-stroke-2 | 6e87c12ab | claude/ci-results-livery-stroke-2 |
+| garage-light-slots | facebbc9a | claude/ci-results-garage-light-slots |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
