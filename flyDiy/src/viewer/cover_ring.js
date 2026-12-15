@@ -2123,7 +2123,7 @@ var COVER_RING = (() => {
     // GRASS-GAPS (A0, 15 Dec): does a slow machine outrun its planting? The flight log's 'grass' event, once a second while the field
     // shows and the eye moves (or something is missing): of the ring's cells whose middle is within the reach, c in all, m not planted
     // yet, l planted but not drawn yet (their block waits for its rebuild), d how near the nearest of those is (m; null: none), v the
-    // eye's speed over the ground (m/s), h its height (m). One walk of ~100 cells a second
+    // eye's speed over the ground (m/s), h its height (m); k, w, r the settings in force. One walk of ~100 cells a second
     let gapT = -1e9;
     function gaps() {
       const C = S.cell, R = S.reach, ex = camera.position.x, ez = camera.position.z, cx0 = Math.floor(ex / C), cz0 = Math.floor(ez / C), nr = Math.ceil(R / C) + 1;
@@ -2135,7 +2135,8 @@ var COVER_RING = (() => {
         if (cell) l++; else m++;
         if (d < near) near = d;
       }
-      return { c, m, l, d: near < Infinity ? Math.round(near) : null, v: Math.round(Math.hypot(EYE.vx, EYE.vz) * 10) / 10, h: Math.round(STAT.agl || 0) };
+      return { c, m, l, d: near < Infinity ? Math.round(near) : null, v: Math.round(Math.hypot(EYE.vx, EYE.vz) * 10) / 10, h: Math.round(STAT.agl || 0),
+        k: S.sparse, w: Math.round(wideK() * 100) / 100, r: S.reach };   // (the settings in force: the share of the tufts, the far share, the distance)
     }
     function gapLog(t) {
       if (t - gapT < 1000 || !S.on || S.off || !pack || !BIO || !root.visible) return;
