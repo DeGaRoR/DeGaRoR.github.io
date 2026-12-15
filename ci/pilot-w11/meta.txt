@@ -1,0 +1,13 @@
+job: pilot-w11
+sha: 1225da463c7c92e7a5285fbbdde740d41451aafb (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE (exit 0; OLD side threw STALE CORE twice)
+
+[run]
+start 2026-12-15T15:40:02Z
+cmd: bash flyDiy/tools/_p_w11.sh
+end 2026-12-15T15:41:28Z rc=0
+
+[build]
+WARNING: manual edits detected in generated tools/flight_core.js — they are being overwritten. Edit src/core/ instead.
+tools/flight_core.js (5226.1 KB), index.html (20878.4 KB), dev.html (151.2 KB), career_core.1c7dec93.js (685.5 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build ed9ceba0184f (491 named inputs), 3116 ms

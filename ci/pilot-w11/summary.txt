@@ -1,0 +1,15 @@
+job pilot-w11 @ 1225da463c7c92e7a5285fbbdde740d41451aafb — DONE (exit 0; OLD side threw STALE CORE twice)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+==== probe notes (no GATE line expected) ====
+Build: the expected 'manual edits detected' warning appeared; build ed9ceba0184f, syntax OK.
+The script exited 0, but BOTH 'tools_old' passes (w11 and all) THREW before printing results:
+6:Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/flight_core.js was built from other sources (body-sha256 a88347cdd31c06be, its src/core now f038de77bb4d1d33) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+28:Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/flight_core.js was built from other sources (body-sha256 a88347cdd31c06be, its src/core now f038de77bb4d1d33) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+(the OLD side's flight_core.js from e79a64b60 is refused by the stale-core check against this tree's src/core; the error names FLYDIY_STALE_OK=1 as the escape. I did not re-run with it: the command was run exactly as sent.)
+Both 'tools' (NEW) passes printed their tables: see run.log lines from '== tools w11' and '== tools all'.
+
+run.log = the whole stdout+stderr of: bash flyDiy/tools/_p_w11.sh

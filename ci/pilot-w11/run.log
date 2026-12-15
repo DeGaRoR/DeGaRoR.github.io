@@ -1,0 +1,122 @@
+== tools_old w11
+/tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/flight_core.js was built from other sources (body-sha256 a88347cdd31c06be, its src/core now f038de77bb4d1d33) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/flight_core.js:74137:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/flight_core.js:74138:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+== tools w11
+w11         235 C172   bad 0/14 no path 4 drawn 9.74 driven 5.38 | U-turn in 14.8/21.1 solid in 0/6.25 half 5.5 Rg 5.3 
+w11         235 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 20.6/26.9 solid in 0/6.25 half 5.3 Rg 11.3 
+w11         235 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 17.3/23.6 solid in 0/6.25 half 4.2 Rg 9.2 
+== tools_old all
+/tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/flight_core.js was built from other sources (body-sha256 a88347cdd31c06be, its src/core now f038de77bb4d1d33) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/_core_fresh.js:26:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/flight_core.js:74137:47
+    at Object.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/pw11/flyDiy/tools_old/flight_core.js:74138:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+== tools all
+w2         1758 C172   bad 0/14 no path 0 drawn 13.20 driven 13.20 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+xw_rough   1000 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+HOME       2325 C172   bad 0/14 no path 0 drawn 6.54 driven 6.54 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+w3          543 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+mn_strip    250 C172   bad 0/14 no path 5 drawn 3.32 driven 3.32 | U-turn in -0.0/8.0 solid in 48.75/0 half 5.5 Rg 5.3 disc 3.8 3.8 3.8
+nv_strip    150 C172   bad 0/12 no path 3 drawn 14.35 driven 13.49 | U-turn in 15.3/15.3 solid in 0/0 half 5.5 Rg 5.3 
+tw_ski      334 C172   bad 0/14 no path 0 drawn 4.99 driven 4.99 | U-turn in 23.6/23.6 solid in 0/0 half 5.5 Rg 5.3 
+w5          310 C172   bad 0/14 no path 0 drawn 10.39 driven 10.39 | U-turn in 21.8/21.8 solid in 0/0 half 5.5 Rg 5.3 
+w6          294 C172   bad 0/14 no path 5 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.1/18.1 solid in 0/0 half 5.5 Rg 5.3 
+w7         1020 C172   bad 8/14 no path 0 drawn -1.51 driven -1.51 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 disc Infinity Infinity
+w4          216 C172   bad 0/14 no path 4 drawn 1000000000.00 driven 1000000000.00 | U-turn in 14.3/14.3 solid in 0/0 half 5.5 Rg 5.3 
+w8          390 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+w1          383 C172   bad 0/14 no path 0 drawn 5.59 driven 2.70 | U-turn in 27.0/27.0 solid in 0/5.25 half 5.5 Rg 5.3 
+mt_strip    210 C172   bad 0/14 no path 4 drawn 1000000000.00 driven 1000000000.00 | U-turn in 12.9/12.9 solid in 0/0 half 5.5 Rg 5.3 
+w9         1566 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+w11         235 C172   bad 0/14 no path 4 drawn 9.74 driven 5.38 | U-turn in 14.8/21.1 solid in 0/6.25 half 5.5 Rg 5.3 
+w12         324 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 22.9/22.9 solid in 0/0 half 5.5 Rg 5.3 
+w13         344 C172   bad 0/14 no path 0 drawn 6.24 driven 6.24 | U-turn in 24.4/33.6 solid in 0/16.75 half 5.5 Rg 5.3 
+w14        1629 C172   bad 0/14 no path 0 drawn 16.66 driven 16.66 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+w15         746 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+w16         176 C172   bad 0/14 no path 4 drawn 3.80 driven 3.80 | U-turn in 15.8/15.8 solid in 0/0 half 5.5 Rg 5.3 
+w17         217 C172   bad 0/14 no path 4 drawn 9.61 driven 9.61 | U-turn in 15.8/15.8 solid in 0/0 half 5.5 Rg 5.3 
+w18         151 C172   bad 0/12 no path 3 drawn 1000000000.00 driven 1000000000.00 | U-turn in 15.8/15.8 solid in 0/0 half 5.5 Rg 5.3 
+w20        1335 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+w21        1002 C172   bad 0/14 no path 0 drawn 17.88 driven 17.88 | U-turn in 27.0/27.0 solid in 0/0 half 5.5 Rg 5.3 
+w23         378 C172   bad 0/14 no path 0 drawn 1000000000.00 driven 1000000000.00 | U-turn in 26.8/26.8 solid in 0/0 half 5.5 Rg 5.3 
+w24         248 C172   bad 0/14 no path 5 drawn 1000000000.00 driven 1000000000.00 | U-turn in 15.8/15.8 solid in 0/0 half 5.5 Rg 5.3 
+w2         1758 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+xw_rough   1000 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+HOME       2325 Cub    bad 0/14 no path 0 drawn 6.69 driven 6.69 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+w3          543 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+mn_strip    250 Cub    bad 0/14 no path 13 drawn 3.47 driven 3.47 | U-turn in -0.0/8.0 solid in 48.75/0 half 5.3 Rg 11.3 disc 3.6
+nv_strip    150 Cub    bad 0/12 no path 12 drawn 1000000000.00 driven 1000000000.00 | U-turn in 19.9/19.9 solid in 0/0 half 5.3 Rg 11.3 
+tw_ski      334 Cub    bad 0/14 no path 0 drawn 5.14 driven 3.55 | U-turn in 23.6/23.6 solid in 0/0 half 5.3 Rg 11.3 disc 10.4
+w5          310 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 22.6/22.6 solid in 0/0 half 5.3 Rg 11.3 
+w6          294 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 20.6/20.6 solid in 0/0 half 5.3 Rg 11.3 
+w7         1020 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+w4          216 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 20.1/20.1 solid in 0/0 half 5.3 Rg 11.3 
+w8          390 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+w1          383 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.9 solid in 0/5.25 half 5.3 Rg 11.3 
+mt_strip    210 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.1/18.1 solid in 0/0 half 5.3 Rg 11.3 
+w9         1566 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+w11         235 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 20.6/26.9 solid in 0/6.25 half 5.3 Rg 11.3 
+w12         324 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 22.9/22.9 solid in 0/0 half 5.3 Rg 11.3 
+w13         344 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 24.4/39.4 solid in 0/16.75 half 5.3 Rg 11.3 
+w14        1629 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+w15         746 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+w16         176 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 21.6/21.6 solid in 0/0 half 5.3 Rg 11.3 
+w17         217 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 21.6/21.6 solid in 0/0 half 5.3 Rg 11.3 
+w18         151 Cub    bad 0/12 no path 12 drawn 1000000000.00 driven 1000000000.00 | U-turn in 20.0/20.0 solid in 0/0 half 5.3 Rg 11.3 
+w20        1335 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+w21        1002 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 5.3 Rg 11.3 
+w23         378 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 26.8/26.8 solid in 0/0 half 5.3 Rg 11.3 
+w24         248 Cub    bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 21.6/21.6 solid in 0/0 half 5.3 Rg 11.3 
+w2         1758 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+xw_rough   1000 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+HOME       2325 Jodel  bad 0/14 no path 0 drawn 7.89 driven 7.89 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+w3          543 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+mn_strip    250 Jodel  bad 0/14 no path 13 drawn 4.67 driven 4.67 | U-turn in -0.0/8.0 solid in 48.75/0 half 4.2 Rg 9.2 disc 3.8
+nv_strip    150 Jodel  bad 0/12 no path 12 drawn 1000000000.00 driven 1000000000.00 | U-turn in 17.8/17.8 solid in 0/0 half 4.2 Rg 9.2 
+tw_ski      334 Jodel  bad 0/14 no path 0 drawn 6.34 driven 5.53 | U-turn in 23.6/23.6 solid in 0/0 half 4.2 Rg 9.2 
+w5          310 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 21.8/21.8 solid in 0/0 half 4.2 Rg 9.2 
+w6          294 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.1/18.1 solid in 0/0 half 4.2 Rg 9.2 
+w7         1020 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+w4          216 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 16.8/16.8 solid in 0/0 half 4.2 Rg 9.2 
+w8          390 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+w1          383 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/5.25 half 4.2 Rg 9.2 
+mt_strip    210 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 14.8/14.8 solid in 0/0 half 4.2 Rg 9.2 
+w9         1566 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+w11         235 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 17.3/23.6 solid in 0/6.25 half 4.2 Rg 9.2 
+w12         324 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 22.9/22.9 solid in 0/0 half 4.2 Rg 9.2 
+w13         344 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 24.4/36.1 solid in 0/16.75 half 4.2 Rg 9.2 
+w14        1629 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+w15         746 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+w16         176 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.3/18.3 solid in 0/0 half 4.2 Rg 9.2 
+w17         217 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.3/18.3 solid in 0/0 half 4.2 Rg 9.2 
+w18         151 Jodel  bad 0/12 no path 12 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.3/18.3 solid in 0/0 half 4.2 Rg 9.2 
+w20        1335 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+w21        1002 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 27.0/27.0 solid in 0/0 half 4.2 Rg 9.2 
+w23         378 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 26.8/26.8 solid in 0/0 half 4.2 Rg 9.2 
+w24         248 Jodel  bad 0/14 no path 14 drawn 1000000000.00 driven 1000000000.00 | U-turn in 18.3/18.3 solid in 0/0 half 4.2 Rg 9.2 
