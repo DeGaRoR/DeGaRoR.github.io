@@ -1,6 +1,6 @@
-2026-12-15T22:25:12Z
-RUNNING: a0-184e since 22:21Z (FRAMECOST b, then m; alone) | light: t42f shard 1 PAUSED, pilot-ls4-a2 held
-QUEUE PLACES: 1 a0-184e (running) / 2 a0-184d steps 3-4 / 3 a0-184ls (build uncommitted; 10 gates, FRAMECOST, reds on c1ef6f9ca) / 4 cabinfar-5 (5f8ed6f53, build first) / 5 engunits-e0-3 (905b51a3d) / 6 engunits-ab-1 part 1 / 7 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 8 gaugecull-m5 (+ DMGGLASS) / 9 tree-sheets-1 / 10 draw-who-1 re-run / 11 progsort-p1 / 12 deform-ws189-card / 13 deform-ws189-master / 14 floatkit-2 / 15 cabindraws-5 part 3 / 16 engunits-ab-1 part 2 stills / 17 planes-ws332-r1-b5 / 18 planes-ws332-r1-m5 / 19 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after the a0 jobs), then t42f shard 1
+2026-12-15T22:40:37Z
+RUNNING: a0-184d step 3 (c1ef6f9ca, alone) | light: pilot-t42f-td shard 1 FROZEN since 19:16:45Z (alive; page gates), resumes at engunits-ab-1 part 1 unless A0 says sooner
+QUEUE PLACES: 1 a0-184d steps 3-4 (running) / 2 a0-184ls / 3 cabinfar-5 (5f8ed6f53, build first) / 4 engunits-e0-3 (905b51a3d) / 5 engunits-ab-1 part 1 (+ t42f shard 1 resumes beside it) / 6 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 7 gaugecull-m5 (+ DMGGLASS) / 8 tree-sheets-1 / 9 draw-who-1 re-run / 10 progsort-p1 / 11 deform-ws189-card / 12 deform-ws189-master / 13 floatkit-2 / 14 cabindraws-5 part 3 / 15 engunits-ab-1 part 2 stills / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5 / 18 pilot-ls4-tow2 (only if nothing better)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -18,6 +18,8 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - ORDER (A0 21:40 relayed by * World · piers): tree-sheets-1 after every a0- job and engunits-e0-3, before draw-who-1 and progsort-p1. So e0-3 moves up ahead of draw-who-1 too. Order: a0-182d, cabinfar-5, gaugecull-b5 b2, gaugecull-m5, engunits-e0-3, tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card, -master, engunits-ab-1 p1, floatkit-2, beta-boatlab-1, cabindraws-5 p3, ab-1 stills, ws332 b5, m5.
 - Pilot: pilot-ls4-a and -tow REPLACED before start by pilot-ls4-a2 / -tow2 (f0ee5571d).
 - ORDER (A0 22:50 relayed by * Livery): a0- jobs, cabinfar-5, engunits-e0-3, engunits-ab-1 part 1, gaugecull-b5 batch 2, gaugecull-m5, then the rest as they stood (tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card/-master, floatkit-2, ...). Push e0-3 step 1 before its gates.
+- pilot-t42f-td shard 1: ALIVE, NOT dead: frozen with SIGSTOP since 19:16:45Z under A0's rule (light job paused beside any page-opening gate; every job since has opened the page). It had 2.5 min of CPU before that; shard 0 needed 61 min. It resumes (SIGCONT, no rerun) at the first heavy job that opens no page: engunits-ab-1 part 1 in A0's order. If A0 wants it sooner (hotfix 185 waits on it, says Pilot), A0 says so.
+- Pilot: pilot-ls4-a2 DROPPED (flown on the box; never started here). pilot-ls4-tow2: last, only if nothing better.
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
@@ -58,3 +60,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
 - beta-boatlab-1 (53a041fad, alone, full history): GATE BETA: FAIL, 1 row: 'pictures are current' (50, 106, 107, 111); WIP row ok. Pushed.
 - a0-185cam (e8a8f6f53, build 4804e22b7e87 uncommitted): GARAGEBUGS-PAGE PASS, GARAGEBUGS PASS. Pushed.
+- a0-184e (c1ef6f9ca vs 5714c1ee1): FRAMECOST FAIL (16) both, identical rows and numbers. Pushed.
