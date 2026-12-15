@@ -1,6 +1,6 @@
-2026-12-15T16:31:33Z
-RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master; 2/4 done) + light beside it: pilot-w11b (running), then draw-why-1
-QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 draw-why-2 (ALONE; held unless draw-why-1 ends DRAW_WHY_OK) / 5 gaugecull-b6 / 6 gaugecull-b5 batch 2 / 7 cabindraws-5 parts 1+2 / 8 fwide4 (replaces fwide3) / 9 planes-arch2 / 10 engunits-e0-2 / 11 floatkit-2 / 12 planes-ws347-tow / 13 planes-matshare-1 / 14 gaugecull-m5 / 15 cabinfar-5 (ref 146a42a80) / 16 cabindraws-5 part 3 / 17 planes-ws332-r1-b5 / 18 planes-ws332-r1-m5   LIGHT, beside: pilot-w11b (running) / draw-why-1
+2026-12-15T16:32:51Z
+RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master; 2/4 done) + light beside it: draw-why-1 (running), then floatkit-3
+QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 draw-why-2 (ALONE; held unless draw-why-1 ends DRAW_WHY_OK) / 5 gaugecull-b6 / 6 gaugecull-b5 batch 2 / 7 cabindraws-5 parts 1+2 / 8 fwide4 (replaces fwide3) / 9 planes-arch2 / 10 engunits-e0-2 / 11 floatkit-2 / 12 gaugecull-m5 / 13 cabinfar-5 (ref 146a42a80) / 14 cabindraws-5 part 3 / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5   LIGHT, beside: draw-why-1 (running) / floatkit-3
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -19,3 +19,5 @@ Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 i
 - ring-census (9a82c2cff): DONE, 7 viewpoints x 3 tolerances, 13 s. Pushed.
 - pilot-t42-ws333: GATE TDLINE: PASS (row E). Pushed.
 - boatlab-gates-2 (291d348ac): BOATLAB, BUILT, COMMITHYGIENE all PASS. Pushed.
+- pilot-w11b: exit 0, OLD all + SOLIDS printed, no throw. Pushed.
+- planes-ws347-tow, planes-matshare-1: dropped unrun at the owner's word (WORKER-4 runs them)
