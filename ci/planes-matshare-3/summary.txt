@@ -13,11 +13,11 @@ GATE MATSHARE: FAIL (1)
 
 == (2) GATE lines (the last GATE line of each section is its verdict):
 GATE             | b a8d6b5191                        | m 2d66eb3ff (red on b only)
-DMGUPLOAD        | (not run yet)                      | -
-DMGSCUFF         | (not run yet)                      | -
-DMGHEAL          | (not run yet)                      | -
-DMGSKIN          | (not run yet)                      | -
-DMGGLASS         | (not run yet)                      | -
+DMGUPLOAD        | PASS                               | -
+DMGSCUFF         | PASS                               | -
+DMGHEAL          | PASS                               | -
+DMGSKIN          | PASS                               | -
+DMGGLASS         | PASS                               | -
 DMGPAGEW         | (not run yet)                      | -
 SKINMAT          | (not run yet)                      | -
 PROGRAMS         | (not run yet)                      | -
@@ -34,8 +34,14 @@ BUILT            | (not run yet)                      | -
 COMMITHYGIENE    | (not run yet)                      | -
 
 every GATE line, labelled:
+  b  GATE DMGUPLOAD: PASS
+  b  GATE DMGSCUFF: PASS
+  b  GATE DMGHEAL: PASS
+  b  GATE DMGSKIN: PASS
+  b  GATE DMGGLASS: PASS
 
 cuts, crashes and exits:
+  b_gates_1.log:122:##### (2) b batch 1 exit 0 (22:14:00)
   gate.log:8:##### (1) b matshare selftest exit 1 (21:33:48)
 
 == FAIL rows word for word, b:

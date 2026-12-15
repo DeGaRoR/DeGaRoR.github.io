@@ -1,0 +1,122 @@
+##### (2) b batch 1 (a8d6b5191): cd flyDiy && node tools/run_gates.js --jobs=2 --only=DMGUPLOAD,DMGSCUFF,DMGHEAL,DMGSKIN,DMGGLASS (21:34:18)
+tools/flight_core.js (5196.2 KB), index.html (20867.8 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c7ce69b59d4e (491 named inputs), 2073 ms
+[run_gates] 0/7 jobs done · running DMGGLASS 30 s
+[run_gates] 0/7 jobs done · running DMGGLASS 60 s
+[run_gates] 0/7 jobs done · running DMGGLASS 90 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 8 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 38 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 68 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 98 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 128 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 158 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 188 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 218 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 248 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 278 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 308 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 338 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 368 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 398 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 428 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 458 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 488 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 518 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 549 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 579 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 609 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 639 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 669 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 699 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 729 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 759 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 789 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 819 s
+[run_gates] 1/7 jobs done · running DMGUPLOAD/0 849 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 28 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 58 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 88 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 118 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 148 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 178 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 209 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 239 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 269 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 299 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 329 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 359 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 389 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 419 s
+[run_gates] 2/7 jobs done · running DMGUPLOAD/1 449 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 5 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 36 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 66 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 96 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 126 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 156 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 186 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 216 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 246 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 276 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 306 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 336 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 366 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 396 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 426 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 456 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 486 s
+[run_gates] 3/7 jobs done · running DMGUPLOAD/2 516 s
+[run_gates] 4/7 jobs done · running DMGHEAL 28 s
+[run_gates] 4/7 jobs done · running DMGHEAL 58 s
+[run_gates] 4/7 jobs done · running DMGHEAL 88 s
+[run_gates] 4/7 jobs done · running DMGHEAL 118 s
+[run_gates] 4/7 jobs done · running DMGHEAL 148 s
+[run_gates] 4/7 jobs done · running DMGHEAL 178 s
+[run_gates] 4/7 jobs done · running DMGHEAL 208 s
+[run_gates] 4/7 jobs done · running DMGHEAL 239 s
+[run_gates] 5/7 jobs done · running DMGSKIN 23 s
+[run_gates] 5/7 jobs done · running DMGSKIN 53 s
+[run_gates] 5/7 jobs done · running DMGSKIN 83 s
+=== DMGSKIN ===
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== DMGUPLOAD ===
+--- shard 0/3 (850.5 s) ---
+  cub FLY AGAIN after the crash (damage OFF): the crash {"br":0,"wreck":0,"stage":{"V":30,"agl":1,"tr":0.5,"D":40,"off":0}}; removed triangles at the crash 0 meshes, after Fly again []; hidden fresh 106 / after 106; members against their fold []; the wreck layer idle
+  ok    cub Fly again (damage OFF): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+--- shard 1/3 (473.3 s) ---
+  cub: fold buffers checked fresh 44, after 44 (by class {"mesh":422,"still":7,"fold":44})
+  cub: the wreck objects at the crash {"twins":0,"ws":0}, after the shed and the roll-out {"twins":0,"ws":0,"extra":[]}
+GATE DMGUPLOAD: PASS
+--- shard 2/3 (517.7 s) ---
+  cub Fly again: the wreck objects at the crash {"twins":21,"ws":0}, after {"twins":0,"ws":0,"extra":[]}
+  ok    cub Fly again (damage on): every part back, nothing hidden or removed
+GATE DMGUPLOAD: PASS
+=== DMGHEAL ===
+  path B (crash -> the shed -> roll out): {"sameModel":true,"live":true,"oldRecsStale":0,"rollResets":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it
+GATE DMGHEAL: PASS
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 11.8 s); drop6 0 (9 events, 8.9 s); stump 0 (24 events, 10.0 s)
+DMGGLASS wall: 112 s
+GATE DMGGLASS: PASS
+[run_gates] 6/7 jobs done · running DMGSCUFF 9 s
+[run_gates] 6/7 jobs done · running DMGSCUFF 39 s
+[run_gates] 6/7 jobs done · running DMGSCUFF 69 s
+=== DMGSCUFF ===
+  ok    the solver records the slide only behind DMG_ON (3 call sites)
+(116/116 checks, 76 s)
+GATE DMGSCUFF: PASS
+
+──────── summary ────────
+DMGSKIN   PASS   104.7 s
+DMGUPLOAD PASS   850.5 s  [3 shards]
+DMGHEAL   PASS   245.2 s
+DMGGLASS  PASS   112.1 s
+DMGSCUFF  PASS    75.9 s
+total           1388.4 s
+wall            2379.4 s  (jobs 2)
+
+BATTERY: PASS
+##### (2) b batch 1 exit 0 (22:14:00)
