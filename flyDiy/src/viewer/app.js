@@ -3211,6 +3211,7 @@
       if (o.parent !== grp || !o.matrix.equals(I) || !o.position.equals({ x: 0, y: 0, z: 0 })) return why('posed');
       if (lampMesh.has(o) || rec.lamp || rec.lampCup) return why('lamp');
       if (rec.char) return why('crew');
+      if (mt && mt.userData && mt.userData.scuff && !(typeof window !== 'undefined' && window.FLYDIY_STILL_SCUFF === 1)) return why('scuff');   // MATSHARE: sharing the copies would let their resting buckets merge again (as before G2004) - its own step, behind this dial until the crash gates have run with it
       if (!mt || Array.isArray(mt) || mt.transparent || !(mt.opacity >= 1) || rec.opacity < 1 ||
           rec.fin === 'glass' || (mt.userData && mt.userData.aeroFinish === 'glass') || o.children.length) return why('clear');
       if (o.isSkinnedMesh || o.isInstancedMesh || !g || !g.index || !g.attributes.position ||
@@ -3553,9 +3554,24 @@
     // views leave the graph. With the layer off nothing here runs: no copy, no attribute, no program (scuffMat returns
     // the material it was given)
     const SCUFF = data.cage ? scuffFor(curDef) : null;
+    // WS-299 (MATSHARE, * Planes, 15 Dec 2026): ONE COPY A MATERIAL, NOT ONE A SECTION. AEROSKIN pools its materials on
+    // LOOK (AERO_POOL: nine fuselage sections of one plywood wear one material), and the wrapped copies undid it: matLive
+    // asks once per bucket KEY, so every section got its own copy of the same pooled material - 12 of the flown C172's
+    // 158 materials, 9 of the Cub's, 10 of the Jodel's, exact twins, a material change each in every frame (Perf Lead, 15
+    // Dec: the skin is 5.1 of the render call's ~37 ms on Retro, 209 draws and 99 changes). The copies are pooled by the
+    // material they copy, for THIS build only (the garage's and the parked aeroplanes' are never touched). No look and no
+    // law of sharing is new: two sections share a copy exactly where they already shared the pooled material, so a
+    // section painted, worn or finished on its own has its own material there and its own copy here; the damage is per
+    // VERTEX (aDmg / aDmgD) and never in a material. GATE MATSHARE holds it. window.FLYDIY_MATSHARE = 0 / ?matshare=0
+    // before a build is the A/B dial
+    const SHARE = !(typeof window !== 'undefined' && (window.FLYDIY_MATSHARE === 0 ||
+      /[?&]matshare=0(?:&|$)/.test((window.location && window.location.search) || '')));
+    const scuffPool = new Map(), lampPool = new Map();
     const scuffMat = (m, kind) => {
       if (!SCUFF || !m || !m.isMaterial || (m.userData && m.userData.aeroInside)) return m;
       const k = kind || (m.userData && m.userData.aeroFinish === 'glass' ? 'glass' : 'live');
+      const had = SHARE && scuffPool.get(m);
+      if (had && had[k]) return had[k];
       const ud = m.userData; m.userData = {};
       let c; try { c = new m.constructor(); c.copy(m); } finally { m.userData = ud; }
       const scClass = SCUFF.S.OPT.specialize && k === 'live' ? SCUFF.S.clsOf(ud && ud.aeroFinish || '') : -1;
@@ -3573,6 +3589,7 @@
       c.onBeforeCompile = SCUFF.wrap(own, k, SCUFF.U, SCUFF.W, scClass);   // (asleep until the first damage: the plain program)
       c.name = (m.name || 'aeroskin') + ':scuff';
       c.needsUpdate = true;
+      if (SHARE) { if (had) had[k] = c; else scuffPool.set(m, { [k]: c }); }
       return c;
     };
     const mkGeo = (g, ownPos) => {
@@ -3746,11 +3763,16 @@
       // THE LAMPS (the panel arc, session 4): a lens and a cup per light,
       // from the light layer's own factories, CLONED so each bucket's
       // emissive is its own — the cockpit's switches dim them per frame
+      // (MATSHARE: ...and the lamps of ONE SWITCH, one glass, one colour and one gain are one clone: cockpit.js CK.glow's
+      // law reads only those - the key, lens or cup, lampK - so the twins always carried the same number: the five sockets
+      // of a landing light's cluster)
       if (data.cage && (m.lamp || m.lampCup) && window.CAGE_LIGHT) {
+        const lk = JSON.stringify([m.lamp || 0, m.lampCup || 0, m.lampCol == null ? -1 : m.lampCol, m.lampK || 0]);
+        if (SHARE && lampPool.has(lk)) return matCache[mn] = lampPool.get(lk);
         const src = m.lamp && window.CAGE_LIGHT.lensMat ? window.CAGE_LIGHT.lensMat(m.lamp, 1.0, m.lampCol)
                   : m.lampCup && window.CAGE_LIGHT.cupMat ? window.CAGE_LIGHT.cupMat(1.0, m.lampCol, true, m.lampCup, m.lampK)
                   : null;
-        if (src) { const lm = src.clone(); lm.userData = Object.assign({}, src.userData); lm.emissiveIntensity = 0; return matCache[mn] = lm; }  // pre-ok: a lamp clone at 0 - cockpit.js drives it x P
+        if (src) { const lm = src.clone(); lm.userData = Object.assign({}, src.userData); lm.emissiveIntensity = 0; if (SHARE) lampPool.set(lk, lm); return matCache[mn] = lm; }  // pre-ok: a lamp clone at 0 - cockpit.js drives it x P
       }
       if (data.cage && m.char && window.CAGE_CHAR &&
           window.CAGE_CHAR.flatMaterial) {

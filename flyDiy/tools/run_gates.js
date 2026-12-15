@@ -828,6 +828,10 @@ const GATES = [
   // is the same room - the same oriented world-space triangles per material, casts and order as its sources swapped back
   // live; >= 300 fewer draws; every dressable part still worn; the exterior and opts.merge false untouched
   { id: 'ROOMMERGE', file: '_roommerge_check.js', tier: 'core', wall: 150 },
+  // WS-299 (MATSHARE): the flown aeroplane's damage copies and the lamps of one switch are one material a LOOK, not one a section -
+  // every mesh draws with the same values as with the dial off (roll-out, lamps at night, a crash), and a section repainted
+  // alone changes no twin
+  { id: 'MATSHARE', file: '_matshare_check.js', tier: 'core', weight: 2, wall: 900 },
   // G3630 (HANGAR-VIEW): the view out of the garage door is the world - the capture's faces and the lookup one convention,
   // the distance resolve inverts three's depth, the boot / return / lights / outdoors seams, no GPU readback
   { id: 'HANGARVIEW', file: '_hangarview_check.js', tier: 'core', wall: 30 },
