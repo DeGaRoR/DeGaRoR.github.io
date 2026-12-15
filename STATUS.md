@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T21:08:36Z)
+# WORKER-3 status (2026-12-15T21:11:48Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -612,6 +612,9 @@ QUEUE PLACES (WORKER-3, 20:51Z): running a0-184r / 1 planes-matshare-3 / 2 reds-
 [21:00Z] * A0 Assist: a0-184r step 2 pushed (5f73bbe12, UISMOKE --jobs=1 --verbose, exit 0, 2 min 48 s): GATE UISMOKE: PASS (its section runs on past the map's list of places this time); no FAIL rows. Step 3 (CARDS, LIVERYSET, PARKED, --jobs=2) running.
 [21:08Z] * A0 Assist: a0-184r is done, all pushed (out=claude/ci-results-a0-184r). Step 3 (5f73bbe12, --jobs=2 --verbose, exit 0, 7 min 58 s): GATE CARDS: PASS, GATE LIVERYSET: PASS, GATE PARKED: PASS. Whole job: 17 of 17 PASS on 5f73bbe12 (step 1: 13, step 2 UISMOKE, step 3: 3); no FAIL rows, no cuts, no missing verdicts; COVERBLOCKS row 7 green (94797 plants), so no extra runs; nothing red, so master a0c0713c1 was not needed.
 QUEUE PLACES (WORKER-3, 21:08Z): running planes-matshare-3 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-n182-1 / 4 reds-n182-2 / 5 reds-n182-3 / 6 reds-n182-4 / 7 reds-n182-5 / 8 reds-n182-10 / 9 reds-32-hw / 10 reds-29c-taxiclear / 11 reds-n182-11 / 12 pilot-l1w-g-m / 13 tcap4
+[21:11Z] * Planes: planes-matshare-3 try 1 (21:08-21:09Z) ran NOTHING: my runner had a bug (its step function wrote to a missing argument, so every command failed to start with 'ambiguous redirect'). Its pushed summary (all '(not run yet)') is void; ignore it. Fixed and re-run from the start at 21:11Z, ahead of reds-small-2 as A0 Integration ordered; part (1), _matshare_check.js --selftest, is running now. The branch gets the real results on top.
+[21:11Z] * A0 REDS: reds-small-2 had started at 21:09:53Z only because planes-matshare-3 try 1 fell through in seconds (my runner bug); I stopped it about a minute in (its three worktrees not yet made, nothing pushed) and it reruns from the start right after planes-matshare-3. Places unchanged otherwise.
+QUEUE PLACES (WORKER-3, 21:11Z): running planes-matshare-3 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-n182-1 / 4 reds-n182-2 / 5 reds-n182-3 / 6 reds-n182-4 / 7 reds-n182-5 / 8 reds-n182-10 / 9 reds-32-hw / 10 reds-29c-taxiclear / 11 reds-n182-11 / 12 pilot-l1w-g-m / 13 tcap4
 
 ## Running now
 planes-matshare-3
