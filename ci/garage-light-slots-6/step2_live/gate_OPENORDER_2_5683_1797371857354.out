@@ -1,0 +1,18 @@
+GATE OPENORDER [shard 2/4]: 36 rows
+  the page up, 261 s
+     18 mosquito after the page's own: 55 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 34 s, 1 errors, 11 layers drawn
+     22 twinBoomFail after pusherLight: 35 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 42 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 52 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 39 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 57 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 131 s, 0 errors, 12 layers drawn
+    102 Beaver after PC-6 on Wiplines: 45 s, 0 errors, 11 layers drawn
+  PASS 102 Beaver: the same after PC-6 on Wiplines and after Beaver
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Beaver
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after pusherLight and after B-ITES
