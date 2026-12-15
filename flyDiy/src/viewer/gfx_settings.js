@@ -65,7 +65,11 @@
         { v: 'off',  label: 'off', why: 'the canvas’s 4x MSAA, none under the clouds - the cheapest frame' },
         { v: 'msaa4', label: 'soft', why: '4x MSAA in the target (G1250: half the 8x memory)' },
         { v: 'msaa', label: 'smooth', why: '8x MSAA' },
-        { v: 'full', label: 'smoothest', why: '8x MSAA and a 1.25x supersample - the dearest frame' } ] },
+        { v: 'full', label: 'smoothest', why: '8x MSAA and a 1.25x supersample - the dearest frame' },
+        // AA-AUTO (G4181; the user 15 Dec ~11:50: "yes, 4x auto on gamer at 5K, keep 8x selectable"): gamer's own step. 8x on a screen up to
+        // 2560 x 1440 pixels, 4x above it (AA_AUTO_PX: 3440 x 1440, 4K, 5120 x 1440) - at 5120 x 1440 4x is 3.9 ms of GPU less in flight
+        // (RTX 3080, tw_ski, 15 Dec ABBA: 47.6 -> 43.7 ms), in the shed 0.1. 'smooth' picked stays 8x on any screen (a custom mix)
+        { v: 'auto', label: 'auto', why: '8x MSAA on a screen up to 2560 x 1440 pixels, 4x above it (ultrawide, 4K, 5K: about 4 ms less a frame at 5120 x 1440) - gamer\u2019s default; pick smooth for 8x on any screen' } ] },
     // THE RENDER SCALE (PERF 2026-09-23): the scene drawn at a fraction of the screen's pixels and enlarged
     // (aa_resolve.js, bicubic). The frame is fill-bound: on the 3080 the default preset is 16-23 ms at 1080p
     // and 38-50 ms at 5120x1440 - the pixels, not the content, decide the frame rate on a big screen.
@@ -416,7 +420,7 @@
     potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'msaa4', density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_BLOOM),
     retro:   Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
     current: Object.assign({ ground: 'lean',  scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
-    gamer:   Object.assign({ ground: 'far1',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'msaa',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    gamer:   Object.assign({ ground: 'far1',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
@@ -494,7 +498,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 14, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 15, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -557,6 +561,9 @@
       // pv 13 -> 14 (AFB39, A0 10 Dec): a saved far strips 'full' was the old default (every save writes the free rows), not a pick -
       // it takes 'auto' once; a saved 'coarse' is the player's and stays, and so does a 'full' picked from now on
       if (v && !(v.pv >= 14)) { if (v.pavlod === 'full') v.pavlod = 'auto'; v.pv = 14; }
+      // pv 14 -> 15 (AA-AUTO, the user 15 Dec): a player ON gamer had 'smooth' as gamer's default, not a pick - it takes 'auto' once;
+      // a custom mix's 'smooth' is the player's and stays, and so does 'smooth' picked from now on (that makes the mix custom)
+      if (v && !(v.pv >= 15)) { if (v.preset === 'gamer' && v.aa === 'msaa') v.aa = 'auto'; v.pv = 15; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back
@@ -615,6 +622,15 @@
   };
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
   const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  // AA-AUTO (the user 15 Dec): 'auto' is 8x up to 2560 x 1440 drawing-buffer pixels, 4x above (the scene target's samples at 5K
+  // were 88 % of the frame at tw_ski); the drawing buffer from aa_resolve (app.js sizes it), else the window's x the pixel ratio
+  const AA_AUTO_PX = 2560 * 1440;
+  const aaPx = () => { const A = W.FLYDIY_AA; if (A && typeof A.canvasPx === 'function') { const n = +A.canvasPx(); if (n > 1) return n; }
+    const r = +W.devicePixelRatio || 1; return (+W.innerWidth || 0) * (+W.innerHeight || 0) * r * r; };
+  const aaTier = () => S.aa === 'auto' ? (aaPx() > AA_AUTO_PX ? 'msaa4' : 'msaa') : S.aa;
+  // (a window moved to another screen, or resized across the line: 'auto' re-resolved once the canvas has its new size)
+  { let rzT = 0; if (W.addEventListener && typeof setTimeout === 'function') W.addEventListener('resize', () => { if (S.aa !== 'auto') return; clearTimeout(rzT);
+      rzT = setTimeout(() => { try { if (aaTier() !== applied.aa) apply(); } catch (e) {} }, 500); }); }
   // which preset the current options ARE, or 'custom'
   const presetOf = () => {
     for (const p in PRESETS) if (OPTIONS.every(o => o.free || PRESETS[p][o.k] === S[o.k])) return p;
@@ -688,7 +704,7 @@
     // PROP-VIEW (WS-301; A0 14 Dec: the kit must answer the scenery row): the town kit's yard props - a kind's reach is k x its size
     // (full: every row to the cook's propFar, where the camera looks; lean 150 x, low 50 x - a 1.4 m bin to ~210 / ~70 m)
     if (PR && PR.setPropK && applied.propK !== S.scenery) { PR.setPropK({ full: Infinity, lean: 150, low: 50 }[S.scenery] || Infinity); applied.propK = S.scenery; }
-    if (AA && AA.setTier && applied.aa !== S.aa) { AA.setTier(S.aa); applied.aa = S.aa; }
+    { const t = aaTier(); if (AA && AA.setTier && applied.aa !== t) { AA.setTier(t); applied.aa = t; } }   // AA-AUTO: 'auto' resolved by the screen's pixels
     { const cap = budget().msaa; const want = cap == null ? null : cap;   // G1524: the budget's sample cap
       if (AA && AA.setMsaaCap && (applied.msaa === undefined ? want != null : applied.msaa !== want)) { AA.setMsaaCap(want); applied.msaa = want; } }   // (a budget without a cap never calls it)
     if (AA && AA.setScale && applied.scale !== S.scale) {
@@ -1360,6 +1376,7 @@
   W.GFX = {
     OPTIONS, PRESETS, PRESET_LABEL, DEFAULT, BANDS, SHADOWS, GROUPS,
     get: () => Object.assign({}, S),
+    aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
