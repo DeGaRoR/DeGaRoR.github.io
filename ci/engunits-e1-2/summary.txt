@@ -1,0 +1,11 @@
+job engunits-e1-2 @ 2374da32cbe8a6e816ed63acc83c5e1eb15f1a83 — PARTIAL: smoke part done; full run queued
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== smoke ====
+(no gate sections: probe output, see the log)
+
+==== smoke part (node only) ====
+smoke.log ends: smoke exit 0
+gate_noab.log: GATE ENGUNITS: PASS; gate exit 0
+The whole <out> folder is under ci/engunits-e1-2/out/ (smoke.log, gate_noab.log, builds/*.json).
+The full run (stills on SwiftShader Chromium) is next in the heavy queue, after a0-181v.

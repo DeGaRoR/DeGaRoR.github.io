@@ -1,0 +1,22 @@
+== shared errors [] scene []
+{"joins":[],"rows":{"l1":0.455},"shells":[{"min":[-0.619,-0.566,2.968],"max":[0.619,0.112,3.548],"scale":[1,1,1],"n":23},{"min":[-0.686,-0.68,-0.116],"max":[0.686,0.621,0.73],"scale":[1.108,1.918,1.458],"n":23}],"cool":{"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"cylInlet":0,"units":[{"aft":false,"k":1},{"aft":true,"k":2.124932444288054}]},"lost":null}
+cooling {"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":1,"k":2.124932444288054,"turned":0}],"headsOut":0.01672,"headsAll":0.26756} own keys kept 0
+== seeded errors [] scene []
+{"joins":[],"rows":{"l1":0.455,"l2":0.455},"shells":[{"min":[-0.619,-0.566,2.968],"max":[0.619,0.112,3.548],"scale":[1,1,1],"n":23},{"min":[-0.685,-0.683,0.15],"max":[0.685,0.618,0.73],"scale":[1,1,1],"n":23}],"cool":{"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"cylInlet":0,"units":[{"aft":false,"k":1},{"aft":true,"k":1.0031746031746034}]},"lost":null}
+cooling {"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":1,"k":1.0031746031746034,"turned":0}],"headsOut":0.01672,"headsAll":0.26756} own keys kept 187
+== own errors [] scene []
+{"joins":[],"rows":{"l1":0.455,"l2":0.25025000000000003},"shells":[{"min":[-0.619,-0.566,2.968],"max":[0.619,0.112,3.548],"scale":[1,1,1],"n":23},{"min":[-0.618,-0.37,0.355],"max":[0.618,0.307,0.73],"scale":[1,1,1],"n":23}],"cool":{"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"cylInlet":0,"units":[{"aft":false,"k":1},{"aft":true,"k":0.9728088336783989}]},"lost":null}
+cooling {"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":1,"k":0.9728088336783989,"turned":0}],"headsOut":0.01672,"headsAll":0.26756} own keys kept 187
+== nocowl errors [] scene []
+{"joins":[],"rows":{"l1":0.455,"l2":0.455},"shells":[{"min":[-0.619,-0.566,2.968],"max":[0.619,0.112,3.548],"scale":[1,1,1],"n":23}],"cool":{"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"cylInlet":0,"units":[{"aft":false,"k":1},{"aft":true,"k":0}]},"lost":null}
+cooling {"face":0.06711,"scoop":0.00534,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":1,"k":1,"turned":0}],"headsOut":0.01672,"headsAll":0.26756} own keys kept 187
+== tandem errors [] scene []
+{"joins":[],"rows":{"l1":0.7826825},"shells":[{"min":[-0.52,1.453,0.986],"max":[0.52,2.025,2.369],"scale":[1,1,1],"n":11},{"min":[-0.52,1.453,0.623],"max":[0.52,2.025,2.006],"scale":[1,1,1],"n":11}],"cool":{"face":0,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"cylInlet":0,"units":[{"aft":false,"k":1},{"aft":true,"k":1}]},"lost":null}
+cooling {"face":0,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":1,"k":1,"turned":0}],"headsOut":0,"headsAll":0.40134} own keys kept 0
+== tandemJoined errors [] scene []
+{"joins":[{"min":[-0.517,1.456,1.321],"max":[0.517,2.022,1.671]}],"rows":{"l1":0.7826825},"shells":[{"min":[-0.52,1.453,1.671],"max":[0.52,2.025,2.504],"scale":[1,1,1],"n":10},{"min":[-0.52,1.453,0.488],"max":[0.52,2.025,1.321],"scale":[1,1,1],"n":10}],"cool":{"face":0,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"cylInlet":0,"units":[{"aft":false,"k":1},{"aft":true,"k":1}]},"lost":null}
+cooling {"face":0,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":1,"k":1,"turned":0}],"headsOut":0,"headsAll":0.40134} own keys kept 0
+== tandemOwn errors [] scene []
+{"joins":[{"min":[-0.517,1.456,1.321],"max":[0.517,2.022,1.671]}],"rows":{"l1":0.7826825,"l2":0.9},"shells":[{"min":[-0.52,1.453,1.671],"max":[0.52,2.025,2.504],"scale":[1,1,1],"n":10},{"min":[-0.52,1.453,0.488],"max":[0.52,2.025,1.321],"scale":[1,1,1],"n":10}],"cool":{"face":0,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"cylInlet":0,"units":[{"aft":false,"k":1},{"aft":true,"k":1}]},"lost":null}
+cooling {"face":0,"scoop":0,"scoopAlt":0,"scoopRev":0,"nacInlet":0,"exit":0,"gills":0,"units":[{"aft":0,"k":1,"turned":0},{"aft":1,"k":1,"turned":0}],"headsOut":0,"headsAll":0.40134} own keys kept 187
+smoke exit 0
