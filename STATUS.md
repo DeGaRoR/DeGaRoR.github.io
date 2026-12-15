@@ -1,12 +1,13 @@
-2026-12-15T17:26:52Z
-RUNNING: townppl1 since 16:57Z (batch 4 of 6: NOCONES) + light beside it: cabindraws-5 part 2 (running), then draw-who-1
-QUEUE PLACES: HEAVY (A0 order 17:20Z): 1 townppl1 (running) / 2 fwide4 (holds release 184) / 3 planes-arch2 / 4 engunits-e0-2 / 5 draw-why-2 (ALONE, light lane kept empty) / 6 floatkit-2 / 7 gaugecull-b6 / 8 gaugecull-b5 batch 2 / 9 gaugecull-m5 / 10 cabinfar-5 (ref fd76874b0) / 11 cabindraws-5 part 3 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5   LIGHT: cabindraws-5 part 2 (running) / draw-who-1 (d1c94183b)
+2026-12-15T17:38:22Z
+RUNNING: townppl1 since 16:57Z (batch 6 of 6: FRAMECOST); light lane empty (memory: see note)
+QUEUE PLACES: HEAVY: 1 townppl1 (running) / 2 fwide4 (holds release 184) / 3 townppl1 batch 4b: NOCONES re-run alone (first run's browser was killed by memory) / 4 planes-arch2 / 5 engunits-e0-2 / 6 draw-who-1 re-run (alone-ish) / 7 draw-why-2 (ALONE) / 8 floatkit-2 / 9 gaugecull-b6 / 10 gaugecull-b5 batch 2 / 11 gaugecull-m5 / 12 cabinfar-5 (ref fd76874b0) / 13 cabindraws-5 part 3 / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 Note 15:35Z: the disk allowance ran out with full checkouts (3.8 GB each); worktrees are now sparse (flyDiy/ only, + ci/ for engunits) and made just before each job. No job lost.
 Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 is 11 other gates on 77df17245, so b6 does not replace it: b5 batch 2 runs right beside b6 (owner's word).
+Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 17:37Z) from page-in-node light jobs beside page gates. Rule from now: a light job that loads the game page (draw_why, cabin_draws, probes with pages) only runs beside a heavy job when the box has > 7 GiB free and the heavy job is not a page gate; both killed runs are re-run (NOCONES alone as townppl1 batch 4b; draw-who-1 before draw-why-2).
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
@@ -27,3 +28,5 @@ Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 i
 - floatkit-3: STARTER PASS, FLOATKIT FAIL (threw: unresolved engPreset continental O-200); flights_1 DONE (3 rows). Pushed. (fk3 tree kept for floatkit-2 b side)
 - pilot-land1way: exit 0, 160-line table. Pushed.
 - pilot-ts2: exit 0, 106 lines. Pushed.
+- cabindraws-5 parts 1+2: 4 runs exit 0, 4 JSON pushed; part 3 queued.
+- draw-who-1 (d1c94183b): NO VERDICT, killed by the memory limit at 17:37Z (my scheduling); re-run queued.
