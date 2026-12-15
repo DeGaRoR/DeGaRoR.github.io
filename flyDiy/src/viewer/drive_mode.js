@@ -295,7 +295,7 @@
     const h0 = Math.atan2(P.dz, P.dx);
     car.place(P.x, P.z, to ? vehFaceToward(G, P.x, P.z, h0, to) : h0);
     for (let i = 0; i < 30; i++) car.step(1 / 60);
-    D = makeDriver(car, G, { vCruise: 25, aLat: 3 });   // the user, 11 Dec: "the driver drives really slowly" (was 20 m/s, aLat 2.2)
+    D = makeDriver(car, G, { vCruise: 25, aLatWide: 3 });   // the user, 11 Dec: "the driver drives really slowly" (was 20 m/s, 2.2 in every bend; the tight corners keep 2.2)
     odo = 0; last = car.refPoint(); track = [[last[0], last[2]]];
     DM.from = P.id; DM.to = null;
     poseRig();
