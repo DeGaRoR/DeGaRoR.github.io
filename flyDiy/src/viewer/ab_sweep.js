@@ -157,10 +157,15 @@
     await flying();
     const p = P(), H = p.world().terrainH(x, z), d = (v, o) => Number.isFinite(v) ? v : o;
     try { W.DAY_CLOCK.preset('afternoon'); W.DAY_CLOCK.rate(0); } catch (e) {}
-    await p.place({ at: [x, H + 2, z], zeroV: true });
-    // &abset=plane: the aeroplane seen as the chase view sees it (14 m behind, 4 m up, a little to the side), for the cuts of its own draws
-    if (SET === 'plane') { const c = Math.cos(hdg), n = Math.sin(hdg); await at(x - 13 * c + 5 * n, H + d(up, 4), z - 13 * n - 5 * c, Math.atan2(13 * c - 5 * n, -(13 * n + 5 * c)), d(pitch, -0.16)); }
-    else await at(x, H + d(up, 2.2), z, Math.atan2(Math.cos(hdg), -Math.sin(hdg)) + d(turn, 0.7), d(pitch, -0.12));
+    // THE EYE IS THE CHASE VIEW'S (15 Dec 22:10: the eye stood 2.2 m over the spot the aeroplane was put on - INSIDE its cabin, looking out of a
+    // window, in every ladder before this; the aeroplane's heading was the pilot's, another one a boot). On the ground: the aeroplane turned to
+    // face down the strip, the eye 12 m behind it, 1.5 m aside and 3.6 m up, looking over it. In the air (up > 10): the free eye, the aeroplane below
+    const AIR = up > 10, nose = () => { const q = p.sim().axes()[0]; return Math.atan2(-q[2], -q[0]); };
+    let turned = 0; if (!AIR) try { turned = nose() - hdg; } catch (e) { turned = 0; }
+    await p.place({ at: [x, H + 2, z], zeroV: true, turn: turned });
+    if (AIR) await at(x, H + up, z, Math.atan2(Math.cos(hdg), -Math.sin(hdg)) + d(turn, 0.7), d(pitch, -0.12));
+    else { const c = Math.cos(hdg), n = Math.sin(hdg), B = 12, S = 1.5; await at(x - B * c + S * n, H + d(up, 3.6), z - B * n - S * c, Math.atan2(c, -n) + d(turn, 0), d(pitch, -0.14)); }
+    { let h = NaN; try { h = nose(); } catch (e) {} ev('view', AIR ? 'air' : 'chase', { noseOff: +(((h - hdg + 9.42477796) % 6.28318531) - 3.14159265).toFixed(3), strip: hdg }); }
     await wait(45);   // (the rings planted, the textures in)
     const field = () => W.TREE_FILL && W.TREE_FILL.grass && W.TREE_FILL.grass(), sceneOf = () => { let o = field() && field().root; while (o && o.parent) o = o.parent; return o; };
     let fieldWas = false;   // (put back as it was: Retro has no field, and 'off: false' planted 16 M triangles of it under every later window - 15 Dec)
