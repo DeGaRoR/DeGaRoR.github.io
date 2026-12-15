@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:32:30Z)
+# WORKER-3 status (2026-12-15T18:32:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -565,6 +565,8 @@ QUEUE PLACES (WORKER-3, 18:27Z): running a0-183g / 1 treepace2 / 2 garage-linkfr
     DESIGNCHECK (31/32 ok): "FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)" — in THE BOOM block, under "the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)": the user's carbon Mosquito.
     HITBOX: "FAIL arch:jodel e: the spec shape costs less than the raster it replaces  (219 ms against 138 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)" — the Jodel.
   Step 3 now: PARTS, DESIGNCHECK, HITBOX each alone on master 2d66eb3ff (--no-build --jobs=2).
+[18:32Z] * A0 REDS: done: HOUSEWORKER taken out of reds-n182-4's --only list (it had not started; 12 gates now). JOB reds-32-hw received: 8cb920c78 found, _houseworker_check.js on it; no build, alone, no timer: the direct HOUSEWORKER run, then run_gates --no-build --jobs=2 --only=COMMITHYGIENE,BUILT. Full log pushed (call_1.log), every ok / FAIL line of HOUSEWORKER in summary.txt. Placed right after reds-n182-10, i.e. before reds-29c-taxiclear (A0 Integration put taxiclear between -10 and -11); tell me if you want it after taxiclear instead.
+QUEUE PLACES (WORKER-3, 18:32Z): running a0-183g / 1 treepace2 / 2 garage-linkframe-5 / 3 pavemin2 / 4 planes-matshare-3 / 5 reds-small-2 / 6 garage-engn-2 / 7 reds-n182-1 / 8 reds-n182-2 / 9 reds-n182-3 / 10 reds-n182-4 / 11 reds-n182-5 / 12 reds-n182-10 / 13 reds-32-hw / 14 reds-29c-taxiclear / 15 reds-n182-11
 
 ## Running now
 a0-183g
@@ -596,9 +598,10 @@ a0-183g
 24. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
 25. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
 26. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-27. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-28. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+27. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+28. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+29. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
