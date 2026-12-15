@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T11:12:16Z
+# WORKER-1 status, 2026-12-15T11:14:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42c-bA since 09:46:37Z
-- last progress: [run_gates] 3/13 jobs done · running TDLINE/1 3077 s, TDLINE/2 917 s
+- last progress: [run_gates] 4/13 jobs done · running TDLINE/2 1037 s, TAKEOFF 96 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -16,6 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - float-rows  ref=18e69c09132e1e7f269d2472470a010e7fd1ad11  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - petrel-book  ref=b7c418944263f898bd1f1b19aa0b7d7852e207b1  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-181a  ref=36bf18521636daf49ed5e77134be2682fcd3cd9b
 - pilot-t42c-mA  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - heart1  ref=ba3b80d6d3295fff56288e4322d38e43d93c388a
 - livery-stroke-stills-2  ref=21d9a58ed1f470054c0bad2486756563ba4b1a86
@@ -203,5 +204,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:13Z 15 Dec: RECEIVED livery-stroke-stills-2 (21d9a58ed, claude/ci/livery-stroke-stills-2): replaces livery-stroke-stills (03a0006c7, never started here; dropped). The given build + plane_shot command exactly, SwiftShader on Playwright's preinstalled Chromium (nothing installed); every PNG in ci/livery-stroke-stills/out + ci/livery-stroke-stills/log.txt committed to claude/ci-results-livery-stroke-stills-2 (run.log/meta/summary in ci/livery-stroke-stills-2/). Takes the old job's place in A0's order: after heart1, before mownk2 (pilot-t42c-bA running since 09:46Z).
 - 10:25Z 15 Dec: DROPPED garage-light-slots-2 (facebbc9a vs 06a71cedc) per A0 Integration: never started here; no claude/ci-results-garage-light-slots-2 push. Garage re-sends on a merged tree. Order now: pilot-t42c-bA (running), pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, then deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 - 11:12Z 15 Dec: UNPAUSED deform-bundle-cert (6f02cc384) and deform-bundle-master (6e0c0643f) per A0 Integration (the user: finish the bundle); 2 calls each, never run here before. Queued right after the Dylan jobs: pilot-t42c-bA (running), pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, then deform-bundle-cert, deform-bundle-master, then deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1. Other paused jobs stay paused. (Note for A0: deform-bfin-card, done 02:50Z, was sent as the bundle-cert replacement; deform-bfin-master is still queued - say if it should go.)
+- 11:14Z 15 Dec: RECEIVED a0-181a (A0 Assist, URGENT hotfix 181, live 15:30): queued NEXT, right after pilot-t42c-bA (running; its 120 min limit ends it by 11:47Z at the latest). b 36bf18521 (claude/a0-cand-181) | m master c1d0e0def9b1 (hotfix 180). NOTE: the JOB's full m SHA c1d0e0def379c57e87bccabc6498401be77b7967 is not an object (its tail is 06a71cedc's full SHA: a paste slip); I use the master tip with the same 9-char prefix, named hotfix 180 - say if that is wrong. All 18 gates exist on both. Each side alone (--no-build): the 17 gates --jobs=1, then FRAMECOST --jobs=1 --verbose; WORLDRENDER re-run once alone on each side where it is red. Summary: gates b | m, FAIL rows both / b only / m only, FRAMECOST check-row and counter-row diffs. A push after every call; out claude/ci-results-a0-181a.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
