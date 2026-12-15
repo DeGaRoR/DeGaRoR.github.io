@@ -25,3 +25,4 @@ GATE RWYTREES: PASS
 GATE RWYTREES: PASS
 ##### shard 3/4 exit 0 (07:02:43)
 GATE RWYTREES: PASS
+##### PART 3 (master c1d0e0def): node flyDiy/tools/run_gates.js --jobs=2 --only=FRAMECOST,GFX (07:19:48)
