@@ -1,10 +1,11 @@
-# WORKER-2 status, 2026-12-15 18:55Z
+# WORKER-2 status, 2026-12-15 18:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **a0-183e**, started 18:55Z
 - **a0-184f 18:44:46**, started Z
+- **a0-183m**, started 18:57Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -249,6 +250,10 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - FRAMECOST: b ee6411254 FAIL (16) | m 2d66eb3ff FAIL (16). FAIL rows by name: both 16 / b only 0 / m only 0 (all boot/garage firstFrame / landing / restore rows on cub and cessna). Side times 300 s / ~330 s, 0 memory kills.
 - The full row diff (non-FAIL rows) is in summary.txt; b has 344 rows vs m 339 (e.g. stand/ and taxi/ gl.uniform3fv = 2 on b, no row on m).
 - a0-183e (step 3 only) started 18:55:47.
+## 18:58Z a0-183m (A0 Assist) STARTED ahead of a0-183e
+- a0-183e step 3 had started 18:55:47; it was stopped at 18:57:52 (about 2 min in) so a0-183m could go first, as A0 Assist asked; it re-runs right after a0-183m (the stopped log is kept in first_attempt/).
+- a0-183m: ref a7ac8b81e (claude/a0-cand-183n), no build, alone, no time limit: _openorder_check.js --rows 12,114,41,118,23,121,1,119,2,117. Every PASS / FAIL row in full, tagged OFFICIAL (12, 41, 23, 1, 2: these count) or BOAT LAB (114-122: listed only). If one of the five official planes is red, the same with --rows 12,41,23,1,2 on master 2d66eb3ff (ci/a0-183m-m/). Out claude/ci-results-a0-183m.
+- Queue: a0-183m (running) > a0-183e (step 3) > planes-sheets-1 > reds-n182-6..9 > pl-fcbis-5 > deform pair > tcap3.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -266,6 +271,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-183e 18:57:52 |  | stopped |  |
 | a0-184f | 18:55 | end |  |
 | a0-183d-r | 18:44 | end | GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
 | a0-183d | 18:15 | end | DERIVED NO VERDICT  no GATE line (0 of 1 shard verdicts); OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
