@@ -132,9 +132,9 @@ const groupItems = g => g.rows
 const GROUP = ['2b · cowl', [
   ['cowlOn',  'cowl',            0, 1, 1],
   ['fitNose', 'fit to the nose', 0, 2, 1,
-   ['free — nothing from the fuselage',
-    'fitted — size and section follow the fuselage',
-    'sealed — size follows, the section is yours'],
+   // (short enough for the panel's box, A0 15 Dec: 'free - nothing from the fus...' was cut off there. Free = nothing from
+   // the fuselage; fitted = size and section follow it; the third = the size follows, the section is yours)
+   ['free, its own shape', 'fitted to the fuselage', 'fitted size, own section'],
    { when: P => +P.cowlOn }],
   // (FIREWALL RULE: only off the body - a pylon, a nacelle - where the face is the engine's own plate)
   ['cowlGap', 'fore / aft (stand-off from the face)', -0.05, 0.15, 0.002,

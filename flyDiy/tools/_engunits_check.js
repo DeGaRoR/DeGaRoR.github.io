@@ -18,9 +18,9 @@
 //   4 NEVER WRITTEN: no code writes a cage's engUnits (a static scan), and no card's spec carries one
 //   5 THE OFFICIAL CARDS, A/B (the user's condition, ~1-3 min): every official plane (builds/lists/official_planes.json)
 //     and a set of engine layouts on the Cessna floats (every engMount and its variants) through THE GAME'S LOAD CHAIN
-//     (_load_build.js) with this tree's layers, against the same with E0's three layers (_cage_cowl.js, _cage_eng.js,
-//     _cage_parts.js) read at the BASE (master before E0, c1d0e0def; --base= to move it, with a written reason, when
-//     a later change to those three files lands): the spec the game flies is byte-identical, every card. The errors
+//     (_load_build.js) with this tree's layers, against the same with the layers the units changed (_cage_cowl.js,
+//     _cage_eng.js, _cage_parts.js, and since E1 _cage_gen.js and _cowl_gen.js) read at the BASE (master before E0,
+//     c1d0e0def; --base= to move it, with a written reason, when a later change to those files lands): the spec the game flies is byte-identical, every card. The errors
 //     may differ only by the two reasons E0 fixed. --no-ab skips it (a dev loop; the battery never passes it).
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
@@ -28,7 +28,9 @@ const { execFileSync } = require('child_process');
 const T = __dirname, ROOT = path.join(T, '..'), REPO = path.join(ROOT, '..');
 const VERBOSE = process.argv.includes('--verbose'), NO_AB = process.argv.includes('--no-ab');
 const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0def').slice(7);
-const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_cage_parts.js'];
+// (E1 added the last two: it changed the sheet's spec door and the cowl's generator as well. The join and the core are not
+// read through the override: their A/B is two whole trees, ENGUNITS E1 in HANDOVER.md)
+const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_cage_parts.js', '_cage_gen.js', '_cowl_gen.js'];
 // --worker: one card through the load chain (stdin {raw|file, ov}), its spec hash and errors on stdout - the A/B's pool
 if (process.argv.includes('--worker')) {
   const job = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -194,7 +196,7 @@ else {
     sp.cage = Object.assign({}, sp.cage, cage);
     return j;
   })() }));
-  // the base copies of E0's three layers
+  // the base copies of the layers the units changed
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'engunits_base_'));
   let baseOk = true;
   for (const f of E0_LAYERS) {
