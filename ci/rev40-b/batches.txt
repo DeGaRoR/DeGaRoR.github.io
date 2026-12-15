@@ -1,2 +1,3 @@
 a|node tools/run_gates.js --only=PREMRASTER,PREMCOOK,PREMISES,MAPBAKE,CITYCOOK,TOWNKIT,NAMES,GARAGEVIEW,AFB0220,COMMITHYGIENE --no-build --verbose --jobs=1|1
 b|node tools/run_gates.js --only=CONTRACTS,SCENERYED,STORAGE,GAMEPREM,STAGES,WORLD,SITE,STAND,FLEET --no-build --verbose --jobs=1|1
+c|node tools/run_gates.js --only=RWYLIGHTS,RWYKIT,GRASSSIDES,STRIPSURF,STRIPGROUND,STRIPINC,STRIPWORKER,PAVEMENT --no-build --verbose --jobs=1|0
