@@ -1,0 +1,41 @@
+job boatlab-gates-1 @ f2a746a9d65b1bb9fd7ab2f65d63ccc66c1bed14 — DONE
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== b ====
+BOATLAB        NO VERDICT   ((exit code 0))
+COMMITHYGIENE  PASS
+PARTS          FAIL   ((exit code 1))
+BUILT          PASS
+
+counts: PASS 2, FAIL 1, NO VERDICT 1, SKIP 0, total 4
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+
+==== m ====
+PARTS          FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+
+==== notes ====
+BOATLAB = NO VERDICT: the gate ended with 'GATE BOATLAB PASS (78 ok, 0 failed)' and exit 0, but that line lacks the colon of the contract form 'GATE BOATLAB: PASS', so run_gates counts it FAIL ('BOATLAB   FAIL   255.2 s') and printed its whole output. By the rules here: no 'GATE BOATLAB: PASS/FAIL' line = NO VERDICT. All its rows are ok (78 ok, 0 failed).
+COMMITHYGIENE ran against origin/master = c1d0e0def (fetched before the run).
+The runner's own output went to b.log / m.log (run_batch capture = the '> b.log 2>&1' of the job).
+
+compare.txt — boatlab-gates-1: PARTS FAIL rows, b = f2a746a9d vs m = c1d0e0def
+
+PARTS FAIL rows on b only: none
+PARTS FAIL rows on m only: none
+PARTS FAIL rows on both (identical text, word for word):
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+
+The count row reads '1672 vs 1695' on BOTH sides. All other PARTS lines are identical too (diff of the two sections: only a blank line).
