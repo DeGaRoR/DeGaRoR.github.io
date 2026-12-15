@@ -250,7 +250,8 @@ async function stonesSide(batch, query, perturb) {
   parts.forEach((P, i) => P.parts.forEach((q, j) => geoLab.set(q.geo, P.key + '#' + j)));
   const maps = []; for (const P of parts) for (const q of P.parts) if (q.mat.map && !maps.includes(q.mat.map)) maps.push(q.mat.map);   // the pack's maps, in the pack's order
   // STRIP-STONES (15 Dec 2026): one material binds the pack's pictures (userData.rockMaps) and a stone's is the one its geometry's aRockM
-  // numbers - on every vertex the same; so a stone's picture is read there, and a draw holds the states of all the pictures it binds
+  // numbers - on every vertex the same (agreed by A0, 15 Dec: the stricter reading - the material alone no longer says which rock's picture a
+  // stone wears, and a stone pointing at another rock's picture must still go red: SELF-TEST 3); so a stone's picture is read there, and a draw holds the states of all the pictures it binds
   const picOf = (m, geo) => { const R = m.userData && m.userData.rockMaps; if (!R) return m.map; const a = geo.attributes.aRockM; if (!a) return null;
     const k = a.getX(0); for (let i = 1; i < a.count; i++) if (a.getX(i) !== k) return null; return R[k] || null; };
   const matVal = (m, map) => [m.type, map ? 'map' + maps.indexOf(map) : '-', m.roughness, m.metalness, m.color.getHexString(), m.side, m.transparent].join('/');
