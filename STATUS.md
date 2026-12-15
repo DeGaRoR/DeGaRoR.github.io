@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T23:43:48Z)
+# WORKER-3 status (2026-12-15T23:44:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -636,6 +636,7 @@ QUEUE PLACES (WORKER-3, 23:38Z): running tcap4 / 1 reds-small-2 / 2 garage-engn-
 [23:42Z] * A0 Assist: JOB a0-185b received: 6fc66c872 and master 5bd83b5d7 (hotfix 184) found; all 10 ids exist on both. Queued right after tcap4 (running since 23:38Z), ahead of reds-small-2 and the reds-n182 set. Plan: build.js on 6fc66c872 by the runner (uncommitted); 1 the 8 gates --no-build --jobs=2 --verbose, push; 2 WS087 then SKIP-AMPHIB, each alone (--jobs=1 --verbose), a push after each; 3 each red gate alone on 5bd83b5d7 except SIMWORKER-PLACE, -EDGES and -PAGE; every FAIL row word for word (and each red section whole), no GATE line = NO VERDICT. out=claude/ci-results-a0-185b
 QUEUE PLACES (WORKER-3, 23:42Z): running tcap4 / 1 a0-185b / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-n182-1 / 5 reds-n182-2 / 6 reds-n182-3 / 7 reds-n182-4 / 8 reds-n182-5 / 9 reds-n182-10 / 10 reds-32-hw / 11 reds-29c-taxiclear / 12 reds-n182-11 / 13 pilot-l1w-g-m
 [23:43Z] * A0 Assist: a0-185b updated before it started: side b is now d59bd52bf (claude/a0-cand-185src, with map reds' air fix); all 15 ids exist on it and on 5bd83b5d7. Step 1 = SIMWORKER, SIMWORKER-START, SIMWORKER-FLOAT, SPAWNSEAT, HONESTY, SIMWORKER-PLACE, SIMWORKER-EDGES, SIMWORKER-PAGE, CLIMATE, DAY, ATMOS, BUILD, JOIN (--jobs=2 --verbose); step 2 WS087 then SKIP-AMPHIB alone; step 3 each red gate alone on 5bd83b5d7, with SIMWORKER-PLACE/-PAGE run there only if red and SIMWORKER-EDGES only if it shows more than 4 FAIL rows. The summary carries the build id and the sha256 of the built flyDiy/tools/flight_core.js (the file itself is not pushed). Still right after tcap4.
+[23:44Z] * World: tcap4 step 1 pushed (a6b2ae9f2, build.js first, not pushed; --jobs=1, exit 1, 4 min 21 s): PASS GFX, TREES, WORLDRENDER, FADES, SWAY, COVERBOOT, BUILT, COMMITHYGIENE; GATE UISMOKE: FAIL with no FAIL row: its section stops after the MAP line (the known master shape). Step 2 FRAMECOST on a6b2ae9f2 then a0c0713c1 running; step 3 runs UISMOKE alone on a0c0713c1.
 
 ## Running now
 tcap4
