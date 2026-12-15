@@ -1,0 +1,12 @@
+a0-181b: ARCHETYPES on side b 36bf18521, --jobs=2 (4 shards), per shard: its GATE line and its FAIL rows in full (from b2_archetypes.log)
+--- shard 0/4 (1335.0 s) ---
+GATE ARCHETYPES: PASS
+--- shard 1/4 (1538.1 s) ---
+GATE ARCHETYPES: PASS
+--- shard 2/4 (1785.4 s) ---
+GATE ARCHETYPES: FAIL (3)
+(exit code 1)
+--- shard 3/4 (1679.3 s) ---
+GATE ARCHETYPES: FAIL (1)
+(exit code 1)
+ARCHETYPES FAIL  1785.4 s  [4 shards]

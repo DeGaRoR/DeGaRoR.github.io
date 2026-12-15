@@ -361,3 +361,17 @@ GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FI
   ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
   ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
 GATE CONTACT: FAIL
+
+== ARCHETYPES per shard (side b): see archetypes_shards.txt
+a0-181b: ARCHETYPES on side b 36bf18521, --jobs=2 (4 shards), per shard: its GATE line and its FAIL rows in full (from b2_archetypes.log)
+--- shard 0/4 (1335.0 s) ---
+GATE ARCHETYPES: PASS
+--- shard 1/4 (1538.1 s) ---
+GATE ARCHETYPES: PASS
+--- shard 2/4 (1785.4 s) ---
+GATE ARCHETYPES: FAIL (3)
+(exit code 1)
+--- shard 3/4 (1679.3 s) ---
+GATE ARCHETYPES: FAIL (1)
+(exit code 1)
+ARCHETYPES FAIL  1785.4 s  [4 shards]
