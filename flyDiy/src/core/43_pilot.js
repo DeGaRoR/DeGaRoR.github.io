@@ -1037,6 +1037,10 @@ function makePilot(sim, def, world, opts) {
   // water over its terrain). Every other build - a fixed gear, a land retract - is untouched (AMPHG false)
   const AMPHG = GEAR && !!(def.parts && def.parts.amph);
   const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);   // SKIS-PC6: a hydraulic wheel-ski
+  // WS-247 REOPENED (the user 15 Dec: "the skis were also never retracting or extending"): the selector last WRITTEN by this
+  // pilot - it writes ctl.ski only when its own choice changes (or nobody has chosen: a reset left null), so the player's
+  // press under the autopilot (app.js skiKeyUnderAP, the key and the cockpit's selector) holds until the pilot's next decision
+  let skiSet;
   // GEAR-LEVER: an amphibian on FLOATS (the take-off from the water waits for the wheels up; the hull amphibian keeps its
   // validated run)
   const AMPHF_TO = AMPHG && !!(def.spec && def.spec.gear && def.spec.gear.type === 'floats');
@@ -4028,7 +4032,9 @@ function makePilot(sim, def, world, opts) {
       else if (ph === 'GLIDE' && agl < 150) want = skiOn(cg[0], cg[2]);
       else if (to && Number.isFinite(to.x) && (ph === 'DOWNWIND' || ph === 'BASE' || ph === 'FINAL' || ph === 'CROSSWIND' ||
                ph === 'FLARE' || (ph === 'INBOUND' && Math.hypot(to.x - cg[0], to.z - cg[2]) < 6000))) want = skiOn(to.x, to.z);
-      sim.ctl.ski = want;
+      // (WS-247: it wrote want EVERY step, the nulls too - the player's press lasted one step under the autopilot, the
+      // player's mode by default; the gear writes only a choice. An autopilot-only flight writes the same values as before)
+      if (want !== skiSet || (sim.ctl.ski == null && want != null)) { sim.ctl.ski = want; skiSet = want; }
     }
     // RETRACT-1: THE GEAR, by the phase (RETRACT-STUDY §3.6). UP after a positive climb (15 m over the field, climbing at
     // 1 m/s) in the climb-out and the go-around, and anywhere en route; DOWN for the circuit (downwind, base, final), on an

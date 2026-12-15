@@ -12,16 +12,23 @@
 // the hand taken (FLIGHT_PROBE.setManual), each mode in its own process:
 //   SIMW     dev.html?simw=1, sim_host.js in a real thread (the default)
 //   INLINE   dev.html?simw=0
-// Asserted, in both:
+//   SIMW+AP  dev.html?simw=1 with the AUTOPILOT flying (WS-247 reopened, the user 15 Dec: "the skis were also never retracting
+//            or extending"; the player's mode by default, pilot.manual false): the press reaches ctl.ski through app.js
+//            skiKeyUnderAP, and 43_pilot.js wrote ctl.ski EVERY step (the nulls too) - the press lasted one step. The pilot
+//            now writes only a change of its own choice
+// Asserted, in all three:
 //   1 THE BUILD: the flight's def carries parts.ski kind 'retract' with its travel time, and the aeroplane's ctl the
 //     'ski' key; the skis stand where the surface puts them (up on HOME's hard ground: out.ski 0)
 //   2 THE KEY (the binding's default, Digit0, a keydown/keyup on the window as a keyboard sends it): down - out.ski
 //     reaches 1 within its travel time and a margin; pressed again: up - back to 0
 //   3 THE SELECTOR (the cockpit's click: cockpit.js's own `INP.fire('ski')`): down, then up, the same
 //   4 no page error, no worker error
+//   5 THE DRAWN SKI (WS-247 reopened): after each press the two main skis' drawn place (the matrix three draws, app.js
+//     model.skiRigs) has moved by the solver's travel (out.skiDy, within 3 cm: the spring's own settling), down then up,
+//     more than 5 cm - not only out.ski
 //   node tools/_skisel_check.js               -> "GATE SKISEL: PASS|FAIL"
 //   node tools/_skisel_check.js --selftest    -> the worker run with the skis' selector stripped off the hand: must FAIL
-// ~6-10 min (two page processes, ~3.5 GB each).
+// ~9-15 min (three page processes, ~3.5 GB each).
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -48,7 +55,7 @@ async function child() {
     const f = c => { const k = c && c.cmd === 'hand' ? 'ctl' : c && c.cmd === 'ctl' ? 'set' : null; if (k && c[k] && 'ski' in c[k]) { const x = Object.assign({}, c); x[k] = Object.assign({}, c[k]); delete x[k].ski; return x; } return c; };
     if (!m) return m; if (m.cmd === 'batch') return Object.assign({}, m, { list: (m.list || []).map(f) }); return f(m);
   };
-  const P = await openPage({ quiet: true, storage, query: mode === 'simw' ? 'simw=1' : 'simw=0', workers: /sim_host\.js/,
+  const P = await openPage({ quiet: true, storage, query: mode === 'inline' ? 'simw=0' : 'simw=1', workers: /sim_host\.js/,
                              workerPostFilter: fault === 'noski' ? (w, m) => noSki(m) : null });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
@@ -60,12 +67,20 @@ async function child() {
   W.TEST_FLIGHT.rate(2);
   const until = async (cond, maxFrames) => { for (let i = 0; i < maxFrames && !cond(); i++) await P.frames(1); return cond(); };
   const SW = W.FLYDIY_SIMW || null;
-  if (mode === 'simw') await until(() => !!(SW && SW.state().flight && SW.state().flight.live), 3000);
-  FP.setManual(true, 'gate');
+  if (mode !== 'inline') await until(() => !!(SW && SW.state().flight && SW.state().flight.live), 3000);
+  // (AP: the autopilot keeps the stick - the player's mode by default, the user's log of 15 Dec: pilot.manual false; the
+  // key and the selector reach the skis through app.js skiKeyUnderAP, and the pilot must not take them back each step)
+  if (mode === 'ap') FP.setManual(false); else FP.setManual(true, 'gate');
   await P.frames(30);
   const def = FP.def(), sim = FP.sim(), pk = def && def.parts && def.parts.ski;
   const pos = () => { const o = FP.sim().out; return o && typeof o.ski === 'number' ? o.ski : null; };
-  R.build = { kind: pk ? pk.kind : null, time: pk ? pk.time : null, ctlHasSki: !!(sim.ctl && 'ski' in sim.ctl), pos0: pos(), simw: !!(SW && SW.live && SW.live()) };
+  // 5 THE DRAWN SKI (WS-247 reopened, the user 15 Dec: 'the skis were also never retracting or extending'): each ski rig's
+  // place as poseModel left it - its position's y, its matrix's y (what three draws: poseRigid) - and the solver's skiDy
+  const drawn = () => { const m = FP.model(), o = FP.sim().out || {}; const rigs = (m && m.skiRigs) || [];
+    return { n: rigs.length, units: rigs.map(r => r.unit), y: rigs.map(r => r.obj.position ? +r.obj.position.y.toFixed(4) : null),
+             my: rigs.map(r => r.obj.matrix ? +r.obj.matrix.elements[13].toFixed(4) : null), dy: rigs.map(r => r.dy != null ? +(+r.dy).toFixed(4) : null),
+             skiDy: o.skiDy ? o.skiDy.map(v => +(+v).toFixed(4)) : null, auto: rigs.map(r => r.obj.matrixAutoUpdate), vis: rigs.map(r => r.obj.visible) }; };
+  R.build = { manual: typeof FP.manual === 'function' ? FP.manual() : null, kind: pk ? pk.kind : null, time: pk ? pk.time : null, ctlHasSki: !!(sim.ctl && 'ski' in sim.ctl), pos0: pos(), simw: !!(SW && SW.live && SW.live()) };
   const travelFrames = Math.ceil(((pk && pk.time) || 15) * 60 / 2) + 600;   // the travel time at 2 steps a frame, and 10 s more
   const key = async () => {
     const ev = (type) => ({ type, code: 'Digit0', key: '0', repeat: false, isComposing: false, target: null, preventDefault() {}, stopPropagation() {} });
@@ -74,10 +89,11 @@ async function child() {
   const button = async () => { W.FLYDIY_INPUT.fire('ski'); await P.frames(2); };   // cockpit.js 667: the selector's click
   for (const [how, act] of [['key', key], ['selector', button]]) {
     for (const want of [1, 0]) {
-      const from = pos();
+      const from = pos(), d0 = drawn();
       await act();
       const ok = await until(() => { const p = pos(); return p != null && Math.abs(p - want) < 0.02; }, travelFrames);
-      R.steps.push({ how, want, from, to: pos(), ok, hand: W.FLYDIY_INPUT.ski() });
+      await P.frames(4);
+      R.steps.push({ how, want, from, to: pos(), ok, hand: W.FLYDIY_INPUT.ski(), d0, d1: drawn() });
     }
   }
   R.workers = P.workers ? P.workers() : null;
@@ -103,10 +119,19 @@ function judge(R, label, F, lines) {
   const B = R.build;
   ok(B.kind === 'retract' && B.time > 0 && B.ctlHasSki, '1 the garage\'s wheel-skis reach the flight (parts.ski retract, ctl.ski)', JSON.stringify(B));
   ok(B.pos0 === 0, '1 they stand up on HOME\'s hard ground (the surface\'s rule)', 'out.ski ' + B.pos0);
-  if (label === 'SIMW') ok(B.simw, '1 the flight runs in the physics worker');
+  if (label !== 'INLINE' && !/stripped/.test(label)) ok(B.simw, '1 the flight runs in the physics worker');
   for (const s of R.steps) ok(s.ok, (s.how === 'key' ? '2 the key (Digit0)' : '3 the cockpit\'s selector') + ' ' + (s.want ? 'DOWN' : 'UP'),
                               'out.ski ' + s.from + ' -> ' + s.to + ' (the hand ' + s.hand + ')');
   ok(R.steps.length === 4, '2-3 four presses made');
+  // 5 THE DRAWN SKI MOVES (WS-247 reopened): the two main skis' drawn place (the matrix three draws) moves by the solver's
+  // travel, down then up - not only out.ski. The drawn place is in the airframe's frame: it carries the axle node's own
+  // travel too (the spring settling as the aeroplane comes onto its skis: 8 mm at a stand, ~2 cm taxiing under the
+  // autopilot, measured) - SUSP is that share; a ski that never moves (0) or moves the wrong way fails it
+  const SUSP = 0.03;
+  for (const s of R.steps) { const a = s.d0, b = s.d1, mi = a && a.units ? a.units.map((u, i) => u !== 'T' ? i : -1).filter(i => i >= 0) : [];
+    const moved = mi.map(i => b.my[i] - a.my[i]), solv = mi.map(i => -((b.skiDy || [])[i] - (a.skiDy || [])[i]));
+    const good = mi.length === 2 && moved.every((d, k) => Math.abs(d) > 0.05 && Math.abs(d - solv[k]) < SUSP && Math.sign(d) === (s.want ? -1 : 1));
+    ok(good, '5 the drawn main skis move ' + (s.want ? 'DOWN' : 'UP') + ' by the travel (' + s.how + ')', 'drawn ' + JSON.stringify(moved.map(v => +v.toFixed(3))) + ' solver ' + JSON.stringify(solv.map(v => +v.toFixed(3)))); }
   ok(!R.errors.length && !(R.simwErrors && R.simwErrors.length), '4 no page error, no worker error', R.errors.concat(R.simwErrors || []).slice(0, 3).join(' | '));
 }
 
@@ -122,6 +147,7 @@ else {
   }
   judge(runChild('simw'), 'SIMW', F, lines);
   judge(runChild('inline'), 'INLINE', F, lines);
+  judge(runChild('ap'), 'SIMW+AP', F, lines);
   if (SHOW || F.length) console.log(lines.join('\n'));
   console.log('GATE SKISEL: ' + (F.length ? 'FAIL (' + F.length + ')' : 'PASS'));
   process.exit(F.length ? 1 : 0);

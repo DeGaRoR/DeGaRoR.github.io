@@ -58,6 +58,8 @@ const GATES = [
   { id: 'PLOTQUERY', file: '_plotquery_check.js', tier: 'core' },
   { id: 'PATCHBOUNDS', file: '_patchbounds_check.js', tier: 'core' },
   { id: 'PACECADENCE', file: '_pacecadence_check.js', tier: 'core' },
+  // STEADY-20 (the user 14 Dec): the even 20 under the 30 cap when most frames miss 33 ms - app.js PACE in a vm on a modelled 60 Hz screen
+  { id: 'STEADY20', file: '_steady20_check.js', tier: 'core' },
   { id: 'SCENERYLIGHTS', file: '_scenerylights_check.js', tier: 'core' },
   // THE ATMOSPHERE (G72). Pure model, under a second: the ISA tables, the
   // exact sea-level identity every other gate's anchors depend on, and the
@@ -224,6 +226,10 @@ const GATES = [
   // engine off: it rolls downhill at g (sin - Crr cos), pushed uphill it slows at g (sin + Crr cos) and rolls back,
   // parked under Crr (3 %) it holds, braked on 9 % it holds, across 9 % its side grip holds (~1 min)
   { id: 'SLOPE', file: '_slope_check.js', tier: 'core', wall: 60 },
+  // SPAWN-SEAT (14 Dec, the user's 1660 log: a Cub started at w6 stood 2.07 m up through the load and fell 1.3 m at the
+  // reveal): every land start in applyRoute is seated (seatOnGround); the cub and the c172 at w6 (no stand), w3 (sloped)
+  // and w15 stand 0-2 cm over their ground, on the strip's heading, and do not move in the first second (~30 s)
+  { id: 'SPAWNSEAT', file: '_spawnseat_check.js', tier: 'core', wall: 90 },
   // G3800 TAILWHEELS: the tail contact's four laws (the steerable Scott kind's pivot and re-lock, a brake-free 180 deg,
   // no breakout on the autopilot's runway; the lockable DC-3 locked straight and pivoting unlocked; the skid's stop; the
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'
