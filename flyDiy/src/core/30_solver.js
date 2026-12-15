@@ -2296,7 +2296,7 @@ function makeSim(def, world) {
   // cranking timer. `setEngine` below is the ONE writer; the pilots write the
   // same thing the cockpit key writes.
   const eng = [];
-  for (let i = 0; i < nE0; i++) eng.push({ running: true, key: 'both', crank: 0, seized: false, drown: false });   // seized: a prop strike (G1470); drown: the disc in the water (G2105)
+  for (let i = 0; i < nE0; i++) eng.push({ running: !NO_PROP, key: NO_PROP ? 'off' : 'both', crank: 0, seized: false, drown: false });   // seized: a prop strike (G1470); drown: the disc in the water (G2105)
   // ---- G1826 (DMG-DRIVE, 33_drive.js): THE DRIVETRAIN'S STATE per engine, with the damage layer on (null off: nothing
   // of it runs - the thrust's factor below stays 1, and x 1 is exact). sim.damage().drive[k] (the fields: 33_drive.js
   // genDriveState; HANDOVER G1826 names them for D4b, D5 and the sound)
@@ -2697,7 +2697,7 @@ function makeSim(def, world) {
   out.nz = 1; out.nzMax = 1; out.nzMin = 1; out.r = 0; out.beta = 0;
   out.pitch = 0; out.roll = 0; out.hdg = 0; out.rpm = []; out.rpmEng = [];
   function resetPanel() {
-    for (const e of eng) { e.running = true; e.key = 'both'; e.crank = 0; e.seized = false; e.drown = false; }
+    for (const e of eng) { e.running = !NO_PROP; e.key = NO_PROP ? 'off' : 'both'; e.crank = 0; e.seized = false; e.drown = false; }   // (a sailplane's entry is no engine: off)
     if (DRV) driveReset();          // G1826
     fuel.frac = 1; fuel.kg = fuel.kg0; fuel.litres = fuel.litres0; fuel.soc = 1;
     fuel.burnKgH = 0; fuel.drawKW = 0;
@@ -2714,7 +2714,7 @@ function makeSim(def, world) {
   // true` is a hand-prop; both need a live magneto position and fuel. A key
   // turned to 'off' stops the engine. Nothing here touches the throttle.
   function setEngine(i, patch) {
-    const e = eng[i]; if (!e || !patch) return;
+    const e = eng[i]; if (!e || !patch || NO_PROP) return;
     if (patch.key !== undefined) {
       e.key = ['off', 'l', 'r', 'both', 'start'].includes(patch.key) ? patch.key : 'both';
       if (e.key === 'off') { e.running = false; e.crank = 0; }
