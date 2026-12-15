@@ -3622,3 +3622,747 @@ total           1757.3 s
 wall            1541.4 s  (jobs 2)
 
 BATTERY: PASS
+=== CMD exit=0 2026-12-15T01:53:04Z
+=== CMD 2026-12-15T01:53:04Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CERTGATES,DMGDAMP,TIPROW,TAILCAP,DMGSCAR,DMGFABRIC,DMGSETTLE,POD,TREECRASH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
+[run_gates] 0/11 jobs done · running DMGSCAR 30 s
+[run_gates] 0/11 jobs done · running DMGSCAR 60 s
+[run_gates] 0/11 jobs done · running DMGSCAR 90 s
+[run_gates] 0/11 jobs done · running DMGSCAR 120 s
+[run_gates] 0/11 jobs done · running DMGSCAR 150 s
+[run_gates] 0/11 jobs done · running DMGSCAR 180 s
+[run_gates] 0/11 jobs done · running DMGSCAR 210 s
+[run_gates] 0/11 jobs done · running DMGSCAR 240 s
+[run_gates] 0/11 jobs done · running DMGSCAR 270 s
+[run_gates] 0/11 jobs done · running DMGSCAR 300 s
+[run_gates] 0/11 jobs done · running DMGSCAR 330 s
+[run_gates] 0/11 jobs done · running DMGSCAR 360 s
+[run_gates] 0/11 jobs done · running DMGSCAR 390 s
+[run_gates] 0/11 jobs done · running DMGSCAR 420 s
+[run_gates] 0/11 jobs done · running DMGSCAR 450 s
+[run_gates] 0/11 jobs done · running DMGSCAR 480 s
+[run_gates] 0/11 jobs done · running DMGSCAR 510 s
+[run_gates] 0/11 jobs done · running DMGSCAR 541 s
+[run_gates] 0/11 jobs done · running DMGSCAR 571 s
+[run_gates] 0/11 jobs done · running DMGSCAR 601 s
+[run_gates] 0/11 jobs done · running DMGSCAR 631 s
+[run_gates] 0/11 jobs done · running DMGSCAR 661 s
+[run_gates] 0/11 jobs done · running DMGSCAR 691 s
+[run_gates] 0/11 jobs done · running DMGSCAR 721 s
+[run_gates] 0/11 jobs done · running DMGSCAR 751 s
+[run_gates] 0/11 jobs done · running DMGSCAR 781 s
+[run_gates] 0/11 jobs done · running DMGSCAR 811 s
+[run_gates] 0/11 jobs done · running DMGSCAR 841 s
+[run_gates] 0/11 jobs done · running DMGSCAR 871 s
+[run_gates] 0/11 jobs done · running DMGSCAR 901 s
+[run_gates] 0/11 jobs done · running DMGSCAR 931 s
+[run_gates] 0/11 jobs done · running DMGSCAR 961 s
+[run_gates] 1/11 jobs done · running TAILCAP 19 s, DMGDAMP 19 s
+[run_gates] 1/11 jobs done · running TAILCAP 49 s, DMGDAMP 49 s
+[run_gates] 1/11 jobs done · running TAILCAP 79 s, DMGDAMP 79 s
+[run_gates] 1/11 jobs done · running TAILCAP 109 s, DMGDAMP 109 s
+[run_gates] 1/11 jobs done · running TAILCAP 139 s, DMGDAMP 139 s
+[run_gates] 1/11 jobs done · running TAILCAP 169 s, DMGDAMP 169 s
+[run_gates] 1/11 jobs done · running TAILCAP 199 s, DMGDAMP 199 s
+[run_gates] 1/11 jobs done · running TAILCAP 229 s, DMGDAMP 229 s
+[run_gates] 1/11 jobs done · running TAILCAP 259 s, DMGDAMP 259 s
+[run_gates] 2/11 jobs done · running TAILCAP 289 s, POD 24 s
+[run_gates] 3/11 jobs done · running POD 54 s, CERTGATES 26 s
+[run_gates] 5/11 jobs done · running POD 84 s
+[run_gates] 5/11 jobs done · running POD 114 s
+[run_gates] 5/11 jobs done · running POD 144 s
+[run_gates] 5/11 jobs done · running POD 174 s
+[run_gates] 6/11 jobs done · running DMGFABRIC 15 s
+[run_gates] 6/11 jobs done · running DMGFABRIC 45 s
+[run_gates] 6/11 jobs done · running DMGFABRIC 75 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 1 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 31 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 61 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 91 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 121 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 151 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 181 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 211 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 241 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 271 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 301 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 331 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 361 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 391 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 421 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 451 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 481 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 511 s
+[run_gates] 7/11 jobs done · running TREECRASH/0 541 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 3 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 33 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 63 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 93 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 123 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 153 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 183 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 213 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 243 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 273 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 303 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 333 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 363 s
+[run_gates] 8/11 jobs done · running TREECRASH/1 393 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 19 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 49 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 79 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 109 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 139 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 169 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 199 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 229 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 259 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 289 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 319 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 349 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 379 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 409 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 439 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 469 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 499 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 529 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 559 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 589 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 619 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 649 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 679 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 709 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 740 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 770 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 800 s
+[run_gates] 9/11 jobs done · running TREECRASH/2 830 s
+=== TREECRASH ===
+--- shard 0/3 (568.4 s) ---
+(421 s, 6 of 18 build parts of 2 builds [shard 0/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Cub (a 25 s, c 122 s, b 59 s):
+1. the table
+  ok    404 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 42 m/s to the limit (the wing's load 3.87 W; the CG then reading 2.77 g): nothing yields; the worst member 0.82 (fus, tension)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.71 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.93 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.23 (gear, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 17 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.08 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3774 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a fus member broke at 1.32 s), 104 members broken (32 of the wing), 26.6 kJ of plastic work, 22.62 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.37 s), 54 members broken (36 of the wing), 13.8 kJ of plastic work, 16.05 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (dcdc962c20ff / dcdc962c20ff)
+Cessna floats (a 82 s, c 421 s, b 38 s):
+1. the table
+  ok    543 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD, 14 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.47 (wing, tension)
+  ok    a flown pull from 65 m/s to the limit (the wing's load 3.89 W; the CG then reading 2.71 g): nothing yields; the worst member 0.82 (wing, tension)
+  ok    a drop at 2.50 m/s (8.19 ft/s, FAR 23.473): 1.66 g, nothing yields; the worst member 0.34 (wing, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.71 g, nothing yields; the worst member 0.42 (wing, tension)
+  ok    a circuit with the pilot (null, 340 s, 1.25 g at the most): nothing yields; the worst member 0.29 (wing, tension)
+   (a floatplane: the trunk runs are the land builds')
+6. the water - Cub
+  ok    a 5 m/s level pancake: the worst member 2.41 (wing, compression); 21 set {"fus":11,"wing":10}, 0 broken, the slam 523 kPa, 2 hull slice(s) holed, 6.07 g, dented, no crash; the damage follows the beams' own loads
+  ok    a 100 km/h nose-in ditch (4 m/s, 10 deg): the worst member 3.21 (gear, tension); 26 set {"fus":7,"wing":19}, 20 broken, the slam 298 kPa, 1 hull slice(s) holed, 8.53 g, CRASHED (a gear member broke); the damage follows the beams' own loads
+  ok    SEVERE: 180 km/h, 10 m/s, 60 deg nose-in: the worst member 7.13 (gear, tension); 95 set {"fus":42,"wing":40,"tail":13}, 81 broken, the slam 302 kPa, 3 hull slice(s) holed, 13.51 g, CRASHED (a wing member broke) - must yield, break and crash; the damage follows the beams' own loads
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Cub, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 123 [102-130], pieces 6 [5-6], work 39.0 [24.1-43.8], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  ok    cub/trunk0 against the reference: broken p 0.910, pieces p 0.766, work p 0.585, mountOff p 1.000, cowlOff p 1.000
+  ok    Jodel, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 83 [61-114], pieces 5 [3-8], work 3.7 [2.6-5.7], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  ok    jodel/trunk25 against the reference: broken p 0.497, pieces p 0.802, work p 0.250, mountOff p 1.000, cowlOff p 1.000
+        (the ensembles: 148 s)
+  24/24 checks
+GATE TREECRASH: PASS
+[stderr]
+SHARD 0/3: 8 of 24 heavy jobs
+--- shard 1/3 (404.3 s) ---
+(243 s, 6 of 18 build parts of 2 builds [shard 1/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+Jodel (a 55 s, c 243 s, b 67 s):
+1. the table
+  ok    502 members, every one with a section and a GEN_CRASH material (wood, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 49 m/s to the limit (the wing's load 3.96 W; the CG then reading 2.25 g): nothing yields; the worst member 0.63 (gear, tension)
+  ok    a drop at 2.18 m/s (7.15 ft/s, FAR 23.473): 1.84 g, nothing yields; the worst member 0.64 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.19 g, nothing yields; the worst member 0.84 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.23 g at the most): nothing yields; the worst member 0.17 (gear, tension)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 16 cm, its spinner; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.15 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (3964 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a fus member broke at 1.30 s), 146 members broken (77 of the wing), 18.6 kJ of plastic work, 30.88 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.35 s), 64 members broken (39 of the wing), 3.8 kJ of plastic work, 5.70 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (f7f5e5736aca / f7f5e5736aca)
+twin floatplane (a 48 s, c 228 s, b 44 s):
+1. the table
+  ok    500 members, every one with a section and a GEN_CRASH material (tubeFabric, wood)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.64 (wing, tension)); at 5.7 g HELD, 0 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 0.95 (wing, tension)
+  ok    a flown pull from 43 m/s to the limit (the wing's load 3.84 W; the CG then reading 2.85 g): nothing yields; the worst member 0.70 (tail, compression)
+  ok    a drop at 2.13 m/s (7.00 ft/s, FAR 23.473): 1.67 g, nothing yields; the worst member 0.26 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.86 g, nothing yields; the worst member 0.37 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.44 g at the most): nothing yields; the worst member 0.25 (tail, compression)
+   (a floatplane: the trunk runs are the land builds')
+6. the water - twin floatplane
+  ok    a float nose-in (90 km/h, 5 m/s, 20 deg): the worst member 1.26 (gear, tension); 0 set, 1 broken, 4.96 g, CRASHED (a gear member broke); the damage follows the beams' own loads
+  ok    SEVERE: 150 km/h, 10 m/s, 60 deg nose-in: the worst member 10.69 (fus, compression); 83 set {"fus":29,"wing":30,"tail":23,"gear":1}, 68 broken, 22.94 g, CRASHED (broke up: the fuselage parted (TPB off the core)) - must yield, break and crash; the damage follows the beams' own loads
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Cub, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 54 [51-56], pieces 3 [3-4], work 13.7 [13.5-14.0], mountOff 0/16, cowlOff 0/16 (kJ for the work)
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 53.5 (pooled p10-p90 spread 5.5); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13694.8 (pooled p10-p90 spread 849.7)
+  ok    metal Cessna, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 109 [88-122], pieces 8 [7-10], work 66.9 [44.0-88.8], mountOff 14/16, cowlOff 14/16 (kJ for the work)
+  FAIL  metal/trunk0 against the reference: broken p 0.955, pieces p 0.506, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - work median 36580.55 -> 66945.45 (pooled p10-p90 spread 44806.3)
+        (the ensembles: 162 s)
+  21/23 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 1/3: 8 of 24 heavy jobs
+(exit code 1)
+--- shard 2/3 (848.1 s) ---
+(645 s, 6 of 18 build parts of 2 builds [shard 2/3]; the certificate's limits (DMG-D2a, 66_gen_cert.js))
+metal Cessna (a 64 s, c 283 s, b 77 s):
+1. the table
+  ok    495 members, every one with a section and a GEN_CRASH material (alloy, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  ok    the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 1.00 (wing, tension)); at 5.7 g HELD — over yield, 34 members set (its first set is past the limit, by design), nothing broken; the worst member at 5.7 g 1.48 (wing, tension)
+  ok    a flown pull from 69 m/s to the limit (the wing's load 4.14 W; the CG then reading 1.59 g): nothing yields; the worst member 0.92 (wing, tension)
+  ok    a drop at 2.56 m/s (8.41 ft/s, FAR 23.473): 2.13 g, nothing yields; the worst member 0.70 (gear, compression)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 2.33 g, nothing yields; the worst member 0.85 (gear, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.21 g at the most): nothing yields; the worst member 0.28 (gear, compression)
+3. a taxi into a trunk, a wingtip brush
+  ok    taxied at 3 m/s into a trunk: a dent (the nose crushed 30 cm, its prop; 0 members set, 0 of the nose broken, 0 J), no crash; the prop struck, the engine stopped; back 0.01 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (38098 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (broke up: the fuselage parted (TPB off the core) at 1.22 s), 112 members broken (37 of the wing), 43.8 kJ of plastic work, 29.18 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a gear member broke at 1.22 s), 40 members broken (25 of the wing), 20.2 kJ of plastic work, 8.28 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (a6f6c14e8727 / a6f6c14e8727)
+Super Petrel (a 146 s, c 645 s, b 178 s):
+1. the table
+  ok    845 members, every one with a section and a GEN_CRASH material (carbon, tubeFabric)
+2. nothing yields in what it was built for (the margin: the worst member's peak force over its yield)
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 2 members set (its first set is past the limit, by design), 2 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  ok    a flown pull from 53 m/s to the limit (the wing's load 3.84 W; the CG then reading 3.02 g): nothing yields; the worst member 0.86 (wing, compression)
+  ok    a drop at 2.27 m/s (7.46 ft/s, FAR 23.473): 1.56 g, nothing yields; the worst member 0.19 (wing, tension)
+  ok    a drop at 3.05 m/s (10.00 ft/s, its cap): 1.67 g, nothing yields; the worst member 0.33 (wing, compression)
+  ok    a circuit with the pilot (null, 340 s, 1.20 g at the most): nothing yields; the worst member 0.23 (wing, compression)
+3. a taxi into a trunk, a wingtip brush
+  FAIL  taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.62 m from where it stopped
+  ok    a wingtip into a trunk at walking pace (1.4 m/s): touched (128741 contacts), 0 members set, no crash
+4. a flight into a trunk at 30 m/s
+  ok    the centreline: CRASHED (a gear member broke at 1.28 s), 280 members broken (134 of the wing), 37.9 kJ of plastic work, 15.18 g; finite; the kinetic energy at most 100.0 % of the impact's
+  ok    the wing 2.5 m out: CRASHED (a wing member broke at 1.33 s), 149 members broken (107 of the wing), 3.1 kJ of plastic work, 8.16 g; finite; the kinetic energy at most 100.0 % of the impact's
+5. reset heals
+  ok    after a crash, reset() and the same taxi: the fresh sim's bits (228d496f34a1 / 228d496f34a1)
+7. the 30 m/s crash as an ensemble of 16 (the start nudged by up to 0.001 m; a regression = the distribution moves, Mann-Whitney p < 0.01)
+  ok    Jodel, 30 m/s trunk, the centreline: every member crashed, a wing member broken, finite, the energy bounded - broken 148 [143-155], pieces 8 [8-9], work 16.4 [11.8-19.9], mountOff 16/16, cowlOff 16/16 (kJ for the work)
+  ok    jodel/trunk0 against the reference: broken p 0.806, pieces p 0.485, work p 0.985, mountOff p 1.000, cowlOff p 1.000
+  ok    metal Cessna, 30 m/s trunk, 2.5 m out: every member crashed, a wing member broken, finite, the energy bounded - broken 60 [38-75], pieces 5 [5-7], work 18.9 [10.3-36.0], mountOff 0/16, cowlOff 2/16 (kJ for the work)
+  ok    metal/trunk25 against the reference: broken p 0.462, pieces p 0.298, work p 0.611, mountOff p 1.000, cowlOff p 0.164
+        (the ensembles: 204 s)
+  24/26 checks
+GATE TREECRASH: FAIL
+[stderr]
+SHARD 2/3: 8 of 24 heavy jobs
+(exit code 1)
+[run_gates] 10/11 jobs done · running DMGSETTLE 12 s
+[run_gates] 10/11 jobs done · running DMGSETTLE 42 s
+[run_gates] 10/11 jobs done · running DMGSETTLE 72 s
+=== DMGSETTLE ===
+(101 s; X 1 cm over / 6 under, Y 2 cm over / 25 under, debris 2 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: 80 broken, 2 pieces at 15 s
+    piece CORE (96 nodes, 469.5 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.9 cm (MNTBR) - covering -39.0 cm (firewall), anything drawn -58.4 cm (cdfe3e7:cowl), fastest node 0.275 m/s
+    piece #92 (1 nodes, 7.8 kg; AXLEL): lowest node 0.0 cm (AXLEL) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    cub trunk-0: the crash flown finite
+  ok    cub trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-0: every detached piece's lowest node on the ground ( cm; within +1 / -6)
+  ok    cub trunk-0: every detached piece's covering ON the ground, not over it ( cm; within +2 / -25)
+  ok    cub trunk-0: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 12 broken, 2 pieces at 15 s
+    piece CORE (93 nodes, 456.7 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -3.8 cm (WF) - covering -12.9 cm (c7d8792), anything drawn -12.9 cm (c7d8792:wing), fastest node 0.003 m/s
+    piece #48 (4 nodes, 20.6 kg; WF,WR): lowest node -0.1 cm (WF) - covering -26.5 cm (c8b95a2), anything drawn -26.5 cm (c8b95a2:wing), fastest node 0 m/s
+  ok    cub trunk-2.5: the crash flown finite
+  ok    cub trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-2.5: every detached piece's lowest node on the ground (-0.1 cm; within +1 / -6)
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  ok    cub trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (31 points): 20/20 at rest, 20 held, its lowest drawn point -1.0..0.0 cm, the last asleep at 4.73 s
+  ok    cub wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 4.44 s
+  ok    cub eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    cub cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    cub spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    cub pane: every drop at rest, held, on the ground
+Jodel:
+  a trunk at 30 m/s, the centreline: 32 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.3 cm (TW) - covering 32.0 cm (body), anything drawn 12.0 cm (woodFrame), fastest node 0.144 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.1 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-0: the crash flown finite
+  ok    jodel trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-0: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-0: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-0: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 17 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.3 cm (TW) - covering 32.1 cm (body), anything drawn 30.7 cm (cb9c2cc:access), fastest node 0.428 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.2 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-2.5: the crash flown finite
+  ok    jodel trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-2.5: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-2.5: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.8..0.0 cm, the last asleep at 6.39 s
+  ok    jodel wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    jodel eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    jodel cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    jodel spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    jodel pane: every drop at rest, held, on the ground
+metal Cessna:
+  a trunk at 30 m/s, the centreline: 91 broken, 4 pieces at 15 s
+    piece CORE (54 nodes, 979.9 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.6 cm (WF) - covering -51.0 cm (aluminium), anything drawn -51.0 cm (aluminium), fastest node 0.001 m/s
+    piece #12 (61 nodes, 65.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.3 cm (S6BR) - covering -45.5 cm (taper), anything drawn -54.2 cm (cc8ccd2:access), fastest node 0 m/s
+    piece #115 (1 nodes, 13.6 kg; AXLER): lowest node 0.0 cm (AXLER) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+    piece #116 (1 nodes, 10.6 kg; TW): lowest node 0.0 cm (TW) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    metal trunk-0: the crash flown finite
+  ok    metal trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    metal trunk-0: every detached piece's lowest node on the ground (-0.3 cm; within +1 / -6)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.5 cm; within +2 / -25)
+  ok    metal trunk-0: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 28 broken, 2 pieces at 15 s
+    piece CORE (56 nodes, 1004.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -2.3 cm (ENGR) - covering -3.5 cm (c8b95a2), anything drawn -19.9 cm (cdfe3e7:cowl), fastest node 0.776 m/s
+    piece #12 (61 nodes, 65.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.3 cm (VR) - covering 16.9 cm (c8b95a2), anything drawn 16.9 cm (c8b95a2:fin), fastest node 0.048 m/s
+  ok    metal trunk-2.5: the crash flown finite
+  ok    metal trunk-2.5: every detached piece still at 15 s (fastest 0.048 m/s)
+  ok    metal trunk-2.5: every detached piece's lowest node on the ground (-0.3 cm; within +1 / -6)
+  FAIL  metal trunk-2.5: every detached piece's covering ON the ground, not over it (16.9 cm; within +2 / -25)
+  ok    metal trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.9..0.0 cm, the last asleep at 6.68 s
+  ok    metal wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    metal eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    metal cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    metal spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    metal pane: every drop at rest, held, on the ground
+51 checks, 3 failed
+GATE DMGSETTLE: FAIL
+(exit code 1)
+=== DMGDAMP ===
+GATE DMGDAMP: PASS
+=== DMGFABRIC ===
+(104 s)
+1. the panels
+  ok    cub: 41 covered panels, 50.42 m2, all fabric ({"fabric":41})
+  ok    jodel: 41 covered panels, 45.32 m2, all fabric ({"fabric":41})
+  ok    metal: 44 covered panels, 58 m2, all sheet ({"sheet":44})
+  ok    floats: 40 covered panels, 60.53 m2, all sheet ({"sheet":40})
+  ok    twinFloats: 16 covered panels, 43.2 m2, all fabric ({"fabric":16})
+2. none when intact
+  ok    cub: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    jodel: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    metal: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    floats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    twinFloats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+3. the ties in a crash (the certificate stamped)
+  cub trunk25: 4 ties made (fabric), 1 torn (1 at birth), first 0.0598 s after contact, the tears at [2.2622]; held / pieces at 0.5 / 1 / 2 / 4 s: 1/2 1/2 3/4 2/4; the covering took 0.74 kJ
+  ok    cub trunk25: the covering is tied across the parting (4 ties)
+  ok    cub trunk25: no tie before the first break
+  ok    cub trunk25: tension only - never a push, nothing while slack (20656 substeps with ties)
+  ok    cub trunk25: a live tie never past its strain at break (the worst live 6.92 %)
+  ok    cub trunk25: every torn tie tore by strain, past eu over its slack length (the least 379.01 %)
+  ok    cub trunk25: a pair is tied once, ever
+  ok    cub trunk25: the covering HOLDS the struck wing - fewer held pieces than pieces on every frame a tie is live (276 / 276 frames)
+  ok    cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits (495c6c07104b 495c6c07104b 495c6c07104b 495c6c07104b)
+  cub trunk0: 2 ties made (fabric), 0 torn (0 at birth), first 0.0584 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 11/12 13/14 13/14 13/14; the covering took 0.52 kJ
+  ok    cub trunk0: the covering is tied across the parting (2 ties)
+  ok    cub trunk0: no tie before the first break
+  ok    cub trunk0: tension only - never a push, nothing while slack (20962 substeps with ties)
+  ok    cub trunk0: a live tie never past its strain at break (the worst live 7.62 %)
+  ok    cub trunk0: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk0: a pair is tied once, ever
+  jodel trunk25: 5 ties made (fabric), 5 torn (5 at birth), first 0.0918 s after contact, the tears at [0.0918,0.0918,0.0918,0.0918,0.0918]; held / pieces at 0.5 / 1 / 2 / 4 s: 4/4 5/5 5/5 5/5; the covering took 0.00 kJ
+  ok    jodel trunk25: the covering is tied across the parting (5 ties)
+  ok    jodel trunk25: no tie before the first break
+  ok    jodel trunk25: tension only - never a push, nothing while slack (33059 substeps with ties)
+  ok    jodel trunk25: a live tie never past its strain at break (the worst live 0.00 %)
+  ok    jodel trunk25: every torn tie tore by strain, past eu over its slack length (the least 32.74 %)
+  ok    jodel trunk25: a pair is tied once, ever
+  metal trunk0: 6 ties made (sheet 6), 5 torn (2 at birth), first 0.0453 s after contact, the tears at [0.0885,0.0885,0.1525,0.1654,0.1683]; held / pieces at 0.5 / 1 / 2 / 4 s: 7/8 7/8 7/8 7/8; the covering took 6.98 kJ
+  ok    metal trunk0: the covering is tied across the parting (6 ties)
+  ok    metal trunk0: no tie before the first break
+  ok    metal trunk0: tension only - never a push, nothing while slack (38108 substeps with ties)
+  ok    metal trunk0: a live tie never past its strain at break (the worst live 14.98 %)
+  ok    metal trunk0: every torn tie tore by strain, past eu over its slack length (the least 15.02 %)
+  ok    metal trunk0: a pair is tied once, ever
+4-5. the base's bytes
+  ok    cub t25: damage OFF - the base's bits (5cf495852b9a), no tie store
+  ok    cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3980ffef0633)
+    cub t25, damage ON: 2 ties made - the run is its own (d42ecf15adca, the base 3980ffef0633)
+  ok    cub t0: damage OFF - the base's bits (aaa8a6439dc3), no tie store
+  ok    cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5c79c5f643b4)
+  ok    cub t0: damage ON, no covered panel parted - the base's bits (5c79c5f643b4)
+  ok    metal t25: damage OFF - the base's bits (59a31202ffaf), no tie store
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (11dd1a2bd1c9)
+    metal t25, damage ON: 4 ties made - the run is its own (8feb3ebb007c, the base 9f5855be8cc4)
+  ok    metal t0: damage OFF - the base's bits (18a33ee59d58), no tie store
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (1c7732a0a1ac)
+    metal t0, damage ON: 4 ties made - the run is its own (a5549d36c2b7, the base 48e1a4fab25c)
+6. the drawing agrees (the hop)
+  ok    no tie key in a payload before a tie is made (56 payloads)
+  ok    the live and the torn ties reach the page's state on every payload once made (54 payloads, 0 off)
+  ok    a tear is a payload of its own (3)
+  46/48 checks
+GATE DMGFABRIC: FAIL
+(exit code 1)
+=== DMGSCAR ===
+GATE DMGSCAR (672 s, 3 builds, the certificate stamped)
+the user's Cub:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    2 a severe drop onto the wheels at 6 m/s: a crash (a gear member broke) - it scars (0 craters, 1 gouges incl. the prop's slot)
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (fd720d2827f8)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (b57dc0315de6)
+  ok    2 30 m/s into a trunk, the centreline: a scar (3 craters, 3 gouges, 0 sweep; 39.3 m2 torn, 39.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 20 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (8b24520a746e)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 8 gouges, 1 sweep; 82.4 m2 torn, 199.2 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 13 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (704531c06d33)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (ef3ae83c71c2)
+  ok    2 a severe drop onto the wheels at 6 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (9fe1a57d0ac7)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 11 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (a2a61a5fbdb5)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 5188 B of scar in 95 damage payloads (110195 B in all)
+  ok    4L the live trail (30 m/s into a trunk, 2.5 m out): strokes on the page from 2.4333333333331795 s, the seal at 4.483333333333353 s (the first contact 2.4166666666665035 s); 115 strokes, at most 6 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v2, 5 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 59.70 m2 (113.63 with the sweep), 401 B; 100 % of 4235 contact samples in it; record 288385 contacts, 715 frames, 2 seal(s), 3.155 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 20 primitives (3 craters, 3 gouges, 0 sweep), 39.31 m2 (39.31 with the sweep), 1348 B; 100 % of 15072 contact samples in it; record 1117214 contacts, 592 frames, 3 seal(s), 2.047 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 13 primitives (0 craters, 8 gouges incl. 1 prop slot, 1 sweep), 82.38 m2 (199.22 with the sweep), 1731 B; 100 % of 6954 contact samples in it; record 507808 contacts, 576 frames, 3 seal(s), 1.848 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v2, 5 primitives (0 craters, 1 gouges incl. 1 prop slot, 0 sweep), 55.21 m2 (55.21 with the sweep), 289 B; 100 % of 1324 contact samples in it; record 88412 contacts, 475 frames, 2 seal(s), 0.648 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 11 primitives (0 craters, 7 gouges, 1 sweep), 59.23 m2 (153.74 with the sweep), 868 B; 100 % of 2132 contact samples in it; record 145481 contacts, 638 frames, 2 seal(s), 0.681 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 7.897 / 7.985 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 37.2 m2 of hull) inside the grass's cull (59.7 m2, its 1 hull(s) with it) - 3760 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (14 piece(s), 11.1 m2 of hull) inside the grass's cull (39.3 m2, its 14 hull(s) with it) - 1193 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (4 piece(s), 15.7 m2 of hull) inside the grass's cull (82.4 m2, its 4 hull(s) with it) - 1626 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 8 skipping run(s) the reader saw (3, 5, 4, 5, 5, 3, 4, 3 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a severe drop onto the wheels at 6 m/s: the wreck as it lies (4 piece(s), 34.1 m2 of hull) inside the grass's cull (55.2 m2, its 4 hull(s) with it) - 3486 points, none out
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 17.6 m2 of hull) inside the grass's cull (59.2 m2, its 3 hull(s) with it) - 1831 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 32 slides in 19 chains (24 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 37.2 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 61 slides in 42 chains (32 joined), 6 blows over eBlow (5 stopped: craters; 1 on the way: the furrow's), 3 gouges, 14 hulls (the last seal); the wreck 14 piece(s), 11.1 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 41 slides in 19 chains (27 joined), 2 blows over eBlow (0 stopped: craters; 2 on the way: the furrow's), 2 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 15.7 m2 of hull
+  REPORT  a severe drop onto the wheels at 6 m/s: the join - 38 slides in 33 chains (10 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 0 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 34.1 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 19 slides in 15 chains (6 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 4 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 17.6 m2 of hull
+the Jodel:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  ok    1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  ok    1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (8d0d0a522097)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (7 primitives)
+  ok    2 a nose-over at 4 m/s: 7 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (1b998f83b55c)
+  ok    2 30 m/s into a trunk, the centreline: a scar (0 craters, 7 gouges, 1 sweep; 42.9 m2 torn, 95.5 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 18 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (7b36f02e1074)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 8 gouges, 1 sweep; 202.3 m2 torn, 923.3 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 14 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (d7d4b83032d6)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (6f192e5493c9)
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (8920a85df7df)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 12 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (6a03d004eec1)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 3 scar payload(s) (one a sealed event), 6688 B of scar in 184 damage payloads (111001 B in all)
+  ok    4L the live trail (30 m/s into a trunk, 2.5 m out): strokes on the page from 1.5000000000001874 s, the seal at 4.783333333331529 s (the first contact 1.4833333333335181 s); 637 strokes, at most 9 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v4), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a nose-over at 4 m/s: v3, 7 primitives (1 craters, 2 gouges incl. 1 prop slot, 1 sweep), 47.02 m2 (74.39 with the sweep), 482 B; 100 % of 8023 contact samples in it; record 470366 contacts, 715 frames, 3 seal(s), 3.654 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v3, 18 primitives (0 craters, 7 gouges, 1 sweep), 42.90 m2 (95.50 with the sweep), 1495 B; 100 % of 15413 contact samples in it; record 1454433 contacts, 632 frames, 3 seal(s), 2.385 ms sealing; crashed (a fus member broke); prop separation
+  REPORT  30 m/s into a trunk, 2.5 m out: v3, 14 primitives (0 craters, 8 gouges incl. 1 prop slot, 1 sweep), 202.31 m2 (923.25 with the sweep), 2234 B; 100 % of 15935 contact samples in it; record 1306109 contacts, 632 frames, 3 seal(s), 4.195 ms sealing; crashed (a wing member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v3, 12 primitives (0 craters, 7 gouges, 1 sweep), 53.11 m2 (121.65 with the sweep), 862 B; 100 % of 9438 contact samples in it; record 586366 contacts, 656 frames, 3 seal(s), 3.037 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 14.449 / 14.335 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (3 piece(s), 29.1 m2 of hull) inside the grass's cull (47.0 m2, its 3 hull(s) with it) - 3010 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (10 piece(s), 15.2 m2 of hull) inside the grass's cull (42.9 m2, its 10 hull(s) with it) - 1609 points, none out
+  ok    2J 30 m/s into a trunk, the centreline: 1 skipping run(s) the reader saw (11 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (5 piece(s), 24.5 m2 of hull) inside the grass's cull (202.3 m2, its 5 hull(s) with it) - 2565 points, none out
+  FAIL  2J 30 m/s into a trunk, 2.5 m out: 14 skipping run(s) the reader saw (3, 5, 3, 7, 10, 6, 3, 4, 3, 10, 11, 4, 3, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 51 (7 touchdowns): 63 % in one gouge, 0 craters on it
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (4 piece(s), 29.1 m2 of hull) inside the grass's cull (53.1 m2, its 4 hull(s) with it) - 3000 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 10 skipping run(s) the reader saw (5, 5, 7, 7, 5, 5, 7, 5, 5, 7 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 7 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  REPORT  a nose-over at 4 m/s: the join - 42 slides in 23 chains (31 joined), 1 blows over eBlow (1 stopped: craters; 0 on the way: the furrow's), 1 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 29.1 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 76 slides in 51 chains (39 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 6 gouges, 10 hulls (the last seal); the wreck 10 piece(s), 15.2 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 63 slides in 16 chains (54 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 6 gouges, 5 hulls (the last seal); the wreck 5 piece(s), 24.5 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 38 slides in 15 chains (34 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 7 gouges, 4 hulls (the last seal); the wreck 4 piece(s), 29.1 m2 of hull
+the metal Cessna:
+  ok    1 the layer off: no record, no scar, not one damage payload from the hop in a whole 30 m/s crash (the page's bytes)
+  ok    1 a circuit (null): not one ground contact recorded, no scar
+  ok    1 the 3 m/s taxi into a trunk (only the wheels on the ground): not one contact recorded, no scar
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  ok    3 a 3 m/s taxi into a trunk: the same bits with the record and without (f2cd9bb23636)
+  ok    2 a nose-over at 4 m/s: the propeller's slot and the nose's crater (5 primitives)
+  ok    2 a nose-over at 4 m/s: 5 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a nose-over at 4 m/s: the same bits with the record and without (21cb6842acad)
+  ok    2 30 m/s into a trunk, the centreline: a scar (6 craters, 14 gouges, 1 sweep; 59.2 m2 torn, 211.4 m2 with the sweep)
+  ok    2 30 m/s into a trunk, the centreline: 30 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, the centreline: the same bits with the record and without (116e3d86abd6)
+  ok    2 30 m/s into a trunk, 2.5 m out: a scar (0 craters, 9 gouges, 1 sweep; 155.5 m2 torn, 524.4 m2 with the sweep)
+  ok    2 30 m/s into a trunk, 2.5 m out: 16 primitives (at most 64), every one on the ground under the contacts
+  ok    3 30 m/s into a trunk, 2.5 m out: the same bits with the record and without (e55fd358634e)
+  ok    3 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): the same bits with the record and without (9a62eaf64b6b)
+  ok    3 a severe drop onto the wheels at 6 m/s: the same bits with the record and without (8b51670d5363)
+  ok    2 a 12 m/s taxi into a 35 cm stump, on the runway (paved): 6 primitives (at most 64), every one on the ground under the contacts
+  ok    3 a 12 m/s taxi into a 35 cm stump, on the runway (paved): the same bits with the record and without (42ebf3e25c2b)
+  ok    4 the hop: the page's scar is the sim's at every frame, the worker's hop (its window, v8) and the inline one - 2 scar payload(s) (one a sealed event), 3427 B of scar in 141 damage payloads (125536 B in all)
+  ok    4L the live trail (a 12 m/s taxi into a 35 cm stump, on the runway (paved)): strokes on the page from 3.0499999999987666 s, the seal at 4.499999999997835 s (the first contact 2.9999999999987987 s); 18 strokes, at most 2 a frame (cap 64), every one queued for the page
+  ok    5 reset: the scar empty under a new version (v3), sent once, the page's scar empty
+  REPORT  a 3 m/s taxi into a trunk: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; record 0 contacts, 0 frames, 0 seal(s), 0 ms sealing; prop stoppage
+  REPORT  a nose-over at 4 m/s: v1, 5 primitives (3 craters, 1 gouges incl. 1 prop slot, 0 sweep), 13.27 m2 (13.27 with the sweep), 421 B; 100 % of 1350 contact samples in it; record 182142 contacts, 716 frames, 1 seal(s), 1.868 ms sealing; prop stoppage
+  REPORT  30 m/s into a trunk, the centreline: v2, 30 primitives (6 craters, 14 gouges incl. 1 prop slot, 1 sweep), 59.19 m2 (211.37 with the sweep), 2649 B; 100 % of 15749 contact samples in it; record 1951369 contacts, 645 frames, 2 seal(s), 2.355 ms sealing; crashed (broke up: the fuselage parted (TPB off the core)); prop stoppage
+  REPORT  30 m/s into a trunk, 2.5 m out: v2, 16 primitives (0 craters, 9 gouges incl. 1 prop slot, 1 sweep), 155.47 m2 (524.36 with the sweep), 1770 B; 100 % of 6702 contact samples in it; record 598257 contacts, 645 frames, 2 seal(s), 2.136 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  a drop onto the wheels at 10 ft/s (FAR 23.473 cap): v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; 0 % of 4 contact samples in it; record 502 contacts, 65 frames, 0 seal(s), 0 ms sealing
+  REPORT  a severe drop onto the wheels at 6 m/s: v0, 0 primitives (0 craters, 0 gouges, 0 sweep), 0.00 m2 (0.00 with the sweep), 0 B; 0 % of 12 contact samples in it; record 1362 contacts, 89 frames, 0 seal(s), 0 ms sealing
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): v2, 6 primitives (0 craters, 2 gouges, 1 sweep), 49.74 m2 (372.31 with the sweep), 523 B; 100 % of 2559 contact samples in it; record 253338 contacts, 661 frames, 2 seal(s), 0.72 ms sealing; crashed (a gear member broke); prop stoppage
+  REPORT  the step with the record / without, the 2.5 m crash (median of 3 alternated): 17.297 / 16.787 ms a frame
+  ok    2H a nose-over at 4 m/s: the wreck as it lies (1 piece(s), 4.8 m2 of hull) inside the grass's cull (13.3 m2, its 1 hull(s) with it) - 497 points, none out
+  ok    2H 30 m/s into a trunk, the centreline: the wreck as it lies (9 piece(s), 18.0 m2 of hull) inside the grass's cull (59.2 m2, its 9 hull(s) with it) - 1906 points, none out
+  ok    2H 30 m/s into a trunk, 2.5 m out: the wreck as it lies (6 piece(s), 30.0 m2 of hull) inside the grass's cull (155.5 m2, its 6 hull(s) with it) - 3074 points, none out
+  ok    2J 30 m/s into a trunk, 2.5 m out: 7 skipping run(s) the reader saw (3, 6, 8, 4, 3, 6, 4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %, 100 %, 100 %, 100 %, 100 %, 100 %, 100 %)
+  ok    2H a 12 m/s taxi into a 35 cm stump, on the runway (paved): the wreck as it lies (3 piece(s), 27.8 m2 of hull) inside the grass's cull (49.7 m2, its 3 hull(s) with it) - 2838 points, none out
+  ok    2J a 12 m/s taxi into a 35 cm stump, on the runway (paved): 1 skipping run(s) the reader saw (4 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it (100 %)
+  ok    2S a 12 m/s taxi into a 35 cm stump, on the runway (paved): a scuff - 2 strip(s), 0 patch(es), every one on hard ground with no bowl and no furrow (d 0), at least 0.4 m wide (0.4)
+  ok    2W the Cessna on floats nosed into the water at 35 m/s (crashed: an impact of 10 g, 4 breaks): 0 primitives - no decal, no cull
+  REPORT  a nose-over at 4 m/s: the join - 6 slides in 3 chains (6 joined), 3 blows over eBlow (3 stopped: craters; 0 on the way: the furrow's), 0 gouges, 1 hulls (the last seal); the wreck 1 piece(s), 4.8 m2 of hull
+  REPORT  30 m/s into a trunk, the centreline: the join - 78 slides in 54 chains (39 joined), 8 blows over eBlow (6 stopped: craters; 2 on the way: the furrow's), 13 gouges, 9 hulls (the last seal); the wreck 9 piece(s), 18.0 m2 of hull
+  REPORT  30 m/s into a trunk, 2.5 m out: the join - 53 slides in 31 chains (37 joined), 0 blows over eBlow (0 stopped: craters; 0 on the way: the furrow's), 5 gouges, 6 hulls (the last seal); the wreck 6 piece(s), 30.0 m2 of hull
+  REPORT  a 12 m/s taxi into a 35 cm stump, on the runway (paved): the join - 29 slides in 20 chains (15 joined), 1 blows over eBlow (0 stopped: craters; 1 on the way: the furrow's), 2 gouges, 3 hulls (the last seal); the wreck 3 piece(s), 27.8 m2 of hull
+the page (the cover ring and the decal on the real three, a fake WebGL2):
+  ok    6 the grass cull is exactly the footprint: 84 tufts gone of 188736, 74 shrubs and 7 debris (the sweep too); none outside, none left inside, the rocks all kept (3 cells, 6.0 ms)
+  ok    6 cells planted after the event plant none in it: the same instances as the cull left
+  ok    7 no program links in a crash: the decal parked and compiled with the scene, the scar laid and drawn, the cull done - links 7 -> 7, program keys 7 -> 7 (the same)
+  ok    7 every decal vertex on the ground (terrainH + 0.03 m on a hilly ground, worst 0.001 mm) and inside the footprint
+  REPORT  the decal: 8 primitives -> 3540 triangles, 2121 vertices, 120.2 KB of buffers, built in 8.75 ms; the first frame after the event uploads 97 buffers / textures (the decal's and the rebuilt blocks'), the next 13 (a steady frame before the crash: 13)
+  ok    7 a frame after the event uploads nothing more than a frame before the crash (13: the batches' own) - the decal's buffers and the rebuilt blocks went once (84)
+  ok    7L the live trail: 38 strokes laid over 1 frames on the decal's own program - links 7 -> 7, program keys the same; each frame uploads only its new strokes (at most 1026 floats of position); every vertex on the ground (0 off)
+  ok    7L the seal (or a reset) clears the trail: hidden, nothing drawn, no link
+  ok    5 reset restores: the decal's buffers freed and the mesh parked; the ring's cells under the scar planted again - the very instances before the crash (251712); no link
+  REPORT  the user's Cub, a nose-over at 4 m/s: culls 44 tufts, 16 shrubs, 3 debris (1 cells, 1.05 ms); the decal 472 triangles, 15.6 KB, 1.51 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, the centreline: culls 29 tufts, 12 shrubs, 2 debris (2 cells, 6.43 ms); the decal 1296 triangles, 41.9 KB, 3.02 ms
+  REPORT  the user's Cub, 30 m/s into a trunk, 2.5 m out: culls 84 tufts, 74 shrubs, 7 debris (3 cells, 3.05 ms); the decal 3540 triangles, 120.2 KB, 4.86 ms
+  REPORT  the user's Cub, a severe drop onto the wheels at 6 m/s: culls 51 tufts, 4 shrubs, 1 debris (1 cells, 0.84 ms); the decal 60 triangles, 2.3 KB, 0.19 ms
+  REPORT  the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 63 tufts, 24 shrubs, 6 debris (2 cells, 6.26 ms); the decal 800 triangles, 33.3 KB, 2.81 ms
+  REPORT  the Jodel, a nose-over at 4 m/s: culls 42 tufts, 6 shrubs, 2 debris (1 cells, 0.82 ms); the decal 460 triangles, 15.2 KB, 0.85 ms
+  REPORT  the Jodel, 30 m/s into a trunk, the centreline: culls 49 tufts, 38 shrubs, 5 debris (2 cells, 1.93 ms); the decal 684 triangles, 25 KB, 5.53 ms
+  REPORT  the Jodel, 30 m/s into a trunk, 2.5 m out: culls 209 tufts, 266 shrubs, 33 debris (5 cells, 8.51 ms); the decal 16548 triangles, 552.1 KB, 27.61 ms
+  REPORT  the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 47 tufts, 8 shrubs, 4 debris (2 cells, 1.34 ms); the decal 2464 triangles, 95.3 KB, 12.53 ms
+  REPORT  the metal Cessna, a nose-over at 4 m/s: culls 15 tufts, 0 shrubs, 1 debris (1 cells, 0.46 ms); the decal 1152 triangles, 36.4 KB, 1.97 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, the centreline: culls 54 tufts, 4 shrubs, 12 debris (5 cells, 6.63 ms); the decal 3480 triangles, 115.8 KB, 5.44 ms
+  REPORT  the metal Cessna, 30 m/s into a trunk, 2.5 m out: culls 158 tufts, 66 shrubs, 28 debris (7 cells, 8.6 ms); the decal 2652 triangles, 91 KB, 3.61 ms
+  REPORT  the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): culls 40 tufts, 90 shrubs, 14 debris (3 cells, 1.03 ms); the decal 1070 triangles, 41.5 KB, 7.49 ms
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the user's Cub, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 45 %, worn asphalt (asphaltW) 45 %, the apron (concreteD) 49 % (alpha-weighted; 30 % or more), 0.4 m wide = 35.9 px at 14.979999999999999 m (10 or more)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the Jodel, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 52 %, worn asphalt (asphaltW) 51 %, the apron (concreteD) 56 % (alpha-weighted; 30 % or more), 0.4 m wide = 46.3 px at 11.620000000000001 m (10 or more)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff over the runway's layers - its lowest vertex terrainH + 0.08 m (the ribbon +0.04, a pavement side +0.08), drawn at renderOrder 6.5 (the ribbon 5, its paint 6)
+  ok    2S the metal Cessna, a 12 m/s taxi into a 35 cm stump, on the runway (paved): the scuff reads from the chase camera - it darkens the runway (concreteA) 56 %, worn asphalt (asphaltW) 56 %, the apron (concreteD) 61 % (alpha-weighted; 30 % or more), 0.4 m wide = 34.9 px at 15.399999999999999 m (10 or more)
+  ok    2 water: a slide from dry ground into the water - its scar stops at the shore (3 primitives, none over the water)
+  ok    2J the join: a node skipping 8 times along the ground (blows of 600 J, under eBlow 970 J) is ONE gouge of 8 slides (1 gouge(s) of 8, 0.69 m wide, 0.272 m deep), no crater (0)
+  ok    2J the join: skipping with blows of 1.5 kJ on the way and a 3 kJ one that stops: one gouge (1) and ONE crater where it stopped (1, r 0.56 m at x 36.75)
+  ok    2J a 3 kJ blow that stops alone: a crater (1), no gouge (0)
+  106/109 checks
+GATE DMGSCAR: FAIL (3 of 109)
+(exit code 1)
+=== TAILCAP ===
+GATE TAILCAP: 8 cards; GEN_RULES.tailStrength "one", alpha 0.25
+  --   cub            no stressed-skin tail (fabric / wood / tube: not this rule)
+  --   jodel          no stressed-skin tail (fabric / wood / tube: not this rule)
+ok   metal          199 stressed-skin tail members: capped 3 (tension 0, compression 3), worst ask 1.09x its section (395, elevDownD/elevUpD); pinned 3 at <= 1.12 (a conserved skin volume); unconverged solves refused: 0
+ok   floats         156 stressed-skin tail members: capped 2 (tension 0, compression 2), worst ask 1.01x its section (284, elevDownDuR/elevUpDuL); pinned 2 at <= 1.05 (a conserved skin volume); unconverged solves refused: 0
+  --   twinFloats     no stressed-skin tail (fabric / wood / tube: not this rule)
+FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
+ok   archaeopteryx  175 stressed-skin tail members: capped 0 (tension 0, compression 0), worst ask 0.46x its section (507, flownElev/elevUpDuR); unconverged solves refused: 0
+ok   pc6            223 stressed-skin tail members: capped 11 (tension 0, compression 11), worst ask 1.42x its section (299, elevUpD/elevDownD); pinned 11 at <= 1.45 (a conserved skin volume); unconverged solves refused: 0
+GATE TAILCAP: FAIL
+(exit code 1)
+=== TIPROW ===
+GATE TIPROW
+  PASS the core holds certTipKeys (the keys of the same wing)
+  PASS a tip under its root gains no other key (80 files)
+  PASS the four listed cards with a tip wider than the root are found: 1, 26, 18, 21, 92, 14, 16, 75, 76, 77, 84
+  PASS 1 Piper Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 26 Client Cub: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 18 mosquito: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 21 pusherLight: signed at 1.45 held at 1.35 and back; every wider row hashed in full held (155/155); 1.25 lapses; the tip and the span lapse
+  PASS 92 Test copy: Cub with the heads out (GATE COOL): signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 14 Test copy: Cub with the STOL kit: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 16 Test copy: Cub with the drawn rear window: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS 75 Test copy: Mosquito repro: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 76 Test copy: Mosquito repro 1: signed at 1.75 held at 1.45 and back; every wider row hashed in full held (152/152); 1.35 lapses; the tip and the span lapse
+  PASS 77 Test copy: Mosquito repro 2: signed at 1.75 held at 1.65 and back; every wider row hashed in full held (145/145); 1.55 lapses; the tip and the span lapse
+  PASS 84 Test copy: Cub, garage-lag save: signed at 1.75 held at 1.7 and back; every wider row hashed in full held (144/144); 1.6 lapses; the tip and the span lapse
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+=== POD ===
+FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+  -- the clearance, per build and attitude (the default pod: 2.0 x 0.56 x 0.28 m) --
+  cub    level, tail up 0.0 deg: 0.459 m | three-point, at rest 11.2 deg: 0.190 m | mains 0.000 -> fits
+  jodel  level, tail up 0.0 deg: 0.504 m | three-point, at rest 13.1 deg: 0.222 m | mains 0.211 -> fits
+  c172   level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  floats at rest on the water 0.0 deg: 0.455 m -> fits
+  twinf  at rest on the water 0.0 deg: 0.297 m -> fits
+  metal  level, at rest 0.0 deg: 0.197 m | rotated to the tail strike 15.8 deg: 0.268 m | mains 0.257 -> fits
+  -- the drag and its cost (measured on each aeroplane's own probe) --
+  cub    CdA 0.0239 m2 (4.1 % of the body) · cruise 112.9 -> 111.9 km/h (-0.90 %) · climb -0.036 m/s · VCruise (clamped) 112.7 -> 112.0 · range 375 -> 372 km
+  jodel  CdA 0.0241 m2 (5.9 % of the body) · cruise 125.8 -> 122.5 km/h (-2.55 %) · climb -0.058 m/s · VCruise (clamped) 127.4 -> 122.4 · range 424 -> 407 km
+  c172   CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  floats CdA 0.0238 m2 (5.4 % of the body) · cruise 214.5 -> 211.3 km/h (-1.52 %) · climb -0.066 m/s · VCruise (clamped) 204.1 -> 205.2 · range 104 -> 105 km
+  twinf  CdA 0.0238 m2 (2.4 % of the body) · cruise 141.3 -> 140.2 km/h (-0.78 %) · climb -0.037 m/s · VCruise (clamped) 130.0 -> 131.4 · range 111 -> 112 km
+  metal  CdA 0.0237 m2 (6.8 % of the body) · cruise 193.5 -> 189.5 km/h (-2.04 %) · climb -0.066 m/s · VCruise (clamped) 194.8 -> 190.4 · range 1250 -> 1222 km
+  cub    full 73 kg: CG 24.1 -> 34.0 % MAC, margin 0.163 -> 0.064, the corners' range 24.1-38.5 % (inside), -7 kg against the design gross · bench: POD FITS
+  jodel  full 73 kg: CG 27.4 -> 32.4 % MAC, margin 0.035 -> -0.015, -7 kg against the design gross · bench: POD REFUSED — full, its static margin is -0.01
+  c172   full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  floats full 73 kg: CG 30.0 -> 30.9 % MAC, margin 0.209 -> 0.200, -86 kg against the design gross · bench: POD FITS
+  twinf  full 72 kg: CG 31.0 -> 32.1 % MAC, margin 0.145 -> 0.134, 76 kg against the design gross · bench: POD FITS
+  metal  full 73 kg: CG 23.2 -> 23.7 % MAC, margin 0.304 -> 0.298, -87 kg against the design gross · bench: POD FITS
+  the Cub, pod full (73 kg), certified in 30.6 s: the fittings carry 9.7 kg / 9.7 kg / 31.7 kg / 31.7 kg; pod limit share of the node's certified envelope 2 % / 2 % / 14 % / 14 %
+  -- the acceptance leg (5 min, 75 % throttle, HOME + 300 m, calm) --
+  cub    TAS 127.1 / 124.7 / 121.8 km/h · flow 10.89 / 10.89 / 10.89 · range 347 / 340 / 332 km (off / on / full)
+  jodel  TAS 137.7 / 133.6 / 125.2 km/h · flow 10.89 / 10.89 / 10.89 · range 376 / 364 / 342 km (off / on / full)
+  c172   TAS 195.9 / 192 / 189.2 km/h · flow 26.57 / 26.57 / 26.57 · range 1076 / 1055 / 1040 km (off / on / full)
+  -- BELLY-POD-2: the volume the editor sets, mapped by the core (genPodFromVolume) --
+  cub    60 L @0 2.322x0.387x0.194 | 250 L @0 3.666x0.611x0.306 | 60 L @0.5 1.754x0.439x0.219 | 250 L @0.5 2.714x0.678x0.339 | 60 L @1 1.082x0.541x0.271 | 250 L @1 1.843x0.921x0.461
+  jodel  60 L @0 2.43x0.405x0.203 | 250 L @0 3.774x0.629x0.315 | 60 L @0.5 1.772x0.443x0.222 | 250 L @0.5 2.79x0.698x0.349 | 60 L @1 1.085x0.543x0.271 | 250 L @1 1.7x0.85x0.425
+  c172   60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  floats 60 L @0 2.346x0.391x0.196 | 250 L @0 3.663x0.61x0.305 | 60 L @0.5 1.764x0.441x0.221 | 250 L @0.5 2.746x0.687x0.343 | 60 L @1 1.085x0.542x0.271 | 250 L @1 1.696x0.848x0.424
+  twinf  60 L @0 2.373x0.396x0.198 | 250 L @0 4.146x0.691x0.346 | 60 L @0.5 1.76x0.44x0.22 | 250 L @0.5 3.124x0.781x0.391 | 60 L @1 1.084x0.542x0.271 | 250 L @1 2.101x1.05x0.525
+  metal  60 L @0 2.477x0.413x0.206 | 250 L @0 3.587x0.598x0.299 | 60 L @0.5 1.836x0.459x0.23 | 250 L @0.5 2.781x0.695x0.348 | 60 L @1 1.102x0.551x0.275 | 250 L @1 1.723x0.862x0.431
+  -- the flown pod (61_gen_frame G2678): its nodes, its mass, its members, the step --
+  FAIL cub: no pod - the certificate (4af82886:379181) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (5263fc93:472404) and 300 flown steps (f8364ef8) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (598665df:477545) and 300 flown steps (29a5165f) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (1fb67f02:502125) and 300 flown steps (6adb256e) are the base core's, to the bit
+  FAIL twinf: no pod - the certificate (eb5d84c0:472834) and 300 flown steps (75710d6) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (598665df:477545) and 300 flown steps (29a5165f) are the base core's, to the bit
+  the drawn pod: cub 0 draws · cub 6 draws, 16890 tris · c172 6 draws, 16970 tris · floats 6 draws, 17010 tris (16700 ms headless)
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 9 failed (189 s)
+GATE POD: FAIL
+(exit code 1)
+=== CERTGATES ===
+selftest the need: a board job needs nothing: red (ok)
+  selftest the plane: a modified maker's plane keeps its certificate: red (ok)
+  selftest the plane: any fingerprint holds: red (ok)
+  selftest accept: no refusal: red (ok)
+  selftest the stop: no refusal: red (ok)
+  selftest the save: the signature kept on a new f3: red (ok)
+  selftest shady: pays the board rate: red (ok)
+  selftest shady: a passenger: red (ok)
+  selftest shady: no crash loss: red (ok)
+  selftest shady: offered at the first refresh: red (ok)
+  selftest the page: no sign at the roll-out: red (ok)
+  selftest the page: no certificate at the stop: red (ok)
+  selftest the page: no fleet card line: red (ok)
+  ok   need: a board job needs the commercial certificate (job:field:0:0)
+  ok   need: a board survey needs the commercial certificate (A)
+  ok   need: the Trust's loan job needs the commercial certificate
+  ok   need: a client order needs the commercial certificate
+  ok   need: a timed competition needs the commercial certificate
+  ok   need: an unpaid empty flight needs the airworthiness certificate
+  ok   need: an unpaid flight with a passenger needs the commercial certificate
+  ok   need: a shady job needs nothing
+  ok   plane: a maker's airframe holds both
+  ok   plane: a modified airframe with no signature holds none
+  ok   plane: the story's starter (pre-certified) holds both
+  ok   plane: the story's starter modified holds none
+  ok   plane: the client's Cub holds none until its bench
+  ok   plane: a signature pass + warn holds both (a warn is a certificate)
+  ok   plane: a signature with a commercial fail holds the airworthiness one only
+  ok   plane: a failed bench holds none
+  ok   plane: a signature on another fingerprint holds none
+  ok   plane: a signature on its own fingerprint holds both
+  ok   plane: the fleet card says "airworthy ✓ · commercial ✗ (doors)"
+  ok   plane: the fleet card of an unsigned plane says "run the bench"
+  ok   bench: no current check signs nothing
+  ok   bench: held + a commercial fail signs safe only, "doors" named
+  ok   bench: the airworthiness tests not held sign neither
+  ok   bench: careerSign writes a clone
+  ok   bench: the same signature leaves the same document
+  ok   accept: a job refused with no certified plane, the words name it (This job needs a commercial certificate, and none of your aeroplanes holds one: run the bench)
+  ok   accept: an airworthy-only fleet is refused a board job
+  ok   accept: a commercially certified plane takes the job
+  ok   accept: a maker's plane takes the job
+  ok   accept: a fleet with no plane at all (a new career before its voucher) is not refused
+  ok   stop: an uncertified plane moves nothing, the job stays accepted (not certified for this job (it needs a commercial certificate; no commercial certificate): nothing picked up, nothing delivered)
+  ok   stop: a certified plane is judged exactly as a stop with no certificate facts (moved)
+  ok   stop: the record carries the certificate only when handed one
+  ok   stop: careerOnStop keeps the job accepted (B)
+  ok   save: a new f3 drops the signature
+  ok   save: a signature on the saved build is kept
+  ok   shady: none at the first refresh (epoch 0)
+  ok   shady: exactly one per refresh from the second (40/40)
+  ok   shady: never a passenger
+  ok   shady: a parcel weighs 5-20 kg
+  ok   shady: a parcel, a survey, a ferry ({"survey":16,"parcel":18,"ferry":6})
+  ok   shady: leans to the short strips (32/40 to a strip of 400 m or less)
+  ok   shady: pays 1.5x the board's pay for the same record
+  ok   shady: no reputation
+  ok   shady: accepted with no certified plane
+  ok   shady: an uncertified plane is not refused at the stop (Cabin Strip was not overflown)
+  ok   shady: a crash fails it and costs every provider 0.5
+  ok   shady: a crashed one is not offered again
+  ok   page: app.js signs (careerSignNow)
+  ok   page: the bench's change signs (syncGoLabel)
+  ok   page: the roll-out signs and warns
+  ok   page: the next leg warns
+  ok   page: the stop record carries the flying plane's certificate
+  ok   page: the flying plane is judged on the roll-out's fingerprint
+  ok   page: the fleet card draws the certificate line
+GATE CERTGATES: PASS
+
+──────── summary ────────
+TREECRASH FAIL   848.1 s  [3 shards]
+DMGSETTLE FAIL   101.2 s
+DMGDAMP   PASS   265.7 s
+DMGFABRIC FAIL   104.4 s
+DMGSCAR   FAIL   971.7 s
+TAILCAP   FAIL   293.9 s
+TIPROW    PASS     4.4 s
+POD       FAIL   189.0 s
+CERTGATES PASS    31.5 s
+total           2809.9 s
+wall            3452.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

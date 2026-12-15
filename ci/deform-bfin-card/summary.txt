@@ -117,6 +117,43 @@ GATE FLEX: PASS
 GATE FLEX: PASS
 GATE FLEX: PASS
 GATE LOAD: PASS
+=== CMD 2026-12-15T01:53:04Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CERTGATES,DMGDAMP,TIPROW,TAILCAP,DMGSCAR,DMGFABRIC,DMGSETTLE,POD,TREECRASH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
+GATE TREECRASH: PASS
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 53.5 (pooled p10-p90 spread 5.5); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13694.8 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken p 0.955, pieces p 0.506, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - work median 36580.55 -> 66945.45 (pooled p10-p90 spread 44806.3)
+GATE TREECRASH: FAIL
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 2 members set (its first set is past the limit, by design), 2 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  FAIL  taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.62 m from where it stopped
+GATE TREECRASH: FAIL
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.5 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece's covering ON the ground, not over it (16.9 cm; within +2 / -25)
+GATE DMGSETTLE: FAIL
+GATE DMGDAMP: PASS
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (11dd1a2bd1c9)
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (1c7732a0a1ac)
+GATE DMGFABRIC: FAIL
+GATE DMGSCAR (672 s, 3 builds, the certificate stamped)
+  FAIL  2J 30 m/s into a trunk, 2.5 m out: 14 skipping run(s) the reader saw (3, 5, 3, 7, 10, 6, 3, 4, 3, 10, 11, 4, 3, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 51 (7 touchdowns): 63 % in one gouge, 0 craters on it
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (3 of 109)
+GATE TAILCAP: 8 cards; GEN_RULES.tailStrength "one", alpha 0.25
+FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
+GATE TAILCAP: FAIL
+GATE TIPROW
+GATE TIPROW: PASS
+FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL cub: no pod - the certificate (4af82886:379181) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (5263fc93:472404) and 300 flown steps (f8364ef8) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (598665df:477545) and 300 flown steps (29a5165f) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (1fb67f02:502125) and 300 flown steps (6adb256e) are the base core's, to the bit
+  FAIL twinf: no pod - the certificate (eb5d84c0:472834) and 300 flown steps (75710d6) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (598665df:477545) and 300 flown steps (29a5165f) are the base core's, to the bit
+GATE POD: FAIL
+GATE CERTGATES: PASS
 
 # parsed table (ID STATUS | first failing line)
 ENGINELESS PASS
@@ -179,6 +216,15 @@ MISSIONS PASS
 NAMES PASS
 FLEX PASS
 LOAD PASS
+TREECRASH FAIL (2/3 shards: FAIL FAIL) | FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 53.5 (pooled p10-p90 spread 5.5); pieces median 2 -> 3 (pooled p10-p90 spread 1
+DMGSETTLE FAIL | FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+DMGDAMP PASS
+DMGFABRIC FAIL | FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (11dd1a2bd1c9)
+DMGSCAR FAIL (3 of 109) | FAIL  2J 30 m/s into a trunk, 2.5 m out: 14 skipping run(s) the reader saw (3, 5, 3, 7, 10, 6, 3, 4, 3, 10, 11, 4, 3, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 51 (7 touchdowns): 63 % in one gouge, 0 cr
+TAILCAP FAIL | FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
+TIPROW PASS
+POD FAIL | FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+CERTGATES PASS
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-14T18:10:22Z (written by hand after a container restart at ~20:04Z: run_gates had ended, FRAMES and ARCHETYPES red, the results pushed; the call was waiting in the hold between calls 1 and 2)
 BATTERY: PASS
@@ -190,3 +236,5 @@ BATTERY: FAIL — never deliver red.
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-15T01:27:20Z
 BATTERY: PASS
+=== CMD exit=0 2026-12-15T01:53:04Z
+BATTERY: FAIL — never deliver red.
