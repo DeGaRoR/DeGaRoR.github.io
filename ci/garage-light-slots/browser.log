@@ -1,0 +1,16 @@
+tools/flight_core.js (5192.1 KB), index.html (20851.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 544f0e54440d (491 named inputs), 3203 ms
+=== LINKFRAME ===
+   {"extra":"linkguard=0&lightslots=0","plane":"Piper Cub","rendersA":45128,"rendersB":10247,"A":6,"B":0,"outA":0,"outB":0,"lights":"4,6 -> 3,6","lightsB":"3,6","views":["cockpit 3,6","exterior 3,6"],"night":{"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"},"share":"3,1 / 2,1 | 2,1 / 2,1 | 2,1 / 2,1","interior":true,"st":{"on":false,"compiles":0,"roots":0,"last":null,"share":null,"over":0,"drawnShed":"0,0","drawnWorld":"0,0","held":0,"ready":0},"whoA":{"shed [shadow] rt 1024x1024 | char:ch20:Ch20/MeshDepthMaterial":1,"shed [shadow] rt 1024x1024 | Mesh/MeshDepthMaterial":1,"shed rt 300x150 | gview:shadow/MeshBasicMaterial":2,"shed rt 300x150 | Sprite/SpriteMaterial":2},"whoB":{},"keys":[{"mat":"MeshDepthMaterial","obj":"char:ch20:Ch20","olds":20,"diff":["34:1>0","35:4>0","36:6>0","41:1>0","43:5>0"],"len":55},{"mat":"MeshDepthMaterial","obj":"Mesh","olds":21,"diff":["5:uv>false","52:8530992>8530960"],"len":55},{"mat":"MeshBasicMaterial","obj":"gview:shadow","olds":2,"diff":["35:4>3"],"len":55},{"mat":"MeshBasicMaterial","obj":"gview:shadow","olds":3,"diff":["35:4>3"],"len":55},{"mat":"SpriteMaterial","obj":"Sprite","olds":0,"diff":"no old key","len":55},{"mat":"SpriteMaterial","obj":"Sprite","olds":0,"diff":"no old key","len":55}]}
+  ok   9 CONTROL ?linkguard=0&lightslots=0: the old garage links inside frames (the gate sees the fault)  (6 in frames; lights 4,6 -> 3,6)
+GATE LINKFRAME: PASS
+=== GARAGEBUGS ===
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+
+──────── summary ────────
+LINKFRAME PASS  1136.5 s
+GARAGEBUGS PASS    67.8 s
+total           1204.3 s
+
+BATTERY: PASS
