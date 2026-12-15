@@ -1629,3 +1629,616 @@ total           1619.3 s
 wall             838.8 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-14T23:50:44Z
+=== CMD-PREEMPTED 2026-12-14T23:50:44Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
+[run_gates] 0/18 jobs done · running TOW/0 30 s, TOW/1 30 s
+[run_gates] 0/18 jobs done · running TOW/0 60 s, TOW/1 60 s
+[run_gates] 0/18 jobs done · running TOW/0 90 s, TOW/1 90 s
+[run_gates] 0/18 jobs done · running TOW/0 120 s, TOW/1 120 s
+[run_gates] 0/18 jobs done · running TOW/0 150 s, TOW/1 150 s
+[run_gates] 0/18 jobs done · running TOW/0 180 s, TOW/1 180 s
+[run_gates] 0/18 jobs done · running TOW/0 210 s, TOW/1 210 s
+[run_gates] 1/18 jobs done · running TOW/0 240 s, TOW/2 20 s
+[run_gates] 1/18 jobs done · running TOW/0 270 s, TOW/2 50 s
+[run_gates] 1/18 jobs done · running TOW/0 300 s, TOW/2 80 s
+[run_gates] 2/18 jobs done · running TOW/2 110 s, WINCH 7 s
+[run_gates] 2/18 jobs done · running TOW/2 140 s, WINCH 37 s
+[run_gates] 2/18 jobs done · running TOW/2 170 s, WINCH 67 s
+[run_gates] 2/18 jobs done · running TOW/2 200 s, WINCH 97 s
+[run_gates] 2/18 jobs done · running TOW/2 230 s, WINCH 127 s
+[run_gates] 2/18 jobs done · running TOW/2 260 s, WINCH 157 s
+[run_gates] 2/18 jobs done · running TOW/2 290 s, WINCH 187 s
+[run_gates] 3/18 jobs done · running TOW/2 320 s, ULTRALIGHT 2 s
+=== PREEMPTED 2026-12-15T00:01:16Z by a container restart (call 4 cut at 3/18 jobs, about 10 min in; re-run whole)
+=== RESUMED 2026-12-15T00:02:08Z after a container restart (finished commands kept, the cut one runs again)
+=== CMD 2026-12-15T00:02:08Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
+[run_gates] 0/18 jobs done · running TOW/0 30 s, TOW/1 30 s
+[run_gates] 0/18 jobs done · running TOW/0 60 s, TOW/1 60 s
+[run_gates] 0/18 jobs done · running TOW/0 90 s, TOW/1 90 s
+[run_gates] 0/18 jobs done · running TOW/0 120 s, TOW/1 120 s
+[run_gates] 0/18 jobs done · running TOW/0 150 s, TOW/1 150 s
+[run_gates] 0/18 jobs done · running TOW/0 180 s, TOW/1 180 s
+[run_gates] 0/18 jobs done · running TOW/0 210 s, TOW/1 210 s
+[run_gates] 0/18 jobs done · running TOW/0 240 s, TOW/1 240 s
+[run_gates] 0/18 jobs done · running TOW/0 270 s, TOW/1 270 s
+[run_gates] 0/18 jobs done · running TOW/0 300 s, TOW/1 300 s
+[run_gates] 0/18 jobs done · running TOW/0 330 s, TOW/1 330 s
+[run_gates] 1/18 jobs done · running TOW/0 360 s, TOW/2 16 s
+[run_gates] 1/18 jobs done · running TOW/0 390 s, TOW/2 46 s
+[run_gates] 1/18 jobs done · running TOW/0 420 s, TOW/2 76 s
+[run_gates] 1/18 jobs done · running TOW/0 450 s, TOW/2 106 s
+[run_gates] 1/18 jobs done · running TOW/0 480 s, TOW/2 136 s
+[run_gates] 1/18 jobs done · running TOW/0 510 s, TOW/2 167 s
+[run_gates] 2/18 jobs done · running TOW/2 197 s, WINCH 27 s
+[run_gates] 2/18 jobs done · running TOW/2 227 s, WINCH 57 s
+[run_gates] 2/18 jobs done · running TOW/2 257 s, WINCH 87 s
+[run_gates] 2/18 jobs done · running TOW/2 287 s, WINCH 117 s
+[run_gates] 2/18 jobs done · running TOW/2 317 s, WINCH 147 s
+[run_gates] 2/18 jobs done · running TOW/2 347 s, WINCH 177 s
+[run_gates] 2/18 jobs done · running TOW/2 377 s, WINCH 207 s
+[run_gates] 2/18 jobs done · running TOW/2 407 s, WINCH 237 s
+[run_gates] 2/18 jobs done · running TOW/2 437 s, WINCH 267 s
+[run_gates] 2/18 jobs done · running TOW/2 467 s, WINCH 297 s
+[run_gates] 3/18 jobs done · running TOW/2 497 s, ULTRALIGHT 6 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 36 s, UNIFY/0 2 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 66 s, UNIFY/0 32 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 96 s, UNIFY/0 62 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 126 s, UNIFY/0 93 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 156 s, UNIFY/0 123 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 186 s, UNIFY/0 153 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 216 s, UNIFY/0 183 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 246 s, UNIFY/0 213 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 276 s, UNIFY/0 243 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 306 s, UNIFY/0 273 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 336 s, UNIFY/0 303 s
+[run_gates] 4/18 jobs done · running ULTRALIGHT 366 s, UNIFY/0 333 s
+[run_gates] 5/18 jobs done · running UNIFY/0 363 s, UNIFY/1 26 s
+[run_gates] 5/18 jobs done · running UNIFY/0 393 s, UNIFY/1 56 s
+[run_gates] 5/18 jobs done · running UNIFY/0 423 s, UNIFY/1 86 s
+[run_gates] 5/18 jobs done · running UNIFY/0 453 s, UNIFY/1 116 s
+[run_gates] 5/18 jobs done · running UNIFY/0 483 s, UNIFY/1 146 s
+[run_gates] 5/18 jobs done · running UNIFY/0 513 s, UNIFY/1 176 s
+[run_gates] 5/18 jobs done · running UNIFY/0 543 s, UNIFY/1 206 s
+[run_gates] 5/18 jobs done · running UNIFY/0 573 s, UNIFY/1 236 s
+[run_gates] 5/18 jobs done · running UNIFY/0 603 s, UNIFY/1 266 s
+[run_gates] 5/18 jobs done · running UNIFY/0 633 s, UNIFY/1 296 s
+[run_gates] 5/18 jobs done · running UNIFY/0 663 s, UNIFY/1 326 s
+[run_gates] 5/18 jobs done · running UNIFY/0 693 s, UNIFY/1 356 s
+[run_gates] 5/18 jobs done · running UNIFY/0 723 s, UNIFY/1 386 s
+[run_gates] 5/18 jobs done · running UNIFY/0 753 s, UNIFY/1 416 s
+[run_gates] 5/18 jobs done · running UNIFY/0 783 s, UNIFY/1 446 s
+[run_gates] 5/18 jobs done · running UNIFY/0 813 s, UNIFY/1 476 s
+[run_gates] 5/18 jobs done · running UNIFY/0 843 s, UNIFY/1 506 s
+[run_gates] 5/18 jobs done · running UNIFY/0 873 s, UNIFY/1 536 s
+[run_gates] 5/18 jobs done · running UNIFY/0 903 s, UNIFY/1 566 s
+[run_gates] 5/18 jobs done · running UNIFY/0 933 s, UNIFY/1 596 s
+[run_gates] 5/18 jobs done · running UNIFY/0 963 s, UNIFY/1 627 s
+[run_gates] 6/18 jobs done · running UNIFY/0 993 s, UNIFY/2 17 s
+[run_gates] 6/18 jobs done · running UNIFY/0 1023 s, UNIFY/2 47 s
+[run_gates] 6/18 jobs done · running UNIFY/0 1053 s, UNIFY/2 77 s
+[run_gates] 7/18 jobs done · running UNIFY/2 107 s, UNIFY/3 19 s
+[run_gates] 7/18 jobs done · running UNIFY/2 137 s, UNIFY/3 49 s
+[run_gates] 7/18 jobs done · running UNIFY/2 167 s, UNIFY/3 79 s
+[run_gates] 7/18 jobs done · running UNIFY/2 197 s, UNIFY/3 109 s
+[run_gates] 7/18 jobs done · running UNIFY/2 227 s, UNIFY/3 139 s
+[run_gates] 7/18 jobs done · running UNIFY/2 257 s, UNIFY/3 169 s
+[run_gates] 7/18 jobs done · running UNIFY/2 287 s, UNIFY/3 199 s
+[run_gates] 8/18 jobs done · running UNIFY/3 229 s, WATERTANK 10 s
+[run_gates] 8/18 jobs done · running UNIFY/3 259 s, WATERTANK 40 s
+[run_gates] 9/18 jobs done · running UNIFY/3 289 s, TRAILER 20 s
+[run_gates] 9/18 jobs done · running UNIFY/3 319 s, TRAILER 50 s
+[run_gates] 10/18 jobs done · running TRAILER 80 s, WEIGHT 8 s
+[run_gates] 11/18 jobs done · running TRAILER 110 s, TAXICLEAR/0 6 s
+[run_gates] 11/18 jobs done · running TRAILER 140 s, TAXICLEAR/0 36 s
+[run_gates] 11/18 jobs done · running TRAILER 170 s, TAXICLEAR/0 66 s
+[run_gates] 11/18 jobs done · running TRAILER 200 s, TAXICLEAR/0 96 s
+[run_gates] 11/18 jobs done · running TRAILER 230 s, TAXICLEAR/0 126 s
+[run_gates] 11/18 jobs done · running TRAILER 260 s, TAXICLEAR/0 156 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 186 s, TAXICLEAR/1 19 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 216 s, TAXICLEAR/1 49 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 246 s, TAXICLEAR/1 79 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 276 s, TAXICLEAR/1 109 s
+[run_gates] 12/18 jobs done · running TAXICLEAR/0 306 s, TAXICLEAR/1 139 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 336 s, TAXICLEAR/2 2 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 366 s, TAXICLEAR/2 32 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 396 s, TAXICLEAR/2 62 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 426 s, TAXICLEAR/2 92 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 456 s, TAXICLEAR/2 122 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 486 s, TAXICLEAR/2 152 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 516 s, TAXICLEAR/2 182 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 546 s, TAXICLEAR/2 212 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 576 s, TAXICLEAR/2 242 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 606 s, TAXICLEAR/2 272 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 636 s, TAXICLEAR/2 302 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 666 s, TAXICLEAR/2 332 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 696 s, TAXICLEAR/2 362 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 726 s, TAXICLEAR/2 392 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 756 s, TAXICLEAR/2 422 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 786 s, TAXICLEAR/2 452 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 816 s, TAXICLEAR/2 482 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 846 s, TAXICLEAR/2 513 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 876 s, TAXICLEAR/2 543 s
+[run_gates] 13/18 jobs done · running TAXICLEAR/0 906 s, TAXICLEAR/2 573 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 936 s, TAXICLEAR/3 19 s
+[run_gates] 14/18 jobs done · running TAXICLEAR/0 966 s, TAXICLEAR/3 49 s
+[run_gates] 15/18 jobs done · running TAXICLEAR/0 996 s, SUBSTEP 8 s
+=== SUBSTEP ===
+pietenpol                          79 -> 75 substeps, 1 dampers cut (zeta >= 3.59), network 2.76
+  tigermoth                          the flight box: 200 -> 120 substeps, 166 wing springs softened (x0.36 at most), network 2.50
+  stearman                           132 -> 92 substeps, 4 dampers cut (zeta >= 3.88), network 2.40
+  camel                              the flight box: 200 -> 120 substeps, 178 wing springs softened (x0.34 at most), network 2.54
+  sesqui                             the flight box: 148 -> 120 substeps, 2 wing springs softened (x0.66 at most), network 1.92
+  jodel                              200 -> 183 substeps, 2 dampers cut (zeta >= 4.63), network 2.42
+  jodel                              the flight box: 183 -> 120 substeps, 88 wing springs softened (x0.43 at most), network 2.84
+  c172                               the flight box: 200 -> 121 substeps, 66 wing springs softened (x0.26 at most), network 2.69
+  caravan                            174 -> 162 substeps, 2 dampers cut (zeta >= 3.62), network 2.84
+  rv                                 the flight box: 200 -> 142 substeps, 46 wing springs softened (x0.39 at most), network 2.85
+  floatplane                         the flight box: 142 -> 120 substeps, 0 wing springs softened (xInfinity at most), network 1.33
+  motorglider                        the flight box: 200 -> 120 substeps, 98 wing springs softened (x0.25 at most), network 2.29
+  radial                             200 -> 200 substeps, 4 dampers cut (zeta >= 4.31), network 2.33
+  radial                             the flight box: 200 -> 145 substeps, 34 wing springs softened (x0.48 at most), network 2.86
+  etrainer                           the flight box: 200 -> 142 substeps, 88 wing springs softened (x0.25 at most), network 2.30
+  ttail                              the flight box: 200 -> 132 substeps, 51 wing springs softened (x0.39 at most), network 2.85
+  vtail                              the flight box: 200 -> 131 substeps, 52 wing springs softened (x0.39 at most), network 2.85
+  archaeopteryx                      the flight box: 128 -> 120 substeps, 4 wing springs softened (x0.88 at most), network 1.51
+  ls4                                199 -> 158 substeps, 4 dampers cut (zeta >= 3.03), network 2.38
+  ls4                                the flight box: 158 -> 124 substeps, 19 wing springs softened (x0.62 at most), network 2.85
+  da62                               the flight box: 200 -> 141 substeps, 78 wing springs softened (x0.25 at most), network 2.70
+  skymaster                          200 -> 141 substeps, 2 dampers cut (zeta >= 3.14), network 2.84
+  p38                                the flight box: 200 -> 145 substeps, 22 wing springs softened (x0.43 at most), network 2.85
+  trimotor                           the flight box: 200 -> 157 substeps, 38 wing springs softened (x0.47 at most), network 2.84
+  fourEngine                         the flight box: 200 -> 162 substeps, 24 wing springs softened (x0.47 at most), network 2.86
+  beaver                             200 -> 131 substeps, 4 dampers cut (zeta >= 2.67), network 2.84
+  test_copies/build_v10_birdman_2026-09-18.json 121 -> 78 substeps, 2 dampers cut (zeta >= 3.42), network 2.46
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1026 s, TANKMOUNT 8 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1057 s, TANKMOUNT 38 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1087 s, TANKMOUNT 68 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1117 s, TANKMOUNT 98 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1147 s, TANKMOUNT 128 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1177 s, TANKMOUNT 158 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1207 s, TANKMOUNT 188 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1237 s, TANKMOUNT 218 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1267 s, TANKMOUNT 248 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1297 s, TANKMOUNT 278 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1327 s, TANKMOUNT 308 s
+[run_gates] 16/18 jobs done · running TAXICLEAR/0 1357 s, TANKMOUNT 338 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1387 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1417 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1447 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1477 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1507 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1537 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1567 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1597 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1627 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1657 s
+[run_gates] 17/18 jobs done · running TAXICLEAR/0 1687 s
+=== TAXICLEAR ===
+--- shard 0/4 (1710.0 s) ---
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  Jolene: 507 stand / parked / route rows, Jumbo Mine Street's tightest 0.32 m over its need
+  KNOWN 9 Cessna 172 (F-HCSN) from the mill: tried, rejected on the roll - will not reach Vr: 1.44 m/s^2 needs 198 m more, 158 m left
+  Cessna 172 (F-HCSN) span 11.0 m from the mill: NOT airborne at 360 s, the wing 2.67 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15352.8) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the user's Cub  span 10.7 m from the mill: airborne at 50 s, the wing 2.63 m off the nearest footprint (item mn_s_mine/clinic at (7255.5, -15353.3) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.02 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  10 the fleet's spots: w2 12 (aaaaaaaaaaaa), xw_rough 0 (), HOME 12 (saaaaaaaaaaa), w3 12 (aaaaaaaaaaaa), SEA 12 (rrrrrrrrrrrr), mk_sea 12 (rrrrrrrrrrrr), mn_strip 0 (), nv_strip 3 (aaa), tw_ski 0 (), w5 7 (rrrrrrr), w6 3 (rrr), w7 12 (aaarrrrrrrrr), w4 12 (aaaaaaaaaaaa), w8 12 (aaaaaaaarrrr), w1 3 (saa), cb_sea 12 (rrrrrrrrrrrr), mt_strip 0 (), w9 12 (aaaaaaaaaaaa), w10 0 (), w11 12 (aaaaaaaaaaaa), w12 0 (), w13 12 (aaaaarrrrrrr), w14 12 (rrrrrrrrrrrr), w15 3 (rrr), w16 1 (r), w17 0 (), w18 12 (aaaaaaaaarrr), w19 0 (), w20 12 (aaaarrrrrrrr), w21 12 (aaaaaarrrrrr), w22 0 (), w23 12 (rrrrrrrrrrrr); 51711 rows in 2.6 s
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.09 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 317 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: FAIL (2)
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (167.4 s) ---
+11a w7 the user's Cub: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the user's Cub   346 turn-around plans, the tightest 2.14 m over its need (tw_ski end1 -25 m the user's Cub)
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+  11 the turn-around [shard 1/4] in 160 s
+GATE TAXICLEAR: FAIL (1)
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (583.9 s) ---
+11a w7 the Jodel: not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Jodel        346 turn-around plans, the tightest 3.34 m over its need (tw_ski end1 -15 m the Jodel)
+  11c the Cessna 172 (F-HCSN) declines East Point (strip-too-short: East Point Clearing has 150 m of strip for a 242 m landing run (and a 407 m take-off) - not going there) - flown to 02/20
+  11c the Cessna 172 (F-HCSN) from the altiport apron after the slope roll-on: airborne at 70 s, the wing 5.10 m off (prop ob:tw_o19 at (314.1, -7808.7) in TAXI, t 40 s), 0 contacts | 
+  11 the turn-around [shard 2/4] in 576 s
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+--- shard 3/4 (70.8 s) ---
+11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Cessna 172 (F-HCSN) 346 turn-around plans, the tightest 0.32 m over its need (mn_strip end1 -15 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.06 m off (item mn_s_mine/clinic at (7255.0, -15352.9) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 3/4] in 63 s
+GATE TAXICLEAR: PASS
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+=== UNIFY ===
+--- shard 0/4 (1064.8 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (639.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.1 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.36, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (307.0 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.28, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (340.6 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.70, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 7.13 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1971 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80472 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it, none on the standard taildragger monowheel
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+=== WATERTANK ===
+A. LATENT
+  ok   A only the Archaeopteryx and the LS4-alike carry water (none other)
+B. THE BILL
+  ok   B the shell 1.602 kg, the airframe's (genVesselResolve: 1.602)
+  ok   B the water 10.00 kg a payload at 0.300 m (20 L at half, at 0.3)
+  ok   B the empty mass +4.32 kg (the shell and the structure for 20 kg more)
+  ok   B the clamps: {"bay":"cabin","capacity":400,"fill":1} (one tank kept: the empty one dropped)
+  ok   B nothing listed: no water key
+C. THE DUMP
+  ok   C the params: 10.00 kg, 1 outlet, 1.670 L/s (a 40 mm hole, Torricelli)
+  ok   C the valve's key on a build with water, shut, the tanks full
+  ok   C shut 2 s: 0.000 kg gone
+  ok   C open 3 s: 5.010 kg out (the rate says 5.010); the aeroplane 5.010 kg lighter; the flow 1.670 kg/s
+  ok   C empty: 0.000 kg left, the flow 0, 10.000 kg gone
+  ok   C a burn after the dump (the Cub, 4 nodes holding both): 10.121 kg lighter = 10.000 kg of water + 0.121 kg of fuel
+  ok   C reset: the tanks full, the valve shut, the mass to the bit
+  ok   C the snapshot carries the dump (8.330 kg, back: 8.330)
+  ok   C a build without water: no valve key, no water state
+D. THE CARD
+  ok   D the Archaeopteryx through the join: {"bay":"nose","capacity":5,"fill":1,"along":-0.06}
+  ok   D 5 kg of water at -0.060 m, ahead of the pilot (1.117)
+  ok   D the dump empties it (0.000 kg left after 10 s)
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3733:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1402:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3733:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1402:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== TOW ===
+--- shard 0/3 (513.4 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.83 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.6 m/s, bank 0.6 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 25.0 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 1.9 deg (14.7 s at 26.3 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.3 deg; to the lift-off: -10.8 (2.9), 4.3 deg (8.8 s at 16.8 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.3 at its lowest (0.4 under its base), bank 7.5 deg; to the lift-off: -8.3 (0.4), 7.5 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 24.0 s, 16.8 m/s, 261 m down the slope; to Glider Field (divert Glider Field 596 m, burn 428 m, downwind 194 m, base 101 m, final 64 m); landed OFF it 320 m in, 0.6 m off the centreline, -131 m left (completed)
+ok   PERF     the glider's frame 8.403 ms without the line, 10.322 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (344.0 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 879 m in (365 past the aim), 2.4 m off the centreline, sink 0.23 m/s, 1037 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (524.4 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 911 m in (398 past the aim), 0.0 m off the centreline, sink 0.37 m/s, 1304 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== TRAILER ===
+ok   FIT      the floatplane (510 kg) at rest on its trailer: 4 pads on 2 float keels (fore and aft of the step, 0.87 m out), the cradle 6 deg nose-up; the bunks carry 100 % of the weight, give 2.6 cm; the ball 894 N down (9.8 % of the train behind it); the nose 2.02 m behind the ball; the latch shut
+ok   FLOATS   the floatplane down 13/31 behind the Conquer (to 101 km/h, 1.6 VRot): the latch open 10.5 s on at 23.3 m/s (1.33 VRot), 138 m down the runway - the wing carries it (the cradle 9 % of the weight); off the bunks 13.4 s; 223 m up at 48 s; the car stopped 393 m down the runway (of 2245), on it (0 samples off), the ball 1.46 kN at most
+ok   HULL     the classic-V flying boat (913 kg, a pylon O-540): 2 keel pads (rollers), 4 chine pads (bunks); the latch open 12.3 s on at 26.9 m/s (1.11 VRot), 185 m down; off the bunks 16.1 s, 227 m up; the car stopped 503 m down the runway (0 samples off)
+ok   HOLD     the floatplane at idle, the car at 54 km/h (under its 1.05 VRot): the run abandoned 28 s on - no lift-off 20 s at 54 km/h: stopping with the plane on its bunks; the latch shut; the keel -0.1 cm over its bunks at most; at the end the car at -0.00 m/s, the bunks carrying 100 %
+ok   JOINED   the floatplane as the game loads it (the garage's chain), 3 s on its bunks: 0 members broken, the bunks carry 100 %, give 3.1 cm
+ok   AUTOPILOT the floatplane launched by the autopilot: the launch's hands to 17.9 s, 20 m up, then the pilot: CLIMB -> ENROUTE, 353 m up 90 s on; it plans its landing on water (Jolene AFB 13/31 is concrete (floats land on water only) - landing at Greywater Dock instead)
+ok   PERF     the floatplane's frame 13.866 ms on the runway, 11.259 ms on its trailer (the cradle: 4 pads a substep, their impulses); the trailer's pose and loads 6.9 us a frame; the car 0.1 ms (GATE DRIVE-TRIP); the run's 0.220 ms car + trailer
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 306 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 198 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 2939 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 114 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 60 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 19 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.3 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: PASS
+=== WINCH ===
+ok   LAUNCH    the motorglider (motor off, 278 kg; the hook 2 nodes) on 1000 m of cable to the winch, Jolene AFB 13/31 from runway 13's end: lift-off 3.9 s, 24.3 m/s, 30 m; the climb at 24.0-25.1 m/s (the driver holds 24.7, Vs 15.4); released at 245 m, 41 s, 24.0 m/s, 89 m short of the winch (the top of the launch (the back-release: the line 70° up)); the line 3.14 kN at most (weak link 4.4 kN); the drum 28.7 m/s at most
+ok   RUNNER    the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip 51 N at most (without the runner 0); the bank on the ground run 0.4 deg settled, 0.9 as the runner lets go at 6 m/s (without: 1.2), 2.2 at most (without: 2.4); lift-off 6.9 s, 33.5 m/s (without: 6.2 s)
+ok   GLIDE     released, 15 s gliding: 23.2-24.7 m/s, bank 0.5 deg at most, 219 m at the end; the drum braked to 0.00 m/s
+ok   RELEASE   the key at 100 m: off at 100.1 m (released by the pilot); the drum 0.00 m/s 6 s on
+ok   WEAK      a 1.5 kN weak link: the weak link broke (1.5 kN) at 1.5 s, 1.1 m up
+ok   CUT       a back-release that does not let go: the winch driver cut the cable (the guillotine: the line 80° up and still on) at 243 m, 43 m short of the winch
+ok   SHORT     600 m of cable: released at 125 m (the top of the launch (the back-release: the line 70° up)), below the 1000 m launch's 245 m
+ok   AUTOPILOT the launch by the autopilot: released at 245 m, the pilot from 43 s: CLIMB -> GLIDE; 40 s on 172 m up at 24.0 m/s
+ok   CIRCUIT   released at 245 m; left-hand at Jolene AFB 13/31: burn 215 m, downwind 178 m, base 110 m, final 77 m; landed on the runway, 1.5 m off the centreline, sink 0.40 m/s, 1016 m left (completed)
+ok   PERF      the glider's frame 5.840 ms without the line, 6.726 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+ok   DRAWS     the permanent winch: 239 meshes (0 with an onBeforeRender) merged into 13 (0), 13 materials of 13, 63672 triangles of 63672; the world box moved 0.000 mm, the fairlead 0.0000 mm; aLoc + aBox carried; the LOD at 0 / 300 / 900 m (far: steel, deck, trim, rubber, body, shadows near only); shown: 50 m 13/-/-, 320 m -/5/-, 920 m -/-/0, 2000 m -/-/0; a second apply a no-op; per draw nothing (no onBeforeRender, uniformsNeedUpdate or uWxInv in _winch_weather.js)
+ok   MODULE    winch_mode.js in node: 1000 m of cable to a winch set up at Jolene AFB 13/31's far end; the winch in the scene (239 parts merged into 18 meshes, the club's weathering on 18 of them, the fairlead 999 m from the start), the cable drawn; the launch by the hands: the top of the launch (the back-release: the line 70° up) at 245 m; the plate: "on the winch cable, 1000 m - the winch takes up the slack as you fly (the autopilot flies the launch)" / "on the winch: 2.1 kN, the cable 7° up, reeling 71 km/h (the driver holds 89 km/h) - R to release" / "off the cable: the top of the launch (the back-release: the line 70° up)"; towStop cleared it; a PERMANENT winch 900 m ahead: the cable to it (901 m, 0 built), still standing after the launch
+ok   PLACED    the record's permanent winch (1, the user's: one, at the far end from the usual take-off): xw_winch at (-1164.88, -496.19) yaw -2.2864: station 40 m of 2325 (40 m from the far end), 25.5 m off the centreline, the fairlead 2172 m from the usual line-up (station 2215), facing it 1.000
+ok   PLACED    winchStart from the usual line-up takes xw_winch (2173 m of cable, 0 built); from the other end (the winch behind it) one is set up (1000 m, 1 built) and towStop takes it away (0 left); xw_winch stays
+ok   LONG      the permanent winch's whole cable (2172 m, its length from the usual line-up): lift-off 4.1 s, the climb at 23.9-24.9 m/s, the top of the launch (the back-release: the line 70° up) at 577 m, 86 s; the line 3.14 kN at most (weak link 4.4), the drum 27.6 m/s at most; the pilot CLIMB -> GLIDE
+ok   PLACED    it collides: 84580 triangles in 9 x 18 columns of 0.5 m; a point inside it pushed out yes, 2 m clear of its side clear; its nearest column 24.00 m off the centreline (the paved edge 22.5)
+ok   PLACED    13 materials on a winch, every one a MeshStandardMaterial made by MATLIB (0 with maps in node - the house library's scans are the page's Images, HOUSE_TEX_SETS)
+ok   PLACED    the censuses' box for gen:winch [-1.46, 0, -2.98, 1.19, 4.26, 4.25] holds the built winch [-1.45, -0.00, -2.97 .. 1.18, 4.25, 4.25]
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== WEIGHT ===
+| card | empty ours / real | band | seats / fuel L | design gross | gauge fus/wing/tail/gear | gear % W0 | structure % empty |
+| cub        | 356 / 345 (3 %) | +-15 % | 2 / 45 | 558 | 1.00/1.01/1.01/1.01 | 4.9 | 52 |
+  ok     cub: empty 356 kg within 15 % of 345 (J-3C-65: 308-345 published; 345 with the 65 hp)
+  ok     cub: the gear is 2-9 % of the design gross
+  ok     cub: the structure is 40-72 % of the empty weight
+  ok     cub: every gauge inside GEN_GAUGE's clamp
+  ok     cub: the design gross carries a load over the empty weight
+| pietenpol  | 343 / 280 (22 %) | +-25 % | 2 / 60 | 566 | 0.96/1.01/1.01/0.90 | 4.2 | 50 |
+  ok     pietenpol: empty 343 kg within 25 % of 280 (Air Camper (A-65): 250-300 by builder)
+  ok     pietenpol: the gear is 2-9 % of the design gross
+  ok     pietenpol: the structure is 40-72 % of the empty weight
+  ok     pietenpol: every gauge inside GEN_GAUGE's clamp
+  ok     pietenpol: the design gross carries a load over the empty weight
+| jodel      | 337 / 360 (-6 %) | +-15 % | 2 / 22 | 523 | 0.94/0.98/0.98/0.85 | 4.8 | 53 |
+  ok     jodel: empty 337 kg within 15 % of 360 (D.119: 360)
+  ok     jodel: the gear is 2-9 % of the design gross
+  ok     jodel: the structure is 40-72 % of the empty weight
+  ok     jodel: every gauge inside GEN_GAUGE's clamp
+  ok     jodel: the design gross carries a load over the empty weight
+| c172       | 655 / 736 (-11 %) | +-15 % | 4 / 212 | 1168 | 1.02/1.02/1.02/1.04 | 3.7 | 53 |
+  ok     c172: empty 655 kg within 15 % of 736 (172R: 736 (1620 lb) standard empty)
+  ok     c172: the gear is 2-9 % of the design gross
+  ok     c172: the structure is 40-72 % of the empty weight
+  ok     c172: every gauge inside GEN_GAUGE's clamp
+  ok     c172: the design gross carries a load over the empty weight
+| rv         | 477 / 500 (-5 %) | +-15 % | 2 / 159 | 772 | 0.90/0.84/0.86/0.76 | 4.4 | 47 |
+  ok     rv: empty 477 kg within 15 % of 500 (RV-7 (IO-360, fixed pitch): 490-510)
+  ok     rv: the gear is 2-9 % of the design gross
+  ok     rv: the structure is 40-72 % of the empty weight
+  ok     rv: every gauge inside GEN_GAUGE's clamp
+  ok     rv: the design gross carries a load over the empty weight
+| savannah   | 354 / 300 (18 %) | +-35 % | 2 / 68 | 573 | 0.82/0.72/0.76/0.61 | 4.2 | 58 |
+  ok     savannah: empty 354 kg within 35 % of 300 (Savannah S (912): 295-305)
+  ok     savannah: the gear is 2-9 % of the design gross
+  ok     savannah: the structure is 40-72 % of the empty weight
+  ok     savannah: every gauge inside GEN_GAUGE's clamp
+  ok     savannah: the design gross carries a load over the empty weight
+| tigermoth  | 555 / 506 (10 %) | +-20 % | 2 / 87 | 797 | 1.06/1.20/1.16/1.17 | 4.1 | 55 |
+  ok     tigermoth: empty 555 kg within 20 % of 506 (DH.82A: 506)
+  ok     tigermoth: the gear is 2-9 % of the design gross
+  ok     tigermoth: the structure is 40-72 % of the empty weight
+  ok     tigermoth: every gauge inside GEN_GAUGE's clamp
+  ok     tigermoth: the design gross carries a load over the empty weight
+| stearman   | 881 / 878 (0 %) | +-15 % | 2 / 174 | 1206 | 1.27/1.47/1.38/1.80 | 4.4 | 58 |
+  ok     stearman: empty 881 kg within 15 % of 878 (PT-17 (W-670): 878)
+  ok     stearman: the gear is 2-9 % of the design gross
+  ok     stearman: the structure is 40-72 % of the empty weight
+  ok     stearman: every gauge inside GEN_GAUGE's clamp
+  ok     stearman: the design gross carries a load over the empty weight
+| beaver     | 1115 / 1361 (-18 %) | +-30 % | 8 / 360 | 2055 | 1.20/1.35/1.29/1.59 | 2.1 | 48 |
+  ok     beaver: empty 1115 kg within 30 % of 1361 (DHC-2 (R-985): 1361; wheels, no floats)
+  ok     beaver: the gear is 2-9 % of the design gross
+  ok     beaver: the structure is 40-72 % of the empty weight
+  ok     beaver: every gauge inside GEN_GAUGE's clamp
+  ok     beaver: the design gross carries a load over the empty weight
+| caravan    | 1140 / 2145 (-47 %) | +-50 % | 10 / 1257 | 2780 | 1.32/1.57/1.46/1.99 | 2.3 | 54 |
+  ok     caravan: empty 1140 kg within 50 % of 2145 (208 (PT6A-114A): 2145 typical equipped)
+  ok     caravan: the gear is 2-9 % of the design gross
+  ok     caravan: the structure is 40-72 % of the empty weight
+  ok     caravan: every gauge inside GEN_GAUGE's clamp
+  ok     caravan: the design gross carries a load over the empty weight
+| mw5        | 205 / 160 (28 %) | +-45 % | 1 / 20 | 300 | 0.83/0.74/0.78/0.63 | 6.8 | 62 |
+  ok     mw5: empty 205 kg within 45 % of 160 (MW5 Sorcerer (503): 160)
+  ok     mw5: the gear is 2-9 % of the design gross
+  ok     mw5: the structure is 40-72 % of the empty weight
+         JOIN mw5: prop: through the wing (24 of 288 points), through the body (15 points), through the rod boom (227 mm of blade past it)
+  ok     mw5: every gauge inside GEN_GAUGE's clamp
+  ok     mw5: the design gross carries a load over the empty weight
+GATE WEIGHT: PASS
+=== TANKMOUNT ===
+cub x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  cub x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pietenpol x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  pietenpol x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  tigermoth x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  stearman x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  camel x1           vessels 1  mount meshes 0  shell 185/396  hardware 324/1075 past a skin [straps 324/776 63.9mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 141.4 mm through fuselage sheet
+  camel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  camel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1075 past a skin  omitted: filler,vent  fit ok  flown ves 3
+  pittsAlike x1      vessels 1  mount meshes 0  shell 98/396  hardware 148/1075 past a skin [straps 148/776 22.2mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 56.4 mm through fuselage sheet
+  pittsAlike x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pittsAlike x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  sesqui x1          vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.66       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  sesqui x0.45       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  jodel x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  jodel x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  jodel x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  c172 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  c172 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  chinook x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  chinook x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 2
+  caravan x1         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.66      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  caravan x0.45      vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x1              vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.66           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  rv x0.45           vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  spitfire x1        vessels 1  mount meshes 0  shell 70/396  hardware 34/1075 past a skin [straps 34/776 8.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 25.5 mm through fuselage sheet
+  spitfire x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  spitfire x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x1        vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.66     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  roadster x0.45     vessels 1  mount meshes 0  shell 0/396  hardware 0/1276 past a skin  fit ok  flown ves 4
+  savannah x1        vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.66     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  savannah x0.45     vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  ul1 x1             vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ul1 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  ul1 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  floatplane x1      vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  floatplane x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pusherPod x1       vessels 1  mount meshes 0  shell 0/396  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.66    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pusherPod x0.45    vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  motorglider x1     vessels 1  mount meshes 0  shell 295/396  hardware 729/926 past a skin [straps 579/776 230.7mm, sender 150/150 88.4mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 317.1 mm through 
+  motorglider x0.66  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  motorglider x0.45  vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x1          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  radial x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x1        vessels 1  mount meshes 0  shell 289/396  hardware 683/926 past a skin [straps 533/776 181.9mm, sender 150/150 77mm]  omitted: filler,sump,outlet,vent  fit NOT  flown ves 3  worst shell 283.3 mm through 
+  etrainer x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  etrainer x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  ttail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x1           vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.66        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  vtail x0.45        vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x1             vessels 1  mount meshes 0  shell 203/396  hardware 538/1046 past a skin [straps 388/776 189.3mm, sender 150/150 64.9mm]  omitted: sump,outlet,vent  fit NOT  flown ves 4  worst shell 241.7 mm through 
+  mw5 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  mw5 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  archaeopteryx x1   vessels 3  mount meshes 0  shell 180/1221  hardware 174/4331 past a skin [ribs 174/1940 11.6mm]  omitted: terminals,feet,terminals,feet,vent  fit NOT/NOT/NOT  flown ves 5  worst shell 25.2 mm through edSpinner
+  KNOWN archaeopteryx x0.66: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.66 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  KNOWN archaeopteryx x0.45: the hanging nacelle's pod: an auto-placed pack is judged by the bay's section (owed: TANK-FIT on this pod)
+  archaeopteryx x0.45 vessels 3  mount meshes 0  shell 0/1221  hardware 0/5153 past a skin  omitted: vent  fit ok/ok/NOT  flown ves 5
+  ENGINELESS ls4: no tank or pack (card nose 5 L, the join none)
+  ls4 x1             vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x1            vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.66         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  da62 x0.45         vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  twinBush x1        vessels 1  mount meshes 0  shell 106/396  hardware 12/1195 past a skin [straps 12/776 42.1mm]  omitted: vent  fit NOT  flown ves 4  worst shell 116.3 mm through fuselage sheet
+  twinBush x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  twinBush x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  skymaster x1       vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.66    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  skymaster x0.45    vessels 0  mount meshes 0  shell 0/0  hardware 0/0 past a skin  fit   flown ves 1
+  p38 x1             vessels 1  mount meshes 0  shell 187/396  hardware 324/1118 past a skin [straps 260/776 201.3mm, sump 64/72 130.1mm]  omitted: outlet,vent  fit NOT  flown ves 4  worst shell 292.1 mm through 
+  p38 x0.66          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  p38 x0.45          vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  pushPull x1        vessels 1  mount meshes 0  shell 96/396  hardware 88/1075 past a skin [straps 88/776 21.3mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 93.5 mm through fuselage sheet
+  pushPull x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  pushPull x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x1        vessels 1  mount meshes 0  shell 97/396  hardware 64/1075 past a skin [straps 62/776 15.9mm, sump 2/72 1.4mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 70.2 mm through fuselage sheet
+  trimotor x0.66     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  trimotor x0.45     vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  fourEngine x1      vessels 1  mount meshes 0  shell 88/396  hardware 62/1195 past a skin [straps 62/776 17.7mm]  omitted: vent  fit NOT  flown ves 4  worst shell 92.4 mm through fuselage sheet
+  fourEngine x0.66   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  fourEngine x0.45   vessels 1  mount meshes 0  shell 0/495  hardware 0/1195 past a skin  omitted: vent  fit ok  flown ves 4
+  beaver x1          vessels 1  mount meshes 0  shell 96/396  hardware 113/1075 past a skin [straps 88/776 21mm, sump 25/72 50.5mm]  omitted: filler,vent  fit NOT  flown ves 3  worst shell 92 mm through fuselage sheet
+  beaver x0.66       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+  beaver x0.45       vessels 1  mount meshes 0  shell 0/495  hardware 0/1276 past a skin  fit ok  flown ves 4
+GATE TANKMOUNT: PASS
+
+──────── summary ────────
+SUBSTEP   PASS    30.2 s
+TAXICLEAR FAIL  1710.0 s  [4 shards]
+UNIFY     FAIL  1064.8 s  [4 shards]
+ULTRALIGHT PASS   370.5 s
+WATERTANK PASS    50.3 s
+TOW       FAIL   524.4 s  [3 shards]
+TRAILER   PASS   271.0 s
+WINCH     PASS   321.2 s
+WEIGHT    PASS    32.7 s
+TANKMOUNT PASS   368.1 s
+total           4743.2 s
+wall            4016.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
