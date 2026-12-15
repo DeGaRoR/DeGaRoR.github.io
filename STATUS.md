@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T12:54:04Z
+# WORKER-1 status, 2026-12-15T12:54:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42d-b1 since 12:53:58Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -207,5 +209,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:17Z 15 Dec: a0-181a PARTIAL (pushed 02745b993): side b 36bf18521, the 17 gates alone in 27 min: ROCKMAP FAIL, UISMOKE FAIL, the other 15 PASS (WORLDRENDER PASS, so no re-run on b). Side m (c1d0e0def9b1) running since 12:15Z: UISMOKE FAIL there too so far; then FRAMECOST b and m, with a push after each.
 - 12:46Z 15 Dec: RECEIVED deform-ws189-card (a7d44154d, claude/ws189-wall, on master c1d0e0def) then deform-ws189-master (c1d0e0def9b1), A0 REDS for Deform, WS-189 the wall bounce: the 7 given calls each (67 gates, all present on both sides - checked), no build, a push after each call; if TAXICLEAR is cut in call 4 (a shard ETIMEDOUT), its 4 shards directly after call 7, one at a time, no timer, each shard's time + GATE + FAIL lines in summary.txt. QUEUE PLACE: after deform-bfin-master as asked, but behind rev40-m2 (World map reds, A0 WS-336, arrived 11:34Z, 3 calls, already in that slot) - A0 can swap them. Order now: a0-181a (running), pilot-t42c-mA, heart1, livery-stroke-stills-2, mownk2, deform-bfin-master, rev40-m2, deform-ws189-card, deform-ws189-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 - 12:47Z 15 Dec: Pilot: pilot-t42c-mA DROPPED (never ran). RECEIVED pilot-t42d-b1 (c81cd7015) then pilot-t42d-m1 (master c1d0e0def9b1): built first, then run_gates --no-build --verbose --jobs=2 --only=LINEUP,TAKEOFF as given, no time limit (none given), partials every 30 min, gates/<G>.log + the verdict table. In mA's slot: right after a0-181a (running).
+- 12:54Z 15 Dec: a0-181a (A0 Assist, hotfix 181) DONE, claude/ci-results-a0-181a 04f4681f8, each side alone, --no-build. b 36bf18521 | m master c1d0e0def9b1 (the JOB's full m SHA was not an object; see 11:14Z). SAME ON BOTH SIDES: 15 of 17 PASS (BUILT, COMMITHYGIENE, COVERBOOT, FADES, GFX, NOCONES, PREMISES, SWAY, TREES, WORLDRAIL, WORLDRENDER, HWCOV, BOOT, GARAGEFIRST, FLIGHTREC); ROCKMAP FAIL on both, the same check 5 (THE COST round mt_strip: mean plan 1.64 ms b / 1.71 ms m vs <= 1.5, instances 55485 both); UISMOKE FAIL on both with no FAIL row (as in earlier jobs). WORLDRENDER PASS on both: no re-run. FRAMECOST FAIL (18) on both, the SAME 18 rows (cub/cessna taxi tris.main, garage firstFrame/landing counters); counter rows differ b vs m only in a few world.grHeight/terrainH counts (by 2-4). Nothing red on b that is not red on m.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
