@@ -19,3 +19,20 @@ STEP 3 exit 137, 335 s
 STEP 3 RE-RUN (the first try was stopped at 270 s to give a0-183k the machine alone)
 STEP 3 4e7e7952f: cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2
 STEP 3 exit 1, 2849 s
+=== CMD exit=1 2026-12-15T19:50:13Z
+=== CMD 2026-12-15T19:50:13Z: until [ -f /tmp/claude-0/s/347597138356/scratchpad/q/a183b_x.done ] && [ -f /tmp/claude-0/s/347597138356/scratchpad/q/a183b_tc.done ]; do sleep 15; done; cat ci/a0-183b/side_steps.txt ci/a0-183b/direct_runs.txt
+SIDE TREE d708c22b8 at 17:22:08: node flyDiy/tools/build.js (not committed)
+SIDE build exit 0
+STEP 4 pins: flyDiy/tools/_map_smoke.js flyDiy/tools/test_ui_smoke.js from 68e5ab5c6 (REDS), uncommitted, side tree
+STEP 4 start 17:22:12: cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1
+STEP 4 exit 0, 240 s
+STEP 4 pins restored
+STEP 5 start 17:26:15: cd flyDiy && node tools/run_gates.js --no-build --only=LAZY,GARAGEFIRST,PREMISES --jobs=1
+STEP 5 exit 1, 257 s
+MASTER5 LAZY 2d66eb3ff alone start 17:30:50: cd flyDiy && node tools/run_gates.js --no-build --only=LAZY --jobs=1
+MASTER5 LAZY exit 1, 178 s
+TC start 17:38:50: cd flyDiy && node --max-old-space-size=6144 tools/_taxiclear_check.js --shard=0/4 (no timer)
+TC shard 0/4: exit 1, 1951 s | GATE TAXICLEAR: FAIL (2)
+ARCH: no shard cut by the timer in step 2 (no direct run)
+=== CMD exit=0 2026-12-15T19:50:13Z
+=== CMD 2026-12-15T19:50:13Z: W=$PWD; O=$W/ci/a0-183b; M=/workspace/wt-job-a183b-m; red=''; for G in TRAILER BETA STOL RETRACT PROCURE WINGFLEX HANDLE COOL; do grep -qhE "^$G +PASS" $O/step1.log $O/step3.log || red="$red $G"; done; [ -n "$red" ] || { echo 'MASTER: none (every gate that may need one is PASS)'; exit 0; }; git worktree remove --force $M 2>/dev/null; git worktree add -q --detach $M 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3; e=0; for G in $red; do echo "MASTER $G 2d66eb3ff alone: cd flyDiy && node tools/run_gates.js --no-build --only=$G --jobs=2"; st=$(date +%s); (cd $M/flyDiy && node tools/run_gates.js --no-build --only=$G --jobs=2) > $O/m_$G.log 2>&1; x=$?; echo "MASTER $G exit $x, $(( $(date +%s) - st )) s"; [ $x = 0 ] || e=1; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; done; git worktree remove --force $M; exit $e
