@@ -1,161 +1,3 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-14T16:56:26Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES,BATTPLACE,BUGBATCH,COOL,DASH,DEFAULT,DESIGN,ENGINELESS,FIN,FRAMES; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
-GATE ENGINELESS: PASS
-GATE DEFAULT: PASS
-GATE BATTPLACE: PASS
-FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
-GATE FRAMES: FAIL (1)
-GATE BUGBATCH: PASS
-GATE FIN: PASS
-GATE COOL: PASS
-GATE DESIGN: PASS
-GATE ARCHETYPES: PASS
-GATE ARCHETYPES: PASS
-  FAIL   Caravan-alike: the circuit completes — null
-  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
-  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
-GATE ARCHETYPES: FAIL (3)
-  FAIL   LS4-alike: the circuit completes — capsized
-GATE ARCHETYPES: FAIL (1)
-GATE DASH: PASS
-=== CMD 2026-12-14T23:13:03Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GAMEPREM,GLIDE,HANDLE,HITBOX,HUB,LEAVES,LIGHTWING,MONOWHEEL,NACELLE,NACLAG; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE GLIDE: PASS
-GATE LEAVES: PASS
-GATE MONOWHEEL: PASS
-GATE HUB: PASS
-GATE NACELLE: PASS
-GATE LIGHTWING: PASS
-GATE HANDLE: PASS
-GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
-GATE NACLAG: PASS
-GATE HITBOX: PASS
-GATE GAMEPREM: PASS
-=== CMD 2026-12-14T23:36:43Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=NEWPLANE,NEWPLANE-BUILDS,PILLAR,PLANELISTS,PROCURE,RETRACT,RODROW,ROLLANIM,SAILPLANE,SLOPE; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
-  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.9 %), 27.1 m in 10 s
-  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
-  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
-GATE SLOPE: FAIL (3)
-GATE RODROW: PASS
-GATE SAILPLANE: PASS
-GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
-GATE ROLLANIM: PASS
-GATE PLANELISTS - 106 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, archive 5
-GATE PLANELISTS: PASS
-GATE PILLAR: PASS
-GATE RETRACT: PASS
-GATE NEWPLANE: PASS
-GATE NEWPLANE-BUILDS: PASS
-GATE PROCURE: PASS
-=== CMD 2026-12-15T00:02:08Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SUBSTEP,TANKMOUNT,TAXICLEAR,TOW,TRAILER,ULTRALIGHT,UNIFY,WATERTANK,WEIGHT,WINCH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
-GATE SUBSTEP: PASS
-FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
-  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
-GATE TAXICLEAR: FAIL (2)
-  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
-GATE TAXICLEAR: FAIL (1)
-GATE TAXICLEAR: PASS
-GATE TAXICLEAR: PASS
-FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
-FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
-GATE UNIFY: FAIL
-FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
-GATE UNIFY: FAIL
-FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
-GATE UNIFY: FAIL
-FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
-GATE UNIFY: FAIL
-GATE ULTRALIGHT: PASS
-GATE WATERTANK: PASS
-FAIL ALTIPORT pushed off Skyline Altiport: lift-off 24.0 s, 16.8 m/s, 261 m down the slope; to Glider Field (divert Glider Field 596 m, burn 428 m, downwind 194 m, base 101 m, final 64 m); landed OFF it 320 m in, 0.6 m off the centreline, -131 m left (completed)
-GATE TOW: FAIL
-GATE TOW: PASS
-GATE TOW: PASS
-GATE TRAILER: PASS
-GATE WINCH: PASS
-GATE WEIGHT: PASS
-GATE TANKMOUNT: PASS
-=== CMD 2026-12-15T01:09:10Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=WINGFLEX,WIRES,STICKERFIT,LIVERYFRAME,LIVERYSTICKERS,LIVERYSET,CLIP,GEOPARITY,STOL,DESIGNCHECK; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
-  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 fly, floatplane fly, pusherPod fly, motorglider def fly, radial def fly, etrainer def fly, ttail def fly, vtail fly, mw5 fly, archaeopteryx def fly, ls4 def, da62 def fly, twinBush def fly, skymaster def fly, p38 def fly, pushPull def fly, trimotor def fly, fourEngine def fly, beaver def fly
-  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
-  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
-  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
-  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
-  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
-  FAIL a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
-  FAIL a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
-  FAIL a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
-  FAIL the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
-GATE STOL: FAIL
-GATE LIVERYFRAME: PASS
-GATE STICKERFIT: PASS
-GATE LIVERYSET: PASS
-GATE LIVERYSTICKERS: PASS
-GATE CLIP — fittings against the drawn skin, at rest and posed
-GATE CLIP: PASS
-GATE GEOPARITY: PASS
-  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
-GATE DESIGNCHECK: FAIL
-GATE WIRES: PASS
-GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
-  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
-GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
-GATE WINGFLEX: FAIL (1)
-=== CMD 2026-12-15T01:27:20Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=LOAD,FLEX,PLANEFICHE,BENCH,NAMES,MUDCOAT,CONTRACTS,MISSIONS,PILOTCANFLY,DMGCERT; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
-GATE PILOTCANFLY: PASS
-GATE DMGCERT: PASS
-GATE BENCH: PASS
-GATE MUDCOAT: PASS
-GATE PLANEFICHE: PASS
-GATE CONTRACTS: PASS
-GATE MISSIONS: PASS
-GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
-GATE NAMES: PASS
-GATE FLEX: PASS
-GATE FLEX: PASS
-GATE FLEX: PASS
-GATE LOAD: PASS
-=== CMD 2026-12-15T01:53:04Z: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=CERTGATES,DMGDAMP,TIPROW,TAILCAP,DMGSCAR,DMGFABRIC,DMGSETTLE,POD,TREECRASH; e=$?; cd .. && bash /tmp/claude-0/s/347597138356/scratchpad/midpush.sh deform-bfin-card >/dev/null 2>&1; exit $e
-GATE TREECRASH: PASS
-  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 53.5 (pooled p10-p90 spread 5.5); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13694.8 (pooled p10-p90 spread 849.7)
-  FAIL  metal/trunk0 against the reference: broken p 0.955, pieces p 0.506, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - work median 36580.55 -> 66945.45 (pooled p10-p90 spread 44806.3)
-GATE TREECRASH: FAIL
-  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 2 members set (its first set is past the limit, by design), 2 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
-  FAIL  taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.62 m from where it stopped
-GATE TREECRASH: FAIL
-  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
-  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.5 cm; within +2 / -25)
-  FAIL  metal trunk-2.5: every detached piece's covering ON the ground, not over it (16.9 cm; within +2 / -25)
-GATE DMGSETTLE: FAIL
-GATE DMGDAMP: PASS
-  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (11dd1a2bd1c9)
-  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (1c7732a0a1ac)
-GATE DMGFABRIC: FAIL
-GATE DMGSCAR (672 s, 3 builds, the certificate stamped)
-  FAIL  2J 30 m/s into a trunk, 2.5 m out: 14 skipping run(s) the reader saw (3, 5, 3, 7, 10, 6, 3, 4, 3, 10, 11, 4, 3, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 51 (7 touchdowns): 63 % in one gouge, 0 craters on it
-  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
-  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
-GATE DMGSCAR: FAIL (3 of 109)
-GATE TAILCAP: 8 cards; GEN_RULES.tailStrength "one", alpha 0.25
-FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
-GATE TAILCAP: FAIL
-GATE TIPROW
-GATE TIPROW: PASS
-FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
-  FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
-  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
-  FAIL cub: no pod - the certificate (4af82886:379181) and 300 flown steps (5949104c) are the base core's, to the bit
-  FAIL jodel: no pod - the certificate (5263fc93:472404) and 300 flown steps (f8364ef8) are the base core's, to the bit
-  FAIL c172: no pod - the certificate (598665df:477545) and 300 flown steps (29a5165f) are the base core's, to the bit
-  FAIL floats: no pod - the certificate (1fb67f02:502125) and 300 flown steps (6adb256e) are the base core's, to the bit
-  FAIL twinf: no pod - the certificate (eb5d84c0:472834) and 300 flown steps (75710d6) are the base core's, to the bit
-  FAIL metal: no pod - the certificate (598665df:477545) and 300 flown steps (29a5165f) are the base core's, to the bit
-GATE POD: FAIL
-GATE CERTGATES: PASS
-
-# parsed table (ID STATUS | first failing line)
 ENGINELESS PASS
 DEFAULT PASS
 BATTPLACE PASS
@@ -238,3 +80,159 @@ BATTERY: FAIL — never deliver red.
 BATTERY: PASS
 === CMD exit=0 2026-12-15T01:53:04Z
 BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-15T02:50:39Z
+
+deform-bfin-card (A0 REDS for Deform, finish the bundle; replaces deform-bundle-cert): b5f499ef8 (its ancestor 174fae882 is master hotfix 177); the 7 given run_gates calls exactly (--no-build --jobs=2 --verbose), 69 gates, every call run even when one is red, pushed after each. No build.
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+
+# every GATE line and every FAIL row, verbatim
+GATE ENGINELESS: PASS
+GATE DEFAULT: PASS
+GATE BATTPLACE: PASS
+FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+GATE FRAMES: FAIL (1)
+GATE BUGBATCH: PASS
+GATE FIN: PASS
+GATE COOL: PASS
+GATE DESIGN: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+GATE DASH: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE GLIDE: PASS
+GATE LEAVES: PASS
+GATE MONOWHEEL: PASS
+GATE HUB: PASS
+GATE NACELLE: PASS
+GATE LIGHTWING: PASS
+GATE HANDLE: PASS
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+GATE HITBOX: PASS
+GATE GAMEPREM: PASS
+  FAIL 1 the free roll on ~9 % grass: a = g (sin - Crr cos) - a 0.465 m/s2, the law 0.505 (-7.9 %), 27.1 m in 10 s
+  FAIL 2 pushed uphill at 4.4 m/s it slows at g (sin + Crr cos) - a -1.687 m/s2, the law -1.604 (5.1 %)
+  FAIL 3 parked on 3.0 % (under Crr), no brake: it stays - 3.22 cm in 2-10 s (0.87 cm in 6-10 s)
+GATE SLOPE: FAIL (3)
+GATE RODROW: PASS
+GATE SAILPLANE: PASS
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+GATE PLANELISTS - 106 rows: reproduction 15, story 4, original 17, wip 9, next 3, legacy 53, archive 5
+GATE PLANELISTS: PASS
+GATE PILLAR: PASS
+GATE RETRACT: PASS
+GATE NEWPLANE: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE PROCURE: PASS
+GATE SUBSTEP: PASS
+FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+GATE TAXICLEAR: FAIL (2)
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+GATE UNIFY: FAIL
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+GATE UNIFY: FAIL
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+GATE UNIFY: FAIL
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+GATE UNIFY: FAIL
+GATE ULTRALIGHT: PASS
+GATE WATERTANK: PASS
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 24.0 s, 16.8 m/s, 261 m down the slope; to Glider Field (divert Glider Field 596 m, burn 428 m, downwind 194 m, base 101 m, final 64 m); landed OFF it 320 m in, 0.6 m off the centreline, -131 m left (completed)
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE TRAILER: PASS
+GATE WINCH: PASS
+GATE WEIGHT: PASS
+GATE TANKMOUNT: PASS
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 fly, floatplane fly, pusherPod fly, motorglider def fly, radial def fly, etrainer def fly, ttail def fly, vtail fly, mw5 fly, archaeopteryx def fly, ls4 def, da62 def fly, twinBush def fly, skymaster def fly, p38 def fly, pushPull def fly, trimotor def fly, f
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+  FAIL floats (bugReports/cessnaFloatsWOrks.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def DIFFERS, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 113.99 km/h, Vs0 87.69, TO 211 m)
+  FAIL twinFloats (tools/fixtures/build_v7_ultralight_2026-09-05.json (+ its float patch)): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (warn Vref 66.00 km/h, Vs0 50.77, TO 53 m)
+  FAIL rufus (builds/rufus_2026-10-18_certified.json): joined here to master's spec + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys the same), def =, 4 s DIFFERS, drawing =, design check + sheet = (pass Vref 57.64 km/h, Vs0 44.34, TO 76 m)
+  FAIL a stol record of null is the absent key (strips, params, drawing; gone from the resolved spec)
+  FAIL a stol record of {} is the absent key (strips, params, drawing; gone from the resolved spec)
+  FAIL a stol record of every device 0 is the absent key (strips, params, drawing; gone from the resolved spec)
+  FAIL the merge takes a device back off (the join states null, A3) and the aeroplane is the old one
+FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: pietenpol fly, tigermoth fly, camel fly, jodel fly, c172 def fly, chinook fly, caravan def fly, rv def fly, spitfire def fly, roadster fly, savannah def fly, ul1 fly, floatplane fly, pusherPod fly, motorglider def fly, radial def fly, etrainer def fly, ttail def fly, vtail fly, mw5 fly, archaeopteryx def fly, ls4 def, da62 def fly, twinBush def fly, skymaster def fly, p38 def fly, pushPull def fly, trimotor de
+GATE STOL: FAIL
+GATE LIVERYFRAME: PASS
+GATE STICKERFIT: PASS
+GATE LIVERYSET: PASS
+GATE LIVERYSTICKERS: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
+GATE GEOPARITY: PASS
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE WIRES: PASS
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX: FAIL (1)
+GATE PILOTCANFLY: PASS
+GATE DMGCERT: PASS
+GATE BENCH: PASS
+GATE MUDCOAT: PASS
+GATE PLANEFICHE: PASS
+GATE CONTRACTS: PASS
+GATE MISSIONS: PASS
+GATE NAMES - 19 real names held out of 299 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save
+GATE NAMES: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE LOAD: PASS
+GATE TREECRASH: PASS
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 53.5 (pooled p10-p90 spread 5.5); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13694.8 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken p 0.955, pieces p 0.506, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - work median 36580.55 -> 66945.45 (pooled p10-p90 spread 44806.3)
+GATE TREECRASH: FAIL
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.73 (wing, compression)); at 5.7 g BROKE UP, 2 members set (its first set is past the limit, by design), 2 BROKEN; the worst member at 5.7 g 1.07 (wing, compression)
+  FAIL  taxied at 3 m/s into a trunk: a dent (the nose crushed 0 cm, its null; 0 members set, 0 of the nose broken, 0 J), no crash; the spinner took it - the blades never met the trunk, the engine idling; back 0.62 m from where it stopped
+GATE TREECRASH: FAIL
+  FAIL  cub trunk-2.5: every detached piece's covering ON the ground, not over it (-26.5 cm; within +2 / -25)
+  FAIL  metal trunk-0: every detached piece's covering ON the ground, not over it (-45.5 cm; within +2 / -25)
+  FAIL  metal trunk-2.5: every detached piece's covering ON the ground, not over it (16.9 cm; within +2 / -25)
+GATE DMGSETTLE: FAIL
+GATE DMGDAMP: PASS
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (11dd1a2bd1c9)
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (1c7732a0a1ac)
+GATE DMGFABRIC: FAIL
+GATE DMGSCAR (672 s, 3 builds, the certificate stamped)
+  FAIL  2J 30 m/s into a trunk, 2.5 m out: 14 skipping run(s) the reader saw (3, 5, 3, 7, 10, 6, 3, 4, 3, 10, 11, 4, 3, 5 touchdowns) - each 80 % or more in ONE gouge, at most one crater on it - node 51 (7 touchdowns): 63 % in one gouge, 0 craters on it
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (3 of 109)
+GATE TAILCAP: 8 cards; GEN_RULES.tailStrength "one", alpha 0.25
+FAIL petrel         189 stressed-skin tail members: capped 4 (tension 0, compression 4), worst ask 1.19x its section (660, elevUpDuL/rudLA); unconverged solves refused: 1 (rudRA)
+GATE TAILCAP: FAIL
+GATE TIPROW
+GATE TIPROW: PASS
+FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL floats: pod off, the whole def is the base's bytes (c3cf46f1:181090)
+  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL cub: no pod - the certificate (4af82886:379181) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (5263fc93:472404) and 300 flown steps (f8364ef8) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (598665df:477545) and 300 flown steps (29a5165f) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (1fb67f02:502125) and 300 flown steps (6adb256e) are the base core's, to the bit
+  FAIL twinf: no pod - the certificate (eb5d84c0:472834) and 300 flown steps (75710d6) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (598665df:477545) and 300 flown steps (29a5165f) are the base core's, to the bit
+GATE POD: FAIL
+GATE CERTGATES: PASS
