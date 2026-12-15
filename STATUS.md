@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T14:30:52Z
+# WORKER-1 status, 2026-12-15T14:31:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-181m since 14:08:23Z
-- last progress: [run_gates] 2/6 jobs done · running SKISARDENT 1321 s, TOW/2 274 s
+- last progress: [run_gates] 2/6 jobs done · running SKISARDENT 1381 s, TOW/2 334 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -13,6 +13,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-181t  ref=36bf18521636daf49ed5e77134be2682fcd3cd9b
 - pilot-t42e-b2  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-b3  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
@@ -222,5 +223,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:07Z 15 Dec: RECEIVED boatlab-fly (a746533425, claude/boatlab-1, no build: hull_matrix --one=classic:<card> for the nine cards, 3 at a time, a push after each card) and boatlab-cards (fc48991b1, claude/scratch-boatlab-cards, build.js first, then the 55 gates as given --jobs=2 --verbose, a push after each gate printed; every FAIL row by check name), Planes seaplanes, due Wed 16 Dec 16:00Z. All nine card names and all 55 gate ids present. Queued behind the Dylan / Perf / Assist jobs, ahead of sea-sweep-1 (after pilot-needk-10c).
 - 14:08Z 15 Dec: livery-stroke-stills-2 DONE, claude/ci-results-livery-stroke-stills-2 daf65d764, 21d9a58ed, build + plane_shot as given (12 min). plane_shot exit 6 (ok:false): all 8 builds shot, 24 PNGs committed in ci/livery-stroke-stills/out/ + log.txt. The 16 s and t views are fine; ALL 8 q (3/4) views FAIL the same assert 'the aeroplane is cut off at the left and right edge' (saved as <build>_q_FAIL.png). a0-181m started 14:08Z.
 - 14:30Z 15 Dec: A0 Integration QUEUE ORDER done: after a0-181m (running): pilot-t42e-b2, -b3, -m2, -m3, pl-m45-1, rev40-m2, deform-ws189-card, deform-ws189-master, mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c, boatlab-fly, boatlab-cards, sea-sweep-1, deform-bfin-master LAST. garage-pusher-master DROPPED (WORKER-2 ran it). PAUSED jobs do not run unless re-sent. a0-181m LINEUP: NOT skipped - cmd1 (LINEUP,TOW,CONTACT,SKISARDENT, one run_gates call) started 14:08Z; at 14:30Z SKISARDENT was 21 min in and TOW 2/3 shards done; LINEUP itself had not begun, but dropping it means killing that call and losing those unprinted 20+ min (run_gates prints in order), more than LINEUP's ~10 min beside CONTACT. Its LINEUP rows will simply sit next to pilot-t42d-m1's.
+- 14:31Z 15 Dec: RECEIVED a0-181t (A0 Assist, URGENT hotfix 181): TAXICLEAR's 4 shards directly via _taxiclear_check.js (no run_gates, no timer), two lanes side by side (b 36bf18521 | m c1d0e0def9b1), each one shard at a time at 6144 MB; an OOM shard is re-run alone at 8192 and said so; a push after every finished shard; summary: GATE per shard/side, FAIL rows by name both / b only / m only; killed/unfinished = NO VERDICT. Queued right after a0-181m (running), ahead of everything else. a0-181m LINEUP: its run_gates call was already running, so it finishes (as A0 Assist allows).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
