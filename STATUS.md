@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T17:52:41Z
+# WORKER-1 status, 2026-12-15T17:57:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-b1 since 17:49:57Z
-- last progress: [run_gates] 0/10 jobs done · running TAILWHEEL 30 s
+- last progress: [run_gates] 0/10 jobs done · running TAILWHEEL 300 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -29,7 +29,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
-- csteady1  ref=317f3cf3af8e0cc3908e930d5dc62d63f5090c3e build
+- gtenth1  ref=4d52ef8f4fd98c04b160484d31e2f24a059cd472 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -247,5 +247,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:47Z 15 Dec: Pilot: DROPPED pilot-t42e-m2 and -m3 (never started); pilot-t42e-b3 running, it finishes. RECEIVED, in their place and in this order: pilot-t42f-b1 (cf58b78d9, claude/taxi4-2c, build first, 10 gates incl. PROPCLEAR, run_gates --verbose --jobs=2), pilot-t42f-m1 (2d66eb3ff resolved to 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 = origin/master now; build first; the same 9 gates, no PROPCLEAR: confirmed not on master), pilot-t42f-b2 (cf58b78d9 built; TAXICLEAR's 4 shards direct at 8192 MB, two at a time: lane A shard 0, lane B shards 1, 2, 3; no timer). All gate ids present on their sides. Each pushed when done, with gates/<G>.log and the verdict table. Queue now: a0-183b (lane, running) | pilot-t42e-b3, t42f-b1, t42f-m1, t42f-b2, pl-m4-1, deform-ws189-card, -master, sea-sweep-1, mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c, micro-afb39-1, csteady1.
 - 17:50Z 15 Dec: pilot-t42e-b3 DONE, claude/ci-results-pilot-t42e-b3 28d18735a, c81cd7015 built: PILOTCANFLY PASS (125.7 s); SIMWORKER-PLACE FAIL (12, 1525.8 s): the same six reads twice, 'read "paused" / "paused+60" / "flown90" / "end": inline and simw differ in p, v, cg' and 'read "placed" / "placed+30": inline and simw differ in p, cg'. No cut. pilot-t42f-b1 started 17:50Z.
 - 17:52Z 15 Dec: RECEIVED pilot-l1w-g-b (9f5861cfe, claude/oneway-land) and pilot-l1w-g-m (2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3, origin/master, hotfix 182), Pilot: build first on both; ONE run_gates call per gate (--no-build --verbose --jobs=2, 4096 MB) in this order: PILOT, STORY, ALTIPORT, UNIFY, TOUR, DESTTO, WS109, MISSIONFEAS, a push after each; a gate cut by run_gates' timer is marked CUT and the list goes on. All 8 gate ids present on both sides. Queued right after pilot-t42f-b2, before pl-m4-1.
+- 17:57Z 15 Dec: World rocks & ground: csteady1 DROPPED unrun (its commit is out of date); REPLACED in its place by gtenth1 (4d52ef8f4, hotfix 185): build.js first (not committed), then as given: cd flyDiy && node tools/run_gates.js --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS --jobs=1. All 8 gate names exist on 4d52ef8f4 (none skipped). summary.txt ends 'gtenth1 DONE' with every FAIL row of a red gate. micro-afb39-1 stays, just ahead of it.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
