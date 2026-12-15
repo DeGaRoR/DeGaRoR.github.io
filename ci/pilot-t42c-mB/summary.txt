@@ -42,3 +42,6 @@ UNIFY FAIL  FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_sk
 
 per-gate logs: gates/<GATE>.log (each gate's section of run.log); the run_gates verdict table: verdict_table.txt
 limit: 150 min (cap.sh 9000 on the whole run_gates); a gate cut by it = NO VERDICT (cut)
+
+worker-2 note on DESTTO: run_gates' table says DESTTO FAIL, but no DESTTO check failed. Shards 0 and 2 PASS; shard 1 was stopped by run_gates' own 1800 s shard timeout ([spawn error] ETIMEDOUT after 1800000 ms, exit code null) after ltd:metal ok and ltd:jodel ok. So DESTTO = NO VERDICT (cut), not red. The 150 min cap did not fire (wall 6990 s).
+TOUR: shards FAIL (2), FAIL (4), FAIL (1), PASS; ALTIPORT: FAIL (2), FAIL (1), FAIL (4), PASS; UNIFY: 4 shards FAIL; MISSIONFEAS: FAIL (2).
