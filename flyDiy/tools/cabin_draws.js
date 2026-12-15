@@ -5,7 +5,7 @@
 // the SAME held frame with the feature off and on (cabin_far.js, or planes-gaugecull's GAUGE_CULL, whichever the tree has).
 // Every draw three makes is caught at WebGLRenderer.renderBufferDirect, so the order is the one the GPU gets. A MATERIAL
 // CHANGE is a draw whose material is not the one drawn before it, counted over the frame's colour passes; a PROGRAM CHANGE
-// the same with the program. Shadow draws are counted apart. Then the meshes that went, and those that came.
+// the same with the program. Shadow draws are counted apart, over 24 frames. Then the meshes that went, and those that came.
 // The recording GL draws nothing: these are counts, not milliseconds.
 // Usage: node tools/cabin_draws.js [--build builds/x.json] [--size 1600x900] [--out x.json] [--root <another tree's flyDiy>]
 'use strict';
@@ -18,6 +18,8 @@ const ROOT = path.resolve(opt('root', path.join(__dirname, '..'))), BUILD = opt(
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   W.document.getElementById('bGo').click();
   await P.until(() => { const t = (W.FLYDIY_TRIPS || []).slice(-1)[0]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); }, 900000);
+  // the canvas at the stills' size: the page's own element reports 300 x 150 in node, and the gauge cull goes by the buffer's lines
+  { const cv = W.FLYDIY_RENDERER.domElement; for (const [k, v] of [['clientWidth', VW], ['clientHeight', VH]]) Object.defineProperty(cv, k, { value: v, configurable: true }); W.dispatchEvent(new W.Event('resize')); }
   await P.frames(60);
   const FP = W.FLIGHT_PROBE, R = W.FLYDIY_RENDERER, m = FP.model();
   if (!W.FLYDIY_HELD) W.document.getElementById('bPause').click();
@@ -30,9 +32,10 @@ const ROOT = path.resolve(opt('root', path.join(__dirname, '..'))), BUILD = opt(
   const keyOf = new Map(Object.entries(m.meshes || {}).map(([k, o]) => [o, k]));
   let log = null; const orig = R.renderBufferDirect;
   R.renderBufferDirect = function (camera, scene, g, mat, o, group) { if (log) log.push([mat && (mat.isMeshDepthMaterial || mat.isMeshDistanceMaterial) ? 1 : 0, mat, o, g, group, camera]); return orig.apply(this, arguments); };
-  const frame = async on => { set(on); await P.frames(6); log = []; await P.frames(1); const L = log; log = null; return L; };
+  const frame = async on => { set(on); await P.frames(6); log = []; await P.frames(1); const L = log; log = null; log = []; await P.frames(24); const S = log; log = null; sh.set(L, S); return L; };   // (the shadow maps are redrawn in turn: their draws over 24 frames)
+  const sh = new Map();
   const read = L => {
-    const c = L.filter(d => !d[0]), out = { draws: c.length, shadow: L.length - c.length, shadowCraft: L.filter(d => d[0] && inCraft.has(d[2])).length, materialChanges: 0, programChanges: 0, craftDraws: 0, craftMaterials: 0, tris: 0, craftTris: 0 };
+    const c = L.filter(d => !d[0]), out = { draws: c.length, shadowIn24: sh.get(L).filter(d => d[0]).length, shadowCabin: L.concat(sh.get(L)).filter(d => d[0] && d[2].userData && d[2].userData.cabinFar).length, materialChanges: 0, programChanges: 0, craftDraws: 0, craftMaterials: 0, tris: 0, craftTris: 0 };
     let pm = null, pp = null; const mats = new Set();
     for (const [, mat, o, g, group] of c) { const pr = R.properties.get(mat).currentProgram || null, n = group ? group.count : g.index ? g.index.count : g.attributes.position ? g.attributes.position.count : 0;
       if (mat !== pm) out.materialChanges++; if (pr !== pp) out.programChanges++; pm = mat; pp = pr; out.tris += n / 3;
@@ -43,6 +46,7 @@ const ROOT = path.resolve(opt('root', path.join(__dirname, '..'))), BUILD = opt(
   const A = await frame(false), B = await frame(true), A2 = await frame(false), a = read(A), b = read(B), a2 = read(A2);
   const ids = L => new Map(L.filter(d => !d[0] && inCraft.has(d[2])).map(d => [d[2].uuid + (d[4] ? ':' + d[4].start : ''), d])), IA = ids(A), IB = ids(B);
   const list = (X, Y) => { const t = {}; for (const [k, d] of X) if (!Y.has(k)) { const n = partOf(d[2]) + ' | ' + (keyOf.get(d[2]) ? 'bucket ' + keyOf.get(d[2]) + ' | ' : '') + ownerOf(d[1]); t[n] = (t[n] || 0) + 1; } return t; };
+  if (!R.domElement || R.domElement.width !== VW || R.domElement.height !== VH) throw new Error('the drawing buffer is ' + (R.domElement && R.domElement.width + 'x' + R.domElement.height) + ', not the size asked');
   const buf = R.domElement ? [R.domElement.width, R.domElement.height] : null;
   const out = { build: path.basename(BUILD, '.json'), what: W.CABIN_FAR ? 'cabin' : 'gauge cull', size: [VW, VH], buffer: buf, off: a, on: b, offAgain: a2, saved: {}, went: list(IA, IB), came: list(IB, IA), stats: W.CABIN_FAR ? W.CABIN_FAR.stats(m) : W.GAUGE_CULL.stats() };
   for (const k in a) out.saved[k] = a[k] - b[k];
