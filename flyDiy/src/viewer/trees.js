@@ -453,7 +453,11 @@
   // field (cover_ring.js, its own ring of small cells) hands its material a set of its own - its own near / reach / taper /
   // height term and size fade - through fadeHook(mat, set). The grow's clock and band stay shared.
   const FADE_GLOBAL = { near: U_FADE_NEAR, reach: U_FADE_REACH, taper: U_FADE_TAPER, agl: U_FADE_AGL, size: U_FADE_SIZE, href: U_FADE_HREF, smax: U_FADE_SMAX };
-  const fadeSet = () => ({ near: { value: 1e9 }, reach: { value: 2e9 }, taper: { value: 0.5 }, agl: { value: 1 }, size: { value: 0 }, href: { value: 1 }, smax: { value: 1.5 } });
+  const fadeSet = () => ({ near: { value: 1e9 }, reach: { value: 2e9 }, taper: { value: 0.5 }, agl: { value: 1 }, size: { value: 0 }, href: { value: 1 }, smax: { value: 1.5 }, wide: { value: [1e9, 2e9, 1] } });
+  // FIELD-WIDE (WS-341 F1, the user 14 Dec: "fewer, wider clumps ... without looking more bare"): a set's wide = [from m, full by m, K] - beyond
+  // `from` the instances kept fall to K of them (the same aRand threshold, x K) and each kept one widens by 1 / sqrt(K) across (x, z),
+  // so the ground covered is the same; K 1 = none (every set but the field's)
+  const U_WIDE_OFF = { value: [1e9, 2e9, 1] };
   const FADE_VS = [
     '#ifdef USE_INSTANCING',
     '  vec3 _fp = (modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xyz;',
@@ -468,11 +472,14 @@
     '#endif',
     'float _ft = clamp((_fd - uFadeNear) / max(1.0, uFadeReach - uFadeNear), 0.0, 1.0);',
     'float _fk = pow(1.0 - _ft, 1.0 + 2.0 * uFadeTaper) * uFadeAgl;',
+    'float _fw = uFadeWide.z < 1.0 ? mix(1.0, uFadeWide.z, smoothstep(uFadeWide.x, uFadeWide.y, distance(_fp, cameraPosition))) : 1.0;',   // FIELD-WIDE
+    '_fk *= _fw;',
     'float _fg = clamp((_fk * (1.0 + uFadeBand) - aRand) / max(1e-3, uFadeBand), 0.0, 1.0);',
     '#ifdef USE_INSTANCING',
     '_fg *= clamp((uFadeNow - aBorn) / max(1e-3, uFadeGrow), 0.0, 1.0);',
     '#endif',
     'transformed *= _fg;',
+    'if (_fw < 1.0) transformed.xz *= inversesqrt(_fw);',   // FIELD-WIDE: the kept tuft wider across, the same height
   ].join('\n');
   // ...before <project_vertex>; after it, a nought instance is thrown off screen (no triangle set-up for it)
   const FADE_CUT_VS = 'if (_fg <= 0.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);';
@@ -619,7 +626,7 @@
       fs = declOnce(fs, 'uniform float uRootFloor;');
       sh.fragmentShader = declOnce(fs, 'varying float vRoot;'); }
     sh.uniforms.uFadeNear = F.near; sh.uniforms.uFadeReach = F.reach; sh.uniforms.uFadeTaper = F.taper; sh.uniforms.uFadeAgl = F.agl;
-    sh.uniforms.uFadeSize = F.size; sh.uniforms.uFadeHRef = F.href; sh.uniforms.uFadeSizeMax = F.smax;
+    sh.uniforms.uFadeSize = F.size; sh.uniforms.uFadeHRef = F.href; sh.uniforms.uFadeSizeMax = F.smax; sh.uniforms.uFadeWide = F.wide || U_WIDE_OFF;
     sh.uniforms.uFadeBand = U_FADE_BAND; sh.uniforms.uFadeNow = U_FADE_NOW; sh.uniforms.uFadeGrow = U_FADE_GROW;
     sh.uniforms.uUp = sh.uniforms.uUp || { value: 0 };
     sh.uniforms.uWind = windOf(mat);
@@ -634,6 +641,7 @@
     vs = declOnce(vs, SWAY_DECL);
     vs = declOnce(vs, 'uniform vec4 uRoot; varying float vRoot;');
     vs = declOnce(vs, 'uniform float uFadeNear, uFadeReach, uFadeTaper, uFadeAgl, uUp, uFadeBand, uFadeNow, uFadeGrow, uFadeSize, uFadeHRef, uFadeSizeMax;');
+    vs = declOnce(vs, 'uniform vec3 uFadeWide;');
     vs = declOnce(vs, '#ifdef USE_INSTANCING\nattribute float aBorn;\n#endif');
     // in a batch `aRand` names the value taken from the colour's alpha (BATCH_RAND_VS), declared in main before its first read
     vs = declOnce(vs, '#ifdef USE_BATCHING\n#define aRand _bRand\n#endif');

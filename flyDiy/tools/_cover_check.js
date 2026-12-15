@@ -249,6 +249,37 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
   for (let i = 0; i < 4; i++) CR.update();
   return { B, THREE, R, CR, scene, camera, ctx, g, GM };
 }
+// 8n FIELD-WIDE (WS-341 F1, the user 14 Dec: "fewer, wider ... without looking more bare"): wideK 0.35 over [20, 45] m. (a) the default
+// is 1 and the shader's uniform says so; (b) the planting within 12 m of the eye is today's exactly; (c) by the shader's own law (trees.js
+// FADE_VS: shown while aRand < keep(d) x w(d), widened by 1 / sqrt(w)) beyond 45 m the shown tufts are 0.35 +- 10 % of today's, and the
+// ground they cover (the sum of the widenings) today's +- 10 %; (d) the far tiers plant fewer tufts (the cost): beyond 45 m no more than
+// the tier law allows (a cell is planted for 0.6 x its nearest point, so w(0.6 (d - 11 m)) of today's, + 10 %) - and back at 1 the
+// planting is today's exactly (each arm a whole replant at the game's reach). The game's near 15 / reach 90 (DENSITY.full's field), not the harness's 10 / 60
+{ try {
+    const M = fieldRing(), cam = M.camera.position, near = 15, reach = 90; const settle = () => { let k = 0; do { M.CR.update(); k++; } while ((M.CR.stat().pending || M.CR.stat().queued || M.CR.stat().building) && k < 5000); for (let i = 0; i < 4; i++) M.CR.update(); };
+    M.CR.set({ near, reach }); M.CR.replant(); settle();   // (near / reach are live fade dials: no replant of their own)
+    const keep = d => Math.pow(1 - Math.max(0, Math.min(1, (d - near) / (reach - near))), 3);
+    const wAt = (d, k) => 1 - (1 - k) * (t => t * t * (3 - 2 * t))(Math.max(0, Math.min(1, (d - 20) / 25)));
+    const recs = () => { const o = []; const M4 = new M.THREE.Matrix4(), P = new M.THREE.Vector3();
+      M.CR.root.traverse(m => { if (!m.isInstancedMesh) return; const k = m.userData.n === undefined ? m.count : m.userData.n, R = m.geometry.attributes.aRand ? m.geometry.attributes.aRand.array : null;
+        for (let i = 0; i < k; i++) { m.getMatrixAt(i, M4); P.setFromMatrixPosition(M4); o.push([P.x, P.y, P.z, R ? R[i] : 0]); } });
+      return o; };
+    const re = o => { M.CR.set(o); settle(); return recs(); };
+    const d0 = M.CR.get().wideK, u0 = M.CR.fadeSet && M.CR.fadeSet() && M.CR.fadeSet().wide ? M.CR.fadeSet().wide.value.slice() : null;
+    const A = recs(), B = re({ wideK: 0.35 }), uB = M.CR.fadeSet().wide.value.slice(), C = re({ wideK: 1 });
+    const dist = r => Math.hypot(r[0] - cam.x, r[1] - cam.y, r[2] - cam.z), key = r => r.map(v => v.toFixed(3)).join(',');
+    const nearA = A.filter(r => dist(r) < 12).map(key).sort().join(';'), nearB = B.filter(r => dist(r) < 12).map(key).sort().join(';');
+    let s1 = 0, sK = 0, cov1 = 0, covK = 0;
+    for (const r of A) { const d = dist(r); if (d > 45 && r[3] < keep(d)) { s1++; cov1++; } }
+    for (const r of B) { const d = dist(r), w = wAt(d, 0.35); if (d > 45 && r[3] < keep(d) * w) { sK++; covK += 1 / w; } }
+    const shown = sK / Math.max(1, s1), cover = covK / Math.max(1, cov1), farA = A.filter(r => dist(r) > 45).length, farB = B.filter(r => dist(r) > 45).length,
+      farLaw = A.filter(r => dist(r) > 45).reduce((t, r) => t + wAt(0.6 * Math.max(0, dist(r) - 11), 0.35), 0);
+    ok(d0 === 1 && u0 && u0[2] === 1 && uB[0] === 20 && uB[1] === 45 && Math.abs(uB[2] - 0.35) < 1e-6 && nearA.length > 0 && nearA === nearB
+       && s1 > 100 && shown > 0.315 && shown < 0.385 && cover > 0.9 && cover < 1.1 && farB < farA && farB <= farLaw * 1.1 && C.map(key).join(';') === A.map(key).join(';'),
+       '8n FIELD-WIDE: off by default; at 0.35 the near ring is today\'s exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly',
+       'default ' + d0 + ' (uniform ' + JSON.stringify(u0) + ' -> ' + JSON.stringify(uB) + '); near ' + A.filter(r => dist(r) < 12).length + ' same ' + (nearA === nearB)
+       + '; beyond 45 m shown ' + s1 + ' -> ' + sK + ' (x' + shown.toFixed(3) + '), ground covered x' + cover.toFixed(3) + '; planted beyond 45 m ' + farA + ' -> ' + farB + ' (the tier law ' + Math.round(farLaw) + ')' + '; back at 1 same ' + (C.map(key).join(';') === A.map(key).join(';')));
+  } catch (e) { ok(false, '8n FIELD-WIDE runs', (e && e.message || String(e)).slice(0, 200)); } }
 { let Fd;
   try { Fd = fieldRing(); } catch (e) { ok(false, '8 the field plants', (e && e.message || String(e)).slice(0, 200)); }
   if (Fd) {
