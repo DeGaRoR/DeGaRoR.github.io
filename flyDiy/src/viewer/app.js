@@ -985,7 +985,10 @@
     WF = wf;
     // G2310 (PREM-S3): the side hangars held stand at their plots from the world's first frame (none in the sandbox)
     shedTexSliced = typeof window !== 'undefined' && !!window.FLYDIY_WORLD_BUDGET;   // (PERF-WORLDBUILD: a host's budget - the sheds' textures a tick at a time)
-    try { if (WF && WF.setPlayerSheds) { WF.setPlayerSheds(worldSideSheds()); shedTexWarm(); } } catch (e) { console.warn('flyDiy: the side hangars could not stand -', e && e.message); }
+    // (...at their stages as they stand today: a restoration whose days are up is settled first, and the roll-out's 'restore' step
+    //  - which does just this - takes the key it stood on: the first roll-out after the boot ran it again for nothing, GATE ROUNDTRIP)
+    try { restoreSettleNow(); } catch (e) {}
+    try { if (WF && WF.setPlayerSheds) { WF.setPlayerSheds(worldSideSheds()); shedTexWarm(); tripKeys.restore = TRIP_BY.restore.key(); } } catch (e) { console.warn('flyDiy: the side hangars could not stand -', e && e.message); }
     shedTexSliced = false;
     if (typeof window !== 'undefined') window.WORLD = WF;   // DEVCAM: the inspector's handle on the world
     // GFX (G286): the saved graphics settings are applied the moment the
