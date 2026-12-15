@@ -1,0 +1,8 @@
+job: garage-light-slots
+ref: claude/ci/light-slots
+sha: facebbc9af467c74a7e7ee6fd524e507001c3b00
+start: 2026-12-15T05:06:13Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/glight.sh
+out: claude/ci-results-garage-light-slots (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
