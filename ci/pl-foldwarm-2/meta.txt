@@ -1,0 +1,9 @@
+job: pl-foldwarm-2
+cand sha: 522521dd4878fdd92b095c7aaaaf1f5437d0c1db
+base sha: 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3
+start: 2026-12-15T21:00:59Z
+end: 2026-12-15T21:15:58Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+each run alone on the machine, 20 s quiet first
+command: (flyDiy/) node tools/build.js && node tools/_roundtrip_check.js --only trips:cub
