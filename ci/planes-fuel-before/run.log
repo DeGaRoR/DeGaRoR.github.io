@@ -26,3 +26,11 @@
   JOINED   204 s  vref-raised  the elevator cannot hold 27.9 m/s at this power — flying the approach faster
   JOINED   205 s  slope-power  the elevator cannot hold the nose on the slope - power on to regain it
 === da62
+  JOINED engines [{"type":"io360_mccauley","mount":"wing","place":{"dx":0,"dy":0},"x":-0.3478111186571886,"y":0.3892489454175817,"z":2.4499999999999997,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":5.92},"sense":1},{"type":"io360_mccauley","mount":"wing","place":{"dx":0,"dy":0},"x":-0.3478111186571886,"y":0.38924894541758526,"z":2.4499999999999997,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":5.92},"sense":1}] nEngines 2
+  JOINED gear {"type":"tricycle","track":1.6,"x":1.684,"y":-0.331,"twX":0.082,"twY":-0.395,"wheelR":0.2} hangX undefined tailArm 6.917
+  JOINED settled: mass 956.9 kg, nose axis [0.999,0.047,0.001], stats {"smax":0.006912042868559287,"bad":false}
+  JOINED shakedown {"mass":956.928,"W":9387.466,"engineName":"Lycoming IO-360-L2A","hp":179.697,"engineMass":138,"engineFamily":"four","engineCooling":"air","coolKW":60.3,"burnKgH":40.2,"drawKW":0,"cooling":{"kind":"measured","pushes":false,"inA":0.187,"outA":null,"bareA":0,"needA":0.045,"needKgS":1.5,"passKgS":3.72,"margin":2.48,"taxi":4.23,"cruise":5.35,"cdA":0.021,"limit":"engine"},"powerLoad":5.325,"onWheels":true,"restsOn":"AXLER","gearStrain":0.002,"restChassisStrain":0.008,"springStrain":0.002,"susTravel":0.002,"susShift":0.002,"gearFolded":false,"noseOver":-39.056,"powerOver":0,"groundThrCap":1,"Vs":23.134,"VCruise":51.7,"LD":8.12,"LDbest":13.499,"VbestLD":30.741,"alphaCruise":-2.106,"Sw":17.832,"wingLoad":53.664,"planes":[{"Sw":17.832,"AR":10.992,"cBar":1.274,"span":14,"xAC":0.694,"a3d":4.837,"eAR":29.132,"aStall":0.285}],"liftSplit":[1],"xLEmac":0.375,"span":14,"braceDCdA":0,"cgX":0.956,"npX":1.0
+  JOINED FUEL {"litres":58,"tank":"nose"} [["nose",58]]
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.09 m/s^2 at V=0.0) — thrust is going nowhere
+=== savannah

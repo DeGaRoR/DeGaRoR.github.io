@@ -13,3 +13,8 @@
   JOINED FUEL {"litres":22,"tank":"nose"} [["nose",22]]
   JOINED FLIGHT outcome completed phase STOPPED t 333 s nan false
 === da62
+  JOINED settled: mass 956.9 kg, nose axis [0.999,0.047,0.001], stats {"smax":0.006912042868559287,"bad":false}
+  JOINED FUEL {"litres":58,"tank":"nose"} [["nose",58]]
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.09 m/s^2 at V=0.0) — thrust is going nowhere
+=== savannah
