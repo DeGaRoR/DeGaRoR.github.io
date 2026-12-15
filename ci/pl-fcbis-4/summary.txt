@@ -12,3 +12,15 @@ pl-fcbis-4: per ref, the GATE line, then MEASURED (baseline) for cub and cessna.
   cessna  boot/garage:landing/gl.calls             70351 (69641)  RED
   cessna  taxi/tris.main                           21811436 (22040785)  down
 
+8a8e55582 (8a8e55582910b882c092213bdd0c6036b70644b6): GATE FRAMECOST: FAIL (18)   [326 s, ===== EXIT 1, memory kills 0]
+  cub     boot/garage:firstFrame/draws.total       4180 (4098)  RED
+  cub     boot/garage:landing/draws.total          12540 (12304)  RED
+  cub     boot/garage:landing/bytes.bufferData     0 (83912)  down
+  cub     boot/garage:landing/gl.calls             61645 (61478)
+  cub     taxi/tris.main                           21686591 (21913010)  down
+  cessna  boot/garage:firstFrame/draws.total       4840 (4726)  RED
+  cessna  boot/garage:landing/draws.total          14520 (14178)  RED
+  cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cessna  boot/garage:landing/gl.calls             70351 (69641)  RED
+  cessna  taxi/tris.main                           21811436 (22040785)  down
+

@@ -2,3 +2,4 @@ job: pl-fcbis-4 (Perf Lead, the FRAMECOST garage bisect, step 2): three refs, ea
 CMD (each, as sent): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST; cap 2400 s (a cut = NO VERDICT (cut))
 node v22.23.5; nproc 4
 48190d68a in /workspace/wt-b2: DEBRIS-NEW (debris-1): the new fallen wood as a graphics option, class, start 2026-12-15T17:00:58Z
+8a8e55582 in /workspace/wt-m5: world-bench: rebuild (built), start 2026-12-15T17:06:59Z
