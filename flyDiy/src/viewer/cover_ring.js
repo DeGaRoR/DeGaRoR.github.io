@@ -1191,8 +1191,9 @@ var COVER_RING = (() => {
         if (lawnTake) keep *= 1 - cut * (1 - tl * (1 - lawnTall));
         // MOWN-K (WS-341 study, 14 Dec: covertris1 - with the lawn Ultra's alone (c19d56fd2) the field filled Gamer's mown ground with its
         // short tufts, 4.29 M triangles at the Cessna's taxi against SUZANNE's 42 k + its lawn's 1.16 M): with NO lawn on that ground, the
-        // field keeps mownK of its tufts on the mown part (the tall band beside a soft strip untouched); default 0.1, A0-proposed, pending the user's
-        // pick (S3 stills 15 Dec: the mown ground reads as mown grass, not a bristle of dark tufts; Gamer's HOME taxi 4.29 M -> 0.45 M); 1 = before, ?mownk= the rig
+        // field keeps mownK of its tufts on the mown part (the tall band beside a soft strip untouched); default 0.1, the user's pick
+        // (15 Dec, from the S3 stills: the mown ground reads as mown grass, not a bristle of dark tufts; Gamer's HOME taxi 4.29 M -> 0.45 M,
+        // -0.18 ms GPU at 5K); 1 = before, ?mownk= the rig
         else if (S.mownK < 1 && cut > 0) keep *= 1 - cut * (1 - tl) * (1 - S.mownK);
         if (rA >= keep) continue;
         // THE LENGTH (GRASS-STUDY §4.4): the type's median x a lognormal x the clump field (wild); cut: its own length, uniform
