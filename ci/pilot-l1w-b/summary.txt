@@ -1,0 +1,14 @@
+job pilot-l1w-b @ 9f5861cfe1251551fa823491e2bb833742ac96ad — DONE: GATE ONEWAYLAND: FAIL (2)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+Probe gate run (the job's command, no run_gates). Gate line: GATE ONEWAYLAND: FAIL (2)
+Every FAIL row, word for word:
+  FAIL 3 the story's final at w2, 0 kt, is on the named way  (way -1, named 1)
+  FAIL 3 the story's final at w2, 1 kt, is on the named way  (way -1, named 1)
+
+run.log = whole stdout+stderr (198 lines).
+
+==== run ====
+(no gate sections: probe output, see the log)
+
