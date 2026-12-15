@@ -1,0 +1,32 @@
+PILOTCANFLY PASS
+SIMWORKER-PLACE FAIL (12) | FAIL read "paused": inline and simw differ in p, v, cg
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-15T17:49:48Z
+
+pilot-t42e-b3 (Pilot; replaces pilot-t42d-b2/-b3/-m2/-m3 on W2/W3): c81cd7015 (claude/taxi4-2b-wip), built first (node flyDiy/tools/build.js; nothing of it committed), then as given: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=SIMWORKER-PLACE,PILOTCANFLY (no time limit). Run alone (the queue is serial). Each gate's log: gates/<GATE>.log (a shard: <GATE>_<n>.log).
+
+# build
+=== build exit=0
+
+# the run_gates verdict table
+PILOTCANFLY PASS   125.7 s
+SIMWORKER-PLACE FAIL  1525.8 s
+BATTERY: FAIL — never deliver red.
+
+# CUT by the run_gates timer (ETIMEDOUT) - no verdict, NOT red
+
+# every GATE line and FAIL row, verbatim
+GATE PILOTCANFLY: PASS
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+  FAIL read "paused": inline and simw differ in p, v, cg
+  FAIL read "paused+60": inline and simw differ in p, v, cg
+  FAIL read "placed": inline and simw differ in p, cg
+  FAIL read "placed+30": inline and simw differ in p, cg
+  FAIL read "flown90": inline and simw differ in p, v, cg
+  FAIL read "end": inline and simw differ in p, v, cg
+GATE SIMWORKER-PLACE: FAIL (12)

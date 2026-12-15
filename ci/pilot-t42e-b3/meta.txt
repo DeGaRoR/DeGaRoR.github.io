@@ -1,0 +1,9 @@
+job pilot-t42e-b3
+ref c81cd7015fab75079d42ff301285b20e959801e8 -> c81cd7015fab75079d42ff301285b20e959801e8
+start 2026-12-15T17:22:13Z
+nproc 4
+build 1
+cwd /workspace/wt-job-pilot-t42e-b3
+cmd:
+( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42e-b3 >/dev/null 2>&1; done ) & PP=$!; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=SIMWORKER-PLACE,PILOTCANFLY; e=$?; kill $PP 2>/dev/null; exit $e
+end 2026-12-15T17:49:48Z
