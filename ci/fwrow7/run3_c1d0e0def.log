@@ -1,0 +1,7 @@
+GATE COVERBLOCKS
+  FAIL 7 25 m/s: the field's planting does run late here  (0 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+rows 7 alone: 1 failed

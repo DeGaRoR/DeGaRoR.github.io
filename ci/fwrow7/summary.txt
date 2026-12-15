@@ -1,0 +1,85 @@
+job fwrow7 @ c1d0e0def — DONE: 6 runs (M c1d0e0def x3, B 97480bbfe x3)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+fwrow7: tools/_coverblocks_check.js --rows 7, run from flyDiy, six runs one after the other, nothing else running (pilot-t42f-td paused with SIGSTOP 18:31:51Z-18:38:41Z; planes-arch2 held).
+M = c1d0e0def (master), B = 97480bbfe (branch). The script prints no GATE line by design; exit code and its last line are given.
+
+Row 7 planting row by run (the other four row-7 rows are ok in all six runs; full output below):
+  run1_c1d0e0def: FAIL 7 25 m/s: the field's planting does run late here  (0 plants)  | rows 7 alone: 1 failed | rc=1
+  run2_97480bbfe: FAIL 7 25 m/s: the field's planting does run late here  (0 plants)  | rows 7 alone: 1 failed | rc=1
+  run3_c1d0e0def: FAIL 7 25 m/s: the field's planting does run late here  (0 plants)  | rows 7 alone: 1 failed | rc=1
+  run4_97480bbfe: ok   7 25 m/s: the field's planting does run late here  (1348 plants)  | rows 7 alone: 0 failed | rc=0
+  run5_c1d0e0def: FAIL 7 25 m/s: the field's planting does run late here  (0 plants)  | rows 7 alone: 1 failed | rc=1
+  run6_97480bbfe: ok   7 25 m/s: the field's planting does run late here  (1369 plants)  | rows 7 alone: 0 failed | rc=0
+
+Tally: M FAIL 3 of 3 (0 plants each); B ok 2 of 3 (1348, 1369 plants), FAIL 1 of 3 (run2, 0 plants).
+
+Whole output of each run, word for word:
+--- run1_c1d0e0def.log (start 2026-12-15T18:31:53Z)
+GATE COVERBLOCKS
+  FAIL 7 25 m/s: the field's planting does run late here  (0 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+rows 7 alone: 1 failed
+--- run2_97480bbfe.log (start 2026-12-15T18:33:21Z)
+GATE COVERBLOCKS
+  FAIL 7 25 m/s: the field's planting does run late here  (0 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+rows 7 alone: 1 failed
+--- run3_c1d0e0def.log (start 2026-12-15T18:34:26Z)
+GATE COVERBLOCKS
+  FAIL 7 25 m/s: the field's planting does run late here  (0 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+rows 7 alone: 1 failed
+--- run4_97480bbfe.log (start 2026-12-15T18:35:41Z)
+GATE COVERBLOCKS
+  ok   7 25 m/s: the field's planting does run late here  (1348 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+rows 7 alone: 0 failed
+--- run5_c1d0e0def.log (start 2026-12-15T18:36:39Z)
+GATE COVERBLOCKS
+  FAIL 7 25 m/s: the field's planting does run late here  (0 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (1 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+rows 7 alone: 1 failed
+--- run6_97480bbfe.log (start 2026-12-15T18:37:47Z)
+GATE COVERBLOCKS
+  ok   7 25 m/s: the field's planting does run late here  (1369 plants)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+rows 7 alone: 0 failed
+
+==== run1_c1d0e0def ====
+(no gate sections: probe output, see the log)
+
+==== run2_97480bbfe ====
+(no gate sections: probe output, see the log)
+
+==== run3_c1d0e0def ====
+(no gate sections: probe output, see the log)
+
+==== run4_97480bbfe ====
+(no gate sections: probe output, see the log)
+
+==== run5_c1d0e0def ====
+(no gate sections: probe output, see the log)
+
+==== run6_97480bbfe ====
+(no gate sections: probe output, see the log)
+

@@ -1,0 +1,35 @@
+job: fwrow7
+sha: c1d0e0def (checked with git rev-parse: c1d0e0def9b15d6478be9ded99686492009dfd5b and 97480bbfea31cdc7e5462af80f08aa8f8a01919b)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: 6 runs (M c1d0e0def x3, B 97480bbfe x3)
+
+[run1_c1d0e0def]
+start 2026-12-15T18:31:53Z
+cmd: cd flyDiy && node tools/_coverblocks_check.js --rows 7
+end 2026-12-15T18:33:21Z rc=1
+
+[run2_97480bbfe]
+start 2026-12-15T18:33:21Z
+cmd: cd flyDiy && node tools/_coverblocks_check.js --rows 7
+end 2026-12-15T18:34:26Z rc=1
+
+[run3_c1d0e0def]
+start 2026-12-15T18:34:26Z
+cmd: cd flyDiy && node tools/_coverblocks_check.js --rows 7
+end 2026-12-15T18:35:41Z rc=1
+
+[run4_97480bbfe]
+start 2026-12-15T18:35:41Z
+cmd: cd flyDiy && node tools/_coverblocks_check.js --rows 7
+end 2026-12-15T18:36:39Z rc=0
+
+[run5_c1d0e0def]
+start 2026-12-15T18:36:39Z
+cmd: cd flyDiy && node tools/_coverblocks_check.js --rows 7
+end 2026-12-15T18:37:47Z rc=1
+
+[run6_97480bbfe]
+start 2026-12-15T18:37:47Z
+cmd: cd flyDiy && node tools/_coverblocks_check.js --rows 7
+end 2026-12-15T18:38:41Z rc=0
+
