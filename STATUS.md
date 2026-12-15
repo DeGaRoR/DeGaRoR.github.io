@@ -1,6 +1,6 @@
-2026-12-15T19:12:21Z
-RUNNING: engunits-e0-2 since 2026-12-15T18:53:44Z (step 1 pushed; step 2 run.sh since 19:11:31Z) + light: pilot-t42f-td shard 0
-QUEUE PLACES: HEAVY: 1 engunits-e0-2 (running) / 2 deform-ws189-card / 3 deform-ws189-master / 4 engunits-ab-1 part 1 / 5 draw-who-1 re-run (e07f03282) / 6 progsort-p1 (f51c8d720) / 7 floatkit-2 / 8 gaugecull-b6 / 9 gaugecull-b5 batch 2 / 10 gaugecull-m5 / 11 cabinfar-5 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running)
+2026-12-15T19:15:25Z
+RUNNING: engunits-e0-2 since 2026-12-15T18:53:44Z (step 1 pushed; step 2 run.sh since 19:11:31Z) + light: pilot-t42f-td shard 1 (shard 0 PASS, pushed)
+QUEUE PLACES: 1 engunits-e0-2 (running) / 2 gaugecull-b6 / 3 cabinfar-5 / 4 gaugecull-b5 batch 2 / 5 gaugecull-m5 / 6 draw-who-1 re-run (e07f03282) / 7 progsort-p1 (f51c8d720) / 8 deform-ws189-card / 9 deform-ws189-master / 10 engunits-ab-1 part 1 / 11 floatkit-2 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running; paused beside page gates)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -10,6 +10,7 @@ Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 i
 Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 17:37Z) from page-in-node light jobs beside page gates. Rule from now: a light job that loads the game page (draw_why, cabin_draws, probes with pages) only runs beside a heavy job when the box has > 7 GiB free and the heavy job is not a page gate; both killed runs are re-run (NOCONES alone as townppl1 batch 4b; draw-who-1 before draw-why-2).
 - 18:5xZ A0 Integration: deform-ws189-card (a7d44154d) then deform-ws189-master (c1d0e0def) taken over from WORKER-1, right after engunits-e0-2, back to back; the full 7 calls + step 8 copied from WORKER-1's STATUS.md (67 gates, no build). Placed AHEAD of engunits-ab-1, which * Livery relayed as 'A0: right after e0-2': A0 can swap them.
 - * World · piers: new refs before start (same commands, places, out branches): draw-who-1 -> e07f03282 (no other page beside it, 45 min stop); progsort-p1 -> f51c8d720 (exact SHA as sent; the branch tip is its (built) commit 4c174a65e, the job builds anyway).
+- 19:2xZ A0 Integration: new order (below), replacing its 18:5xZ order. pilot-t42f-td is paused (SIGSTOP) while a batch with a page-opening gate runs (first: engunits-e0-2 step 3).
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
