@@ -1250,7 +1250,14 @@ const WATER = (() => {
     // dots (?mirdots=1, with own; ON BY DEFAULT ON A REAL PAGE since 14 Dec, as own: ?mirdots=0 is the kill switch of both): no capture for a few dots of water - A FEW DOTS OF WATER, below.
     // dotsShare: the share of the canvas one grid point stands for; dotsS: the seconds its mean looks back over
     dots: false, dotsShare: 0.001, dotsS: 1, dotsSkip: 0,
-    starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
+    starsK: 10, starPx: 0.75,
+    // MIR-MASK (PERF-LEAD 15 Dec, A0's GO for Dylan; the lake's census: 451-758 draws, ~5.7 ms of the capture's CPU at ~7.5 us a draw): the
+    // capture leaves out the SMALL BUILT THINGS past maskSmall m (the houses' finish slots and wall sets, guard rails, power lines, the prop
+    // library: ~185 draws at the lake) and the FOREST'S IMPOSTOR CHUNKS past maskFar m (~119): their reflection is a few rippled pixels.
+    // KEPT: the terrain rings, the runways, the aircraft, the lots, everything nearer than those distances (the near shore), and the cover
+    // ring and the grass (the user's rule of 20 Oct: a lake keeps the grass and the cover in its mirror - the mask never names them).
+    // ON by default; ?mirmask=0 turns it off (the ABBA's switch). maskEvery: the seconds between two walks of the scene for the candidates
+    mask: true, maskSmall: 600, maskFar: 1500, maskEvery: 2, maskList: null, maskT: -1e9, maskKids: -1, masked: 0 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
   // user: a reflection kept a little longer while the eye has barely moved. The node page (flydiy-node) keeps it off.
@@ -1261,7 +1268,35 @@ const WATER = (() => {
   { const S = typeof location !== 'undefined' ? (location.search || '') : '';
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
+    if (/[?&]mirmask=0(?:&|$)/.test(S)) MIR.mask = false;   // MIR-MASK's kill switch (the ABBA's)
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
+  // MIR-MASK: the owners the capture may leave out past a distance (PROGRAMS' word, the census's): 1 = small built things (maskSmall),
+  // 2 = the forest's impostor chunks (maskFar). Nothing else is ever masked: terrain, runways, aircraft, lots, cover, grass, water stay
+  const MASK_SMALL = /^(town \/ (houses \/ (finish slots|texture-array walls|kit walls)|guard rails|power lines)|props \/ prop library \/)/;
+  const MASK_FAR = /^forest \/ impostors \//;
+  const maskKind = o => { const ud = o.userData; if (ud.mirMask !== undefined) return ud.mirMask;
+    const P = typeof PROGRAMS !== 'undefined' ? PROGRAMS : (typeof window !== 'undefined' ? window.PROGRAMS : null);
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    const ow = (P && P.ownersOf && m && P.ownersOf(m)[0]) || (m && m.userData && m.userData.progOwner) || '';
+    return (ud.mirMask = MASK_SMALL.test(ow) ? 1 : MASK_FAR.test(ow) ? 2 : 0); };
+  const maskV = { v: null };
+  function maskOut(scene, pos, skipped) {
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (!MIR.maskList || now - MIR.maskT > MIR.maskEvery * 1000 || scene.children.length !== MIR.maskKids) {
+      const L = []; scene.traverse(o => { if (o.isMesh && o.material && maskKind(o)) L.push(o); });
+      MIR.maskList = L; MIR.maskT = now; MIR.maskKids = scene.children.length; }
+    const T3 = typeof THREE !== 'undefined' ? THREE : (typeof window !== 'undefined' ? window.THREE : null); if (!T3) return;
+    const c = maskV.v || (maskV.v = new T3.Vector3()); let n = 0;
+    for (const o of MIR.maskList) {
+      if (!o.visible || !o.parent) continue;
+      const bs = o.isInstancedMesh ? (o.boundingSphere || (o.computeBoundingSphere(), o.boundingSphere)) : (o.geometry && (o.geometry.boundingSphere || (o.geometry.computeBoundingSphere(), o.geometry.boundingSphere)));
+      if (!bs) continue;
+      c.copy(bs.center).applyMatrix4(o.matrixWorld);
+      const r = bs.radius * o.matrixWorld.getMaxScaleOnAxis(), D = o.userData.mirMask === 2 ? MIR.maskFar : MIR.maskSmall;
+      if (Math.hypot(c.x - pos.x, c.z - pos.z) - r > D) { o.visible = false; skipped.push(o); n++; }
+    }
+    MIR.masked = n;
+  }
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
   // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
   // G2620 THE PRE-EXPOSURE: a capture holds the radiance of the P it was taken at - a switch re-captures at once
@@ -1671,6 +1706,7 @@ const WATER = (() => {
     //  GATE WATER pins the line above; the lab's first cut of 22 Nov had rewritten it and the gate was red on every perf-lead ready)
     const skipLean = lean ? MIR.skip.concat(scene.children.filter(o => /^(coverRing|patternVis|grassField|grass)/.test(o.name || ''))) : null;
     for (const o of (skipLean || skipList)) if (o && o.visible) { o.visible = false; skipped.push(o); }
+    if (MIR.mask) maskOut(scene, pos, skipped);   // MIR-MASK: the small built things and the impostor chunks past their distances (restored with the skipped)
     // (G2836 ring guard) THE SCISSOR: a water pixel reads the capture at its own screen row (G460.11.4: projected uv = pixel uv on y),
     // so only the rows under the water's horizon (+ a margin for the slope's walk and the edge fade) are ever read - the rest is not
     // rasterised. The horizon: the plane's far points along the view's left / centre / right headings, through the MAIN camera
@@ -2271,7 +2307,7 @@ const WATER = (() => {
   const API = { lamps, nightSea: NIGHT_SEA, glint: GLINT, NTR, S, PRESETS, BODIES, GLSL: { gerstner: GLSL_GERSTNER, gerstnerN: GLSL_GERSTNER_N, frag: GLSL_FRAG_PARS },
     make, material, tag, hook, setTime, time, bodyOptics, WATER_TYPES, setSea, seaChanged, setWind, setSDF, setInteraction, setNear, set, setTier, frame,
     gerstnerJS, gerstnerFromGLSL, sigma2JS, roughJS, bakeTile, bakeTileSteps, makeTile, makeTileSteps, paintTestV, watch, stats,
-    mirrorRender, mirrorOff, mirror: MIR, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
+    mirrorRender, mirrorOff, mirror: MIR, mirrorMask: maskOut, setCoast, setCalm, calmAt: calmAtCPU, waveK: waveKCPU, obliqueClip, mirrorPlane, waterSeen, seen, setLakeMesh, ownNeed, ownFrame, own: OWN, dots: DOTS, dotsGridOf, hullRender, hullOff, hull: HULL, proto: PROTO, perspBounds,   // (G2830: the plane's rule and THE WATER SEEN, for GATE WATER)
     stamp, fieldStep, fieldOn, fieldProbe, warmList, setSubmerged, SUB_N: 12, setSlicks, SLICK_N: 6, setHullMask, hullMaskAt, dry: DRY, DRY_N, field: F, FIELD_N, FIELD_M, FIELD_LEVELS: LEVELS, fieldKernel, fieldKernelGain, kernelResponse, kernelSum, KERN_P,
     get uniforms() { return U; }, get trains() { return trains; }, get clock() { return T; } };
   if (typeof window !== 'undefined') window.WATER = API;

@@ -132,8 +132,14 @@
     const x = L.x - L.ux * 300, z = L.z - L.uz * 300, yaw = Math.atan2(L.ux, -L.uz);
     await at(x, Math.max(Wd.terrainH(x, z), L.y) + 40, z, yaw, -0.12);
     ev('lake', 'water at', { x: Math.round(L.x), z: Math.round(L.z) });
-    const T = [['base'], ['mirror off', ...rowPair('mirror', 'off')], ['mirror live', ...rowPair('mirror', 'live')], ['base 2']];
+    // MIR-MASK (PERF-LEAD 15 Dec): the mask off and on by turns (ABBA), from the low pass (40 m) and then from the water (4 m)
+    const MK = () => W.WATER && W.WATER.mirror, mask = v => () => { const M = MK(); if (M) { M.mask = v; M.last = null; } };
+    const T = [['base'], ['mirror off', ...rowPair('mirror', 'off')], ['mirror live', ...rowPair('mirror', 'live')], ['base 2'],
+      ['mask off', mask(false), mask(true)], ['mask on'], ['mask on 2'], ['mask off 2', mask(false), mask(true)]];
     for (let i = 0; i < T.length; i++) { say((i + 1) + '/' + T.length + ' ' + T[i][0]); await segment('lake: ' + T[i][0], T[i][1], T[i][2]); }
+    await at(x, L.y + 4, z, yaw, -0.05);
+    const T2 = [['eye: mask off', mask(false), mask(true)], ['eye: mask on'], ['eye: mask on 2'], ['eye: mask off 2', mask(false), mask(true)]];
+    for (let i = 0; i < T2.length; i++) { say((i + 1) + '/' + T2.length + ' ' + T2[i][0]); await segment('lake: ' + T2[i][0], T2[i][1], T2[i][2]); }
   }
 
   const run = async () => {

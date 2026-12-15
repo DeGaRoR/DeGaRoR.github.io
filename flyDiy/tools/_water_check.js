@@ -542,5 +542,35 @@ console.log('\n7. THE BAYS');
     "the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)");
 }
 
+// MIR-MASK (PERF-LEAD 15 Dec, A0's GO for Dylan): the lake's capture leaves out the small built things past maskSmall m and the forest's
+// impostor chunks past maskFar m; terrain, runways, the aircraft, the lots, the cover ring and the grass are never masked (the user's
+// rule of 20 Oct: a lake keeps the grass and the cover in its mirror); ON by default, ?mirmask=0 the ABBA's switch; restored after
+{ const w = src('src/viewer/water.js'), M = W.mirror, mp = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip('));
+  verdict(M.mask === true && M.maskSmall === 600 && M.maskFar === 1500 && /if \(\/\[\?&\]mirmask=0\(\?:&\|\$\)\/\.test\(S\)\) MIR\.mask = false;/.test(w)
+    && /if \(MIR\.mask\) maskOut\(scene, pos, skipped\);/.test(mp) && mp.indexOf('maskOut(scene, pos, skipped)') < mp.indexOf('renderer.render(scene, mc);')
+    && /finally \{ MIR\.capturing = false; for \(const o of skipped\) o\.visible = true;/.test(mp),
+    `MIR-MASK: on by default (small things past ${M.maskSmall} m, impostor chunks past ${M.maskFar} m), ?mirmask=0 turns it off; masked before the capture's scene draw, shown again after it`);
+  // the behaviour, on a stand-in scene: a stand-in Vector3 (translation only) and meshes at known distances
+  const G0 = global.THREE; global.THREE = { Vector3: class { constructor() { this.x = this.y = this.z = 0; } copy(v) { this.x = v.x; this.y = v.y; this.z = v.z; return this; }
+    applyMatrix4(m) { const e = m.elements; this.x += e[12]; this.y += e[13]; this.z += e[14]; return this; } } };
+  const mesh = (owner, x, r) => ({ isMesh: true, visible: true, parent: {}, name: owner, userData: {}, material: { userData: { progOwner: owner } },
+    geometry: { boundingSphere: { center: { x: 0, y: 0, z: 0 }, radius: r || 10 } }, matrixWorld: { elements: [1,0,0,0, 0,1,0,0, 0,0,1,0, x,0,0,1], getMaxScaleOnAxis: () => 1 } });
+  const L = [mesh('town / houses / finish slots', 2000), mesh('town / guard rails / rail', 2000), mesh('props / prop library / texture array', 2000),
+    mesh('town / houses / finish slots', 300), mesh('forest / impostors / cards', 2000), mesh('forest / impostors / cards', 1000),
+    mesh('terrain / island ground / outer ring', 3000), mesh('pavement / runways and aprons / surface', 3000), mesh('aircraft / skin / surface (bareAlu)', 2000),
+    mesh('cover / grass field / tufts', 3000), mesh('cover / lawn / tufts', 3000), mesh('town / lots / ground patch', 3000), mesh('forest / tree library / leaves and bark', 3000)];
+  L.forEach(o => { o.matrixWorld.getMaxScaleOnAxis = () => 1; });
+  const scene = { children: L, traverse(fn) { L.forEach(fn); } }, skipped = [];
+  M.maskList = null; let thrown = null;
+  try { W.mirrorMask(scene, { x: 0, y: 50, z: 0 }, skipped); } catch (e) { thrown = e; }
+  global.THREE = G0;
+  const hid = L.map(o => !o.visible);
+  verdict(!thrown && hid.join() === [true, true, true, false, true, false, false, false, false, false, false, false, false].join() && skipped.length === 4 && M.masked === 4,
+    `MIR-MASK on a stand-in lake: the far finish slots, rails, props and impostor chunk out (${skipped.length}); the near house and the impostors within ${M.maskFar} m kept; terrain, runways, aircraft, the grass field, the lawn, the lots and the tree library never masked${thrown ? ' - threw ' + thrown.message : ''}`);
+  L.forEach(o => { o.visible = true; }); M.maskList = null;
+  verdict(/const skipList = RG && MIR\.ringSkip \? MIR\.skip\.concat\(scene\.children\.filter\(o => \/\^\(coverRing\|patternVis\|grassField\|grass\)\/\.test/.test(mp)
+    && !/cover|grass|lawn/.test((w.match(/const MASK_SMALL = [^\n]*/) || [''])[0] + (w.match(/const MASK_FAR = [^\n]*/) || [''])[0]),
+    "MIR-MASK leaves the user's 20 Oct line as it was: the mask's owners name no cover, no grass, no lawn"); }
+
 console.log('\nGATE WATER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
