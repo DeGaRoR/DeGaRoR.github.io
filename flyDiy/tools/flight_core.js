@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 1de708fb207a0d7b
+// body-sha256: 59aef8312bb51c12
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -8435,11 +8435,9 @@ function stripLandable(gear, aerodromes, from, to) {
 //   opts: { pave: [{ id, poly: [[x, z]...] world, yaw: world, stands }], solid, ground, wet, pattern, taxiHalf, max }
 const FLEET_SPOT = { margin: 3.0, taxiHalf: 5.5, gap: 1.5, rwyClr: 25, rwyNarrow: 8, waterClr: 40, across: 110, standR: 150, endIn: 30, rowGap: 4, rows: 2, flatTol: 0.6, max: 12, step: 0.25,
                      apronR: [22, 34, 46, 58, 70], apronStep: 15 };
-const FLEET_SPOT_FOOT = (() => {
-  let h = GP_PARKED_DEFAULT[0], f = GP_PARKED_DEFAULT[1], a = GP_PARKED_DEFAULT[2];
-  for (const k in GP_PARKED_FOOT) { const d = GP_PARKED_FOOT[k]; h = Math.max(h, d[0]); f = Math.max(f, d[1]); a = Math.max(a, d[2]); }
-  return { half: h, fwd: f, aft: a };
-})();
+// (a NUMBER since 15 Dec, the table's envelope that day - the twin bush 8.0 / 7.1, the Caravan 2.1: the procedural cards are
+// leaving the game and a row less must not shrink every stand. GATE TAXICLEAR holds the table inside it)
+const FLEET_SPOT_FOOT = { half: 8.0, fwd: 2.1, aft: 7.1 };
 // the signed plan distance from (x, z) to a spot's box (negative inside) - gpParkedDist's frame
 function fleetSpotDist(sp, x, z) {
   const c = CORE_MATH.cos(sp.ry), s = CORE_MATH.sin(sp.ry), dx = x - sp.x, dz = z - sp.z;
