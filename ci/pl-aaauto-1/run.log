@@ -17,3 +17,5 @@ GATE SHADOWSKY: PASS
 GATE COMMITHYGIENE: PASS
 GATE WATER: PASS
 GATE BUILT: PASS
+##### side m: waiting for 20 s with no node / chrome (16:57:27)
+##### side m (c1d0e0def): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=GFX,CLOUD,COVER,FLIGHTREC,SHADOWSKY,WATER,PACECADENCE,UISMOKE,LAWN,STAND,COVERBLOCKS,BUILT,COMMITHYGIENE (16:57:48)
