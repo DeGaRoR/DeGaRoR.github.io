@@ -320,7 +320,7 @@ function storyFinalWay(a, world, t) {
     if (!M || !Array.isArray(M.dir) || M.dir.length < 2) return 1;
     const wv = typeof world.wind === 'function' ? world.wind(a.x, (+a.elev || 0) + 30, a.z, t || 0) : null;
     const u = [CORE_MATH.cos(a.hdg), CORE_MATH.sin(a.hdg)];
-    const sc = siteScoreDirections(M, wv ? [wv[0], wv[2]] : [0, 0], { mode: 'land' }, u, typeof a.landHdg === 'number');
+    const sc = siteScoreDirections(M, wv ? [wv[0], wv[2]] : [0, 0], { mode: 'land' }, typeof a.landHdg === 'number' ? [CORE_MATH.cos(a.landHdg), CORE_MATH.sin(a.landHdg)] : u, typeof a.landHdg === 'number');   // (ONE-WAY-LAND: the strip's own way in, as dirAt names it)
     const D = M.dir[sc.k].u;
     return D[0] * u[0] + D[1] * u[1] >= 0 ? 1 : -1;
   } catch (e) { return 1; }

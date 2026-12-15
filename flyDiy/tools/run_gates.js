@@ -225,6 +225,7 @@ const GATES = [
   // reveal): every land start in applyRoute is seated (seatOnGround); the cub and the c172 at w6 (no stand), w3 (sloped)
   // and w15 stand 0-2 cm over their ground, on the strip's heading, and do not move in the first second (~30 s)
   { id: 'SPAWNSEAT', file: '_spawnseat_check.js', tier: 'core', wall: 90 },
+  { id: 'ONEWAYLAND', file: '_onewayland_check.js', tier: 'core', wall: 60 },
   // G3800 TAILWHEELS: the tail contact's four laws (the steerable Scott kind's pivot and re-lock, a brake-free 180 deg,
   // no breakout on the autopilot's runway; the lockable DC-3 locked straight and pivoting unlocked; the skid's stop; the
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'
