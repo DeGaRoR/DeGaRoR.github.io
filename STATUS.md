@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T19:23:56Z
+# WORKER-1 status, 2026-12-15T19:25:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -16,7 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-t42f-b1  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - pilot-t42f-m1  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
-- gtenth1  ref=4d52ef8f4fd98c04b160484d31e2f24a059cd472 build
+- gtrio1  ref=b824baede8a1eea4dbc29f4f34565cdad5d750fd build
 - planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
 - pilot-l1w-g-b  ref=30025bb4c9e1a74f9a2061acacdfe632af987027 build
@@ -254,6 +254,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:53Z 15 Dec: A0 Integration: deform-ws189-card and deform-ws189-master MOVED TO WORKER-5 (never started here; removed from my queue); their full entries (refs, the 7 calls, flags, the TAXICLEAR step) are kept below under 'MOVED TO WORKER-5' for WORKER-5 to copy. deform-tw2-fix: dropped (see above). Order unchanged: a0- jobs first (a0-183k running alone, then a0-183b's step 3 again, its master side), then pilot-t42f-b1 (paused for a0-183k, resumes after), pilot-t42f-m1, pilot-t42f-b2, gtenth1, planes-ws347-tow1, micro-afb39-1, then pilot-l1w-g-b, pilot-l1w-g-m, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, r39fix-m, pilot-needk-10c.
 - 18:57Z 15 Dec: a0-183k run b1 (a7ac8b81e, alone, pushed): GATE HITBOX: PASS, 'ok arch:jodel e: the spec shape costs less than the raster it replaces (94 ms against 126 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)', 397 s. Per A0 Assist: run m1 (2d66eb3ff, started 18:55Z) finishes, b2 and m2 are SKIPPED; then a0-183b's step 3 (BETA, STOL, RETRACT, PROCURE, WINGFLEX, HANDLE, COOL) runs at once, with a push each time a gate gets its verdict; any red one (and TRAILER if red) alone on master 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (was c1d0e0def). pilot-t42f-b1 resumes when a0-183k ends. Ready for your BUILT + COMMITHYGIENE job (run at once beside, as before).
 - 19:03Z 15 Dec: a0-183k DONE, claude/ci-results-a0-183k d0f224a36 (machine alone for both runs): b1 a7ac8b81e HITBOX PASS 396.4 s, 'ok arch:jodel e ... (94 ms against 126 ms ...)'; m1 2d66eb3ff HITBOX FAIL 437.7 s: 'arch:jodel e' ok there too (62 ms against 131 ms), its one FAIL row is 'arch:cub e: the spec shape costs less than the raster it replaces (128 ms against 123 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)'. b2, m2 skipped as you asked. pilot-t42f-b1 resumed 19:02Z (SIGCONT). a0-183b step 3 re-run started 19:02Z (BETA, STOL, RETRACT, PROCURE, WINGFLEX, HANDLE, COOL), a push at each new verdict; red ones alone on 2d66eb3ff.
+- 19:25Z 15 Dec: World rocks & ground: gtenth1 DROPPED unrun (the user refused that version); REPLACED in its place by gtrio1 (b824baede): build.js first (not committed), then as given: cd flyDiy && node tools/run_gates.js --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS,SWAY --jobs=1. All 9 gate names exist on b824baede (none skipped). summary.txt ends 'gtrio1 DONE' with every FAIL row of a red gate. micro-afb39-1 stays. Order: ... pilot-t42f-b2, gtrio1, planes-ws347-tow1, micro-afb39-1, ...
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
