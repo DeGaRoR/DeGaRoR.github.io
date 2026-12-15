@@ -448,8 +448,11 @@
     // garage in 120.5 s - the flown bake 38.5 s (+31.3 s again at the roll-out for a second build): retro flies the live aeroplane
     // (no bake: the stand +2-3 ms of render CPU on the box, the taxi at the 30 cap - HANDOVER G1529). townBoot stays 4000: at 1500
     // the houses not built under the screen streamed in during the taxi (0.3 builds a frame, 217-250 ms hitches - measured)
-    retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false },
-    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
+    // THE GARAGE LADDER (the user 14 Dec, via A0: "new hangar windows look ok"): retro and current take the shed's plain
+    // see-through panes too (shedGlass false: no transmission pass, the room is not drawn a second time a frame); gamer and
+    // ultra keep the transmission glass. The garage's 4 samples stay on every preset ("4x seems OK": no 2-sample cap)
+    retro:   { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, flownBake: false, shedGlass: false },
+    current: { heapMB: 1500, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1, shedGlass: false },
     gamer:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
     ultra:   { heapMB: 2000, mipSkip: 0, townBoot: 4000, townReach: 6000, parked: true, forestK: 1 },
   };
