@@ -1,0 +1,10 @@
+compare.txt — boatlab-gates-1: PARTS FAIL rows, b = f2a746a9d vs m = c1d0e0def
+
+PARTS FAIL rows on b only: none
+PARTS FAIL rows on m only: none
+PARTS FAIL rows on both (identical text, word for word):
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+
+The count row reads '1672 vs 1695' on BOTH sides. All other PARTS lines are identical too (diff of the two sections: only a blank line).
