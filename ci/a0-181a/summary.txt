@@ -37,6 +37,27 @@ FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms an
 GATE ROCKMAP: FAIL
 GATE NOCONES: PASS
 GATE BUILT: PASS
+=== CMD 2026-12-15T12:39:49Z: touch /tmp/claude-0/s/347597138356/scratchpad/q/quiet; q=0; t0=$(date +%s); while [ $q -lt 20 ]; do [ "$(ps -eo stat=,comm= | awk '($2=="node" || $2 ~ /chrom/) && $1 !~ /^T/' | wc -l)" = 0 ] && q=$((q+1)) || q=0; sleep 1; done; echo "alone: no running node or chrome for 20 s (waited $(( $(date +%s) - t0 )) s) $(date -u +%T)"; W=$PWD; mkdir -p ci/a0-181a; [ -d /workspace/wt-a0181-m ] || git -C /workspace/DeGaRoR.github.io worktree add -q -f --detach /workspace/wt-a0181-m c1d0e0def9b15d6478be9ded99686492009dfd5b; echo "side b (framecost): cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose"; (cd flyDiy && node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 --verbose) 2>&1 | tee $W/ci/a0-181a/b_framecost.log; e=${PIPESTATUS[0]}; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181a >/dev/null 2>&1; exit $e
+GATE FRAMECOST
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
 
 # parsed table (ID STATUS | first failing line)
 FLIGHTREC PASS
@@ -56,6 +77,9 @@ COVERBOOT PASS
 ROCKMAP FAIL (2/2 shards: FAIL FAIL) | FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1.64 ms (max 6.5), total 2681 ms, instances 55485]
 NOCONES PASS
 BUILT PASS
+FRAMECOST FAIL (18) | FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
 BATTERY: FAIL — never deliver red.
 === CMD exit=1 2026-12-15T12:15:03Z
+BATTERY: FAIL — never deliver red.
+=== CMD exit=1 2026-12-15T12:39:49Z
 BATTERY: FAIL — never deliver red.
