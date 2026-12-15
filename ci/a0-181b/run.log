@@ -9,3 +9,5 @@ GATE SKISEL: PASS
 GATE ROUNDTRIP
 GATE ROUNDTRIP: FAIL (18)
 GATE CONTACT: FAIL
+##### side m: WORKTREE MISSING
+fatal: '/workspace/wt-a0181b-m' is not a working tree
