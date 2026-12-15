@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: abecaf69e1a39ee6
+// body-sha256: 937f67782e536450
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -17534,6 +17534,10 @@ function makeSim(def, world) {
   // as before and no fleet number moves.
   const PR = P_.prop || PP.prop;
   const PROPA = Math.PI * (PR.D / 2) ** 2;
+  // NO PROPELLER, NO STRIKE (15 Dec): a sailplane keeps engines[0] flagged `none` and its powerplant resolved to a propeller
+  // of nothing (60_gen_spec GEN_NO_POWERPLANT), but the entry's old diameter stays in PR.D - the LS4's phantom 1.91 m disc
+  // 'struck the ground' on its first step: damaged for the whole flight, its engine 'seized', no arrival ever counted
+  const NO_PROP = PR.none === true;
   // THE AIR THIS SIM IS IN. A sim built with no world flies the STANDARD day:
   // genShakedown makes one that way on purpose, and a wind-tunnel probe must
   // never be in weather — which now includes the weather's air, not just its
@@ -19469,6 +19473,7 @@ function makeSim(def, world) {
     }
   }
   function propStrike(k, what, bite, surf) {
+    if (NO_PROP) return;
     if (DRV) { driveStrike(k, what, bite, surf); return; }   // G1826 (DMG-DRIVE): graded on the bite and the tip speed
     const e = eng[k]; if (!e || e.seized) return;
     e.seized = true; e.running = false; e.crank = 0;
@@ -19936,7 +19941,7 @@ function makeSim(def, world) {
         if (gap < st.gapMin) st.gapMin = gap;        // the disc's least clearance over the surface (the turf's top not counted)
         // NOSE-STRIKE: the FIRST NOSE CONTACT (DMG.noseAt), recorded even inside the allowance (a tip in the grass's top):
         // Pilot's NODE-ACCEPT noseOver reads it, so the detector and the damage see the one event
-        if (gap < 0 && !DMG.noseAt) noseAt('prop', surf, -gap / dl, 0);
+        if (gap < 0 && !NO_PROP && !DMG.noseAt) noseAt('prop', surf, -gap / dl, 0);
         if (pen > 0) propStrike(k, surf === 'water' ? 'water' : 'ground', pen / dl, surf);   // (what it struck: the water is no ground - GATE WATERDAMP 4 reads it)
         // G2357 (DMG-SCAR): the slot a turning prop chops in the ground when the strike stops it or tears a blade off (the
         // grade DMG-DRIVE just gave it; a brush or a bent blade on an airframe that is otherwise whole leaves the turf to hide it)
