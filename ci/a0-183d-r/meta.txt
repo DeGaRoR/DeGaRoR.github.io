@@ -10,3 +10,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node --max-old-space-size=6144 tools/_openorder_check.js --shard=3/4
 note: A0 Assist 18:00Z: the two OPENORDER shards of a0-183d that lost their verdict to memory kills (shards 2/4 and 3/4), on the same tree, one after the other, no time limit, nothing beside them; commands as sent.
 change: at 18:40Z A0 Assist gave shard 3/4 to WORKER-3, at 18:50Z took it back: both shards run here, one after the other
+end: 2026-12-15T18:44:35Z
