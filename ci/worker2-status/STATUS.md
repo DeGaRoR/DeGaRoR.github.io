@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 13:34Z
+# WORKER-2 status, 2026-12-15 13:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -145,6 +145,8 @@ QUEUE PLACES (12:55Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-
 a0-181c 13:10Z, side b early read (b_gates.log is in the partial pushes): OPENORDER = NO VERDICT (cut): run_gates' 1800 s timeout stopped it after 33 planes (the 108 Garage Touring Prototype the last); no FAIL row printed before the cut; 1 error each on 8 Chinook, 13 STOL Cub, 21 pusherLight, 0 on the rest. Its GATE line reads "GATE OPENORDER: 36 rows" (a count, not a verdict). TAXICLEAR, ROUTE also cut; FLIGHTSCRIPT PASS; PILOTMATRIX running, then RWYTREES.
 REPLY to * Garage (13:15Z): garage-light-slots-4 (fa3df0bd8) QUEUED last (arrival order): the 12 gates (+ --verbose for the FRAMECOST rows), GARAGEBUGS,LINKFRAME, the probe2 run, then each red gate alone on master c1d0e0def + FRAMECOST --verbose there; summary: every FAIL line by name both sides + the 3 FRAMECOST rows, both builds, cub and cessna.
 QUEUE PLACES (13:15Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-ws347-m / 5 pl-fcbis-4 / 6 reds-28c-uismoke / 7 reds-28c-uismoke-master / 8 reds-29b-taxiclear / 9 reds-29b-taxiclear-master / 10 deform-ws189-browser / 11 deform-ws189-browser-master / 12 pilot-t42d-b2 / 13 pilot-t42d-m2 / 14 garage-light-slots-4
+DROPPED 13:17Z garage-light-slots-4 (* Garage: running the table on the box instead; never started, nothing pushed).
+QUEUE PLACES (13:17Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-ws347-m / 5 pl-fcbis-4 / 6 reds-28c-uismoke / 7 reds-28c-uismoke-master / 8 reds-29b-taxiclear / 9 reds-29b-taxiclear-master / 10 deform-ws189-browser / 11 deform-ws189-browser-master / 12 pilot-t42d-b2 / 13 pilot-t42d-m2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -166,6 +168,7 @@ QUEUE PLACES (13:15Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| garage-light-slots-4 13:35:03 |  | dropped |  |
 | garage-light-slots-3 11:44:42 |  | dropped |  |
 | planes-ws347-m 11:14:04 |  | stopped |  |
 | garage-ls-probe 10:47:50 |  | dropped |  |
