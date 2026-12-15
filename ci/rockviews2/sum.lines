@@ -112,3 +112,42 @@ mv_gamer_rocksnew.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 174fae882): 
       coverRing/k:cover:Material #inst: 1613
   HOME air: draws.main 402 / tris.main 8441411 / tris.shadow ?
       (no coverRing keys in airDetail.tris)
+  setup on 68dfa19c6: fcpatch ok
+
+sv_gamer_new.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 68dfa19c6): exit 0, 439 s, OOM kills 0
+  tw_ski chase: draws.main 761.5 / tris.main 24127157 / tris.shadow ?
+      coverRing/k:cover:grass1: 13380752
+      coverRing/k:cover:-: 478496
+      coverRing/k:cover:grass1 #inst: 304108
+      coverRing/k:cover:Material: 51072
+      coverRing/k:cover:- #inst: 25237
+      coverRing/k:cover:Material #inst: 24
+  tw_ski air: draws.main 417 / tris.main 6702947 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  mt_strip chase: draws.main 983 / tris.main 9214742 / tris.shadow ?
+      coverRing/k:cover:Material: 540512
+      coverRing/k:cover:grass1: 88528
+      coverRing/k:cover:-: 41426
+      coverRing/k:cover:- #inst: 5165
+      coverRing/k:cover:grass1 #inst: 2012
+      coverRing/k:cover:Material #inst: 254
+  mt_strip air: draws.main 367 / tris.main 4737118 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  w15 chase: draws.main 702 / tris.main 27794958 / tris.shadow ?
+      coverRing/k:cover:grass1: 13283424
+      coverRing/k:cover:Material: 1074640
+      coverRing/k:cover:grass1 #inst: 301896
+      coverRing/k:cover:-: 101866
+      coverRing/k:cover:- #inst: 7006
+      coverRing/k:cover:Material #inst: 505
+  w15 air: draws.main 381 / tris.main 7658699 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  HOME chase: draws.main 736 / tris.main 19658283 / tris.shadow ?
+      coverRing/k:cover:Material: 3432464
+      coverRing/k:cover:grass1: 1845360
+      coverRing/k:cover:-: 49692
+      coverRing/k:cover:grass1 #inst: 41940
+      coverRing/k:cover:- #inst: 6058
+      coverRing/k:cover:Material #inst: 1613
+  HOME air: draws.main 402 / tris.main 8432319 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
