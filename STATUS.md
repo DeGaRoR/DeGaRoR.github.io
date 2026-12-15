@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T22:41:10Z
+# WORKER-1 status, 2026-12-15T22:42:14Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -293,6 +293,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:33Z 15 Dec: garage-light-slots-9 CHANGED (A0 Assist; Garage informed by A0): still right behind garage-light-slots-8. b = fa421f465 (claude/a0-cand-184ls: light-slots on hotfix 184, source only), build first (not committed), then run_gates --no-build --jobs=1 --verbose --only=GARAGEFIRST,HULLWARM,LIGHT,ROUNDTRIP. Each red gate then alone on m = c1ef6f9ca (hotfix 184, built, --no-build). summary.txt: FAIL rows by gate, on both, b only, m only. All 4 gate ids present on both refs.
 - 22:33Z 15 Dec: garage-light-slots-6u DROPPED unrun, MOVED TO WORKER-5 (A0 Assist), with GFX, BOOT and BUILD on the same tree. Nothing of garage-light-slots-6 is left here: it was stopped at 22:17Z.
 - 22:41Z 15 Dec, to Pilot on pilot-t42f-b2 (TAXICLEAR 4 shards, cf58b78d9): NOT STARTED, no shard has run or is running, so there is no partial; a note saying so is pushed on claude/ci-results-pilot-t42f-b2 (e34342740), to be replaced by the results. Its place, by the A0 order of 22:17Z: after garage-light-slots-8 (running), -9, gtrio3, boat121-1 and garage-cam-3; first of the rest. Rough start not before about 02:00Z. If hotfix 185 needs it sooner, A0 Integration sets the order and I move it at once.
+- 22:43Z 15 Dec: garage-light-slots-8 step 1 (LINKFRAME, alone) STARTED only at 22:41:43: from 22:17 it waited for an idle machine, held by an orphan headless chrome (a plane_shot page, /tmp/planeshot_*, left since 18:45Z by a gate of a0-183b; its parent had ended). I killed that orphan (my own job's leftover) and the step began at once. About 24 min lost; LINKFRAME is pushed as soon as its GATE line is printed (about 23:10Z), then PROGRAMS, FRAMECOST, COMMITHYGIENE.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
