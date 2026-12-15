@@ -36,3 +36,5 @@ TC shard 0/4: exit 1, 1951 s | GATE TAXICLEAR: FAIL (2)
 ARCH: no shard cut by the timer in step 2 (no direct run)
 === CMD exit=0 2026-12-15T19:50:13Z
 === CMD 2026-12-15T19:50:13Z: W=$PWD; O=$W/ci/a0-183b; M=/workspace/wt-job-a183b-m; red=''; for G in TRAILER BETA STOL RETRACT PROCURE WINGFLEX HANDLE COOL; do grep -qhE "^$G +PASS" $O/step1.log $O/step3.log || red="$red $G"; done; [ -n "$red" ] || { echo 'MASTER: none (every gate that may need one is PASS)'; exit 0; }; git worktree remove --force $M 2>/dev/null; git worktree add -q --detach $M 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3; e=0; for G in $red; do echo "MASTER $G 2d66eb3ff alone: cd flyDiy && node tools/run_gates.js --no-build --only=$G --jobs=2"; st=$(date +%s); (cd $M/flyDiy && node tools/run_gates.js --no-build --only=$G --jobs=2) > $O/m_$G.log 2>&1; x=$?; echo "MASTER $G exit $x, $(( $(date +%s) - st )) s"; [ $x = 0 ] || e=1; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; done; git worktree remove --force $M; exit $e
+MASTER BETA 2d66eb3ff alone: cd flyDiy && node tools/run_gates.js --no-build --only=BETA --jobs=2
+MASTER BETA exit 1, 915 s
