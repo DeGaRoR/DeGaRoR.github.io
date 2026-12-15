@@ -709,10 +709,14 @@ var COVER_RING = (() => {
     }
     // GRASS-TRIO: the field's wide tufts, made when first planted (S.clumps 3 or 7 a strip): the model's tufts' tops for the scale, so a tuft asked
     // for at h metres stands as tall as today's; the reed's own look on the wide picture (the fade, the tint, the root, the mean its colour is over)
+    const wideMats = new Map(), wideN = () => S.clumps >= 5 ? 7 : 3;
+    // ...and its picture leaves the card's memory when no wide tuft is drawn (A0: the 1660's is filling up): the grass off, the full carpet, or the
+    // other strip. three uploads it again at the next draw, from the copy it was made of
+    const wideFree = keep => { for (const [n, m] of wideMats) if (n !== keep && m.map) m.map.dispose(); };
     function wideOf(P) {
-      const n = S.clumps >= 5 ? 7 : 3, W = P.wideBy || (P.wideBy = {}); if (W[n]) return W[n];
+      const n = wideN(), W = P.wideBy || (P.wideBy = {}); if (W[n]) return W[n];
       const base = P[0].parts[0].mat, mat = LEAF.wideMat && base.userData.uCut ? LEAF.wideMat(THREE, base, n) : base;
-      if (mat !== base) { LEAF.fadeHook(mat, FSET); if (LEAF.retint) LEAF.retint(mat); mat.userData.uRoot = ROOT_U; if (!FIELD_MATS.includes(mat)) FIELD_MATS.push(mat);
+      if (mat !== base) { wideMats.set(n, mat); LEAF.fadeHook(mat, FSET); if (LEAF.retint) LEAF.retint(mat); mat.userData.uRoot = ROOT_U; if (!FIELD_MATS.includes(mat)) FIELD_MATS.push(mat);
         mat.userData.uFlat.value = base.userData.uFlat.value; measureMean(mat);
         if (mat.map && !(mat.map.image && mat.map.image.width)) { const t0 = mat.map; const poll = () => { if (t0.image && t0.image.width) measureMean(mat); else setTimeout(poll, 500); }; setTimeout(poll, 500); } }
       const Q = wideTufts(THREE, P.map(p => p.h0)).map((t, i) => Object.assign({}, P[i], { key: P[i].key + '|wide' + n, parts: [{ geo: t.geo, mat }], tris: t.tris }));
@@ -2167,6 +2171,7 @@ var COVER_RING = (() => {
                             : ['cell', 'density', 'shrubs', 'rocks', 'batch', 'castMinH', 'castMinDebris', 'castMinShrub', 'trunc', 'rockSplit', 'debris', 'grass', 'flowers', 'bushes', 'rocksK', 'rockNew', 'debrisNew'];   // (density-1's three cuts)   // (rockSplit: the rocks' own ring's split, 17 Nov)
         if (PLANT.some(k => S[k] !== was[k])) api.replant();
         if (batches.size && CAST_KEYS.some(k => S[k] !== was[k])) dropBatches();   // COVER-BLACK (the three are PLANT keys: replanted just above, every id let go)
+        if (wideMats.size) wideFree(S.on && !S.off && S.sparse < 1 ? wideN() : 0);
         return api.get(); },
       species: () => (LAWN ? LAWN_SPECIES.slice() : FIELD ? FIELD_SPECIES.slice() : []),   // what the field plants (the first ring leaves it to it: ctx.owned)
       layer: ROCKS ? 'rocks' : LAWN ? 'lawn' : FIELD ? 'grass' : 'cover',
@@ -2209,7 +2214,7 @@ var COVER_RING = (() => {
           cut: +G.cut[k].toFixed(3), green: G.green ? +G.green[k].toFixed(3) : null, col: [G.col[k * 3], G.col[k * 3 + 1], G.col[k * 3 + 2]].map(v => +v.toFixed(4)) }; },
       rockProtos: () => speciesOf().filter(c => rockish(c) || (S.farBush > 0 && shapedOf(c))).map(c => ({ c, P: protosOf(c) })),   // (+ the shaped shrub cards: the bushes' far tier, 17 Nov)   // the sprites' subjects (rocks and debris)
       stat: () => Object.assign({}, STAT, { by: Object.assign({}, STAT.by), growing: growing.length }),   // (growing: the cells still in their grow - FRAMECOST's steady views wait for 0)   // a copy of the tally too (a shallow copy shared it)
-      dispose: () => { api.replant(); dropBatches(); scene.remove(root); },
+      dispose: () => { api.replant(); dropBatches(); wideFree(0); scene.remove(root); },
     };
     return api;
   }
