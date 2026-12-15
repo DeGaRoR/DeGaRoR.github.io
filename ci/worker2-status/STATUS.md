@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 14:31Z
+# WORKER-2 status, 2026-12-15 14:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -158,6 +158,8 @@ DONE 14:20Z a0-182b (A0 Assist; claude/ci-results-a0-182b): FRAMECOST b 0ad8f007
 RUNNING since 14:20Z the a0-181c re-plan (step 1: m PILOTMATRIX).
 DROPPED 14:25Z reds-29b-taxiclear-master (* A0 REDS: the result already exists in claude/ci-results-pl-r180-b, side m, c1d0e0def, 4 shards, no cut). NOTE to * Pilot, who said they read it: read that branch instead.
 QUEUE PLACES (14:25Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 / 4 reds-29b-taxiclear / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 deform-ws189-browser / 8 deform-ws189-browser-master
+QUEUED 14:35Z gaugecull-m1 (* Planes · fleet fixes; master side of gaugecull-b1 on WORKER-1): c1d0e0def built, the 11 gates as sent (all ids present); each gate's full log in gates/, plus run.log and verdict_table.txt.
+QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 / 4 reds-29b-taxiclear / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 deform-ws189-browser / 8 deform-ws189-browser-master / 9 gaugecull-m1
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -176,6 +178,7 @@ QUEUE PLACES (14:25Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 12 | pilot-t42d-b2 | c81cd7015 |
 | 13 | pilot-t42d-m2 | c1d0e0def |
 | 14 | garage-light-slots-4 | fa3df0bd8 |
+| 15 | gaugecull-m1 | c1d0e0def |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
