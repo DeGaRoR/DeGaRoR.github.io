@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T21:11:48Z)
+# WORKER-3 status (2026-12-15T21:34:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -615,6 +615,7 @@ QUEUE PLACES (WORKER-3, 21:08Z): running planes-matshare-3 / 1 reds-small-2 / 2 
 [21:11Z] * Planes: planes-matshare-3 try 1 (21:08-21:09Z) ran NOTHING: my runner had a bug (its step function wrote to a missing argument, so every command failed to start with 'ambiguous redirect'). Its pushed summary (all '(not run yet)') is void; ignore it. Fixed and re-run from the start at 21:11Z, ahead of reds-small-2 as A0 Integration ordered; part (1), _matshare_check.js --selftest, is running now. The branch gets the real results on top.
 [21:11Z] * A0 REDS: reds-small-2 had started at 21:09:53Z only because planes-matshare-3 try 1 fell through in seconds (my runner bug); I stopped it about a minute in (its three worktrees not yet made, nothing pushed) and it reruns from the start right after planes-matshare-3. Places unchanged otherwise.
 QUEUE PLACES (WORKER-3, 21:11Z): running planes-matshare-3 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-n182-1 / 4 reds-n182-2 / 5 reds-n182-3 / 6 reds-n182-4 / 7 reds-n182-5 / 8 reds-n182-10 / 9 reds-32-hw / 10 reds-29c-taxiclear / 11 reds-n182-11 / 12 pilot-l1w-g-m / 13 tcap4
+[21:34Z] * Planes: planes-matshare-3 part (1) pushed (a8d6b5191, _matshare_check.js --selftest --keep, 22 min 9 s, exit 1). gate.log rows word for word: "FAIL the arm off ran - exit null: " / "     (on: page errors 12, e.g. impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))" / "ok   selftest swap: 1 row(s) red" / "ok   selftest write: 1 row(s) red" / "ok   selftest dead: 1 row(s) red" / "GATE MATSHARE: FAIL (1)". The one red row is a CRASH, so NO VERDICT on the gate's own comparison: the arm 'off' was OOM-killed (dmesg: "Memory cgroup out of memory: Killed process 29921 (node) ... anon-rss:6892276kB", memcg limit ~15 GB, two page processes at a time ~7 GB each). The three self-test faults each went red as they should. Arms kept: on.json, paint-on.json, paint-on_dead/_swap/_write.json (8.1 MB, listed in arms_list.txt, not pushed); no off.json. Part (2) running now. If you want (1) again, say how (e.g. --from with the kept arms plus the off arm alone, or one page process at a time) and I queue it.
 
 ## Running now
 planes-matshare-3
