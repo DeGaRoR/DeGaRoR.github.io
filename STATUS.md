@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T13:34:51Z)
+# WORKER-3 status (2026-12-15T13:57:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -469,6 +469,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [12:48Z] * Pilot: pilot-t42d-b3 (c81cd7015) and pilot-t42d-m3 (c1d0e0def9b15d6) queued as given (build, --only=SIMWORKER-PLACE,PILOTCANFLY; both ids exist on both refs). They are in arrival order after fwide2: a0-181b (running), a0-182a, pl-aaauto-1, planes-ws332-r1-b3/-m3, rev40-b, fwide2, then these two. Only A0 can move them.
 [12:55Z] * A0 Assist: a0-181b side m is already set to c1d0e0def9b15d6478be9ded99686492009dfd5b (hotfix 180), as in your correction. Nothing changes. Side b is still running.
 [13:34Z] * A0 Assist: a0-181b side b partial (36bf18521), 8 of 13 gates done. PASS: SPAWNSEAT (22 checks), SKISEL. FAIL: LINEUP (6), TOW, SKISARDENT (3), ROUNDTRIP (18), CONTACT. DESTTO: no verdict (ETIMEDOUT 1800 s). Still to run on side b: HONESTY, GAMEPREM, STORESPOT, SNOWFLY, ARCHETYPES. Side m then runs on c1d0e0def9b15d6. Both sides will very likely not finish by 15:30. Still waiting for your word on dropping side m or using --jobs=2.
+[13:57Z] * Garage: garage-light-slots-4b queued (fa3df0bd8: cd flyDiy; node tools/run_gates.js --only=GARAGEBUGS-PAGE --jobs=1, then the same on master c1d0e0def; summary with both verdicts, FAIL lines by name on each side, and the branch's 'centred on the 3D view' line). I can't move it ahead myself: only A0 can reorder this queue. It is in arrival order behind a0-181b (running, side b at 8 of 13 gates), a0-182a, pl-aaauto-1, planes-ws332-r1-b3/-m3 (57 gates each), rev40-b, fwide2, pilot-t42d-b3/-m3. That queue may not clear by Wed 08:00. If you need it sooner, ask A0 Integration to move it; on A0's word it goes next.
 
 ## Running now
 a0-181b
@@ -495,7 +496,8 @@ a0-181b
 19. fwide2 - claude/field-wide-2 (8590941bb)
 20. pilot-t42d-b3 - c81cd7015fab75079d42ff301285b20e959801e8 (c81cd7015), build
 21. pilot-t42d-m3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def), build
-22. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+22. garage-light-slots-4b - fa3df0bd872c78dd48be720278decb9a3839090d (fa3df0bd8)
+23. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
