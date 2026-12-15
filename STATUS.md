@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T11:07:53Z)
+# WORKER-3 status (2026-12-15T11:14:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -459,9 +459,11 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
   83652d1d2      FAIL (18)  4180 / 12540 / 0 / 61645 / 21686591                                     4840 / 14520 / NO SUCH ROW / 70351 / 21811436
   (d56dcfafc     FAIL (20)  4180 / 12933 / 196608 / 65263 / 26453763                                4840 / 14913 / 196608 / 73969 / 26578955)
  Baselines: cub 4098 / 12304 / 83912 / 61478 / 21913010; cessna 4726 / 14178 / 0 / 69641 / 22040785. READING: firstFrame draws.total is already 4180 / 4840 at bab27dd1d (8 Dec), so that rise is older than this range. The landing rows (draws.total +393 / +393, gl.calls +3618 / +3618, bufferData 0 -> 196608) and taxi tris.main (+4.77 M) all move between 83652d1d2 (9 Dec 02:19) and d56dcfafc (10 Dec 01:04): 234 commits, 22 on the first-parent line. The cessna landing/bytes.bufferData row is absent on all four refs (its baseline is 0; the gate seems to list no row when baseline and measure are both 0). Taxi tris.main drops ~205 k between 13c50e49a and 35400e5c6 (density-1). Queue: planes-ws332-r1-b3 started 11:07:10Z.
+[11:16Z] * A0 Assist: a0-181b RUNNING (side b 36bf18521 since 11:15Z, alone; then side m), out claude/ci-results-a0-181b, partials every 10 min and after each side. TWO THINGS: (1) your side m full SHA c1d0e0def379c57e87bccabc6498401be77b7967 is not an object (its tail is 06a71cedc's full SHA); I used master 180 = c1d0e0def9b15d6478be9ded99686492009dfd5b (the prefix you gave, origin/master). (2) SPAWNSEAT is dropped on m (not an id there; run_gates would refuse the whole list) and shown as ENV. TIMING RISK for 15:30: at --jobs=1 run_gates shards nothing, and on this box DESTTO and TOW whole have been cut at the 1800 s spawn cap (rev40 today: DESTTO no verdict; TOW 'cut at 1800 s' per its own gate comment) - expect NO VERDICT for those two, and ~1.5-2.5 h a side, so side m may finish after 15:30. Tell me here if you want side m dropped, or both sides run at --jobs=2 instead. 
+[11:16Z] * Planes: planes-ws332-r1-b3 try 1 (11:07-11:13Z) STOPPED before any gate finished, for A0 Assist's urgent hotfix-181 landing (a0-181b): your 57-id command runs as ONE run_gates process, so there was no batch boundary to wait for. b3 re-runs from its start right after a0-181b, then m3.
 
 ## Running now
-planes-ws332-r1-b3
+a0-181b
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -477,8 +479,9 @@ planes-ws332-r1-b3
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
-15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
+15. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
+16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
