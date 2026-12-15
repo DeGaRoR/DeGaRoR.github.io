@@ -1,0 +1,127 @@
+tools/flight_core.js (5192.1 KB), index.html (20857.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 44d08206c833 (491 named inputs), 2752 ms
+tools/flight_core.js (5192.1 KB), index.html (20857.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 44d08206c833 (491 named inputs), 2837 ms
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== FLIGHTREC ===
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+GATE FLIGHTREC: PASS
+[run_gates] 5/14 jobs done · running CLOUD 29 s, COVER 27 s
+[run_gates] 6/14 jobs done · running CLOUD 59 s, COVERBLOCKS 18 s
+[run_gates] 6/14 jobs done · running CLOUD 89 s, COVERBLOCKS 48 s
+[run_gates] 6/14 jobs done · running CLOUD 119 s, COVERBLOCKS 78 s
+[run_gates] 6/14 jobs done · running CLOUD 149 s, COVERBLOCKS 108 s
+[run_gates] 6/14 jobs done · running CLOUD 179 s, COVERBLOCKS 138 s
+[run_gates] 6/14 jobs done · running CLOUD 209 s, COVERBLOCKS 168 s
+[run_gates] 6/14 jobs done · running CLOUD 239 s, COVERBLOCKS 198 s
+[run_gates] 6/14 jobs done · running CLOUD 269 s, COVERBLOCKS 228 s
+[run_gates] 6/14 jobs done · running CLOUD 299 s, COVERBLOCKS 258 s
+[run_gates] 6/14 jobs done · running CLOUD 329 s, COVERBLOCKS 288 s
+[run_gates] 6/14 jobs done · running CLOUD 360 s, COVERBLOCKS 318 s
+[run_gates] 6/14 jobs done · running CLOUD 390 s, COVERBLOCKS 348 s
+[run_gates] 6/14 jobs done · running CLOUD 420 s, COVERBLOCKS 378 s
+[run_gates] 7/14 jobs done · running CLOUD 450 s, LAWN 22 s
+[run_gates] 13/14 jobs done · running CLOUD 480 s
+[run_gates] 13/14 jobs done · running CLOUD 510 s
+[run_gates] 13/14 jobs done · running CLOUD 540 s
+[run_gates] 13/14 jobs done · running CLOUD 570 s
+[run_gates] 13/14 jobs done · running CLOUD 600 s
+[run_gates] 13/14 jobs done · running CLOUD 630 s
+[run_gates] 13/14 jobs done · running CLOUD 660 s
+[run_gates] 13/14 jobs done · running CLOUD 690 s
+[run_gates] 13/14 jobs done · running CLOUD 720 s
+[run_gates] 13/14 jobs done · running CLOUD 750 s
+[run_gates] 13/14 jobs done · running CLOUD 780 s
+[run_gates] 13/14 jobs done · running CLOUD 810 s
+[run_gates] 13/14 jobs done · running CLOUD 840 s
+[run_gates] 13/14 jobs done · running CLOUD 870 s
+[run_gates] 13/14 jobs done · running CLOUD 900 s
+[run_gates] 13/14 jobs done · running CLOUD 930 s
+[run_gates] 13/14 jobs done · running CLOUD 960 s
+[run_gates] 13/14 jobs done · running CLOUD 990 s
+[run_gates] 13/14 jobs done · running CLOUD 1020 s
+[run_gates] 13/14 jobs done · running CLOUD 1050 s
+[run_gates] 13/14 jobs done · running CLOUD 1080 s
+[run_gates] 13/14 jobs done · running CLOUD 1110 s
+[run_gates] 13/14 jobs done · running CLOUD 1140 s
+[run_gates] 13/14 jobs done · running CLOUD 1170 s
+[run_gates] 13/14 jobs done · running CLOUD 1200 s
+[run_gates] 13/14 jobs done · running CLOUD 1230 s
+[run_gates] 13/14 jobs done · running CLOUD 1260 s
+[run_gates] 13/14 jobs done · running CLOUD 1290 s
+[run_gates] 13/14 jobs done · running CLOUD 1320 s
+=== CLOUD ===
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== UISMOKE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+MAP: the places and their kinds: Jolene AFB (airfield), Fishing Village Strip (strip), Greywater Dock (seaplane), Cedar Harbour Seaplane Base (seaplane), Copperhead Mine Street (mine), East Point Clearing (clearing), Skyline Altiport (altiport), Cannery Runway (strip), Old Community Runway (strip), New Community Runway (strip), Mountainside Strip (altiport), Hiking Strip (strip), Cabin Strip (strip), Cabin Lake (seaplane), Ardent Altiport (altiport), Cove Land (strip), Cove Sea (seaplane), Cabin Lake Meadow (strip), The Ridge (strip), Bear Hilltop (strip), Forest Air Club (airfield), Plateau Wild Strip (strip), Top of the World Strip (altiport), Barely A Strip (strip), Sand Bar (strip), High Lake (seaplane), Pacific Airfield (airfield), Pacific Airfield Gravel (strip), Long Lake (seaplane), Glider Field (strip)
+GATE UISMOKE: FAIL
+(exit code 1)
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== COVER ===
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+=== COVERBLOCKS ===
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (56884 drawn, 0 without, 108 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (1427 of 56884)
+GATE COVERBLOCKS: PASS
+=== LAWN ===
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+GATE LAWN: PASS
+=== STAND ===
+  ok   4 every cell lookup is by cellKey
+  ok   4 a block's InstancedMesh is made empty and handed its buffer
+GATE STAND: PASS
+=== SHADOWSKY ===
+  ok   6 G1359.1: inject() binds the SHARED near uniforms over three's clone (the cascade's matrix is live in every program)
+  ok   6 G1359.1: the flown bake binds them (FB_HOOK -> ATMO.inject -> SHADOW_NEAR.inject)
+GATE SHADOWSKY: PASS
+=== COMMITHYGIENE ===
+note: 7 commit(s) since origin/master (merge-base c1d0e0def)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== BUILT ===
+  build inputs moved since bce35eca5: 7 committed (flyDiy/src/viewer/aa_resolve.js, flyDiy/src/viewer/app.js, flyDiy/src/viewer/cover_ring.js, flyDiy/src/viewer/flight_recorder.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+PACECADENCE PASS     0.3 s
+STEADY20  PASS     0.1 s
+FLIGHTREC PASS     1.5 s
+CLOUD     PASS  1343.1 s
+UISMOKE   FAIL     0.8 s
+GFX       PASS     0.7 s
+COVER     PASS    39.6 s
+COVERBLOCKS PASS   385.7 s
+LAWN      PASS    30.5 s
+STAND     PASS     0.1 s
+SHADOWSKY PASS     0.2 s
+COMMITHYGIENE PASS     1.1 s
+WATER     PASS    10.5 s
+BUILT     PASS     3.9 s
+total           1818.1 s
+wall            1344.0 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

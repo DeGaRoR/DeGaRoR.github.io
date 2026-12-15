@@ -1,0 +1,19 @@
+tools/flight_core.js (5192.1 KB), index.html (20857.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 44d08206c833 (491 named inputs), 2666 ms
+tools/flight_core.js (5192.1 KB), index.html (20857.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 44d08206c833 (491 named inputs), 2690 ms
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== FLIGHTREC ===
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+GATE FLIGHTREC: PASS
+[run_gates] 5/14 jobs done · running CLOUD 29 s, COVER 27 s
+[run_gates] 6/14 jobs done · running CLOUD 59 s, COVERBLOCKS 17 s
+[run_gates] 6/14 jobs done · running CLOUD 89 s, COVERBLOCKS 47 s
+[run_gates] 6/14 jobs done · running CLOUD 119 s, COVERBLOCKS 77 s
+[run_gates] 6/14 jobs done · running CLOUD 149 s, COVERBLOCKS 107 s
+[run_gates] 6/14 jobs done · running CLOUD 179 s, COVERBLOCKS 137 s
+[run_gates] 6/14 jobs done · running CLOUD 209 s, COVERBLOCKS 167 s

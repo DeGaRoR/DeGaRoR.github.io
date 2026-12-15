@@ -1,4 +1,22 @@
-##### side b: waiting for 20 s with no node / chrome (16:12:52)
-##### side b (1ef8c3718): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=GFX,CLOUD,COVER,FLIGHTREC,SHADOWSKY,WATER,STEADY20,PACECADENCE,UISMOKE,LAWN,STAND,COVERBLOCKS,BUILT,COMMITHYGIENE (16:13:12)
-##### side b: waiting for 20 s with no node / chrome (16:34:35)
-##### side b (1ef8c3718): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=GFX,CLOUD,COVER,FLIGHTREC,SHADOWSKY,WATER,STEADY20,PACECADENCE,UISMOKE,LAWN,STAND,COVERBLOCKS,BUILT,COMMITHYGIENE (16:34:55)
+pl-aaauto-1: side b = 1ef8c3718 (AA-AUTO), side m = c1d0e0def (master, hotfix 180). Each side alone (20 s with no node / chrome first); build.js in each worktree, nothing committed.
+cmd on each side: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=GFX,CLOUD,COVER,FLIGHTREC,SHADOWSKY,WATER,STEADY20,PACECADENCE,UISMOKE,LAWN,STAND,COVERBLOCKS,BUILT,COMMITHYGIENE   (side m: STEADY20 dropped, ENV - not an id on c1d0e0def)
+Verdicts from GATE lines only; a cut / kill / missing GATE line is NO VERDICT.
+
+== side b:
+GATE PACECADENCE: PASS
+GATE STEADY20: PASS
+GATE FLIGHTREC: PASS
+GATE CLOUD: PASS
+GATE UISMOKE: FAIL
+GATE GFX: PASS
+GATE COVER: PASS
+GATE COVERBLOCKS: PASS
+GATE LAWN: PASS
+GATE STAND: PASS
+GATE SHADOWSKY: PASS
+GATE COMMITHYGIENE: PASS
+GATE WATER: PASS
+GATE BUILT: PASS
+
+== side m:
+  (not run yet)
