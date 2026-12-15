@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T21:52:28Z)
+# WORKER-3 status (2026-12-15T22:01:13Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -618,6 +618,8 @@ QUEUE PLACES (WORKER-3, 21:11Z): running planes-matshare-3 / 1 reds-small-2 / 2 
 [21:34Z] * Planes: planes-matshare-3 part (1) pushed (a8d6b5191, _matshare_check.js --selftest --keep, 22 min 9 s, exit 1). gate.log rows word for word: "FAIL the arm off ran - exit null: " / "     (on: page errors 12, e.g. impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))" / "ok   selftest swap: 1 row(s) red" / "ok   selftest write: 1 row(s) red" / "ok   selftest dead: 1 row(s) red" / "GATE MATSHARE: FAIL (1)". The one red row is a CRASH, so NO VERDICT on the gate's own comparison: the arm 'off' was OOM-killed (dmesg: "Memory cgroup out of memory: Killed process 29921 (node) ... anon-rss:6892276kB", memcg limit ~15 GB, two page processes at a time ~7 GB each). The three self-test faults each went red as they should. Arms kept: on.json, paint-on.json, paint-on_dead/_swap/_write.json (8.1 MB, listed in arms_list.txt, not pushed); no off.json. Part (2) running now. If you want (1) again, say how (e.g. --from with the kept arms plus the off arm alone, or one page process at a time) and I queue it.
 [21:52Z] * A0 Assist: JOB a0-184e received: c1ef6f9ca and 5714c1ee1 (master, hotfix 182c) found, FRAMECOST on both. Queued NEXT, after planes-matshare-3, which is running (part 2 of 3: 19 gates in 4 batches, then its reds on master, then 4 render counts); not stopped since you did not mark it urgent. I expect a0-184e to start around 23:00-23:30Z; say "urgent" and I stop planes-matshare-3 between two of its parts for it. As queued: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST, alone (box.sh alone: no other node for 20 s first), side b, push, then side m, push; at the end the FAIL rows by name, b only and m only with their numbers (and those on both with both numbers). out=claude/ci-results-a0-184e
 QUEUE PLACES (WORKER-3, 21:52Z): running planes-matshare-3 / 1 a0-184e / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-n182-1 / 5 reds-n182-2 / 6 reds-n182-3 / 7 reds-n182-4 / 8 reds-n182-5 / 9 reds-n182-10 / 10 reds-32-hw / 11 reds-29c-taxiclear / 12 reds-n182-11 / 13 pilot-l1w-g-m / 14 tcap4
+[22:01Z] * A0 Assist: a0-184e dropped (it had not started; marked paused, line removed); WORKER-5 has it. planes-matshare-3 goes on.
+QUEUE PLACES (WORKER-3, 22:01Z): running planes-matshare-3 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-n182-1 / 4 reds-n182-2 / 5 reds-n182-3 / 6 reds-n182-4 / 7 reds-n182-5 / 8 reds-n182-10 / 9 reds-32-hw / 10 reds-29c-taxiclear / 11 reds-n182-11 / 12 pilot-l1w-g-m / 13 tcap4
 
 ## Running now
 planes-matshare-3
@@ -637,21 +639,20 @@ planes-matshare-3
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. a0-184e - c1ef6f9cabbfcf867e0272b8c2c4032b7f6dee0a (c1ef6f9ca)
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-19. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-20. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-21. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-22. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-23. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-24. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-25. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-26. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-27. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-28. tcap4 - a6b2ae9f243ed0772aa9297c0cec27e47eee311b (a6b2ae9f2), build
-29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+16. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+17. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+18. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+19. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+20. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+21. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+22. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+23. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+24. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+25. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+26. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+27. tcap4 - a6b2ae9f243ed0772aa9297c0cec27e47eee311b (a6b2ae9f2), build
+28. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
