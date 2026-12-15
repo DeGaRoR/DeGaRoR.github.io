@@ -800,6 +800,12 @@ const ENG_ITEMS = [
   ['engPylonFwd', 'pylon forward of the engine', -0.6, 0.8, 0.01,
    { when: P => +P.engOn && Math.round(P.engMount) === 2 && Math.round(+P.engPylonAt || 0) === 1, dim: 'm' }],
   // HULL-B14: the pylon's FORM - the V legs (to both roots) or one wing-section blade on the centreline (flown so)
+  // ENGUNITS E1 (the user: "in-line push-pull = one nacelle joining both engines and cowls"): the tandem's two cowls as
+  // one body, and how far apart its engines stand. Absent = two nacelles back to back, a hand's gap, as ever
+  ['engJoin', 'the two engines wear', 0, 1, 1, ['a nacelle each', 'one nacelle, joining both'],
+   { absent: 0, when: P => +P.engOn && Math.round(P.engMount) === 7 && +P.cowlOn }],
+  ['engJoinLen', 'nacelle length between the engines', 0.08, 1.5, 0.01, null,
+   { absent: 0.08, dim: 'm', when: P => +P.engOn && Math.round(P.engMount) === 7 && +P.cowlOn && +P.engJoin > 0 }],
   ['engPylonForm', 'pylon form', 0, 1, 1, ['V legs', 'single blade'],
    { when: P => +P.engOn && ([2, 7].includes(Math.round(P.engMount)) || (+P.engNacOver > 0 && +P.engNacLift > 0.02)) }],
   ['engPylonFair', 'pylon', 0, 3, 1, ['bars + cables', 'fairing', 'wing-section fairing', 'blended fairing'],

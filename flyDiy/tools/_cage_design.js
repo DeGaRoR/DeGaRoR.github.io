@@ -1757,7 +1757,7 @@ const DESIGN_ROWS = [
       // over a high wing, the nose and the tail faired, the pods the straight nacelle
       { value: 'tandem', label: 'Push-pull (one pylon)', icon: iconTopEngines(false, 0, true), hide: () => !SEA_LAB(),
         note: 'two engines back to back on one pylon over the wing, one pulling, one pushing (the Seastar)',
-        writes: { cage: Object.assign({ engMount: 7, wgPos: 0, cowlOn: 1, fitNose: 2, cw_aftMode: 1, cw_tailLen: 0.55, aeroAftOn: 1 },
+        writes: { cage: Object.assign({ engMount: 7, engJoin: 1, engJoinLen: 0.35, wgPos: 0, cowlOn: 1, fitNose: 2, cw_aftMode: 1, cw_tailLen: 0.55, aeroAftOn: 1 },
                                       NOSE_AERO, NACELLE_POD) } },
       // THE THREE: the nose engine and a tractor nacelle a side (the Ford
       // Trimotor / Ju 52) — the nose keeps its cowl, the nacelles wear the

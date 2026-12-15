@@ -590,8 +590,10 @@ function engineFaces(mesh, FS, P) {
     if (s.both) {
       // HULL-B15: THE TANDEM - the over-the-wing mount's face twice, back to back: the front unit pulls (its block
       // forward of the face), the rear one pushes (aft of it), a hand's gap between their plates; one pylon (the first)
-      out.push(...one(2, { engAim: 1 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z + 0.04 }) })),
-               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - 0.04 }), tandemRear: true })));
+      // (E1: joined in one nacelle, the gap is a row - engJoinLen, plate to plate; absent or two nacelles = 0.04 each, as ever)
+      const g = +P.engJoin > 0 && +P.engJoinLen > 0.08 ? Math.min(2, +P.engJoinLen) / 2 : 0.04;
+      out.push(...one(2, { engAim: 1 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z + g }) })),
+               ...one(2, { engAim: 2 }).map(f => Object.assign(f, { face: Object.assign({}, f.face, { z: f.face.z - g }), tandemRear: true })));
     } else if (s.each) {
       // the four: one wing unit, a station per engine a side (inner, outer), each drawn as the pair at that station
       for (const at of u.at) out.push(...one(s.mount, { [s.each]: at }));
@@ -1468,6 +1470,10 @@ function cowlPlace(ctx, again) {
   // ENGUNITS E1: ONE SHELL PER LOOK. `shell` is the layer's own build, to one station off one set of rows; Engine 1's runs
   // as it always did (the last, so the cowl module holds its values for the layers after this one), and a unit with its
   // own look (_cage_parts.js unitOwns: eu2_own) runs it first, off ITS rows and to ITS face. `own` is that unit's index
+  // (E1) ONE NACELLE JOINING BOTH (engJoin, the in-line push-pull): no tail cones, the loft between the two shells' own
+  // firewall outlines instead; only with a cowl at each end
+  const rearU = units.find(u => u.tandemRear), PTU = window.CAGE_PARTS;
+  const joined = !!rearU && +P.engJoin > 0 && !(rearU.unit && PTU.unitOwns(P, rearU.unit) && P[PTU.unitKey(rearU.unit, 'cowlOn')] === 0);
   const shell = (P, u0, own) => {
   LIVE_P = P;
   const station = u0.face;
@@ -1573,7 +1579,8 @@ function cowlPlace(ctx, again) {
   // not end at z = 0 at all — it carries on aft — so a folded edge there
   // would be a rolled hem in the middle of a continuous surface, and the
   // skin's aft row would stand off the cone by the lip's own lap.
-  const nacelle = station.synthetic && Math.round(CW.P.aftMode) === 1;
+  if (joined && CW.P.inletOn) CW.P.inletOn = 0;   // (no tail cone, so no inlet in one: nothing opens to the air there)
+  const nacelle = station.synthetic && (joined || Math.round(CW.P.aftMode) === 1);
   // HULL-B34: A FIN NACELLE CROSSES ITS FIN - its tail cone runs from the engine's face back past the fin's trailing
   // edge at that height (0.25 beyond), whatever the row says
   if (nacelle && face.fin && isFinite(face.fin.zTE)) CW.P.tailLen = Math.max(0.4, face.z - face.fin.zTE + 0.25);
@@ -1692,7 +1699,7 @@ function cowlPlace(ctx, again) {
   // THE NACELLE TAIL CONE (2026-09-04): on a face that is not the body's,
   // `aftMode` 1 closes the shell on the bench's own tail cone — the pylon
   // scenery off, the cone in the cowl's skin
-  if (station.synthetic && Math.round(CW.P.aftMode) === 1) {
+  if (station.synthetic && !joined && Math.round(CW.P.aftMode) === 1) {
     CW.P.pylon = 0;
     CW.buildAft(cowl, M);
   }
@@ -1704,9 +1711,9 @@ function cowlPlace(ctx, again) {
   // both put a grey blob between the cage's nose and the cowl. Same move the
   // gear layer makes with `stubAirframe`: the stub exists so the module can be
   // developed alone, and integration is exactly the moment it goes away.
-  return { cowl, M, aps, open, face, mode, forEng, markScoop, XRAY };
+  return { cowl, M, aps, open, face, mode, forEng, markScoop, XRAY, ring: joined && CW.fireRing ? CW.fireRing(96) : null };
   };
-  const PTU = window.CAGE_PARTS, over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
+  const over = ((window.CAGE_CHAIN && window.CAGE_CHAIN.over) || ((p, o) => Object.assign({}, p, o)));
   const ownShells = {};
   for (const u of units) {
     const i = u.unit || 0;
@@ -1724,7 +1731,7 @@ function cowlPlace(ctx, again) {
     // what the fit decided goes back on the unit's own rows, as syncFitted puts Engine 1's on the panel
     for (const row of PTU.unitLook()) if (PU[row] !== read[row] && PU[row] != null) P[PTU.unitKey(i, row)] = PU[row];
   }
-  const { cowl, M, aps, face, mode, forEng, markScoop, XRAY } = shell(P, units[0], 0);
+  const { cowl, M, aps, face, mode, forEng, markScoop, XRAY, ring } = shell(P, units[0], 0);
   group.add(cowl);
   // (the nose cone and the propeller are the ENGINE's children now — G29;
   // _cage_eng.js builds them on the crank)
@@ -1802,6 +1809,20 @@ function cowlPlace(ctx, again) {
     // blades beyond it
     if (ex > 0) c.position.z += ex * 0.9;
     group.add(ug);
+    // (E1) the joining nacelle, in the front unit's frame: its firewall outline carried to the rear shell's, which stands
+    // turned round (x mirrored: the same azimuth from the other side)
+    if (joined && k === 0 && ring) {
+      const rs = (rearU.unit && ownShells[rearU.unit]) ? ownShells[rearU.unit].ring : ring, R = rearU.face;
+      const zB = (R.z - (R.seat || 0) - ((R.synthetic ? (P.cowlGap || 0) : 0))) - ug.position.z, yB = R.yc - f.yc, n = ring.length, rings = [];
+      for (let i = 0; i <= 12; i++) {
+        const t = i / 12, e = t * t * (3 - 2 * t);
+        rings.push(ring.map((p, j) => { const q = rs[(n + n / 2 - j) % n];   // (th -> pi - th: the turned shell's point on this side)
+          return new THREE.Vector3(p[0] + (-q[0] - p[0]) * e, p[1] + (yB + q[1] - p[1]) * e, zB * t); }));
+      }
+      const jm = new THREE.Mesh(CW.loftRings(rings.reverse(), null), M.skin);
+      jm.userData.nacJoin = 1; jm.castShadow = jm.receiveShadow = true;
+      ug.add(jm);                          // (not the shell: the rear unit may wear a clone of it)
+    }
   });
   scene.add(group);
   window.CAGE_COWL_SHELLS = shells;
