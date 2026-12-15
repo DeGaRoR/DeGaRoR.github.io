@@ -1,0 +1,21 @@
+job: garage-linkframe-5
+ref: 5505a8a542525390f3386f4d924eb1e412e539fc
+sha: 5505a8a542525390f3386f4d924eb1e412e539fc
+start: 2026-12-15T18:07:58Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/linkframe5.sh
+job: garage-linkframe-5
+ref: 5505a8a542525390f3386f4d924eb1e412e539fc
+sha: 5505a8a542525390f3386f4d924eb1e412e539fc
+start: 2026-12-15T18:59:59Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/linkframe5.sh
+exit: 0
+end: 2026-12-15T19:24:47Z
+out: claude/ci-results-garage-linkframe-5 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)

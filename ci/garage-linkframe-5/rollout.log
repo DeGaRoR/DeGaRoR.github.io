@@ -1,0 +1,8 @@
+before: shed 3,6 world 2,1 lf {"on":true,"compiles":6,"roots":39,"last":{"roots":1,"ms":0},"share":"2,1","over":0,"drawnShed":"1,0","drawnWorld":"0,0","held":21394,"ready":16}
+after: shed 3,6 world 2,1 frames 32499 links in rollout 1 in renders 0
+{}
+BY {
+ "compile @ R.<computed> [as compile] (_rollout_probe4.js:29:237) < R.<computed> [as compileAsync] (_rollout_probe4.js:29:145) < go (shader_warm.js:281:110)": 1,
+ "compileAsync @ R.<computed> [as compileAsync] (_rollout_probe4.js:29:237) < go (shader_warm.js:281:110) < fogless (shader_warm.js:139:85)": 1
+}
+NEW usedInRollout=true shedShadowCopy 23 len 56 nearest  ["1:24>57","35:0>1","36:0>3","37:0>6","42:0>1","44:0>5","52:8388608>0","53:8388624>8522768"]

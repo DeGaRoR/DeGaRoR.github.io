@@ -1,0 +1,1592 @@
+COMPILE 1 Sprite cam PerspectiveCamera 1073741869 target shed t 80
+COMPILE 1 Sprite cam PerspectiveCamera 1073741869 target shed t 330
+in-frame links 0
+FIRST RENDERS in A {
+ "Scene#10 @0": {
+  "t": 6,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at Object.update (atmo.js:1239:49)",
+   "at Object.applyDay (hangar.js:4176:43)",
+   "at shedDayTick (app.js:1675:22)",
+   "at shedFrameState (app.js:1683:5)",
+   "at Object.loop [as fn] (app.js:23853:35)"
+  ]
+ },
+ "Scene#15 @0": {
+  "t": 6,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at bakeTile (clouds.js:1076:34)",
+   "at bakeShadow (clouds.js:1064:5)",
+   "at Object.draw (clouds.js:1212:5)",
+   "at gviewCloudPre (app.js:2010:12)",
+   "at Object.pre (app.js:345:107)"
+  ]
+ },
+ "shed @0": {
+  "t": 6,
+  "lights": "10L/6S",
+  "cam": "PerspectiveCamera",
+  "layers": 1073741869,
+  "by": [
+   "at Object.render (aa_resolve.js:581:16)",
+   "at Object.loop [as fn] (app.js:24209:33)",
+   "at Object.tick (_page_node.js:527:38)",
+   "at async Object.until (_page_node.js:542:87)",
+   "at async /workspace/wt-garage-linkframe-5/flyDiy/tools/_linkframe_probe.js:29:75"
+  ]
+ },
+ "Scene#12 @0": {
+  "t": 16,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at Object.render (aa_resolve.js:591:16)",
+   "at Object.loop [as fn] (app.js:24209:33)",
+   "at Object.tick (_page_node.js:527:38)",
+   "at async Object.until (_page_node.js:542:87)",
+   "at async /workspace/wt-garage-linkframe-5/flyDiy/tools/_linkframe_probe.js:29:75"
+  ]
+ },
+ "postfx#40547 @0": {
+  "t": 16,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at draw (post_fx.js:318:14)",
+   "at bloom (post_fx.js:328:5)",
+   "at Object.render [as post] (post_fx.js:627:30)",
+   "at Object.render (aa_resolve.js:597:21)",
+   "at Object.loop [as fn] (app.js:24209:33)"
+  ]
+ },
+ "Scene#44278 @0": {
+  "t": 17,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#5289 @0": {
+  "t": 17,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at reduce (render_world.js:4883:246)",
+   "at bakeImpostorAtlasNow (render_world.js:4889:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#5292 @0": {
+  "t": 17,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at sheetCheckAsync (render_world.js:4548:16)",
+   "at bakeImpostorAtlasNow (render_world.js:4932:9)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#1608 @0": {
+  "t": 33,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at GS.bake [as bakeGroundShadow] (hangar.js:4536:16)",
+   "at applyEnv (app.js:2313:67)",
+   "at enterGarage (app.js:16772:5)",
+   "at Object.apply (app.js:23144:197)",
+   "at rebuild (garage.js:923:9)"
+  ]
+ },
+ "Scene#47806 @0": {
+  "t": 82,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#47816 @0": {
+  "t": 131,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#47824 @0": {
+  "t": 180,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#47828 @0": {
+  "t": 230,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#47831 @0": {
+  "t": 280,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48413 @0": {
+  "t": 330,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48417 @0": {
+  "t": 380,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48420 @0": {
+  "t": 430,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48427 @0": {
+  "t": 458,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48431 @0": {
+  "t": 491,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48434 @0": {
+  "t": 524,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48438 @0": {
+  "t": 557,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48442 @0": {
+  "t": 591,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48445 @0": {
+  "t": 624,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48449 @0": {
+  "t": 657,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48453 @0": {
+  "t": 691,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48456 @0": {
+  "t": 724,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48460 @0": {
+  "t": 757,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48464 @0": {
+  "t": 790,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48467 @0": {
+  "t": 824,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48471 @0": {
+  "t": 857,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48475 @0": {
+  "t": 890,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48478 @0": {
+  "t": 924,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48482 @0": {
+  "t": 957,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48486 @0": {
+  "t": 982,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48489 @0": {
+  "t": 999,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48493 @0": {
+  "t": 1015,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48497 @0": {
+  "t": 1032,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48500 @0": {
+  "t": 1048,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48504 @0": {
+  "t": 1065,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48508 @0": {
+  "t": 1082,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48511 @0": {
+  "t": 1098,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48515 @0": {
+  "t": 1115,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48519 @0": {
+  "t": 1132,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48522 @0": {
+  "t": 1148,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48526 @0": {
+  "t": 1165,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48530 @0": {
+  "t": 1182,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48533 @0": {
+  "t": 1198,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48537 @0": {
+  "t": 1215,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48541 @0": {
+  "t": 1232,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48544 @0": {
+  "t": 1248,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48547 @0": {
+  "t": 1265,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48550 @0": {
+  "t": 1282,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48553 @0": {
+  "t": 1298,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48556 @0": {
+  "t": 1315,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48559 @0": {
+  "t": 1332,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48562 @0": {
+  "t": 1348,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48566 @0": {
+  "t": 1365,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48570 @0": {
+  "t": 1382,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48574 @0": {
+  "t": 1398,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48577 @0": {
+  "t": 1415,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48580 @0": {
+  "t": 1432,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48583 @0": {
+  "t": 1448,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48588 @0": {
+  "t": 1465,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48593 @0": {
+  "t": 1482,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48597 @0": {
+  "t": 15998,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48600 @0": {
+  "t": 16015,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48603 @0": {
+  "t": 16032,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48606 @0": {
+  "t": 16098,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48609 @0": {
+  "t": 16148,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48613 @0": {
+  "t": 16198,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48617 @0": {
+  "t": 16248,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48620 @0": {
+  "t": 16299,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48624 @0": {
+  "t": 16348,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48628 @0": {
+  "t": 16398,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48631 @0": {
+  "t": 16448,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48635 @0": {
+  "t": 16482,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48639 @0": {
+  "t": 16515,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48642 @0": {
+  "t": 16548,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48646 @0": {
+  "t": 16582,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48650 @0": {
+  "t": 16615,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48653 @0": {
+  "t": 16648,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48657 @0": {
+  "t": 16682,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48661 @0": {
+  "t": 16715,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48664 @0": {
+  "t": 16748,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48668 @0": {
+  "t": 16782,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48672 @0": {
+  "t": 16815,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48675 @0": {
+  "t": 16848,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48679 @0": {
+  "t": 16882,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48683 @0": {
+  "t": 16915,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48686 @0": {
+  "t": 16948,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48690 @0": {
+  "t": 16982,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48694 @0": {
+  "t": 16998,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48697 @0": {
+  "t": 17015,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48701 @0": {
+  "t": 17032,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48705 @0": {
+  "t": 17048,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48708 @0": {
+  "t": 17065,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48712 @0": {
+  "t": 17082,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48716 @0": {
+  "t": 17098,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48719 @0": {
+  "t": 17115,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48723 @0": {
+  "t": 17132,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48727 @0": {
+  "t": 17149,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48730 @0": {
+  "t": 17165,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48734 @0": {
+  "t": 17182,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48738 @0": {
+  "t": 17198,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48741 @0": {
+  "t": 17215,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48745 @0": {
+  "t": 17232,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48749 @0": {
+  "t": 17248,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48752 @0": {
+  "t": 17265,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48755 @0": {
+  "t": 17282,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48758 @0": {
+  "t": 17298,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48761 @0": {
+  "t": 17315,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48764 @0": {
+  "t": 17332,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48767 @0": {
+  "t": 17348,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48770 @0": {
+  "t": 17365,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48774 @0": {
+  "t": 17382,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48778 @0": {
+  "t": 17398,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48782 @0": {
+  "t": 17415,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48785 @0": {
+  "t": 17432,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48788 @0": {
+  "t": 17448,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48791 @0": {
+  "t": 17465,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48796 @0": {
+  "t": 17482,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ },
+ "Scene#48801 @0": {
+  "t": 17498,
+  "lights": "0L/0S",
+  "cam": "OrthographicCamera",
+  "layers": 1,
+  "by": [
+   "at drawAll (render_world.js:4878:20)",
+   "at bakeImpostorAtlasNow (render_world.js:4887:7)",
+   "at src/viewer/render_world.js:4909:78",
+   "at src/viewer/imp_hold.js:61:46",
+   "at Object.fn (render_world.js:4674:23)"
+  ]
+ }
+}
+RENDERS [["Scene#10 @0",3538],["Scene#15 @0",3627],["shed @0",1777],["Scene#12 @0",1769],["postfx#40547 @0",19459],["Scene#44278 @0",128],["Scene#5289 @0",228],["Scene#5292 @0",114],["Scene#1608 @0",24],["Scene#47806 @0",128],["Scene#47816 @0",128],["Scene#47824 @0",128],["Scene#47828 @0",128],["Scene#47831 @0",128],["Scene#48413 @0",128],["Scene#48417 @0",128],["Scene#48420 @0",128],["Scene#48427 @0",128],["Scene#48431 @0",128],["Scene#48434 @0",128],["Scene#48438 @0",128],["Scene#48442 @0",128],["Scene#48445 @0",128],["Scene#48449 @0",128],["Scene#48453 @0",128],["Scene#48456 @0",128],["Scene#48460 @0",128],["Scene#48464 @0",128],["Scene#48467 @0",128],["Scene#48471 @0",128],["Scene#48475 @0",128],["Scene#48478 @0",128],["Scene#48482 @0",128],["Scene#48486 @0",128],["Scene#48489 @0",128],["Scene#48493 @0",128],["Scene#48497 @0",128],["Scene#48500 @0",128],["Scene#48504 @0",128],["Scene#48508 @0",128],["Scene#48511 @0",128],["Scene#48515 @0",128],["Scene#48519 @0",128],["Scene#48522 @0",128],["Scene#48526 @0",128],["Scene#48530 @0",128],["Scene#48533 @0",128],["Scene#48537 @0",128],["Scene#48541 @0",128],["Scene#48544 @0",128],["Scene#48547 @0",128],["Scene#48550 @0",128],["Scene#48553 @0",128],["Scene#48556 @0",128],["Scene#48559 @0",128],["Scene#48562 @0",128],["Scene#48566 @0",128],["Scene#48570 @0",128],["Scene#48574 @0",128],["Scene#48577 @0",128],["Scene#48580 @0",128],["Scene#48583 @0",128],["Scene#48588 @0",128],["Scene#48593 @0",128],["Scene#48597 @0",128],["Scene#48600 @0",128],["Scene#48603 @0",128],["Scene#48606 @0",128],["Scene#48609 @0",128],["Scene#48613 @0",128],["Scene#48617 @0",128],["Scene#48620 @0",128],["Scene#48624 @0",128],["Scene#48628 @0",128],["Scene#48631 @0",128],["Scene#48635 @0",128],["Scene#48639 @0",128],["Scene#48642 @0",128],["Scene#48646 @0",128],["Scene#48650 @0",128],["Scene#48653 @0",128],["Scene#48657 @0",128],["Scene#48661 @0",128],["Scene#48664 @0",128],["Scene#48668 @0",128],["Scene#48672 @0",128],["Scene#48675 @0",128],["Scene#48679 @0",128],["Scene#48683 @0",128],["Scene#48686 @0",128],["Scene#48690 @0",128],["Scene#48694 @0",128],["Scene#48697 @0",128],["Scene#48701 @0",128],["Scene#48705 @0",128],["Scene#48708 @0",128],["Scene#48712 @0",128],["Scene#48716 @0",128],["Scene#48719 @0",128],["Scene#48723 @0",128],["Scene#48727 @0",128],["Scene#48730 @0",128],["Scene#48734 @0",128],["Scene#48738 @0",128],["Scene#48741 @0",128],["Scene#48745 @0",128],["Scene#48749 @0",128],["Scene#48752 @0",128],["Scene#48755 @0",128],["Scene#48758 @0",128],["Scene#48761 @0",128],["Scene#48764 @0",128],["Scene#48767 @0",128],["Scene#48770 @0",128],["Scene#48774 @0",128],["Scene#48778 @0",128],["Scene#48782 @0",128],["Scene#48785 @0",128],["Scene#48788 @0",128],["Scene#48791 @0",128],["Scene#48796 @0",128],["Scene#48801 @0",128]]

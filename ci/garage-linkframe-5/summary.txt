@@ -1,0 +1,16 @@
+garage-linkframe-5 on 5505a8a54 (claude/wip/light-slots-5-probes), build.js first (not committed). From the repo root, one after the other, each allowed 60 min:
+
+== node flyDiy/tools/_linkframe_check.js > linkframe.log 2>&1
+exit code: 0, 959 s
+
+== node flyDiy/tools/_rollout_probe4.js flyDiy > rollout.log 2>&1
+exit code: 0, 213 s
+
+== node flyDiy/tools/_linkframe_probe.js flyDiy > linkprobe.log 2>&1
+exit code: 0, 309 s
+
+LINKFRAME verdict: GATE LINKFRAME: PASS
+LINKFRAME FAIL rows:
+(none)
+
+The two probes have no PASS/FAIL line; their logs are pushed whole (rollout.log, linkprobe.log).
