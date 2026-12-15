@@ -1,0 +1,52 @@
+ROUNDTRIP, b fa421f465 (b_gates.log) vs m c1ef6f9ca (m_ROUNDTRIP.log), the FAIL rows compared BY NAME (the row's text before its numbers); the summary's exact-text comparison counts a row as b only / m only when only its numbers differ.
+
+-- ROUNDTRIP FAIL rows by name: b 15 rows, m 18 rows
+-- on BOTH (12 names)
+  roll-out 3 with no change runs NO step and links nothing
+      b: (ran none, links 2)
+      b: (ran none, links 3)
+      m: (ran none, links 2)
+      m: (ran none, links 2)
+  the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)
+      b: (links 3 / 0 / 0)
+      b: (links 4 / 0 / 0)
+      m: (links 3 / 0 / 0)
+      m: (links 4 / 0 / 0)
+  the physics worker (the default candidate) flew every flight: placed, live, the world version held
+      b: ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":8692.719906000013,"readyWait...
+      b: ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":8325.277736999997,"readyWait...
+      m: ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":8202.794582000002,"readyWait...
+      m: ({"flights":4,"inline":1,"reason":null,"phase":"live","placeOk":true,"wvBad":0,"strays":0,"errors":[],"prewarmed":true,"worldMs":7972.7400149999885,"readyWai...
+  no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers   <- COUNT DIFFERS: b 1, m 2
+      b: (MB 22 / 40 / 0 (roll-out 2: the new aeroplane's own))
+      m: (MB 18 / 30 / 0 (roll-out 2: the new aeroplane's own))
+      m: (MB 26 / 40 / 0 (roll-out 2: the new aeroplane's own))
+  every graphics option that does not reload is on the setup screen
+      b: (steady 20, anti-aliasing, render scale, forest density, forest detail, shadows, forest floor, sun glare, wind sway, draw distance, ground blend, terrain det...
+      m: (steady 20, anti-aliasing, render scale, forest density, forest detail, shadows, forest floor, sun glare, wind sway, draw distance, ground blend, terrain det...
+  the options that reload the page are LEFT OUT of the setup screen (the rail keeps them)
+      b: (present none; missing from the rail forest mist, strip bump detail, rock texture, aircraft detail, far trees, towns, colour management)
+      m: (present none; missing from the rail forest mist, strip bump detail, rock texture, aircraft detail, far trees, towns, colour management)
+  a touch on the setup screen holds the auto-start
+      b: (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged false)
+      m: (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, hold logged false)
+  G1065 Fly pulses once the setup is touched (not before; still when the load is done and it waits)
+      b: (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":false,"boot":"loading","fly":false,"pulse":false}, 60 frames on {"stat...
+      m: (before {"touched":false,"boot":"loading","fly":false,"pulse":false}, after {"touched":false,"boot":"loading","fly":false,"pulse":false}, 60 frames on {"stat...
+  LIVE: a pick on the setup screen shows in the rail
+      b: ({"row":"anti-aliasing","gfx":"msaa"})
+      m: ({"row":"anti-aliasing","gfx":"msaa"})
+  touched: the load finishes and the screen WAITS, Fly lit (60 frames on)
+      b: ({"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
+      m: ({"state":"gone","fly":false,"pulse":false,"flyText":"Fly"})
+  a graphics row picked while it waited is compiled BEFORE the lift
+      b: (shadows full -> off; the settle ran ; gl.calls 28958, draws.total 2780, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 25287)
+      m: (shadows full -> off; the settle ran ; gl.calls 28958, draws.total 2780, bytes.bufferSubData 1920, world.terrainH 3, three.updateMatrixWorld 25287)
+  after the lift, nothing links (30 frames)
+      b: (links 132, gl.calls 237185, draws.total 25110, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80850; new programs:  physical,STANDARD...
+      m: (links 132, gl.calls 237185, draws.total 25110, bytes.bufferSubData 19200, world.terrainH 15, three.updateMatrixWorld 80850; new programs:  physical,STANDARD...
+-- b ONLY (0 names)
+-- m ONLY (1 names)
+  roll-out 1 after the boot runs NO step and links nothing  (x2)
+      m: (ran restore, links 0)
+      m: (ran restore, links 0)
