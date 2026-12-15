@@ -1,0 +1,18 @@
+a0-181r: shards run directly (not through run_gates), no timer, cwd flyDiy, node --max-old-space-size=4096, 2 lanes. Side b = 36bf18521; side m = c1d0e0def9b15d6 only for the shards not PASS on b. No build. RWYTREES only (ROUTE and DESTTO went to WORKER-1, a0-181u). Lanes: shard 0 in one, shards 1, 2, 3 in the other.
+Verdicts from each shard's GATE line; a killed or unfinished shard, or one with no GATE line, is NO VERDICT.
+
+== side b, the GATE line per shard:
+RWYTREES  0/4  GATE RWYTREES: PASS                      (exit 0, 1962 s)
+RWYTREES  1/4  GATE RWYTREES: PASS                      (exit 0, 495 s)
+RWYTREES  2/4  GATE RWYTREES: PASS                      (exit 0, 276 s)
+RWYTREES  3/4  GATE RWYTREES: PASS                      (exit 0, 121 s)
+
+== side m, the GATE line per shard:
+RWYTREES 0/4: (not run yet)
+RWYTREES 1/4: (not run yet)
+RWYTREES 2/4: (not run yet)
+RWYTREES 3/4: (not run yet)
+
+== every FAIL row in full, side b:
+
+== every FAIL row in full, side m:

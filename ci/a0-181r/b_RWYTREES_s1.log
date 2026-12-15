@@ -1,0 +1,5 @@
+##### side b (36bf18521) RWYTREES shard 1/4: cd flyDiy && node --max-old-space-size=4096 tools/_rwytrees_check.js --shard=1/4 (no timer; 15:21:37)
+  ok   8 map: the Cessna 172 (F-HCSN) flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 663 s, highest 342 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 61.5 m, climb 69.9 m, circuit none within 64 m, final none within 64 m, landing 70.2 m)
+GATE RWYTREES: PASS
+SHARD 1/4: 1 of 4 heavy jobs
+##### side b RWYTREES shard 1/4: exit 0, 495 s (15:29:52)
