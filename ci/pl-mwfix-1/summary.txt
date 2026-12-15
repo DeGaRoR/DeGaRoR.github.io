@@ -76,7 +76,8 @@ GATE WALKSKIP-SELFTEST: PASS
 GATE MIRMASK: PASS
 
 == node tools/_cityhost_check.js
-  (not run yet)
+##### node tools/_cityhost_check.js exit 0 (17:43:33)
+GATE CITYHOST: PASS
 
 == node tools/test_world_render.js
   (not run yet)

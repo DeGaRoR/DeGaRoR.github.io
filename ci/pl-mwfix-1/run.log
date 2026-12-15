@@ -3,3 +3,4 @@ GATE WALKSKIP: PASS
 GATE WALKSKIP-SELFTEST: PASS
 GATE MIRMASK - the water's capture without the small far things (the page in node, the lake by HOME)
 GATE MIRMASK: PASS
+GATE CITYHOST: PASS
