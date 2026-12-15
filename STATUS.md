@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 17:41Z
+# WORKER-2 status, 2026-12-15 17:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
 - **planes-ws347-m**, started 10:52Z
-- **a0-183d**, started 17:18Z
+- **a0-183d**, started 17:18Z: OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows nam
 - **a0-183e**, started 17:22Z
 
 ## Waiting beside the queue (side worktrees)
@@ -206,19 +206,25 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 17:45Z queued tcap3 (* World), last place
 - ref 218a50c96 (claude/tree-cap-w; contains master 2d66eb3ff); out claude/ci-results-tcap3. Step 0 build.js (not committed); 1 GFX,TREES,WORLDRENDER,FADES,SWAY,COVERBOOT,BUILT,COMMITHYGIENE,UISMOKE --jobs=1; 2 FRAMECOST --jobs=1 on b then on m 2d66eb3ff; 3 each step-1 red alone on m. All 10 ids exist on both refs. Push after each step; summary: every GATE line with its SHA, FAIL rows by name b vs m.
 - Queue: a0-183d (running) | a0-183e (second lane) > a0-184f > pl-fcbis-5 > deform-ws189-browser > deform-ws189-browser-master > tcap3.
+## 17:50Z MEMORY KILLS (my fault): a0-183d OPENORDER shards 2,3 lost; a0-183e lane stopped
+- At about 17:46:10-17:46:24 the box had 2 memory kills (count 0 -> 2). They hit a0-183d step 1 (OPENORDER, 288999f43) shards 2 and 3 of 4: "exit code null", NO VERDICT. Shards 0 and 1 gave FAIL (2) and FAIL (3): rows 9 Stearman-alike, 8 Chinook, 85 Archaeopteryx-alike, 54 Ruckus Back-Country, 53 Ruckus Solo 103 (all OTHER AEROPLANE, the same rows as master's).
+- Cause: the a0-183e second lane beside it; its memory pause was too slow. I stopped the lane at 17:47 (its first attempt is NO VERDICT, pushed 67718256d with logs in first_attempt/).
+- Fix: a0-183d-r = OPENORDER on 288999f43 again, ALONE, right after a0-183d's DERIVED step (same out branch, ci/a0-183d-r/). a0-183e re-runs IN FULL, alone, after a0-184f. No more second lanes on this box.
+- Queue: a0-183d (step 2 DERIVED running) > a0-183d-r (OPENORDER re-run) > a0-184f > a0-183e (re-run) > pl-fcbis-5 > deform-ws189-browser > deform-ws189-browser-master > tcap3.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-184f |  |
-| 2 | pl-fcbis-5 |  |
-| 3 | reds-29b-taxiclear-master | c1d0e0def |
-| 4 | deform-ws189-browser | a7d44154d |
-| 5 | deform-ws189-browser-master | c1d0e0def |
-| 6 | pilot-t42d-b2 | c81cd7015 |
-| 7 | pilot-t42d-m2 | c1d0e0def |
-| 8 | garage-light-slots-4 | fa3df0bd8 |
-| 9 | tcap3 |  |
+| 1 | a0-183d-r | 288999f43 |
+| 2 | a0-184f |  |
+| 3 | pl-fcbis-5 |  |
+| 4 | reds-29b-taxiclear-master | c1d0e0def |
+| 5 | deform-ws189-browser | a7d44154d |
+| 6 | deform-ws189-browser-master | c1d0e0def |
+| 7 | pilot-t42d-b2 | c81cd7015 |
+| 8 | pilot-t42d-m2 | c1d0e0def |
+| 9 | garage-light-slots-4 | fa3df0bd8 |
+| 10 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
@@ -240,7 +246,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | planes-ws347-m 11:14:04 |  | stopped |  |
 | a0-181c | 16:48 | end |  |
 | garage-ls-probe 10:47:50 |  | dropped |  |
-| planes-ws347-b | 10:52 | end | ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm); DASH PASS; ENGINELESS PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GLIDE PASS; HUB PASS; LIGHTWING PASS; MONOWHEEL PASS; NACELLE PASS; NEWPLANE PASS; PARKED PASS; PLANELISTS PASS; RODROW PASS |
+| planes-ws347-b | 10:52 | end |  |
 | pilot-t42c-mB | 08:10 | end |  |
 | mownr1 | 04:11 | end |  |
 | garage-shed-glass-4 | 03:53 | end |  |
