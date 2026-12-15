@@ -1,2 +1,6 @@
   ltd:cub: ok (454 s) [shard 0/3]
   air:cub: ok (161 s) [shard 0/3]
+  air:metal: ok (369 s) [shard 0/3]
+DESTTO: 0 failure(s), 991 s [shard 0/3]
+GATE DESTTO: PASS
+SHARD 0/3: 3 of 8 heavy jobs
