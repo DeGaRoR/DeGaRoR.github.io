@@ -184,7 +184,7 @@ var SHADOW_NEAR = (function () {
   // instruction: inside an `if` that changes from pixel to pixel the compiler may not branch round it and runs it for every pixel (flattened),
   // so the frustum test and the near box's test save nothing and every lit pixel takes four taps of each map, whatever the two say. The same
   // tap with its gradients given (textureGrad, 0: the maps have no mips, so the same texels) is SampleCmpLevelZero, which a branch may skip
-  const READ = { on: typeof location !== 'undefined' && /[?&]shadread=1/.test(location.search || ''), grad: 0, rule: false };
+  const READ = { on: typeof location !== 'undefined' && /[?&]shadread=1/.test(location.search || ''), grad: 0, rule: false, get flag() { return nearScalars[0]; } };
   const pcf = { bias: false, grid: false };
   function patchPCF(SC) {
     let f = SC.shadowmap_pars_fragment || '';
