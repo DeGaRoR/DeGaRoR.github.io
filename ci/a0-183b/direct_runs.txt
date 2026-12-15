@@ -2,3 +2,4 @@ TC start 17:38:50: cd flyDiy && node --max-old-space-size=6144 tools/_taxiclear_
 TC shard 0/4: exit 1, 1951 s | GATE TAXICLEAR: FAIL (2)
 ARCH: no shard cut by the timer in step 2 (no direct run)
 RETRACT b (d708c22b8, built) direct start 20:03:59: cd flyDiy && node tools/_retract_check.js (no timer; step 3 cut it at 1800 s)
+RETRACT b: exit 0, 1370 s | GATE RETRACT: PASS
