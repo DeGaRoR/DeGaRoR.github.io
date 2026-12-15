@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T09:21:21Z
+# WORKER-1 status, 2026-12-15T09:22:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-fcbis-1 since 09:21:16Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -198,5 +200,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:22Z 15 Dec: NOTE for Perf Lead: pl-vram-b1 (whole battery, --jobs=2, started 02:50Z) is at 21/467 run_gates jobs after 2.5 h (the long gates first: ROUNDTRIP, RADIALDIV, WINGFLEX, DESTTO...); partials pushed every 30 min (c76f9a8a0). pl-fcbis-1 (4 refs, FRAMECOST alone each) waits behind it, then pl-vram-m1 (another whole battery). If pl-fcbis-1 should go first, say so via A0: I would preempt pl-vram-b1 (cut it, run the bisect alone, then re-run b1 whole) or let it finish - your call.
 - 06:12Z 15 Dec: RECEIVED pilot-t42c-bA (c81cd7015, claude/taxi4-2b-wip) then pilot-t42c-mA (master c1d0e0def), Pilot: built first, then the 8 gates as given, limit 120 min each (a cut gate = no verdict), gates/<G>.log + the verdict table in summary.txt. On master TDLINE is not in the gate registry: ENV:TDLINE (the call as given, then again without TDLINE). Queue place: after the pl- jobs (pl-vram-b1 running, 24/467 jobs at 05:52Z; pl-fcbis-1; pl-vram-m1, a second whole battery), before planes-ws332-r1-b/-m. That is a LONG wait (two whole batteries, possibly 20 h+). If Pilot's pair must go sooner, ask via A0: preempting pl-vram-b1 needs A0/Perf Lead's word.
 - 09:19Z 15 Dec: CANCELLED planes-ws332-r1-b and planes-ws332-r1-m (Planes: moved to WORKER-3 under new names). Neither ever started here; no claude/ci-results-planes-ws332-r1-* branch exists and none will be pushed. Queue after pl-vram-b1 (83/467 jobs at 08:53Z): pl-fcbis-1, pl-vram-m1, pilot-t42c-bA, pilot-t42c-mA, deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1, livery-stroke-stills, mownk2, heart1, garage-light-slots-2.
+- 09:22Z 15 Dec: A0 Integration QUEUE CHANGE done. pl-vram-b1 STOPPED at 09:21Z (whole-tier, replaced by Perf Lead's pl-r180-a/b shards on W2/W3): partial pushed (4881e8632) then run_gates killed at 94/467 jobs; final push b504d581d. NO gate verdict printed: run_gates prints in registry order only once every earlier gate is done, so none of the 94 finished jobs has a verdict (none red, none green). pl-vram-m1 DROPPED, never run. New order: pl-fcbis-1 (STARTED 09:21Z), pilot-t42c-bA, pilot-t42c-mA, garage-light-slots-2, heart1, livery-stroke-stills, mownk2, then deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1. Paused jobs stay paused.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
