@@ -1,5 +1,5 @@
-2026-12-15T19:01:03Z
-RUNNING: engunits-e0-2 since 2026-12-15T18:56Z (step 1) + light: pilot-t42f-td shard 0
+2026-12-15T19:12:21Z
+RUNNING: engunits-e0-2 since 2026-12-15T18:53:44Z (step 1 pushed; step 2 run.sh since 19:11:31Z) + light: pilot-t42f-td shard 0
 QUEUE PLACES: HEAVY: 1 engunits-e0-2 (running) / 2 deform-ws189-card / 3 deform-ws189-master / 4 engunits-ab-1 part 1 / 5 draw-who-1 re-run (e07f03282) / 6 progsort-p1 (f51c8d720) / 7 floatkit-2 / 8 gaugecull-b6 / 9 gaugecull-b5 batch 2 / 10 gaugecull-m5 / 11 cabinfar-5 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
