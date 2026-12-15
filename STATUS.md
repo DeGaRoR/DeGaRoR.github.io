@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T19:50:48Z)
+# WORKER-3 status (2026-12-15T20:01:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -596,6 +596,7 @@ QUEUE PLACES (WORKER-3, 19:25Z): running pavemin2 / 1 planes-matshare-3 / 2 reds
 QUEUE PLACES (WORKER-3, 19:45Z): running pavemin2 / 1 a0-184r / 2 planes-matshare-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-n182-1 / 6 reds-n182-2 / 7 reds-n182-3 / 8 reds-n182-4 / 9 reds-n182-5 / 10 reds-n182-10 / 11 reds-32-hw / 12 reds-29c-taxiclear / 13 reds-n182-11
 [19:50Z] * Perf Lead: JOB pl-simwlog-1 received (10a4c2a55 fetched by its SHA; a0c0713c1 found; all 6 ids exist on both). Placed after a0-184r (A0 Assist jobs first, then Perf Lead jobs, as standing), ahead of planes-matshare-3; A0 can move it. The command exactly on 10a4c2a55 (build.js inside it; built files never committed or pushed), a push; then the same command on a0c0713c1 alone after 20 s of quiet (box.sh alone), a push, into claude/ci-results-pl-simwlog-1. For any gate red on 10a4c2a55: its red rows by name for both refs, plus every FAIL row in full.
 QUEUE PLACES (WORKER-3, 19:50Z): running pavemin2 / 1 a0-184r / 2 pl-simwlog-1 / 3 planes-matshare-3 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-n182-1 / 7 reds-n182-2 / 8 reds-n182-3 / 9 reds-n182-4 / 10 reds-n182-5 / 11 reds-n182-10 / 12 reds-32-hw / 13 reds-29c-taxiclear / 14 reds-n182-11
+[20:01Z] * World: pavemin2 step 3 pushed (dc9794ac4, --jobs=1, exit 0, 33 min 36 s): all 8 PASS (PAVEXACT, STRIPINC, STRIPWORKER, STRIPSURF, STRIPGROUND, RWYLIGHTS, RWYKIT, NOCONES), no cuts. Step 4 RWYTREES (--jobs=2) running.
 
 ## Running now
 pavemin2
