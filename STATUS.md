@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 16:32Z
+# WORKER-2 status, 2026-12-15 16:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
 - **planes-ws347-m**, started 10:52Z
-- **a0-181c**, started 14:19Z
+- **pl-cenf-1**, started 16:47Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -179,20 +179,23 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - reds-29b-taxiclear-master (c1d0e0def): was already dropped; master verdict is in claude/ci-results-pl-r180-b.
 - DROPPED reds-28c-uismoke (68e5ab5c6): WORKER-1 and WORKER-4 cover it.
 - Queue: a0-181c re-plan (step 4, m ARCHETYPES, running) > pl-cenf-1 (waiting on the worktree lock) > pl-fcbis-4 > deform-ws189-browser > deform-ws189-browser-master.
+## 16:48Z a0-181c CLOSED (A0 Assist); pl-cenf-1 STARTED
+- a0-181c step 4 (m ARCHETYPES) STOPPED at A0 Assist's word: NO VERDICT (stopped). At the stop 3 of 4 shards had ended (shard 2 at ~1800 s, may be cut) and shard 3 was at 1658 s; run_gates prints results only at its end, so there is no GATE line. Final push e314e69b0. (The 16:48:00 driver line saying "2/4" is wrong: it was 3/4.)
+- pl-cenf-1 started 16:47:55: side b e2ac46eea, then side m c1d0e0def; pushes after each side with every FAIL row word for word, plus the live log every 15 min.
+- Queue: pl-cenf-1 (running) > pl-fcbis-4 > deform-ws189-browser > deform-ws189-browser-master.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-182b | c1d0e0def |
 | 2 | garage-light-slots-3 | a0765c6bf |
-| 3 | pl-cenf-1 |  |
-| 4 | pl-fcbis-4 |  |
-| 5 | reds-29b-taxiclear-master | c1d0e0def |
-| 6 | deform-ws189-browser | a7d44154d |
-| 7 | deform-ws189-browser-master | c1d0e0def |
-| 8 | pilot-t42d-b2 | c81cd7015 |
-| 9 | pilot-t42d-m2 | c1d0e0def |
-| 10 | garage-light-slots-4 | fa3df0bd8 |
+| 3 | pl-fcbis-4 |  |
+| 4 | reds-29b-taxiclear-master | c1d0e0def |
+| 5 | deform-ws189-browser | a7d44154d |
+| 6 | deform-ws189-browser-master | c1d0e0def |
+| 7 | pilot-t42d-b2 | c81cd7015 |
+| 8 | pilot-t42d-m2 | c1d0e0def |
+| 9 | garage-light-slots-4 | fa3df0bd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
@@ -210,6 +213,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | garage-light-slots-4 13:35:03 |  | dropped |  |
 | garage-light-slots-3 11:44:42 |  | dropped |  |
 | planes-ws347-m 11:14:04 |  | stopped |  |
+| a0-181c | 16:48 | end |  |
 | garage-ls-probe 10:47:50 |  | dropped |  |
 | planes-ws347-b | 10:52 | end | ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm); DASH PASS; ENGINELESS PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GLIDE PASS; HUB PASS; LIGHTWING PASS; MONOWHEEL PASS; NACELLE PASS; NEWPLANE PASS; PARKED PASS; PLANELISTS PASS; RODROW PASS |
 | pilot-t42c-mB | 08:10 | end |  |
