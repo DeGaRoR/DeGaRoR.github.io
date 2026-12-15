@@ -1,4 +1,4 @@
-job townppl1 @ df4649597984f70cd1fc79482bca15b59b456276 — PARTIAL: batches 1-5; batch 4 NOCONES = NO VERDICT (browser killed by memory), re-run queued
+job townppl1 @ df4649597984f70cd1fc79482bca15b59b456276 — PARTIAL: all 6 batches run; NOCONES re-run (4b) pending
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -6,6 +6,7 @@ Batches (owner: < 9 min each, FRAMECOST alone last): 1 TOWNKIT,CITYHOST,KITHOST,
 
 Note on batch 4 (NOCONES, 17:19-17:32Z): NO VERDICT. The gate printed GATE NOCONES: FAIL, but its browser was KILLED by the container's memory limit at 17:27:12Z (kernel: 'Memory cgroup out of memory: Killed process 19282 (chrome) ... anon-rss:5330108kB'), and its FAIL rows are the page_rig time-outs that followed. Cause: my scheduling - a light job (cabindraws-5 part 2, a 6 GB node page) ran beside it. I will re-run NOCONES alone (batch 4b) and push it here.
 Note on batch 6 (FRAMECOST, alone in its batch): draw-who-1 (light, one node page process) was running beside it on the machine from 17:28Z.
+Batch 6 FRAMECOST: no process killed during it (the kernel shows only the 2 kills listed above). Its FAIL rows are counts (tris, draws, bytes, gl calls), not times. Still to come: batch 4b, NOCONES alone (after fwide4).
 
 ==== batch1 ====
 PREMISES       PASS
@@ -66,5 +67,28 @@ BUILT          PASS
 counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
 
 ==== batch6 ====
-(still running)
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (18)
 
