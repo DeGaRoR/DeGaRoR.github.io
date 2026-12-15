@@ -6,3 +6,5 @@ WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
+
+Note 15:35Z: disk allowance ran out with full checkouts (3.8 GB each); worktrees are now sparse (flyDiy/ only) and made just before each job. No job was lost; a0-181v and gaugecull-b5 trees untouched.
