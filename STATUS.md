@@ -1,6 +1,6 @@
-2026-12-15T19:18:35Z
-RUNNING: engunits-e0-2 since 2026-12-15T18:53:44Z (steps 1+2 pushed; step 3 branch since 19:16:44Z) | light pilot-t42f-td shard 1 PAUSED (SIGSTOP since 19:16:45Z, page gates)
-QUEUE PLACES: 1 engunits-e0-2 (running) / 2 gaugecull-b6 (GAUGECULL, then DMGGLASS) / 3 cabinfar-5 / 4 gaugecull-b5 batch 2 / 5 gaugecull-m5 (+ DMGGLASS) / 6 draw-who-1 re-run (e07f03282) / 7 progsort-p1 (f51c8d720) / 8 deform-ws189-card / 9 deform-ws189-master / 10 engunits-ab-1 part 1 / 11 floatkit-2 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (paused while 1-5 run: all load the game page)
+2026-12-15T19:46:58Z
+RUNNING: gaugecull-b6 since 2026-12-15T19:46:43Z (GAUGECULL, then DMGGLASS) | light pilot-t42f-td shard 1 PAUSED (SIGSTOP since 19:16:45Z, page gates)
+QUEUE PLACES: 1 gaugecull-b6 (running) / 2 cabinfar-5 / 3 gaugecull-b5 batch 2 / 4 gaugecull-m5 (+ DMGGLASS) / 5 draw-who-1 re-run (e07f03282) / 6 progsort-p1 (f51c8d720) / 7 deform-ws189-card / 8 deform-ws189-master / 9 engunits-ab-1 part 1 / 10 floatkit-2 / 11 cabindraws-5 part 3 / 12 engunits-ab-1 part 2 stills / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (paused while 1-4 run: all load the game page)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -43,3 +43,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - pilot-l1w-b2: GATE ONEWAYLAND: PASS. Pushed.
 - fwrow7 (M c1d0e0def x3, B 97480bbfe x3, alone): planting row M FAIL 3/3 (0 plants); B ok 2/3 (1348, 1369), FAIL 1/3 (run2, 0 plants). Pushed.
 - planes-arch2 (b297e60ed): archaeopteryx BAKE rejected-takeoff 27 s, JOINED completed; ls4 BAKE capsized, JOINED rejected-takeoff 8 s; motorglider both completed; caravan BAKE completed, JOINED rejected-takeoff 8 s. Pushed.
+- engunits-e0-2 (a8c603a27 vs master c1d0e0def, built): step 1 FRAMES/PARTS/ENGCONFIG FAIL, JOINPARITY '3 FAIL', identical both sides; step 2 ui exit 0; step 3 branch 16 PASS / 3 FAIL (UISMOKE, PHONETAP no GPU, GARAGETAPS), master 15/3 same rows; ENGUNITS PASS, check 5 761 s. Pushed.
