@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T14:43:10Z
+# WORKER-1 status, 2026-12-15T14:44:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -29,8 +29,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
-- boatlab-fly  ref=a746533425eb0a6a27ae73f6a5c77a841a577a43
-- boatlab-cards  ref=fc48991b18b7ccc02e52f5abfa29c566eaabc276 build
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - gaugecull-b1  ref=77df172451c6712fe822089f133c1843a8156828 build
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
@@ -226,5 +224,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:30Z 15 Dec: A0 Integration QUEUE ORDER done: after a0-181m (running): pilot-t42e-b2, -b3, -m2, -m3, pl-m45-1, rev40-m2, deform-ws189-card, deform-ws189-master, mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c, boatlab-fly, boatlab-cards, sea-sweep-1, deform-bfin-master LAST. garage-pusher-master DROPPED (WORKER-2 ran it). PAUSED jobs do not run unless re-sent. a0-181m LINEUP: NOT skipped - cmd1 (LINEUP,TOW,CONTACT,SKISARDENT, one run_gates call) started 14:08Z; at 14:30Z SKISARDENT was 21 min in and TOW 2/3 shards done; LINEUP itself had not begun, but dropping it means killing that call and losing those unprinted 20+ min (run_gates prints in order), more than LINEUP's ~10 min beside CONTACT. Its LINEUP rows will simply sit next to pilot-t42d-m1's.
 - 14:31Z 15 Dec: RECEIVED a0-181t (A0 Assist, URGENT hotfix 181): TAXICLEAR's 4 shards directly via _taxiclear_check.js (no run_gates, no timer), two lanes side by side (b 36bf18521 | m c1d0e0def9b1), each one shard at a time at 6144 MB; an OOM shard is re-run alone at 8192 and said so; a push after every finished shard; summary: GATE per shard/side, FAIL rows by name both / b only / m only; killed/unfinished = NO VERDICT. Queued right after a0-181m (running), ahead of everything else. a0-181m LINEUP: its run_gates call was already running, so it finishes (as A0 Assist allows).
 - 14:34Z 15 Dec: RECEIVED gaugecull-b1 (Planes fleet fixes): 77df17245 (claude/planes-gaugecull), built first (not pushed); batch 1 GAUGECULL --jobs=1, batch 2 the 11 node gates --jobs=2, a push after each batch; --verbose ADDED so every gate's FULL log is kept (gates/<G>.log), no timer of mine (GAUGECULL may take its 50 min), kill/timeout = NO VERDICT. All 12 gates present. Queued in arrival order: after sea-sweep-1, before deform-bfin-master (A0: last).
+- 14:44Z 15 Dec: DROPPED boatlab-fly (a74653342) and boatlab-cards (fc48991b1) per Planes seaplanes (A0 Integration waived the card gates for the nine cards; the take-offs run on the box). Neither started; nothing pushed. sea-sweep-1 stays where it is.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
