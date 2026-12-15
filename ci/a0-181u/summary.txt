@@ -1,6 +1,48 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T15:14:33Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv.sh
-=== CMD 2026-12-15T15:50:15Z: bash /tmp/claude-0/s/347597138356/scratchpad/q/a181u_drv2.sh
+a0-181u (A0 Assist, URGENT hotfix 181): no build; shards run directly (cwd flyDiy, node --max-old-space-size=4096, no timer). Lane A = tools/_route_check.js --shard=0/3, 1/3, 2/3; lane B = tools/_destto_check.js --shard=0/3, 1/3, 2/3. SIDE b 36bf18521; SIDE m c1d0e0def9b1 only for a SHARD red (or without a verdict) on b, in a third lane started at once (A0 Assist, 15:4xZ; driver v2 took over the two b shards then running, their exit read from the GATE line). Lane A began when a0-uismoke's last side ended, lane B when one of a0-181t's lanes ended (never more than 3 node processes). A killed shard = NO VERDICT. Logs: <side>_<GATE>_s<i>.log.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=137 2026-12-15T15:50:15Z
+LANE A (ROUTE) start 15:14:48, after a0-uismoke's last side
+LANE B (DESTTO) start 15:16:48, after one of a0-181t's lanes ended
+=== STOPPED driver v1 2026-12-15T15:50:15Z at A0 Assist's ask (side m only for the red shard, started at once); driver v2 adopts the two b shards running (route 2/3, destto 1/3)
+DRIVER v2 15:50:16: side m only for a shard red on b, in a third lane (A0 Assist)
+
+== ROUTE
+SHARD side b ROUTE 0/3: exit 0, 937 s, mem 4096 | GATE ROUTE: PASS
+SHARD side b ROUTE 1/3: exit 1, 974 s, mem 4096 | GATE ROUTE: FAIL
+SHARD side b ROUTE 2/3: exit 1, 695 s, mem 4096 (adopted from driver v1; exit read from its GATE line) | GATE ROUTE: FAIL
+SIDE m: ROUTE 1/3 (red or no verdict on b) start 15:50:16
+SHARD side m ROUTE 1/3: exit 1, 992 s, mem 4096 | GATE ROUTE: FAIL
+SIDE m: ROUTE 2/3 (red or no verdict on b) start 16:06:51
+SHARD side m ROUTE 2/3: exit 1, 696 s, mem 4096 | GATE ROUTE: FAIL
+-- FAIL rows in full, side b, shard 1/3 (1)
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+-- FAIL rows in full, side b, shard 2/3 (2)
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+-- FAIL rows in full, side m, shard 1/3 (1)
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+-- FAIL rows in full, side m, shard 2/3 (2)
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.6 /min over 344 s
+
+== DESTTO
+SHARD side b DESTTO 0/3: exit 0, 992 s, mem 4096 | GATE DESTTO: PASS
+SHARD side b DESTTO 1/3: exit 1, 2072 s, mem 4096 (adopted from driver v1; exit read from its GATE line) | GATE DESTTO: FAIL
+SHARD side b DESTTO 2/3: exit 0, 1486 s, mem 4096 | GATE DESTTO: PASS
+SIDE m: DESTTO 1/3 (red or no verdict on b) start 16:18:30
+SHARD side m DESTTO 1/3: exit 137, 1 s, mem 4096 OOM | 
+side m shard 1/3: NO VERDICT (no GATE line; killed or unfinished)
+-- FAIL rows in full, side b, shard 1/3 (1)
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+
+== ADDITIONS (A0 Assist 16:1xZ): m DESTTO --only store:cub; b JOIN,BUILD; m for a red one
+ADD 1 side m c1d0e0def start 16:17:05: node --max-old-space-size=4096 tools/_destto_check.js --only store:cub
+STOPPED side m DESTTO 1/3 (whole shard) 16:18:31: A0 Assist asked for --only store:cub instead
+ADD 1 side m DESTTO --only store:cub: exit 1, 225 s | GATE DESTTO: FAIL
+ADD 2 side b 752f00e20 start 16:20:53: node tools/run_gates.js --no-build --only=JOIN,BUILD --jobs=1
+ADD 2 side b JOIN,BUILD: exit 0, 371 s | GATE BUILD: PASS;GATE JOIN: PASS;BUILD     PASS     2.0 s;JOIN      PASS   368.9 s;
+ADD 3 side m: not run (JOIN and BUILD PASS on b)
+-- m_DESTTO_storecub.log: GATE DESTTO: FAIL; FAIL rows 1
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+-- b_JOINBUILD.log: GATE BUILD: PASS;GATE JOIN: PASS; FAIL rows 0
+
+FINISHED
