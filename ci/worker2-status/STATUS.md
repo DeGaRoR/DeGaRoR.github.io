@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 23:48Z
+# WORKER-2 status, 2026-12-15 23:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -306,6 +306,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:03Z WITHDRAWN at Planes' word (the user's ruling), none was running: planes-cardopen-before, planes-cardopen-after, planes-fuel-page, planes-fuel-before (its cut first run stays on its branch), planes-fuel-after, planes-clamp-table (never started, so nothing to push). Planes' jobs left, in order: planes-nostrike-a (running), planes-nostrike-m, planes-skid-spec, planes-sheets-1.
 - 22:19Z Queued for Planes after the nostrike pair, ahead of planes-skid-spec and planes-sheets-1: planes-limits (6d7c163e4, static; replaces planes-clamp-table; run.log + clamp_table.json), planes-genfuel-a (e4c594cb2), planes-genfuel-m (6d7c163e4 scratch master: GENFUEL expected red, BUILT/COMMITHYGIENE don't count). The genfuel pair runs with --verbose added for whole logs; all 27 gate ids are on both refs.
 - 23:48Z DROPPED at A0 REDS' word (A0 Integration's decision): reds-n182-6 BOOTLIFT, reds-n182-7 TUTORFLY, reds-n182-8 PILOTPAGE, reds-n182-9 SOFTGPU. None was running and none was done: all four were still waiting behind Planes' jobs. Nothing else in the queue changed.
+- 23:54Z Queued pl-linkearly-1 (Perf Lead, 426b283ba; master 5bd83b5d7 alone after 20 s quiet) after pl-fcbis-6 and before the deform pair: A0 Integration's order puts Planes' place first, then pl- jobs in the order received. If A0 Integration wants it ahead of Planes' remaining jobs, say so.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -316,12 +317,13 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 4 | planes-skid-spec | 405838147 |
 | 5 | planes-sheets-1 |  |
 | 6 | pl-fcbis-6 |  |
-| 7 | deform-ws189-browser | a7d44154d |
-| 8 | deform-ws189-browser-master | c1d0e0def |
-| 9 | pilot-l1w-g-b | 30025bb4c |
+| 7 | pl-linkearly-1 |  |
+| 8 | deform-ws189-browser | a7d44154d |
+| 9 | deform-ws189-browser-master | c1d0e0def |
 | 10 | pilot-l1w-g-b | 30025bb4c |
-| 11 | stones1 |  |
+| 11 | pilot-l1w-g-b | 30025bb4c |
 | 12 | stones1 |  |
+| 13 | stones1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
