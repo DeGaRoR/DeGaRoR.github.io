@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 19:49Z
+# WORKER-2 status, 2026-12-15 19:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -263,6 +263,10 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 19:52Z a0-183e step 3 pushed; * Planes: two cardopen jobs ahead of the fuel jobs
 - a0-183e step 3 (288999f43): 10 PASS; FRAMES FAIL (1) (IDENTITY arch:Chinook-alike pilPaxA.band ...) and MISSIONFEAS FAIL (2) (3d TAXI-HOME rows). Step 4 on master 2d66eb3ff: FRAMES FAIL (1), the same row word for word (not new in 183); MISSIONFEAS on master running.
 - planes-cardopen-before (32f264999) and planes-cardopen-after (99c58d841): _cardopen_check.js --json=cards.json, no build, one at a time; partial push every 3 min, then the whole log + cards.json. The probe was read: it opens the cards, lets them stand, writes cards.json. They go before planes-fuel-before / -after, inside planes-sheets-1's place; nobody else moves.
+## 19:58Z Perf Lead: pl-fcbis-6 REPLACES pl-fcbis-5 (which never ran; dropped)
+- 7 refs 65bfca70b 2b422062d c5dbb1c98 58785f053 491c8afa1 c628c9d99 267dcba17, each alone after 20 s of quiet: build.js + run_gates --jobs=2 --only=FRAMECOST, plus --verbose (prints the full table even if the gate passes; nothing else changes); cap 2400 s. Push after EACH ref to claude/ci-results-pl-fcbis-6.
+- summary.txt per ref: the GATE line, then for cub and cessna boot/garage firstFrame and landing draws.total / bytes.bufferData / links with numbers ("NO SUCH ROW" where the ref has none, e.g. firstFrame/links).
+- Same place as pl-fcbis-5: after reds-n182-6..9, per A0 Integration's order (a0- > Planes jobs > reds-n182 > pl- > deform pair > the rest).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -276,7 +280,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 7 | reds-n182-7 | 2d66eb3ff |
 | 8 | reds-n182-8 | 2d66eb3ff |
 | 9 | reds-n182-9 | 2d66eb3ff |
-| 10 | pl-fcbis-5 |  |
+| 10 | pl-fcbis-6 |  |
 | 11 | deform-ws189-browser | a7d44154d |
 | 12 | deform-ws189-browser-master | c1d0e0def |
 | 13 | tcap3 |  |
@@ -284,6 +288,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-fcbis-5 | 19:50 | dropped |  |
 | a0-183m | 19:17 | end | GATE lines:; every PASS and FAIL row, in full (tag: OFFICIAL = 12, 41, 23, 1, 2, these count; BOAT LAB = 114-122, listed only):; official planes red here: |
 | a0-184f | 18:55 | end |  |
 | a0-183d-r | 18:44 | end |  |
