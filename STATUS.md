@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T20:04:13Z
+# WORKER-1 status, 2026-12-15T20:10:20Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: [run_gates] 0/9 jobs done · running TAILWHEEL 841 s
+- last progress: [run_gates] 0/9 jobs done · running TAILWHEEL 1201 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -260,6 +260,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:50Z 15 Dec: pilot-t42f-b1 DONE, claude/ci-results-pilot-t42f-b1 5753da1ff, cf58b78d9 built, no cut: PASS: PILOTCANFLY (61.9 s), PILOTACT (326.9 s), SKISEL (1121.2 s), JOIN (571.8 s), PROPCLEAR (843.8 s). FAIL: TAKEOFF (1) 'turn-around (cub, East Point): never off the strip - 5.4 s, -5.6 m past an end'; LINEUP (3) 'jolene w17: no drop and no bounce after the first second - 0.39 m/s', 'jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m', 'jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 242 s'; TAILWHEEL (1) 'I down & out ... lands (18.14 m/s), the roll-out 0 deg (< 20)'; SIMWORKER-PLACE (12) the same six reads twice as on t42e-b3 (its 2358 s include the 15 min pause for a0-183k). NOTE SPAWNSEAT: run_gates' table says FAIL (27.9 s) but its log ends 'GATE SPAWNSEAT: PASS - 22 checks' with exit code 0 and no FAIL row: the table's word disagrees with the gate's own line. pilot-t42f-m1 started 19:50Z.
 - 20:04Z 15 Dec: a0-183b STEP 3 (d708c22b8, pushed): STOL PASS (1049.4 s), HANDLE PASS, COOL PASS, PROCURE PASS; BETA FAIL (3): 'every beta row's pictures are current (baked after its build file's last change) (50, 106, 107, 111: build 2026-12-07)', 'the garage booted in beta and the probe ran ([428.0 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms ...)', 'the full list starts with the same official roster and categorizes extra rows as WIP'; WINGFLEX FAIL (1) 'arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %) [NEW]'; RETRACT: CUT by run_gates' 1800 s timer = NO VERDICT (every row printed before the cut was ok; the float-gear rows: Wipline 2350, EDO nose leg, wheel well...). So RETRACT now runs DIRECTLY, no timer: on b (started 20:04Z), then on master 2d66eb3ff, pushed as retract_b.log / retract_m.log. Master 2d66eb3ff, the gate alone, for the reds: BETA running, then WINGFLEX (and RETRACT through run_gates, which may be cut again: the direct run is the one to read).
 - 20:04Z 15 Dec: Pilot: DROPPED pilot-l1w-g-b and pilot-l1w-g-m (moved to WORKER-2 / WORKER-3); neither had started. pilot-t42f-m1 running (since 19:50Z), then pilot-t42f-b2. A watcher pushes t42f-m1's partial the moment TAILWHEEL has its verdict: from the gate's own output file (TAILWHEEL_verdict.txt, TAILWHEEL_live.out), not waiting for run_gates to print it in order.
+- 20:10Z 15 Dec: a0-183b master side 2d66eb3ff, BETA alone (pushed, m_BETA.log): FAIL with 2 rows, both the SAME as b's ('every beta row's pictures are current ... 50, 106, 107, 111 build 2026-12-07' and 'the garage booted in beta and the probe ran ([476.5 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms)'); b's third row 'the full list starts with the same official roster and categorizes extra rows as WIP' is ONLY on b. Now: RETRACT on master through run_gates (may be cut at 1800 s), RETRACT direct on b (since 20:04Z), then WINGFLEX on master; then RETRACT direct on master.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
