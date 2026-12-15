@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T17:43:39Z
+# WORKER-1 status, 2026-12-15T17:47:27Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42e-b3 since 17:21:57Z
-- last progress: [run_gates] 0/2 jobs done · running SIMWORKER-PLACE 1261 s
+- last progress: [run_gates] 0/2 jobs done · running SIMWORKER-PLACE 1501 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -15,8 +15,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
-- pilot-t42e-m3  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
+- pilot-t42f-b1  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
+- pilot-t42f-m1  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
+- pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
 - deform-ws189-master  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
@@ -242,5 +243,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:22Z 15 Dec: a0-183b per A0 Assist: a first partial pushed (claude/ci-results-a0-183b exists now), and a watcher pushes whenever step 1/4/5's logs grow. Step 1 at 17:21Z: 7 of 8 shard jobs done, only TAXICLEAR/0 still running (1100 s in); run_gates prints verdicts in registry order, so TOW and TRAILER (done) print only after TAXICLEAR/0 ends. Steps 4 (UISMOKE, REDS' pins) and 5 (NEW: LAZY,GARAGEFIRST,PREMISES --jobs=1) STARTED 17:22Z beside step 1 in a side tree at the same ref d708c22b8, built the same way (not committed); master 2d66eb3ff alone for a red step-5 gate. Then steps 2, 3 and the c1d0e0def master side as before.
 - 17:22Z 15 Dec: pilot-t42e-b2 DONE, claude/ci-results-pilot-t42e-b2 242038173, c81cd7015 built: PILOTACT PASS (301.7 s); TAILWHEEL FAIL (1) 'I down & out: takes off, flies HOME's circuit and lands (18.14 m/s), the roll-out 0 deg (< 20)'; TAXICLEAR CUT by the run_gates timer (ETIMEDOUT 1800 s, NO VERDICT on 1 shard; 1 shard FAIL (2), 2 PASS): rows '1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)', '11b calibration ... driven into the tram station (drawn 5.14 m, driven 1.94 m)', '11c the user's Cub from the altiport apron after the slope roll-on: airborne (t 150 s, TAXI>STOP>HOLD>LINEUP)', '11c calibration ... into the tram station (wing -0.01 m)'. pilot-t42e-b3 started 17:22Z.
 - 17:39Z 15 Dec: a0-183b (d708c22b8, pushed as they came): step 1 TRAILER PASS (329.5 s); TOW FAIL on 1 of 3 shards, the ALTIPORT row ('pushed off Skyline Altiport ... landed OFF it 324 m in, -132 m left'); TAXICLEAR: shard 0/4 CUT at 1800 s (no verdict), the other three have verdicts (1 FAIL (1): 11c tram station; 2 PASS). Step 4 UISMOKE (REDS' pins) PASS 239.4 s. Step 5: GARAGEFIRST PASS, PREMISES PASS (93.8 s), LAZY FAIL (1) 'default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it'; master 2d66eb3ff LAZY alone: the SAME row, FAIL (1), 177 s. Per A0 Assist: TAXICLEAR shard 0/4 STARTED 17:38:50Z directly (6144 MB, no timer) in the job tree beside step 2 ARCHETYPES (running since 17:32Z) -> tc_s0.log; and any ARCHETYPES shard the 3600 s timer cuts is then run directly the same way (arch_s<i>.log). Then step 3 and its master side.
+- 17:47Z 15 Dec: Pilot: DROPPED pilot-t42e-m2 and -m3 (never started); pilot-t42e-b3 running, it finishes. RECEIVED, in their place and in this order: pilot-t42f-b1 (cf58b78d9, claude/taxi4-2c, build first, 10 gates incl. PROPCLEAR, run_gates --verbose --jobs=2), pilot-t42f-m1 (2d66eb3ff resolved to 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 = origin/master now; build first; the same 9 gates, no PROPCLEAR: confirmed not on master), pilot-t42f-b2 (cf58b78d9 built; TAXICLEAR's 4 shards direct at 8192 MB, two at a time: lane A shard 0, lane B shards 1, 2, 3; no timer). All gate ids present on their sides. Each pushed when done, with gates/<G>.log and the verdict table. Queue now: a0-183b (lane, running) | pilot-t42e-b3, t42f-b1, t42f-m1, t42f-b2, pl-m4-1, deform-ws189-card, -master, sea-sweep-1, mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c, micro-afb39-1, csteady1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
