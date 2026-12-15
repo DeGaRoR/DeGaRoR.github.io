@@ -1,10 +1,8 @@
-# WORKER-2 status, 2026-12-15 18:58Z
+# WORKER-2 status, 2026-12-15 19:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-183e**, started 18:55Z
-- **a0-184f 18:44:46**, started Z
 - **a0-183m**, started 18:57Z
 
 ## Waiting beside the queue (side worktrees)
@@ -254,54 +252,57 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-183e step 3 had started 18:55:47; it was stopped at 18:57:52 (about 2 min in) so a0-183m could go first, as A0 Assist asked; it re-runs right after a0-183m (the stopped log is kept in first_attempt/).
 - a0-183m: ref a7ac8b81e (claude/a0-cand-183n), no build, alone, no time limit: _openorder_check.js --rows 12,114,41,118,23,121,1,119,2,117. Every PASS / FAIL row in full, tagged OFFICIAL (12, 41, 23, 1, 2: these count) or BOAT LAB (114-122: listed only). If one of the five official planes is red, the same with --rows 12,41,23,1,2 on master 2d66eb3ff (ci/a0-183m-m/). Out claude/ci-results-a0-183m.
 - Queue: a0-183m (running) > a0-183e (step 3) > planes-sheets-1 > reds-n182-6..9 > pl-fcbis-5 > deform pair > tcap3.
+## 19:05Z * Planes: planes-fuel-before / planes-fuel-after (game bug: new planes lose their fuel tanks) in planes-sheets-1's place
+- before a1fc1e0c7, after 2bab0e1e6 (they differ only in _cage_ui.js, _load_build.js); no build; _probe_arch_join.js --joined --half, 14 cards (caravan, beaver, rv first). The probe was read: it only loads and flies cards.
+- They run ONE AFTER THE OTHER, not side by side (A0 Integration's one-lane rule). Each pushes run.log + summary.txt (lines matching ===|FUEL|settled|FLIGHT|rejected|THREW) every time a card finishes.
+- planes-sheets-1 moves right behind them; nobody else's order changes. The STATUS table now sorts by the real wait chain.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-sheets-1 |  |
-| 2 | reds-n182-6 | 2d66eb3ff |
-| 3 | reds-n182-7 | 2d66eb3ff |
-| 4 | reds-n182-8 | 2d66eb3ff |
-| 5 | reds-n182-9 | 2d66eb3ff |
-| 6 | pl-fcbis-5 |  |
-| 7 | deform-ws189-browser | a7d44154d |
-| 8 | deform-ws189-browser-master | c1d0e0def |
-| 9 | tcap3 |  |
+| 1 | a0-183e |  |
+| 2 | planes-fuel-before |  |
+| 3 | planes-fuel-after |  |
+| 4 | planes-sheets-1 |  |
+| 5 | reds-n182-6 | 2d66eb3ff |
+| 6 | reds-n182-7 | 2d66eb3ff |
+| 7 | reds-n182-8 | 2d66eb3ff |
+| 8 | reds-n182-9 | 2d66eb3ff |
+| 9 | pl-fcbis-5 |  |
+| 10 | deform-ws189-browser | a7d44154d |
+| 11 | deform-ws189-browser-master | c1d0e0def |
+| 12 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
-| a0-183e 18:57:52 |  | stopped |  |
 | a0-184f | 18:55 | end |  |
 | a0-183d-r | 18:44 | end | GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
+| a0-183e | 18:57 | stopped |  |
 | a0-183d | 18:15 | end | DERIVED NO VERDICT  no GATE line (0 of 1 shard verdicts); OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
 | pl-fcbis-4 | 17:18 | end |  |
 | pl-cenf-1 | 17:00 | end |  |
-| reds-29b-taxiclear, reds-29b-taxiclear-master, reds-28c-uismoke 16:31:42 |  | dropped |  |
-| floatkit-1 16:11:34 |  | dropped |  |
-| gaugecull-m1 15:20:30 |  | dropped |  |
-| reds-28c-uismoke-master 14:59:08 |  | dropped |  |
-| reds-29b-taxiclear-master 14:31:47 |  | dropped |  |
-| a0-181c side m |  | stopped |  |
+| floatkit-1 | 16:11 | dropped |  |
+| gaugecull-m1 | 15:20 | dropped |  |
+| reds-28c-uismoke-master | 14:59 | dropped |  |
+| reds-29b-taxiclear-master | 14:31 | dropped |  |
 | a0-182b | 14:19 | end |  |
-| pilot-t42d-m2 14:05:15 |  | dropped |  |
-| pilot-t42d-b2 14:05:15 |  | dropped |  |
-| planes-ws347-m 14:00:57 |  | dropped |  |
-| garage-light-slots-4 13:35:03 |  | dropped |  |
-| garage-light-slots-3 11:44:42 |  | dropped |  |
-| planes-ws347-m 11:14:04 |  | stopped |  |
+| pilot-t42d-m2 | 14:05 | dropped |  |
+| pilot-t42d-b2 | 14:05 | dropped |  |
+| garage-light-slots-4 | 13:35 | dropped |  |
+| garage-light-slots-3 | 11:44 | dropped |  |
 | a0-181c | 16:48 | end |  |
 | planes-ws347-m | 00:00 | stopped |  |
-| garage-ls-probe 10:47:50 |  | dropped |  |
+| garage-ls-probe | 10:47 | dropped |  |
 | planes-ws347-b | 10:52 | end |  |
 | pilot-t42c-mB | 08:10 | end |  |
 | mownr1 | 04:11 | end |  |
 | garage-shed-glass-4 | 03:53 | end |  |
 | rockviews2 | 02:26 | end | rockviews2 summary (worker-2); mv_gamer.json (cessna on 174fae882): exit 0, 484 s, OOM kills 0; mv_current.json (cessna, FRAMECOST_GFX={"preset":"current"} on 174fae882): exit 0, 408 s, OOM kills 0; mv_gamer_rocksnew.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 174fae882): exit 0, 430 s, OOM kills 0; sv_gamer_new.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 68dfa19c6): exit 0, 439 s, OOM kills 0; sv_current_new.json (cessna, FRAMECOST_GFX={"preset":"current","rockLook":"new"} on 68dfa19c6): exit 0, 420 s, OOM kills 0; step 6 rock_census --scatter 8 (on 68dfa19c6, _framecost_check.js  |
 | pl-r180-a | 01:44 | end |  |
-| planes-ws332-r1-m 01:14:42 |  | dropped |  |
-| planes-ws332-r1-b 01:14:42 |  | dropped |  |
-| pl-m179 01:14:42 |  | dropped |  |
+| planes-ws332-r1-m | 01:14 | dropped |  |
+| planes-ws332-r1-b | 01:14 | dropped |  |
+| pl-m179 | 01:14 | dropped |  |
 | pl-v3b-b1 | 00:00 | stopped |  |
 | garage-shed-glass-2 | 22:55 | end |  |
 | garage-hwstep-flight | 22:47 | end |  |
@@ -317,9 +318,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | bump2m | 18:01 | end | bump2m summary (worker-2): TERRAINMATCH on master 174fae882, 447 s, ===== EXIT 1, OOM kills 0; every FAIL line:; worker-2 note: every TERRAINMATCH FAIL line here is word for word the same as in bump2 (83d81cf60) — the sorted FAIL lines diff empty (diff_vs_bump2.txt, 0 lines). So bump2's TERRAINMATCH red is master's. |
 | parked-rerun2 | 17:53 | end |  |
 | bump2 | 17:45 | end |  |
-| pl-tris-s at 17:01 | 17:01 | stopped |  |
 | pl-tris-s | 18:06 | end |  |
-| bump1 at CMD 6/6 | 17:00 | stopped |  |
 | a0-absweep | 17:10 | end |  |
 | props5 | 16:31 | end | props5 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 the one Metlakatla census on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1); compared against props4's p_0.json (088d16364):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 310 s, OOM kills during it: 0; FINISHED 2026-12-14T16:31:37Z |
 | bump1 | 00:00 | stopped |  |
@@ -328,7 +327,6 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | props4 | 16:04 | end | props4 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, one at a time; A first, as asked):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 362 s, OOM kills during it: 0; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 373 s, OOM kills during it: 0; PART 4 |
 | props3-part5 | 15:08 | dropped |  |
 | props3 | 15:34 | end | props3 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, one at a time):; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 409 s, OOM kills during it: 0; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 414 s, OOM kills during it: 0; census p_G (cub, FRAMECOS |
-| props1 at PART 3 | 13:51 | stopped |  |
 | planes-ws335-c-m | 16:09 | end |  |
 | props2 | 13:52 | end | NOTE: props1 (526ce9bc7) had started when props2 arrived; per World's message props2's parts 2-4 are skipped. Run here: PART 1 (build) and PART 3b (the rewrite-cost probe, new in 056eee3ec).; PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 3b the rewrite cost: FRAMECOST_QUERY='town=1' FRAMECOST_PROBE=tools/_propview_probe.js census cub --frames 4: exit 0, 445 s, OOM kills during it: 1 |
 | props1 | 15:00 | end | PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m5, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub):; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 410 s, OOM kills during it: 0; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 403 s, OOM kills during it: 0; census p_F (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1', FRAMECOST_GFX='{"scenery": |
@@ -338,13 +336,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | planes-ws335-c-b | 13:23 | end |  |
 | pl-csh-m1 | 09:45 | end |  |
 | planes-ws332-shots | 09:13 | dropped |  |
-| deform-bundle-browser-master | 09:39 | end | CARDS PASS; DMGCERTCOST PASS; DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0); DMGGLASS PASS; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); GATE and FAIL lines, verbatim:; GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store; GATE DMGCERTCOST: PASS; GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, r |
-| deform-bundle-browser | 09:08 | end |  |
 | deform-ws333b-cards-master | 08:37 | end |  |
 | deform-bundle-keys2 | 08:42 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
 | deform-ws333b-cards-card | 08:36 | end |  |
-| deform-bundle-browser-master 07:37:01 |  | stopped |  |
-| deform-bundle-browser 07:37:01 |  | stopped |  |
+| deform-bundle-browser-master | 09:39 | end | CARDS PASS; DMGCERTCOST PASS; DMGDETERMINISM FAIL  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0); DMGGLASS PASS; Chromium for these gates: Google Chrome for Testing 158.0.8127.88  - /usr/bin/google-chrome is a wrapper that runs /opt/pw-browsers/chromium-1243/chrome-linux64/chrome (with --no-sandbox as root); GATE and FAIL lines, verbatim:; GATE DMGCERTCOST (G1890-G1892): the certificate's cost, its envelope against the uncut one, the store; GATE DMGCERTCOST: PASS; GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, r |
+| deform-bundle-browser | 09:08 | end |  |
 | pilot-needk-10b | 08:26 | end |  |
 | reds-29-taxiclear-master-s3 | 07:06 | end |  |
 | reds-29-taxiclear-master | 07:01 | aborted | reds-29-taxiclear-master on aa4c9e6d2: shards run directly, no timer; timing lines:; TAXICLEAR master shard 0/4: exit 1 3201 s; TAXICLEAR master shard 1/4: exit 1 295 s; TAXICLEAR master shard 2/4: exit 0 965 s; TAXICLEAR master shard 3/4: NOT FINISHED - the cloud container restarted at ~07:01Z, 15 s into shard 3 (partial log kept as taxiclear_master_shard3.PARTIAL-restart.log, no verdict); GATE and FAIL lines of the finished shard logs:; shard 3/4 is re-run alone next in the queue (job reds-29-taxiclear-master-s3, pushed to this branch under ci/reds-29-taxiclear-master-s3/). |
@@ -356,7 +352,6 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | pilot-needk-6c | 03:48 | end |  |
 | pilot-needk-6b | 02:43 | end |  |
 | deform-bundle-keys | 01:46 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 1; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE; THE LINES ASKED FOR, in full:; KEYS line(s):; MOVED lines (0):; 'fields (planes)' line(s):; ERROR lines:; NOTE (WORKER-2): run.log has no line with "field" in it at all (grep -i field: 0 hits), so the tool printed no "fields (planes)" line on this pair; with 0 moved, nothing listed fields. The whole run exited 0 and printed CERTKEYS DONE. |
-| a0-173-fc HOUSEWORKER master | 23:20 | stopped |  |
 | planes-fold-bs-2 | 00:14 | end | DMGUPLOAD FAIL; NOTE (WORKER-2): the "metal: child exit null SIGKILL" row is ENV, not a verdict on the code. The first metal child (the flown-bake staging, started 23:08Z) was killed by the box's out-of-memory killer. This box's only OOM kill (oom_kill 1) came while this job ran beside a0-173-fc's HOUSEWORKER (each wanted 6-8 GB; the 13.7 GB cgroup hit its limit before 23:19Z). So the metal bake-on staging has NO VERDICT here; its default-path rows (lines 12-15 of dmgupload.log) did run.; The two "cub: no hybrid fold was made" FAIL rows are the gate's own rows (no kill involved).; Time 3963 s  |
 | planes-fold-bs-1 | 23:07 | dropped |  |
 | pilot-needk-6 | 00:18 | dropped |  |
@@ -397,25 +392,19 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | a0-163-rt | 15:33 | end | ROUNDTRIP FAIL (4)  (EXIT 1); exit null lines: 0 |
 | a0-163-fc2 | 15:15 | end | FRAMECOST FAIL (20)  (EXIT 1) |
 | a0-163 | 15:10 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; FRAMECOST FAIL (3)  (EXIT 1); COVER PASS; COVERGROW PASS; COVERBLOCKS PASS; FADES PASS; STAND PASS; GREENGRASS PASS; PROGRAMS PASS; WORLDRENDER PASS; STOL PASS |
-| perf-blocks-4 steps 3-4 14:40:55 |  | stopped |  |
-| garage-instant-sit-4 14:40:40 |  | stopped |  |
-| fleet-page-1 14:40:40 |  | stopped |  |
-| fleet-glass-roles 14:40:33 |  | dropped |  |
-| fleet-cards-4 14:40:33 |  | dropped |  |
-| fleet-save-2 14:40:33 |  | dropped |  |
-| fleet-stand-2 14:40:33 |  | dropped |  |
-| fleet-page-1b 14:40:33 |  | dropped |  |
-| fleet-page-1 14:40:33 |  | dropped |  |
-| garage-open-order-red 14:40:23 |  | dropped |  |
-| garage-instant-sit-4 14:40:23 |  | dropped |  |
+| fleet-glass-roles | 14:40 | dropped |  |
+| fleet-cards-4 | 14:40 | dropped |  |
+| fleet-save-2 | 14:40 | dropped |  |
+| fleet-stand-2 | 14:40 | dropped |  |
+| fleet-page-1b | 14:40 | dropped |  |
+| garage-open-order-red | 14:40 | dropped |  |
 | garage-instant-sit-4 | 14:41 | stopped |  |
 | perf-blocks-9 | 14:55 | end | ROUNDTRIP: GATE ROUNDTRIP: FAIL (3)  ===== EXIT 1 2026-12-10T14:53:38Z; DMGSCAR: GATE DMGSCAR: FAIL (2 of 111)  ===== EXIT 1 2026-12-10T14:55:26Z |
 | garage-cert-reload | 14:57 | end |  |
 | a0-163a | 14:22 | end | BUILT PASS; COMMITHYGIENE PASS; BUILD PASS; STOL PASS; _arch_check --only=none (FLYDIY_STALE_OK=1): EXIT 0 |
-| a0-ventral 13:53:03 |  | dropped |  |
+| a0-ventral | 13:53 | dropped |  |
 | reds-certkeys-fri | 14:28 | end | complete: CERTKEYS DONE seen ===== EXIT 0; KEYS lines: 3; MOVED lines: 0; lines with ERROR: 1; CERTKEYS DONE |
 | fleet-dry-2 | 14:04 | end | _scratch_fly102.js exit 0 2026-12-10T14:04:37Z (a scratch script, no GATE line); complete: ENDED OK seen; files from ../../fleet-dry-2: 14 |
-| fleet-dry retry |  | dropped |  |
 | a0-162-fc | 13:45 | end | FRAMECOST mine (848483c98): GATE FRAMECOST: FAIL (20)  ===== EXIT 1 2026-12-10T13:45:10Z; FRAMECOST master (99a97bb1b, ws181b-3's run): GATE FRAMECOST: FAIL (20); FAIL rows: mine 20, master 20; --- FAIL rows diff (< master only, > mine only; numbers kept):; --- FAIL rows diff with numbers masked (< master only, > mine only):; --- every count that differs (framecost.compare.txt: table rows whose a and b differ, and every 'a -> b' line whose two sides differ):; --- full compare: framecost.compare.txt (49 lines) |
 | a0-162 | 13:34 | end | BUILT PASS; COMMITHYGIENE PASS; GLLOSS PASS; STORY PASS; SAVE PASS; BENCH PASS; BENCHREPORT PASS; AIDS PASS; BUILD FAIL (1); UISMOKE PASS; CTXRESTORE PASS; UPDATE PASS; BACKGUARD PASS |
 | fleet-dry | 13:32 | end | _scratch_fly102.js exit 1 2026-12-10T13:32:24Z (a scratch script, no GATE line); no 'ENDED OK' line (yet); files from ../../fleet-dry: 3 |
@@ -425,24 +414,20 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | glloss7 | 12:42 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; STORY PASS; SAVE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
 | glloss6 | 12:12 | dropped |  |
 | fleet-hand | 11:50 | dropped |  |
-| perf-blocks-4 steps 3-4 | 14:41 | stopped |  |
 | fleet-page-1 | 14:41 | stopped |  |
 | fleet-power-1 | 11:47 | dropped |  |
 | fleet-stand-1 | 11:36 | dropped |  |
 | fleet-power-node | 11:44 | end | _scratch_page_power.js --node exit 0 (a scratch script, no GATE line); complete: 'done' seen |
 | bench-still-3 | 11:34 | end | _scratch_bench_still.js exit 0 2026-12-10T11:34:03Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still-3: 4 |
-| fleet-fin-today, fleet-fin-pre141, fleet-fin-with141, fleet-fin-dec2 | 11:26 | dropped |  |
 | plaintufts4 | 17:16 | stopped | BUILT PASS; COMMITHYGIENE PASS; COVER PASS; COVERBOOT PASS; COVERIDLE PASS; FADES PASS; GFX PASS; GREENGRASS PASS; LAWN PASS; SPLAT PASS; STAND PASS; SWAY PASS; WORLDRENDER PASS |
 | glloss5 | 10:56 | end | GLLOSS PASS; BUILT PASS; COMMITHYGIENE PASS; GFX PASS; FLIGHTREC PASS; CTXRESTORE PASS; BACKGUARD PASS; UPDATE PASS; UISMOKE PASS; STORAGE PASS; CARDS FAIL |
 | bench-still-2 | 11:26 | end | _scratch_bench_still.js exit 0 2026-12-10T11:26:15Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still-2: 7 |
-| fleet-cards-3 step 2 | 10:24 | dropped |  |
 | bench-still | 10:32 | end | _scratch_bench_still.js exit 0 2026-12-10T10:32:41Z (a scratch script, no GATE line); complete: JOB END benchstill seen; files written in ci/bench-still: 3 |
 | fleet-beaver-power-2 | 11:27 | end | _scratch_beaver_power2.js exit 0 (a scratch script, no GATE line) |
 | fleet-beaver-power | 10:17 | dropped |  |
 | perf-blocks-4 | 12:34 | end | COMMITHYGIENE PASS; COVER PASS; COVERBLOCKS FAIL  FAIL 4 a cell in the making is in no block; every plant drawn has its birth  (0 frames mid-cell, 0 without); COVERBOOT PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; FADES FAIL  FAIL 4 planted in the open: every block instance carries aBorn = its birth  (16 meshes); GFX PASS; GRASSSIDES PASS; GREENGRASS PASS; LAWN PASS; MEDIA PASS; ROCKMAP FAIL  FAIL 5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map's instances <= 80 000  [1630 live cells, mean 1. |
 | coverblack3 | 10:17 | end | master (cd flyDiy && node --max-old-space-size=6144 --expose-gc tools/_framecost_check.js --census cub > cub.master.json): exit 0, 24316 bytes, ended 2026-12-10T10:08:39Z; ref (cd flyDiy && node --max-old-space-size=6144 --expose-gc tools/_framecost_check.js --census cub > cub.ref.json): exit 0, 24311 bytes, ended 2026-12-10T10:17:28Z |
 | petrel-load | 10:02 | end | _scratch_petrel_load.js exit 0 (a scratch script, no GATE line); complete: JOB END petrelload seen |
-| fleet-cards-3 step 1 | 10:17 | end |  |
 | fleet-beaver-rest | 09:34 | end | _scratch_beaver_rest.js exit 0 (a scratch script, no GATE line) |
 | pilot-t4p9 | 11:36 | end |  |
 | ws181b-2 | 09:28 | end | build: a5107cf75 (flyDiy/dev.html flyDiy/index.html flyDiy/sw.js flyDiy/version.json); DRYHULL PASS; BUILT PASS; COMMITHYGIENE PASS; WATER PASS; PROGRAMS PASS; WORLDRENDER PASS; HULL PASS; FRAMECOST SKIPPED  (World · water: to be asked for on the final tree) |
@@ -456,7 +441,6 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | perf-grow-3 | 10:10 | stopped | STOPPED 2026-12-10T10:10:37Z at Perf Lead's word (perf-blocks-4 replaces the rest, the 11:00 repeats included); what was running then is cut, with no verdict |
 | perf-mem-3 | 08:19 | end | mem3.sh exit 0 (180 s; a reader, no GATE line); mem3.txt: 9 lines, last line: MEM3_DONE |
 | fleet-cards-1 | 09:28 | end |  |
-| pilot-taxi4-b-x after batch 1 | 07:55 | stopped |  |
 | perf-grow-2 | 08:15 | stopped | COVER PASS; COVERGROW PASS; COVERIDLE PASS; DMGSCAR FAIL  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar; FADES PASS; GRASSSIDES PASS; GREENGRASS PASS; LAWN PASS; MEDIA PASS; ROUNDTRIP NO VERDICT  no GATE line (0 of 1 shard verdicts); STAND PASS; NOTE: STOPPED at 08:15:37Z by Perf Lead (branch replaced by perf-lead-grow-3): step 4 was cut while running; steps 5-6 not run. Gates without a GATE line above were cut, not red. |
 | ws181b-1 | 07:41 | end | BUILT PASS; COMMITHYGIENE PASS; DRYHULL PASS; HULL PASS; PROGRAMS PASS; WATER PASS; WORLDRENDER PASS |
 | perf-pond-1 | 07:42 | end |  |
