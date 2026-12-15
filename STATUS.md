@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T22:25:27Z)
+# WORKER-3 status (2026-12-15T22:47:17Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -626,6 +626,10 @@ QUEUE PLACES (WORKER-3, 22:05Z): running planes-matshare-3 / 1 tcap4 / 2 reds-sm
 [22:14Z] * Planes: planes-matshare-3 part (2) batch 1 of 4 pushed (a8d6b5191, run_gates --jobs=2 as sent, exit 0, 39 min): GATE DMGUPLOAD: PASS, DMGSCUFF: PASS, DMGHEAL: PASS, DMGSKIN: PASS, DMGGLASS: PASS; no FAIL rows, no cuts. Batch 2 (DMGPAGEW, SKINMAT, PROGRAMS, LIGHT, PANEL) running.
 [22:18Z] * Planes: planes-matshare-3 part (2) batch 2 pushed (a8d6b5191, --jobs=2, exit 1, 4 min 26 s): SKINMAT PASS, PROGRAMS PASS, LIGHT PASS, PANEL PASS; GATE DMGPAGEW: FAIL, its FAIL row word for word: 'FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}'. It goes on master 2d66eb3ff after batch 4. Batch 3 (LIVERYFRAME, LIVERYSTICKERS, ROOMMERGE, FLOWNBAKE, GARAGEBUGS-PAGE) running.
 [22:25Z] * Planes: planes-matshare-3 part (2) batch 3 pushed (a8d6b5191, --jobs=2, exit 0, 6 min 47 s): GATE LIVERYFRAME: PASS, LIVERYSTICKERS: PASS, ROOMMERGE: PASS, FLOWNBAKE: PASS, GARAGEBUGS-PAGE: PASS; no FAIL rows, no cuts. Batch 4 (FRAMECOST, UNIFY, BUILT, COMMITHYGIENE) running.
+[22:47Z] * Planes: planes-matshare-3 part (2) batch 4 pushed (a8d6b5191, --jobs=2, exit 1, 21 min 45 s): BUILT PASS, COMMITHYGIENE PASS; GATE FRAMECOST: FAIL (16): the same 16 boot/garage counter rows, names and values, that master 2d66eb3ff gave twice today (treepace2, pavemin2); GATE UNIFY: FAIL (4 shards, no cut), its two FAIL rows word for word:
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+  Part (2) on b: 16 PASS, 3 FAIL (DMGPAGEW, FRAMECOST, UNIFY). Now those three on master 2d66eb3ff (run_gates --jobs=2 --only=DMGPAGEW,FRAMECOST,UNIFY -> m_gates.log), then part (3).
 
 ## Running now
 planes-matshare-3
