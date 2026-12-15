@@ -322050,6 +322050,13 @@ GATES (cloud rf33, WORKER-3, -3-3 on 1c521efd8): ROADLOD PAVEMENT GFX PREMISES B
     - ROUNDTRIP FAIL (18) and FRAMECOST FAIL (18) on both sides, row for row identical.
 - Box: final BUILT and COMMITHYGIENE run on the landed SHA.
 
+## AA-AUTO - GAMER 4X ABOVE 2560 X 1440 (G4181, 15 Dec 2026)
+- USER 15 Dec 11:50: 4x auto on gamer at 5K, keep 8x selectable.
+- gfx_settings.js: the aa row gains 'auto', gamer's default. It draws 8x up to 2560 x 1440 drawing-buffer pixels (AA_AUTO_PX; aa_resolve canvasPx) and 4x above (3440 x 1440, 4K, 5120 x 1440). It re-resolves on a resize.
+- 'smooth' picked stays 8x on any screen (the mix becomes custom). A custom mix's saved 8x is never touched. pv 15: a save ON gamer with gamer's old smooth takes auto once.
+- Measured (RTX 3080, 5120 x 1440, gamer, tw_ski posed, ABBA): 47.6 -> 43.7 ms GPU in flight (-3.9, all in the scene pass); the shed -0.1.
+- GATE GFX: five AA-AUTO rows. Re-pinned for this ruling (G4181): gamer's pin (OLD_MEDIUM), the unknown-step fallback, the frozen train-31 gamer row, the ladder's AA table and the pv 11 gamer row now read 'auto'.
+
 ## WS-247 REOPENED (15 Dec 2026): THE WHEEL-SKIS ANSWER THE PLAYER UNDER THE AUTOPILOT
 ON master c1d0e0def (hotfix 180). * Planes, the user 15 Dec via A0: "The skis were also never retracting or extending, can we look at that?" (hotfix 73 relayed the selector to the worker; the user still saw nothing).
 WHY: the player flies with the autopilot on (the 3080 log: pilot.manual false). Two faults on that path, none with the hand taken (GATE SKISEL tested only that): (1) 43_pilot.js (the SKISEL block) wrote sim.ctl.ski = want EVERY step, the nulls too - the press made by app.js skiKeyUnderAP lasted one step; (2) skiKeyUnderAP used null for "not read yet" while the input's selector itself starts null (the surface's rule): the first press (null -> 1) was taken for the first reading and dropped.
