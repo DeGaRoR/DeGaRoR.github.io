@@ -23,11 +23,11 @@ SKINMAT          | PASS                               | -
 PROGRAMS         | PASS                               | -
 LIGHT            | PASS                               | -
 PANEL            | PASS                               | -
-LIVERYFRAME      | (not run yet)                      | -
-LIVERYSTICKERS   | (not run yet)                      | -
-ROOMMERGE        | (not run yet)                      | -
-FLOWNBAKE        | (not run yet)                      | -
-GARAGEBUGS-PAGE  | (not run yet)                      | -
+LIVERYFRAME      | PASS                               | -
+LIVERYSTICKERS   | PASS                               | -
+ROOMMERGE        | PASS                               | -
+FLOWNBAKE        | PASS                               | -
+GARAGEBUGS-PAGE  | PASS                               | -
 FRAMECOST        | (not run yet)                      | -
 UNIFY            | (not run yet)                      | -
 BUILT            | (not run yet)                      | -
@@ -44,10 +44,16 @@ every GATE line, labelled:
   b  GATE PROGRAMS: PASS
   b  GATE LIGHT: PASS
   b  GATE PANEL: PASS
+  b  GATE LIVERYFRAME: PASS
+  b  GATE LIVERYSTICKERS: PASS
+  b  GATE ROOMMERGE: PASS
+  b  GATE FLOWNBAKE: PASS
+  b  GATE GARAGEBUGS-PAGE: PASS
 
 cuts, crashes and exits:
   b_gates_1.log:122:##### (2) b batch 1 exit 0 (22:14:00)
   b_gates_2.log:44:##### (2) b batch 2 exit 1 (22:18:25)
+  b_gates_3.log:46:##### (2) b batch 3 exit 0 (22:25:15)
   gate.log:8:##### (1) b matshare selftest exit 1 (21:33:48)
 
 == FAIL rows word for word, b:

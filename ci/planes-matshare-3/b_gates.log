@@ -164,3 +164,49 @@ wall             260.9 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 ##### (2) b batch 2 exit 1 (22:18:25)
+##### (2) b batch 3 (a8d6b5191): cd flyDiy && node tools/run_gates.js --jobs=2 --only=LIVERYFRAME,LIVERYSTICKERS,ROOMMERGE,FLOWNBAKE,GARAGEBUGS-PAGE (22:18:28)
+tools/flight_core.js (5196.2 KB), index.html (20867.8 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c7ce69b59d4e (491 named inputs), 2312 ms
+[run_gates] 0/5 jobs done · running GARAGEBUGS-PAGE 30 s, ROOMMERGE 30 s
+[run_gates] 0/5 jobs done · running GARAGEBUGS-PAGE 60 s, ROOMMERGE 60 s
+[run_gates] 0/5 jobs done · running GARAGEBUGS-PAGE 90 s, ROOMMERGE 90 s
+[run_gates] 0/5 jobs done · running GARAGEBUGS-PAGE 120 s, ROOMMERGE 120 s
+[run_gates] 0/5 jobs done · running GARAGEBUGS-PAGE 150 s, ROOMMERGE 150 s
+[run_gates] 0/5 jobs done · running GARAGEBUGS-PAGE 180 s, ROOMMERGE 180 s
+[run_gates] 2/5 jobs done · running GARAGEBUGS-PAGE 210 s, LIVERYFRAME 11 s
+[run_gates] 2/5 jobs done · running GARAGEBUGS-PAGE 240 s, LIVERYFRAME 41 s
+=== LIVERYFRAME ===
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 63 ok, 0 failed
+GATE LIVERYFRAME: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 67 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+[run_gates] 4/5 jobs done · running GARAGEBUGS-PAGE 270 s
+[run_gates] 4/5 jobs done · running GARAGEBUGS-PAGE 300 s
+[run_gates] 4/5 jobs done · running GARAGEBUGS-PAGE 330 s
+[run_gates] 4/5 jobs done · running GARAGEBUGS-PAGE 360 s
+[run_gates] 4/5 jobs done · running GARAGEBUGS-PAGE 390 s
+=== GARAGEBUGS-PAGE ===
+  ok   TANK-LOOP: see inside ticked, the skin faded  ({"box":true,"xray":1,"faded":43})
+  ok   TANK-LOOP: ...and after the drag and its re-check the skin is still as the box says  ({"box":true,"xray":1,"faded":43} (the master: the box ticked, xray 0, the faded meshes 40 -> 8))
+GATE GARAGEBUGS-PAGE: PASS
+=== ROOMMERGE ===
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+=== FLOWNBAKE ===
+FLOWNBAKE: 84 checks
+GATE FLOWNBAKE: PASS
+
+──────── summary ────────
+LIVERYFRAME PASS    53.9 s
+LIVERYSTICKERS PASS     4.7 s
+GARAGEBUGS-PAGE PASS   405.1 s
+ROOMMERGE PASS   194.5 s
+FLOWNBAKE PASS     0.2 s
+total            658.4 s
+wall             405.1 s  (jobs 2)
+
+BATTERY: PASS
+##### (2) b batch 3 exit 0 (22:25:15)
