@@ -80,7 +80,8 @@ GATE MIRMASK: PASS
 GATE CITYHOST: PASS
 
 == node tools/test_world_render.js
-  (not run yet)
+##### node tools/test_world_render.js exit 0 (17:43:43)
+GATE WORLDRENDER: PASS
 
 == node tools/_flightrec_check.js
   (not run yet)
