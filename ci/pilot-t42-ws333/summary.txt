@@ -1,0 +1,7 @@
+job pilot-t42-ws333 @ b68eba1eeb09feb9f8f8cccb6e7888013369c1d6 — DONE: GATE TDLINE: PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+Probe. Whole output is one line: GATE TDLINE: PASS (row E only, --only=beaverE). Exit 0, 7 min 54 s. Build: syntax OK, build 99aa0f9fae22 (no 'manual edits' warning printed in its last 3 lines).

@@ -1,0 +1,12 @@
+job: pilot-t42-ws333
+sha: b68eba1eeb09feb9f8f8cccb6e7888013369c1d6 (checked with git rev-parse: b68eba1eeb09feb9f8f8cccb6e7888013369c1d6)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: GATE TDLINE: PASS
+
+[run]
+start 2026-12-15T16:18:20Z
+cmd: node flyDiy/tools/_tdline_check.js --only=beaverE
+end 2026-12-15T16:26:14Z rc=0
+
+[build]
+tools/flight_core.js (5220.7 KB), index.html (20873.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 99aa0f9fae22 (491 named inputs), 2796 ms
