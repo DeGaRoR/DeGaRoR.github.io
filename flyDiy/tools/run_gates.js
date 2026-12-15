@@ -923,6 +923,9 @@ const GATES = [
   // flown hands off (the Cub, the mosquito), ~3 min.
   { id: 'DESIGNCHECK', file: '_designcheck_check.js', tier: 'core', wall: 150 },
   { id: 'DESIGNSIM', file: '_designcheck_check.js', argv: ['--only=sim'], tier: 'full', wall: 200 },
+  // WS-333: EVERY PROPELLER CLEARS THE GROUND AT REST (the joined Beaver's disc sat in the ground: a taxi's prop strike
+  // shook its mount off); the known-short cards pinned by name to WS-335. ~2 min
+  { id: 'PROPCLEAR', file: '_propclear_check.js', tier: 'core', wall: 180 },
   // THE RESOLVED SPEC IS A FIXED POINT AND THE CORNERS ARE THE STAND (SPEC-FIXPOINT G1550, the 2026-10-04
   // review's A2 / A3 / B8 / B9 / B13 / E1-E3): GEN_FIELDS against GEN_DEFAULT and clampSpec; clamp idempotent;
   // resolve(resolve(s)) == resolve(s); buildGen leaves its input alone and rebuilds def.spec; the six CG corners
