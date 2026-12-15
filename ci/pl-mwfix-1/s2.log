@@ -1,0 +1,11 @@
+##### node tools/_mirmask_check.js (17:36:22)
+GATE MIRMASK - the water's capture without the small far things (the page in node, the lake by HOME)
+  the mask off: the capture draws 891, 1892 of its list hidden during it
+  the mask on : the capture draws 639, 3624 of its list hidden during it
+  the mask on : the capture draws 639, 3624 of its list hidden during it
+  the mask off: the capture draws 891, 1892 of its list hidden during it
+  ok    the real capture draws less with the mask on: 891 -> 639 (28 %)
+  ok    shown again after the capture (its list, still hidden after each turn, the streams' own changes aside): 0 / 0 / 0 / 0
+  ok    its list (3985 meshes) holds no terrain, runway, aircraft, lot, cover, grass or water {}
+GATE MIRMASK: PASS
+##### node tools/_mirmask_check.js exit 0 (17:43:06)

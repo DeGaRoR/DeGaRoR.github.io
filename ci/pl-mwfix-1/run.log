@@ -1,3 +1,5 @@
 GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
 GATE WALKSKIP: PASS
 GATE WALKSKIP-SELFTEST: PASS
+GATE MIRMASK - the water's capture without the small far things (the page in node, the lake by HOME)
+GATE MIRMASK: PASS

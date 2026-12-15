@@ -72,7 +72,8 @@ GATE WALKSKIP-SELFTEST: PASS
 ##### node tools/_walkskip_check.js --selftest exit 0 (17:36:20)
 
 == node tools/_mirmask_check.js
-  (not run yet)
+##### node tools/_mirmask_check.js exit 0 (17:43:06)
+GATE MIRMASK: PASS
 
 == node tools/_cityhost_check.js
   (not run yet)
