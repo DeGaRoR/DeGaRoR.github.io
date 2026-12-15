@@ -49,14 +49,17 @@
   };
 
   const winOf = cond => (KIND === 'strip' ? 20 : WIN);   // (the strip's windows: 20 s, ABBA x2 - see strip())
+  const counts = () => { const U = W.UNI_CACHE, K = W.WALK_SKIP, R = W.FLYDIY_RENDERER; if (!U && !K) return null; return { frame: R && R.info ? R.info.render.frame : 0, uniSent: U ? U.stats.sent : 0, uniKept: U ? U.stats.kept : 0, walkSweeps: K ? K.stats.sweeps : 0 }; };
   async function segment(cond, apply, undo) {
     let ok = true;
     let screenMs = null;
     try { if (apply) { const r = await apply(); if (typeof r === 'number') screenMs = r; } } catch (e) { ok = false; console.warn('absweep: ' + cond, e); }
     await wait(SETTLE);
     ev('start', cond, { ok, screenMs, view: [innerWidth, innerHeight, devicePixelRatio], gfx: gget() });
-    await wait(winOf(cond));
-    ev('end', cond);
+    const st0 = counts(); await wait(winOf(cond));
+    const c0 = st0, c1 = counts();   // (what the switches did in this window: an arm whose counter stands still did nothing)
+    const sort = W.PROG_SORT && W.PROG_SORT.stats ? Object.assign({}, W.PROG_SORT.stats) : undefined;   // (the last list it sorted: before = after, or no draws = it did nothing)
+    ev('end', cond, c1 || sort ? { did: c1 ? Object.fromEntries(Object.keys(c1).map(k => [k, c1[k] - (c0 && c0[k] || 0)])) : undefined, sort } : null);
     try { if (undo) { const r = await undo(); if (typeof r === 'number') ev('undo', cond, { screenMs: r }); } } catch (e) { console.warn('absweep: undo ' + cond, e); }
     await raf(); await raf();
   }

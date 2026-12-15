@@ -160,16 +160,17 @@ if (SW.length) {
   for (let k = 0; k < SW.length; k++) { const [t, d] = SW[k]; if (d.phase !== 'start') continue; const e = SW.slice(k + 1).find(x => x[1].phase === 'end' && x[1].cond === d.cond); if (e) { const u = SW.slice(k + 1).find(x => x[1].phase === 'undo' && x[1].cond === d.cond); segsW.push({ cond: d.cond, t0: t, t1: e[0], ok: d.ok, view: d.view, screen: d.screenMs, back: u ? u[1].screenMs : null }); } }
   const sweepK = (SW.find(x => x[1].phase === 'begin') || [0, {}])[1].cond || '?', done = SW.find(x => x[1].phase === 'done');
   console.log('\n## THE A/B SWEEP (' + sweepK + '): ' + segsW.length + ' segments' + (done ? ', ended "' + done[1].cond + '"' : ', NOT ENDED') + '. Medians; ms');
-  console.log('  ' + 'condition'.padEnd(34) + 'frames'.padStart(7) + '  p95' + ' >34ms' + COLS.map(c => c[1].padStart(7)).join('') + '  screen s in/out' + (GP && GP.labels ? '   GPU by pass: ' + GP.labels.join(' / ') : ''));
+  console.log('  ' + 'condition'.padEnd(34) + 'frames'.padStart(7) + '  p95' + ' >34ms' + COLS.map(c => c[1].padStart(7)).join('') + ' render95' + '  screen s in/out' + (GP && GP.labels ? '   GPU by pass: ' + GP.labels.join(' / ') : ''));
   out.sweep = { kind: sweepK, segments: [] };
   for (const s of segsW) {
     const ix = []; for (let i = frameAt(s.t0); i < N && T[i] <= s.t1; i++) if (!(FLG && FLG[i] & SK2)) ix.push(i);
     if (!ix.length) { console.log('  ' + s.cond.slice(0, 34).padEnd(34) + '      0'); continue; }
     const dts = ix.map(i => DT[i]), m = {}; for (const [k] of COLS) m[k] = col(k) ? med(ix.map(i => Fr[k][i])) : NaN;
+    const s95 = col('render') ? q(ix.map(i => Fr.render[i]), 0.95) : NaN;   // (p95 beside the median, A0 15 Dec)
     let pm = null; if (GP && GP.rows) { const R = GP.rows.filter(x => x[0] >= s.t0 && x[0] <= s.t1); if (R.length >= 3) pm = GP.labels.map((l, k) => med(R.map(x => x[2 + k]))); }
     console.log('  ' + (s.cond + (s.ok === false ? ' (FAILED)' : '')).slice(0, 34).padEnd(34) + String(ix.length).padStart(7) + fmt(q(dts, 0.95)).padStart(5) + ((100 * dts.filter(v => v > 34).length / dts.length).toFixed(0) + '%').padStart(6) +
-      COLS.map(([k]) => fmt(m[k]).padStart(7)).join('') + ('  ' + (s.screen == null ? '-' : (s.screen / 1000).toFixed(1)) + ' / ' + (s.back == null ? '-' : (s.back / 1000).toFixed(1))).padEnd(17) + (pm ? '   ' + pm.map(v => fmt(v)).join(' / ') : ''));
-    out.sweep.segments.push({ cond: s.cond, ok: s.ok, screenMs: s.screen == null ? null : s.screen, backMs: s.back == null ? null : s.back, frames: ix.length, view: s.view, p95: r(q(dts, 0.95)), med: Object.fromEntries(COLS.map(([k, n]) => [n, r(m[k], 2)])), passes: pm && Object.fromEntries(GP.labels.map((l, k) => [l, r(pm[k], 2)])) });
+      COLS.map(([k]) => fmt(m[k]).padStart(7)).join('') + fmt(s95).padStart(9) + ('  ' + (s.screen == null ? '-' : (s.screen / 1000).toFixed(1)) + ' / ' + (s.back == null ? '-' : (s.back / 1000).toFixed(1))).padEnd(17) + (pm ? '   ' + pm.map(v => fmt(v)).join(' / ') : ''));
+    out.sweep.segments.push({ cond: s.cond, ok: s.ok, screenMs: s.screen == null ? null : s.screen, backMs: s.back == null ? null : s.back, frames: ix.length, view: s.view, p95: r(q(dts, 0.95)), render95: r(s95, 2), med: Object.fromEntries(COLS.map(([k, n]) => [n, r(m[k], 2)])), passes: pm && Object.fromEntries(GP.labels.map((l, k) => [l, r(pm[k], 2)])) });
   }
 }
 
