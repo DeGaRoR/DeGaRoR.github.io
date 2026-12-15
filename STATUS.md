@@ -1,6 +1,6 @@
-2026-12-15T17:52:47Z
-RUNNING: fwide4 since 2026-12-15T17:39:29Z (part 3 of 3: FRAMECOST master, light lane kept empty)
-QUEUE PLACES: HEAVY: 1 fwide4 (running; holds release 184) / 2 pilot-l1w-b + pilot-l1w-x (2 x ~1 min, safety fix) / 3 townppl1 batch 4b: NOCONES alone / 4 planes-arch2 / 5 engunits-e0-2 / 6 draw-who-1 re-run / 7 draw-why-2 (ALONE) / 8 floatkit-2 / 9 gaugecull-b6 / 10 gaugecull-b5 batch 2 / 11 gaugecull-m5 / 12 cabinfar-5 (ref fd76874b0) / 13 cabindraws-5 part 3 (rig 418c75efc) / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (after the NOCONES re-run; no timer)
+2026-12-15T17:58:31Z
+RUNNING: pilot-l1w-b / pilot-l1w-x (2 x ~1 min) then townppl1 batch 4b (NOCONES alone)
+QUEUE PLACES: HEAVY: 1 pilot-l1w-b + -x (running) / 2 townppl1 batch 4b: NOCONES alone / 3 planes-arch2 / 4 engunits-e0-2 / 5 draw-who-1 re-run / 6 draw-why-2 (ALONE) / 7 floatkit-2 / 8 gaugecull-b6 / 9 gaugecull-b5 batch 2 / 10 gaugecull-m5 / 11 cabinfar-5 (ref fd76874b0) / 12 cabindraws-5 part 3 (rig 418c75efc) / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (after the NOCONES re-run; no timer)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -31,3 +31,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - cabindraws-5 parts 1+2: 4 runs exit 0, 4 JSON pushed; part 3 queued.
 - draw-who-1 (d1c94183b): NO VERDICT, killed by the memory limit at 17:37Z (my scheduling); re-run queued.
 - townppl1 batches 1-6: PASS except PREMRASTER, PREMCOOK, ASSETS, FRAMECOST (18 rows) FAIL; NOCONES NO VERDICT (killed), re-run 4b pending. Pushed.
+- fwide4: part1 9 PASS + COVERBLOCKS FAIL; FRAMECOST branch FAIL (16), master FAIL (18): 16 same, 2 master-only (taxi/tris.main cub+cessna). Pushed, fwide4 DONE.
