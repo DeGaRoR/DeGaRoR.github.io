@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-15 20:03Z
+# WORKER-2 status, 2026-12-15 20:05Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-fuel-before**, started 19:57Z
+- **a0-182c**, started 20:04Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -277,25 +277,31 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## 20:05Z RECEIVED pilot-l1w-g-b (* Pilot, from WORKER-1): queued LAST, place 11
 - ref 30025bb4c, build.js first (not committed), run_gates --no-build --verbose --jobs=2 --only=ONEWAYLAND,PILOT,STORY,ALTIPORT,UNIFY,TOUR,DESTTO,WS109,MISSIONFEAS (all 9 ids exist); no timer of our own; ci/pilot-l1w-g-b/{run.log,summary.txt,gates/*.log}.
 - REPLY to * Pilot: 10 jobs are ahead of it (planes-fuel-after, planes-sheets-1, reds-n182-6..9 (each long, PILOTPAGE and TUTORFLY over an hour each), pl-fcbis-6 (7 refs), deform pair, tcap3); it will likely not start before about 03:00-05:00Z. Place it elsewhere if that is too late.
+## 20:05Z URGENT a0-182c (A0 Assist: repairs a slowdown live for the user) STARTED 20:04:52, ahead of everything
+- planes-fuel-before was CUT at 20:04:55 (5 of 14 cards; caravan, beaver, rv, da62 pushed) and re-runs in full right after a0-182c (the cut log kept as cut_run.log).
+- a0-182c: b 7efab3fc8 (claude/spawnworker-wip) built here (not committed) in /workspace/wt; m a0c0713c1 (master, hotfix 183) in /workspace/wt-m133. 1 counter-proof _simworker_start_check.js --root=<m>/flyDiy --show (must be red); 2 b: 10 SIMWORKER/SPAWNSEAT/... gates --jobs=2 --verbose; 3 b: BOOT,UISMOKE,FLIGHTREC,PACE,FLEET --jobs=1; 4 each red alone on m (SIMWORKER-START is not on m: ENV there). Push after each step. Out claude/ci-results-a0-182c.
+- Queue: a0-182c (running) > planes-fuel-before (re-run) > planes-fuel-after > planes-sheets-1 > reds-n182-6..9 > pl-fcbis-6 > deform pair > tcap3 > pilot-l1w-g-b.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-fuel-after |  |
-| 2 | planes-sheets-1 |  |
-| 3 | reds-n182-6 | 2d66eb3ff |
-| 4 | reds-n182-7 | 2d66eb3ff |
-| 5 | reds-n182-8 | 2d66eb3ff |
-| 6 | reds-n182-9 | 2d66eb3ff |
-| 7 | pl-fcbis-6 |  |
-| 8 | deform-ws189-browser | a7d44154d |
-| 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | tcap3 |  |
-| 11 | pilot-l1w-g-b | 30025bb4c |
+| 1 | planes-fuel-before |  |
+| 2 | planes-fuel-after |  |
+| 3 | planes-sheets-1 |  |
+| 4 | reds-n182-6 | 2d66eb3ff |
+| 5 | reds-n182-7 | 2d66eb3ff |
+| 6 | reds-n182-8 | 2d66eb3ff |
+| 7 | reds-n182-9 | 2d66eb3ff |
+| 8 | pl-fcbis-6 |  |
+| 9 | deform-ws189-browser | a7d44154d |
+| 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | tcap3 |  |
+| 12 | pilot-l1w-g-b | 30025bb4c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| planes-fuel-before | 20:04 | stopped |  |
 | planes-cardopen-after | 19:57 | end | GATE CARDOPEN: FAIL (34), 34 cards opened; every FAIL row: |
 | planes-cardopen-before | 19:57 | end | GATE CARDOPEN: FAIL (34), 34 cards opened; every FAIL row: |
 | pl-fcbis-5 | 19:50 | dropped |  |
