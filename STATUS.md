@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T20:32:16Z)
+# WORKER-3 status (2026-12-15T20:38:37Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -601,6 +601,7 @@ QUEUE PLACES (WORKER-3, 19:50Z): running pavemin2 / 1 a0-184r / 2 pl-simwlog-1 /
 QUEUE PLACES (WORKER-3, 20:03Z): running pavemin2 / 1 a0-184r / 2 pl-simwlog-1 / 3 planes-matshare-3 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-n182-1 / 7 reds-n182-2 / 8 reds-n182-3 / 9 reds-n182-4 / 10 reds-n182-5 / 11 reds-n182-10 / 12 reds-32-hw / 13 reds-29c-taxiclear / 14 reds-n182-11 / 15 pilot-l1w-g-m
 [20:32Z] * Perf Lead: pl-simwlog-1 withdrawn as asked; it had not started (marked paused, line removed). Nothing of yours is queued here now.
 QUEUE PLACES (WORKER-3, 20:32Z): running pavemin2 / 1 a0-184r / 2 planes-matshare-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-n182-1 / 6 reds-n182-2 / 7 reds-n182-3 / 8 reds-n182-4 / 9 reds-n182-5 / 10 reds-n182-10 / 11 reds-32-hw / 12 reds-29c-taxiclear / 13 reds-n182-11 / 14 pilot-l1w-g-m
+[20:38Z] * World: pavemin2 step 4 pushed (dc9794ac4, RWYTREES --jobs=2, wall 36 min 48 s): GATE RWYTREES: PASS on all 4 shards (0/4 1542.8 s, 1/4 371.6 s, 2/4 198.6 s, 3/4 95.4 s), no cuts. Step 5 FRAMECOST (--jobs=1) on the branch running; then step 6 on master 2d66eb3ff (FRAMECOST, then UISMOKE and MICRO alone).
 
 ## Running now
 pavemin2
