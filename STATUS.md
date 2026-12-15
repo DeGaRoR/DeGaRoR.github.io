@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T17:03:32Z
+# WORKER-1 status, 2026-12-15T17:19:46Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -26,6 +26,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
+- micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
+- csteady1  ref=317f3cf3af8e0cc3908e930d5dc62d63f5090c3e build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -236,5 +238,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 16:46Z 15 Dec: RECEIVED a0-181f and a0-183b (A0 Assist). a0-181f STARTED 16:46Z as a lane beside pilot-t42e-b2: 04526ebb2, no build, run_gates --only=BUILT,COMMITHYGIENE --jobs=2, out claude/ci-results-a0-181f. a0-183b runs in the same lane straight after it: d708c22b8, build.js first (NOT committed), steps 1 TAXICLEAR,TOW,TRAILER; 2 ARCHETYPES; 3 BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL (each --jobs=2); 4 UISMOKE --jobs=1 with REDS' pins from 68e5ab5c6 (uncommitted, restored after); a push after each step; master c1d0e0def9b1 alone only for a gate red among TRAILER and step 3's (not TAXICLEAR, TOW, ARCHETYPES, UISMOKE); every FAIL row in full, any cut or missing verdict named; out claude/ci-results-a0-183b. All refs, pins and gate ids present.
 - 16:46Z 15 Dec: a0-181f DONE, claude/ci-results-a0-181f a3b35f11e: 04526ebb2, BUILT PASS (2.6 s; HEAD's committed outputs = the fresh build, 7 files), COMMITHYGIENE PASS (1.2 s; 19 commits since origin/master, merge-base c1d0e0def, 0 findings). BATTERY: PASS. a0-183b started 16:46:46Z (build, then step 1).
 - 16:54Z 15 Dec: a0-182f DONE (run 16:52Z beside a0-183b), claude/ci-results-a0-182f c36b86b98: 2d66eb3ff, no build: BUILT PASS (4.2 s), COMMITHYGIENE PASS (1.9 s). BATTERY: PASS. (c36b86b98 only corrects the summary's header line, which first named a0-181f's ref by a slip of mine; the RUN line and the verdicts were right in cda135996.)
+- 17:19Z 15 Dec: RECEIVED micro-afb39-1 (89384ba2a, one test file, no build of mine; run_gates --only=MICRO --jobs=1 as given) and csteady1 (317f3cf3a, build.js first, not committed; run_gates --only=COVERBLOCKS,COVERGROW,COVER,COVERIDLE,FADES --jobs=1 as given), World rocks & ground; both refs and all gate ids present. Queued in arrival order, in that order, at the END of the queue (after pilot-t42e-b2..m3, pl-m4-1, deform-ws189-card/-master, sea-sweep-1, mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c, as A0 Integration ordered); each summary.txt ends '<id> DONE' with every FAIL row of a red gate. If A0 wants them sooner, A0 says so.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
