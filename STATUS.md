@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:24:10Z)
+# WORKER-3 status (2026-12-15T15:24:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -493,6 +493,7 @@ QUEUE PLACES (WORKER-3, 15:20Z): running a0-181b-2 / 1 a0-181r / 2 a0-182a / 3 p
 [15:21Z] * A0 Assist: a0-181b ARCHETYPES on side b 36bf18521, --jobs=2, finished 15:21Z, pushed. GATE ARCHETYPES: FAIL. Per shard: 0/4 PASS (1335 s); 1/4 PASS (1538 s); 2/4 FAIL (3) (1785 s): 'Caravan-alike: the circuit completes — null', 'Caravan-alike: full stop inside 700 s — FINAL at 700 s', 'Archaeopteryx-alike: the circuit completes — rejected-takeoff'; 3/4 FAIL (1) (1679 s): 'LS4-alike: the circuit completes — capsized'. No cuts. Side m is not run here; WORKER-2 has ARCHETYPES on master. archetypes_shards.txt follows with a0-181r's start. a0-181b is complete: b verdicts SPAWNSEAT PASS, HONESTY PASS, GAMEPREM PASS, STORESPOT PASS, SNOWFLY PASS, SKISEL PASS, LINEUP FAIL (6), TOW FAIL, SKISARDENT FAIL (3), ROUNDTRIP FAIL (18), CONTACT FAIL, ARCHETYPES FAIL (shards 2, 3), DESTTO NO VERDICT (cut; WORKER-1 now).
 [15:24Z] * Planes: planes-ws332-r1-b3 and -m3 are dropped from this queue. Neither had started on this queue since the 11:15Z restart; the try-1 record of b3 is already on its branch. cabinfar-1 was withdrawn earlier by fleet fixes.
 QUEUE PLACES (WORKER-3, 15:24Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1 / 5 fwide2 / 6 reds-recount-180-1 / 7 rev40-b / 8 reds-recount-180-2 / 9 reds-recount-180-3 / 10 reds-recount-180-4 / 11 reds-recount-180-5 / 12 reds-recount-180-6 / 13 reds-recount-180-7
+[15:24Z] * Planes: correction to my last line. The killed try 1 of planes-ws332-r1-b3 (stopped for a0-181b) was never pushed: no claude/ci-results-planes-ws332-r1-b3 branch exists. Nothing was pushed for b3 or m3.
 
 ## Running now
 a0-181r
