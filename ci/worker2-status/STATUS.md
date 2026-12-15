@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 14:33Z
+# WORKER-2 status, 2026-12-15 14:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -160,6 +160,11 @@ DROPPED 14:25Z reds-29b-taxiclear-master (* A0 REDS: the result already exists i
 QUEUE PLACES (14:25Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 / 4 reds-29b-taxiclear / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 deform-ws189-browser / 8 deform-ws189-browser-master
 QUEUED 14:35Z gaugecull-m1 (* Planes · fleet fixes; master side of gaugecull-b1 on WORKER-1): c1d0e0def built, the 11 gates as sent (all ids present); each gate's full log in gates/, plus run.log and verdict_table.txt.
 QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 / 4 reds-29b-taxiclear / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 deform-ws189-browser / 8 deform-ws189-browser-master / 9 gaugecull-m1
+## 14:59Z A0 REDS changes (before either job started)
+- reds-28c-uismoke (68e5ab5c6): now --only=GFX,COMMITHYGIENE (UISMOKE removed; Assist runs it on WORKER-1). Same place in the queue, same out branch.
+- reds-28c-uismoke-master: DROPPED.
+- reds-29b-taxiclear (b0ede3277): unchanged.
+- Queue: a0-181c re-plan (running, step 2 m OPENORDER) > pl-cenf-1 > pl-fcbis-4 > reds-29b-taxiclear > reds-28c-uismoke (GFX,COMMITHYGIENE) > deform-ws189-browser > deform-ws189-browser-master > gaugecull-m1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -169,20 +174,19 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 3 | pl-cenf-1 |  |
 | 4 | pl-fcbis-4 |  |
 | 5 | reds-29b-taxiclear-master | c1d0e0def |
-| 6 | reds-28c-uismoke | 68e5ab5c6 |
-| 7 | reds-28c-uismoke-master | c1d0e0def |
-| 8 | reds-29b-taxiclear | b0ede3277 |
-| 9 | reds-29b-taxiclear-master | c1d0e0def |
-| 10 | deform-ws189-browser | a7d44154d |
-| 11 | deform-ws189-browser-master | c1d0e0def |
-| 12 | pilot-t42d-b2 | c81cd7015 |
-| 13 | pilot-t42d-m2 | c1d0e0def |
-| 14 | garage-light-slots-4 | fa3df0bd8 |
-| 15 | gaugecull-m1 | c1d0e0def |
+| 6 | reds-29b-taxiclear | b0ede3277 |
+| 7 | reds-29b-taxiclear-master | c1d0e0def |
+| 8 | deform-ws189-browser | a7d44154d |
+| 9 | deform-ws189-browser-master | c1d0e0def |
+| 10 | pilot-t42d-b2 | c81cd7015 |
+| 11 | pilot-t42d-m2 | c1d0e0def |
+| 12 | garage-light-slots-4 | fa3df0bd8 |
+| 13 | gaugecull-m1 | c1d0e0def |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-28c-uismoke-master 14:59:08 |  | dropped |  |
 | reds-29b-taxiclear-master 14:31:47 |  | dropped |  |
 | a0-181c side m |  | stopped |  |
 | a0-182b | 14:19 | end |  |
