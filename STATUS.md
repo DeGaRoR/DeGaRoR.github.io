@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 21:18Z
+# WORKER-2 status, 2026-12-15 21:21Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -297,6 +297,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:58Z Queued stones1 (World · rocks & ground, 0c38f30a1) last, after pilot-l1w-g-b. DIRTSTRIP is not a gate id on that ref (nor on master), so it is skipped and summary.txt says so. Built first; --verbose added for the whole FRAMECOST list and MATLIB's 3 lines; FRAMECOST on master a0c0713c1 if red.
 - 21:00Z Planes: planes-nostrike-a/-m now on the NEW refs 59839532d (a) and b43729851 (m: hotfix 183 + the two gate files, scratch), first among Planes' jobs, straight after a0-182c, ahead of the cardopen pair (neither had started). Each pushes once as soon as GLIDE's GATE line is in, then the whole log at the end. On -m, GLIDE ARRIVES and ENGINELESS's two C2 rows are expected red (the proof); COMMITHYGIENE on -m does not count.
 - 21:18Z Queued simw-drift-1 (World · map reds, a7636e822) as the FIRST of "the rest": after Planes' place, reds-n182-6..9, pl-fcbis-6 and the deform-ws189 pair, ahead of pilot-l1w-g-b and stones1, per A0 Integration's standing order. World asked for it right after a0-182c's master side; I read A0 Integration's "next" as World's own order. If A0 Integration wants it earlier, say so and it moves. Runs alone; step1.log pushed as soon as step 1 ends.
+- 21:21Z Queued planes-clamp-table (Planes for A0, ac2b239cb, static, no build) after the nostrike pair and the cardopen pair, before planes-fuel-page. Pushes run.log whole plus flyDiy/clamp_table.json; complete when the log ends "TABLE DONE 34".
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -305,24 +306,25 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 2 | planes-nostrike-m |  |
 | 3 | planes-cardopen-before |  |
 | 4 | planes-cardopen-after |  |
-| 5 | planes-fuel-page |  |
-| 6 | planes-skid-spec | 405838147 |
-| 7 | planes-fuel-before |  |
-| 8 | planes-fuel-after |  |
-| 9 | planes-sheets-1 |  |
-| 10 | reds-n182-6 | 2d66eb3ff |
-| 11 | reds-n182-7 | 2d66eb3ff |
-| 12 | reds-n182-8 | 2d66eb3ff |
-| 13 | reds-n182-9 | 2d66eb3ff |
-| 14 | pl-fcbis-6 |  |
-| 15 | deform-ws189-browser | a7d44154d |
-| 16 | deform-ws189-browser-master | c1d0e0def |
-| 17 | pilot-l1w-g-b | 30025bb4c |
+| 5 | planes-clamp-table | ac2b239cb |
+| 6 | planes-fuel-page |  |
+| 7 | planes-skid-spec | 405838147 |
+| 8 | planes-fuel-before |  |
+| 9 | planes-fuel-after |  |
+| 10 | planes-sheets-1 |  |
+| 11 | reds-n182-6 | 2d66eb3ff |
+| 12 | reds-n182-7 | 2d66eb3ff |
+| 13 | reds-n182-8 | 2d66eb3ff |
+| 14 | reds-n182-9 | 2d66eb3ff |
+| 15 | pl-fcbis-6 |  |
+| 16 | deform-ws189-browser | a7d44154d |
+| 17 | deform-ws189-browser-master | c1d0e0def |
 | 18 | pilot-l1w-g-b | 30025bb4c |
-| 19 | simw-drift-1 |  |
+| 19 | pilot-l1w-g-b | 30025bb4c |
 | 20 | simw-drift-1 |  |
-| 21 | stones1 |  |
+| 21 | simw-drift-1 |  |
 | 22 | stones1 |  |
+| 23 | stones1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
