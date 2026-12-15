@@ -322087,3 +322087,13 @@ GATES (box): SKISEL PASS, SNOWFLY PASS; SKISARDENT FAIL (3: the two take-offs ne
   - FRAMECOST FAIL 16, every row also on 181's side; nothing is new on b.
   - UISMOKE stops at the stale map pin, as on master; with REDS' pins on top (68e5ab5c6, not in this hotfix) it PASSES whole.
 - After the gates only HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## HOTFIX 182b (15 Dec 2026): THE LONG TREE-PLANTING STEPS ONLY WHILE THE AIRCRAFT STANDS STILL
+- tree-pace-2 3936ff172 (World), alone, on hotfix 182: repairs a regression hotfix 181 (tree-pace-1) shipped. 181 let a slow machine plant trees for up to 10 ms a frame; that filled the ring sooner but made the moving frames heavier on the user's GTX 1660. The longer step is now only taken while the aircraft stands still (under 2 m/s for 1 s, its own ground speed, not the camera's); moving, it is FILL.budgetMs (4 ms) a frame, as before 181.
+- The user's 1660 log replayed through the real streamer, two laps each (planting step, p95 of the steps with work):
+  - taxi: 10.9 ms, as with ?treepace=0 (10.8-11.0); 181 was 17.4-18.2. Frame p50 73 ms against 77-79.
+  - low flight: 9.4-9.8 ms, as with ?treepace=0 (9.3-10.2); 181 was 14.8-16.3.
+  - The price, as before 181: a taxi that starts with 1.5 km of trees standing does not finish the ring while it rolls (181 did in 101-110 s).
+- Gates (cloud WORKER-3, job treepace2, on 3936ff172): WORLDRENDER (new row S5: 24, 17 and 13 fps, taxi and flight) TREES SWAY BOOT BUILD JOIN BUILT COMMITHYGIENE PASS. The counter-proof (181's behaviour) fails on S5 alone. FRAMECOST FAIL 16, the same rows and numbers as master 2d66eb3ff.
+- ?treepace=0 is no longer needed; it still switches the long steps off altogether, for an A/B.
+- After the gates only the built files and HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
