@@ -168,6 +168,11 @@
     else { const c = Math.cos(hdg), n = Math.sin(hdg), B = 12, S = 1.5; await at(x - B * c + S * n, H + d(up, 3.6), z - B * n - S * c, Math.atan2(c, -n) + d(turn, 0), d(pitch, -0.14)); }
     { let h = NaN; try { h = nose(); } catch (e) {} ev('view', AIR ? 'air' : 'chase', { noseOff: +(((h - hdg + 9.42477796) % 6.28318531) - 3.14159265).toFixed(3), strip: hdg }); }
     await wait(45);   // (the rings planted, the textures in)
+    // the aeroplane's casters the shadow fold left with a draw of their own, and why (the fold's own counts): a 'fold' event once a run
+    try { const M = p.model && p.model(), F = M && M.shadowFold, by = {}; let n = 0;
+      if (M && M.grp) M.grp.traverse(o => { if (!o.isMesh || !o.castShadow || (o.userData && o.userData.shadowFoldMesh)) return; for (let q = o; q && q !== M.grp; q = q.parent) if (!q.visible) return;
+        const m = [].concat(o.material)[0], k = [].concat((m && m.userData && m.userData.progOwner) || o.name || '?')[0]; by[k] = (by[k] || 0) + 1; n++; });
+      ev('fold', F ? 'folded ' + F.from + ' into ' + F.to : 'none', { skip: F && F.skip, left: n, by }); } catch (e) {}
     const field = () => W.TREE_FILL && W.TREE_FILL.grass && W.TREE_FILL.grass(), sceneOf = () => { let o = field() && field().root; while (o && o.parent) o = o.parent; return o; };
     let fieldWas = false;   // (put back as it was: Retro has no field, and 'off: false' planted 16 M triangles of it under every later window - 15 Dec)
     const grass = [() => { const g = field().get ? field().get() : {}; fieldWas = !!g.off; field().set({ off: true }); }, () => { field().set({ off: fieldWas }); }];
