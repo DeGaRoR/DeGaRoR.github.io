@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 11:55Z
+# WORKER-2 status, 2026-12-15 12:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -131,17 +131,20 @@ DROPPED 11:45Z garage-light-slots-3 (* Garage: superseded by a second guard fix;
 QUEUE: a0-181c (running) -> planes-ws347-m (re-run) -> pl-cenf-1 -> pl-fcbis-4
 REPLY to * A0 REDS (11:55Z): four jobs QUEUED, behind the Perf Lead jobs, in the order asked. All refs checked (b0ede3277 and 68e5ab5c6 sit on c1d0e0def and change only tools/), --no-build as sent. reds-29b-taxiclear-master: master's 4 shards run directly with no timer, logs copied into ci/, timing + each shard's GATE and FAIL lines in summary. Every FAIL row verbatim in each summary; TAXICLEAR's shard time and partition lines kept.
 QUEUE PLACES (11:55Z): 1 a0-181c (running, A0 Assist urgent) / 2 planes-ws347-m (full re-run) / 3 pl-cenf-1 / 4 pl-fcbis-4 / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 reds-29b-taxiclear / 8 reds-29b-taxiclear-master
+REORDER 12:00Z (* Planes asked): pl-cenf-1 now runs before the planes-ws347-m re-run.
+QUEUE PLACES (12:00Z): 1 a0-181c (running) / 2 pl-cenf-1 / 3 planes-ws347-m (full re-run) / 4 pl-fcbis-4 / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 reds-29b-taxiclear / 8 reds-29b-taxiclear-master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | garage-light-slots-3 | a0765c6bf |
 | 2 | pl-cenf-1 |  |
-| 3 | pl-fcbis-4 |  |
-| 4 | reds-28c-uismoke | 68e5ab5c6 |
-| 5 | reds-28c-uismoke-master | c1d0e0def |
-| 6 | reds-29b-taxiclear | b0ede3277 |
-| 7 | reds-29b-taxiclear-master | c1d0e0def |
+| 3 | pl-cenf-1 | c1d0e0def |
+| 4 | pl-fcbis-4 |  |
+| 5 | reds-28c-uismoke | 68e5ab5c6 |
+| 6 | reds-28c-uismoke-master | c1d0e0def |
+| 7 | reds-29b-taxiclear | b0ede3277 |
+| 8 | reds-29b-taxiclear-master | c1d0e0def |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
