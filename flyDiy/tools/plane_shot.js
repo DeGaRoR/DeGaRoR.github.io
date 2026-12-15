@@ -46,6 +46,10 @@
 //        [--root <dir>]           the repo served (default: the one this file is in) - e.g. a throwaway archive of a branch
 //        [--fallback <dir>[;<dir>]]  _serve.js's fallback roots, in order (a tree over the main checkout's gitignored data)
 //        [--query k=v&k=v]        appended to the page's query (G3800); profile=desktop there loads the desktop (EDITOR-WINS 1c's stills)
+//        [--hide wing[,fin...]]   LAYERS (HANDBOOK, Dec 2026): the named cage layers do not paint (cageLayer:<name>; for wing
+//                                 also its struts, wires and the hinges inside its box) but still frame the picture, so a run
+//                                 with --hide and one without give the same frame: the part is the difference
+//                                 (tools/plane_layers.py cuts the two layers). The stills are named <build>_<view>_minus-<names>.png
 //        [--probe <file.js>]      an expression evaluated in the page after each build settles, printed `PROBE <build> <json>`
 //        [--probe-out] [--probe-secs <s>]  the probe's value to <out>/<build>_probe.json (R3: the fiche bake), its time (120)
 //        [--dry]                  everything up to the browser: the arguments, the files, the browser found - no launch
@@ -528,6 +532,22 @@ async function shoot(o) {
       for (let i = 0; i < 20; i++) { await frames(3); const b = await J(box); if (b && prev && b.join() === prev.join()) break; prev = b; }
       BR.box = prev; BR.t = +((Date.now() - tb) / 1000).toFixed(1);
       log(base, 'loaded in', BR.t + ' s,', same + '/' + keys.length, 'cage rows equal, box', JSON.stringify(prev));
+      // --hide <layers>: those cage layers stop painting - on CLONED materials (a strut shares the gear leg's), colour and
+      // depth writes off - but stay drawn for the frame (UI_LAYER.drawn reads the material's visibility, not its writes):
+      // the still's framing is the whole aeroplane's, so the part is the difference between a run with and one without
+      if (o.hide.length) {
+        const hr = await J('(() => { const root = window.CAGE_UI_SCENE, want = ' + JSON.stringify(o.hide) + ', by = {};' +
+          ' const wing = want.includes("wing"), B = new THREE.Box3(), C = new THREE.Vector3(), boxes = {};' +
+          ' const layerOf = o => { for (let p = o; p; p = p.parent) { const m = /^cageLayer:(.+)$/.exec(p.name || ""); if (m) return m[1]; if (wing && /^edFit_.*(strut|wire|cabane|interplane)/i.test(p.name || "")) return "wing"; } return null; };' +
+          ' root.traverse(o => { if (!o.isMesh) return; const l = layerOf(o); if (l && want.includes(l) && l !== "hinge") { (boxes[l] = boxes[l] || new THREE.Box3()).expandByObject(o); } });' +
+          ' const inBox = o => { B.setFromObject(o); B.getCenter(C); for (const k in boxes) if (boxes[k].clone().expandByScalar(0.05).containsPoint(C)) return k; return null; };' +
+          ' const off = m => { if (!m) return m; const c = m.clone(); c.colorWrite = false; c.depthWrite = false; return c; };' +
+          ' root.traverse(o => { if (!o.isMesh || (o.userData && o.userData.edHi)) return; let l = layerOf(o); if (l === "hinge") l = inBox(o) ? l + "(" + inBox(o) + ")" : null; else if (!want.includes(l)) l = null; if (!l) return;' +
+          '   o.material = Array.isArray(o.material) ? o.material.map(off) : off(o.material); by[l] = (by[l] || 0) + 1; });' +
+          ' return by; })()');
+        BR.hidden = hr; log(base, 'hidden', JSON.stringify(hr));
+        if (!Object.keys(hr || {}).length) { fail(EXIT.build, base + ': --hide ' + o.hide.join(',') + ': no such layer drew'); continue; }
+      }
       // --probe <file.js>: an expression evaluated in the page once the build has settled, its value printed as one line
       // `PROBE <base> <json>` (G3800: what the page drew where - the scene the still is of, not a headless copy)
       // (PLANE-RENDERS R3: --probe-out writes the value to <out>/<build>_probe.json instead - a fiche's pictures as base64, the
@@ -537,7 +557,7 @@ async function shoot(o) {
         else log('PROBE', base, JSON.stringify(pv)); } catch (e) { log('PROBE', base, 'threw', e.message); } }
 
       for (const v of o.views) {
-        const tv = Date.now(), name = v.replace(/[:/]/g, '-');
+        const tv = Date.now(), name = v.replace(/[:/]/g, '-') + (o.hide.length ? '_minus-' + o.hide.join('-') : '');
         const VR = { view: v }; BR.views.push(VR);
         try {
           let asked = null;
@@ -788,6 +808,7 @@ async function pair(dirA, dirB, out, labels, chrome) {
     same: +opt('same', 0.9),   // the share of the file's cage rows the page must hold (an old v7 / v8 file: the build's clamps and migrations pull more)
     // the portrait's studio: the backdrop's centre and edge, the key's and the rim's strength
     takeoff: flag('takeoff'),
+    hide: (opt('hide', '')).split(',').filter(Boolean),
     look: { bg0: opt('bg0', '#2b2724'), bg1: opt('bg1', '#0a0908'), key: +opt('key', 2.2), rim: +opt('rim', 2.6) },
   };
   // the arguments, before anything is launched (--dry stops here)
