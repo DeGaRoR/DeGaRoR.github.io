@@ -7,3 +7,10 @@ fcpatch ok
   "sinkDeep": 0
  }
 }
+===== STEP mv_current.json FRAMECOST_GFX={"preset":"current"} 2026-12-15T01:53:11Z
+===== EXIT 0 (407 s, OOM kills 0)
+  "blocks": 297,
+  "sunk": 311675,
+  "sinkDeep": 0
+ }
+}
