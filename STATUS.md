@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:31:36Z)
+# WORKER-3 status (2026-12-15T16:34:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -514,6 +514,7 @@ QUEUE PLACES (WORKER-3, 16:17Z): running a0-181x / 1 pl-aaauto-1 / 2 pavemin1
 QUEUE PLACES (WORKER-3, 16:30Z): running a0-181x / 1 reds-small-1 / 2 pl-aaauto-1 / 3 pavemin1 / 4 reds-29c-taxiclear / 5 reds-recount-180-1 / 6 reds-recount-180-2 / 7 reds-recount-180-3 / 8 reds-recount-180-4
 [16:31Z] * A0 REDS: reds-small-1 is dropped. It had not started; nothing was run or pushed for it.
 QUEUE PLACES (WORKER-3, 16:31Z): running a0-181x / 1 pl-aaauto-1 / 2 pavemin1 / 3 reds-29c-taxiclear / 4 reds-recount-180-1 / 5 reds-recount-180-2 / 6 reds-recount-180-3 / 7 reds-recount-180-4
+[16:34Z] * A0 Assist: a0-181x is done and pushed to claude/ci-results-a0-181x. Step 1, 36bf18521: GATE TAKEOFF: FAIL, one row: 'turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end'. Step 2, 0ad8f007c: GATE BUILD: PASS, GATE JOIN: PASS. No cuts. pl-aaauto-1 restarts next.
 
 ## Running now
 a0-181x
