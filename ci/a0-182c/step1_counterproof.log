@@ -1,0 +1,429 @@
+===== 2026-12-15T20:04:57Z in /workspace/wt/flyDiy: node tools/_simworker_start_check.js --root=/workspace/wt-m133/flyDiy --show
+       cub w2 spawn: p[0], the worst 31.7 mm
+       cub w2 stand: no such start here (spawn)
+       cub w2 parked: no such start here (spawn)
+       cub w2 lineup: no such start here (spawn)
+       cub xw_rough spawn: p[0], the worst 47.1 mm
+       cub xw_rough stand: no such start here (spawn)
+       cub xw_rough parked: no such start here (spawn)
+       cub xw_rough lineup: no such start here (spawn)
+       cub HOME spawn: p[0], the worst 22.0 mm
+       cub HOME stand: the same
+       cub HOME parked: p[0], the worst 14307.6 mm
+       cub HOME lineup: the same
+       cub w3 spawn: p[0], the worst 145.2 mm
+       cub w3 stand: p[0], the worst 43.3 mm
+       cub w3 parked: p[0], the worst 14283.2 mm
+       cub w3 lineup: the same
+       cub mn_strip spawn: p[0], the worst 23.6 mm
+       cub mn_strip stand: the same
+       cub mn_strip parked: p[0], the worst 14136.9 mm
+       cub mn_strip lineup: the same
+       cub nv_strip spawn: p[0], the worst 1240.7 mm
+       cub nv_strip stand: p[0], the worst 15.9 mm
+       cub nv_strip parked: p[0], the worst 15372.9 mm
+       cub nv_strip lineup: the same
+       cub tw_ski spawn: p[0], the worst 40.9 mm
+       cub tw_ski stand: p[0], the worst 5.7 mm
+       cub tw_ski parked: p[0], the worst 16226.8 mm
+       cub tw_ski lineup: the same
+       cub w5 spawn: p[0], the worst 70.5 mm
+       cub w5 stand: no such start here (spawn)
+       cub w5 parked: no such start here (spawn)
+       cub w5 lineup: no such start here (spawn)
+       cub w6 spawn: p[0], the worst 1568.6 mm
+       cub w6 stand: no such start here (spawn)
+       cub w6 parked: no such start here (spawn)
+       cub w6 lineup: no such start here (spawn)
+       cub w7 spawn: p[0], the worst 36.5 mm
+       cub w7 stand: no such start here (spawn)
+       cub w7 parked: no such start here (spawn)
+       cub w7 lineup: no such start here (spawn)
+       cub w4 spawn: p[0], the worst 52.8 mm
+       cub w4 stand: the same
+       cub w4 parked: p[0], the worst 14737.6 mm
+       cub w4 lineup: the same
+       cub w8 spawn: p[0], the worst 52.0 mm
+       cub w8 stand: no such start here (spawn)
+       cub w8 parked: no such start here (spawn)
+       cub w8 lineup: no such start here (spawn)
+       cub w1 spawn: p[0], the worst 24.3 mm
+       cub w1 stand: the same
+       cub w1 parked: p[0], the worst 15999.8 mm
+       cub w1 lineup: the same
+       cub mt_strip spawn: p[0], the worst 36.6 mm
+       cub mt_strip stand: p[0], the worst 12.2 mm
+       cub mt_strip parked: p[0], the worst 16061.8 mm
+       cub mt_strip lineup: the same
+       cub w9 spawn: p[0], the worst 8.3 mm
+       cub w9 stand: no such start here (spawn)
+       cub w9 parked: no such start here (spawn)
+       cub w9 lineup: no such start here (spawn)
+       cub w11 spawn: p[0], the worst 108.8 mm
+       cub w11 stand: no such start here (spawn)
+       cub w11 parked: no such start here (spawn)
+       cub w11 lineup: no such start here (spawn)
+       cub w12 spawn: p[0], the worst 136.5 mm
+       cub w12 stand: no such start here (spawn)
+       cub w12 parked: no such start here (spawn)
+       cub w12 lineup: no such start here (spawn)
+       cub w13 spawn: p[0], the worst 89.1 mm
+       cub w13 stand: no such start here (spawn)
+       cub w13 parked: no such start here (spawn)
+       cub w13 lineup: no such start here (spawn)
+       cub w14 spawn: p[0], the worst 150.4 mm
+       cub w14 stand: no such start here (spawn)
+       cub w14 parked: no such start here (spawn)
+       cub w14 lineup: no such start here (spawn)
+       cub w15 spawn: p[0], the worst 178.5 mm
+       cub w15 stand: no such start here (spawn)
+       cub w15 parked: no such start here (spawn)
+       cub w15 lineup: no such start here (spawn)
+       cub w16 spawn: p[0], the worst 1271.0 mm
+       cub w16 stand: no such start here (spawn)
+       cub w16 parked: no such start here (spawn)
+       cub w16 lineup: no such start here (spawn)
+       cub w17 spawn: p[0], the worst 1784.3 mm
+       cub w17 stand: no such start here (spawn)
+       cub w17 parked: no such start here (spawn)
+       cub w17 lineup: no such start here (spawn)
+       cub w18 spawn: p[0], the worst 170.8 mm
+       cub w18 stand: no such start here (spawn)
+       cub w18 parked: no such start here (spawn)
+       cub w18 lineup: no such start here (spawn)
+       cub w20 spawn: p[0], the worst 440.1 mm
+       cub w20 stand: p[0], the worst 8.3 mm
+       cub w20 parked: p[0], the worst 16256.3 mm
+       cub w20 lineup: the same
+       cub w21 spawn: p[0], the worst 144.0 mm
+       cub w21 stand: no such start here (spawn)
+       cub w21 parked: no such start here (spawn)
+       cub w21 lineup: no such start here (spawn)
+       cub w23 spawn: p[0], the worst 313.2 mm
+       cub w23 stand: no such start here (spawn)
+       cub w23 parked: no such start here (spawn)
+       cub w23 lineup: no such start here (spawn)
+  FAIL 1 cub: the page and the worker place it alike at every land start, to the bit  (40 of 53 differ: w2 spawn: p[0], the worst 31.7 mm | xw_rough spawn: p[0], the worst 47.1 mm | HOME spawn: p[0], the worst 22.0 mm | HOME parked: p[0], the worst 14307.6 mm | w3 spawn: p[0], the worst 145.2 mm | w3 stand: p[0], the worst 43.3 mm)
+  FAIL 1 cub: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+       c172 w2 spawn: p[0], the worst 51.8 mm
+       c172 w2 stand: no such start here (spawn)
+       c172 w2 parked: no such start here (spawn)
+       c172 w2 lineup: no such start here (spawn)
+       c172 xw_rough spawn: p[0], the worst 99.9 mm
+       c172 xw_rough stand: no such start here (spawn)
+       c172 xw_rough parked: no such start here (spawn)
+       c172 xw_rough lineup: no such start here (spawn)
+       c172 HOME spawn: p[0], the worst 31.8 mm
+       c172 HOME stand: the same
+       c172 HOME parked: p[0], the worst 14460.7 mm
+       c172 HOME lineup: the same
+       c172 w3 spawn: p[0], the worst 136.6 mm
+       c172 w3 stand: p[0], the worst 55.2 mm
+       c172 w3 parked: p[0], the worst 14453.2 mm
+       c172 w3 lineup: the same
+       c172 mn_strip spawn: p[0], the worst 33.3 mm
+       c172 mn_strip stand: the same
+       c172 mn_strip parked: p[0], the worst 14264.7 mm
+       c172 mn_strip lineup: the same
+       c172 nv_strip spawn: p[0], the worst 1244.9 mm
+       c172 nv_strip stand: p[0], the worst 7.7 mm
+       c172 nv_strip parked: p[0], the worst 15740.3 mm
+       c172 nv_strip lineup: the same
+       c172 tw_ski spawn: p[0], the worst 45.5 mm
+       c172 tw_ski stand: p[0], the worst 6.9 mm
+       c172 tw_ski parked: p[0], the worst 16265.4 mm
+       c172 tw_ski lineup: the same
+       c172 w5 spawn: p[0], the worst 96.8 mm
+       c172 w5 stand: no such start here (spawn)
+       c172 w5 parked: no such start here (spawn)
+       c172 w5 lineup: no such start here (spawn)
+       c172 w6 spawn: p[0], the worst 1719.6 mm
+       c172 w6 stand: no such start here (spawn)
+       c172 w6 parked: no such start here (spawn)
+       c172 w6 lineup: no such start here (spawn)
+       c172 w7 spawn: p[0], the worst 21.7 mm
+       c172 w7 stand: no such start here (spawn)
+       c172 w7 parked: no such start here (spawn)
+       c172 w7 lineup: no such start here (spawn)
+       c172 w4 spawn: p[0], the worst 42.5 mm
+       c172 w4 stand: the same
+       c172 w4 parked: p[0], the worst 14892.2 mm
+       c172 w4 lineup: the same
+       c172 w8 spawn: p[0], the worst 57.8 mm
+       c172 w8 stand: no such start here (spawn)
+       c172 w8 parked: no such start here (spawn)
+       c172 w8 lineup: no such start here (spawn)
+       c172 w1 spawn: p[0], the worst 34.0 mm
+       c172 w1 stand: the same
+       c172 w1 parked: p[0], the worst 16088.6 mm
+       c172 w1 lineup: the same
+       c172 mt_strip spawn: p[0], the worst 38.6 mm
+       c172 mt_strip stand: p[0], the worst 12.6 mm
+       c172 mt_strip parked: p[0], the worst 16112.8 mm
+       c172 mt_strip lineup: the same
+       c172 w9 spawn: p[0], the worst 122.9 mm
+       c172 w9 stand: no such start here (spawn)
+       c172 w9 parked: no such start here (spawn)
+       c172 w9 lineup: no such start here (spawn)
+       c172 w11 spawn: p[0], the worst 98.0 mm
+       c172 w11 stand: no such start here (spawn)
+       c172 w11 parked: no such start here (spawn)
+       c172 w11 lineup: no such start here (spawn)
+       c172 w12 spawn: p[0], the worst 59.5 mm
+       c172 w12 stand: no such start here (spawn)
+       c172 w12 parked: no such start here (spawn)
+       c172 w12 lineup: no such start here (spawn)
+       c172 w13 spawn: p[0], the worst 116.5 mm
+       c172 w13 stand: no such start here (spawn)
+       c172 w13 parked: no such start here (spawn)
+       c172 w13 lineup: no such start here (spawn)
+       c172 w14 spawn: p[0], the worst 114.9 mm
+       c172 w14 stand: no such start here (spawn)
+       c172 w14 parked: no such start here (spawn)
+       c172 w14 lineup: no such start here (spawn)
+       c172 w15 spawn: p[0], the worst 171.6 mm
+       c172 w15 stand: no such start here (spawn)
+       c172 w15 parked: no such start here (spawn)
+       c172 w15 lineup: no such start here (spawn)
+       c172 w16 spawn: p[0], the worst 944.6 mm
+       c172 w16 stand: no such start here (spawn)
+       c172 w16 parked: no such start here (spawn)
+       c172 w16 lineup: no such start here (spawn)
+       c172 w17 spawn: p[0], the worst 1612.4 mm
+       c172 w17 stand: no such start here (spawn)
+       c172 w17 parked: no such start here (spawn)
+       c172 w17 lineup: no such start here (spawn)
+       c172 w18 spawn: p[0], the worst 152.1 mm
+       c172 w18 stand: no such start here (spawn)
+       c172 w18 parked: no such start here (spawn)
+       c172 w18 lineup: no such start here (spawn)
+       c172 w20 spawn: p[0], the worst 449.7 mm
+       c172 w20 stand: p[0], the worst 8.5 mm
+       c172 w20 parked: p[0], the worst 16277.8 mm
+       c172 w20 lineup: the same
+       c172 w21 spawn: p[0], the worst 143.1 mm
+       c172 w21 stand: no such start here (spawn)
+       c172 w21 parked: no such start here (spawn)
+       c172 w21 lineup: no such start here (spawn)
+       c172 w23 spawn: p[0], the worst 318.5 mm
+       c172 w23 stand: no such start here (spawn)
+       c172 w23 parked: no such start here (spawn)
+       c172 w23 lineup: no such start here (spawn)
+  FAIL 1 c172: the page and the worker place it alike at every land start, to the bit  (40 of 53 differ: w2 spawn: p[0], the worst 51.8 mm | xw_rough spawn: p[0], the worst 99.9 mm | HOME spawn: p[0], the worst 31.8 mm | HOME parked: p[0], the worst 14460.7 mm | w3 spawn: p[0], the worst 136.6 mm | w3 stand: p[0], the worst 55.2 mm)
+  FAIL 1 c172: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+       ls4 w2 spawn: p[0], the worst 50.6 mm
+       ls4 w2 stand: no such start here (spawn)
+       ls4 w2 parked: no such start here (spawn)
+       ls4 w2 lineup: no such start here (spawn)
+       ls4 xw_rough spawn: p[0], the worst 65.2 mm
+       ls4 xw_rough stand: no such start here (spawn)
+       ls4 xw_rough parked: no such start here (spawn)
+       ls4 xw_rough lineup: no such start here (spawn)
+       ls4 HOME spawn: p[0], the worst 36.7 mm
+       ls4 HOME stand: the same
+       ls4 HOME parked: p[0], the worst 14151.3 mm
+       ls4 HOME lineup: the same
+       ls4 w3 spawn: p[0], the worst 178.7 mm
+       ls4 w3 stand: p[0], the worst 64.5 mm
+       ls4 w3 parked: p[0], the worst 14083.7 mm
+       ls4 w3 lineup: the same
+       ls4 mn_strip spawn: p[0], the worst 38.3 mm
+       ls4 mn_strip stand: the same
+       ls4 mn_strip parked: p[0], the worst 13833.9 mm
+       ls4 mn_strip lineup: the same
+       ls4 nv_strip spawn: p[0], the worst 1237.8 mm
+       ls4 nv_strip stand: p[0], the worst 11.1 mm
+       ls4 nv_strip parked: p[0], the worst 15390.5 mm
+       ls4 nv_strip lineup: the same
+       ls4 tw_ski spawn: p[0], the worst 57.5 mm
+       ls4 tw_ski stand: p[0], the worst 8.3 mm
+       ls4 tw_ski parked: p[0], the worst 17122.7 mm
+       ls4 tw_ski lineup: the same
+       ls4 w5 spawn: p[0], the worst 202.6 mm
+       ls4 w5 stand: no such start here (spawn)
+       ls4 w5 parked: no such start here (spawn)
+       ls4 w5 lineup: no such start here (spawn)
+       ls4 w6 spawn: p[0], the worst 1917.2 mm
+       ls4 w6 stand: no such start here (spawn)
+       ls4 w6 parked: no such start here (spawn)
+       ls4 w6 lineup: no such start here (spawn)
+       ls4 w7 spawn: p[0], the worst 89.5 mm
+       ls4 w7 stand: no such start here (spawn)
+       ls4 w7 parked: no such start here (spawn)
+       ls4 w7 lineup: no such start here (spawn)
+       ls4 w4 spawn: p[0], the worst 49.5 mm
+       ls4 w4 stand: p[0], the worst 0.2 mm
+       ls4 w4 parked: p[0], the worst 14775.3 mm
+       ls4 w4 lineup: the same
+       ls4 w8 spawn: p[0], the worst 53.3 mm
+       ls4 w8 stand: no such start here (spawn)
+       ls4 w8 parked: no such start here (spawn)
+       ls4 w8 lineup: no such start here (spawn)
+       ls4 w1 spawn: p[0], the worst 39.0 mm
+       ls4 w1 stand: the same
+       ls4 w1 parked: p[0], the worst 16739.9 mm
+       ls4 w1 lineup: the same
+       ls4 mt_strip spawn: p[0], the worst 51.4 mm
+       ls4 mt_strip stand: p[0], the worst 15.7 mm
+       ls4 mt_strip parked: p[0], the worst 16978.5 mm
+       ls4 mt_strip lineup: the same
+       ls4 w9 spawn: p[0], the worst 30.9 mm
+       ls4 w9 stand: no such start here (spawn)
+       ls4 w9 parked: no such start here (spawn)
+       ls4 w9 lineup: no such start here (spawn)
+       ls4 w11 spawn: p[0], the worst 64.2 mm
+       ls4 w11 stand: no such start here (spawn)
+       ls4 w11 parked: no such start here (spawn)
+       ls4 w11 lineup: no such start here (spawn)
+       ls4 w12 spawn: p[0], the worst 139.5 mm
+       ls4 w12 stand: no such start here (spawn)
+       ls4 w12 parked: no such start here (spawn)
+       ls4 w12 lineup: no such start here (spawn)
+       ls4 w13 spawn: p[0], the worst 116.5 mm
+       ls4 w13 stand: no such start here (spawn)
+       ls4 w13 parked: no such start here (spawn)
+       ls4 w13 lineup: no such start here (spawn)
+       ls4 w14 spawn: p[0], the worst 144.0 mm
+       ls4 w14 stand: no such start here (spawn)
+       ls4 w14 parked: no such start here (spawn)
+       ls4 w14 lineup: no such start here (spawn)
+       ls4 w15 spawn: p[0], the worst 184.8 mm
+       ls4 w15 stand: no such start here (spawn)
+       ls4 w15 parked: no such start here (spawn)
+       ls4 w15 lineup: no such start here (spawn)
+       ls4 w16 spawn: p[0], the worst 1265.8 mm
+       ls4 w16 stand: no such start here (spawn)
+       ls4 w16 parked: no such start here (spawn)
+       ls4 w16 lineup: no such start here (spawn)
+       ls4 w17 spawn: p[0], the worst 1828.5 mm
+       ls4 w17 stand: no such start here (spawn)
+       ls4 w17 parked: no such start here (spawn)
+       ls4 w17 lineup: no such start here (spawn)
+       ls4 w18 spawn: p[0], the worst 175.0 mm
+       ls4 w18 stand: no such start here (spawn)
+       ls4 w18 parked: no such start here (spawn)
+       ls4 w18 lineup: no such start here (spawn)
+       ls4 w20 spawn: p[0], the worst 522.8 mm
+       ls4 w20 stand: p[0], the worst 10.6 mm
+       ls4 w20 parked: p[0], the worst 17158.3 mm
+       ls4 w20 lineup: the same
+       ls4 w21 spawn: p[0], the worst 172.8 mm
+       ls4 w21 stand: no such start here (spawn)
+       ls4 w21 parked: no such start here (spawn)
+       ls4 w21 lineup: no such start here (spawn)
+       ls4 w23 spawn: p[0], the worst 312.6 mm
+       ls4 w23 stand: no such start here (spawn)
+       ls4 w23 parked: no such start here (spawn)
+       ls4 w23 lineup: no such start here (spawn)
+  FAIL 1 ls4: the page and the worker place it alike at every land start, to the bit  (41 of 53 differ: w2 spawn: p[0], the worst 50.6 mm | xw_rough spawn: p[0], the worst 65.2 mm | HOME spawn: p[0], the worst 36.7 mm | HOME parked: p[0], the worst 14151.3 mm | w3 spawn: p[0], the worst 178.7 mm | w3 stand: p[0], the worst 64.5 mm)
+  FAIL 1 ls4: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+       etrainer w2 spawn: p[0], the worst 39.1 mm
+       etrainer w2 stand: no such start here (spawn)
+       etrainer w2 parked: no such start here (spawn)
+       etrainer w2 lineup: no such start here (spawn)
+       etrainer xw_rough spawn: p[0], the worst 72.6 mm
+       etrainer xw_rough stand: no such start here (spawn)
+       etrainer xw_rough parked: no such start here (spawn)
+       etrainer xw_rough lineup: no such start here (spawn)
+       etrainer HOME spawn: p[0], the worst 27.3 mm
+       etrainer HOME stand: the same
+       etrainer HOME parked: p[0], the worst 14185.0 mm
+       etrainer HOME lineup: the same
+       etrainer w3 spawn: p[0], the worst 125.4 mm
+       etrainer w3 stand: p[0], the worst 39.2 mm
+       etrainer w3 parked: p[0], the worst 14178.0 mm
+       etrainer w3 lineup: the same
+       etrainer mn_strip spawn: p[0], the worst 28.8 mm
+       etrainer mn_strip stand: the same
+       etrainer mn_strip parked: p[0], the worst 14104.8 mm
+       etrainer mn_strip lineup: the same
+       etrainer nv_strip spawn: p[0], the worst 1236.3 mm
+       etrainer nv_strip stand: p[0], the worst 7.0 mm
+       etrainer nv_strip parked: p[0], the worst 14944.6 mm
+       etrainer nv_strip lineup: the same
+       etrainer tw_ski spawn: p[0], the worst 36.6 mm
+       etrainer tw_ski stand: p[0], the worst 5.1 mm
+       etrainer tw_ski parked: p[0], the worst 15899.1 mm
+       etrainer tw_ski lineup: the same
+       etrainer w5 spawn: p[0], the worst 166.3 mm
+       etrainer w5 stand: no such start here (spawn)
+       etrainer w5 parked: no such start here (spawn)
+       etrainer w5 lineup: no such start here (spawn)
+       etrainer w6 spawn: p[0], the worst 1411.3 mm
+       etrainer w6 stand: no such start here (spawn)
+       etrainer w6 parked: no such start here (spawn)
+       etrainer w6 lineup: no such start here (spawn)
+       etrainer w7 spawn: p[0], the worst 91.3 mm
+       etrainer w7 stand: no such start here (spawn)
+       etrainer w7 parked: no such start here (spawn)
+       etrainer w7 lineup: no such start here (spawn)
+       etrainer w4 spawn: p[0], the worst 74.4 mm
+       etrainer w4 stand: p[0], the worst 0.1 mm
+       etrainer w4 parked: p[0], the worst 14552.1 mm
+       etrainer w4 lineup: the same
+       etrainer w8 spawn: p[0], the worst 57.8 mm
+       etrainer w8 stand: no such start here (spawn)
+       etrainer w8 parked: no such start here (spawn)
+       etrainer w8 lineup: no such start here (spawn)
+       etrainer w1 spawn: p[0], the worst 29.6 mm
+       etrainer w1 stand: the same
+       etrainer w1 parked: p[0], the worst 15665.3 mm
+       etrainer w1 lineup: the same
+       etrainer mt_strip spawn: p[0], the worst 56.8 mm
+       etrainer mt_strip stand: p[0], the worst 9.7 mm
+       etrainer mt_strip parked: p[0], the worst 15792.3 mm
+       etrainer mt_strip lineup: the same
+       etrainer w9 spawn: p[0], the worst 137.2 mm
+       etrainer w9 stand: no such start here (spawn)
+       etrainer w9 parked: no such start here (spawn)
+       etrainer w9 lineup: no such start here (spawn)
+       etrainer w11 spawn: p[0], the worst 198.6 mm
+       etrainer w11 stand: no such start here (spawn)
+       etrainer w11 parked: no such start here (spawn)
+       etrainer w11 lineup: no such start here (spawn)
+       etrainer w12 spawn: p[0], the worst 75.3 mm
+       etrainer w12 stand: no such start here (spawn)
+       etrainer w12 parked: no such start here (spawn)
+       etrainer w12 lineup: no such start here (spawn)
+       etrainer w13 spawn: p[0], the worst 122.3 mm
+       etrainer w13 stand: no such start here (spawn)
+       etrainer w13 parked: no such start here (spawn)
+       etrainer w13 lineup: no such start here (spawn)
+       etrainer w14 spawn: p[0], the worst 134.8 mm
+       etrainer w14 stand: no such start here (spawn)
+       etrainer w14 parked: no such start here (spawn)
+       etrainer w14 lineup: no such start here (spawn)
+       etrainer w15 spawn: p[0], the worst 175.4 mm
+       etrainer w15 stand: no such start here (spawn)
+       etrainer w15 parked: no such start here (spawn)
+       etrainer w15 lineup: no such start here (spawn)
+       etrainer w16 spawn: p[0], the worst 1115.0 mm
+       etrainer w16 stand: no such start here (spawn)
+       etrainer w16 parked: no such start here (spawn)
+       etrainer w16 lineup: no such start here (spawn)
+       etrainer w17 spawn: p[0], the worst 1700.2 mm
+       etrainer w17 stand: no such start here (spawn)
+       etrainer w17 parked: no such start here (spawn)
+       etrainer w17 lineup: no such start here (spawn)
+       etrainer w18 spawn: p[0], the worst 214.8 mm
+       etrainer w18 stand: no such start here (spawn)
+       etrainer w18 parked: no such start here (spawn)
+       etrainer w18 lineup: no such start here (spawn)
+       etrainer w20 spawn: p[0], the worst 401.0 mm
+       etrainer w20 stand: p[0], the worst 6.6 mm
+       etrainer w20 parked: p[0], the worst 15918.9 mm
+       etrainer w20 lineup: the same
+       etrainer w21 spawn: p[0], the worst 244.6 mm
+       etrainer w21 stand: no such start here (spawn)
+       etrainer w21 parked: no such start here (spawn)
+       etrainer w21 lineup: no such start here (spawn)
+       etrainer w23 spawn: p[0], the worst 349.7 mm
+       etrainer w23 stand: no such start here (spawn)
+       etrainer w23 parked: no such start here (spawn)
+       etrainer w23 lineup: no such start here (spawn)
+  FAIL 1 etrainer: the page and the worker place it alike at every land start, to the bit  (41 of 53 differ: w2 spawn: p[0], the worst 39.1 mm | xw_rough spawn: p[0], the worst 72.6 mm | HOME spawn: p[0], the worst 27.3 mm | HOME parked: p[0], the worst 14185.0 mm | w3 spawn: p[0], the worst 125.4 mm | w3 stand: p[0], the worst 39.2 mm)
+  FAIL 1 etrainer: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+  FAIL 2 the amphibian on the water, from every strip and lane: placed alike  (26 of 32 differ: w2: p[0], the worst 2265283.5 mm | xw_rough: p[0], the worst 2573632.3 mm | HOME: p[0], the worst 3786705.0 mm | w3: p[0], the worst 1559923.1 mm | mn_strip: p[0], the worst 2680498.2 mm)
+  ok   3 calibration: seated without the roll, the cub stands elsewhere  (23 of 26 strips)
+GATE SIMWORKER-START: FAIL (9) - 10 checks
+===== EXIT 1 2026-12-15T20:05:34Z

@@ -1,0 +1,16 @@
+a0-182c: b 7efab3fc8 (spawnworker-wip, built here) / m a0c0713c1 (master, hotfix 183)
+
+== step1_counterproof.log (===== EXIT 1 2026-12-15T20:05:34Z)
+  GATE SIMWORKER-START: FAIL (9) - 10 checks
+  every FAIL row, in full:
+    FAIL 1 cub: the page and the worker place it alike at every land start, to the bit  (40 of 53 differ: w2 spawn: p[0], the worst 31.7 mm | xw_rough spawn: p[0], the worst 47.1 mm | HOME spawn: p[0], the worst 22.0 mm | HOME parked: p[0], the worst 14307.6 mm | w3 spawn: p[0], the worst 145.2 mm | w3 stand: p[0], the worst 43.3 mm)
+    FAIL 1 cub: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+    FAIL 1 c172: the page and the worker place it alike at every land start, to the bit  (40 of 53 differ: w2 spawn: p[0], the worst 51.8 mm | xw_rough spawn: p[0], the worst 99.9 mm | HOME spawn: p[0], the worst 31.8 mm | HOME parked: p[0], the worst 14460.7 mm | w3 spawn: p[0], the worst 136.6 mm | w3 stand: p[0], the worst 55.2 mm)
+    FAIL 1 c172: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+    FAIL 1 ls4: the page and the worker place it alike at every land start, to the bit  (41 of 53 differ: w2 spawn: p[0], the worst 50.6 mm | xw_rough spawn: p[0], the worst 65.2 mm | HOME spawn: p[0], the worst 36.7 mm | HOME parked: p[0], the worst 14151.3 mm | w3 spawn: p[0], the worst 178.7 mm | w3 stand: p[0], the worst 64.5 mm)
+    FAIL 1 ls4: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+    FAIL 1 etrainer: the page and the worker place it alike at every land start, to the bit  (41 of 53 differ: w2 spawn: p[0], the worst 39.1 mm | xw_rough spawn: p[0], the worst 72.6 mm | HOME spawn: p[0], the worst 27.3 mm | HOME parked: p[0], the worst 14185.0 mm | w3 spawn: p[0], the worst 125.4 mm | w3 stand: p[0], the worst 39.2 mm)
+    FAIL 1 etrainer: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+    FAIL 2 the amphibian on the water, from every strip and lane: placed alike  (26 of 32 differ: w2: p[0], the worst 2265283.5 mm | xw_rough: p[0], the worst 2573632.3 mm | HOME: p[0], the worst 3786705.0 mm | w3: p[0], the worst 1559923.1 mm | mn_strip: p[0], the worst 2680498.2 mm)
+  the whole output is step1_counterproof.log (every start's line)
+

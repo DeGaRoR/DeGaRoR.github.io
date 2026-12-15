@@ -1,0 +1,6 @@
+job: a0-182c (A0 Assist, URGENT: repairs a slowdown live for the user); b 7efab3fc8 (claude/spawnworker-wip, source: build.js first, built files never committed) in /workspace/wt; m a0c0713c1 (master, hotfix 183, built) in /workspace/wt-m133
+1 counter-proof (b's flyDiy): node tools/_simworker_start_check.js --root=/workspace/wt-m133/flyDiy --show (must be red) | 2 b: run_gates --no-build --jobs=2 --verbose --only=SIMWORKER-START,SIMWORKER-PLACE,SIMWORKER-EDGES,SIMWORKER-FLOAT,SIMWORKER,SPAWNSEAT,HONESTY,LINEUP,LAZY,POSEBACK
+3 b: run_gates --no-build --jobs=1 --verbose --only=BOOT,UISMOKE,FLIGHTREC,PACE,FLEET | 4 each gate red in 2 or 3, alone on m (same flags as its step); a gate missing on m = ENV
+known on master: LAZY 1 (the door's first demand fetched route_draw once). SIMWORKER-START is not on m (ENV there). node v22.23.5; nproc 4
+b_build.log: 3 s, ===== EXIT 0 2026-12-15T20:04:57Z, memory kills 0
+step1_counterproof.log: 37 s, ===== EXIT 1 2026-12-15T20:05:34Z, memory kills 0
