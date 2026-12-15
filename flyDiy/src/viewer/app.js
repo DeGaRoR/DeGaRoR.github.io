@@ -23906,7 +23906,10 @@
     if (inGarage) { fixTick(); PACE.hold(); if (SIMW) SIMW.shed(); }   // A9: the advisor's page slice, when it has no thread (G820: no worker flight in the shed)
     // PHONE-EDIT-PERF: the still shed - nothing posed, nothing drawn; the frame told as held (not counted by the cap's auto)
     if (idleNow) { if (FR) FR.end(false, cgFinite(sim.cgPos())); PACE.end(perfNow() - tLoop0, 0, pc.steps, typeof ts === 'number' ? ts : perfNow(), 0, true); return; }
-    else if (rollHold) { PACE.hold(); if (SIMW) SIMW.warm(); }    // G690: the roll-out screen is up - the flight starts on the stand when it lifts
+    // G690: the roll-out screen is up - the flight starts on the stand when it lifts. NOT WHILE THE AEROPLANE IS STILL IN THE
+    // SHED (the craft phase's screen, after an edit): the page's sim stands in the room there, the worker's on the stand, so
+    // the flight begun was refused ("the worker placed another aeroplane") and begun again on the reveal - a wasted init
+    else if (rollHold) { PACE.hold(); if (SIMW && !inGarage) SIMW.warm(); }
     else if (running && !inGarage) {
       // A9: 2× steps twice a frame on the test flight; a doubled step that
       // costs more than a frame for half a second drops itself back to 1×
