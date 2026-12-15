@@ -1,6 +1,6 @@
-2026-12-15T16:10:56Z
-RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master; 2/4 shards done) + light beside it: pilot-w2why (running), then boatlab-gates-1, engunits-e1-2 smoke, ring-census
-QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 / 7 fwide4 (replaces fwide3) / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 planes-ws347-tow / 12 gaugecull-m5 / 13 cabinfar-5 (ref 146a42a80) / 14 cabindraws-5 part 3 / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5   LIGHT, beside: pilot-w2why (running) / boatlab-gates-1 / engunits-e1-2 smoke / ring-census
+2026-12-15T16:13:23Z
+RUNNING: a0-181v since 2026-12-15T15:31:44Z (ARCHETYPES, 4 shards, master) + light beside it: boatlab-gates-1 (running), then engunits-e1-2 smoke, ring-census
+QUEUE PLACES: HEAVY: 1 a0-181v (running) / 2 engunits-e1-2 (full run) / 3 townppl1 / 4 gaugecull-b6 / 5 gaugecull-b5 batch 2 / 6 cabindraws-5 parts 1+2 / 7 fwide4 (replaces fwide3) / 8 planes-arch2 / 9 engunits-e0-2 / 10 floatkit-2 / 11 planes-ws347-tow / 12 planes-matshare-1 / 13 gaugecull-m5 / 14 cabinfar-5 (ref 146a42a80) / 15 cabindraws-5 part 3 / 16 planes-ws332-r1-b5 / 17 planes-ws332-r1-m5   LIGHT, beside: boatlab-gates-1 (running) / engunits-e1-2 smoke / ring-census
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -13,3 +13,4 @@ Note 15:45Z: gaugecull-b6 is GAUGECULL only on 9bbee7c80; gaugecull-b5 batch 2 i
 - fwide3: dropped unrun, replaced by fwide4 (owner's word)
 - pilot-w11: exit 0, the OLD side (tools_old) threw STALE CORE in both passes, NEW side printed. Pushed.
 - a0-drive2: VEHICLE, DRIVE-TRIP, CARS PASS; TOW FAIL (ALTIPORT, same row as master a0-181m). Pushed.
+- pilot-w2why: exit 0, 16 lines, pushed.
