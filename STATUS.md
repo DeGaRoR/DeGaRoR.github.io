@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 12:07Z
+# WORKER-2 status, 2026-12-15 12:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -134,13 +134,15 @@ QUEUE PLACES (11:55Z): 1 a0-181c (running, A0 Assist urgent) / 2 planes-ws347-m 
 REORDER 12:00Z (* Planes asked): pl-cenf-1 now runs before the planes-ws347-m re-run.
 QUEUE PLACES (12:00Z): 1 a0-181c (running) / 2 pl-cenf-1 / 3 planes-ws347-m (full re-run) / 4 pl-fcbis-4 / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 reds-29b-taxiclear / 8 reds-29b-taxiclear-master
 a0-181c 12:08Z: side b so far FLIGHTSCRIPT PASS; TAXICLEAR cut by run_gates' own 1800 s timeout (ETIMEDOUT, exit code null) = NO VERDICT (cut), as on earlier boxes before the TAXICLEAR split (reds-29b); ROUTE running. Estimate: side b ~13:00, side m ~14:45-15:15, tight for 15:30; side b's results are pushed as soon as it ends (partials every 10 min).
+QUEUED 12:15Z a0-182b (A0 Assist URGENT, hotfix 182): NEXT after a0-181c. side b 0ad8f007c (a0-cand-182) then side m 36bf18521 (a0-cand-181), FRAMECOST --no-build --jobs=1 --verbose, each alone; summary: GATE b|m, FAIL rows both / b only / m only, the whole FRAMECOST row diff keyed by plane|counter.
+QUEUE PLACES (12:15Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-ws347-m (full re-run) / 5 pl-fcbis-4 / 6 reds-28c-uismoke / 7 reds-28c-uismoke-master / 8 reds-29b-taxiclear / 9 reds-29b-taxiclear-master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | garage-light-slots-3 | a0765c6bf |
-| 2 | pl-cenf-1 |  |
-| 3 | pl-cenf-1 | c1d0e0def |
+| 1 | a0-182b | c1d0e0def |
+| 2 | garage-light-slots-3 | a0765c6bf |
+| 3 | pl-cenf-1 |  |
 | 4 | pl-fcbis-4 |  |
 | 5 | reds-28c-uismoke | 68e5ab5c6 |
 | 6 | reds-28c-uismoke-master | c1d0e0def |
