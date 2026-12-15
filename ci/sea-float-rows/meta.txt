@@ -1,0 +1,8 @@
+job: sea-float-rows
+ref: claude/scratch-seaplanes-14dec
+sha: a7a1c03667bd9f1bc7a228252be654534a1ae33d
+start: 2026-12-15T03:48:28Z
+nproc: 4
+node: v22.23.5
+cmd: mkdir -p ci/sea-float-rows && bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared bash -c 'cd flyDiy && bash tools/_scratch_float_job.sh rows > ../ci/sea-float-rows/run.log 2>&1'
+out: claude/ci-results-sea-float-rows (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
