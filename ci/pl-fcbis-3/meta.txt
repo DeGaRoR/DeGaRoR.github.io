@@ -1,0 +1,8 @@
+job: pl-fcbis-3
+ref: bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5
+sha: bab27dd1d8d56f10aa4ae5a2cdb02b99c43a57d5
+start: 2026-12-15T10:42:45Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pfcbis3.sh
+out: claude/ci-results-pl-fcbis-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
