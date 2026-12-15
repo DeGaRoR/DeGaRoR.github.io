@@ -1,0 +1,2 @@
+TC start 17:38:50: cd flyDiy && node --max-old-space-size=6144 tools/_taxiclear_check.js --shard=0/4 (no timer)
+TC shard 0/4: exit 1, 1951 s | GATE TAXICLEAR: FAIL (2)
