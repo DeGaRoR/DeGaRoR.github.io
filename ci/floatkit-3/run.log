@@ -1,0 +1,72 @@
+################ step1 ################
+start 2026-12-15T16:54:23Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=FLOATKIT,STARTER
+end 2026-12-15T16:54:25Z rc=1
+
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: its own propeller, the pitch seaplane (pitch, D 1.905, seaplane)
+  ok     the old pitch and the old height kept (standard, 0.55 m)
+  ok     the 1450 (no certified propeller listed): its own propeller, still the seaplane pitch
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row after one with: the old propeller back exactly, the pitch seaplane (D 1.905, pitch seaplane)
+  ok     a model change arms the height fit
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     ...and the height (0.55 m)
+  ok     a 1.91 m wooden propeller pitched 'auto': seaplane on the floats, 'auto' off them
+  ok     a 1.91 m wooden propeller pitched 'climb': seaplane on the floats, 'climb' off them
+  ok     a 1.91 m wooden propeller pitched 'standard': seaplane on the floats, 'standard' off them
+  ok     a 1.91 m wooden propeller pitched 'cruise': seaplane on the floats, 'cruise' off them
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+  ok     ...a saved 1450 floatplane with a land pitch too: no row written, no height fit armed
+ROWS
+  ok     Wipline 2350: McCauley 1A200/WFA8243 (82 x 43 in) - Cessna 172 / 172R / 172S on Wipline 2350 (Wipaire STC)
+  ok     Wipline 2100: McCauley 1A200/DFA8243 (82 x 43 in) - Cessna 172I-N / 172P on Wipline 2100 (Wipaire's 172 page)
+  ok     EDO 1320: McCauley 1A90CF / 1B90CM (74 in) - Piper J3C-65S on Edo 60-1320 (FAA TCDS A-691, propeller item 2)
+  ok     their sources are written beside them
+  note   no certified propeller found, the pitch alone: Wipline 1450, Wipline 3000, Wipline 3450, Wipline 3730, Wipline 3900, Wipline 4000, Wipline 6000, Wipline 6100, Wipline 7000, Wipline 8000, Wipline 8750, Wipline 10000, Wipline 13000, EDO 1650, EDO 2000, EDO 2440, EDO 2870, EDO 4580, EDO 7170, EDO 78-28000
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+  ok     a model with no row: the card says the pitch changed, from what, and why
+  ok     ...and the height, from and to
+HEIGHT
+  ok     the clearance is the design check's own (0.3 m)
+  ok     a disc short of it: the keel goes down to it (0.55 -> 1.00)
+  ok     a disc already clear: not moved (never raised)
+  ok     the new aeroplane's fit reads the same clearance
+  FAIL   threw: Error: unresolved: engPreset continental O-200, engFamily=null
+    at designFull (/tmp/claude-0/s/667929134728/scratchpad/fk3/flyDiy/tools/_cage_design.js:3982:29)
+    at Object.designBake (/tmp/claude-0/s/667929134728/scratchpad/fk3/flyDiy/tools/_cage_design.js:4147:33)
+    at Object.bake (/tmp/claude-0/s/667929134728/scratchpad/fk3/flyDiy/tools/_new_plane.js:709:20)
+    at /tmp/claude-0/s/667929134728/scratchpad/fk3/flyDiy/tools/_floatkit_check.js:172:18
+GATE FLOATKIT: FAIL
+(exit code 1)
+
+──────── summary ────────
+STARTER   PASS     1.3 s
+FLOATKIT  FAIL     1.3 s
+total              2.6 s
+
+BATTERY: FAIL — never deliver red.
+
+################ step2_flights_1 ################
+start 2026-12-15T16:54:25Z
+cmd: cd flyDiy && node tools/_scratch_float_switch.js --only=cub-chooser,cub-tile-kit,client_cub_floats --tmax=90
+
+core tools  from SEA  to mk_sea  tmax 90
+

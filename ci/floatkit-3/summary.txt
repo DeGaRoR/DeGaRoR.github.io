@@ -1,0 +1,17 @@
+job floatkit-3 @ d2c5a85fba18373edcd690ccc1a7c9dce3915c9d — PARTIAL: step 1 done, step 2 running
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== step1 ====
+STARTER        PASS
+FLOATKIT       FAIL   ((exit code 1))
+
+counts: PASS 1, FAIL 1, NO VERDICT 0, SKIP 0, total 2
+
+---- FLOATKIT (FAIL): every line with FAIL, word for word ----
+  FAIL   threw: Error: unresolved: engPreset continental O-200, engFamily=null
+GATE FLOATKIT: FAIL
+
+==== step2_flights_1 ====
+(still running)
+
+Step 1: STARTER PASS; FLOATKIT FAIL with a thrown error (row word for word above). Step 2 (flights_1) running.
