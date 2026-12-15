@@ -9,7 +9,7 @@
 // CHILD `trips`, TWICE - the default Cub (a first boot) and the metal Cessna (builds/cessna172r_2026-11-08.json in the
 // working slot: a saved build, the player's usual case), the loading untouched:
 //   boot -> roll out -> back to the shed -> change the build (a slider of the editor) -> roll out -> back -> roll out
-//   with no change. For every trip: which steps RAN and which were SKIPPED (the page's own log, window.FLYDIY_TRIPS,
+//   with no change -> back -> roll out at a CHOSEN STRIP (w6: only its flight is held, not its costs). For every trip: which steps RAN and which were SKIPPED (the page's own log, window.FLYDIY_TRIPS,
 //   each step with its key), and what the trip cost (program links, GL calls, draws, buffer / texture bytes, the
 //   world's terrainH), in all and step by step (the steps' rows, FRAMECOST's marks). THE VERDICT:
 //   - the boot ran the world's steps (world .. frames) and the aeroplane's programs in the world's light ('craft');
@@ -149,6 +149,7 @@ function whyLinked(W, p) {
   out.push('its key whole: ' + key.slice(0, 1200));
   return out.map(l => '\n          ' + l).join('');
 }
+const CHOSEN = 'w6';
 function watchLinks(W) {
   linkLedger(W);
   const R = W.FLYDIY_RENDERER, PA = R.info.programs, push0 = PA.push, made = [];
@@ -272,7 +273,19 @@ async function childTrips() {
   // G820 (C1c): the physics worker's word on the three flights (null: the page flew inline - ?simw=0 or no worker)
   const SWs = W.FLYDIY_SIMW && !W.FLYDIY_SIMW.dead() ? W.FLYDIY_SIMW.state() : null;
   out.simw = SWs ? { flights: SWs.flights, inline: SWs.inline, reason: SWs.reason, phase: SWs.phase, placeOk: SWs.placeOk, wvBad: SWs.wvBad, strays: SWs.strays,
-                     errors: SWs.errors, prewarmed: SWs.prewarmed, worldMs: SWs.worldMs, readyWaitFrames: SWs.readyWaitFrames } : null;
+                     errors: SWs.errors, prewarmed: SWs.prewarmed, worldMs: SWs.worldMs, readyWaitFrames: SWs.readyWaitFrames, said: out.simwBy.length } : null;
+  // A START AT A CHOSEN STRIP (A0, 15 Dec: hotfix 181 seated the page's aeroplane across the slope and not the worker's, so a flight
+  // started away from the base ran on the page's thread, and the three trips above, all from HOME, saw nothing). At w6, the Old
+  // Community Runway, the two stood 1.57 m apart. Chosen as the start chooser does (the roll-out's spawn). Its own costs are not held
+  if (out.simw && W.FLYDIY_ROUTE) {
+    out.trips.push(await trip(ctx, 'rollin', back));
+    const id = CHOSEN, was = W.FLYDIY_SIMW.state().flights, got = W.FLYDIY_ROUTE.spawn(id);
+    const t = await trip(ctx, 'rollout', bGo); await P.frames(60); said('roll-out 4 from ' + id);
+    const w = W.FLYDIY_SIMW.state(), A = (W.FLIGHT_PROBE.world().aerodromes || []).find(a => a.id === id), c = W.FLIGHT_PROBE.sim().cgPos();
+    out.chosen = { id, spawn: got, from: W.FLYDIY_ROUTE.get().from, done: t.ok, off: A ? +Math.hypot(c[0] - A.spawn[0], c[2] - A.spawn[1]).toFixed(0) : null,
+      flights: w.flights - was, inline: w.inline - out.simw.inline, phase: w.phase, placeOk: w.placeOk, wvBad: w.wvBad, strays: w.strays, errors: w.errors, by: out.simwBy.slice(out.simw.said) };
+    W.FLYDIY_ROUTE.spawn(null);
+  }
   out.fl2 = !!(W.FLYDIY_FL2 && W.FLYDIY_FL2.on);   // G3649: the flight layout (the default) - its loading screen has no setup panel
   out.hview = !!(W.FLYDIY_HVIEW && W.FLYDIY_HVIEW.stats && W.FLYDIY_HVIEW.stats());   // G3630: the hangar view made (ALLOW.terrainH2)
   if (WHO) process.stderr.write('GARAGE_SPEC.update calls:\n' + WHO.map(x => '  ' + x).join('\n') + '\n');
@@ -465,8 +478,10 @@ async function main() {
       ok(R.flight && R.flight.worldUpdate > 0, 'the counters can see: in flight the world ticks', R.flight && ('worldUpdate ' + R.flight.worldUpdate + ', world updateMatrixWorld ' + R.flight.worldUmw + ' over ' + R.flight.frames + ' frames'));
       ok(!R.errors.length, 'trips: no script, timer or frame of the page threw', R.errors.join(' | ') || undefined);
       if (R.simw) ok(R.simw.inline === 0 && R.simw.phase === 'live' && R.simw.placeOk === true && !R.simw.wvBad && !R.simw.strays && !(R.simw.errors || []).length,
-        'the physics worker (the default candidate) flew every flight: placed, live, the world version held', JSON.stringify(R.simw) + ' - ' + (R.simwBy || []).join('; '));
+        'the physics worker (the default candidate) flew every flight: placed, live, the world version held', JSON.stringify(R.simw) + ' - ' + (R.simwBy || []).slice(0, R.simw.said).join('; '));
       else console.log('  (the flights flew inline: ?simw=0, or no worker for the page)');
+      if (R.simw) { const c = R.chosen || {}; ok(c.done && c.spawn === CHOSEN && c.from === CHOSEN && c.off !== null && c.off < 400 && c.flights > 0 && c.inline === 0 && c.phase === 'live' && c.placeOk === true &&
+        !c.wvBad && !c.strays && !(c.errors || []).length, 'a flight started at a chosen strip (' + CHOSEN + ') stands there, and the physics worker flies it', JSON.stringify(c)); }
     }
   }
   if (S) {
