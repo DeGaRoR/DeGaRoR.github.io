@@ -96,6 +96,9 @@ out.census = [];
 if (!census.length) console.log('\n## THE CENSUS: none in this log (it came with hotfix 164, 12 Dec; ?reccensus=0 turns it off)');
 else {
   console.log('\n## THE CENSUS: ' + census.length + ' frames counted (one every 10 s). Per group: the median over its census frames');
+  // CENSUS-FIELD (A0 15 Dec): before the field's own label (cover_ring censusOwner), the grass field's and the lawn's tufts - tree-library
+  // models - were counted in 'forest / tree library / leaves and bark': such a log's forest row is trees AND grass, never trees alone
+  if (!census.some(c => (c.main || []).some(r => /^cover \/ (grass field|lawn) \//.test(r[1])))) console.log('  NOTE: no \'cover / grass field\' or \'cover / lawn\' row in this log: if it predates CENSUS-FIELD (15 Dec), its \'forest / tree library / leaves and bark\' row holds the grass field\'s tufts too (trees AND grass)');
   const byG = new Map(); for (const e of census) { const g = groupAtT(e[0]); if (!g) continue; (byG.get(g) || byG.set(g, []).get(g)).push(e[3]); }
   for (const [g, L] of byG) {
     if (L.length < 2) continue;

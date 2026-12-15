@@ -909,7 +909,7 @@
                 if (group) n = Math.min(n, group.count); if (g.drawRange) n = Math.min(n, g.drawRange.count);
                 const inst = object.isInstancedMesh ? object.count : (g.isInstancedBufferGeometry ? (isFinite(g.instanceCount) ? g.instanceCount : 1) : 1);
                 const tr = object.isMesh || object.isSkinnedMesh ? n / 3 * inst : 0;
-                const ow = (OWN && material && OWN(material)[0]) || nameOf(object);
+                const ow = (object.userData && object.userData.censusOwner) || (OWN && material && OWN(material)[0]) || nameOf(object);   // CENSUS-FIELD: a mesh's own label first (cover_ring's grass field / lawn)
                 if (inSh) { const r = cen.sh.get(ow) || [0, 0]; r[0]++; r[1] += tr; cen.sh.set(ow, r); cen.sd++; cen.st += tr; }
                 else {
                   const rt = renderer.getRenderTarget ? renderer.getRenderTarget() : null;
