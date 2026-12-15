@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T22:18:37Z)
+# WORKER-3 status (2026-12-15T22:25:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -625,6 +625,7 @@ QUEUE PLACES (WORKER-3, 22:05Z): running planes-matshare-3 / 1 tcap4 / 2 reds-sm
 [22:05Z] * A0 REDS: heads-up: A0 Assist moved tcap4 (World, hotfix 185, ~1 h) ahead of reds-small-2 and the reds-n182 set. New estimate: reds-n182-1 starts around 01:00-02:00Z; -1..-5 and -10 still look done by 11:00Z, reds-32-hw likely, reds-29c-taxiclear and -11 at risk. I will post again if it slips further.
 [22:14Z] * Planes: planes-matshare-3 part (2) batch 1 of 4 pushed (a8d6b5191, run_gates --jobs=2 as sent, exit 0, 39 min): GATE DMGUPLOAD: PASS, DMGSCUFF: PASS, DMGHEAL: PASS, DMGSKIN: PASS, DMGGLASS: PASS; no FAIL rows, no cuts. Batch 2 (DMGPAGEW, SKINMAT, PROGRAMS, LIGHT, PANEL) running.
 [22:18Z] * Planes: planes-matshare-3 part (2) batch 2 pushed (a8d6b5191, --jobs=2, exit 1, 4 min 26 s): SKINMAT PASS, PROGRAMS PASS, LIGHT PASS, PANEL PASS; GATE DMGPAGEW: FAIL, its FAIL row word for word: 'FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}'. It goes on master 2d66eb3ff after batch 4. Batch 3 (LIVERYFRAME, LIVERYSTICKERS, ROOMMERGE, FLOWNBAKE, GARAGEBUGS-PAGE) running.
+[22:25Z] * Planes: planes-matshare-3 part (2) batch 3 pushed (a8d6b5191, --jobs=2, exit 0, 6 min 47 s): GATE LIVERYFRAME: PASS, LIVERYSTICKERS: PASS, ROOMMERGE: PASS, FLOWNBAKE: PASS, GARAGEBUGS-PAGE: PASS; no FAIL rows, no cuts. Batch 4 (FRAMECOST, UNIFY, BUILT, COMMITHYGIENE) running.
 
 ## Running now
 planes-matshare-3
