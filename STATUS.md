@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 18:44Z
+# WORKER-2 status, 2026-12-15 18:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -242,6 +242,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - With shards 0,1 from a0-183d: all 4 shards have a verdict; the 8 FAIL rows are 9, 8, 85, 54, 53, 21, 107, 104 = exactly master's 8 rows. No row on a Boat lab card (list:114-122), no row on any other aeroplane beyond master's.
 - CORRECTION: my STATUS notes stamped 18:35Z, 18:45Z (standing order), 18:52Z, 19:00Z and 19:08Z carried guessed times, too late by about 15-30 min; they were written between about 18:20Z and 18:44Z. The order of events in them is right.
 - a0-184f starts now.
+## 18:55Z A0 Integration full order (no change needed: the queue already stands this way)
+- a0- jobs > planes-sheets-1 > reds-n182-6..9 > pl- jobs (pl-fcbis-5) > deform-ws189-browser, deform-ws189-browser-master > gaugecull (none queued: gaugecull-m1 went to WORKER-5) > the rest (tcap3). One heavy job at a time.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
