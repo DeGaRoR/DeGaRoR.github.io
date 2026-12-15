@@ -214,3 +214,8 @@ wall            1970.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 CMD1 exit 1
+=== CMD exit=1 2026-12-15T14:41:32Z
+=== CMD 2026-12-15T14:41:32Z: W=$PWD; mkdir -p ci/a0-181m; echo "CMD2 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=ROUNDTRIP --jobs=1"; (cd flyDiy && node tools/run_gates.js --no-build --only=ROUNDTRIP --jobs=1) 2>&1 | tee ci/a0-181m/m_cmd2.log; e=${PIPESTATUS[0]}; echo "CMD2 exit $e"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-181m >/dev/null 2>&1; exit $e
+CMD2 5f9489b81: cd flyDiy && node tools/run_gates.js --no-build --only=ROUNDTRIP --jobs=1
+=== STOPPED 2026-12-15T14:59:08Z by A0 Assist: ROUNDTRIP is covered by an existing cloud run on the same master; no verdict here
+CMD2 exit 137
