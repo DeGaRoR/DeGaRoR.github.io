@@ -11,3 +11,4 @@ GATE BUILT: PASS
 ##### part 2 exit 1 (07:33:02)
 GATE FRAMECOST
 GATE FRAMECOST: FAIL (18)
+##### PART 3 (master c1d0e0def): node flyDiy/tools/run_gates.js --jobs=1 --only=FRAMECOST (07:33:21)
