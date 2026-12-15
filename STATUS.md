@@ -1,6 +1,6 @@
-2026-12-15T18:13:24Z
-RUNNING: planes-arch2 since 18:10Z (archaeopteryx running; ls4 done) + light beside it: pilot-t42f-td shard 0 (no timer)
-QUEUE PLACES: HEAVY: 1 planes-arch2 (running) / 2 engunits-e0-2 / 3 draw-who-1 re-run / 4 progsort-p1 / 5 floatkit-2 / 6 gaugecull-b6 / 7 gaugecull-b5 batch 2 / 8 gaugecull-m5 / 9 cabinfar-5 (ref fd76874b0) / 10 cabindraws-5 part 3 (rig 418c75efc) / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running)
+2026-12-15T18:15:12Z
+RUNNING: planes-arch2 (archaeopteryx running; ls4 done) + light: pilot-t42f-td shard 0
+QUEUE PLACES: HEAVY: 1 planes-arch2 card archaeopteryx (running) / 2 fwrow7 (ALONE: 6 runs M,B,M,B,M,B; pilot-t42f-td paused with SIGSTOP meanwhile; holds hotfix 184) / 3 planes-arch2 motorglider + caravan / 4 engunits-e0-2 / 5 draw-who-1 re-run / 6 progsort-p1 / 7 floatkit-2 / 8 gaugecull-b6 / 9 gaugecull-b5 batch 2 / 10 gaugecull-m5 / 11 cabinfar-5 (ref fd76874b0) / 12 cabindraws-5 part 3 (rig 418c75efc) / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running; paused during fwrow7)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
