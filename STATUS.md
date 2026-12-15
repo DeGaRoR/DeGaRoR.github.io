@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-14T23:45:22Z
+# WORKER-1 status, 2026-12-15T00:02:07Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- mownk1 since (laneZ
+- deform-bfin-card since 00:01:18Z
+- last progress: [run_gates] 3/18 jobs done · running TOW/2 320 s, ULTRALIGHT 2 s
+- gate lines so far: 39
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -16,7 +18,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-bfin-card  ref=b5f499ef89dea9eb63582e15784bd7cc3328d211
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - pl-vram-b1  ref=ec5576f8030121bf9380c8a7615bdcae80727fde
 - pl-vram-m1  ref=9b0a1e2f185d27ac77d26d8bd70e40a01423d110
@@ -189,5 +190,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 22:49Z: livery-stroke-stills (Build livery stroke shapes + finish LIVERY-10; 03a0006c7, build.js then plane_shot.js on the 8 committed builds, s,q,t, gamer, --secs 3000, as given; Playwright Chromium already here, nothing installed) RECEIVED and QUEUED in arrival order, last (after sea-sweep-1, which is long: 36 planes). Every PNG of out/ and log.txt (PLANE_SHOT and FAIL lines) go to claude/ci-results-livery-stroke-stills.
 - 14 Dec 23:13Z: a0-180 (A0 Assist) DONE, claude/ci-results-a0-180 770243e88, each run alone. b 38d1e94ce | m 06a71cedc: GFX ROADLOD PAVEMENT PREMISES WORLDRENDER BUILD BUILT COMMITHYGIENE PASS | PASS; STRIPWORKER PAVEXACT STRIPINC (each alone) PASS | PASS; MICRO FAIL | FAIL (Jolene as shipped bumpy at the user marks, the same row); TERRAINMATCH FAIL | FAIL, the same rows on both (overrun 50.6 m inside the patch, gamer and potato HOME stand/taxi patch+pavement+tier over d1a754b94, nv_strip/w16/w17/w18 drawn-terrainH p95 over). No b-only or m-only FAIL row; no one-side red; WORLDRENDER PASS on both, so no re-run. FRAMECOST alone FAIL (18) on both, the same rows and values (cub taxi 21913010 -> 22234930, cessna 22040785 -> 22360094); b against m only the wall times. Then deform-bfin-card resumed at call 2 (23:13Z) and mownk1 started beside it.
 - 14 Dec 23:35Z: mownk1 (World rocks & ground) DONE, claude/ci-results-mownk1 b226868cc, all 5 steps exit 0, fcpatch ok. taxi tris.main / taxi coverRing grass1: g_025 19153022 / 1086844; g_010 18519510 / 453332; c_025 14676778 / 166100; c_010 14581342 / 70664; g_100 22360094 / 4293916. CONTROL EQUAL: g_100 = covertris1 m_gamer on every field (health.gfx, both views tris.main and draws.main, every coverRing key). draws.main barely moves (taxi 1138 gamer, 1147-1148 current).
+- 00:01Z 15 Dec: CONTAINER RESTART 2 (about 00:00Z). deform-bfin-card: calls 1-3 were done and pushed; call 4 was cut about 10 min in (3/18 jobs) and is marked PREEMPTED in run.log; it re-runs whole now (JOBSTART 00:01:18). Queue order unchanged: deform-bfin-master, pl-vram-b1, pl-vram-m1, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, planes-ws332-r1-b/-m, garage-shed-glass, sea-sweep-1, livery-stroke-stills.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
