@@ -1,0 +1,33 @@
+===== CMD 1/1 2026-12-15T18:57:53Z: cd flyDiy && node --max-old-space-size=6144 tools/_openorder_check.js --rows 12,114,41,118,23,121,1,119,2,117
+GATE OPENORDER: 10 rows
+  the page up, 186 s
+     12 DC-3-alike after the page's own: 45 s, 0 errors, 12 layers drawn
+    114 Boat lab: Aft blade pusher after DC-3-alike: 49 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after Boat lab: Aft blade pusher: 102 s, 0 errors, 16 layers drawn
+    118 Boat lab: Tandem pylon push-pull after Super Petrel LS: 51 s, 0 errors, 12 layers drawn
+     23 B-ITES after Boat lab: Tandem pylon push-pull: 34 s, 0 errors, 12 layers drawn
+    121 Boat lab: Four bare engines after B-ITES: 47 s, 1 errors, 11 layers drawn
+      1 Piper Cub after Boat lab: Four bare engines: 26 s, 0 errors, 12 layers drawn
+    119 Boat lab: Rod boat after Piper Cub: 52 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Boat lab: Rod boat: 39 s, 0 errors, 12 layers drawn
+    117 Boat lab: Twin on the hull after Jodel D112: 58 s, 0 errors, 11 layers drawn
+  PASS 117 Boat lab: Twin on the hull: the same after Jodel D112 and after Boat lab: Twin on the hull
+  PASS 2 Jodel D112: the same after Boat lab: Rod boat and after Boat lab: Twin on the hull
+  PASS 119 Boat lab: Rod boat: the same after Piper Cub and after Jodel D112
+  PASS 1 Piper Cub: the same after Boat lab: Four bare engines and after Boat lab: Rod boat
+  FAIL 121 Boat lab: Four bare engines: the same after B-ITES and after Piper Cub - spec 4, errors 1, notes 0, drawn 2 differ
+         errors.0: "prop: through the wing (1 of 288 points)" | absent
+         drawn.eng.lo.1: 0.2367 | 0.3087
+         drawn.eng.hi.1: 2.3655 | 2.4375
+         spec.engines.0.y: 1.99725440232524 | 2.06925440232524
+         spec.engines.1.y: 1.99725440232524 | 2.06925440232524
+         spec.engines.2.y: 2.0660740804340425 | 2.1380740804340426
+         spec.engines.3.y: 2.0660740804340425 | 2.1380740804340426
+  PASS 23 B-ITES: the same after Boat lab: Tandem pylon push-pull and after Boat lab: Four bare engines
+  PASS 118 Boat lab: Tandem pylon push-pull: the same after Super Petrel LS and after B-ITES
+  PASS 41 Super Petrel LS: the same after Boat lab: Aft blade pusher and after Boat lab: Tandem pylon push-pull
+  PASS 114 Boat lab: Aft blade pusher: the same after DC-3-alike and after Super Petrel LS
+  PASS 12 DC-3-alike: the same after the page's own and after Boat lab: Aft blade pusher
+  1189 s
+GATE OPENORDER: FAIL (1)
+===== EXIT 1 2026-12-15T19:17:42Z

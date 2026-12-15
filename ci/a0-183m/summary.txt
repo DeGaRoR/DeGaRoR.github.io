@@ -1,0 +1,24 @@
+
+
+GATE lines:
+  GATE OPENORDER: 10 rows
+  GATE OPENORDER: FAIL (1)
+every PASS and FAIL row, in full (tag: OFFICIAL = 12, 41, 23, 1, 2, these count; BOAT LAB = 114-122, listed only):
+  [BOAT LAB list:117] PASS 117 Boat lab: Twin on the hull: the same after Jodel D112 and after Boat lab: Twin on the hull
+  [OFFICIAL list:2] PASS 2 Jodel D112: the same after Boat lab: Rod boat and after Boat lab: Twin on the hull
+  [BOAT LAB list:119] PASS 119 Boat lab: Rod boat: the same after Piper Cub and after Jodel D112
+  [OFFICIAL list:1] PASS 1 Piper Cub: the same after Boat lab: Four bare engines and after Boat lab: Rod boat
+  [BOAT LAB list:121] FAIL 121 Boat lab: Four bare engines: the same after B-ITES and after Piper Cub - spec 4, errors 1, notes 0, drawn 2 differ
+                 errors.0: "prop: through the wing (1 of 288 points)" | absent
+                 drawn.eng.lo.1: 0.2367 | 0.3087
+                 drawn.eng.hi.1: 2.3655 | 2.4375
+                 spec.engines.0.y: 1.99725440232524 | 2.06925440232524
+                 spec.engines.1.y: 1.99725440232524 | 2.06925440232524
+                 spec.engines.2.y: 2.0660740804340425 | 2.1380740804340426
+                 spec.engines.3.y: 2.0660740804340425 | 2.1380740804340426
+  [OFFICIAL list:23] PASS 23 B-ITES: the same after Boat lab: Tandem pylon push-pull and after Boat lab: Four bare engines
+  [BOAT LAB list:118] PASS 118 Boat lab: Tandem pylon push-pull: the same after Super Petrel LS and after B-ITES
+  [OFFICIAL list:41] PASS 41 Super Petrel LS: the same after Boat lab: Aft blade pusher and after Boat lab: Tandem pylon push-pull
+  [BOAT LAB list:114] PASS 114 Boat lab: Aft blade pusher: the same after DC-3-alike and after Super Petrel LS
+  [OFFICIAL list:12] PASS 12 DC-3-alike: the same after the page's own and after Boat lab: Aft blade pusher
+official planes red here: 

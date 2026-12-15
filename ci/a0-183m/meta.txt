@@ -1,0 +1,11 @@
+job: a0-183m
+ref: a7ac8b81e5d4b1e3bed29c4b3e916fd9368bca8f
+sha: a7ac8b81e5d4b1e3bed29c4b3e916fd9368bca8f
+start: 2026-12-15T18:57:53Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node --max-old-space-size=6144 tools/_openorder_check.js --rows 12,114,41,118,23,121,1,119,2,117
+note: A0 Assist: Boat lab cards opened before / after official planes (the normal list never does). Ref already built, no build, no time limit, alone. Counts: rows of 12, 41, 23, 1, 2. A red on 114-121 holds nothing but is listed. Step 2 (master 2d66eb3ff, --rows 12,41,23,1,2) only if one of the five is red; it lands in ci/a0-183m-m/.
+end: 2026-12-15T19:17:42Z
