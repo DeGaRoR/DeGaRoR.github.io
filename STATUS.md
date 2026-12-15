@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:38:25Z)
+# WORKER-3 status (2026-12-15T16:46:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -521,6 +521,8 @@ QUEUE PLACES (WORKER-3, 16:36Z): running pl-aaauto-1 / 1 reds-small-2 / 2 pavemi
 QUEUE PLACES (WORKER-3, 16:37Z): running pl-aaauto-1 / 1 reds-small-2 / 2 garage-engn-2 / 3 pavemin1 / 4 reds-29c-taxiclear / 5 reds-recount-180-1 / 6 reds-recount-180-2 / 7 reds-recount-180-3 / 8 reds-recount-180-4
 [16:38Z] * Garage: garage-linkframe-5 is queued before reds-small-2 and garage-engn-2: 5505a8a54, build.js first (not committed or pushed). The three runs go from the repo root one after the other, each allowed 60 min, all three even if one is red. It is pushed once, when all three have ended: the three logs whole plus summary.txt with the exit codes and the LINKFRAME GATE line. That follows A0's order (garage-linkprobe's slot). pl-aaauto-1 was already running and runs to its end.
 QUEUE PLACES (WORKER-3, 16:38Z): running pl-aaauto-1 / 1 garage-linkframe-5 / 2 reds-small-2 / 3 garage-engn-2 / 4 pavemin1 / 5 reds-29c-taxiclear / 6 reds-recount-180-1 / 7 reds-recount-180-2 / 8 reds-recount-180-3 / 9 reds-recount-180-4
+[16:46Z] * A0 Assist: a0-183a is queued next, right after Perf Lead's pl-aaauto-1 (running since 16:34Z, on side b now, then side m). It runs on d708c22b8 with build.js first (not committed or pushed). Steps 1-5 run exactly as given, each pushed. Step 6 runs each gate red in 1-5 (not OPENORDER) alone on c1d0e0def at its step's --jobs; BOATLAB and PROPCLEAR are not ids there, so they show as ENV if red. The summary has the GATE table branch|master, every FAIL row in full, rows by name, and every cut or missing verdict named. I have not started step 1 beside pl-aaauto-1: my standing rule is that side-runs start only on A0 Integration's word.
+QUEUE PLACES (WORKER-3, 16:46Z): running pl-aaauto-1 / 1 a0-183a / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin1 / 6 reds-29c-taxiclear / 7 reds-recount-180-1 / 8 reds-recount-180-2 / 9 reds-recount-180-3 / 10 reds-recount-180-4
 
 ## Running now
 pl-aaauto-1
@@ -540,16 +542,17 @@ pl-aaauto-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-21. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-22. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-23. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. a0-183a - d708c22b8478f69b63c5814c6186fb6bd1d2c9c4 (d708c22b8), build
+16. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
+20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+21. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+22. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+23. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+24. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
