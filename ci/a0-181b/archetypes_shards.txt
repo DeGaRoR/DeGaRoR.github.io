@@ -4,9 +4,15 @@ GATE ARCHETYPES: PASS
 --- shard 1/4 (1538.1 s) ---
 GATE ARCHETYPES: PASS
 --- shard 2/4 (1785.4 s) ---
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 GATE ARCHETYPES: FAIL (3)
 (exit code 1)
 --- shard 3/4 (1679.3 s) ---
+  FAIL   LS4-alike: the circuit completes — capsized
 GATE ARCHETYPES: FAIL (1)
 (exit code 1)
+ARCHETYPES FAIL  1785.4 s  [4 shards]
+BATTERY: FAIL — never deliver red.
 ARCHETYPES FAIL  1785.4 s  [4 shards]
