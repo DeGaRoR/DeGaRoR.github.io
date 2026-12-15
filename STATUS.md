@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T23:24:34Z
+# WORKER-1 status, 2026-12-15T23:34:09Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,7 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- garage-lightcount-1  ref=e4cad38546e06a17b680a2726de0bd1c93160d36 build
+- garage-lightcount-2  ref=a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e build
 - gtrio3  ref=58b8f0dc2dfbfebf037996f6205dfd6e150d7d7e build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
@@ -298,6 +298,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:12Z 15 Dec: garage-light-slots-8 step 1 GATE LINKFRAME: PASS (exit 0, 1569 s, alone; row 9b CONTROL now ok), pushed as a partial on claude/ci-results-garage-light-slots-8 with linkframe.log. Step 2 (PROGRAMS, FRAMECOST, COMMITHYGIENE) running since 23:07:56.
 - 23:14Z 15 Dec: garage-light-slots-8 DONE, claude/ci-results-garage-light-slots-8 7fc1beef9 (74b40f73e, built). LINKFRAME PASS (1569 s, alone). Step 2: PROGRAMS PASS, COMMITHYGIENE PASS, FRAMECOST FAIL (7): cub boot/garage firstFrame frustumTests 4557 -> 4654; cub landing bytes.bufferData 83912 -> 203808; cub landing frustumTests 13681 -> 14346; cessna firstFrame frustumTests 5363 -> 5489; cessna landing bytes.bufferData 0 -> 203808; cessna landing frustumTests 16089 -> 16851; cessna restore updateMatrixWorld 944 -> 962. Logs: linkframe.log, gates.log, gates/<GATE>.log. Next: garage-light-slots-9 started 23:13:46.
 - 23:20Z 15 Dec: RECEIVED garage-lightcount-1 (Garage; a count A0 asked for, for tonight's perf fixes): e4cad3854 (claude/wip/lightcount-probe), build first (not committed), then 3 runs of _lightcount_probe.js at 8192 MB, one after the other, each log pushed as it ends (new; --query=linkguard=0&lightslots=0; --town); a crash is pushed and the next run goes on. QUEUED right behind garage-light-slots-9, ahead of gtrio3, as Garage asks; an a0- job still goes first. If A0 Integration wants gtrio3 or pilot-t42f-b2 ahead of it, say so and I move it.
+- 23:30Z 15 Dec: Garage: garage-lightcount-1 DROPPED unrun; REPLACED in its place (right behind garage-light-slots-9, ahead of gtrio3) by garage-lightcount-2: a1cb5c1ce (claude/wip/lightcount-probe-2), build first (not committed), then 4 runs of _lightcount_probe.js at 8192 MB, one after the other, NO time limit (not cut at 30 min): lc_new.log; --query=linkguard=0&lightslots=0 -> lc_old.log; --query=lampsfixed=1 -> lc_lamps8.log; --town -> lc_town.log. Each log pushed as its run ends; a crash is pushed and the next goes on. Garage guesses 45 to 75 min a run, so about 3 to 5 h in all, ahead of gtrio3 and pilot-t42f-b2: A0 Integration, say if you want those first.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
