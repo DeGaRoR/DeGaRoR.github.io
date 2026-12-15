@@ -164,18 +164,25 @@ function loadPanel() {
     ok(HF.clear() === CORE.GEN_AIDS.propWater, "the clearance is the design check's own (" + HF.clear() + ' m)');
     ok(HF.fit(0.55, 0, 0.3, [{ hubY: 0.5, R: 0.9 }]) === 1.0, 'a disc short of it: the keel goes down to it (0.55 -> 1.00)');
     ok(HF.fit(1.2, 0, 0.3, [{ hubY: 0.5, R: 0.9 }]) === null && HF.fit(0.55, 0, 0.3, [{ hubY: 2, R: 0.9 }]) === null, 'a disc already clear: not moved (never raised)');
-    const NP = require(path.join(T, '_new_plane.js')), D = require(path.join(T, '_cage_design.js'));
+    const NP = require(path.join(T, '_new_plane.js'));
+    // the chooser's two bakes, in a process of their own: the bake reads every drawing layer's rows (the engines' list), this
+    // gate's panel holds the float layer's alone, and a layer loads once per process
+    const child = require('child_process').spawnSync(process.execPath, ['-e', `
+      const D = require('./_bake_joined.js').loadPanel().D, NP = require('./_new_plane.js');
+      const cub = NP.fromArchetype(D.ARCHETYPES.find(a => a.key === 'cub'));
+      const fl = NP.bake(NP.complete(Object.assign(NP.complete(cub).choices, { gear: 'floats' })).choices), land = NP.bake(NP.complete(cub).choices);
+      process.stdout.write('@@' + JSON.stringify({ b: { spec: fl.spec }, land: { spec: land.spec } }) + '@@');`], { cwd: T, encoding: 'utf8', maxBuffer: 1 << 26 });
+    const said = /@@([\s\S]*)@@/.exec(child.stdout || '');
+    if (!said) throw new Error("the chooser's bake said nothing: " + String(child.stderr || child.error || '').slice(0, 600));
+    const { b, land } = JSON.parse(said[1]);
     ok(NP.FIT.propWater === CORE.GEN_AIDS.propWater, "the new aeroplane's fit reads the same clearance");
     const waterOf = s => { const d = CORE.buildGen(CORE.genMigrateSpec(clone(s))), A = CORE.genDesignAids(d, null, {}); return { w: Math.min(...A.prop.map(p => p.water)), d, A }; };
     // the chooser's Cub on floats, as new_plane.js generate() bears it: the bake, the birth load, the stance fit
-    const cub = NP.fromArchetype(D.ARCHETYPES.find(a => a.key === 'cub'));
-    const b = NP.bake(NP.complete(Object.assign(NP.complete(cub).choices, { gear: 'floats' })).choices);
     let s = LB.gameSpecFull({ v: b.spec.v, birth: 1, spec: b.spec }).spec; const w0 = waterOf(s).w;
     for (let p = 0; p < NP.FIT_PASSES; p++) { const f = NP.stanceFit(s, null); if (!f) break; s = clone(s); s.cage = Object.assign({}, s.cage, f); s = LB.gameSpecFull({ v: s.v, spec: s }).spec; }
     const w1 = waterOf(s).w;
     ok(s.gear.type === 'floats' && w0 < 0 && w1 >= CORE.GEN_AIDS.propWater - 0.02, "the chooser's Cub on floats: its disc " + w0.toFixed(2) + ' m over the water as baked, ' + w1.toFixed(2) + ' m as born (keel ' + s.cage.fltDrop + ' m)');
     ok(s.prop.pitch === 'seaplane' && +s.cage.fltKit === 2 && +s.cage.fltKitPrevPitch >= 0, '...with the seaplane pitch, its land pitch kept (' + s.prop.pitch + ')');
-    const land = NP.bake(NP.complete(cub).choices);
     ok(!land.spec.cage.fltKit && (land.spec.prop || {}).pitch !== 'seaplane', '...and the Cub on wheels is born without them');
     // the editor's own formula against the design check, on the same aeroplane (the frames: the cage's, the model's)
     const probe = path.join(require('os').tmpdir(), 'floatkit_probe_' + process.pid + '.js');
