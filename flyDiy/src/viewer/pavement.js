@@ -903,6 +903,7 @@ varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavT; v
 precision highp sampler2DArray;
 uniform highp sampler2DArray uPavA, uPavN;
 uniform float uPavOn, uPavDbg, uPavWet;
+uniform vec2 uPavCut;
 uniform vec4 uMicro, uMicro2, uMicro3, uLookS, uLookG, uSnow;
 uniform vec4 uLayer, uLayer2, uTile, uTile2, uHex, uMacro, uLane, uLane2, uCrack, uPatch, uMoss, uStain, uWet, uMark, uPaint0, uPaint1, uRubber, uRubber2, uRut, uRut2, uRoad, uEdge, uEdge2, uDist, uSpec, uClass, uSoft, uSoft2;
 uniform vec4 uGrade[8], uTint[8];
@@ -1295,6 +1296,28 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // dEb is the edge the torn side, the grass trail's side and the snow wash read). uLayer2.w 0: dEb is dE, as before
     float dEb = dE;
     if (uLayer2.w > 0.0 && !road && !paved) dEb = min(dE, pvRutLaw(halfW).z + uLayer2.w - 1.0 - abs(v));
+    // PAVE-EXIT (A0 15 Dec; Perf Lead: the pavement's pixels are 12 of 30 ms at w15): TWO LIVE SWITCHES, both off until measured
+    // (PAVEMENT.cuts({ exit, lean }), ?pavexit=1 ?pavlean=1), both with NO change of the picture by construction.
+    // uPavCut.y LEAN: work whose result is thrown away is not done - each place below says why its answer is known.
+    // uPavCut.x EXIT: a grass strip draws only its worn trail (the end of this chain); the rest of its width - three pixels in four on a
+    // 42 m strip - left at alpha 0 after the whole chain, the lighting and the blend. Here the trail's own rule is BOUNDED from what is
+    // cheap: rut 1 (its most), the lanes' density at its highest for this |v| (+-0.2 m of ragged edge, x 1.15 of grain), the run-
+    // together lanes at their most, the noises that are left out at the end of their range that draws MOST. If even so soil and track are
+    // 0, the alpha is 0 and the pixel is dropped. The strip writes no depth, so nothing behind it is uncovered
+    bool gLean = uPavCut.y > 0.5, out0 = false;
+    if (uPavCut.x > 0.5 && uPavDbg < 0.5 && grassy && !road && uMacro.w >= 1.0 && uRoad.x > 0.5) {
+      vec3 RL0 = pvRutLaw(halfW); float a0 = abs(v), mg0 = exp(-v * v / 3.2);
+      if (a0 * RL0.x - RL0.y - (PV_FLEET_MEAN + uLookG.x) - 1.15 - 0.8 * mg0 > uLookG.y + 0.001) {   // the drawn tundra ends before here
+        float sg0 = 0.35 + 0.05 * halfW, la = max((a0 - 0.2) * RL0.x - PV_FLEET_MEAN - RL0.y, 0.0) / sg0, lb = max(a0 * RL0.x - RL0.y, 0.0) / (sg0 * 0.8);
+        float most = 1.2 * 1.15 * uSoft.z * uRoad.w * max(exp(-la * la), 0.55 * exp(-lb * lb)) + 0.3 + 0.6 * mg0;
+        most += 0.35 * (pvNoise(uvS / 0.35 + 31.0) * 0.6 + pvNoise(uvS / 2.2 + 17.0) * 0.4 - 0.5);      // edgeN
+        most += 0.45 * (pvNoise(vec2(u / 45.0, seed + 21.0)) * 0.65 + pvNoise(vec2(u / 140.0, seed + 23.0)) * 0.35 - 0.5);   // wv
+        most -= 0.35 * smoothstep(0.62, 0.8, pvNoise(vec2(u / 9.0, seed + 29.0)));                  // gap
+        out0 = most < 0.299;                                                                              // (soil starts at 0.3)
+      }
+    }
+    if (out0) { diffuseColor = vec4(0.0); gPavR = 1.0; gPavN = vec3(0.0, 1.0, 0.0); gPavA = 0.0; gPavDbg = vec3(0.0); discard; }
+    if (!out0) {
     // THE FOOTPRINT RULE: a thin feature (a joint, a crack, a paint edge) is anti-aliased by fwidth,
     // and once the pixel's footprint exceeds the feature's width its coverage must SHRINK to the
     // width's share of the footprint - or a 6 cm joint paints a half-dark band as wide as the pixel
@@ -1360,13 +1383,16 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       if (field > 0.01) {
         float cw = uCrack.y + fwm;
         vec2 wp = uvS + (vec2(pvNoise(uvS / 3.7), pvNoise(uvS / 3.1 + 9.0)) - 0.5) * uCrack.z * 0.9;
+        float gate = smoothstep(0.35, 0.6, pvNoise(wp / (uCrack.z * 1.7) + 21.0) * 0.6 + field * 0.5);
+        if (!gLean || gate * detail > 0.0) {                              // (LEAN: crack is a product with both)
         float e = pvVoro(wp / uCrack.z + 3.0);
         float wob = pvNoise(uvS * 5.0) * 0.6 + 0.4;
-        float gate = smoothstep(0.35, 0.6, pvNoise(wp / (uCrack.z * 1.7) + 21.0) * 0.6 + field * 0.5);
         crack = (1.0 - smoothstep(cw * wob * 0.5, cw * wob * 1.5 + fwm, e * uCrack.z)) * field * gate * detail * PV_THIN(2.0 * uCrack.y);
+        if (!gLean || crack > 0.0) {                                      // (LEAN: the edge's slope is worth crack)
         float e2 = pvVoro((wp + vec2(0.02, 0.0)) / uCrack.z + 3.0), e3 = pvVoro((wp + vec2(0.0, 0.02)) / uCrack.z + 3.0);
         vec2 ge = vec2(e2 - e, e3 - e) / 0.02;
         nT.xy += ge * crack * 0.35 * nrmK;
+        } }
       }
       if (dmg > 0.004) { Smp d = pvSet(1, uvS); vec2 w2 = pvHw2(hgt, 1.0 - dmg, d.c.a, dmg, uHex.x); col = col * w2.x + d.c.rgb * w2.y * (1.0 + laneTone); nT = nT * w2.x + d.n.xyz * w2.y; rough = rough * w2.x + d.n.a * w2.y; hgt = hgt * w2.x + d.c.a * w2.y; }
       col *= 1.0 - crack * 0.7; rough = mix(rough, 0.97, crack);
@@ -1456,19 +1482,26 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         for (int ka = 0; ka < 4; ka++) for (int kb = 0; kb < 4; kb++) {
           float fk = float(ka * 4 + kb);
           if (fk >= uRoad.x) continue;
-          vec4 h = vec4(pvHash(vec2(fk, sd + 1.0)), pvHash(vec2(fk + 0.37, sd + 2.0)), pvHash(vec2(fk + 0.61, sd + 3.0)), pvHash(vec2(fk + 0.13, sd + 4.0)));
-          vec4 h2 = vec4(pvHash(vec2(fk + 0.83, sd + 5.0)), pvHash(vec2(fk + 0.29, sd + 6.0)), pvHash(vec2(fk + 0.71, sd + 7.0)), pvHash(vec2(fk + 0.47, sd + 8.0)));
+          vec4 h = vec4(pvHash(vec2(fk, sd + 1.0)), pvHash(vec2(fk + 0.37, sd + 2.0)), pvHash(vec2(fk + 0.61, sd + 3.0)), 0.0);
+          vec4 h2 = vec4(0.0, 0.0, pvHash(vec2(fk + 0.71, sd + 7.0)), 0.0);
+          if (!gLean) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));
+          if (!gLean || h.z < 0.3) { h.w = pvHash(vec2(fk + 0.13, sd + 4.0)); h2.x = pvHash(vec2(fk + 0.83, sd + 5.0)); h2.y = pvHash(vec2(fk + 0.29, sd + 6.0)); }   // (LEAN: a turning pass's alone)
           vec3 F = h2.z < 0.3 ? PV_FLEET0 : (h2.z < 0.5 ? PV_FLEET1 : PV_FLEET2);   // half taildraggers, half the Cessna
           float ht = F.x, lim = max(halfW - ht - F.y - 0.5, 0.0);
           if (uTile2.w > 0.0) lim = min(lim, max(RL.z - ht - F.y, 0.0));   // (WS-113: every pass inside the band till it turns off)
           // the line: where the pilot held it (most near the centreline), and its wander; WS-113: squeezed / spread with the band
-          float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)
+          float cb = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y), turn = 0.0;
+          // a pass that turned off: from ux on it curves out over a side (a 14-26 m radius), off the strip and out of sight
+          if (h.z < 0.3) { float ux = L * (0.25 + 0.6 * h.w), du = (h2.x < 0.5 ? 1.0 : -1.0) * (u - ux);
+            if (du > 0.0) turn = (h2.y < 0.5 ? -1.0 : 1.0) * du * du / (2.0 * (14.0 + 12.0 * h2.y)); }
+          // LEAN: the wander below moves the line by 0.655 m at most - a pixel past that and the pass's reach is not in this pass
+          if (gLean && (v - turn < clamp(cb - 0.66, -lim, lim) - ht - 1.01 || v - turn > clamp(cb + 0.66, -lim, lim) + ht + 1.01)) continue;
+          if (gLean) h2.w = pvHash(vec2(fk + 0.47, sd + 8.0));
+          float c = cb
                   + 0.9 * (pvNoise(vec2(u / 61.0 + fk * 7.3, sd + fk)) - 0.5) + 0.35 * (pvNoise(vec2(u / 17.0 + fk * 3.1, sd + fk + 0.5)) - 0.5)
                   + 0.06 * (pvNoise(vec2(u / 4.0 + fk * 1.7, sd + fk + 0.25)) - 0.5);
           c = clamp(c, -lim, lim);
-          // a pass that turned off: from ux on it curves out over a side (a 14-26 m radius), off the strip and out of sight
-          if (h.z < 0.3) { float ux = L * (0.25 + 0.6 * h.w), du = (h2.x < 0.5 ? 1.0 : -1.0) * (u - ux);
-            if (du > 0.0) c += (h2.y < 0.5 ? -1.0 : 1.0) * du * du / (2.0 * (14.0 + 12.0 * h2.y)); }
+          c += turn;
           if (abs(v - c) > ht + 1.0) continue;
           float fresh = fk < uRoad.y ? 1.0 : 0.0, age = fresh > 0.5 ? 1.0 : mix(0.18 + 0.32 * h2.w, 0.45 + 0.35 * h2.w, min(uLookG.z, 1.0));   // (MUD: an old pass holds in mud)
           float on = 0.55 + 0.45 * pvNoise(vec2(u / 45.0 + fk * 5.0, sd + fk + 2.0));          // heavier and lighter along it, never gone
@@ -1742,6 +1775,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     vec3 mk = vec3(0.0); float paint = 0.0;
     if (uMarkN > 0 || uSegN > 0) {
       mk = pvMarks(P, fw);
+      if (!gLean || mk.x + mk.y + mk.z > 0.0) {                          // (LEAN: no paint here, nothing to weather)
       float wear = clamp((pvFbm(uvS / 0.45 + 51.0) * 0.7 + pvFbm(uvS / 3.0 + 8.0) * 0.3 - 0.15) / 0.7, 0.0, 1.0);
       float age = uMark.x;
       // ...and the traffic: paint under a wheel path is scrubbed, paint between them keeps
@@ -1761,6 +1795,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         vec3 m1x = pvMarks(P + vec2(0.01, 0.0), fw), m1y = pvMarks(P + vec2(0.0, 0.01), fw);
         vec2 gm = vec2(max(m1x.x, m1x.y) - max(mk.x, mk.y), max(m1y.x, m1y.y) - max(mk.x, mk.y)) / 0.01;
         nT.xy -= gm * uSoft2.x * 0.004 * keep * nrmK;
+      }
       }
     }
     // ---- 8 the rubber in the touchdown zones (paved)
@@ -1787,7 +1822,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // ---- 10 the edge zone: the chipped edge, the gravel band, the grass creeping in, the fade.
     // A paved edge is a line chipped by a small noise; a SOFT edge is not a line at all - the
     // loose stuff spreads out over a couple of metres and the grass comes in through it
-    float eEdge = dE + uEdge.x * (pvNoise(vec2(u / 1.5, seed + 9.0)) - 0.5) * 2.0;
+    float eEdge = dE;
+    if (!(gLean && sideFade && dEb > uEdge.x + fwm + 0.11)) eEdge = dE + uEdge.x * (pvNoise(vec2(u / 1.5, seed + 9.0)) - 0.5) * 2.0;   // (LEAN: inside the chips' reach the surface is whole)
     float wPav;
     if (paved) wPav = smoothstep(-fwm - 0.05, fwm + 0.05, eEdge);
     else {
@@ -1803,18 +1839,23 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       // crumbs) over the side's spread s (sfSideW / grSideW; -1 = edgeSoft, 2.6 m, at most 0.6 x halfW as before) - and
       // the declared width is FILLED under it: opaque from edgeChip in (a paved edge's chipping), never eaten deeper.
       float tc = max(uEdge.x, 0.1), soft = clamp(min(uSide.y, halfW * 0.6), 0.3, 6.0);
-      float e2 = dEb + soft * (0.9 * (pvNoise(vec2(u / 15.0, seed + 19.0)) - 0.5) * 2.0 + 0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5) * 2.0 + 0.35 * (pvNoise(uvS / 1.0) - 0.5) * 2.0);
+      float e2 = 1e3;
+      if (!(gLean && dEb >= tc)) e2 = dEb + soft * (0.9 * (pvNoise(vec2(u / 15.0, seed + 19.0)) - 0.5) * 2.0 + 0.7 * (pvFbm(uvS / 4.0 + 23.0) - 0.5) * 2.0 + 0.35 * (pvNoise(uvS / 1.0) - 0.5) * 2.0);
       wPav = max(smoothstep(-soft * 1.1, soft * 0.5, e2), smoothstep(-tc, tc, dEb));   // (WS-113: dEb - the bare sides' edge, dE without them)
     }
     float bandW = uEdge.y;
+    float wBand = 0.0, wGrass = 0.0;
+    if (gLean && sideFade) coarse = 0.0;                                 // (LEAN: no band sets on a fading side - the line at the end of this)
+    else {
     float bn = pvFbm(uvS / 2.5 + 31.0);
-    float wBand = bandW > 0.01 ? (1.0 - smoothstep(bandW * (0.6 + uEdge2.x * bn), bandW * (1.4 + uEdge2.x * bn), -eEdge)) : 0.0;
+    wBand = bandW > 0.01 ? (1.0 - smoothstep(bandW * (0.6 + uEdge2.x * bn), bandW * (1.4 + uEdge2.x * bn), -eEdge)) : 0.0;
     float gr = smoothstep(0.0, max(min(uEdge.z, shW), 0.5), -eEdge - bandW * 0.5);
-    float wGrass = (1.0 - wPav) * smoothstep(0.35, 0.65, gr * 0.7 + pvFbm(uvS / 1.7 + 77.0) * 0.6 - 0.15);
+    wGrass = (1.0 - wPav) * smoothstep(0.35, 0.65, gr * 0.7 + pvFbm(uvS / 1.7 + 77.0) * 0.6 - 0.15);
     // a soft strip's border: the loose stuff and the grass mingle over the band, the coarse set among them
     if (!paved) { wBand *= 0.6; coarse = max(coarse, (1.0 - wPav) * wBand * 0.5); }
     wGrass = max(wGrass, grassStripe);
     if (sideFade) { wBand = 0.0; wGrass = 0.0; coarse = 0.0; }        // no band sets: the side is the surface fading out
+    }
     vec3 nS = nT; float rS = rough; vec3 cS = col; float hS = hgt;
     float outside = 1.0 - wPav;
     float wb = outside * wBand * (1.0 - wGrass), wg = wGrass, wp = 1.0 - wb - wg;
@@ -2034,6 +2075,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
       : uPavDbg < 5.5 ? vec3(wp, wb, wg) : uPavDbg < 6.5 ? vec3(clamp(dE / 10.0, 0.0, 1.0), clamp(-dE / shW, 0.0, 1.0), gPavA) : uPavDbg < 7.5 ? vec3(fract(laneTone * 4.0), joint, spall)
       : uPavDbg < 8.5 ? vec3(crack, dmg, pch) : uPavDbg < 9.5 ? vec3(rut, grassStripe, moss) : uPavDbg < 10.5 ? vec3(rubber, paint, damp) : uPavDbg < 11.5 ? vec3(wheel, tread, coarse + mixW * 0.5)
       : uPavDbg < 12.5 ? (dot(gMicDbg, vec3(1.0)) > 0.0 ? gMicDbg : col * 0.35) : col;   // (12: DIRT-STRIP's false colour - crowns orange, hollows blue, the ways' troughs red / magenta / brown / green, the stones white)
+    }
   }`;
   GLSL.rough = `  float roughnessFactor = gPavR;`;
   GLSL.normal = `
@@ -2452,7 +2494,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const L = SHARED;
     const m = pavMat(THREE);
     m.name = 'pavement';
-    m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
+    m.uniforms = { uPavA: { value: L ? L.texA : null }, uPavN: { value: L ? L.texN : null }, uPavOn: { value: L && (L.ready || L.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uPavT: { value: TAB.tex }, uPavNoise: NOISE_U, uPavField: FIELD_U, uPavWays: WAY_U, uPavStatic: STATIC_U };
     m.userData.pavTable = true;
     m.onBeforeCompile = sh => { sh._pavU = m.uniforms; hookT(sh); if (PT.frag) sh.fragmentShader = PT.frag(sh.fragmentShader); };
     m.customProgramCacheKey = () => 'pavement:T' + hookT.toString().length + PT.key + MICRO_KEY + noiseKey() + (FIELD_ON ? (fieldReference ? ':shape-reference' : FIELD_BYTE ? ':shape-byte-v1' : ':shape-fields-v1') : '') + (WAY_ON ? (wayReference ? ':way-reference' : ':way-curves-v1') : '') + (STATIC_ON ? (staticReference ? ':static-reference' : ':static-descriptors-v1') : '');
@@ -2496,6 +2538,13 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // THE SOIL'S WETNESS (DIRT-STRIP): one value every pavement reads (the puddles' fill) - setSoilWet(w), DIRT-DUST's SOIL_WET
   // .wet each frame (the same value its spray passes to STRIP_MICRO.puddleAt: the water drawn is the water splashed in); 0 = dry
   const WET = { value: 0 };
+  // PAVE-EXIT: the two live switches (x exit, y lean; the shader's uPavCut) - every pavement at once, no reload, no new program
+  const CUT = { value: [0, 0] };
+  { const q = (typeof location !== 'undefined' && location && location.search) || ''; if (/[?&]pavexit=1(?:&|$)/.test(q)) CUT.value[0] = 1; if (/[?&]pavlean=1(?:&|$)/.test(q)) CUT.value[1] = 1; }
+  function cuts(o) { if (o) { if (o.exit !== undefined) CUT.value[0] = o.exit ? 1 : 0; if (o.lean !== undefined) CUT.value[1] = o.lean ? 1 : 0; } return { exit: CUT.value[0] > 0.5, lean: CUT.value[1] > 0.5 }; }
+  // window.PAV_CUTS: the perf sweep's handle - one cut a name, set(bool); stats: the value in the uniform the drawn material holds
+  if (typeof window !== 'undefined') { const one = (k, i) => ({ set(on) { cuts({ [k]: !!on }); }, get stats() { const u = TAB.mat && TAB.mat.uniforms.uPavCut; return { on: CUT.value[i] > 0.5, uniform: u ? u.value[i] : null }; } });
+    window.PAV_CUTS = { exit: one('exit', 0), lean: one('lean', 1) }; }
   function setSoilWet(w) { WET.value = Number.isFinite(+w) ? Math.max(0, Math.min(1, +w)) : 0; }
   // WS-141: THE SNOW COVER IS THE GROUND'S - the world look's snowline (render_world GROUND.snow, the snow layer's uGSnow), shared by
   // every pavement like the soil's water: a matched snow strip draws snow where the ground does (its law, per pixel). 1e6 = no snow
@@ -2679,7 +2728,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     for (let i = 0; i < NMARK; i++) { const r = marks.rects[i]; mR.push(new THREE.Vector4(r ? r[0] : 0, r ? r[1] : 0, r ? r[2] : 0, r ? r[3] : 0)); mK.push(new THREE.Vector4(r ? r[4] : 0, r ? r[5] : 0, r ? r[6] : 0, r ? r[7] : 0)); }
     const sg = [], sk = [];
     for (let i = 0; i < NSEG; i++) { const s = marks.segs[i]; sg.push(new THREE.Vector4(s ? s[0] : 0, s ? s[1] : 0, s ? s[2] : 0, s ? s[3] : 0)); sk.push(new THREE.Vector4(s ? s[4] : 0, s ? s[5] : 0, 0, 0)); }
-    m.uniforms = { uPavA: { value: lib.texA }, uPavN: { value: lib.texN }, uPavOn: { value: (lib.ready || lib.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uMicro: v4(), uMicro2: v4(), uMicro3: v4(), uLookS: v4(), uLookG: v4(), uSnow: v4(),
+    m.uniforms = { uPavA: { value: lib.texA }, uPavN: { value: lib.texN }, uPavOn: { value: (lib.ready || lib.readyOld) ? 1 : 0 }, uPavDbg: DBG, uPavWet: WET, uPavCut: CUT, uMicro: v4(), uMicro2: v4(), uMicro3: v4(), uLookS: v4(), uLookG: v4(), uSnow: v4(),
       uLayer: v4(), uLayer2: v4(), uTile: v4(), uTile2: v4(), uClass: v4(), uHex: v4(), uMacro: v4(), uLane: v4(), uLane2: v4(), uCrack: v4(), uPatch: v4(),
       uMoss: v4(), uStain: v4(), uWet: v4(), uMark: v4(), uPaint0: { value: new THREE.Vector4(0.62, 0.60, 0.55, 1) }, uPaint1: { value: new THREE.Vector4(0.70, 0.54, 0.14, 1) },
       uRubber: v4(), uRubber2: v4(), uRut: v4(), uRut2: v4(), uRoad: v4(), uEdge: v4(), uEdge2: v4(), uDist: v4(), uSpec: v4(), uSoft: v4(), uSoft2: v4(),
@@ -3050,7 +3099,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     microWayReference: on => { wayReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
     microStaticStats: () => ({ enabled: STATIC_ON && !staticReference, reference: staticReference, ...(staticCache ? staticCache.stats : {}) }),
     microStaticReference: on => { staticReference = !!on; GLSLT = null; if (TAB.mat) TAB.mat.needsUpdate = true; },
-    setSoilWet, WET, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
+    setSoilWet, WET, cuts, CUT, setSnowline, SNOWLINE, PV, PV_VEC, MODE, TAB, BATCH, tableGLSL, hookT, tableMat, isTable, pack, merge, mergeSteps, onRebuild, ab, census, get table() { return MODE.table; } };
   return api;
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PAVEMENT;
