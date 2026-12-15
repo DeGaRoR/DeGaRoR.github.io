@@ -1,0 +1,40 @@
+rockviews2 summary (worker-2)
+  setup on 174fae882: fcpatch ok
+
+mv_gamer.json (cessna on 174fae882): exit 0, 484 s, OOM kills 0
+  tw_ski chase: draws.main 762.5 / tris.main 26494934 / tris.shadow ?
+      coverRing/k:cover:grass1: 13380752
+      coverRing/k:cover:-: 481344
+      coverRing/k:cover:grass1 #inst: 304108
+      coverRing/k:cover:Material: 53200
+      coverRing/k:cover:- #inst: 25366
+      coverRing/k:cover:Material #inst: 25
+  tw_ski air: draws.main 417 / tris.main 6694611 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  mt_strip chase: draws.main 982 / tris.main 9348330 / tris.shadow ?
+      coverRing/k:cover:Material: 519232
+      coverRing/k:cover:grass1: 88528
+      coverRing/k:cover:-: 40352
+      coverRing/k:cover:- #inst: 5142
+      coverRing/k:cover:grass1 #inst: 2012
+      coverRing/k:cover:Material #inst: 244
+  mt_strip air: draws.main 367 / tris.main 4737118 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  w15 chase: draws.main 705.5 / tris.main 27837364 / tris.shadow ?
+      coverRing/k:cover:grass1: 13282896
+      coverRing/k:cover:Material: 1083152
+      coverRing/k:cover:grass1 #inst: 301884
+      coverRing/k:cover:-: 99034
+      coverRing/k:cover:- #inst: 6915
+      coverRing/k:cover:Material #inst: 509
+  w15 air: draws.main 383 / tris.main 7669011 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  HOME chase: draws.main 737 / tris.main 19724083 / tris.shadow ?
+      coverRing/k:cover:Material: 3428208
+      coverRing/k:cover:grass1: 1845360
+      coverRing/k:cover:-: 49696
+      coverRing/k:cover:grass1 #inst: 41940
+      coverRing/k:cover:- #inst: 6051
+      coverRing/k:cover:Material #inst: 1611
+  HOME air: draws.main 403 / tris.main 8464849 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)

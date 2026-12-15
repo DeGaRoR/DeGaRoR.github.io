@@ -1,0 +1,9 @@
+===== SETUP 174fae882 2026-12-15T01:45:04Z
+fcpatch ok
+===== STEP mv_gamer.json 2026-12-15T01:45:04Z
+===== EXIT 0 (484 s, OOM kills 0)
+  "blocks": 297,
+  "sunk": 311675,
+  "sinkDeep": 0
+ }
+}

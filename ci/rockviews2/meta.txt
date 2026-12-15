@@ -1,0 +1,5 @@
+job: rockviews2 (World · rocks & ground; resend of rockviews1): node only, no build
+worktree: /workspace/wt-m133; eyes file: /tmp/claude-0/s/227682572163/scratchpad/rv2/rock_eyes.json and fcpatch: /tmp/claude-0/s/227682572163/scratchpad/rv2/fcpatch.js (the sender's /tmp paths moved into the scratchpad; contents as sent)
+master: 174fae8826506bac1d79633922597e83a0307069; branch: 68dfa19c6874cd4fd0bb79b986d18c6a1c174acc
+start: 2026-12-15T01:44:49Z
+nproc: 4; node: v22.23.5
