@@ -1,0 +1,4 @@
+SIDE TREE d708c22b8 at 17:22:08: node flyDiy/tools/build.js (not committed)
+SIDE build exit 0
+STEP 4 pins: flyDiy/tools/_map_smoke.js flyDiy/tools/test_ui_smoke.js from 68e5ab5c6 (REDS), uncommitted, side tree
+STEP 4 start 17:22:12: cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1
