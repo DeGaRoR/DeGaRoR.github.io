@@ -112,3 +112,63 @@ tools/flight_core.js (5224.7 KB), index.html (20895.6 KB), dev.html (151.2 KB), 
 [run_gates] 2/10 jobs done · running SIMWORKER-PLACE 494 s
 [run_gates] 2/10 jobs done · running SIMWORKER-PLACE 524 s
 [run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1477 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1508 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1538 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1568 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1598 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1628 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1658 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1688 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1718 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1748 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1778 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1808 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1838 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1868 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1898 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1928 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1958 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 1988 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2018 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2048 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2078 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2108 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2138 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2168 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2198 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2228 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2258 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2288 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2318 s
+[run_gates] 2/10 jobs done · running SIMWORKER-PLACE 2348 s
+[run_gates] 3/10 jobs done · running TAKEOFF 20 s, LINEUP 20 s
+[run_gates] 3/10 jobs done · running TAKEOFF 50 s, LINEUP 50 s
+[run_gates] 3/10 jobs done · running TAKEOFF 80 s, LINEUP 80 s
+[run_gates] 3/10 jobs done · running TAKEOFF 110 s, LINEUP 110 s
+[run_gates] 3/10 jobs done · running TAKEOFF 140 s, LINEUP 140 s
+[run_gates] 3/10 jobs done · running TAKEOFF 171 s, LINEUP 171 s
+[run_gates] 3/10 jobs done · running TAKEOFF 201 s, LINEUP 201 s
+[run_gates] 3/10 jobs done · running TAKEOFF 231 s, LINEUP 231 s
+[run_gates] 3/10 jobs done · running TAKEOFF 261 s, LINEUP 261 s
+[run_gates] 3/10 jobs done · running TAKEOFF 291 s, LINEUP 291 s
+[run_gates] 3/10 jobs done · running TAKEOFF 321 s, LINEUP 321 s
+[run_gates] 3/10 jobs done · running TAKEOFF 351 s, LINEUP 351 s
+[run_gates] 3/10 jobs done · running TAKEOFF 381 s, LINEUP 381 s
+[run_gates] 3/10 jobs done · running TAKEOFF 411 s, LINEUP 411 s
+[run_gates] 3/10 jobs done · running TAKEOFF 441 s, LINEUP 441 s
+[run_gates] 3/10 jobs done · running TAKEOFF 471 s, LINEUP 471 s
+[run_gates] 3/10 jobs done · running TAKEOFF 501 s, LINEUP 501 s
+[run_gates] 3/10 jobs done · running TAKEOFF 531 s, LINEUP 531 s
+[run_gates] 3/10 jobs done · running TAKEOFF 561 s, LINEUP 561 s
+[run_gates] 3/10 jobs done · running TAKEOFF 591 s, LINEUP 591 s
+[run_gates] 3/10 jobs done · running TAKEOFF 621 s, LINEUP 621 s
+[run_gates] 3/10 jobs done · running TAKEOFF 651 s, LINEUP 651 s
+[run_gates] 3/10 jobs done · running TAKEOFF 681 s, LINEUP 681 s
+[run_gates] 3/10 jobs done · running TAKEOFF 711 s, LINEUP 711 s
+[run_gates] 4/10 jobs done · running LINEUP 741 s, PROPCLEAR 25 s
+[run_gates] 4/10 jobs done · running LINEUP 771 s, PROPCLEAR 55 s
+[run_gates] 4/10 jobs done · running LINEUP 801 s, PROPCLEAR 85 s
+[run_gates] 4/10 jobs done · running LINEUP 831 s, PROPCLEAR 115 s
+[run_gates] 4/10 jobs done · running LINEUP 861 s, PROPCLEAR 145 s
+[run_gates] 5/10 jobs done · running PROPCLEAR 175 s, SPAWNSEAT 14 s
+[run_gates] 6/10 jobs done · running PROPCLEAR 205 s, PILOTCANFLY 16 s
