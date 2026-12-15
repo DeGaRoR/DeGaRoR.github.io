@@ -1,0 +1,10 @@
+job: a0-184fin
+sha: 5bd83b5d702be87ceb8102ca7ea18a8e3c26d270 (checked with git rev-parse: 5bd83b5d702be87ceb8102ca7ea18a8e3c26d270)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: BUILT PASS, COMMITHYGIENE PASS
+
+[run]
+start 2026-12-15T23:05:49Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE
+end 2026-12-15T23:05:53Z rc=0
+

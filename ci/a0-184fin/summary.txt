@@ -1,0 +1,14 @@
+job a0-184fin @ 5bd83b5d702be87ceb8102ca7ea18a8e3c26d270 — DONE: BUILT PASS, COMMITHYGIENE PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-184fin DONE: 5bd83b5d702be87ceb8102ca7ea18a8e3c26d270 (claude/a0-cand-184d; built and committed, no build). cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE, 23:05:49Z-23:05:53Z, exit 0, beside a0-184d step 4 and pilot-t42f-td (as asked: both gates light).
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+
+==== run ====
+COMMITHYGIENE  PASS
+BUILT          PASS
+
+counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
+
