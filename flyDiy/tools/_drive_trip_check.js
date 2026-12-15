@@ -117,7 +117,7 @@ const tGraph = Date.now() - t0;
   const car0 = V.makeVehicle(V.vehicleDef(SHEET), W), P = G.places.HOME;
   car0.place(P.x, P.z, Dr.vehFaceToward(G, P.x, P.z, Math.atan2(P.dz, P.dx), 'mk_hall'));
   for (let i = 0; i < 30; i++) car0.step(1 / 60);
-  const D0 = Dr.makeDriver(car0, G, { vCruise: 20 }), a0 = D0.setDest('mk_hall');
+  const D0 = Dr.makeDriver(car0, G, { vCruise: 25, aLat: 3 }), a0 = D0.setDest('mk_hall');
   let t = 0; while (t < 2400 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D0.phase)) { D0.step(1 / 60); car0.step(1 / 60); t += 1 / 60; }
   const e = car0.refPoint(), dE = Math.hypot(e[0] - G.places.mk_hall.x, e[2] - G.places.mk_hall.z);
   row('PLAIN', a0 === 'replan' && D0.phase === 'ARRIVED' && D0.stats.uturns === 0 && dE < 1, 'HOME -> ' + TOWN.name + ' set off facing the route: setDest ' + a0 + ', ' + D0.phase + ' in ' + f(t / 60, 1) + ' min, ' +
@@ -149,7 +149,7 @@ let hdg = Math.atan2(P0.dz, P0.dx);
 }
 car.place(P0.x, P0.z, hdg);
 for (let i = 0; i < 30; i++) car.step(1 / 60);
-const D = Dr.makeDriver(car, G, { vCruise: 20 });
+const D = Dr.makeDriver(car, G, { vCruise: 25, aLat: 3 });
 const DT = 1 / 60, perf = { car: 0, drv: 0, n: 0, dest: [] };
 const timed = fn => { const a = process.hrtime.bigint(); const r = fn(); perf.dest.push(Number(process.hrtime.bigint() - a) / 1e6); return r; };
 const answers = [timed(() => D.setDest('mk_hall'))];
@@ -210,7 +210,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
     const P = G.places[from];
     if (!P || !G.places[to]) { legs.push(from + ' -> ' + to + ': no such place'); return false; }
     car1.place(P.x, P.z, Dr.vehFaceToward(G, P.x, P.z, Math.atan2(P.dz, P.dx), to)); for (let i = 0; i < 30; i++) car1.step(1 / 60);
-    const D1 = Dr.makeDriver(car1, G, { vCruise: 20 }), a1 = D1.setDest(to);
+    const D1 = Dr.makeDriver(car1, G, { vCruise: 25, aLat: 3 }), a1 = D1.setDest(to);
     let t = 0, nx = 0;
     while (t < 900 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D1.phase)) { D1.step(1 / 60); car1.step(1 / 60); t += 1 / 60; vmax = Math.max(vmax, car1.out.u);
       if (onHard !== false && t >= nx) { nx = t + 0.25; for (const c of car1.footprint()) { const sf = W.surface(c[0], c[1]); if (sf !== 5 && sf !== 6) soft++; } } }
@@ -258,7 +258,7 @@ const turns = D.log.filter(l => l.what === 'uturn').map(l => l.msg.replace(/: .*
   const car2 = V.makeVehicle(V.vehicleDef(RS), W), P = G.places.HOME;
   car2.place(P.x, P.z, Dr.vehFaceToward(G, P.x, P.z, Math.atan2(P.dz, P.dx), 'car:village'));
   for (let i = 0; i < 30; i++) car2.step(1 / 60);
-  const D2 = Dr.makeDriver(car2, G, { vCruise: 20 }); D2.setDest('car:village');
+  const D2 = Dr.makeDriver(car2, G, { vCruise: 25, aLat: 3 }); D2.setDest('car:village');
   let t = 0, off = 0, vmax = 0; while (t < 1800 && !['ARRIVED', 'STUCK', 'IDLE'].includes(D2.phase)) { D2.step(1 / 60); car2.step(1 / 60); t += 1 / 60;
     vmax = Math.max(vmax, car2.speed ? Math.abs(car2.speed()) : 0); if (((t * 60) | 0) % 15 === 0) { const e = car2.refPoint(); off = Math.max(off, offRoad(e[0], e[2])); } }
   const e = car2.refPoint(), dV = Math.hypot(e[0] - G.places['car:village'].x, e[2] - G.places['car:village'].z);
