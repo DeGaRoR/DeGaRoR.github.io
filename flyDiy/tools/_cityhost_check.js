@@ -357,6 +357,33 @@ for (const CT of Wd.cities) {
     say('F3 PROP-VIEW' + tag + ': ' + R.map(r => r.lab + ' ' + r.have + ' of ' + r.near + ' props, ' + r.lhave + ' of ' + r.lnear + ' lots').join(', ') + ' drawn (keep ' + PV.keep + ' m, margin ' + PV.margin + ', ' + PV.rewrites + ' writes)');
     T3.dispose();
   }
+  // F4 TOWN-PEOPLE (A0 15 Dec, the user: "why can't we do the people before tomorrow?" - Metlakatla's ~300 people drew their full
+  // 8 k cut at every distance): with o.propLevels, a person row is written on the level its distance from the camera picks - its full
+  // cut under 30 m, l1 to 90 m, l2 to 200 m, none past - every other row exactly as without levels; no camera: every row on its base
+  {
+    const cam = new THREE.PerspectiveCamera(50, 16 / 9, 1, 8000), PRr = city.props;
+    const big = city.cells.reduce((a, c) => (c.props[1] > a.props[1] ? c : a)), cx = (big.box[0] + big.box[2]) / 2, cz = (big.box[1] + big.box[3]) / 2, e = new THREE.Vector3(cx, 10, cz);
+    const pk = city.keys.filter(k => /^person_/.test(k)), ppl = new Set(pk.length ? pk : city.keys.slice(0, 3));   // (a pack with no people: three kinds stand in)
+    const lv = k => ppl.has(k) ? { levels: [{ key: k + '_l1', dist: 30 }, { key: k + '_l2', dist: 90 }], gone: 200 } : null;
+    const mk = (L, withCam) => KIT.town(THREE, { pack: P, city, tarr: T, HG, farMats, lotMats, lotGround, propGeo, camera: withCam ? () => cam : undefined, propLevels: L });
+    const T4 = mk(lv, true), T0 = mk(null, true), TN = mk(lv, false);
+    cam.position.set(cx, 10, cz); cam.lookAt(cx + 100, 8, cz); cam.updateMatrixWorld();
+    for (let k = 0; k < 30; k++) { T4.tick(e); T0.tick(e); TN.tick(e); }
+    const names = city.keys.concat(T4.propLevelsOf().keys), rowsOf = (TT, nm) => { const m = new Map(); TT.props.forEach((q, s) => { if (q) for (let j = 0; j < q.n; j++) m.set(q.rows[j], nm[s >> 1]); }); return m; };
+    const h4 = rowsOf(T4, names), h0 = rowsOf(T0, city.keys), hn = rowsOf(TN, city.keys);
+    let bad = 0, onL = [0, 0, 0], gone = 0, other = 0, otherBad = 0, ex = '';
+    for (const [i, nm] of h0) { const base = city.keys[PRr.key[i]], d = Math.hypot(PRr.x[i] - cx, PRr.y[i] - 10, PRr.z[i] - cz);
+      if (!ppl.has(base)) { other++; if (h4.get(i) !== base) otherBad++; continue; }
+      const want = d >= 200 ? null : d >= 90 ? base + '_l2' : d >= 30 ? base + '_l1' : base, got = h4.has(i) ? h4.get(i) : null;
+      if (want === null) gone++; else onL[d >= 90 ? 2 : d >= 30 ? 1 : 0]++;
+      if (got !== want) { bad++; if (!ex) ex = ' e.g. row ' + i + ' at ' + d.toFixed(0) + ' m: ' + got + ' not ' + want; } }
+    for (const i of h4.keys()) if (!h0.has(i)) { otherBad++; if (!ex) ex = ' e.g. row ' + i + ' drawn only with levels'; }
+    let nb = 0; for (const [i, nm] of hn) if (nm !== city.keys[PRr.key[i]]) nb++;
+    check(T4.propLevelsOf().on && onL[0] + onL[1] + onL[2] > 0 && !bad && !otherBad, 'F4 TOWN-PEOPLE: a person row stands on the level its distance picks (full < 30 m, l1 < 90, l2 < 200, none past), every other row as without levels' + tag,
+      'people full ' + onL[0] + ', l1 ' + onL[1] + ', l2 ' + onL[2] + ', past 200 m ' + gone + '; others ' + other + (bad || otherBad ? '; WRONG ' + bad + ' people, ' + otherBad + ' others' + ex : ''));
+    check(hn.size > 0 && !nb && TN.propLevelsOf().on, 'F4 with no camera every row stands on its full cut, as before' + tag, hn.size + ' rows, ' + nb + ' on a level');
+    T4.dispose(); T0.dispose(); TN.dispose();
+  }
   // ---- L THE NEAR LOTS (G3424-G3426; v2 §9): near only (lotFar of a cell's box), instanced, the rows as the format draws them
   if (city.lots.n) {
     const LR = city.lots, LK = city.lotKit.pieces, LT = TW.lots, NC = city.cells.length, lnear = new Uint8Array(NC);

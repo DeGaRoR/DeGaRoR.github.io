@@ -915,7 +915,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     // 90 m, none past 200 m - the houses' HOUSE_PROP_GONE): a level is one more key of this table (its base's counts), and a row is written on
     // the level its distance from PROP-VIEW's eye picks - so it changes level at a rewrite (the eye moved PV.move m or turned). No camera (a
     // rig, a gate), or ?townlod=0: every row on its full cut, as before (the A/B)
-    const LVON = !(typeof location !== 'undefined' && /[?&]townlod=0(&|$)/.test(location.search || ''));
+    const LVON = !(typeof location !== 'undefined' && /[?&]townlod=0(&|$)/.test(location.search || '')), LVS = { on: true };   // (LVS.on: the A/B at run time, propLevelsSet)
     const LVK = [], LVB = [], lvOf = new Array(city.keys.length).fill(null);
     if (LVON && o.propLevels) city.keys.forEach((key, k) => { const lv = o.propLevels(key); if (!lv || !lv.levels || !lv.levels.length) return;
       lvOf[k] = { gone: lv.gone > 0 ? lv.gone : Infinity, at: lv.levels.map(l => { const j = city.keys.length + LVK.length; LVK.push(l.key); LVB.push(k); return [l.dist, j]; }) }; });
@@ -923,7 +923,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
     const lvAlias = new Int32Array(propKeys.length).fill(-1); LVB.forEach((b, j) => { lvAlias[city.keys.length + j] = b; });
     const lvHas = new Uint8Array(propKeys.length); lvOf.forEach((v, k) => { if (v) lvHas[k] = 1; });
     const lvDist = i => Math.hypot(PR.x[i] - pvEye.x, PR.y[i] - pvEye.y, PR.z[i] - pvEye.z);
-    const lvPick = i => { const k = PR.key[i], L = lvOf[k]; if (!pvCam || !L) return k; const d = lvDist(i); if (d >= L.gone) return -1;
+    const lvPick = i => { const k = PR.key[i], L = lvOf[k]; if (!pvCam || !L || !LVS.on) return k; const d = lvDist(i); if (d >= L.gone) return -1;
       let kk = k; for (let a = 0; a < L.at.length; a++) if (d >= L.at[a][0]) kk = L.at[a][1]; return kk; };
     const PT = instTable({ name: 'prop', rows: { n: PR.n, x: PR.x, y: PR.y, z: PR.z, yaw: PR.yaw, sx: null, key: PR.key, cast: propCast, hide: propHide }, keys: propKeys,
                            alias: LVK.length ? lvAlias : null, lvPick: LVK.length ? lvPick : null, lvHas, range: ci => cells[ci].props, geo: o.propGeo, vis: PV.on ? pvVis(PR.x, PR.y, PR.z, i => radOf(PR.key[i])) : null, cellVis: ci => pvCellVis(ci) });   // (pvCellVis is defined with the lots, below: called only at a write)
@@ -1146,7 +1146,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       for (let ci = 0; ci < NCELL; ci++) { if (!pnear[ci]) continue; const c = cells[ci];
         for (let i = c.props[0]; i < c.props[0] + c.props[1]; i++) { if (PR_HIDE[i] || pmSeen[i] || !PROPS[PR.key[i] * 2 + propCast[i]]) continue;
           const r = radOf(PR.key[i]), d = Math.hypot(PR.x[i] - pmE.x, PR.y[i] - pmE.y, PR.z[i] - pmE.z); if (d > PV.sizeK * 2 * r) continue;
-          if (lvHas[PR.key[i]] && d >= lvOf[PR.key[i]].gone) continue;   // (TOWN-PEOPLE: past the ladder's end, not drawn by design)
+          if (LVS.on && lvHas[PR.key[i]] && d >= lvOf[PR.key[i]].gone) continue;   // (TOWN-PEOPLE: past the ladder's end, not drawn by design)
           pmS.center.set(PR.x[i], PR.y[i], PR.z[i]); pmS.radius = r; if (pmFr.intersectsSphere(pmS)) miss++; } }
       return miss;
     }
@@ -1216,7 +1216,7 @@ float lotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0
       for (const G of PIECE_GEO.values()) for (const q of G) q.geometry.dispose();
       if (group.parent) group.parent.remove(group);
     }
-    return { group, tick, freeze, census, dispose, propsAgain, setPlotHidden, setPropK, propView: PV, propMissing, propLevelsOf: () => ({ keys: LVK.slice(), on: LVK.length > 0 }), stats: ST, kit: K, ring: RG, cells, rows, far: FAR, props: PROPS, lod: L,
+    return { group, tick, freeze, census, dispose, propsAgain, setPlotHidden, setPropK, propView: PV, propMissing, propLevelsOf: () => ({ keys: LVK.slice(), on: LVK.length > 0 && LVS.on }), propLevelsSet: on => { if (LVS.on !== !!on) { LVS.on = !!on; propDirty = true; } }, stats: ST, kit: K, ring: RG, cells, rows, far: FAR, props: PROPS, lod: L,
              lots: { mesh: LT_MESH, old: LT_OLD, ground: LT_GROUND, near: ci => !!lnear[ci], lotIn: LOT_IN, lotOut: LOT_OUT, isMesh, isOld, isGround, hide: lotHide, texKeys }, propHide,
              cellNear: ci => !!near[ci], propNear: ci => !!pnear[ci], nearIds: () => ids.subarray(0, nIds), propIn: PROP_IN, propOut: PROP_OUT, boxDist: boxD,
              farGroups: ci => GF[ci], setSwitch, get nearIn() { return NEAR_IN; }, get nearOut() { return NEAR_OUT; },
