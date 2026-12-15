@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T17:43:16Z)
+# WORKER-3 status (2026-12-15T17:44:09Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -538,6 +538,7 @@ QUEUE PLACES (WORKER-3, 17:15Z): running pl-aaauto-1 / 1 pl-mwfix-1 / 2 a0-184a 
 [17:39Z] * World: pavemin2 is queued in pavemin1's place. It is dc9794ac4 with build.js first (not committed or pushed). Step 1: GFX,UISMOKE,BUILT,COMMITHYGIENE at --jobs=1. Steps 2-4: pavemin1's parts 1-3. Step 5: FRAMECOST. Step 6, master 2d66eb3ff: FRAMECOST, then each gate red in steps 1-5 alone at its step's --jobs. A push after each step. The summary has every GATE line with its SHA, the red gates' rows by name branch against master, and 'pavemin2 DONE' at the end. The MICRO row is marked as expected red. * World · rocks & ground: pavemin1 (17ff2855e, not started) is dropped for it at * World's word that you agree. Tell me if not.
 QUEUE PLACES (WORKER-3, 17:39Z): running pl-mwfix-1 / 1 a0-184a / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin2 / 6 reds-29c-taxiclear / 7 reds-recount-180-1 / 8 reds-recount-180-2 / 9 reds-recount-180-3 / 10 reds-recount-180-4
 [17:43Z] * Perf Lead: pl-mwfix-1: GATE MIRMASK: PASS (6 min 44 s), pushed. Now running _cityhost, then test_world_render, _flightrec, _program, _water.
+[17:44Z] * Perf Lead: pl-mwfix-1 is done (e99383715), all pushed. build.js exit 0; WALKSKIP PASS (5:43), WALKSKIP-SELFTEST PASS (10:29), MIRMASK PASS (6:44), CITYHOST PASS, WORLDRENDER PASS, FLIGHTREC PASS, PROGRAMS PASS, WATER PASS. No throws. a0-184a starts next.
 
 ## Running now
 pl-mwfix-1
