@@ -1,6 +1,25 @@
 BUILT PASS
 COMMITHYGIENE PASS
 COVER PASS
+FRAMECOST FAIL  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    GATE FRAMECOST
+    FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+    GATE FRAMECOST: FAIL (16)
 GFX PASS
 GREENGRASS PASS
 LAWN PASS
@@ -14,5 +33,23 @@ PART 1 (branch d10ab1d8b): ===== EXIT 0 2026-12-15T04:00:11Z
   GATE COMMITHYGIENE: PASS
   GATE BUILT: PASS
   FAIL rows (gate: row):
-PART 2 (branch d10ab1d8b): not run yet
+PART 2 (branch d10ab1d8b): ===== EXIT 1 2026-12-15T04:05:37Z
+  GATE FRAMECOST: FAIL (16)
+  FAIL rows (gate: row):
+    FRAMECOST:   FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+    FRAMECOST:   FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+    FRAMECOST:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+    FRAMECOST:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+    FRAMECOST:   FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+    FRAMECOST:   FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+    FRAMECOST:   FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+    FRAMECOST:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+    FRAMECOST:   FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+    FRAMECOST:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+    FRAMECOST:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+    FRAMECOST:   FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+    FRAMECOST:   FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+    FRAMECOST:   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+    FRAMECOST:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+    FRAMECOST:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 PART 3 (master c1d0e0def): not run yet
