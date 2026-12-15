@@ -13,7 +13,22 @@ treepace2 (* World). b = 3936ff172 (claude/tree-pace-2-w), build.js first (built
   FAIL rows:
 
 == step 2, the counter-proof (paceStillMps = 1e9; must FAIL with S5 rows only)
-  (not run yet)
+  git diff --numstat flyDiy/src/viewer/render_world.js: 1	1	flyDiy/src/viewer/render_world.js
+    -      FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = FILL.paceStillMps || 2; FILL.paceStillS = FILL.paceStillS || 1;
+    +      FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = 1e9; FILL.paceStillS = FILL.paceStillS || 1;
+##### step 2 (counter-proof) (3936ff172): cd flyDiy && node tools/test_world_render.js (18:43:19)
+##### step 2 (counter-proof) exit 1 (18:43:27)
+  3936ff172+sed  GATE WORLDRENDER: FAIL
+  every FAIL row:
+  non-S5 FAIL rows: 0
+  S5 lines:
+    S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 10-10, flight 27 m/s 10-10, the first 0.8 s stopped 10-10, after 1.4 s 10-10
+    S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 10-10, flight 27 m/s 10-10, the first 0.8 s stopped 10-10, after 1.4 s 10-10
+    S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 10-10, flight 27 m/s 10-10, the first 0.8 s stopped 10-10, after 1.4 s 10-10
+    S5 a moving aircraft's step may take 10 ms at 42 ms a frame, over the 4 ms budget
+    S5 a moving aircraft's step may take 10 ms at 60 ms a frame, over the 4 ms budget
+    S5 a moving aircraft's step may take 10 ms at 77 ms a frame, over the 4 ms budget
+  after git checkout: git diff on flyDiy/src/viewer/render_world.js is empty
 
 == step 3: run_gates --only=TREES,SWAY,BOOT,BUILD,JOIN,BUILT,COMMITHYGIENE --jobs=1 (b)
   (not run yet)
@@ -28,3 +43,4 @@ treepace2 (* World). b = 3936ff172 (claude/tree-pace-2-w), build.js first (built
 
 exits and cuts:
   s1.log:18:##### step 1 exit 0 (18:43:17)
+  s2.log:20:##### step 2 (counter-proof) exit 1 (18:43:27)

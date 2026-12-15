@@ -1,0 +1,3 @@
+  git diff --numstat flyDiy/src/viewer/render_world.js: 1	1	flyDiy/src/viewer/render_world.js
+    -      FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = FILL.paceStillMps || 2; FILL.paceStillS = FILL.paceStillS || 1;
+    +      FILL.paceMaxMs = FILL.paceMaxMs || 10; FILL.paceStillMps = 1e9; FILL.paceStillS = FILL.paceStillS || 1;

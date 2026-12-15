@@ -1,0 +1,1 @@
+  after git checkout: git diff on flyDiy/src/viewer/render_world.js is empty
