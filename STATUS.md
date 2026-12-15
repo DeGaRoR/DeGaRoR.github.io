@@ -1,6 +1,6 @@
-2026-12-15T22:02:11Z
+2026-12-15T22:03:41Z
 RUNNING: a0-185cam since 22:00Z (build 4804e22b7e87 uncommitted) | light: t42f shard 1 PAUSED, pilot-ls4-a2 held
-QUEUE PLACES: 1 a0-185cam (running; reds alone on master 5714c1ee1) / 2 a0-184d step 1 / 3 a0-184e (FRAMECOST b then m) / 4 a0-184d steps 3-4 / 5 cabinfar-5 (5f8ed6f53, build first) / 6 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 7 gaugecull-m5 (+ DMGGLASS) / 8 engunits-e0-3 / 9 tree-sheets-1 / 10 draw-who-1 re-run / 11 progsort-p1 / 12 deform-ws189-card / 13 deform-ws189-master / 14 engunits-ab-1 part 1 / 15 floatkit-2 / 16 cabindraws-5 part 3 / 17 engunits-ab-1 part 2 stills / 18 planes-ws332-r1-b5 / 19 planes-ws332-r1-m5 / 20 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after the a0 jobs), then t42f shard 1
+QUEUE PLACES: 1 a0-185cam (running; reds alone on master 5714c1ee1) / 2 a0-184d step 1 / 3 a0-184e (FRAMECOST b then m) / 4 a0-184d steps 3-4 / 5 cabinfar-5 (5f8ed6f53, build first) / 6 engunits-e0-3 / 7 engunits-ab-1 part 1 / 8 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 9 gaugecull-m5 (+ DMGGLASS) / 10 tree-sheets-1 / 11 draw-who-1 re-run / 12 progsort-p1 / 13 deform-ws189-card / 14 deform-ws189-master / 15 floatkit-2 / 16 cabindraws-5 part 3 / 17 engunits-ab-1 part 2 stills / 18 planes-ws332-r1-b5 / 19 planes-ws332-r1-m5 / 20 pilot-ls4-tow2   LIGHT: pilot-ls4-a2 (after the a0 jobs), then t42f shard 1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -17,6 +17,7 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - * Livery relays A0 (21:30): engunits-e0-3 takes engunits-ab-1's place; ab-1 part 1 right after.
 - ORDER (A0 21:40 relayed by * World · piers): tree-sheets-1 after every a0- job and engunits-e0-3, before draw-who-1 and progsort-p1. So e0-3 moves up ahead of draw-who-1 too. Order: a0-182d, cabinfar-5, gaugecull-b5 b2, gaugecull-m5, engunits-e0-3, tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card, -master, engunits-ab-1 p1, floatkit-2, beta-boatlab-1, cabindraws-5 p3, ab-1 stills, ws332 b5, m5.
 - Pilot: pilot-ls4-a and -tow REPLACED before start by pilot-ls4-a2 / -tow2 (f0ee5571d).
+- ORDER (A0 22:50 relayed by * Livery): a0- jobs, cabinfar-5, engunits-e0-3, engunits-ab-1 part 1, gaugecull-b5 batch 2, gaugecull-m5, then the rest as they stood (tree-sheets-1, draw-who-1, progsort-p1, deform-ws189-card/-master, floatkit-2, ...). Push e0-3 step 1 before its gates.
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
