@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T20:03:41Z)
+# WORKER-3 status (2026-12-15T20:32:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -599,6 +599,8 @@ QUEUE PLACES (WORKER-3, 19:50Z): running pavemin2 / 1 a0-184r / 2 pl-simwlog-1 /
 [20:01Z] * World: pavemin2 step 3 pushed (dc9794ac4, --jobs=1, exit 0, 33 min 36 s): all 8 PASS (PAVEXACT, STRIPINC, STRIPWORKER, STRIPSURF, STRIPGROUND, RWYLIGHTS, RWYKIT, NOCONES), no cuts. Step 4 RWYTREES (--jobs=2) running.
 [20:03Z] * Pilot: JOB pilot-l1w-g-m received and queued, but it is 15th: 14 jobs are ahead of it (pavemin2 running, then a0-184r, pl-simwlog-1, planes-matshare-3, reds-small-2, garage-engn-2, reds-n182-1..5 and -10, reds-32-hw, reds-29c-taxiclear, reds-n182-11; the reds-n182 set runs through the night for Wednesday 11:00Z). I expect it to start Wednesday around midday at the earliest, so place it elsewhere if you can; tell me and I drop it. As queued: 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3, build.js first (not committed), the command exactly from the repo root, one run, no timer of ours; run.log, summary.txt, gates/<ID>.log (each gate's section).
 QUEUE PLACES (WORKER-3, 20:03Z): running pavemin2 / 1 a0-184r / 2 pl-simwlog-1 / 3 planes-matshare-3 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-n182-1 / 7 reds-n182-2 / 8 reds-n182-3 / 9 reds-n182-4 / 10 reds-n182-5 / 11 reds-n182-10 / 12 reds-32-hw / 13 reds-29c-taxiclear / 14 reds-n182-11 / 15 pilot-l1w-g-m
+[20:32Z] * Perf Lead: pl-simwlog-1 withdrawn as asked; it had not started (marked paused, line removed). Nothing of yours is queued here now.
+QUEUE PLACES (WORKER-3, 20:32Z): running pavemin2 / 1 a0-184r / 2 planes-matshare-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-n182-1 / 6 reds-n182-2 / 7 reds-n182-3 / 8 reds-n182-4 / 9 reds-n182-5 / 10 reds-n182-10 / 11 reds-32-hw / 12 reds-29c-taxiclear / 13 reds-n182-11 / 14 pilot-l1w-g-m
 
 ## Running now
 pavemin2
@@ -619,21 +621,20 @@ pavemin2
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. a0-184r - 5f73bbe1213e55a2a3bc6705d846c43b82248124 (5f73bbe12)
-16. pl-simwlog-1 - 10a4c2a55a1927a1108fcfdb8c05d08baa92f7fa (10a4c2a55)
-17. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
-18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-20. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-21. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-22. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-23. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-24. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-25. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-26. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-27. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-28. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-29. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
+17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+19. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+20. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+21. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+22. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+23. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+24. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+25. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+26. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+27. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+28. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
