@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T19:50:17Z
+# WORKER-1 status, 2026-12-15T20:04:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: 
+- last progress: [run_gates] 0/9 jobs done · running TAILWHEEL 811 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -19,8 +19,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - gtrio1  ref=b824baede8a1eea4dbc29f4f34565cdad5d750fd build
 - planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
-- pilot-l1w-g-b  ref=30025bb4c9e1a74f9a2061acacdfe632af987027 build
-- pilot-l1w-g-m  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
