@@ -147,7 +147,10 @@ function speciesNames() {
 // the sign painter's roadside keys - read at call time, so a pack loaded later is offered
 function objectKeys(kind, rec) {
   // G411: the parked aeroplanes - the archetypes, the stock designs, your own saved builds
-  if (kind === 'aircraft') { const PK = (typeof window !== 'undefined' && window.PARKED) || null; return PK && PK.keys ? PK.keys() : []; }
+  // (only what is offered, the user 15 Dec: CAGE_DESIGN.cardOffered; the rule stands here and not in parked.js, whose own
+  // source signs the cooked parked planes)
+  if (kind === 'aircraft') { const PK = (typeof window !== 'undefined' && window.PARKED) || null, D = (typeof window !== 'undefined' && window.CAGE_DESIGN) || null;
+    return PK && PK.keys ? PK.keys().filter(k => !(D && D.cardOffered) || !/^arch:/.test(k[0]) || D.cardOffered({ key: k[0].slice(5) })) : []; }
   // THE ANIMALS (2026-09-22): the baked table's own order (the registry IS the
   // list - nothing here scans a directory), each row saying where it lives
   if (kind === 'animal') {
@@ -1864,6 +1867,8 @@ function mount(host, ctx) {
       else rows.note(insp, 'the species "' + e.key + '" is not in the animal table of this build');
     } else if (layer === 'objects' && (e.kind === 'prop' || e.kind === 'billboard' || e.kind === 'aircraft')) {
       const keys = objectKeys(e.kind, rec);
+      // a plane parked from a card no longer offered keeps its row: the list never swaps it for another
+      if (e.kind === 'aircraft' && e.key && !keys.some(k => k[0] === e.key)) keys.unshift([e.key, 'parked here · ' + e.key.replace(/^\w+:/, '')]);
       if (keys.length) rows.select(insp, e.kind, keys, () => e.key, v => ed(x => { x.key = v; }, e.kind + ' of ' + id));
       numRow(insp, 'x (m)', () => e.x, v => ed(x => { x.x = +v.toFixed(2); }, 'place of ' + id, 'x'), metres);
       numRow(insp, 'z (m)', () => e.z, v => ed(x => { x.z = +v.toFixed(2); }, 'place of ' + id, 'z'), metres);

@@ -95,6 +95,8 @@ if (BASE) {
     check(short <= 0.01, '1 ' + a.key + ' footprint holds its nodes', 'half ' + zm.toFixed(2) + '/' + F[0] + ', nose ' + (-x0 + 0.3).toFixed(2) + '/' + F[1] + ', tail ' + x1.toFixed(2) + '/' + F[2]);
     n++;
   }
+  { const E = C.FLEET_SPOT_FOOT, big = Object.entries(C.GP_PARKED_FOOT).filter(([, d]) => d[0] > E.half || d[1] > E.fwd || d[2] > E.aft).map(q => q[0]);
+    check(E.half === 8 && E.fwd === 2.1 && E.aft === 7.1 && !big.length, '1 the stands\' size is the fixed envelope (8.0 / 2.1 / 7.1) and every footprint row fits it', big.join(', ')); }
   check(n >= 20, '1 the table was checked against ' + n + ' archetypes', worst ? 'tightest ' + worst.k + ' ' + worst.s.toFixed(2) + ' m' : '');
 }
 

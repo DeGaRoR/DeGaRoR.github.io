@@ -84,6 +84,14 @@ function ruleUnits(np) {
   const gen = D.ARCHETYPES.filter(a => !np.authored(a));
   t(gen.length >= 15, 'the non-authored cards are the generator\'s outputs (' + gen.length + ' cards; authored ' +
     D.ARCHETYPES.filter(a => np.authored(a)).map(a => a.key).join(', ') + ')');
+  // WHAT A PLAYER IS OFFERED (the user, 15 Dec): the hidden cards are the procedural ones, all of them and nothing else; the
+  // three pickers ask the one rule, and a hidden card still bakes (an airfield saved with one parked on it shows it)
+  { const off = D.ARCHETYPES.filter(a => !D.cardOffered(a)).map(a => a.key).sort(), pro = gen.map(a => a.key).sort();
+    t(off.join() === pro.join(), 'the cards not offered are the ' + pro.length + ' procedural ones', off.filter(k => !pro.includes(k)).concat(pro.filter(k => !off.includes(k))).join(', '));
+    const src = f => fs.readFileSync(path.join(T, '..', 'src', 'viewer', f), 'utf8');
+    t(/authored\(a\) && d\.cardOffered\(a\)/.test(src('new_plane.js')) && /=== kind && d\.cardOffered\(a\)/.test(src('design_flow.js')) && /D\.cardOffered\(\{ key: k\[0\]\.slice\(5\) \}\)/.test(src('premises_ui.js')), 'the three pickers ask CAGE_DESIGN.cardOffered');
+    const A = D.ARCHETYPES.find(a => a.key === 'caravan'); let b = null; try { b = D.designBake(A.sel, A.over); } catch (e) {}
+    t(!!(b && b.cage && Object.keys(b.cage).length), 'a card not offered still bakes (the Caravan-alike)'); }
   // CONFIG-MATRIX section 11, as greys
   t(np.why({ engArch: 'pusher', class: 'ulm' }, 'booms', 'lofted'), 'CM: lofted single boom greyed for a pusher');
   t(np.why({ engArch: 'pushPull', class: 'n23' }, 'booms', 'rod'), 'CM: a single rod greyed for a push-pull');
@@ -287,6 +295,8 @@ async function flowCheck(np) {
     const tiles = () => tilesIn(doc.body.children.find(c => c.id === 'npWrap').querySelector('.npBody'));
     UI.open(); await new Promise(r => setTimeout(r, 0));
     const realT = tiles().filter(b => b.dataset.real);
+    { const names = D.ARCHETYPES.filter(a => !D.cardOffered(a)).map(a => '<b>' + a.name + '</b>');
+      t(!tiles().some(b => names.some(q => String(b.innerHTML).includes(q))), 'the chooser: no procedural card on its first page', tiles().length + ' tiles'); }
     t(realT.length === 1 && realT[0].dataset.real === '1' && /Real Cub/.test(realT[0].innerHTML) && /the real plane/.test(realT[0].innerHTML) && realT[0].dataset.thumb === 'cand:a.json',
       'the chooser: the Cub-alike tile is the real Cub, its name and its picture (Q5)');
     t(tiles().some(b => b.dataset.thumb === 'arch:tigermoth' && !b.dataset.real), 'the chooser: a shape whose plane is not on the lists stays a shape');

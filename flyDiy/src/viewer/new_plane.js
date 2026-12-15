@@ -239,25 +239,9 @@ function renderStart(body) {
   big('Surprise me', 'a random set of working choices - you see them before anything is built', () => {
     choices = g.randomChoices((Date.now() ^ (Math.random() * 1e9)) >>> 0); page = 'summary'; render(); });
   body.appendChild(row);
-  // START LIKE A CARD: the shed's generated cards as choice sets (the coverage table, made usable) - to the summary,
-  // where every pick is a door back
-  // (a card whose choices the rule table now greys - N4's struck discs - is not offered as a start)
-  const gen = d.ARCHETYPES.filter(a => !g.authored(a) && !d.archInactive(a) && !g.complete(g.fromArchetype(a)).cleared.length);
+  // (START LIKE A CARD, the procedural cards as filled-in choice sets, stood here until 15 Dec - the user: "Only authored planes
+  // will be offered, plus the generator". CAGE_DESIGN.cardOffered is the rule)
   const real = loadReal();
-  if (gen.length) {
-    body.insertAdjacentHTML('beforeend', '<div class="npSecH">start like one of the shed\'s designs - the choices filled in, yours to change</div>');
-    const gg = document.createElement('div');
-    gg.className = 'npGrid npSmall';
-    for (const a of gen) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'npTile';
-      b.innerHTML = svgFor(a.icon || (d.archIcon ? d.archIcon(a) : null)) + '<b>' + esc(a.name) + '</b>';
-      b.title = a.note || '';
-      realTile(b, a, real, () => { choices = g.complete(g.fromArchetype(a)).choices; page = 'summary'; render(); });
-      gg.appendChild(b);
-    }
-    body.appendChild(gg);
-  }
   // CANDIDATE OFFICIAL (FINISH-4, the user 2 Nov: "offered as their own archetype ... labeled as such"): the staging
   // pool's whole builds (builds/candidates/, garage.js candidates) - a card opens the FILE as built, unnamed and with no
   // plaque; drawn when the pool's index answers, the same door the old overlay used (GARAGE_SPEC.openCandidate)
@@ -292,7 +276,7 @@ function renderStart(body) {
     if (g0.candidates) poolCards(g0.candidates, 'candidate official — built, not validated', 'candidate official');
   }
   // THE AUTHORED RECREATIONS: hand-made to a reference, baked as they are (one build, the same hand-over)
-  const auth = d.ARCHETYPES.filter(a => g.authored(a));
+  const auth = d.ARCHETYPES.filter(a => g.authored(a) && d.cardOffered(a));
   if (auth.length && !BETA_NP) {   // (BETA: no authored recreations either)
     body.insertAdjacentHTML('beforeend', '<div class="npSecH">or take an authored recreation as it was drawn</div>');
     const ga = document.createElement('div');

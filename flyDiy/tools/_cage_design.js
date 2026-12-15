@@ -4366,10 +4366,17 @@ function archInactive(a) {
   return null;
 }
 
+// WHAT A PLAYER IS OFFERED (the user, 15 Dec: "Only authored planes will be offered, plus the generator"): these cards are
+// procedural - no authored build stands behind them. They leave the pickers (new_plane.js, design_flow.js, parked.js keys)
+// and stay in the table: the gates fly them, and an airfield saved with one parked on it still shows it (parked.js specOf)
+const PROCEDURAL = new Set(['pietenpol', 'pittsAlike', 'sesqui', 'caravan', 'rv', 'savannah', 'ul1', 'floatplane', 'pusherPod',
+  'motorglider', 'radial', 'etrainer', 'ttail', 'vtail', 'mw5', 'da62', 'twinBush', 'p38', 'trimotor', 'fourEngine', 'beaver']);
+const cardOffered = a => !!a && !PROCEDURAL.has(a.key);
+
 // CM_OFF (CONFIG-MATRIX step 4): the greyed-combination rules by id - NEW-PLANE's chooser reads them; the ids are stable
 const API = { DESIGN_ROWS, DESIGN_GROUPS, BIRTH_ROWS, ARCHETYPES, rowByKey, rowOptions, CM_OFF,
               optionOf, designApply, designSeed, designMerge,
-              designOverwriteCount, designBake, designFull, archInactive, archIcon,
+              designOverwriteCount, designBake, designFull, archInactive, archIcon, cardOffered,
               designEngineModels, designEngineFamilies, designPresetFamily,
               designPresetIndex };
 // NEW-PLANE: the tables the new-aeroplane generator reads (tools/_new_plane.js) - their own line, beside the API

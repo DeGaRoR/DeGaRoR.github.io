@@ -674,7 +674,7 @@ function renderBirth() {
   const kinds = [['recreation', 'recreations — after a real aeroplane'],
                  ['fiction', 'fictional — the shed\'s own']];
   for (const [kind, title] of kinds) {
-    const list = d.ARCHETYPES.filter(a => (a.kind || 'fiction') === kind);
+    const list = d.ARCHETYPES.filter(a => (a.kind || 'fiction') === kind && d.cardOffered(a));
     if (!list.length) continue;
     const h = document.createElement('div');
     h.className = 'dfKindH';
