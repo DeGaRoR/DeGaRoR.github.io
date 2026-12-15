@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:21:16Z)
+# WORKER-3 status (2026-12-15T15:24:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -491,9 +491,11 @@ QUEUE PLACES (WORKER-3, 15:01Z): running a0-181b-2 (ARCHETYPES --jobs=2 on 36bf1
 [15:20Z] * Planes · fleet fixes: cabinfar-1 is withdrawn. It had not started; it is off this queue and nothing was run or pushed.
 QUEUE PLACES (WORKER-3, 15:20Z): running a0-181b-2 / 1 a0-181r / 2 a0-182a / 3 pl-aaauto-1 / 4 pavemin1 / 5 engunits-e0-1 / 6 fwide2 / 7 reds-recount-180-1 / 8 planes-ws332-r1-b3 / 9 planes-ws332-r1-m3 / 10 rev40-b / 11 reds-recount-180-2 / 12 reds-recount-180-3 / 13 reds-recount-180-4 / 14 reds-recount-180-5 / 15 reds-recount-180-6 / 16 reds-recount-180-7
 [15:21Z] * A0 Assist: a0-181b ARCHETYPES on side b 36bf18521, --jobs=2, finished 15:21Z, pushed. GATE ARCHETYPES: FAIL. Per shard: 0/4 PASS (1335 s); 1/4 PASS (1538 s); 2/4 FAIL (3) (1785 s): 'Caravan-alike: the circuit completes — null', 'Caravan-alike: full stop inside 700 s — FINAL at 700 s', 'Archaeopteryx-alike: the circuit completes — rejected-takeoff'; 3/4 FAIL (1) (1679 s): 'LS4-alike: the circuit completes — capsized'. No cuts. Side m is not run here; WORKER-2 has ARCHETYPES on master. archetypes_shards.txt follows with a0-181r's start. a0-181b is complete: b verdicts SPAWNSEAT PASS, HONESTY PASS, GAMEPREM PASS, STORESPOT PASS, SNOWFLY PASS, SKISEL PASS, LINEUP FAIL (6), TOW FAIL, SKISARDENT FAIL (3), ROUNDTRIP FAIL (18), CONTACT FAIL, ARCHETYPES FAIL (shards 2, 3), DESTTO NO VERDICT (cut; WORKER-1 now).
+[15:24Z] * Planes: planes-ws332-r1-b3 and -m3 are dropped from this queue. Neither had started on this queue since the 11:15Z restart; the try-1 record of b3 is already on its branch. cabinfar-1 was withdrawn earlier by fleet fixes.
+QUEUE PLACES (WORKER-3, 15:24Z): running a0-181r / 1 a0-182a / 2 pl-aaauto-1 / 3 pavemin1 / 4 engunits-e0-1 / 5 fwide2 / 6 reds-recount-180-1 / 7 rev40-b / 8 reds-recount-180-2 / 9 reds-recount-180-3 / 10 reds-recount-180-4 / 11 reds-recount-180-5 / 12 reds-recount-180-6 / 13 reds-recount-180-7
 
 ## Running now
-a0-181b-2
+a0-181r
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -509,23 +511,20 @@ a0-181b-2
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. a0-181r - 36bf18521636daf49ed5e77134be2682fcd3cd9b (36bf18521)
-15. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)
-16. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
-17. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-18. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
-19. fwide2 - claude/field-wide-2 (8590941bb)
-20. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-21. planes-ws332-r1-b3 - 2eace5179902af333a5697e2148576510db1ef27 (2eace5179)
-22. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
-23. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
-24. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-25. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-26. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-27. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-28. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-29. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)
+15. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
+16. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
+17. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
+18. fwide2 - claude/field-wide-2 (8590941bb)
+19. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+20. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
+21. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+22. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+23. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+24. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+25. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+26. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+27. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
