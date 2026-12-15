@@ -1,0 +1,63 @@
+[run_gates] 0/6 jobs done · running COMPSTEPS 30 s, ASSETS 30 s
+=== WORLDRENDER ===
+S4 60 m/s for 4 km: nearest unready chunk 3357 m (dense band 2500 m), near parts' worst wait 10 frames / 44 ms, parts 60, urgent false
+
+GATE WORLDRENDER: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== PROGRAMS ===
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+[run_gates] 5/6 jobs done · running COMPSTEPS 60 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 90 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 120 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 150 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 180 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 210 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 240 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 270 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 300 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 330 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 360 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 390 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 420 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 450 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 480 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 510 s
+[run_gates] 5/6 jobs done · running COMPSTEPS 541 s
+=== COMPSTEPS ===
+4. REPORT (node ms): inline, the one task 8866.4 ms | in steps: 571 steps, 9274 ms in all, the longest 431 ms (a station), 104 over 20 ms, 13 over 50 ms
+   by label (n, sum, longest): a station 6 / 1369 / 431 | a site 152 / 1923 / 268 | the roads 1 / 259 / 259 | the shelves 1 / 256 / 256 | the swap 1 / 145 / 145 | plots 186 / 1942 / 55 | a wood 209 / 3262 / 39 | the overlay 1 / 24 / 24 | the renderer (make) 1 / 16 / 16 | the built links 7 / 58 / 14 | the runways 1 / 13 / 13 | the records 1 / 6 / 6 | the placement 1 / 0 / 0 | the links 1 / 0 / 0 | the parks 1 / 0 / 0 | the wood 1 / 0 / 0
+GATE COMPSTEPS: PASS
+=== MEDIA ===
+  4727 references from 112 manifests, 4727 files in media/ · index.html 20.37 MiB, 6.86 MiB gzipped (budget 7), +0.0 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 21361836 B (20861.2 KB, 7025.7 KB gzipped) · the career core career_core.5ff457aa.js 685.5 KB (217.7 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed
+GATE MEDIA: PASS
+=== ASSETS ===
+1849 images under media/ (10 in assets/, not gated), census 30086 ms
+  FLAT      0 (allowed 0)
+  DUPES     0 groups, 0 redundant files (allowed 0 / 0)
+  HUGE      0 over 4096 px (allowed 0)
+  JPGNOR    167 JPEG normal maps (allowed 167)
+  MATS      172 'new THREE.*Material' sites in 34 files (allowed 172 in 34)
+  WRITERS   writeMedia folds; write_media folds
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3
+  (30.4 s)
+  FAIL mats: src/viewer/app.js has 13 (allowed 12) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+GATE ASSETS: FAIL
+(exit code 1)
+
+──────── summary ────────
+WORLDRENDER PASS    11.0 s
+GFX       PASS     0.7 s
+PROGRAMS  PASS     6.4 s
+COMPSTEPS PASS   540.8 s
+MEDIA     PASS     2.0 s
+ASSETS    FAIL    30.5 s
+total            591.4 s
+wall             540.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

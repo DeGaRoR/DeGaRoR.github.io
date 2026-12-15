@@ -1,7 +1,7 @@
 job: townppl1
 sha: df4649597984f70cd1fc79482bca15b59b456276 (checked with git rev-parse: df4649597984f70cd1fc79482bca15b59b456276)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: batches 1-2 of 6
+state: PARTIAL: batches 1-3 of 6
 
 [batch1]
 start 2026-12-15T16:57:00Z
@@ -16,6 +16,11 @@ end 2026-12-15T17:10:15Z rc=1
 [batch3]
 start 2026-12-15T17:10:15Z
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GFX,PROGRAMS,COMPSTEPS,ASSETS,MEDIA,WORLDRENDER
+end 2026-12-15T17:19:16Z rc=1
+
+[batch4]
+start 2026-12-15T17:19:16Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --only=NOCONES
 
 [build]
 tools/flight_core.js (5192.1 KB), index.html (20843.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 2ff1e0d0ed74 (491 named inputs), 3226 ms
