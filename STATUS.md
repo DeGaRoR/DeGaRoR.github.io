@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-15T09:19:49Z
+# WORKER-1 status, 2026-12-15T09:21:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- pl-vram-b1 since 02:50:46Z
-- last progress: [run_gates] 94/467 jobs done · running PREMCOOK 279 s, LOAD 209 s
-- gate lines so far: 0
+- pl-fcbis-1 since 09:21:16Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -18,10 +16,12 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- pl-fcbis-1  ref=5f1ab0cde8eafc470d7aa47c0799b01e5b67c962
-- pl-vram-m1  ref=9b0a1e2f185d27ac77d26d8bd70e40a01423d110
 - pilot-t42c-bA  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42c-mA  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
+- garage-light-slots-2  ref=facebbc9af467c74a7e7ee6fd524e507001c3b00
+- heart1  ref=ba3b80d6d3295fff56288e4322d38e43d93c388a
+- livery-stroke-stills  ref=03a0006c7b716e6c72b4f29db67495bc620a463c
+- mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
@@ -32,14 +32,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
-- livery-stroke-stills  ref=03a0006c7b716e6c72b4f29db67495bc620a463c
-- mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
-- heart1  ref=ba3b80d6d3295fff56288e4322d38e43d93c388a
-- garage-light-slots-2  ref=facebbc9af467c74a7e7ee6fd524e507001c3b00
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
-a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-177, a0-178, a0-179, a0-180, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-b2, archaeo-a-m, boxfold-1, chinook-dash-1, chinook-preset-ws109, chinook-still-after, chinook-still-before, cover-split-1, covertris1, deform-bfin-card, deform-dmg-a, deform-dmg-b, deform-dmg-c, deform-fabric-1, deform-settle-diag-1, deform-settle-up-2, deform-ws333b-card, deform-ws333b-master, ew28-derived, ew30h-instant, ew30h-instant-r1, fleet-chinook-cmp, fleet-probe-bisect, fleet-probe-boomload, fleet-probe-members, freezec-g1, freight-1, garage-open-order-2, garage-tip-row-3, h72-75-b, mapreds-jd49x-r1b, mapreds-names-r3, mapreds-names-r4, mapreds-nv-1, mapreds-parked-m1, mapreds-parked-r2, master-node-37dd-sk1of3, mownk1, perf-fc-3, perf-fc-4, perf-mirown-1, perf-mirown-2, phonefx-master-18489, piers-a-4, piers-base3, piers-fc-wip2, piers-premlake-1, pilot-flare-a, pilot-master-c, pilot-master-tour0, pilot-needk-4, pilot-needk-7, pilot-probes-1, pilot-probes-2, pilot-rolltoe-1, pilot-rolltoe-b, pilot-t11-a, pilot-t11-td, pilot-t42b-b, pilot-t4census, pilot-t4strips, pilot-taxi-a, pilot-taxi-b2, pilot-taxi2-a, pilot-thu-a-m, pilot-thu-a-x, pilot-thu-d-m, pilot-thu-d-x, pilot-thu-f-x, pilot-thu2-a-m, pilot-thu2-a-x, pl-b-a, pl-csh-b1, pl-fc-r1a, pl-mird-b2, pl-mird-m4, pl-r2-a, pl-shed-1, pl-tris-m, pl-tris-m2, pl-wt-a, pl-wt-d, pl-wt-e, pl-wt2-b, planes-stance-1, planes-tail-sweep-1, pod-datum-2, pod-datum-base, postomega-1, reds-16-b, reds-derived-9, reds-derived-9b-a, reds-e04-1, reds-engcfg-probe-b, reds-engcfg-probe2, reds-engcfg-probe2-r1, reds-quad-l1-w1, reds-recount-c1ca, reds-repin-1, reds-twski-ab, reds-walk-poddatum, reds-walk-takeoff, shell-omega-base-w1, softgpu-hdri, softgpu-master, tutreg-1b, world-density-1-1, world-ground-s0-3, wreck-sinks-2, wreck-sinks-2-base, ws193-master-c, ws193-pier-1, ws193-pier-1-c, ws240-gates, ws240-order, ws240-strike, ws246-base-g1, ws246-cheap-g1
+a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-177, a0-178, a0-179, a0-180, a0-h124t, a0-h126n, a0-h127, a0-h133a, afb39-r3, archaeo-a-b, archaeo-a-b2, archaeo-a-m, boxfold-1, chinook-dash-1, chinook-preset-ws109, chinook-still-after, chinook-still-before, cover-split-1, covertris1, deform-bfin-card, deform-dmg-a, deform-dmg-b, deform-dmg-c, deform-fabric-1, deform-settle-diag-1, deform-settle-up-2, deform-ws333b-card, deform-ws333b-master, ew28-derived, ew30h-instant, ew30h-instant-r1, fleet-chinook-cmp, fleet-probe-bisect, fleet-probe-boomload, fleet-probe-members, freezec-g1, freight-1, garage-open-order-2, garage-tip-row-3, h72-75-b, mapreds-jd49x-r1b, mapreds-names-r3, mapreds-names-r4, mapreds-nv-1, mapreds-parked-m1, mapreds-parked-r2, master-node-37dd-sk1of3, mownk1, perf-fc-3, perf-fc-4, perf-mirown-1, perf-mirown-2, phonefx-master-18489, piers-a-4, piers-base3, piers-fc-wip2, piers-premlake-1, pilot-flare-a, pilot-master-c, pilot-master-tour0, pilot-needk-4, pilot-needk-7, pilot-probes-1, pilot-probes-2, pilot-rolltoe-1, pilot-rolltoe-b, pilot-t11-a, pilot-t11-td, pilot-t42b-b, pilot-t4census, pilot-t4strips, pilot-taxi-a, pilot-taxi-b2, pilot-taxi2-a, pilot-thu-a-m, pilot-thu-a-x, pilot-thu-d-m, pilot-thu-d-x, pilot-thu-f-x, pilot-thu2-a-m, pilot-thu2-a-x, pl-b-a, pl-csh-b1, pl-fc-r1a, pl-mird-b2, pl-mird-m4, pl-r2-a, pl-shed-1, pl-tris-m, pl-tris-m2, pl-vram-b1, pl-wt-a, pl-wt-d, pl-wt-e, pl-wt2-b, planes-stance-1, planes-tail-sweep-1, pod-datum-2, pod-datum-base, postomega-1, reds-16-b, reds-derived-9, reds-derived-9b-a, reds-e04-1, reds-engcfg-probe-b, reds-engcfg-probe2, reds-engcfg-probe2-r1, reds-quad-l1-w1, reds-recount-c1ca, reds-repin-1, reds-twski-ab, reds-walk-poddatum, reds-walk-takeoff, shell-omega-base-w1, softgpu-hdri, softgpu-master, tutreg-1b, world-density-1-1, world-ground-s0-3, wreck-sinks-2, wreck-sinks-2-base, ws193-master-c, ws193-pier-1, ws193-pier-1-c, ws240-gates, ws240-order, ws240-strike, ws246-base-g1, ws246-cheap-g1
 
 ## Dropped / moved
 - reds-walk-engconfig/-stolbuilds/-pod/-skis/-dmgfabric (REDS 22:40), reds-walk-boothard (REDS), mapreds-parked-b1 (-> r2), pod-datum-1 (-> pod-datum-2), pilot-ws175-b2 (WORKER-3 has it), ew30-instant (A0: superseded, re-gated on the box), ws240-gates-r2 (served by ws240-gates, mirrored to its r2 branch), fleet-arch-ab (-> fleet-chinook-cmp), deform-dmgdamp-1/-dmginst-1/-dmgwreck-1 (Deform: on the box), deform-metal-rows-1/-settle-diag-2/-fin-diag-1 (Deform: WORKER-3 -r2 copies; skipped as unsure), freight-base (fleet fixes: FREIGHT proven on the box), chinook-preset-1/-base (-> chinook-preset-ws109; passed on the box), deform-dmgdamp2-slice (Deform: covered by a0-h130 on WORKER-3), allowables-1-w1 (fleet fixes: WORKER-2 delivers it), allowables-2-base (fleet fixes: answered by the old master base; cut mid-run, partial pushes stand), pilot-thu-e-m (Pilot: replaced by pilot-thu2-a-x/-m; stopped at 41 min of TOUR shard 0, nothing pushed), a0-h139c (A0 Assist: out of date; stopped in its first batch, nothing pushed), a0-h140b (A0 Assist: out of date; never started), ws170-gates (World: landed on master d56dcfafc, gates ran elsewhere; never started), afb39-r2 (map reds: replaced by afb39-r3; never started), garage-phone-4-base (Garage: withdrawn; never started), deform-settle-up-1 (REDS for Deform: replaced by deform-settle-up-2; never started), afb39-m1 (map reds: no longer needed; never started), deform-twist3-1 (REDS for Deform: answered on the box; never started), pilot-taxi4-a-x (Pilot: withdrawn, that version will not land; never started), coverblack1 (World: cancelled, WORKER-2 runs coverblack2; never started), prop-advice (Planes: dropped, on an older master, run on the box; never started), perf-blocks-8 (Perf Lead: withdrawn, run on the box on a newer commit; never started), petrel-variants (Planes: dropped, runs on the box; never started), archaeo-b-b2/-c-b2/-d-b2 (Planes: dropped to save credits; never started), master-node-99a9-sk1of3 (A0 REDS: replaced by master-node-37dd-sk1of3; never started), garage-open-order-fix (Garage: replaced by garage-open-order-2; never started)
