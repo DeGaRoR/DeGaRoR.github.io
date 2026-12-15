@@ -1,0 +1,132 @@
+##### step 2, b (ee6411254): cd flyDiy && node tools/run_gates.js --no-build --only=LIVERYSTROKE,LIVERY,LIVERYFRAME,LIVERYREACH,LIVERYSET,LIVERYSTICKERS,LIVERYTEXT,SKIN,SKINMAT,TAILSKIN,CARDS,EDBUGS,GARAGEBUGS,HISTORY,KITHOST,PANEL,PARKED,SAVE,BENCH,BUILD,JOIN --jobs=2 (17:50:24)
+[run_gates] 0/21 jobs done · running PARKED 30 s, TAILSKIN 30 s
+[run_gates] 0/21 jobs done · running PARKED 60 s, TAILSKIN 60 s
+[run_gates] 0/21 jobs done · running PARKED 90 s, TAILSKIN 90 s
+[run_gates] 0/21 jobs done · running PARKED 120 s, TAILSKIN 120 s
+[run_gates] 0/21 jobs done · running PARKED 150 s, TAILSKIN 150 s
+[run_gates] 1/21 jobs done · running PARKED 180 s, BENCH 20 s
+[run_gates] 1/21 jobs done · running PARKED 210 s, BENCH 50 s
+[run_gates] 2/21 jobs done · running PARKED 240 s, LIVERYSTICKERS 1 s
+[run_gates] 3/21 jobs done · running PARKED 270 s, GARAGEBUGS 27 s
+[run_gates] 3/21 jobs done · running PARKED 300 s, GARAGEBUGS 57 s
+[run_gates] 4/21 jobs done · running PARKED 330 s, LIVERYSET 17 s
+[run_gates] 4/21 jobs done · running PARKED 360 s, LIVERYSET 47 s
+[run_gates] 4/21 jobs done · running PARKED 390 s, LIVERYSET 77 s
+[run_gates] 4/21 jobs done · running PARKED 420 s, LIVERYSET 107 s
+=== SKIN ===
+still airframe: 16 buckets -> 13 meshes (merged 5 into 2), skipped {"moves":2,"lamp":2,"crew":2,"clear":2,"posed":1}
+
+GATE SKIN: PASS
+=== CARDS ===
+56 ok, 0 red
+GATE CARDS: PASS
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== TAILSKIN ===
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 4 tail skin(s) finSkin:alloy finRud:alloy stabSkin:alloy stabElev:alloy
+  MEMBER: 42 cards, 171 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== LIVERYREACH ===
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 24 pass, 0 fail
+GATE LIVERYREACH: PASS
+[run_gates] 11/21 jobs done · running PARKED 450 s, LIVERY 11 s
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+[run_gates] 12/21 jobs done · running PARKED 480 s, LIVERYFRAME 14 s
+[run_gates] 12/21 jobs done · running PARKED 510 s, LIVERYFRAME 44 s
+=== LIVERYFRAME ===
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 72 ok, 0 failed
+GATE LIVERYFRAME: PASS
+=== LIVERYSET ===
+  selftest remove takes the worn one: red (ok)
+  selftest the door always writes the rows: red (ok)
+GATE LIVERYSET: PASS
+=== LIVERYTEXT ===
+72 checks
+GATE LIVERYTEXT: PASS
+=== LIVERYSTICKERS ===
+stol-river 0.09%; grizzly-range 0.12%; orca 0.14%; winged-prop 0.06%; midnight-valley 0.16%; northern-shield 0.23%; bear-paw 0.14%; true-north 0.09%; bull-moose 0.10%; lighthouse 0.12%; glassy-panorama 0.15%; alaska 0.08%; 76 builds held
+  153 / 153 checks
+GATE LIVERYSTICKERS: PASS
+=== LIVERYSTROKE ===
+livery stroke: 104 passed, 0 failed
+GATE LIVERYSTROKE: PASS
+=== EDBUGS ===
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+=== GARAGEBUGS ===
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+[run_gates] 15/21 jobs done · running PARKED 540 s, JOIN 17 s
+[run_gates] 15/21 jobs done · running PARKED 570 s, JOIN 47 s
+[run_gates] 17/21 jobs done · running JOIN 77 s, KITHOST 10 s
+=== HISTORY ===
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+[run_gates] 20/21 jobs done · running JOIN 107 s
+[run_gates] 20/21 jobs done · running JOIN 137 s
+[run_gates] 20/21 jobs done · running JOIN 167 s
+[run_gates] 20/21 jobs done · running JOIN 197 s
+[run_gates] 20/21 jobs done · running JOIN 227 s
+[run_gates] 20/21 jobs done · running JOIN 257 s
+[run_gates] 20/21 jobs done · running JOIN 287 s
+=== JOIN ===
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== BENCH ===
+
+166/166 checks
+GATE BENCH: PASS
+=== KITHOST ===
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 531 ms
+  64/64 checks, 27.9 s
+GATE KITHOST: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 387824 tris under the Cub, 377258 under the metal Cessna; geometry f1b5afaafda2201f / ac5939b6b0eab073, atlas 53f03e31a80a2bc9 / 4de23ca66626ab65
+  281 checks
+GATE PARKED: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+SKIN      PASS     3.7 s
+CARDS     PASS     3.0 s
+BUILD     PASS     1.6 s
+SKINMAT   PASS     4.0 s
+TAILSKIN  PASS   160.3 s
+LIVERYREACH PASS     0.0 s
+LIVERY    PASS    26.8 s
+LIVERYFRAME PASS    53.8 s
+LIVERYSET PASS   112.3 s
+LIVERYTEXT PASS     0.2 s
+LIVERYSTICKERS PASS     4.7 s
+LIVERYSTROKE PASS     2.1 s
+EDBUGS    PASS     2.8 s
+GARAGEBUGS PASS    69.2 s
+HISTORY   PASS     0.1 s
+JOIN      PASS   303.8 s
+SAVE      PASS     1.3 s
+BENCH     PASS    78.7 s
+KITHOST   PASS    28.0 s
+PARKED    PASS   588.9 s
+PANEL     PASS     1.1 s
+total           1446.4 s
+wall             827.2 s  (jobs 2)
+
+BATTERY: PASS
+##### step 2, b exit 0 (18:04:11)

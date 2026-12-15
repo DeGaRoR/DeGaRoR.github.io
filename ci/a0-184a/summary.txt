@@ -17,32 +17,33 @@ WORLDRENDER     | 1    | PASS                             | -
 HWCOV           | 1    | PASS                             | -
 GFX             | 1    | PASS                             | -
 PATCHBOUNDS     | 1    | PASS                             | -
-LIVERYSTROKE    | 2    | (not run yet)                    | -
-LIVERY          | 2    | (not run yet)                    | -
-LIVERYFRAME     | 2    | (not run yet)                    | -
-LIVERYREACH     | 2    | (not run yet)                    | -
-LIVERYSET       | 2    | (not run yet)                    | -
-LIVERYSTICKERS  | 2    | (not run yet)                    | -
-LIVERYTEXT      | 2    | (not run yet)                    | -
-SKIN            | 2    | (not run yet)                    | -
-SKINMAT         | 2    | (not run yet)                    | -
-TAILSKIN        | 2    | (not run yet)                    | -
-CARDS           | 2    | (not run yet)                    | -
-EDBUGS          | 2    | (not run yet)                    | -
-GARAGEBUGS      | 2    | (not run yet)                    | -
-HISTORY         | 2    | (not run yet)                    | -
-KITHOST         | 2    | (not run yet)                    | -
-PANEL           | 2    | (not run yet)                    | -
-PARKED          | 2    | (not run yet)                    | -
-SAVE            | 2    | (not run yet)                    | -
-BENCH           | 2    | (not run yet)                    | -
-BUILD           | 2    | (not run yet)                    | -
-JOIN            | 2    | (not run yet)                    | -
+LIVERYSTROKE    | 2    | PASS                             | -
+LIVERY          | 2    | PASS                             | -
+LIVERYFRAME     | 2    | PASS                             | -
+LIVERYREACH     | 2    | PASS                             | -
+LIVERYSET       | 2    | PASS                             | -
+LIVERYSTICKERS  | 2    | PASS                             | -
+LIVERYTEXT      | 2    | PASS                             | -
+SKIN            | 2    | PASS                             | -
+SKINMAT         | 2    | PASS                             | -
+TAILSKIN        | 2    | PASS                             | -
+CARDS           | 2    | PASS                             | -
+EDBUGS          | 2    | 40 rows, 0 red                   | -
+GARAGEBUGS      | 2    | PASS                             | -
+HISTORY         | 2    | PASS                             | -
+KITHOST         | 2    | PASS                             | -
+PANEL           | 2    | PASS                             | -
+PARKED          | 2    | PASS                             | -
+SAVE            | 2    | PASS                             | -
+BENCH           | 2    | PASS                             | -
+BUILD           | 2    | PASS                             | -
+JOIN            | 2    | PASS                             | -
 UISMOKE         | 3    | (not run yet)                    | -
 FRAMECOST (step 4): left out at A0 Assist's word; WORKER-2 runs it as a0-184f.
 
 cuts, missing verdicts and exits:
   step1.log:90:##### step 1, b exit 0 (17:50:20)
+  step2.log:132:##### step 2, b exit 0 (18:04:11)
 
 == FAIL rows in full, side b:
 
