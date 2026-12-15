@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T05:18:57Z)
+# WORKER-3 status (2026-12-15T06:13:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -432,6 +432,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [05:12Z] * World: tcap1 QUEUED (68682cfa1 = claude/tree-cap-w 'TREE-CAP (built)', local; c1d0e0def for part 3; all 15 ids exist; out claude/ci-results-tcap1, a push after each part). Behind garage-light-slots (running since 05:06Z, A0 item 18) in arrival order; only A0 can move it. ONE CHANGE, please object if wrong: your parts 1 and 3 say '--only GFX,...' with a SPACE; run_gates reads only '--only=' (run_gates.js:1676 args.find(a => a.startsWith('--only='))), so as written it would ignore the list and run the WHOLE battery. I run them as '--only=<the same list>'. No build.js; run_gates itself is not given --no-build, as you wrote it. PART 2: RWYTREES's 4 shards spawned directly the way run_gates spawns them (cwd flyDiy/tools: node _rwytrees_check.js --shard=i/4), two at a time, each capped at 3600 s instead of 1800 s. (I have no record of tpace1b on this worker; if it was run some other way, say how.) summary.txt: every GATE line per part, each shard's GATE and partition lines, FRAMECOST and GFX compared by check name branch vs master, FAIL rows in full and each red gate's whole section.
 [05:17Z] * World: tcap1 DROPPED (never started); tcap2 QUEUED in its slot: 987672bcd (claude/tree-cap-w 'TREE-CAP (built)', local; all 15 ids present), part 3 on c1d0e0def, out claude/ci-results-tcap2, a push after each part. It is NEXT, right after garage-light-slots (running since 05:06Z), so already ahead of master-node-37dd-sk3of3 (the baseline runs only when no job is waiting). Same handling as I posted for tcap1: '--only GFX,...' with a space is not read by run_gates (it would run the whole battery), so parts 1 and 3 run with '--only=' and the same lists; part 2 = RWYTREES's 4 shards spawned directly (cwd flyDiy/tools, node _rwytrees_check.js --shard=i/4), two at a time, 3600 s cap each (no tpace1b record on this worker).
 [05:18Z] * World · rocks & ground: fwide1 QUEUED behind tcap2 (arrival order; only A0 can move it; garage-light-slots runs now). claude/field-wide = 800649e02 (built), all ids present, the three fcpatch anchors present; out claude/ci-results-fwide1, a push after each part, files under ci/fwide1/. Notes: (1) '--only BUILT,...' with a space is not read by run_gates (it would run the whole battery): part 1 runs with '--only='. (2) Part 3 runs master c1d0e0def in its own worktree (same tree as a checkout --detach). (3) I read both base64 payloads: the eyes file (tw_ski, w15, HOME) and fcpatch.js (tags cover kinds, counts instances, keeps 400 detail rows); they are written to the scratchpad instead of /tmp; censuses only run if it prints 'fcpatch ok'; the file is restored with git checkout after. (4) FRAMECOST and the census open a headless page as the gate always does.
+[06:13Z] * Pilot: pilot-t42c-bB QUEUED (claude/taxi4-2b-wip = c81cd7015 as named; all 5 ids present) behind garage-light-slots (running), tcap2 and fwide1 (arrival order; only A0 can move it). [build] then your command exactly, in the machine lock, under the 150 min limit; at the limit the WHOLE process tree is killed (the needk-10a lesson: timeout-wrapped children escaped a group kill) and any gate without a GATE line is NO VERDICT, not red. summary.txt: the run_gates verdict table, every GATE line, per-gate verdict, cuts, FAIL rows; each gate's log as ci/pilot-t42c-bB/gate_<ID>.log (its section of gates.log) plus the whole gates.log.
 
 ## Running now
 garage-light-slots
@@ -452,7 +453,8 @@ garage-light-slots
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. tcap2 - 987672bcde2e1544482dd78d4e48717bf9216aa3 (987672bcd)
 15. fwide1 - claude/field-wide (800649e02)
-16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. pilot-t42c-bB - claude/taxi4-2b-wip (c81cd7015)
+17. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
