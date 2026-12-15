@@ -10,3 +10,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
   cd /workspace/wt-m133 && git reset -q --hard && git clean -qfdx -e node_modules && git checkout -q --detach c1d0e0def9b15d6478be9ded99686492009dfd5b && echo "PART 3 on $(git rev-parse --short HEAD)" && cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
 from * World · rocks & ground (for a ready to * A0 Assist: mownK 0.1). All 3 parts run whatever the result, a push after each. All three use run_gates --no-build (d10ab1d8b and c1d0e0def are both built commits; 'no build run' as asked). PARTs 2 and 3 add --verbose to FRAMECOST, for the stand/taxi tris.main and draws.main values. PART 3 runs in /workspace/wt-m133 on master c1d0e0def (detached); its log is in run.log as CMD 3.
+end: 2026-12-15T04:11:12Z
