@@ -1,0 +1,41 @@
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 8451 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 468, the points), edits 1
+  inline NaN radius: BufferGeometry 10560 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+  inline NaN radius: BufferGeometry 6636 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+  inline NaN radius: BufferGeometry 1440 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+  inline NaN radius: BufferGeometry 5412 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+  simw NaN radius: BufferGeometry 10560 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+  simw NaN radius: BufferGeometry 6636 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+  simw NaN radius: BufferGeometry 1440 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+  simw NaN radius: BufferGeometry 5412 vertices < wreckRelease (app.js:7518:10) < wreckFrame (app.js:7298:27) < poseModel (app.js:6133:7) < Object.loop [as fn] (app.js:24060:5)
+  wall: inline 440 s, simw 417 s; rss 5749 / 7539 MB
+  FAIL inline errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+  FAIL simw errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1688 steps; simw 1690
+    flight 0 (roll-out / worker init): 844 steps, 844 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART
+  main-thread solver steps in the flights: inline 1688, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 1 flights asked (0 inline), legs 1, premises edits 1, world version sent 884 seen 884, wvBad 0, strays 0, the world made in the shed in 7690 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 468, the points), edits 1
+  wall: inline 455 s, simw 427 s; rss 5973 / 7869 MB
+  FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+  FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+GATE SIMWORKER-EDGES: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+SIMWORKER-EDGES FAIL  1740.2 s
+total           1740.2 s
+
+BATTERY: FAIL — never deliver red.
