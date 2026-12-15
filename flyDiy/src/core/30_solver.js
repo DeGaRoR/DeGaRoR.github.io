@@ -173,7 +173,7 @@ function makeSim(def, world) {
   // NO PROPELLER, NO STRIKE (15 Dec): a sailplane keeps engines[0] flagged `none` and its powerplant resolved to a propeller
   // of nothing (60_gen_spec GEN_NO_POWERPLANT), but the entry's old diameter stays in PR.D - the LS4's phantom 1.91 m disc
   // 'struck the ground' on its first step: damaged for the whole flight, its engine 'seized', no arrival ever counted
-  const NO_PROP = PR.none === true;
+  const NO_PROP = !!(def.spec && def.spec.prop && def.spec.prop.none === true);
   // THE AIR THIS SIM IS IN. A sim built with no world flies the STANDARD day:
   // genShakedown makes one that way on purpose, and a wind-tunnel probe must
   // never be in weather — which now includes the weather's air, not just its
