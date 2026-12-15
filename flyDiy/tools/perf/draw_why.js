@@ -3,6 +3,8 @@
 // is 26 us of three's own JavaScript, a ground draw 7). Beside render_js.js (PERF-LEAD): the same page in node, the same views, every
 // GL call an empty function - so three's JS alone, no driver. It only reads: the arms below are put back, nothing of the game changes.
 //   node tools/perf/draw_why.js --preset retro [--frames 160] [--agl 120] [--query ...] [--views air,taxi]
+//   ... --who 1   no timing: names every building still drawn bag by bag, and why the town's merge (render_premises hlodScan,
+//                 house_tarr classifyMat) leaves it out. Counts only, so it may run beside other work.
 // Prints, a view: (1) each family's draws by what changed since the draw before it (nothing / the material / the program); (2) by
 // full owner and object name; (3) V8's self time inside each family's draws; (4) its materials: programs, programs whose sources are
 // equal, materials whose every uniform and state is equal (one could stand for all, no pixel changed), and for each program the
@@ -70,7 +72,24 @@ const STATE = ['side', 'transparent', 'depthWrite', 'depthTest', 'depthFunc', 'b
   const frames = async n => { const tot = []; rec.on = true; for (let i = 0; i < n; i++) { rec.t = 0; await P.frames(1); tot.push(rec.t); } rec.on = false; return med(tot); };
   const progOf = m => R.properties.get(m).currentProgram, calls = () => glSets.reduce((q, G) => q + G.calls, 0);
 
+  // WHO: the house family's draws outside the merged cells, by building
+  const imgOk = t => { const i = t && t.image; return !!i && (Array.isArray(i) || (i.complete && i.naturalWidth > 0) || (!('complete' in i) && i.width > 0)); };
+  const whyMat = m => { const u = m.userData || {}, w = []; const own = k => Object.prototype.hasOwnProperty.call(m, k);
+    if (!m.isMeshStandardMaterial) w.push('type ' + m.type); if (m.isMeshPhysicalMaterial) w.push('physical'); if (u.hangarShell) w.push('hangarShell'); if (u.glassShaded) w.push('glass');
+    for (const k of ['transparent', 'vertexColors', 'flatShading', 'wireframe', 'polygonOffset', 'envMap', 'aoMap', 'lightMap', 'metalnessMap', 'alphaMap', 'bumpMap', 'displacementMap', 'emissiveMap']) if (m[k]) w.push(k);
+    if (m.alphaTest > 0) w.push('alphaTest'); if (m.emissive && (m.emissive.r || m.emissive.g || m.emissive.b)) w.push('emissive'); if (own('customProgramCacheKey')) w.push('own program key');
+    if (!u.glassShaded && !u.houseShaded) w.push('not houseShaded'); if (u.houseShaded && !(u.houseU && u.paint && u.dirt)) w.push('no paint/dirt handles'); if (u.houseU && u.houseU.uSnowK && u.houseU.uSnowK.value > 0) w.push('SNOW ' + r2(u.houseU.uSnowK.value));
+    const ts = [m.map, m.normalMap, m.roughnessMap].filter(Boolean); if (ts.some(t => t.isCompressedTexture)) w.push('compressed map'); if (ts.some(t => !t.isCompressedTexture && !imgOk(t))) w.push('map not ready');
+    for (const k of ['lampKey', 'lampCol', 'emis0', 'smokeShaded', 'parked', 'aeroskin']) if (u[k]) w.push(k); return w.join(', ') || 'mergeable'; };
+  const who = async name => { FP.camSettle && FP.camSettle(); await P.frames(240); const rb = R.renderBufferDirect, B = new Map(); let eye = null;
+    R.renderBufferDirect = function (cam, sc, geo, m, o) { if (famOf(m) === 'house') { let t = o; for (let p = o; p.parent; p = p.parent) if (p.parent.name === 'premises:houses' || p.parent.name === 'premises:roads' || p.parent.name === 'premises') { t = p; break; } if (!eye) eye = cam.matrixWorld.elements.slice(12, 15); (B.get(t) || B.set(t, []).get(t)).push([o, m]); } return rb.apply(this, arguments); };
+    await P.frames(1); R.renderBufferDirect = rb; console.log('\n  WHO - ' + PRESET + ' ' + name + ': ' + [...B.values()].reduce((n, l) => n + l.length, 0) + ' house draws in ' + B.size + ' top groups');
+    for (const [g, L] of [...B].sort((a, b) => b[1].length - a[1].length)) { const u = g.userData || {}, D = u.detail, c = D ? D.c : g.position, prim = Object.keys(u).filter(k => /^(string|number|boolean)$/.test(typeof u[k])).map(k => k + '=' + String(u[k]).slice(0, 40)).join(' ');
+      console.log('    ' + String(L.length).padStart(3) + ' draws  "' + (g.name || '') + '" under ' + (g.parent && g.parent.name) + ' at ' + Math.round(c.x) + ',' + Math.round(c.z) + ' ' + Math.round(Math.hypot(c.x - eye[0], c.y - eye[1], c.z - eye[2])) + ' m' + (D ? ' R ' + r2(D.R) + ' keep ' + D.keep.length : '') + ' lod1 ' + (u.lod1 ? u.lod1.length : 0) + ' meshes ' + g.children.filter(x => x.isMesh).length + ' | ' + prim);
+      const M = new Map(); for (const [o, m] of L) { const k = owner(m).split(' / ').pop() + ' mat "' + (m.name || '') + '" mesh "' + (o.name || '') + '" parent "' + (o.parent && o.parent.name || '') + '"' + (o.userData.merged ? ' MERGED' : '') + ': ' + whyMat(m); const e = M.get(k) || M.set(k, [0, 0]).get(k); e[0]++; e[1] += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }
+      for (const [k, e] of M) console.log('          x' + e[0] + ' (' + Math.round(e[1]) + ' tris) ' + k); } };
   const view = async name => {
+    if (+opt('who', 0)) return who(name);
     FP.camSettle && FP.camSettle(); glMode('rec'); await P.frames(240); glMode('off'); await frames(60);
     const rb = R.renderBufferDirect;
     // ---- (1) (2): a clock round every draw, by what changed since the one before
