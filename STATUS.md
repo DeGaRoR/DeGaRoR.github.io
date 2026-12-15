@@ -1,6 +1,6 @@
-2026-12-15T17:46:53Z
-RUNNING: fwide4 since 2026-12-15T17:39:29Z (part 2 of 3: FRAMECOST branch, light lane kept empty)
-QUEUE PLACES: HEAVY: 1 fwide4 (running; holds release 184) / 2 townppl1 batch 4b: NOCONES alone / 3 planes-arch2 / 4 engunits-e0-2 / 5 draw-who-1 re-run / 6 draw-why-2 (ALONE) / 7 floatkit-2 / 8 gaugecull-b6 / 9 gaugecull-b5 batch 2 / 10 gaugecull-m5 / 11 cabinfar-5 (ref fd76874b0) / 12 cabindraws-5 part 3 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (starts after the NOCONES re-run; ~2-3 h, no timer)
+2026-12-15T17:52:47Z
+RUNNING: fwide4 since 2026-12-15T17:39:29Z (part 3 of 3: FRAMECOST master, light lane kept empty)
+QUEUE PLACES: HEAVY: 1 fwide4 (running; holds release 184) / 2 pilot-l1w-b + pilot-l1w-x (2 x ~1 min, safety fix) / 3 townppl1 batch 4b: NOCONES alone / 4 planes-arch2 / 5 engunits-e0-2 / 6 draw-who-1 re-run / 7 draw-why-2 (ALONE) / 8 floatkit-2 / 9 gaugecull-b6 / 10 gaugecull-b5 batch 2 / 11 gaugecull-m5 / 12 cabinfar-5 (ref fd76874b0) / 13 cabindraws-5 part 3 (rig 418c75efc) / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (after the NOCONES re-run; no timer)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
