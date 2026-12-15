@@ -1,0 +1,11 @@
+job a0-184ls @ fa421f465d208716a8a9d496c18cd5874dd0da20 — STOPPED at A0 Assist's word: step 1 partial
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-184ls STOPPED at A0 Assist's word ('that fix is held and its source will change') at 23:41:34Z, inside step 1; steps 2-3 not run.
+b = fa421f465d208716a8a9d496c18cd5874dd0da20 + node flyDiy/tools/build.js, UNCOMMITTED: build id 36f9b368631a (dev.html, index.html, sw.js, version.json changed).
+Step 1 (--jobs=1, 10 gates), what printed before the stop: GATE FLIGHTREC: PASS | GATE UISMOKE: PASS | GATE BOOT: PASS | GATE GFX: PASS | GATE PROGRAMS: PASS. NO VERDICT (stopped before their turn or mid-run): BUILD, JOIN, LINKFRAME, GARAGEBUGS, GARAGEBUGS-PAGE.
+
+==== s1 ====
+(still running)
+
