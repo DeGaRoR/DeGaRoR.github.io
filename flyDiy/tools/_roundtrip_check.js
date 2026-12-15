@@ -266,7 +266,11 @@ async function childSetup() {
   out.door = { row: sc.rows.indexOf(DOOR) >= 0, pill: sc.pills.indexOf(DOORP) >= 0 };
   const onPage = new Set([].concat(...G.screen.pages().map(c => c.rows)).map(k => k === 'waterDetail' ? 'water' : k));
   out.gfxMissing = G.OPTIONS.filter(o => !onPage.has(o.k)).map(o => o.label);
-  out.optOnPanel = noReload.concat(reload).filter(l => sc.rows.indexOf(l) >= 0);
+  // Two names on the panel are an option's name and not its row: SCREEN's live 'frame rate' figure (flLive) and the
+  // clock's 'clouds' heading over the door to the CLOUDS section. Those two may stand, outside the GRAPHICS item only
+  const gfxItem = R.census('graphics').rows, NAMESAKES = ['frame rate', 'clouds'];
+  out.door.item = gfxItem.indexOf(DOOR) >= 0;
+  out.optOnPanel = noReload.concat(reload).filter(l => gfxItem.indexOf(l) >= 0 || (sc.rows.indexOf(l) >= 0 && NAMESAKES.indexOf(l) < 0));
   out.reloadPresent = ['world', 'storage'].filter(l => sc.rows.indexOf(l) >= 0);
   out.items = S.items();
   // THE TOUCH is the door's own click; then the pick, on the screen it opens: the first anti-aliasing choice that is not
@@ -419,7 +423,7 @@ async function main() {
     if (!S.failed) {
       ok(S.setup.sections.length > 0 && !S.setup.errors.length, 'the setup screen mounts the rail\'s sections', S.setup.sections.join(' ') + '; ' + S.setup.rows + ' rows, ' + S.setup.pills + ' pills' + (S.setup.errors.length ? '; errors ' + S.setup.errors.join(' | ') : ''));
       ok(!S.missingInRail.sections.length && !S.missingInRail.rows.length && !S.missingInRail.pills.length, 'ONE REGISTRY: every section, row and pill of the setup screen is the rail\'s', JSON.stringify(S.missingInRail));
-      ok(S.door.row && S.door.pill && !S.gfxMissing.length && !S.optOnPanel.length, 'GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)', 'door ' + JSON.stringify(S.door) + '; on no page ' + (S.gfxMissing.join(', ') || 'none') + '; still on the panel ' + (S.optOnPanel.join(', ') || 'none'));
+      ok(S.door.row && S.door.pill && S.door.item && !S.gfxMissing.length && !S.optOnPanel.length, 'GRAPHICS is the door to the one graphics screen, and every option is on a page of that screen (WS-297)', 'door ' + JSON.stringify(S.door) + '; on no page ' + (S.gfxMissing.join(', ') || 'none') + '; still on the panel ' + (S.optOnPanel.join(', ') || 'none'));
       ok(!S.reloadPresent.length && S.screenOpen && S.reloadSeen > 0 && !S.reloadLive.length, 'nothing that reloads the page can be picked from the setup screen (its graphics screen locks those choices)', 'on the panel ' + (S.reloadPresent.join(', ') || 'none') + '; the screen open ' + S.screenOpen + '; ' + S.reloadSeen + ' reloading choices, live ' + (S.reloadLive.join(', ') || 'none'));
       const want = { fly: ['route', 'drawn', 'start', 'engines', 'controls'], view: ['camera', 'instruments', 'map', 'trace', 'screen'], sky: ['night', 'weather'], graphics: ['graphics'], audio: ['sound'] };   // train 30: SOUND's rail section
       ok(JSON.stringify(S.items) === JSON.stringify(Object.entries(want).map(([k, secs]) => ({ k, secs }))), 'the setup screen\'s sections: FLY route/start/engines/controls, VIEW, SKY & WORLD time/weather, GRAPHICS', JSON.stringify(S.items));
