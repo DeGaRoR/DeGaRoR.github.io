@@ -1,0 +1,10 @@
+job: planes-nostrike-a
+ref: 59839532dfecbc2307f8e7310c33d93480de3b5b
+sha: 59839532dfecbc2307f8e7310c33d93480de3b5b
+start: 2026-12-15T21:45:19Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=GLIDE,ENGINELESS,SAILPLANE,WINCH,TOW,DMGDRIVE,DMGDETERMINISM,BUILT,COMMITHYGIENE
+end: 2026-12-15T22:50:18Z
