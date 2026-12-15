@@ -314,13 +314,16 @@ function storyFinalPose(a, o) {
 // as dirAt scores them (25_airfield siteScoreDirections; its default limits - the sheet's only move a steep or short
 // strip's score), the wind at 30 m over the field at the pilot's t; +1 along a.hdg, -1 against it; no model: +1
 function storyFinalWay(a, world, t) {
+  // ONE-WAY-LAND (15 Dec): a one-way strip's final is on its one way in (landHdg), as the pilot lands it - scored on the strip's own heading and
+  // the default limits it was posed on the closed way at w2, w4, w5, w23 and the two short strips (GATE ONEWAYLAND 3)
+  if (a && typeof a.landHdg === 'number') return CORE_MATH.cos(a.landHdg) * CORE_MATH.cos(a.hdg) + CORE_MATH.sin(a.landHdg) * CORE_MATH.sin(a.hdg) >= 0 ? 1 : -1;
   if (!a || !world || typeof siteRunwayModel !== 'function' || typeof siteScoreDirections !== 'function') return 1;
   try {
     const M = siteRunwayModel(a, world);
     if (!M || !Array.isArray(M.dir) || M.dir.length < 2) return 1;
     const wv = typeof world.wind === 'function' ? world.wind(a.x, (+a.elev || 0) + 30, a.z, t || 0) : null;
     const u = [CORE_MATH.cos(a.hdg), CORE_MATH.sin(a.hdg)];
-    const sc = siteScoreDirections(M, wv ? [wv[0], wv[2]] : [0, 0], { mode: 'land' }, typeof a.landHdg === 'number' ? [CORE_MATH.cos(a.landHdg), CORE_MATH.sin(a.landHdg)] : u, typeof a.landHdg === 'number');   // (ONE-WAY-LAND: the strip's own way in, as dirAt names it)
+    const sc = siteScoreDirections(M, wv ? [wv[0], wv[2]] : [0, 0], { mode: 'land' }, u, typeof a.landHdg === 'number');
     const D = M.dir[sc.k].u;
     return D[0] * u[0] + D[1] * u[1] >= 0 ? 1 : -1;
   } catch (e) { return 1; }
