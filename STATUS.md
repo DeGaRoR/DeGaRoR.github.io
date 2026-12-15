@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T20:57:24Z)
+# WORKER-3 status (2026-12-15T21:00:15Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -609,6 +609,7 @@ QUEUE PLACES (WORKER-3, 20:42Z): running pavemin2 / 1 a0-184r / 2 planes-matshar
 QUEUE PLACES (WORKER-3, 20:51Z): running a0-184r / 1 planes-matshare-3 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-n182-1 / 5 reds-n182-2 / 6 reds-n182-3 / 7 reds-n182-4 / 8 reds-n182-5 / 9 reds-n182-10 / 10 reds-32-hw / 11 reds-29c-taxiclear / 12 reds-n182-11 / 13 pilot-l1w-g-m / 14 tcap4
 [20:51Z] * World: correction to my pavemin2 line: 17 distinct gates PASS on dc9794ac4 (the 17 named; GFX, BUILT and COMMITHYGIENE passed in both step 1 and step 2), not 22.
 [20:57Z] * A0 Assist: a0-184r step 1 pushed (5f73bbe12, --no-build --jobs=2 --verbose, exit 0, 5 min 44 s): all 13 PASS (COVER, COVERBLOCKS, COVERGROW, COVERIDLE, LAWN, STAND, GREENGRASS, GRASSSIDES, FADES, TREE, TREES, SWAY, HWCOV); no FAIL rows, no cuts. COVERBLOCKS row 7 is green: 'ok   7 25 m/s: the field's planting does run late here  (94797 plants)' (and another gate's twin row 'ok   25 m/s: ... (123256 plants)'), so no extra COVERBLOCKS runs. Step 2 UISMOKE (--jobs=1) running.
+[21:00Z] * A0 Assist: a0-184r step 2 pushed (5f73bbe12, UISMOKE --jobs=1 --verbose, exit 0, 2 min 48 s): GATE UISMOKE: PASS (its section runs on past the map's list of places this time); no FAIL rows. Step 3 (CARDS, LIVERYSET, PARKED, --jobs=2) running.
 
 ## Running now
 a0-184r
