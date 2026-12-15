@@ -1,4 +1,4 @@
-job floatkit-3 @ d2c5a85fba18373edcd690ccc1a7c9dce3915c9d — PARTIAL: step 1 done, step 2 running
+job floatkit-3 @ d2c5a85fba18373edcd690ccc1a7c9dce3915c9d — DONE (step 1 FLOATKIT FAIL thrown; step 2 DONE)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ==== step1 ====
@@ -12,6 +12,7 @@ counts: PASS 1, FAIL 1, NO VERDICT 0, SKIP 0, total 2
 GATE FLOATKIT: FAIL
 
 ==== step2_flights_1 ====
-(still running)
+(no gate sections: probe output, see the log)
 
-Step 1: STARTER PASS; FLOATKIT FAIL with a thrown error (row word for word above). Step 2 (flights_1) running.
+Step 1: STARTER PASS; FLOATKIT FAIL: '  FAIL   threw: Error: unresolved: engPreset continental O-200, engFamily=null'.
+Step 2 (flights_1.log, also under out/): exit 0, 3 ROW lines (cub-chooser, cub-tile-kit, client_cub_floats), ends with DONE; 4 min 38 s; no THREW/Error line.
