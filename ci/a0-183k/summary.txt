@@ -1,6 +1,20 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T18:47:40Z: W=$PWD; O=$W/ci/a0-183k; mkdir -p $O; T=$W;  echo "RUN b1 $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T), nothing else running: cd flyDiy && node tools/run_gates.js --no-build --only=HITBOX --jobs=1 --verbose"; st=$(date +%s); (cd $T/flyDiy && node tools/run_gates.js --no-build --only=HITBOX --jobs=1 --verbose) > $O/b1.log 2>&1; e=$?; echo "RUN b1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE HITBOX' $O/b1.log | tail -1) | $(grep -E 'arch:jodel e' $O/b1.log | head -1 | sed 's/^ *//')"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183k >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T18:54:20Z: W=$PWD; O=$W/ci/a0-183k; mkdir -p $O; T=/workspace/wt-job-a183k-m; [ -d $T/flyDiy ] || git worktree add -q --detach $T 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3;  echo "RUN m1 $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T), nothing else running: cd flyDiy && node tools/run_gates.js --no-build --only=HITBOX --jobs=1 --verbose"; st=$(date +%s); (cd $T/flyDiy && node tools/run_gates.js --no-build --only=HITBOX --jobs=1 --verbose) > $O/m1.log 2>&1; e=$?; echo "RUN m1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE HITBOX' $O/m1.log | tail -1) | $(grep -E 'arch:jodel e' $O/m1.log | head -1 | sed 's/^ *//')"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183k >/dev/null 2>&1; exit $e
+a0-183k (A0 Assist): HITBOX's 'arch:jodel e' timing row, both sides in the same conditions: NOTHING else running on the machine (pilot-t42f-b1 paused with SIGSTOP, a0-183b's step 3 stopped and re-run after), one run after the other, order b, m, b, m; A0 Assist stopped it after m1 (b1 settles it): b2 and m2 SKIPPED. b = a7ac8b81e (claude/a0-cand-183n), m = 2d66eb3ff (master). No build (both built). cwd flyDiy: node tools/run_gates.js --no-build --only=HITBOX --jobs=1 --verbose. Logs: b1, m1, b2, m2 .log.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=0 2026-12-15T18:54:20Z
+# in run order: the GATE line and the whole 'arch:jodel e' line
+== b1  RUN b1 a7ac8b81e start 18:47:40, nothing else running
+   GATE HITBOX: PASS
+  ok   arch:jodel e: the spec shape costs less than the raster it replaces  (94 ms against 126 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+   time: HITBOX    PASS   396.4 s
+== m1  RUN m1 2d66eb3ff start 18:55:02, nothing else running
+   GATE HITBOX: FAIL
+  ok   arch:jodel e: the spec shape costs less than the raster it replaces  (62 ms against 131 ms (walk + 0.5 m raster, 160312 tris); 20.8 KB against 4.3 KB)
+   time: HITBOX    FAIL   437.7 s
+== b2  
+   NO VERDICT (not run)
+== m2  
+   NO VERDICT (not run)
+
+# every FAIL row
+(m1)   FAIL arch:cub e: the spec shape costs less than the raster it replaces  (128 ms against 123 ms (walk + 0.5 m raster, 181416 tris); 25.4 KB against 5.4 KB)
+
+FINISHED
