@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 14:05Z
+# WORKER-2 status, 2026-12-15 14:07Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,6 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **pl-v3b-b1**, started 22:56Z
 - **planes-ws347-m**, started 10:52Z
 - **a0-181c**, started 11:13Z
+- **a0-182b**, started 14:07Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -152,28 +153,30 @@ WITHDRAWN 14:00Z planes-ws347-m (* Planes: other master-180 runs cover it); not 
 QUEUE PLACES (14:00Z): 1 a0-181c (side m running) / 2 a0-182b / 3 pl-cenf-1 / 4 pl-fcbis-4 / 5 reds-28c-uismoke / 6 reds-28c-uismoke-master / 7 reds-29b-taxiclear / 8 reds-29b-taxiclear-master / 9 deform-ws189-browser / 10 deform-ws189-browser-master / 11 pilot-t42d-b2 / 12 pilot-t42d-m2
 REORDER 14:07Z (A0 Integration) and WITHDRAWN pilot-t42d-b2 / -m2 (* Pilot: moved to WORKER-1; never started here).
 QUEUE PLACES (14:07Z): 1 a0-181c (side m running) / 2 a0-182b / 3 pl-cenf-1 / 4 pl-fcbis-4 / 5 reds-29b-taxiclear-master / 6 reds-29b-taxiclear / 7 reds-28c-uismoke / 8 reds-28c-uismoke-master / 9 deform-ws189-browser / 10 deform-ws189-browser-master
+a0-181c RE-PLAN (A0 Assist, 14:07Z): side m's first run STOPPED (it had FLIGHTSCRIPT PASS, then TAXICLEAR; log kept as m_gates_stopped.log); the re-plan runs 1 m PILOTMATRIX, 2 m OPENORDER, 3 b OPENORDER, 4 m ARCHETYPES, each alone, --jobs=2 (sharding on), a push after each; summary: every FAIL / REGRESSED row per side, OPENORDER aeroplanes with errors, cut shards named. NOTE: in the second between stopping the old run and starting the re-plan, a0-182b (A0 Assist's ~12 min FRAMECOST job) started; I let it finish rather than throw it away, so the re-plan starts ~14:20 right after it, then pl-cenf-1.
+QUEUE PLACES (14:10Z): 1 a0-182b (running, ~12 min) / 2 a0-181c re-plan / 3 pl-cenf-1 / 4 pl-fcbis-4 / 5 reds-29b-taxiclear-master / 6 reds-29b-taxiclear / 7 reds-28c-uismoke / 8 reds-28c-uismoke-master / 9 deform-ws189-browser / 10 deform-ws189-browser-master
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-182b | c1d0e0def |
-| 2 | garage-light-slots-3 | a0765c6bf |
-| 3 | pl-cenf-1 |  |
-| 4 | pl-fcbis-4 |  |
-| 5 | reds-29b-taxiclear-master | c1d0e0def |
-| 6 | reds-28c-uismoke | 68e5ab5c6 |
-| 7 | reds-28c-uismoke-master | c1d0e0def |
-| 8 | reds-29b-taxiclear | b0ede3277 |
-| 9 | reds-29b-taxiclear-master | c1d0e0def |
-| 10 | deform-ws189-browser | a7d44154d |
-| 11 | deform-ws189-browser-master | c1d0e0def |
-| 12 | pilot-t42d-b2 | c81cd7015 |
-| 13 | pilot-t42d-m2 | c1d0e0def |
-| 14 | garage-light-slots-4 | fa3df0bd8 |
+| 1 | garage-light-slots-3 | a0765c6bf |
+| 2 | pl-cenf-1 |  |
+| 3 | pl-fcbis-4 |  |
+| 4 | reds-29b-taxiclear-master | c1d0e0def |
+| 5 | reds-28c-uismoke | 68e5ab5c6 |
+| 6 | reds-28c-uismoke-master | c1d0e0def |
+| 7 | reds-29b-taxiclear | b0ede3277 |
+| 8 | reds-29b-taxiclear-master | c1d0e0def |
+| 9 | deform-ws189-browser | a7d44154d |
+| 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | pilot-t42d-b2 | c81cd7015 |
+| 12 | pilot-t42d-m2 | c1d0e0def |
+| 13 | garage-light-slots-4 | fa3df0bd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-181c side m |  | stopped |  |
 | pilot-t42d-m2 14:05:15 |  | dropped |  |
 | pilot-t42d-b2 14:05:15 |  | dropped |  |
 | planes-ws347-m 14:00:57 |  | dropped |  |
