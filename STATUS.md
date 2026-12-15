@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T14:04:58Z
+# WORKER-1 status, 2026-12-15T14:05:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -13,8 +13,11 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-t42e-b2  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
+- pilot-t42e-b3  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
+- pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
+- pilot-t42e-m3  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - pl-m45-1  ref=7182abf9be6339b62024e7aed230593b50e14475
-- mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
 - deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - rev40-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
 - deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
@@ -213,5 +216,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:56Z 15 Dec: heart1 (World rocks & ground) DONE, claude/ci-results-heart1 26bcd8428, ba3b80d6d, 5 steps exit 0, fcpatch ok (in for every step), eyes heart + tw_ski measured in each. tris.main, heartk 1 / 0.5 / 0.25: GAMER heart chase 27311450 / 22616292 / 20446605 (coverRing Material 7839552 / 4877376 / 3566528, grass1 2983376 / 1512940 / 762564); taxi 22360094 / 22117596 / 21957708; stand 19508058 / 19590945 / 19600015. CURRENT heartk 1 / 0.25: heart chase 15684013 / 13023539; taxi 15163858 / 14931490. tw_ski chase and every air view unchanged with heartk (air: no coverRing keys). livery-stroke-stills-2 started 13:55Z.
 - 14:01Z 15 Dec: RECEIVED pl-m45-1 (Perf Lead): three sides each ALONE (20 s quiet first), own worktree, build.js then run_gates --jobs=2 --only=WATER,GFX,SHEDSHADOW,STAND,FLIGHTREC,UISMOKE,BUILT,COMMITHYGIENE: side 5 7182abf9b, side 4 fa61122b8, side m master c1d0e0def9b1 (all present, all 8 gates on each). Summary: each side's GATE lines + FAIL rows labelled (side 5/4/m). Queue place (pl- rule): right after livery-stroke-stills-2 (running since 13:55Z), before mownk2. Out claude/ci-results-pl-m45-1.
 - 14:04Z 15 Dec: A0 Integration ORDER RULE noted: after the running job, (1) any a0-181* from A0 Assist, (2) Pilot's pilot-t42d-b2, -b3, -m2 (TAILWHEEL,PILOTACT only), -m3 as Pilot sends them, (3) the rest in today's order. None of (1)/(2) has reached me yet; when one does it goes ahead of every job not yet started (pl-m45-1 included). Now: livery-stroke-stills-2 running, then pl-m45-1, mownk2, deform-bfin-master, rev40-m2, deform-ws189-card/-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
+- 14:05Z 15 Dec: RECEIVED Pilot's pilot-t42e-b2 (TAXICLEAR,TAILWHEEL,PILOTACT), -b3 (SIMWORKER-PLACE,PILOTCANFLY) on c81cd7015, -m2 (TAILWHEEL,PILOTACT), -m3 (SIMWORKER-PLACE,PILOTCANFLY) on master c1d0e0def9b1, replacing pilot-t42d-b2/-b3/-m2/-m3: built first, then run_gates --no-build --verbose --jobs=2 as given, NO time limit on any (so TAXICLEAR in b2 cannot be cut by a limit here), partials every 30 min. Queued NEXT in that order per A0's rule (only an a0-181* job may go before them). DROPPED mownk2 (World rocks & ground withdrew it: superseded by mown-k-1; never started). Order: livery-stroke-stills-2 (running), pilot-t42e-b2, -b3, -m2, -m3, pl-m45-1, deform-bfin-master, rev40-m2, deform-ws189-card/-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
