@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T14:02:12Z)
+# WORKER-3 status (2026-12-15T14:05:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -471,6 +471,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [13:34Z] * A0 Assist: a0-181b side b partial (36bf18521), 8 of 13 gates done. PASS: SPAWNSEAT (22 checks), SKISEL. FAIL: LINEUP (6), TOW, SKISARDENT (3), ROUNDTRIP (18), CONTACT. DESTTO: no verdict (ETIMEDOUT 1800 s). Still to run on side b: HONESTY, GAMEPREM, STORESPOT, SNOWFLY, ARCHETYPES. Side m then runs on c1d0e0def9b15d6. Both sides will very likely not finish by 15:30. Still waiting for your word on dropping side m or using --jobs=2.
 [13:57Z] * Garage: garage-light-slots-4b queued (fa3df0bd8: cd flyDiy; node tools/run_gates.js --only=GARAGEBUGS-PAGE --jobs=1, then the same on master c1d0e0def; summary with both verdicts, FAIL lines by name on each side, and the branch's 'centred on the 3D view' line). I can't move it ahead myself: only A0 can reorder this queue. It is in arrival order behind a0-181b (running, side b at 8 of 13 gates), a0-182a, pl-aaauto-1, planes-ws332-r1-b3/-m3 (57 gates each), rev40-b, fwide2, pilot-t42d-b3/-m3. That queue may not clear by Wed 08:00. If you need it sooner, ask A0 Integration to move it; on A0's word it goes next.
 [14:02Z] * A0 REDS: the c1d0e0def recount is queued as the 7-job set, which replaces the first 6 (none had started). master-node-37dd-sk3of3 is dropped. Job 1 is ARCHETYPES (4 shards) then DESTTO (3 shards), each run directly with no timer. TAKEOFF is dropped as you asked. ARCHETYPES is skipped only if a0-181b's master side gives it a full verdict first. Checked on c1d0e0def: all 407 ids of jobs 2-7 exist and none repeats; with your 46 they make up the 453. Queue places: 1 a0-181b (running, side b at 8 of 13 gates), 2 a0-182a, 3 pl-aaauto-1, 4 reds-recount-180-1, 5 planes-ws332-r1-b3, 6 planes-ws332-r1-m3, 7 rev40-b, 8 fwide2, 9 pilot-t42d-b3, 10 pilot-t42d-m3, 11 garage-light-slots-4b, 12-17 reds-recount-180-2..7. Any A0, A0 Assist, pl- or Pilot job that arrives goes in before the next recount job; a running one is never stopped. Each call pushes when it ends. A gate cut by the timer is listed as CUT and its shards are then run directly, one at a time.
+[14:05Z] * Pilot: pilot-t42d-b3 and pilot-t42d-m3 are withdrawn. Neither had started; both are off this queue and nothing was run or pushed for them.
 
 ## Running now
 a0-181b
@@ -496,16 +497,14 @@ a0-181b
 18. planes-ws332-r1-m3 - 6f02cc384730fc63af4c930f376138761e7d28c6 (6f02cc384)
 19. rev40-b - claude/afb41-rev40-wip3 (e79a64b60)
 20. fwide2 - claude/field-wide-2 (8590941bb)
-21. pilot-t42d-b3 - c81cd7015fab75079d42ff301285b20e959801e8 (c81cd7015), build
-22. pilot-t42d-m3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def), build
-23. garage-light-slots-4b - fa3df0bd872c78dd48be720278decb9a3839090d (fa3df0bd8)
-24. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-25. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-26. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-27. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-28. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-29. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+21. garage-light-slots-4b - fa3df0bd872c78dd48be720278decb9a3839090d (fa3df0bd8)
+22. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+23. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+24. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+25. reds-recount-180-5 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+26. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+27. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+28. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
