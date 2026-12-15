@@ -2144,7 +2144,8 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // say where its pixel's price is (w15 on Gamer: the pavement is 12 of the scene pass's 30 ms). The picture is wrong while a part is off. window.PAV_SPLIT
   // { value: the bits, BITS, linked, miss } - a uniform branch, so the part's work is really skipped
   const SPLIT_ON = typeof location !== 'undefined' && /[?&]pavsplit=1(?:&|$)/.test(location.search || '');
-  const SPLIT = { value: 0, linked: 0, miss: [], BITS: { passes: 1, taps: 2, seethrough: 4, noise: 8, marks: 16, relief: 32, all: 64, ruts: 128 } };
+  const SPLIT = { value: 0, linked: 0, miss: [], BITS: { passes: 1, taps: 2, seethrough: 4, noise: 8, marks: 16, relief: 32, all: 64, ruts: 128,
+    sets: 256, holes: 512, tracks: 1024, bumps: 2048, pebbles: 4096 } };   // (World 16 Dec: the relief block's own parts; 32 stays the whole block)
   if (SPLIT_ON && typeof window !== 'undefined') window.PAV_SPLIT = SPLIT;
   function splitText(G) {
     const T = Object.assign({}, G), rep = (k, a, b) => { if (T[k].indexOf(a) < 0) { SPLIT.miss.push(a.slice(0, 60)); return; } T[k] = T[k].split(a).join(b); };
@@ -2155,6 +2156,14 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     const r2 = /\nvec4 pvRuts2\(([^)]*)\) *\{/.exec(T.common); if (r2) rep('common', r2[0], r2[0] + ' if (PCUT(128)) return vec4(0.0, 0.0, 9.0, 1.0);'); else SPLIT.miss.push('pvRuts2');
     rep('map', 'if (fk >= uRoad.x) continue;', 'if (PCUT(1) || fk >= uRoad.x) continue;');
     rep('map', 'uMicro2.w > 0.5 && ', '!PCUT(32) && uMicro2.w > 0.5 && ');
+    // the relief block's parts (World): its extra texture sets (crown, hollow, trough, grass on the ridge), the potholes, the tracks (with their own
+    // trough set and marks), the bump shading (pvRelief + the two bands), the drawn pebbles
+    for (const [fn, b, none] of [['pvHoles', 512, 'vec4(0.0)'], ['pvWays', 1024, 'vec4(0.0, 0.0, -1.0, 9.0)']]) { const r = new RegExp('\\nvec4 ' + fn + '\\(([^)]*)\\) *\\{').exec(T.common);
+      if (r) rep('common', r[0], r[0] + ' if (PCUT(' + b + ')) return ' + none + ';'); else SPLIT.miss.push(fn); }
+    for (const k of ['crown', 'hollow', 'grassK']) rep('map', 'if (' + k + ' > 0.02) { Smp g = pvSet(', 'if (!PCUT(256) && ' + k + ' > 0.02) { Smp g = pvSet(');
+    rep('map', 'Smp tf = pvSet(4, uvS);', 'Smp tf; if (PCUT(256)) { tf.c = vec4(col, hgt); tf.n = vec4(nT, rough); } else tf = pvSet(4, uvS);');
+    rep('map', 'float rel = pvRelief(', 'float rel = PCUT(2048) ? 0.0 : pvRelief('); rep('map', 'if (kF > 0.01) {', 'if (!PCUT(2048) && kF > 0.01) {'); rep('map', 'if (kM > 0.01) {', 'if (!PCUT(2048) && kM > 0.01) {');
+    rep('map', 'if (rkK > 0.01) for (', 'if (!PCUT(4096) && rkK > 0.01) for (');
     rep('map', '\n    vec2 P = vec2(u, v);', '\n    vec2 P = vec2(u, v); if (PCUT(4) && cls > 4.5 && cls < 5.5 && uClass.w < 0.5 && abs(v) > 5.0) discard;');
     T.map = '\n  if (PCUT(64)) { gPavR = 0.9; gPavN = vec3(0.0, 1.0, 0.0); gPavA = 1.0; gPavDbg = vec3(0.0); diffuseColor = vec4(0.2, 0.2, 0.2, 1.0); } else ' + T.map;
     if (SPLIT.miss.length) console.error('pavement: the split lost ' + SPLIT.miss.join(' | '));
