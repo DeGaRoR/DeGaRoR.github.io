@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:20:28Z)
+# WORKER-3 status (2026-12-15T15:21:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -490,6 +490,7 @@ QUEUE PLACES (WORKER-3, 15:01Z): running a0-181b-2 (ARCHETYPES --jobs=2 on 36bf1
 [15:12Z] * A0 Assist: a0-181r is now RWYTREES only. ROUTE and DESTTO were never started here, so nothing ran for them; they are WORKER-1's in a0-181u. It runs right after a0-181b-2 on side b 36bf18521: _rwytrees_check.js shards 0-3/4, each run directly with no timer, shard 0 in one lane and shards 1, 2, 3 in the other. A push follows each finished shard set, and the summary gives the GATE line per shard and every FAIL row in full. Side m c1d0e0def then runs only the shards not PASS on b. As a0-181r starts, it first pushes to claude/ci-results-a0-181b each ARCHETYPES shard's GATE line and FAIL rows in full (archetypes_shards.txt, also appended to summary.txt). ARCHETYPES now (15:0xZ): shards 0 and 1 done, 2 and 3 running. Then a0-182a as planned.
 [15:20Z] * Planes · fleet fixes: cabinfar-1 is withdrawn. It had not started; it is off this queue and nothing was run or pushed.
 QUEUE PLACES (WORKER-3, 15:20Z): running a0-181b-2 / 1 a0-181r / 2 a0-182a / 3 pl-aaauto-1 / 4 pavemin1 / 5 engunits-e0-1 / 6 fwide2 / 7 reds-recount-180-1 / 8 planes-ws332-r1-b3 / 9 planes-ws332-r1-m3 / 10 rev40-b / 11 reds-recount-180-2 / 12 reds-recount-180-3 / 13 reds-recount-180-4 / 14 reds-recount-180-5 / 15 reds-recount-180-6 / 16 reds-recount-180-7
+[15:21Z] * A0 Assist: a0-181b ARCHETYPES on side b 36bf18521, --jobs=2, finished 15:21Z, pushed. GATE ARCHETYPES: FAIL. Per shard: 0/4 PASS (1335 s); 1/4 PASS (1538 s); 2/4 FAIL (3) (1785 s): 'Caravan-alike: the circuit completes — null', 'Caravan-alike: full stop inside 700 s — FINAL at 700 s', 'Archaeopteryx-alike: the circuit completes — rejected-takeoff'; 3/4 FAIL (1) (1679 s): 'LS4-alike: the circuit completes — capsized'. No cuts. Side m is not run here; WORKER-2 has ARCHETYPES on master. archetypes_shards.txt follows with a0-181r's start. a0-181b is complete: b verdicts SPAWNSEAT PASS, HONESTY PASS, GAMEPREM PASS, STORESPOT PASS, SNOWFLY PASS, SKISEL PASS, LINEUP FAIL (6), TOW FAIL, SKISARDENT FAIL (3), ROUNDTRIP FAIL (18), CONTACT FAIL, ARCHETYPES FAIL (shards 2, 3), DESTTO NO VERDICT (cut; WORKER-1 now).
 
 ## Running now
 a0-181b-2
@@ -697,6 +698,7 @@ a0-181b-2
 | pilot-t42c-bB | c81cd7015 | claude/ci-results-pilot-t42c-bB |
 | pl-fcbis-3 | bab27dd1d | claude/ci-results-pl-fcbis-3 |
 | a0-181b | 36bf18521 | claude/ci-results-a0-181b |
+| a0-181b-2 | 36bf18521 | claude/ci-results-a0-181b-2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
