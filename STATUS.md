@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T02:51:26Z
+# WORKER-1 status, 2026-12-15T03:00:15Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-vram-b1 since 02:50:46Z
+- last progress: [run_gates] 0/467 jobs done · running DERIVED 420 s, CLOUDSOFT 420 s
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -16,6 +18,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pl-fcbis-1  ref=5f1ab0cde8eafc470d7aa47c0799b01e5b67c962
 - pl-vram-m1  ref=9b0a1e2f185d27ac77d26d8bd70e40a01423d110
 - planes-ws332-r1-b  ref=2eace5179902af333a5697e2148576510db1ef27
 - planes-ws332-r1-m  ref=6f02cc384730fc63af4c930f376138761e7d28c6
@@ -191,5 +194,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:52Z 15 Dec: QUEUE REORDERED for A0 Assist (A0 Integration rule from W3, now WORKER-1 standing rule too: any job id starting pl- or perf-, or naming Perf Lead, runs first, right after the running job). Order after deform-bfin-card (running, call 4 of 7): pl-vram-b1, pl-vram-m1, planes-ws332-r1-b, planes-ws332-r1-m, deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1, livery-stroke-stills. PAUSED jobs stay paused. garage-shed-glass (61e050ecb) DROPPED, not run: A0 Assist: served by garage-shed-glass-2 (pushed 22:56Z elsewhere).
 - 02:34Z 15 Dec: RECEIVED mownk2 (World rocks & ground, for A0 Integration): ddd4fe04f (claude/mown-k), no build, 3 census steps at the four strip eyes (tw_ski, mt_strip, w15, HOME; eyes file decoded and checked: 4 poses, data only), mownk1's fcpatch first, a push after each step; out claude/ci-results-mownk2. Queued in arrival order, last (after livery-stroke-stills). If it must go earlier, ask via A0.
 - 02:51Z 15 Dec: deform-bfin-card (A0 REDS for Deform) DONE, claude/ci-results-deform-bfin-card 53048fd7d, b5f499ef8, all 7 calls (call 4 re-run whole after container restart 2). Calls 2 and 6 all PASS. RED: FRAMES (1: Chinook-alike IDENTITY pilPaxA.band), ARCHETYPES (Caravan-alike circuit + full stop, Archaeopteryx-alike rejected-takeoff, LS4-alike capsized), SLOPE (3), TAXICLEAR (1 chinook footprint, 11b, 11c), UNIFY (4/4 shards, STRIP/TAIL HOME>tw_ski), TOW (1/3: ALTIPORT landed off Glider Field), STOL (every card to master 1a223f427 bits + stol-null rows), DESIGNCHECK (200 N post 4.2 mm vs 1.8), WINGFLEX (1: chinook 1.12 % NEW), TREECRASH (2/3), DMGSETTLE, DMGFABRIC, DMGSCAR (3 of 109), TAILCAP (petrel), POD (c172). No gate cut by a timer (the summary CUT heading is empty). The master side (deform-bfin-master, 174fae882) runs after the planes-ws332 pair, per the reorder.
+- 03:00Z 15 Dec: RECEIVED pl-fcbis-1 (Perf Lead, the FRAMECOST garage bisect): 4 refs 5f1ab0cde, 62530fc55, e0427c1d8, f1a3dfa03 (all present, FRAMECOST in each registry), each ALONE in that order after 20 s with no node or chrome, own worktree, build.js then run_gates --jobs=1 --verbose --only=FRAMECOST; summary.txt one block per ref: GATE line + MEASURED cub/cessna boot/garage:firstFrame draws.total, boot/garage:landing draws.total / bytes.bufferData / gl.calls, taxi tris.main (or NO SUCH ROW); a push after each ref; out claude/ci-results-pl-fcbis-1. Queue place (pl- rule): right after pl-vram-b1 (running since 02:50Z), before pl-vram-m1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
