@@ -23,6 +23,7 @@
 //      AGAIN      the card's Fly (#bGo, fullReset): 6 s of frames - the same, and the flight live again
 //      DRAWN      (DIVERGED, AGAIN and before) nothing in the drawn scene holds a number that is not finite: every object's matrix,
 //                 its geometry's arrays and bounding sphere, its instances, its materials' uniforms (scan, below)
+//      RECORDED   the recorder's 'diverged' event: one, with the aeroplane, the step, the last sound speed, the first broken quantity
 //      SAVED      every flydiy.* key in localStorage parses through jsonReadFinite (70_player.js), none holds 'NaN' or
 //                 'Infinity', the working build's logbook carries the diverged row with a finite time
 //   B  a new page on A's localStorage (the next load): boot, roll out, 6 s of frames:
@@ -102,6 +103,7 @@ async function child() {
     await frames(720);
     say('12 s after');                                 // 12 s: the card, the day re-applies, the clouds sampled at 4 Hz
     R.rows.diverged = read(); R.bad.diverged = scan();
+    { const FRc = W.FLIGHT_REC, L = FRc && FRc.events ? FRc.events(100000).filter(e => e[1] === 'diverged') : []; R.rec = { n: L.length, d: L.length ? JSON.parse(JSON.stringify(L[L.length - 1][3] || null)) : null }; }
     W.document.getElementById('bGo').click();          // the card's Fly: fullReset
     await frames(360);
     R.rows.again = read(); R.bad.again = scan();
@@ -185,6 +187,9 @@ function main() {
     check(!L.length, 'DRAWN ' + k + ': no number in the drawn scene that is not finite', L.length ? L.length + ': ' + L.slice(0, 12).map(x => x.what + ' @ ' + x.name + ' x' + x.n + (x.shown ? '' : ' (hidden)')).join(' | ') : '0');
     if (SHOW) for (const x of L.slice(12, 80)) console.log('      ' + JSON.stringify(x)); }
   check(!(A.nan || []).length, 'DRAWN: no geometry measured on a position that is not finite', (A.nan || []).join(' || '));
+  // THE BREAKDOWN IS NOT SILENT (A0, 16 Dec): the held picture hides nothing from the log a player sends
+  { const q = A.rec || {}, d = q.d || {};
+    check(q.n === 1 && !!d.name && fin(d.step) && fin(d.lastV) && !!(d.firstNaN || d.fault), 'RECORDED: the flight log says which aeroplane, the step, the last speed and the first broken quantity, once', q.n + ' ' + JSON.stringify(d).slice(0, 400)); }
   check(A.readOk === A.keys && A.keys > 0, 'SAVED: every flydiy.* record reads through jsonReadFinite', A.readOk + ' / ' + A.keys);
   check(!A.nanText.length, 'SAVED: no record holds NaN or Infinity as text', A.nanText.join(', '));
   check(A.lastRow && A.lastRow.outcome === 'sim-diverged' && fin(A.lastRow.t), 'SAVED: the logbook holds the diverged flight with a finite time', JSON.stringify(A.lastRow));
