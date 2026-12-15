@@ -3,7 +3,7 @@
   {
    "id": "jolene",
    "fixture": "tools/fixtures/island_jolene.json",
-   "cooked": "2026-12-14",
+   "cooked": "2026-12-15",
    "variants": [
     {
      "name": "default",
@@ -15,7 +15,7 @@
       "mk_mp_air",
       "mk_mf_air"
      ],
-     "record": "c840f11d13ac7ddc",
+     "record": "f76d6c91f19f5f77",
      "mods": 211,
      "places": {
       "things": 568,
@@ -34,7 +34,7 @@
     {
      "name": "town",
      "drop": [],
-     "record": "9fb177a989a8a179",
+     "record": "53a4dad4762c267e",
      "mods": 280,
      "places": {
       "things": 1052,
