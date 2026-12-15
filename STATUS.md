@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-15T21:16:31Z
+2026-12-15T21:16:42Z
 RUNNING: eastpoint-1 since 21:16Z (setup + build)
-QUEUE PLACES: 1 rev40-b (last cut shard running) / 2 pl-foldwarm-2 / 3 eastpoint-1 (ref a599fa8eebc8a4af = branch tip) / 4 rev40-m2 / 5 reds-simw-1 / 6 planes-ws347-tow4 / 7 planes-pilot-sheet-1 / 8 deform-bfin-master  (WITHDRAWN, none started here: pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
+QUEUE PLACES: 1 eastpoint-1 (running) / 2 rev40-m2 / 3 reds-simw-1 / 4 planes-ws347-tow4 / 5 planes-pilot-sheet-1 / 6 deform-bfin-master  (WITHDRAWN, none started here: pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: 1 boatlab-pics-1 / 2 pilot-ft-new / 3 pilot-ft-old / 4 pilot-bvcut  -- NONE STARTED YET (pilot-ft-new/old not started): pl-foldwarm-2, eastpoint-1 and rev40-m2 each asked to run alone; light jobs start beside reds-simw-1 (5th), one at a time, ~23:30Z | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
