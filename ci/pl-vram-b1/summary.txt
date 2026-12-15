@@ -1,4 +1,9 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T02:53:08Z: ( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pl-vram-b1 >/dev/null 2>&1; done ) & PP=$!; cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2; e=$?; kill $PP 2>/dev/null; exit $e
+=== CMD exit=137 2026-12-15T09:21:10Z
 
-# parsed table (ID STATUS | first failing line)
+pl-vram-b1 (Perf Lead): ec5576f80, as given: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 (the whole battery; the build not committed). Pushed every 30 min.
+
+# CUT by the run_gates timer (ETIMEDOUT) - NOT red
+
+# the verdict table
+
+# every GATE line and FAIL row, verbatim

@@ -776,3 +776,6 @@ tools/flight_core.js (5192.1 KB), index.html (20827.8 KB), dev.html (151.2 KB), 
 [run_gates] 94/467 jobs done · running PREMCOOK 309 s, LOAD 239 s
 [run_gates] 94/467 jobs done · running PREMCOOK 339 s, LOAD 269 s
 [run_gates] 94/467 jobs done · running PREMCOOK 369 s, LOAD 299 s
+=== STOPPED 2026-12-15T09:21:10Z by A0 Integration (whole-tier run replaced by Perf Lead's --only shards on W2/W3, pl-r180-a/b): run_gates killed at 94/467 jobs done; the gate verdicts printed so far stand, the rest have NO verdict (not red)
+bash: line 1: 10324 Killed                  node tools/run_gates.js --jobs=2
+=== CMD exit=137 2026-12-15T09:21:10Z
