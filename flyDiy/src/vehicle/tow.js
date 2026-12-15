@@ -177,6 +177,28 @@ function makeTowDriver(D, line, plan, sim) {
   return S;
 }
 
+// THE TAIL KEPT FLYING (WS-329, 15 Dec 2026; the user's LS4 on the car tow: at the top, the line slack, it dived into the
+// ground). The solver turns the elevator into the tailplane's angle (elevTau rad a unit), so past the tail's own stall more
+// stick gives LESS lift: a slender sailplane's tail (the LS4's) is stalled at half the hands' travel. The hands saw the nose
+// drop, held their full 0.7 up, and held the tail stalled all the way down; the pilot, asking 0.1-0.2, had the nose coming
+// up at once. makeTailGuard(sim, def) -> (de) => de, held inside what the tail can carry at the wind it meets now (its own
+// velocity: the aeroplane's path, the pitch rate and the attitude all in it), TAIL_HOLD of the stall either way
+const TAIL_HOLD = 0.9;
+function makeTailGuard(sim, def) {
+  const P = def && def.params, T = P && P.polarTail, S = ((def && def.strips) || []).filter(s => s.kind === 'stab' || s.kind === 'vtail');
+  if (!T || !(T.aStall > 0) || !(P.elevTau > 0) || !S.length) return de => de;
+  const W = []; let wT = 0; for (const s of S) for (const [i, w] of s.w) { W.push([i, w * s.area]); wT += w * s.area; }
+  const dw = P.downwashModel === 'vortex' ? 0 : (P.downwash || 0), lim = TAIL_HOLD * T.aStall, dn = P.elevTauDn != null ? P.elevTauDn : P.elevTau;
+  return de => {
+    const A = sim.axes(), x = A[0], y = A[1]; let vx = 0, vy = 0, vz = 0;
+    for (const [i, w] of W) { vx += sim.v[i * 3] * w; vy += sim.v[i * 3 + 1] * w; vz += sim.v[i * 3 + 2] * w; }
+    const f = -(vx * x[0] + vy * x[1] + vz * x[2]) / wT, u = (vx * y[0] + vy * y[1] + vz * y[2]) / wT;
+    if (f < 5) return de;
+    const al = (1 - dw) * Math.atan2(-u, f) + (P.stabTrim || 0);
+    return Math.max(Math.min(0, (al - lim) / dn), Math.min(Math.max(0, (al + lim) / P.elevTau), de));
+  };
+}
+
 // THE TOWED GLIDER'S HANDS (the gate's; the page's player flies): wings level on the ailerons, the nose on the line with
 // the rudder, the pitch by height - never past `maxPitch`
 function makeTowHands(sim, o) {
@@ -191,7 +213,7 @@ function makeTowHands(sim, o) {
   // right at the start
   // right at the start (makeWingRunner below - WS-090 shares it with the winch launch and a launch flown by hand)
   let bank0 = null, pitch0 = null, head0 = null, pull = 0;
-  const runner = o.wingRunner !== false ? makeWingRunner(sim) : null;
+  const runner = o.wingRunner !== false ? makeWingRunner(sim) : null, tail = makeTailGuard(sim, o.def);
   const hands = (tow, dt) => {
     const A = sim.axes(), xA = A[0], zR = A[2], cg = sim.cgPos(), agl = cg[1] - g0, v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
     const pitch = Math.asin(cl(-xA[1], 1)) * 57.3, bankR = -Math.asin(cl(zR[1], 1)) * 57.3;
@@ -219,7 +241,7 @@ function makeTowHands(sim, o) {
         pull += (Math.hypot(tow.Fcar[0], tow.Fcar[1], tow.Fcar[2]) / (sim.totalM * 9.81) - pull) * Math.min(1, (dt || 0) / 0.2);
         if (pull > maxPull) want -= Math.min(TOW_DRV.noseMax, TOW_DRV.nose * (pull - maxPull));
       }
-      sim.ctl.de = cl(0.06 * (want - pitch) - 0.015 * pRate, 0.7);
+      sim.ctl.de = tail(cl(0.06 * (want - pitch) - 0.015 * pRate, 0.7));
     }
     // (the wings on the ROLL: firmer, damped by the bank's rate and with no heading in them - on one wheel a drift of 8 deg
     //  puts a 15 m wing's tip on the grass, and its drag then rolls the glider over; in the air as before)
@@ -301,4 +323,4 @@ function towRingRig(T) {
   } };
 }
 
-if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, makeTowDriver, TOW_DRV, makeTowHands, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
+if (typeof module !== 'undefined') module.exports = { towHookNodes, towNoseNodes, makeTowLine, towPlan, makeTowDriver, TOW_DRV, makeTowHands, makeTailGuard, makeWingRunner, towRingRig, TOW_CG, WING_RUN, TOW_AOA };
