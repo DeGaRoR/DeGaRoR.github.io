@@ -1803,7 +1803,7 @@ var COVER_RING = (() => {
     // a whole cell: does its block change? (an empty one brings nothing; a finer tier with no more plants than the one it replaces is
     // the same plants, the tiers nest). A cell that does not go in now is born now, as the rebuild would have said
     function cellDone(cell, was, at) {
-      cell.making = false;
+      cell.making = false; if (was && was.drawn) cell.drawn = true;   // (GRASS-GAPS: a finer tier's cell - the one it replaces still stands in the block)
       if (was) { if (was.waited || was.born === undefined) cell.born = undefined; else if (!at) keepBirths(cell, was); }   // (never drawn: born when it is; plantNear's finer cells, before the reveal, stand whole as they did)
       const same = cell.n === (was ? was.n : 0) && (!cell.n || (!SCR.n && !was.waited));   // (waited: the block never took the one it replaces)
       if (!same && (at || !S.wait || cell.born !== undefined || !root.visible || dueCell(cell))) { markBlock(cell.cx, cell.cz); return; }
@@ -1829,6 +1829,7 @@ var COVER_RING = (() => {
         const cell = cells.get(cellKey(b.bx * B + dx, b.bz * B + dz)); if (!cell) continue;
         live++;
         if (cell.making) continue;   // (cover-split-1's cell in the making: it comes whole, cellDone)
+        cell.drawn = true;   // (GRASS-GAPS)
         // (a cell that waited and comes when the fade could already show it was never drawn: it is born now)
         if (waiting.delete(cell) && cell.box && boxD2(cell.box, ex, camera.position.y, ez) < reachShown() ** 2) cell.born = undefined;
         if (cell.added) { const v = root.visible ? t : -1e9; let was = null; cell.added = false; for (const d of cell.parts.values()) { const b = d.born; if (!b || b === was) continue; was = b; for (let i = 0; i < b.length; i++) if (b[i] !== b[i]) b[i] = v; } }   // (read from the parts: a scar may have cut them since)
@@ -2119,9 +2120,32 @@ var COVER_RING = (() => {
     // blocks rebuilt and their ms; the rest of the ms is the per-block visibility pass. Nothing under 4 ms: one small event
     // a slow update, none in cruise.
     const LAYER_NAME = 'cover ring: ' + (ctx.layer || 'cover');
+    // GRASS-GAPS (A0, 15 Dec): does a slow machine outrun its planting? The flight log's 'grass' event, once a second while the field
+    // shows and the eye moves (or something is missing): of the ring's cells whose middle is within the reach, c in all, m not planted
+    // yet, l planted but not drawn yet (their block waits for its rebuild), d how near the nearest of those is (m; null: none), v the
+    // eye's speed over the ground (m/s), h its height (m). One walk of ~100 cells a second
+    let gapT = -1e9;
+    function gaps() {
+      const C = S.cell, R = S.reach, ex = camera.position.x, ez = camera.position.z, cx0 = Math.floor(ex / C), cz0 = Math.floor(ez / C), nr = Math.ceil(R / C) + 1;
+      let c = 0, m = 0, l = 0, near = Infinity;
+      for (let dz = -nr; dz <= nr; dz++) for (let dx = -nr; dx <= nr; dx++) {
+        const d = Math.hypot((cx0 + dx + 0.5) * C - ex, (cz0 + dz + 0.5) * C - ez); if (d > R) continue;
+        c++; const cell = cells.get(cellKey(cx0 + dx, cz0 + dz));
+        if (cell && (cell.drawn || !(cell.n > 0))) continue;
+        if (cell) l++; else m++;
+        if (d < near) near = d;
+      }
+      return { c, m, l, d: near < Infinity ? Math.round(near) : null, v: Math.round(Math.hypot(EYE.vx, EYE.vz) * 10) / 10, h: Math.round(STAT.agl || 0) };
+    }
+    function gapLog(t) {
+      if (t - gapT < 1000 || !S.on || S.off || !pack || !BIO || !root.visible) return;
+      gapT = t; const FR = (typeof window !== 'undefined' && window.FLIGHT_REC) || null; if (!FR || !FR.event) return;
+      const G = gaps(); if (G.v > 1 || G.m || G.l) FR.event('grass', null, null, G);
+    }
     function update() {
       const t0 = performance.now(), b0 = STAT.built; STAT.plantMs = 0; STAT.blockMs = 0; STAT.blockN = 0;
       updateBody();
+      if (FIELD && !LAWN) gapLog(t0);
       const ms = performance.now() - t0;
       if (ms >= 4) { const FR = (typeof window !== 'undefined' && window.FLIGHT_REC) || null, r1 = x => Math.round((x || 0) * 10) / 10;
         if (FR && FR.event) FR.event('deliver', ms, { s: LAYER_NAME, n: STAT.built - b0, what: 'planted ' + (STAT.built - b0) + ' cells in ' + r1(STAT.plantMs) + ' ms, rebuilt ' + STAT.blockN + ' blocks in ' + r1(STAT.blockMs) + ' ms',
@@ -2213,6 +2237,7 @@ var COVER_RING = (() => {
         return { cell: [cx, cz], mix: G.mix[k], code: G.code[k], ok: !!G.ok[k], kill: +G.kill[k].toFixed(3), cls: G.cls[k], kind: G.kind[k], boost: +G.boost[k].toFixed(3),
           cut: +G.cut[k].toFixed(3), green: G.green ? +G.green[k].toFixed(3) : null, col: [G.col[k * 3], G.col[k * 3 + 1], G.col[k * 3 + 2]].map(v => +v.toFixed(4)) }; },
       rockProtos: () => speciesOf().filter(c => rockish(c) || (S.farBush > 0 && shapedOf(c))).map(c => ({ c, P: protosOf(c) })),   // (+ the shaped shrub cards: the bushes' far tier, 17 Nov)   // the sprites' subjects (rocks and debris)
+      gaps,   // GRASS-GAPS (what the flight log's 'grass' event says)
       stat: () => Object.assign({}, STAT, { by: Object.assign({}, STAT.by), growing: growing.length }),   // (growing: the cells still in their grow - FRAMECOST's steady views wait for 0)   // a copy of the tally too (a shallow copy shared it)
       dispose: () => { api.replant(); dropBatches(); wideFree(0); scene.remove(root); },
     };
