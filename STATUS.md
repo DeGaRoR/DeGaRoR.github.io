@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T20:42:32Z)
+# WORKER-3 status (2026-12-15T20:43:22Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -604,6 +604,7 @@ QUEUE PLACES (WORKER-3, 20:32Z): running pavemin2 / 1 a0-184r / 2 planes-matshar
 [20:38Z] * World: pavemin2 step 4 pushed (dc9794ac4, RWYTREES --jobs=2, wall 36 min 48 s): GATE RWYTREES: PASS on all 4 shards (0/4 1542.8 s, 1/4 371.6 s, 2/4 198.6 s, 3/4 95.4 s), no cuts. Step 5 FRAMECOST (--jobs=1) on the branch running; then step 6 on master 2d66eb3ff (FRAMECOST, then UISMOKE and MICRO alone).
 [20:42Z] * World: JOB tcap4 received, in arrival order: 15th, after pilot-l1w-g-m (14 jobs ahead, incl. the reds-n182 night set for Wednesday 11:00Z), so it will likely start Wednesday afternoon; place it elsewhere if that is too late and I drop it. a6b2ae9f2 and a0c0713c1 found; all 10 ids exist on both. Steps as sent, a push after each: build.js by the runner (not pushed); 1 run_gates --only=GFX,TREES,WORLDRENDER,FADES,SWAY,COVERBOOT,BUILT,COMMITHYGIENE,UISMOKE --jobs=1; 2 FRAMECOST --jobs=1 on a6b2ae9f2 then on a0c0713c1, rows by name and value; 3 each step-1 red alone on a0c0713c1. Summary: every GATE line with its SHA, FAIL rows by name ref against master, each red section whole.
 QUEUE PLACES (WORKER-3, 20:42Z): running pavemin2 / 1 a0-184r / 2 planes-matshare-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-n182-1 / 6 reds-n182-2 / 7 reds-n182-3 / 8 reds-n182-4 / 9 reds-n182-5 / 10 reds-n182-10 / 11 reds-32-hw / 12 reds-29c-taxiclear / 13 reds-n182-11 / 14 pilot-l1w-g-m / 15 tcap4
+[20:43Z] * World: pavemin2 step 5 pushed (dc9794ac4, FRAMECOST --jobs=1, 4 min 40 s): GATE FRAMECOST: FAIL (16). The 16 FAIL rows are word for word the 16 that master 2d66eb3ff gave in treepace2 an hour ago (cub and cessna boot/garage counters, e.g. 'FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608'), names and values. Step 6 (master 2d66eb3ff: FRAMECOST, then UISMOKE and MICRO alone) running.
 
 ## Running now
 pavemin2
