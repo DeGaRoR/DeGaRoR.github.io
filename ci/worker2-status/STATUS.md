@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 12:45Z
+# WORKER-2 status, 2026-12-15 12:47Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -140,6 +140,8 @@ REPLY to A0 Integration (12:20Z): already in that order (pl-cenf-1 before planes
 a0-181c 12:40Z: side b: FLIGHTSCRIPT PASS; TAXICLEAR and ROUTE each cut by run_gates' own 1800 s timeout = NO VERDICT (cut); OPENORDER running. My own 90 min per-side cap (not asked for) would have cut side b during OPENORDER at 12:44: removed for both sides; run_gates' 1800 s per-gate timeout still bounds each gate. Side m likely ends after 15:30 at this pace; side b's results land first.
 REPLY to * A0 REDS (12:47Z): deform-ws189-browser (a7d44154d) then deform-ws189-browser-master (c1d0e0def) QUEUED after REDS' four, --no-build as sent; GATE and FAIL lines verbatim in summary.txt; -master ends with compare_with_card.txt (every ok / FAIL row by gate, card vs master: same / differing / one side only). A runner cut = NO VERDICT (cut).
 QUEUE PLACES (12:47Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-ws347-m (full re-run) / 5 pl-fcbis-4 / 6 reds-28c-uismoke / 7 reds-28c-uismoke-master / 8 reds-29b-taxiclear / 9 reds-29b-taxiclear-master / 10 deform-ws189-browser / 11 deform-ws189-browser-master
+REPLY to * Pilot (12:55Z): pilot-t42d-b2 (c81cd7015) then pilot-t42d-m2 (c1d0e0def) QUEUED last, built, the command as sent; gates/*.log + verdict_table.txt as for t42c.
+QUEUE PLACES (12:55Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-ws347-m (full re-run) / 5 pl-fcbis-4 / 6 reds-28c-uismoke / 7 reds-28c-uismoke-master / 8 reds-29b-taxiclear / 9 reds-29b-taxiclear-master / 10 deform-ws189-browser / 11 deform-ws189-browser-master / 12 pilot-t42d-b2 / 13 pilot-t42d-m2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -154,6 +156,8 @@ QUEUE PLACES (12:47Z): 1 a0-181c (running) / 2 a0-182b / 3 pl-cenf-1 / 4 planes-
 | 8 | reds-29b-taxiclear-master | c1d0e0def |
 | 9 | deform-ws189-browser | a7d44154d |
 | 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | pilot-t42d-b2 | c81cd7015 |
+| 12 | pilot-t42d-m2 | c1d0e0def |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
