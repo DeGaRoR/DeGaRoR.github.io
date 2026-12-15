@@ -244,6 +244,21 @@ console.log('GATE GFX');
     const own = rungOf('gamer', 'x4'), rig = rungOf('ultra', 'x1', '?bumps=x2');
     ok(Object.keys(want).every(p => got[p] === want[p]) && own.rung === 'x4' && own.k === 4 && rig.rung === 'x2' && rig.k === 2,
        'auto picks the rung by the preset (' + Object.keys(got).map(p => p + ' ' + got[p]).join(', ') + '); a player\'s pick stays (gamer + light: ' + own.rung + '); ?bumps= rigs over the row (' + rig.rung + ')'); }
+  // PAVE-MIN (A0 for the user, 15 Dec): road and runway detail - a free reload row, one default on every preset (DEF: min since
+  // World's load proof of 15 Dec, ~25 s sooner to flying; full before), every rung selectable; a pick
+  // stays; ?pavdetail= rigs over it; a change reloads the page only when the rung this load compiled differs
+  { const O = G.OPTIONS.find(o => o.k === 'pavdetail'), DEF = 'min', other = DEF === 'full' ? 'min' : 'full';
+    ok(O && O.free && O.reload && G.get().pavdetail === DEF && O.def === DEF && O.steps.map(x => x.v).join(',') === 'full,low,min' && O.steps.filter(x => x.v !== 'full').every(x => /still feel/.test(x.why)) &&
+       Object.keys(G.PRESETS).every(p => !('pavdetail' in G.PRESETS[p])) && G.GROUPS.find(g => g.k === 'terrain').rows.includes('pavdetail'),
+       'the road and runway detail: a free reload row, ' + DEF + ' by default, full / low / min selectable, set by no preset, its text says the wheels still feel what is not drawn (PAVE-MIN)');
+    const at = (preset, pick, search) => { const n = { reloads: 0 }, st = { 'flydiy.gfx': JSON.stringify(Object.assign({}, G.PRESETS[preset], { preset, pv: 99 }, pick ? { pavdetail: pick } : {})) };
+      const w = makeWindow(st); w.location = { search: search || '', reload() { n.reloads++; } };
+      vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w));
+      return { rung: () => w.GFX.pavdetail().rung, set: v => w.GFX.set('pavdetail', v), n }; };
+    const every = Object.keys(G.PRESETS).filter(p => at(p).rung() !== DEF), own = at('gamer', other), rig = at('gamer', other, '?pavdetail=low'), live = at('gamer');
+    live.set(DEF); const same = live.n.reloads; live.set(other);
+    ok(!every.length && own.rung() === other && rig.rung() === 'low' && same === 0 && live.n.reloads === 1 && live.rung() === DEF,
+       DEF + ' on every preset' + (every.length ? ' BUT ' + every.join(', ') : '') + '; a pick stays (' + own.rung() + '); ?pavdetail= rigs over it (' + rig.rung() + '); a new rung reloads once (' + live.n.reloads + '), the same one never (' + same + ')'); }
   ok(G.GROUPS[0].rows.slice(0, 3).join() === 'fps,scale,aa', 'performance carries the frame rate, the scale and the smoothing (the preset heads it)');
   const collect = grouped => {
     const got = { rows: [], pills: [], secs: [] };

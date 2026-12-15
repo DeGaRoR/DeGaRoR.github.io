@@ -343,6 +343,37 @@ const W8 = world(withMicro('w7', MICRO8));
   if (L) for (let i = 0; i < pav.length / 4; i += 7) { const q = L.toLocal(pos[i * 3], pos[i * 3 + 2]), uv = L.f.toUV(q[0], q[1]); nn++; if (Math.abs(uv[0] - pav[i * 4]) > 0.01 || Math.abs(uv[1] + pav[i * 4 + 1]) > 0.01) flip++; }
   verdict(L && nn > 20 && flip === 0, `the ribbon's (u, v) is the field's (u, -v) at ${nn} vertices of w7 (${flip} off by more than 1 cm)`);
 }
+// ---- 9b. THE DETAIL RUNG (PAVE-MIN, A0 for the user, 15 Dec) -----------------------------------------------------------
+// Section 9 above reads PAVEMENT.GLSL, the FULL rung's text: the drawn = felt twin holds on 'full'. The graphics row 'road and runway
+// detail' (min by default) cuts whole functions out of what the two hooks hand to the compiler, so on low / min the wheels feel ruts and holes that
+// are not drawn - said here, in the row's text and in GATE GFX, never hidden. Pinned: full is the shader's text byte for byte; low and min
+// differ from it in exactly their own functions, each a bare "nothing here" return, the signatures and every other line the same; the
+// program key tells the rungs apart (two rungs under one key would draw whichever compiled first)
+{
+  const file = require.resolve('../src/viewer/pavement.js'), was = require.cache[file], hadLoc = 'location' in global, loc = global.location;
+  const CUT = { full: [], low: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles'], min: ['pvTread', 'pvBand', 'pvRuts2', 'pvHoles', 'pvWays'] };
+  const blank = (t, names) => { let o = t; const bodies = {}; for (const n of names) { const m = new RegExp('\\n(?:float|vec4) ' + n + '\\([^)]*\\) *\\{').exec(o); if (!m) return { o: n + ' missing', bodies };
+    let b = m.index + m[0].length, d = 1; const a0 = b; for (; d && b < o.length; b++) d += o[b] === '{' ? 1 : o[b] === '}' ? -1 : 0; bodies[n] = o.slice(a0, b - 1).trim(); o = o.slice(0, a0) + o.slice(b - 1); } return { o, bodies }; };
+  const inc = ['begin_vertex', 'map_fragment', 'roughnessmap_fragment', 'normal_fragment_maps', 'lights_fragment_end', 'dithering_fragment'].map(x => '#include <' + x + '>').join('\n');
+  const bad = [], keys = {}, sizes = {};
+  for (const rung of ['full', 'low', 'min']) {
+    delete require.cache[file]; global.location = { search: '?pavdetail=' + rung };
+    const P = require(file), THREE = require('../vendor/three.min.js');
+    if (P.detail() !== rung) bad.push(rung + ': the rig gives ' + P.detail());
+    for (const [nm, hk, base] of [['table', P.hookT, P.tableGLSL().common], ['per strip', P.hook, P.GLSL.common]]) {
+      const sh = { uniforms: {}, _pavU: {}, vertexShader: inc, fragmentShader: inc }; hk(sh);
+      const end = sh.fragmentShader.indexOf('\n#include <begin_vertex>'), got = sh.fragmentShader.slice(0, end);
+      if (nm === 'table') sizes[rung] = got.length;
+      if (rung === 'full') { if (got !== base) bad.push('full (' + nm + ') is not the shader\'s text'); continue; }
+      const g = blank(got, CUT[rung]), b = blank(base, CUT[rung]);
+      if (g.o !== b.o) bad.push(rung + ' (' + nm + ') moved more than its functions');
+      for (const n of CUT[rung]) if (!/^return [^;]*;$/.test(g.bodies[n] || '') || !((b.bodies[n] || '').length > 20)) bad.push(rung + ' (' + nm + '): ' + n + ' is ' + g.bodies[n]);
+    }
+    keys[rung] = P.tableMat(THREE).customProgramCacheKey();
+  }
+  delete require.cache[file]; if (was) require.cache[file] = was; if (hadLoc) global.location = loc; else delete global.location;
+  verdict(!bad.length && new Set(Object.values(keys)).size === 3, `the detail rung: full is the shader's text byte for byte, low cuts ${CUT.low.join(', ')}, min those and pvWays, nothing else moves (the table's text ${sizes.full} / ${sizes.low} / ${sizes.min} characters), three program keys${bad.length ? '; ' + bad.slice(0, 3).join(' | ') : ''} - on low / min the wheels feel what is not drawn`);
+}
 // ---- 6. THE EDITOR'S BUMP ROWS (WS-133, the user 30 Nov 13:10: "I can't set the bumpiness through the editor, I should be able") --
 // the inspector writes the strip's micro through PG.microSet; an edited knob moves the ground under a wheel (world.terrainH, what the
 // solver's wheels stand on) and survives the editor's save -> load with the same ground; bumpiness 0 takes the field away

@@ -46,6 +46,7 @@
   const SOFT = !/[?&]soft=0(&|$)/.test((W.location && W.location.search) || '') && (FORCE('soft') || !!(W.WELCOME && W.WELCOME.SOFT === true));
 
   // ---- the options: named steps over the handles ---------------------------
+  const PAVD_DEF = 'min';   // PAVE-MIN: the 'road and runway detail' row's default (the one line to flip; GATE GFX pins it)
   const OPTIONS = [
     // THE FRAME RATE (G586): the cap the frame clock (app.js FLYDIY_PACE) renders at - the game's time runs on
     // the wall clock at every one of them. `free`: not a picture's, so picking one does not make the preset 'custom'.
@@ -217,6 +218,16 @@
         { v: 'auto',   label: 'auto', why: 'full relief wherever you could see it; only strips kilometres away, and roads past a few hundred metres, are drawn simpler' },
         { v: 'full',   label: 'full', why: 'every strip’s and road’s surface at its full relief at any distance' },
         { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m and a road past ~450 m drawn on coarse rows (bumps and ruts flattened, colours and marks the same): fewer triangles far off' } ] },
+    // PAVE-MIN (A0 for the user, 15 Dec: "min looks almost as good as full"): how much of the loose surfaces' relief the road and runway
+    // program draws - pavement.js DETAIL_CUT cuts whole functions out of the shader text, so the program links faster (offline on a 3080:
+    // full ~48 s, low 25.8, min 16.6). VISUAL ONLY: the wheels feel every rut and hole on every rung. One default for every preset (PAVD_DEF;
+    // no auto): 'min' (A0 for the user, 15 Dec: the default if the gain is real) - World's cold loads on the 3080 at 5120x1440, full / min / min / full:
+    // Fly to flying 161 / 138 / 127 / 154 s, the longest freeze the same (3.3-3.6 s). A player's own pick stays.
+    // The program is compiled with it, so a change RELOADS the page; ?pavdetail=full|low|min a rig over the row
+    { k: 'pavdetail', label: 'road and runway detail', free: true, reload: true, def: PAVD_DEF, steps: [
+        { v: 'full', label: 'full', why: 'gravel, dirt, sand, mud, snow and grass surfaces with their drawn ruts, potholes, wheel tracks and tyre tread: the longest first load - RELOADS the page' },
+        { v: 'low', label: 'low', why: 'the worn wheel tracks stay; the drawn ruts, potholes and tyre tread go (the wheels still feel them): a faster first load - RELOADS the page' },
+        { v: 'min', label: 'min', why: 'the worn wheel tracks go too (the wheels still feel the ruts and potholes that are not drawn); concrete and asphalt look the same: the fastest first load - RELOADS the page' } ] },
     // BUMP-DETAIL (WS-298; THE USER 14 Dec via A0: OK to the bump detail ladder): how fine a bumpy strip's ribbon is drawn - render_world
     // stripSpec's rows, STRIP_MICRO.REFINE_MIN x the rung along and REFINE_MIN_V x the rung across. VISUAL ONLY: the wheels, the pilot, the
     // dust and the puddles read world.terrainH, never the mesh; the plain unrefined form is never used for a near strip (every rung refines).
@@ -584,6 +595,9 @@
   const bumpsRung = () => { const q = /[?&]bumps=(x1|x2|x4)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
     return S.bumps === 'auto' || !S.bumps ? (BUMPS_OF[S.preset] || BUMPS_OF[S.build] || 'x1') : S.bumps; };
   let BOOT_BUMPS = 'x1';   // set right after load() (the end of this file): read here, S would still be the default preset's
+  // PAVE-MIN: the pavement program's rung, and the one this load compiles with (set after load(), like BOOT_BUMPS)
+  const pavRung = () => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); return q ? q[1] : S.pavdetail || PAVD_DEF; };
+  let BOOT_PAVD = PAVD_DEF;
   // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
@@ -806,6 +820,8 @@
         BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
     // BUMP-DETAIL: the strips were built with BOOT_BUMPS - the row's own change reloads when the rung differs (never under a ?bumps= rig)
     if (ks.includes('bumps') && bumpsRung() !== BOOT_BUMPS && W.location && !/[?&]bumps=/.test(W.location.search || '')) { W.location.reload(); return; }
+    // PAVE-MIN: the pavement's program was compiled with BOOT_PAVD (never under a ?pavdetail= rig)
+    if (ks.includes('pavdetail') && pavRung() !== BOOT_PAVD && W.location) { W.location.reload(); return; }
     // colour management is decided at construction: store the choice for the
     // page's loader (flydiy.cm) and reload when it differs from what runs
     if (W.THREE && W.THREE.ColorManagement) {
@@ -865,7 +881,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'steady', 'drawDist', 'planeMat', 'farTrees'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'pavdetail', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -1345,6 +1361,7 @@
 
   load();
   BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
+  BOOT_PAVD = pavRung();      // PAVE-MIN: the pavement program's rung, the same way
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
@@ -1352,6 +1369,7 @@
     OPTIONS, PRESETS, PRESET_LABEL, DEFAULT, BANDS, SHADOWS, GROUPS,
     get: () => Object.assign({}, S),
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
+    pavdetail: () => ({ rung: BOOT_PAVD }),   // PAVE-MIN: this load's rung (pavement.js detail())
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
     setMany, screen: SCR,   // THE GRAPHICS SCREEN (the user 9 Dec): GFX.screen.open({ noReload, after }) - the rungs, the categories, Apply
