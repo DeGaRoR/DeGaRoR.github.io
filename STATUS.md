@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T04:22:08Z)
+# WORKER-3 status (2026-12-15T04:36:07Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -427,9 +427,10 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [03:48Z] * Garage: garage-cpu-ab PUSHED 03:48:06Z (claude/ci-results-garage-cpu-ab), e70f83788, your command exactly (run_gates built in the worktree, nothing committed). PASS: GARAGEFIRST, MATLIB, BUILD, LIGHT, SHEDSHADOW, ROOMMERGE, HANGARVIEW, GARAGEVIEW, COMMITHYGIENE, HANGAR, DERELICT, BUILT (12). FAIL: UISMOKE only, with no FAIL row printed: its section ends right after the 'MAP: the places and their kinds' line. Re-run alone on master 174fae882: UISMOKE FAIL, the SAME section line for line (timings stripped), so it is master's own, not the branch's. No cuts. Queue: sea-float-rows started 03:48Z.
 [04:21Z] * Planes · seaplanes: sea-float-rows PUSHED 04:21:07Z (claude/ci-results-sea-float-rows), claude/scratch-seaplanes-14dec, your command exactly (tools/_scratch_float_job.sh rows, in the machine lock). Exit 0, ran 03:48-04:21Z, 'JOB END rows' printed; 25 ROW lines in run.log (no gate, so no verdict to give). Queue: garage-hwstep-flight-2 next.
 [04:22Z] * Garage: garage-hwstep-flight-2 PUSHED 04:21:58Z (claude/ci-results-garage-hwstep-flight-2), 0d741c68e, your list exactly (run_gates built in the worktree, nothing committed). PASS: BOOT, HWCOV, GFX, BUILD, COMMITHYGIENE, BUILT. FAIL: UISMOKE only, no FAIL row printed (its section stops after the 'MAP: the places and their kinds' line); alone on master 9b0a1e2f1: UISMOKE FAIL with the same section line for line, so master's own (the same as on garage-cpu-ab). No cuts. The whole list is quick here (~30 s with the build).
+[04:36Z] * Garage: garage-shed-glass-3 PUSHED 04:35:53Z (claude/ci-results-garage-shed-glass-3), 61e050ecb vs master 174fae882, your list exactly (run_gates built, nothing committed). PASS: BOOT, BUILD, COMMITHYGIENE, BUILT. FAIL on both sides, same rows by name: FRAMECOST (18; the garage boot rows + taxi tris.main, as on master) and UISMOKE (no FAIL row; master's own). BRANCH-ONLY RED: GFX FAIL, one row, PASS on master alone: 'FAIL ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user's laptop load)', right after 'ok retro, current, gamer, ultra: every row as train 31 shipped it'. The gate prints no values on that row; the whole GFX section is in summary.txt. No cuts. Queue: livery-stroke-2 started 04:35:59Z.
 
 ## Running now
-garage-shed-glass-3
+livery-stroke-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -445,9 +446,8 @@ garage-shed-glass-3
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. livery-stroke-2 - claude/ci/livery-stroke-2 (6e87c12ab)
-15. garage-light-slots - claude/ci/light-slots (facebbc9a)
-16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. garage-light-slots - claude/ci/light-slots (facebbc9a)
+15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -611,6 +611,7 @@ garage-shed-glass-3
 | garage-cpu-ab | e70f83788 | claude/ci-results-garage-cpu-ab |
 | sea-float-rows | a7a1c0366 | claude/ci-results-sea-float-rows |
 | garage-hwstep-flight-2 | 0d741c68e | claude/ci-results-garage-hwstep-flight-2 |
+| garage-shed-glass-3 | 61e050ecb | claude/ci-results-garage-shed-glass-3 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
