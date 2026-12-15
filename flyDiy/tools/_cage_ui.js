@@ -3593,8 +3593,11 @@ function applySpec(spec, what, steps) {
   // THE TANKS COME WITH THE AEROPLANE (G99). Same rule as the paint above,
   // and unconditional for the same reason: a file with no `energy` describes
   // the default tank, not "whatever the last aeroplane carried".
+  // ...AND THE WHOLE SPEC GOES WITH THEM (15 Dec): a card that names `fuel.litres` and no vessel list is lifted into its
+  // own tanks only where the layer can see the litres (G1109 liftedVessels). Without the spec it took the default 45 L
+  // nose tank, and the join wrote that into the aeroplane: the Caravan's 1257 L in the wing was 46 L in the nose.
   if (window.CAGE_ENERGY && window.CAGE_ENERGY.fromSpec)
-    try { window.CAGE_ENERGY.fromSpec(spec && spec.energy, undefined, spec ? (spec.water || null) : null); }   // (WATER TANKS: theirs too)
+    try { window.CAGE_ENERGY.fromSpec(spec && spec.energy, spec || undefined, spec ? (spec.water || null) : null); }   // (WATER TANKS: theirs too)
     catch (e) { console.error('energy from spec:', e); }
   // THE BELLY POD COMES WITH THE AEROPLANE (G2675): a spec with no pod has none
   if (window.CAGE_POD && window.CAGE_POD.fromSpec)
