@@ -16966,7 +16966,7 @@
     }
     const trip = tripOpen('rollout');
     tripSync = null;                   // this trip's export, read once by the aircraft's keys
-    const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { tripClose(trip); reveal(); }); };
+    const toWorld = () => { rollOutStand(); tripPhase(trip, 'world', () => { cabinReady(); tripClose(trip); reveal(); }); };   // (the screen still up: no frame is drawn before it lifts)
     const anim = () => { if (sync) rollAnim(trip, toWorld); else toWorld(); };
     if (sync && window.CAGE_UI) tripPhase(trip, 'craft', anim); else anim();
   }
@@ -22148,6 +22148,7 @@
   // the panel one texture, the low seats, the pedals, throttle and stick or yoke still models); whole again in the cockpit,
   // in the shed, and from a broken or lastingly bent member round the cabin until the repair. It took GAUGECULL's place: no gauge is drawn outside.
   const cabinToDef = v => wreckToDef()(v);
+  function cabinReady() { if (window.CABIN_FAR && model && !model.gen) CABIN_FAR.ready(THREE, model); }   // made under the roll-out's screen (~0.15 s)
   function cabinFar() {
     if (!window.CABIN_FAR || !model || model.gen) return;
     const D = inGarage ? null : dmgNow();

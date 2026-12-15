@@ -17,6 +17,7 @@
 //   C6 BACK TO THE CHASE: the first frame after the cockpit is simple again, the same draw count as before.
 //   C7 THE SOURCE: cabinFar runs after the eye is placed and before the render; the module makes no material of its own kind.
 //   C8 THE OPTION: the menu's 'full' draws OFF's count, simple again after.
+//   C14 WHEN IT IS MADE: under the roll-out's screen. C15: the doors' handles and the backs of the open sheets are in it.
 //   C9 WHAT IT HOLDS: a dash picture, the low seats, and a control mesh for the pedals, throttle and stick or yoke.
 //   C13 THE CONTROLS MOVE in the one mesh: a control turned by its group lands within 2 mm of that group's matrix; one that
 //      has not moved is not written again.
@@ -127,6 +128,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
   const app = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8'), mod = fs.readFileSync(path.join(ROOT, 'src/viewer/cabin_far.js'), 'utf8');
   const call = app.indexOf('    cabinFar();'), place = app.indexOf('storyIntroPlace();             // G3380'), rend = app.indexOf('THE ONLY RENDER TO THE DEFAULT FRAMEBUFFER');
   check('C7', call > place && place > 0 && call < rend && !/new THREE\.\w*Material|ShaderMaterial/.test(mod) && /CABIN_FAR\.frame\(THREE, model, cam\.mode === 'cockpit', inGarage, D, def/.test(app), 'cabinFar after the eye is placed, before the render; its material is the gauge faces\' clone');
+  check('C14', /tripPhase\(trip, 'world', \(\) => \{ cabinReady\(\); tripClose\(trip\); reveal\(\); \}\)/.test(app), 'the cabin is made under the roll-out\'s screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)');
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cabinfar-'));
   for (const b of BUILDS) {
     const tag = path.basename(b, '.json'), A = path.join(tmp, tag + '_on.json'), B = path.join(tmp, tag + '_off.json');
@@ -147,6 +149,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C6 ' + tag, o.back1.main - a.back1.main === o.chase.main - a.chase.main, 'the first chase frame after the cockpit is simple again', 'OFF - ON ' + (o.back1.main - a.back1.main) + ' (was ' + (o.chase.main - a.chase.main) + ')');
     check('C8 ' + tag, !!a.optFull && a.optFull.main - a.optBack.main === o.chase.main - a.chase.main && a.optFull.main === o.chase.main, 'the option full draws the full cabin, simple again after', a.optFull ? 'full ' + a.optFull.main + ' / ' + o.chase.main + ', simple ' + a.optBack.main : '-');
     check('C9 ' + tag, !!I.dash && I.seatTris > 0 && /pedal/.test(I.controls) && /throttle/.test(I.controls) && /stick|yoke|wheel/i.test(I.controls), 'a dash picture, the low seats, the pedals, the throttle and the stick or yoke', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, controls ' + (I.controls || []).join(' ') + ' (' + I.ctlVerts + ' vertices), made in ' + I.ms + ' ms');
+    check('C15 ' + tag, /door/.test(I.fixed) && I.backTris > 0, 'the doors\' handles are in the mesh, and the open sheets have their backs (seen through the doors\' gaps)', 'at rest: ' + (I.fixed || []).join(' ') + ', back triangles ' + I.backTris);
     const Q = a.rule, all = (x, v) => !!x && Object.values(x).every(y => y === v);
     check('C10 ' + tag, !!Q && Q.found && Q.zone > 0 && Q.zone < Q.fus && Q.secs.join() === 'fuselage' && all(Q.keep, false) && all(Q.full, true) && JSON.stringify(Q.held) === '[true,true,false,false]', 'the damage rule: only the fuselage round the cabin, broken or lastingly bent; held until the repair', a.dmgError || JSON.stringify(Q));
     const V = a.pose;

@@ -159,7 +159,7 @@
     const addTris = (key, g, v0, v1, off) => {
       const rec = MT[key] || {}; if (rec.char || rec.lamp) return;
       const pk = rec.panel, mt = pk && pk !== 'gps' && pk !== 'gps2' ? CP.material(pk) : null;
-      const smp = mt ? sampler(mt, sc) : null, over = pk === 'ao' || (pk && rec.opacity < 1);
+      const smp = mt ? sampler(mt, sc) : null, cut = mt && pk !== 'faces' && pk !== 'needle' && (mt.transparent || mt.alphaTest > 0), over = pk === 'ao' || (pk && rec.opacity < 1) || cut;   // (cut: a paper label, its edges its own alpha)
       if (!pk && rec.opacity < 1) return;                       // a clear thing over the dash
       if (over && !smp) return;                                  // an overlay without its pixels would be a solid block
       const col = pk === 'gps' || pk === 'gps2' ? [16, 22, 26] : pk === 'ao' ? [0, 0, 0] : pk ? hexOf(rec.color == null ? 0xffffff : rec.color) : shade(rec.color == null ? 0x808080 : rec.color, rec.inside);
@@ -172,7 +172,7 @@
           op: over ? (pk === 'ao' ? 0.8 : 1) : 1, k: over || pk === 'faces' ? 1 : 0.62 + 0.38 * Math.max(0, nk), uv: smp && uv ? [uv[v * 2], uv[v * 2 + 1], uv[v * 2 + 2], uv[v * 2 + 3], uv[v * 2 + 4], uv[v * 2 + 5]] : [0, 0, 0, 0, 0, 0] });
       }
     };
-    const ctl = [], gaugeP = [];
+    const ctl = [], gaugeP = []; let nearDash = null;
     for (const pt of D.parts || []) {
       if (pt.kind === 'gauge') gaugeP.push(pt);
       else if (pt.kind === 'ctlMove' && pt.ctl && /^edCtl_/.test(pt.ctl.name || '')) ctl.push(pt);
@@ -180,8 +180,8 @@
     if (dash) {
       if (face) addTris('sdashFace', face, 0, face.pos.length / 3, [0, 0, 0]);
       for (const o of objs.values()) if (onDash.has(o.id)) for (const [key, v0, v1] of o.runs) addTris(key, G[key], v0, v1, [0, 0, 0]);
-      const near = pt => { const w = P(pt.pivot[0], pt.pivot[1], pt.pivot[2]); return w[0] > box[0] && w[0] < box[2] && w[1] > box[1] && w[1] < box[3] && w[2] > BACK && w[2] < FRONT + 0.06; };
-      for (const pt of gaugeP.concat(ctl.filter(p => !KEEP.test(p.ctl.name)))) if (pt.pivot && near(pt)) for (const key in pt.groups) addTris(key, pt.groups[key], 0, pt.groups[key].pos.length / 3, pt.pivot);
+      nearDash = pt => { const w = P(pt.pivot[0], pt.pivot[1], pt.pivot[2]); return w[0] > box[0] && w[0] < box[2] && w[1] > box[1] && w[1] < box[3] && w[2] > BACK && w[2] < FRONT + 0.06; };
+      for (const pt of gaugeP.concat(ctl.filter(p => !KEEP.test(p.ctl.name)))) if (pt.pivot && nearDash(pt)) for (const key in pt.groups) addTris(key, pt.groups[key], 0, pt.groups[key].pos.length / 3, pt.pivot);
       // the ground of the picture: the dash's own colour, so nothing shows through where no triangle fell
       const bg = shade((MT.sdashFace && MT.sdashFace.color) || 0x2a2d33, 1);
       for (let i = 0; i < TW * PH; i++) { buf[i * 4] = bg[0] * 0.8; buf[i * 4 + 1] = bg[1] * 0.8; buf[i * 4 + 2] = bg[2] * 0.8; }
@@ -198,6 +198,17 @@
       for (const j of s < 0 ? [0, 2, 1] : [0, 1, 2]) { pos.push(p[j * 3], p[j * 3 + 1], p[j * 3 + 2]); nrm.push(nn[j * 3], nn[j * 3 + 1], nn[j * 3 + 2]); uvs.push(uv3[j * 2], uv3[j * 2 + 1]); }
     };
     const flat = (g, v0, v1, uv) => { for (let v = v0; v + 2 < v1; v += 3) tri(g.pos.subarray(v * 3, v * 3 + 9), g.nrm.subarray(v * 3, v * 3 + 9), [uv[0], uv[1], uv[0], uv[1], uv[0], uv[1]]); };
+    // BOTH SIDES: a cabin material draws both (rec.sd none), this mesh's program the front alone. A solid needs no more; an
+    // open sheet (a door's panel, seen from behind through the door's gaps) gets its back as triangles of its own. sd 'b': the back alone
+    const neg = a => { const o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = -a[i]; return o; };
+    const openOf = runs => { const E = new Map(), id = (p, v) => Math.round(p[v * 3] * 5e3) + ',' + Math.round(p[v * 3 + 1] * 5e3) + ',' + Math.round(p[v * 3 + 2] * 5e3);
+      for (const [g, v0, v1] of runs) for (let v = v0; v + 2 < v1; v += 3) { const q = [id(g.pos, v), id(g.pos, v + 1), id(g.pos, v + 2)]; if (q[0] === q[1] || q[1] === q[2] || q[2] === q[0]) continue;
+        for (let j = 0; j < 3; j++) { const a = q[j], b = q[(j + 1) % 3], k = a < b ? a + '|' + b : b + '|' + a; E.set(k, (E.get(k) || 0) + 1); } }
+      for (const n2 of E.values()) if (n2 & 1) return true; return false; };
+    let nBack = 0;
+    const sided = (g, v0, v1, uv, sd, open) => { const w = [uv[0], uv[1], uv[0], uv[1], uv[0], uv[1]];
+      if (sd !== 'b') flat(g, v0, v1, uv);
+      if (sd === 'b' || (!sd && open)) for (let v = v0; v + 2 < v1; v += 3) { tri(g.pos.subarray(v * 3, v * 3 + 9), neg(g.nrm.subarray(v * 3, v * 3 + 9)), w); nBack++; } };
     const faceMesh = m.meshes.sdashFace, faceAlone = !!(faceMesh && !(faceMesh.userData.still && faceMesh.userData.still.some(k => k !== 'sdashFace' && !cabin.has(k))));
     const pict = (g, v0, v1, lift) => {
       for (let v = v0; v + 2 < v1; v += 3) {
@@ -214,10 +225,11 @@
       if (seatIds.has(o.id)) continue;
       const on = onDash.has(o.id);
       if (o.r < (on ? PLATE_R : FURN_R)) { nGone++; continue; }
+      const open = !on && openOf(o.runs.map(([key, v0, v1]) => [G[key], v0, v1]));
       for (const [key, v0, v1] of o.runs) {
         const rec = MT[key] || {};
         if (!cabin.has(key) || rec.panel || rec.lamp || rec.lampCup || rec.opacity < 1) continue;
-        if (on) pict(G[key], v0, v1, 0); else flat(G[key], v0, v1, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside)));
+        if (on) pict(G[key], v0, v1, 0); else sided(G[key], v0, v1, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside)), rec.sd, open);
       }
       nFurn++;
     }
@@ -236,6 +248,20 @@
         let j = seenV.get(k); if (j === undefined) { j = P3.length / 3; seenV.set(k, j); P3.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); N3.push(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]); U2.push(uvs[i * 2], uvs[i * 2 + 1]); }
         IX.push(j); }
       pos.length = nrm.length = uvs.length = 0; return [v0, P3.length / 3]; };
+    // ---- the other controls (the flap and trim levers, the brake, the doors' handles): off the dash's picture and as large as
+    // the furniture kept, they are in the mesh, at rest
+    const fixed = [];
+    for (const pt of ctl) {
+      if (KEEP.test(pt.ctl.name)) continue;
+      if (!pt.pivot || (dash && nearDash(pt))) continue;
+      const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      for (const key in pt.groups) { const p = pt.groups[key].pos; for (let i = 0; i < p.length; i++) { const k = i % 3; if (p[i] < lo[k]) lo[k] = p[i]; if (p[i] > hi[k]) hi[k] = p[i]; } }
+      if (!(Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2 >= FURN_R)) continue;
+      const a0 = pos.length;
+      for (const key in pt.groups) { const rec = MT[key] || {}; if (!(rec.opacity < 1) && !rec.panel && !rec.lamp) flat(pt.groups[key], 0, pt.groups[key].pos.length / 3, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside))); }
+      for (let k = a0; k < pos.length; k++) pos[k] += pt.pivot[k % 3];   // (its parts stand about its pivot, as the gauges' do)
+      if (pos.length > a0) fixed.push(pt.ctl.name.replace('edCtl_', ''));
+    }
     const far = [], live = [], moving = []; weld();
     const tail = P3.length / 3;
     // ---- the controls that stay models, at the mesh's tail: each in its own group's frame until pose() puts it there
@@ -269,7 +295,7 @@
     tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = 4; tex.name = 'cabin far'; tex.needsUpdate = true;
     mat.map = tex;
     return { far, live, hid: [], grp: m.grp, hurt: null, hurtKey: '', zone: null, moving, poses: 0, simple: false, warm: 0, mat, faces, tex, px,
-      info: { draws: far.length, tris: IX.length / 3, verts: P3.length / 3, controls: moving.map(c => c.name.replace('edCtl_', '')), ctlVerts: P3.length / 3 - tail, seatTris: seatT, live: live.length, dash, onDash: onDash.size, furniture: nFurn, gone: nGone, colours: cells.size, ms: W.performance ? +(performance.now() - t0).toFixed(1) : 0 } };
+      info: { draws: far.length, tris: IX.length / 3, verts: P3.length / 3, controls: moving.map(c => c.name.replace('edCtl_', '')), fixed, ctlVerts: P3.length / 3 - tail, seatTris: seatT, backTris: nBack, live: live.length, dash, onDash: onDash.size, furniture: nFurn, gone: nGone, colours: cells.size, ms: W.performance ? +(performance.now() - t0).toFixed(1) : 0 } };
   }
 
   // the controls' vertices where their groups stand (app.js poseRigid writes the group's matrix, oblique frame included).
@@ -328,6 +354,14 @@
     return false;
   }
 
+  // made once a model, where a simple cabin is wanted: under the roll-out's screen (app.js cabinReady) - in frame() only when
+  // that was missed (the option turned on in flight)
+  function ready(THREE, m) {
+    if (!m || !m.grp || m.cabinFar !== undefined || (S.force || S.mode) !== 'simple') return;
+    let F; try { F = build(THREE, m); } catch (e) { console.warn('cabin far:', e && (e.stack || e.message)); F = null; }
+    m.cabinFar = F; S.last = F && F.info;
+  }
+
   // after the eye is placed, before the render: full = the cockpit view; D, def, toDef: the damage (hurt(), above)
   function frame(THREE, m, full, inShed, D, def, toDef) {
     if (!m || !m.grp) return;
@@ -335,8 +369,7 @@
     const want = (S.force || S.mode) === 'simple';
     if (F === undefined) {
       if (inShed || !want) return;
-      try { F = build(THREE, m); } catch (e) { console.warn('cabin far:', e && (e.stack || e.message)); F = null; }
-      m.cabinFar = F; S.last = F && F.info;
+      ready(THREE, m); F = m.cabinFar;
     }
     if (!F) return;
     if (!inShed && hurt(F, D, def, toDef)) full = true;
@@ -348,5 +381,5 @@
   // a model leaving: its texture and buffers with it
   function drop(m) { const F = m && m.cabinFar; if (!F) return; show(F, false); for (const o of F.far) { if (o.parent) o.parent.remove(o); o.geometry.dispose(); } F.tex.dispose(); F.mat.dispose(); m.cabinFar = undefined; }
 
-  W.CABIN_FAR = { S, build, frame, hurt, drop, KEEP, BEND, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple, hurt: m.cabinFar.hurt, poses: m.cabinFar.poses }, m.cabinFar.info) : null) };
+  W.CABIN_FAR = { S, build, ready, frame, hurt, drop, KEEP, BEND, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple, hurt: m.cabinFar.hurt, poses: m.cabinFar.poses }, m.cabinFar.info) : null) };
 })();
