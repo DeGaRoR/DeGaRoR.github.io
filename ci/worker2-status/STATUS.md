@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 20:43Z
+# WORKER-2 status, 2026-12-15 20:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -293,25 +293,28 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - step 1 (counter-proof) pushed 20:05:36: red as required (SIMWORKER-START FAIL (9) on master's tree).
 - step 2 has run 33 min: SIMWORKER-EDGES took about 28 min alone; SIMWORKER-PLACE is running now (it runs one heavy page at a time even with --jobs=2). The other 8 gates follow, then step 3. No memory kills.
 - 20:43Z tcap3 WITHDRAWN by World before it started (base out of date; WORKER-3 takes tcap4). Nothing else of World's changes.
+- 20:52Z Planes: the CARDOPEN pair on the NEW refs (bc26a49ea before, 10e74a2b6 after) runs straight after a0-182c; the pushed cardopen-before was the old-ref run. Queued planes-nostrike-a (88b4fe2ec) and planes-nostrike-m (master a0c0713c1) after them, before planes-fuel-page; run with --verbose added so the whole log carries every row.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | planes-cardopen-before |  |
 | 2 | planes-cardopen-after |  |
-| 3 | planes-fuel-page |  |
-| 4 | planes-skid-spec | 405838147 |
-| 5 | planes-fuel-before |  |
-| 6 | planes-fuel-after |  |
-| 7 | planes-sheets-1 |  |
-| 8 | reds-n182-6 | 2d66eb3ff |
-| 9 | reds-n182-7 | 2d66eb3ff |
-| 10 | reds-n182-8 | 2d66eb3ff |
-| 11 | reds-n182-9 | 2d66eb3ff |
-| 12 | pl-fcbis-6 |  |
-| 13 | deform-ws189-browser | a7d44154d |
-| 14 | deform-ws189-browser-master | c1d0e0def |
-| 15 | pilot-l1w-g-b | 30025bb4c |
+| 3 | planes-nostrike-a | 88b4fe2ec |
+| 4 | planes-nostrike-m | a0c0713c1 |
+| 5 | planes-fuel-page |  |
+| 6 | planes-skid-spec | 405838147 |
+| 7 | planes-fuel-before |  |
+| 8 | planes-fuel-after |  |
+| 9 | planes-sheets-1 |  |
+| 10 | reds-n182-6 | 2d66eb3ff |
+| 11 | reds-n182-7 | 2d66eb3ff |
+| 12 | reds-n182-8 | 2d66eb3ff |
+| 13 | reds-n182-9 | 2d66eb3ff |
+| 14 | pl-fcbis-6 |  |
+| 15 | deform-ws189-browser | a7d44154d |
+| 16 | deform-ws189-browser-master | c1d0e0def |
+| 17 | pilot-l1w-g-b | 30025bb4c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
