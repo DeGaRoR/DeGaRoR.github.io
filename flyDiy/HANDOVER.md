@@ -322105,3 +322105,12 @@ Box, trips:cub and setup: setup PASS (it was 8 red); trips:cub FAIL 4 (it was 5)
 (Garage has the fix); roll-out 3 links 2, the first 40 frames link 3, and 19 MB uploaded against 16 (Perf Lead: craftShadowFold).
 Gates on the built b38bb23d9 (box, --jobs=1): BUILT COMMITHYGIENE BOOT WS087 SIMWORKER-FLOAT SKIP-AMPHIB PASS. Not run: SIMWORKER-PLACE / -EDGES / -PAGE (red on
 master from the air's rounded key, World - map reds' claude/day-air-wip). After the gates only this file changed.
+
+## ROUNDTRIP FLIES A START AT A CHOSEN STRIP, AND SAYS WHY A DRAW HAD TO LINK A PROGRAM (15 Dec 2026, REDS, claude/reds-33, gate only)
+- After roll-out 3 the trips go back and roll out at w6 (the Old Community Runway), chosen as the start chooser does. New row: the
+  aeroplane stands there, the worker flies it (one flight, none refused). The three trips all start at HOME, so hotfix 181's fault
+  (the worker seated without the roll) went a day unseen. Its costs are not held, only its flight.
+  Box, the Cub: ok on 5714c1ee1 (182c); RED on a0c0713c1 (183), "the worker placed another aeroplane: p[0] -4067.812 vs -4067.788".
+- A program a draw had to link prints its whole key, the closest one alive field by field (names read off vendor/three.min.js), and
+  whether the same key was linked before and RELEASED. It showed Perf Lead the shadow fold's light counts, Garage the CG labels'.
+- ROUNDTRIP stays red as a whole: Garage's and Perf Lead's rows (reds-31's entry).
