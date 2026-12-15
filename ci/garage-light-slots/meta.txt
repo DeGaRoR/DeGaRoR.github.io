@@ -6,3 +6,5 @@ nproc: 4
 node: v22.23.5
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/glight.sh
 out: claude/ci-results-garage-light-slots (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 0
+end: 2026-12-15T06:20:30Z
