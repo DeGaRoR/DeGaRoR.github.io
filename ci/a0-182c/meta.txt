@@ -4,3 +4,4 @@ job: a0-182c (A0 Assist, URGENT: repairs a slowdown live for the user); b 7efab3
 known on master: LAZY 1 (the door's first demand fetched route_draw once). SIMWORKER-START is not on m (ENV there). node v22.23.5; nproc 4
 b_build.log: 3 s, ===== EXIT 0 2026-12-15T20:04:57Z, memory kills 0
 step1_counterproof.log: 37 s, ===== EXIT 1 2026-12-15T20:05:34Z, memory kills 0
+step2.log: 3636 s, ===== EXIT 1 2026-12-15T21:06:12Z, memory kills 0

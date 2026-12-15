@@ -14,3 +14,55 @@ a0-182c: b 7efab3fc8 (spawnworker-wip, built here) / m a0c0713c1 (master, hotfix
     FAIL 2 the amphibian on the water, from every strip and lane: placed alike  (26 of 32 differ: w2: p[0], the worst 2265283.5 mm | xw_rough: p[0], the worst 2573632.3 mm | HOME: p[0], the worst 3786705.0 mm | w3: p[0], the worst 1559923.1 mm | mn_strip: p[0], the worst 2680498.2 mm)
   the whole output is step1_counterproof.log (every start's line)
 
+== step2.log (===== EXIT 1 2026-12-15T21:06:12Z)
+  GATE LINEUP: FAIL (6)
+  GATE SPAWNSEAT: PASS - 22 checks
+  GATE SIMWORKER-START: FAIL (4) - 10 checks
+  GATE SIMWORKER: PASS
+  GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+  GATE POSEBACK: PASS
+  GATE SIMWORKER-EDGES: FAIL (10)
+  GATE SIMWORKER-PLACE: FAIL (12)
+  GATE SIMWORKER-FLOAT: PASS
+  GATE HONESTY: PASS
+  GATE LAZY: FAIL (1)
+  every FAIL row, in full:
+    LINEUP: FAIL jolene w17: no drop and no bounce after the first second - 0.39 m/s
+    LINEUP: FAIL jolene w18: straight onto the hold (no taxi, no line-up, no replan) - HOLD>TAXI
+    LINEUP: FAIL jolene w18: the take-off roll begins inside 8 s of the skip (STOP|HOLD -> ROLL) - HOLD>TAXI
+    LINEUP: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | wind 0.0, taxi 1529 m
+    LINEUP: FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    LINEUP: FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+    SIMWORKER-START: FAIL 1 cub: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+    SIMWORKER-START: FAIL 1 c172: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+    SIMWORKER-START: FAIL 1 ls4: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+    SIMWORKER-START: FAIL 1 etrainer: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+    SIMWORKER-EDGES: FAIL flight 0 (roll-out) step 2 differs: p, v, CG (after event null)
+    SIMWORKER-EDGES: FAIL flight 0 page reads at step 2 differ: cgPos, axes, bodyOrigin
+    SIMWORKER-EDGES: FAIL flight 3 (reset) step 1 differs: p, v, CG (after event rolledOut)
+    SIMWORKER-EDGES: FAIL flight 3 page reads at step 1 differ: cgPos, axes, bodyOrigin
+    SIMWORKER-EDGES: FAIL inline errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    SIMWORKER-EDGES: FAIL simw errors: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object] | THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. [object Object]
+    SIMWORKER-EDGES: FAIL flight 0 (roll-out) step 2 differs: p, v, CG (after event null)
+    SIMWORKER-EDGES: FAIL flight 0 page reads at step 2 differ: cgPos, axes, bodyOrigin
+    SIMWORKER-EDGES: FAIL inline errors: event skip: the flight ended before it (crashed)
+    SIMWORKER-EDGES: FAIL simw errors: event skip: the flight ended before it (crashed)
+    SIMWORKER-PLACE: FAIL read "paused": inline and simw differ in p, v, cg
+    SIMWORKER-PLACE: FAIL read "paused+60": inline and simw differ in p, v, cg
+    SIMWORKER-PLACE: FAIL read "placed": inline and simw differ in p, cg
+    SIMWORKER-PLACE: FAIL read "placed+30": inline and simw differ in p, cg
+    SIMWORKER-PLACE: FAIL read "flown90": inline and simw differ in p, v, cg
+    SIMWORKER-PLACE: FAIL read "end": inline and simw differ in p, v, cg
+    SIMWORKER-PLACE: FAIL read "paused": inline and simw differ in p, v, cg
+    SIMWORKER-PLACE: FAIL read "paused+60": inline and simw differ in p, v, cg
+    SIMWORKER-PLACE: FAIL read "placed": inline and simw differ in p, cg
+    SIMWORKER-PLACE: FAIL read "placed+30": inline and simw differ in p, cg
+    SIMWORKER-PLACE: FAIL read "flown90": inline and simw differ in p, v, cg
+    SIMWORKER-PLACE: FAIL read "end": inline and simw differ in p, v, cg
+    LAZY: FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  SIMWORKER-START rows in full (ok ones too):
+    FAIL 1 cub: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+      FAIL 1 c172: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+      FAIL 1 ls4: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+      FAIL 1 etrainer: the starts measured  (26 land strips: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+
