@@ -1,3 +1,5 @@
+DERIVED NO VERDICT  no GATE line (0 of 1 shard verdicts)
+    GATE DERIVED: 42 aeroplanes, the derived reads' own rows
 OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]
     GATE OPENORDER [shard 0/4]: 36 rows
     FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
@@ -14,6 +16,8 @@ OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Mo
 GATE lines:
   GATE OPENORDER: FAIL (2)
   GATE OPENORDER: FAIL (3)
+  GATE DERIVED: 42 aeroplanes, the derived reads' own rows
+  NO VERDICT sign: (exit code null)
   NO VERDICT sign: (exit code null)
   NO VERDICT sign: (exit code null)
 every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):

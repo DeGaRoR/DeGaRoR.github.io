@@ -9,3 +9,4 @@ commands (each run from repo root via bash -c; split into batches per A0 23:16, 
   cd flyDiy && node tools/run_gates.js --no-build --only=OPENORDER --jobs=2
   cd flyDiy && node tools/run_gates.js --no-build --only=DERIVED --jobs=2
 note: A0 Assist (hotfix 183, moved from WORKER-3). Ref already built: --no-build, no build step. Step 3 (DERIVED on master 2d66eb3ff) only if DERIVED is FAIL here; it lands in ci/a0-183d-m/ on the same branch. FAIL rows tagged BOAT LAB (list:114..122) or OTHER AEROPLANE.
+end: 2026-12-15T18:15:49Z
