@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T02:21:34Z
+# WORKER-1 status, 2026-12-15T02:34:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-bfin-card since 00:01:18Z
-- last progress: [run_gates] 7/11 jobs done · running TREECRASH/0 151 s
+- last progress: [run_gates] 8/11 jobs done · running TREECRASH/1 363 s
 - gate lines so far: 83
 - STATUS.md is refreshed at every job start and end
 
@@ -33,6 +33,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - livery-stroke-stills  ref=03a0006c7b716e6c72b4f29db67495bc620a463c
+- mownk2  ref=ddd4fe04f35c0c9e30b8a49b91b5221d30efec0f
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -191,5 +192,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 23:35Z: mownk1 (World rocks & ground) DONE, claude/ci-results-mownk1 b226868cc, all 5 steps exit 0, fcpatch ok. taxi tris.main / taxi coverRing grass1: g_025 19153022 / 1086844; g_010 18519510 / 453332; c_025 14676778 / 166100; c_010 14581342 / 70664; g_100 22360094 / 4293916. CONTROL EQUAL: g_100 = covertris1 m_gamer on every field (health.gfx, both views tris.main and draws.main, every coverRing key). draws.main barely moves (taxi 1138 gamer, 1147-1148 current).
 - 00:01Z 15 Dec: CONTAINER RESTART 2 (about 00:00Z). deform-bfin-card: calls 1-3 were done and pushed; call 4 was cut about 10 min in (3/18 jobs) and is marked PREEMPTED in run.log; it re-runs whole now (JOBSTART 00:01:18). Queue order unchanged: deform-bfin-master, pl-vram-b1, pl-vram-m1, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, planes-ws332-r1-b/-m, garage-shed-glass, sea-sweep-1, livery-stroke-stills.
 - 00:52Z 15 Dec: QUEUE REORDERED for A0 Assist (A0 Integration rule from W3, now WORKER-1 standing rule too: any job id starting pl- or perf-, or naming Perf Lead, runs first, right after the running job). Order after deform-bfin-card (running, call 4 of 7): pl-vram-b1, pl-vram-m1, planes-ws332-r1-b, planes-ws332-r1-m, deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1, livery-stroke-stills. PAUSED jobs stay paused. garage-shed-glass (61e050ecb) DROPPED, not run: A0 Assist: served by garage-shed-glass-2 (pushed 22:56Z elsewhere).
+- 02:34Z 15 Dec: RECEIVED mownk2 (World rocks & ground, for A0 Integration): ddd4fe04f (claude/mown-k), no build, 3 census steps at the four strip eyes (tw_ski, mt_strip, w15, HOME; eyes file decoded and checked: 4 poses, data only), mownk1's fcpatch first, a push after each step; out claude/ci-results-mownk2. Queued in arrival order, last (after livery-stroke-stills). If it must go earlier, ask via A0.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
