@@ -1,98 +1,90 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T09:21:49Z: W=$PWD; O=$W/ci/pl-fcbis-1; mkdir -p $O; D=/workspace/wt-fcbis-1; [ -d $D ] || git worktree add -f --detach $D 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 >/dev/null 2>&1; echo "REF 1: 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 -> $(git -C $D rev-parse HEAD) in $D"; n=0; while [ $n -lt 20 ]; do if ps -eo stat=,comm= | awk '($2=="node"||$2~/chrom/) && $1 !~ /^T/' | grep -q .; then n=0; else n=$((n+1)); fi; sleep 1; done; echo "quiet 20 s, $(date -u +%T)"; ( cd $D/flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST ) 2>&1 | tee $O/ref1.log; e=${PIPESTATUS[0]}; echo "REF 1 exit $e"; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pl-fcbis-1 >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12540
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 13962
-  FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna taxi/gl.uniform1f rose 671 -> 679 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14520
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 70465
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16467
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (14)
-=== CMD 2026-12-15T09:28:23Z: W=$PWD; O=$W/ci/pl-fcbis-1; mkdir -p $O; D=/workspace/wt-fcbis-2; [ -d $D ] || git worktree add -f --detach $D 62530fc553c9032dfa50150b9beca448c8f4c2ef >/dev/null 2>&1; echo "REF 2: 62530fc553c9032dfa50150b9beca448c8f4c2ef -> $(git -C $D rev-parse HEAD) in $D"; n=0; while [ $n -lt 20 ]; do if ps -eo stat=,comm= | awk '($2=="node"||$2~/chrom/) && $1 !~ /^T/' | grep -q .; then n=0; else n=$((n+1)); fi; sleep 1; done; echo "quiet 20 s, $(date -u +%T)"; ( cd $D/flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST ) 2>&1 | tee $O/ref2.log; e=${PIPESTATUS[0]}; echo "REF 2 exit $e"; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pl-fcbis-1 >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub stand/draws.main rose 1034 -> 1050 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub stand/tris.main rose 22692000 -> 23554470 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub taxi/tris.main rose 21913010 -> 26475117 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna stand/tris.main rose 22822489 -> 23556260 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna taxi/tris.main rose 22040785 -> 26598139 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (21)
-=== CMD 2026-12-15T09:34:26Z: W=$PWD; O=$W/ci/pl-fcbis-1; mkdir -p $O; D=/workspace/wt-fcbis-3; [ -d $D ] || git worktree add -f --detach $D e0427c1d8e143a1d866fd31b890e2525d9eafc3a >/dev/null 2>&1; echo "REF 3: e0427c1d8e143a1d866fd31b890e2525d9eafc3a -> $(git -C $D rev-parse HEAD) in $D"; n=0; while [ $n -lt 20 ]; do if ps -eo stat=,comm= | awk '($2=="node"||$2~/chrom/) && $1 !~ /^T/' | grep -q .; then n=0; else n=$((n+1)); fi; sleep 1; done; echo "quiet 20 s, $(date -u +%T)"; ( cd $D/flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST ) 2>&1 | tee $O/ref3.log; e=${PIPESTATUS[0]}; echo "REF 3 exit $e"; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pl-fcbis-1 >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub taxi/tris.main rose 21913010 -> 26453763 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna stand/tris.main rose 22822489 -> 23793067 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna taxi/tris.main rose 22040785 -> 26578955 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (20)
-=== CMD 2026-12-15T09:40:05Z: W=$PWD; O=$W/ci/pl-fcbis-1; mkdir -p $O; D=/workspace/wt-fcbis-4; [ -d $D ] || git worktree add -f --detach $D f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a >/dev/null 2>&1; echo "REF 4: f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a -> $(git -C $D rev-parse HEAD) in $D"; n=0; while [ $n -lt 20 ]; do if ps -eo stat=,comm= | awk '($2=="node"||$2~/chrom/) && $1 !~ /^T/' | grep -q .; then n=0; else n=$((n+1)); fi; sleep 1; done; echo "quiet 20 s, $(date -u +%T)"; ( cd $D/flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST ) 2>&1 | tee $O/ref4.log; e=${PIPESTATUS[0]}; echo "REF 4 exit $e"; cd $W; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pl-fcbis-1 >/dev/null 2>&1; exit $e
-GATE FRAMECOST
-  FAIL cub stand/tris.main rose 22692000 -> 23660482 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub taxi/tris.main rose 21913010 -> 26453763 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
-  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
-  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
-  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
-  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
-  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
-  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
-  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
-  FAIL cessna stand/tris.main rose 22822489 -> 23793067 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna taxi/tris.main rose 22040785 -> 26578955 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
-  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
-  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
-  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
-  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
-  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
-  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
-  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-GATE FRAMECOST: FAIL (20)
+pl-fcbis-1 (Perf Lead, the FRAMECOST garage bisect): four refs, each ALONE one after the other (20 s with no node or chrome first), each in its own worktree: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST. Built files regenerated, never committed. Per-ref logs: ref1.log .. ref4.log (also in run.log).
+Values are the gate's verbose rows, the MEASURED column ("now"), baseline in brackets.
 
-# parsed table (ID STATUS | first failing line)
-FRAMECOST FAIL (4/4 shards: FAIL (14) FAIL (21) FAIL (20) FAIL (20)) | FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
-BATTERY: FAIL — never deliver red.
+## ref 1: 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 (2026-12-09T02:29:15+01:00 hotfix 111-115 (built))
+REF 1 exit 1
+  GATE FRAMECOST: FAIL (14)
+  FAIL rows: 14
+  cub:
+    boot/garage:firstFrame/draws.total      measured 4180   (baseline 4098, RED)
+    boot/garage:landing/draws.total         measured 12540   (baseline 12304, RED)
+    boot/garage:landing/bytes.bufferData    measured 0   (baseline 83912, down)
+    boot/garage:landing/gl.calls            measured 61759   (baseline 61478)
+    taxi/tris.main                          measured 21895369   (baseline 21913010)
+  cessna:
+    boot/garage:firstFrame/draws.total      measured 4840   (baseline 4726, RED)
+    boot/garage:landing/draws.total         measured 14520   (baseline 14178, RED)
+    boot/garage:landing/bytes.bufferData    NO SUCH ROW in this ref's gate output
+    boot/garage:landing/gl.calls            measured 70465   (baseline 69641, RED)
+    taxi/tris.main                          measured 22020762   (baseline 22040785)
+
+## ref 2: 62530fc553c9032dfa50150b9beca448c8f4c2ef (2026-12-09T17:46:09+01:00 world-bench-2 (built): index.html, dev.html, sw.js, version.json)
+REF 2 exit 1
+  GATE FRAMECOST: FAIL (21)
+  FAIL rows: 21
+  cub:
+    boot/garage:firstFrame/draws.total      measured 4180   (baseline 4098, RED)
+    boot/garage:landing/draws.total         measured 12933   (baseline 12304, RED)
+    boot/garage:landing/bytes.bufferData    measured 196608   (baseline 83912, RED)
+    boot/garage:landing/gl.calls            measured 65263   (baseline 61478, RED)
+    taxi/tris.main                          measured 26475117   (baseline 21913010, RED)
+  cessna:
+    boot/garage:firstFrame/draws.total      measured 4840   (baseline 4726, RED)
+    boot/garage:landing/draws.total         measured 14913   (baseline 14178, RED)
+    boot/garage:landing/bytes.bufferData    measured 196608   (baseline 0, RED)
+    boot/garage:landing/gl.calls            measured 73969   (baseline 69641, RED)
+    taxi/tris.main                          measured 26598139   (baseline 22040785, RED)
+
+## ref 3: e0427c1d8e143a1d866fd31b890e2525d9eafc3a (2026-12-09T21:33:03+01:00 hotfix 149 - world-bench-3 (ace6565cf) + its HANDOVER note: the )
+REF 3 exit 1
+  GATE FRAMECOST: FAIL (20)
+  FAIL rows: 20
+  cub:
+    boot/garage:firstFrame/draws.total      measured 4180   (baseline 4098, RED)
+    boot/garage:landing/draws.total         measured 12933   (baseline 12304, RED)
+    boot/garage:landing/bytes.bufferData    measured 196608   (baseline 83912, RED)
+    boot/garage:landing/gl.calls            measured 65263   (baseline 61478, RED)
+    taxi/tris.main                          measured 26453763   (baseline 21913010, RED)
+  cessna:
+    boot/garage:firstFrame/draws.total      measured 4840   (baseline 4726, RED)
+    boot/garage:landing/draws.total         measured 14913   (baseline 14178, RED)
+    boot/garage:landing/bytes.bufferData    measured 196608   (baseline 0, RED)
+    boot/garage:landing/gl.calls            measured 73969   (baseline 69641, RED)
+    taxi/tris.main                          measured 26578955   (baseline 22040785, RED)
+
+## ref 4: f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a (2026-12-10T01:26:24+01:00 hotfix 150 (built): index.html, dev.html, sw.js, version.json, t)
+REF 4 exit 1
+  GATE FRAMECOST: FAIL (20)
+  FAIL rows: 20
+  cub:
+    boot/garage:firstFrame/draws.total      measured 4180   (baseline 4098, RED)
+    boot/garage:landing/draws.total         measured 12933   (baseline 12304, RED)
+    boot/garage:landing/bytes.bufferData    measured 196608   (baseline 83912, RED)
+    boot/garage:landing/gl.calls            measured 65263   (baseline 61478, RED)
+    taxi/tris.main                          measured 26453763   (baseline 21913010, RED)
+  cessna:
+    boot/garage:firstFrame/draws.total      measured 4840   (baseline 4726, RED)
+    boot/garage:landing/draws.total         measured 14913   (baseline 14178, RED)
+    boot/garage:landing/bytes.bufferData    measured 196608   (baseline 0, RED)
+    boot/garage:landing/gl.calls            measured 73969   (baseline 69641, RED)
+    taxi/tris.main                          measured 26578955   (baseline 22040785, RED)
+
+# exits
+REF 1: 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 -> 5f1ab0cde8eafc470d7aa47c0799b01e5b67c962 in /workspace/wt-fcbis-1
+quiet 20 s, 09:22:25
+REF 1 exit 1
 === CMD exit=1 2026-12-15T09:28:23Z
-BATTERY: FAIL — never deliver red.
+REF 2: 62530fc553c9032dfa50150b9beca448c8f4c2ef -> 62530fc553c9032dfa50150b9beca448c8f4c2ef in /workspace/wt-fcbis-2
+quiet 20 s, 09:29:02
+REF 2 exit 1
 === CMD exit=1 2026-12-15T09:34:26Z
-BATTERY: FAIL — never deliver red.
+REF 3: e0427c1d8e143a1d866fd31b890e2525d9eafc3a -> e0427c1d8e143a1d866fd31b890e2525d9eafc3a in /workspace/wt-fcbis-3
+quiet 20 s, 09:35:06
+REF 3 exit 1
 === CMD exit=1 2026-12-15T09:40:05Z
-BATTERY: FAIL — never deliver red.
+REF 4: f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a -> f1a3dfa0346e0b2eea411bd4a29e679f2ae3129a in /workspace/wt-fcbis-4
+quiet 20 s, 09:40:42
+REF 4 exit 1
+=== CMD exit=1 2026-12-15T09:46:14Z
+
+FINISHED
