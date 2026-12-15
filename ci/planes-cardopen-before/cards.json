@@ -1,0 +1,172 @@
+[
+ {
+  "key": "cub",
+  "name": "Cub-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "pietenpol",
+  "name": "Air Camper-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "tigermoth",
+  "name": "Tiger Moth-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "stearman",
+  "name": "Stearman-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "camel",
+  "name": "Camel-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "pittsAlike",
+  "name": "aerobatic biplane",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "sesqui",
+  "name": "sesquiplane",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "jodel",
+  "name": "Jodel-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "c172",
+  "name": "C172-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "chinook",
+  "name": "Chinook-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "caravan",
+  "name": "Caravan-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "rv",
+  "name": "RV-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "spitfire",
+  "name": "Spitfire-alike (WIP)",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "roadster",
+  "name": "Boat-tail roadster (car, WIP)",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "savannah",
+  "name": "Savannah-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "ul1",
+  "name": "Single-seat ultralight",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "floatplane",
+  "name": "Twin-582 floatplane",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "pusherPod",
+  "name": "Pod-and-boom pusher",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "motorglider",
+  "name": "Motorglider",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "radial",
+  "name": "Radial tourer",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "etrainer",
+  "name": "Electric trainer",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "ttail",
+  "name": "T-tail tourer",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "vtail",
+  "name": "V-tail tourer",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "mw5",
+  "name": "Whittaker-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "archaeopteryx",
+  "name": "Archaeopteryx-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "ls4",
+  "name": "LS4-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "da62",
+  "name": "DA62-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "twinBush",
+  "name": "Twin bush hauler",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "skymaster",
+  "name": "Skymaster-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "p38",
+  "name": "P-38-alike",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "pushPull",
+  "name": "Push-pull starter",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "trimotor",
+  "name": "Trimotor",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "fourEngine",
+  "name": "Four-engine starter",
+  "threw": "CAGE2 not loaded"
+ },
+ {
+  "key": "beaver",
+  "name": "Beaver-alike",
+  "threw": "CAGE2 not loaded"
+ }
+]

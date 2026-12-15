@@ -1,0 +1,70 @@
+  FAIL cub            
+         OPEN  cub: the load door threw: CAGE2 not loaded
+  FAIL pietenpol      
+         OPEN  pietenpol: the load door threw: CAGE2 not loaded
+  FAIL tigermoth      
+         OPEN  tigermoth: the load door threw: CAGE2 not loaded
+  FAIL stearman       
+         OPEN  stearman: the load door threw: CAGE2 not loaded
+  FAIL camel          
+         OPEN  camel: the load door threw: CAGE2 not loaded
+  FAIL pittsAlike     
+         OPEN  pittsAlike: the load door threw: CAGE2 not loaded
+  FAIL sesqui         
+         OPEN  sesqui: the load door threw: CAGE2 not loaded
+  FAIL jodel          
+         OPEN  jodel: the load door threw: CAGE2 not loaded
+  FAIL c172           
+         OPEN  c172: the load door threw: CAGE2 not loaded
+  FAIL chinook        
+         OPEN  chinook: the load door threw: CAGE2 not loaded
+  FAIL caravan        
+         OPEN  caravan: the load door threw: CAGE2 not loaded
+  FAIL rv             
+         OPEN  rv: the load door threw: CAGE2 not loaded
+  FAIL spitfire       
+         OPEN  spitfire: the load door threw: CAGE2 not loaded
+  FAIL roadster       
+         OPEN  roadster: the load door threw: CAGE2 not loaded
+  FAIL savannah       
+         OPEN  savannah: the load door threw: CAGE2 not loaded
+  FAIL ul1            
+         OPEN  ul1: the load door threw: CAGE2 not loaded
+  FAIL floatplane     
+         OPEN  floatplane: the load door threw: CAGE2 not loaded
+  FAIL pusherPod      
+         OPEN  pusherPod: the load door threw: CAGE2 not loaded
+  FAIL motorglider    
+         OPEN  motorglider: the load door threw: CAGE2 not loaded
+  FAIL radial         
+         OPEN  radial: the load door threw: CAGE2 not loaded
+  FAIL etrainer       
+         OPEN  etrainer: the load door threw: CAGE2 not loaded
+  FAIL ttail          
+         OPEN  ttail: the load door threw: CAGE2 not loaded
+  FAIL vtail          
+         OPEN  vtail: the load door threw: CAGE2 not loaded
+  FAIL mw5            
+         OPEN  mw5: the load door threw: CAGE2 not loaded
+  FAIL archaeopteryx  
+         OPEN  archaeopteryx: the load door threw: CAGE2 not loaded
+  FAIL ls4            
+         OPEN  ls4: the load door threw: CAGE2 not loaded
+  FAIL da62           
+         OPEN  da62: the load door threw: CAGE2 not loaded
+  FAIL twinBush       
+         OPEN  twinBush: the load door threw: CAGE2 not loaded
+  FAIL skymaster      
+         OPEN  skymaster: the load door threw: CAGE2 not loaded
+  FAIL p38            
+         OPEN  p38: the load door threw: CAGE2 not loaded
+  FAIL pushPull       
+         OPEN  pushPull: the load door threw: CAGE2 not loaded
+  FAIL trimotor       
+         OPEN  trimotor: the load door threw: CAGE2 not loaded
+  FAIL fourEngine     
+         OPEN  fourEngine: the load door threw: CAGE2 not loaded
+  FAIL beaver         
+         OPEN  beaver: the load door threw: CAGE2 not loaded
+GATE CARDOPEN: FAIL (34), 34 cards opened
+===== EXIT 1 2026-12-15T19:57:24Z
