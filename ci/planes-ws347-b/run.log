@@ -1,0 +1,65 @@
+===== CMD 1/1 2026-12-15T08:36:33Z: node flyDiy/tools/run_gates.js --only=MONOWHEEL,ARCHETYPES,NEWPLANE,PARKED,CONTACT,FRAMECOST,GLIDE,TOW,SAILPLANE,ENGINELESS,HUB,LIGHTWING,NACELLE,PLANELISTS,RODROW,STOL,TANKMOUNT,ULTRALIGHT,UNIFY,WATERTANK,WINCH,DASH --jobs=2
+tools/flight_core.js (5192.1 KB), index.html (20843.8 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b16a299a4aad (491 named inputs), 3209 ms
+[run_gates] 0/33 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 240 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 270 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 300 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 330 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 360 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 390 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 420 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 450 s
+[run_gates] 0/33 jobs done · running MONOWHEEL 480 s
+[run_gates] 1/33 jobs done · running TOW/0 4 s, TOW/1 4 s
+[run_gates] 1/33 jobs done · running TOW/0 34 s, TOW/1 34 s
+[run_gates] 1/33 jobs done · running TOW/0 64 s, TOW/1 64 s
+[run_gates] 1/33 jobs done · running TOW/0 94 s, TOW/1 94 s
+[run_gates] 1/33 jobs done · running TOW/0 124 s, TOW/1 124 s
+[run_gates] 1/33 jobs done · running TOW/0 154 s, TOW/1 154 s
+[run_gates] 1/33 jobs done · running TOW/0 184 s, TOW/1 184 s
+[run_gates] 1/33 jobs done · running TOW/0 214 s, TOW/1 214 s
+[run_gates] 1/33 jobs done · running TOW/0 245 s, TOW/1 245 s
+[run_gates] 1/33 jobs done · running TOW/0 275 s, TOW/1 275 s
+[run_gates] 1/33 jobs done · running TOW/0 305 s, TOW/1 305 s
+[run_gates] 2/33 jobs done · running TOW/0 335 s, TOW/2 27 s
+[run_gates] 2/33 jobs done · running TOW/0 365 s, TOW/2 57 s
+[run_gates] 2/33 jobs done · running TOW/0 395 s, TOW/2 87 s
+[run_gates] 2/33 jobs done · running TOW/0 425 s, TOW/2 117 s
+[run_gates] 3/33 jobs done · running TOW/2 147 s, WINCH 7 s
+[run_gates] 3/33 jobs done · running TOW/2 177 s, WINCH 37 s
+[run_gates] 3/33 jobs done · running TOW/2 207 s, WINCH 67 s
+[run_gates] 3/33 jobs done · running TOW/2 237 s, WINCH 97 s
+[run_gates] 3/33 jobs done · running TOW/2 267 s, WINCH 127 s
+[run_gates] 3/33 jobs done · running TOW/2 297 s, WINCH 157 s
+[run_gates] 3/33 jobs done · running TOW/2 327 s, WINCH 187 s
+[run_gates] 3/33 jobs done · running TOW/2 357 s, WINCH 217 s
+[run_gates] 3/33 jobs done · running TOW/2 387 s, WINCH 247 s
+[run_gates] 3/33 jobs done · running TOW/2 417 s, WINCH 277 s
+[run_gates] 3/33 jobs done · running TOW/2 447 s, WINCH 307 s
+[run_gates] 4/33 jobs done · running TOW/2 477 s, PARKED 26 s
+[run_gates] 5/33 jobs done · running PARKED 56 s, STOL 15 s
+[run_gates] 5/33 jobs done · running PARKED 86 s, STOL 45 s
+[run_gates] 5/33 jobs done · running PARKED 116 s, STOL 75 s
+[run_gates] 5/33 jobs done · running PARKED 146 s, STOL 105 s
+[run_gates] 5/33 jobs done · running PARKED 176 s, STOL 135 s
+[run_gates] 5/33 jobs done · running PARKED 206 s, STOL 165 s
+[run_gates] 5/33 jobs done · running PARKED 236 s, STOL 195 s
+[run_gates] 5/33 jobs done · running PARKED 266 s, STOL 225 s
+[run_gates] 5/33 jobs done · running PARKED 296 s, STOL 255 s
+[run_gates] 5/33 jobs done · running PARKED 326 s, STOL 285 s
+[run_gates] 5/33 jobs done · running PARKED 356 s, STOL 315 s
+[run_gates] 5/33 jobs done · running PARKED 386 s, STOL 345 s
+[run_gates] 5/33 jobs done · running PARKED 416 s, STOL 375 s
+[run_gates] 5/33 jobs done · running PARKED 447 s, STOL 405 s
+[run_gates] 5/33 jobs done · running PARKED 477 s, STOL 435 s
+[run_gates] 5/33 jobs done · running PARKED 507 s, STOL 465 s
+[run_gates] 5/33 jobs done · running PARKED 537 s, STOL 495 s
+[run_gates] 5/33 jobs done · running PARKED 567 s, STOL 525 s
+[run_gates] 5/33 jobs done · running PARKED 597 s, STOL 555 s
+[run_gates] 5/33 jobs done · running PARKED 627 s, STOL 585 s
