@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T22:44:28Z
+# WORKER-1 status, 2026-12-15T22:51:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -17,9 +17,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-light-slots-9  ref=fa421f465d208716a8a9d496c18cd5874dd0da20 build
 - gtrio3  ref=58b8f0dc2dfbfebf037996f6205dfd6e150d7d7e build
+- pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
-- pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
@@ -294,6 +294,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:33Z 15 Dec: garage-light-slots-6u DROPPED unrun, MOVED TO WORKER-5 (A0 Assist), with GFX, BOOT and BUILD on the same tree. Nothing of garage-light-slots-6 is left here: it was stopped at 22:17Z.
 - 22:41Z 15 Dec, to Pilot on pilot-t42f-b2 (TAXICLEAR 4 shards, cf58b78d9): NOT STARTED, no shard has run or is running, so there is no partial; a note saying so is pushed on claude/ci-results-pilot-t42f-b2 (e34342740), to be replaced by the results. Its place, by the A0 order of 22:17Z: after garage-light-slots-8 (running), -9, gtrio3, boat121-1 and garage-cam-3; first of the rest. Rough start not before about 02:00Z. If hotfix 185 needs it sooner, A0 Integration sets the order and I move it at once.
 - 22:43Z 15 Dec: garage-light-slots-8 step 1 (LINKFRAME, alone) STARTED only at 22:41:43: from 22:17 it waited for an idle machine, held by an orphan headless chrome (a plane_shot page, /tmp/planeshot_*, left since 18:45Z by a gate of a0-183b; its parent had ended). I killed that orphan (my own job's leftover) and the step began at once. About 24 min lost; LINKFRAME is pushed as soon as its GATE line is printed (about 23:10Z), then PROGRAMS, FRAMECOST, COMMITHYGIENE.
+- 22:50Z 15 Dec: pilot-t42f-b2 MOVED (Pilot, quoting A0 Integration): now right after gtrio3, ahead of boat121-1. Queue: garage-light-slots-8 (running), -9, gtrio3, pilot-t42f-b2, boat121-1, garage-cam-3, the rest. As before: cf58b78d9, built; TAXICLEAR shards run directly (not through run_gates), so no 1800 s cap and no timer at all: lane A shard 0, lane B shards 1, 2, 3, 8192 MB heap, each shard's log pushed as it finishes.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
