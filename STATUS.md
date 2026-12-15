@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 17:23Z
+# WORKER-2 status, 2026-12-15 17:41Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -203,6 +203,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-184f (A0 Assist, hotfix 184): FRAMECOST --no-build --jobs=1 --verbose, b ee6411254 then m 2d66eb3ff, each alone (cap 2400 s), then FAIL rows by name: b only / m only / both, plus the whole row diff. Out claude/ci-results-a0-184f.
 - pl-fcbis-5 (Perf Lead): 7 refs (65bfca70b 2b422062d c5dbb1c98 58785f053 491c8afa1 c628c9d99 267dcba17), each alone, as pl-fcbis-4 (build.js + FRAMECOST --jobs=1 --verbose, cap 2400 s), rows: firstFrame draws.total + three.frustumTests, landing draws.total / bytes.bufferData / gl.calls, cub and cessna. FRAMECOST exists on all 7. Worktrees wt-b2 / wt-m5 / wt-gis in turn, reset and cleaned before each. Push after each ref. "Alone" means it also waits for the a0-183e lane to finish.
 - Queue: a0-183d (running) | a0-183e (second lane, running) > a0-184f > pl-fcbis-5 > deform-ws189-browser > deform-ws189-browser-master.
+## 17:45Z queued tcap3 (* World), last place
+- ref 218a50c96 (claude/tree-cap-w; contains master 2d66eb3ff); out claude/ci-results-tcap3. Step 0 build.js (not committed); 1 GFX,TREES,WORLDRENDER,FADES,SWAY,COVERBOOT,BUILT,COMMITHYGIENE,UISMOKE --jobs=1; 2 FRAMECOST --jobs=1 on b then on m 2d66eb3ff; 3 each step-1 red alone on m. All 10 ids exist on both refs. Push after each step; summary: every GATE line with its SHA, FAIL rows by name b vs m.
+- Queue: a0-183d (running) | a0-183e (second lane) > a0-184f > pl-fcbis-5 > deform-ws189-browser > deform-ws189-browser-master > tcap3.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -215,6 +218,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 6 | pilot-t42d-b2 | c81cd7015 |
 | 7 | pilot-t42d-m2 | c1d0e0def |
 | 8 | garage-light-slots-4 | fa3df0bd8 |
+| 9 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
