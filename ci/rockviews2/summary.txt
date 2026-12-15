@@ -74,3 +74,41 @@ mv_current.json (cessna, FRAMECOST_GFX={"preset":"current"} on 174fae882): exit 
       coverRing/k:cover:Material #inst: 502
   HOME air: draws.main 409 / tris.main 7839595 / tris.shadow ?
       (no coverRing keys in airDetail.tris)
+
+mv_gamer_rocksnew.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 174fae882): exit 0, 430 s, OOM kills 0
+  tw_ski chase: draws.main 759 / tris.main 24558165 / tris.shadow ?
+      coverRing/k:cover:grass1: 13380752
+      coverRing/k:cover:-: 478418
+      coverRing/k:cover:grass1 #inst: 304108
+      coverRing/k:cover:Material: 48944
+      coverRing/k:cover:- #inst: 25242
+      coverRing/k:cover:Material #inst: 23
+  tw_ski air: draws.main 417 / tris.main 6694611 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  mt_strip chase: draws.main 981 / tris.main 9204414 / tris.shadow ?
+      coverRing/k:cover:Material: 534128
+      coverRing/k:cover:grass1: 88528
+      coverRing/k:cover:-: 40852
+      coverRing/k:cover:- #inst: 5221
+      coverRing/k:cover:grass1 #inst: 2012
+      coverRing/k:cover:Material #inst: 251
+  mt_strip air: draws.main 367 / tris.main 4737118 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  w15 chase: draws.main 704 / tris.main 27798768 / tris.shadow ?
+      coverRing/k:cover:grass1: 13282896
+      coverRing/k:cover:Material: 1081024
+      coverRing/k:cover:grass1 #inst: 301884
+      coverRing/k:cover:-: 97068
+      coverRing/k:cover:- #inst: 6809
+      coverRing/k:cover:Material #inst: 508
+  w15 air: draws.main 382 / tris.main 7662291 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  HOME chase: draws.main 737 / tris.main 19676278 / tris.shadow ?
+      coverRing/k:cover:Material: 3432464
+      coverRing/k:cover:grass1: 1845360
+      coverRing/k:cover:-: 49632
+      coverRing/k:cover:grass1 #inst: 41940
+      coverRing/k:cover:- #inst: 6052
+      coverRing/k:cover:Material #inst: 1613
+  HOME air: draws.main 402 / tris.main 8441411 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)

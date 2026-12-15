@@ -14,3 +14,10 @@ fcpatch ok
   "sinkDeep": 0
  }
 }
+===== STEP mv_gamer_rocksnew.json FRAMECOST_GFX={"rockLook":"new"} 2026-12-15T02:00:01Z
+===== EXIT 0 (430 s, OOM kills 0)
+  "blocks": 297,
+  "sunk": 311675,
+  "sinkDeep": 0
+ }
+}
