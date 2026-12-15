@@ -1,0 +1,15 @@
+job a0-185cam @ e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb — DONE: GARAGEBUGS-PAGE PASS, GARAGEBUGS PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-185cam DONE: e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb (claude/ci/garage-cam-3) + node flyDiy/tools/build.js, left UNCOMMITTED: build id 4804e22b7e87 (only dev.html, index.html, sw.js, version.json changed).
+cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE,GARAGEBUGS, 21:59:57Z-22:08:05Z, exit 0, nothing beside it (light lane held).
+GATE lines: GATE GARAGEBUGS: PASS|GATE GARAGEBUGS-PAGE: PASS|
+Runner table: GARAGEBUGS PASS 67.6 s, GARAGEBUGS-PAGE PASS 420.3 s. No red, so master 5714c1ee1 was not run; no FAIL rows to compare.
+
+==== branch ====
+GARAGEBUGS     PASS
+GARAGEBUGS-PAGE PASS
+
+counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
+
