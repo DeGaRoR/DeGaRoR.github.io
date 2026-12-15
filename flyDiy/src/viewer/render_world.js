@@ -908,6 +908,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   const stripwHost = () => (typeof window !== 'undefined' && window.HOUSE_WORKER && window.HOUSE_WORKER.ok() ? window.HOUSE_WORKER : null);
   // a pavement strip's builder options, as standStrip resolves them (null: not a pavement strip). `data` is numbers only -
   // what the worker is sent; the two closures (heightAt, liftAt) are made from micro / lift on whichever thread builds
+  // BUMP-DETAIL (WS-298): the graphics row's rung (gfx_settings 'bumps': x1 gamer / ultra, x2 current, x4 retro / laptop / phone) widens a bumpy
+  // strip's rows - visual only, the wheels read world.terrainH. 1 without the settings (node rigs, gates: today's rows)
+  const bumpsK = () => { try { const B = typeof window !== 'undefined' && window.GFX && window.GFX.bumps ? window.GFX.bumps() : null; return B && B.k > 0 ? B.k : 1; } catch (e) { return 1; } };
   function stripSpec(a) {
     const LKp = PAV ? pavLookOf(a) : null; if (!PAV || !LKp || !LKp.cls) return null;
     const onPatch = !!(premisesR && premisesR.patchCovers && premisesR.patchCovers(a.x, a.z));
@@ -915,7 +918,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const micro = typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.has(a.id), lift = !!(onPatch && a.premises && premisesR.pavedAt && PAV.liftOver);
     const data = { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, shoulderW: shW, cls: RS.cls, seed: pavSeed(a.id), lift: 0.07, resU: 6, resV: 3,
       sinkD0: onPatch && a.premises && premisesR.pavedAt ? PAV.opaqueDepth(RS.cls, a.wid / 2, RS.recipe, 'strip') : null,
-      refineMin: micro ? STRIP_MICRO.REFINE_MIN : 0, refineMinV: micro ? STRIP_MICRO.REFINE_MIN_V : 0 };
+      refineMin: micro ? STRIP_MICRO.REFINE_MIN * bumpsK() : 0, refineMinV: micro ? STRIP_MICRO.REFINE_MIN_V * bumpsK() : 0 };
     return { LKp, RS, shW, onPatch, micro, lift, data };
   }
   const stripKey = SP => JSON.stringify([SP.data, SP.micro, SP.lift, world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);
