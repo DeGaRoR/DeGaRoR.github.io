@@ -18,11 +18,11 @@ DMGSCUFF         | PASS                               | -
 DMGHEAL          | PASS                               | -
 DMGSKIN          | PASS                               | -
 DMGGLASS         | PASS                               | -
-DMGPAGEW         | (not run yet)                      | -
-SKINMAT          | (not run yet)                      | -
-PROGRAMS         | (not run yet)                      | -
-LIGHT            | (not run yet)                      | -
-PANEL            | (not run yet)                      | -
+DMGPAGEW         | FAIL                               | -
+SKINMAT          | PASS                               | -
+PROGRAMS         | PASS                               | -
+LIGHT            | PASS                               | -
+PANEL            | PASS                               | -
 LIVERYFRAME      | (not run yet)                      | -
 LIVERYSTICKERS   | (not run yet)                      | -
 ROOMMERGE        | (not run yet)                      | -
@@ -39,16 +39,34 @@ every GATE line, labelled:
   b  GATE DMGHEAL: PASS
   b  GATE DMGSKIN: PASS
   b  GATE DMGGLASS: PASS
+  b  GATE DMGPAGEW: FAIL
+  b  GATE SKINMAT: PASS
+  b  GATE PROGRAMS: PASS
+  b  GATE LIGHT: PASS
+  b  GATE PANEL: PASS
 
 cuts, crashes and exits:
   b_gates_1.log:122:##### (2) b batch 1 exit 0 (22:14:00)
+  b_gates_2.log:44:##### (2) b batch 2 exit 1 (22:18:25)
   gate.log:8:##### (1) b matshare selftest exit 1 (21:33:48)
 
 == FAIL rows word for word, b:
+--- b DMGPAGEW
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
 
 == FAIL rows word for word, m:
 
 == each red gate's whole section (some gates print rows without the word FAIL):
+--- b DMGPAGEW
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 251 s, 6869 MB
+  the page: {"br":103,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.2,"len":0.049,"rest":0.03,"tri":15410},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.2,"len":0.049,"rest":0.03,"tri":418},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.5,"len":0.048,"rest":0.029,"tri":4308},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-46,"len":0.035,"rest":0.021,"tri":1594},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.4,"len":0.019,"rest":0.01,"tri":922},{"rec":11,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-50,"len":0.04,"rest":0.026,"tri":902}]}
+  the cut-through at the end: {"recs":50,"copies":10995,"clipped":9430,"meshes":51,"bad":0,"built":59,"refills":582}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":0,"why":{"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0},"cageMs":527.2,"cageMax":4.8,"secs":7,"win":2}
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
+GATE DMGPAGEW: FAIL
 
 == (3) DRAWS BY FAMILY, each count log (766a1fbe1, node tools/perf/render_js.js --preset retro --frames 60 ...):
 --- c172_before.log ()

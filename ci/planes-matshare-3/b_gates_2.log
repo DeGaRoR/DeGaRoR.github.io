@@ -1,0 +1,44 @@
+##### (2) b batch 2 (a8d6b5191): cd flyDiy && node tools/run_gates.js --jobs=2 --only=DMGPAGEW,SKINMAT,PROGRAMS,LIGHT,PANEL (22:14:02)
+tools/flight_core.js (5196.2 KB), index.html (20867.8 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c7ce69b59d4e (491 named inputs), 2235 ms
+[run_gates] 0/5 jobs done · running DMGPAGEW 30 s
+[run_gates] 0/5 jobs done · running DMGPAGEW 60 s
+[run_gates] 0/5 jobs done · running DMGPAGEW 90 s
+[run_gates] 0/5 jobs done · running DMGPAGEW 120 s
+[run_gates] 0/5 jobs done · running DMGPAGEW 150 s
+[run_gates] 0/5 jobs done · running DMGPAGEW 180 s
+[run_gates] 0/5 jobs done · running DMGPAGEW 210 s
+[run_gates] 0/5 jobs done · running DMGPAGEW 240 s
+=== DMGPAGEW ===
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+  the flight: {"phase":"live","reason":null,"placeOk":true,"live":true}; placed true; 302 frames, 12.033 s of sim time; the worker's verdict {"reason":"a fus member broke"}; wall 251 s, 6869 MB
+  the page: {"br":103,"firstT":1.367,"recs":127,"riding":751176,"wreck":true,"gone":8,"bodies":8}; the mirror's dmgState on the page's sim
+  the longest drawn live edges at the end: {"t":12.05,"past":0,"worst":[{"rec":7,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.2,"len":0.049,"rest":0.03,"tri":15410},{"rec":10,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.2,"len":0.049,"rest":0.03,"tri":418},{"rec":3,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-45.5,"len":0.048,"rest":0.029,"tri":4308},{"rec":2,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":true,"overMm":-46,"len":0.035,"rest":0.021,"tri":1594},{"rec":6,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-46.4,"len":0.019,"rest":0.01,"tri":922},{"rec":11,"name":null,"kind":"inherited","noTear":false,"tubeTear":false,"sheetTear":false,"fabric":true,"held":false,"overMm":-50,"len":0.04,"rest":0.026,"tri":902}]}
+  the cut-through at the end: {"recs":50,"copies":10995,"clipped":9430,"meshes":51,"bad":0,"built":59,"refills":582}
+  the wreck lying, the last 2 s of 7 s more: {"frames":120,"rested":0,"why":{"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0},"cageMs":527.2,"cageMax":4.8,"secs":7,"win":2}
+  FAIL  THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames (wants half or more); why {"moved":0,"unposed":0,"event":0,"recs":0,"bind":0,"tear":120,"wall":0,"flip":0}
+GATE DMGPAGEW: FAIL
+(exit code 1)
+=== PROGRAMS ===
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 113 names over 9 layers
+GATE SKINMAT: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+DMGPAGEW  FAIL   250.6 s
+PROGRAMS  PASS     4.7 s
+SKINMAT   PASS     3.4 s
+LIGHT     PASS     6.9 s
+PANEL     PASS     0.9 s
+total            266.5 s
+wall             260.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+##### (2) b batch 2 exit 1 (22:18:25)
