@@ -1,0 +1,4 @@
+STEP 0 branch a516f72d0 start 20:28:57: cd flyDiy && node tools/_scratch_engy.js "$PWD" t_branch.json
+STEP 0 branch exit 0, 122 s
+STEP 0 master a0c0713c1 start 20:30:59: node <copy outside the repository>/_scratch_engy.js <B tree>/flyDiy t_master.json
+STEP 0 master exit 0, 126 s
