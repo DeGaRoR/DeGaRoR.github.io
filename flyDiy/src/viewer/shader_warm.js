@@ -211,7 +211,21 @@ var PROG_WARM = (() => {
     //  behind the open door: the guard held their casters (instanced, batched, impostor) against the shed's lights - 9 programs no
     //  draw used, the casters a frame unshadowed; GATE FRAMECOST rollout:click, light-slots' probe)
     let frameScene = null; const render0 = renderer.render;
-    if (opt.shadow && typeof render0 === 'function') renderer.render = function (sc) { const was = frameScene; frameScene = sc; try { return render0.apply(this, arguments); } finally { frameScene = was; } };
+    // THE SHADOW PASS IS KEYED ON THE RENDER BEFORE (LINK-FRAME, 15 Dec): three runs it before this render's setupLights, so its
+    //  programs carry the light counts the scene's last render - or compile - left. The shed's two contact-shadow bakes (hangar.js
+    //  GS / CS) draw the shed through a camera that sees their own layer only: no light; a compile through such a camera too. The
+    //  next frame's casters were drawn, and linked, for a scene with no lights (GATE LINKFRAME: the Cub's pilot, inside the frame).
+    //  So a render of a guarded scene whose lights were last gathered by ANOTHER layer mask gathers its own first: an empty compile,
+    //  one walk for the lights, no material, no link. Not a bake's own render (an override material: it has no shadow pass to key).
+    //  Outermost renders only (a nested one has its own light state, three's renderStates.get(scene, depth))
+    const litBy = new WeakMap(), NOTHING = new THREE.Object3D(), compile0 = renderer.compile;
+    const relight = (sc, cam) => {
+      if (!sc || !cam || !cam.layers || frameScene || opt.scenes().indexOf(sc) < 0) return;
+      if (!sc.overrideMaterial && litBy.get(sc) !== cam.layers.mask) { compile0.call(renderer, NOTHING, cam, sc); G.stats.relit = (G.stats.relit || 0) + 1; }
+      litBy.set(sc, cam.layers.mask);
+    };
+    if (opt.shadow && typeof compile0 === 'function') renderer.compile = function (o, cam, target) { const r = compile0.apply(this, arguments); if (cam && cam.layers) litBy.set(target || o, cam.layers.mask); return r; };
+    if (opt.shadow && typeof render0 === 'function') renderer.render = function (sc, cam) { if (typeof compile0 === 'function') relight(sc, cam); const was = frameScene; frameScene = sc; try { return render0.apply(this, arguments); } finally { frameScene = was; } };
     renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
       if (material && opt.on() && (scene ? opt.scenes().indexOf(scene) >= 0 : !!(opt.shadow && opt.shadow() && frameScene && opt.scenes().indexOf(frameScene) >= 0))) {
         const dkey = opt.kinds && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial) ? kindKey(material, object, scene) : null, key = dkey || material;
