@@ -9,3 +9,4 @@ STEP 1 exit 1, 1722 s | GATE LINKFRAME: FAIL
 STEP 2 start 21:42:52: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,OPENORDER,GFX,COMMITHYGIENE,PROGRAMS,HULLWARM,GARAGEFIRST,FRAMECOST,BOOT,BUILD,LIGHT
 Terminated
 STEP 2 exit 143, 2015 s
+=== CMD exit=143 2026-12-15T22:16:30Z

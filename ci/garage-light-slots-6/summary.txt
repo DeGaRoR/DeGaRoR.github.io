@@ -1,6 +1,27 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T21:14:07Z: W=$PWD; O=$W/ci/garage-light-slots-6; mkdir -p $O; echo "STEP 1 $(git rev-parse --short=9 HEAD) start $(date -u +%T), on its own: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1); e=$?; cp flyDiy/linkframe.log $O/linkframe.log; echo "STEP 1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE ' $O/linkframe.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-light-slots-6 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T21:42:52Z: W=$PWD; O=$W/ci/garage-light-slots-6; echo "STEP 2 start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,OPENORDER,GFX,COMMITHYGIENE,PROGRAMS,HULLWARM,GARAGEFIRST,FRAMECOST,BOOT,BUILD,LIGHT"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,OPENORDER,GFX,COMMITHYGIENE,PROGRAMS,HULLWARM,GARAGEFIRST,FRAMECOST,BOOT,BUILD,LIGHT) > $O/step2_gates.log 2>&1; e=$?; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-light-slots-6 >/dev/null 2>&1; exit $e
+garage-light-slots-6 (Garage; A0 Integration: LIGHT-SLOTS right after any a0- job, ahead of everything else): 8d871e487 (claude/ci/light-slots-6), built first (node flyDiy/tools/build.js; not committed). Node only. Step 1 on its own: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1 (linkframe.log, pushed as soon as it ended). Step 2: run_gates --no-build --jobs=2 --verbose --only=ROUNDTRIP,OPENORDER,GFX,COMMITHYGIENE,PROGRAMS,HULLWARM,GARAGEFIRST,FRAMECOST,BOOT,BUILD,LIGHT (--verbose added so every gate's whole log is kept: step2_gates.log and gates/<G>.log; no verdict changes). BUILT left out as asked; UISMOKE dropped from this job (Garage): it runs in garage-light-slots-6u on b3d1fb983 (with claude/reds-28). No logs of these gates on a0c0713c1 are held here.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=1 2026-12-15T21:42:52Z
+=== build exit=0
+STEP 1 8d871e487 start 21:14:07, on its own: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1
+STEP 1 exit 1, 1722 s | GATE LINKFRAME: FAIL
+STEP 2 start 21:42:52: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ROUNDTRIP,OPENORDER,GFX,COMMITHYGIENE,PROGRAMS,HULLWARM,GARAGEFIRST,FRAMECOST,BOOT,BUILD,LIGHT
+STEP 2 exit 143, 2015 s
+
+-- STEP 1: linkframe.log
+GATE LINKFRAME
+GATE LINKFRAME: FAIL
+  FAIL 9b CONTROL, the same switches: the second roll-out links the world again, the pavement with it (row 10 sees the fault)  (again 0, pavement 0 new (3 drawn in the first), other variants 0; links 22 then 2 (0 in frames); world lights 2,1 then 2,1)
+
+-- STEP 2: step2_gates.log
+   ROUNDTRIP: NO VERDICT (no table row nor GATE line: cut or not printed)
+   OPENORDER: NO VERDICT (no table row nor GATE line: cut or not printed)
+   GFX: NO VERDICT (no table row nor GATE line: cut or not printed)
+   COMMITHYGIENE: NO VERDICT (no table row nor GATE line: cut or not printed)
+   PROGRAMS: NO VERDICT (no table row nor GATE line: cut or not printed)
+   HULLWARM: NO VERDICT (no table row nor GATE line: cut or not printed)
+   GARAGEFIRST: NO VERDICT (no table row nor GATE line: cut or not printed)
+   FRAMECOST: NO VERDICT (no table row nor GATE line: cut or not printed)
+   BOOT: NO VERDICT (no table row nor GATE line: cut or not printed)
+   BUILD: NO VERDICT (no table row nor GATE line: cut or not printed)
+   LIGHT: NO VERDICT (no table row nor GATE line: cut or not printed)
+
+FINISHED
