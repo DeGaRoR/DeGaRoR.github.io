@@ -36,7 +36,7 @@ if (i0 < 0 || i1 < 0) throw new Error("sim_link.js: begin's place not found");
 const linkPlace = new Function('S', LINK.slice(i0, i1) + '\nreturn place;');
 const pageStart = new Function('E', 'with (E) {' + fn('applyRoute') + fn('placeLinedUp') + fn('skipStartAllowed') + '\napplyRoute(); }');
 
-const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
+const REC = fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8'), W = IN.islandWorld('jolene', { premises: REC });
 if (!W) { console.log('GATE SIMWORKER-START: FAIL (the island did not load)'); process.exit(1); }
 const aeroById = id => W.aerodromes.find(a => a.id === id) || W.aerodromes[0];
 const isWater = a => (typeof C.stripSurface === 'function' ? C.stripSurface(a).cls === 'water' : a.kind === 'water');
@@ -69,7 +69,8 @@ function both(B, id, mode) {
 const want = arg('strips', null), strips = W.aerodromes.filter(a => !want || want.split(',').includes(a.id)), land = strips.filter(a => !isWater(a)), lanes = strips.filter(isWater);
 const make = key => { const def = buildOf(key); return { key, def, page: C.makeSim(def, W), host: C.makeSim(def, W) }; };
 
-// 1. THE LAND STARTS
+// 1. THE LAND STARTS. How many have a stand: the map RECORD's own (a runway with `stand`), not siteOf's answer, which is what the page reads
+const nStand = JSON.parse(REC).layers.runways.filter(r => r.stand && land.some(a => a.id === r.id)).length;
 for (const key of arg('builds', 'cub,c172,ls4,etrainer').split(',')) {
   const B = make(key), seen = { spawn: 0, stand: 0, parked: 0, lineup: 0 }, off = [];
   for (const a of land) for (const mode of ['spawn', 'stand', 'parked', 'lineup']) {
@@ -79,7 +80,7 @@ for (const key of arg('builds', 'cub,c172,ls4,etrainer').split(',')) {
     if (SHOW) console.log('       ' + key + ' ' + a.id + ' ' + mode + ': ' + (R.why.join(', ') || 'the same'));
   }
   ok(!off.length, '1 ' + key + ': the page and the worker place it alike at every land start, to the bit', off.length + ' of ' + (seen.spawn + seen.stand + seen.parked + seen.lineup) + ' differ' + (off.length ? ': ' + off.slice(0, 6).join(' | ') : '') );
-  if (!want) ok(seen.spawn === land.length && seen.stand >= 10 && seen.parked === seen.stand && seen.lineup >= 10, '1 ' + key + ': the starts measured', land.length + ' land strips: ' + seen.spawn + ' spawns, ' + seen.stand + ' stands, ' + seen.parked + ' parking spots, ' + seen.lineup + ' line-ups');
+  if (!want) ok(seen.spawn === land.length && nStand > 0 && seen.stand === nStand && seen.parked === nStand && seen.lineup === nStand, '1 ' + key + ': the starts measured', land.length + ' land strips, ' + nStand + ' with a stand in the map record: ' + seen.spawn + ' spawns, ' + seen.stand + ' stands, ' + seen.parked + ' parking spots, ' + seen.lineup + ' line-ups');
 }
 // 2. THE WATER
 if (!want) {
