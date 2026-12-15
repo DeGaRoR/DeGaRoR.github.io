@@ -17,6 +17,9 @@
 //   8. a cell planted finer twice before its block is rebuilt: every plant drawn has its birth (rocks & ground's find, 10 Dec)
 //   9. COVER-STEADY (15 Dec, the user's slowest moving frames): a cell planted over many frames, and one made finer by adding only the tufts it
 //      lacks, is to the bit the cell planted at once from nothing - the field, and the bushes, flowers and rocks; a block paused is drawn as it was
+//   10. the frame's one limit (COVER_RING.ledger, shared with the tree fill): who has the frame, the other's quarter, what is left over, a claim
+//      that lapses; and in flight the rings' planting and rebuilds together keep to it, but for the one step a started job always takes.
+//      (on the gate's own page clock, CK.ledger: without one the ledger is open and a row on it would prove nothing - * World, 15 Dec)
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -289,6 +292,21 @@ if (want('9')) {
       if (a.n !== b.n || A.length !== Q.length || inst(a) !== inst(b) || String(a.box) !== String(b.box) || A.some((d, i) => d.n !== Q[i].n || d.smax !== Q[i].smax || ['mats', 'col', 'rand'].some(q => Buffer.compare(raw(d[q]), raw(Q[i][q]))))) bad++; }
     ok(cells > 50 && plants > 1000 && paused[n] > 20 && bad === 0, '9 ' + n + ': a cell planted over frames is the cell planted at once, to the bit', cells + ' cells, ' + plants + ' plants, ' + tiers.size + ' tiers, ' + paused[n] + ' frames mid-cell, ' + bad + ' different'); }
   ok(W.R.grass.stat().built - built0 > 50, '9 ...and the field was planted and made finer on the way', (W.R.grass.stat().built - built0) + ' cells');
+}
+if (want('10')) {
+  const T = stage(null, true), L = T.K.ledger, at = (x, y) => Math.abs(x - y) < 1e-9; T.CK.tick = 0;
+  ok(L.left('trees') === Infinity && L.left('cover') === Infinity, '10 no page clock: the ledger is open');
+  T.CK.ledger = true; L.ms = 4; T.frame();
+  L.want('trees', 0); L.want('cover', 1); ok(at(L.left('cover'), 4), '10 the other side wants nothing: the whole frame', L.left('cover'));
+  L.want('trees', 2); ok(at(L.left('trees'), 3) && at(L.left('cover'), 1), '10 the higher want has the frame, the other its quarter', L.left('trees') + ' / ' + L.left('cover'));
+  L.add('trees', 1.5); ok(at(L.left('cover'), 2.5), '10 ...and what the first left, once it has had its turn', L.left('cover'));
+  T.frame(); ok(at(L.state().spent, 0), '10 a new frame starts from nothing');
+  const turns = []; for (let i = 0; i < 4; i++) { T.frame(); L.want('trees', 1); L.want('cover', 1); turns.push(L.left('trees') > L.left('cover') ? 't' : 'c'); } ok(/^(tctc|ctct)$/.test(turns.join('')), '10 equal wants take turns by frames', turns.join(''));
+  L.want('trees', 2); for (let i = 0; i < 40; i++) T.frame(); L.want('cover', 1); ok(at(L.left('cover'), 4), '10 a side silent for a second wants nothing', L.left('cover'));
+  // in flight, the clock ticking 0.05 ms a look whatever the machine: the most a frame spends at each limit
+  const fly = ms => { const T = stage(null, true), L = T.K.ledger, W = T.set(false, true); L.ms = ms; W.eye(10, 2.5, 0); for (let i = 0; i < 200; i++) { T.frame(); W.update(); }
+    T.CK.tick = 0.05; let most = 0, sum = 0; for (let f = 1; f <= 240; f++) { T.frame(); T.CK.ledger = true; W.eye(10, 2.5, 25 * f / 30); W.update(); const s = L.state().spent; T.CK.ledger = false; if (s > most) most = s; sum += s; } return { most, sum }; };
+  const a = fly(1), b = fly(6); ok(a.sum > 20 && a.most <= 1 + 1, '10 25 m/s at a limit of 1 ms: no frame goes past it by more than its started steps', 'the most ' + a.most.toFixed(2) + ' ms'); ok(b.most > a.most, '10 ...and it is the limit that holds it', 'the most at 6 ms ' + b.most.toFixed(2));
 }
 if (ROWS) { console.log('rows ' + ROWS.join() + ' alone: ' + fails + ' failed'); process.exit(fails ? 1 : 0); }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
