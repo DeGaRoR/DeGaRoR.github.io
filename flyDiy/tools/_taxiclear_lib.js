@@ -374,9 +374,21 @@ function flyOut(C, W, I, def, a, s, opt) {
   const ap = C.makePilot(sim, def, W, { style: 'normal' }); ap.setRoute(a, a); ap.departFrom(a, a, s);
   let t = 0, minW = Infinity, at = null, air = false, phases = [], track = [], overMin = Infinity, overAt = null;
   const tMax = o.tMax || 360;
+  // (REDS 15 Dec, A0: TAXICLEAR's shards under the cut by splitting, never a bigger timer) THE FLIGHT ENDS WHEN THE PILOT HAS
+  // ENDED IT: STOPPED is 43_pilot.js's terminal phase (throttle 0, the brakes held: ABORT's 'rejected-takeoff' goes there) -
+  // once in it and still (the CG under 2 cm in a 10 s window, every step measured as before), nothing more can happen, and
+  // the rest to tMax was idle: the Cessna's dare from the mill (row 9) stood 280 s of its 360 s there, 986 s of one shard on
+  // the box, past the cut on the cloud. Every row reads what it read; only the flight's end time (t) is earlier
+  let stopT = null, stopAt = null;
   for (let k = 0; k < 60 * tMax && !air; k++) {
     ap.update(1 / 60); sim.step(1 / 60); t += 1 / 60;
     if (phases[phases.length - 1] !== ap.phase) phases.push(ap.phase);
+    if (ap.phase !== 'STOPPED') stopT = stopAt = null;
+    else if (stopT === null || t - stopT >= 10) {
+      const p = sim.cgPos();
+      if (stopAt && Math.hypot(p[0] - stopAt[0], p[1] - stopAt[1], p[2] - stopAt[2]) < 0.02) break;
+      stopT = t; stopAt = [p[0], p[1], p[2]];
+    }
     if (k % every) continue;
     const cg = sim.cgPos(), zR = sim.axes()[2], rl = Math.hypot(zR[0], zR[2]) || 1;
     if (k % 30 === 0) track.push([+cg[0].toFixed(2), +cg[2].toFixed(2), ap.phase]);
