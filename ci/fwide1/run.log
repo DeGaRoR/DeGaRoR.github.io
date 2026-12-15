@@ -15,3 +15,6 @@ GATE FRAMECOST: FAIL (18)
 ##### part 3 exit 1 (07:39:48)
 GATE FRAMECOST
 GATE FRAMECOST: FAIL (18)
+##### PART 4: setup (07:39:56)
+fcpatch ok
+##### census w_g100: K=1  (07:39:56)
