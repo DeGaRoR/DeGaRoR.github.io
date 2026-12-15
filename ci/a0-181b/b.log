@@ -11,3 +11,8 @@ GATE LINEUP: FAIL (6)
 === SPAWNSEAT ===
 GATE SPAWNSEAT: PASS - 22 checks
 (exit code 0)
+=== DESTTO ===
+ltd:cub: ok (407 s)
+  ltd:metal: ok (1323 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
