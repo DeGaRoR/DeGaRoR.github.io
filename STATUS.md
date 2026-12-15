@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:42:37Z)
+# WORKER-3 status (2026-12-15T18:42:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -573,9 +573,10 @@ QUEUE PLACES (WORKER-3, 18:32Z): running a0-183g / 1 treepace2 / 2 garage-linkfr
     DESIGNCHECK: GATE DESIGNCHECK: FAIL on m, 31/32, the same row (the carbon Mosquito's boom: 4.1 mm against the shell's 1.8 mm) -> on master too.
     HITBOX: GATE HITBOX: PASS on m (exit 0, ~5 min) -> the Jodel row "arch:jodel e: the spec shape costs less than the raster it replaces (219 ms against 138 ms ...; 20.8 KB against 4.3 KB)" is red on a7ac8b81e only. Note: it is a cost row (ms and KB); b ran it at --jobs=2 beside the other 18 gates, m alone, and a passing gate prints only its last 3 lines without --verbose, so master's own values for that row are not in the log.
   Whole job: 33 gates on a7ac8b81e, 30 PASS, 3 FAIL (PARTS, DESIGNCHECK on master too; HITBOX b only). No cuts, no missing verdicts. treepace2 starts next.
+QUEUE PLACES (WORKER-3, 18:42Z): running treepace2 / 1 garage-linkframe-5 / 2 pavemin2 / 3 planes-matshare-3 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-n182-1 / 7 reds-n182-2 / 8 reds-n182-3 / 9 reds-n182-4 / 10 reds-n182-5 / 11 reds-n182-10 / 12 reds-32-hw / 13 reds-29c-taxiclear / 14 reds-n182-11
 
 ## Running now
-a0-183g
+treepace2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -592,22 +593,21 @@ a0-183g
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. treepace2 - 3936ff17240f663a56878860c6c619c7dd2fe98d (3936ff172), build
-16. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
-17. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
-18. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
-19. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-20. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-21. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-22. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-23. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-24. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-25. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-26. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-27. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-28. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-29. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
+16. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
+17. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
+18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+20. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+21. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+22. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+23. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+24. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+25. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+26. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+27. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+28. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -787,6 +787,7 @@ a0-183g
 | pl-aaauto-1 | 1ef8c3718 | claude/ci-results-pl-aaauto-1 |
 | pl-mwfix-1 | e99383715 | claude/ci-results-pl-mwfix-1 |
 | a0-184a | ee6411254 | claude/ci-results-a0-184a |
+| a0-183g | a7ac8b81e | claude/ci-results-a0-183g |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
