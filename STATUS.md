@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T21:28:06Z
+# WORKER-1 status, 2026-12-15T21:33:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -16,7 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - garage-light-slots-6  ref=8d871e487e055ce2d4e2ac0ae20de31be6c441f7 build
 - garage-light-slots-6u  ref=b3d1fb983e6f5128c8052fe5931075ab9a439137 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
-- gtrio2  ref=2c40e0e456e600e2f95fd1173cdf1621324613f9
+- gtrio3  ref=58b8f0dc2dfbfebf037996f6205dfd6e150d7d7e build
 - planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
@@ -278,6 +278,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:16Z 15 Dec: pilot-t42f-m1 DONE, claude/ci-results-pilot-t42f-m1 e4f469fbd (master 2d66eb3ff, built, --verbose --jobs=2, 9 gates). PASS: PILOTCANFLY, PILOTACT, SKISEL, JOIN. TAILWHEEL FAIL (1): the SAME row as b1, I down and out: takes off, flies the HOME circuit and lands (18.14 m/s), the roll-out 0 deg (< 20). TAKEOFF FAIL (1): the same turn-around (cub, East Point) row as b1 (7.5 s, -5.7 m; b1 5.4 s, -5.6 m). SIMWORKER-PLACE FAIL (12): the same 12 read rows as b1. LINEUP FAIL (6) vs b1 (3): master has the 3 rows of b1 (w17 no drop; HOME cub V right arm; stand to roll 281 s vs 242 s on b1) PLUS 3 master-only rows: w18 straight onto the hold (HOLD>TAXI); w18 roll inside 8 s of the skip; the skip roll 94.42 m / 3.53 deg from the taxi roll. SPAWNSEAT: the table says FAIL in 19.2 s but gates/SPAWNSEAT.log is 2 lines, GATE SPAWNSEAT: PASS - 22 checks and exit 0, the SAME contradiction as b1, so a run_gates reading quirk on both sides, not a branch red. Next: garage-light-slots-6 started 21:13:50.
 - 21:26Z 15 Dec: a0-182cf (A0 Assist) DONE as a lane beside garage-light-slots-6, claude/ci-results-a0-182cf d2065f28a (5714c1ee1, claude/a0-cand-182c, no build, --jobs=1 --verbose): GATE BUILT: PASS; GATE COMMITHYGIENE: PASS; BATTERY: PASS, exit 0 in 4 s.
 - 21:31Z 15 Dec: RECEIVED pl-hullwalk-1 (Perf Lead): d05eebe86 (claude/perf-hullwalk), alone after 20 s with no node/chrome: build, _hullwalk_check.js, --selftest, then run_gates --jobs=2 --only=HULLWALK,WATER,PROGRAMS (all 3 gate ids present at the ref). summary.txt will hold the full output of both direct runs, then the gate verdict lines. QUEUED among the rest, after garage-cam-3 and before r39fix-m and pilot-needk-10c (A0 order).
+- 21:40Z 15 Dec: RECEIVED gtrio3 (World rocks & ground): 58b8f0dc2 (claude/grass-trio-2), build first (not committed), then run_gates --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS,SWAY,STAND,MATLIB,FRAMECOST,COMMITHYGIENE --jobs=1 (plus --verbose), the whole call alone (waits for no node/chrome; no lane beside it). All 13 gate names exist (none skipped). Any red gate is then re-run on 5714c1ee1 (hotfix 182c, --no-build), with the first part pushed as a partial before it. summary.txt: every FAIL line, FRAMECOST whole, COVER and GFX lines with GRASS-TRIO or GRASS-GAPS, ending gtrio3 DONE. It REPLACES gtrio2: gtrio2 DROPPED unrun, gtrio3 in its place (after pilot-t42f-b2).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
