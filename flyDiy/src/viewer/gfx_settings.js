@@ -246,18 +246,19 @@
         { v: 0.5, label: '×0.5', why: 'half of ' + what }, { v: 0.75, label: '×0.75', why: 'three quarters of ' + what },
         { v: 1, label: '×1', why: what + ' as the ground cover row plants them' }, { v: 1.5, label: '×1.5', why: 'half as many again of ' + what },
         { v: 2, label: '×2', why: 'twice ' + what }].concat(k === 'covSticks' ? [{ v: 3, label: '×3', why: 'three times ' + what + ' (the 6 Dec planting)' }] : []) })),
-    // GRASS-TENTH (the user, 15 Dec, from the S5 / S6 stills: "1 tenth, 3.2x wider seem to work"): how many tufts carry the field's grass, near
-    // and far alike (cover_ring.js `sparse`): fewer, each wider, as tall, over the same ground to the same distance. The default on every
+    // GRASS-TRIO (the user, 15 Dec: a tenth of the tufts, each card three times as wide, "not stretching the image, but having another clump
+    // duplicated next to the original one"): how many tufts carry the field's grass, near and far alike (cover_ring.js `sparse`): fewer, each
+    // card wearing several whole clumps side by side, as tall, over the same ground to the same distance. The default on every
     // preset that draws tufts (Current, Gamer, Ultra); 'fine' is the carpet as before, and the only one the far grass row below still thins
     { k: 'fieldSparse', label: 'grass tufts', free: true, def: 0.1, steps: [
         { v: 1, label: 'fine', why: 'the full carpet of fine tufts, as before' },
-        { v: 0.25, label: 'wide', why: 'a quarter of the tufts, each twice as wide, over the same ground' },
-        { v: 0.1, label: 'widest', why: 'a tenth of the tufts, each 3.2 times as wide, over the same ground' } ] },
+        { v: 0.25, label: 'wide', why: 'a quarter of the tufts, several clumps of grass on each card' },
+        { v: 0.1, label: 'widest', why: 'a tenth of the tufts, several clumps of grass on each card' } ] },
     // FIELD-WIDE (WS-341 F1, the user 14 Dec: "combine our grass ... make them wider to save some perf without looking more bare"): beyond
     // 20 m the grass field keeps fewer tufts, each wider, over the same ground (cover_ring.js wideK; ?fieldwide= a rig over the row)
     // THE DEFAULT IS x0.35 (the user, 15 Dec, from the S4 stills: "yes, 35% as default on all three ... don't reduce the distance") - every
     // preset that draws tufts (Current, Gamer, Ultra); the reach and the height cut are the cover row's, untouched; 'full' is as before
-    // (GRASS-TENTH: with 'grass tufts' under 'fine' the whole field is already that wide, and this row moves nothing)
+    // (GRASS-TRIO: with 'grass tufts' under 'fine' the whole field is already that wide, and this row moves nothing)
     { k: 'fieldWide', label: 'far grass', free: true, def: 0.35, steps: [
         { v: 1, label: 'full', why: 'every grass tuft out to the field’s reach, as before' },
         { v: 0.5, label: 'wider ×0.5', why: 'beyond 20 m half the tufts, each wider, over the same ground (full by 45 m)' },
