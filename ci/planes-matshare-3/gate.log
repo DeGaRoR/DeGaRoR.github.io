@@ -1,0 +1,8 @@
+##### (1) b matshare selftest (a8d6b5191): cd flyDiy && timeout -k 30 4500 node --max-old-space-size=4096 tools/_matshare_check.js --selftest --keep /workspace/wt-planes-matshare-3/ci/planes-matshare-3/arms (21:11:39)
+FAIL the arm off ran - exit null: 
+     (on: page errors 12, e.g. impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   selftest swap: 1 row(s) red
+ok   selftest write: 1 row(s) red
+ok   selftest dead: 1 row(s) red
+GATE MATSHARE: FAIL (1)
+##### (1) b matshare selftest exit 1 (21:33:48)

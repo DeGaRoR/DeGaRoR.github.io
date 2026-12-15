@@ -8,3 +8,10 @@ cmd: bash /tmp/claude-0/s/289104190658/scratchpad/planesmat3.sh
 out: claude/ci-results-planes-matshare-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 exit: 0
 end: 2026-12-15T21:09:46Z
+job: planes-matshare-3
+ref: a8d6b5191f137c0895929b78347b32a1ea24a4e5
+sha: a8d6b5191f137c0895929b78347b32a1ea24a4e5
+start: 2026-12-15T21:11:15Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/planesmat3.sh

@@ -2,7 +2,14 @@ planes-matshare-3 (* Planes, hotfix 185). b = a8d6b5191 (claude/planes-matshare,
 Verdicts from GATE lines only; a timeout, crash or missing GATE line is NO VERDICT. Commands run as sent (run_gates without --no-build, so it builds in the uncommitted worktree).
 
 == (1) gate.log, word for word (b, node --max-old-space-size=4096 tools/_matshare_check.js --selftest --keep <ci>/arms; timer 75 min):
-  (not run yet)
+##### (1) b matshare selftest (a8d6b5191): cd flyDiy && timeout -k 30 4500 node --max-old-space-size=4096 tools/_matshare_check.js --selftest --keep /workspace/wt-planes-matshare-3/ci/planes-matshare-3/arms (21:11:39)
+FAIL the arm off ran - exit null: 
+     (on: page errors 12, e.g. impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   selftest swap: 1 row(s) red
+ok   selftest write: 1 row(s) red
+ok   selftest dead: 1 row(s) red
+GATE MATSHARE: FAIL (1)
+##### (1) b matshare selftest exit 1 (21:33:48)
 
 == (2) GATE lines (the last GATE line of each section is its verdict):
 GATE             | b a8d6b5191                        | m 2d66eb3ff (red on b only)
@@ -29,6 +36,7 @@ COMMITHYGIENE    | (not run yet)                      | -
 every GATE line, labelled:
 
 cuts, crashes and exits:
+  gate.log:8:##### (1) b matshare selftest exit 1 (21:33:48)
 
 == FAIL rows word for word, b:
 
@@ -45,3 +53,5 @@ cuts, crashes and exits:
   (not run yet)
 --- cub_after.log ()
   (not run yet)
+
+== arms kept by (1): 5 files, 8.1M
