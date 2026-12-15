@@ -523,7 +523,7 @@
                                           owner: null, last: {}, fired: false, edge: {}, ramp: 0, moved: false };
     let trim = 0, trimR = 0, trimA = 0;     // G2480: the rudder's and the aileron's (+ = right)
     let notches = [0], flapI = 0, flapOut = 0, flapRate = 0.15, flapMidI = 0;   // (HOTAS-2: flapMidI the MID detent)
-    let nEng = 1;
+    let nEng = 1, engSides = null;   // ENGUNITS E3: the side of every engine, on an aeroplane with side levers only (50_model_codec.js engSideLevers)
     let wr = null;                          // G2480: the water rudders - null THE RULE (32_hydro), 0 up, 1 down
     let twLock = 1;                         // G3800: the tailwheel lock - 1 in (straight), 0 out (castoring)
     let twLockable = false;                 // DC3-HAND (3 Dec): the aeroplane has a lockable tail wheel (aircraft({ twLockable }))
@@ -779,6 +779,11 @@
       } else { notches = [0]; flapMidI = 0; }
       flapI = 0; flapOut = 0;
       nEng = Math.max(1, fin(a && a.nEngines, 1) | 0);
+      // E3: ABOVE FOUR ENGINES engine 1's lever is the LEFT side's and engine 2's the RIGHT side's - the same keys, the same
+      // bindings, a player's own included; 3 and 4 move nothing there. The controls panel reads the names off ACTIONS
+      engSides = a && Array.isArray(a.engSides) ? a.engSides : null;
+      const SIDE_LABEL = { eng1: 'lever · left engines', eng2: 'lever · right engines', eng3: 'lever · (not on this aeroplane)', eng4: 'lever · (not on this aeroplane)' };
+      for (const q of ACTIONS) if (q.ctl === 'eng') { if (q.label0 == null) q.label0 = q.label; q.label = engSides ? SIDE_LABEL[q.id] : q.label0; }
       twLockable = !!(a && a.twLockable);
     }
 
@@ -1013,9 +1018,13 @@
       if ('dump' in ctl) ctl.dump = dumpH;   // WATER TANKS: a build without water has no dump key, and gets none
       if ('airbrake' in ctl) ctl.airbrake = abH;   // AIRBRAKES: a build without brakes has no handle, and gets none
       ctl.flap = clamp(fin(flapOut, 0), 0, 1);
+      // E3: only the engines menu made the levers' record, so on a twin keys 1 to 4 moved nothing until it had been opened: a
+      // touched lever makes it here (every lever full and on, as the menu does)
+      if (!Array.isArray(ctl.eng) && nEng > 1 && engTouched()) ctl.eng = Array.from({ length: nEng }, () => ({ on: 1, thr: 1 }));
       if (Array.isArray(ctl.eng))
-        for (let i = 0; i < ctl.eng.length && i < 4; i++) {
-          const id = 'eng' + (i + 1);
+        for (let i = 0; i < ctl.eng.length; i++) {
+          const id = engLeverOf(i);
+          if (!id) continue;                              // E3: a centre engine among side levers, or no lever of its own
           const list = profile.bindings[id] || [];
           if (!list.length || !ctl.eng[i]) continue;      // inert unless bound
           if (!S[id].owner) continue;                     // HOTAS-FIX-1: ...and until a hand touches it (the main throttle has it)
@@ -1042,13 +1051,19 @@
                t };
     };
     const bound = id => (profile.bindings[id] || []).slice();
+    // E3: the lever action of engine i (0 the first): its own up to the fourth; its side's above four; null = the main throttle's
+    function engLeverOf(i) { return engSides ? (engSides[i] < 0 ? 'eng1' : engSides[i] > 0 ? 'eng2' : null) : i < 4 ? 'eng' + (i + 1) : null; }
+    function engTouched() {
+      for (let i = 0; i < nEng; i++) { const id = engLeverOf(i); if (id && S[id] && S[id].owner && (profile.bindings[id] || []).length) return true; }
+      return false;
+    }
     const isBound = id => !!(profile.bindings[id] && profile.bindings[id].length);
 
     return {
       ACTIONS, PREF, VERSION,
       press, releaseAll, update, write, seed, aircraft,
       listen, cancelListen, listening: () => listening ? listening.id : null,
-      unbind, setBinding, bound, isBound, profile: () => JSON.parse(JSON.stringify(profile)),
+      unbind, setBinding, bound, isBound, engLeverOf, profile: () => JSON.parse(JSON.stringify(profile)),
       setProfile, resetDefaults, hotasPreset, exportJSON, importJSON,
       devices, state, active: () => t - touchedAt < ACTIVE_FOR,
       flown: () => t - flownAt < 0.3,   // G3325: a flight control moved in the last 0.3 s (the takeover)

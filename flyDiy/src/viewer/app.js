@@ -4750,7 +4750,7 @@
         // applySkinVis
         cover: data.cover || null,
         nodeBody: new Float32Array(curDef.nodes.length * 3),
-        surfaces: data.surfaces, link: makeLinkage(LINK_TAU) });
+        surfaces: data.surfaces, link: makeLinkage(LINK_TAU, curDef.params && curDef.params.engines) });
       if (texs.paint) m.texImg = texs.paint.image;
       return m;
     }
@@ -5088,7 +5088,7 @@
                         gearSwingRig,                                  // RETRACT-1
                         gearMechRig,                                   // RETRACT GM3
                         surfaces: data.surfaces,
-                        link: makeLinkage(LINK_TAU) });  // visual linkage lag (SKIN-PROC)
+                        link: makeLinkage(LINK_TAU, curDef.params && curDef.params.engines) });  // visual linkage lag (SKIN-PROC)
     // G266.1: THE TAIL GAP — the drawn stab (the snapshot's tailRef, in the
     // vertex frame) against the frame's stab nodes, both in the rest body
     // frame: what poseModel draws minus what the solver flies. Posted on
@@ -9744,7 +9744,7 @@
     if (typeof window !== 'undefined') window.FLYDIY_SIM = sim;   // H1: the headless rig reads it
     ap = mkPilot(key);
     // G200: the flap notches and the engine count are the aeroplane's
-    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
+    if (INP) INP.aircraft({ flaps: def.params.flaps, nEngines: def.params.nEngines || 1, engSides: engSideLevers(def.params.engines), twLockable: def.params.twMode === 2 });   // DC3-HAND: the lock's hint
     applyRoute();
     nb = sim.beams.length;
     if (lines) { craft.remove(lines); lines.geometry.dispose(); }
@@ -21281,7 +21281,7 @@
                 v => { E[i].thr = v / 100; }, v => v.toFixed(0) + ' %');
         // G200: a lever bound to a controller has ONE writer, and it is not
         // this slider — it goes grey and says whose it is
-        if (INP && INP.isBound('eng' + (i + 1))) {
+        if (INP && INP.engLeverOf(i) && INP.isBound(INP.engLeverOf(i))) {
           lv.classList.add('off');
           const ri = lv.querySelector('input'); if (ri) ri.disabled = true;
           lv.title = 'bound to a controller — see controls';

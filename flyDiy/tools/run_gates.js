@@ -1081,6 +1081,9 @@ const GATES = [
   // ENGUNITS E0 (CONFIG-GENERIC-STUDY v3): the engine units are a list (derived, never written in E0) and every official
   // card's spec is byte-identical to master's with E0's three layers at the base (the game's load chain, A/B)
   { id: 'ENGUNITS', file: '_engunits_check.js', tier: 'core', wall: 900 },
+  // ENGUNITS E3: the cockpit's levers and dials, the lever keys and the engine voices for any number of engines; up to four = the
+  // base's to the bit (the tandem's second lever apart)
+  { id: 'ENGN', file: '_engn_check.js', tier: 'core', wall: 900 },
   // THE SHOULDER (G325): the sill trim closed on every configuration
   { id: 'SHOULDER', file: '_shoulder_check.js', tier: 'core' },
   // THE MACRO ROWS (NEW-AIRCRAFT): the birth flow's declaration — every
