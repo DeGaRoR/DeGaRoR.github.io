@@ -117,10 +117,10 @@ const lastTrip = W => { const L = W.FLYDIY_TRIPS || []; return L[L.length - 1]; 
 // three's version. The page's keys are remembered from its opening: a key linked before and RELEASED since is said so (three
 // drops a program with its last material, and the next draw links the same one again)
 const KEY_LAYOUT = (() => { try {
-  const t = fs.readFileSync(path.join(ROOT, 'vendor', 'three.min.js'), 'utf8'), a = t.search(/\w+\.push\(\w+\.precision\)/), b = t.indexOf('.mask)', t.indexOf('.mask)', a) + 1), src = t.slice(a, b);
+  const t = fs.readFileSync(path.join(__dirname, '..', 'vendor', 'three.min.js'), 'utf8'), a = t.search(/\w+\.push\(\w+\.precision\)/), b = t.indexOf('.mask)', t.indexOf('.mask)', a) + 1), src = t.slice(a, b);
   const at = src.indexOf('.disableAll()'), fields = [...src.slice(0, at).matchAll(/\.push\(\w+\.(\w+)\)/g)].map(m => m[1]);
   const bits = part => { const o = {}; for (const m of part.matchAll(/\w+\.(\w+)(?:>0)?&&\w+\.enable\((\d+)\)/g)) o[m[2]] = m[1]; return o; };
-  const two = src.slice(at).split('.mask)'); return fields.length > 20 && two.length === 2 ? { fields, masks: [bits(two[0]), bits(two[1])] } : null; } catch (e) { return null; } })();
+  const two = src.slice(at).split('.mask)'); return fields.length > 20 && two.length === 2 ? { fields, masks: [bits(two[0]), bits(two[1])] } : null; } catch (e) { console.error('ROUNDTRIP: three\'s key layout was not read: ' + e.message); return null; } })();
 function readKey(key) {
   const a = String(key).split(','), off = a.findIndex(x => /^(high|medium|low)p$/.test(x)); if (off < 0 || !KEY_LAYOUT) return null;
   const n = KEY_LAYOUT.fields.length, o = { kind: a.slice(0, off).join(','), f: {} };
@@ -144,7 +144,7 @@ function whyLinked(W, p) {
   const L = linkLedger(W), key = String(p.cacheKey), n = L && L.seen.get(p.cacheKey) || 0, out = [];
   if (n) out.push('THE SAME KEY WAS LINKED ' + n + ' TIME(S) BEFORE AND RELEASED: no variant is missing, the program was let go');
   let best = null; for (const q of W.FLYDIY_RENDERER.info.programs) { const g = keyGap(key, q.cacheKey); if (g && (!best || g.length < best.g.length)) best = { g, q }; }
-  if (!best) out.push('no other program of its kind is alive');
+  if (!best) out.push(KEY_LAYOUT ? 'no other program of its kind is alive' : 'NOT COMPARED: the key layout was not read off three.min.js');
   else { out.push('the closest of its kind alive (' + (best.q.name || 'no name') + ') differs in ' + best.g.length + ': ' + best.g.join(' | ')); out.push('that one whole: ' + String(best.q.cacheKey).slice(0, 1200)); }
   out.push('its key whole: ' + key.slice(0, 1200));
   return out.map(l => '\n          ' + l).join('');
