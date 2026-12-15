@@ -1,2 +1,17 @@
-##### side b: waiting for 20 s with no node / chrome (01:18:01)
-##### side b (05241ed3d): cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=ROUNDTRIP,FLIGHTSCRIPT,SIMWORKER-FLOAT,DMGFPS,TAXICLEAR,GARAGEBUGS-PAGE (01:18:21)
+pl-r180-b: side b = 05241ed3d, side m = c1d0e0def (master, hotfix 180). Each side alone (20 s with no node / chrome first); build.js in each worktree, nothing committed.
+cmd on each side: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 --only=ROUNDTRIP,FLIGHTSCRIPT,SIMWORKER-FLOAT,DMGFPS,TAXICLEAR,GARAGEBUGS-PAGE
+Verdicts from GATE lines only; a cut / kill / missing GATE line is NO VERDICT.
+
+== side b:
+GATE FLIGHTSCRIPT: PASS
+GATE TAXICLEAR: FAIL (2)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE DMGFPS: PASS
+GATE ROUNDTRIP: FAIL (18)
+GATE GARAGEBUGS-PAGE: PASS
+GATE SIMWORKER-FLOAT: PASS
+
+== side m:
+  (not run yet)
