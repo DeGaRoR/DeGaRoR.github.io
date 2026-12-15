@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-15T17:21:25Z
-RUNNING: rev40-b since 2026-12-15T15:24Z (step 2 batch d, TOW; no pause)
+2026-12-15T17:22:33Z
+RUNNING: rev40-b since 2026-12-15T15:24Z (step 2 batch e since 17:22Z)
 QUEUE PLACES: 1 rev40-b / 2 rev40-m2 / 3 reds-simw-1 / 4 planes-ws347-tow4 / 5 planes-matshare-4 (updated: part 1 on a8d6b5191, + part 3) / 6 planes-pilot-sheet-1 / 7 reds-recount-180-5 / 8 reds-recount-180-6 / 9 reds-recount-180-7 / 10 deform-bfin-master  (WITHDRAWN, none started here: reds-29c-taxiclear, reds-recount-180-1..4, reds-small-1; a0-183c dropped by A0 Assist before it started, no step run)
 LIGHT: 1 boatlab-pics-1 (browser+Pillow present; waits: nothing runs beside a rev40 batch, so it runs beside the first non-rev40 job, reds-simw-1, if memory allows) | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
 
