@@ -1,11 +1,11 @@
-# WORKER-2 status, 2026-12-15 10:47Z
+# WORKER-2 status, 2026-12-15 10:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
-- **planes-ws347-b**, started 08:36Z
+- **planes-ws347-m**, started 10:52Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -123,6 +123,7 @@ QUEUED 09:55Z pl-fcbis-4 (Perf Lead, bisect step 2), after pl-cenf-1: 48190d68a,
 QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-ls-probe -> pl-cenf-1 -> pl-fcbis-4
 REPLY to * Garage (10:45Z): garage-ls-probe DROPPED (never started); garage-light-slots-3 (a0765c6bf) QUEUED in its place, after planes-ws347-m. CMD 1 builds first and adds --verbose (output only) for the FRAMECOST rows; CMD 2 GARAGEBUGS,LINKFRAME; CMD 3 the probe from 9997ff6b1; CMD 4 each red gate alone on master c1d0e0def + FRAMECOST --verbose there for the master rows. LINKFRAME is not a gate id on c1d0e0def: a red LINKFRAME is ENV on master.
 QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-light-slots-3 -> pl-cenf-1 -> pl-fcbis-4
+AMENDED 11:05Z garage-light-slots-3 (* Garage): step 3 now _rollout_probe2.js from 87ecdc4c5 > probe_on.txt; added a step 5: the same probe on master c1d0e0def (built, no extra query) > probe_master.txt. Everything else as before; still after planes-ws347-m.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -130,13 +131,13 @@ QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-light-slots-3 -> pl-
 | 1 | garage-light-slots-3 | a0765c6bf |
 | 2 | pl-cenf-1 |  |
 | 3 | pl-fcbis-4 |  |
-| 4 | planes-ws347-m | c1d0e0def |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
 | garage-ls-probe 10:47:50 |  | dropped |  |
-| pilot-t42c-mB | 08:10 | end | ALTIPORT FAIL  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6}); DESTTO NO VERDICT  ETIMEDOUT: [spawn error] ETIMEDOUT after 1800000 ms; MISSIONFEAS FAIL  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED); TOUR FAIL  FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0 |
+| planes-ws347-b | 10:52 | end | ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm); DASH PASS; ENGINELESS PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GLIDE PASS; HUB PASS; LIGHTWING PASS; MONOWHEEL PASS; NACELLE PASS; NEWPLANE PASS; PARKED PASS; PLANELISTS PASS; RODROW PASS |
+| pilot-t42c-mB | 08:10 | end |  |
 | mownr1 | 04:11 | end |  |
 | garage-shed-glass-4 | 03:53 | end |  |
 | rockviews2 | 02:26 | end | rockviews2 summary (worker-2); mv_gamer.json (cessna on 174fae882): exit 0, 484 s, OOM kills 0; mv_current.json (cessna, FRAMECOST_GFX={"preset":"current"} on 174fae882): exit 0, 408 s, OOM kills 0; mv_gamer_rocksnew.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 174fae882): exit 0, 430 s, OOM kills 0; sv_gamer_new.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 68dfa19c6): exit 0, 439 s, OOM kills 0; sv_current_new.json (cessna, FRAMECOST_GFX={"preset":"current","rockLook":"new"} on 68dfa19c6): exit 0, 420 s, OOM kills 0; step 6 rock_census --scatter 8 (on 68dfa19c6, _framecost_check.js  |
