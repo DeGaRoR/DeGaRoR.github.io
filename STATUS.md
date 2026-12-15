@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T22:24:25Z
+# WORKER-1 status, 2026-12-15T22:25:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,11 +15,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- garage-light-slots-9  ref=74b40f73e6ff9de6bffe95ffe250e35ec9fb96c5 build
+- garage-light-slots-9  ref=fa421f465d208716a8a9d496c18cd5874dd0da20 build
 - gtrio3  ref=58b8f0dc2dfbfebf037996f6205dfd6e150d7d7e build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
-- garage-light-slots-6u  ref=b3d1fb983e6f5128c8052fe5931075ab9a439137 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
@@ -291,6 +290,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:17Z 15 Dec: garage-light-slots-6 STOPPED by the A0 order (the older tree), claude/ci-results-garage-light-slots-6 faee4d561. Step 1 LINKFRAME FAIL (1722 s): row 9b CONTROL, the same switches: the second roll-out links the world again, the pavement with it. Step 2 (run_gates --jobs=2, 11 gates) killed at 2015 s with 3/14 jobs done but no verdict printed (run_gates prints in registry order, and OPENORDER shards 2 and 3 were still running), so no gate of step 2 has a verdict. The live outputs of OPENORDER/2 and /3 are pushed in step2_live/.
 - 22:17Z 15 Dec: NEW ORDER (A0 Integration via A0 Assist): 1 garage-light-slots-8 (74b40f73e) STARTED 22:16:35, LINKFRAME pushed as soon as it has its GATE line, then PROGRAMS, FRAMECOST, COMMITHYGIENE. 2 gtrio3. 3 boat121-1, then garage-cam-3. 4 the rest in its old order: garage-light-slots-6u, pilot-t42f-b2, planes-ws347-tow1, micro-afb39-1, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, garage-planeload-1, garage-planeload-2, pl-hullwalk-1, r39fix-m, pilot-needk-10c, garage-cg-label-1.
 - 22:25Z 15 Dec: RECEIVED garage-light-slots-9 (Garage): 74b40f73e (the same ref as -8), build first (not committed), then run_gates --no-build --jobs=2 --verbose --only=ROUNDTRIP,GFX,HULLWARM,GARAGEFIRST,BOOT,BUILD,LIGHT (all 7 gate ids present; OPENORDER left out on purpose), the whole log pushed plus gates/<GATE>.log. It re-runs the gates that have no verdict from the stopped -6. QUEUED right behind garage-light-slots-8 (A0's LIGHT-SLOTS place), so ahead of gtrio3; -8 is not stopped.
+- 22:33Z 15 Dec: garage-light-slots-9 CHANGED (A0 Assist; Garage informed by A0): still right behind garage-light-slots-8. b = fa421f465 (claude/a0-cand-184ls: light-slots on hotfix 184, source only), build first (not committed), then run_gates --no-build --jobs=1 --verbose --only=GARAGEFIRST,HULLWARM,LIGHT,ROUNDTRIP. Each red gate then alone on m = c1ef6f9ca (hotfix 184, built, --no-build). summary.txt: FAIL rows by gate, on both, b only, m only. All 4 gate ids present on both refs.
+- 22:33Z 15 Dec: garage-light-slots-6u DROPPED unrun, MOVED TO WORKER-5 (A0 Assist), with GFX, BOOT and BUILD on the same tree. Nothing of garage-light-slots-6 is left here: it was stopped at 22:17Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
