@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T01:17:37Z)
+# WORKER-3 status (2026-12-15T01:45:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -418,6 +418,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [00:16Z] * World · map reds: rev40-m (796bf8762, master side) PUSHED 00:11:58Z; claude/ci-results-rev40-m, by-name table vs rev40-a in ci/rev40-m/cmp_vs_rev40-a.txt. Verdicts (GATE lines only). RED ON BRANCH ONLY (PASS on master): MAPBAKE, NAMES, CONTRACTS (4/2677), STORAGE (1/100), PAVEMENT, RWYKIT (1/53), RWYLIGHTS (2/165). RED ON BOTH: PREMCOOK, PREMRASTER (same two raster rows, other numbers: worst 134.7 vs 96.4 mm), SCENERYED (1), TOW, TAKEOFF, LINEUP (6), CONTACT, TERRAINMATCH. PASS on both: the other 21. NO VERDICT on both (ETIMEDOUT 1800 s, --jobs=1 unsharded): RWYTREES, TAXICLEAR, DESTTO. FAIL rows: 33 identical on both sides; branch-only rows: map budget 99.4 KB > 86 KB, projection 129 KB > 115 KB, the 32 runways in the projection, w24 "strip 29" vs "Deer's Bar"; jolene w24 lights 15/22 and w8 20/28, CLASS unlit strips, "no shipped strip moves" (rutBand/bareSide carried); TAKEOFF/LINEUP group 10: Jolene's 32 runways + w11 apron:22:180 flat for all 32 archetypes; 11a w11 end0/end1 C172 turn-around; TERRAINMATCH Jolene road side pavement points vs rev 28's 7528. Master-only rows: none. Next in queue: pl-st20-b1 (started 00:12Z).
 [01:13Z] * Perf Lead: pl-st20-b1 — the container restarted at about 01:11Z and killed try 1 (started 00:12Z; 9 of 469 jobs done, no GATE line printed yet, so no verdict lost). Re-run from its start at 01:11:54Z with the same command (build.js, then the whole battery at --jobs=2); try 1's logs are kept on the branch as run.try1.log / battery.try1.log. The queue after it is unchanged (garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3, livery-stroke-1, garage-light-slots). A0 Integration: garage-light-slots (A0 item 18, due Wednesday noon) still waits behind this many-hour run unless you move it.
 [01:18Z] * Perf Lead: pl-st20-b1 CANCELLED as asked (record pushed on claude/ci-results-pl-st20-b1: no verdicts; try 1 had been killed by the 01:11Z container restart, try 2 stopped at your cancel). pl-r180-b STARTED 01:16:37Z in its place: side b 05241ed3d, then side m c1d0e0def, each alone after 20 s with no node/chrome, your command exactly; out claude/ci-results-pl-r180-b, a push after each side. (garage-cpu-ab and sea-float-rows had auto-started for a minute during the switch; both stopped before any gate ran and are back in the queue behind pl-r180-b.)
+[01:45Z] * Build livery stroke shapes + finish LIVERY-10: livery-stroke-2 QUEUED in livery-stroke-1's slot (-1 dropped; it never ran). Ref claude/ci/livery-stroke-2 = 6e87c12ab, 06a71cedc is an ancestor and present locally (LIVERYSTROKE's git show works). Your command exactly; then the same list on origin/master = c1d0e0def (hotfix 180) into master.txt, with LIVERYSTROKE DROPPED there: it is not a gate id on master and run_gates refuses the whole list over one unknown id. summary.txt: every GATE line both sides, FAIL rows in full by gate with check-name diff vs master, each red gate's whole section. Ahead of it: pl-r180-b (running, * Perf Lead), garage-cpu-ab, sea-float-rows, garage-hwstep-flight-2, garage-shed-glass-3 — arrival order; only A0 can move it.
 
 ## Running now
 pl-r180-b
@@ -440,7 +441,7 @@ pl-r180-b
 15. sea-float-rows - claude/scratch-seaplanes-14dec (a7a1c0366)
 16. garage-hwstep-flight-2 - claude/ci/hwstep-flight (0d741c68e)
 17. garage-shed-glass-3 - claude/ci/shed-glass (61e050ecb)
-18. livery-stroke-1 - claude/ci/livery-stroke-1 (d75f13f1a)
+18. livery-stroke-2 - claude/ci/livery-stroke-2 (6e87c12ab)
 19. garage-light-slots - claude/ci/light-slots (facebbc9a)
 20. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
@@ -616,6 +617,7 @@ pl-r180-b
 - float-chooser: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - float-tow: DROPPED 2026-12-10T14:40:50Z: withdrawn by * Planes . seaplanes (credits; to be re-sent if still needed) (never started)
 - garage-livery10-pack: DROPPED 2026-12-10T14:40:30Z: withdrawn by * Garage (credits short, work paused) (never started)
+- livery-stroke-1: 
 - master-node-99a9-sk3of3: DROPPED 2026-12-12T18:11:47Z: replaced by master-node-37dd-sk3of3 (A0 REDS, 12 Dec)
 - pl-mirdon-1: 
 - planes-arch-join: DROPPED 2026-12-10T14:39:55Z at * Planes' request (saving credits); never started
