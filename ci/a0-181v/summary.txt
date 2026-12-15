@@ -1,0 +1,26 @@
+job a0-181v @ c1d0e0def9b15d6478be9ded99686492009dfd5b — DONE: ARCHETYPES FAIL (4 rows, the same 4 as a0-181b)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== main ====
+ARCHETYPES     FAIL   (shards: PASS / PASS / FAIL / FAIL; (exit code 1); (exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- ARCHETYPES (FAIL): every line with FAIL, word for word ----
+  FAIL   Caravan-alike: the circuit completes — null
+  FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (3)
+  FAIL   LS4-alike: the circuit completes — capsized
+GATE ARCHETYPES: FAIL (1)
+
+==== a0-181v (master c1d0e0def, ARCHETYPES 4 shards) vs a0-181b (side b 36bf18521) ====
+Master: shards 0/4 PASS, 1/4 PASS, 2/4 FAIL (3), 3/4 FAIL (1); runner wall 2198.8 s; no shard cut (timeout 3600 s).
+
+Which of a0-181b's 4 FAIL rows also fail on master: ALL FOUR, word for word, in the same shards:
+  1 'Caravan-alike: the circuit completes'                       -> FAIL on master too ('— null', the same text as b)
+  2 'Caravan-alike: full stop inside 700 s'                       -> FAIL on master too ('— FINAL at 700 s', same as b)
+  3 'Archaeopteryx-alike: the circuit completes — rejected-takeoff' -> FAIL on master too (identical)
+  4 'LS4-alike: the circuit completes — capsized'                 -> FAIL on master too (identical)
+Rows failing only on b: none. Rows failing only on master: none.
+(b side read from claude/ci-results-a0-181b ci/a0-181b/archetypes_shards.txt.)

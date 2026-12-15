@@ -1,0 +1,10 @@
+job: a0-181v
+sha: c1d0e0def9b15d6478be9ded99686492009dfd5b (checked with git rev-parse: c1d0e0def9b15d6478be9ded99686492009dfd5b)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: ARCHETYPES FAIL (4 rows, the same 4 as a0-181b)
+
+[main]
+start 2026-12-15T15:31:44Z
+cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+end 2026-12-15T16:37:17Z rc=1
+
