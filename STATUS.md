@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T23:13:51Z
+# WORKER-1 status, 2026-12-15T23:13:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -293,6 +293,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:43Z 15 Dec: garage-light-slots-8 step 1 (LINKFRAME, alone) STARTED only at 22:41:43: from 22:17 it waited for an idle machine, held by an orphan headless chrome (a plane_shot page, /tmp/planeshot_*, left since 18:45Z by a gate of a0-183b; its parent had ended). I killed that orphan (my own job's leftover) and the step began at once. About 24 min lost; LINKFRAME is pushed as soon as its GATE line is printed (about 23:10Z), then PROGRAMS, FRAMECOST, COMMITHYGIENE.
 - 22:50Z 15 Dec: pilot-t42f-b2 MOVED (Pilot, quoting A0 Integration): now right after gtrio3, ahead of boat121-1. Queue: garage-light-slots-8 (running), -9, gtrio3, pilot-t42f-b2, boat121-1, garage-cam-3, the rest. As before: cf58b78d9, built; TAXICLEAR shards run directly (not through run_gates), so no 1800 s cap and no timer at all: lane A shard 0, lane B shards 1, 2, 3, 8192 MB heap, each shard's log pushed as it finishes.
 - 23:12Z 15 Dec: garage-light-slots-8 step 1 GATE LINKFRAME: PASS (exit 0, 1569 s, alone; row 9b CONTROL now ok), pushed as a partial on claude/ci-results-garage-light-slots-8 with linkframe.log. Step 2 (PROGRAMS, FRAMECOST, COMMITHYGIENE) running since 23:07:56.
+- 23:14Z 15 Dec: garage-light-slots-8 DONE, claude/ci-results-garage-light-slots-8 7fc1beef9 (74b40f73e, built). LINKFRAME PASS (1569 s, alone). Step 2: PROGRAMS PASS, COMMITHYGIENE PASS, FRAMECOST FAIL (7): cub boot/garage firstFrame frustumTests 4557 -> 4654; cub landing bytes.bufferData 83912 -> 203808; cub landing frustumTests 13681 -> 14346; cessna firstFrame frustumTests 5363 -> 5489; cessna landing bytes.bufferData 0 -> 203808; cessna landing frustumTests 16089 -> 16851; cessna restore updateMatrixWorld 944 -> 962. Logs: linkframe.log, gates.log, gates/<GATE>.log. Next: garage-light-slots-9 started 23:13:46.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
