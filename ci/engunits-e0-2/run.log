@@ -443,5 +443,12 @@ BATTERY: FAIL — never deliver red.
 ################ s2_branch_runsh ################
 start 2026-12-15T19:11:31Z
 cmd: bash ci/engunits-e0/run.sh /tmp/claude-0/s/667929134728/scratchpad/out/engunits-e0-2
+end 2026-12-15T19:16:44Z rc=0
 
+
+################ s3_branch ################
+start 2026-12-15T19:16:44Z
+cmd: cd flyDiy && node tools/run_gates.js --verbose --only=ENGUNITS,COWL,NACLAG,ENGID,DESIGN,ENGDRAWN,JOIN,SAVE,HISTORY,BENCH,EDBUGS,GARAGEBUGS,GARAGEBUGS-PAGE,GARAGEFIRST,UISMOKE,GARAGETAPS,PHONETAP,SKINMAT,LIVERYREACH --jobs=2
+
+tools/flight_core.js (5192.1 KB), index.html (20853.3 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 25382db9c4aa (491 named inputs), 2673 ms
 

@@ -1,4 +1,4 @@
-job engunits-e0-2 @ a8c603a274d005f09bf48bd880fcee1b959e3541 — PARTIAL: step 1 both sides
+job engunits-e0-2 @ a8c603a274d005f09bf48bd880fcee1b959e3541 — PARTIAL: step 1 both sides, step 2 branch
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -10,6 +10,8 @@ Step 1 verdicts (each gate's own GATE line, word for word):
   master: GATE FRAMES: FAIL (1) | GATE JOINPARITY: 3 FAIL | GATE PARTS: FAIL | GATE ENGCONFIG: FAIL
   (JOINPARITY's own line reads "GATE JOINPARITY: 3 FAIL", not "GATE JOINPARITY: FAIL"; summarize.js below therefore lists it NO VERDICT; the runner's table lists it FAIL. Its 3 FAIL rows are quoted below.)
 By-name comparison, step 1: every FAIL line is word for word the same on both sides (diff of all lines containing FAIL: only the runner table's seconds differ). Rows on both sides: all; only on the branch: none; only on master: none.
+
+Step 2 (branch): bash ci/engunits-e0/run.sh <out>, 19:11:31Z-19:16:44Z, exit 0. It writes nothing to its own stdout; its log is out/ui.log (copied under out/), which ends "ui exit 0" after "PLANE_SHOT {"ok":true,"code":0,...". Two stills: out/ui/e0_pushpull_s.png, out/ui/e0_four_s.png. PROBE lines for e0_pushpull and e0_four are in ui.log. (pilot-t42f-td shard 1, node only, ran beside step 2; from step 3 on it is paused while page gates run.)
 
 ==== s1_branch ====
 FRAMES         FAIL   ((exit code 1))
@@ -82,5 +84,8 @@ FAILED: quad level: never wings-level on the downwind; quad cut 0: never wings-l
 GATE ENGCONFIG: FAIL
 
 ==== s2_branch_runsh ====
+(no gate sections: probe output, see the log)
+
+==== s3_branch ====
 (still running)
 
