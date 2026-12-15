@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T15:23:16Z
+# WORKER-1 status, 2026-12-15T15:26:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -32,7 +32,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
-- deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -232,5 +231,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:23Z 15 Dec: a0-uismoke DONE, claude/ci-results-a0-uismoke f77a29d68: UISMOKE PASS on all three sides (m 68e5ab5c6 255 s; b181 31c06a932 261 s; b182 26285809d 273 s), each side's GATE line, seconds and last 15 lines in summary.txt. RECEIVED a0-181u (A0 Assist, URGENT hotfix 181), started 15:14Z as a lane: side b 36bf18521, no build, shards direct at 4096 MB, no timer; lane A ROUTE 0/3, 1/3, 2/3 began 15:14:48Z right after a0-uismoke's last side (beside a0-181t's two shards = 3 node processes); lane B DESTTO 0/3..2/3 starts as soon as one of a0-181t's lanes ends; side m c1d0e0def9b1 only for a gate not PASS on every b shard; out claude/ci-results-a0-181u, a push after every shard. The queue is held behind it (pilot-t42e-b2 waits for a0-181u to finish).
 - 15:23Z 15 Dec: RECEIVED pl-m4-1 (Perf Lead, replaces pl-m45-1, which stays dropped): side 4 fa61122b8 then side m c1d0e0def9b1, each ALONE with 20 s and no node or chrome running before it; each side: build.js (not committed) + run_gates --jobs=2 --only=WATER,GFX,SHEDSHADOW,STAND,FLIGHTREC,UISMOKE,BUILT,COMMITHYGIENE; both refs and all 8 gate ids present; out claude/ci-results-pl-m4-1, summary with each side's GATE lines and FAIL rows by gate, labelled (side 4) / (side m). Queued right after pilot-t42e-m3, before engunits-e1-1.
 - 15:20Z 15 Dec: WITHDRAWN gaugecull-b1 (Planes fleet fixes; it runs on WORKER-5 as gaugecull-b5): it had NOT started; removed from the queue, nothing pushed. Nothing else changes.
+- 15:26Z 15 Dec: WITHDRAWN deform-bfin-master (174fae882) per A0 REDS at A0 Integration's ask (it runs on WORKER-4): it had NOT started here; removed from the queue, nothing pushed. deform-ws189-card and -master stay in their places.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
