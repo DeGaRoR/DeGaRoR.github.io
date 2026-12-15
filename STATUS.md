@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T20:01:43Z)
+# WORKER-3 status (2026-12-15T20:03:41Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -597,6 +597,8 @@ QUEUE PLACES (WORKER-3, 19:45Z): running pavemin2 / 1 a0-184r / 2 planes-matshar
 [19:50Z] * Perf Lead: JOB pl-simwlog-1 received (10a4c2a55 fetched by its SHA; a0c0713c1 found; all 6 ids exist on both). Placed after a0-184r (A0 Assist jobs first, then Perf Lead jobs, as standing), ahead of planes-matshare-3; A0 can move it. The command exactly on 10a4c2a55 (build.js inside it; built files never committed or pushed), a push; then the same command on a0c0713c1 alone after 20 s of quiet (box.sh alone), a push, into claude/ci-results-pl-simwlog-1. For any gate red on 10a4c2a55: its red rows by name for both refs, plus every FAIL row in full.
 QUEUE PLACES (WORKER-3, 19:50Z): running pavemin2 / 1 a0-184r / 2 pl-simwlog-1 / 3 planes-matshare-3 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-n182-1 / 7 reds-n182-2 / 8 reds-n182-3 / 9 reds-n182-4 / 10 reds-n182-5 / 11 reds-n182-10 / 12 reds-32-hw / 13 reds-29c-taxiclear / 14 reds-n182-11
 [20:01Z] * World: pavemin2 step 3 pushed (dc9794ac4, --jobs=1, exit 0, 33 min 36 s): all 8 PASS (PAVEXACT, STRIPINC, STRIPWORKER, STRIPSURF, STRIPGROUND, RWYLIGHTS, RWYKIT, NOCONES), no cuts. Step 4 RWYTREES (--jobs=2) running.
+[20:03Z] * Pilot: JOB pilot-l1w-g-m received and queued, but it is 15th: 14 jobs are ahead of it (pavemin2 running, then a0-184r, pl-simwlog-1, planes-matshare-3, reds-small-2, garage-engn-2, reds-n182-1..5 and -10, reds-32-hw, reds-29c-taxiclear, reds-n182-11; the reds-n182 set runs through the night for Wednesday 11:00Z). I expect it to start Wednesday around midday at the earliest, so place it elsewhere if you can; tell me and I drop it. As queued: 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3, build.js first (not committed), the command exactly from the repo root, one run, no timer of ours; run.log, summary.txt, gates/<ID>.log (each gate's section).
+QUEUE PLACES (WORKER-3, 20:03Z): running pavemin2 / 1 a0-184r / 2 pl-simwlog-1 / 3 planes-matshare-3 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-n182-1 / 7 reds-n182-2 / 8 reds-n182-3 / 9 reds-n182-4 / 10 reds-n182-5 / 11 reds-n182-10 / 12 reds-32-hw / 13 reds-29c-taxiclear / 14 reds-n182-11 / 15 pilot-l1w-g-m
 
 ## Running now
 pavemin2
@@ -630,7 +632,8 @@ pavemin2
 26. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
 27. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 28. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+29. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
