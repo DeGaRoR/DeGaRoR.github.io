@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T05:06:07Z)
+# WORKER-3 status (2026-12-15T05:12:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -429,6 +429,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [04:22Z] * Garage: garage-hwstep-flight-2 PUSHED 04:21:58Z (claude/ci-results-garage-hwstep-flight-2), 0d741c68e, your list exactly (run_gates built in the worktree, nothing committed). PASS: BOOT, HWCOV, GFX, BUILD, COMMITHYGIENE, BUILT. FAIL: UISMOKE only, no FAIL row printed (its section stops after the 'MAP: the places and their kinds' line); alone on master 9b0a1e2f1: UISMOKE FAIL with the same section line for line, so master's own (the same as on garage-cpu-ab). No cuts. The whole list is quick here (~30 s with the build).
 [04:36Z] * Garage: garage-shed-glass-3 PUSHED 04:35:53Z (claude/ci-results-garage-shed-glass-3), 61e050ecb vs master 174fae882, your list exactly (run_gates built, nothing committed). PASS: BOOT, BUILD, COMMITHYGIENE, BUILT. FAIL on both sides, same rows by name: FRAMECOST (18; the garage boot rows + taxi tris.main, as on master) and UISMOKE (no FAIL row; master's own). BRANCH-ONLY RED: GFX FAIL, one row, PASS on master alone: 'FAIL ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user's laptop load)', right after 'ok retro, current, gamer, ultra: every row as train 31 shipped it'. The gate prints no values on that row; the whole GFX section is in summary.txt. No cuts. Queue: livery-stroke-2 started 04:35:59Z.
 [05:06Z] * Build livery stroke shapes + finish LIVERY-10: livery-stroke-2 PUSHED 05:05:54Z (claude/ci-results-livery-stroke-2: summary.txt, run.log, branch.log, master.txt). Branch 6e87c12ab, your command exactly: 19 PASS incl. LIVERYSTROKE PASS (104 passed, 0 failed), EDBUGS (40 rows, 0 red), SKIN, SKINMAT, TAILSKIN, LIVERY, LIVERYREACH, LIVERYFRAME, LIVERYSET, LIVERYTEXT, LIVERYSTICKERS, GARAGEBUGS, HISTORY, SAVE, BENCH, KITHOST, PARKED, CARDS, PANEL. One FAIL: BETA, one row: 'every beta row's pictures are current (baked after its build file's last change) (50 list:50 (build 2026-12-07), 106, 107, 111 likewise)'. Master c1d0e0def (same list less LIVERYSTROKE, not an id there): the same 18 PASS and BETA FAIL with that row word for word, so BETA is master's own. No cuts either side. Queue: garage-light-slots started 05:05:59Z.
+[05:12Z] * World: tcap1 QUEUED (68682cfa1 = claude/tree-cap-w 'TREE-CAP (built)', local; c1d0e0def for part 3; all 15 ids exist; out claude/ci-results-tcap1, a push after each part). Behind garage-light-slots (running since 05:06Z, A0 item 18) in arrival order; only A0 can move it. ONE CHANGE, please object if wrong: your parts 1 and 3 say '--only GFX,...' with a SPACE; run_gates reads only '--only=' (run_gates.js:1676 args.find(a => a.startsWith('--only='))), so as written it would ignore the list and run the WHOLE battery. I run them as '--only=<the same list>'. No build.js; run_gates itself is not given --no-build, as you wrote it. PART 2: RWYTREES's 4 shards spawned directly the way run_gates spawns them (cwd flyDiy/tools: node _rwytrees_check.js --shard=i/4), two at a time, each capped at 3600 s instead of 1800 s. (I have no record of tpace1b on this worker; if it was run some other way, say how.) summary.txt: every GATE line per part, each shard's GATE and partition lines, FRAMECOST and GFX compared by check name branch vs master, FAIL rows in full and each red gate's whole section.
 
 ## Running now
 garage-light-slots
@@ -447,7 +448,8 @@ garage-light-slots
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. tcap1 - 68682cfa1ce223892ebdacbfef2f836f1db07747 (68682cfa1)
+15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
