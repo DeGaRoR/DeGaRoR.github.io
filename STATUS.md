@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:42:49Z)
+# WORKER-3 status (2026-12-15T18:43:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -574,6 +574,17 @@ QUEUE PLACES (WORKER-3, 18:32Z): running a0-183g / 1 treepace2 / 2 garage-linkfr
     HITBOX: GATE HITBOX: PASS on m (exit 0, ~5 min) -> the Jodel row "arch:jodel e: the spec shape costs less than the raster it replaces (219 ms against 138 ms ...; 20.8 KB against 4.3 KB)" is red on a7ac8b81e only. Note: it is a cost row (ms and KB); b ran it at --jobs=2 beside the other 18 gates, m alone, and a passing gate prints only its last 3 lines without --verbose, so master's own values for that row are not in the log.
   Whole job: 33 gates on a7ac8b81e, 30 PASS, 3 FAIL (PARTS, DESIGNCHECK on master too; HITBOX b only). No cuts, no missing verdicts. treepace2 starts next.
 QUEUE PLACES (WORKER-3, 18:42Z): running treepace2 / 1 garage-linkframe-5 / 2 pavemin2 / 3 planes-matshare-3 / 4 reds-small-2 / 5 garage-engn-2 / 6 reds-n182-1 / 7 reds-n182-2 / 8 reds-n182-3 / 9 reds-n182-4 / 10 reds-n182-5 / 11 reds-n182-10 / 12 reds-32-hw / 13 reds-29c-taxiclear / 14 reds-n182-11
+[18:43Z] * World: treepace2 steps 1 and 2 pushed (3936ff172; build.js exit 0, built files not pushed).
+  Step 1: GATE WORLDRENDER: PASS (3936ff172), exit 0. The three S5 lines:
+    S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+    S5 17 fps, ... (the same values as 24 fps)
+    S5 13 fps, ... (the same values as 24 fps)
+  Step 2, counter-proof: git diff --numstat render_world.js = "1 1" (exactly one changed line: FILL.paceStillMps = 1e9). GATE WORLDRENDER: FAIL (3936ff172+sed), exit 1. The failing rows carry no word FAIL; they are the three new S5 lines, and nothing outside S5 changed verdict (S1-S4 the same apart from frame counts and metres):
+    S5 a moving aircraft's step may take 10 ms at 42 ms a frame, over the 4 ms budget
+    S5 a moving aircraft's step may take 10 ms at 60 ms a frame, over the 4 ms budget
+    S5 a moving aircraft's step may take 10 ms at 77 ms a frame, over the 4 ms budget
+    with the S5 table rows at 24/17/13 fps: standing 10-10, orbiting 10-10, taxi 6 m/s 10-10, flight 27 m/s 10-10, the first 0.8 s stopped 10-10, after 1.4 s 10-10.
+  Then git checkout -- render_world.js: git diff on it is empty. Step 3 (TREES, SWAY, BOOT, BUILD, JOIN, BUILT, COMMITHYGIENE, --jobs=1) running.
 
 ## Running now
 treepace2
