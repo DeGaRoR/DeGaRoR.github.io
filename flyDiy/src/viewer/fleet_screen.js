@@ -123,7 +123,7 @@
       // (THUMBS-KEY, 3 Dec - the user: "Petrel, Cessna, the Archaeopteryx, the Electric trainer ... have no pictures; I've
       // reported so many times there should be a bigger issue": a row with no `thumb` of its own asked for NO picture, while
       // thumb_bake bakes it as 'list:<n>' (THUMBS-ROUND3) - the row's own key now)
-      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || (p.n != null ? 'list:' + p.n : null), cls: p.list,
+      out.push({ k: 'list:' + p.n, kind: 'list', p, n: p.n, name: p.name, reg: p.reg || '', thumb: p.thumb || (p.n != null ? 'list:' + p.n : null), cls: p.list, note: p.say || '',   // (BOAT-LAB: a row's `say` is its line for the player; its `note` stays the developer's)
         fiche: fk ? fk.key : null, baked: fk ? fk.rec : null, why: why || null });
     }
     for (const c of cands || []) {
@@ -271,7 +271,7 @@
     h += '<div class="flMeta"><b class="flName" title="' + esc(t.name) + '">' + esc(t.name) + '</b>' +
       '<div class="flRow2"><span class="flReg">' + esc(t.reg || '') + '</span>' + stateHtml(t) + '</div>' +
       (t.kind === 'mine' && (r.meta || r.liveries > 1) ? '<span class="flNote">' + esc([r.meta, r.liveries > 1 ? r.liveries + ' liveries' : ''].filter(Boolean).join(' · ')) + '</span>' : '') +
-      ((t.kind === 'cand' || t.kind === 'veh') && t.note ? '<span class="flNote" title="' + esc(t.note) + '">' + esc(t.note) + '</span>' : '') +
+      ((t.kind === 'cand' || t.kind === 'veh' || t.kind === 'list') && t.note ? '<span class="flNote" title="' + esc(t.note) + '">' + esc(t.note) + '</span>' : '') +
       (t.kind === 'mine' && t.car ? '<span class="flNote">car</span>' : '') +
       (t.why ? '<span class="flNote flWhy">' + esc(t.why) + '</span>' : '') + '</div>';
     if (ask && ask.k === t.k) {
@@ -355,7 +355,7 @@
         if (D.span) rows.push(['Span', (+D.span).toFixed(2) + ' m']);
         if (s.empty) rows.push(['Empty', Math.round(s.empty) + ' kg']);
         if (s.TORun != null) rows.push(['Take-off run', Math.round(s.TORun) + ' m' + (d.sea ? ' on water' : '')]);
-      } else if (t.kind === 'cand' && t.note) rows.push(['Note', t.note]);
+      } else if ((t.kind === 'cand' || t.kind === 'list') && t.note) rows.push(['Note', t.note]);
     }
     h += '<dl class="flFacts">' + rows.map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>';
     h += '<div class="flPeekActs" data-k="' + esc(t.k) + '"><button type="button" class="flBtn" data-a="fiche"' + (t.fiche ? '' : ' disabled title="No fiche yet"') + '>Open fiche</button>' +

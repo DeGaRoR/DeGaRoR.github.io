@@ -10,7 +10,8 @@
 //      capsizes, the water carries its weight (lift / weight within 5 %), the deck stays over the water and it sits level
 //      (roll under 6 deg); the propellers stay dry
 // and for the list:
-//   L1 the nine rows are there, class 'boatlab', each its own file, named "Boat lab: ...", the note saying uncertified
+//   L1 the nine rows are there, class 'boatlab', each its own file, named "Boat lab: ...", the developer's note and the
+//      player's line (`say`, what the Fleet prints) both saying uncertified
 //   L2 NEVER ON THE BETA: no boatlab row is on official_planes.json (the beta's whole list, garage.js planeLists under
 //      ?beta=1), and garage.js's planeLists itself, run under ?beta=1 (dev page and player page), returns none of them;
 //      the normal game (index.html, player or dev) and dev.html DO list all nine, in their own class (the user tests them there)
@@ -31,7 +32,7 @@ console.log('L1 the list');
 ok(rows.length === CARDS.length, 'the boat lab holds ' + rows.length + ' rows (' + CARDS.length + ' cards)');
 for (const c of CARDS) {
   const r = rows.find(p => p.file === 'builds/boatlab/' + c + '.json');
-  ok(!!r && /^Boat lab: /.test(r.name) && /uncertified/i.test(r.note || ''), c + ': row ' + (r ? r.n + ' "' + r.name + '"' : 'missing') + ', named and noted uncertified');
+  ok(!!r && /^Boat lab: /.test(r.name) && /uncertified/i.test(r.note || '') && /uncertified/i.test(r.say || ''), c + ': row ' + (r ? r.n + ' "' + r.name + '"' : 'missing') + ', named and noted uncertified');
 }
 
 console.log('L2 never on the beta');

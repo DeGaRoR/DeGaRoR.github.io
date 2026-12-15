@@ -322030,3 +322030,11 @@ GATES (cloud rf33, WORKER-3, -3-3 on 1c521efd8): ROADLOD PAVEMENT GFX PREMISES B
     - PASS on both sides: FLIGHTREC (with the new row), BUILT, COMMITHYGIENE.
     - ROUNDTRIP FAIL (18) and FRAMECOST FAIL (18) on both sides, row for row identical.
 - Box: final BUILT and COMMITHYGIENE run on the landed SHA.
+
+## BOAT-LAB (boatlab-1, 15 Dec 2026): nine flying-boat prototypes as cards in their own "Boat lab" section, never on the beta
+THE USER, 15 Dec: "Basic testing in nodes will suffice, I'll test them, and they should not appear in the beta". Rows 114-122 of builds/lists/plane_lists.json, class 'boatlab', files builds/boatlab/<cfg>.json: aftBlade, seawind, pylonTractor, be103, tandem, rodBoat, twoStep, fourBare, pushAft.
+- Each card is tools/hull_matrix.js --one=classic:<cfg> --fitonly=1 --save on bugReports/cessnaFloatsWOrks.json: the tiles through designApply, the game's load chain, the hull fit. Two configurations are new: fourBare (the four with no cowl and no nacelle, its engines on a 0.10 m pylon: standing on the skin, a disc grazed the wing) and pushAft (the push-pull without its nose engine: the Pusher tile's faired nose, the push-pull's twin booms).
+- garage.js: 'boatlab' is in PLAYER_CLASSES and keeps its own class (the other unlisted rows still read as work in progress). Under ?beta=1 planeLists returns official_planes.json's rows only, so the beta needed nothing new.
+- A row's `say` is its line for the player (the Fleet's tile and its sheet print it); its `note` stays the developer's. Each prototype's `say` gives its own result in the node take-off test, good or bad: nothing was tuned to pass.
+- GATE BOATLAB (_boatlab_check.js): each card loads and joins with no error line, is finite, floats level with dry propellers; the list holds nine, the normal game and dev.html show nine, the beta shows none.
+- Uncertified, with no baked picture. A0 waived the every-card-gate rule for this class only (15 Dec).
