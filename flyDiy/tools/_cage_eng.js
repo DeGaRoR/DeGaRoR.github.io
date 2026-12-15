@@ -557,6 +557,11 @@ const SPINPROP_KEYS = ['g_spin', 'g_prop'].flatMap(id =>
 // the tool's own shaft is RETIRED here (G32, user): the engine provides
 // the crank and the flange — its rows go with it
 const DEAD_SPIN = new Set(['shaftR', 'shaftLen']);
+// OPEN-ORDER (15 Dec, Four bare engines): the thrust line's offset on its face is the cowl tool's (axisXY), and the cowl
+// layer hands the tool this aeroplane's rows only when it draws a cowl. A bare engine read the LAST aeroplane's: after
+// B-ITES the four sat 72 mm low, a blade through the wing. A bare engine stands at the tool's own offset, read here
+// before any aeroplane is drawn - what a page's or a node loader's first build has always given it
+const AXIS_BARE = window.COWL_GEN && window.COWL_GEN.axisXY ? window.COWL_GEN.axisXY() : { x: 0, y: 0 };
 
 // A ROW THAT ONLY MEANS SOMETHING ON SOME LAYOUTS SAYS SO (2026-09-06).
 // The aim row turns a BANK, and only an inline or a V has one to turn:
@@ -1683,7 +1688,7 @@ function engPlace(ctx, prev) {
     if (P['cw_' + k] !== undefined && CW.P[k] !== undefined)
       CW.P[k] = P['cw_' + k];
   PCUR = P;                          // G244: propMat reads `spinMat` off it
-  const ax = CW.axisXY();
+  const ax = +P.cowlOn ? CW.axisXY() : AXIS_BARE;
   const nOff = CW.P.noseOff || 0;
   // ONE ENGINE PER FACE (2026-09-04). The same engine mesh, spinner and
   // blades per unit; an AFT unit is turned round (its +z, the crank, points
