@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T16:14:05Z
+# WORKER-1 status, 2026-12-15T16:17:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -233,5 +233,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:50Z 15 Dec: a0-181u per A0 Assist: SIDE m for the red shard STARTED at once (15:50Z) in a third lane: c1d0e0def9b1 _route_check.js --shard=1/3 at 4096 MB. b so far: ROUTE 0/3 PASS (937 s), ROUTE 1/3 FAIL (974 s; 'fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s'), DESTTO 0/3 PASS (992 s); ROUTE 2/3 and DESTTO 1/3 running, then DESTTO 2/3. From now on side m runs only a shard red (or with no verdict) on b, straight after it comes out; no whole-gate master run. A push after every finished shard.
 - 16:09Z 15 Dec: a0-181u progress (pushed after each shard): ROUTE 1/3 is the SAME on m (c1d0e0def9b1) as on b: one FAIL row, identical numbers ('fly:jodel: the hands ... da 2.0 dr 15.2 /min over 507 s'). b ROUTE 2/3 FAIL (2): 'fly:metal: the drawn profile is clean ... WP1 climbs 2.6 m/s, plan limit +2.5' and 'fly:metal: the hands ... da 2.3 dr 23.6 /min over 344 s'; its m side running since 16:06Z. b DESTTO 1/3 FAIL (1): 'store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF'; its m side is next in the m lane. b DESTTO 2/3 running.
 - 16:14Z 15 Dec: DROPPED engunits-e1-1 (70d8b246e) per Livery (WORKER-5 runs engunits-e1-2 on newer code): it had NOT started; removed from the queue, nothing pushed.
+- 16:17Z 15 Dec: a0-181u additions per A0 Assist, STARTED 16:17Z in the free third lane: (1) side m c1d0e0def9b1 _destto_check.js --only store:cub (4096 MB); the whole DESTTO 1/3 on m will NOT run (it had not started; a guard stops it if the m lane reaches it); (2) then side b 36bf18521 run_gates --no-build --only=JOIN,BUILD --jobs=1, and side m for whichever is red. b DESTTO 2/3 and m ROUTE 2/3 keep running as they are. A push after each step, every FAIL row in full in summary.txt.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
