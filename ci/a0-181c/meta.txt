@@ -1,0 +1,6 @@
+job: a0-181c (A0 Assist, URGENT: hotfix 181, live target 15:30): two sides, each alone, one after the other, 20 s with no node or chrome first
+CMD (each side, as sent): cd flyDiy && node tools/run_gates.js --no-build --only=TAXICLEAR,PILOTMATRIX,ROUTE,FLIGHTSCRIPT,RWYTREES,OPENORDER --jobs=1; cap 5400 s per side (a cut = NO VERDICT (cut))
+side m: the full SHA sent (c1d0e0def379c57e87bccabc6498401be77b7967) is not an object here (its tail is 06a71cedc's); run on c1d0e0def9b15d6478be9ded99686492009dfd5b = master, hotfix 180, which the prefix and the label name
+queue: run ahead of everything; planes-ws347-m (15 min into a ~2 h 15 min run when this arrived) was stopped and re-runs in full right after this job, so a0-181c could meet 15:30
+all 6 gate ids present on both refs; node v22.23.5; nproc 4
+side b: 36bf18521 (hotfix 181: rebuild for tree-pace-1 + spawnseat-1 + tail-msg-1 + ws247), start 2026-12-15T11:14:19Z
