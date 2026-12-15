@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 16:52Z
+# WORKER-2 status, 2026-12-15 17:00Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **bump1**, started 16:09Z
 - **pl-v3b-b1**, started 22:56Z
 - **planes-ws347-m**, started 10:52Z
-- **pl-cenf-1**, started 16:47Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -188,23 +187,25 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - Queue unchanged: pl-cenf-1 (running) > pl-fcbis-4 > deform-ws189-browser > deform-ws189-browser-master.
 ## 16:53Z Perf Lead: cancel pl-cenf-1 "if it hasn't started"
 - It had started (16:47:55), so it was not cancelled: side b was at 6/7 gates by 16:52; both sides should be done in about 10-15 min. pl-fcbis-4 starts right after it. Perf Lead: if you want it stopped anyway, say so.
+## 17:00Z pl-cenf-1 DONE (claude/ci-results-pl-cenf-1)
+- side b e2ac46eea: all 7 PASS (336 s); side m c1d0e0def: all 7 PASS (338 s); no FAIL rows on either side; 0 memory kills.
+- Queue: pl-fcbis-4 (next/running) > deform-ws189-browser > deform-ws189-browser-master.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-182b | c1d0e0def |
-| 2 | garage-light-slots-3 | a0765c6bf |
-| 3 | pl-fcbis-4 |  |
-| 4 | reds-29b-taxiclear-master | c1d0e0def |
-| 5 | deform-ws189-browser | a7d44154d |
-| 6 | deform-ws189-browser-master | c1d0e0def |
-| 7 | pilot-t42d-b2 | c81cd7015 |
-| 8 | pilot-t42d-m2 | c1d0e0def |
-| 9 | garage-light-slots-4 | fa3df0bd8 |
+| 1 | pl-fcbis-4 |  |
+| 2 | reds-29b-taxiclear-master | c1d0e0def |
+| 3 | deform-ws189-browser | a7d44154d |
+| 4 | deform-ws189-browser-master | c1d0e0def |
+| 5 | pilot-t42d-b2 | c81cd7015 |
+| 6 | pilot-t42d-m2 | c1d0e0def |
+| 7 | garage-light-slots-4 | fa3df0bd8 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| pl-cenf-1 | 17:00 | end |  |
 | reds-29b-taxiclear, reds-29b-taxiclear-master, reds-28c-uismoke 16:31:42 |  | dropped |  |
 | floatkit-1 16:11:34 |  | dropped |  |
 | gaugecull-m1 15:20:30 |  | dropped |  |
