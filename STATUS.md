@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T21:13:55Z
+# WORKER-1 status, 2026-12-15T21:14:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - garage-light-slots-6 since 21:13:50Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -273,6 +275,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:01Z 15 Dec: RECEIVED garage-cam-1 (Garage): b60455480 (claude/ci/garage-cam-1), build first (not committed), node only: run_gates --no-build --jobs=2 --verbose --only=ROLLANIM,GARAGEBUGS,COMMITHYGIENE (GARAGEBUGS in run_gates IS its node half, --only=node; GARAGEBUGS-PAGE not run; BUILT left out); whole logs pushed (gates.log + gates/<G>.log). Queued in normal (arrival) order: after garage-planeload-1, before r39fix-m and pilot-needk-10c (A0's last two); garage-light-slots-6 and 6u are well ahead of it.
 - 21:02Z 15 Dec: Garage: garage-cam-1 DROPPED unrun; REPLACED in its place by garage-cam-2: claude/ci/garage-cam-2 tip resolved to 42a91ae73ad817d4f0fb494e14c334b9a9fd0a4b (one commit on b60455480, checked), build first (not committed), the same gates: run_gates --no-build --jobs=2 --verbose --only=ROLLANIM,GARAGEBUGS (node half),COMMITHYGIENE, whole logs; out claude/ci-results-garage-cam-2.
 - 21:05Z 15 Dec: Garage: garage-cam-2 DROPPED unrun (garage-cam-1 already dropped); REPLACED in the same place by garage-cam-3: e8a8f6f53 (claude/ci/garage-cam-3, matches the tip), build first (not committed), the same gates: run_gates --no-build --jobs=2 --verbose --only=ROLLANIM,GARAGEBUGS (node half),COMMITHYGIENE, whole logs; out claude/ci-results-garage-cam-3.
+- 21:16Z 15 Dec: pilot-t42f-m1 DONE, claude/ci-results-pilot-t42f-m1 e4f469fbd (master 2d66eb3ff, built, --verbose --jobs=2, 9 gates). PASS: PILOTCANFLY, PILOTACT, SKISEL, JOIN. TAILWHEEL FAIL (1): the SAME row as b1, I down and out: takes off, flies the HOME circuit and lands (18.14 m/s), the roll-out 0 deg (< 20). TAKEOFF FAIL (1): the same turn-around (cub, East Point) row as b1 (7.5 s, -5.7 m; b1 5.4 s, -5.6 m). SIMWORKER-PLACE FAIL (12): the same 12 read rows as b1. LINEUP FAIL (6) vs b1 (3): master has the 3 rows of b1 (w17 no drop; HOME cub V right arm; stand to roll 281 s vs 242 s on b1) PLUS 3 master-only rows: w18 straight onto the hold (HOLD>TAXI); w18 roll inside 8 s of the skip; the skip roll 94.42 m / 3.53 deg from the taxi roll. SPAWNSEAT: the table says FAIL in 19.2 s but gates/SPAWNSEAT.log is 2 lines, GATE SPAWNSEAT: PASS - 22 checks and exit 0, the SAME contradiction as b1, so a run_gates reading quirk on both sides, not a branch red. Next: garage-light-slots-6 started 21:13:50.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
