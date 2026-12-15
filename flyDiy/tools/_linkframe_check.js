@@ -24,7 +24,12 @@
 //      lights, 2,1 each - a future card with a third light would re-key everything: it fails here first (A0's review)
 //   8  the world at night (its own page, the town on): the premises' lamp pool armed or not, the share stays 2,1 and the
 //      counts are two-valued (day / day + the pool) (A0's review)
-//   9  CONTROL ?linkguard=0&lightslots=0 (the old garage): A links inside frames - the gate sees the fault it guards
+//   10 THE SECOND ROLL-OUT (A0 + Perf Lead 15 Dec, the user's 1660 log 3o7w: 165 programs, 128 of them of things already drawn,
+//      99 s for the pavement's alone, whose key had moved by ONE number, the spot lights 1 -> 0): the Cub rolled out, back to
+//      the shed, the Cessna opened WITHOUT its lamps (li_*Fit 0), rolled out - no material the first flight drew in the world
+//      is linked again for its light numbers or under the key it had, and the pavement gets no new program at all
+//   9  CONTROL ?linkguard=0&lightslots=0 (the old garage): A links inside frames, and the second roll-out links the world's
+//      materials again - the gate sees both faults it guards
 //
 //   node tools/_linkframe_check.js            -> "GATE LINKFRAME: PASS|FAIL", exit 1 on FAIL
 //   node tools/_linkframe_check.js --one      -> the fixed page only (no control: a quick look)
@@ -38,6 +43,12 @@ let fails = 0;
 const ok = (c, msg, extra) => { console.log((c ? '  ok   ' : '  FAIL ') + msg + (extra !== undefined ? '  (' + extra + ')' : '')); if (!c) fails++; };
 const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
 const CUB = LIST.find(p => p.n === 1);
+// row 10's aeroplane: the Cessna with no landing, taxi, flood or pedal lamp (the list row's own `over`)
+const DARK = Object.assign({}, LIST.find(p => p.n === 50), { over: { cage: { li_landFit: 0, li_taxiFit: 0, li_floodFit: 0, li_pedalFit: 0 } } });
+// a program's key without its light numbers: three r186 writes 47 parameters from the precision on, the lights' counts (sun,
+// directional, point, spot, maps, hemi, area, their shadows, probes) at 32-44 of them (getProgramCacheKeyParameters)
+const unlit = key => { const a = String(key).split(','), p = a.findIndex(x => x === 'highp' || x === 'mediump' || x === 'lowp'); if (p < 0) return null; a.splice(p + 32, 13); return a.join(','); };
+const spotsOf = key => { const a = String(key).split(','), p = a.findIndex(x => x === 'highp' || x === 'mediump' || x === 'lowp'); return p < 0 ? '-' : a.slice(p + 33, p + 36).join('.'); };
 
 async function run(extra) {
   const { openPage } = require('./_page_node.js');
@@ -58,11 +69,13 @@ async function run(extra) {
     try { return r0.apply(this, arguments); }
     finally { inR--; const d = rec.links - l0; if (phase && d > 0) L[phase] += d; } };
   // who linked inside a frame: the draw (its scene, or the shadow pass's none; its target; its object and material)
+  let FL = null;   // row 10: the flight being recorded, its world draws' programs by material
   const rbd = R.renderBufferDirect;
   R.renderBufferDirect = function (camera, scene, geometry, material, object) {
     const GG = W.FLYDIY_LINKFRAME && W.FLYDIY_LINKFRAME.guard, pe = GG && GG.pend ? GG.pend.get(material) : null, gs = !GG ? '' : pe ? (pe.done ? ' {guard: done}' : ' {guard: pending}') : ' {guard: not held}';
     const pm = R.properties.get(material), k0 = pm && pm.programs ? [...pm.programs.keys()] : [];
     const l0 = rec.links; const r = rbd.apply(this, arguments);
+    if (FL && inR && scl !== 'shed') { const q = R.properties.get(material), cp = q && q.currentProgram; if (cp) { let m = FL.mats.get(material); if (!m) FL.mats.set(material, m = new Map()); if (!m.has(cp)) m.set(cp, cp.cacheKey); } }   // (row 10: the world's draws)
     if (phase && inR && rec.links > l0 && pm && pm.programs && L.keys.length < 6) { const k1 = [...pm.programs.keys()].filter(k => k0.indexOf(k) < 0);
       for (const nk of k1) { const nb = String(nk).split(','); let best = null;
         for (const ok of k0) { const ob = String(ok).split(','); const d = []; for (let i = 0; i < Math.max(nb.length, ob.length); i++) if (nb[i] !== ob[i]) d.push(i + ':' + (ob[i] || '') + '>' + (nb[i] || '')); if (!best || d.length < best.length) best = d; }
@@ -91,7 +104,31 @@ async function run(extra) {
     else night = { pool: 0, why: !WS ? 'no world scene' : !LP ? 'no premises lamps in this page' : 'no arm()' }; }
   // the cockpit view and back, the interior off: the shed's counts again
   let views = []; for (const v of ['cockpit', 'exterior']) { try { W.EDITOR_VIEWS.set(v); } catch (e) {} await P.until(() => false, 3000); views.push(v + ' ' + lights()); }
-  const out = { extra: extra || '(fixed)', plane: name, rendersA: rA, rendersB: renders, A: L.A, B: L.B, outA: L.outA, outB: L.outB, lights: before + ' -> ' + after, lightsB: afterB, views, night, share: [sh0, sh1, sh2].map(x => x.join(' / ')).join(' | '), interior: view, st,
+  // row 10: the Cub's flight, back, the Cessna with no lamps, its flight
+  let second = null;
+  try {
+    const gone = kind => { const T = W.FLYDIY_TRIPS || [], t = T[T.length - 1]; return !!(t && t.kind === kind && t.done && W.BOOT.state === 'gone'); };
+    const fly = async () => { const n = (W.FLYDIY_TRIPS || []).length, l0 = rec.links; let inF = 0, l1 = 0;
+      FL = { mats: new Map() }; const r1 = R.render; R.render = function () { const a = rec.links, top = !inR; try { return r1.apply(this, arguments); } finally { if (top) inF += rec.links - a; } };
+      W.document.getElementById('bGo').click();
+      const okT = await P.until(() => (W.FLYDIY_TRIPS || []).length > n && gone('rollout'), 900000); await P.frames(90); R.render = r1;
+      const f = FL; FL = null; return { ok: okT, links: rec.links - l0, inF, mats: f.mats, lights: lights(WS) }; };
+    const f1 = await fly(), had = new Set(R.info.programs);
+    { const n = (W.FLYDIY_TRIPS || []).length; W.document.getElementById('bHangar2').click(); await P.until(() => (W.FLYDIY_TRIPS || []).length > n && gone('rollin'), 900000); }
+    W.GARAGE_SPEC.openListed(DARK); await P.until(() => false, 30000);
+    const M2 = W.GARAGE_SPEC.get() || {}, f2 = await fly();
+    const own = m => { const o = m.userData && m.userData.progOwner; return (Array.isArray(o) ? o[0] : o) || m.name || m.type; };
+    const again = [], other = []; let pav1 = 0, pav2 = 0, drawn2 = 0;
+    for (const m of f1.mats.keys()) if (/^pavement \//.test(own(m))) pav1++;
+    for (const [m, ps] of f2.mats) for (const [p, key] of ps) { if (had.has(p)) continue; drawn2++;
+      if (/^pavement \//.test(own(m))) pav2++;
+      const was = f1.mats.get(m); if (!was) continue;
+      const tw = [...was.values()].find(k => k === key || (unlit(k) !== null && unlit(k) === unlit(key)));
+      (tw ? again : other).push(own(m) + (tw ? ' ' + spotsOf(tw) + ' > ' + spotsOf(key) : '')); }
+    second = { ok: !!(f1.ok && f2.ok), plane: (M2.meta || {}).name, world1: f1.lights, world2: f2.lights, mats1: f1.mats.size, mats2: f2.mats.size, links1: f1.links, links2: f2.links, inF1: f1.inF, inF2: f2.inF,
+      newDrawn: drawn2, again: again.length, other: other.length, pav1, pav2, who: again.slice(0, 40), whoOther: other.slice(0, 12) };
+  } catch (e) { second = { ok: false, why: String(e && e.stack || e).slice(0, 600) }; FL = null; }
+  const out = { extra: extra || '(fixed)', second, plane: name, rendersA: rA, rendersB: renders, A: L.A, B: L.B, outA: L.outA, outB: L.outB, lights: before + ' -> ' + after, lightsB: afterB, views, night, share: [sh0, sh1, sh2].map(x => x.join(' / ')).join(' | '), interior: view, st,
     whoA: L.whoA, whoB: L.whoB, keys: L.keys };
   console.log('   ' + JSON.stringify(out));
   try { P.close && P.close(); } catch (e) {}
@@ -146,9 +183,14 @@ async function nightRun() {
     ok(!bad.length, '7b no card can make more than 2 point + 1 spot: the aeroplane\'s lights are cockpit.js setupLights\' and the cage\'s (2,1 each), no other aeroplane builder makes one (a new light = a new share: plans/LIGHT-SLOTS-STUDY.md)', bad.join('; ') || 'cockpit.js 2,1, _cage_light.js 2,1'); }
   { const N = XQ ? F.night : await nightRun(); const two = N && N.pool ? N.day.split(' share ')[1] === '2,1' && N.night.split(' share ')[1] === '2,1' && (+N.night.split(',')[0] - +N.day.split(',')[0]) === N.pool : null;
     ok(XQ || two === true, '8 the world at night: the lamp pool armed or not, the craft\'s share stays 2,1 and the counts are two-valued (day / day + the pool)', N ? JSON.stringify(N) : 'no world scene'); }
+  const S2 = F.second || {}, brief = S => S.ok ? 'again ' + S.again + ', pavement ' + S.pav2 + ' new (' + S.pav1 + ' drawn in the first), other variants ' + S.other + '; links ' + S.links1 + ' then ' + S.links2 + ' (' + S.inF2 + ' in frames); world lights ' + S.world1 + ' then ' + S.world2 : 'no second flight: ' + (S.why || '');
+  ok(S2.ok && S2.mats1 > 20 && S2.pav1 > 0, '10a both flights flew and the first drew the world and its pavement (the row can see)', S2.ok ? S2.mats1 + ' and ' + S2.mats2 + ' materials, pavement ' + S2.pav1 : S2.why);
+  ok(S2.ok && S2.again === 0 && S2.pav2 === 0, '10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had', brief(S2) + (S2.again ? '; ' + S2.who.slice(0, 8).join('; ') : ''));
   if (!ONE) {
     const C = await run('linkguard=0&lightslots=0');
     ok(C.A > 0, '9 CONTROL ?linkguard=0&lightslots=0: the old garage links inside frames (the gate sees the fault)', C.A + ' in frames; lights ' + C.lights);
+    const C2 = C.second || {};
+    ok(C2.ok && C2.again > 0 && C2.pav2 > 0, '9b CONTROL, the same switches: the second roll-out links the world again, the pavement with it (row 10 sees the fault)', brief(C2));
   }
   console.log('GATE LINKFRAME: ' + (fails ? 'FAIL' : 'PASS'));
   process.exit(fails ? 1 : 0);
