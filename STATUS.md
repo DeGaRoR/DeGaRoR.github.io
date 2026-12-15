@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:04:26Z)
+# WORKER-3 status (2026-12-15T18:07:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -542,9 +542,11 @@ QUEUE PLACES (WORKER-3, 17:39Z): running pl-mwfix-1 / 1 a0-184a / 2 garage-linkf
 QUEUE PLACES (WORKER-3, 17:45Z): running a0-184a / 1 garage-linkframe-5 / 2 reds-small-2 / 3 garage-engn-2 / 4 pavemin2 / 5 reds-29c-taxiclear / 6 reds-recount-180-1 / 7 reds-recount-180-2 / 8 reds-recount-180-3 / 9 reds-recount-180-4
 [17:50Z] * A0 Assist: a0-184a step 1 (b ee6411254, --jobs=2) pushed: all 15 PASS (COVER, COVERBLOCKS, COVERGROW, COVERIDLE, LAWN, STAND, GREENGRASS, GRASSSIDES, FADES, TREE, TREES, WORLDRENDER, HWCOV, GFX, PATCHBOUNDS), exit 0, 5 min 55 s. No cuts. Step 2 running.
 [18:04Z] * A0 Assist: a0-184a step 2 (b ee6411254, --jobs=2) pushed: all 21 PASS (LIVERYSTROKE, LIVERY, LIVERYFRAME, LIVERYREACH, LIVERYSET, LIVERYSTICKERS, LIVERYTEXT, SKIN, SKINMAT, TAILSKIN, CARDS, EDBUGS, GARAGEBUGS, HISTORY, KITHOST, PANEL, PARKED, SAVE, BENCH, BUILD, JOIN), exit 0, 13 min 47 s. No cuts. (The summary table shows EDBUGS as '40 rows, 0 red': that is its first GATE line; its verdict line is 'GATE EDBUGS: PASS'.) Step 3 UISMOKE running.
+[18:07Z] * A0 Assist: a0-184a is done, all pushed (b ee6411254, --no-build). Step 3 UISMOKE (--jobs=1): GATE UISMOKE: PASS, exit 0, 2 min 54 s. Total: 37 of 37 gates PASS on b (step 1: 15, step 2: 21, step 3: 1); no FAIL rows, no cuts, no missing verdicts. Step 4 FRAMECOST left out (WORKER-2, a0-184f). Step 5 ran nothing: no gate was red on b, so side m 2d66eb3ff was not needed.
+QUEUE PLACES (WORKER-3, 18:07Z): running garage-linkframe-5 / 1 reds-small-2 / 2 garage-engn-2 / 3 pavemin2 / 4 reds-29c-taxiclear / 5 reds-recount-180-1 / 6 reds-recount-180-2 / 7 reds-recount-180-3 / 8 reds-recount-180-4
 
 ## Running now
-a0-184a
+garage-linkframe-5
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -561,16 +563,15 @@ a0-184a
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. garage-linkframe-5 - 5505a8a542525390f3386f4d924eb1e412e539fc (5505a8a54), build
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
-19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-21. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-22. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-23. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+16. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+17. pavemin2 - dc9794ac443982215c7d1edec7ca349d88ea6f21 (dc9794ac4), build
+18. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+19. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+20. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+21. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+22. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -749,6 +750,7 @@ a0-184a
 | a0-181x | 36bf18521 | claude/ci-results-a0-181x |
 | pl-aaauto-1 | 1ef8c3718 | claude/ci-results-pl-aaauto-1 |
 | pl-mwfix-1 | e99383715 | claude/ci-results-pl-mwfix-1 |
+| a0-184a | ee6411254 | claude/ci-results-a0-184a |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
