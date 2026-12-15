@@ -1736,7 +1736,11 @@ const WATER = (() => {
   // a margin), the scene drawn with every top-level object hidden but the aircraft and the lights - alpha 0 around the hull,
   // so the shader keeps the sky (or the lake's mirror) there. Weighted by the aircraft's height over the water (full under
   // nearAgl, gone by farAgl: a speck the wind smears out) and, per pixel, by (1 - roughness)^2.
-  const HULL = { res: 0.5, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 1024, w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null };
+  const HULL = { res: 0.5, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 1024, w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, walk: true };
+  // HULL-WALK (PERF-LEAD 15 Dec; ?hullwalk=1, OFF by default until it's been measured and seen): renderer.render walks the matrices of the WHOLE scene first, the hidden of it too (three visits every child):
+  // ~10 000 visits before this pass's ~250 draws, every frame over water. Only the aeroplane and the lights are drawn here, so only their
+  // matrices are brought up to date - the same picture; the frame's own render walks the rest as ever. HULL.walk true = three's whole walk (today's). GATE HULLWALK
+  if (typeof location !== 'undefined' && location.search && /[?&]hullwalk=1(?:&|$)/.test(location.search)) HULL.walk = false;
   const hullTmp = {};
   function hullOff() { HULL.on = false; HULL.w = 0; if (U && U.uWHull4) U.uWHull4.value.x = 0; }
   function hullRender(THREE, renderer, scene, camera, waterY, root, opts) {
@@ -1812,7 +1816,13 @@ const WATER = (() => {
     const bg = scene.background; scene.background = null;
     renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(HULL.rt); renderer.setClearColor(0x000000, 0); renderer.autoClear = false; renderer.clear();
+    const mwa = scene.matrixWorldAutoUpdate;
+    if (!HULL.walk && mwa !== false) {
+      scene.updateWorldMatrix(false, false); root.updateMatrixWorld(true);
+      for (const o of scene.children) if (o.isLight) { o.updateMatrixWorld(true); if (o.target && o.target.isObject3D) o.target.updateWorldMatrix(true, false); }
+      scene.matrixWorldAutoUpdate = false; }
     try { renderer.render(scene, mc); } finally {
+      scene.matrixWorldAutoUpdate = mwa;
       HULL.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
       scene.background = bg;
       renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
