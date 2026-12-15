@@ -1794,7 +1794,8 @@ function garageInit(api) {
       touch, commit, onCommit, exportFile,
       // CANDIDATE OFFICIAL: the pool's index (a promise of its planes), one onto the stand (unnamed, no plaque), and
       // every saved build in one file - the design flow's new-aeroplane cards read the first two
-      planeLists, openListed, officialPool, isBeta, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet) listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
+      planeLists, openListed, officialPool, isBeta, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet)
+      listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
       // THE FLEET (fleet_screen.js): the saved builds as data and their doors
       fleet: fleetModel, fleetDo: fleetVerbs,
       // THE VEHICLES (A0 for the user, 15 Nov): builds/lists/vehicles.json in its two layers (VEHICLE_KIND.layers; each row's
