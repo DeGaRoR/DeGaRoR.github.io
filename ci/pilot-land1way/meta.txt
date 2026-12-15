@@ -1,0 +1,12 @@
+job: pilot-land1way
+sha: c355e7bb313556f00da407699250414f0ab8ccfd (checked with git rev-parse: c355e7bb313556f00da407699250414f0ab8ccfd)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE (exit 0)
+
+[run]
+start 2026-12-15T16:59:06Z
+cmd: node flyDiy/tools/_p_land1way.js
+end 2026-12-15T17:01:45Z rc=0
+
+[build]
+tools/flight_core.js (5224.4 KB), index.html (20876.7 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 3788c12aa13d (491 named inputs), 2893 ms

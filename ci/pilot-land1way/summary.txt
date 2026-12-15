@@ -1,0 +1,7 @@
+job pilot-land1way @ c355e7bb313556f00da407699250414f0ab8ccfd — DONE (exit 0)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+Probe, no GATE line expected. Exit 0, 2 min 39 s, 160 lines (the table), no THREW/Error line. Lines starting with something other than 'ok': 14.
