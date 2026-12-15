@@ -27,6 +27,8 @@
 //    (WS-333: the engine mount's numerical blow-up on taxi4-1 at 25 s; --only=beaverE flies E alone).
 // F. THE PC-6 AT ITS MAX WEIGHT, w13 calm, a braked pivot first: every tail member's peak load (the damage probe) at most master's +
 //    a stated margin through the whole departure, and it lifts off (PIVOT-LOAD; --only=pc6F flies F alone).
+// G. NEVER LOCKED FROM A STANDSTILL: the Cub from the user's two stuck poses (w3 top, w6 far end) - never over 2 s stood on a brake with
+//    the power on, and it lifts off (MOMENTUM, the user's 1660 log; --only=cubG flies G alone).
 // THE BEAVER is the one the new-aeroplane screen's tile makes (its choices > generate > the stance fit > the load door), built in a process
 // of its own: the screen's library loads its own garage panel.
 'use strict';
@@ -219,7 +221,7 @@ if ((!ONLY.length || ONLY.includes('beaver') || ONLY.includes('beaverE')) && SH.
 //    'tail' member through the whole departure: the peak TENSION at most master aa4c9e6d2's 0.65 (member 454) + 0.05, the peak load
 //    either way at most master's 0.91 (member 424 in compression, master's own first pivot) + 0.03, and it lifts off within 240 s.
 //    (A certified part may sit below its raw limit - Deform, 14 Dec - so the bar is master's peak, not the break)
-const F_MAX_T = 0.65 + 0.05, F_MAX = 0.91 + 0.03;
+const F_MAX_T = 0.65 + 0.05, F_MAX = 0.91 + 0.03, G_HOLD = 2.0;   // (G_HOLD: row G's bar, F asks it too)
 function mtowSpec(spec) {
   const M = d => d.nodes.reduce((s, n) => s + n.m, 0), d0 = C.buildGen(spec), mt = d0.parts && +d0.parts.designGross > 0 ? +d0.parts.designGross : null;
   if (!mt) throw new Error('F: no designGross on the card');
@@ -236,6 +238,11 @@ function mtowSpec(spec) {
   }
   return { def: d, m, mt };
 }
+// G's watch (MOMENTUM): the longest stretch, on the ground in TAXI / LINEUP, of standing still (under 0.2 m/s) on a brake (either toe
+// over 0.3) with the power on (over 0.3) - the user's 1660 log: 45-50 s of it, the inside wheel locked, nothing moving
+const holdWatch = () => { let run = 0, max = 0; return (sim, ap) => {
+  const c = sim.ctl, v = sim.cgVel(), still = Math.hypot(v[0], v[2]) < 0.2, br = (+c.brake || 0) > 0.3 || Math.abs(+c.brakeD || 0) > 0.3;
+  run = (ap.phase === 'TAXI' || ap.phase === 'LINEUP') && still && br && (+c.thr || 0) > 0.3 ? run + 1 / 60 : 0; if (run > max) max = run; return max; }; };
 function caseF() {
   const W3 = IN.islandWorld('jolene', { premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null });
   W3.setDay({ wind: { kts: 0, dirDeg: 0, gust: 0, refH: 10, breeze: 0 } });
@@ -247,16 +254,42 @@ function caseF() {
   if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
   for (let i = 0; i < 120; i++) { sim.ctl.brake = 1; sim.step(1 / 60); }
   const ap = C.makePilot(sim, def, W3, { style: 'normal', profile: 'expert' }); ap.setRoute(a, b); ap.departFrom(a, b);
-  let t = 0;
-  for (; t < 240 * 60; t++) { ap.update(1 / 60); sim.step(1 / 60); if (ap.phase === 'LIFTOFF' || ap.phase === 'ABORT' || ap.phase === 'STOPPED') break; }
+  let t = 0, hold = 0; const hw = holdWatch();
+  for (; t < 240 * 60; t++) { ap.update(1 / 60); sim.step(1 / 60); hold = hw(sim, ap); if (ap.phase === 'LIFTOFF' || ap.phase === 'ABORT' || ap.phase === 'STOPPED') break; }
   const P = sim.damagePeak(); let pt = 0, it = -1, pa = 0, ia = -1;
   def.beams.forEach((q, i) => { if (q.cls !== 'tail') return; if (P.t[i] > pt) { pt = P.t[i]; it = i; } const v = Math.max(P.t[i], P.c[i]); if (v > pa) { pa = v; ia = i; } });
-  return { t: t / 60, ph: ap.phase, m: L.m, pt, it, pa, ia };
+  return { t: t / 60, ph: ap.phase, m: L.m, pt, it, pa, ia, hold };
 }
 if ((!ONLY.length || ONLY.includes('pc6') || ONLY.includes('pc6F')) && SH.take()) {
   const r = caseF();
-  check(r.ph === 'LIFTOFF' && r.pt <= F_MAX_T && r.pa <= F_MAX, 'F the PC-6 at its max weight from the middle of w13, calm (a braked pivot first): every tail member under master\'s peak + the margin (tension ' + F_MAX_T.toFixed(2) + ', either way ' + F_MAX.toFixed(2) + ' of its raw limit), lift-off within 240 s',
-    r.ph + ' at ' + r.t.toFixed(0) + ' s, ' + r.m.toFixed(0) + ' kg; tension ' + r.pt.toFixed(2) + ' (member ' + r.it + '), either way ' + r.pa.toFixed(2) + ' (member ' + r.ia + ')');
+  check(r.ph === 'LIFTOFF' && r.pt <= F_MAX_T && r.pa <= F_MAX && r.hold <= G_HOLD, 'F the PC-6 at its max weight from the middle of w13, calm (a braked pivot first): every tail member under master\'s peak + the margin (tension ' + F_MAX_T.toFixed(2) + ', either way ' + F_MAX.toFixed(2) + ' of its raw limit), lift-off within 240 s',
+    r.ph + ' at ' + r.t.toFixed(0) + ' s, ' + r.m.toFixed(0) + ' kg; tension ' + r.pt.toFixed(2) + ' (member ' + r.it + '), either way ' + r.pa.toFixed(2) + ' (member ' + r.ia + '); the longest braked stand ' + r.hold.toFixed(1) + ' s');
+}
+// G. NEVER LOCKED FROM A STANDSTILL (MOMENTUM, THE USER 14 Dec, the 1660 log: "it has the brake left at full and nothing is moving. At
+//    least it should let the movement start without brake, get momentum, then brake"): the Cub from the user's two poses, its turn on
+//    the spot at the top of Fishing Village (w3, facing west along it, for Lindsey Lake w2) and at the far end of Old Community (w6, from
+//    where the user's reject stopped, for w13 - a backtrack and the turn facing the end's ~4 % rise), calm; and the PC-6 of row F. Never
+//    more than 2 s stood on a brake with the power on in TAXI / LINEUP, and it lifts off within 240 s. Master stood 240 s at both
+function caseG(x, z, hdg, fromId, toId) {
+  const W3 = IN.islandWorld('jolene', { premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null });
+  W3.setDay({ wind: { kts: 0, dirDeg: 0, gust: 0, refH: 10, breeze: 0 } });
+  const d0 = C.buildGen(J.loadBuild('builds/cub_2026-09-20_corrected.json').spec), def = Object.assign({}, d0, { params: Object.assign({}, d0.params, { damage: true }) });
+  const a = W3.aerodromes.find(q => q.id === fromId), b = W3.aerodromes.find(q => q.id === toId);
+  const sim = C.makeSim(def, W3); sim.reset(0); if (sim.stance) sim.stance();
+  C.placeAtLineup(sim, a, { x, z, hdg }, W3, def.refs);
+  if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
+  for (let i = 0; i < 120; i++) { sim.ctl.brake = 1; sim.step(1 / 60); }
+  const ap = C.makePilot(sim, def, W3, { style: 'normal', profile: 'expert' }); ap.setRoute(a, b); ap.departFrom(a, b);
+  let t = 0, hold = 0; const hw = holdWatch();
+  for (; t < 240 * 60; t++) { ap.update(1 / 60); sim.step(1 / 60); hold = hw(sim, ap); if (crashed(sim) || ap.phase === 'LIFTOFF' || ap.phase === 'ABORT' || ap.phase === 'STOPPED') break; }
+  return { t: t / 60, ph: ap.phase, hold, bad: dmg(sim) };
+}
+if ((!ONLY.length || ONLY.includes('cub') || ONLY.includes('cubG')) && SH.take()) {
+  for (const [nm, x, z, hdg, f0, t0] of [['the top of Fishing Village (w3)', -969.1, -2354.7, 2.883, 'w3', 'w2'], ['the far end of Old Community (w6)', -4088.4, -22108.3, -3.115, 'w6', 'w13']]) {
+    const r = caseG(x, z, hdg, f0, t0);
+    check(r.ph === 'LIFTOFF' && r.hold <= G_HOLD && !r.bad, 'G the Cub from ' + nm + ', calm: never over ' + G_HOLD + ' s stood on a brake with the power on, lift-off within 240 s',
+      r.ph + ' at ' + r.t.toFixed(0) + ' s, the longest braked stand ' + r.hold.toFixed(1) + ' s' + (r.bad ? ', ' + r.bad : ''));
+  }
 }
 console.log('GATE TDLINE: ' + (nFail ? 'FAIL (' + nFail + ')' : 'PASS'));
 process.exit(nFail ? 1 : 0);
