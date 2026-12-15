@@ -1,14 +1,73 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T16:47:05Z: W=$PWD; O=$W/ci/a0-183b; mkdir -p $O; echo "STEP 1 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=TAXICLEAR,TOW,TRAILER --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=TAXICLEAR,TOW,TRAILER --jobs=2) > $O/step1.log 2>&1; e=$?; echo "STEP 1 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T17:32:43Z: W=$PWD; O=$W/ci/a0-183b; mkdir -p $O; echo "STEP 2 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2) > $O/step2.log 2>&1; e=$?; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T18:41:31Z: W=$PWD; O=$W/ci/a0-183b; mkdir -p $O; echo "STEP 3 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2) > $O/step3.log 2>&1; e=$?; echo "STEP 3 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T18:47:09Z: until [ -f /tmp/claude-0/s/347597138356/scratchpad/q/a183k.done ]; do sleep 15; done; echo 'STEP 3 RE-RUN (the first try was stopped at 270 s to give a0-183k the machine alone)'; W=$PWD; O=$W/ci/a0-183b; mkdir -p $O; echo "STEP 3 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2) > $O/step3.log 2>&1; e=$?; echo "STEP 3 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T19:50:13Z: until [ -f /tmp/claude-0/s/347597138356/scratchpad/q/a183b_x.done ] && [ -f /tmp/claude-0/s/347597138356/scratchpad/q/a183b_tc.done ]; do sleep 15; done; cat ci/a0-183b/side_steps.txt ci/a0-183b/direct_runs.txt
-=== CMD 2026-12-15T19:50:13Z: W=$PWD; O=$W/ci/a0-183b; M=/workspace/wt-job-a183b-m; red=''; for G in TRAILER BETA STOL RETRACT PROCURE WINGFLEX HANDLE COOL; do grep -qhE "^$G +PASS" $O/step1.log $O/step3.log || red="$red $G"; done; [ -n "$red" ] || { echo 'MASTER: none (every gate that may need one is PASS)'; exit 0; }; git worktree remove --force $M 2>/dev/null; git worktree add -q --detach $M 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3; e=0; for G in $red; do echo "MASTER $G 2d66eb3ff alone: cd flyDiy && node tools/run_gates.js --no-build --only=$G --jobs=2"; st=$(date +%s); (cd $M/flyDiy && node tools/run_gates.js --no-build --only=$G --jobs=2) > $O/m_$G.log 2>&1; x=$?; echo "MASTER $G exit $x, $(( $(date +%s) - st )) s"; [ $x = 0 ] || e=1; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; done; git worktree remove --force $M; exit $e
+a0-183b (A0 Assist, hotfix 183): d708c22b8 (claude/a0-cand-183src), built first with node flyDiy/tools/build.js (NOT committed). Steps (cwd flyDiy, run_gates --no-build): 1 TAXICLEAR,TOW,TRAILER --jobs=2; 2 ARCHETYPES --jobs=2; 3 BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2; 4 UISMOKE --jobs=1 with REDS' pins (_map_smoke.js, test_ui_smoke.js from 68e5ab5c6, uncommitted, restored after); 5 LAZY,GARAGEFIRST,PREMISES --jobs=1 (added by A0 Assist; steps 4 and 5 ran in a side tree at the same ref, built the same way, beside step 1). Master only for a gate red here, the gate alone, never for TAXICLEAR, TOW, ARCHETYPES, UISMOKE: c1d0e0def9b1 at first, then 2d66eb3ff (A0 Assist, 18:5xZ) for step 3 and TRAILER. Logs: step<n>.log, m_<G>.log.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=1 2026-12-15T17:32:43Z
-=== CMD exit=1 2026-12-15T18:41:31Z
-=== CMD exit=137 2026-12-15T18:47:09Z
-=== CMD exit=1 2026-12-15T19:50:13Z
-=== CMD exit=0 2026-12-15T19:50:13Z
+=== build exit=0
+STEP 1 d708c22b8: cd flyDiy && node tools/run_gates.js --no-build --only=TAXICLEAR,TOW,TRAILER --jobs=2
+STEP 1 exit 1, 2735 s
+STEP 2 a5b7d7de1: cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2
+STEP 2 exit 1, 4122 s
+STEP 3 28739ffc2: cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2
+STEP 3 exit 137, 335 s
+STEP 3 RE-RUN (the first try was stopped at 270 s to give a0-183k the machine alone)
+STEP 3 4e7e7952f: cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2
+STEP 3 exit 1, 2849 s
+STEP 4 pins: flyDiy/tools/_map_smoke.js flyDiy/tools/test_ui_smoke.js from 68e5ab5c6 (REDS), uncommitted, side tree
+STEP 4 start 17:22:12: cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1
+STEP 4 exit 0, 240 s
+STEP 4 pins restored
+STEP 5 start 17:26:15: cd flyDiy && node tools/run_gates.js --no-build --only=LAZY,GARAGEFIRST,PREMISES --jobs=1
+STEP 5 exit 1, 257 s
+MASTER5 LAZY 2d66eb3ff alone start 17:30:50: cd flyDiy && node tools/run_gates.js --no-build --only=LAZY --jobs=1
+MASTER5 LAZY exit 1, 178 s
+MASTER BETA 2d66eb3ff alone: cd flyDiy && node tools/run_gates.js --no-build --only=BETA --jobs=2
+MASTER BETA exit 1, 915 s
+MASTER RETRACT 2d66eb3ff alone: cd flyDiy && node tools/run_gates.js --no-build --only=RETRACT --jobs=2
+MASTER RETRACT exit 0, 1727 s
+MASTER WINGFLEX 2d66eb3ff alone: cd flyDiy && node tools/run_gates.js --no-build --only=WINGFLEX --jobs=2
+MASTER WINGFLEX exit 1, 934 s
+SIDE TREE d708c22b8 at 17:22:08: node flyDiy/tools/build.js (not committed)
+SIDE build exit 0
+STEP 4 pins: flyDiy/tools/_map_smoke.js flyDiy/tools/test_ui_smoke.js from 68e5ab5c6 (REDS), uncommitted, side tree
+STEP 4 start 17:22:12: cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1
+STEP 4 exit 0, 240 s
+STEP 4 pins restored
+STEP 5 start 17:26:15: cd flyDiy && node tools/run_gates.js --no-build --only=LAZY,GARAGEFIRST,PREMISES --jobs=1
+STEP 5 exit 1, 257 s
+MASTER5 LAZY 2d66eb3ff alone start 17:30:50: cd flyDiy && node tools/run_gates.js --no-build --only=LAZY --jobs=1
+MASTER5 LAZY exit 1, 178 s
+TC start 17:38:50: cd flyDiy && node --max-old-space-size=6144 tools/_taxiclear_check.js --shard=0/4 (no timer)
+TC shard 0/4: exit 1, 1951 s | GATE TAXICLEAR: FAIL (2)
+ARCH: no shard cut by the timer in step 2 (no direct run)
+RETRACT b (d708c22b8, built) direct start 20:03:59: cd flyDiy && node tools/_retract_check.js (no timer; step 3 cut it at 1800 s)
+RETRACT b: exit 0, 1370 s | GATE RETRACT: PASS
+RETRACT m (2d66eb3ff) direct start 20:27:07: cd flyDiy && node tools/_retract_check.js (no timer)
+RETRACT m direct: STOPPED 20:40:44 - master's RETRACT already has its verdict through run_gates (PASS, 1727 s, under the timer)
+RETRACT m: exit 143, 817 s | 
+
+-- step 1: step1.log
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE TRAILER: PASS
+TAXICLEAR FAIL  1800.1 s  [4 shards]
+TOW       FAIL   605.4 s  [3 shards]
+TRAILER   PASS   329.5 s
+BATTERY: FAIL — never deliver red.
+[spawn error] ETIMEDOUT after 1800000 ms
+   TAXICLEAR: FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+   TAXICLEAR:   FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+   TAXICLEAR:   FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+   TOW: FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+-- TAXICLEAR shard 0/4 run directly (no timer; step 1 cut it at 1800 s): tc_s0.log
+GATE TAXICLEAR: FAIL (2)
+SHARD 0/4: 3 of 10 heavy jobs
+  FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+-- RETRACT run directly, no timer (step 3 cut it at 1800 s): retract_b.log
+GATE RETRACT: PASS
+-- RETRACT run directly, no timer (step 3 cut it at 1800 s): retract_m.log
+   NO VERDICT (no GATE line)
+
+FINISHED
