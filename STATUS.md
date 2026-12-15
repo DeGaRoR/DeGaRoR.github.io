@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T21:54:32Z
+# WORKER-1 status, 2026-12-15T21:58:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -14,7 +14,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-light-slots-6  ref=8d871e487e055ce2d4e2ac0ae20de31be6c441f7 build
-- garage-light-slots-7  ref=b9e13fbb0da9f1766d3a09b4577eee04a2910303 build
+- garage-light-slots-8  ref=74b40f73e6ff9de6bffe95ffe250e35ec9fb96c5 build
 - garage-light-slots-6u  ref=b3d1fb983e6f5128c8052fe5931075ab9a439137 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - gtrio3  ref=58b8f0dc2dfbfebf037996f6205dfd6e150d7d7e build
@@ -283,6 +283,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:40Z 15 Dec: RECEIVED gtrio3 (World rocks & ground): 58b8f0dc2 (claude/grass-trio-2), build first (not committed), then run_gates --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS,SWAY,STAND,MATLIB,FRAMECOST,COMMITHYGIENE --jobs=1 (plus --verbose), the whole call alone (waits for no node/chrome; no lane beside it). All 13 gate names exist (none skipped). Any red gate is then re-run on 5714c1ee1 (hotfix 182c, --no-build), with the first part pushed as a partial before it. summary.txt: every FAIL line, FRAMECOST whole, COVER and GFX lines with GRASS-TRIO or GRASS-GAPS, ending gtrio3 DONE. It REPLACES gtrio2: gtrio2 DROPPED unrun, gtrio3 in its place (after pilot-t42f-b2).
 - 21:44Z 15 Dec: RECEIVED garage-planeload-2 (Garage): claude/ci/planeload-1 tip resolved to dea879bab (full SHA dea879babc960859ced6351554c4a9c00c18da76), build first (not committed), then alone (waits for no node/chrome): cd flyDiy && node tools/_planeload_check.js > planeload_gate.log 2>&1; planeload_gate.log pushed in ci/. QUEUED right behind garage-planeload-1 (normal order).
 - 21:50Z 15 Dec: RECEIVED garage-light-slots-7 (Garage): b9e13fbb0 (claude/ci/light-slots-7; only tools/_linkframe_check.js differs from -6), build first (not committed), then alone (waits for no node/chrome): cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1; linkframe.log pushed in ci/. QUEUED right behind garage-light-slots-6 (LIGHT-SLOTS place), ahead of -6u. garage-light-slots-6 left as it is: its step 1 (linkframe) is running since 21:14, then its other steps.
+- 21:55Z 15 Dec: Garage: garage-light-slots-7 DROPPED unrun; REPLACED in its place (right behind garage-light-slots-6, ahead of -6u) by garage-light-slots-8: 74b40f73e (claude/ci/light-slots-8, light-slots merged with master 5714c1ee1), build first (not committed). Step 1 alone: _linkframe_check.js > linkframe.log, pushed as soon as it ends. Step 2: run_gates --jobs=2 --only=PROGRAMS,FRAMECOST,COMMITHYGIENE (plus --verbose), logs pushed. All 3 gate ids present. garage-light-slots-6 runs on to its end.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
