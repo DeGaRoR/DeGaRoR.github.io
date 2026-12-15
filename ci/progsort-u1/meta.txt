@@ -1,0 +1,10 @@
+job: progsort-u1
+sha: fd33904e975bcb3df2120841c806e8a9396726a5 (checked with git rev-parse: fd33904e975bcb3df2120841c806e8a9396726a5)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: PROGSORT PASS, PROGSORT-SELFTEST PASS
+
+[run]
+start 2026-12-15T18:00:42Z
+cmd: cd flyDiy && mkdir -p ../out && (node tools/_progsort_check.js --pure; node tools/_progsort_check.js --selftest) 2>&1 | tee ../out/progsort_u1.log
+end 2026-12-15T18:00:43Z rc=0
+

@@ -1,0 +1,9 @@
+job progsort-u1 @ fd33904e975bcb3df2120841c806e8a9396726a5 — DONE: PROGSORT PASS, PROGSORT-SELFTEST PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+Both lines present: GATE PROGSORT: PASS and GATE PROGSORT-SELFTEST: PASS (1 s, exit 0). out/progsort_u1.log under ci/progsort-u1/out/. progsort-p1 is queued (heavy for memory).
+
+==== run ====
+(no gate sections: probe output, see the log)
+

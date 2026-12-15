@@ -1,0 +1,10 @@
+GATE PROGSORT - ?progsort=1: the opaque draws gathered by program, the picture's order kept where it matters
+  ok   U1  400 lists, 31775 draws, 3833 of them held: the same draws, renderOrder kept, held ones where they stood
+  ok   U2  fewer program changes in 284 lists, more in 0, a program standing twice in a stretch in 0
+  ok   U3  gathering a gathered list changes nothing (0 lists changed)
+  ok   S0  the page ships the file and app.js hands it the renderer
+GATE PROGSORT: PASS
+  ok   cross: U1 400 lists, 31775 draws, 3833 of them held: renderOrder crossed x331 | U2 fewer program changes in 358 lists, more in 0, a program standing twice in a stretch in 368
+  ok   loose: U1 400 lists, 31775 draws, 3833 of them held: a held material moved x243, moved across a held material x237 | U2 fewer program changes in 312 lists, more in 0, a program standing twice in a stretch in 291
+  ok   lose: U2 fewer program changes in 0 lists, more in 0, a program standing twice in a stretch in 0
+GATE PROGSORT-SELFTEST: PASS
