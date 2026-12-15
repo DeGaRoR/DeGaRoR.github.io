@@ -154,15 +154,21 @@ async function stepdown(src) {
     welcomePicked: gfxIn(src, { store: { 'flydiy.gfx': retro, 'flydiy.welcome': JSON.stringify({ gpu: 'x', preset: 'retro', suggested: 'current' }) } }).G.hw.explicit(),
     own: gfxIn(src, { store: { 'flydiy.gfx': pref('retro', { own: true }) } }).G.hw.explicit(),
   };
-  { // the loop: retro, 4 fps on the ground
-    const env = gfxIn(src, { store: { 'flydiy.gfx': retro } });
+  { // the loop: retro, 4 fps on the ground (in flight: HW-FLIGHT, recorded, applied at the next garage)
+    const opt = { store: { 'flydiy.gfx': retro } };
+    const env = gfxIn(src, opt);
     fakeRec(env, 250);
     await env.C.run(30000);
+    R.flight = { preset: env.G.get().preset, pending: env.G.hw.pending(), settles: env.settles.slice(), events: env.events.filter(e => e.k === 'hwstep').length,
+      pendingEvents: env.events.filter(e => e.k === 'hwstep-pending').length, savedPending: (JSON.parse(env.store.get('flydiy.gfx') || '{}').hwPending || null) };
+    opt.shed = true;                          // ...back in the garage
+    await env.C.run(33000);                   // (the clock runs TO a time: 3 s in the garage)
     const g = env.G.get();
     R.loop = { preset: g.preset, build: g.build, own: g.own, hw: g.hw, hwclass: env.store.get('flydiy.hwclass') || null, saved: JSON.parse(env.store.get('flydiy.gfx') || '{}').preset,
       events: env.events.filter(e => e.k === 'hwstep').length, settles: env.settles.slice(), state: env.G.hw.state() };
+    opt.shed = false;                         // (out flying again: the ground already stepped once)
     await env.C.run(90000);   // still 4 fps on the ground: once per state
-    R.loop.after = env.G.get().preset;
+    R.loop.after = env.G.get().preset; R.loop.pendingAfter = env.G.hw.pending();
   }
   { // ONE slow reading is not enough (G1997b, the plateau): 4 fps for 13 s then 30 fps -> no step
     const env = gfxIn(src, { store: { 'flydiy.gfx': retro } });
@@ -236,7 +242,12 @@ async function verdicts(boot, gfx, rec, app, ana) {
   check(S.off.pages === '' && !!S.off.localhost && !!S.off.rig && !!S.off.gfxq && !!S.off.off0 && S.off.forced === '', '2e on on a player\'s page; off on localhost, a rig, ?gfx=, ?hwstep=0; ?hwstep=1 forces it');
   check(S.explicit.welcomeSuggested === '' && !!S.explicit.welcomePicked && !!S.explicit.own, '2f explicit = the menu\'s pick (own) or a welcome pick other than its suggestion; the suggestion taken is not');
   out.push('   loop ' + JSON.stringify(S.loop));
-  check(S.loop.preset === 'potato' && S.loop.build === 'potato' && S.loop.saved === 'potato' && S.loop.own === false, '2g the loop: 4 fps on the ground on retro steps to potato, saved, not marked as the player\'s pick');
+  out.push('   flight ' + JSON.stringify(S.flight));
+  check(S.flight.preset === 'retro' && S.flight.settles.length === 0 && S.flight.events === 0 && S.flight.pendingEvents === 1 &&
+        !!(S.flight.pending && S.flight.pending.to === 'potato' && S.flight.pending.kind === 'ground') && !!(S.flight.savedPending && S.flight.savedPending.to === 'potato'),
+    '2g0 HW-FLIGHT (A0 14 Dec, the user\'s 1060 log): 4 fps on the ground IN FLIGHT opens no settings screen and keeps retro - the step is recorded (saved, one hwstep-pending event)');
+  check(S.loop.preset === 'potato' && S.loop.build === 'potato' && S.loop.saved === 'potato' && S.loop.own === false && !!(S.loop.hw && S.loop.hw.applied === 'garage') && S.loop.pendingAfter === null,
+    '2g ...and applied at the next garage: retro steps to potato there, saved, not marked as the player\'s pick, nothing left pending');
   check(!!(S.loop.hw && S.loop.hw.from === 'retro' && S.loop.hw.to === 'potato' && S.loop.hw.kind === 'ground' && S.loop.hw.fps < 5) && !!S.loop.hwclass && S.loop.events === 1 && S.loop.settles.indexOf('preset') >= 0,
     '2h ...recorded (S.hw, flydiy.hwclass), logged (one hwstep event), under the settings screen');
   check(S.loop.after === 'potato', '2i ...and not again in the same state (still potato a minute on)');

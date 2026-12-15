@@ -6555,6 +6555,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       })();
       FILL.rdyS = FILL.rdyS || 1.2;        // the cards' dissolve over a chunk that just went ready, s
       FILL.urgentMs = FILL.urgentMs || 8;  // the step's budget while an edited chunk waits or a card stands in near the eye
+      // TREE-PACE (A0 14 Dec, Perf Lead's read of the user's 1060 log: at 20-30 fps 330 chunks took 211 s to drain, trees at 8 km waited
+      // 218 s): the step's budget was FILL.budgetMs A FRAME, so a slow frame rate got a smaller share of the clock - 4 ms a frame is 24 %
+      // of the clock at 60 fps and 10 % at 25. It is now paced by TIME: budgetMs per 60th of a second since the last step (the share of the
+      // clock a 60 fps machine gives it), up to paceMaxMs a frame; at 60 fps and above nothing changes. The builds a step scale with it
+      FILL.paceMaxMs = FILL.paceMaxMs || 10;
+      FILL.pace = !(typeof location !== 'undefined' && /[?&]treepace=0(?:&|$)/.test(location.search || ''));   // ?treepace=0: the old per-frame budget (the A/B)
       FILL.urgentR = FILL.urgentR || 1200; // ...within this of the eye (the roll-out waits for 1.5 km: never at the reveal)
       // STALE, NOT EVICTED (G2931): an edit (a vegetation polygon, a mix dial, the density, a species' size) used to evict
       // every chunk - the trees went at once and grew back over minutes. Now a built part carries the generation it was
@@ -7429,7 +7435,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // camera's: in the scenery editor's free camera a hillside 3 km from the parked aeroplane waited behind the whole of
       // the aircraft's ring. The eye (uCam, set before this call in worldUpdate) centres the ring and orders the queue; the
       // trunks the solver collides with stay the aircraft's (hitPass, cg). The roll-out's prewarm and ringReady keep cg.
-      let eyeFwd = [0, 0, -1], urgentNow = false, rdyDirty = true, rdyLast = 0, lastEye = null;
+      let eyeFwd = [0, 0, -1], urgentNow = false, rdyDirty = true, rdyLast = 0, lastEye = null, paceLast = 0, paceK = 1;
       const FRrec = () => (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
       fillUpdate = cg => {
         const t = performance.now();
@@ -7440,7 +7446,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // the eye (a teleport, an edit, a free camera flown somewhere new), the step may spend FILL.urgentMs; the reveal
         // waits for 1.5 km of ring, so a roll-out never starts urgent and a steady flight stays on FILL.budgetMs
         lastEye = eye;
-        fillStep(eye, urgentNow ? Math.max(FILL.budgetMs, FILL.urgentMs) : FILL.budgetMs, cg);
+        // TREE-PACE: the frame's share of the clock (1 at 60 fps or faster, 2.4 at 25 fps; a stall over 0.25 s counts as 0.25 s)
+        paceK = FILL.pace && paceLast ? Math.max(1, Math.min(250, t - paceLast) * 0.06) : 1; paceLast = t;
+        const paced = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
+        fillStep(eye, urgentNow ? Math.max(paced, FILL.urgentMs) : paced, cg);
         rdyFrame(eye);
         LAT.frame++;
         STAT.frameMax = Math.max(STAT.frameMax || 0, performance.now() - t);
@@ -7602,7 +7611,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             else dropPart(b);              // evicted during its last slices: built, and gone at once
             built++;
             cur = null;
-            if (built >= 2) break;         // two builds a step at most
+            if (built >= Math.min(6, Math.max(2, Math.round(2 * paceK)))) break;   // two builds a step at most at 60 fps (TREE-PACE: more on a slower frame)
           }
           if (performance.now() - t0 >= budgetMs) break;
         }
@@ -7677,7 +7686,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         return !!loose || !cur;
       };
       const ringStat = () => { let base = 0, fill = 0; for (const [, c2] of chunks) { if (c2.base) base++; if (c2.fill) fill++; }
-        return { live: chunks.size, base, fill, queued: queue.length, busy: !!cur || queue.length > 0, budgetMs: FILL.budgetMs, trees: STAT.trees, gens: STAT.gens }; };
+        return { live: chunks.size, base, fill, queued: queue.length, busy: !!cur || queue.length > 0, budgetMs: FILL.budgetMs, paceK: +paceK.toFixed(2), paceMaxMs: FILL.paceMaxMs, trees: STAT.trees, gens: STAT.gens }; };
       const prewarm = (cg, o) => {
         const budget = (o && o.budgetMs) || 60;
         if (TREE_STATE.v === 'pending') return Object.assign({ phase: 'trees', done: false, trees: 'pending' }, ringStat());
