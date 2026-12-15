@@ -1035,6 +1035,7 @@ const GATES = [
   // second flight began, both released in order). sim.t runs, cgPos = the drawn nodes' CG (0.5 m), the stale ready
   // refused. RED on master f8ab3c65e by construction (t 0.00, gap 51.94 m). Two page runs ONE AT A TIME (~3.6 GB each)
   { id: 'SIMWORKER-FLOAT', file: '_simworker_float_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },
+  { id: 'PROGSORT', file: '_progsort_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 900 },   // ?progsort=1 (* World 15 Dec): the opaque draws gathered by program - the same draws, renderOrder never crossed, fewer program changes at the taxi pin and in the air (node page); --pure: seconds
   // WS-188 (12 Dec 2026, Codex C2 + Pilot): THE AMPHIBIAN'S SKIP TO LINE-UP ON LAND - the Super Petrel at HOME on its wheels: the
   // button shown and pressed, the worker keeps the flight (no drop to the page, the placement to the bit), lined up; at SEA the
   // button hidden and the worker flies it. The page in node, ?simw=1, two processes (~3.6 GB each)
