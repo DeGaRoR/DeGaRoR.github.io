@@ -20,3 +20,6 @@ GATE FRAMECOST
 GATE FRAMECOST: FAIL (20)
 ##### ref 5 312bc25e0: waiting for 20 s with no node / chrome (03:35:33)
 ##### ref 5 312bc25e0: cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST (03:35:54)
+##### ref 5 exit 1 (03:41:34)
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (20)
