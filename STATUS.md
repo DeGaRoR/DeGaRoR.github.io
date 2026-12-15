@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T23:51:37Z
+# WORKER-1 status, 2026-12-15T23:52:32Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - gtrio4 since 23:51:32Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -302,6 +304,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:57Z 15 Dec: World rocks & ground: gtrio3 DROPPED unrun; REPLACED in its place (right after garage-light-slots-9) by gtrio4: 2f04707f5 (claude/grass-trio-2, the same change merged onto hotfix 184), build first (not committed), the same 13 gates --jobs=1 (plus --verbose), the whole call alone (COVERBLOCKS with nothing beside it). Each red gate then on 5bd83b5d7 (hotfix 184, --no-build), the first part pushed as a partial before it. All 13 gate ids exist on both (none skipped). summary.txt ends gtrio4 DONE.
 - 23:57Z 15 Dec: a0-185c (A0 Assist): new side b d59bd52bf (claude/a0-cand-185src, one core file more: 07_day.js), set before the job began; all else as sent; same place (after gtrio4).
 - 00:02Z 16 Dec: planes-ws347-tow1 (Planes, 7d24ec203) WITHDRAWN unrun and out of the queue: WORKER-4 runs the same measurement as planes-ws347-tow4. Nothing else changes.
+- 00:08Z 16 Dec: garage-light-slots-9 DONE, claude/ci-results-garage-light-slots-9 649a04a9b, plus ROUNDTRIP_by_name.txt e58c102dc. b fa421f465 (built, --jobs=1): GARAGEFIRST PASS, HULLWARM PASS, LIGHT PASS, ROUNDTRIP FAIL (15). m c1ef6f9ca ROUNDTRIP alone: FAIL (18). BY NAME: b ONLY none. m ONLY: roll-out 1 after the boot runs NO step and links nothing (ran restore, links 0) x2. 12 names on both; one count differs: no background loading in flight (under 16 MB), b x1 (MB 22 / 40 / 0), m x2 (MB 18 / 30 / 0 and 26 / 40 / 0). Numbers that differ on shared names: roll-out 3 with no change, links b 2 and 3, m 2 and 2; physics worker worldMs (b 8693, 8325; m 8203, 7973); the rest identical (the setup-screen rows, the lift, links 132). (The summary's exact-text b-only / m-only lists count rows whose numbers differ; ROUNDTRIP_by_name.txt is the by-name list.) Next: gtrio4 started 23:51:32.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
