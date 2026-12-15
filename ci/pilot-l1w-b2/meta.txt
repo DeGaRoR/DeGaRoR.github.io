@@ -1,0 +1,12 @@
+job: pilot-l1w-b2
+sha: 30025bb4c9e1a74f9a2061acacdfe632af987027 (checked with git rev-parse: 30025bb4c9e1a74f9a2061acacdfe632af987027)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: GATE ONEWAYLAND: PASS
+
+[run]
+start 2026-12-15T18:10:09Z
+cmd: node flyDiy/tools/_onewayland_check.js
+end 2026-12-15T18:12:42Z rc=0
+
+[build]
+tools/flight_core.js (5197.3 KB), index.html (20866.3 KB), dev.html (151.2 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build feeec4d1ad95 (491 named inputs), 2852 ms

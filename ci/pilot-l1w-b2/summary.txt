@@ -1,0 +1,13 @@
+job pilot-l1w-b2 @ 30025bb4c9e1a74f9a2061acacdfe632af987027 — DONE: GATE ONEWAYLAND: PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+Probe gate run. build.js first: tools/flight_core.js (5197.3 KB), index.html (20866.3 KB), dev.html (151.2 KB), career_core.dfd16bb5.js (685.6 KB), rout
+Gate line: GATE ONEWAYLAND: PASS
+Every FAIL row, word for word:
+  (none)
+run.log = whole stdout+stderr (2 lines).
+
+==== run ====
+(no gate sections: probe output, see the log)
+
