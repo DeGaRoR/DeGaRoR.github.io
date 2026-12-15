@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T18:03:42Z
+# WORKER-1 status, 2026-12-15T18:08:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-b1 since 17:49:57Z
-- last progress: [run_gates] 0/10 jobs done · running TAILWHEEL 691 s
+- last progress: [run_gates] 0/10 jobs done · running TAILWHEEL 961 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -17,7 +17,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-t42f-m1  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
-- pilot-l1w-g-b  ref=9f5861cfe1251551fa823491e2bb833742ac96ad build
+- pilot-l1w-g-b  ref=30025bb4c9e1a74f9a2061acacdfe632af987027 build
 - pilot-l1w-g-m  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
@@ -248,5 +248,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:50Z 15 Dec: pilot-t42e-b3 DONE, claude/ci-results-pilot-t42e-b3 28d18735a, c81cd7015 built: PILOTCANFLY PASS (125.7 s); SIMWORKER-PLACE FAIL (12, 1525.8 s): the same six reads twice, 'read "paused" / "paused+60" / "flown90" / "end": inline and simw differ in p, v, cg' and 'read "placed" / "placed+30": inline and simw differ in p, cg'. No cut. pilot-t42f-b1 started 17:50Z.
 - 17:52Z 15 Dec: RECEIVED pilot-l1w-g-b (9f5861cfe, claude/oneway-land) and pilot-l1w-g-m (2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3, origin/master, hotfix 182), Pilot: build first on both; ONE run_gates call per gate (--no-build --verbose --jobs=2, 4096 MB) in this order: PILOT, STORY, ALTIPORT, UNIFY, TOUR, DESTTO, WS109, MISSIONFEAS, a push after each; a gate cut by run_gates' timer is marked CUT and the list goes on. All 8 gate ids present on both sides. Queued right after pilot-t42f-b2, before pl-m4-1.
 - 17:57Z 15 Dec: World rocks & ground: csteady1 DROPPED unrun (its commit is out of date); REPLACED in its place by gtenth1 (4d52ef8f4, hotfix 185): build.js first (not committed), then as given: cd flyDiy && node tools/run_gates.js --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS --jobs=1. All 8 gate names exist on 4d52ef8f4 (none skipped). summary.txt ends 'gtenth1 DONE' with every FAIL row of a red gate. micro-afb39-1 stays, just ahead of it.
+- 18:08Z 15 Dec: Pilot: pilot-l1w-g-b moved to the NEW REF 30025bb4c9e1a74f9a2061acacdfe632af987027 (claude/oneway-land, one commit after 9f5861cfe; present); it had NOT started. ONEWAYLAND is now first in its list (id present): ONEWAYLAND, PILOT, STORY, ALTIPORT, UNIFY, TOUR, DESTTO, WS109, MISSIONFEAS, one run_gates call each, a push after each. pilot-l1w-g-m and the t42f jobs ahead unchanged.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
