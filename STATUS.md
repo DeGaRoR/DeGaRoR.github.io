@@ -1,6 +1,6 @@
-2026-12-15T19:56:04Z
-RUNNING: gaugecull-b6 since 2026-12-15T19:46:43Z (GAUGECULL batch) | light pilot-t42f-td shard 1 PAUSED (SIGSTOP since 19:16:45Z, page gates)
-QUEUE PLACES: 1 gaugecull-b6 GAUGECULL (running; not stopped mid-run: its timers would cut it) / 2 a0-183p (A0 Assist; BETA ALONE, right after GAUGECULL; once more if it times out) / 3 gaugecull-b6 DMGGLASS (held for a0-183p) / 4 cabinfar-5 / 5 gaugecull-b5 batch 2 / 6 gaugecull-m5 (+ DMGGLASS) / 7 draw-who-1 re-run (e07f03282) / 8 progsort-p1 (f51c8d720) / 9 deform-ws189-card / 10 deform-ws189-master / 11 engunits-ab-1 part 1 / 12 floatkit-2 / 13 cabindraws-5 part 3 / 14 engunits-ab-1 part 2 stills / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5
+2026-12-15T19:57:40Z
+RUNNING: a0-183p since 2026-12-15T19:57Z (BETA, alone) | light pilot-t42f-td shard 1 PAUSED
+QUEUE PLACES: 1 a0-183p (running, alone) / 2 gaugecull-b6 DMGGLASS (GAUGECULL PASS, pushed) / 3 cabinfar-5 / 4 gaugecull-b5 batch 2 / 5 gaugecull-m5 (+ DMGGLASS) / 6 draw-who-1 re-run (e07f03282) / 7 progsort-p1 (f51c8d720) / 8 deform-ws189-card / 9 deform-ws189-master / 10 engunits-ab-1 part 1 / 11 floatkit-2 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
