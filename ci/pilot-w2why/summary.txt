@@ -1,0 +1,7 @@
+job pilot-w2why @ 7cb5a6a8f272e8615768b871bda103ab7d2868a1 — DONE (exit 0)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+==== run ====
+(no gate sections: probe output, see the log)
+
+Probe, no GATE line expected. Exit 0, no THREW/Error line; 16 lines of stdout+stderr, all in run.log.

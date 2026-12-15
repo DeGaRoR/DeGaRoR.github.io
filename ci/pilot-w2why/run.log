@@ -1,0 +1,16 @@
+cessna172r_2 1kt stopped facing landHdg 667 m behind | take-off dot(named way) 1.00 phase TAXI why wind 0.0
+cessna172r_2 1kt stopped facing landHdg 1091 m behind | take-off dot(named way) 1.00 phase TAXI why wind 0.0
+cessna172r_2 1kt stopped facing takeoffHdg 667 m behind | take-off dot(named way) 1.00 phase HOLD why wind 0.0
+cessna172r_2 1kt stopped facing takeoffHdg 1091 m behind | take-off dot(named way) 1.00 phase TAXI why wind 0.0
+cessna172r_2 8kt stopped facing landHdg 667 m behind | take-off dot(named way) 1.00 phase TAXI why wind -4.3, tailwind
+cessna172r_2 8kt stopped facing landHdg 1091 m behind | take-off dot(named way) 1.00 phase TAXI why wind -4.3, tailwind
+cessna172r_2 8kt stopped facing takeoffHdg 667 m behind | take-off dot(named way) 1.00 phase HOLD why wind -4.3, tailwind
+cessna172r_2 8kt stopped facing takeoffHdg 1091 m behind | take-off dot(named way) 1.00 phase TAXI why wind -4.3, tailwind
+cub_2026-09- 1kt stopped facing landHdg 667 m behind | take-off dot(named way) 1.00 phase LINEUP why wind 0.0
+cub_2026-09- 1kt stopped facing landHdg 1091 m behind | take-off dot(named way) 1.00 phase LINEUP why wind 0.0
+cub_2026-09- 1kt stopped facing takeoffHdg 667 m behind | take-off dot(named way) 1.00 phase HOLD why wind 0.0
+cub_2026-09- 1kt stopped facing takeoffHdg 1091 m behind | take-off dot(named way) 1.00 phase HOLD why wind 0.0
+cub_2026-09- 8kt stopped facing landHdg 667 m behind | take-off dot(named way) 1.00 phase LINEUP why wind -4.3, tailwind
+cub_2026-09- 8kt stopped facing landHdg 1091 m behind | take-off dot(named way) 1.00 phase LINEUP why wind -4.3, tailwind
+cub_2026-09- 8kt stopped facing takeoffHdg 667 m behind | take-off dot(named way) 1.00 phase HOLD why wind -4.3, tailwind
+cub_2026-09- 8kt stopped facing takeoffHdg 1091 m behind | take-off dot(named way) 1.00 phase HOLD why wind -4.3, tailwind
