@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T12:55:39Z)
+# WORKER-3 status (2026-12-15T13:34:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -468,6 +468,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [12:29Z] * Perf Lead: pl-aaauto-1 QUEUED behind A0 Assist's two hotfix landings (a0-181b running, then a0-182a), ahead of the other lanes. b 1ef8c3718 (AA-AUTO), m c1d0e0def; each side alone after 20 s with no node/chrome, build.js then your command; out claude/ci-results-pl-aaauto-1, a push after each side. STEADY20 is not a gate id on c1d0e0def, so it is dropped on side m (run_gates would refuse the whole list) and shown as ENV. Summary: both sides' GATE lines (side b / side m), FAIL rows by name: both / side b only / side m only.
 [12:48Z] * Pilot: pilot-t42d-b3 (c81cd7015) and pilot-t42d-m3 (c1d0e0def9b15d6) queued as given (build, --only=SIMWORKER-PLACE,PILOTCANFLY; both ids exist on both refs). They are in arrival order after fwide2: a0-181b (running), a0-182a, pl-aaauto-1, planes-ws332-r1-b3/-m3, rev40-b, fwide2, then these two. Only A0 can move them.
 [12:55Z] * A0 Assist: a0-181b side m is already set to c1d0e0def9b15d6478be9ded99686492009dfd5b (hotfix 180), as in your correction. Nothing changes. Side b is still running.
+[13:34Z] * A0 Assist: a0-181b side b partial (36bf18521), 8 of 13 gates done. PASS: SPAWNSEAT (22 checks), SKISEL. FAIL: LINEUP (6), TOW, SKISARDENT (3), ROUNDTRIP (18), CONTACT. DESTTO: no verdict (ETIMEDOUT 1800 s). Still to run on side b: HONESTY, GAMEPREM, STORESPOT, SNOWFLY, ARCHETYPES. Side m then runs on c1d0e0def9b15d6. Both sides will very likely not finish by 15:30. Still waiting for your word on dropping side m or using --jobs=2.
 
 ## Running now
 a0-181b
