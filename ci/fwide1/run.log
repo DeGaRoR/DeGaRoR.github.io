@@ -7,3 +7,7 @@ GATE LAWN: PASS
 GATE FADES: PASS
 GATE COMMITHYGIENE: PASS
 GATE BUILT: PASS
+##### PART 2: node flyDiy/tools/run_gates.js --jobs=1 --only=FRAMECOST (07:27:08)
+##### part 2 exit 1 (07:33:02)
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (18)
