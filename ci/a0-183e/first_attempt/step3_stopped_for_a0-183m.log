@@ -1,0 +1,5 @@
+===== STEP 3 2026-12-15T18:55:47Z: --only=CANDIDATES,PILOTCANFLY,LOAD,FLEX,FRAMES,HUB,NACELLE,LIGHTWING,RODROW,WATERTANK,MISSIONFEAS,BATTPLACE --jobs=2
+[run_gates] 1/14 jobs done · running MISSIONFEAS 30 s, LIGHTWING 9 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 60 s, LIGHTWING 39 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 90 s, LIGHTWING 69 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 120 s, LIGHTWING 99 s

@@ -1,0 +1,179 @@
+===== STEP 3 2026-12-15T19:17:48Z: --only=CANDIDATES,PILOTCANFLY,LOAD,FLEX,FRAMES,HUB,NACELLE,LIGHTWING,RODROW,WATERTANK,MISSIONFEAS,BATTPLACE --jobs=2
+[run_gates] 1/14 jobs done · running MISSIONFEAS 30 s, LIGHTWING 8 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 60 s, LIGHTWING 38 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 90 s, LIGHTWING 68 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 120 s, LIGHTWING 98 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 150 s, LIGHTWING 128 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 180 s, LIGHTWING 158 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 210 s, LIGHTWING 188 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 240 s, LIGHTWING 218 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 270 s, LIGHTWING 248 s
+[run_gates] 1/14 jobs done · running MISSIONFEAS 300 s, LIGHTWING 278 s
+[run_gates] 3/14 jobs done · running MISSIONFEAS 330 s, RODROW 2 s
+[run_gates] 3/14 jobs done · running MISSIONFEAS 360 s, RODROW 32 s
+[run_gates] 3/14 jobs done · running MISSIONFEAS 390 s, RODROW 62 s
+[run_gates] 3/14 jobs done · running MISSIONFEAS 420 s, RODROW 92 s
+[run_gates] 3/14 jobs done · running MISSIONFEAS 450 s, RODROW 122 s
+[run_gates] 3/14 jobs done · running MISSIONFEAS 480 s, RODROW 152 s
+[run_gates] 3/14 jobs done · running MISSIONFEAS 510 s, RODROW 182 s
+[run_gates] 4/14 jobs done · running RODROW 212 s, WATERTANK 3 s
+[run_gates] 4/14 jobs done · running RODROW 242 s, WATERTANK 33 s
+[run_gates] 4/14 jobs done · running RODROW 272 s, WATERTANK 63 s
+[run_gates] 4/14 jobs done · running RODROW 302 s, WATERTANK 93 s
+[run_gates] 4/14 jobs done · running RODROW 332 s, WATERTANK 123 s
+[run_gates] 4/14 jobs done · running RODROW 362 s, WATERTANK 153 s
+[run_gates] 4/14 jobs done · running RODROW 392 s, WATERTANK 183 s
+[run_gates] 5/14 jobs done · running WATERTANK 213 s, CANDIDATES 13 s
+[run_gates] 5/14 jobs done · running WATERTANK 243 s, CANDIDATES 43 s
+[run_gates] 5/14 jobs done · running WATERTANK 273 s, CANDIDATES 73 s
+[run_gates] 5/14 jobs done · running WATERTANK 303 s, CANDIDATES 103 s
+[run_gates] 6/14 jobs done · running CANDIDATES 133 s, FLEX/0 17 s
+[run_gates] 6/14 jobs done · running CANDIDATES 163 s, FLEX/0 47 s
+[run_gates] 6/14 jobs done · running CANDIDATES 193 s, FLEX/0 77 s
+[run_gates] 6/14 jobs done · running CANDIDATES 223 s, FLEX/0 107 s
+[run_gates] 7/14 jobs done · running FLEX/0 137 s, FLEX/1 16 s
+[run_gates] 7/14 jobs done · running FLEX/0 167 s, FLEX/1 46 s
+[run_gates] 7/14 jobs done · running FLEX/0 197 s, FLEX/1 76 s
+[run_gates] 7/14 jobs done · running FLEX/0 227 s, FLEX/1 106 s
+[run_gates] 7/14 jobs done · running FLEX/0 257 s, FLEX/1 136 s
+[run_gates] 7/14 jobs done · running FLEX/0 288 s, FLEX/1 166 s
+[run_gates] 8/14 jobs done · running FLEX/1 196 s, FLEX/2 27 s
+[run_gates] 9/14 jobs done · running FLEX/2 57 s, NACELLE 7 s
+[run_gates] 9/14 jobs done · running FLEX/2 87 s, NACELLE 37 s
+[run_gates] 9/14 jobs done · running FLEX/2 117 s, NACELLE 67 s
+[run_gates] 10/14 jobs done · running FLEX/2 147 s, LOAD 29 s
+[run_gates] 10/14 jobs done · running FLEX/2 177 s, LOAD 59 s
+[run_gates] 10/14 jobs done · running FLEX/2 207 s, LOAD 89 s
+[run_gates] 10/14 jobs done · running FLEX/2 238 s, LOAD 119 s
+[run_gates] 10/14 jobs done · running FLEX/2 268 s, LOAD 149 s
+[run_gates] 10/14 jobs done · running FLEX/2 298 s, LOAD 179 s
+[run_gates] 11/14 jobs done · running LOAD 209 s, PILOTCANFLY 26 s
+[run_gates] 11/14 jobs done · running LOAD 239 s, PILOTCANFLY 56 s
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -
+  (57.6 s)
+GATE PILOTCANFLY: PASS
+=== HUB ===
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+=== NACELLE ===
+  ok   D parasol: the mast drawn (-0.227 to 0.882 m), no cabane strut (null)
+  ok   D without the row: no mast, no cut, the parasol's cabane drawn (8 members)
+GATE NACELLE: PASS
+=== LIGHTWING ===
+F. THE EXPLOIT (negative control)
+  ok   F without its build weight the D-tube wing on the C172 (48.98 kg) holds 11.27 g unbroken, past the 3.8 g limit (it ended SIM DIVERGED): the build weight is what shuts the exploit
+GATE LIGHTWING: PASS
+=== RODROW ===
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+=== WATERTANK ===
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+=== BATTPLACE ===
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the drawn battBox's centre is within 2 cm of the billed one - across the section 0.0 cm, fore/aft 0.0 cm (half its depth 4.0 cm); drawn [2.304, 0.635, 0.150], billed [2.304, 0.635, 0.150]
+  ok    Cub on an aft ring {"st":0.4,"y":0.5,"x":0.4}: the box stays inside its ring's section - y 0.551..0.719 in 0.185..1.085, z 0.061..0.239 in +-0.375
+GATE BATTPLACE: PASS
+=== FRAMES ===
+FAIL   IDENTITY arch:Chinook-alike — pilPaxA.band [0.4567041,-0.348,1.265791,null,null] -> [0.5640344,-0.178,0.98358761,null,null] (mesh 174/170 -> 171/170)
+  ok     IDENTITY 59 corpus items compared
+  ok     LOCALITY page: the base cage is a closed 2-manifold
+  ok     LOCALITY page: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY page: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY page: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY page: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW page: every frame row written at its resolved value = identical rings
+  ok     FOLLOW page: every frame row null, then at its default = identical rings
+  ok     FOLLOW page: 35 height/width rows follow (35)
+  ok     MIGRATION page: the lift drops every retired key
+  ok     MIGRATION page: the lift wrote 13 frame rows for 14 retired values (13 expected)
+  ok     MIGRATION page: a lifted file re-lifted is a fixed point
+  ok     MIGRATION page: lifted rings = the pre-chantier resolver's (12 rings; the run may re-lerp)
+  ok     LOCALITY taper3: the base cage is a closed 2-manifold
+  ok     LOCALITY taper3: 90 row settings each move their own frame only, cage closed
+  ok     LOCALITY taper3: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: pax frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     LOCALITY taper3: boom frame fore/aft clamped on displacement (0.350 m for a 2 m row), cage closed
+  ok     FOLLOW taper3: every frame row written at its resolved value = identical rings
+  ok     FOLLOW taper3: every frame row null, then at its default = identical rings
+  ok     FOLLOW taper3: 35 height/width rows follow (35)
+  ok     MIGRATION taper3: the lift drops every retired key
+  ok     MIGRATION taper3: the lift wrote 16 frame rows for 14 retired values (16 expected)
+  ok     MIGRATION taper3: a lifted file re-lifted is a fixed point
+  ok     MIGRATION taper3: lifted rings = the pre-chantier resolver's (18 rings; the run may re-lerp)
+  ok     LOCALITY box: the base cage is a closed 2-manifold
+  ok     LOCALITY box: 104 row settings each move their own frame only, cage closed
+  ok     LOCALITY box: cab frame fore/aft clamped on displacement (0.210 m for a 2 m row), cage closed
+  ok     LOCALITY box: pax frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     LOCALITY box: boom frame fore/aft clamped on displacement (0.455 m for a 2 m row), cage closed
+  ok     FOLLOW box: every frame row written at its resolved value = identical rings
+  ok     FOLLOW box: every frame row null, then at its default = identical rings
+  ok     FOLLOW box: 35 height/width rows follow (35)
+  ok     PROFILE page: straight ignores the curve rows (identity)
+  ok     PROFILE page {"frPaxEase":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBias":-1}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeW":-0.2}: bends 4 run rings only, cage closed
+  ok     PROFILE page {"frPaxBulgeH":-0.2,"frPaxLoops":2}: bends 4 run rings only, cage closed
+  ok     PROFILE page: one bay — inert without loops, a former loop with them
+GATE FRAMES: FAIL (1)
+(exit code 1)
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (913.6 m)
+  (537 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest no export all button: red (ok)
+GATE CANDIDATES: PASS
+=== FLEX ===
+--- shard 0/3 (290.2 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (219.1 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (302.0 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[run_gates] 13/14 jobs done · running LOAD 269 s
+[run_gates] 13/14 jobs done · running LOAD 299 s
+[run_gates] 13/14 jobs done · running LOAD 329 s
+[run_gates] 13/14 jobs done · running LOAD 359 s
+[run_gates] 13/14 jobs done · running LOAD 389 s
+[run_gates] 13/14 jobs done · running LOAD 419 s
+[run_gates] 13/14 jobs done · running LOAD 449 s
+[run_gates] 13/14 jobs done · running LOAD 479 s
+[run_gates] 13/14 jobs done · running LOAD 509 s
+=== LOAD ===
+  ok    deflection scales with load (linear, +/-15%)
+  ok    every case was measured
+GATE LOAD: PASS
+
+──────── summary ────────
+PILOTCANFLY PASS    64.5 s
+HUB       PASS    23.8 s
+NACELLE   PASS    68.3 s
+LIGHTWING PASS   282.5 s
+RODROW    PASS   409.6 s
+WATERTANK PASS   316.1 s
+BATTPLACE PASS    22.1 s
+FRAMES    FAIL     8.2 s
+MISSIONFEAS FAIL   537.4 s
+CANDIDATES PASS   237.0 s
+FLEX      PASS   302.0 s  [3 shards]
+LOAD      PASS   518.1 s
+total           2789.6 s
+wall            1780.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1
