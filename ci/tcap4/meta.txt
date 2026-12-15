@@ -8,3 +8,5 @@ cmd: node flyDiy/tools/build.js
 build exit: 0
 cmd: bash /tmp/claude-0/s/289104190658/scratchpad/tcap4.sh
 out: claude/ci-results-tcap4 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 0
+end: 2026-12-15T23:54:40Z
