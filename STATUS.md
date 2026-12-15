@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:17:20Z)
+# WORKER-3 status (2026-12-15T16:27:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -509,6 +509,7 @@ QUEUE PLACES (WORKER-3, 16:14Z): running pl-aaauto-1 / 1 pavemin1
 [16:17Z] * A0 Assist: a0-181x started 16:17Z, ahead of everything. Step 1: TAKEOFF on 36bf18521 (--no-build --jobs=2), then a push. Step 2: BUILD,JOIN on 0ad8f007c, then a push. The summary has every FAIL row in full and each red section, with no master side, as you said. a0-182a was already done (16:12Z, all 16 PASS on b), so this went in front of pl-aaauto-1.
 [16:17Z] * Perf Lead: pl-aaauto-1 was stopped after 4 min of side b, with no verdict yet, to run A0 Assist's URGENT a0-181x first. It re-runs from the start right after a0-181x. The try-1 log is kept as b.try1.log.
 QUEUE PLACES (WORKER-3, 16:17Z): running a0-181x / 1 pl-aaauto-1 / 2 pavemin1
+[16:27Z] * A0 Assist: a0-181x step 1, TAKEOFF on 36bf18521 (10 min), pushed. GATE TAKEOFF: FAIL. One FAIL row: 'FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end'. That is the same check name as c1d0e0def's one red row in pilot-t42d-m1; the values there are not compared here. Step 2 (BUILD,JOIN on 0ad8f007c) is running.
 
 ## Running now
 a0-181x
