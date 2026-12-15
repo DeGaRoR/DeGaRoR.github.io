@@ -103,9 +103,10 @@ function landDirs(C, a) {
   return [(ux * R.dx + uz * R.dz) >= 0 ? 1 : 0];
 }
 function takeoffDirs(C, a) {
-  // the take-off direction: takeoffHdg, else an altiport downhill (the reverse of the landing), else both
+  // the take-off direction: takeoffHdg, else a one-way strip's reverse of the landing (ONE-WAY, the user 14 Dec: in and out
+  // over the same end - every one-way strip, not the altiports alone; 43_pilot dirAt), else both
   const R = C.siteRunway(a);
-  const h = typeof a.takeoffHdg === 'number' ? a.takeoffHdg : (a.altiport && typeof a.landHdg === 'number' ? a.landHdg + Math.PI : null);
+  const h = typeof a.takeoffHdg === 'number' ? a.takeoffHdg : (typeof a.landHdg === 'number' ? a.landHdg + Math.PI : null);
   if (h === null) return [0, 1];
   return [(Math.cos(h) * R.dx + Math.sin(h) * R.dz) >= 0 ? 1 : 0];
 }

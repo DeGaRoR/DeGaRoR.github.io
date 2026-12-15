@@ -29,6 +29,12 @@
 //    a stated margin through the whole departure, and it lifts off (PIVOT-LOAD; --only=pc6F flies F alone).
 // G. NEVER LOCKED FROM A STANDSTILL: the Cub from the user's two stuck poses (w3 top, w6 far end) - never over 2 s stood on a brake with
 //    the power on, and it lifts off (MOMENTUM, the user's 1660 log; --only=cubG flies G alone).
+// H. A ONE-WAY STRIP IS LEFT OVER THE END IT IS LANDED OVER: the Cub stopped where a landing ends (a third of the strip past the middle,
+//    facing the landing way) on Glider Field (w23, approach over end 0; and the STOL Cessna, the user's case) and on 02R/20L (xw_rough,
+//    over end 1), calm (the STOL Cessna and the PC-6 in 8 kt from ahead of the landing, the user's day - the PC-6 climbs well enough to
+//    pass the landing way's climb-out cone, the user's STOL card's case: the old reading sent it back down the strip): it lifts off the other way (read at the lift-off), the roll begun in the half it stopped in - it may roll on to
+//    its end and turn there, never taxi back down the strip (half the strip at most; the 3080 log: 260 m down Glider Field) (ONE-WAY,
+//    the user 14 Dec; --only=cubH).
 // THE BEAVER is the one the new-aeroplane screen's tile makes (its choices > generate > the stance fit > the load door), built in a process
 // of its own: the screen's library loads its own garage panel.
 'use strict';
@@ -289,6 +295,39 @@ if ((!ONLY.length || ONLY.includes('cub') || ONLY.includes('cubG')) && SH.take()
     const r = caseG(x, z, hdg, f0, t0);
     check(r.ph === 'LIFTOFF' && r.hold <= G_HOLD && !r.bad, 'G the Cub from ' + nm + ', calm: never over ' + G_HOLD + ' s stood on a brake with the power on, lift-off within 240 s',
       r.ph + ' at ' + r.t.toFixed(0) + ' s, the longest braked stand ' + r.hold.toFixed(1) + ' s' + (r.bad ? ', ' + r.bad : ''));
+  }
+}
+// H (ONE-WAY, THE USER 14 Dec: "we approach over end 0, but naturally we take off the other way, so the side for in and out is the same"
+//    - "Should also work for end 1 of course"; the 3080 log: the STOL Cessna landed Glider Field uphill, taxied the whole strip back
+//    down and took off uphill). Master: the take-off the landing's way, 250-330 m taxied back first
+function caseH(id, file, kts) {
+  const W3 = IN.islandWorld('jolene', { premises: fs.existsSync(fx) ? fs.readFileSync(fx, 'utf8') : null });
+  const d0 = C.buildGen(J.loadBuild(file).spec), def = Object.assign({}, d0, { params: Object.assign({}, d0.params, { damage: true }) });
+  const a = W3.aerodromes.find(q => q.id === id), b = W3.aerodromes.find(q => q.id === 'HOME'), L = +a.landHdg, u = [Math.cos(L), Math.sin(L)];
+  // (kts: the wind FROM ahead of the landing - the user's 3080 day at Glider Field, ~4-5 m/s from ~185 deg on a landing at 186: the
+  //  landing's way into wind, the old reading taxied 260 m back down for it; the way out over the end it came in over is downwind)
+  W3.setDay({ wind: { kts: kts || 0, dirDeg: kts ? ((Math.atan2(u[0], -u[1]) * 180 / Math.PI) + 360) % 360 : 0, gust: 0, refH: 10, breeze: 0 } });
+  const sim = C.makeSim(def, W3); sim.reset(0); if (sim.stance) sim.stance();
+  C.placeAtLineup(sim, a, { x: a.x + u[0] * a.len / 3, z: a.z + u[1] * a.len / 3, hdg: L }, W3, def.refs);
+  if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
+  for (let i = 0; i < 120; i++) { sim.ctl.brake = 1; sim.step(1 / 60); }
+  const ap = C.makePilot(sim, def, W3, { style: 'normal', profile: 'expert' }); ap.setRoute(a, b); ap.departFrom(a, b);
+  let t = 0, taxi = 0, dot = null, sRoll = null;
+  for (; t < 240 * 60; t++) {
+    ap.update(1 / 60); sim.step(1 / 60); const v = sim.cgVel();
+    if (ap.phase === 'TAXI' || ap.phase === 'LINEUP') taxi += Math.hypot(v[0], v[2]) / 60;
+    // (the way flown read at the lift-off - the roll's first step starts from a stop; where the roll began: along u from the middle)
+    if (ap.phase === 'ROLL' && sRoll === null) { const c = sim.cgPos(); sRoll = (c[0] - a.x) * u[0] + (c[2] - a.z) * u[1]; }
+    if (ap.phase === 'LIFTOFF') { const n = v[0] * u[0] + v[2] * u[1], m = Math.hypot(v[0], v[2]) || 1; dot = n / m; }
+    if (crashed(sim) || ap.phase === 'LIFTOFF' || ap.phase === 'ABORT' || ap.phase === 'STOPPED') break;
+  }
+  return { t: t / 60, ph: ap.phase, taxi, dot, sRoll, len: a.len, bad: dmg(sim) };
+}
+if ((!ONLY.length || ONLY.includes('cub') || ONLY.includes('cubH')) && SH.take()) {
+  for (const [pl, file, id, nm, kts] of [['the Cub', 'builds/cub_2026-09-20_corrected.json', 'w23', 'Glider Field (over end 0)'], ['the STOL Cessna', 'builds/cessna_stol_2026-12-07.json', 'w23', 'Glider Field (over end 0), 8 kt down the landing way', 8], ['the PC-6', 'builds/candidates/pc6_drafting_2026-11-11.json', 'w23', 'Glider Field (over end 0), 8 kt down the landing way', 8], ['the Cub', 'builds/cub_2026-09-20_corrected.json', 'xw_rough', '02R/20L (over end 1)']]) {
+    const r = caseH(id, file, kts);
+    check(r.ph === 'LIFTOFF' && r.dot !== null && r.dot < -0.9 && r.sRoll > 0 && r.taxi <= r.len / 2 && !r.bad, 'H ' + pl + ' stopped where a landing on ' + nm + ' ends: the take-off the other way, out over the end it came in over, the roll begun in the half it stopped in (never taxied back down: half the strip at most)',
+      r.ph + ' at ' + r.t.toFixed(0) + ' s, the roll ' + (r.dot === null ? 'never' : (r.dot < 0 ? 'against' : 'along') + ' the landing way (' + r.dot.toFixed(2) + ')') + ', begun ' + (r.sRoll === null ? '-' : r.sRoll.toFixed(0)) + ' m from the middle, ' + r.taxi.toFixed(0) + ' m rolled before it (half the strip ' + (r.len / 2).toFixed(0) + ')' + (r.bad ? ', ' + r.bad : ''));
   }
 }
 console.log('GATE TDLINE: ' + (nFail ? 'FAIL (' + nFail + ')' : 'PASS'));

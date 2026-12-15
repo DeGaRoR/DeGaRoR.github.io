@@ -306,7 +306,7 @@ if (!STRIPS) {
       // G1970: the landing judged on the strip it was made on (_tour_lib: flightWhere under the wheels at the touchdown)
       check(L2.landedOn === (L2.declined || L2.heldOff || L2.to), id + ': landed on its To' + (L2.declined || L2.heldOff ? ' (not landed there: on the strip diverted to, ' + (L2.declined || L2.heldOff) + ')' : '') + ' (the landing judged on ' + L2.landedOn + ')');
       const a = TW.W.aerodromes.find(q => q.id === L2.from);
-      const oneWay = typeof a.takeoffHdg === 'number' || a.altiport;
+      const oneWay = typeof a.takeoffHdg === 'number' || typeof a.landHdg === 'number';   // (ONE-WAY, the user 14 Dec: every one-way strip is left over the end it is landed over)
       if (oneWay && L2.from !== order[0]) {
         check(L2.dep.uturn, id + ': turned round on the ground before the roll (a one-way strip)', L2.dep.turned + ' deg');
         // the strip's own hold: the pad's r + 9 m, or an authored pattern's (Jumbo Mine's 55 m, G522) - the roll began

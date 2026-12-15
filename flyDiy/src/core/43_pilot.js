@@ -1400,7 +1400,14 @@ function makePilot(sim, def, world, opts) {
       // G398.3: a ONE-WAY strip (a premises runway with `approach`) names its landing direction
       if (typeof a.landHdg === 'number') pref = [CORE_MATH.cos(a.landHdg), CORE_MATH.sin(a.landHdg)];
       // GTRAM: an ALTIPORT is landed uphill and LEFT DOWNHILL - its one way reverses for the take-off
-      if (typeof a.landHdg === 'number' && a.altiport && mode === 'takeoff') pref = [-pref[0], -pref[1]];
+      // ONE-WAY (THE USER, 14 Dec: "When we say only over end 0, it means we approach over end 0, but naturally we take off the other
+      // way, so the side for in and out is the same" - "Should also work for end 1 of course"): EVERY ONE-WAY STRIP, not the altiports
+      // alone. The 3080 log: the STOL Cessna landed Glider Field (w23) uphill, taxied 260 m back down and took off uphill - the
+      // landing's way, the one-way's -500 on the way out over end 0. Only an aeroplane that climbs well enough to pass the landing
+      // way's climb-out cone was sent back (the stock Cub and STOL Cessna fail it and were turned round anyway; the PC-6, like the
+      // user's card, passes it: 'uphill 2.1%, climb-out 17.5%' - GATE TDLINE H). (PILOT-UNIFY's Jodel at Jumbo Mine, sent 'at the mountain' by
+      // that -500, was the same reading.) A strip that names its way out (takeoffHdg, below) still wins
+      if (typeof a.landHdg === 'number' && mode === 'takeoff') pref = [-pref[0], -pref[1]];
       // G527.3: a strip that names its way out (runway `departure`) is left that way in calm air
       const tko = mode === 'takeoff' && typeof a.takeoffHdg === 'number';
       if (tko) pref = [CORE_MATH.cos(a.takeoffHdg), CORE_MATH.sin(a.takeoffHdg)];
@@ -1436,7 +1443,7 @@ function makePilot(sim, def, world, opts) {
       if (tqBonus(a, [axx, axz], w, mode)) { const sg = hw(1) >= hw(-1) ? 1 : -1; dx = axx * sg; dz = axz * sg; }
     }
     else if (mode === 'takeoff' && typeof a.takeoffHdg === 'number') { dx = CORE_MATH.cos(a.takeoffHdg); dz = CORE_MATH.sin(a.takeoffHdg); }   // G527.3: the named way out, in calm air
-    else if (typeof a.landHdg === 'number') { dx = CORE_MATH.cos(a.landHdg); dz = CORE_MATH.sin(a.landHdg); }
+    else if (typeof a.landHdg === 'number') { const k = mode === 'takeoff' ? -1 : 1; dx = k * CORE_MATH.cos(a.landHdg); dz = k * CORE_MATH.sin(a.landHdg); }   // (ONE-WAY: out over the end it came in over)
     const sg = (dx * axx + dz * axz) >= 0 ? 1 : -1;
     return [axx * sg, axz * sg];
   };
