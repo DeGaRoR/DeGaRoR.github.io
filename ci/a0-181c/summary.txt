@@ -77,4 +77,9 @@ step 3, side b OPENORDER: ===== EXIT 1
     8 Chinook after Jodel D112: 37 s, 1 errors, 10 layers drawn
     13 STOL Cub after Twin busher floats 4b: 39 s, 1 errors, 11 layers drawn
     21 pusherLight after mosquito: 36 s, 1 errors, 11 layers drawn
-step 4, side m ARCHETYPES: not run yet
+step 4, side m ARCHETYPES: [run_gates] 3/4 jobs done · running ARCHETYPES/3 1658 s
+
+== step 4 STOPPED (A0 Assist, 16:48Z: ARCHETYPES came from another worker; hotfix 181 is on master; a0-181c closed) ==
+step 4, side m ARCHETYPES (c1d0e0def, --jobs=2, 4 shards): NO VERDICT (stopped).
+  At the stop, 3 of 4 shards had ended (shards 0, 1 by ~840-1250 s; shard 2 ended at ~1800 s, the per-gate limit, so it may have been cut), shard 3 was at 1658 s.
+  run_gates prints shard results only in its final summary, so m_archetypes.log holds progress lines only: no GATE line, no FAIL rows.

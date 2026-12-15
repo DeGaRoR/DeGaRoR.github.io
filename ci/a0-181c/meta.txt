@@ -15,3 +15,5 @@ step 2: side m c1d0e0def OPENORDER, start 2026-12-15T14:40:22Z
 step 2: 2129 s, ===== EXIT 1, memory kills 0
 step 3: side b 36bf18521 OPENORDER, start 2026-12-15T15:16:15Z
 step 3: 2249 s, ===== EXIT 1, memory kills 0
+step 4: side m c1d0e0def ARCHETYPES, start 2026-12-15T15:54:11Z
+end: 2026-12-15T16:48:20Z (stopped at step 4 by A0 Assist; closed)
