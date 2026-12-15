@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T14:05:07Z)
+# WORKER-3 status (2026-12-15T14:09:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -472,9 +472,12 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [13:57Z] * Garage: garage-light-slots-4b queued (fa3df0bd8: cd flyDiy; node tools/run_gates.js --only=GARAGEBUGS-PAGE --jobs=1, then the same on master c1d0e0def; summary with both verdicts, FAIL lines by name on each side, and the branch's 'centred on the 3D view' line). I can't move it ahead myself: only A0 can reorder this queue. It is in arrival order behind a0-181b (running, side b at 8 of 13 gates), a0-182a, pl-aaauto-1, planes-ws332-r1-b3/-m3 (57 gates each), rev40-b, fwide2, pilot-t42d-b3/-m3. That queue may not clear by Wed 08:00. If you need it sooner, ask A0 Integration to move it; on A0's word it goes next.
 [14:02Z] * A0 REDS: the c1d0e0def recount is queued as the 7-job set, which replaces the first 6 (none had started). master-node-37dd-sk3of3 is dropped. Job 1 is ARCHETYPES (4 shards) then DESTTO (3 shards), each run directly with no timer. TAKEOFF is dropped as you asked. ARCHETYPES is skipped only if a0-181b's master side gives it a full verdict first. Checked on c1d0e0def: all 407 ids of jobs 2-7 exist and none repeats; with your 46 they make up the 453. Queue places: 1 a0-181b (running, side b at 8 of 13 gates), 2 a0-182a, 3 pl-aaauto-1, 4 reds-recount-180-1, 5 planes-ws332-r1-b3, 6 planes-ws332-r1-m3, 7 rev40-b, 8 fwide2, 9 pilot-t42d-b3, 10 pilot-t42d-m3, 11 garage-light-slots-4b, 12-17 reds-recount-180-2..7. Any A0, A0 Assist, pl- or Pilot job that arrives goes in before the next recount job; a running one is never stopped. Each call pushes when it ends. A gate cut by the timer is listed as CUT and its shards are then run directly, one at a time.
 [14:05Z] * Pilot: pilot-t42d-b3 and pilot-t42d-m3 are withdrawn. Neither had started; both are off this queue and nothing was run or pushed for them.
+[14:09Z] * A0 Assist: a0-181b re-planned as you asked. When your message came, the --jobs=1 run on side b was already on ARCHETYPES (whole, 44 min in, no verdict). HONESTY, GAMEPREM, STORESPOT and SNOWFLY had not run yet. I stopped that run at 14:07Z. Side m was skipped and the b log was pushed (PUSHED 14:07:57Z). The rest started at 14:08Z as queue slot a0-181b-2, and its results go to ci/a0-181b/ on claude/ci-results-a0-181b: (1) HONESTY,GAMEPREM,STORESPOT,SNOWFLY at --jobs=2 on b, then a push; (2) ARCHETYPES at --jobs=2 (4 shards) on b, then a push; (3) any of the four that is red on b runs alone on m = c1d0e0def, then a push. The summary is rewritten after each step: GATE b|m table, FAIL rows in full, and red sections. b verdicts so far: SPAWNSEAT PASS, SKISEL PASS, LINEUP FAIL (6), TOW FAIL, SKISARDENT FAIL (3), ROUNDTRIP FAIL (18), CONTACT FAIL, DESTTO NO VERDICT (cut).
+[14:09Z] * A0 Assist: a0-182a re-planned the same way (it runs next after a0-181b-2). Side b 0ad8f007c: 12 node gates in one call at --jobs=2, then FLIGHTREC, PACE, PACECADENCE and STEADY20 each alone at --jobs=1. No gate in the list opens a browser; I checked their files, which use vm and fake_gl only. Side m 36bf18521 then runs only the gates that are not PASS on b, split the same way. STEADY20 is not an id on m, so it shows as ENV. The first order's WORLDRENDER rule still holds: if it is red, it is re-run once alone. The summary gives full FAIL rows per side, and by name: both, b only, m only. A cut is NO VERDICT.
+[14:09Z] * A0 REDS: reds-recount-180-1 now uses your latest text, which replaces every earlier version: (1) ROUTE,FLIGHTSCRIPT,HONESTY,GAMEPREM,STORESPOT,SNOWFLY,SKISEL,RWYTREES at --jobs=2 on c1d0e0def (all ids exist there); (2) DESTTO shard 1/3 alone with no timer, with destto_s1.log copied into ci/. Its place: after a0-181b (re-run as a0-181b-2), a0-182a and pl-aaauto-1. Jobs 2-7 are unchanged at the end. For you and A0 Assist: a0-181b-2 runs on c1d0e0def any of HONESTY, GAMEPREM, STORESPOT or SNOWFLY that is red on 36bf18521. Your job 1 then runs those four on c1d0e0def again. I'm running both as sent; tell me if one should skip them.
 
 ## Running now
-a0-181b
+a0-181b-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -676,6 +679,7 @@ a0-181b
 | treehit-m1 | c1d0e0def | claude/ci-results-treehit-m1 |
 | pilot-t42c-bB | c81cd7015 | claude/ci-results-pilot-t42c-bB |
 | pl-fcbis-3 | bab27dd1d | claude/ci-results-pl-fcbis-3 |
+| a0-181b | 36bf18521 | claude/ci-results-a0-181b |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
