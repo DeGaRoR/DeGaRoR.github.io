@@ -1,3 +1,5 @@
 ADD 1 side m c1d0e0def start 16:17:05: node --max-old-space-size=4096 tools/_destto_check.js --only store:cub
 STOPPED side m DESTTO 1/3 (whole shard) 16:18:31: A0 Assist asked for --only store:cub instead
 ADD 1 side m DESTTO --only store:cub: exit 1, 225 s | GATE DESTTO: FAIL
+ADD 2 side b 752f00e20 start 16:20:53: node tools/run_gates.js --no-build --only=JOIN,BUILD --jobs=1
+ADD 2 side b JOIN,BUILD: exit 0, 371 s | GATE BUILD: PASS;GATE JOIN: PASS;BUILD     PASS     2.0 s;JOIN      PASS   368.9 s;

@@ -1,0 +1,15 @@
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== JOIN ===
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+
+──────── summary ────────
+BUILD     PASS     2.0 s
+JOIN      PASS   368.9 s
+total            370.9 s
+
+BATTERY: PASS
