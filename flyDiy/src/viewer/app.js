@@ -15578,7 +15578,7 @@
       ' — measured on this build, not estimated.';
   }
 
-  let gInd = null, gLabels = [], gLabelsOld = [], gIndMeshMat = null;
+  let gInd = null, gLabels = [], gLabelMats = [], gIndMeshMat = null;
   // P1 CG-COLOURS: THE TOOLTIP - the band in words and what to move, over either label: the pointer's hover (mouse,
   // the existing hover throttle) or a TAP (no hover-only: the phone has none); a tap anywhere else closes it
   let gTipBand = null, gTipEl = null;
@@ -15618,6 +15618,17 @@
   // `sub` (2026-09-11): a second, smaller line under the word — the number
   // the post stands for (CG in % MAC, the static margin), so the reading is
   // on the line the user reads and not only on the plaque.
+  // THE LABELS' MATERIALS ARE KEPT (REDS 15 Dec, GATE ROUNDTRIP: the sprite's program linked again at draw time on every way
+  // back to the garage). three lets a program go with its last material; G1027 held the last generation one build longer, but
+  // a roll-out builds none, so the way back disposed the held ones first and drew the new ones with nothing holding the
+  // program. A label taken down gives its material back (its picture's texture is freed) and the next label wears it
+  function labelDown(l) { gGrp.remove(l); const m = l.material; if (!m) return; if (m.map) m.map.dispose(); gLabelMats.push(m); }
+  function labelMat(tex) {
+    const m = gLabelMats.pop();
+    if (m) { m.map = tex; m.opacity = 1; return m; }
+    return new THREE.SpriteMaterial({ userData: { progOwner: 'ui / garage labels / sprite' },
+      map: tex, transparent: true, depthTest: false, sizeAttenuation: false });
+  }
   function makeLabel(text, rgb, sub) {
     const c = document.createElement('canvas');
     c.width = 512; c.height = 64;
@@ -15636,8 +15647,7 @@
     }
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ userData: { progOwner: 'ui / garage labels / sprite' },
-      map: tex, transparent: true, depthTest: false, sizeAttenuation: false }));
+    const sp = new THREE.Sprite(labelMat(tex));
     sp.scale.set(0.220, 0.028, 1);
     sp.renderOrder = 999;
     return sp;
@@ -15756,7 +15766,7 @@
   function aidsClear() {
     if (!gAid) return;
     for (const o of gAid) { gGrp.remove(o); if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }
-    for (const l of gAidLabels) { gGrp.remove(l); if (l.material) { if (l.material.map) l.material.map.dispose(); l.material.dispose(); } }
+    for (const l of gAidLabels) labelDown(l);
     gAid = []; gAidLabels = [];
   }
   // the design frame (def.nodes: x aft, y up, z left) onto the posed lattice (sim.p), by the mains - the landmark the
@@ -16029,12 +16039,9 @@
     }
     indStale = false;
     if (gInd) { gGrp.remove(gInd); gInd.geometry.dispose(); gInd = null; }
-    // G1027: THE LABELS' OLD MATERIALS GO ONE BUILD LATE. Disposed at once, the last label sprite released the sprite
-    // program and the new labels linked it again on the next frame - a synchronous link on every refresh (a slider's
-    // balance answer; seen as 2 links in the first roll-out's shot). The previous generation holds it until the next.
-    for (const m of gLabelsOld) { if (m.map) m.map.dispose(); m.dispose(); }
-    gLabelsOld = [];
-    for (const l of gLabels) { gGrp.remove(l); gLabelsOld.push(l.material); }
+    // G1027: A REFRESH LINKS NOTHING (a slider's balance answer; 2 links in the first roll-out's shot): labelDown keeps the
+    // materials, and the program with them
+    for (const l of gLabels) labelDown(l);
     gLabels = [];
     if (!inGarage || curKey !== 'gen') return;
     const P = def.parts;
