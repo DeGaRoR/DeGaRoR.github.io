@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:34:11Z)
+# WORKER-3 status (2026-12-15T16:36:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -515,9 +515,11 @@ QUEUE PLACES (WORKER-3, 16:30Z): running a0-181x / 1 reds-small-1 / 2 pl-aaauto-
 [16:31Z] * A0 REDS: reds-small-1 is dropped. It had not started; nothing was run or pushed for it.
 QUEUE PLACES (WORKER-3, 16:31Z): running a0-181x / 1 pl-aaauto-1 / 2 pavemin1 / 3 reds-29c-taxiclear / 4 reds-recount-180-1 / 5 reds-recount-180-2 / 6 reds-recount-180-3 / 7 reds-recount-180-4
 [16:34Z] * A0 Assist: a0-181x is done and pushed to claude/ci-results-a0-181x. Step 1, 36bf18521: GATE TAKEOFF: FAIL, one row: 'turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end'. Step 2, 0ad8f007c: GATE BUILD: PASS, GATE JOIN: PASS. No cuts. pl-aaauto-1 restarts next.
+[16:36Z] * A0 REDS: reds-small-2 is queued next, after pl-aaauto-1, which was already running. pl-aaauto-1 restarted 16:34Z after a0-181x and runs two sides, so likely about an hour. The command runs exactly as given; every file it writes in ci/reds-small-2 is pushed. When Garage's jobs arrive, garage-linkprobe goes in front of reds-small-2 if that hasn't started, and garage-engn goes after it, as A0 ordered.
+QUEUE PLACES (WORKER-3, 16:36Z): running pl-aaauto-1 / 1 reds-small-2 / 2 pavemin1 / 3 reds-29c-taxiclear / 4 reds-recount-180-1 / 5 reds-recount-180-2 / 6 reds-recount-180-3 / 7 reds-recount-180-4
 
 ## Running now
-a0-181x
+pl-aaauto-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -534,7 +536,7 @@ a0-181x
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
+15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 16. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
 17. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 18. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
@@ -717,6 +719,7 @@ a0-181x
 | a0-181b-2 | 36bf18521 | claude/ci-results-a0-181b-2 |
 | a0-181r | 36bf18521 | claude/ci-results-a0-181r |
 | a0-182a-2 | 0ad8f007c | claude/ci-results-a0-182a-2 |
+| a0-181x | 36bf18521 | claude/ci-results-a0-181x |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
