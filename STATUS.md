@@ -1,6 +1,6 @@
-2026-12-15T19:15:25Z
-RUNNING: engunits-e0-2 since 2026-12-15T18:53:44Z (step 1 pushed; step 2 run.sh since 19:11:31Z) + light: pilot-t42f-td shard 1 (shard 0 PASS, pushed)
-QUEUE PLACES: 1 engunits-e0-2 (running) / 2 gaugecull-b6 / 3 cabinfar-5 / 4 gaugecull-b5 batch 2 / 5 gaugecull-m5 / 6 draw-who-1 re-run (e07f03282) / 7 progsort-p1 (f51c8d720) / 8 deform-ws189-card / 9 deform-ws189-master / 10 engunits-ab-1 part 1 / 11 floatkit-2 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running; paused beside page gates)
+2026-12-15T19:18:35Z
+RUNNING: engunits-e0-2 since 2026-12-15T18:53:44Z (steps 1+2 pushed; step 3 branch since 19:16:44Z) | light pilot-t42f-td shard 1 PAUSED (SIGSTOP since 19:16:45Z, page gates)
+QUEUE PLACES: 1 engunits-e0-2 (running) / 2 gaugecull-b6 (GAUGECULL, then DMGGLASS) / 3 cabinfar-5 / 4 gaugecull-b5 batch 2 / 5 gaugecull-m5 (+ DMGGLASS) / 6 draw-who-1 re-run (e07f03282) / 7 progsort-p1 (f51c8d720) / 8 deform-ws189-card / 9 deform-ws189-master / 10 engunits-ab-1 part 1 / 11 floatkit-2 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (paused while 1-5 run: all load the game page)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
