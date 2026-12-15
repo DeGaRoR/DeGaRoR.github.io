@@ -1,5 +1,5 @@
-##### side b, node gates (0ad8f007c), alone: cd flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER,TREE,HWCOV,COVER,LAWN,STAND,COVERBLOCKS,GREENGRASS,COVERGROW,GFX,BUILT,COMMITHYGIENE --jobs=2 (15:54:55)
-[box] alone from 15:55:15
+##### side b, node gates (0ad8f007c), alone: cd flyDiy && node tools/run_gates.js --no-build --only=WORLDRENDER,TREE,HWCOV,COVER,LAWN,STAND,COVERBLOCKS,GREENGRASS,COVERGROW,GFX,BUILT,COMMITHYGIENE --jobs=2 (16:04:14)
+[box] alone from 16:04:34
 === TREE ===
 tree at 25 m: travelled=25.4 m  V=2.1  strain=13%  NaN=false
 GATE TREE: PASS
@@ -8,32 +8,32 @@ GATE TREE: PASS
   ok   3d analyze_log.js infers the reveal of a log that never marked one
 GATE HWCOV: PASS
 === WORLDRENDER ===
-S4 60 m/s for 4 km: nearest unready chunk 3354 m (dense band 2500 m), near parts' worst wait 10 frames / 70 ms, parts 60, urgent false
+S4 60 m/s for 4 km: nearest unready chunk 3354 m (dense band 2500 m), near parts' worst wait 11 frames / 57 ms, parts 60, urgent false
 
 GATE WORLDRENDER: PASS
 === GFX ===
   ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
   ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
 GATE GFX: PASS
-[run_gates] 4/12 jobs done · running COVER 23 s, COVERGROW 20 s
+[run_gates] 4/12 jobs done · running COVER 24 s, COVERGROW 21 s
 === COVER ===
   ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
   ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
 GATE COVER: PASS
-[run_gates] 5/12 jobs done · running COVERGROW 51 s, COVERBLOCKS 14 s
+[run_gates] 5/12 jobs done · running COVERGROW 51 s, COVERBLOCKS 17 s
 === COVERGROW ===
   ok   25 m/s, late: no plant of the grass appears whole  (0 popped, the most in a frame 0)
-  ok   ...and a rebuilt block starts no grow again (grass)  (1 shrank)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
 GATE COVERGROW: PASS
-[run_gates] 6/12 jobs done · running COVERBLOCKS 44 s, GREENGRASS 14 s
-[run_gates] 7/12 jobs done · running COVERBLOCKS 74 s, LAWN 5 s
-[run_gates] 11/12 jobs done · running COVERBLOCKS 104 s
-[run_gates] 11/12 jobs done · running COVERBLOCKS 134 s
-[run_gates] 11/12 jobs done · running COVERBLOCKS 164 s
-[run_gates] 11/12 jobs done · running COVERBLOCKS 194 s
-[run_gates] 11/12 jobs done · running COVERBLOCKS 224 s
-[run_gates] 11/12 jobs done · running COVERBLOCKS 254 s
-[run_gates] 11/12 jobs done · running COVERBLOCKS 284 s
+[run_gates] 6/12 jobs done · running COVERBLOCKS 47 s, GREENGRASS 15 s
+[run_gates] 7/12 jobs done · running COVERBLOCKS 77 s, LAWN 5 s
+[run_gates] 11/12 jobs done · running COVERBLOCKS 107 s
+[run_gates] 11/12 jobs done · running COVERBLOCKS 137 s
+[run_gates] 11/12 jobs done · running COVERBLOCKS 167 s
+[run_gates] 11/12 jobs done · running COVERBLOCKS 197 s
+[run_gates] 11/12 jobs done · running COVERBLOCKS 227 s
+[run_gates] 11/12 jobs done · running COVERBLOCKS 257 s
+[run_gates] 11/12 jobs done · running COVERBLOCKS 287 s
 === COVERBLOCKS ===
   ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (44367 drawn, 0 without, 108 cells planted meanwhile)
   ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (433 of 44367)
@@ -60,21 +60,21 @@ GATE COMMITHYGIENE: PASS
 GATE BUILT: PASS
 
 ──────── summary ────────
-TREE      PASS     6.1 s
+TREE      PASS     5.6 s
 HWCOV     PASS     0.1 s
-WORLDRENDER PASS     9.4 s
-GFX       PASS     0.7 s
-COVER     PASS    39.4 s
-COVERGROW PASS    67.0 s
-COVERBLOCKS PASS   307.6 s
-GREENGRASS PASS    39.0 s
-LAWN      PASS    25.1 s
+WORLDRENDER PASS     8.6 s
+GFX       PASS     0.6 s
+COVER     PASS    37.2 s
+COVERGROW PASS    66.1 s
+COVERBLOCKS PASS   314.3 s
+GREENGRASS PASS    40.5 s
+LAWN      PASS    24.9 s
 STAND     PASS     0.1 s
-COMMITHYGIENE PASS     1.5 s
-BUILT     PASS     3.5 s
-total            499.5 s
-wall             353.7 s  (jobs 2)
+COMMITHYGIENE PASS     1.4 s
+BUILT     PASS     2.7 s
+total            502.1 s
+wall             357.7 s  (jobs 2)
 
 BATTERY: PASS
-[box] alone end 16:01:09
-##### side b, node gates exit 0 (16:01:09)
+[box] alone end 16:10:32
+##### side b, node gates exit 0 (16:10:32)

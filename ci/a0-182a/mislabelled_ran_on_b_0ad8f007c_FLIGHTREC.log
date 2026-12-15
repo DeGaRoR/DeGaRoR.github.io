@@ -1,0 +1,14 @@
+##### side m, FLIGHTREC alone (0ad8f007c), alone: cd flyDiy && node tools/run_gates.js --no-build --only=FLIGHTREC --jobs=1 (16:01:12)
+[box] alone from 16:01:32
+=== FLIGHTREC ===
+PASS FR-POSE: the recorder's heading, pitch, bank ... are NaN from a sim's reset (wrapped once by the probe) until this flight's first solver step - never the last flight's pose through a load
+PASS CENSUS-FIELD: the census names a mesh by its own censusOwner first; the grass field's and the lawn's tufts are 'cover / grass field / tufts' and 'cover / lawn / tufts', never the forest's row
+GATE FLIGHTREC: PASS
+
+──────── summary ────────
+FLIGHTREC PASS     1.7 s
+total              1.7 s
+
+BATTERY: PASS
+[box] alone end 16:01:34
+##### side m, FLIGHTREC alone exit 0 (16:01:34)
