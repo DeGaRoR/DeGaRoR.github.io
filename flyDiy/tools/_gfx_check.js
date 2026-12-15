@@ -583,6 +583,48 @@ console.log('GATE GFX');
   const wb = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'world_boot.js'), 'utf8'), bj = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8');
   ok(/window\.GFX\.townAll \? window\.GFX\.townAll\(\)/.test(wb) && /if \(gb === 'potato' \|\| gb === 'laptop'\) townOn = false;/.test(bj),
      "the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')");
+  // VRAM-3b (the user 14 Dec): the far trees' row reloads when it differs from what this load's forest was built with (budget()'s first call, at boot)
+  { const hf = hook(''); hf.w.GFX.budget(); hf.w.GFX.set('farTrees', '512'); const hn = hook(''); hn.w.GFX.set('farTrees', 'auto'); const ho = hook(''); ho.w.GFX.set('farTrees', '1024');
+    ok(hf.calls.reload === 1 && hn.calls.reload === 0 && ho.calls.reload === 1, `VRAM-3b: picking 'far trees' reloads when it differs from what the forest was built with (512: ${hf.calls.reload}, 1024: ${ho.calls.reload}), not the same (auto: ${hn.calls.reload})`); }
+}
+
+// 10b. VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log: 4.3 GB live in the shed, 4.7 GB on the ground at retro, the two
+//    impostor arrays 2 x 651 MB): THE CARD'S OWN MEMORY caps the build levers whatever the preset (gfx_settings budget(), welcome.js
+//    vramGB), and the impostor arrays are sized to the layers the forest takes (render_world: the distinct parts, not one a series)
+{
+  const wsrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'welcome.js'), 'utf8');
+  const ww = { navigator: {} }; ww.window = ww;
+  vm.runInNewContext(wsrc, Object.assign({ window: ww }, ww));
+  const WL = ww.WELCOME;
+  const G1060 = 'ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 3GB (0x00001C02) Direct3D11 vs_5_0 ps_5_0, D3D11)';
+  const bud = (gpu, q, ft) => { const w = makeWindow({}); if (ft) w.localStorage.setItem('flydiy.gfx', JSON.stringify({ pv: 14, preset: (/gfx=(\w+)/.exec(q || '') || [])[1] || 'current', farTrees: ft })); w.WELCOME = { RIG: false, env: { gpu }, vramGB: WL.vramGB }; w.location = { search: q || '' };
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), Object.assign({ window: w, setInterval: () => 0, clearInterval: () => {} }, w));
+    return w.GFX.budget(); };
+  const P4 = ['retro', 'current', 'gamer', 'ultra'];
+  const small = P4.map(p => bud(G1060, '?gfx=' + p));
+  ok(typeof WL.vramGB === 'function' && WL.vramGB(G1060) === 3, 'VRAM-3: welcome.js hands out vramGB (the GTX 1060 3GB reads 3)');
+  ok(small.every(b => b.impTile === 64 && b.aeroAtlas === 2048 && b.card === 3),
+     `VRAM-3: on a 3 GB card every preset builds the 512 impostor sheet and the 2048 decal atlas (${small.map(b => b.preset + ' ' + b.impTile + '/' + b.aeroAtlas).join(', ')})`);
+  const big = P4.map(p => bud('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)', '?gfx=' + p)),
+        four = bud('NVIDIA GeForce GTX 1050 Ti 4GB', '?gfx=retro'), forced = bud('NVIDIA GeForce RTX 3080', '?gfx=gamer&vram=3');
+  ok(big.every(b => b.impTile === undefined && b.aeroAtlas === undefined && b.card === undefined) && four.impTile === undefined && forced.impTile === 64 && forced.card === 3,
+     'VRAM-3: a card whose name says no memory, or 4 GB, keeps its preset\'s levers; ?vram=3 forces the small card (a test)');
+  ok(['potato', 'laptop'].every(p => { const b = bud(G1060, '?gfx=' + p); return b.impTile === 64 && b.aeroAtlas === 2048; }), 'VRAM-3: potato / laptop on a 3 GB card are unchanged (already the small levers)');
+  // VRAM-3b (the user 14 Dec: the 512 cards an OPTION, not forced): the 'far trees' row - auto (above), 1024 and 512 the player's on any card
+  const g1024 = bud(G1060, '?gfx=retro', '1024'), b512 = bud('ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)', '?gfx=gamer', '512'), pot1024 = bud(G1060, '?gfx=potato', '1024');
+  ok(g1024.impTile === 128 && g1024.aeroAtlas === undefined && g1024.farTrees === '1024' && b512.impTile === 64 && b512.farTrees === '512' && pot1024.impTile === 128,
+     `VRAM-3b: the 'far trees' row - 1024 picked on a 3 GB card builds the 1024 sheet (${g1024.impTile}), 512 picked on a 3080 the 512 (${b512.impTile}), 1024 on potato the 1024`);
+  const gsrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8'), frsrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'flight_recorder.js'), 'utf8');
+  ok(/\{ k: 'farTrees', label: 'far trees', free: true, reload: true, def: 'auto'/.test(gsrc) && /BOOT_FT !== \(S\.farTrees \|\| 'auto'\)\) \{ W\.location\.reload\(\)/.test(gsrc) && /H\.farTrees = \{ px: 8 \* /.test(frsrc),
+     "VRAM-3b: the row is free, reloads (the sheets are sized when the forest is built) and the flight log's header says the cards' px, the row and the card's GB");
+  // the arrays' bytes on a 3 GB card: 2 arrays (colour, normals) x the layers x the sheet (8 x impTile)^2 x 4 bytes x 4/3 (the mips);
+  // the forest takes 61 layers at Jolene (the user's log and the box's, 14 Dec) - held: 74 (IMPA.grow's 1.25 steps from 8; the 3080 proof run, 14 Dec 21:05)
+  const arr = (layers, tile) => 2 * layers * Math.pow(8 * tile, 2) * 4 * 4 / 3 / 1048576;
+  ok(arr(74, small[0].impTile) <= 200, `VRAM-3: the impostor arrays on a 3 GB card at 74 layers hold ${arr(74, small[0].impTile).toFixed(0)} MB (<= 200; were ${arr(122, 128).toFixed(0)} MB at 122 layers of a 1024 sheet)`);
+  const rw = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_world.js'), 'utf8');
+  ok(/if \(!seen\.has\(S\.parts\) && !ATLAS\.get\(S\.parts\)\) \{ seen\.add\(S\.parts\); want\+\+; \}/.test(rw) && !/want \+= H\.series\.length/.test(rw),
+     'VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs\' parts, or a subject listed twice, takes no layer)');
+  ok(/layers \(of ' \+ IMPA\.cap \+ ' held, '/.test(rw), "VRAM-3: the 'impostor atlas settled' event says the layers held next to the layers taken");
 }
 
 // 11. G2213 (WELCOME-MODES, GAME-2026-10-06 §14): THE MODE MENU. welcome.js's decideMode (pure), then the whole script in a

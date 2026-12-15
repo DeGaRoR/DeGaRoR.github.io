@@ -23416,11 +23416,57 @@
     // every 5 min; 60 held 20 s past a trial still forgets the backoff (G990)
     const HOLD_MAX = 300000;
     function setCap(c, now) { if (c === P.cap) return; P.cap = c; P.iv = []; P.work = []; P.strikes = P.goods = 0; P.t0 = now; tellScale(); }
+    // STEADY-20 (the user, 14 Dec, via A0 - the 1660 Ti log's mark 5: "feels choppy even though fps says 22"): at the 30 cap a frame
+    // that misses its refresh waits for the next one, so a machine that cannot hold 33 ms delivers 33 / 50 / 33 / 50 ms - 22-24 on
+    // the meter, a judder in the motion. Where 70 % of the rendered frames of the last 10 s missed (an interval over 1.25 x 33.3 ms),
+    // the cap goes to an EVEN 20: every frame 50 ms, three solver steps each (the game's time unchanged). Back to 30 by a trial: 60
+    // frames at 30 past a 0.3 s settle, kept where under 30 % miss; the first after 10 s at 20, a missed one holds 20 s, doubling to 5 min (G1295's
+    // law), and 30 held 30 s past its trial forgets the doubling. Only under the player's 30 (mode 30: every preset but ultra); never
+    // a screen, never the picture's size (the render scale is not told: tellScale reads the 30); the menu's 'steady 20' row turns it off
+    // ONLY WHERE A 20 HOLDS (GATE PACE's runaway: 15 ms + 16 ms solver steps, capped at 30 - a third step at 20 makes a 63 ms frame that
+    // misses 20 too, 15 fps): the frame's work (an EMA, end()) plus one solver step must fit 46 ms; and at 20, frames that land past
+    // 62.5 ms (30 % of a 40-frame batch) leave it at once, the next try held 10 s doubling - a 20 that judders is no steady 20
+    const ST = { on: !(W.location && /[?&]steady=0(&|$)/.test(W.location.search || '')), cap: 0, win: [], holdUp: 0, tries: 0, trial: null, upT: -1e9,
+                 work: 0, noUntil: 0, at: { n: 0, over: 0 }, stats: { down: 0, up: 0, failed: 0, cantHold: 0 } };
+    const stWork = w => { if (w > 0 && w < 250) ST.work = ST.work ? ST.work + 0.1 * (w - ST.work) : w; };
+    const ST_FIT = 46, ST_OVER = 1.25 * 1000 / 20;
+    const ST_MISS = 1.25 * 1000 / 30, ST_WIN = 10000, ST_SHARE = 0.7, ST_TRIAL = 60, ST_KEEP = 0.3, ST_HOLD = 10000;
+    const stEvent = (kind, d) => { try { if (W.FLIGHT_REC && W.FLIGHT_REC.event) W.FLIGHT_REC.event('pace', null, Object.assign({ to: kind }, d)); } catch (e) {} };
+    function steadyTick(ts, dms) {
+      if (!ST.on || P.mode !== 30) { if (ST.cap) { ST.cap = 0; P.due = 0; } ST.win = []; ST.trial = null; return; }
+      if (dms >= 250 || P.hiddenT >= ts - dms) return;              // a stall, a tab away: no reading
+      if (ST.cap === 20) {
+        ST.at.n++; if (dms > ST_OVER) ST.at.over++;
+        if (ST.at.n >= 40) { const bad = ST.at.over / ST.at.n >= 0.3; ST.at.n = ST.at.over = 0;
+          if (bad) { ST.stats.cantHold++; ST.cap = 0; P.due = 0; ST.win = []; ST.noUntil = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries)); ST.tries++;
+            stEvent(30, { cantHold: true, holdS: Math.round((ST.noUntil - ts) / 1000) }); return; } }
+        if (ts < ST.holdUp) return;
+        ST.cap = 0; ST.trial = { t: ts, n: 0, miss: 0 }; P.due = 0; return;   // a trial of 30
+      }
+      const miss = dms > ST_MISS;
+      if (ST.trial) {
+        if (ts - ST.trial.t > 300) { ST.trial.n++; if (miss) ST.trial.miss++; }
+        if (ST.trial.n < ST_TRIAL) return;
+        const share = ST.trial.miss / ST.trial.n; ST.trial = null;
+        if (share < ST_KEEP) { ST.stats.up++; ST.upT = ts; ST.win = []; stEvent(30, { missed: +share.toFixed(2), tries: ST.tries }); return; }
+        ST.stats.failed++; ST.tries++; ST.cap = 20; P.due = 0; ST.at.n = ST.at.over = 0; ST.holdUp = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries));
+        stEvent(20, { missed: +share.toFixed(2), trial: true, holdS: Math.round((ST.holdUp - ts) / 1000) }); return;
+      }
+      if (ST.tries && ts - ST.upT > 30000) ST.tries = 0;           // 30 held 30 s past its trial: the doubling starts over
+      ST.win.push(ts, miss ? 1 : 0); while (ST.win.length && ts - ST.win[0] > ST_WIN) ST.win.splice(0, 2);
+      const n = ST.win.length / 2;
+      if (n < 100 || ts - ST.win[0] < ST_WIN - 1000) return;         // a full window first (100 frames at least)
+      let m = 0; for (let i = 1; i < ST.win.length; i += 2) m += ST.win[i];
+      if (m / n >= ST_SHARE && ts >= ST.noUntil && ST.work > 0 && ST.work + (P.stepMs || 0) <= ST_FIT) {   // missed - and a 20 would hold (above)
+        ST.stats.down++; ST.cap = 20; P.due = 0; ST.win = []; ST.at.n = ST.at.over = 0; ST.holdUp = ts + Math.min(HOLD_MAX, ST_HOLD * Math.pow(2, ST.tries));
+        stEvent(20, { missed: +(m / n).toFixed(2), frames: n, holdS: Math.round((ST.holdUp - ts) / 1000) });
+      }
+    }
     // the frame at time ts (ms, rAF's own): null when the cap says this refresh is not ours, else P with
     // P.dt (s, the real time since the last rendered frame, 0.25 at most) and P.steps (solver steps owed)
     function frame(ts) {
       if (P.legacy || typeof ts !== 'number') { P.dt = 1 / 60; P.steps = 1; return P; }
-      const cap = capOf(), iv = cap ? 1000 / cap : 0;
+      const cap = (ST.cap && P.mode === 30) ? ST.cap : capOf(), iv = cap ? 1000 / cap : 0;   // STEADY-20: the even 20 under the 30 (above)
       if (iv && P.lastT && ts < P.due - 2) return null;
       const dms = P.lastT ? ts - P.lastT : 1000 / 60;
       if (iv) P.due = (P.due && ts - P.due < iv) ? P.due + iv : ts + iv;
@@ -23466,6 +23512,7 @@
         P.hist.push(dms); if (P.hist.length > 120) P.hist.shift();
         if (dms >= 250) { P.frz.n++; P.frz.lastT = ts; if (dms > P.frz.maxMs) P.frz.maxMs = dms; }
       }
+      if (hadT) steadyTick(ts, dms);
       return P;
     }
     // the sim is not running (the shed, a pause): nothing is owed across the gap
@@ -23476,6 +23523,7 @@
     // frames sees each one; it is no reading of the pace: nothing here counts it)
     function end(workMs, physMs, steps, now, ran, held) {
       if (P.legacy || held) return;
+      stWork(workMs);   // STEADY-20: would a 20 hold
       if (ran == null) ran = steps;
       if (ran > 0 && physMs > 0) { const s = physMs / ran; P.stepMs = P.stepMs ? P.stepMs + 0.1 * (s - P.stepMs) : s; P.lastPhys = physMs; }
       if (P.mode !== 'auto') return;
@@ -23515,6 +23563,7 @@
       P.mode = (mode === 'auto' || mode === 'off') ? mode : (+mode === 30 ? 30 : 60);
       P.cap = P.mode === 'auto' ? 60 : (P.mode === 'off' ? 60 : P.mode);
       P.iv = []; P.work = []; P.strikes = P.goods = 0; P.trial = null; P.holdUp = 0; P.trials = 0; P.upT = -1e9; P.due = 0;
+      ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; ST.holdUp = 0; ST.noUntil = 0;   // STEADY-20: a new cap starts clean
       tellScale();
       return P.mode;
     }
@@ -23522,6 +23571,7 @@
     // owns the sim's time, its step's cost and its dilation (ARCH §2.3) - the page's own are what its frames owed
     const wk = () => { const f = api.worker; const w = f ? f() : null; return w && w.live ? w : null; };
     const api = { frame, hold, end, set, tellScale, worker: null,
+      steady: on => { ST.on = !!on; if (!ST.on) { ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; P.due = 0; } return ST.on; },   // STEADY-20: the menu's row
       recent: () => (P.legacy ? null : P.hist.slice()),   // the RENDERED frames' intervals (ms), for the menu's readout - freezes included (G620)
       freezes: () => ({ n: P.frz.n, maxMs: P.frz.maxMs, agoS: P.frz.n ? (performance.now() - P.frz.lastT) / 1000 : null, away: P.frz.away }),   // G620: the stalls of 250 ms or more, kept
       get dt() { return P.dt; }, get steps() { return P.steps; },
@@ -23534,7 +23584,7 @@
       budgetMs: () => 1000 / (capOf() || 60),
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
-                      simw: !!wk() }) };
+                      simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
     W.FLYDIY_PACE = api;
     return api;
   })();
@@ -23615,6 +23665,7 @@
   // hook never saw running (a divergence in the flight's first frames)
   let FR_HOOKS = null;
   const FR_R2D = 180 / Math.PI;
+  let frStepped = false;   // FR-POSE: a solver step ran since the sim's last reset (the recorder's pose is this flight's)
   const FR = (window.FLIGHT_REC && window.FLIGHT_REC.attach) ? window.FLIGHT_REC.attach(renderer, FR_HOOKS = {
     frame(R, cg) {
       R.garage = inGarage; R.running = running; R.held = holdRender; R.manual = manual;
@@ -23634,7 +23685,11 @@
       // the solver flies (under the worker the page sim's own ctl, which sim_link mirrors the worker's into every frame:
       // wp.ctl, past sim.ctl's proxy). Under the worker every one of them came in the snapshot's meta already - no new
       // field crosses the thread. `+x` keeps a missing field a NaN (never an undefined stored into a double field)
-      if (o && !inGarage) {
+      // FR-POSE (A0 14 Dec: the w6 spawn's log kept w3's heading through the load): sim.reset() leaves sim.out as the last STEP wrote it
+      // (GARAGE-RATTLE, above), so until this flight's first solver step the pose is the last flight's - NaN until then. Each sim's reset
+      // is wrapped once (the probe's own: nothing else changes) to say so; the loop says a step ran (frStepped, below)
+      if (sim && !sim.__frPose) { const r0 = sim.reset; if (typeof r0 === 'function') { sim.reset = function () { frStepped = false; return r0.apply(this, arguments); }; } sim.__frPose = true; frStepped = false; }
+      if (o && !inGarage && frStepped) {
         R.hdg = (+o.hdg * FR_R2D + 450) % 360; R.pitch = +o.pitch * FR_R2D; R.bank = +o.roll * FR_R2D; R.beta = +o.beta * FR_R2D; R.ias = +o.Veas;
         const wx = +o.windX, wz = +o.windZ, ws = Math.sqrt(wx * wx + wz * wz);
         R.wspd = ws; R.wdir = ws > 0.05 ? (Math.atan2(wx, -wz) * FR_R2D + 540) % 360 : NaN;   // FROM (the vector blows TOWARD atan2(x, -z))
@@ -23873,7 +23928,7 @@
         }
         if (kPair >= 0) POSE_LERP.took(sim);                             // G1100: ...and after it
       }
-      physMs = perfNow() - t2; simDt = sw ? sw.simDt : nStep / 60; ran = sw ? sw.ran : nStep;
+      physMs = perfNow() - t2; simDt = sw ? sw.simDt : nStep / 60; ran = sw ? sw.ran : nStep; if (ran > 0) frStepped = true;   // FR-POSE
       if (simRate > 1) {
         // (G820: under the worker the page's physMs is its post-and-mirror, not the solver: 2x drops when the WORKER cannot
         // hold it - its dilation under 0.9 of the set rate, 30 frames running)
