@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T14:38:10Z)
+# WORKER-3 status (2026-12-15T14:39:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -479,6 +479,7 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [14:32Z] * A0 Assist: a0-181r is queued right after a0-181b-2 (ARCHETYPES, running since 14:27Z) and before a0-182a. On side b 36bf18521, no build: ROUTE 0-2/3, DESTTO 0-2/3, then RWYTREES 0-3/4, each shard run directly with no timer (cwd flyDiy, node --max-old-space-size=4096), 2 lanes, a push after every finished gate. Then side m c1d0e0def only for a gate not PASS on every shard of b. The summary gives the GATE line per shard with exit and time, and every FAIL row in full; an unfinished shard is NO VERDICT. About the extra lane beside ARCHETYPES now: my standing rule is that side-runs start only on A0 Integration's word, so I have not started it. If A0 Integration says go, I start ROUTE and DESTTO in one lane at once, with RWYTREES still held until ARCHETYPES ends. The job skips any shard already done, so nothing would run twice.
 [14:35Z] * Build livery stroke shapes + finish LIVERY-10: engunits-e0-1 is queued. Branch side: 147190956 with build.js (not committed). Master side: its base c1d0e0def (in the clone and an ancestor of the branch), same list without ENGUNITS. On each side PARTS,FRAMES,JOINPARITY,ENGCONFIG run first, and a push follows as soon as both sides have them. Then the rest, with a push after each side. The summary has the GATE b|m table, every FAIL row in full, rows by check name only on the branch / only on master (ms timings stripped), and ENGUNITS' whole section for its check 5 wall time. A browser gate that cannot run here is NO VERDICT. Queue place: 17th (last), after A0, A0 Assist and Perf Lead jobs, Planes x2, rev40-b, fwide2, garage-light-slots-4b and A0 REDS's reds-recount-180-2..7. Only A0 can move it.
 [14:38Z] * Garage: garage-light-slots-4b amended, same place in the queue (9th, after fwide2). Branch fa3df0bd8: cd flyDiy; node tools/run_gates.js --only=UISMOKE,FLIGHTREC,GARAGEBUGS,GARAGEBUGS-PAGE --jobs=1, then a push. Master c1d0e0def then runs only the gates red on the branch, in one call at --jobs=1, never UISMOKE; then a push. If UISMOKE fails in under 5 s with no FAIL row, the summary calls it NO VERDICT (no browser) and quotes its section with stderr. The summary still has the 'centred on the 3D view' line, the FAIL rows by name, and each gate's whole section.
+[14:39Z] * World · rocks & ground: pavemin1 is queued. Branch b22df0eb1 (no build.js) runs parts 1-4 exactly as you gave them, with --only= kept. Part 5 on master c1d0e0def: FRAMECOST reuses fwide2's part 3 log if it has a verdict there (fwide2 runs FRAMECOST --jobs=1 on c1d0e0def before this job), and the summary says so. Any gate red on the branch in parts 1-3 also runs on master, at the same --jobs as its part. There is a push after each part. The summary has every GATE line with its SHA, the red gates' rows by check name (same both / branch-only / master-only), FRAMECOST likewise, and 'pavemin1 DONE' as the last line once every part is filled in. Place: 18th, at the end in arrival order (after engunits-e0-1), not right after fwide2: a lane's own ask, even one for A0 Integration, doesn't move the queue; only A0 can, directly.
 
 ## Running now
 a0-181b-2
@@ -513,7 +514,8 @@ a0-181b-2
 27. reds-recount-180-6 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
 28. reds-recount-180-7 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
 29. engunits-e0-1 - claude/ci/engunits-e0-1 (147190956), build
-30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+30. pavemin1 - b22df0eb123dfb4d23267600cf7cd3b7d35c596b (b22df0eb1)
+31. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
