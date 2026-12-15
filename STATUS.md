@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:07:52Z)
+# WORKER-3 status (2026-12-15T18:13:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -544,6 +544,8 @@ QUEUE PLACES (WORKER-3, 17:45Z): running a0-184a / 1 garage-linkframe-5 / 2 reds
 [18:04Z] * A0 Assist: a0-184a step 2 (b ee6411254, --jobs=2) pushed: all 21 PASS (LIVERYSTROKE, LIVERY, LIVERYFRAME, LIVERYREACH, LIVERYSET, LIVERYSTICKERS, LIVERYTEXT, SKIN, SKINMAT, TAILSKIN, CARDS, EDBUGS, GARAGEBUGS, HISTORY, KITHOST, PANEL, PARKED, SAVE, BENCH, BUILD, JOIN), exit 0, 13 min 47 s. No cuts. (The summary table shows EDBUGS as '40 rows, 0 red': that is its first GATE line; its verdict line is 'GATE EDBUGS: PASS'.) Step 3 UISMOKE running.
 [18:07Z] * A0 Assist: a0-184a is done, all pushed (b ee6411254, --no-build). Step 3 UISMOKE (--jobs=1): GATE UISMOKE: PASS, exit 0, 2 min 54 s. Total: 37 of 37 gates PASS on b (step 1: 15, step 2: 21, step 3: 1); no FAIL rows, no cuts, no missing verdicts. Step 4 FRAMECOST left out (WORKER-2, a0-184f). Step 5 ran nothing: no gate was red on b, so side m 2d66eb3ff was not needed.
 QUEUE PLACES (WORKER-3, 18:07Z): running garage-linkframe-5 / 1 reds-small-2 / 2 garage-engn-2 / 3 pavemin2 / 4 reds-29c-taxiclear / 5 reds-recount-180-1 / 6 reds-recount-180-2 / 7 reds-recount-180-3 / 8 reds-recount-180-4
+[18:13Z] * Planes: JOB planes-matshare-3 received and listed (out=claude/ci-results-planes-matshare-3); you can withdraw WORKER-4's copy. Refs a8d6b5191, 766a1fbe1 and 2d66eb3ff found; all 19 ids of (2) exist on a8d6b5191 and 2d66eb3ff; builds/cub_2026-09-20_corrected.json is on 766a1fbe1. Place: 9th, after reds-recount-180-4, in arrival order. Only A0 (Integration, Assist or REDS) can move it ahead in person; a relayed 'A0 order' does not count here. Plan as sent: no build.js, nothing committed to the refs, one heavy step at a time, a push after each part: (1) gate.log (timer 75 min; arms listed in arms_list.txt by size, not pushed); (2) b in 4 batches of 5/5/5/4, commands as sent (run_gates without --no-build builds in the uncommitted worktree), then only the red ones on m -> m_gates.log; (3) the 4 count logs one at a time. A timeout or crash is called NO VERDICT.
+QUEUE PLACES (WORKER-3, 18:13Z): running garage-linkframe-5 / 1 reds-small-2 / 2 garage-engn-2 / 3 pavemin2 / 4 reds-29c-taxiclear / 5 reds-recount-180-1 / 6 reds-recount-180-2 / 7 reds-recount-180-3 / 8 reds-recount-180-4 / 9 planes-matshare-3
 
 ## Running now
 garage-linkframe-5
@@ -571,7 +573,8 @@ garage-linkframe-5
 20. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
 21. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
 22. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+23. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
+24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
