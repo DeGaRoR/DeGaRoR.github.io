@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-15T18:43:50Z
+# WORKER-1 status, 2026-12-15T18:47:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- pilot-t42f-b1 since 17:49:57Z
-- last progress: [run_gates] 2/10 jobs done · running SIMWORKER-PLACE 344 s
-- gate lines so far: 0
+- a0-183k since 18:47:11Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +13,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-t42f-b1  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - pilot-t42f-m1  ref=2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - gtenth1  ref=4d52ef8f4fd98c04b160484d31e2f24a059cd472 build
