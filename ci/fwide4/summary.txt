@@ -1,4 +1,4 @@
-job fwide4 @ 97480bbfea31cdc7e5462af80f08aa8f8a01919b — PARTIAL: part 1 done
+job fwide4 @ 97480bbfea31cdc7e5462af80f08aa8f8a01919b — PARTIAL: parts 1-2 done
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -54,7 +54,7 @@ GATE COVERBLOCKS
 GATE COVERBLOCKS: FAIL (1)
 (exit code 1)
 
-Parts 2 and 3 (FRAMECOST --jobs=1, branch then master) run next, with the light lane empty.
+Part 2 (FRAMECOST, branch) done with the light lane empty; part 3 (master) running.
 Note: the commands have no --no-build, so run_gates rebuilt the generated files first (as in the job; nothing committed).
 
 ==== part1 ====
@@ -76,5 +76,29 @@ counts: PASS 9, FAIL 1, NO VERDICT 0, SKIP 0, total 10
 GATE COVERBLOCKS: FAIL (1)
 
 ==== part2 ====
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
+
+==== part3 ====
 (still running)
 
