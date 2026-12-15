@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-15 18:23Z
+# WORKER-2 status, 2026-12-15 18:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-183d-r**, started 18:15Z
+- **a0-184f 18:44:46**, started Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -237,6 +237,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - It is a browser job, so it runs ALONE in the queue, not beside anything (A0 Integration's one-lane rule), even though it has no timing in it.
 ## 19:08Z A0 Integration: planes-sheets-1 moved right after the a0- jobs, ahead of reds-n182-6..9
 - Each sheet is pushed as soon as its run ends: hinge_cub, then hinge_c172, then pilot. The pilot run's six sheets come from one probe, so they land together when that probe returns.
+## 18:45Z a0-183d-r DONE (claude/ci-results-a0-183d, ci/a0-183d-r/, b6a60bde1)
+- OPENORDER on 288999f43, shard 2/4: FAIL (1): 21 pusherLight (after mosquito / twinBoomFail; spec 1, errors 1, drawn 2 differ). Shard 3/4: FAIL (2): 107 Chinook STOL (after Spitfire (WIP) / Garage Touring Prototype; spec 1, errors 1, drawn 2 differ), 104 Lazair (after Christen Eagle / Mini-Max; spec 2, drawn 2 differ). Both shards ran to a GATE line, no kill, no cut.
+- With shards 0,1 from a0-183d: all 4 shards have a verdict; the 8 FAIL rows are 9, 8, 85, 54, 53, 21, 107, 104 = exactly master's 8 rows. No row on a Boat lab card (list:114-122), no row on any other aeroplane beyond master's.
+- CORRECTION: my STATUS notes stamped 18:35Z, 18:45Z (standing order), 18:52Z, 19:00Z and 19:08Z carried guessed times, too late by about 15-30 min; they were written between about 18:20Z and 18:44Z. The order of events in them is right.
+- a0-184f starts now.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -256,6 +261,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-183d-r | 18:44 | end | GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
 | a0-183e | 17:47 | stopped |  |
 | a0-183d | 18:15 | end | DERIVED NO VERDICT  no GATE line (0 of 1 shard verdicts); OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
 | pl-fcbis-4 | 17:18 | end |  |
