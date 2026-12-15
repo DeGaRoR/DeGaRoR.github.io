@@ -1,0 +1,32 @@
+OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]
+    GATE OPENORDER [shard 0/4]: 36 rows
+    FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+    GATE OPENORDER: FAIL (2)
+    GATE OPENORDER [shard 1/4]: 36 rows
+    FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+    FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+    GATE OPENORDER: FAIL (3)
+    GATE OPENORDER [shard 2/4]: 36 rows
+    GATE OPENORDER [shard 3/4]: 36 rows
+
+GATE lines:
+  GATE OPENORDER: FAIL (2)
+  GATE OPENORDER: FAIL (3)
+  NO VERDICT sign: (exit code null)
+  NO VERDICT sign: (exit code null)
+every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):
+  [OTHER AEROPLANE list:9] OPENORDER: FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  [OTHER AEROPLANE list:8] OPENORDER: FAIL 8 Chinook: the same after Jodel D112 and after Stearman-alike - spec 2, errors 1, notes 0, drawn 2 differ
+  [OTHER AEROPLANE list:85] OPENORDER: FAIL 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike - spec 1, errors 0, notes 0, drawn 2 differ
+  [OTHER AEROPLANE list:54] OPENORDER: FAIL 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer - spec 1, errors 0, notes 0, drawn 2 differ
+  [OTHER AEROPLANE list:53] OPENORDER: FAIL 53 Ruckus Solo 103: the same after Cessna 172 and after Ruckus Back-Country - spec 1, errors 0, notes 0, drawn 2 differ
+shard time and partition lines:
+  --- shard 0/4 (1238.9 s) ---
+  SHARD 0/4: 1 of 4 heavy jobs
+  --- shard 1/4 (1088.0 s) ---
+  SHARD 1/4: 1 of 4 heavy jobs
+  --- shard 2/4 (552.6 s) ---
+  --- shard 3/4 (401.7 s) ---
+  (shard partition disagrees: 1/4 1/4 none none — a heavy job was dropped or flown twice)
