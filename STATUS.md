@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T16:09:23Z
+# WORKER-1 status, 2026-12-15T16:14:05Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -20,7 +20,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - pilot-t42e-m3  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
-- engunits-e1-1  ref=70d8b246ed7b20b0c8ddc65bab1325127f92b4aa
 - deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
 - deform-ws189-master  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
@@ -233,5 +232,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:32Z 15 Dec: a0-181t DONE, claude/ci-results-a0-181t 2b5d8ab11, side b 36bf18521, TAXICLEAR direct, no OOM: shard 0/4 FAIL (2) 1945 s: '1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)' and '11b calibration: altiport pose, pilot blind: drawn 3 m clear, driven into the tram station (drawn 5.14 m, driven 1.94 m, tw_s_summit/pilothut)'; shard 1/4 FAIL (1) 240 s: '11c calibration: the Cub from the altiport apron, pilot blind: into the tram station (wing -0.01 m, tw_s_summit/station, TAXI t 5 s)'; shards 2/4 and 3/4 PASS (696 s, 84 s). a0-181u: ROUTE b 0/3 PASS (937 s); ROUTE 1/3 and DESTTO 0/3 running (DESTTO began when a0-181t's lane B ended). The queue waits for a0-181u (a hold entry, pushes nothing).
 - 15:50Z 15 Dec: a0-181u per A0 Assist: SIDE m for the red shard STARTED at once (15:50Z) in a third lane: c1d0e0def9b1 _route_check.js --shard=1/3 at 4096 MB. b so far: ROUTE 0/3 PASS (937 s), ROUTE 1/3 FAIL (974 s; 'fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s'), DESTTO 0/3 PASS (992 s); ROUTE 2/3 and DESTTO 1/3 running, then DESTTO 2/3. From now on side m runs only a shard red (or with no verdict) on b, straight after it comes out; no whole-gate master run. A push after every finished shard.
 - 16:09Z 15 Dec: a0-181u progress (pushed after each shard): ROUTE 1/3 is the SAME on m (c1d0e0def9b1) as on b: one FAIL row, identical numbers ('fly:jodel: the hands ... da 2.0 dr 15.2 /min over 507 s'). b ROUTE 2/3 FAIL (2): 'fly:metal: the drawn profile is clean ... WP1 climbs 2.6 m/s, plan limit +2.5' and 'fly:metal: the hands ... da 2.3 dr 23.6 /min over 344 s'; its m side running since 16:06Z. b DESTTO 1/3 FAIL (1): 'store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF'; its m side is next in the m lane. b DESTTO 2/3 running.
+- 16:14Z 15 Dec: DROPPED engunits-e1-1 (70d8b246e) per Livery (WORKER-5 runs engunits-e1-2 on newer code): it had NOT started; removed from the queue, nothing pushed.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
