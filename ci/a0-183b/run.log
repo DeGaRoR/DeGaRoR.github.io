@@ -8,3 +8,9 @@ STEP 1 exit 1, 2735 s
 === CMD 2026-12-15T17:32:43Z: W=$PWD; O=$W/ci/a0-183b; mkdir -p $O; echo "STEP 2 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2) > $O/step2.log 2>&1; e=$?; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; exit $e
 STEP 2 a5b7d7de1: cd flyDiy && node tools/run_gates.js --no-build --only=ARCHETYPES --jobs=2
 STEP 2 exit 1, 4122 s
+=== CMD exit=1 2026-12-15T18:41:31Z
+=== CMD 2026-12-15T18:41:31Z: W=$PWD; O=$W/ci/a0-183b; mkdir -p $O; echo "STEP 3 $(git rev-parse --short=9 HEAD): cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2) > $O/step3.log 2>&1; e=$?; echo "STEP 3 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-183b >/dev/null 2>&1; exit $e
+STEP 3 28739ffc2: cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2
+=== STOPPED step 3 2026-12-15T18:47:06Z: A0 Assist's a0-183k needs the machine alone; step 3 runs again after it
+bash: line 1:  5597 Killed                  ( cd flyDiy && node tools/run_gates.js --no-build --only=BETA,STOL,RETRACT,PROCURE,WINGFLEX,HANDLE,COOL --jobs=2 ) > $O/step3.log 2>&1
+STEP 3 exit 137, 335 s
