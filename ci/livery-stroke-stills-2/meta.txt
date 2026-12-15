@@ -1,0 +1,9 @@
+job livery-stroke-stills-2
+ref 21d9a58ed1f470054c0bad2486756563ba4b1a86 -> 21d9a58ed1f470054c0bad2486756563ba4b1a86
+start 2026-12-15T13:56:12Z
+nproc 4
+build 0
+cwd /workspace/wt-job-livery-stroke-stills-2
+cmd:
+mkdir -p ci/livery-stroke-stills-2; ( cd flyDiy && node tools/build.js && cd .. && B=$(ls ci/livery-stroke-stills/*.json | paste -sd, -) && node flyDiy/tools/plane_shot.js --build "$B" --out ci/livery-stroke-stills/out --views s,q,t --gfx gamer --secs 3000 ) 2>&1 | tee ci/livery-stroke-stills/log.txt; exit ${PIPESTATUS[0]}
+end 2026-12-15T14:08:10Z

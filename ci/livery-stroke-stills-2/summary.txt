@@ -1,0 +1,40 @@
+=== CMD exit=6 2026-12-15T14:08:10Z
+
+livery-stroke-stills-2 (Build livery stroke shapes + finish LIVERY-10; replaces livery-stroke-stills 03a0006c7, which never ran here): 21d9a58ed (claude/ci/livery-stroke-stills-2), the given command exactly (build.js, then plane_shot.js on the committed builds in ci/livery-stroke-stills, views s,q,t, gfx gamer, --secs 3000) on SwiftShader with Playwright's own Chromium (already installed here; nothing installed). The build is not committed. As asked, the PNGs are committed in ci/livery-stroke-stills/out/ and the full stdout/stderr in ci/livery-stroke-stills/log.txt; run.log, meta.txt and this summary are in ci/livery-stroke-stills-2/.
+
+# PLANE_SHOT and FAIL lines
+[ 119.7 s] FAIL livstroke_cessna_angle q: the aeroplane is cut off at the left and right edge
+[ 191.2 s] FAIL livstroke_cessna_engulf q: the aeroplane is cut off at the left and right edge
+[ 262.3 s] FAIL livstroke_cessna_formula q: the aeroplane is cut off at the left and right edge
+[ 334.3 s] FAIL livstroke_cessna_lines q: the aeroplane is cut off at the left and right edge
+[ 421.2 s] FAIL livstroke_cub_angle q: the aeroplane is cut off at the left and right edge
+[ 512.7 s] FAIL livstroke_cub_engulf q: the aeroplane is cut off at the left and right edge
+[ 602.3 s] FAIL livstroke_cub_formula q: the aeroplane is cut off at the left and right edge
+[ 690.4 s] FAIL livstroke_cub_lines q: the aeroplane is cut off at the left and right edge
+PLANE_SHOT {"ok":false,"code":6,"builds":[{"file":"ci/livery-stroke-stills/livstroke_cessna_angle.json","views":[{"view":"s","door":"views door","eye":{"az":-1.5708,"el":0.06,"dist":13,"target":[0,1.435,0]},"asked":[-1.5708,0.06,13],"picture":{"w":960,"h":1080,"topShare":0.7193,"colours":634,"craftShare":0.0836,"craftBox":[114,412,914,682],"cut":[]},"png":"/workspace/wt-job-livery-stroke-stills-2/
+
+# PNGs in ci/livery-stroke-stills/out/: 24
+ci/livery-stroke-stills/out/livstroke_cessna_angle_q_FAIL.png
+ci/livery-stroke-stills/out/livstroke_cessna_angle_s.png
+ci/livery-stroke-stills/out/livstroke_cessna_angle_t.png
+ci/livery-stroke-stills/out/livstroke_cessna_engulf_q_FAIL.png
+ci/livery-stroke-stills/out/livstroke_cessna_engulf_s.png
+ci/livery-stroke-stills/out/livstroke_cessna_engulf_t.png
+ci/livery-stroke-stills/out/livstroke_cessna_formula_q_FAIL.png
+ci/livery-stroke-stills/out/livstroke_cessna_formula_s.png
+ci/livery-stroke-stills/out/livstroke_cessna_formula_t.png
+ci/livery-stroke-stills/out/livstroke_cessna_lines_q_FAIL.png
+ci/livery-stroke-stills/out/livstroke_cessna_lines_s.png
+ci/livery-stroke-stills/out/livstroke_cessna_lines_t.png
+ci/livery-stroke-stills/out/livstroke_cub_angle_q_FAIL.png
+ci/livery-stroke-stills/out/livstroke_cub_angle_s.png
+ci/livery-stroke-stills/out/livstroke_cub_angle_t.png
+ci/livery-stroke-stills/out/livstroke_cub_engulf_q_FAIL.png
+ci/livery-stroke-stills/out/livstroke_cub_engulf_s.png
+ci/livery-stroke-stills/out/livstroke_cub_engulf_t.png
+ci/livery-stroke-stills/out/livstroke_cub_formula_q_FAIL.png
+ci/livery-stroke-stills/out/livstroke_cub_formula_s.png
+ci/livery-stroke-stills/out/livstroke_cub_formula_t.png
+ci/livery-stroke-stills/out/livstroke_cub_lines_q_FAIL.png
+ci/livery-stroke-stills/out/livstroke_cub_lines_s.png
+ci/livery-stroke-stills/out/livstroke_cub_lines_t.png
