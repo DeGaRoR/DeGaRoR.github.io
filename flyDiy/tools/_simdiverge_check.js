@@ -24,6 +24,9 @@
 //      DRAWN      (DIVERGED, AGAIN and before) nothing in the drawn scene holds a number that is not finite: every object's matrix,
 //                 its geometry's arrays and bounding sphere, its instances, its materials' uniforms (scan, below)
 //      RECORDED   the recorder's 'diverged' event: one, with the aeroplane, the step, the last sound speed, the first broken quantity
+//      HELD       the drawn aeroplane stands at its last sound pose, whole: the place, every part's place in it, as many meshes shown
+//      FRESH      every frame after the card's Fly, from the first: the drawn aeroplane on the solver's own place, off the wreck's
+//                 (which lies 100 m down the taxiway: the row cannot mistake one for the other), its parts where a sound flight has them
 //      SAVED      every flydiy.* key in localStorage parses through jsonReadFinite (70_player.js), none holds 'NaN' or
 //                 'Infinity', the working build's logbook carries the diverged row with a finite time
 //   B  a new page on A's localStorage (the next load): boot, roll out, 6 s of frames:
@@ -93,19 +96,47 @@ async function child() {
       if (R.nan.length < 8 && this.boundingSphere && Number.isNaN(this.boundingSphere.radius)) R.nan.push((this.name || this.type || '?') + ' < ' + (new Error().stack || '').split('\n').slice(2, 6).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).join(' < '));
       return r; }; }
   R.bad = {};
+  // THE DRAWN POSE (A0, 16 Dec: "hold the last good pose, not hide the broken parts"; after Fly "in the right place, not the old
+  // wreck's"): the group's place against the solver's body origin, in the body's axes; each part's place in the group; what is shown
+  const V = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const pose = () => { const g = FP.model().grp, s = FP.sim(), T = W.THREE; g.updateWorldMatrix(true, true);
+    const e = g.matrixWorld.elements, at = [e[12], e[13], e[14]], inv = new T.Matrix4().copy(g.matrixWorld).invert(), M = new T.Matrix4(), parts = new Map(); let shown = 0;
+    g.traverse(o => { let v = true; for (let p = o; p; p = p.parent) if (!p.visible) { v = false; break; } if (o.isMesh && v) shown++;
+      const q = M.multiplyMatrices(inv, o.matrixWorld).elements; parts.set(o.uuid, [[q[12], q[13], q[14]], (o.name || o.type) + ' < ' + ((o.parent && (o.parent.name || o.parent.type)) || '')]); });
+    let sound = true; for (let i = 0; i < s.p.length; i++) if (!Number.isFinite(s.p[i])) { sound = false; break; }
+    let off = null; if (sound) { const [x, y] = s.axes(), b = s.bodyOrigin(), d = [at[0] - b[0], at[1] - b[1], at[2] - b[2]], z = [x[1]*y[2] - x[2]*y[1], x[2]*y[0] - x[0]*y[2], x[0]*y[1] - x[1]*y[0]];
+      off = [x, y, z].map(u => u[0]*d[0] + u[1]*d[1] + u[2]*d[2]); }
+    return { at, off, sound, parts, shown }; };
+  const partsOff = (a, b) => { let m = 0, name = null, n = 0, lost = 0; for (const [k, [p, nm]] of a.parts) { const q = b.parts.get(k); if (!q) { lost++; continue; } n++; const d = V(p, q[0]); if (!(d <= m)) { m = d; name = nm; if (!Number.isFinite(d)) break; } }
+    return { max: Number.isFinite(m) ? +m.toFixed(4) : String(m), name, n, lost }; };
   await frames(180);                                   // 3 s of the flight
   R.bad.before = scan();
   R.rows.before = read();
   if (phase === 'A') {
     // THE FORCED DIVERGENCE: the worker's own placement door, a non-finite velocity on every node
+    const start = pose().at;                            // the stand, 3 s in
+    { const w = FP.world(), c = FP.sim().cgPos(), X = -143.5, Z = 500; FP.place({ at: [X, w.terrainH(X, Z) + c[1] - w.terrainH(c[0], c[2]), Z], zeroV: true }); await frames(90); }
+    const ref = pose(); let last = ref;
+    R.pose = { moved: +V(start, ref.at).toFixed(2), off: ref.off, shown: ref.shown };
     say('forcing the divergence');
     FP.place({ dv: [NaN, NaN, NaN] });                // (not awaited: a NaN placement's answer is the worker's own business)
-    await frames(720);
+    let i0 = 0; for (; i0 < 60; i0++) { await P.frames(1); const q = pose(); if (!q.sound) break; last = q; }
+    await frames(720 - i0);
+    { const q = pose(); R.pose.held = { sound: q.sound, d: +V(q.at, last.at).toFixed(4), parts: partsOff(last, q), shown: [last.shown, q.shown], after: i0 + 1 }; }
     say('12 s after');                                 // 12 s: the card, the day re-applies, the clouds sampled at 4 Hz
     R.rows.diverged = read(); R.bad.diverged = scan();
     { const FRc = W.FLIGHT_REC, L = FRc && FRc.events ? FRc.events(100000).filter(e => e[1] === 'diverged') : []; R.rec = { n: L.length, d: L.length ? JSON.parse(JSON.stringify(L[L.length - 1][3] || null)) : null }; }
     W.document.getElementById('bGo').click();          // the card's Fly: fullReset
-    await frames(360);
+    { const F = R.pose.fresh = { frames: 120, unsound: 0, wreck: 0, offMax: 0, offAt: null, parts: null, first: null, shown: null };
+      for (let k = 0; k < F.frames; k++) { await P.frames(1); const q = pose();
+        if (!q.sound) F.unsound++;
+        if (!(V(q.at, ref.at) > 20)) F.wreck++;
+        const d = q.off ? V(q.off, ref.off) : NaN; if (!(d <= F.offMax)) { F.offMax = d; F.offAt = k; }
+        const po = partsOff(ref, q); if (!F.parts || !(po.max <= F.parts.max)) F.parts = Object.assign({ frame: k }, po);
+        if (!k) F.first = { at: q.at.map(x => +x.toFixed(2)), start: +V(q.at, start).toFixed(2), wreck: +V(q.at, ref.at).toFixed(2), off: d, parts: po };
+        F.shown = q.shown; }
+      F.offMax = +(+F.offMax).toFixed(4); }
+    await frames(240);
     R.rows.again = read(); R.bad.again = scan();
     // the next load's storage, and what it holds
     const LS = W.localStorage, dump = {};
@@ -187,6 +218,12 @@ function main() {
     check(!L.length, 'DRAWN ' + k + ': no number in the drawn scene that is not finite', L.length ? L.length + ': ' + L.slice(0, 12).map(x => x.what + ' @ ' + x.name + ' x' + x.n + (x.shown ? '' : ' (hidden)')).join(' | ') : '0');
     if (SHOW) for (const x of L.slice(12, 80)) console.log('      ' + JSON.stringify(x)); }
   check(!(A.nan || []).length, 'DRAWN: no geometry measured on a position that is not finite', (A.nan || []).join(' || '));
+  { const q = A.pose || {}, h = q.held || {}, f = q.fresh || {}, J = x => JSON.stringify(x);
+    check(q.moved > 50, 'HELD: the aeroplane stood well off its start when it broke down (the rows below can tell)', q.moved + ' m');
+    check(h.sound === false && h.d <= 0.05 && h.parts && h.parts.max <= 0.05 && !h.parts.lost && h.shown[0] === h.shown[1], 'HELD: the last sound pose, whole: the place and every part within 5 cm, as many meshes shown', J(h));
+    check(f.unsound === 0 && f.wreck === 0 && f.offMax <= 0.05, 'FRESH: from the first frame after Fly the drawn aeroplane is on the solver\'s place (5 cm), none at the wreck\'s', J(f));
+    // (25 cm: a control, a wheel's travel, an arm on the stick move that much between a taxi and a stand)
+    check(f.parts && f.parts.max <= 0.25 && !f.parts.lost && f.shown === q.shown, 'FRESH: every part, the pilot\'s arms with them, where a sound flight has it, as many meshes shown', J({ parts: f.parts, shown: [q.shown, f.shown] })); }
   // THE BREAKDOWN IS NOT SILENT (A0, 16 Dec): the held picture hides nothing from the log a player sends
   { const q = A.rec || {}, d = q.d || {};
     check(q.n === 1 && !!d.name && fin(d.step) && fin(d.lastV) && !!(d.firstNaN || d.fault), 'RECORDED: the flight log says which aeroplane, the step, the last speed and the first broken quantity, once', q.n + ' ' + JSON.stringify(d).slice(0, 400)); }
