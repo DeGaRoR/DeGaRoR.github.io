@@ -1586,10 +1586,43 @@ function unitName(units, i) {
   return (n > 1 ? 'Engines ' + first + '-' + (first + n - 1) : 'Engine ' + first) + ' · ' + where + ' · ' +
          (ENG_STACK_NAMES[u.stack] || u.stack) + (tags.length ? ' (' + tags.join(', ') + ')' : '');
 }
+// ENGUNITS E0: THE TREE'S ENGINE UNITS ARE GENERATED from the list. The static Engine / Cowl / Propeller parts stay
+// unit 1's (renamed "Engine 1 · nose · puller" when the aeroplane has more than one engine); every further unit gets a
+// part of its own under the Powerplant, "Engine 2 · back · pusher", that claims no row (the rows are still the shared
+// ones until E1: GATE PARTS' coverage is unchanged) and shows the unit's seven sections read-only (the user's order:
+// mounting point, simple or mirror, pusher / puller / both, what it wears, how many, type, tuning) through the editor's
+// panel provider CAGE_ENGUNIT_PANEL. refreshUnitParts(P) splices them into CAGE_PARTS and partByKey in place, so every
+// reader of the table sees them; it returns the units' signature and does nothing while it is unchanged.
+let unitSig = '';
+function refreshUnitParts(P) {
+  const units = P && +P.engOn ? engUnitsOf(P) : [];
+  const sig = units.map((u, i) => unitName(units, i)).join('|');
+  if (sig === unitSig) return sig;
+  unitSig = sig;
+  for (let i = CAGE_PARTS.length - 1; i >= 0; i--)
+    if (CAGE_PARTS[i].generated) { delete partByKey[CAGE_PARTS[i].key]; CAGE_PARTS.splice(i, 1); }
+  const E = partByKey.engine;
+  if (E && E.name0 == null) E.name0 = E.name;
+  const many = units.reduce((n, u) => n + unitEngines(u), 0) > 1;
+  if (E) E.name = many ? unitName(units, 0) : E.name0;
+  if (units.length < 2) return sig;
+  // after unit 1's own rows (the engine, the cowl and what hangs under them: the propeller), before the fuel
+  const ofUnit1 = p => { for (let a = p; a; a = a.parent ? partByKey[a.parent] : null) if (a.key === 'engine' || a.key === 'cowl') return true; return false; };
+  let at = 0;
+  CAGE_PARTS.forEach((p, i) => { if (ofUnit1(p)) at = i + 1; });
+  units.slice(1).forEach((u, j) => {
+    const p = { key: 'engine#' + (j + 2), name: unitName(units, j + 1), parent: 'power', layer: 'eng',
+                when: Q => +Q.engOn, generated: true, unit: j + 1, panel: 'CAGE_ENGUNIT_PANEL' };
+    CAGE_PARTS.splice(at + j, 0, p);
+    partByKey[p.key] = p;
+  });
+  return sig;
+}
+
 const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               partByKey, sectionOwner, paramOwner, expertGroup, EXPERT, HIDDEN,
               CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
-              engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX };
+              engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.CAGE_PARTS = API;

@@ -646,6 +646,40 @@ function editorInit(api) {
     return out.length ? out.join(' / ') + ' /' : '';
   };
 
+  // ENGUNITS E0: AN ENGINE UNIT'S COLUMN, read-only - its seven sections in the user's order (CONFIG-GENERIC-STUDY v3:
+  // "the steps should really only be the slider section order"). The rows themselves stay the shared ones on Engine 1
+  // until the units get their own (E1); a section says where its rows are meanwhile.
+  window.CAGE_ENGUNIT_PANEL = {
+    panel(p) {
+      const P = CU && CU.P, units = P && PT.engUnitsOf ? PT.engUnitsOf(P) : [], u = p && units[p.unit];
+      if (!u) return null;
+      const CARRIER = { direct: 'bolted on', nacelle: 'in a nacelle', pylon: 'on a pylon', pylon2: 'on two pylon legs (a V)' };
+      const KIND = { nose: 'nose', back: 'back (the aft bulkhead)', pylonBody: 'pylon on the fuselage', pylonWing: 'pylon on the wing',
+                     wing: 'wing', fin: 'fin' };
+      const per = Math.max(1, Math.round(+u.count || 1));
+      const one = PT.partByKey.engine ? PT.partByKey.engine.name.split(' · ')[0] : 'Engine 1';
+      const S = [
+        ['mounting point', (KIND[u.kind] || u.kind) + ', ' + (CARRIER[u.carrier] || u.carrier)],
+        ['simple or mirror', u.mirror ? 'mirror (one each side)' : 'simple'],
+        ['pusher, puller or both', u.stack === 'both' ? 'both (push-pull, in line)' : u.stack === 'push' ? 'pusher' : 'puller'],
+        ['what it wears', 'the cowl and mount of ' + one + ' for now'],
+        ['number of engines', u.mirror ? per + ' per wing' : u.stack === 'both' ? '2 (one pulls, one pushes)' : '1'],
+        ['type of engine', one + "'s (one engine type per aeroplane)"],
+        ['tuning', "on " + one + "'s part for now (the engine mount tile and its rows)"],
+      ];
+      const box = document.createElement('div');
+      box.className = 'edUnitPanel';
+      S.forEach(([h, v], i) => {
+        const hd = document.createElement('div'); hd.className = 'edUnitH';
+        hd.textContent = (i + 1) + ' · ' + h;
+        hd.style.cssText = 'opacity:.6;font-size:.85em;margin:.6em 0 .15em;text-transform:lowercase';
+        const vl = document.createElement('div'); vl.className = 'edUnitV'; vl.textContent = v;
+        box.append(hd, vl);
+      });
+      return box;
+    },
+  };
+
   const nameOf = p => {
     if (!p.count || !CU) return p.name;
     const n = p.count(CU.P);
@@ -806,7 +840,7 @@ function editorInit(api) {
       // the same element again: detached, never destroyed.
       if (p.panel) {
         const prov = window[p.panel];
-        const el = prov && prov.panel && prov.panel();
+        const el = prov && prov.panel && prov.panel(p);
         if (el) emitEls(p, nameOf(p), [el], null, true);
         continue;
       }
@@ -1731,6 +1765,10 @@ function editorInit(api) {
   // slider drag.
   function paintTree() {
     if (!CU || !treeEl) return;
+    // ENGUNITS E0: the engine units' parts follow the list (_cage_parts.js refreshUnitParts: a no-op while it is unchanged)
+    if (PT.refreshUnitParts) PT.refreshUnitParts(CU.P);
+    // (a unit that went away - another engine tile picked - hands its selection to Engine 1)
+    if (/^engine#/.test(sel) && !PT.partByKey[sel]) sel = 'engine';
     const rows = [];
     // THE ROOTS ARE THE TREE'S TOP LEVEL, in registration order, and each
     // one that says so brings its branch with it. They were two hard-coded
