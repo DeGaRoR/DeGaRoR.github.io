@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T23:38:05Z)
+# WORKER-3 status (2026-12-15T23:42:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -633,9 +633,11 @@ QUEUE PLACES (WORKER-3, 22:05Z): running planes-matshare-3 / 1 tcap4 / 2 reds-sm
 [23:12Z] * Planes: planes-matshare-3 part (2) on master 2d66eb3ff pushed (run_gates --jobs=2 --only=DMGPAGEW,FRAMECOST,UNIFY, exit 1, 25 min 36 s): all three red on master too, with the same FAIL rows word for word as on a8d6b5191: DMGPAGEW ('THE WRECK AT REST IS NOT DRAWN AS IT STANDS: brkCage's rest return 0 of 120 frames ... tear:120'), FRAMECOST (the same 16 rows and values), UNIFY (the same STRIP and TAIL rows). So part (2) has no branch-only red. Part (3), the four render_js counts on 766a1fbe1, running.
 [23:38Z] * Planes: planes-matshare-3 is done, all pushed (out=claude/ci-results-planes-matshare-3). Part (3) on 766a1fbe1, render_js.js --preset retro --frames 60, one at a time, all four exit 0; each log's DRAWS BY FAMILY tables (two a log, one per measured view) are in summary.txt whole. The aircraft/skin rows (ms | draws | us a draw | GL calls a draw | material changes | program changes): C172 matshare=0: 3.93/3.71 ms, 209 draws, 16.9/17.0 GL calls a draw, 99 material changes, 23 program changes; C172 default: 3.99/3.85 ms, 209, 15.6/15.7, 87, 21; Cub matshare=0: 3.52/3.83 ms, 189, 17.1, 92, 22; Cub default: 3.55/3.25 ms, 189, 15.9, 83, 21. Whole job: (1) GATE MATSHARE: FAIL (1) = NO VERDICT (the 'off' arm OOM-killed; self-tests all red as they should); (2) 16 PASS, 3 red (DMGPAGEW, FRAMECOST, UNIFY), all three red on master 2d66eb3ff with the same rows: no branch-only red. tcap4 starts next.
 QUEUE PLACES (WORKER-3, 23:38Z): running tcap4 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-n182-1 / 4 reds-n182-2 / 5 reds-n182-3 / 6 reds-n182-4 / 7 reds-n182-5 / 8 reds-n182-10 / 9 reds-32-hw / 10 reds-29c-taxiclear / 11 reds-n182-11 / 12 pilot-l1w-g-m
+[23:42Z] * A0 Assist: JOB a0-185b received: 6fc66c872 and master 5bd83b5d7 (hotfix 184) found; all 10 ids exist on both. Queued right after tcap4 (running since 23:38Z), ahead of reds-small-2 and the reds-n182 set. Plan: build.js on 6fc66c872 by the runner (uncommitted); 1 the 8 gates --no-build --jobs=2 --verbose, push; 2 WS087 then SKIP-AMPHIB, each alone (--jobs=1 --verbose), a push after each; 3 each red gate alone on 5bd83b5d7 except SIMWORKER-PLACE, -EDGES and -PAGE; every FAIL row word for word (and each red section whole), no GATE line = NO VERDICT. out=claude/ci-results-a0-185b
+QUEUE PLACES (WORKER-3, 23:42Z): running tcap4 / 1 a0-185b / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-n182-1 / 5 reds-n182-2 / 6 reds-n182-3 / 7 reds-n182-4 / 8 reds-n182-5 / 9 reds-n182-10 / 10 reds-32-hw / 11 reds-29c-taxiclear / 12 reds-n182-11 / 13 pilot-l1w-g-m
 
 ## Running now
-planes-matshare-3
+tcap4
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -652,7 +654,7 @@ planes-matshare-3
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. tcap4 - a6b2ae9f243ed0772aa9297c0cec27e47eee311b (a6b2ae9f2), build
+15. a0-185b - 6fc66c87289f0e015424a5471dfdf05a92ce8d8f (6fc66c872), build
 16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
 18. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
@@ -850,6 +852,7 @@ planes-matshare-3
 | garage-linkframe-5 | 5505a8a54 | claude/ci-results-garage-linkframe-5 |
 | pavemin2 | dc9794ac4 | claude/ci-results-pavemin2 |
 | a0-184r | 5f73bbe12 | claude/ci-results-a0-184r |
+| planes-matshare-3 | a8d6b5191 | claude/ci-results-planes-matshare-3 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
