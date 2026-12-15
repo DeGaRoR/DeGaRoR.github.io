@@ -1,6 +1,6 @@
-2026-12-15T18:39:24Z
-RUNNING: planes-arch2 motorglider + caravan since 2026-12-15T18:38:41Z + light: pilot-t42f-td shard 0 (resumed 18:38:41Z)
-QUEUE PLACES: HEAVY: 1 planes-arch2 motorglider + caravan (running) / 2 engunits-e0-2 / 3 draw-who-1 re-run / 4 progsort-p1 / 5 floatkit-2 / 6 gaugecull-b6 / 7 gaugecull-b5 batch 2 / 8 gaugecull-m5 / 9 cabinfar-5 / 10 cabindraws-5 part 3 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running)
+2026-12-15T18:44:46Z
+RUNNING: planes-arch2 motorglider + caravan since 2026-12-15T18:38:41Z + light: pilot-t42f-td shard 0
+QUEUE PLACES: HEAVY: 1 planes-arch2 motorglider + caravan (running) / 2 engunits-e0-2 / 3 engunits-ab-1 part 1 (received, A0 order: right after e0-2) / 4 draw-who-1 re-run / 5 progsort-p1 / 6 floatkit-2 / 7 gaugecull-b6 / 8 gaugecull-b5 batch 2 / 9 gaugecull-m5 / 10 cabinfar-5 / 11 cabindraws-5 part 3 / 12 engunits-ab-1 part 2 stills (low priority, page-like) / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5   LIGHT: pilot-t42f-td (running)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
