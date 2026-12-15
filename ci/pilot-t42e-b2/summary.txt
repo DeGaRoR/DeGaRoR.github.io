@@ -1,0 +1,6 @@
+# verbatim: GATE lines and FAIL lines, in run order
+=== CMD 2026-12-15T16:33:49Z: ( while sleep 1800; do bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh pilot-t42e-b2 >/dev/null 2>&1; done ) & PP=$!; node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --verbose --jobs=2 --only=TAXICLEAR,TAILWHEEL,PILOTACT; e=$?; kill $PP 2>/dev/null; exit $e
+GATE PILOTACT: PASS
+
+# parsed table (ID STATUS | first failing line)
+PILOTACT PASS
