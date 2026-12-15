@@ -6,3 +6,4 @@ CMD 2 (added, for the per-row table asked): cd flyDiy && node tools/run_gates.js
 caps: CMD 1 7200 s, CMD 2 2400 s (a cut = NO VERDICT (cut)); built files are rebuilt, never committed
 side b: 05241ed3d (FR-POSE (A0 14 Dec: the w6 spawn's log kept w3's heading through the l), start 2026-12-15T01:16:38Z
 side m: c1d0e0def (HANDOVER: hotfix 180 (bump-ladder-1 + shedscreen-1)), start 2026-12-15T01:31:33Z
+end: 2026-12-15T01:44:38Z
