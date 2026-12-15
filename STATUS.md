@@ -1,6 +1,6 @@
-2026-12-15T17:05:06Z
-RUNNING: townppl1 since 16:57Z (6 batches) + light beside it: cabindraws-5 parts 1+2 (running), then draw-who-1
-QUEUE PLACES: HEAVY: 1 townppl1 (running) / 2 draw-why-2 (ALONE: waits for the light lane to be empty too) / 3 gaugecull-b6 / 4 gaugecull-b5 batch 2 / 5 fwide4 / 6 planes-arch2 / 7 engunits-e0-2 / 8 floatkit-2 / 9 gaugecull-m5 / 10 cabinfar-5 (ref fd76874b0) / 11 cabindraws-5 part 3 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5   LIGHT: cabindraws-5 parts 1+2 (running) / draw-who-1
+2026-12-15T17:26:52Z
+RUNNING: townppl1 since 16:57Z (batch 4 of 6: NOCONES) + light beside it: cabindraws-5 part 2 (running), then draw-who-1
+QUEUE PLACES: HEAVY (A0 order 17:20Z): 1 townppl1 (running) / 2 fwide4 (holds release 184) / 3 planes-arch2 / 4 engunits-e0-2 / 5 draw-why-2 (ALONE, light lane kept empty) / 6 floatkit-2 / 7 gaugecull-b6 / 8 gaugecull-b5 batch 2 / 9 gaugecull-m5 / 10 cabinfar-5 (ref fd76874b0) / 11 cabindraws-5 part 3 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5   LIGHT: cabindraws-5 part 2 (running) / draw-who-1 (d1c94183b)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
