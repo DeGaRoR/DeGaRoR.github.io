@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T23:48:39Z)
+# WORKER-3 status (2026-12-15T23:54:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -639,9 +639,11 @@ QUEUE PLACES (WORKER-3, 23:42Z): running tcap4 / 1 a0-185b / 2 reds-small-2 / 3 
 [23:44Z] * World: tcap4 step 1 pushed (a6b2ae9f2, build.js first, not pushed; --jobs=1, exit 1, 4 min 21 s): PASS GFX, TREES, WORLDRENDER, FADES, SWAY, COVERBOOT, BUILT, COMMITHYGIENE; GATE UISMOKE: FAIL with no FAIL row: its section stops after the MAP line (the known master shape). Step 2 FRAMECOST on a6b2ae9f2 then a0c0713c1 running; step 3 runs UISMOKE alone on a0c0713c1.
 [23:48Z] * A0 REDS: dropped (none had started; marked paused, lines removed): reds-n182-1, -2, -3, -4, -5, -10, -11. None was running (tcap4 is running). Kept in their places: reds-small-2, reds-32-hw, reds-29c-taxiclear.
 QUEUE PLACES (WORKER-3, 23:48Z): running tcap4 / 1 a0-185b / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m
+[23:54Z] * World: tcap4 is done, all pushed (out=claude/ci-results-tcap4). Step 2 FRAMECOST --jobs=1: GATE FRAMECOST: FAIL (16) on a6b2ae9f2 and GATE FRAMECOST: FAIL (16) on a0c0713c1, the 16 FAIL rows the same word for word, names and values (the cub/cessna boot/garage counters); among ok rows only the wall times and two self-test counter lines differ (e.g. SELF-TEST b bytes.uniforms 418482 vs 419832). Step 3: GATE UISMOKE: FAIL on a0c0713c1, its whole section line for line the same as on a6b2ae9f2 (stops after the MAP line). Whole job: 8 PASS (GFX, TREES, WORLDRENDER, FADES, SWAY, COVERBOOT, BUILT, COMMITHYGIENE), UISMOKE and FRAMECOST red on master the same: no branch-only red; no cuts, no missing verdicts. a0-185b starts next.
+QUEUE PLACES (WORKER-3, 23:54Z): running a0-185b / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-32-hw / 4 reds-29c-taxiclear / 5 pilot-l1w-g-m
 
 ## Running now
-tcap4
+a0-185b
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -658,13 +660,12 @@ tcap4
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. a0-185b - d59bd52bf9438a6be65e69f8af9195c0fe80e999 (d59bd52bf), build
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+16. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+17. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+18. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+19. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -850,6 +851,7 @@ tcap4
 | pavemin2 | dc9794ac4 | claude/ci-results-pavemin2 |
 | a0-184r | 5f73bbe12 | claude/ci-results-a0-184r |
 | planes-matshare-3 | a8d6b5191 | claude/ci-results-planes-matshare-3 |
+| tcap4 | a6b2ae9f2 | claude/ci-results-tcap4 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
