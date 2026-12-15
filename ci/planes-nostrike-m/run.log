@@ -1,0 +1,562 @@
+===== CMD 1/1 2026-12-15T22:50:31Z: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=GLIDE,ENGINELESS,SAILPLANE,WINCH,TOW,DMGDRIVE,DMGDETERMINISM,BUILT,COMMITHYGIENE
+tools/flight_core.js (5196.2 KB), index.html (20867.1 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build b609fa99a393 (491 named inputs), 3087 ms
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 30 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 60 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 90 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 120 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 150 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 180 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 210 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 240 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 270 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 300 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 330 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 360 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 390 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 420 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 450 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 480 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 510 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 540 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 570 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 600 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 630 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 661 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 691 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 721 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 751 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 781 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 811 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 841 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 871 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 901 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 931 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 961 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 991 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1021 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1051 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1081 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1111 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1141 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1171 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1201 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1231 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1261 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1291 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1321 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1351 s
+[run_gates] 0/14 jobs done · running DMGDETERMINISM 1381 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 6 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 36 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 66 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 96 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 126 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 156 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 186 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 216 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 246 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 277 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 307 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 337 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 367 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 397 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 427 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 457 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 487 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 517 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 547 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 577 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 607 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 637 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 667 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 697 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 727 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 757 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 787 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 817 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 847 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 877 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 907 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 937 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 967 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 997 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 1027 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 1057 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 1087 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 1117 s
+[run_gates] 1/14 jobs done · running DMGDRIVE 1147 s
+[run_gates] 2/14 jobs done · running TOW/0 23 s, TOW/1 23 s
+[run_gates] 2/14 jobs done · running TOW/0 53 s, TOW/1 53 s
+[run_gates] 2/14 jobs done · running TOW/0 83 s, TOW/1 83 s
+[run_gates] 2/14 jobs done · running TOW/0 113 s, TOW/1 113 s
+[run_gates] 2/14 jobs done · running TOW/0 143 s, TOW/1 143 s
+[run_gates] 2/14 jobs done · running TOW/0 173 s, TOW/1 173 s
+[run_gates] 2/14 jobs done · running TOW/0 203 s, TOW/1 203 s
+[run_gates] 2/14 jobs done · running TOW/0 233 s, TOW/1 233 s
+[run_gates] 2/14 jobs done · running TOW/0 263 s, TOW/1 263 s
+[run_gates] 3/14 jobs done · running TOW/0 293 s, TOW/2 28 s
+[run_gates] 3/14 jobs done · running TOW/0 323 s, TOW/2 58 s
+[run_gates] 3/14 jobs done · running TOW/0 353 s, TOW/2 88 s
+[run_gates] 3/14 jobs done · running TOW/0 383 s, TOW/2 118 s
+[run_gates] 4/14 jobs done · running TOW/2 148 s, WINCH 22 s
+[run_gates] 4/14 jobs done · running TOW/2 178 s, WINCH 52 s
+[run_gates] 4/14 jobs done · running TOW/2 208 s, WINCH 82 s
+[run_gates] 4/14 jobs done · running TOW/2 238 s, WINCH 112 s
+[run_gates] 4/14 jobs done · running TOW/2 268 s, WINCH 142 s
+[run_gates] 4/14 jobs done · running TOW/2 298 s, WINCH 172 s
+[run_gates] 4/14 jobs done · running TOW/2 328 s, WINCH 202 s
+[run_gates] 4/14 jobs done · running TOW/2 358 s, WINCH 232 s
+[run_gates] 6/14 jobs done · running SAILPLANE 19 s, GLIDE/0 3 s
+[run_gates] 7/14 jobs done · running GLIDE/0 33 s, GLIDE/1 12 s
+[run_gates] 7/14 jobs done · running GLIDE/0 63 s, GLIDE/1 42 s
+[run_gates] 7/14 jobs done · running GLIDE/0 93 s, GLIDE/1 72 s
+[run_gates] 7/14 jobs done · running GLIDE/0 123 s, GLIDE/1 102 s
+[run_gates] 8/14 jobs done · running GLIDE/1 132 s, GLIDE/2 3 s
+[run_gates] 8/14 jobs done · running GLIDE/1 162 s, GLIDE/2 33 s
+[run_gates] 8/14 jobs done · running GLIDE/1 192 s, GLIDE/2 63 s
+[run_gates] 8/14 jobs done · running GLIDE/1 222 s, GLIDE/2 93 s
+[run_gates] 8/14 jobs done · running GLIDE/1 252 s, GLIDE/2 123 s
+[run_gates] 8/14 jobs done · running GLIDE/1 282 s, GLIDE/2 153 s
+[run_gates] 8/14 jobs done · running GLIDE/1 312 s, GLIDE/2 183 s
+[run_gates] 8/14 jobs done · running GLIDE/1 342 s, GLIDE/2 213 s
+[run_gates] 8/14 jobs done · running GLIDE/1 372 s, GLIDE/2 243 s
+[run_gates] 10/14 jobs done · running GLIDE/3 20 s, ENGINELESS 18 s
+[run_gates] 10/14 jobs done · running GLIDE/3 50 s, ENGINELESS 48 s
+[run_gates] 10/14 jobs done · running GLIDE/3 80 s, ENGINELESS 78 s
+[run_gates] 10/14 jobs done · running GLIDE/3 110 s, ENGINELESS 108 s
+[run_gates] 10/14 jobs done · running GLIDE/3 140 s, ENGINELESS 138 s
+[run_gates] 10/14 jobs done · running GLIDE/3 170 s, ENGINELESS 168 s
+[run_gates] 10/14 jobs done · running GLIDE/3 200 s, ENGINELESS 198 s
+[run_gates] 10/14 jobs done · running GLIDE/3 230 s, ENGINELESS 228 s
+[run_gates] 10/14 jobs done · running GLIDE/3 260 s, ENGINELESS 258 s
+[run_gates] 10/14 jobs done · running GLIDE/3 291 s, ENGINELESS 288 s
+[run_gates] 10/14 jobs done · running GLIDE/3 321 s, ENGINELESS 318 s
+[run_gates] 13/14 jobs done · running GLIDE/3 351 s
+[run_gates] 13/14 jobs done · running GLIDE/3 381 s
+[run_gates] 13/14 jobs done · running GLIDE/3 411 s
+=== GLIDE ===
+--- shard 0/4 (149.8 s) ---
+ok   CIRCUIT  motorglider (motor off), 280 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.3: burn 262 m, downwind 199 m, base 124 m, final 91 m; landed on the runway 874 m in (360 past the aim), 1.6 m off the centreline, sink 0.22 m/s, 1039 m left (completed)
+ok   FAIL300  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 300 m: the engine stopped at t=12 s, 327 m up — an emergency: gliding to Cannery Runway, 1399 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 9.2: downwind 261 m, base 139 m, final 88 m; landed on the runway 84 m in (65 past the aim), 8.5 m off the centreline, sink 2.70 m/s, 81 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (384.2 s) ---
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 15.5: burn 356 m, downwind 122 m, base 73 m, final 55 m; landed on the runway 918 m in (404 past the aim), 0.4 m off the centreline, sink 0.36 m/s, 1298 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 195 m, final 148 m; landed on the runway 106 m in (88 past the aim), 9.1 m off the centreline, sink 1.58 m/s, 57 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (253.2 s) ---
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.2: direct 656 m, final 77 m; landed on the runway 1363 m in (849 past the aim), 9.3 m off the centreline, sink 0.26 m/s, 593 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1477 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 540 m, downwind 301 m, base 151 m, final 96 m; landed on the runway 115 m in (97 past the aim), 6.2 m off the centreline, sink 1.54 m/s, 66 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (427.6 s) ---
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.3: downwind 199 m, base 113 m, final 81 m; landed on the runway 720 m in (348 past the aim), 1.7 m off the centreline, sink 0.58 m/s, 610 m left (completed)
+FAIL ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 23.4: burn 338 m, downwind 154 m, base 92 m, final 75 m; landed on the runway 982 m in (468 past the aim), 8.7 m off the centreline, sink 0.36 m/s, 113 m left (completed); the arrival DOES NOT COUNT (the propeller struck: a teardown before the next flight), the timed challenge no (flown with structural damage (the propeller struck: a teardown before the next flight)), the no-damage mission FAILED: the airframe was damaged (the propeller struck: a teardown before the next flight)
+GATE GLIDE: FAIL
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+(exit code 1)
+=== ENGINELESS ===
+A. THE ROW
+  ok   A engOn 0 writes one entry flagged none ({"type":"e811_velis","none":true}) and no vessel (0)
+  ok   A with the engine on: no flag, its vessel kept (1)
+[stderr]
+/workspace/wt/flyDiy/tools/_engineless_check.js:48
+  const q = at(dOff), w = at(dOn);
+               ^
+
+ReferenceError: Cannot access 'dOff' before initialization
+    at Object.<anonymous> (/workspace/wt/flyDiy/tools/_engineless_check.js:48:16)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+(exit code 1)
+=== SAILPLANE ===
+A. THE CATEGORY
+  ok   A the row writes the key: normal undefined, strong "sailplane", very light "light"
+  ok   A very light builds lighter than normal
+  ok   A heavier as a sailplane: the wing 40.6 -> 47.3 kg, the fuselage 27.3 -> 30.5, the gear 16.7 -> 16.8 (Nz not on the gear)
+  ok   A the four constructions: normal 3.8, very light 3.0, strong (sailplanes) 5.3, aerobatic 6.0 - the row's order
+  ok   A an unknown category: no key
+  ok   A the certificate flies the category: genCertify's limit genCertLim, the record's ultimate genCertUlt
+B. THE AIRBRAKES
+  ok   B the clamp: {"z0":0.88,"z1":0.92,"h":0.35} (a span of at least 4 %, the plate's height capped)
+  ok   B the strips: 4 carry the brake (0.38 0.77 0.38 0.77), no other strip a key
+  ok   B the boxes 3.4 kg, their own line
+  ok   B the handle only on a build with brakes
+  ok   B full out at 28 m/s: the drag 197.1 -> 585.3 N, the L/D 24.5 -> 8.2
+  ok   B the plates drawn, each sliding up (0.16, 0.16 m)
+  ok   B the blue handle in the cockpit, on the airbrake
+  ok   B the input: 8 out, 7 in (the brackets are the radio's), written only where the handle is
+C. THE LS4-ALIKE
+  ok   C the card: engineless, NACA 2415, sailplane, the tow release cg, airbrakes
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3733:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1402:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2254:19)
+    at PAGE.post (_cage_crew.js:3733:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:605:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1402:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== TOW ===
+--- shard 0/3 (391.4 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 369 m at most; the line 4.83 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.5 m/s, bank 0.6 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 301 m up at 24.9 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 598 m, burn 431 m, downwind 194 m, base 104 m, final 68 m); landed OFF it 324 m in, 1.7 m off the centreline, -132 m left (completed)
+ok   PERF     the glider's frame 6.303 ms without the line, 7.318 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (265.3 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.3: burn 356 m, downwind 191 m, base 102 m, final 65 m; landed on the runway, 877 m in (364 past the aim), 2.4 m off the centreline, sink 0.24 m/s, 1038 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+[stderr]
+SHARD 1/3: 2 of 5 heavy jobs
+--- shard 2/3 (385.5 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 15.5: burn 344 m, downwind 122 m, base 79 m, final 64 m; landed on the runway, 913 m in (399 past the aim), 0.0 m off the centreline, sink 0.36 m/s, 1303 m left (completed)
+GATE TOW: PASS
+[stderr]
+SHARD 2/3: 1 of 5 heavy jobs
+=== WINCH ===
+ok   LAUNCH    the motorglider (motor off, 278 kg; the hook 2 nodes) on 1000 m of cable to the winch, Jolene AFB 13/31 from runway 13's end: lift-off 3.9 s, 24.3 m/s, 30 m; the climb at 24.0-25.1 m/s (the driver holds 24.7, Vs 15.4); released at 245 m, 41 s, 24.0 m/s, 89 m short of the winch (the top of the launch (the back-release: the line 70° up)); the line 3.14 kN at most (weak link 4.4 kN); the drum 28.7 m/s at most
+ok   RUNNER    the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip 51 N at most (without the runner 0); the bank on the ground run 0.4 deg settled, 0.9 as the runner lets go at 6 m/s (without: 1.2), 2.2 at most (without: 2.4); lift-off 6.9 s, 33.5 m/s (without: 6.2 s)
+ok   GLIDE     released, 15 s gliding: 23.2-24.7 m/s, bank 0.5 deg at most, 219 m at the end; the drum braked to 0.00 m/s
+ok   RELEASE   the key at 100 m: off at 100.1 m (released by the pilot); the drum 0.00 m/s 6 s on
+ok   WEAK      a 1.5 kN weak link: the weak link broke (1.5 kN) at 1.5 s, 1.1 m up
+ok   CUT       a back-release that does not let go: the winch driver cut the cable (the guillotine: the line 80° up and still on) at 243 m, 43 m short of the winch
+ok   SHORT     600 m of cable: released at 125 m (the top of the launch (the back-release: the line 70° up)), below the 1000 m launch's 245 m
+ok   AUTOPILOT the launch by the autopilot: released at 245 m, the pilot from 43 s: CLIMB -> GLIDE; 40 s on 172 m up at 24.0 m/s
+ok   CIRCUIT   released at 245 m; left-hand at Jolene AFB 13/31: burn 215 m, downwind 178 m, base 110 m, final 77 m; landed on the runway, 1.5 m off the centreline, sink 0.40 m/s, 1016 m left (completed)
+ok   PERF      the glider's frame 4.444 ms without the line, 4.780 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+ok   DRAWS     the permanent winch: 239 meshes (0 with an onBeforeRender) merged into 13 (0), 13 materials of 13, 63672 triangles of 63672; the world box moved 0.000 mm, the fairlead 0.0000 mm; aLoc + aBox carried; the LOD at 0 / 300 / 900 m (far: steel, deck, trim, rubber, body, shadows near only); shown: 50 m 13/-/-, 320 m -/5/-, 920 m -/-/0, 2000 m -/-/0; a second apply a no-op; per draw nothing (no onBeforeRender, uniformsNeedUpdate or uWxInv in _winch_weather.js)
+ok   MODULE    winch_mode.js in node: 1000 m of cable to a winch set up at Jolene AFB 13/31's far end; the winch in the scene (239 parts merged into 18 meshes, the club's weathering on 18 of them, the fairlead 999 m from the start), the cable drawn; the launch by the hands: the top of the launch (the back-release: the line 70° up) at 245 m; the plate: "on the winch cable, 1000 m - the winch takes up the slack as you fly (the autopilot flies the launch)" / "on the winch: 2.1 kN, the cable 7° up, reeling 71 km/h (the driver holds 89 km/h) - R to release" / "off the cable: the top of the launch (the back-release: the line 70° up)"; towStop cleared it; a PERMANENT winch 900 m ahead: the cable to it (901 m, 0 built), still standing after the launch
+ok   PLACED    the record's permanent winch (1, the user's: one, at the far end from the usual take-off): xw_winch at (-1164.88, -496.19) yaw -2.2864: station 40 m of 2325 (40 m from the far end), 25.5 m off the centreline, the fairlead 2172 m from the usual line-up (station 2215), facing it 1.000
+ok   PLACED    winchStart from the usual line-up takes xw_winch (2173 m of cable, 0 built); from the other end (the winch behind it) one is set up (1000 m, 1 built) and towStop takes it away (0 left); xw_winch stays
+ok   LONG      the permanent winch's whole cable (2172 m, its length from the usual line-up): lift-off 4.1 s, the climb at 23.9-24.9 m/s, the top of the launch (the back-release: the line 70° up) at 577 m, 86 s; the line 3.14 kN at most (weak link 4.4), the drum 27.6 m/s at most; the pilot CLIMB -> GLIDE
+ok   PLACED    it collides: 84580 triangles in 9 x 18 columns of 0.5 m; a point inside it pushed out yes, 2 m clear of its side clear; its nearest column 24.00 m off the centreline (the paved edge 22.5)
+ok   PLACED    13 materials on a winch, every one a MeshStandardMaterial made by MATLIB (0 with maps in node - the house library's scans are the page's Images, HOUSE_TEX_SETS)
+ok   PLACED    the censuses' box for gen:winch [-1.46, 0, -2.98, 1.19, 4.26, 4.25] holds the built winch [-1.45, -0.00, -2.97 .. 1.18, 4.25, 4.25]
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+=== DMGDRIVE ===
+1. THE BANDS AND THE TIERS (the laws, 33_drive.js)
+  ok    the engine 8.0 % over its maximum for 30 s reaches 'logged' (want 'logged'; dose 0.00) - SB 369: up to 10 % - no action, a logbook entry [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 2 s reaches 'inspect' (want 'inspect'; dose 0.00) - SB 369: 10-20 % - the prop off, the flange's run-out, the valve train [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 0.5 s reaches 'none' (want 'none'; dose 0.00) - the 1 s filter (a frame's tick is not an overspeed: nothing logged, the peak kept) [GAME - no source]
+  ok    the engine 25.0 % over its maximum for 1.5 s reaches 'overhaul' (want 'overhaul'; dose 0.00) - SB 369: past 20 % - the engine overhauled [as recalled - A0 to open]
+  ok    the engine 35.0 % over its maximum for 2 s reaches 'overhaul' (want 'overhaul'; dose 0.20) - the failure dose 0.20 < 0.25 [GAME - no source]
+  ok    the engine 35.0 % over its maximum for 3 s reaches 'failed' (want 'failed'; dose 0.30) - the failure dose 0.30 >= 0.25: a thrown rod / valve [GAME - no source]
+  ok    the engine 50.0 % over its maximum for 1.05 s reaches 'failed' (want 'failed'; dose 0.26) - 50 % over for 1 s [GAME - no source]
+  (Lycoming Service Bulletin No. 369 family (engine inspection after overspeed; current letter not recalled))
+  ok    23.361(c): 4 cylinders -> limit torque = mean x 2 [as recalled - A0 to open]
+  ok    23.361(c): 3 cylinders -> limit torque = mean x 3 [as recalled - A0 to open]
+  ok    23.361(c): 2 cylinders -> limit torque = mean x 4 [as recalled - A0 to open]
+  ok    23.361(c): 6 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): 9 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): a turboprop -> limit torque = mean x 1.25 [as recalled - A0 to open]
+  ok    a strike 2 % into the disc (soft, tip 200 m/s, the blade's 120): brush - tips dressed on the ground (no separation on a soft brush) [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 80 m/s, the blade's 120): bent - a bite of 10 % into the ground at idle: bent [GAME - no source]
+  ok    a strike 30 % into the disc (soft, tip 80 m/s, the blade's 120): stoppage - 30 %: the prop stopped (SB 533's sudden stoppage) [GAME - no source]
+  ok    a strike 10 % into the disc (rigid, tip 80 m/s, the blade's 120): stoppage - a trunk 10 % into the disc stops it [GAME - no source]
+  ok    a strike 20 % into the disc (water, tip 80 m/s, the blade's 120): bent - the water gives: bent at 20 % [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 211 m/s, the blade's 120): separation - a wood tip grazing a trunk at full power breaks off [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 150 m/s, the blade's 200): brush - an alloy tip at 150 m/s only dents [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 211 m/s, the blade's 120): separation - wood into the ground at full power: a blade breaks [GAME - no source]
+  ok    a strike 5 % into the disc (water, tip 150 m/s, the blade's 120): bent - carbon into the water at 150 m/s bends (the water gives: 1.6 x the tip speed) [GAME - no source]
+  ok    a strike 100 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): separation - a wood prop at idle into a trunk: its blades break (the engine stops; the hub stays on its flange) [as recalled - A0 to open]
+  ok    a strike 100 % into the disc (rigid, tip 13 m/s, the blade's 120, eR 0.5): stoppage - a wood prop barely turning (eR 0.5) into a trunk stops whole [as recalled - A0 to open]
+  ok    a strike 3 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): brush - a wood tip grazing a trunk at idle: a brush still (the energy grades past the brush only) [as recalled - A0 to open]
+  ok    a strike 6 % into the disc (hard, tip 80 m/s, the blade's 200): stoppage - an alloy prop 6 % into the paving at idle: stopped (soft ground: bent) [GAME - no source]
+  ok    a strike 3 % into the disc (hard, tip 236 m/s, the blade's 200): brush - a tip grazing the paving: a brush [GAME - no source]
+  ok    a strike 6 % into the disc (hard, tip 236 m/s, the blade's 200): separation - the 172 at full power 6 % into the runway: a blade lost - and it stops (the stop at 4 % on hard ground) [GAME - no source]
+(1154 s, 6 builds; damage on, on the certificate)
+Cub:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.17 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.71 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.76 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.72 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.17 m/s, throttle 0.68): 2085 rpm against 2300 (-9.4 %), tip Mach 0.65 -> 'none' - no exceedance
+  ok    VNE idle (52.17 m/s, throttle 0.00): 1298 rpm against 2300 (-43.6 %), tip Mach 0.42 -> 'none' - no exceedance
+  ok    VNE off (52.17 m/s, throttle 0.00): 1133 rpm against 2300 (-50.8 %), tip Mach 0.38 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.08 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.18 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 128 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 212 m/s): a blade breaks off and the prop turns on short of it - 30.73 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 2.28 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 64 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.14 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.14 of its yield, MNTTR-S0TR) and lets go at 7.37 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTBL-S0BL) and lets go at 23.27 x it (MNTBL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTBR-S0BR) and lets go at 23.27 x it (MNTBR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 11.83 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 11.83 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0TL) and lets go at 7.98 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0TR) and lets go at 7.98 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.38, pitch 2.10 rad/s (2.10 x 23.371's) - the mount at 0.14 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2194 rpm, the disc's least clearance 0.24 m
+  ok    a 4.07 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.24 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.16 R), the engine stopped, a teardown owed)
+Jodel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (60.79 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.69 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (74.30 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.70 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (60.79 m/s, throttle 0.69): 2049 rpm against 2300 (-10.9 %), tip Mach 0.62 -> 'none' - no exceedance
+  ok    VNE idle (60.79 m/s, throttle 0.00): 1227 rpm against 2300 (-46.7 %), tip Mach 0.40 -> 'none' - no exceedance
+  ok    VNE off (60.79 m/s, throttle 0.00): 1051 rpm against 2300 (-54.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.03 s in, the strike 0.10 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.16 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.19 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 107 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 122 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 203 m/s): a blade breaks off and the prop turns on short of it - 26.46 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 3.43 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 62 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 0.94 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.12 of its yield, MNTTR-S0TR) and lets go at 8.58 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0TL) and lets go at 24.03 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0TR) and lets go at 24.03 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.52 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.52 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0TL) and lets go at 9.29 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0TR) and lets go at 9.29 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.20, pitch 2.61 rad/s (2.61 x 23.371's) - the mount at 0.13 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2175 rpm, the disc's least clearance 0.19 m
+  ok    a 3.92 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.19 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.17 R), the engine stopped, a teardown owed)
+metal Cessna:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (84.33 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.78 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (103.07 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.80 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (84.33 m/s, throttle 0.70): 2265 rpm against 2450 (-7.6 %), tip Mach 0.73 -> 'none' - no exceedance
+  ok    VNE idle (84.33 m/s, throttle 0.00): 1421 rpm against 2450 (-42.0 %), tip Mach 0.50 -> 'none' - no exceedance
+  ok    VNE off (84.33 m/s, throttle 0.00): 1249 rpm against 2450 (-49.0 %), tip Mach 0.45 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.07 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.17 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.02 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.26 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'stoppage' (tip 136 m/s), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2254 rpm, tip 225 m/s): a blade breaks off and the prop turns on short of it - 60.47 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 8.92 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (686 rpm, tip 68 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 922.71 N m (mean 461.35 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.97 kg m2 at 256.56 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.09 of its yield, MNTTR-S0BR) and lets go at 11.56 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.02 of its yield, MNTTL-S0BL) and lets go at 45.38 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.02 of its yield, MNTTR-S0BR) and lets go at 45.38 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TL) and lets go at 12.56 x it (MNTTR-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TR) and lets go at 12.56 x it (MNTTL-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.27 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.27 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.05, pitch 3.27 rad/s (3.27 x 23.371's) - the mount at 0.15 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2331 rpm, the disc's least clearance 0.22 m
+  ok    a 4.61 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.22 m
+Cessna floats:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (79.55 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.87 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (97.23 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.88 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (79.55 m/s, throttle 0.69): 2332 rpm against 2575 (-9.4 %), tip Mach 0.79 -> 'none' - no exceedance
+  ok    VNE idle (79.55 m/s, throttle 0.00): 1433 rpm against 2575 (-44.3 %), tip Mach 0.52 -> 'none' - no exceedance
+  ok    VNE off (79.55 m/s, throttle 0.00): 1246 rpm against 2575 (-51.6 %), tip Mach 0.47 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc clears the water by 0.35 m - no strike, the engine running
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the Cessna on floats, a trunk grazing the tips at full power (2369 rpm): a blade breaks off, 87.83 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398; opened 2026-10-25 by HYDRO-TRIM G3448]
+  ok    the same graze at idle (721 rpm, tip 78 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 863.15 N m (mean 648.98 x 1 through the reduction x 1.33, 6 cylinders); the prop's I 2.80 kg m2 at 269.65 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, MNTTR-S0BR) and lets go at 6.52 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0BL) and lets go at 23.92 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0BR) and lets go at 23.92 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0BL) and lets go at 7.76 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0BR) and lets go at 7.76 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0BL) and lets go at 9.10 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0BR) and lets go at 9.10 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.41, pitch 1.56 rad/s (1.56 x 23.371's) - the mount at 0.11 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2449 rpm, the disc's least clearance 0.50 m
+  ok    a 4.71 g pull at full power: no strike, no exceedance
+twin floatplane:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.25 m/s, throttle 1.00): 6495 rpm against 6800 (-4.5 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.86 m/s, throttle 1.00): 6500 rpm against 6800 (-4.4 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.25 m/s, throttle 0.55): 5307 rpm against 6800 (-22.0 %), tip Mach 0.63 -> 'none' - no exceedance
+  ok    VNE idle (52.25 m/s, throttle 0.00): 3299 rpm against 6800 (-51.5 %), tip Mach 0.41 -> 'none' - no exceedance
+  ok    VNE off (52.25 m/s, throttle 0.00): 2769 rpm against 6800 (-59.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'bent', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the twin on floats, a trunk grazing the tips at full power (2282 rpm): a blade breaks off, 23.84 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398, opened 2026-10-08]
+  ok    the same graze at idle (695 rpm, tip 69 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (9860 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 739.03 N m (mean 70.52 x 2.62 through the reduction x 4, 2 cylinders); the prop's I 0.76 kg m2 at 259.80 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.25 of its yield, CGE-WF) and lets go at 3.96 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.86, pitch 3.10 rad/s (3.10 x 23.371's) - the mount at 0.40 of its certified yield (MNTR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 6164 rpm, the disc's least clearance 0.40 m
+  ok    a 5.02 g pull at full power: no strike, no exceedance
+Super Petrel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (65.10 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.63 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (79.56 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.65 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (65.10 m/s, throttle 0.68): 5083 rpm against 5800 (-12.4 %), tip Mach 0.56 -> 'none' - no exceedance
+  ok    VNE idle (65.10 m/s, throttle 0.00): 2963 rpm against 5800 (-48.9 %), tip Mach 0.36 -> 'none' - no exceedance
+  ok    VNE off (65.10 m/s, throttle 0.00): 2493 rpm against 5800 (-57.0 %), tip Mach 0.32 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'stoppage', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  ok    a trunk grazing the tips (3 cm) at full power (2196 rpm, tip 184 m/s): a blade breaks off and the prop turns on short of it - 11.87 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 1.32 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (668 rpm, tip 56 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (8410 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 588.12 N m (mean 121.01 x 2.43 through the reduction x 2, 4 cylinders); the prop's I 0.51 kg m2 at 249.95 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, ENGL-WF) and lets go at 6.53 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.03 of its yield, CGE-WR) and lets go at 30.70 x it (CGE-WR: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.03 of its yield, CGE-WR) and lets go at 30.70 x it (CGE-WR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.07 of its yield, ENGL-S3TL) and lets go at 14.61 x it (ENGL-S3TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.07 of its yield, ENGR-S3TR) and lets go at 14.61 x it (ENGR-S3TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.16 of its yield, ENGL-WF) and lets go at 6.29 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.16 of its yield, ENGR-WF) and lets go at 6.29 x it (ENGR-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.17, pitch 2.79 rad/s (2.79 x 23.371's) - the mount at 0.21 of its certified yield (ENGR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 5478 rpm, the disc's least clearance 0.16 m
+  ok    a 3.65 g pull at full power: no strike, no exceedance
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 abecaf69e1a39ee6)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan fc0bc350c872998085170970, ignition fc0bc350c872998085170970
+  ok    jodel: the certificate under turbofan 5d631ec069910e23677e5e86, ignition 5d631ec069910e23677e5e86
+  ok    metal: the certificate under turbofan f9f1967de9429adf8ae78551, ignition f9f1967de9429adf8ae78551
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.4 J, one hash 89d80d17594e1788 under 3 tier sets
+  ok    cub/trunk0/on: 104 broken, 26535 J, one hash 5efbd7e4dbf72ad9 under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13766.6 J, one hash 75e60fbc611b188b under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash e00dd797df7e752e under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash f223d3aeaf5aa2de under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 3016e9419fd969a7 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash d0ff4f2e71eaf0d8 under 3 tier sets
+  ok    jodel/trunk0/on: 137 broken, 12195.2 J, one hash 65b75bda27ee2c21 under 6 tier sets
+  ok    jodel/trunk25/on: 59 broken, 4518.4 J, one hash e6ffc7773017feac under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 27e2b5ae60d69d62 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash f1c77bb852ce4072 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 36b21a93bd707873 under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3559.9 J, one hash d8b91eaa9ab25f6d under 3 tier sets
+  ok    metal/trunk0/on: 117 broken, 39207.7 J, one hash fdd9da0101ecbda6 under 6 tier sets
+  ok    metal/trunk25/on: 35 broken, 19407.9 J, one hash b78581d9f0477133 under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 4835ec96dc73f596 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash d99126a6fc13fd01 under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  ok    the census: 611 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), none stray
+  ok    the parity script in node: the Jodel's centreline 65b75bda27ee2c21 = the library's 65b75bda27ee2c21
+  ok    THE PAGE'S Math UNTOUCHED after the core loads: `Math` is the page's own object (globalThis.Math too), Math.sin === the builtin true, Math.pow === the builtin true, 45 of 45 properties unchanged; CORE_MATH the core's own (frozen; its sin / pow not the builtins)
+  FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 158.0.8127.88 3c047991db91fe28 (24 broken, 10812.8 J) - node 89d80d17594e1788 (24)
+  FAIL  cub/trunk0/on: Chromium 158.0.8127.88 b258e35b4c1e6110 (105 broken, 26867.6 J) - node 5efbd7e4dbf72ad9 (104)
+  FAIL  cub/trunk25/on: Chromium 158.0.8127.88 d2754e4c10722e16 (54 broken, 13775.6 J) - node 75e60fbc611b188b (54)
+  FAIL  cub/trunk0/off: Chromium 158.0.8127.88 2ac9efa5937c59ff (0 broken, 0.0 J) - node e00dd797df7e752e (0)
+  FAIL  cub/flight/off: Chromium 158.0.8127.88 e61cf1c42e6c975c (0 broken, 0.0 J) - node f223d3aeaf5aa2de (0)
+  FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 1c77f7f078233732 (137 broken, 12196.7 J) - node 65b75bda27ee2c21 (137)
+  FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 1e10a058a2dfc380 (59 broken, 4518.4 J) - node e6ffc7773017feac (59)
+  FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 497b3ae25db834b9 (0 broken, 0.0 J) - node 27e2b5ae60d69d62 (0)
+  FAIL  jodel/flight/off: Chromium 158.0.8127.88 b892269e4d2e53e7 (0 broken, 0.0 J) - node f1c77bb852ce4072 (0)
+  FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+  FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+  FAIL  metal/trunk0/on: Chromium 158.0.8127.88 4efc4e4c61ecbbf8 (117 broken, 39093.1 J) - node fdd9da0101ecbda6 (117)
+  FAIL  metal/trunk25/on: Chromium 158.0.8127.88 4fb0af25cf692d8e (35 broken, 19407.9 J) - node b78581d9f0477133 (35)
+  FAIL  metal/trunk0/off: Chromium 158.0.8127.88 3ca814e627121175 (0 broken, 0.0 J) - node 4835ec96dc73f596 (0)
+  FAIL  metal/flight/off: Chromium 158.0.8127.88 c9e894d89500a7af (0 broken, 0.0 J) - node d99126a6fc13fd01 (0)
+  REPORT  the BUILTINS, Chromium 158.0.8127.88 against node 12.4.254.21-node.57 (200 000 arguments each): sin 3335, cos 3310, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 12807, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+  ok    the core's fsin / fcos / fpow against node's Math.sin / cos / pow: 0 of 300000 arguments (+ the specials) differ
+  28/47 checks, 1405 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base a0c0713c1)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build b609fa99a393 (491 named inputs) in /tmp/flydiy-built-DJFnCo
+  the working tree's outputs = the fresh build (7 files)
+  HEAD b43729851d's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+GLIDE     FAIL   427.6 s  [4 shards]
+ENGINELESS FAIL   324.9 s
+SAILPLANE PASS    37.5 s
+TOW       FAIL   391.4 s  [3 shards]
+WINCH     PASS   242.9 s
+DMGDRIVE  PASS  1154.3 s
+DMGDETERMINISM FAIL  1404.9 s
+COMMITHYGIENE PASS     0.9 s
+BUILT     PASS     3.8 s
+total           3988.2 s
+wall            4040.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-15T23:57:55Z
