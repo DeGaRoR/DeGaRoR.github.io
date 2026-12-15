@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-15T14:59:23Z
+# WORKER-1 status, 2026-12-15T14:59:41Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- a0-181t since 14:59:17Z
+- a0-uismoke since 14:59:35Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -11,6 +11,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pavlod-a  ref=eedf761c00a6f671f214e1d76d838d5c8a1c2688 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-21  ref=6c1bd077b4367aea2f3fa074c8fc9a0879a09edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- a0-181t  ref=36bf18521636daf49ed5e77134be2682fcd3cd9b
 - pilot-t42e-b2  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-b3  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
