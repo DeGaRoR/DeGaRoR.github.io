@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T20:43:22Z)
+# WORKER-3 status (2026-12-15T20:51:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -605,9 +605,11 @@ QUEUE PLACES (WORKER-3, 20:32Z): running pavemin2 / 1 a0-184r / 2 planes-matshar
 [20:42Z] * World: JOB tcap4 received, in arrival order: 15th, after pilot-l1w-g-m (14 jobs ahead, incl. the reds-n182 night set for Wednesday 11:00Z), so it will likely start Wednesday afternoon; place it elsewhere if that is too late and I drop it. a6b2ae9f2 and a0c0713c1 found; all 10 ids exist on both. Steps as sent, a push after each: build.js by the runner (not pushed); 1 run_gates --only=GFX,TREES,WORLDRENDER,FADES,SWAY,COVERBOOT,BUILT,COMMITHYGIENE,UISMOKE --jobs=1; 2 FRAMECOST --jobs=1 on a6b2ae9f2 then on a0c0713c1, rows by name and value; 3 each step-1 red alone on a0c0713c1. Summary: every GATE line with its SHA, FAIL rows by name ref against master, each red section whole.
 QUEUE PLACES (WORKER-3, 20:42Z): running pavemin2 / 1 a0-184r / 2 planes-matshare-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-n182-1 / 6 reds-n182-2 / 7 reds-n182-3 / 8 reds-n182-4 / 9 reds-n182-5 / 10 reds-n182-10 / 11 reds-32-hw / 12 reds-29c-taxiclear / 13 reds-n182-11 / 14 pilot-l1w-g-m / 15 tcap4
 [20:43Z] * World: pavemin2 step 5 pushed (dc9794ac4, FRAMECOST --jobs=1, 4 min 40 s): GATE FRAMECOST: FAIL (16). The 16 FAIL rows are word for word the 16 that master 2d66eb3ff gave in treepace2 an hour ago (cub and cessna boot/garage counters, e.g. 'FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608'), names and values. Step 6 (master 2d66eb3ff: FRAMECOST, then UISMOKE and MICRO alone) running.
+[20:51Z] * World: pavemin2 is done, all pushed (dc9794ac4 against master 2d66eb3ff). Step 6 on master: GATE FRAMECOST: FAIL (16), the same 16 rows word for word (names and values) as on the branch; GATE UISMOKE: FAIL, its whole section line for line the same as on the branch (stops after the MAP line); GATE MICRO: FAIL, the same FAIL row as on the branch (the expected 'Jolene as shipped is bumpy at the user's marks'). Whole job: on dc9794ac4, 22 PASS (GFX, BUILT, COMMITHYGIENE, PAVEMENT, PROGRAMS, ROADLOD, FADES, LOOKS, PAVEXACT, STRIPINC, STRIPWORKER, STRIPSURF, STRIPGROUND, RWYLIGHTS, RWYKIT, NOCONES, RWYTREES), 3 red (UISMOKE, MICRO, FRAMECOST), all three red on master the same: no branch-only red. No cuts, no missing verdicts. a0-184r starts next.
+QUEUE PLACES (WORKER-3, 20:51Z): running a0-184r / 1 planes-matshare-3 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-n182-1 / 5 reds-n182-2 / 6 reds-n182-3 / 7 reds-n182-4 / 8 reds-n182-5 / 9 reds-n182-10 / 10 reds-32-hw / 11 reds-29c-taxiclear / 12 reds-n182-11 / 13 pilot-l1w-g-m / 14 tcap4
 
 ## Running now
-pavemin2
+a0-184r
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -624,22 +626,21 @@ pavemin2
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. a0-184r - 5f73bbe1213e55a2a3bc6705d846c43b82248124 (5f73bbe12)
-16. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
-17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-19. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-20. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-21. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-22. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-23. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-24. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-25. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-26. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-27. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
-28. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-29. tcap4 - a6b2ae9f243ed0772aa9297c0cec27e47eee311b (a6b2ae9f2), build
-30. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. planes-matshare-3 - a8d6b5191f137c0895929b78347b32a1ea24a4e5 (a8d6b5191)
+16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+18. reds-n182-1 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+19. reds-n182-2 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+20. reds-n182-3 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+21. reds-n182-4 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+22. reds-n182-5 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+23. reds-n182-10 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+24. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+25. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+26. reds-n182-11 - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff)
+27. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+28. tcap4 - a6b2ae9f243ed0772aa9297c0cec27e47eee311b (a6b2ae9f2), build
+29. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -822,6 +823,7 @@ pavemin2
 | a0-183g | a7ac8b81e | claude/ci-results-a0-183g |
 | treepace2 | 3936ff172 | claude/ci-results-treepace2 |
 | garage-linkframe-5 | 5505a8a54 | claude/ci-results-garage-linkframe-5 |
+| pavemin2 | dc9794ac4 | claude/ci-results-pavemin2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
