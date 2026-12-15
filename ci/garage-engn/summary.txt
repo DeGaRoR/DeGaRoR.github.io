@@ -1,3 +1,7 @@
-garage-engn exit 1
-NO VERDICT (no GATE ENGN line)
-FAIL rows:
+garage-engn @ 9453dc5bd066f3777643262a2b5b907cbcac2de0: exit 1
+GATE ENGN: NO VERDICT (crash, no GATE ENGN line)
+Rows 1-3 printed PASS (17 rows), then the --worker child crashed:
+  Error: STALE CORE: .../flyDiy/tools/flight_core.js was built from other sources (body-sha256 fea845d34e974ca7, its src/core now 8507daf514e417b6) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+The ref's committed tools/flight_core.js is not built from its own src/core. The job said no build, so WORKER-4 did not build.
+To get a verdict, send the job again with "build" (or a built SHA).
+No FAIL rows.
