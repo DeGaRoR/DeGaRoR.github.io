@@ -1,0 +1,53 @@
+a0-182b: FRAMECOST, side b 0ad8f007c (a0-cand-182) vs side m 36bf18521 (a0-cand-181); logs b_framecost.log, m_framecost.log
+GATE lines b | m:  GATE FRAMECOST: FAIL (16) | GATE FRAMECOST: FAIL (18)
+
+FAIL rows by name: both 16 / b only 0 / m only 2
+  m only: FRAMECOST: FAIL cessna taxi/tris.main rose 22040785 -> 22360094 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  m only: FRAMECOST: FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  both: FRAMECOST: FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  both: FRAMECOST: FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  both: FRAMECOST: FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  both: FRAMECOST: FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  both: FRAMECOST: FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  both: FRAMECOST: FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  both: FRAMECOST: FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  both: FRAMECOST: FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+  both: FRAMECOST: FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  both: FRAMECOST: FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  both: FRAMECOST: FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  both: FRAMECOST: FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  both: FRAMECOST: FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  both: FRAMECOST: FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  both: FRAMECOST: FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  both: FRAMECOST: FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+
+the whole FRAMECOST row diff (rows 339 on b, 339 on m; every row whose baseline, value or mark differs, or that one side lacks):
+  plane|counter                                          b now (mark)   m now (mark)   baseline b / m
+  cessna|boot/garage:craft/three.updateMatrixWorld       42180 (down)   42188 (down)   66034 / 66034
+  cessna|boot/garage:frames/bytes.bufferData           559424328 (down) 561682920 (down)   647250312 / 647250312
+  cessna|boot/garage:frames/three.updateMatrixWorld     135958 (down)  135986 (down)   222899 / 222899
+  cessna|boot/garage:settle/gl.calls                    49128 (ALLOW)  49127 (ALLOW)   40211 / 40211
+  cessna|boot/garage:settle/world.grHeight             11562126 (ALLOW) 11562122 (ALLOW)   9117484 / 9117484
+  cessna|boot/garage:spec/three.updateMatrixWorld       128223 (down)  128247 (down)   201771 / 201771
+  cessna|boot/garage:town/gl.calls                               1982   3741 (ALLOW)   1982 / 1982
+  cessna|boot/rollout:click/world.grHeight                2222 (down)    2224 (down)   2643 / 2643
+  cessna|boot/rollout:landing/gl.calls                     337 (down)     332 (down)   1162 / 1162
+  cessna|boot/rollout:landing/world.grHeight             20018 (down)   20019 (down)   131944 / 131944
+  cessna|stand/three.updateMatrixWorld                 10545.5 (down) 10547.5 (down)   10851.5 / 10851.5
+  cessna|stand/tris.main                               19138458 (down) 19508058 (down)   22822489 / 22822489
+  cessna|taxi/three.frustumTests                          1357 (down)    1359 (down)   1382 / 1382
+  cessna|taxi/tris.main                                18519510 (down) 22360094 (RED)   22040785 / 22040785
+  cub|boot/garage:craft/three.updateMatrixWorld          39779 (down)   39787 (down)   64151 / 64151
+  cub|boot/garage:frames/bytes.bufferData              556739112 (down) 558997704 (down)   644518056 / 644518056
+  cub|boot/garage:frames/three.updateMatrixWorld        133878 (down)  133906 (down)   220745 / 220745
+  cub|boot/garage:settle/gl.calls                       49145 (ALLOW)  49144 (ALLOW)   40211 / 40211
+  cub|boot/garage:settle/world.grHeight                11562123 (ALLOW) 11562118 (ALLOW)   9117481 / 9117481
+  cub|boot/garage:spec/three.updateMatrixWorld          113549 (down)  113571 (down)   181334 / 181334
+  cub|boot/garage:town/gl.calls                                  1982   3741 (ALLOW)   1982 / 1982
+  cub|boot/rollout:click/world.grHeight                   2217 (down)    2215 (down)   2625 / 2625
+  cub|boot/rollout:landing/gl.calls                        337 (down)     332 (down)   1162 / 1162
+  cub|stand/grow.texSubImage2D                         15081872 (down) 15089296 (down)   104597104 / 104597104
+  cub|stand/three.updateMatrixWorld                     9968.5 (down)  9970.5 (down)   10269.5 / 10269.5
+  cub|stand/tris.main                                  19002089 (down) 19375473 (down)   22692000 / 22692000
+  cub|taxi/three.frustumTests                             1355 (down)    1357 (down)   1376 / 1376
+  cub|taxi/tris.main                                   18392102 (down) 22234930 (RED)   21913010 / 21913010

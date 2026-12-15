@@ -5,3 +5,4 @@ side b: 0ad8f007c (hotfix 182: rebuild for perf-lead-v3b-st20-2 + mown-k-1 on ho
 side b: 352 s, ===== EXIT 1, memory kills 0
 side m: 36bf18521 (hotfix 181: rebuild for tree-pace-1 + spawnseat-1 + tail-msg-1 + ws247), start 2026-12-15T14:13:58Z
 side m: 338 s, ===== EXIT 1, memory kills 0
+end: 2026-12-15T14:19:39Z
