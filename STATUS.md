@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T22:25:35Z
+# WORKER-1 status, 2026-12-15T22:41:10Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -292,6 +292,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:25Z 15 Dec: RECEIVED garage-light-slots-9 (Garage): 74b40f73e (the same ref as -8), build first (not committed), then run_gates --no-build --jobs=2 --verbose --only=ROUNDTRIP,GFX,HULLWARM,GARAGEFIRST,BOOT,BUILD,LIGHT (all 7 gate ids present; OPENORDER left out on purpose), the whole log pushed plus gates/<GATE>.log. It re-runs the gates that have no verdict from the stopped -6. QUEUED right behind garage-light-slots-8 (A0's LIGHT-SLOTS place), so ahead of gtrio3; -8 is not stopped.
 - 22:33Z 15 Dec: garage-light-slots-9 CHANGED (A0 Assist; Garage informed by A0): still right behind garage-light-slots-8. b = fa421f465 (claude/a0-cand-184ls: light-slots on hotfix 184, source only), build first (not committed), then run_gates --no-build --jobs=1 --verbose --only=GARAGEFIRST,HULLWARM,LIGHT,ROUNDTRIP. Each red gate then alone on m = c1ef6f9ca (hotfix 184, built, --no-build). summary.txt: FAIL rows by gate, on both, b only, m only. All 4 gate ids present on both refs.
 - 22:33Z 15 Dec: garage-light-slots-6u DROPPED unrun, MOVED TO WORKER-5 (A0 Assist), with GFX, BOOT and BUILD on the same tree. Nothing of garage-light-slots-6 is left here: it was stopped at 22:17Z.
+- 22:41Z 15 Dec, to Pilot on pilot-t42f-b2 (TAXICLEAR 4 shards, cf58b78d9): NOT STARTED, no shard has run or is running, so there is no partial; a note saying so is pushed on claude/ci-results-pilot-t42f-b2 (e34342740), to be replaced by the results. Its place, by the A0 order of 22:17Z: after garage-light-slots-8 (running), -9, gtrio3, boat121-1 and garage-cam-3; first of the rest. Rough start not before about 02:00Z. If hotfix 185 needs it sooner, A0 Integration sets the order and I move it at once.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
