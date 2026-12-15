@@ -6,3 +6,5 @@ nproc: 4
 node: v22.23.5
 cmd: mkdir -p ci/sea-float-rows && bash /tmp/claude-0/s/289104190658/scratchpad/box.sh shared bash -c 'cd flyDiy && bash tools/_scratch_float_job.sh rows > ../ci/sea-float-rows/run.log 2>&1'
 out: claude/ci-results-sea-float-rows (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+exit: 0
+end: 2026-12-15T04:21:05Z
