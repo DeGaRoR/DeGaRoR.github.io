@@ -9,3 +9,5 @@ step1 cooks: 2026-12-15T15:24:16Z .. 15:34:48Z, all exit 0 (cooks.log)
 NOTE on co-running: during batch d (started 16:30:08Z), WORKER-4 ran light jobs beside it, which rev40's owner had asked not to do:
   garage-engn 16:31:04Z-16:31:05Z (one second, crashed at start); reds-small-1 first try ~16:31Z (failed at once, no gate ran);
   garage-linkprobe (node, boots the game page) 16:32Z-16:36:18Z, then stopped. Nothing ran beside batches a, b, c, e, f.
+end: 2026-12-15T21:00:34Z (all runs)
+batches: see batches.txt (batch|command|exit)
