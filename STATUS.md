@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T20:25:55Z
+# WORKER-1 status, 2026-12-15T20:26:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: [run_gates] 1/9 jobs done · running SKISEL 905 s
+- last progress: [run_gates] 1/9 jobs done · running SKISEL 935 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-light-slots-6  ref=8d871e487e055ce2d4e2ac0ae20de31be6c441f7 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - gtrio2  ref=2c40e0e456e600e2f95fd1173cdf1621324613f9
 - planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
@@ -262,6 +263,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:04Z 15 Dec: Pilot: DROPPED pilot-l1w-g-b and pilot-l1w-g-m (moved to WORKER-2 / WORKER-3); neither had started. pilot-t42f-m1 running (since 19:50Z), then pilot-t42f-b2. A watcher pushes t42f-m1's partial the moment TAILWHEEL has its verdict: from the gate's own output file (TAILWHEEL_verdict.txt, TAILWHEEL_live.out), not waiting for run_gates to print it in order.
 - 20:10Z 15 Dec: a0-183b master side 2d66eb3ff, BETA alone (pushed, m_BETA.log): FAIL with 2 rows, both the SAME as b's ('every beta row's pictures are current ... 50, 106, 107, 111 build 2026-12-07' and 'the garage booted in beta and the probe ran ([476.5 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms)'); b's third row 'the full list starts with the same official roster and categorizes extra rows as WIP' is ONLY on b. Now: RETRACT on master through run_gates (may be cut at 1800 s), RETRACT direct on b (since 20:04Z), then WINGFLEX on master; then RETRACT direct on master.
 - 20:25Z 15 Dec: World rocks & ground: gtrio1 DROPPED unrun (older commit); REPLACED in its place by gtrio2 (2c40e0e45, carries its own built files: no build): cd flyDiy && node tools/run_gates.js --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS,SWAY,STAND,MATLIB,FRAMECOST,BUILT,COMMITHYGIENE --jobs=1, with --verbose ADDED so FRAMECOST's whole list and COVER's lines are in the log (no verdict changes). COVERBLOCKS alone: the call starts only when no other node or chrome runs, and no lane runs beside it. All 14 gates exist (none skipped). summary.txt: every FAIL line, FRAMECOST's whole list, COVER's lines with '8o' or 'GRASS-GAPS', and 'gtrio2 DONE' last. micro-afb39-1 stays. Order: pilot-t42f-m1 (running), pilot-t42f-b2, gtrio2, planes-ws347-tow1, micro-afb39-1, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, boat121-1, r39fix-m, pilot-needk-10c.
+- 20:26Z 15 Dec: RECEIVED garage-light-slots-6 (Garage): 8d871e487 (claude/ci/light-slots-6), build.js first (not committed), node only. Placed as A0 Integration's words quoted by Garage say (LIGHT-SLOTS right after any a0- job, ahead of everything else): NEXT after pilot-t42f-m1 (running; not cut), before pilot-t42f-b2. Step 1 on its own: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1, no timer, its log pushed as soon as it ends; step 2: run_gates --no-build --jobs=2 --only=ROUNDTRIP,OPENORDER,GFX,UISMOKE,COMMITHYGIENE,PROGRAMS,HULLWARM,GARAGEFIRST,FRAMECOST,BOOT,BUILD,LIGHT with --verbose ADDED so every gate's whole log is pushed (step2_gates.log + gates/<G>.log); BUILT left out. All ids and _linkframe_check.js present. I hold NO logs of these gates on a0c0713c1 (boat121-1's side B, queued, runs other gates on it).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
