@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-15T15:14:23Z
+# WORKER-1 status, 2026-12-15T15:15:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - a0-181u since 15:14:18Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -19,6 +21,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-t42e-b3  ref=c81cd7015fab75079d42ff301285b20e959801e8 build
 - pilot-t42e-m2  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
 - pilot-t42e-m3  ref=c1d0e0def9b15d6478be9ded99686492009dfd5b build
+- pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - engunits-e1-1  ref=70d8b246ed7b20b0c8ddc65bab1325127f92b4aa
 - gaugecull-b1  ref=77df172451c6712fe822089f133c1843a8156828 build
 - deform-ws189-card  ref=a7d44154de0ef13a744cde412d9b5909d2ea8089
@@ -227,5 +230,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:52Z 15 Dec: RECEIVED engunits-e1-1 (Livery, engine programme E1, for A0): 70d8b246e, no build; bash ci/engunits-e1/run.sh <out> from the repo root (run.sh, mk.js, probe.js read first: fixture builds, the ENGUNITS check --no-ab, plane_shot stills on dev.html), out = an empty folder outside the checkout, copied whole (with any *_FAIL.png) into ci/engunits-e1-1/out/; pushed as smoke.log / gate_noab.log appear, then with the stills. Queued in arrival order: after gaugecull-b1, before deform-bfin-master. If A0 needs it sooner, A0 says so.
 - 15:01Z 15 Dec: A0 Assist's three changes DONE. (1) a0-181m cmd2 ROUNDTRIP STOPPED at 14:59Z (killed, 17 min in; covered by your other cloud run on the same master): pushed claude/ci-results-a0-181m cd9b35aa8 with cmd1's verdicts (LINEUP FAIL 6, TOW FAIL 1 of 3 shards, SKISARDENT FAIL 3, CONTACT FAIL) and ROUNDTRIP = NO VERDICT (exit 137). (2) a0-181t started 14:59Z, SIDE b ONLY (36bf18521): lane A = shard 0, lane B = shards 1, 2, 3 in turn, 6144 MB, no timer, a push after each shard, an OOM shard re-run alone at 8192. (3) RECEIVED a0-uismoke, started 14:59Z in a third lane beside a0-181t: UISMOKE --no-build --jobs=1 --verbose, sides m 68e5ab5c6 (claude/reds-28; your corrected SHA), then b181 31c06a932, then b182 26285809d (all present), out claude/ci-results-a0-uismoke, a push after each side; summary per side: GATE line, seconds, last 15 lines before the verdict. Then the queue as A0 Integration ordered (pilot-t42e-b2 next).
 - 15:06Z 15 Dec: A0 Integration NEW QUEUE ORDER done (replaces the 14:30Z one): a0-181t (running, side b) with a0-uismoke beside it (running) and any further a0- job; then pilot-t42e-b2, -b3, -m2, -m3; then Perf Lead's replacement for pl-m45-1 on fa61122b8 once it arrives (slotted there; pl-m45-1 itself DROPPED, never started: its ref carries a withdrawn change); engunits-e1-1; gaugecull-b1; deform-ws189-card, -master; rev40-m2; sea-sweep-1; then mist4, deform-tw2-fix, planes-alt-tow-1, r39fix-m, pilot-needk-10c; deform-bfin-master LAST. PAUSED jobs stay paused.
+- 15:23Z 15 Dec: a0-uismoke DONE, claude/ci-results-a0-uismoke f77a29d68: UISMOKE PASS on all three sides (m 68e5ab5c6 255 s; b181 31c06a932 261 s; b182 26285809d 273 s), each side's GATE line, seconds and last 15 lines in summary.txt. RECEIVED a0-181u (A0 Assist, URGENT hotfix 181), started 15:14Z as a lane: side b 36bf18521, no build, shards direct at 4096 MB, no timer; lane A ROUTE 0/3, 1/3, 2/3 began 15:14:48Z right after a0-uismoke's last side (beside a0-181t's two shards = 3 node processes); lane B DESTTO 0/3..2/3 starts as soon as one of a0-181t's lanes ends; side m c1d0e0def9b1 only for a gate not PASS on every b shard; out claude/ci-results-a0-181u, a push after every shard. The queue is held behind it (pilot-t42e-b2 waits for a0-181u to finish).
+- 15:23Z 15 Dec: RECEIVED pl-m4-1 (Perf Lead, replaces pl-m45-1, which stays dropped): side 4 fa61122b8 then side m c1d0e0def9b1, each ALONE with 20 s and no node or chrome running before it; each side: build.js (not committed) + run_gates --jobs=2 --only=WATER,GFX,SHEDSHADOW,STAND,FLIGHTREC,UISMOKE,BUILT,COMMITHYGIENE; both refs and all 8 gate ids present; out claude/ci-results-pl-m4-1, summary with each side's GATE lines and FAIL rows by gate, labelled (side 4) / (side m). Queued right after pilot-t42e-m3, before engunits-e1-1.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
