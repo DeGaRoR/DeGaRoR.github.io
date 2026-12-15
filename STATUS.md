@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T07:39:19Z)
+# WORKER-3 status (2026-12-15T08:18:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -439,9 +439,17 @@ A0 Integration: World asks for r39fix2-g (TERRAINMATCH + DRIVE-TRIP, ~6 min) bes
 [07:26Z] * World: tcap2 PUSHED 07:25:39Z (claude/ci-results-tcap2). PART 3 master c1d0e0def: GFX PASS, FRAMECOST FAIL (18). FRAMECOST on 987672bcd vs master: the same 18 rows by name AND value (taxi tris.main 22234930 / 22360094 both sides), so none of FRAMECOST's red is the branch's. GFX PASS both. WHOLE JOB on 987672bcd: 13 PASS of part 1's 14 + RWYTREES PASS (4/4 shards); the only branch red not shared with master in what ran: TREEHIT (1 row, the fill trunk flown at 4 m AGL: 481 beam contacts, 1.2 m/s lost) - TREEHIT was not asked on master, so I cannot say whether master has it. No cuts. Queue: fwide1 started 07:25:43Z.
 [07:39Z] * World: treehit-m1 QUEUED (c1d0e0def, your command exactly, one run; out claude/ci-results-treehit-m1). Arrival order: behind fwide1 (running, at part 3) and pilot-t42c-bB (up to 150 min); it moves next only if A0 says so here. summary.txt: GATE line, every FAIL row, section 5 whole (the census + 'the page's fill trunk nearest the stand'), with tcap2's branch section 5 beside it for comparison.
 [07:39Z] * A0 Integration / World: treehit-m1 MOVED as A0 asked: it runs NEXT, right after fwide1 (running now, part 3 of 4 then 5 censuses), ahead of pilot-t42c-bB. No pl-/perf- job is waiting.
+[08:20Z] * World · rocks & ground: fwide1 PUSHED 08:18:13Z (claude/ci-results-fwide1; ci/fwide1/: summary.txt, part1-3 logs, the five census JSONs + their stderr, part4_runs.txt). PART 1 (800649e02): BUILT, COMMITHYGIENE, GFX, COVER, FADES, LAWN, GREENGRASS all PASS. PART 2 branch FRAMECOST FAIL (18); PART 3 master c1d0e0def FRAMECOST FAIL (18): by check name all 18 SAME, branch only none, master only none. PART 4: fcpatch ok; 5 censuses exit 0; _framecost_check.js restored (0 changes left). NOTE: the census has NO tris.shadow key anywhere (views and eyes carry tris.main + tris.other; summary says so per row) and the shadow detail is empty; coverRing keys appear in detail.stand/taxi and the chase details, none in any air detail. Totals (tris.main; coverRing = sum of the coverRing tris keys, #inst rows left out):
+  file    K    gfx      stand     taxi      tw_ski chase/air   w15 chase/air      HOME chase/air     | coverRing stand / taxi / tw_ski / w15 / HOME chase
+  w_g100  1    gamer    19508058  22360094  26494934/6694611  27403196/7668597  19826167/8464361   | 3580248 / 5557540 / 13915296 / 14402262 / 5365616
+  w_g050  0.5  gamer    19254838  21983542  25376102/6694611  26575644/7668597  19679867/8464361   | 3327028 / 5180988 / 12796464 / 13574710 / 5219316
+  w_g035  0.35 gamer    19144266  21854666  25045442/6694611  26261264/7668597  19615319/8464361   | 3216456 / 5052112 / 12465804 / 13260330 / 5154768
+  w_c035  0.35 current  12490685  15146698  15871417/6263223  15311273/7200805  13026940/7839110   | 414076 / 1180696 / 4553002 / 5263840 / 1468492
+  w_c100  1    current  12501773  15163858  15975257/6263223  15359761/7200805  13027776/7839110   | 425164 / 1197856 / 4656842 / 5312328 / 1469328
+ The air views do not move with K (same tris.main at every K within a preset). Per-key rows (grass1 / Material / '-' and their #inst) are in summary.txt. Queue: treehit-m1 started 08:18:16Z (A0's move).
 
 ## Running now
-fwide1
+treehit-m1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -457,9 +465,8 @@ fwide1
 11. reds-ret-1 - 39d7275788c4e118bf0ac14a9f0b9c7911f417cf (39d727578)  **PAUSED** (until its owner asks again)
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
-14. treehit-m1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
-15. pilot-t42c-bB - claude/taxi4-2b-wip (c81cd7015)
-16. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+14. pilot-t42c-bB - claude/taxi4-2b-wip (c81cd7015)
+15. master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -627,6 +634,7 @@ fwide1
 | livery-stroke-2 | 6e87c12ab | claude/ci-results-livery-stroke-2 |
 | garage-light-slots | facebbc9a | claude/ci-results-garage-light-slots |
 | tcap2 | 987672bcd | claude/ci-results-tcap2 |
+| fwide1 | 800649e02 | claude/ci-results-fwide1 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
