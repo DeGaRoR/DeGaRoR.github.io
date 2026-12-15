@@ -2867,7 +2867,18 @@ const ARCHETYPES = [
                                   // the card went around on terrain and was
                                   // still on approach at 420 s; at wgDx 0.10 it
                                   // completes at 340 s (sink 2.0), at 0.20 at 347
-                                  wgDx: 0.10 }),
+                                  wgDx: 0.10,
+                                  // THE CARAVAN'S OWN GEAR (15 Dec): it stood on the stock light gear (0.20 m
+                                  // wheels, 1.6 m track), its 2.7 m propeller 0.31 m in the ground and the engine
+                                  // seized on the first step. Cessna's Specification and Description (Caravan 208,
+                                  // Feb 2016 rev D): track 3.556 m, wheelbase 3.543, main tyres 8.50-10 (0.32 m
+                                  // radius, Goodyear's databook), nose 22x8.00-8 (0.28), propeller clearance 0.483
+                                  // extended / 0.305 with tyre and strut flat. Here 0.41 unloaded and a 3.24 m
+                                  // wheelbase: the core's nose axle goes no further forward than -1.50 and no
+                                  // lower than -1.00. Cessna gives no CG: the mains stand 16 deg behind the CG as
+                                  // it flies (tail arm cut to 6.50 m, full and at 10 % fuel) and 12-14 deg as drawn
+                                  s1R: 0.32, s1X: 1.78, s1Drop: 0.98, s1Z: 0.80,
+                                  s2R: 0.28, s2Drop: 1.16, s2Z: 4, s2AxZ: 0.5 }),
             spec: { fuel: { litres: 1257, tank: 'wing' }, prop: { D: 2.7, blades: 3 },   // 332 US gal in the wings
                     finish: { decals: { m1On: 1, m1Pat: 1, m1A: 0x1b3a5c,
                                         m1B: 0x7fa8c9, m1D: 0xc7c9cc } } } } },
