@@ -1,7 +1,7 @@
 job: fwide4
 sha: 97480bbfea31cdc7e5462af80f08aa8f8a01919b (checked with git rev-parse: 97480bbfea31cdc7e5462af80f08aa8f8a01919b)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: parts 1-2 done
+state: DONE
 
 [part1]
 start 2026-12-15T17:39:29Z
@@ -16,4 +16,5 @@ end 2026-12-15T17:51:32Z rc=1
 [part3]
 start 2026-12-15T17:51:32Z
 cmd: node flyDiy/tools/run_gates.js --jobs=1 --only=FRAMECOST
+end 2026-12-15T17:57:33Z rc=1
 
