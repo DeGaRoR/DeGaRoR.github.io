@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T00:41:20Z
+# WORKER-1 status, 2026-12-15T00:52:28Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - deform-bfin-card since 00:01:18Z
-- last progress: [run_gates] 11/18 jobs done · running TRAILER 140 s, TAXICLEAR/0 36 s
+- last progress: [run_gates] 13/18 jobs done · running TAXICLEAR/0 696 s, TAXICLEAR/2 362 s
 - gate lines so far: 39
 - STATUS.md is refreshed at every job start and end
 
@@ -18,9 +18,11 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tail-env  ref=72fb68f7be43d0d5a7ab9013f64347955bd5fff8  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-cert  ref=6f02cc384730fc63af4c930f376138761e7d28c6  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - deform-bundle-master  ref=6e0c0643f51e1b70f59e075f215e03319579e45c  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - pl-vram-b1  ref=ec5576f8030121bf9380c8a7615bdcae80727fde
 - pl-vram-m1  ref=9b0a1e2f185d27ac77d26d8bd70e40a01423d110
+- planes-ws332-r1-b  ref=2eace5179902af333a5697e2148576510db1ef27
+- planes-ws332-r1-m  ref=6f02cc384730fc63af4c930f376138761e7d28c6
+- deform-bfin-master  ref=174fae8826506bac1d79633922597e83a0307069
 - deform-tw2-fix  ref=6c0519ecf6553cba6b515a5248f35a02175e69f6
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - garage-pusher-master  ref=37dd63efe96692bd189d68e2703d9680c03cead2
@@ -29,9 +31,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
-- planes-ws332-r1-b  ref=2eace5179902af333a5697e2148576510db1ef27
-- planes-ws332-r1-m  ref=6f02cc384730fc63af4c930f376138761e7d28c6
-- garage-shed-glass  ref=61e050ecb2b90db54e0312c2c7bbbb5b2fc65d47
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - livery-stroke-stills  ref=03a0006c7b716e6c72b4f29db67495bc620a463c
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -191,5 +190,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14 Dec 23:13Z: a0-180 (A0 Assist) DONE, claude/ci-results-a0-180 770243e88, each run alone. b 38d1e94ce | m 06a71cedc: GFX ROADLOD PAVEMENT PREMISES WORLDRENDER BUILD BUILT COMMITHYGIENE PASS | PASS; STRIPWORKER PAVEXACT STRIPINC (each alone) PASS | PASS; MICRO FAIL | FAIL (Jolene as shipped bumpy at the user marks, the same row); TERRAINMATCH FAIL | FAIL, the same rows on both (overrun 50.6 m inside the patch, gamer and potato HOME stand/taxi patch+pavement+tier over d1a754b94, nv_strip/w16/w17/w18 drawn-terrainH p95 over). No b-only or m-only FAIL row; no one-side red; WORLDRENDER PASS on both, so no re-run. FRAMECOST alone FAIL (18) on both, the same rows and values (cub taxi 21913010 -> 22234930, cessna 22040785 -> 22360094); b against m only the wall times. Then deform-bfin-card resumed at call 2 (23:13Z) and mownk1 started beside it.
 - 14 Dec 23:35Z: mownk1 (World rocks & ground) DONE, claude/ci-results-mownk1 b226868cc, all 5 steps exit 0, fcpatch ok. taxi tris.main / taxi coverRing grass1: g_025 19153022 / 1086844; g_010 18519510 / 453332; c_025 14676778 / 166100; c_010 14581342 / 70664; g_100 22360094 / 4293916. CONTROL EQUAL: g_100 = covertris1 m_gamer on every field (health.gfx, both views tris.main and draws.main, every coverRing key). draws.main barely moves (taxi 1138 gamer, 1147-1148 current).
 - 00:01Z 15 Dec: CONTAINER RESTART 2 (about 00:00Z). deform-bfin-card: calls 1-3 were done and pushed; call 4 was cut about 10 min in (3/18 jobs) and is marked PREEMPTED in run.log; it re-runs whole now (JOBSTART 00:01:18). Queue order unchanged: deform-bfin-master, pl-vram-b1, pl-vram-m1, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, planes-ws332-r1-b/-m, garage-shed-glass, sea-sweep-1, livery-stroke-stills.
+- 00:40Z 15 Dec: QUEUE REORDERED for A0 Assist (A0 Integration rule from W3, now WORKER-1 standing rule too: any job id starting pl- or perf-, or naming Perf Lead, runs first, right after the running job). Order after deform-bfin-card (running, call 4 of 7): pl-vram-b1, pl-vram-m1, planes-ws332-r1-b, planes-ws332-r1-m, deform-bfin-master, deform-tw2-fix, mist4, garage-pusher-master, planes-alt-tow-1, r39fix-m, pilot-needk-10c, sea-sweep-1, livery-stroke-stills. PAUSED jobs stay paused. garage-shed-glass (61e050ecb) DROPPED, not run: A0 Assist: served by garage-shed-glass-2 (pushed 22:56Z elsewhere).
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
