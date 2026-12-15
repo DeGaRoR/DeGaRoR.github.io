@@ -1,4 +1,4 @@
-job townppl1 @ df4649597984f70cd1fc79482bca15b59b456276 — PARTIAL: batches 1-3 of 6
+job townppl1 @ df4649597984f70cd1fc79482bca15b59b456276 — PARTIAL: batches 1-4 of 6
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ==== batch1 ====
@@ -44,6 +44,22 @@ counts: PASS 5, FAIL 1, NO VERDICT 0, SKIP 0, total 6
 GATE ASSETS: FAIL
 
 ==== batch4 ====
+NOCONES        FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- NOCONES (FAIL): every line with FAIL, word for word ----
+  FAIL 10 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve(window.__NC_REC || null).then(v => JSON.stringify(v === undefine
+GATE NOCONES: FAIL
+
+==== batch5 ====
+COMMITHYGIENE  PASS
+BUILT          PASS
+
+counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
+
+==== batch6 ====
 (still running)
 
 Batches (owner: < 9 min each, FRAMECOST alone last): 1 TOWNKIT,CITYHOST,KITHOST,CITYCOOK,METKIT,PREMISES / 2 PREMCOOK,PREMRASTER,PROPS,PROPFIT,LIFE,LODS / 3 GFX,PROGRAMS,COMPSTEPS,ASSETS,MEDIA,WORLDRENDER / 4 NOCONES alone (its own wall hint is 1200 s, it cannot fit 9 min) / 5 COMMITHYGIENE,BUILT / 6 FRAMECOST alone.

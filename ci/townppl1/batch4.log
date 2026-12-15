@@ -1,0 +1,62 @@
+[run_gates] 0/1 jobs done · running NOCONES 30 s
+[run_gates] 0/1 jobs done · running NOCONES 60 s
+[run_gates] 0/1 jobs done · running NOCONES 90 s
+[run_gates] 0/1 jobs done · running NOCONES 120 s
+[run_gates] 0/1 jobs done · running NOCONES 150 s
+[run_gates] 0/1 jobs done · running NOCONES 180 s
+[run_gates] 0/1 jobs done · running NOCONES 210 s
+[run_gates] 0/1 jobs done · running NOCONES 240 s
+[run_gates] 0/1 jobs done · running NOCONES 270 s
+[run_gates] 0/1 jobs done · running NOCONES 300 s
+[run_gates] 0/1 jobs done · running NOCONES 330 s
+[run_gates] 0/1 jobs done · running NOCONES 360 s
+[run_gates] 0/1 jobs done · running NOCONES 390 s
+[run_gates] 0/1 jobs done · running NOCONES 420 s
+[run_gates] 0/1 jobs done · running NOCONES 450 s
+[run_gates] 0/1 jobs done · running NOCONES 480 s
+[run_gates] 0/1 jobs done · running NOCONES 510 s
+[run_gates] 0/1 jobs done · running NOCONES 540 s
+[run_gates] 0/1 jobs done · running NOCONES 571 s
+[run_gates] 0/1 jobs done · running NOCONES 601 s
+[run_gates] 0/1 jobs done · running NOCONES 631 s
+[run_gates] 0/1 jobs done · running NOCONES 661 s
+[run_gates] 0/1 jobs done · running NOCONES 691 s
+[run_gates] 0/1 jobs done · running NOCONES 721 s
+[run_gates] 0/1 jobs done · running NOCONES 751 s
+[run_gates] 0/1 jobs done · running NOCONES 781 s
+=== NOCONES ===
+ok   1 the fill's settle hook is always registered, replants only while the fill has no real trees, logs a 'tree' event
+  ok   2 the fill's walk refuses the cones in the browser (HOSTB && !SHAPE.real: nothing walked, counted)
+  ok   3 the woodland's cone side is refused in the browser (null, counted)
+  ok   4 the only `if (!treesSettled())` hook left is the woodland's, straight after its plantWoodland() (1 found)
+  ok   5 TREE_FILL.coneStat() reports real, fillSkips, woodSkips and drawn (the visible meshes on the cone materials)
+  ok   5b the settle before / inside / after the build's fill yield: the fill ends on real trees in all three ({"before":true,"inside":true,"after":true}); the old line, the control, fails inside only ({"before":true,"inside":false,"after":true})
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    INIT script before the load: (() => { const R = window.__NC_REC = { held: 0, samples: 0, worst: -1, first: null, last: null, released: null }; let t0
+  .    load http://localhost:33703/flyDiy/index.html?gfx=potato
+  .    boot gone after 110 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (info: the rig runs the battery's own headless Chrome)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: materials: the map"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: strip w14"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: rig"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 19 / 147"}
+  FAIL 10 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve(window.__NC_REC || null).then(v => JSON.stringify(v === undefine
+    at Timeout.<anonymous> (/tmp/claude-0/s/667929134728/scratchpad/tp/flyDiy/tools/page_rig.js:234:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    794 s
+GATE NOCONES: FAIL
+(exit code 1)
+
+──────── summary ────────
+NOCONES   FAIL   793.8 s
+total            793.8 s
+wall             793.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

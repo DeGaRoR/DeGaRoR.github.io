@@ -1,0 +1,16 @@
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base c1d0e0def)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+  build inputs moved since bce35eca: 2 committed (flyDiy/src/viewer/render_premises.js, flyDiy/src/viewer/townkit.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.9 s
+BUILT     PASS     3.8 s
+total              4.7 s
+wall               3.8 s  (jobs 2)
+
+BATTERY: PASS
