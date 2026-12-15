@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T22:04:22Z
+# WORKER-1 status, 2026-12-15T22:12:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -31,6 +31,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pl-hullwalk-1  ref=d05eebe8649f1af2c70ac4cfcbe0de477023ec8f
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
+- garage-cg-label-1  ref=af31f16c32362b789367ebd81dd648711f246828 build
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -284,6 +285,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:44Z 15 Dec: RECEIVED garage-planeload-2 (Garage): claude/ci/planeload-1 tip resolved to dea879bab (full SHA dea879babc960859ced6351554c4a9c00c18da76), build first (not committed), then alone (waits for no node/chrome): cd flyDiy && node tools/_planeload_check.js > planeload_gate.log 2>&1; planeload_gate.log pushed in ci/. QUEUED right behind garage-planeload-1 (normal order).
 - 21:50Z 15 Dec: RECEIVED garage-light-slots-7 (Garage): b9e13fbb0 (claude/ci/light-slots-7; only tools/_linkframe_check.js differs from -6), build first (not committed), then alone (waits for no node/chrome): cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1; linkframe.log pushed in ci/. QUEUED right behind garage-light-slots-6 (LIGHT-SLOTS place), ahead of -6u. garage-light-slots-6 left as it is: its step 1 (linkframe) is running since 21:14, then its other steps.
 - 21:55Z 15 Dec: Garage: garage-light-slots-7 DROPPED unrun; REPLACED in its place (right behind garage-light-slots-6, ahead of -6u) by garage-light-slots-8: 74b40f73e (claude/ci/light-slots-8, light-slots merged with master 5714c1ee1), build first (not committed). Step 1 alone: _linkframe_check.js > linkframe.log, pushed as soon as it ends. Step 2: run_gates --jobs=2 --only=PROGRAMS,FRAMECOST,COMMITHYGIENE (plus --verbose), logs pushed. All 3 gate ids present. garage-light-slots-6 runs on to its end.
+- 22:14Z 15 Dec: RECEIVED garage-cg-label-1 (Garage): af31f16c3 (claude/ci/cg-label-1), build first (not committed), then alone (waits for no node/chrome): cd flyDiy && node tools/_roundtrip_check.js --only trips:cub > roundtrip_cub.log 2>&1; roundtrip_cub.log pushed whole, its LINKED ... BEFORE AND RELEASED lines at the top of summary.txt. QUEUED LAST, behind everything waiting (after pilot-needk-10c).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
