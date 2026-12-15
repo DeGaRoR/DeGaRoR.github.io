@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 11:14Z
+# WORKER-2 status, 2026-12-15 11:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -127,6 +127,8 @@ QUEUE: planes-ws347-b (running) -> planes-ws347-m -> garage-light-slots-3 -> pl-
 AMENDED 11:05Z garage-light-slots-3 (* Garage): step 3 now _rollout_probe2.js from 87ecdc4c5 > probe_on.txt; added a step 5: the same probe on master c1d0e0def (built, no extra query) > probe_master.txt. Everything else as before; still after planes-ws347-m.
 URGENT 11:14Z a0-181c (A0 Assist, hotfix 181, live 15:30) RUNNING: side b 36bf18521 then side m c1d0e0def (the full SHA sent for m, c1d0e0def379c57e8..., is not an object; its tail is 06a71cedc's; run on c1d0e0def9b15d64 = master 180, as the prefix and label say). TAXICLEAR,PILOTMATRIX,ROUTE,FLIGHTSCRIPT,RWYTREES,OPENORDER --no-build --jobs=1, each side alone; partial pushes every 10 min. planes-ws347-m was STOPPED 15 min in (2/33, nothing pushed) so this can meet 15:30 (it would otherwise have started ~13:10); planes-ws347-m re-runs in full right after (Planes' ready is due Wed 12:00).
 QUEUE: a0-181c (running) -> planes-ws347-m (re-run) -> garage-light-slots-3 -> pl-cenf-1 -> pl-fcbis-4
+DROPPED 11:45Z garage-light-slots-3 (* Garage: superseded by a second guard fix; never started, nothing pushed). garage-light-slots-4 will be queued when it arrives.
+QUEUE: a0-181c (running) -> planes-ws347-m (re-run) -> pl-cenf-1 -> pl-fcbis-4
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -138,6 +140,7 @@ QUEUE: a0-181c (running) -> planes-ws347-m (re-run) -> garage-light-slots-3 -> p
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| garage-light-slots-3 11:44:42 |  | dropped |  |
 | planes-ws347-m 11:14:04 |  | stopped |  |
 | garage-ls-probe 10:47:50 |  | dropped |  |
 | planes-ws347-b | 10:52 | end | ARCHETYPES FAIL  FAIL   Caravan-alike: the circuit completes — null; CONTACT FAIL  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm); DASH PASS; ENGINELESS PASS; FRAMECOST FAIL  FAIL cub taxi/tris.main rose 21913010 -> 22234930 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number); GLIDE PASS; HUB PASS; LIGHTWING PASS; MONOWHEEL PASS; NACELLE PASS; NEWPLANE PASS; PARKED PASS; PLANELISTS PASS; RODROW PASS |
