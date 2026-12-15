@@ -1,0 +1,11 @@
+job: garage-shed-glass-4
+ref: f7881736e8275d7bc0ae33cfb8bd762a18054c3e
+sha: f7881736e8275d7bc0ae33cfb8bd762a18054c3e
+start: 2026-12-15T03:42:00Z
+nproc: 4
+node: v22.23.5
+build: 0 (built output not committed)
+commands (each run from repo root via bash -c; split into batches per A0 23:16, push after each):
+  cd flyDiy; node tools/run_gates.js --only=GFX,FRAMECOST,UISMOKE,BOOT,BUILD,BUILT,COMMITHYGIENE,GARAGEFIRST --jobs=2
+  bash /tmp/claude-0/s/227682572163/scratchpad/shedglass4_master.sh
+from * Garage: the shed-glass branch re-pinned (GFX budget row, the user's word) and rebased onto master c1d0e0def (hotfix 180); all 8 gate ids present on both refs. CMD 2 runs each gate red in CMD 1 alone on master c1d0e0def (in /workspace/wt-m133). WORKER-3's garage-hwstep-flight-2 / garage-shed-glass-3 were never in this queue: nothing to drop here.
