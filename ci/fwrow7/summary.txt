@@ -83,3 +83,4 @@ rows 7 alone: 0 failed
 ==== run6_97480bbfe ====
 (no gate sections: probe output, see the log)
 
+fwrow7 DONE
