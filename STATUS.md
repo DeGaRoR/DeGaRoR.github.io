@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-14 23:21Z
+# WORKER-2 status, 2026-12-15 00:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -95,12 +95,16 @@ DONE 16:04Z (claude/ci-results-props4): build 07162a9093fb; 7 gates PASS (F3: al
 DONE 22:56Z garage-shed-glass-2 (9e2fdbba1; base 61e050ecb, master re-runs on 174fae882): BOOT, BUILD, BUILT, COMMITHYGIENE PASS; FRAMECOST FAIL (18) and UISMOKE FAIL, the same on master (FRAMECOST's 18 rows identical word for word; UISMOKE stops after the MAP line on both). GFX FAIL on the branch only: one check, "...and their build budgets (none of the new levers; retro: G1529 no flown bake)"; master's GFX has only 2 checks and PASSES, so this check exists only on the branch. (The summary's GATE/FAIL part was written after the run: my hook had a quoting slip.)
 RUNNING since 22:56Z pl-v3b-b1 (whole core tier, 0c5ea2599; run.log pushed every 30 min); then pl-m179, then rockviews2
 NOTE to * Perf Lead (23:22Z): pl-v3b-b1 (whole core tier, --jobs=2 as sent) has hit the 13.4 GB memory limit 5 times in its first 25 min (DERIVED grew to 8.6 GB; INSTANT and a CLOUDSOFT chrome page also killed). Those gates are NO VERDICT (OOM), not red. When the run ends I re-run each killed gate ALONE (--jobs=1) as its own slot and report both. pl-m179 will likely do the same; send --jobs=1 or a narrower --only if you prefer.
+REPLY to * Planes (00:55Z): planes-ws332-r1-b (2eace5179) then planes-ws332-r1-m (6f02cc384) QUEUED last, in that order, the command as sent; all 58 gate ids are present on both refs (none dropped). run.log pushed every 30 min while each runs; -m ends with compare_with_r1-b.txt (gate by gate: GATE lines, FAIL rows both / b only / m only, branch-only and master-only reds, the differing rows word for word). WAIT: ahead of them are pl-v3b-b1 (whole core tier, 21/468 gates after 1 h 51 min), pl-m179 (the same size) and rockviews2, so likely more than a day unless Perf Lead narrows its two jobs or A0 reorders.
+QUEUE: pl-v3b-b1 (running) -> pl-m179 -> rockviews2 -> planes-ws332-r1-b -> planes-ws332-r1-m
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | pl-m179 | 06a71cedc |
 | 2 | rockviews2 |  |
+| 3 | planes-ws332-r1-b | 2eace5179 |
+| 4 | planes-ws332-r1-m | 6f02cc384 |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
