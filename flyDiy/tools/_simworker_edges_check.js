@@ -186,12 +186,21 @@ async function child() {
   const until = async (cond, maxFrames) => { for (let i = 0; i < maxFrames && !cond(); i++) await P.frames(1); return cond(); };
   const ev = (name, extra) => { const e = Object.assign({ name, at: sess(), flight: R.flights.length - 1, phase: FP.ap().phase, over: FP.over() }, extra || {}); R.events.push(e); return e; };
   const cmdCount = () => { let n = 0; for (const w of P.workers()) n += w.posted || 0; return n; };
+  // WHY A FLIGHT ENDED EARLY, in the row itself: the damage's own words, where and when, and what the last edit moved
+  const why = () => { try { const D = FP.damage && FP.damage(), cg = FP.sim().cgPos(), E = R.events.filter(e => e.object).pop();
+    return ' at step ' + sess() + ', phase ' + FP.ap().phase + ', CG ' + Array.from(cg).map(x => x.toFixed(1)).join(',') + ', damage ' + JSON.stringify(D ? { reason: D.reason, at: D.at, crashed: D.crashed, propStrike: D.propStrike, breaks: D.breaks, nzPeak: D.gPeak } : null)
+      + (E ? ', the edit moved ' + JSON.stringify(E.object) : ''); } catch (e) { return ' (no reason: ' + e.message + ')'; } };
+  // ...AND WHICH GEOMETRY TOOK A NaN (three's error names neither the mesh nor the caller)
+  { const G = W.THREE && W.THREE.BufferGeometry && W.THREE.BufferGeometry.prototype, c0 = G && G.computeBoundingSphere; R.nan = [];
+    if (c0) G.computeBoundingSphere = function () { const r = c0.apply(this, arguments);
+      if (R.nan.length < 4 && this.boundingSphere && Number.isNaN(this.boundingSphere.radius)) R.nan.push((this.name || this.type || '?') + ' ' + (this.attributes.position ? this.attributes.position.count : 0) + ' vertices < ' + (new Error().stack || '').split('\n').slice(2, 6).map(l => l.trim().replace(/^at /, '').replace(/\(.*[\/\\]/, '(')).join(' < '));
+      return r; }; }
   for (const [name, at] of script) {
     const ok = await until(() => sess() >= at || FP.over(), 20000);
     await P.settleWorkers();   // the worker's answer to the last frame landed, as it has in a browser long before a click
     if (!ok) { R.errors.push('event ' + name + ': the session never reached step ' + at + ' (at ' + sess() + ')'); break; }
     if (name === 'end') { ev('end'); if (SW && process.env.SIMWE_DUMP) { SW.log(); await P.settleWorkers(); await P.frames(1); } break; }
-    if (FP.over() && name !== 'diverge') { R.errors.push('event ' + name + ': the flight ended before it (' + (FP.ap().report && FP.ap().report.outcome) + ')'); break; }
+    if (FP.over() && name !== 'diverge') { R.errors.push('event ' + name + ': the flight ended before it (' + (FP.ap().report && FP.ap().report.outcome) + ')' + why()); break; }
     if (name === 'pause') {
       ev('pause'); $('bPause').click(); lastShown = -1;
       await P.frames(2);
@@ -395,6 +404,7 @@ function compare(A, B, say) {
   else if (B.events.some(e => e.name === 'edit' && !e.skipped)) bad('no world probe after the edit');
   for (const X of [A, B]) {
     if (X.errors.length) bad(X.mode + ' errors: ' + X.errors.slice(0, 3).join(' | '));
+    for (const w of X.nan || []) console.log('  ' + X.mode + ' NaN radius: ' + w);
     for (const w of X.workers || []) if (w.errors && w.errors.length) bad(X.mode + ' worker errors: ' + w.errors.slice(0, 3).join(' | '));
   }
   say('  wall: inline ' + A.wallS.toFixed(0) + ' s, simw ' + B.wallS.toFixed(0) + ' s; rss ' + A.mem + ' / ' + B.mem + ' MB');
