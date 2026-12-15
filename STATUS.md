@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-15T22:02:49Z
-RUNNING: day-air-1 since 22:02Z (setup + build)
+2026-12-15T22:02:58Z
+RUNNING: day-air-1 since 22:02Z (step 1 since 22:02Z)
 QUEUE PLACES: 1 day-air-1 (running) / 2 planes-ws347-tow4 / 3 planes-pilot-sheet-1 / 4 rev40-m2 / 5 deform-bfin-master  (WITHDRAWN, none started here: reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: RUNNING boatlab-pics-1 step 1 since 22:02Z | queue after it: pilot-ft-new / pilot-ft-old / pilot-bvcut | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
 
