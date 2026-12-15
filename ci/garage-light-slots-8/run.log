@@ -5,3 +5,8 @@ tools/flight_core.js (5197.1 KB), index.html (20885.7 KB), dev.html (151.2 KB), 
 waiting for no node/chrome (step 1 alone) 22:17:00
 STEP 1 74b40f73e start 22:41:43, alone: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1
 STEP 1 exit 0, 1569 s | GATE LINKFRAME: PASS
+=== CMD exit=0 2026-12-15T23:07:56Z
+=== CMD 2026-12-15T23:07:56Z: W=$PWD; O=$W/ci/garage-light-slots-8; echo "STEP 2 start $(date -u +%T): cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=PROGRAMS,FRAMECOST,COMMITHYGIENE"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=PROGRAMS,FRAMECOST,COMMITHYGIENE) > $O/gates.log 2>&1; e=$?; echo "STEP 2 exit $e, $(( $(date +%s) - st )) s"; exit $e
+STEP 2 start 23:07:56: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=PROGRAMS,FRAMECOST,COMMITHYGIENE
+STEP 2 exit 1, 343 s
+=== CMD exit=1 2026-12-15T23:13:39Z

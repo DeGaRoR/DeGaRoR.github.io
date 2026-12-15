@@ -1,4 +1,31 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T22:17:00Z: W=$PWD; O=$W/ci/garage-light-slots-8; mkdir -p $O; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (step 1 alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 1 $(git rev-parse --short=9 HEAD) start $(date -u +%T), alone: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1"; st=$(date +%s); (cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1); e=$?; cp flyDiy/linkframe.log $O/linkframe.log; echo "STEP 1 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE ' $O/linkframe.log | tail -1)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-light-slots-8 >/dev/null 2>&1; exit $e
+garage-light-slots-8 (Garage; REPLACES garage-light-slots-7, dropped unrun): 74b40f73e (claude/ci/light-slots-8, light-slots merged with master 5714c1ee1; full SHA 74b40f73e6ff9de6bffe95ffe250e35ec9fb96c5), built first (node flyDiy/tools/build.js, nothing of it committed). Step 1 alone (waited for no other node or chrome): cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1 (pushed as a partial when it ended). Step 2: cd flyDiy && node tools/run_gates.js --jobs=2 --only=PROGRAMS,FRAMECOST,COMMITHYGIENE, plus --verbose (every gate's whole output in the log; it changes no verdict). Logs: linkframe.log, gates.log (each gate's section: gates/<GATE>.log).
 
-# parsed table (ID STATUS | first failing line)
+waiting for no node/chrome (step 1 alone) 22:17:00
+STEP 1 74b40f73e start 22:41:43, alone: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1
+STEP 1 exit 0, 1569 s | GATE LINKFRAME: PASS
+STEP 2 start 23:07:56: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=PROGRAMS,FRAMECOST,COMMITHYGIENE
+STEP 2 exit 1, 343 s
+
+# step 1: linkframe GATE line and FAIL rows
+GATE LINKFRAME
+GATE LINKFRAME: PASS
+
+-- step 2: gates.log
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+GATE FRAMECOST
+GATE FRAMECOST: FAIL (7)
+GATE COMMITHYGIENE: PASS
+PROGRAMS  PASS     5.2 s
+FRAMECOST FAIL   335.5 s
+COMMITHYGIENE PASS     1.4 s
+BATTERY: FAIL — never deliver red.
+   FRAMECOST:   FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+   FRAMECOST:   FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 203808
+   FRAMECOST:   FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+   FRAMECOST:   FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+   FRAMECOST:   FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 203808
+   FRAMECOST:   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+   FRAMECOST:   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+FINISHED
