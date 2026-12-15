@@ -1307,6 +1307,21 @@ function make(THREE, scene, world, rec0, opts) {
       for (const pp of O.pavePolys || []) { const L = PG.RUNWAY_LOOKS[pp.look]; if (L && L.cls !== 'grass' && nearRunway(pp.poly)) refinedS.add(pp.id); } }
     return refinedS.has(id);
   };
+  // (EASTPOINT, 15 Dec 2026: pavement.js localSplit) the boxes round the strips a GRASS polygon lies by, in the world: the strip, its two
+  // over-runs (100 m: PATCH_OVERRUN's) and 6 m beside it - where wheels roll and GATE TERRAINMATCH measures. null: none near
+  const STRIP_LOCAL = { over: 100, side: 6 };
+  const stripBoxes = (poly, cls) => {
+    if (cls !== 'grass' || !poly || !poly.length) return null;
+    const B = [];
+    for (const r of O.runways || []) {
+      if (PG.runwayIsWater && PG.runwayIsWater(r)) continue;
+      const b = PG.runwayBox(r, 0); if (!poly.some(q => PG.sdPoly(b, q[0], q[1]) < REFINE_NEAR)) continue;
+      const w = b.map(q => O.frame.toWorld(q[0], q[1])), L0 = Math.hypot(w[1][0] - w[0][0], w[1][1] - w[0][1]), L1 = Math.hypot(w[2][0] - w[1][0], w[2][1] - w[1][1]);
+      const k = L0 >= L1 ? 0 : 1, L = Math.max(L0, L1), W = Math.min(L0, L1);
+      B.push([(w[0][0] + w[2][0]) / 2, (w[0][1] + w[2][1]) / 2, (w[k + 1][0] - w[k][0]) / L, (w[k + 1][1] - w[k][1]) / L, L / 2 + STRIP_LOCAL.over, W / 2 + STRIP_LOCAL.side]);
+    }
+    return B.length ? B : null;
+  };
   const pavSeed = id => { let h = 2166136261; for (const ch of String(id)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return (h % 1000) / 37; };
   // a road crossing a strip's box draws no band over the concrete (the bench's rule)
   // A STRIP'S BAND DOES NOT LIE OVER ANOTHER PAVEMENT (2026-09-23, the user: "where the 2 runways
@@ -1364,7 +1379,7 @@ function make(THREE, scene, world, rec0, opts) {
     refine: nearRunway(rd.pts) });   // G2115: an aerodrome's taxiway or lane: its stations where the ground curves (pavement.js REFINE)
   const polySpec = (pp, RS) => ({ cls: RS.cls, seed: pavSeed(pp.id), shoulderW: PAV.shoulderFor(RS.band, RS.recipe), lift: 0.08, res: 2, yaw: (pp.yaw || 0) + O.frame.yaw,
     sinkD0: o.game ? PAV.opaqueDepth(RS.cls, 1e3, RS.recipe, 'poly') : null,
-    refine: RS.cls !== 'grass' && nearRunway(pp.poly) });   // G2115: an aerodrome's apron or stand: its rows where the ground curves (pavement.js REFINE); not a grass one (translucent: the patch is seen through it - 41 k for nv_meadow)
+    refine: RS.cls !== 'grass' && nearRunway(pp.poly), local: stripBoxes(pp.poly, RS.cls) });   // G2115: an aerodrome's apron or stand: its rows where the ground curves (pavement.js REFINE); not a grass one (translucent: the patch is seen through it - 41 k for nv_meadow)
   const paveLift = () => !!(o.game && O.pavedAt && PAV.liftOver);
   const paveKey = spec => JSON.stringify([spec, paveLift(), world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);
   function paveAsk() {
