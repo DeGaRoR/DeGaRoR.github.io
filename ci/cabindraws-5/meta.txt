@@ -1,7 +1,7 @@
 job: cabindraws-5
 sha: fd76874b0f4c658aef1425d2fd324dd4a8c2b067 (checked with git rev-parse: fd76874b0f4c658aef1425d2fd324dd4a8c2b067 (part 1); 9bbee7c8065cd20a6616f04529952096ad8d64d4 (part 2))
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: part 1 done, part 2 running
+state: PARTIAL: parts 1+2 done; part 3 queued
 
 [p1_c172_cabin]
 start 2026-12-15T17:09:47Z
@@ -13,7 +13,13 @@ start 2026-12-15T17:04:17Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cub_2026-09-20_corrected.json --out cub_cabin.json
 end 2026-12-15T17:09:47Z rc=0
 
+[p2_c172_gauges]
+start 2026-12-15T17:21:42Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cessna172r_2026-11-08.json --out c172_gauges.json
+end 2026-12-15T17:28:07Z rc=0
+
 [p2_cub_gauges]
 start 2026-12-15T17:16:10Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cub_2026-09-20_corrected.json --out cub_gauges.json
+end 2026-12-15T17:21:42Z rc=0
 

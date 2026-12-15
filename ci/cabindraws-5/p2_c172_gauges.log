@@ -1,0 +1,18 @@
+== cessna172r_2026-11-08, gauge cull, 1600x900, drawing buffer 1600x900 (off again: 1060 draws, 332 material changes)
+draws                  1060 ->      1009   -51
+shadowIn24             2028 ->      2028   -0
+shadowCabin               0 ->         0   -0
+materialChanges         332 ->       315   -17
+programChanges          157 ->       157   -0
+craftDraws              283 ->       232   -51
+craftMaterials          158 ->       141   -17
+tris               11254619 ->  11248983   -5636
+craftTris            525323 ->    519687   -5636
+WENT
+   16  gauge | aircraft / instrument panel / needles
+   15  gauge | aircraft / skin / cabin liner (trim)
+   14  gauge | aircraft / skin / cabin liner (plastic)
+    4  gauge | aircraft / skin / cabin liner (bareAlu)
+    2  gauge | aircraft / instrument panel / gauge faces
+CAME
+stats {"gauges":49,"hidden":0,"kept":7,"T":4,"on":false}

@@ -1,4 +1,4 @@
-job cabindraws-5 @ fd76874b0f4c658aef1425d2fd324dd4a8c2b067 — PARTIAL: part 1 done, part 2 running
+job cabindraws-5 @ fd76874b0f4c658aef1425d2fd324dd4a8c2b067 — PARTIAL: parts 1+2 done; part 3 queued
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ==== p1_c172_cabin ====
@@ -7,7 +7,10 @@ Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, 
 ==== p1_cub_cabin ====
 (no gate sections: probe output, see the log)
 
-==== p2_cub_gauges ====
-(still running)
+==== p2_c172_gauges ====
+(no gate sections: probe output, see the log)
 
-Part 1 on fd76874b0 (built commit, no build): cub_cabin.json and c172_cabin.json under out/, logs p1_*.log; both runs exit 0 (5.5 and 6.4 min), no THREW line. Part 2 (9bbee7c80 built + cabin_draws.js from fd76874b0) running. Run as a light job (single node process) beside townppl1's gates: the counts, not the times, are what matter here.
+==== p2_cub_gauges ====
+(no gate sections: probe output, see the log)
+
+Part 1 on fd76874b0 (built commit, no build): cub_cabin.json, c172_cabin.json; both exit 0, no THREW. Part 2 on 9bbee7c80 (built here, cabin_draws.js copied from fd76874b0, uncommitted): cub_gauges.json, c172_gauges.json; both exit 0 (5.5 and 6.4 min), no THREW. All four JSON under out/, each run's full printed log beside (p1_*, p2_*). Ran as a light job (single node process) beside townppl1's gates. Part 3 (8 render runs) stays in the heavy queue.

@@ -155,8 +155,51 @@ CAME
     1  still | aircraft / instrument panel / gauge faces
 stats {"simple":false,"hurt":null,"poses":69,"draws":1,"tris":17296,"verts":10059,"controls":["stick","pedalR","pedalL","throttle"],"ctlVerts":2837,"seatTris":1816,"live":105,"dash":true,"onDash":158,"furniture":27,"gone":175,"colours":14,"ms":0}
 
+################ p2_c172_gauges ################
+start 2026-12-15T17:21:42Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cessna172r_2026-11-08.json --out c172_gauges.json
+end 2026-12-15T17:28:07Z rc=0
+
+== cessna172r_2026-11-08, gauge cull, 1600x900, drawing buffer 1600x900 (off again: 1060 draws, 332 material changes)
+draws                  1060 ->      1009   -51
+shadowIn24             2028 ->      2028   -0
+shadowCabin               0 ->         0   -0
+materialChanges         332 ->       315   -17
+programChanges          157 ->       157   -0
+craftDraws              283 ->       232   -51
+craftMaterials          158 ->       141   -17
+tris               11254619 ->  11248983   -5636
+craftTris            525323 ->    519687   -5636
+WENT
+   16  gauge | aircraft / instrument panel / needles
+   15  gauge | aircraft / skin / cabin liner (trim)
+   14  gauge | aircraft / skin / cabin liner (plastic)
+    4  gauge | aircraft / skin / cabin liner (bareAlu)
+    2  gauge | aircraft / instrument panel / gauge faces
+CAME
+stats {"gauges":49,"hidden":0,"kept":7,"T":4,"on":false}
+
 ################ p2_cub_gauges ################
 start 2026-12-15T17:16:10Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cub_2026-09-20_corrected.json --out cub_gauges.json
+end 2026-12-15T17:21:42Z rc=0
 
+== cub_2026-09-20_corrected, gauge cull, 1600x900, drawing buffer 1600x900 (off again: 1038 draws, 325 material changes)
+draws                  1038 ->      1002   -36
+shadowIn24             2028 ->      2028   -0
+shadowCabin               0 ->         0   -0
+materialChanges         325 ->       311   -14
+programChanges          150 ->       150   -0
+craftDraws              261 ->       225   -36
+craftMaterials          154 ->       140   -14
+tris               11133401 ->  11128885   -4516
+craftTris            404555 ->    400039   -4516
+WENT
+   13  gauge | aircraft / instrument panel / needles
+    9  gauge | aircraft / skin / cabin liner (plastic)
+    9  gauge | aircraft / skin / cabin liner (trim)
+    4  gauge | aircraft / skin / cabin liner (bareAlu)
+    1  gauge | aircraft / instrument panel / gauge faces
+CAME
+stats {"gauges":37,"hidden":0,"kept":7,"T":4,"on":false}
 

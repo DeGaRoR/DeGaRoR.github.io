@@ -1,0 +1,18 @@
+== cub_2026-09-20_corrected, gauge cull, 1600x900, drawing buffer 1600x900 (off again: 1038 draws, 325 material changes)
+draws                  1038 ->      1002   -36
+shadowIn24             2028 ->      2028   -0
+shadowCabin               0 ->         0   -0
+materialChanges         325 ->       311   -14
+programChanges          150 ->       150   -0
+craftDraws              261 ->       225   -36
+craftMaterials          154 ->       140   -14
+tris               11133401 ->  11128885   -4516
+craftTris            404555 ->    400039   -4516
+WENT
+   13  gauge | aircraft / instrument panel / needles
+    9  gauge | aircraft / skin / cabin liner (plastic)
+    9  gauge | aircraft / skin / cabin liner (trim)
+    4  gauge | aircraft / skin / cabin liner (bareAlu)
+    1  gauge | aircraft / instrument panel / gauge faces
+CAME
+stats {"gauges":37,"hidden":0,"kept":7,"T":4,"on":false}

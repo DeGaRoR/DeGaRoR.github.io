@@ -1,0 +1,71 @@
+{
+ "build": "cub_2026-09-20_corrected",
+ "what": "gauge cull",
+ "size": [
+  1600,
+  900
+ ],
+ "buffer": [
+  1600,
+  900
+ ],
+ "off": {
+  "draws": 1038,
+  "shadowIn24": 2028,
+  "shadowCabin": 0,
+  "materialChanges": 325,
+  "programChanges": 150,
+  "craftDraws": 261,
+  "craftMaterials": 154,
+  "tris": 11133401,
+  "craftTris": 404555
+ },
+ "on": {
+  "draws": 1002,
+  "shadowIn24": 2028,
+  "shadowCabin": 0,
+  "materialChanges": 311,
+  "programChanges": 150,
+  "craftDraws": 225,
+  "craftMaterials": 140,
+  "tris": 11128885,
+  "craftTris": 400039
+ },
+ "offAgain": {
+  "draws": 1038,
+  "shadowIn24": 2175,
+  "shadowCabin": 0,
+  "materialChanges": 325,
+  "programChanges": 150,
+  "craftDraws": 261,
+  "craftMaterials": 154,
+  "tris": 11133401,
+  "craftTris": 404555
+ },
+ "saved": {
+  "draws": 36,
+  "shadowIn24": 0,
+  "shadowCabin": 0,
+  "materialChanges": 14,
+  "programChanges": 0,
+  "craftDraws": 36,
+  "craftMaterials": 14,
+  "tris": 4516,
+  "craftTris": 4516
+ },
+ "went": {
+  "gauge | aircraft / instrument panel / gauge faces": 1,
+  "gauge | aircraft / skin / cabin liner (bareAlu)": 4,
+  "gauge | aircraft / skin / cabin liner (trim)": 9,
+  "gauge | aircraft / instrument panel / needles": 13,
+  "gauge | aircraft / skin / cabin liner (plastic)": 9
+ },
+ "came": {},
+ "stats": {
+  "gauges": 37,
+  "hidden": 0,
+  "kept": 7,
+  "T": 4,
+  "on": false
+ }
+}
