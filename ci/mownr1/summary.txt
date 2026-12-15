@@ -1,0 +1,18 @@
+BUILT PASS
+COMMITHYGIENE PASS
+COVER PASS
+GFX PASS
+GREENGRASS PASS
+LAWN PASS
+
+=== worker-2: by part (all with --no-build: both refs are built commits; FRAMECOST with --verbose for the per-row values) ===
+PART 1 (branch d10ab1d8b): ===== EXIT 0 2026-12-15T04:00:11Z
+  GATE GFX: PASS
+  GATE COVER: PASS
+  GATE GREENGRASS: PASS
+  GATE LAWN: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE BUILT: PASS
+  FAIL rows (gate: row):
+PART 2 (branch d10ab1d8b): not run yet
+PART 3 (master c1d0e0def): not run yet
