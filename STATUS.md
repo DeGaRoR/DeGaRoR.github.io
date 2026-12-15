@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-15T21:16:44Z
+2026-12-15T21:20:48Z
 RUNNING: eastpoint-1 since 21:16Z (step 2 gates --jobs=1 since 21:16Z)
-QUEUE PLACES: 1 eastpoint-1 (running) / 2 rev40-m2 / 3 reds-simw-1 / 4 planes-ws347-tow4 / 5 planes-pilot-sheet-1 / 6 deform-bfin-master  (WITHDRAWN, none started here: pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: 1 boatlab-pics-1 / 2 pilot-ft-new / 3 pilot-ft-old / 4 pilot-bvcut  -- NONE STARTED YET (pilot-ft-new/old not started): pl-foldwarm-2, eastpoint-1 and rev40-m2 each asked to run alone; light jobs start beside reds-simw-1 (5th), one at a time, ~23:30Z | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
+QUEUE PLACES: 1 eastpoint-1 (running) / 2 rev40-m2 / 3 planes-ws347-tow4 / 4 planes-pilot-sheet-1 / 5 deform-bfin-master  (WITHDRAWN, none started here: reds-simw-1 (21:2xZ), pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
+LIGHT: 1 boatlab-pics-1 / 2 pilot-ft-new / 3 pilot-ft-old / 4 pilot-bvcut  -- NONE STARTED YET: eastpoint-1, rev40-m2 and planes-ws347-tow4 each asked to run alone; light jobs start beside planes-pilot-sheet-1 / deform-bfin-master, one at a time | WITHDRAWN: garage-linkprobe, reds-small-1 | done: garage-engn NO VERDICT (stale core)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
