@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 17:47Z
+# WORKER-2 status, 2026-12-15 17:55Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -211,6 +211,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - Cause: the a0-183e second lane beside it; its memory pause was too slow. I stopped the lane at 17:47 (its first attempt is NO VERDICT, pushed 67718256d with logs in first_attempt/).
 - Fix: a0-183d-r = OPENORDER on 288999f43 again, ALONE, right after a0-183d's DERIVED step (same out branch, ci/a0-183d-r/). a0-183e re-runs IN FULL, alone, after a0-184f. No more second lanes on this box.
 - Queue: a0-183d (step 2 DERIVED running) > a0-183d-r (OPENORDER re-run) > a0-184f > a0-183e (re-run) > pl-fcbis-5 > deform-ws189-browser > deform-ws189-browser-master > tcap3.
+## 18:00Z A0 Assist re-order (one lane only, nothing side by side)
+- a0-183d DERIVED (running) finishes; then a0-183d-r = OPENORDER shards 2/4 and 3/4 only, on 288999f43, one after the other, no time limit:
+  node --max-old-space-size=6144 tools/_openorder_check.js --shard=2/4 (then 3/4); push after each (ci/a0-183d-r/ on claude/ci-results-a0-183d).
+- then a0-184f (FRAMECOST b ee6411254 / m 2d66eb3ff, alone); then a0-183e STEP 3 ONLY (+ its red gates alone on master 2d66eb3ff); steps 1 and 2 DROPPED (A0 runs them on the PC).
+- Queue: a0-183d (DERIVED) > a0-183d-r > a0-184f > a0-183e (step 3) > pl-fcbis-5 > deform-ws189-browser > deform-ws189-browser-master > tcap3.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
