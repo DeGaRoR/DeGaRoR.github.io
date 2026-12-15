@@ -12,7 +12,7 @@
 // The page in node (tools/_page_node.js, simw=1&damage=1), one child process an arm:
 //   on / off            the card as saved, the dial on / off: roll-out, lamps, crash
 //   paint-on/paint-off  the card with ONE section repainted, roll-out only
-//   node tools/_matshare_check.js [--card builds/x.json] [--section wingSkin] [--keep dir] [--selftest]
+//   node tools/_matshare_check.js [--card builds/x.json] [--section wingSkin] [--keep dir] [--from dir] [--selftest]   (--from: judge the arms a --keep run left)
 // --selftest: three faults must each go red (a twin given another look's material; a shared material written for one
 // part; the dial dead, so nothing is shared).
 'use strict';
@@ -105,9 +105,11 @@ async function child() {
 }
 
 // ============================================================ THE PARENT
-const DIR = arg('keep', '') || fs.mkdtempSync(path.join(os.tmpdir(), 'matshare-'));
+const FROM = arg('from', ''), DIR = FROM || arg('keep', '') || fs.mkdtempSync(path.join(os.tmpdir(), 'matshare-'));
 const run = (arm, fault) => new Promise(res => { fs.mkdirSync(DIR, { recursive: true });
-  const f = path.join(DIR, arm + (fault ? '_' + fault : '') + '.json'); try { fs.unlinkSync(f); } catch (e) {}
+  const f = path.join(DIR, arm + (fault ? '_' + fault : '') + '.json');
+  if (FROM && fs.existsSync(f)) return res(JSON.parse(fs.readFileSync(f, 'utf8')));
+  try { fs.unlinkSync(f); } catch (e) {}
   const ch = spawn(process.execPath, ['--max-old-space-size=4096', __filename, '--child', '1', '--arm', arm, '--out', f, '--card', CARD, '--section', SECTION].concat(fault ? ['--fault', fault] : []), { stdio: ['ignore', 'ignore', 'pipe'] });
   let err = ''; ch.stderr.on('data', d => { err = (err + d).slice(-1500); });
   ch.on('exit', code => { try { res(JSON.parse(fs.readFileSync(f, 'utf8'))); } catch (e) { res({ arm, thrown: `exit ${code}: ${err.slice(-600)}` }); } }); });
@@ -133,10 +135,10 @@ function judge(on, off, pOn, pOff, q) { fails = 0;
   if (on.stages.lamps) { say(on.lit >= on.lamps * 0.5 && on.lit === off.lit, '4 the lamps are lit in the night stage (else it tests nothing)', `${on.lit} of ${on.lamps} on, ${off.lit} off`, q);
     say(eq(on.lampRows, off.lampRows), '5 every lamp glows as with the dial off', '', q);
     say(on.br > 0 && off.br > 0, '6 the crash broke members in both arms (else it tests nothing)', `${on.br} / ${off.br}`, q); }
-  if (pOn) { const mine = k => { const r = pOn.stages.rollout.rows[k]; return r && r.sec === SECTION; };
-    const changed = diff(pOn.stages.rollout, a0).filter(x => / /.test(x[1])), rows = new Set(changed.map(x => x[0]));
-    const want = new Set(Object.keys(pOff.stages.rollout.rows).filter(k => b0.rows[k] && diff({ rows: { k: pOff.stages.rollout.rows[k] } }, { rows: { k: b0.rows[k] } }).length));
-    say(want.size > 0, `7 repainting ${SECTION} alone changes its meshes (else it tests nothing)`, `${want.size} meshes with the dial off`, q);
+  // (a bucket's name carries its colour, so a repainted mesh can go out under one name and come back under another: both
+  // sides count those the same way)
+  if (pOn) { const rows = new Set(diff(pOn.stages.rollout, a0).map(x => x[0])), want = new Set(diff(pOff.stages.rollout, b0).map(x => x[0]));
+    say(want.size > 0, `7 repainting ${SECTION} alone changes its meshes (else it tests nothing)`, `${want.size} mesh names with the dial off`, q);
     const extra = [...rows].filter(k => !want.has(k)), miss = [...want].filter(k => !rows.has(k));
     say(!extra.length && !miss.length, `8 ...and, shared, the very same ones: no twin takes the paint, none misses it`, extra.length || miss.length ? `extra ${extra.slice(0, 5).join(', ')} missing ${miss.slice(0, 5).join(', ')}` : `${rows.size} meshes`, q);
     const d = diff(pOn.stages.rollout, pOff.stages.rollout); say(d.length === 0, '9 the repainted aeroplane draws with the dial off\'s values', d.length ? d.slice(0, 5).map(x => x.join(': ')).join(' ; ') : '', q); }
