@@ -1,3 +1,1 @@
-PARTIAL 4 (2026-12-15T00:59:04Z): the run is still going; this is its run.log so far (worker-2 pushes one every 30 min; the final push replaces this).
-[run_gates] 23/468 jobs done · running STOL 346 s, STRIPWORKER 194 s
-GATE lines so far: 0
+pl-v3b-b1: CANCELLED (Perf Lead, superseded by pl-r180-a). NO VERDICT for every gate: the run stopped at 29/468 jobs done · running PILOT/0 85 s, PILOT/1 23 s before run_gates printed any gate lines (it prints them at the end); 7 memory kills (13.4 GB limit) happened during it, see meta.txt.
