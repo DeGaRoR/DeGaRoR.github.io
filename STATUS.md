@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T20:24:07Z
+# WORKER-1 status, 2026-12-15T20:25:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: [run_gates] 1/9 jobs done · running SKISEL 785 s
+- last progress: [run_gates] 1/9 jobs done · running SKISEL 905 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -16,7 +16,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
-- gtrio1  ref=b824baede8a1eea4dbc29f4f34565cdad5d750fd build
+- gtrio2  ref=2c40e0e456e600e2f95fd1173cdf1621324613f9
 - planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
@@ -261,6 +261,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:04Z 15 Dec: a0-183b STEP 3 (d708c22b8, pushed): STOL PASS (1049.4 s), HANDLE PASS, COOL PASS, PROCURE PASS; BETA FAIL (3): 'every beta row's pictures are current (baked after its build file's last change) (50, 106, 107, 111: build 2026-12-07)', 'the garage booted in beta and the probe ran ([428.0 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms ...)', 'the full list starts with the same official roster and categorizes extra rows as WIP'; WINGFLEX FAIL (1) 'arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %) [NEW]'; RETRACT: CUT by run_gates' 1800 s timer = NO VERDICT (every row printed before the cut was ok; the float-gear rows: Wipline 2350, EDO nose leg, wheel well...). So RETRACT now runs DIRECTLY, no timer: on b (started 20:04Z), then on master 2d66eb3ff, pushed as retract_b.log / retract_m.log. Master 2d66eb3ff, the gate alone, for the reds: BETA running, then WINGFLEX (and RETRACT through run_gates, which may be cut again: the direct run is the one to read).
 - 20:04Z 15 Dec: Pilot: DROPPED pilot-l1w-g-b and pilot-l1w-g-m (moved to WORKER-2 / WORKER-3); neither had started. pilot-t42f-m1 running (since 19:50Z), then pilot-t42f-b2. A watcher pushes t42f-m1's partial the moment TAILWHEEL has its verdict: from the gate's own output file (TAILWHEEL_verdict.txt, TAILWHEEL_live.out), not waiting for run_gates to print it in order.
 - 20:10Z 15 Dec: a0-183b master side 2d66eb3ff, BETA alone (pushed, m_BETA.log): FAIL with 2 rows, both the SAME as b's ('every beta row's pictures are current ... 50, 106, 107, 111 build 2026-12-07' and 'the garage booted in beta and the probe ran ([476.5 s] PROBE cub_2026-09-20_corrected threw timeout after 300000 ms)'); b's third row 'the full list starts with the same official roster and categorizes extra rows as WIP' is ONLY on b. Now: RETRACT on master through run_gates (may be cut at 1800 s), RETRACT direct on b (since 20:04Z), then WINGFLEX on master; then RETRACT direct on master.
+- 20:25Z 15 Dec: World rocks & ground: gtrio1 DROPPED unrun (older commit); REPLACED in its place by gtrio2 (2c40e0e45, carries its own built files: no build): cd flyDiy && node tools/run_gates.js --only=COVER,COVERBLOCKS,COVERGROW,COVERIDLE,FADES,GFX,LAWN,GREENGRASS,SWAY,STAND,MATLIB,FRAMECOST,BUILT,COMMITHYGIENE --jobs=1, with --verbose ADDED so FRAMECOST's whole list and COVER's lines are in the log (no verdict changes). COVERBLOCKS alone: the call starts only when no other node or chrome runs, and no lane runs beside it. All 14 gates exist (none skipped). summary.txt: every FAIL line, FRAMECOST's whole list, COVER's lines with '8o' or 'GRASS-GAPS', and 'gtrio2 DONE' last. micro-afb39-1 stays. Order: pilot-t42f-m1 (running), pilot-t42f-b2, gtrio2, planes-ws347-tow1, micro-afb39-1, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, boat121-1, r39fix-m, pilot-needk-10c.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
