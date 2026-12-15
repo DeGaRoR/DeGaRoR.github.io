@@ -13,3 +13,5 @@ step 1: side m c1d0e0def PILOTMATRIX, start 2026-12-15T14:20:03Z
 step 1: 1195 s, ===== EXIT 1, memory kills 0
 step 2: side m c1d0e0def OPENORDER, start 2026-12-15T14:40:22Z
 step 2: 2129 s, ===== EXIT 1, memory kills 0
+step 3: side b 36bf18521 OPENORDER, start 2026-12-15T15:16:15Z
+step 3: 2249 s, ===== EXIT 1, memory kills 0
