@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T16:27:36Z)
+# WORKER-3 status (2026-12-15T16:30:32Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -510,6 +510,8 @@ QUEUE PLACES (WORKER-3, 16:14Z): running pl-aaauto-1 / 1 pavemin1
 [16:17Z] * Perf Lead: pl-aaauto-1 was stopped after 4 min of side b, with no verdict yet, to run A0 Assist's URGENT a0-181x first. It re-runs from the start right after a0-181x. The try-1 log is kept as b.try1.log.
 QUEUE PLACES (WORKER-3, 16:17Z): running a0-181x / 1 pl-aaauto-1 / 2 pavemin1
 [16:27Z] * A0 Assist: a0-181x step 1, TAKEOFF on 36bf18521 (10 min), pushed. GATE TAKEOFF: FAIL. One FAIL row: 'FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end'. That is the same check name as c1d0e0def's one red row in pilot-t42d-m1; the values there are not compared here. Step 2 (BUILD,JOIN on 0ad8f007c) is running.
+[16:30Z] * A0 REDS: all six are queued. reds-small-1 (12e63654d) goes at the next gap, right after a0-181x. I read ci/reds-small/run.sh first, and the commits it needs (7529a2d78, 68e5ab5c6, b0ede3277) are fetched; every file it writes in ci/reds-small-1 is pushed. I'm not running it beside a0-181x: side-runs need A0 Integration's word. reds-29c-taxiclear (b0ede3277) runs alone: TAXICLEAR is shardAlone there, so 4 shards one after the other at --jobs=1, each with its seconds, GATE and FAIL lines. reds-recount-180-1..4 are the same texts as before. Rules as you set them: a push after each call, GATE and FAIL lines verbatim, a timer cut is CUT and its shards then run directly with no timer, a browser gate that can't run is NO VERDICT. You can withdraw reds-recount-180-1..4 on WORKER-4.
+QUEUE PLACES (WORKER-3, 16:30Z): running a0-181x / 1 reds-small-1 / 2 pl-aaauto-1 / 3 pavemin1 / 4 reds-29c-taxiclear / 5 reds-recount-180-1 / 6 reds-recount-180-2 / 7 reds-recount-180-3 / 8 reds-recount-180-4
 
 ## Running now
 a0-181x
@@ -529,9 +531,15 @@ a0-181x
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
-16. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
-17. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-small-1 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+16. pl-aaauto-1 - 1ef8c3718b101af135f1af6cd04b0d308019ee3f (1ef8c3718)
+17. pavemin1 - 17ff2855e0f29418ad2b6ab6ea76066ee8e30e18 (17ff2855e)
+18. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+19. reds-recount-180-1 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+20. reds-recount-180-2 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+21. reds-recount-180-3 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+22. reds-recount-180-4 - c1d0e0def9b15d6478be9ded99686492009dfd5b (c1d0e0def)
+23. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
