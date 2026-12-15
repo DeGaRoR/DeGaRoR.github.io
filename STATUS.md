@@ -1,12 +1,8 @@
-# WORKER-2 status, 2026-12-15 18:16Z
+# WORKER-2 status, 2026-12-15 18:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **bump1**, started 16:09Z
-- **pl-v3b-b1**, started 22:56Z
-- **planes-ws347-m**, started 10:52Z
-- **a0-183e**, started 17:22Z
 - **a0-183d-r**, started 18:15Z
 
 ## Waiting beside the queue (side worktrees)
@@ -221,23 +217,29 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - step 2 DERIVED: NO VERDICT. It ran ALONE and died at 1773.6 s ("exit code null", just under the 1800 s limit) while on list:11 of 42; the box's memory-kill count went 2 -> 3 at that moment, so it was most likely the memory killer, not the time limit. Compared before it died: list:1 Piper Cub, list:2 Jodel D112, list:8 Chinook, list:9 Stearman-alike, list:10 Tiger Moth-alike, with no FAIL rows. run_gates' summary line says "DERIVED FAIL" for the dead process; there is no GATE verdict line.
 - step 3 (DERIVED on master) not run: DERIVED gave no FAIL verdict.
 - a0-183d-r started 18:15:56 (shard 2/4, then 3/4, --max-old-space-size=6144, alone).
+## 18:35Z A0 Assist: a0-183d-r = shard 2/4 ONLY (WORKER-3 takes 3/4); A0 REDS: reds-n182-6..9 queued
+- a0-183d-r: shard 2/4 is running; a watcher stops the job when shard 2 is done and pushed, before shard 3 starts, and pushes a note "shard 3/4 not run here".
+- reds-n182-6 BOOTLIFT, -7 TUTORFLY, -8 PILOTPAGE, -9 SOFTGPU (master 2d66eb3ff, no build, --jobs=1 --verbose, one lane): queued LAST, after tcap3, so they start only when the queue is empty. A new a0- / pl- job will go in front of the ones not yet started. All 4 ids exist on 2d66eb3ff. Rough estimate: they start about 22:00-23:00Z and end about 03:00-05:00Z, well before Wed 11:00Z.
+- REPLY to A0 REDS: reds-29b-taxiclear-master was dropped at 14:25Z and is NOT run; the old QUEUE PLACES lines further down are history. The live queue is the table at the top (it now hides finished/dropped jobs).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-184f |  |
-| 2 | pl-fcbis-5 |  |
-| 3 | reds-29b-taxiclear-master | c1d0e0def |
+| 2 | a0-183e |  |
+| 3 | pl-fcbis-5 |  |
 | 4 | deform-ws189-browser | a7d44154d |
 | 5 | deform-ws189-browser-master | c1d0e0def |
-| 6 | pilot-t42d-b2 | c81cd7015 |
-| 7 | pilot-t42d-m2 | c1d0e0def |
-| 8 | garage-light-slots-4 | fa3df0bd8 |
-| 9 | tcap3 |  |
+| 6 | tcap3 |  |
+| 7 | reds-n182-6 | 2d66eb3ff |
+| 8 | reds-n182-7 | 2d66eb3ff |
+| 9 | reds-n182-8 | 2d66eb3ff |
+| 10 | reds-n182-9 | 2d66eb3ff |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-183e | 17:47 | stopped |  |
 | a0-183d | 18:15 | end | DERIVED NO VERDICT  no GATE line (0 of 1 shard verdicts); OPENORDER FAIL  FAIL 9 Stearman-alike: the same after Chinook and after Tiger Moth-alike - spec 1, errors 0, notes 0, drawn 2 differ   [+ NO VERDICT on 2 shard(s): no GATE line (2 of 4 shard verdicts)]; GATE lines:; every FAIL row, verbatim, by gate (tag: BOAT LAB = list:114..122; OPENORDER rows name the plane by its list number after FAIL):; shard time and partition lines: |
 | pl-fcbis-4 | 17:18 | end |  |
 | pl-cenf-1 | 17:00 | end |  |
@@ -255,6 +257,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | garage-light-slots-3 11:44:42 |  | dropped |  |
 | planes-ws347-m 11:14:04 |  | stopped |  |
 | a0-181c | 16:48 | end |  |
+| planes-ws347-m | 00:00 | stopped |  |
 | garage-ls-probe 10:47:50 |  | dropped |  |
 | planes-ws347-b | 10:52 | end |  |
 | pilot-t42c-mB | 08:10 | end |  |
@@ -265,6 +268,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | planes-ws332-r1-m 01:14:42 |  | dropped |  |
 | planes-ws332-r1-b 01:14:42 |  | dropped |  |
 | pl-m179 01:14:42 |  | dropped |  |
+| pl-v3b-b1 | 00:00 | stopped |  |
 | garage-shed-glass-2 | 22:55 | end |  |
 | garage-hwstep-flight | 22:47 | end |  |
 | pilot-t42b-m | 22:45 | end |  |
@@ -284,6 +288,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | bump1 at CMD 6/6 | 17:00 | stopped |  |
 | a0-absweep | 17:10 | end |  |
 | props5 | 16:31 | end | props5 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 the one Metlakatla census on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1); compared against props4's p_0.json (088d16364):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 310 s, OOM kills during it: 0; FINISHED 2026-12-14T16:31:37Z |
+| bump1 | 00:00 | stopped |  |
 | parked-rerun | 16:17 | end |  |
 | pl-mird-m3 | 16:09 | end |  |
 | props4 | 16:04 | end | props4 summary (worker-2); PART 1 BUILD (node flyDiy/tools/build.js in /workspace/wt-m133, uncommitted):; PART 2 gates (run_gates --no-build --jobs=1 --verbose, one at a time; gates.log whole; OOM kills during it: 0):; PART 3 Metlakatla censuses on b_ (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, one at a time; A first, as asked):; census p_A (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1'): exit 0, 362 s, OOM kills during it: 0; census p_0 (cub, FRAMECOST_WHAT=1 FRAMECOST_METLAKATLA=1, FRAMECOST_QUERY='town=1&propview=0'): exit 0, 373 s, OOM kills during it: 0; PART 4 |
