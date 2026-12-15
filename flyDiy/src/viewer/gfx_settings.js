@@ -212,6 +212,16 @@
         { v: 'auto',   label: 'auto', why: 'full relief wherever you could see it; only strips kilometres away, and roads past a few hundred metres, are drawn simpler' },
         { v: 'full',   label: 'full', why: 'every strip’s and road’s surface at its full relief at any distance' },
         { v: 'coarse', label: 'coarse', why: 'a strip past ~900 m and a road past ~450 m drawn on coarse rows (bumps and ruts flattened, colours and marks the same): fewer triangles far off' } ] },
+    // BUMP-DETAIL (WS-298; THE USER 14 Dec via A0: OK to the bump detail ladder): how fine a bumpy strip's ribbon is drawn - render_world
+    // stripSpec's rows, STRIP_MICRO.REFINE_MIN x the rung along and REFINE_MIN_V x the rung across. VISUAL ONLY: the wheels, the pilot, the
+    // dust and the puddles read world.terrainH, never the mesh; the plain unrefined form is never used for a near strip (every rung refines).
+    // 'auto' picks by the preset (BUMPS_OF). The strips are built with it, so a change RELOADS the page (a preset's change: the next load);
+    // ?bumps=x1|x2|x4 a rig over the row. The drawn-vs-felt gap per rung is pinned by GATE MICRO 7b
+    { k: 'bumps', label: 'strip bump detail', free: true, reload: true, def: 'auto', steps: [
+        { v: 'auto', label: 'auto', why: 'by the graphics preset: fine on gamer and ultra, medium on current, light on retro, laptop and the phone - RELOADS the page' },
+        { v: 'x1', label: 'fine', why: 'a bumpy strip drawn on rows 0.3 m along and 5 cm across: the drawn ground within about a centimetre of what the wheels feel - RELOADS the page' },
+        { v: 'x2', label: 'medium', why: 'rows 0.6 m x 10 cm: fewer triangles on a bumpy strip, the drawn ground within about 2 cm of the felt - RELOADS the page' },
+        { v: 'x4', label: 'light', why: 'rows 0.75 m x 20 cm (along no wider than on a plain strip): fewer still, within about 5 cm of the felt (the smallest bumps soften to the eye; the wheels feel them all) - RELOADS the page' } ] },
     { k: 'cover', label: 'ground cover', steps: [
         { v: 'full', label: 'full', why: 'rocks, debris and shrubs to 220 m, their shadows from 35 cm' },
         { v: 'lean', label: 'lean', why: 'to 120 m, half as dense, shadows only from 1 m: about a third of the draws' },
@@ -259,9 +269,9 @@
         { v: 1, label: '×1', why: 'as far as the ground cover row says (220 m full, 120 m lean)' },
         { v: 1.25, label: '×1.25', why: 'a quarter farther (about 1.5 times the cells)' } ] },
     { k: 'scenery', label: 'town detail', steps: [
-        { v: 'full', label: 'full', why: 'a house whole to 150 m (the far town past it), its trims to ~270 m' },
-        { v: 'lean', label: 'lean', why: 'the far town from 60 m, the trims to ~110 m' },
-        { v: 'low',  label: 'low', why: 'the far town from 25 m, only walls and roofs past ~55 m, no yard props' } ] },
+        { v: 'full', label: 'full', why: 'a house whole to 150 m (the far town past it), its trims to ~270 m; the town’s yard props to 600 m where you look' },
+        { v: 'lean', label: 'lean', why: 'the far town from 60 m, the trims to ~110 m; the town’s yard props by their size (a bin to ~200 m, a car to 600)' },
+        { v: 'low',  label: 'low', why: 'the far town from 25 m, only walls and roofs past ~55 m, no yard props; the town’s small props near only (a bin to ~70 m)' } ] },
     // THE TOWN SWITCH (G590, the 2026-09-26 playtest): which PLACES of the map's premises are built at all. Metlakatla
     // (375 houses) held the Jolene taxi at 12-15 fps on the reference 3080 (30 without it): off by default, its record
     // kept. `free`: no preset sets it. Decided when the world is composed, so a change RELOADS the page (app.js TOWN;
@@ -552,6 +562,12 @@
   // G1526: the town this page builds - the row, under the budget's cap (potato / laptop) and the software rung (always 'nearby')
   const townAll = () => S.town === 'all' && budget().town !== 'nearby' && !SOFT;
   const budget = () => Object.assign({ preset: BUDGETS[S.build] ? S.build : DEFAULT, terrain: S.terrain }, BUDGETS[S.build] || BUDGETS[DEFAULT]);
+  // BUMP-DETAIL (WS-298): the rung by the preset (A0 14 Dec, the user's OK: today's on gamer and ultra, twice as wide on current, four times on
+  // retro, laptop and the phone - potato); a custom mix takes its build's. BOOT_BUMPS: the rung this load's strips are built with
+  const BUMPS_OF = { ultra: 'x1', gamer: 'x1', current: 'x2', retro: 'x4', potato: 'x4', laptop: 'x4' }, BUMPS_K = { x1: 1, x2: 2, x4: 4 };
+  const bumpsRung = () => { const q = /[?&]bumps=(x1|x2|x4)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
+    return S.bumps === 'auto' || !S.bumps ? (BUMPS_OF[S.preset] || BUMPS_OF[S.build] || 'x1') : S.bumps; };
+  let BOOT_BUMPS = 'x1';   // set right after load() (the end of this file): read here, S would still be the default preset's
   const BOOT_MAT = { planeMat: S.planeMat, rockTex: S.rockTex };   // what this load's materials were built with (reloadCheck)
   const save = () => { try { W.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   // which preset the current options ARE, or 'custom'
@@ -623,6 +639,9 @@
       const D = { full: { near: 150, px2: 60, props: true }, lean: { near: 60, px2: 150, props: true }, low: { near: 25, px2: 300, props: false } }[S.scenery];
       if (D) { PR.hlod.near = D.near; PR.detail.px2 = D.px2; PR.detail.props = D.props; applied.scenery = S.scenery; }
     }
+    // PROP-VIEW (WS-301; A0 14 Dec: the kit must answer the scenery row): the town kit's yard props - a kind's reach is k x its size
+    // (full: every row to the cook's propFar, where the camera looks; lean 150 x, low 50 x - a 1.4 m bin to ~210 / ~70 m)
+    if (PR && PR.setPropK && applied.propK !== S.scenery) { PR.setPropK({ full: Infinity, lean: 150, low: 50 }[S.scenery] || Infinity); applied.propK = S.scenery; }
     if (AA && AA.setTier && applied.aa !== S.aa) { AA.setTier(S.aa); applied.aa = S.aa; }
     { const cap = budget().msaa; const want = cap == null ? null : cap;   // G1524: the budget's sample cap
       if (AA && AA.setMsaaCap && (applied.msaa === undefined ? want != null : applied.msaa !== want)) { AA.setMsaaCap(want); applied.msaa = want; } }   // (a budget without a cap never calls it)
@@ -746,6 +765,8 @@
     // the row and what this load built differ (BOOT_MAT), never under a ?planemat= / ?rockcliff= rig
     if (ks.some(k => k === 'planeMat' || k === 'rockTex') && W.location && (BOOT_MAT.planeMat !== S.planeMat && !/[?&]planemat=/.test(W.location.search || '') ||
         BOOT_MAT.rockTex !== S.rockTex && !/[?&]rockcliff=/.test(W.location.search || ''))) { W.location.reload(); return; }
+    // BUMP-DETAIL: the strips were built with BOOT_BUMPS - the row's own change reloads when the rung differs (never under a ?bumps= rig)
+    if (ks.includes('bumps') && bumpsRung() !== BOOT_BUMPS && W.location && !/[?&]bumps=/.test(W.location.search || '')) { W.location.reload(); return; }
     // colour management is decided at construction: store the choice for the
     // page's loader (flydiy.cm) and reload when it differs from what runs
     if (W.THREE && W.THREE.ColorManagement) {
@@ -804,7 +825,7 @@
   const GROUPS = [
     { k: 'perf', label: 'performance', sub: 'the preset, the frame rate, the scale, the smoothing', rows: ['fps', 'scale', 'aa', 'drawDist', 'planeMat'] },
     { k: 'light', label: 'light & shadows', sub: 'the shadows, the light rig, the exposure, the tone curve', rows: ['shadows', 'canopy', 'exposure', 'tone', 'compositing', 'colour'] },
-    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod'] },
+    { k: 'terrain', label: 'terrain & vegetation', sub: 'the ground, the forest, the cover', rows: ['terrain', 'ground', 'density', 'bands', 'sway', 'cover', 'covTufts', 'covBushes', 'covSticks', 'covRocks', 'covFlowers', 'covReach', 'rockLook', 'rockTex', 'debrisLook', 'lawn', 'pavlod', 'bumps'] },
     { k: 'water', label: 'water', sub: 'the sea and its reflections', rows: ['water', 'mirror'] },
     { k: 'sky', label: 'sky', sub: 'the clouds, the mist, the sun', rows: ['clouds', 'mist', 'fmist', 'rain', 'glare'] },
     { k: 'post', label: 'post-fx', sub: 'the passes over the finished frame', rows: ['bloom', 'look', 'lens', 'rays', 'eye'] },
@@ -1255,12 +1276,14 @@
   })();
 
   load();
+  BOOT_BUMPS = bumpsRung();   // BUMP-DETAIL: the rung this load's strips are built with, from the loaded choice
   // the colour row must SAY what runs: the page's loader decided it before
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
   W.GFX = {
     OPTIONS, PRESETS, PRESET_LABEL, DEFAULT, BANDS, SHADOWS, GROUPS,
     get: () => Object.assign({}, S),
+    bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
     setMany, screen: SCR,   // THE GRAPHICS SCREEN (the user 9 Dec): GFX.screen.open({ noReload, after }) - the rungs, the categories, Apply

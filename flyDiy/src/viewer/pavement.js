@@ -426,7 +426,7 @@ const PAVEMENT = (() => {
   // inside(a, b) the point is paved. -> A with stations inserted
   // (DIRT-STRIP: `min` > 0 - a bush strip's bumps (26b_strip_micro) - the finest spacing, REFINE.min otherwise)
   function refineAxis(A, B, H, inside, tol, min) {
-    const T = tol > 0 ? tol : REFINE.tol, MIN = min > 0 ? min : REFINE.min;
+    const T = tol > 0 ? tol : REFINE.tol, MIN = min > 0 ? Math.min(min, REFINE.min) : REFINE.min;   // (WS-298: a bumpy strip's rows never wider than a plain strip's - the light bump rung caps at REFINE.min)
     const out = [A[0]];
     const span = (a0, a1) => {
       if (a1 - a0 >= 2 * MIN) {

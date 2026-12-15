@@ -322035,6 +322035,27 @@ GATES (cloud rf33, WORKER-3, -3-3 on 1c521efd8): ROADLOD PAVEMENT GFX PREMISES B
 - Gates: BUILT, COMMITHYGIENE, GFX and HWCOV PASS on the box. UISMOKE, FLIGHTREC, LAZY and FRAMECOST ran in the cloud (a0-absweep, b vs m on 174fae882).
 - HOTFIX 177 FOLLOW-UP (World, memory): +36 MB CPU arrayBuffers for the far road index and the composed index (by design), -32 MB GPU upload. A later trim (drop L.far, ~14 MB) is World's.
 
+## HOTFIX 179 (14 Dec 2026): THE WATER MIRROR'S OWN PASS AND DOTS ON BY DEFAULT (WS-280), TOWN PROPS DRAWN ONLY WHERE THE CAMERA CAN SEE (WS-301), PROGRAM_REPORT'S POLL GAPS
+- perf-lead-mirdots-1 20fa4adde (Perf Lead, WS-280): where the water mirror is on, its own pass and the dots (a discard under #ifdef W_DOTS, set by a material define) default ON. ?mirdots=0 turns both off (the kill switch); ?mirown=0 turns off the own pass. render_world tags the sea and lake meshes for the mirror (WSH.watch 'sea'/'lakes', WATER.setLakeMesh). New GATE MIRROWN. 3080 at 4160x1271: taxi captures 239 -> 0 (~12.9 ms of wall time a frame, an upper bound), far 90 -> 74, near and float unchanged; the picture is unchanged within noise.
+- town-props-1 8e4342ac3 (World, WS-301 PROP-VIEW): the town kit's near props and lots are drawn only where the camera can see, and the scenery row sets the reach (full = unchanged near the camera; lean 150 m; low 50 m). ?propview=0 is the A/B. On the 3080 at 5K gamer, Metlakatla's scene pass goes 35.1 -> 26.9 ms and main triangles 47.0 -> 27.2 M, with 0 pops. The town is off by default, so the default census is unchanged.
+- perf-lead-pollgap-1 3e5094a9a (Perf Lead, tools only): program_report.js prints a program with no poll in the 2 s before it was first seen ready as '<=' (an upper bound), with its sure part next to it. The longest-pending list and the queue share count only the sure part. A 122 s 'link' was only a poll gap.
+- Gates: a0-179 (W1, b 19ecf1d7a vs m 9b0a1e2f1): FLIGHTREC GFX ROADLOD LAKEBED BUILD REFLOCK PREMISES TOWNKIT CITYHOST WATER PASS on both; MIRROWN PASS (new). UISMOKE, LAZY (1) and FRAMECOST (18) fail word for word as master. WORLDRENDER failed on b once ("impostor instances 31486 != canopy instances 29304"). a0-179wr (W3) re-ran it twice on 179, on each ready alone and on master: 8/8 PASS. It's a timing flake: the tree fill runs on a wall-clock budget, so a loaded worker can see one tier written before the other (World). PROGRAMS, BUILT and CH run on the final tree.
+
+## HOTFIX 180 (15 Dec 2026): THE STRIP BUMP DETAIL LADDER (WS-298, WORLD) AND THE SHED'S SETTINGS SCREEN WAITS FOR ITS OWN PROGRAMS (PERF LEAD)
+
+- bump-ladder-1 be9c51803 (World, WS-298): a graphics row sets how finely a bumpy dirt strip's ribbon is drawn. Gamer and ultra keep today's rows; current is 2x wider; retro, laptop and the phone are 4x, capped at a plain strip's 0.75 m. Visual only: the wheels still feel every bump. Changing it reloads the page. Files: gfx_settings.js, render_world.js stripSpec, pavement.js, _gfx_check.js, _micro_check.js.
+- perf-lead-shedscreen-1 a689ea796 (Perf Lead): in the shed, the settings screen waits for the shed's own programs, not the world's links that REVEAL started behind it (the 24 s screen, 14 Dec). app.js programsReadyIn in the garage settleScreen, plus one GATE FLIGHTREC row.
+- Gates on cloud workers, master side 06a71cedc (hotfix 179), compared by name:
+  - a0-180 (WORKER-1, 38d1e94ce):
+    - PASS on both sides: GFX ROADLOD PAVEMENT PREMISES WORLDRENDER BUILD BUILT COMMITHYGIENE, and STRIPWORKER PAVEXACT STRIPINC each run alone.
+    - MICRO (1 row, Jolene's bump marks) and TERRAINMATCH (the map reds' rows) are FAIL on both sides with the same rows.
+    - No row is red on b only or on m only.
+  - FRAMECOST --verbose: FAIL (18) on both sides, the same rows; only the wall-time ok rows differ.
+  - a0-180b (WORKER-3, bce35eca5):
+    - PASS on both sides: FLIGHTREC (with the new row), BUILT, COMMITHYGIENE.
+    - ROUNDTRIP FAIL (18) and FRAMECOST FAIL (18) on both sides, row for row identical.
+- Box: final BUILT and COMMITHYGIENE run on the landed SHA.
+
 ## READY claude/ready/pilot-taxi-4 (PILOT, 10 Dec 2026) - THE TAILDRAGGERS LINE UP AND TURN ROUND; GATE TDLINE
 The user (9-10 Dec, a Beaver round Jolene): "It still fails following elegantly a simple line with large taildraggers, it fails lining up correctly on most strip
 after arrival". Replayed from the log's own poses. It carries the pilot-taxi-1 / -2 work (never landed alone: with its 2.5 m / 6 deg end of the line-up and master's
