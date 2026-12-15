@@ -6,7 +6,7 @@
 // run the same script - ON (the default, simple) and OFF (?cabinfar=0: the full cabin everywhere, what master draws) - and
 // their records are compared. Every draw three makes is caught at WebGLRenderer.renderBufferDirect. The script: roll out, the
 // chase settled, 4 frames counted; an impact mark on the glazing while the cabin is simple; the COCKPIT entered and its FIRST
-// frame caught draw by draw; 5 frames on; the chase again; the option to full and back; a part come loose.
+// frame caught draw by draw; 5 frames on; the chase again; the option to full and back; the damage rule.
 //   C1 IT SAVES: at the chase ON draws at least 60 fewer main draws than OFF; the simple cabin is at most 14 draws; the
 //      shadow pass is the same count.
 //   C2 NO NEW PROGRAM: after the whole script the renderer holds no program key ON that OFF does not.
@@ -16,7 +16,8 @@
 //   C5 THE GLASS MARK: the aeroplane-wide crack block holds the same values ON and OFF.
 //   C6 BACK TO THE CHASE: the first frame after the cockpit is simple again, the same draw count as before.
 //   C7 THE SOURCE: cabinFar runs after the eye is placed and before the render; the module makes no material of its own kind.
-//   C8 THE OPTION AND THE WRECK: the menu's 'full', and pieces come loose (nPc > 1), each draw OFF's count.
+//   C8 THE OPTION AND THE WRECK: the menu's 'full' draws OFF's count; the damage rule says full from the first broken member,
+//      a loose piece or a lasting bend of 3 % (never for less), and simple again once healed.
 //   C9 WHAT IT HOLDS: a dash picture, the low seats, and a control mesh for the pedals, throttle and stick or yoke.
 // Usage: node tools/_cabinfar_check.js [--build builds/x.json[,...]]   (one final `GATE CABINFAR: PASS|FAIL`)
 'use strict';
@@ -66,8 +67,11 @@ async function page(build, mode, out) {
   rec.back1 = await count(1);
   // the option, then a part come loose
   if (W.CABIN_FAR) { const C = W.CABIN_FAR.S; C.mode = 'full'; rec.optFull = await count(1); C.mode = 'simple'; rec.optBack = await count(1);
-    const sim = FP.sim(), ds = sim.dmgState; if (ds) { sim.dmgState = () => { const D = ds.call(sim); return D ? Object.assign(Object.create(D), { nPc: 2 }) : { nPc: 2, br: [], vB: 0 }; }; }
-    rec.looseHook = !!ds; if (ds) { const D0 = sim.dmgState(); rec.nPc = D0 && D0.nPc; W.CABIN_FAR.frame(THREE, m, !!(D0 && D0.nPc > 1), false); rec.loose = farShown(); sim.dmgState = ds; } }
+    // the damage rule, on made-up states, then the full cabin it asks for
+    const B = W.CABIN_FAR.broken, st = (br, nPc, set, sS) => ({ br, nPc, set: new Float32Array(set), sS });
+    const D0 = st([], 1, [0, 0.004, -0.01], 'a'), D1 = st([], 1, [0, -0.04, 0], 'a');
+    rec.rule = [B(null), B(D0), B(st([3], 1, [0], 'a')), B(st([], 2, [0], 'a')), B(D1)]; D1.set[1] = 0; D1.sS = 'b'; rec.rule.push(B(D1));
+    W.CABIN_FAR.frame(THREE, m, true, false); rec.loose = farShown(); W.CABIN_FAR.frame(THREE, m, false, false); rec.healed = farShown(); }
   rec.programs = (R.info.programs || []).map(p => p.cacheKey).sort();
   rec.gauges = m.gauges.length; rec.errors = (P.errors || []).slice(0, 5).map(String);
   R.renderBufferDirect = orig;
@@ -83,7 +87,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
   // C7: the source
   const app = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8'), mod = fs.readFileSync(path.join(ROOT, 'src/viewer/cabin_far.js'), 'utf8');
   const call = app.indexOf('    cabinFar();'), place = app.indexOf('storyIntroPlace();             // G3380'), rend = app.indexOf('THE ONLY RENDER TO THE DEFAULT FRAMEBUFFER');
-  check('C7', call > place && place > 0 && call < rend && !/new THREE\.\w*Material|ShaderMaterial/.test(mod) && /nPc > 1/.test(app), 'cabinFar after the eye is placed, before the render; its material is the gauge faces\' clone');
+  check('C7', call > place && place > 0 && call < rend && !/new THREE\.\w*Material|ShaderMaterial/.test(mod) && /CABIN_FAR\.broken\(D\)/.test(app), 'cabinFar after the eye is placed, before the render; its material is the gauge faces\' clone');
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cabinfar-'));
   for (const b of BUILDS) {
     const tag = path.basename(b, '.json'), A = path.join(tmp, tag + '_on.json'), B = path.join(tmp, tag + '_off.json');
@@ -101,7 +105,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C4 ' + tag, a.poseChase === o.poseChase && a.poseCockpit === o.poseCockpit && a.poseChase.length > 0, 'every gauge\'s pose is OFF\'s to the bit after the simple frames and in the cockpit');
     check('C5 ' + tag, a.crack === o.crack && typeof a.mark === 'number', 'the glass mark: the crack block the same ON and OFF', 'mark ' + a.mark + ' / ' + o.mark);
     check('C6 ' + tag, o.back1.main - a.back1.main === o.chase.main - a.chase.main, 'the first chase frame after the cockpit is simple again', 'OFF - ON ' + (o.back1.main - a.back1.main) + ' (was ' + (o.chase.main - a.chase.main) + ')');
-    check('C8 ' + tag, !!a.optFull && a.optFull.main - a.optBack.main === o.chase.main - a.chase.main && a.looseHook && a.loose === 0, 'the option full draws the full cabin, simple again after; pieces come loose: the full cabin', a.optFull ? 'full ' + a.optFull.main + ', simple ' + a.optBack.main + '; loose hook ' + a.looseHook + ', simple meshes shown ' + a.loose : '-');
+    check('C8 ' + tag, !!a.optFull && a.optFull.main - a.optBack.main === o.chase.main - a.chase.main && a.optFull.main === o.chase.main && JSON.stringify(a.rule) === '[false,false,true,true,true,false]' && a.loose === 0 && a.healed === a.farChase, 'the option full draws the full cabin, simple again after; broken, loose or bent: the full cabin until healed', a.optFull ? 'full ' + a.optFull.main + ' / ' + o.chase.main + ', simple ' + a.optBack.main + '; rule ' + JSON.stringify(a.rule) + '; simple meshes broken ' + a.loose + ', healed ' + a.healed : '-');
     check('C9 ' + tag, !!I.dash && I.seatTris > 0 && a.farChase >= 4, 'a dash picture, the low seats, the moving controls', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, ' + a.farChase + ' draws, made in ' + I.ms + ' ms');
     if (a.errors.length || o.errors.length) console.log('   page errors: ON ' + JSON.stringify(a.errors).slice(0, 300) + ' | OFF ' + JSON.stringify(o.errors).slice(0, 300));
   }

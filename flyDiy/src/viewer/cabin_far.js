@@ -20,8 +20,9 @@
 //
 // THE SWITCH (frame(), after the eye is placed, before the render): the full cabin stays built, uploaded and posed and is
 // only hidden, so the cockpit view is whole on its first frame. Full also: in the shed, for a model's first frames (its
-// buffers go up under the screen, not at the first look inside), when the option says so, and once pieces of the aeroplane
-// have come loose. The liner, the glass and the people are not touched.
+// buffers go up under the screen, not at the first look inside), when the option says so, and from the first broken member
+// (the skin starts to ride the wreck there, app.js brkCageOn) or a lasting bend of BEND, until the aeroplane is healed: a
+// rigid simple cabin never stands in a bent skin (the user: "not to break deformation with plane merging"). The liner, the glass and the people are not touched.
 // Dials: ?cabinfar=0 | 1 over the graphics row; window.CABIN_FAR.S, .stats().
 (function () {
   'use strict';
@@ -31,6 +32,7 @@
   const FURN_R = 0.04;                 // m: furniture smaller than this (its half diagonal) goes
   const PLATE_R = 0.06;                // m: a dash object this large keeps its front faces as geometry
   const FRONT = 0.14, BACK = -0.12;    // m: the dash's slab, before and behind the dials' mean plane
+  const BEND = 0.03;                   // a member's permanent set that shows: the solver's kink (dmg_glass.js SET_HARD)
   const WARM = 4;                      // frames a new model is drawn full first
   const q = /[?&]cabinfar=([01])/.exec((W.location && W.location.search) || '');
   const S = { mode: 'simple', force: q ? (q[1] === '1' ? 'simple' : 'full') : null, last: null };
@@ -258,7 +260,17 @@
     for (const o of F.far) o.visible = simple;
   }
 
-  // after the eye is placed, before the render: full = the cockpit view, the shed, or pieces come loose
+  // the damage state (app.js dmgNow) says the airframe is broken or visibly bent. The sets are read again only when they moved
+  let bentFor = null, bentS = '', bent = false;
+  function broken(D) {
+    if (!D) return false;
+    if ((D.br && D.br.length) || D.nPc > 1) return true;
+    if (!D.set) return false;
+    if (bentFor !== D || bentS !== D.sS) { bentFor = D; bentS = D.sS; bent = false; for (let i = 0; i < D.set.length; i++) if (Math.abs(D.set[i]) >= BEND) { bent = true; break; } }
+    return bent;
+  }
+
+  // after the eye is placed, before the render: full = the cockpit view, or a broken or bent airframe
   function frame(THREE, m, full, inShed) {
     if (!m || !m.grp) return;
     let F = m.cabinFar;
@@ -276,5 +288,5 @@
   // a model leaving: its texture and buffers with it
   function drop(m) { const F = m && m.cabinFar; if (!F) return; show(F, false); for (const o of F.far) { if (o.parent) o.parent.remove(o); o.geometry.dispose(); } F.tex.dispose(); F.mat.dispose(); m.cabinFar = undefined; }
 
-  W.CABIN_FAR = { S, build, frame, drop, KEEP, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple }, m.cabinFar.info) : null) };
+  W.CABIN_FAR = { S, build, frame, broken, drop, KEEP, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple }, m.cabinFar.info) : null) };
 })();
