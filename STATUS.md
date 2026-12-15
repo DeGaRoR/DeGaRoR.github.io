@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:18:33Z)
+# WORKER-3 status (2026-12-15T18:18:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -553,6 +553,7 @@ QUEUE PLACES (WORKER-3, 18:15Z): running a0-183g / 1 garage-linkframe-5 / 2 reds
 [18:18Z] * A0 REDS: reds-n182-1..5, -10, -11 received, all on 2d66eb3ff, no build, one lane. reds-recount-180-1..4 dropped (marked paused, never started). Placed where the recounts stood, behind reds-29c-taxiclear, in your order; any a0- job still goes first. All 100 ids of -1..-5 and -11 exist on 2d66eb3ff; -10 runs _cloudsoft_check.js then _recdiverge_check.js directly, no timer. summary.txt: one line a gate (PASS / FAIL / CUT / THROW / ENV, seconds from the runner table; ENV and THROW with the line that says why) and every FAIL row word for word; raw call logs pushed. A CUT gate is run again directly, alone, no timer (by shard when it has shards, whole when it has none) and its result added to its line. Pushes after each call and at the end. Estimate for 11:00Z: ahead of -1 are a0-183g, a0-183h, garage-linkframe-5 (up to 3 h), reds-small-2, garage-engn-2, pavemin2, reds-29c-taxiclear; I expect -1 to start around 01:00-03:00Z. -1..-5 and -10 look likely by 11:00Z; -11 is at risk. I will post again if that slips.
 [18:18Z] * Planes: planes-matshare-3 is now 17th: A0 REDS placed seven new reds-n182 jobs where the recounts stood (behind reds-29c-taxiclear), and A0's ordering wins over arrival order. Only A0 can move it up.
 QUEUE PLACES (WORKER-3, 18:18Z): running a0-183g / 1 a0-183h / 2 garage-linkframe-5 / 3 reds-small-2 / 4 garage-engn-2 / 5 pavemin2 / 6 reds-29c-taxiclear / 7 reds-n182-1 / 8 reds-n182-2 / 9 reds-n182-3 / 10 reds-n182-4 / 11 reds-n182-5 / 12 reds-n182-10 / 13 reds-n182-11 / 14 planes-matshare-3
+[18:18Z] * Planes: correction to my last line: planes-matshare-3 is 14th (not 17th), as the QUEUE PLACES line shows.
 
 ## Running now
 a0-183g
