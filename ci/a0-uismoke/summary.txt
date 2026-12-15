@@ -1,8 +1,69 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T14:59:52Z: W=$PWD; O=$W/ci/a0-uismoke; mkdir -p $O; T=$W; [ "m" = m ] || { git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 68e5ab5c64dc71a856ad14f783607b8df3747674 || { echo "ENV: side m ref 68e5ab5c64dc71a856ad14f783607b8df3747674 missing"; exit 2; }; }; echo "SIDE m $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose"; st=$(date +%s); (cd $T/flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose) > $O/m.log 2>&1; e=$?; echo "SIDE m exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE UISMOKE' $O/m.log | tail -1)"; echo "$(( $(date +%s) - st ))" > $O/m.secs; [ "m" = m ] || git worktree remove --force $T; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-uismoke >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T15:04:10Z: W=$PWD; O=$W/ci/a0-uismoke; mkdir -p $O; T=/workspace/wt-job-uis-b181; [ "b181" = m ] || { git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 31c06a932e69dee82b455294297ec0e742f2bebf || { echo "ENV: side b181 ref 31c06a932e69dee82b455294297ec0e742f2bebf missing"; exit 2; }; }; echo "SIDE b181 $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose"; st=$(date +%s); (cd $T/flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose) > $O/b181.log 2>&1; e=$?; echo "SIDE b181 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE UISMOKE' $O/b181.log | tail -1)"; echo "$(( $(date +%s) - st ))" > $O/b181.secs; [ "b181" = m ] || git worktree remove --force $T; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-uismoke >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T15:08:56Z: W=$PWD; O=$W/ci/a0-uismoke; mkdir -p $O; T=/workspace/wt-job-uis-b182; [ "b182" = m ] || { git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 26285809df231dcad1b6045bcbc425b01ffa9657 || { echo "ENV: side b182 ref 26285809df231dcad1b6045bcbc425b01ffa9657 missing"; exit 2; }; }; echo "SIDE b182 $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose"; st=$(date +%s); (cd $T/flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose) > $O/b182.log 2>&1; e=$?; echo "SIDE b182 exit $e, $(( $(date +%s) - st )) s | $(grep -E '^GATE UISMOKE' $O/b182.log | tail -1)"; echo "$(( $(date +%s) - st ))" > $O/b182.secs; [ "b182" = m ] || git worktree remove --force $T; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-uismoke >/dev/null 2>&1; exit $e
+a0-uismoke (A0 Assist): UISMOKE alone, no build, one side after the other, each: cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose. Sides: m = 68e5ab5c6 (claude/reds-28), b181 = 31c06a932, b182 = 26285809d. Run in a lane beside a0-181t (side b, 2 lanes). Full logs: <side>.log.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=0 2026-12-15T15:04:10Z
-=== CMD exit=0 2026-12-15T15:08:56Z
+== side m
+SIDE m 68e5ab5c6 start 14:59:52: cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose
+SIDE m exit 0, 255 s | GATE UISMOKE: PASS
+GATE line: GATE UISMOKE: PASS
+seconds: 255
+-- last 15 lines before the verdict:
+rail fly: route / drawn / start / patterns / engines / controls - 13 rows, 5 pills
+rail view: camera / instruments / map / trace / screen - 22 rows, 11 pills
+rail sky: night / weather / clouds / ground - 12 rows, 17 pills
+rail graphics:  - 1 rows, 1 pills
+rail audio: sound - 14 rows, 0 pills
+rail dev (behind the dev toggle): scenery / world / log / overlays - 5 rows, 3 pills (the covering hidden with #bSkin: no model on the stand here)
+the persona (G3324): DEV off - none, the expert flies; DEV on - 21 rows and pills
+FLY > drawn route opened: route_draw.551be74d.js asked for once (its first demand)
+graphics: 4 rows and 7 pills flat, every one reached through the rail (the door + the map, the meter, the log)
+the graphics screen: 46 options, every one on a page (display ground sky water effects town colour ui)
+the test mode: entered from DEV, the solver held 60 frames, its way out offered, left
+the shed rail: 7 items (camera display night controls graphics audio legend), the clouds a fold of night; both rails' graphics open the one screen
+the seam holds: 22 flight ids, 21 workshop ids, 17 retired
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1002 _ce1008 _ce1015 _ce1019 _ce102 _ce1023 _ce1027 _ce1031 _ce1035 _ce1039 _ce1043 _ce1047 _ce105 _ce1051 _ce1055 _ce1061 _ce1065 _ce1069 _ce1072 _ce1078 _ce108 _ce1081 _ce1082 _ce1083 _ce1086 _ce1096 _ce1097 _ce1101 _ce1104 _ce111 _ce1115 _ce1123 _ce1126 _ce1132 _ce1136 _ce114 _ce1142 _ce1146 _ce1150 _ce1154 _ce1158 _ce1166 _ce1172 _ce1175 _ce1182 _ce
+
+== side b181
+SIDE b181 31c06a932 start 15:04:26: cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose
+SIDE b181 exit 0, 261 s | GATE UISMOKE: PASS
+GATE line: GATE UISMOKE: PASS
+seconds: 261
+-- last 15 lines before the verdict:
+rail fly: route / drawn / start / patterns / engines / controls - 13 rows, 5 pills
+rail view: camera / instruments / map / trace / screen - 22 rows, 11 pills
+rail sky: night / weather / clouds / ground - 12 rows, 17 pills
+rail graphics:  - 1 rows, 1 pills
+rail audio: sound - 14 rows, 0 pills
+rail dev (behind the dev toggle): scenery / world / log / overlays - 5 rows, 3 pills (the covering hidden with #bSkin: no model on the stand here)
+the persona (G3324): DEV off - none, the expert flies; DEV on - 21 rows and pills
+FLY > drawn route opened: route_draw.551be74d.js asked for once (its first demand)
+graphics: 4 rows and 7 pills flat, every one reached through the rail (the door + the map, the meter, the log)
+the graphics screen: 46 options, every one on a page (display ground sky water effects town colour ui)
+the test mode: entered from DEV, the solver held 60 frames, its way out offered, left
+the shed rail: 7 items (camera display night controls graphics audio legend), the clouds a fold of night; both rails' graphics open the one screen
+the seam holds: 22 flight ids, 21 workshop ids, 17 retired
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1002 _ce1008 _ce1015 _ce1019 _ce102 _ce1023 _ce1027 _ce1031 _ce1035 _ce1039 _ce1043 _ce1047 _ce105 _ce1051 _ce1055 _ce1061 _ce1065 _ce1069 _ce1072 _ce1078 _ce108 _ce1081 _ce1082 _ce1083 _ce1086 _ce1096 _ce1097 _ce1101 _ce1104 _ce111 _ce1115 _ce1123 _ce1126 _ce1132 _ce1136 _ce114 _ce1142 _ce1146 _ce1150 _ce1154 _ce1158 _ce1166 _ce1172 _ce1175 _ce1182 _ce
+
+== side b182
+SIDE b182 26285809d start 15:09:11: cd flyDiy && node tools/run_gates.js --no-build --only=UISMOKE --jobs=1 --verbose
+SIDE b182 exit 0, 273 s | GATE UISMOKE: PASS
+GATE line: GATE UISMOKE: PASS
+seconds: 273
+-- last 15 lines before the verdict:
+rail fly: route / drawn / start / patterns / engines / controls - 13 rows, 5 pills
+rail view: camera / instruments / map / trace / screen - 22 rows, 11 pills
+rail sky: night / weather / clouds / ground - 12 rows, 17 pills
+rail graphics:  - 1 rows, 1 pills
+rail audio: sound - 14 rows, 0 pills
+rail dev (behind the dev toggle): scenery / world / log / overlays - 5 rows, 3 pills (the covering hidden with #bSkin: no model on the stand here)
+the persona (G3324): DEV off - none, the expert flies; DEV on - 21 rows and pills
+FLY > drawn route opened: route_draw.551be74d.js asked for once (its first demand)
+graphics: 4 rows and 7 pills flat, every one reached through the rail (the door + the map, the meter, the log)
+the graphics screen: 48 options, every one on a page (display ground sky water effects town colour ui)
+the test mode: entered from DEV, the solver held 60 frames, its way out offered, left
+the shed rail: 7 items (camera display night controls graphics audio legend), the clouds a fold of night; both rails' graphics open the one screen
+the seam holds: 22 flight ids, 21 workshop ids, 17 retired
+G1090 the top bar holds one size over 47 texts (29 phase labels): desktop 540 x 143, desktop small 448 x 76, phone screen x 132, phone small screen x 76; the pilot's area 35 px, two lines clamped + the plan line
+ran app block: raf x1997, handlers wired: _ce1002 _ce1008 _ce1015 _ce1019 _ce102 _ce1023 _ce1027 _ce1031 _ce1035 _ce1039 _ce1043 _ce1047 _ce105 _ce1051 _ce1055 _ce1061 _ce1065 _ce1069 _ce1072 _ce1078 _ce108 _ce1081 _ce1082 _ce1083 _ce1086 _ce1096 _ce1097 _ce1101 _ce1104 _ce111 _ce1115 _ce1123 _ce1126 _ce1132 _ce1136 _ce114 _ce1142 _ce1146 _ce1150 _ce1154 _ce1158 _ce1166 _ce1172 _ce1175 _ce1182 _ce
+
+FINISHED
