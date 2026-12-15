@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T23:44:37Z
+# WORKER-1 status, 2026-12-15T23:47:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -21,7 +21,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
 - garage-lightcount-2  ref=a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e build
-- planes-ws347-tow1  ref=7d24ec203ad58f9a1042ed4dbb4e9a26e45da885
 - micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
@@ -305,6 +304,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:47Z 15 Dec: RECEIVED a0-185c (A0 Assist): b = 6fc66c872 (claude/a0-cand-185src), build first (not committed); m = 5bd83b5d7 (master, hotfix 184, built). Step 1 b: run_gates --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT, push. Step 2 b: WALKSKIP alone, push. Step 3: each red gate alone on m, push after each. FAIL rows by name, on both / b only / m only; no GATE line = NO VERDICT. NOTE: WALKSKIP is not in m's registry (all 11 ids are on b), so a red WALKSKIP cannot be run on m: it is marked ENV and its b rows listed alone.
 - 23:57Z 15 Dec: World rocks & ground: gtrio3 DROPPED unrun; REPLACED in its place (right after garage-light-slots-9) by gtrio4: 2f04707f5 (claude/grass-trio-2, the same change merged onto hotfix 184), build first (not committed), the same 13 gates --jobs=1 (plus --verbose), the whole call alone (COVERBLOCKS with nothing beside it). Each red gate then on 5bd83b5d7 (hotfix 184, --no-build), the first part pushed as a partial before it. All 13 gate ids exist on both (none skipped). summary.txt ends gtrio4 DONE.
 - 23:57Z 15 Dec: a0-185c (A0 Assist): new side b d59bd52bf (claude/a0-cand-185src, one core file more: 07_day.js), set before the job began; all else as sent; same place (after gtrio4).
+- 00:02Z 16 Dec: planes-ws347-tow1 (Planes, 7d24ec203) WITHDRAWN unrun and out of the queue: WORKER-4 runs the same measurement as planes-ws347-tow4. Nothing else changes.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
