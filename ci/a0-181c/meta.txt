@@ -4,3 +4,4 @@ side m: the full SHA sent (c1d0e0def379c57e87bccabc6498401be77b7967) is not an o
 queue: run ahead of everything; planes-ws347-m (15 min into a ~2 h 15 min run when this arrived) was stopped and re-runs in full right after this job, so a0-181c could meet 15:30
 all 6 gate ids present on both refs; node v22.23.5; nproc 4
 side b: 36bf18521 (hotfix 181: rebuild for tree-pace-1 + spawnseat-1 + tail-msg-1 + ws247), start 2026-12-15T11:14:19Z
+worker-2 2026-12-15T12:37:49Z: the 5400 s per-side cap was mine, not asked for, and would have cut side b during OPENORDER (TAXICLEAR and ROUTE each took run_gates' full 1800 s timeout). Removed for both sides; run_gates' own 1800 s per-gate timeout still bounds every gate.
