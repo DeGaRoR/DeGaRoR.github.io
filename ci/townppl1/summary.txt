@@ -1,4 +1,4 @@
-job townppl1 @ df4649597984f70cd1fc79482bca15b59b456276 — PARTIAL: batches 1-4 of 6 (+ note on load)
+job townppl1 @ df4649597984f70cd1fc79482bca15b59b456276 — PARTIAL: batches 1-5 of 6
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ==== batch1 ====
@@ -65,3 +65,4 @@ counts: PASS 2, FAIL 0, NO VERDICT 0, SKIP 0, total 2
 Batches (owner: < 9 min each, FRAMECOST alone last): 1 TOWNKIT,CITYHOST,KITHOST,CITYCOOK,METKIT,PREMISES / 2 PREMCOOK,PREMRASTER,PROPS,PROPFIT,LIFE,LODS / 3 GFX,PROGRAMS,COMPSTEPS,ASSETS,MEDIA,WORLDRENDER / 4 NOCONES alone (its own wall hint is 1200 s, it cannot fit 9 min) / 5 COMMITHYGIENE,BUILT / 6 FRAMECOST alone.
 
 Note on batch 4 (NOCONES, 17:19-17:32Z): its own line is GATE NOCONES: FAIL, so it is reported FAIL. Its FAIL rows are page_rig time-outs (a page call over 150 s / over 10 s). Beside it ran light jobs: cabindraws-5 part 2 (one node page process, until 17:28Z), then draw-who-1 (one node page process, from 17:28Z). A rerun alone can be asked for.
+Note on batch 6 (FRAMECOST, alone in its batch): draw-who-1 (light, one node page process) was running beside it on the machine from 17:28Z.
