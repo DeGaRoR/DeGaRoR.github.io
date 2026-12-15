@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T05:21:59Z
+# WORKER-1 status, 2026-12-15T05:22:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-vram-b1 since 02:50:46Z
-- last progress: [run_gates] 21/467 jobs done · running DESTTO/1 890 s, DESTTO/2 230 s
+- last progress: [run_gates] 21/467 jobs done · running DESTTO/1 920 s, DESTTO/2 260 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -199,5 +199,6 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:00Z 15 Dec: RECEIVED pl-fcbis-1 (Perf Lead, the FRAMECOST garage bisect): 4 refs 5f1ab0cde, 62530fc55, e0427c1d8, f1a3dfa03 (all present, FRAMECOST in each registry), each ALONE in that order after 20 s with no node or chrome, own worktree, build.js then run_gates --jobs=1 --verbose --only=FRAMECOST; summary.txt one block per ref: GATE line + MEASURED cub/cessna boot/garage:firstFrame draws.total, boot/garage:landing draws.total / bytes.bufferData / gl.calls, taxi tris.main (or NO SUCH ROW); a push after each ref; out claude/ci-results-pl-fcbis-1. Queue place (pl- rule): right after pl-vram-b1 (running since 02:50Z), before pl-vram-m1.
 - 03:05Z 15 Dec: RECEIVED heart1 (World rocks & ground, for A0 Integration): ba3b80d6d (claude/forest-heart), no build, 5 census steps heartk 1 / 0.5 / 0.25 gamer, 0.25 / 1 current, eyes heart + tw_ski (eyes file decoded and checked: 2 poses, data only), mownk1's fcpatch first, a push after each step; out claude/ci-results-heart1. Queued right after mownk2 as asked (last two in the queue).
 - 03:42Z 15 Dec: RECEIVED garage-light-slots-2 (Garage, resend of garage-light-slots): facebbc9a (claude/ci/light-slots). Call 1 as given, then again without PROGID: PROGID is in neither this ref's nor master 06a71cedc's gate registry, so ENV:PROGID. Then GARAGEBUGS,LINKFRAME --jobs=1; the two loading-card stills (the tool is not on master 06a71cedc: the branch's _loadwait_still.js copied into master's tree, uncommitted; master has window.GARAGE_LOAD_WAIT); then each red gate alone on master 06a71cedc (LINKFRAME is not on master: ENV there). A push after each call; out claude/ci-results-garage-light-slots-2. Queued in arrival order, last (after heart1). If it must go earlier, ask via A0.
+- 05:22Z 15 Dec: NOTE for Perf Lead: pl-vram-b1 (whole battery, --jobs=2, started 02:50Z) is at 21/467 run_gates jobs after 2.5 h (the long gates first: ROUNDTRIP, RADIALDIV, WINGFLEX, DESTTO...); partials pushed every 30 min (c76f9a8a0). pl-fcbis-1 (4 refs, FRAMECOST alone each) waits behind it, then pl-vram-m1 (another whole battery). If pl-fcbis-1 should go first, say so via A0: I would preempt pl-vram-b1 (cut it, run the bisect alone, then re-run b1 whole) or let it finish - your call.
 ## Not received here
 - names-shown-1 UISMOKE re-run (no JOB line reached WORKER-1)
