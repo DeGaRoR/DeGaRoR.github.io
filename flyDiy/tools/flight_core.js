@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: af56226ef5c63771
+// body-sha256: 72456e80022e348c
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -31121,6 +31121,22 @@ function makePilot(sim, def, world, opts) {
       D = Object.assign({}, D, q);
     }
     ap.gs = D ? clamp(Math.max(A.gs, 1.05 * D.reqGs), A.gs, Math.max(A.gs, gsMax())) : A.gs;
+    // FINAL-FIXED (THE USER, 14 Dec: "Pilot should account for a fixed straight length of final approach, unless there is an
+    // obstacle. Typically that would be almost 3 km, that could be shortened to 2 km for short strips ... I've been saying it for
+    // a long time"): THE STRAIGHT FINAL IS 3 KM (2 KM ON A SHORT FIELD), shortened only to the longest straight the ground under
+    // it leaves clear on the slope flown (25_airfield reqTo: the steepest the scan asks out to that distance, x 1.05 as above);
+    // never shorter than the type's own final (p3Final, above). The direction's scoring keeps the type's final (dirLim): a
+    // strip whose clear straight is shorter is flown on the shorter straight, not refused. Off (A.finalFix 0): as it was
+    ap.finalFix = 0;
+    if (P3_ && (A.finalFix ?? 1) && D && M && M.reqTo) {
+      const want = ap.shortFld ? (A.finalShort ?? 2000) : (A.finalLong ?? 3000);
+      const clear = d => 1.05 * M.reqTo(D.k, d).reqGs <= ap.gs + 1e-6;
+      let lo = 0, hi = want;
+      if (clear(want)) lo = want;
+      else for (let it = 0; it < 12; it++) { const mid = 0.5 * (lo + hi); if (clear(mid)) lo = mid; else hi = mid; }
+      ap.finalFix = Math.round(lo);
+      if (ap.appr) ap.appr.finalFix = { want, clear: ap.finalFix };
+    }
     // DESCENT (15 Nov): the slope's source, for the log (ap.appr.gsWhy): the type's, an obstacle's, the STOL slope, the airframe's own
     let gsWhy = ap.gs > A.gs + 1e-4 ? 'obstacle' : 'type';
     // STOL-PILOT: THE STOL APPROACH IS STEEPER AND FLOWN ON POWER (FAA-H-8083-3: full flap, the power holding the speed,
@@ -31176,7 +31192,7 @@ function makePilot(sim, def, world, opts) {
     const W = clamp(Math.max(ST.patW * Rturn, 2.2 * RcW), 300, 1800);
     const setFinal = () => {
       Dfaf = hFaf() / ap.gs; Diaf = Dfaf + iafRun();
-      if (P3_) { Diaf = p3Final(ap.gs, hFaf(), W, ap.VAppr, ap.shortFld); Dfaf = Math.min(Dfaf, Diaf); }
+      if (P3_) { Diaf = Math.max(p3Final(ap.gs, hFaf(), W, ap.VAppr, ap.shortFld), ap.finalFix || 0); Dfaf = Math.min(Dfaf, Diaf); }   // (FINAL-FIXED)
     };
     setFinal();
     // the pattern's side: the TERRAIN under each side's downwind and base,
