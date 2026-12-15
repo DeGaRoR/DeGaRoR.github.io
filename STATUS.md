@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-15T23:42:25Z
+# WORKER-1 status, 2026-12-15T23:43:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,8 +15,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- gtrio3  ref=58b8f0dc2dfbfebf037996f6205dfd6e150d7d7e build
-- a0-185c  ref=6fc66c87289f0e015424a5471dfdf05a92ce8d8f build
+- gtrio4  ref=2f04707f50262d9b26914d663d6d489710520656 build
+- a0-185c  ref=d59bd52bf9438a6be65e69f8af9195c0fe80e999 build
 - pilot-t42f-b2  ref=cf58b78d92fdf78161dbe1ec973a925055105130 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
@@ -303,6 +303,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:42Z 15 Dec: garage-light-slots-9 b part pushed (fa421f465, built, --jobs=1, 1103 s): GARAGEFIRST PASS, HULLWARM PASS, LIGHT PASS, ROUNDTRIP FAIL (15). ROUNDTRIP is running alone on m c1ef6f9ca since 23:32:48; then the b-only / m-only rows.
 - 23:47Z 15 Dec: NEW ORDER (A0 Assist): 1 garage-light-slots-9 finishes only ROUNDTRIP on c1ef6f9ca (its only red; running alone since 23:32:48), then pushes b-only / m-only rows against the 15 of b. 2 gtrio3. 3 a0-185c. 4 boat121-1, garage-cam-3, the rest. Two places I kept, so A0 Integration can correct them: pilot-t42f-b2 stays ahead of boat121-1 (A0 Integration set that via Pilot), so it sits right after a0-185c; garage-lightcount-2 (a count Garage says the user asked for through A0) goes first of the rest, after garage-cam-3. Queue: -9, gtrio3, a0-185c, pilot-t42f-b2, boat121-1, garage-cam-3, garage-lightcount-2, planes-ws347-tow1, micro-afb39-1, pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, garage-planeload-1, -2, pl-hullwalk-1, r39fix-m, pilot-needk-10c, garage-cg-label-1.
 - 23:47Z 15 Dec: RECEIVED a0-185c (A0 Assist): b = 6fc66c872 (claude/a0-cand-185src), build first (not committed); m = 5bd83b5d7 (master, hotfix 184, built). Step 1 b: run_gates --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT, push. Step 2 b: WALKSKIP alone, push. Step 3: each red gate alone on m, push after each. FAIL rows by name, on both / b only / m only; no GATE line = NO VERDICT. NOTE: WALKSKIP is not in m's registry (all 11 ids are on b), so a red WALKSKIP cannot be run on m: it is marked ENV and its b rows listed alone.
+- 23:57Z 15 Dec: World rocks & ground: gtrio3 DROPPED unrun; REPLACED in its place (right after garage-light-slots-9) by gtrio4: 2f04707f5 (claude/grass-trio-2, the same change merged onto hotfix 184), build first (not committed), the same 13 gates --jobs=1 (plus --verbose), the whole call alone (COVERBLOCKS with nothing beside it). Each red gate then on 5bd83b5d7 (hotfix 184, --no-build), the first part pushed as a partial before it. All 13 gate ids exist on both (none skipped). summary.txt ends gtrio4 DONE.
+- 23:57Z 15 Dec: a0-185c (A0 Assist): new side b d59bd52bf (claude/a0-cand-185src, one core file more: 07_day.js), set before the job began; all else as sent; same place (after gtrio4).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
