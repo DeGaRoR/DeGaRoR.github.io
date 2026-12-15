@@ -151,3 +151,39 @@ sv_gamer_new.json (cessna, FRAMECOST_GFX={"rockLook":"new"} on 68dfa19c6): exit 
       coverRing/k:cover:Material #inst: 1613
   HOME air: draws.main 402 / tris.main 8432319 / tris.shadow ?
       (no coverRing keys in airDetail.tris)
+
+sv_current_new.json (cessna, FRAMECOST_GFX={"preset":"current","rockLook":"new"} on 68dfa19c6): exit 0, 420 s, OOM kills 0
+  tw_ski chase: draws.main 701 / tris.main 13548129 / tris.shadow ?
+      coverRing/k:cover:grass1: 4543000
+      coverRing/k:cover:-: 113842
+      coverRing/k:cover:grass1 #inst: 103250
+      coverRing/k:cover:- #inst: 5868
+  tw_ski air: draws.main 418 / tris.main 6251959 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  mt_strip chase: draws.main 1137 / tris.main 7362984 / tris.shadow ?
+      coverRing/k:cover:Material: 65968
+      coverRing/k:cover:-: 4576
+      coverRing/k:cover:grass1: 1672
+      coverRing/k:cover:- #inst: 515
+      coverRing/k:cover:grass1 #inst: 38
+      coverRing/k:cover:Material #inst: 31
+  mt_strip air: draws.main 366 / tris.main 3685996 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  w15 chase: draws.main 647 / tris.main 15443096 / tris.shadow ?
+      coverRing/k:cover:grass1: 4934204
+      coverRing/k:cover:Material: 438368
+      coverRing/k:cover:grass1 #inst: 112141
+      coverRing/k:cover:-: 29566
+      coverRing/k:cover:- #inst: 2218
+      coverRing/k:cover:Material #inst: 206
+  w15 air: draws.main 381 / tris.main 7204987 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)
+  HOME chase: draws.main 736 / tris.main 12973235 / tris.shadow ?
+      coverRing/k:cover:Material: 1068256
+      coverRing/k:cover:grass1: 383108
+      coverRing/k:cover:-: 17908
+      coverRing/k:cover:grass1 #inst: 8707
+      coverRing/k:cover:- #inst: 1801
+      coverRing/k:cover:Material #inst: 502
+  HOME air: draws.main 408 / tris.main 7807065 / tris.shadow ?
+      (no coverRing keys in airDetail.tris)

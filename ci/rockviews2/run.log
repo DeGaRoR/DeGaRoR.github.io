@@ -30,3 +30,10 @@ fcpatch ok
   "sinkDeep": 0
  }
 }
+===== STEP sv_current_new.json FRAMECOST_GFX={"preset":"current","rockLook":"new"} 2026-12-15T02:14:36Z
+===== EXIT 0 (420 s, OOM kills 0)
+  "blocks": 297,
+  "sunk": 311675,
+  "sinkDeep": 0
+ }
+}
