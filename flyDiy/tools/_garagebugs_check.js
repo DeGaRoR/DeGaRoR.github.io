@@ -67,7 +67,7 @@ if (process.argv.includes('--child=shot')) {   // (its own process: rollanim.js 
     const P = RA.plan({ craft, camera: cam, hangar: { dims: { HW, HD, EAVE }, group: new THREE.Group(), doorAxis: -1, floorY: 0, door: { w: dw, h: dh, z: 0 } }, scene: new THREE.Group(), cg,
       wheels: [{ x: 0, y: 0, z: 1.2, R: 0.3 }, { x: 0, y: 0, z: -1.2, R: 0.3 }, { x: 4, y: 0, z: 0, R: 0.1 }], front: F, follow: false });
     const e = P.fixed && P.fixed.eye;
-    rows.push({ room: rn, plane: pn, bare, into: e ? +(e[0] + HD).toFixed(2) : null, side: e ? +(HW - Math.abs(e[2])).toFixed(2) : null, out: P.fixed && P.fixed.out });
+    rows.push({ room: rn, plane: pn, bare, into: e ? +(e[0] + HD).toFixed(2) : null, side: e ? +(HW - Math.abs(e[2])).toFixed(2) : null, out: P.fixed && P.fixed.out, tip: e ? +(Math.abs(e[2]) - sp / 2).toFixed(2) : null, over: e ? +(e[1] - h).toFixed(2) : null });
   }
   console.log('SHOT ' + JSON.stringify(rows)); process.exit(0);
 }
@@ -91,8 +91,11 @@ if (!ONLY || ONLY === 'node') {
     ok(F0.az === -2.5 && F0.dist === 14, 'the club\'s own framing is as it was', JSON.stringify(F0));
     ok(C.out > 0, 'CONTROL the old test leaves the room (the row sees the fault)', C.out + ' of ' + C.n + ', worst ' + JSON.stringify(C.worst)); }
   const r = spawnSync(process.execPath, [__filename, '--child=shot'], { encoding: 'utf8' }), L = /^SHOT (.*)$/m.exec(r.stdout || ''), rows = L ? JSON.parse(L[1]) : [];
+  // (the wing sweeping past on the roll: the eye 0.6 m beyond its tip, or 0.6 m over the whole aeroplane)
+  const cut = rows.filter(x => !x.bare && x.tip < 0.6 && x.over < 0.6 && /timber|club/.test(x.room));
   const bad = rows.filter(x => !(x.into >= 0.6 && x.side >= 0.6)), near = rows.reduce((a, x) => Math.min(a, x.into), Infinity);
   ok(rows.length >= 20 && !bad.length, 'the roll-out shot\'s eye is inside the shed, not out beside its door', rows.length + ' shots' + (bad.length ? ', bad ' + JSON.stringify(bad) : '') + ', the nearest to the door plane ' + f3(near) + ' m' + (L ? '' : ' ' + String(r.stderr).slice(0, 300)));
+  ok(rows.length >= 20 && !cut.length, 'the wing goes past that eye at 0.6 m or more (A0: it may pass close, never through the camera)', cut.length ? JSON.stringify(cut) : 'the nearest tip ' + f3(Math.min(...rows.filter(x => !x.bare && /timber|club/.test(x.room)).map(x => Math.max(x.tip, x.over)))) + ' m');
 }
 
 // ---- WS-148: the yoke's height (node) --------------------------------------------------------------------------------

@@ -427,8 +427,8 @@ const ROLLANIM = (() => {
       // (the roll's swept box: the aeroplane's at every distance up to the door's need, 0.6 m off - the eye outside it)
       const sweep = box.clone().expandByScalar(0.6), Lfull = Math.max(1, (trail - xDoor) * -ax + S.bOut);
       if (ax < 0) sweep.min.x -= Lfull; else sweep.max.x += Lfull;
-      {
-        for (const G of gens) {
+      const score = gs => {
+        for (const G of gs) {
           const fv = G.fv, look = G.look, az = G.az, el = G.el, d = G.d, s2 = G.s2;
           pc.fov = fv;
           const p = { x: cg[0] + d * Math.cos(el) * Math.cos(az), y: cg[1] + d * Math.sin(el), z: cg[2] + d * Math.cos(el) * Math.sin(az) };
@@ -452,6 +452,15 @@ const ROLLANIM = (() => {
           const sc = bad * 1000 + inBox * 1000 + swept * 1000 + outC + bay * 150 + (fv - cam.fov) * (G.front ? 20 : 1.5) + (s2 === sd ? 0 : 5) + (G.front ? 0 : (1 - fill) * 10) + G.pen;
           all.push({ sc, out, bay, ok: !bad && !inBox && !swept, eye: [p.x, p.y, p.z], look, fov: fv, hid: 0, front: G.front });
         }
+      };
+      score(gens);
+      // GARAGE-CAM: a shed so small that every one of those eyes stands in the roll's way (the wing sweeping past it): the
+      // eye goes round, toward the side wall or the door, the least turn first
+      if (o.front && room && !all.some(a => a.ok)) {
+        const turned = [];
+        for (const t of [0.1, 0.2, 0.3, 0.45, 0.6]) for (const s3 of [1, -1]) for (const fv of [cam.fov, cam.fov + 8, cam.fov + 16]) for (const k of [1, 1.15, 1.3, 0.9, 0.8])
+          turned.push({ fv, look: [cg[0], cg[1], cg[2]], az: o.front.az + s3 * t, el: o.front.el, d: o.front.dist * k, s2: sd, pen: t * 60 + Math.abs(k - 1) * 20, front: true });
+        score(turned);
       }
       // THE ROOM'S KIT IN THE WAY (a stack of timber, a post, the bench between the eye and the aeroplane): the best
       // S.bRays candidates looked through - rays from the eye to the aeroplane's box (its centre and its corners drawn a
