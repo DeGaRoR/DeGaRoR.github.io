@@ -21,7 +21,8 @@
 //   6. THE FREEZES (over 1 s): how many, how long in all, the ten longest with their situation.
 //   7. THE STEADY 20 ('pace' events, app.js STEADY-20): the time the fallback held the frame at an even 20 - A COST, never a
 //      pass (the user, 14 Dec: "steady 30 remains our global objective"): the figure to drive to zero, per machine.
-//   8. THE GRASS NOT THERE YET ('grass' events, rocks & ground's grass-trio, 15 Dec): per preset and speed, the share of the field's 16 m cells not
+//   8. THE GRASS NOT THERE YET ('grass' events, rocks & ground's grass-trio, 15 Dec): per grass setting in force (k tufts, w far share, r reach; the
+//      preset where an event has none) and speed, the share of the field's 16 m cells not
 //      planted or not drawn yet, and how near the nearest one was. Ground not planted, not exactly bare grass: water and runway cells count too.
 //   9. WHO FLEW ('simw' events, SIMW-LOG 15 Dec): the worker or the page's own solver (28-85 ms a frame on the 1660), and why.
 // The later export of a session holds the earlier ones: read the last. The logs are private: never committed, never
@@ -206,15 +207,15 @@ out.freezes = { over1s: fz.length, secs: r(fz.reduce((s, e) => s + e[2], 0) / 10
 {
   const ge = events.filter(e => e[1] === 'grass' && e[3] && e[3].c > 0), G = new Map();
   const presetAt = t => { let p = segs[0].preset; for (const x of segs) { if (x.t > t) break; p = x.preset; } return p; };
-  for (const e of ge) { const d = e[3], v = d.v, b = v < 12 ? '0 under 12' : v < 20 ? '1 12-20' : v < 30 ? '2 20-30' : '3 over 30', k = presetAt(e[0]) + ' | ' + b; if (!G.has(k)) G.set(k, []); G.get(k).push(d); }
+  for (const e of ge) { const d = e[3], v = d.v, b = v < 12 ? '0 under 12' : v < 20 ? '1 12-20' : v < 30 ? '2 20-30' : '3 over 30', k = (d.k != null || d.r != null ? 'tufts ' + d.k + ', far ' + d.w + ', to ' + d.r + ' m' : presetAt(e[0])) + ' | ' + b; if (!G.has(k)) G.set(k, []); G.get(k).push(d); }
   console.log('\n## THE GRASS NOT THERE YET (share of its 16 m cells; water and runway cells count when not planted yet)');
   if (!ge.length) console.log('  no grass event: a build without it, the grass off, Retro, or never low enough - it does not mean nothing was missing');
   else {
-    console.log('  ' + 'preset | eye speed, m/s'.padEnd(34) + 'events  missing p50 / p95   with a gap   nearest gap, m: least / p50');
+    console.log('  ' + 'grass in force (or preset) | m/s'.padEnd(44) + 'events  missing p50 / p95   with a gap   nearest gap, m: least / p50');
     out.grass = {};
     for (const k of Array.from(G.keys()).sort()) { const R = G.get(k), sh = R.map(d => ((d.m || 0) + (d.l || 0)) / d.c), ds = R.map(d => d.d).filter(d => d != null && d === d), gap = sh.filter(x => x > 0).length;
       out.grass[k] = { n: R.length, p50: r(med(sh), 3), p95: r(q(sh, 0.95), 3), withGap: gap, nearest: ds.length ? r(Math.min(...ds)) : null, nearestP50: r(med(ds)) };
-      console.log('  ' + k.replace(/\| \d /, '| ').padEnd(34) + String(R.length).padStart(6) + ((100 * med(sh)).toFixed(1) + ' % / ' + (100 * q(sh, 0.95)).toFixed(1) + ' %').padStart(20) + String(gap).padStart(13) + (ds.length ? Math.min(...ds).toFixed(0) + ' / ' + med(ds).toFixed(0) : '-').padStart(22)); }
+      console.log('  ' + k.replace(/\| \d /, '| ').padEnd(44) + String(R.length).padStart(6) + ((100 * med(sh)).toFixed(1) + ' % / ' + (100 * q(sh, 0.95)).toFixed(1) + ' %').padStart(20) + String(gap).padStart(13) + (ds.length ? Math.min(...ds).toFixed(0) + ' / ' + med(ds).toFixed(0) : '-').padStart(22)); }
   }
 }
 // ---- 9. who flew: the worker or the page's own solver ---------------------------------------------------------------------------------------------
