@@ -18,10 +18,15 @@ GATE NOCONES: PASS
 GATE BUILT: PASS
 
 == PART 2 (branch): RWYTREES, 4 shards direct (cd flyDiy/tools && node _rwytrees_check.js --shard=i/4), two at a time, cap 3600 s each
-  shard 0/4: (not run yet)
-  shard 1/4: (not run yet)
-  shard 2/4: (not run yet)
-  shard 3/4: (not run yet)
+  shard 0/4: ##### shard 0/4 exit 0 (07:19:21)
+    GATE RWYTREES - the trees by the runways (core + full)
+    GATE RWYTREES: PASS
+  shard 1/4: ##### shard 1/4 exit 0 (06:56:22)
+    GATE RWYTREES: PASS
+  shard 2/4: ##### shard 2/4 exit 0 (07:00:39)
+    GATE RWYTREES: PASS
+  shard 3/4: ##### shard 3/4 exit 0 (07:02:43)
+    GATE RWYTREES: PASS
 
 == PART 3 (master c1d0e0def): node flyDiy/tools/run_gates.js --jobs=2 --only=FRAMECOST,GFX
   (not run yet)

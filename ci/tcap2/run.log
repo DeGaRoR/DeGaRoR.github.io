@@ -16,3 +16,12 @@ GATE ROCKMAP: PASS
 GATE NOCONES: PASS
 GATE BUILT: PASS
 ##### PART 2: RWYTREES shards 0-3 direct, two at a time (06:48:21)
+##### shard 0/4 exit 0 (07:19:21)
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+##### shard 1/4 exit 0 (06:56:22)
+GATE RWYTREES: PASS
+##### shard 2/4 exit 0 (07:00:39)
+GATE RWYTREES: PASS
+##### shard 3/4 exit 0 (07:02:43)
+GATE RWYTREES: PASS
