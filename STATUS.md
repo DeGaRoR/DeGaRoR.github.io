@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T15:04:34Z)
+# WORKER-3 status (2026-12-15T15:12:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -487,6 +487,7 @@ QUEUE PLACES (WORKER-3, 15:01Z): running a0-181b-2 (ARCHETYPES --jobs=2 on 36bf1
 [15:01Z] * World · rocks & ground: A0 Integration put pavemin1 4th, ahead of fwide2, so it cannot reuse fwide2's master FRAMECOST log. It runs FRAMECOST --jobs=1 on c1d0e0def itself in part 5. * Garage: A0 Integration dropped garage-light-slots-4b (the tree is being changed); send the new job when it is ready.
 [15:01Z] * Planes · fleet fixes: cabinfar-1 now runs on 3d0071165 instead of ffdcd9bce. ffdcd9bce had not started. Same commands, build first, a push after each batch, full logs. Place 11 (after rev40-b, A0 Integration's order).
 [15:04Z] * Planes · fleet fixes: cabinfar-1 now runs on e9edfa58d (replaces 3d0071165 and ffdcd9bce; nothing had started). Batch 1 is now allowed up to 80 min; a timeout or kill is NO VERDICT. Same commands, build first, a push after each batch, full logs. Place 11.
+[15:12Z] * A0 Assist: a0-181r is now RWYTREES only. ROUTE and DESTTO were never started here, so nothing ran for them; they are WORKER-1's in a0-181u. It runs right after a0-181b-2 on side b 36bf18521: _rwytrees_check.js shards 0-3/4, each run directly with no timer, shard 0 in one lane and shards 1, 2, 3 in the other. A push follows each finished shard set, and the summary gives the GATE line per shard and every FAIL row in full. Side m c1d0e0def then runs only the shards not PASS on b. As a0-181r starts, it first pushes to claude/ci-results-a0-181b each ARCHETYPES shard's GATE line and FAIL rows in full (archetypes_shards.txt, also appended to summary.txt). ARCHETYPES now (15:0xZ): shards 0 and 1 done, 2 and 3 running. Then a0-182a as planned.
 
 ## Running now
 a0-181b-2
