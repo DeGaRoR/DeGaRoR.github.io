@@ -1,6 +1,13 @@
-job gaugecull-b5 @ 77df172451c6712fe822089f133c1843a8156828 — batch 1 (GAUGECULL) running
+job gaugecull-b5 @ 77df172451c6712fe822089f133c1843a8156828 — batch 1 done (GAUGECULL FAIL); batch 2 queued behind a0-181v
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ==== batch1 ====
-(still running)
+GAUGECULL      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- GAUGECULL (FAIL): every line with FAIL, word for word ----
+FAIL C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | mark [object Object] / [object Object]; uCrackN=1 uCrackP=1.6747268253774172e-18,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrackQ=1.382
+FAIL C5 cessna172r_2026-11-08 the glass mark put on while hidden: the crack block the same ON and OFF | mark [object Object] / [object Object]; uCrackN=1 uCrackP=3.7918710359426987e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrackQ=-8.7172
+GATE GAUGECULL: FAIL (2)
 
