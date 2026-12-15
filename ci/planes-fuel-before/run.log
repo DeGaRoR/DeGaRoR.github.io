@@ -8,3 +8,11 @@
   JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
   JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
 === beaver
+  JOINED engines [{"type":"r985_hs2b20","mount":"nose","place":{"dx":0,"dy":0},"x":-0.8282718438566414,"y":0.45696181479718867,"sound":{"cyl":9,"arch":"radial","twoStroke":0,"dispL":16.17},"sense":1}] nEngines 1
+  JOINED gear {"type":"taildragger","track":1.6,"x":0.634,"y":-0.318,"twX":7.351,"twY":0.363,"wheelR":0.26} hangX undefined tailArm 6.917
+  JOINED settled: mass 1201.3 kg, nose axis [0.997,-0.08,0], stats {"smax":0.008749897736902186,"bad":false}
+  JOINED shakedown {"mass":1201.266,"W":11784.421,"engineName":"P&W R-985 Wasp Junior","hp":450.583,"engineMass":290,"engineFamily":"four","engineCooling":"air","coolKW":151.2,"burnKgH":100.8,"drawKW":0,"cooling":{"kind":"measured","pushes":false,"inA":0.13,"outA":null,"bareA":0.112,"needA":0.037,"needKgS":4.11,"passKgS":7.3,"margin":1.78,"taxi":3.04,"cruise":3.9,"cdA":0.019,"limit":"inlet"},"powerLoad":2.666,"onWheels":true,"restsOn":"TW","gearStrain":0.009,"restChassisStrain":0.002,"springStrain":0.004,"susTravel":0.003,"susShift":0.116,"gearFolded":false,"noseOver":20.276,"powerOver":0,"groundThrCap":1,"Vs":23.038,"VCruise":51.5,"LD":8.203,"LDbest":12.096,"VbestLD":32.469,"alphaCruise":-1.618,"Sw":23.214,"wingLoad":51.747,"planes":[{"Sw":23.214,"AR":9.182,"cBar":1.59,"span":14.6,"xAC":0.867,"a3d":4.495,"eAR":19.977,"aStall":0.3}],"liftSplit":[1],"xLEmac":0.469,"span":14.6,"braceDCdA":0,"cgX":0.942,"npX"
+  JOINED FUEL {"litres":46,"tank":"nose"} [["nose",46]]
+  JOINED FLIGHT outcome rejected-takeoff phase STOPPED t 8 s nan false
+  JOINED   8 s  rejected-takeoff  not accelerating (-0.00 m/s^2 at V=0.0) — thrust is going nowhere
+=== rv
