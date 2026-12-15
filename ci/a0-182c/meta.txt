@@ -7,3 +7,4 @@ step1_counterproof.log: 37 s, ===== EXIT 1 2026-12-15T20:05:34Z, memory kills 0
 step2.log: 3636 s, ===== EXIT 1 2026-12-15T21:06:12Z, memory kills 0
 step3.log: 2 s, ===== EXIT 1 2026-12-15T21:06:17Z, memory kills 0
 m_LAZY.log: 92 s, ===== EXIT 1 2026-12-15T21:07:52Z, memory kills 0
+m_LINEUP.log: 352 s, ===== EXIT 1 2026-12-15T21:13:48Z, memory kills 0
