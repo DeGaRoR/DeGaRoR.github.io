@@ -1,0 +1,14 @@
+boatlab-pics-1 @ 5d8b267fb2d9e16bf90ad6d71f914642d573c1ea - WORKER-4 (light lane beside day-air-1; SwiftShader, headless Chromium)
+1 thumb_bake (thumbs): exit 0 - media/thumbs/list_114..122.webp + index.json
+2 thumb_bake --hero: exit 0 - media/heroes/list_114..122.webp + index.json; hero_png/ = the nine full-size PNGs from /tmp/boat_heroes
+3 _scratch_fleet_look.js: exit 1 - FLEET LOOK: FAIL 1
+   FAIL row, word for word:
+     FAIL  the section head "Boat lab"
+   pictures: fleet_look/ (beta_all.png card_117.png card_121.png card_122.png loaded_121.png section.png )
+
+look.log rows:
+  ok    nine tiles: list:114 Boat lab: Aft blade pusher | list:115 Boat lab: Fin tractor on tip floats | list:116 Boat lab: Pylon tractor | list:117 Boat lab: Twin on the hull | list:118 Boat lab: Tandem pylon push-pull | list:119 Boat lab: Rod boat | list:120 Boat lab: Two-step hull | list:121 Boat lab: Four bare engines | list:122 Boat lab: Twin-boom pusher
+  FAIL  the section head "Boat lab"
+  ok    pictures: media/thumbs/list_114.webp 240, media/thumbs/list_115.webp 240, media/thumbs/list_116.webp 240, media/thumbs/list_117.webp 240, media/thumbs/list_118.webp 240, media/thumbs/list_119.webp 240, media/thumbs/list_120.webp 240, media/thumbs/list_121.webp 240, media/thumbs/list_122.webp 240
+  ok    row 121 loads onto the stand
+  ok    the beta shows no boat lab (0)
