@@ -1,0 +1,23 @@
+##### cd flyDiy && node tools/build.js && node tools/run_gates.js --jobs=2 (00:13:11)
+tools/flight_core.js (5192.1 KB), index.html (20844.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 37929fadaf62 (491 named inputs), 3416 ms
+tools/flight_core.js (5192.1 KB), index.html (20844.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 37929fadaf62 (491 named inputs), 2508 ms
+[run_gates] 0/469 jobs done · running DERIVED 30 s, CLOUDSOFT 30 s
+[run_gates] 0/469 jobs done · running DERIVED 60 s, CLOUDSOFT 60 s
+[run_gates] 0/469 jobs done · running DERIVED 90 s, CLOUDSOFT 90 s
+[run_gates] 0/469 jobs done · running DERIVED 120 s, CLOUDSOFT 120 s
+[run_gates] 0/469 jobs done · running DERIVED 150 s, CLOUDSOFT 150 s
+[run_gates] 0/469 jobs done · running DERIVED 180 s, CLOUDSOFT 180 s
+[run_gates] 0/469 jobs done · running DERIVED 210 s, CLOUDSOFT 210 s
+[run_gates] 0/469 jobs done · running DERIVED 240 s, CLOUDSOFT 240 s
+[run_gates] 0/469 jobs done · running DERIVED 270 s, CLOUDSOFT 270 s
+[run_gates] 0/469 jobs done · running DERIVED 300 s, CLOUDSOFT 300 s
+[run_gates] 0/469 jobs done · running DERIVED 330 s, CLOUDSOFT 330 s
+[run_gates] 0/469 jobs done · running DERIVED 360 s, CLOUDSOFT 360 s
+[run_gates] 0/469 jobs done · running DERIVED 390 s, CLOUDSOFT 390 s
+[run_gates] 0/469 jobs done · running DERIVED 420 s, CLOUDSOFT 420 s
+[run_gates] 0/469 jobs done · running DERIVED 450 s, CLOUDSOFT 450 s
+[run_gates] 0/469 jobs done · running DERIVED 480 s, CLOUDSOFT 480 s
+[run_gates] 0/469 jobs done · running DERIVED 510 s, CLOUDSOFT 510 s
+[run_gates] 0/469 jobs done · running DERIVED 540 s, CLOUDSOFT 540 s
+[run_gates] 0/469 jobs done · running DERIVED 570 s, CLOUDSOFT 570 s
+[run_gates] 0/469 jobs done · running DERIVED 600 s, CLOUDSOFT 600 s
