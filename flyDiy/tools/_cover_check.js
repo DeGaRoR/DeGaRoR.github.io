@@ -249,20 +249,20 @@ function fieldRing(opts) {   // (opts: { codeAt, mixAt } - a world of the caller
   for (let i = 0; i < 4; i++) CR.update();
   return { B, THREE, R, CR, scene, camera, ctx, g, GM };
 }
-// 8m MOWN-K (WS-341 study, 14 Dec): with no lawn on the mown ground (this harness has none: ctx.lawnOn absent), the field keeps mownK
-// of its tufts there - x0.1 keeps 0.05 .. 0.2 of them on the mown box (x 20..44, z -20..20, cut 1); the wild ground round it the same;
-// x1 (the default) plants exactly what it did
+// 8m MOWN-K (WS-341, 15 Dec): with no lawn on the mown ground (this harness has none: ctx.lawnOn absent), the field keeps mownK
+// of its tufts there - the default 0.1 keeps 0.05 .. 0.2 of mownK 1's on the mown box (x 20..44, z -20..20, cut 1); the wild ground
+// round it the same at both; back to 0.1 the planting is the default's exactly
 { try {
     const M = fieldRing(), count = () => { let inC = 0, outC = 0; const M4 = new M.THREE.Matrix4(), P = new M.THREE.Vector3();
       M.CR.root.traverse(o => { if (!o.isInstancedMesh) return; const k = o.userData.n === undefined ? o.count : o.userData.n;
         for (let i = 0; i < k; i++) { o.getMatrixAt(i, M4); P.setFromMatrixPosition(M4); if (P.x > 21 && P.x < 43 && P.z > -19 && P.z < 19) inC++; else if (P.x < 18 || P.x > 46 || Math.abs(P.z) > 22) outC++; } });
       return [inC, outC]; };
     const replant = o => { M.CR.set(o); for (let i = 0; i < 6; i++) M.CR.update(); return count(); };
-    const d1 = M.CR.get().mownK, a1 = count(), a01 = replant({ mownK: 0.1 }), b1 = replant({ mownK: 1 });
+    const d1 = M.CR.get().mownK, a01 = count(), a1 = replant({ mownK: 1 }), b1 = replant({ mownK: 0.1 });
     const k = a01[0] / Math.max(1, a1[0]);
-    ok(d1 === 1 && a1[0] > 50 && k > 0.05 && k < 0.2 && Math.abs(a01[1] - a1[1]) <= a1[1] * 0.02 && b1[0] === a1[0] && b1[1] === a1[1],
-       '8m MOWN-K: with no lawn, mownK 0.1 keeps ~a tenth of the tufts on the mown ground, the wild ground the same; 1 (the default) plants what it did',
-       'default ' + d1 + '; mown ' + a1[0] + ' -> ' + a01[0] + ' (x' + k.toFixed(3) + ') -> ' + b1[0] + '; wild ' + a1[1] + ' -> ' + a01[1] + ' -> ' + b1[1]);
+    ok(d1 === 0.1 && a1[0] > 50 && k > 0.05 && k < 0.2 && Math.abs(a01[1] - a1[1]) <= a1[1] * 0.02 && b1[0] === a01[0] && b1[1] === a01[1],
+       '8m MOWN-K: with no lawn, the default mownK 0.1 keeps ~a tenth of mownK 1\'s tufts on the mown ground, the wild ground the same; back to 0.1 the same planting',
+       'default ' + d1 + '; mown ' + a1[0] + ' (x1) -> ' + a01[0] + ' (default, x' + k.toFixed(3) + ') -> ' + b1[0] + '; wild ' + a1[1] + ' -> ' + a01[1] + ' -> ' + b1[1]);
   } catch (e) { ok(false, '8m MOWN-K runs', (e && e.message || String(e)).slice(0, 200)); } }
 { let Fd;
   try { Fd = fieldRing(); } catch (e) { ok(false, '8 the field plants', (e && e.message || String(e)).slice(0, 200)); }
