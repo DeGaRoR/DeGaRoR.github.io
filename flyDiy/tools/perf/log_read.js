@@ -25,6 +25,8 @@
 //      preset where an event has none) and speed, the share of the field's 16 m cells not
 //      planted or not drawn yet, and how near the nearest one was. Ground not planted, not exactly bare grass: water and runway cells count too.
 //   9. WHO FLEW ('simw' events, SIMW-LOG 15 Dec): the worker or the page's own solver (28-85 ms a frame on the 1660), and why.
+//  10. THE LOADING SCREENS ('boot' events + the programs table; A0 15 Dec): each screen's length and the last three shader programs that came ready
+//      under it - asked at, ready at, the wait - and the longest stretch in which none came ready, with the one that ended it. The 1660's pavement program: 84-112 s, alone at the end of every first roll-out.
 // The later export of a session holds the earlier ones: read the last. The logs are private: never committed, never
 // sent to the cloud. Frames flagged boot, away, held or not rendered are left out of 2, 3 and 5.
 'use strict';
@@ -224,6 +226,26 @@ out.freezes = { over1s: fz.length, secs: r(fz.reduce((s, e) => s + e[2], 0) / 10
   console.log('\n## WHO FLEW: ' + (se.length ? '' : 'no simw event (a build before it)'));
   for (const e of se) console.log('  ' + (Math.round(e[0] / 1000) + ' s').padStart(7) + (e[3].flown === 'worker' ? '  the worker' : '  THE PAGE ITSELF' + (e[3].wasLive ? ' (the worker had it and lost it)' : '') + ' - ' + e[3].reason));
   if (se.length) out.simw = se.map(e => [e[0], e[3]]);
+}
+
+// ---- 10. the loading screens, and the last programs each one waited for -------------------------------------------------------------------------------
+{
+  const be = events.filter(e => e[1] === 'boot' && typeof e[3] === 'string'), S = [], PR = (log.programs || []).filter(p => p && p.readyT != null); let cur = null;
+  const tEnd = T && T.length ? T[T.length - 1] : (events.length ? events[events.length - 1][0] : 0);
+  for (const e of be) { const [st, ...w] = e[3].split(' '), what = w.join(' ');
+    // (the log's first word may come as late as the garage's first frames: that screen began with the page)
+    if (!cur) { if (st === 'gone') { if (!S.length) S.push({ what, a: 0, b: e[0], first: true }); continue; } cur = { what, a: S.length ? e[0] : 0, b: null, first: !S.length }; S.push(cur); }
+    if (st === 'landing') cur.land = e[0]; else cur.what = what; if (st === 'gone') { cur.b = e[0]; cur = null; } }
+  const sec = v => (v / 1000).toFixed(1), nameOfP = p => ([].concat(p.own || [])[0] || p.name || p.type || '?') + (p.relink ? ' (again)' : '');
+  console.log('\n## THE LOADING SCREENS (length; the programs made ready under it, and the last three: asked at -> ready at, the wait)');
+  if (!S.length) console.log('  none in this log');
+  out.screens = [];
+  for (const x of S) { const b = x.b == null ? tEnd : x.b, R = PR.filter(p => p.readyT >= x.a && p.readyT <= b + 50).sort((p, q) => p.readyT - q.readyT), last = R.slice(-3).reverse();
+    // the longest stretch with nothing coming ready, and the program that ended it: the one the screen waited for
+    let alone = 0, ender = null, prev = x.a; for (const p of R) { if (p.readyT - prev > alone) { alone = p.readyT - prev; ender = p; } prev = p.readyT; }
+    console.log('  ' + (Math.round(x.a / 1000) + ' s').padStart(7) + ' ' + x.what.padEnd(12) + (sec(b - x.a) + ' s').padStart(9) + (x.b == null ? ' (still up at the end of the log)' : '') + (x.first ? ' (from the page\'s start)' : '') + ', ' + R.length + ' programs' + (alone > 1000 ? '; longest stretch with none ready ' + sec(alone) + ' s, ended by ' + nameOfP(ender).slice(0, 60) + ' (asked ' + sec(ender.t) + ', waited ' + sec(ender.readyT - ender.t) + ' s)' : ''));
+    for (const p of last) console.log('            ' + (sec(p.t) + ' -> ' + sec(p.readyT)).padEnd(18) + (sec(p.readyT - p.t) + ' s').padStart(8) + '  ' + nameOfP(p).slice(0, 80));
+    out.screens.push({ what: x.what, t: r(x.a), s: r((b - x.a) / 1000), open: x.b == null, programs: R.length, longestGapS: r(alone / 1000), gapEndedBy: ender ? { own: nameOfP(ender), asked: r(ender.t), waitS: r((ender.readyT - ender.t) / 1000) } : null, last: last.map(p => ({ own: nameOfP(p), asked: r(p.t), ready: r(p.readyT), waitS: r((p.readyT - p.t) / 1000) })) }); }
 }
 
 if (JSON_OUT) { fs.writeFileSync(JSON_OUT, JSON.stringify(out, null, 1)); console.log('\n(written ' + JSON_OUT + ')'); }
