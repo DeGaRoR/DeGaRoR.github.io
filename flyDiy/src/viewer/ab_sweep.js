@@ -160,7 +160,7 @@
     // &abset=plane: the aeroplane seen as the chase view sees it (14 m behind, 4 m up, a little to the side), for the cuts of its own draws
     if (SET === 'plane') { const c = Math.cos(hdg), n = Math.sin(hdg); await at(x - 13 * c + 5 * n, H + d(up, 4), z - 13 * n - 5 * c, Math.atan2(13 * c - 5 * n, -(13 * n + 5 * c)), d(pitch, -0.16)); }
     else await at(x, H + d(up, 2.2), z, Math.atan2(Math.cos(hdg), -Math.sin(hdg)) + d(turn, 0.7), d(pitch, -0.12));
-    await wait(20);   // (the rings planted, the textures in)
+    await wait(45);   // (the rings planted, the textures in)
     const field = () => W.TREE_FILL && W.TREE_FILL.grass && W.TREE_FILL.grass(), sceneOf = () => { let o = field() && field().root; while (o && o.parent) o = o.parent; return o; };
     const grass = [() => { field().set({ off: true }); }, () => { field().set({ off: false }); }];
     const hide = re => { let hid = []; return [() => { const S = sceneOf(), M = new Set(); hid = []; S.traverse(o => { if (o.isMesh && !(o.userData && o.userData.censusOwner)) for (const m of [].concat(o.material)) if (m && m.visible) M.add(m); });
@@ -183,7 +183,8 @@
       : [['base'], ['grass field off', ...grass], ['forest off', ...hide(/^forest \//)], ['shadows off', ...rowPair('shadows', 'off')], ['base 2'],
         ['clouds off', ...noReload(rowPair('clouds', 'off'))], ['ground plain', ...rowPair('ground', 'plain')], ['post off', ...rowsPair({ bloom: 'off', look: 'off', lens: 'off', rays: 'off', eye: 'off', glare: 'off' })], ['base 3'],
         ['terrain off', ...hide(/^terrain \//)], ['pavement off', ...hide(/^pavement \//)], ['town and props off', ...hide(/^(town|props) \//)], ['base 4'],
-        ['aircraft off', ...hide(/^aircraft \//)], ['mist off', ...rowPair('mist', 'off')], ['aa 8x', ...aa8], ['aa 4x', ...rowPair('aa', 'msaa4')], ['base 5']];
+        ['aircraft off', ...hide(/^aircraft \//)], ['mist off', ...rowPair('mist', 'off')], ['aa 8x', ...aa8], ['aa 4x', ...rowPair('aa', 'msaa4')], ['base 5'],
+        ['pavement off 2', ...hide(/^pavement \//)], ['base 6'], ['shadows off 2', ...rowPair('shadows', 'off')], ['base 7']];   // (A0 15 Dec: both again, apart from each other and from their first windows)
     for (let i = 0; i < T.length; i++) { say((i + 1) + '/' + T.length + ' ' + T[i][0]); await segment('ladder: ' + T[i][0], T[i][1], T[i][2]); }
   }
 
