@@ -1,0 +1,428 @@
+       cub w2 spawn: the same
+       cub w2 stand: no such start here (spawn)
+       cub w2 parked: no such start here (spawn)
+       cub w2 lineup: no such start here (spawn)
+       cub xw_rough spawn: the same
+       cub xw_rough stand: no such start here (spawn)
+       cub xw_rough parked: no such start here (spawn)
+       cub xw_rough lineup: no such start here (spawn)
+       cub HOME spawn: the same
+       cub HOME stand: the same
+       cub HOME parked: the same
+       cub HOME lineup: the same
+       cub w3 spawn: the same
+       cub w3 stand: the same
+       cub w3 parked: the same
+       cub w3 lineup: the same
+       cub mn_strip spawn: the same
+       cub mn_strip stand: the same
+       cub mn_strip parked: the same
+       cub mn_strip lineup: the same
+       cub nv_strip spawn: the same
+       cub nv_strip stand: the same
+       cub nv_strip parked: the same
+       cub nv_strip lineup: the same
+       cub tw_ski spawn: the same
+       cub tw_ski stand: the same
+       cub tw_ski parked: the same
+       cub tw_ski lineup: the same
+       cub w5 spawn: the same
+       cub w5 stand: no such start here (spawn)
+       cub w5 parked: no such start here (spawn)
+       cub w5 lineup: no such start here (spawn)
+       cub w6 spawn: the same
+       cub w6 stand: no such start here (spawn)
+       cub w6 parked: no such start here (spawn)
+       cub w6 lineup: no such start here (spawn)
+       cub w7 spawn: the same
+       cub w7 stand: no such start here (spawn)
+       cub w7 parked: no such start here (spawn)
+       cub w7 lineup: no such start here (spawn)
+       cub w4 spawn: the same
+       cub w4 stand: the same
+       cub w4 parked: the same
+       cub w4 lineup: the same
+       cub w8 spawn: the same
+       cub w8 stand: no such start here (spawn)
+       cub w8 parked: no such start here (spawn)
+       cub w8 lineup: no such start here (spawn)
+       cub w1 spawn: the same
+       cub w1 stand: the same
+       cub w1 parked: the same
+       cub w1 lineup: the same
+       cub mt_strip spawn: the same
+       cub mt_strip stand: the same
+       cub mt_strip parked: the same
+       cub mt_strip lineup: the same
+       cub w9 spawn: the same
+       cub w9 stand: no such start here (spawn)
+       cub w9 parked: no such start here (spawn)
+       cub w9 lineup: no such start here (spawn)
+       cub w11 spawn: the same
+       cub w11 stand: no such start here (spawn)
+       cub w11 parked: no such start here (spawn)
+       cub w11 lineup: no such start here (spawn)
+       cub w12 spawn: the same
+       cub w12 stand: no such start here (spawn)
+       cub w12 parked: no such start here (spawn)
+       cub w12 lineup: no such start here (spawn)
+       cub w13 spawn: the same
+       cub w13 stand: no such start here (spawn)
+       cub w13 parked: no such start here (spawn)
+       cub w13 lineup: no such start here (spawn)
+       cub w14 spawn: the same
+       cub w14 stand: no such start here (spawn)
+       cub w14 parked: no such start here (spawn)
+       cub w14 lineup: no such start here (spawn)
+       cub w15 spawn: the same
+       cub w15 stand: no such start here (spawn)
+       cub w15 parked: no such start here (spawn)
+       cub w15 lineup: no such start here (spawn)
+       cub w16 spawn: the same
+       cub w16 stand: no such start here (spawn)
+       cub w16 parked: no such start here (spawn)
+       cub w16 lineup: no such start here (spawn)
+       cub w17 spawn: the same
+       cub w17 stand: no such start here (spawn)
+       cub w17 parked: no such start here (spawn)
+       cub w17 lineup: no such start here (spawn)
+       cub w18 spawn: the same
+       cub w18 stand: no such start here (spawn)
+       cub w18 parked: no such start here (spawn)
+       cub w18 lineup: no such start here (spawn)
+       cub w20 spawn: the same
+       cub w20 stand: the same
+       cub w20 parked: the same
+       cub w20 lineup: the same
+       cub w21 spawn: the same
+       cub w21 stand: no such start here (spawn)
+       cub w21 parked: no such start here (spawn)
+       cub w21 lineup: no such start here (spawn)
+       cub w23 spawn: the same
+       cub w23 stand: no such start here (spawn)
+       cub w23 parked: no such start here (spawn)
+       cub w23 lineup: no such start here (spawn)
+  ok   1 cub: the page and the worker place it alike at every land start, to the bit  (0 of 53 differ)
+  ok   1 cub: the starts measured  (26 land strips, 9 with a stand in the map record: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+       c172 w2 spawn: the same
+       c172 w2 stand: no such start here (spawn)
+       c172 w2 parked: no such start here (spawn)
+       c172 w2 lineup: no such start here (spawn)
+       c172 xw_rough spawn: the same
+       c172 xw_rough stand: no such start here (spawn)
+       c172 xw_rough parked: no such start here (spawn)
+       c172 xw_rough lineup: no such start here (spawn)
+       c172 HOME spawn: the same
+       c172 HOME stand: the same
+       c172 HOME parked: the same
+       c172 HOME lineup: the same
+       c172 w3 spawn: the same
+       c172 w3 stand: the same
+       c172 w3 parked: the same
+       c172 w3 lineup: the same
+       c172 mn_strip spawn: the same
+       c172 mn_strip stand: the same
+       c172 mn_strip parked: the same
+       c172 mn_strip lineup: the same
+       c172 nv_strip spawn: the same
+       c172 nv_strip stand: the same
+       c172 nv_strip parked: the same
+       c172 nv_strip lineup: the same
+       c172 tw_ski spawn: the same
+       c172 tw_ski stand: the same
+       c172 tw_ski parked: the same
+       c172 tw_ski lineup: the same
+       c172 w5 spawn: the same
+       c172 w5 stand: no such start here (spawn)
+       c172 w5 parked: no such start here (spawn)
+       c172 w5 lineup: no such start here (spawn)
+       c172 w6 spawn: the same
+       c172 w6 stand: no such start here (spawn)
+       c172 w6 parked: no such start here (spawn)
+       c172 w6 lineup: no such start here (spawn)
+       c172 w7 spawn: the same
+       c172 w7 stand: no such start here (spawn)
+       c172 w7 parked: no such start here (spawn)
+       c172 w7 lineup: no such start here (spawn)
+       c172 w4 spawn: the same
+       c172 w4 stand: the same
+       c172 w4 parked: the same
+       c172 w4 lineup: the same
+       c172 w8 spawn: the same
+       c172 w8 stand: no such start here (spawn)
+       c172 w8 parked: no such start here (spawn)
+       c172 w8 lineup: no such start here (spawn)
+       c172 w1 spawn: the same
+       c172 w1 stand: the same
+       c172 w1 parked: the same
+       c172 w1 lineup: the same
+       c172 mt_strip spawn: the same
+       c172 mt_strip stand: the same
+       c172 mt_strip parked: the same
+       c172 mt_strip lineup: the same
+       c172 w9 spawn: the same
+       c172 w9 stand: no such start here (spawn)
+       c172 w9 parked: no such start here (spawn)
+       c172 w9 lineup: no such start here (spawn)
+       c172 w11 spawn: the same
+       c172 w11 stand: no such start here (spawn)
+       c172 w11 parked: no such start here (spawn)
+       c172 w11 lineup: no such start here (spawn)
+       c172 w12 spawn: the same
+       c172 w12 stand: no such start here (spawn)
+       c172 w12 parked: no such start here (spawn)
+       c172 w12 lineup: no such start here (spawn)
+       c172 w13 spawn: the same
+       c172 w13 stand: no such start here (spawn)
+       c172 w13 parked: no such start here (spawn)
+       c172 w13 lineup: no such start here (spawn)
+       c172 w14 spawn: the same
+       c172 w14 stand: no such start here (spawn)
+       c172 w14 parked: no such start here (spawn)
+       c172 w14 lineup: no such start here (spawn)
+       c172 w15 spawn: the same
+       c172 w15 stand: no such start here (spawn)
+       c172 w15 parked: no such start here (spawn)
+       c172 w15 lineup: no such start here (spawn)
+       c172 w16 spawn: the same
+       c172 w16 stand: no such start here (spawn)
+       c172 w16 parked: no such start here (spawn)
+       c172 w16 lineup: no such start here (spawn)
+       c172 w17 spawn: the same
+       c172 w17 stand: no such start here (spawn)
+       c172 w17 parked: no such start here (spawn)
+       c172 w17 lineup: no such start here (spawn)
+       c172 w18 spawn: the same
+       c172 w18 stand: no such start here (spawn)
+       c172 w18 parked: no such start here (spawn)
+       c172 w18 lineup: no such start here (spawn)
+       c172 w20 spawn: the same
+       c172 w20 stand: the same
+       c172 w20 parked: the same
+       c172 w20 lineup: the same
+       c172 w21 spawn: the same
+       c172 w21 stand: no such start here (spawn)
+       c172 w21 parked: no such start here (spawn)
+       c172 w21 lineup: no such start here (spawn)
+       c172 w23 spawn: the same
+       c172 w23 stand: no such start here (spawn)
+       c172 w23 parked: no such start here (spawn)
+       c172 w23 lineup: no such start here (spawn)
+  ok   1 c172: the page and the worker place it alike at every land start, to the bit  (0 of 53 differ)
+  ok   1 c172: the starts measured  (26 land strips, 9 with a stand in the map record: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+       ls4 w2 spawn: the same
+       ls4 w2 stand: no such start here (spawn)
+       ls4 w2 parked: no such start here (spawn)
+       ls4 w2 lineup: no such start here (spawn)
+       ls4 xw_rough spawn: the same
+       ls4 xw_rough stand: no such start here (spawn)
+       ls4 xw_rough parked: no such start here (spawn)
+       ls4 xw_rough lineup: no such start here (spawn)
+       ls4 HOME spawn: the same
+       ls4 HOME stand: the same
+       ls4 HOME parked: the same
+       ls4 HOME lineup: the same
+       ls4 w3 spawn: the same
+       ls4 w3 stand: the same
+       ls4 w3 parked: the same
+       ls4 w3 lineup: the same
+       ls4 mn_strip spawn: the same
+       ls4 mn_strip stand: the same
+       ls4 mn_strip parked: the same
+       ls4 mn_strip lineup: the same
+       ls4 nv_strip spawn: the same
+       ls4 nv_strip stand: the same
+       ls4 nv_strip parked: the same
+       ls4 nv_strip lineup: the same
+       ls4 tw_ski spawn: the same
+       ls4 tw_ski stand: the same
+       ls4 tw_ski parked: the same
+       ls4 tw_ski lineup: the same
+       ls4 w5 spawn: the same
+       ls4 w5 stand: no such start here (spawn)
+       ls4 w5 parked: no such start here (spawn)
+       ls4 w5 lineup: no such start here (spawn)
+       ls4 w6 spawn: the same
+       ls4 w6 stand: no such start here (spawn)
+       ls4 w6 parked: no such start here (spawn)
+       ls4 w6 lineup: no such start here (spawn)
+       ls4 w7 spawn: the same
+       ls4 w7 stand: no such start here (spawn)
+       ls4 w7 parked: no such start here (spawn)
+       ls4 w7 lineup: no such start here (spawn)
+       ls4 w4 spawn: the same
+       ls4 w4 stand: the same
+       ls4 w4 parked: the same
+       ls4 w4 lineup: the same
+       ls4 w8 spawn: the same
+       ls4 w8 stand: no such start here (spawn)
+       ls4 w8 parked: no such start here (spawn)
+       ls4 w8 lineup: no such start here (spawn)
+       ls4 w1 spawn: the same
+       ls4 w1 stand: the same
+       ls4 w1 parked: the same
+       ls4 w1 lineup: the same
+       ls4 mt_strip spawn: the same
+       ls4 mt_strip stand: the same
+       ls4 mt_strip parked: the same
+       ls4 mt_strip lineup: the same
+       ls4 w9 spawn: the same
+       ls4 w9 stand: no such start here (spawn)
+       ls4 w9 parked: no such start here (spawn)
+       ls4 w9 lineup: no such start here (spawn)
+       ls4 w11 spawn: the same
+       ls4 w11 stand: no such start here (spawn)
+       ls4 w11 parked: no such start here (spawn)
+       ls4 w11 lineup: no such start here (spawn)
+       ls4 w12 spawn: the same
+       ls4 w12 stand: no such start here (spawn)
+       ls4 w12 parked: no such start here (spawn)
+       ls4 w12 lineup: no such start here (spawn)
+       ls4 w13 spawn: the same
+       ls4 w13 stand: no such start here (spawn)
+       ls4 w13 parked: no such start here (spawn)
+       ls4 w13 lineup: no such start here (spawn)
+       ls4 w14 spawn: the same
+       ls4 w14 stand: no such start here (spawn)
+       ls4 w14 parked: no such start here (spawn)
+       ls4 w14 lineup: no such start here (spawn)
+       ls4 w15 spawn: the same
+       ls4 w15 stand: no such start here (spawn)
+       ls4 w15 parked: no such start here (spawn)
+       ls4 w15 lineup: no such start here (spawn)
+       ls4 w16 spawn: the same
+       ls4 w16 stand: no such start here (spawn)
+       ls4 w16 parked: no such start here (spawn)
+       ls4 w16 lineup: no such start here (spawn)
+       ls4 w17 spawn: the same
+       ls4 w17 stand: no such start here (spawn)
+       ls4 w17 parked: no such start here (spawn)
+       ls4 w17 lineup: no such start here (spawn)
+       ls4 w18 spawn: the same
+       ls4 w18 stand: no such start here (spawn)
+       ls4 w18 parked: no such start here (spawn)
+       ls4 w18 lineup: no such start here (spawn)
+       ls4 w20 spawn: the same
+       ls4 w20 stand: the same
+       ls4 w20 parked: the same
+       ls4 w20 lineup: the same
+       ls4 w21 spawn: the same
+       ls4 w21 stand: no such start here (spawn)
+       ls4 w21 parked: no such start here (spawn)
+       ls4 w21 lineup: no such start here (spawn)
+       ls4 w23 spawn: the same
+       ls4 w23 stand: no such start here (spawn)
+       ls4 w23 parked: no such start here (spawn)
+       ls4 w23 lineup: no such start here (spawn)
+  ok   1 ls4: the page and the worker place it alike at every land start, to the bit  (0 of 53 differ)
+  ok   1 ls4: the starts measured  (26 land strips, 9 with a stand in the map record: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+       etrainer w2 spawn: the same
+       etrainer w2 stand: no such start here (spawn)
+       etrainer w2 parked: no such start here (spawn)
+       etrainer w2 lineup: no such start here (spawn)
+       etrainer xw_rough spawn: the same
+       etrainer xw_rough stand: no such start here (spawn)
+       etrainer xw_rough parked: no such start here (spawn)
+       etrainer xw_rough lineup: no such start here (spawn)
+       etrainer HOME spawn: the same
+       etrainer HOME stand: the same
+       etrainer HOME parked: the same
+       etrainer HOME lineup: the same
+       etrainer w3 spawn: the same
+       etrainer w3 stand: the same
+       etrainer w3 parked: the same
+       etrainer w3 lineup: the same
+       etrainer mn_strip spawn: the same
+       etrainer mn_strip stand: the same
+       etrainer mn_strip parked: the same
+       etrainer mn_strip lineup: the same
+       etrainer nv_strip spawn: the same
+       etrainer nv_strip stand: the same
+       etrainer nv_strip parked: the same
+       etrainer nv_strip lineup: the same
+       etrainer tw_ski spawn: the same
+       etrainer tw_ski stand: the same
+       etrainer tw_ski parked: the same
+       etrainer tw_ski lineup: the same
+       etrainer w5 spawn: the same
+       etrainer w5 stand: no such start here (spawn)
+       etrainer w5 parked: no such start here (spawn)
+       etrainer w5 lineup: no such start here (spawn)
+       etrainer w6 spawn: the same
+       etrainer w6 stand: no such start here (spawn)
+       etrainer w6 parked: no such start here (spawn)
+       etrainer w6 lineup: no such start here (spawn)
+       etrainer w7 spawn: the same
+       etrainer w7 stand: no such start here (spawn)
+       etrainer w7 parked: no such start here (spawn)
+       etrainer w7 lineup: no such start here (spawn)
+       etrainer w4 spawn: the same
+       etrainer w4 stand: the same
+       etrainer w4 parked: the same
+       etrainer w4 lineup: the same
+       etrainer w8 spawn: the same
+       etrainer w8 stand: no such start here (spawn)
+       etrainer w8 parked: no such start here (spawn)
+       etrainer w8 lineup: no such start here (spawn)
+       etrainer w1 spawn: the same
+       etrainer w1 stand: the same
+       etrainer w1 parked: the same
+       etrainer w1 lineup: the same
+       etrainer mt_strip spawn: the same
+       etrainer mt_strip stand: the same
+       etrainer mt_strip parked: the same
+       etrainer mt_strip lineup: the same
+       etrainer w9 spawn: the same
+       etrainer w9 stand: no such start here (spawn)
+       etrainer w9 parked: no such start here (spawn)
+       etrainer w9 lineup: no such start here (spawn)
+       etrainer w11 spawn: the same
+       etrainer w11 stand: no such start here (spawn)
+       etrainer w11 parked: no such start here (spawn)
+       etrainer w11 lineup: no such start here (spawn)
+       etrainer w12 spawn: the same
+       etrainer w12 stand: no such start here (spawn)
+       etrainer w12 parked: no such start here (spawn)
+       etrainer w12 lineup: no such start here (spawn)
+       etrainer w13 spawn: the same
+       etrainer w13 stand: no such start here (spawn)
+       etrainer w13 parked: no such start here (spawn)
+       etrainer w13 lineup: no such start here (spawn)
+       etrainer w14 spawn: the same
+       etrainer w14 stand: no such start here (spawn)
+       etrainer w14 parked: no such start here (spawn)
+       etrainer w14 lineup: no such start here (spawn)
+       etrainer w15 spawn: the same
+       etrainer w15 stand: no such start here (spawn)
+       etrainer w15 parked: no such start here (spawn)
+       etrainer w15 lineup: no such start here (spawn)
+       etrainer w16 spawn: the same
+       etrainer w16 stand: no such start here (spawn)
+       etrainer w16 parked: no such start here (spawn)
+       etrainer w16 lineup: no such start here (spawn)
+       etrainer w17 spawn: the same
+       etrainer w17 stand: no such start here (spawn)
+       etrainer w17 parked: no such start here (spawn)
+       etrainer w17 lineup: no such start here (spawn)
+       etrainer w18 spawn: the same
+       etrainer w18 stand: no such start here (spawn)
+       etrainer w18 parked: no such start here (spawn)
+       etrainer w18 lineup: no such start here (spawn)
+       etrainer w20 spawn: the same
+       etrainer w20 stand: the same
+       etrainer w20 parked: the same
+       etrainer w20 lineup: the same
+       etrainer w21 spawn: the same
+       etrainer w21 stand: no such start here (spawn)
+       etrainer w21 parked: no such start here (spawn)
+       etrainer w21 lineup: no such start here (spawn)
+       etrainer w23 spawn: the same
+       etrainer w23 stand: no such start here (spawn)
+       etrainer w23 parked: no such start here (spawn)
+       etrainer w23 lineup: no such start here (spawn)
+  ok   1 etrainer: the page and the worker place it alike at every land start, to the bit  (0 of 53 differ)
+  ok   1 etrainer: the starts measured  (26 land strips, 9 with a stand in the map record: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+  ok   2 the amphibian on the water, from every strip and lane: placed alike  (0 of 32 differ)
+  ok   3 calibration: seated without the roll, the cub stands elsewhere  (23 of 26 strips)
+GATE SIMWORKER-START: PASS - 10 checks
+rc=0

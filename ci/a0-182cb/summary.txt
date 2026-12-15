@@ -1,0 +1,58 @@
+job a0-182cb @ 97f6c494c39c73960f840a11022cd37e7d2be9ad — DONE: build 4a49e3b577d8 uncommitted (no candidate branch: not allowed); 6 gates
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-182cb DONE (partly: see first).
+BUILD: 97f6c494c39c73960f840a11022cd37e7d2be9ad (claude/spawnworker-wip) + node flyDiy/tools/build.js: build id 4a49e3b577d8 (version.json {"build":"4a49e3b577d8","date":"2026-12-15T20:29:56.881Z"}).
+NO candidate commit and NO branch claude/a0-cand-182c: my user's standing orders let me push ONLY to claude/ci-results-<id> and never commit a build. So steps 2 and 3 were NOT done; the build stayed uncommitted. A session allowed to push must make that commit.
+  git status after the build: only these changed (no other file): flyDiy/dev.html, flyDiy/index.html, flyDiy/sw.js, flyDiy/tools/flight_core.js, flyDiy/version.json (career_core.*.js and route_draw.*.js unchanged).
+  sha256 of the built files (built_sha256.txt):
+    2e4c43762c9ffb2b5504766cbd0593ea147c62b68b5d65374f170aecbe650277  flyDiy/index.html
+    84885cf6851fe0b5ee5040ddc018fe2703458f7ddf35a72f186c05ea1f719b65  flyDiy/dev.html
+    7e74ba7a975eb213b6d73b9142a1c2653b464b9896099e5e70c9f834a9756c00  flyDiy/sw.js
+    bf647023a1365f0e7236ce21bf965c77f7d91766836898380623c941b00067ba  flyDiy/version.json
+    2f939b80c159f50f2763f5dba1e7559d082778c4dbb6feba00d69aebac42642b  flyDiy/tools/flight_core.js
+
+STEP 4 on the UNCOMMITTED built tree (HEAD 97f6c494c), ALONE (no other node or chrome process; pilot-t42f-td stopped): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,BUILD,JOIN,SIMWORKER-START,SPAWNSEAT, 20:30:04Z-20:37:22Z, exit 1.
+Every GATE line, word for word:
+  GATE SPAWNSEAT: PASS - 22 checks
+  GATE SIMWORKER-START: PASS - 10 checks
+  GATE BUILD: PASS
+  GATE COMMITHYGIENE: PASS
+  GATE JOIN: PASS
+  GATE BUILT: PASS
+The runner's table: SPAWNSEAT FAIL, SIMWORKER-START FAIL, BUILD PASS, COMMITHYGIENE PASS, JOIN PASS, BUILT PASS. The two 'FAIL's are the runner's: it accepts only a line ending exactly 'GATE <ID>: PASS' (run_gates.js line 1809), and these two gates print 'PASS - N checks'; both exited 0 with no FAIL row. By their own lines both PASS.
+  (BUILT and COMMITHYGIENE ran on the uncommitted build: they did not see a built commit.)
+
+SIMWORKER-START rows in full: under the runner it prints only its GATE line (rows show only with --show). Run again directly, alone: cd flyDiy && node tools/_simworker_start_check.js --show -> simworker_start_show.log (428 lines, exit 0). Its ok/FAIL rows, word for word:
+  ok   1 cub: the page and the worker place it alike at every land start, to the bit  (0 of 53 differ)
+  ok   1 cub: the starts measured  (26 land strips, 9 with a stand in the map record: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+  ok   1 c172: the page and the worker place it alike at every land start, to the bit  (0 of 53 differ)
+  ok   1 c172: the starts measured  (26 land strips, 9 with a stand in the map record: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+  ok   1 ls4: the page and the worker place it alike at every land start, to the bit  (0 of 53 differ)
+  ok   1 ls4: the starts measured  (26 land strips, 9 with a stand in the map record: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+  ok   1 etrainer: the page and the worker place it alike at every land start, to the bit  (0 of 53 differ)
+  ok   1 etrainer: the starts measured  (26 land strips, 9 with a stand in the map record: 26 spawns, 9 stands, 9 parking spots, 9 line-ups)
+  ok   2 the amphibian on the water, from every strip and lane: placed alike  (0 of 32 differ)
+  ok   3 calibration: seated without the roll, the cub stands elsewhere  (23 of 26 strips)
+GATE SIMWORKER-START: PASS - 10 checks
+
+==== build ====
+(still running)
+
+==== simworker_start_direct ====
+(still running)
+
+==== simworker_start_show ====
+(still running)
+
+==== step4 ====
+SPAWNSEAT      NO VERDICT   ((exit code 0))
+SIMWORKER-START NO VERDICT   ((exit code 0))
+BUILD          PASS
+COMMITHYGIENE  PASS
+JOIN           PASS
+BUILT          PASS
+
+counts: PASS 4, FAIL 0, NO VERDICT 2, SKIP 0, total 6
+

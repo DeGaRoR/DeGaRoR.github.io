@@ -1,0 +1,12 @@
+job: a0-182cb
+sha: 97f6c494c39c73960f840a11022cd37e7d2be9ad (checked with git rev-parse: 97f6c494c39c73960f840a11022cd37e7d2be9ad)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: DONE: build 4a49e3b577d8 uncommitted (no candidate branch: not allowed); 6 gates
+
+[step4]
+start 2026-12-15T20:30:04Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=BUILT,COMMITHYGIENE,BUILD,JOIN,SIMWORKER-START,SPAWNSEAT
+end 2026-12-15T20:37:22Z rc=1
+
+[build]
+build: node flyDiy/tools/build.js on 97f6c494c, rc=0, build 4a49e3b577d8; changed only flyDiy/dev.html index.html sw.js tools/flight_core.js version.json (career_core/route_draw unchanged); NOT committed, NOT pushed
