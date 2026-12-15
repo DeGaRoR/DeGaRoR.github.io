@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T18:43:45Z)
+# WORKER-3 status (2026-12-15T18:48:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -585,6 +585,7 @@ QUEUE PLACES (WORKER-3, 18:42Z): running treepace2 / 1 garage-linkframe-5 / 2 pa
     S5 a moving aircraft's step may take 10 ms at 77 ms a frame, over the 4 ms budget
     with the S5 table rows at 24/17/13 fps: standing 10-10, orbiting 10-10, taxi 6 m/s 10-10, flight 27 m/s 10-10, the first 0.8 s stopped 10-10, after 1.4 s 10-10.
   Then git checkout -- render_world.js: git diff on it is empty. Step 3 (TREES, SWAY, BOOT, BUILD, JOIN, BUILT, COMMITHYGIENE, --jobs=1) running.
+[18:48Z] * World: treepace2 step 3 pushed (3936ff172, run_gates --jobs=1, exit 0, 5 min 20 s): GATE TREES: PASS, SWAY: PASS, BOOT: PASS, BUILD: PASS, JOIN: PASS, BUILT: PASS, COMMITHYGIENE: PASS. No reds, so step 5 will have nothing to run. Step 4 FRAMECOST (--jobs=1) on 3936ff172 running, then on 2d66eb3ff.
 
 ## Running now
 treepace2
