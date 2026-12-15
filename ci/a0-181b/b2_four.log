@@ -1,0 +1,64 @@
+##### side b, the four (36bf18521), alone: cd flyDiy && node tools/run_gates.js --no-build --only=HONESTY,GAMEPREM,STORESPOT,SNOWFLY --jobs=2 (14:08:13)
+[box] alone from 14:08:33
+[run_gates] 0/4 jobs done · running SNOWFLY 30 s, STORESPOT 30 s
+[run_gates] 0/4 jobs done · running SNOWFLY 60 s, STORESPOT 60 s
+[run_gates] 0/4 jobs done · running SNOWFLY 90 s, STORESPOT 90 s
+[run_gates] 0/4 jobs done · running SNOWFLY 120 s, STORESPOT 120 s
+[run_gates] 0/4 jobs done · running SNOWFLY 150 s, STORESPOT 150 s
+[run_gates] 0/4 jobs done · running SNOWFLY 180 s, STORESPOT 180 s
+[run_gates] 0/4 jobs done · running SNOWFLY 210 s, STORESPOT 210 s
+[run_gates] 0/4 jobs done · running SNOWFLY 240 s, STORESPOT 240 s
+[run_gates] 0/4 jobs done · running SNOWFLY 270 s, STORESPOT 270 s
+[run_gates] 0/4 jobs done · running SNOWFLY 300 s, STORESPOT 300 s
+[run_gates] 0/4 jobs done · running SNOWFLY 330 s, STORESPOT 330 s
+[run_gates] 0/4 jobs done · running SNOWFLY 360 s, STORESPOT 360 s
+[run_gates] 0/4 jobs done · running SNOWFLY 390 s, STORESPOT 390 s
+[run_gates] 0/4 jobs done · running SNOWFLY 420 s, STORESPOT 420 s
+[run_gates] 0/4 jobs done · running SNOWFLY 450 s, STORESPOT 450 s
+[run_gates] 0/4 jobs done · running SNOWFLY 480 s, STORESPOT 480 s
+[run_gates] 1/4 jobs done · running STORESPOT 510 s, HONESTY 4 s
+[run_gates] 1/4 jobs done · running STORESPOT 541 s, HONESTY 34 s
+[run_gates] 1/4 jobs done · running STORESPOT 571 s, HONESTY 64 s
+=== HONESTY ===
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+84 checks, 0 failed
+GATE HONESTY: PASS
+=== SNOWFLY ===
+  FLOWN ON SKIS (the PC-6, SKIS' fixture): PENDING - tools/fixtures/test_copies/pc6_skis.json lands with SKIS
+  (506 s)
+GATE SNOWFLY: PASS
+[run_gates] 2/4 jobs done · running STORESPOT 601 s, GAMEPREM 11 s
+=== GAMEPREM ===
+695 checks
+GATE GAMEPREM: PASS
+[run_gates] 3/4 jobs done · running STORESPOT 631 s
+[run_gates] 3/4 jobs done · running STORESPOT 661 s
+[run_gates] 3/4 jobs done · running STORESPOT 691 s
+[run_gates] 3/4 jobs done · running STORESPOT 721 s
+[run_gates] 3/4 jobs done · running STORESPOT 751 s
+[run_gates] 3/4 jobs done · running STORESPOT 781 s
+[run_gates] 3/4 jobs done · running STORESPOT 811 s
+[run_gates] 3/4 jobs done · running STORESPOT 841 s
+[run_gates] 3/4 jobs done · running STORESPOT 871 s
+[run_gates] 3/4 jobs done · running STORESPOT 901 s
+[run_gates] 3/4 jobs done · running STORESPOT 931 s
+[run_gates] 3/4 jobs done · running STORESPOT 961 s
+[run_gates] 3/4 jobs done · running STORESPOT 991 s
+[run_gates] 3/4 jobs done · running STORESPOT 1021 s
+[run_gates] 3/4 jobs done · running STORESPOT 1051 s
+[run_gates] 3/4 jobs done · running STORESPOT 1081 s
+=== STORESPOT ===
+(1092 s)
+GATE STORESPOT: PASS
+
+──────── summary ────────
+HONESTY   PASS    83.1 s
+SNOWFLY   PASS   506.5 s
+GAMEPREM  PASS    17.4 s
+STORESPOT PASS  1109.8 s
+total           1716.8 s
+wall            1109.8 s  (jobs 2)
+
+BATTERY: PASS
+[box] alone end 14:27:03
+##### side b, the four exit 0 (14:27:03)
