@@ -2,22 +2,22 @@ a0-182a, re-planned by A0 Assist: side b = 0ad8f007c (claude/a0-cand-182) first:
 No gate of the list opens a browser (their files use vm / fake_gl). Side m = 36bf18521 (claude/a0-cand-181) only for the gates not PASS on b, split the same way (m_*.log). --no-build, every run alone. Verdicts from GATE lines only; a cut is NO VERDICT.
 
 GATE           | side b                             | side m
-WORLDRENDER    | PASS                               | (not run yet)
-TREE           | PASS                               | (not run yet)
-FLIGHTREC      | PASS                               | (not run yet)
-STEADY20       | PASS                               | (not run yet)
-HWCOV          | PASS                               | (not run yet)
-COVER          | PASS                               | (not run yet)
-LAWN           | PASS                               | (not run yet)
-STAND          | PASS                               | (not run yet)
-COVERBLOCKS    | PASS                               | (not run yet)
-GREENGRASS     | PASS                               | (not run yet)
-COVERGROW      | PASS                               | (not run yet)
-GFX            | PASS                               | (not run yet)
-PACE           | PASS                               | (not run yet)
-PACECADENCE    | PASS                               | (not run yet)
-BUILT          | PASS                               | (not run yet)
-COMMITHYGIENE  | PASS                               | (not run yet)
+WORLDRENDER    | PASS                               | (not run: PASS on b)
+TREE           | PASS                               | (not run: PASS on b)
+FLIGHTREC      | PASS                               | (not run: PASS on b)
+STEADY20       | PASS                               | (not run: PASS on b)
+HWCOV          | PASS                               | (not run: PASS on b)
+COVER          | PASS                               | (not run: PASS on b)
+LAWN           | PASS                               | (not run: PASS on b)
+STAND          | PASS                               | (not run: PASS on b)
+COVERBLOCKS    | PASS                               | (not run: PASS on b)
+GREENGRASS     | PASS                               | (not run: PASS on b)
+COVERGROW      | PASS                               | (not run: PASS on b)
+GFX            | PASS                               | (not run: PASS on b)
+PACE           | PASS                               | (not run: PASS on b)
+PACECADENCE    | PASS                               | (not run: PASS on b)
+BUILT          | PASS                               | (not run: PASS on b)
+COMMITHYGIENE  | PASS                               | (not run: PASS on b)
 
 cuts, kills and exits:
   b_FLIGHTREC.log:14:##### side b, FLIGHTREC alone exit 0 (16:10:56)
@@ -26,6 +26,8 @@ cuts, kills and exits:
   b_STEADY20.log:14:##### side b, STEADY20 alone exit 0 (16:12:05)
   b_node.log:80:##### side b, node gates exit 0 (16:10:32)
 
+== FAIL rows by name, gates run on both sides (both / b only / m only):
+
 == FAIL rows in full, side b, by gate:
 
 == FAIL rows in full, side m, by gate:
@@ -33,3 +35,6 @@ cuts, kills and exits:
 == each red gate's whole section, side b:
 
 == each red gate's whole section, side m:
+
+
+NOTE (16:15Z): an earlier runner had a side-label bug: FLIGHTREC, PACE and the start of PACECADENCE ran on side b 0ad8f007c but were filed as m_*.log (kept as mislabelled_ran_on_b_0ad8f007c_*.log; m_FLIGHTREC.log and m_PACE.log removed from this branch). Nothing ran on 36bf18521. Side b was then re-run from the start (a0-182a-2): all 16 PASS, so side m was not needed.
