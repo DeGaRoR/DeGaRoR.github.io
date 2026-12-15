@@ -662,7 +662,7 @@ function editorInit(api) {
         ['mounting point', (KIND[u.kind] || u.kind) + ', ' + (CARRIER[u.carrier] || u.carrier)],
         ['simple or mirror', u.mirror ? 'mirror (one each side)' : 'simple'],
         ['pusher, puller or both', u.stack === 'both' ? 'both (push-pull, in line)' : u.stack === 'push' ? 'pusher' : 'puller'],
-        ['what it wears', 'the cowl and mount of ' + one + ' for now'],
+        ['what it wears', null],
         ['number of engines', u.mirror ? per + ' per wing' : u.stack === 'both' ? '2 (one pulls, one pushes)' : '1'],
         ['type of engine', one + "'s (one engine type per aeroplane)"],
         ['tuning', "on " + one + "'s part for now (the engine mount tile and its rows)"],
@@ -673,11 +673,40 @@ function editorInit(api) {
         const hd = document.createElement('div'); hd.className = 'edUnitH';
         hd.textContent = (i + 1) + ' · ' + h;
         hd.style.cssText = 'opacity:.6;font-size:.85em;margin:.6em 0 .15em;text-transform:lowercase';
-        const vl = document.createElement('div'); vl.className = 'edUnitV'; vl.textContent = v;
+        const vl = document.createElement('div'); vl.className = 'edUnitV';
+        if (v !== null) vl.textContent = v;
+        else {
+          // ENGUNITS E1: ITS OWN COWL, OR ENGINE 1'S. "Its own" starts from the cowl it wears now (PT.unitOwn), then every
+          // cowl row below is this engine's; back to the same drops them. With no cowl on Engine 1 there is none to own yet
+          const own = PT.unitOwns(P, p.unit), off = !+P.cowlOn;
+          const pick = document.createElement('select'); pick.id = 'edUnitOwn'; pick.style.width = '100%';
+          [['0', 'the same cowl as ' + one], ['1', 'its own cowl']].forEach(([val, t]) => {
+            const o = document.createElement('option'); o.value = val; o.textContent = t; pick.appendChild(o); });
+          pick.value = own ? '1' : '0';
+          pick.disabled = off;
+          if (off) pick.title = 'switch the cowl of ' + one + ' on first';
+          pick.onchange = () => { touched = true; PT.unitOwn(P, p.unit, pick.value === '1'); CU.syncSliders(); CU.build(); render(); };
+          vl.appendChild(pick);
+        }
         box.append(hd, vl);
       });
       return box;
     },
+  };
+
+  // the engine unit on screen, as its panel was drawn for: '' when none is selected
+  let unitDrawn = '';
+  const unitState = () => {
+    const p = PT.partByKey[sel], P = CU && CU.P;
+    return p && p.unit && P ? [p.key, p.name, PT.unitOwns(P, p.unit) ? 1 : 0, +P.cowlOn ? 1 : 0].join('|') : '';
+  };
+  // a unit's row moved from the loaded design's (or, own since the load, from Engine 1's loaded value)
+  const unitMoved = (m, P) => {
+    const k = CU.rowKey(m.k);
+    if (!myBase || k === m.k) return false;
+    const a = P[k] == null ? undefined : P[k], b0 = myBase[k] !== undefined ? myBase[k] : myBase[m.k], b = b0 == null ? undefined : b0;
+    if (typeof a !== 'number' || typeof b !== 'number') return a !== b;
+    return Math.abs(a - b) > Math.max(1e-9, (+m.st || 0) / 2);
   };
 
   const nameOf = p => {
@@ -688,7 +717,7 @@ function editorInit(api) {
 
   const exists = p => {
     if (!p.when || !CU) return true;
-    try { return !!p.when(CU.P); } catch (e) { return true; }
+    try { return !!p.when(p.ofUnit ? CU.rowP() : CU.P); } catch (e) { return true; }
   };
 
   // =========================================================================
@@ -770,6 +799,10 @@ function editorInit(api) {
       else if (el.classList.contains('r')) nursery.appendChild(el);
       else el.remove();
     }
+    // ENGUNITS E1: the look's rows speak for the engine unit selected (Engine 1 for every other selection)
+    { const p = PT.partByKey[sel];
+      unitDrawn = unitState();
+      if (CU && CU.setUnit) CU.setUnit(p && p.unit ? p.unit : 0); }
     // THE REFERENCE PANEL (G90). It is not built here and it is not a row of
     // _cage_ui's: refplane.js owns it whole, hands back ONE element, and that
     // element is re-appended rather than rebuilt, so a slider survives a
@@ -842,8 +875,21 @@ function editorInit(api) {
         const prov = window[p.panel];
         const el = prov && prov.panel && prov.panel(p);
         if (el) emitEls(p, nameOf(p), [el], null, true);
+        // ENGUNITS E1: an engine unit with its own cowl, selected by itself, shows the cowl part's rows under its
+        // sections - the same widgets, scoped to the unit (_cage_ui.js setUnit)
+        if (p.unit && !many && CU.unit === p.unit) emitPart(PT.unitPart(p));
         continue;
       }
+      emitPart(p);
+    }
+    if (!(DF && DF.renderTilesFor && DF.renderTilesFor(headHost, sel, tilesPlaced)))
+      headHost.remove();
+    applyVis();
+    reopenFly();
+  }
+
+  // one part's rows: the common trunk, then its groups (the body of render's loop, apart since ENGUNITS E1)
+  function emitPart(p) {
       // THE COMMON TRUNK — P8 §5's placement strip, widened (2026-09-03, the
       // user: "identify the common trunk in all the controls and group them
       // appropriately. Right now, essential controls live alongside
@@ -914,11 +960,6 @@ function editorInit(api) {
         const b = blocks.get(id);
         emit(p, b[0], b[1], b[2], b[3]);
       }
-    }
-    if (!(DF && DF.renderTilesFor && DF.renderTilesFor(headHost, sel, tilesPlaced)))
-      headHost.remove();
-    applyVis();
-    reopenFly();
   }
 
   function emit(part, name, keys, meta, expert) {
@@ -941,7 +982,7 @@ function editorInit(api) {
       // the row's own `when`s and inherited group rules decide whether it
       // shows (`src`), and its key carries the changed dot. A tile twinning
       // several rows is drawn at the first of them and nowhere else.
-      const tw = DF && DF.twinsOf ? DF.twinsOf(k) : null;
+      const tw = DF && DF.twinsOf && !part.ofUnit ? DF.twinsOf(k) : null;   // (a tile writes the aeroplane's row: a unit shows its own)
       if (tw) {
         for (const t of tw) {
           if (tilesPlaced.has(t.key)) continue;
@@ -1622,8 +1663,11 @@ function editorInit(api) {
     dirty.clear();
     for (const [k, ms] of rowsFor) if (dirtyOf(ms[0], P)) dirty.add(k);
     let changedHere = 0;
+    // ENGUNITS E1: the unit whose panel is on screen changed under it (an undo, a tile, its cowl given back): drawn again
+    if (unitDrawn !== unitState()) { render(); return; }
     for (const g of groupsOf) {
       let live = 0;
+      const PG = g.part.ofUnit ? CU.rowP() : P;   // (a unit's rows are asked of the unit)
       const partOk = exists(g.part);
       // THE FOLD, in two questions: is the PART this group belongs to rolled
       // up (only askable when its heading is on screen), and is this group?
@@ -1666,10 +1710,10 @@ function editorInit(api) {
         if (vis) {
           const o = m.opts || {};
           if (o.level === 'expert' && !ex && !guideOnly) vis = false;
-          if (vis && o.when) { try { vis = !!o.when(P); } catch (e) {} }
+          if (vis && o.when) { try { vis = !!o.when(PG); } catch (e) {} }
         }
         if (vis) for (const w of (inherited.get(m.src || m.row) || [])) {
-          try { if (!w(P)) { vis = false; break; } } catch (e) {}
+          try { if (!w(PG)) { vis = false; break; } } catch (e) {}
         }
         vises.push(vis);
         if (vis) live++;
@@ -1694,7 +1738,7 @@ function editorInit(api) {
         // THE CHANGED DOT (P8 §6) — see `dirtyOf` and the note above it. It
         // is about the ROW, not about whether you can currently see it: a
         // rolled-up section still counts toward the part's dot.
-        const chg = dirty.has(m.k);
+        const chg = g.part.ofUnit ? unitMoved(m, P) : dirty.has(m.k);
         if (m.row.classList.contains('chg') !== chg)
           m.row.classList.toggle('chg', chg);
         if (chg) changedHere++;
@@ -1768,7 +1812,7 @@ function editorInit(api) {
     // ENGUNITS E0: the engine units' parts follow the list (_cage_parts.js refreshUnitParts: a no-op while it is unchanged)
     if (PT.refreshUnitParts) PT.refreshUnitParts(CU.P);
     // (a unit that went away - another engine tile picked - hands its selection to Engine 1)
-    if (/^engine#/.test(sel) && !PT.partByKey[sel]) sel = 'engine';
+    if (/^engine#/.test(sel) && !PT.partByKey[sel]) { select('engine'); return; }
     const rows = [];
     // THE ROOTS ARE THE TREE'S TOP LEVEL, in registration order, and each
     // one that says so brings its branch with it. They were two hard-coded
@@ -2008,9 +2052,12 @@ function editorInit(api) {
   // twenty small changes to a cowl meant twenty double-clicks.
   function resetPart() {
     if (!CU || !myBase) return;
-    const keys = changedKeys(sel);
+    const u = CU.unit;
+    const keys = u ? PT.unitLook().filter(k => (rowsFor.get(k) || []).some(m => unitMoved(m, CU.P))).map(k => PT.unitKey(u, k))
+      : changedKeys(sel);
     if (!keys.length) return;
-    for (const k of keys) CU.setParam(k, myBase[k]);
+    // (a unit given its own cowl since the load has no loaded value: its rows go back to Engine 1's loaded ones)
+    for (const k of keys) CU.setParam(k, u && myBase[k] === undefined ? (myBase[PT.UNIT_KEY_RE.exec(k)[2]] ?? null) : myBase[k]);
     CU.syncSliders();
     CU.build();
   }

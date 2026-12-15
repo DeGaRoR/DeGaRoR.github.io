@@ -140,6 +140,30 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
   check(!hits.length, '4 no code writes a cage\'s engUnits in E0 (static scan of tools, src/viewer, src/core)', hits.slice(0, 3).join(' | '));
 }
 
+// ---- 4b (E1) a unit's own cowl: flat eu2_* keys, absent = Engine 1's ---------------------------------------------------
+{
+  const G = require(path.join(T, '_cage_gen.js')), LOOK = PT.unitLook();
+  const P0 = { engOn: 1, engMount: 4, cowlOn: 1, fitNose: 1, cw_cowlLen: 0.6, cw_aftW: 0.4, engY: 0.1 };
+  check(LOOK.length > 100 && LOOK.includes('cowlOn') && LOOK.includes('cw_cowlLen') && !LOOK.includes('engY') && !LOOK.includes('cw_propD'),
+    "4b a unit's look is the cowl part's rows, not the engine's nor the propeller's (" + LOOK.length + ' rows)');
+  check(PT.unitP(P0, 1) === P0 && PT.unitP(P0, 0) === P0 && !PT.unitOwns(P0, 1), '4b with no own look a unit reads P itself');
+  const P = Object.assign({}, P0); PT.unitOwn(P, 1, true);
+  const Q = PT.unitP(P, 1);
+  check(PT.unitOwns(P, 1) && LOOK.every(k => Q[k] === P0[k]) && Q.engY === 0.1, '4b "its own" starts at what Engine 1 wears, row for row');
+  P.eu2_cw_cowlLen = 0.3; P.cw_aftW = 0.9; P.cw_waistF = 0.2;
+  const Q2 = PT.unitP(P, 1);
+  check(Q2.cw_cowlLen === 0.3 && P.cw_cowlLen === 0.6 && Q2.cw_aftW === 0.4 && Q2.cw_waistF === undefined,
+    '4b its rows move alone, and stay when Engine 1\'s move (a row Engine 1 did not state too)');
+  const back = G.cageFromSpec({ cage: JSON.parse(JSON.stringify(G.cageToSpec(P))) });
+  const Q3 = PT.unitP(back, 1);
+  check(PT.unitOwns(back, 1) && LOOK.every(k => Q3[k] === Q2[k]), '4b saved and loaded: the same rows (the absent ones absent)',
+    LOOK.filter(k => Q3[k] !== Q2[k]).slice(0, 5).join(' '));
+  PT.unitOwn(P, 1, false);
+  check(!Object.keys(P).some(k => PT.UNIT_KEY_RE.test(k)), '4b "the same as Engine 1" leaves no key behind');
+  const plain = G.cageToSpec(Object.assign(G.cageDefaults ? G.cageDefaults() : {}, P0));
+  check(!Object.keys(plain).some(k => PT.UNIT_KEY_RE.test(k)), '4b a build whose units share the cowl saves no unit key');
+}
+
 // ---- 5 the official cards, A/B ------------------------------------------------------------------------------------
 (async () => {
 if (NO_AB) console.log('SKIP 5 the official cards A/B (--no-ab)');

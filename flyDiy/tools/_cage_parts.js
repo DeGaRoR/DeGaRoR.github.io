@@ -1607,17 +1607,21 @@ const unitOwns = (P, i) => i > 0 && !!(P && +P[unitKey(i, 'own')] > 0);
 function unitP(P, i, over) {
   if (!unitOwns(P, i)) return P;
   const o = {};
-  for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v != null) o[row] = v; }
+  // (a stored null is the unit's own ABSENT: the row at its default or following, whatever Engine 1's is set to later)
+  for (const row of unitLook()) { const v = P[unitKey(i, row)]; if (v !== undefined) o[row] = v === null ? undefined : v; }
   return (over || ((p, x) => Object.assign({}, p, x)))(P, o);
 }
-// "its own" starts from what is drawn now: every look row at Engine 1's value; "same as Engine 1" drops the unit's keys
+// "its own" starts from what is drawn now: every look row at Engine 1's value (null for one Engine 1 does not state); "same as Engine 1" drops the unit's keys
 function unitOwn(P, i, on) {
   if (!(i > 0)) return P;
   if (!on) { for (const k of Object.keys(P)) { const m = UNIT_KEY_RE.exec(k); if (m && +m[1] === i + 1) delete P[k]; } return P; }
   P[unitKey(i, 'own')] = 1;
-  for (const row of unitLook()) if (P[row] != null && P[unitKey(i, row)] == null) P[unitKey(i, row)] = P[row];
+  for (const row of unitLook()) if (P[unitKey(i, row)] === undefined) P[unitKey(i, row)] = P[row] == null ? null : P[row];
   return P;
 }
+
+// a unit's rows as a part of the column: the cowl part's table entry under the unit's key (editor.js emitPart)
+const unitPart = p => Object.assign({}, partByKey.cowl, { key: p.key, name: p.name, ofUnit: p.unit, panel: null });
 
 let unitSig = '';
 function refreshUnitParts(P) {
@@ -1649,7 +1653,7 @@ const API = { CAGE_PARTS, cagePartParams, cagePartsUnder,
               partByKey, sectionOwner, paramOwner, expertGroup, EXPERT, HIDDEN,
               CAGE_ZONED, CAGE_ZONE_PICK, zoneOwner,
               engUnitsOf, unitName, unitEngines, engineCount, ENG_UNITS_MAX, refreshUnitParts,
-              unitKey, unitLook, unitOwns, unitP, unitOwn, UNIT_KEY_RE };
+              unitKey, unitLook, unitOwns, unitP, unitOwn, unitPart, UNIT_KEY_RE };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.CAGE_PARTS = API;

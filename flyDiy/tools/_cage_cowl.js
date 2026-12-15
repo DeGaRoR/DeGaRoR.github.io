@@ -116,15 +116,15 @@ const groupItems = g => g.rows
     if (w) o.when = w;
     if (r.k in ABSENT_AT && ABSENT_AT[r.k] != null) o.absent = ABSENT_AT[r.k];      // CABIN-CRAFT
     // PROPER-COWLS: the front's waist FOLLOWS the firewall's (the follow box, ticked while the key is absent)
-    if (r.k === 'waistF') o.follow = () => (LIVE_P && LIVE_P.cw_waist != null ? +LIVE_P.cw_waist : null);
+    if (r.k === 'waistF') o.follow = () => (LP() && LP().cw_waist != null ? +LP().cw_waist : null);
     if (r.k === 'lidRW' || r.k === 'lidRTop' || r.k === 'lidRBot')
-      o.follow = () => (LIVE_P ? (+LIVE_P.cw_lidMode === 1 ? +LIVE_P.cw_spinR + +LIVE_P.cw_lidGap : +LIVE_P.cw_lidR) : null);
-    if (r.k === 'cylOffIn') o.follow = () => (LIVE_P && LIVE_P.cw_cylOff != null ? +LIVE_P.cw_cylOff : null);
-    if (r.k === 'lobeT2') o.follow = () => (LIVE_P && LIVE_P.cw_lobeT != null ? +LIVE_P.cw_lobeT : null);
-    if (r.k === 'keelShoulder') o.follow = () => (LIVE_P && LIVE_P.cw_lidShoulder != null ? +LIVE_P.cw_lidShoulder : null);
-    if (r.k === 'keelRound') o.follow = () => (LIVE_P && LIVE_P.cw_lidRound != null ? +LIVE_P.cw_lidRound : null);
-    if (r.k === 'deckShoulder') o.follow = () => (LIVE_P && LIVE_P.cw_lidShoulder != null ? +LIVE_P.cw_lidShoulder : null);
-    if (r.k === 'deckRound') o.follow = () => (LIVE_P && LIVE_P.cw_lidRound != null ? +LIVE_P.cw_lidRound : null);
+      o.follow = () => (LP() ? (+LP().cw_lidMode === 1 ? +LP().cw_spinR + +LP().cw_lidGap : +LP().cw_lidR) : null);
+    if (r.k === 'cylOffIn') o.follow = () => (LP() && LP().cw_cylOff != null ? +LP().cw_cylOff : null);
+    if (r.k === 'lobeT2') o.follow = () => (LP() && LP().cw_lobeT != null ? +LP().cw_lobeT : null);
+    if (r.k === 'keelShoulder') o.follow = () => (LP() && LP().cw_lidShoulder != null ? +LP().cw_lidShoulder : null);
+    if (r.k === 'keelRound') o.follow = () => (LP() && LP().cw_lidRound != null ? +LP().cw_lidRound : null);
+    if (r.k === 'deckShoulder') o.follow = () => (LP() && LP().cw_lidShoulder != null ? +LP().cw_lidShoulder : null);
+    if (r.k === 'deckRound') o.follow = () => (LP() && LP().cw_lidRound != null ? +LP().cw_lidRound : null);
     if (Object.keys(o).length) it.push(o);
     return it;
   });
@@ -170,7 +170,12 @@ const lockedFor = mode =>
 // decides display (applyRowVis, and the inspector's applyVis over it) reads
 // it. The stub section rows are gone from the table altogether. This pass
 // keeps only the LOCK, which is this page's own knowledge.
+let LAST_MODE = 0;                       // Engine 1's fit mode, of the last build
 function applyRowStates(mode) {
+  LAST_MODE = mode;
+  // (ENGUNITS E1: with a unit's own cowl selected the rows are ITS, so are the locks)
+  const UU = window.CAGE_UI;
+  if (UU && UU.unit > 0) mode = Math.round(+UU.rowP().fitNose || 0);
   const locked = new Set(lockedFor(mode));
   for (const k of SHOWN) {
     const el = document.getElementById('p_cw_' + k);
@@ -193,6 +198,9 @@ function applyRowStates(mode) {
 const FITTED_KEYS = ['aftW', 'aftH', 'sqAftTop', 'sqAftBot',
                      'deckH', 'keelH', 'waist'];
 let LIVE_P = null;
+window.CAGE_COWL_ROWSTATE = () => applyRowStates(LAST_MODE);
+// what a follow row reads: the last build's rows, or the selected engine unit's own (ENGUNITS E1)
+function LP() { const UU = window.CAGE_UI; return LIVE_P && UU && UU.unit > 0 ? UU.rowP() : LIVE_P; }
 function syncFitted() {
   if (!LIVE_P) return;
   for (const k of FITTED_KEYS)
