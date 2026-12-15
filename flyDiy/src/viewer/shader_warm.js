@@ -170,16 +170,73 @@ var PROG_WARM = (() => {
     const newNow = [];   // PERF-TRACE 7: the materials first held in this frame (the 'guardhold' event)
     const G = { stats: { held: 0, compiles: 0, ready: 0, timedOut: 0, what: [] }, pend, heldNow: 0, heldGround: 0 };   // what: [object/material, frames held, ms] (the first 40)
     if (!props || typeof orig !== 'function' || typeof renderer.compileAsync !== 'function') { G.flush = () => 0; return G; }
+    // LINK-FRAME (A0 14 Dec, app.js's garage guard): opt.shadow() - the shadow pass's draws (scene null) guarded too; opt.kinds -
+    // a DEPTH material (MeshDepth / MeshDistance: three's own, shared by every caster) met with an object KIND it was never
+    // drawn with (skinned, instanced, batched, morphed: each its own program of that material) is held as a new material is
+    // (GATE LINKFRAME: the Cub's pilot's skinned depth, linked inside the shed's shadow pass). Kinds are recorded per material
+    // from the guard's start (its first draws of each are held once: ready at once, a cache hit, drawn the next frame). Under
+    // opt.kinds a held draw is compiled through ITS OWN camera (the shadow pass's light camera, a bake's: the key they draw with),
+    // and a shadow pass's draw (scene null) against opt.shadowScene()'s lights: three keys a depth program on shadowMapEnabled -
+    // the frame's light state, shadows on - and a compile with no lights linked the shadows-off twin (GATE LINKFRAME's key diff:
+    // the layer mask's bit 10, 'shadowMapEnabled', false -> true; the guard had held and 'readied' the draw on the wrong key)
+    const KINDS = new WeakMap();
+    // (the kind: the object's type flags and its geometry's layout - its attributes, its morph sets and their counts: what three's
+    //  depth key reads off the object; compileSliced keys its stand-ins the same way. GATE LINKFRAME: the Cub's pilot)
+    const kindOf = o => { const g = o.geometry, ma = g && g.morphAttributes;
+      let k = (o.isInstancedMesh ? 'I' + (o.instanceColor ? 'c' : '') + (o.morphTexture ? 'm' : '') : '') + (o.isSkinnedMesh ? 'S' : '') + (o.isBatchedMesh ? 'B' : '') +
+        (o.isPoints ? 'P' : o.isLine ? 'L' : 'M') + '|' + (g && g.attributes ? Object.keys(g.attributes).join(',') : '');
+      if (ma) for (const n in ma) k += '|' + n + ma[n].length;
+      return k + (g && g.morphTargetsRelative ? 'r' : ''); };
+    // (...and the depth material's own state AS DRAWN: three's shadow pass copies the caster's map, alpha map, alpha test, clipping,
+    //  displacement, side and wireframe onto the shared depth material before the draw - each a key field. GATE LINKFRAME's key
+    //  diff: the Cub's pilot and a fabric part, field 5 false > 'uv' (the map's uv) and the layer mask's alpha-test bits)
+    const tex = t => t ? 'c' + (t.channel || 0) : '-';
+    const depthState = m => tex(m.map) + tex(m.alphaMap) + tex(m.displacementMap) + (m.alphaTest > 0 ? 't' : '') + (m.alphaHash ? 'h' : '') + (m.alphaToCoverage ? 'v' : '') +
+      (m.clippingPlanes ? m.clippingPlanes.length + (m.clipIntersection ? 'i' : '') : 0) + (m.side | 0) + (m.wireframe ? 'w' : '');
+    // (...and WHICH render it is: the shadow pass (scene null - shadows on by definition: three's shadowMapEnabled key bit) or a
+    //  scene's render with the depth material as an override (a bake: shadows as the renderer has them). GATE LINKFRAME: the
+    //  shadow pass's draw of a state first met in a bake read 'seen', and linked its shadows-on program inside the frame)
+    // (...and a held depth draw is held under ITS KIND (material + kind), not the material alone: every caster shares the one depth
+    //  material, and a single entry per material let the next caster of another kind draw - unchecked - the moment the first
+    //  caster's entry was ready: GATE LINKFRAME, the Cub's pilot and a cavity-baked part linked in the shadow pass)
+    const kindKey = (m, o, sc) => m.uuid + '|' + kindOf(o) + '#' + depthState(m) + (sc ? 'r' + (renderer.shadowMap && renderer.shadowMap.enabled ? 1 : 0) : 's');
+    // (...and that state SNAPSHOT at the hold, put back for its compile only: the pass rewrites the shared depth material per caster,
+    //  so a compile after the frame read the LAST caster's side / maps - the probe's skinned double-sided twin no draw used)
+    const DS = ['side', 'map', 'alphaMap', 'displacementMap', 'displacementScale', 'displacementBias', 'alphaTest', 'alphaHash', 'alphaToCoverage', 'clippingPlanes', 'clipIntersection', 'wireframe'];
+    const dsSnap = m => { const o = {}; for (const k of DS) o[k] = m[k]; return o; };
+    const dsWith = (m, st, fn) => { if (!st) return fn(); const was = dsSnap(m); Object.assign(m, st); try { return fn(); } finally { Object.assign(m, was); } };
+    const newKind = (m, key) => { let k = KINDS.get(m); if (!k) KINDS.set(m, k = new Set()); if (k.has(key)) return false; k.add(key); return true; };
+    // (the FRAME's scene: three runs the shadow pass inside render(scene), so a scene-null draw belongs to the scene being rendered -
+    //  only a guarded scene's pass is held, and compiled against THAT scene's lights. The roll-out shot draws the world's sun cascades
+    //  behind the open door: the guard held their casters (instanced, batched, impostor) against the shed's lights - 9 programs no
+    //  draw used, the casters a frame unshadowed; GATE FRAMECOST rollout:click, light-slots' probe)
+    let frameScene = null; const render0 = renderer.render;
+    // THE SHADOW PASS IS KEYED ON THE RENDER BEFORE (LINK-FRAME, 15 Dec): three runs it before this render's setupLights, so its
+    //  programs carry the light counts the scene's last render - or compile - left. The shed's two contact-shadow bakes (hangar.js
+    //  GS / CS) draw the shed through a camera that sees their own layer only: no light; a compile through such a camera too. The
+    //  next frame's casters were drawn, and linked, for a scene with no lights (GATE LINKFRAME: the Cub's pilot, inside the frame).
+    //  So a render of a guarded scene whose lights were last gathered by ANOTHER layer mask gathers its own first: an empty compile,
+    //  one walk for the lights, no material, no link. Not a bake's own render (an override material: it has no shadow pass to key).
+    //  Outermost renders only (a nested one has its own light state, three's renderStates.get(scene, depth))
+    const litBy = new WeakMap(), NOTHING = new THREE.Object3D(), compile0 = renderer.compile;
+    const relight = (sc, cam) => {
+      if (!sc || !cam || !cam.layers || frameScene || opt.scenes().indexOf(sc) < 0) return;
+      if (!sc.overrideMaterial && litBy.get(sc) !== cam.layers.mask) { compile0.call(renderer, NOTHING, cam, sc); G.stats.relit = (G.stats.relit || 0) + 1; }
+      litBy.set(sc, cam.layers.mask);
+    };
+    if (opt.shadow && typeof compile0 === 'function') renderer.compile = function (o, cam, target) { const r = compile0.apply(this, arguments); if (cam && cam.layers) litBy.set(target || o, cam.layers.mask); return r; };
+    if (opt.shadow && typeof render0 === 'function') renderer.render = function (sc, cam) { if (typeof compile0 === 'function') relight(sc, cam); const was = frameScene; frameScene = sc; try { return render0.apply(this, arguments); } finally { frameScene = was; } };
     renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
-      if (scene && material && opt.on() && opt.scenes().indexOf(scene) >= 0) {
-        const e = pend.get(material);
+      if (material && opt.on() && (scene ? opt.scenes().indexOf(scene) >= 0 : !!(opt.shadow && opt.shadow() && frameScene && opt.scenes().indexOf(frameScene) >= 0))) {
+        const dkey = opt.kinds && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial) ? kindKey(material, object, scene) : null, key = dkey || material;
+        const e = pend.get(key);
         if (e) {
           if (!e.done) { G.stats.held++; G.heldNow++; e.now++; if (e.g) G.heldGround++; if (e.w) e.w[1] = ++e.frames; return; }
-          pend.delete(material);
-        } else if (props.get(material).programs === undefined) {
-          const n = { o: object, m: material, scene, rt: renderer.getRenderTarget(), done: false, t: 0, frames: 0, w: null, now: 1, g: !!(material.groundFamily || material.heavyLink) };
+          pend.delete(key);
+        } else if (dkey ? newKind(material, dkey) : props.get(material).programs === undefined) {
+          const n = { o: object, m: material, scene, fs: scene ? null : frameScene, ds: dkey ? dsSnap(material) : null, cam: camera, rt: renderer.getRenderTarget(), done: false, t: 0, frames: 0, w: null, now: 1, g: !!(material.groundFamily || material.heavyLink) };
           if (G.stats.what.length < 40) G.stats.what.push(n.w = [(object.name || object.type) + '/' + (material.name || material.type), 0, 0]);
-          pend.set(material, n); queue.push(n); G.stats.held++; G.heldNow++; if (n.g) G.heldGround++;
+          pend.set(key, n); queue.push(n); G.stats.held++; G.heldNow++; if (n.g) G.heldGround++;
           if (newNow.length < 12) newNow.push((object.name || object.type) + '/' + (material.name || material.type) + ((material.userData && material.userData.progOwner) ? ' <' + [].concat(material.userData.progOwner)[0] + '>' : ''));
           return;
         }
@@ -216,7 +273,13 @@ var PROG_WARM = (() => {
           const e = queue.shift(); e.t = now;
           try {
             renderer.setRenderTarget(e.rt);
-            renderer.compileAsync(standIn(e.o, e.m), camera, e.scene).then(() => { if (opt.firstUse) firstUse(e.m); if (!e.done) { e.done = true; G.stats.ready++; } if (e.w) e.w[2] = Math.round(performance.now() - e.t); }, () => { e.done = true; });
+            // (a shadow pass's draw (scene null) is keyed with NO fog - three's empty scene - so its stand-in compiles fogless: under the
+            //  lit scene's fog the guard linked the fogged twin, 'readied' the draw, and the pass linked its own key inside the frame -
+            //  GATE FRAMECOST's rollout:click links 1 -> 17 on light-slots: the flown model's casters in the roll-out shot's shadow pass)
+            //  ...and through the FRAME's camera, not the light's: three gathers the frame's lights (shadowMapEnabled's key bit) by the
+            //  main camera's layers before the pass; compiled through the shadow camera the probe read the shadows-off twin (bit 10)
+            const tgt = e.scene || e.fs || (opt.shadowScene ? opt.shadowScene() : null), go = () => renderer.compileAsync(standIn(e.o, e.m), opt.kinds && e.cam && e.scene ? e.cam : camera, tgt);
+            dsWith(e.m, e.ds, () => !e.scene && tgt && tgt.fog ? fogless(tgt, go) : go()).then(() => { if (opt.firstUse) firstUse(e.m); if (!e.done) { e.done = true; G.stats.ready++; } if (e.w) e.w[2] = Math.round(performance.now() - e.t); }, () => { e.done = true; });
             G.stats.compiles++; n++;
             const p = props.get(e.m).currentProgram;   // (three's compile() has set it; a cached program answers at once)
             if (p && typeof p.isReady === 'function' && p.isReady()) { e.done = true; e.hit = true; G.stats.ready++; G.stats.hits = (G.stats.hits || 0) + 1; G.hitNow += e.now; }
