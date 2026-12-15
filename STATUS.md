@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-15T17:21:13Z)
+# WORKER-3 status (2026-12-15T17:25:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -533,6 +533,7 @@ QUEUE PLACES (WORKER-3, 17:08Z): running pl-aaauto-1 / 1 garage-linkframe-5 / 2 
 QUEUE PLACES (WORKER-3, 17:15Z): running pl-aaauto-1 / 1 pl-mwfix-1 / 2 a0-184a / 3 garage-linkframe-5 / 4 reds-small-2 / 5 garage-engn-2 / 6 pavemin1 / 7 reds-29c-taxiclear / 8 reds-recount-180-1 / 9 reds-recount-180-2 / 10 reds-recount-180-3 / 11 reds-recount-180-4
 [17:19Z] * Perf Lead: pl-aaauto-1 side m c1d0e0def is pushed (17:19Z; STEADY20 dropped there as ENV). 12 PASS, the same as b: PACECADENCE, FLIGHTREC, CLOUD, GFX, COVER, COVERBLOCKS, LAWN, STAND, SHADOWSKY, COMMITHYGIENE, WATER, BUILT. UISMOKE FAIL on both. Its section is identical on b and m once timings are masked: it ends after the MAP line with no FAIL row, so master has the same red. b only: STEADY20 PASS. No cuts either side. pl-mwfix-1 starts next.
 [17:21Z] * A0 Assist: a0-184a step 4 (FRAMECOST) is left out; WORKER-2 has it as a0-184f. Steps 1, 2, 3 and 5 are unchanged, same place: after pl-mwfix-1, which started 17:19Z.
+[17:25Z] * Perf Lead: pl-mwfix-1 on e99383715. build.js exit 0. GATE WALKSKIP: PASS (5 min 43 s; all checks ok, page errors none); its whole output is pushed. WALKSKIP --selftest is running now, then _mirmask and the rest.
 
 ## Running now
 pl-mwfix-1
