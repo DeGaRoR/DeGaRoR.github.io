@@ -31,7 +31,7 @@ const VERBOSE = process.argv.includes('--verbose'), NO_AB = process.argv.include
 const BASE = (process.argv.find(a => a.startsWith('--base=')) || '--base=c1d0e0def').slice(7);
 // (E1 added the last two: it changed the sheet's spec door and the cowl's generator as well. The join and the core are not
 // read through the override: their A/B is two whole trees, ENGUNITS E1 in HANDOVER.md)
-const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_cage_parts.js', '_cage_gen.js', '_cowl_gen.js'];
+const E0_LAYERS = ['_cage_cowl.js', '_cage_eng.js', '_eng_mesh.js', '_cage_parts.js', '_cage_gen.js', '_cowl_gen.js'];
 // --worker: one card through the load chain (stdin {raw|file, ov}), its spec hash and errors on stdout - the A/B's pool
 if (process.argv.includes('--worker')) {
   const job = JSON.parse(fs.readFileSync(0, 'utf8'));
