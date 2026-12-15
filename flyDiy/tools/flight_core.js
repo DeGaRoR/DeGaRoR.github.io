@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: 54d7af14d54f6da2
+// body-sha256: dd0a574975bbdf31
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -32465,7 +32465,8 @@ function makePilot(sim, def, world, opts) {
               // (WS-151: YAW_R above - THE TAXIWAY'S ONLY, 10 Dec: in the line-up's turn it halved the DC-3's inside brake and
               // damped the swing threefold, 22-27 m round against 9, and its merge timed out at 120 s)
               const yr = piv || ap.phase === 'LINEUP' ? 1 : YAW_R;
-              c.brakeD = Math.max(-SERVO_GAINS.brakeCastMax, Math.min(SERVO_GAINS.brakeCastMax,
+              const bcM = piv && piv.bCap != null ? Math.min(SERVO_GAINS.brakeCastMax, piv.bCap) : SERVO_GAINS.brakeCastMax;   // (MOMENTUM: the pivot's cap)
+              c.brakeD = Math.max(-bcM, Math.min(bcM,
                 SERVO_GAINS.brakeCastK / yr * (SEL.dr - SERVO_GAINS.brakeCastD * yr ** 1.6 * SV.eR) / 0.85 - lineI));
               // LINE-TRIM (10 Dec, the DC-3 at HOME, 8 kt across): A FULL SWIVEL HOLDS ITS LINE AGAINST THE WIND ON A BRAKE THAT STAYS ON. It
               // weathercocks, its tail wheel holds nothing: 0.10-0.13 of toe brake just to run straight, which the proportional law
@@ -33265,15 +33266,36 @@ function makePilot(sim, def, world, opts) {
       // (G3480: an airframe whose wheels steer past 13 m - the 8.5 t DC-3 turned 36 deg in 30 s on 0.75 - to full power)
       // PIVOT-STUCK (10 Dec, the Stearman's left turns at HOME and Plateau: 60 s on 0.75 and the inside brake, 0.0 m): a taildragger that
       // has stood 2 s at its power limit without turning gets the rest of the power (and the stick forward, below)
-      const thrMx = A.pivotThrMax ?? (trike ? 0.60 : RgMin > (A.taxiBsRg ?? 13) || (piv.stuckT || 0) > 2 ? 1.0 : 0.75);
+      // MOMENTUM (THE USER, 14 Dec, the 1660 log: "it has the brake left at full and nothing is moving. At least it should let the
+      // movement start without brake, get momentum, then brake"): THE INSIDE WHEEL IS NEVER LOCKED FROM A STANDSTILL. Master's pivot
+      // put the inside brake at 1.0 from the first step: the Cub stood 45-50 s at the top of Fishing Village (w3) and at the far end of
+      // Old Community (w6, facing its ~4 % rise) on 0.75 of power, linked at its 0.5 rad - taxi-4's full power and stick forward freed
+      // w3 at 6 s, never w6. piv.mom: 0 the start, the inside brake partial (0.7); 1 RELEASED - stood pivMomS (1.0 s) under power without
+      // turning or moving: the brake off, the power to its top, it rolls on the rudder; 2 ROLLING - past pivMomVg (0.4 m/s, a walking
+      // pace) the inside brake back, partial (0.85); stuck again there -> 1. Past pivotVg both brakes still stop it (PIVOT-LOAD).
+      // The momentum is a WALKING PACE, not more: past pivMomVg + 0.3 the power walks down whatever the turn rate (the PC-6 at its
+      // MTOW on half a brake rolled on, the power walking up for a turn that would not come, to 1.2 m/s, and the stick's ease broke
+      // its tail wheel out there under the brake: 1.07-1.31 of the fitting's raw yield, GATE TDLINE F). piv.bCap: the castoring
+      // wheel's brake law (TAXI, below) is held to it too - it put 0.8 back on the Cub's stand at w6 for 4.5 s (GATE TDLINE G)
+      const stuckNow = !near && slow && r < 0.03 && Vg < 0.2 && piv.thr > 0.3;   // (the power on as G counts it: from 0.5 the w6 stand was 2.5 s)
+      piv.momT = stuckNow ? (piv.momT || 0) + dt : 0;
+      if (!piv.mom) piv.mom = 0;
+      if (piv.mom !== 1 && piv.momT > (A.pivMomS ?? 1.0)) { piv.mom = 1; piv.momT = 0; }
+      else if (piv.mom !== 2 && Vg >= (A.pivMomVg ?? 0.4)) piv.mom = 2;
+      const bIn = piv.mom === 1 ? 0 : piv.mom === 2 && Vg >= 0.2 ? (A.pivBrkRoll ?? 0.85) : (A.pivBrk0 ?? 0.7);   // (stopped again: the standstill's)
+      piv.bCap = slow ? bIn : null;
+      const walkV = (A.pivMomVg ?? 0.4) + 0.3;
+      const thrMx = A.pivotThrMax ?? (trike ? (piv.mom === 1 ? 0.75 : 0.60) : RgMin > (A.taxiBsRg ?? 13) || (piv.stuckT || 0) > 2 || piv.mom === 1 ? 1.0 : 0.75);
       if (!trike && !near && slow && r < 0.03 && Vg < 0.3 && piv.thr >= 0.74) piv.stuckT = (piv.stuckT || 0) + dt;
-      if (slow) piv.thr = clamp(piv.thr + (r < rT ? 0.15 : -0.30) * dt, 0.15, thrMx);
+      if (slow) piv.thr = clamp(piv.thr + (r < rT && Vg < walkV ? 0.15 : -0.30) * dt, 0.15, thrMx);
       const noseDown = thRest != null && th < thRest - 0.10;      // the tail coming up: no power
       // G1949: ON THE HEADING (within the 9 deg the end asks) the power stays off and the brakes stop it - a burst
       // there kept the Cub creeping at 1.2 m/s, never 'done', 6 m along a teardrop's diagonal (ISLAND-TOUR, Jumbo Mine)
       if (Math.abs(err) < (fin && r < 0.08 && Vg < 0.5 ? eDone : 0.15)) { engage('TAXI', 'DE', 'SET', { dr: 0, de: trike ? (A.taxiDe ?? 0.30) : 0, thr: 0 }); c.brakeD = 0; c.brake = 0.6; c.da = groundAil(0, 0.25); return false; }
       // near the heading the power comes off while the nose still swings, and back on (60 %) if it has stopped short
-      const thr = (!slow || noseDown || (near && r > rT)) ? 0 : piv.thr;
+      // (MOMENTUM, the 60 % kept: the power the far side walked up - to 1.0 once released or stuck - drove the Beaver's last 7 deg at
+      //  w15 straight on at full power under k's quarter brake, 25 s of burst and brake about the end's 0.06/0.15 band, GATE TDLINE C)
+      const thr = (!slow || noseDown || (near && r > rT)) ? 0 : near ? Math.min(piv.thr, A.pivNearThr ?? 0.6) : piv.thr;
       // the last 25 deg proportional (bang-bang there hunted +-4 deg about the heading for 60 s)
       const k = near ? clamp(Math.abs(err) / 0.45, 0.25, 1) : 1;
       // the SIGN: e > 0 (the target at a larger atan2(z, x) angle) is turned by NEGATIVE rudder - groundSteer's
@@ -33289,14 +33311,14 @@ function makePilot(sim, def, world, opts) {
       //  under the inside brake at 1.0, the fork swung 33 -> 74 deg in 0.1 s and the tail fitting took 0.93 of its raw yield - 16
       //  members at 4.1 s; master's own breakout, 0.3 s later and gentle, 0.58. After 1 s of linked rolling: 0.58, and the Beaver's
       //  10 s circles still eased - GATE TDLINE B and F)
-      const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 1.0);
+      const ease = !near && !noseDown && (piv.linkT || 0) > (A.pivLinkS ?? 1.0) && Vg < walkV;   // (MOMENTUM: never at speed under the brake)
       engage('TAXI', 'DE', 'SET', { dr: -sg * k, de: trike ? (A.taxiDe ?? 0.30) : ease ? (A.pivDeFwd ?? -0.6) : 0, thr });
       // (PIVOT-LOAD, 14 Dec: rolling away past pivotVg is stopped on both brakes, linked or not - master's law. Taxi-4 kept the inside
       //  brake on alone while the wheel was linked (the Beaver's 11.8 m circle at Fishing Village, 5.9 on it): the PC-6 at its MTOW
       //  then drove its line-up 180 at w13 as an 11 s linked circle at 1.2 m/s, the inside brake full, the power 0 <-> 1.0, the fork
       //  on its 31 deg pawl, and its tail fitting took 0.73-0.77 of its raw yield (a certified part may sit lower: Deform), lifting
       //  off at 150 s; with both brakes, 0.58 and 102 s. The Beaver's turns hold without it now that the ease waits 1 s - GATE TDLINE B)
-      c.brakeD = slow ? -sg * k : 0;
+      c.brakeD = slow ? -sg * k * bIn : 0;   // (MOMENTUM: never the lock - bIn above)
       c.brake = slow ? (near && r > 0.15 ? 0.3 : 0) : 0.6;
       c.da = groundAil(0, 0.25);
       return false;
@@ -34275,9 +34297,12 @@ function makePilot(sim, def, world, opts) {
             // GTRAM: LEFT DOWNHILL, THE SLOPE STILL TO COME PULLS TOO - off an altiport's flat top the measured
             // acceleration is the top's; the grade of the run that is left (less the grade already under the
             // wheels, which accF has) adds g x grade (the C172 was condemned at 12 m/s on the flat with the 10 %
-            // ahead of it). Every other strip: 0
+            // ahead of it). ROLL-GRADE (THE USER, 14 Dec, the 1660 log, mark 8-9: "rejected for no good reason, not even attempting take
+            // off ... the pilot should be a little daring"): EVERY STRIP ON THE WHEELS, not the altiports alone. The Cub started up the
+            // ~8 % rise at Old Community's (w6) east end, read 0.52 m/s^2 there at 7 s and was condemned on it, '294 m more, 247 left',
+            // with the flat strip still ahead. Only the slope still to come differs from the measured one; the water: 0
             let accX = 0;
-            if (ap.route.from.altiport && ap.takeoffDir && world && typeof world.terrainH === 'function') {
+            if (!sim.hydro && ap.takeoffDir && world && typeof world.terrainH === 'function') {
               const T = ap.takeoffDir, ex = cg[0] + T[0] * left, ez = cg[2] + T[1] * left;
               const gAhead = (groundH(cg[0], cg[2]) - groundH(ex, ez)) / Math.max(20, left);
               accX = 9.81 * Math.max(0, gAhead + gGrade);
