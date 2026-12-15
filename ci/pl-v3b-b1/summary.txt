@@ -1,3 +1,3 @@
-PARTIAL 3 (2026-12-15T00:29:00Z): the run is still going; this is its run.log so far (worker-2 pushes one every 30 min; the final push replaces this).
-[run_gates] 19/468 jobs done · running HOUSEWORKER 639 s, DESTTO/0 436 s
+PARTIAL 4 (2026-12-15T00:59:04Z): the run is still going; this is its run.log so far (worker-2 pushes one every 30 min; the final push replaces this).
+[run_gates] 23/468 jobs done · running STOL 346 s, STRIPWORKER 194 s
 GATE lines so far: 0
