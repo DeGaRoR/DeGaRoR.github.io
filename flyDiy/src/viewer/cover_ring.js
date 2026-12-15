@@ -252,7 +252,7 @@ var COVER_RING = (() => {
       : Object.assign({}, D.ring, { grass: D.ring.grass * k('grass'), flowers: D.ring.flowers * k('flowers'), debris: D.ring.debris * k('sticks'),
                                      bushes: k('bushes'), rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0, debrisNew: K && K.debrisNew ? 1 : 0, reach: Math.round(D.ring.reach * r) });
     const field = D.field.off || k('tufts') <= 0 ? { off: true }
-      : Object.assign({}, D.field, { tufts: Math.max(1, Math.round(D.field.tufts * k('tufts'))), reach: Math.round(D.field.reach * r), sparse: Math.max(0.05, Math.min(1, k('sparse'))), wideK: k('sparse') < 1 ? 1 : Math.max(0.1, Math.min(1, k('wide'))) });   // (FIELD-WIDE: the menu's far grass; GRASS-TRIO: fewer tufts, near and far alike - then nothing is thinned again far off)
+      : Object.assign({}, D.field, { tufts: Math.max(1, Math.round(D.field.tufts * k('tufts'))), reach: Math.round(D.field.reach * r), sparse: Math.max(0.05, Math.min(1, k('sparse'))), clumps: k('clumps') >= 5 ? 7 : 3, wideK: k('sparse') < 1 ? 1 : Math.max(0.1, Math.min(1, k('wide'))) });   // (FIELD-WIDE: the menu's far grass; GRASS-TRIO: fewer tufts, near and far alike - then nothing is thinned again far off)
     return { ring, field, rocks: { rocksK: k('rocks'), rockNew: K && K.rockNew ? 1 : 0 } };   // (rockNew: ROCKS-NEW, the rocks' old / new row)
   };
   const FIELD_ON = true;   // the grass field's default (train 43: off; train 44: on - its cost under today's on every view, G2567)
