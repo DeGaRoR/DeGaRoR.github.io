@@ -476,7 +476,7 @@
     TW.sim = sim; TW.active = true; TW.why = null; TW.t = 0;
     // (?towhands=1: the gate's hands fly the glider - a rig's, a player without a stick's; the player flies otherwise)
     // (ctx.hands: the autopilot flies the launch - app.js's LAUNCH; ?towhands=1 the rig's)
-    TW.hands = ctx.hands || /[?&]towhands=1/.test(location.search || '') ? makeTowHands(sim, { ground: world_.terrainH(cg[0], cg[2]), maxPitch: plan.maxPitch, pull: plan.pull }) : null;
+    TW.hands = ctx.hands || /[?&]towhands=1/.test(location.search || '') ? makeTowHands(sim, { ground: world_.terrainH(cg[0], cg[2]), maxPitch: plan.maxPitch, pull: plan.pull, def: ctx.def }) : null;
     TW.runner = typeof makeWingRunner === 'function' ? makeWingRunner(sim) : null;
     poseRig();
     return to;

@@ -55,7 +55,8 @@ const dl = Math.hypot(P1.x - P0.x, P1.z - P0.z), dx = (P1.x - P0.x) / dl, dz = (
 const TAKEUP_V = 10;   // (m/s: the take-up and the run TAKEUP judges - the line taut, the wing runner's sprint, the roll on the wheel)
 function launch(o) {
   o = Object.assign({ L0: 400, T: 150 }, o || {});
-  const def = o.key ? joinedDef(o.key) : DEF0;
+  const def0 = o.key ? joinedDef(o.key) : DEF0;
+  const def = o.damage ? Object.assign({}, def0, { params: Object.assign({}, def0.params, { damage: true }) }) : def0;   // (o.damage: the game's damage layer, on)
   const plan = TW.towPlan(def, C.machineSheet(def).Vs); if (o.Vtow) plan.v = o.Vtow; else o.Vtow = plan.v;   // (the page's: drive_mode.js towStart)
   const sim = C.makeSim(def, W); sim.reset(0);
   let hdg = Math.atan2(dz, dx);
@@ -70,7 +71,7 @@ function launch(o) {
   const D = Dr.makeDriver(car, G, { vCruise: o.Vtow }); const a0 = D.setDest('rwy:HOME:1');
   const tow = o.noLine ? null : TW.makeTowLine(sim, car, { L0: o.L0, weak: o.weak, hook, groundAt: (x, z) => W.terrainH(x, z) });
   const drv = tow ? TW.makeTowDriver(D, tow, plan, sim) : null;
-  const hands = TW.makeTowHands(sim, { ground: W.terrainH(hp[0], hp[1]), maxPitch: plan.maxPitch, pull: plan.pull });
+  const hands = TW.makeTowHands(sim, { ground: W.terrainH(hp[0], hp[1]), maxPitch: plan.maxPitch, pull: plan.pull, def });
   const ap = o.pilot ? C.makePilot(sim, def, W) : null; if (ap) ap.setRoute(aH, aH);
   let handed = null;
   const R = { nose: -xA[0] * dx - xA[2] * dz, mass: sim.totalM, hook: hook.length, a0, lift: null, rel: null, relT: null, relH: null, relV: null, maxH: 0, bad: false, soft: 0,
@@ -101,9 +102,10 @@ function launch(o) {
     if (R.lift === null && !sim.wheelsOnGround()) R.lift = { t, V: Vg, x: Math.hypot(cg[0] - P0.x, cg[2] - P0.z) };
     if (tow && o.releaseAt && tow.on && agl >= o.releaseAt) tow.release();
     if (tow && !tow.on && R.rel === null) { R.rel = tow.released; R.relT = t; R.relH = agl; R.relV = Vg; R.carU = car.out.u; R.extAfter = car.extF; }
-    if (R.rel !== null) { const zR = sim.axes()[2]; R.after.push([t - R.relT, Vg, Math.abs(Math.asin(Math.max(-1, Math.min(1, zR[1]))) * 57.3), agl]); if (t - R.relT >= (o.after || 15)) break; }
+    if (R.rel !== null) { const zR = sim.axes()[2]; R.after.push([t - R.relT, Vg, Math.abs(Math.asin(Math.max(-1, Math.min(1, zR[1]))) * 57.3), agl, -Math.asin(Math.max(-1, Math.min(1, sim.axes()[0][1]))) * 57.3]); if (t - R.relT >= (o.after || 15) || (ap && ap.phase === 'STOPPED')) break; }
     if (fr % 15 === 0) for (const c of car.footprint()) { const sf = W.surface(c[0], c[1]); if (sf !== 5 && sf !== 6) R.soft++; }
   }
+  R.dmg = o.damage && sim.damage ? sim.damage() : null; R.broken = R.dmg ? (R.dmg.broken || []).length : 0; R.strike = !!(R.dmg && R.dmg.propStrike);
   if (ap) { R.ap = ap; R.phases = (ap.report.phases || []).map(q => q.phase); }
   return R;
 }
@@ -180,7 +182,7 @@ if (SH.take()) {
   for (let i = 0; i < 60; i++) sim.step(1 / 60);
   for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
   const ap = C.makePilot(sim, def, W); ap.setRoute(alt, aH);
-  const hands = TW.makeTowHands(sim, { ground: alt.elev });
+  const hands = TW.makeTowHands(sim, { ground: alt.elev, def });
   let lift = null, handed = null, bad = false, still = 0, stuck = null;   // stuck: on its wheels, under 0.3 m/s for 5 s before the pilot has it - the row ends there with its verdict (12 Dec: a glider stopped by Skyline's bank ran out the 900 s and the gate's 30 minutes)
   for (let fr = 0; fr < 60 * 900; fr++) {
     const t = fr / 60, cg = sim.cgPos(), agl = cg[1] - W.terrainH(cg[0], cg[2]), V = Math.hypot(...sim.cgVel());
@@ -215,6 +217,21 @@ if (SH.take()) {   // heavy job 5 (light: the sources read)
   const miss = Object.keys(hooks).filter(k => !hooks[k]);
   row('PAGE', lazy.includes('src/vehicle/tow.js') && !B.MANIFEST.core.some(n => /tow|vehicle/.test(n)) && !miss.length,
     'tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: ' + (Object.keys(hooks).length - miss.length) + ' of ' + Object.keys(hooks).length + ' (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)' + (miss.length ? ' MISSING: ' + miss.join(', ') : ''));
+}
+// ---- LS4 (heavy job 6 -> shard 2; WS-329, 15 Dec): THE LS4 CARD TOWED THE GAME'S WAY - the user's own flight (the autopilot
+//      on: app.js launchArm / launchHandOver - the hands up the line and 2 s past the release, then the pilot), through the load
+//      door, the damage layer on. It dived from the top into the ground: the hands held the tail stalled (tow.js makeTailGuard).
+//      Judged: released at the top, over 150 m; the nose never 25 deg under the horizon after it; the glider's circuit, landed on
+//      the runway, stopped, the sink under 1.5 m/s; nothing broken from the start to the stop ----
+if (SH.take()) {
+  const R = launch({ key: 'ls4', damage: true, pilot: true, after: 420, T: 640 }), ap = R.ap, Gd = ap.report.glider, Ld = ap.report.landing;
+  const st = Gd ? Gd.stages.map(q => q.stage) : [], low = R.after.length ? Math.min(...R.after.filter(a => a[0] < 20).map(a => a[4])) : NaN;
+  const ok = !R.bad && R.lift && /top of the launch/.test(R.rel || '') && R.relH > 150 && R.tow.Tmax < R.tow.weak && R.handed && low > -25 && st.includes('final') && R.phases.includes('STOPPED') &&
+    Ld && Ld.onStrip && Math.abs(Ld.offCentre) < 20 && Ld.stopLeft > 0 && Ld.sink < 1.5 && ap.report.outcome === 'completed' && R.broken === 0 && !R.strike;
+  row('LS4', ok, 'the LS4 card, the autopilot on (' + f(R.mass, 0) + ' kg, the car at ' + f(R.Vtow) + ' m/s): lift-off ' + (R.lift ? f(R.lift.t) + ' s' : 'NONE') + ', the line ' + f(R.tow.Tmax / 1000, 2) + ' kN at most, released at ' +
+    (R.relH != null ? f(R.relH, 0) + ' m, ' + f(R.relT, 0) + ' s (' + R.rel + ')' : 'NEVER') + '; the nose ' + f(low, 0) + ' deg at its lowest in the 20 s after; ' + (R.phases || []).join(' -> ') + '; ' +
+    (Ld ? 'landed ' + (Ld.onStrip ? 'on the runway' : 'OFF it') + ', ' + f(Ld.tdIn, 0) + ' m in, ' + f(Math.abs(Ld.offCentre), 1) + ' m off the centreline, sink ' + f(Ld.sink, 2) + ' m/s, ' + f(Ld.stopLeft, 0) + ' m left' : 'NO LANDING') +
+    '; ' + R.broken + ' members broken' + (R.strike ? ', a PROP STRIKE' : '') + ' (' + ap.report.outcome + ')');
 }
 console.log('GATE TOW: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

@@ -25452,7 +25452,7 @@
         placeAtLineup(sim, alt, { x: x0, z: z0, hdg: alt.hdg + Math.PI }, world, def.refs);
         if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'off' });
         setManual(true, 'push');
-        START.push = { t: 0, fx: -ux, fz: -uz, hands: makeTowHands(sim, { ground: alt.elev }), lift: false, x0, z0 };
+        START.push = { t: 0, fx: -ux, fz: -uz, hands: makeTowHands(sim, { ground: alt.elev, def }), lift: false, x0, z0 };
         console.info('flyDiy push: at the head of Skyline Altiport, pushed');
       }).catch(e => { START.pushBusy = false; START.mode = null; console.warn('flyDiy: the push could not start -', e && e.message); });
       return;
