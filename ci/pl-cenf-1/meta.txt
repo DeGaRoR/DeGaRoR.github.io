@@ -4,3 +4,4 @@ CMD (each side, as sent): cd flyDiy && node tools/build.js && node tools/run_gat
 all 7 gate ids present on both refs; cap 7200 s per side (a cut = NO VERDICT (cut)); built files rebuilt, never committed
 side b: e2ac46eea (CENSUS-FIELD (A0 15 Dec: the grass field's tufts, tree-library models,), start 2026-12-15T16:48:17Z
 side m: c1d0e0def (HANDOVER: hotfix 180 (bump-ladder-1 + shedscreen-1)), start 2026-12-15T16:54:16Z
+end: 2026-12-15T16:59:57Z

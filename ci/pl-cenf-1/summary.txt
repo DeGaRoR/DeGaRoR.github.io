@@ -18,3 +18,5 @@ SIDE m = c1d0e0def (c1d0e0def9b15d6478be9ded99686492009dfd5b): 338 s, ===== EXIT
   (side m) GATE BUILT: PASS
   FAIL rows by name:
 
+FAIL rows, side b vs side m (by name, word for word):
+  same 0 / side b only 0 / side m only 0
