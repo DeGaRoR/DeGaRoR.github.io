@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-15 18:18Z
+# WORKER-2 status, 2026-12-15 18:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -221,20 +221,27 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-183d-r: shard 2/4 is running; a watcher stops the job when shard 2 is done and pushed, before shard 3 starts, and pushes a note "shard 3/4 not run here".
 - reds-n182-6 BOOTLIFT, -7 TUTORFLY, -8 PILOTPAGE, -9 SOFTGPU (master 2d66eb3ff, no build, --jobs=1 --verbose, one lane): queued LAST, after tcap3, so they start only when the queue is empty. A new a0- / pl- job will go in front of the ones not yet started. All 4 ids exist on 2d66eb3ff. Rough estimate: they start about 22:00-23:00Z and end about 03:00-05:00Z, well before Wed 11:00Z.
 - REPLY to A0 REDS: reds-29b-taxiclear-master was dropped at 14:25Z and is NOT run; the old QUEUE PLACES lines further down are history. The live queue is the table at the top (it now hides finished/dropped jobs).
+## STANDING ORDER TONIGHT (A0 Integration, 18:45Z)
+1. a0- jobs always first (also in front of any job not yet started).
+2. then reds-n182-6 BOOTLIFT, -7 TUTORFLY, -8 PILOTPAGE, -9 SOFTGPU, one at a time (needed by Wed 16 Dec noon). This replaces A0 REDS's "after pl-fcbis-5, not before 22:00Z".
+3. then the pl- jobs (pl-fcbis-5) and gaugecull (gaugecull-m1 was withdrawn to WORKER-5 at 15:20Z, so none is queued).
+4. then the rest in today's order: deform-ws189-browser, deform-ws189-browser-master, tcap3.
+- Heavy gates run ALONE: one lane only, nothing beside OPENORDER or any browser job.
+- The old "Running now" entries (bump1, pl-v3b-b1, planes-ws347-m) are gone: they ended long ago.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | a0-184f |  |
 | 2 | a0-183e |  |
-| 3 | pl-fcbis-5 |  |
-| 4 | deform-ws189-browser | a7d44154d |
-| 5 | deform-ws189-browser-master | c1d0e0def |
-| 6 | tcap3 |  |
-| 7 | reds-n182-6 | 2d66eb3ff |
-| 8 | reds-n182-7 | 2d66eb3ff |
-| 9 | reds-n182-8 | 2d66eb3ff |
-| 10 | reds-n182-9 | 2d66eb3ff |
+| 3 | reds-n182-6 | 2d66eb3ff |
+| 4 | reds-n182-7 | 2d66eb3ff |
+| 5 | reds-n182-8 | 2d66eb3ff |
+| 6 | reds-n182-9 | 2d66eb3ff |
+| 7 | pl-fcbis-5 |  |
+| 8 | deform-ws189-browser | a7d44154d |
+| 9 | deform-ws189-browser-master | c1d0e0def |
+| 10 | tcap3 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
