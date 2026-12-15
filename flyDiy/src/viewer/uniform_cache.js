@@ -45,10 +45,13 @@
   function start(renderer, canvas) {
     const q = typeof location !== 'undefined' && location.search ? location.search : '';
     if (!/[?&]unicache=1(?:&|$)/.test(q)) return false;
-    S.on = true; install(renderer);
+    if (!install(renderer)) return S.on; S.on = true;   // (once a renderer, whichever of app.js and this file comes last)
     if (canvas && canvas.addEventListener) canvas.addEventListener('webglcontextrestored', () => install(renderer));   // (after three's own handler: its list is new)
     return true;
   }
   const API = { start, install, differs, wrap, stats: S, set(b) { S.on = !!b; } };
   W.UNI_CACHE = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  // THE BUILT PAGE runs the world's files after app.js has made its renderer (dev.html runs them before): started here then. The programs
+  // made meanwhile are heard too (three asks a program for its uniforms at every use). 15 Dec: the first browser run measured nothing for this
+  if (W.FLYDIY_RENDERER) start(W.FLYDIY_RENDERER, W.FLYDIY_RENDERER.domElement);
 })();

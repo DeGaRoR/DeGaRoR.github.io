@@ -17,7 +17,10 @@ const flat = v => { if (typeof v[0] === 'number') return Float32Array.from(v); c
   const glWrap = gl => new Proxy(gl, { get(t, k) { const f = t[k]; if (typeof f !== 'function' || !/^uniform(Matrix)?\d?f?v?|^uniform/.test(String(k))) return f;
     return function (loc, a, b) { if (loc) { sends++; const v = /^uniformMatrix/.test(k) ? b : a; if (v && typeof v === 'object') { let h = held.get(loc); if (!h || h.length < v.length) { const n = new Float32Array(v.length).fill(NaN); if (h) n.set(h); held.set(loc, h = n); } h.set(v); } } return f.apply(t, arguments); }; } });
   const open = async query => openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, BUILD), 'utf8') }, query, glWrap, hooks: { afterScript(n, P) { if (n === 'src/viewer/gfx_settings.js') P.win.GFX.set('preset', 'retro');
-    if (n === 'src/viewer/uniform_cache.js' && SELF) { const A = P.win.UNI_CACHE; P.win.__deaf = true; } } } });
+    // THE BUILT PAGE'S ORDER: the world's files run AFTER app.js has made its renderer (dev.html runs them before; the first browser run of
+    // 15 Dec hooked nothing and read as 'no gain') - so the file is taken away before app.js and run again after it
+    if (n === 'src/viewer/app.js') { const w = P.win; new Function('window', 'location', fs.readFileSync(path.join(ROOT, 'src/viewer/uniform_cache.js'), 'utf8'))(w, w.location); } },
+    beforeScript(n, P) { if (n === 'src/viewer/app.js') P.win.UNI_CACHE = undefined; } } });
   const P = await open('unicache=1'), W = P.win, U = W.UNI_CACHE;
   // the oracle round every cached set: set on the instance after the module wrapped it
   const st = { n: 0, wrong: [], deaf: 0 }, R = W.FLYDIY_RENDERER; const hook = () => { for (const p of R.info.programs) { if (p.__oracle || !p.uniHeard || Object.prototype.hasOwnProperty.call(p, '__skip')) continue; const u = p.__u || null; if (!u) continue; } };
@@ -28,7 +31,7 @@ const flat = v => { if (typeof v[0] === 'number') return Float32Array.from(v); c
   await P.until(() => { const T = W.FLYDIY_TRIPS, t = T && T[T.length - 1]; return !!(t && t.kind === 'rollout' && t.done && W.BOOT.state === 'gone'); }, 900000);
   await P.frames(200);
   const count = async () => { sends = 0; const k0 = U.stats.kept; await P.frames(20); return [Math.round(sends / 20), Math.round((U.stats.kept - k0) / 20)]; };
-  row('1', U && U.stats.on && U.stats.arrays > 100, 'the switch on: ' + (U && U.stats.arrays) + ' arrays in ' + (U && U.stats.seen) + ' programs');
+  row('1', U && U.stats.on && U.stats.arrays > 100, 'the switch on, the file run after the renderer is made: ' + (U && U.stats.arrays) + ' arrays in ' + (U && U.stats.seen) + ' programs');
   const on = await count(); U.set(false); const off = await count(); U.set(true); await P.frames(30); const on2 = await count();
   row('2', off[0] - on[0] > 500 && Math.abs(on2[0] - on[0]) < 0.05 * off[0], 'uniform calls a frame: ' + off[0] + ' off, ' + on[0] + ' and ' + on2[0] + ' on (' + on[1] + ' kept back)');
   const FP = W.FLIGHT_PROBE, w = FP.world(); await FP.place({ at: [600, w.terrainH(600, -300) + 60, -300] }); await P.frames(120);
@@ -38,6 +41,7 @@ const flat = v => { if (typeof v[0] === 'number') return Float32Array.from(v); c
   row('3', st.n > 5000 && !st.wrong.length, st.n + ' sets of cached arrays, each program holding what three would have sent' + (st.wrong.length ? ': WRONG ' + JSON.stringify(by).slice(0, 300) : '') + ' (the taxi, a move, two hours' + (broke ? ', a break' : '') + ')');
   { const d = U.differs, c = new Float32Array(8).fill(NaN), q = [{ x: 1, y: 2, z: 3, w: 4 }, { x: 5, y: 6, z: 7, w: 8 }]; const t = [d(c, q, 4), d(c, q, 4)]; q[1].w = 9; t.push(d(c, q, 4), d(c, q, 4)); t.push(d(c, [q[0]], 4), d(c, Float32Array.from([1, 2, 3, 4, 5, 6, 7, 9]), 4), d(c, Float32Array.from([1, 2, 3, 4, 5, 6, 7, 0.1]), 4), d(c, Float32Array.from([1, 2, 3, 4, 5, 6, 7, 0.1]), 4));
     row('4', t.join() === 'true,false,true,false,false,false,true,false', 'the differ: first, same, one float changed, same, a shorter array, numbers for vectors, 0.1 through a float: ' + t.join(' ')); }
-  row('5', !(P.errors || []).length, 'page errors: ' + ((P.errors || []).length || 'none'));
+  const E = (P.errors || []).map(e => String((e && e.message) || e)), other = E.filter(e => !/^impostor bake: .* sheet EMPTY/.test(e));   // (node's GL reads no pixels back: every impostor sheet is empty there, on any build)
+  row('5', !other.length, 'page errors: ' + (other.length ? other.length + ' - ' + other.slice(0, 3).join(' ; ').slice(0, 300) : 'none') + ' (and ' + (E.length - other.length) + ' empty impostor sheets, the node page\'s own)');
   console.log('GATE UNICACHE: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS')); process.exit(SELF ? (bad ? 0 : 1) : bad ? 1 : 0);
 })().catch(e => { console.log('GATE UNICACHE: FAIL ' + (e && e.stack)); process.exit(1); });
