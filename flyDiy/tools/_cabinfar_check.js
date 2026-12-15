@@ -7,7 +7,7 @@
 // their records are compared. Every draw three makes is caught at WebGLRenderer.renderBufferDirect. The script: roll out, the
 // chase settled, 4 frames counted; an impact mark on the glazing while the cabin is simple; the COCKPIT entered and its FIRST
 // frame caught draw by draw; 5 frames on; the chase again; the option to full and back; the damage rule.
-//   C1 IT SAVES: at the chase ON draws at least 60 fewer main draws than OFF; the simple cabin is at most 14 draws; the
+//   C1 IT SAVES: at the chase ON draws at least 60 fewer main draws than OFF; the simple cabin is ONE draw; the
 //      shadow pass is the same count.
 //   C2 NO NEW PROGRAM: after the whole script the renderer holds no program key ON that OFF does not.
 //   C3 THE COCKPIT IS MASTER'S: its first frame draws, draw for draw (owner, material, sizes, in order), what OFF draws; no
@@ -18,6 +18,8 @@
 //   C7 THE SOURCE: cabinFar runs after the eye is placed and before the render; the module makes no material of its own kind.
 //   C8 THE OPTION: the menu's 'full' draws OFF's count, simple again after.
 //   C9 WHAT IT HOLDS: a dash picture, the low seats, and a control mesh for the pedals, throttle and stick or yoke.
+//   C13 THE CONTROLS MOVE in the one mesh: a control turned by its group lands within 2 mm of that group's matrix; one that
+//      has not moved is not written again.
 //   C10 THE DAMAGE RULE, on made-up states of this airframe: a broken or loose gear, wing or tail member, and a bend under
 //      BEND metres at the cabin, keep the simple cabin; a broken member round it, a bend over BEND and a cabin node on a loose
 //      piece bring the full one; it holds when the bend eases under the threshold, and lets go on a clean state only.
@@ -93,6 +95,13 @@ async function damage(P, W, FP, m, rec, farShown) {
   rec.rule = { zone: Z.beams.size, x: [+Z.x0.toFixed(2), +Z.x1.toFixed(2)], fus: def.beams.filter(b => b.sec === 'fuselage').length, secs: [...new Set([...Z.beams].map(i => def.beams[i].sec))],
     keep: { none: one(null), gear: one(st({ br: [gear] })), wing: one(st({ br: [wing] })), tail: one(st({ br: [tail] })), gearBent: one(bent(gear, 0.2)), small: one(bent(zb, CF.BEND * 0.8)), piece: one(st({ br: [tail], nPc: 2, pc: pc(far) })) },
     full: { broken: one(st({ br: [zb] })), bent: one(bent(zb, -CF.BEND * 1.2)), kink: one(st({ bend: new Map([[zb, { dk: CF.BEND * 1.2 }]]) })), piece: one(st({ br: [tail], nPc: 2, pc: pc([...Z.nodes][0]) })) }, held, found: gear >= 0 && wing >= 0 && tail >= 0 };
+  // C13: turn each control's group, let the module pose it, read the mesh back
+  { const g = X.far[0].geometry.attributes.position.array, bad = c => { const e = c.obj.matrix.elements; let w = 0; for (let i = 0, k = c.v0 * 3; i < c.p.length; i += 3, k += 3) { const [x, y, z] = [c.p[i], c.p[i + 1], c.p[i + 2]];
+      w = Math.max(w, Math.hypot(g[k] - (e[0] * x + e[4] * y + e[8] * z + e[12]), g[k + 1] - (e[1] * x + e[5] * y + e[9] * z + e[13]), g[k + 2] - (e[2] * x + e[6] * y + e[10] * z + e[14]))); } return w; };
+    const before = X.moving.map(bad), T3 = W.THREE, n0 = X.poses; let moved = 0;
+    for (const c of X.moving) { c.obj.matrix.multiply(new T3.Matrix4().makeRotationX(0.2)); c.obj.matrixAutoUpdate = false; moved = Math.max(moved, bad(c)); }
+    fr.apply(CF, args); const after = X.moving.map(bad), n1 = X.poses; fr.apply(CF, args); const n2 = X.poses; await P.frames(2);
+    rec.pose = { n: X.moving.length, before: +Math.max(...before).toFixed(5), moved: +moved.toFixed(3), after: +Math.max(...after).toFixed(5), wrote: n1 - n0, again: n2 - n1 }; }
   const DS = () => (W.FLYDIY_DMG_STATE ? W.FLYDIY_DMG_STATE() : null), low = () => { let y = Infinity; for (let i = 1; i < sim.p.length; i += 3) y = Math.min(y, sim.p[i]); return y; };
   const watch = async (T, end) => { const t0 = sim.t, r = { frames: 0, changes: 0, start: farShown() > 0, br: 0, hurt: null }; let was = r.start;
     while (sim.t - t0 < T && r.frames < T * 60 + 900) { await P.frames(1); r.frames++; const now = farShown() > 0; if (now !== was) { r.changes++; was = now; } const D = DS(); if (D) { r.br = Math.max(r.br, D.br.length); r.sS = D.sS; } if (end && end()) break; }
@@ -126,7 +135,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     const a = JSON.parse(fs.readFileSync(A, 'utf8')), o = JSON.parse(fs.readFileSync(B, 'utf8'));
     const I = a.info || {};
     console.log('-- ' + tag + ': chase main ON ' + a.chase.main + ' / OFF ' + o.chase.main + ', shadow ' + a.chase.shadow + ' / ' + o.chase.shadow + '; ' + JSON.stringify(I));
-    check('C1 ' + tag, o.chase.main - a.chase.main >= 60 && a.farChase > 0 && a.farChase <= 14 && o.farChase === 0 && a.chase.shadow === o.chase.shadow, 'the chase saves 60 draws or more, the simple cabin is 14 or fewer, the shadow pass unchanged', 'OFF - ON ' + (o.chase.main - a.chase.main) + ', simple cabin ' + a.farChase + ' draws, shadow ' + a.chase.shadow + ' / ' + o.chase.shadow);
+    check('C1 ' + tag, o.chase.main - a.chase.main >= 60 && a.farChase === 1 && o.farChase === 0 && a.chase.shadow === o.chase.shadow, 'the chase saves 60 draws or more, the simple cabin is one draw, the shadow pass unchanged', 'OFF - ON ' + (o.chase.main - a.chase.main) + ', simple cabin ' + a.farChase + ' draws, shadow ' + a.chase.shadow + ' / ' + o.chase.shadow);
     const offP = new Set(o.programs), extra = a.programs.filter(k => !offP.has(k));
     check('C2 ' + tag, a.programs.length > 0 && extra.length === 0, 'no program ON that OFF does not hold', a.programs.length + ' / ' + o.programs.length + (extra.length ? ', extra: ' + extra.map(k => k.slice(0, 90)).join(' || ') : ''));
     const same = a.cockpit1.keys.length === o.cockpit1.keys.length && a.cockpit1.keys.every((k, i) => k === o.cockpit1.keys[i]);
@@ -137,9 +146,11 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C5 ' + tag, placed(a) && placed(o) && a.mark.at === o.mark.at && a.crack === o.crack, 'the glass mark put on while simple: the crack block the same ON and OFF', 'ON point ' + (a.mark && a.mark.at) + ' ' + String(a.crack).slice(0, 110) + ' | OFF point ' + (o.mark && o.mark.at) + ' ' + (o.crack === a.crack ? 'the same block' : String(o.crack).slice(0, 400)));
     check('C6 ' + tag, o.back1.main - a.back1.main === o.chase.main - a.chase.main, 'the first chase frame after the cockpit is simple again', 'OFF - ON ' + (o.back1.main - a.back1.main) + ' (was ' + (o.chase.main - a.chase.main) + ')');
     check('C8 ' + tag, !!a.optFull && a.optFull.main - a.optBack.main === o.chase.main - a.chase.main && a.optFull.main === o.chase.main, 'the option full draws the full cabin, simple again after', a.optFull ? 'full ' + a.optFull.main + ' / ' + o.chase.main + ', simple ' + a.optBack.main : '-');
-    check('C9 ' + tag, !!I.dash && I.seatTris > 0 && a.farChase >= 4, 'a dash picture, the low seats, the moving controls', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, ' + a.farChase + ' draws, made in ' + I.ms + ' ms');
+    check('C9 ' + tag, !!I.dash && I.seatTris > 0 && /pedal/.test(I.controls) && /throttle/.test(I.controls) && /stick|yoke|wheel/i.test(I.controls), 'a dash picture, the low seats, the pedals, the throttle and the stick or yoke', 'dash ' + I.dash + ', ' + I.onDash + ' objects on it, seats ' + I.seatTris + ' triangles, controls ' + (I.controls || []).join(' ') + ' (' + I.ctlVerts + ' vertices), made in ' + I.ms + ' ms');
     const Q = a.rule, all = (x, v) => !!x && Object.values(x).every(y => y === v);
     check('C10 ' + tag, !!Q && Q.found && Q.zone > 0 && Q.zone < Q.fus && Q.secs.join() === 'fuselage' && all(Q.keep, false) && all(Q.full, true) && JSON.stringify(Q.held) === '[true,true,false,false]', 'the damage rule: only the fuselage round the cabin, broken or lastingly bent; held until the repair', a.dmgError || JSON.stringify(Q));
+    const V = a.pose;
+    check('C13 ' + tag, !!V && V.n > 0 && V.before <= 0.0021 && V.moved > 0.01 && V.after < 1e-4 && V.wrote === V.n && V.again === 0, 'the controls move in the one mesh, and are written only when they moved', a.dmgError || JSON.stringify(V));
     check('C11 ' + tag, !!a.firm && a.firm.start && a.firm.br === 0 && a.firm.changes === 0 && a.firm.end, 'a firm landing breaks nothing and keeps the simple cabin on every frame', a.dmgError || JSON.stringify(a.firm));
     check('C12 ' + tag, !!a.crash && a.crash.start && !!a.crash.hurt && a.crash.changes === 1 && !a.crash.end && !!a.again && a.again.simple && a.again.br === 0, 'a crash switches the cabin to full once; the next flight is simple again', a.dmgError || JSON.stringify(a.crash) + ', next flight ' + JSON.stringify(a.again));
     if (a.errors.length || o.errors.length) console.log('   page errors: ON ' + JSON.stringify(a.errors).slice(0, 300) + ' | OFF ' + JSON.stringify(o.errors).slice(0, 300));

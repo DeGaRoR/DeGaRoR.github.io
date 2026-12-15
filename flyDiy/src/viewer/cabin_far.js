@@ -12,8 +12,11 @@
 //                 triangles' uv. No program, no render target, no read-back.
 //   THE SWATCHES  a strip along the bottom of the same texture: one flat cell per cabin colour.
 //   ONE MESH      the dash's large faces (uv on the picture), the low seats (data.seatFar, the seat generator's level 2) and
-//                 the furniture over FURN_R (uv on a swatch). One draw.
-//   THE CONTROLS  the stick, yoke, wheel, pedals and throttles keep moving: one mesh each on their own moving group.
+//                 the furniture over FURN_R (uv on a swatch), welded and indexed.
+//   THE CONTROLS  the stick, yoke, wheel, pedals and throttles are in the same mesh, at its tail, and keep moving: their
+//                 vertices are re-posed from their own group's matrix when one has moved STILL_M at its far end (pose()).
+// So the whole cabin is ONE DRAW with ONE MATERIAL (Perf Lead, 15 Dec: a draw costs 24 us on the render thread, and a
+// material change on top; triangles are cheap).
 // THE MATERIAL is the gauge faces' own (CAGE_PANEL.material('faces')) with this texture for a map: the same program. That
 // shader reads the panel lights' strength in the texture's alpha and the dimmer in emissiveIntensity, so the picture is lit
 // at night as the panel is; a swatch's alpha is 0 (no glow).
@@ -36,6 +39,7 @@
   const PLATE_R = 0.06;                // m: a dash object this large keeps its front faces as geometry
   const FRONT = 0.14, BACK = -0.12;    // m: the dash's slab, before and behind the dials' mean plane
   const BEND = 0.03;                   // m: a lasting bend at the cabin that shows from outside (a member's set over its length, or its kink)
+  const STILL_M = 0.002;               // m: a control that moved less than this at its far end is not re-posed
   const WARM = 4;                      // frames a new model is drawn full first
   const q = /[?&]cabinfar=([01])/.exec((W.location && W.location.search) || '');
   const S = { mode: 'simple', force: q ? (q[1] === '1' ? 'simple' : 'full') : null, last: null };
@@ -224,20 +228,33 @@
     mat.onBeforeCompile = faces.onBeforeCompile; mat.customProgramCacheKey = faces.customProgramCacheKey;
     mat.userData = Object.assign({}, faces.userData);
     mat.name = 'cabinFar';
-    const mk = () => { const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nrm), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uvs), 2));
-      pos.length = nrm.length = uvs.length = 0; g.computeBoundingSphere();
-      const o = new THREE.Mesh(g, mat); o.castShadow = false; o.receiveShadow = true; o.visible = false; o.userData.cabinFar = 1; o.name = 'cabinFar'; return o; };
-    const far = []; let T = 0;
-    if (pos.length) { T += pos.length / 9; const o = mk(); m.grp.add(o); far.push(o); }
-    // ---- the controls that stay models: one mesh each, on the group that moves them
-    const live = [];
+    // welded: equal corners share a vertex (the controls are re-posed a vertex at a time)
+    const P3 = [], N3 = [], U2 = [], IX = [];
+    const weld = () => { const seenV = new Map(), v0 = P3.length / 3;
+      for (let i = 0; i < pos.length / 3; i++) {
+        const k = [pos[i * 3] * 1e4, pos[i * 3 + 1] * 1e4, pos[i * 3 + 2] * 1e4, nrm[i * 3] * 50, nrm[i * 3 + 1] * 50, nrm[i * 3 + 2] * 50, uvs[i * 2] * 8192, uvs[i * 2 + 1] * 8192].map(Math.round).join();
+        let j = seenV.get(k); if (j === undefined) { j = P3.length / 3; seenV.set(k, j); P3.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); N3.push(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]); U2.push(uvs[i * 2], uvs[i * 2 + 1]); }
+        IX.push(j); }
+      pos.length = nrm.length = uvs.length = 0; return [v0, P3.length / 3]; };
+    const far = [], live = [], moving = []; weld();
+    const tail = P3.length / 3;
+    // ---- the controls that stay models, at the mesh's tail: each in its own group's frame until pose() puts it there
     for (const pt of ctl) {
       const cm = (m.ctlMoves || []).find(x => x.c === pt.ctl); if (!cm) continue;
       for (const ch of cm.obj.children) if (ch.isMesh && !(ch.userData && ch.userData.pickPad)) live.push(ch);
       if (!KEEP.test(pt.ctl.name)) continue;
       for (const key in pt.groups) { const rec = MT[key] || {}; if (!(rec.opacity < 1)) flat(pt.groups[key], 0, pt.groups[key].pos.length / 3, uvCell(cellOf(rec.color == null ? 0x808080 : rec.color, rec.inside))); }
-      if (pos.length) { T += pos.length / 9; const o = mk(); cm.obj.add(o); far.push(o); }
+      if (!pos.length) continue;
+      const [v0, v1] = weld(); let r = 0; for (let v = v0; v < v1; v++) r = Math.max(r, Math.hypot(P3[v * 3], P3[v * 3 + 1], P3[v * 3 + 2]));
+      moving.push({ obj: cm.obj, name: pt.ctl.name, v0, v1, r, at: null, p: new Float32Array(P3.slice(v0 * 3, v1 * 3)), n: new Float32Array(N3.slice(v0 * 3, v1 * 3)) });
+    }
+    if (P3.length) {
+      const g = new THREE.BufferGeometry(), dyn = a => { if (moving.length) a.setUsage(THREE.DynamicDrawUsage); return a; };
+      g.setAttribute('position', dyn(new THREE.BufferAttribute(new Float32Array(P3), 3))); g.setAttribute('normal', dyn(new THREE.BufferAttribute(new Float32Array(N3), 3))); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(U2), 2));
+      g.setIndex(new THREE.BufferAttribute(P3.length / 3 > 65535 ? new Uint32Array(IX) : new Uint16Array(IX), 1));
+      poseCtl(g, moving); g.computeBoundingBox(); g.computeBoundingSphere(); g.boundingSphere.radius += 0.3;   // (the controls' travel)
+      for (const k of ['position', 'normal']) g.attributes[k].clearUpdateRanges();   // (the first upload is whole)
+      const o = new THREE.Mesh(g, mat); o.castShadow = false; o.receiveShadow = true; o.visible = false; o.userData.cabinFar = 1; o.name = 'cabinFar'; m.grp.add(o); far.push(o);
     }
     for (const g of m.gauges || []) for (const ch of g.obj.children) if (ch.isMesh && !(ch.userData && ch.userData.pickPad)) live.push(ch);
     const seen = new Set();
@@ -251,8 +268,29 @@
     const tex = new THREE.DataTexture(px, TW, TH, THREE.RGBAFormat);
     tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = 4; tex.name = 'cabin far'; tex.needsUpdate = true;
     mat.map = tex;
-    return { far, live, hid: [], grp: m.grp, hurt: null, hurtKey: '', zone: null, simple: false, warm: 0, mat, faces, tex, px,
-      info: { draws: far.length, tris: T, seatTris: seatT, live: live.length, dash, onDash: onDash.size, furniture: nFurn, gone: nGone, colours: cells.size, ms: W.performance ? +(performance.now() - t0).toFixed(1) : 0 } };
+    return { far, live, hid: [], grp: m.grp, hurt: null, hurtKey: '', zone: null, moving, poses: 0, simple: false, warm: 0, mat, faces, tex, px,
+      info: { draws: far.length, tris: IX.length / 3, verts: P3.length / 3, controls: moving.map(c => c.name.replace('edCtl_', '')), ctlVerts: P3.length / 3 - tail, seatTris: seatT, live: live.length, dash, onDash: onDash.size, furniture: nFurn, gone: nGone, colours: cells.size, ms: W.performance ? +(performance.now() - t0).toFixed(1) : 0 } };
+  }
+
+  // the controls' vertices where their groups stand (app.js poseRigid writes the group's matrix, oblique frame included).
+  // Only a control that moved STILL_M at its far end is written, and only its own span goes to the GPU
+  function poseCtl(g, moving) {
+    const A = g.attributes.position, B = g.attributes.normal; let n = 0;
+    for (const c of moving) {
+      const o = c.obj; if (o.matrixAutoUpdate) o.updateMatrix();
+      const e = o.matrix.elements, q = c.at;
+      if (q) { let d = 0; for (let j = 0; j < 3; j++) d = Math.max(d, Math.hypot(e[j * 4] - q[j * 4], e[j * 4 + 1] - q[j * 4 + 1], e[j * 4 + 2] - q[j * 4 + 2])); if (d * c.r + Math.hypot(e[12] - q[12], e[13] - q[13], e[14] - q[14]) < STILL_M) continue; }
+      c.at = Array.from(e); n++;
+      const P = A.array, N = B.array, p = c.p, u = c.n;
+      for (let i = 0, k = c.v0 * 3; i < p.length; i += 3, k += 3) {
+        const x = p[i], y = p[i + 1], z = p[i + 2], a = u[i], b = u[i + 1], w = u[i + 2];
+        P[k] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[k + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[k + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+        N[k] = e[0] * a + e[4] * b + e[8] * w; N[k + 1] = e[1] * a + e[5] * b + e[9] * w; N[k + 2] = e[2] * a + e[6] * b + e[10] * w;
+      }
+      A.addUpdateRange(c.v0 * 3, p.length); B.addUpdateRange(c.v0 * 3, p.length);
+    }
+    if (n) { A.needsUpdate = true; B.needsUpdate = true; }
+    return n;
   }
 
   function show(F, simple) {
@@ -304,10 +342,11 @@
     if (!inShed && hurt(F, D, def, toDef)) full = true;
     if (F.warm < WARM && !inShed) { F.warm++; full = true; }
     show(F, want && !full && !inShed);
+    if (F.simple && F.moving.length) F.poses += poseCtl(F.far[0].geometry, F.moving);
     if (F.simple && F.mat.emissiveIntensity !== F.faces.emissiveIntensity) F.mat.emissiveIntensity = F.faces.emissiveIntensity;   // pre-ok: the faces' own drive, as cockpit.js set it this frame
   }
   // a model leaving: its texture and buffers with it
   function drop(m) { const F = m && m.cabinFar; if (!F) return; show(F, false); for (const o of F.far) { if (o.parent) o.parent.remove(o); o.geometry.dispose(); } F.tex.dispose(); F.mat.dispose(); m.cabinFar = undefined; }
 
-  W.CABIN_FAR = { S, build, frame, hurt, drop, KEEP, BEND, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple, hurt: m.cabinFar.hurt }, m.cabinFar.info) : null) };
+  W.CABIN_FAR = { S, build, frame, hurt, drop, KEEP, BEND, stats: m => (m && m.cabinFar ? Object.assign({ simple: m.cabinFar.simple, hurt: m.cabinFar.hurt, poses: m.cabinFar.poses }, m.cabinFar.info) : null) };
 })();
