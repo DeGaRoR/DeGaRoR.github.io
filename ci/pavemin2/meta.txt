@@ -1,0 +1,10 @@
+job: pavemin2
+ref: dc9794ac443982215c7d1edec7ca349d88ea6f21
+sha: dc9794ac443982215c7d1edec7ca349d88ea6f21
+start: 2026-12-15T19:25:21Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/pavemin2.sh
+out: claude/ci-results-pavemin2 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
