@@ -1568,6 +1568,7 @@ const GATES = [
   // sizes; the mount is gone and each vessel's hardware is raycast from its
   // centre against every other surface (the fuselage sheet included)
   { id: 'TANKMOUNT', file: '_tank_mount_check.js', tier: 'core' },
+  { id: 'CARDOPEN', file: '_cardopen_check.js', tier: 'core', shards: 2, wall: 1800 },   // (every card opened as a new aeroplane: its own fuel and tank aboard, no propeller in the ground)
   // TANK-BAYS (the user 24 Nov, a Lazair: "the fuel tanks ... stick to the back face of a pod ... Anywhere in the boom,
   // attached to the aft pod, inside an aft cowl or aero pods is fine ... I'd need a clean plastic one"): the four mounted
   // bays (behind the pod, on the boom, in the aft fairing, in the aero nose) placed, judged, drawn and said in the page's
