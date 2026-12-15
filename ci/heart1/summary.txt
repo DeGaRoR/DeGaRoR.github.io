@@ -1,12 +1,213 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-15T13:19:43Z: W=$PWD; mkdir -p ci/heart1; cp /tmp/claude-0/s/347597138356/scratchpad/q/heart_eyes_heart1.json /tmp/heart_eyes.json; echo "step 1: $(git rev-parse --short=9 HEAD), heartk=1 -> h_g100.json"; node /tmp/claude-0/s/347597138356/scratchpad/q/fcpatch.js flyDiy/tools/_framecost_check.js; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_EYES=/tmp/heart_eyes.json FRAMECOST_EYES_BUILD=cessna FRAMECOST_QUERY='heartk=1' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/heart1/h_g100.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh heart1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T13:26:43Z: W=$PWD; mkdir -p ci/heart1; cp /tmp/claude-0/s/347597138356/scratchpad/q/heart_eyes_heart1.json /tmp/heart_eyes.json; echo "step 2: $(git rev-parse --short=9 HEAD), heartk=0.5 -> h_g050.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_EYES=/tmp/heart_eyes.json FRAMECOST_EYES_BUILD=cessna FRAMECOST_QUERY='heartk=0.5' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/heart1/h_g050.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh heart1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T13:34:27Z: W=$PWD; mkdir -p ci/heart1; cp /tmp/claude-0/s/347597138356/scratchpad/q/heart_eyes_heart1.json /tmp/heart_eyes.json; echo "step 3: $(git rev-parse --short=9 HEAD), heartk=0.25 -> h_g025.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_EYES=/tmp/heart_eyes.json FRAMECOST_EYES_BUILD=cessna FRAMECOST_QUERY='heartk=0.25' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/heart1/h_g025.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh heart1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T13:42:33Z: W=$PWD; mkdir -p ci/heart1; cp /tmp/claude-0/s/347597138356/scratchpad/q/heart_eyes_heart1.json /tmp/heart_eyes.json; echo "step 4: $(git rev-parse --short=9 HEAD), heartk=0.25, preset current -> h_c025.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_EYES=/tmp/heart_eyes.json FRAMECOST_EYES_BUILD=cessna FRAMECOST_QUERY='heartk=0.25' FRAMECOST_GFX='{"preset":"current"}' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/heart1/h_c025.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh heart1 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-15T13:49:20Z: W=$PWD; mkdir -p ci/heart1; cp /tmp/claude-0/s/347597138356/scratchpad/q/heart_eyes_heart1.json /tmp/heart_eyes.json; echo "step 5: $(git rev-parse --short=9 HEAD), heartk=1, preset current -> h_c100.json"; grep -q "k:' + o.userData.coverKind" flyDiy/tools/_framecost_check.js && echo "(the patch is in)"; (cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_EYES=/tmp/heart_eyes.json FRAMECOST_EYES_BUILD=cessna FRAMECOST_QUERY='heartk=1' FRAMECOST_GFX='{"preset":"current"}' node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > $W/ci/heart1/h_c100.json); e=$?; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh heart1 >/dev/null 2>&1; exit $e
+heart1 (World rocks & ground, for A0 Integration): the triangles the forest-heart option saves, ba3b80d6d (claude/forest-heart), no build, eyes heart + tw_ski. Each census: cd flyDiy && FRAMECOST_WHAT=1 FRAMECOST_TRIS_DEPTH=4 FRAMECOST_EYES=/tmp/heart_eyes.json FRAMECOST_EYES_BUILD=cessna FRAMECOST_QUERY='heartk=<K>' [FRAMECOST_GFX] node --max-old-space-size=6144 tools/_framecost_check.js --census cessna > <file> (stdout to the file; stderr in run.log). The mownk1 fcpatch.js once (step 1), never committed.
 
-# parsed table (ID STATUS | first failing line)
+# steps and exits
+step 1: ba3b80d6d, heartk=1 -> h_g100.json
+fcpatch ok
+EYE heart main 919 / air 384 (38 s wall)
+EYE tw_ski main 790 / air 416 (50 s wall)
 === CMD exit=0 2026-12-15T13:26:43Z
+step 2: f374868cc, heartk=0.5 -> h_g050.json
+(the patch is in)
+EYE heart main 920 / air 384 (41 s wall)
+EYE tw_ski main 790 / air 416 (55 s wall)
 === CMD exit=0 2026-12-15T13:34:27Z
+step 3: 0aacca414, heartk=0.25 -> h_g025.json
+(the patch is in)
+EYE heart main 920 / air 384 (47 s wall)
+EYE tw_ski main 790 / air 416 (56 s wall)
 === CMD exit=0 2026-12-15T13:42:33Z
+step 4: 7e21388ca, heartk=0.25, preset current -> h_c025.json
+(the patch is in)
+EYE heart main 945 / air 389 (33 s wall)
+EYE tw_ski main 718 / air 417 (38 s wall)
 === CMD exit=0 2026-12-15T13:49:20Z
+step 5: da49eae33, heartk=1, preset current -> h_c100.json
+(the patch is in)
+EYE heart main 945 / air 389 (34 s wall)
+EYE tw_ski main 718 / air 417 (41 s wall)
+=== CMD exit=0 2026-12-15T13:55:49Z
+
+# each file: views stand/taxi tris.main, detail.<v>.tris coverRing*; each eye, chase and air: tris.main, chaseDetail/airDetail.tris coverRing*
+
+## h_g100.json
+  health.gfx {"preset":"gamer","shadows":"full"}
+  views.stand.tris.main 19508058   draws.main 1056
+    detail.stand.tris coverRing/k:cover:Material 2530192
+    detail.stand.tris coverRing/k:cover:grass1 968880
+    detail.stand.tris coverRing/k:cover:- 81176
+    detail.stand.tris coverRing/k:cover:grass1 #inst 22020
+    detail.stand.tris coverRing/k:cover:- #inst 5093
+    detail.stand.tris coverRing/k:cover:Material #inst 1189
+  views.taxi.tris.main 22360094   draws.main 1138
+    detail.taxi.tris coverRing/k:cover:grass1 4293916
+    detail.taxi.tris coverRing/k:cover:Material 1217216
+    detail.taxi.tris coverRing/k:cover:grass1 #inst 97589
+    detail.taxi.tris coverRing/k:cover:- 46408
+    detail.taxi.tris coverRing/k:cover:- #inst 4444
+    detail.taxi.tris coverRing/k:cover:Material #inst 572
+  eye heart pose [-152,-2233,0,"forest heart 3 km S of HOME (S2)"]
+    chase tris.main 27311450   draws.main 919
+      chaseDetail.tris coverRing/k:cover:Material 7839552
+      chaseDetail.tris coverRing/k:cover:grass1 2983376
+      chaseDetail.tris coverRing/k:cover:- 121592
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 67804
+      chaseDetail.tris coverRing/k:cover:- #inst 13349
+      chaseDetail.tris coverRing/k:cover:Material #inst 3684
+    air tris.main 6109503   draws.main 384
+      (no coverRing keys in airDetail.tris)
+  eye tw_ski pose [266,-7729,-1.031,"alpine strip"]
+    chase tris.main 27130438   draws.main 790
+      chaseDetail.tris coverRing/k:cover:grass1 13882308
+      chaseDetail.tris coverRing/k:cover:- 474682
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 315507
+      chaseDetail.tris coverRing/k:cover:Material 38304
+      chaseDetail.tris coverRing/k:cover:- #inst 25087
+      chaseDetail.tris coverRing/k:cover:Material #inst 18
+    air tris.main 6694449   draws.main 416
+      (no coverRing keys in airDetail.tris)
+
+## h_g050.json
+  health.gfx {"preset":"gamer","shadows":"full"}
+  views.stand.tris.main 19590945   draws.main 1056
+    detail.stand.tris coverRing/k:cover:Material 2621696
+    detail.stand.tris coverRing/k:cover:grass1 968880
+    detail.stand.tris coverRing/k:cover:- 81148
+    detail.stand.tris coverRing/k:cover:grass1 #inst 22020
+    detail.stand.tris coverRing/k:cover:- #inst 5051
+    detail.stand.tris coverRing/k:cover:Material #inst 1232
+  views.taxi.tris.main 22117596   draws.main 1138
+    detail.taxi.tris coverRing/k:cover:grass1 4291980
+    detail.taxi.tris coverRing/k:cover:Material 981008
+    detail.taxi.tris coverRing/k:cover:grass1 #inst 97545
+    detail.taxi.tris coverRing/k:cover:- 42054
+    detail.taxi.tris coverRing/k:cover:- #inst 3868
+    detail.taxi.tris coverRing/k:cover:Material #inst 461
+  eye heart pose [-152,-2233,0,"forest heart 3 km S of HOME (S2)"]
+    chase tris.main 22616292   draws.main 920
+      chaseDetail.tris coverRing/k:cover:Material 4877376
+      chaseDetail.tris coverRing/k:cover:grass1 1512940
+      chaseDetail.tris coverRing/k:cover:- 88480
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 34385
+      chaseDetail.tris coverRing/k:cover:- #inst 8858
+      chaseDetail.tris coverRing/k:cover:Material #inst 2292
+    air tris.main 6109503   draws.main 384
+      (no coverRing keys in airDetail.tris)
+  eye tw_ski pose [266,-7729,-1.031,"alpine strip"]
+    chase tris.main 27142484   draws.main 790
+      chaseDetail.tris coverRing/k:cover:grass1 13882308
+      chaseDetail.tris coverRing/k:cover:- 478022
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 315507
+      chaseDetail.tris coverRing/k:cover:Material 38304
+      chaseDetail.tris coverRing/k:cover:- #inst 25192
+      chaseDetail.tris coverRing/k:cover:Material #inst 18
+    air tris.main 6694449   draws.main 416
+      (no coverRing keys in airDetail.tris)
+
+## h_g025.json
+  health.gfx {"preset":"gamer","shadows":"full"}
+  views.stand.tris.main 19600015   draws.main 1056
+    detail.stand.tris coverRing/k:cover:Material 2628080
+    detail.stand.tris coverRing/k:cover:grass1 968880
+    detail.stand.tris coverRing/k:cover:- 80920
+    detail.stand.tris coverRing/k:cover:grass1 #inst 22020
+    detail.stand.tris coverRing/k:cover:- #inst 5023
+    detail.stand.tris coverRing/k:cover:Material #inst 1235
+  views.taxi.tris.main 21957708   draws.main 1138
+    detail.taxi.tris coverRing/k:cover:grass1 4290924
+    detail.taxi.tris coverRing/k:cover:Material 823536
+    detail.taxi.tris coverRing/k:cover:grass1 #inst 97521
+    detail.taxi.tris coverRing/k:cover:- 40798
+    detail.taxi.tris coverRing/k:cover:- #inst 3674
+    detail.taxi.tris coverRing/k:cover:Material #inst 387
+  eye heart pose [-152,-2233,0,"forest heart 3 km S of HOME (S2)"]
+    chase tris.main 20446605   draws.main 920
+      chaseDetail.tris coverRing/k:cover:Material 3566528
+      chaseDetail.tris coverRing/k:cover:grass1 762564
+      chaseDetail.tris coverRing/k:cover:- 70048
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 17331
+      chaseDetail.tris coverRing/k:cover:- #inst 6499
+      chaseDetail.tris coverRing/k:cover:Material #inst 1676
+    air tris.main 6109503   draws.main 384
+      (no coverRing keys in airDetail.tris)
+  eye tw_ski pose [266,-7729,-1.031,"alpine strip"]
+    chase tris.main 27130438   draws.main 790
+      chaseDetail.tris coverRing/k:cover:grass1 13882308
+      chaseDetail.tris coverRing/k:cover:- 474682
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 315507
+      chaseDetail.tris coverRing/k:cover:Material 38304
+      chaseDetail.tris coverRing/k:cover:- #inst 25087
+      chaseDetail.tris coverRing/k:cover:Material #inst 18
+    air tris.main 6694449   draws.main 416
+      (no coverRing keys in airDetail.tris)
+
+## h_c025.json
+  health.gfx {"preset":"current","shadows":"near"}
+  views.stand.tris.main 12499695   draws.main 1058
+    detail.stand.tris coverRing/k:cover:Material 283024
+    detail.stand.tris coverRing/k:cover:grass1 102564
+    detail.stand.tris coverRing/k:cover:- 37498
+    detail.stand.tris coverRing/k:cover:grass1 #inst 2331
+    detail.stand.tris coverRing/k:cover:- #inst 1783
+    detail.stand.tris coverRing/k:cover:Material #inst 133
+  views.taxi.tris.main 14931490   draws.main 1147
+    detail.taxi.tris coverRing/k:cover:grass1 653180
+    detail.taxi.tris coverRing/k:cover:Material 297920
+    detail.taxi.tris coverRing/k:cover:grass1 #inst 14845
+    detail.taxi.tris coverRing/k:cover:- 14492
+    detail.taxi.tris coverRing/k:cover:- #inst 827
+    detail.taxi.tris coverRing/k:cover:Material #inst 140
+  eye heart pose [-152,-2233,0,"forest heart 3 km S of HOME (S2)"]
+    chase tris.main 13023539   draws.main 945
+      chaseDetail.tris coverRing/k:cover:Material 1019312
+      chaseDetail.tris coverRing/k:cover:grass1 245124
+      chaseDetail.tris coverRing/k:cover:- 18726
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 5571
+      chaseDetail.tris coverRing/k:cover:- #inst 2064
+      chaseDetail.tris coverRing/k:cover:Material #inst 479
+    air tris.main 5440391   draws.main 389
+      (no coverRing keys in airDetail.tris)
+  eye tw_ski pose [266,-7729,-1.031,"alpine strip"]
+    chase tris.main 16064534   draws.main 718
+      chaseDetail.tris coverRing/k:cover:grass1 4644288
+      chaseDetail.tris coverRing/k:cover:- 112920
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 105552
+      chaseDetail.tris coverRing/k:cover:- #inst 5802
+    air tris.main 6251797   draws.main 417
+      (no coverRing keys in airDetail.tris)
+
+## h_c100.json
+  health.gfx {"preset":"current","shadows":"near"}
+  views.stand.tris.main 12501773   draws.main 1058
+    detail.stand.tris coverRing/k:cover:Material 285152
+    detail.stand.tris coverRing/k:cover:grass1 102564
+    detail.stand.tris coverRing/k:cover:- 37448
+    detail.stand.tris coverRing/k:cover:grass1 #inst 2331
+    detail.stand.tris coverRing/k:cover:- #inst 1792
+    detail.stand.tris coverRing/k:cover:Material #inst 134
+  views.taxi.tris.main 15163858   draws.main 1150
+    detail.taxi.tris coverRing/k:cover:grass1 653180
+    detail.taxi.tris coverRing/k:cover:Material 527744
+    detail.taxi.tris coverRing/k:cover:- 16932
+    detail.taxi.tris coverRing/k:cover:grass1 #inst 14845
+    detail.taxi.tris coverRing/k:cover:- #inst 1117
+    detail.taxi.tris coverRing/k:cover:Material #inst 248
+  eye heart pose [-152,-2233,0,"forest heart 3 km S of HOME (S2)"]
+    chase tris.main 15684013   draws.main 945
+      chaseDetail.tris coverRing/k:cover:Material 2764272
+      chaseDetail.tris coverRing/k:cover:grass1 995500
+      chaseDetail.tris coverRing/k:cover:- 40934
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 22625
+      chaseDetail.tris coverRing/k:cover:- #inst 4933
+      chaseDetail.tris coverRing/k:cover:Material #inst 1299
+    air tris.main 5459335   draws.main 389
+      (no coverRing keys in airDetail.tris)
+  eye tw_ski pose [266,-7729,-1.031,"alpine strip"]
+    chase tris.main 16066764   draws.main 718
+      chaseDetail.tris coverRing/k:cover:grass1 4644288
+      chaseDetail.tris coverRing/k:cover:- 115150
+      chaseDetail.tris coverRing/k:cover:grass1 #inst 105552
+      chaseDetail.tris coverRing/k:cover:- #inst 5913
+    air tris.main 6251797   draws.main 417
+      (no coverRing keys in airDetail.tris)
+
+FINISHED
