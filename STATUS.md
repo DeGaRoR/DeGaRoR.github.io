@@ -1,10 +1,10 @@
-# WORKER-1 status, 2026-12-15T20:32:07Z
+# WORKER-1 status, 2026-12-15T20:32:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pilot-t42f-m1 since 19:49:45Z
-- last progress: [run_gates] 1/9 jobs done · running SKISEL 1265 s
+- last progress: [run_gates] 2/9 jobs done · running SIMWORKER-PLACE 6 s
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
@@ -26,6 +26,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
 - planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
+- garage-planeload-1  ref=7e4849f107123605a8cd5f009cba495e3fb3a58a build
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -267,6 +268,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:26Z 15 Dec: RECEIVED garage-light-slots-6 (Garage): 8d871e487 (claude/ci/light-slots-6), build.js first (not committed), node only. Placed as A0 Integration's words quoted by Garage say (LIGHT-SLOTS right after any a0- job, ahead of everything else): NEXT after pilot-t42f-m1 (running; not cut), before pilot-t42f-b2. Step 1 on its own: cd flyDiy && node tools/_linkframe_check.js > linkframe.log 2>&1, no timer, its log pushed as soon as it ends; step 2: run_gates --no-build --jobs=2 --only=ROUNDTRIP,OPENORDER,GFX,UISMOKE,COMMITHYGIENE,PROGRAMS,HULLWARM,GARAGEFIRST,FRAMECOST,BOOT,BUILD,LIGHT with --verbose ADDED so every gate's whole log is pushed (step2_gates.log + gates/<G>.log); BUILT left out. All ids and _linkframe_check.js present. I hold NO logs of these gates on a0c0713c1 (boat121-1's side B, queued, runs other gates on it).
 - 20:29Z 15 Dec: boat121-1 STEP 0 added (Planes seaplanes): script read first (it only reads the builds and writes one JSON). RUN AT ONCE, 20:29Z, not waiting for the job's queue place: on a516f72d0 (claude/scratch-engy) cd flyDiy && node tools/_scratch_engy.js /workspace/DeGaRoR.github.io t_branch.json; then the same script copied outside the repository, on B a0c0713c145a's flyDiy -> t_master.json. t_branch.json, t_master.json, both logs and step0.txt pushed to claude/ci-results-boat121-1 under ci/boat121-1/step0/ as soon as they exist; the job (steps 1-5, unchanged, still queued after planes-alt-tow-1) copies them in again so they stay in its final tree.
 - 20:32Z 15 Dec: RECEIVED garage-light-slots-6u (Garage): b3d1fb983 (claude/ci/light-slots-6u = job 6's tree + claude/reds-28's two test files _map_smoke.js, test_ui_smoke.js; checked), build first (not committed), then run_gates --no-build --jobs=1 --verbose --only=UISMOKE; whole log pushed. Queued right behind garage-light-slots-6 (which has not started); UISMOKE DROPPED from garage-light-slots-6's step 2 as asked (now 11 gates).
+- 20:32Z 15 Dec: RECEIVED garage-planeload-1 (Garage; a measurement, no A0 priority): 7e4849f10 (claude/wip/planeload-probe = light-slots' tree + one file, _planeload_probe.js, read first: the page in node, four openings under V8's profiler, writes planeload_<n>.txt), build first (not committed), then cd flyDiy && mkdir -p ../pl && node --max-old-space-size=8192 tools/_planeload_probe.js ../pl > planeload.log 2>&1, with nothing else running (it waits for no node or chrome; no lane beside); pushes planeload.log and pl/*.txt. Queued in arrival order with the other short jobs: after boat121-1, before r39fix-m and pilot-needk-10c (A0's last two).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
