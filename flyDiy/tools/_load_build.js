@@ -196,7 +196,7 @@ if (require.main === module && process.argv.includes('--child')) (async () => {
   // HULL-B13: 'engPreset:<catalogue name>' - the Engine model tile's own write, headless: the preset's rows applied to
   // the editor's P before the first build (_cage_eng.js CAGE_ENG_APPLY_PRESET, the birth flow's door) and its index set
   let ENG_PENDING = (AFTERS.find(a => /^engPreset:/.test(a)) || '').slice(10) || null;
-  if (W.CAGE_ENERGY && W.CAGE_ENERGY.fromSpec) W.CAGE_ENERGY.fromSpec(spec.energy);
+  if (W.CAGE_ENERGY && W.CAGE_ENERGY.fromSpec) W.CAGE_ENERGY.fromSpec(spec.energy, spec, spec.water || null);   // (as applySpec: the whole spec, so litres with no vessel list become the card's own tanks)
   // (SKIS, 13 Nov: the belly pod comes with the aeroplane, as applySpec has it between the energy and the panel - the
   // load door left it out, and every headless look drew the Carbon Cub's pod as nothing)
   if (W.CAGE_POD && W.CAGE_POD.fromSpec) W.CAGE_POD.fromSpec(spec);
