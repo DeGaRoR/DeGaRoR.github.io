@@ -1,12 +1,17 @@
 job: cabinfar-12
 sha: d713b5bb4fb7a36932e2ff61df5f89013f21dadc (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 2 batch(es) ended (auto-pushed as each ends)
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
 
 [r1_pc6]
 start 2026-12-16T10:35:02Z
 cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/candidates/pc6_drafting_2026-11-11.json
 end 2026-12-16T10:44:06Z rc=0
+
+[r2_default]
+start 2026-12-16T10:44:09Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js
+end 2026-12-16T10:59:40Z rc=0
 
 [s0_build]
 start 2026-12-16T10:34:58Z
