@@ -1,0 +1,77 @@
+fly cub HOME > w11
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE ENROUTE t 358 agl 186
+PHASE DOWNWIND t 917 agl 536
+SAID t 917 {"t":917.3,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on DOWNWIND - climbing to 760 m"}
+ t 920 DOWNWIND along 410 across 573 over strip 717 agl 566 V 24.6 vs -2.8
+ t 925 DOWNWIND along 290 across 555 over strip 703 agl 593 V 24.3 vs -2.4
+ t 930 DOWNWIND along 171 across 557 over strip 692 agl 586 V 23.7 vs -2.0
+ t 935 DOWNWIND along 52 across 557 over strip 678 agl 576 V 23.9 vs -2.1
+ t 940 DOWNWIND along -63 across 557 over strip 685 agl 580 V 21.7 vs 1.8
+ t 945 DOWNWIND along -169 across 557 over strip 677 agl 543 V 22.2 vs -3.9
+ t 950 DOWNWIND along -284 across 557 over strip 679 agl 508 V 22.4 vs 1.9
+ t 955 DOWNWIND along -394 across 557 over strip 677 agl 459 V 22.2 vs -3.6
+ t 960 DOWNWIND along -511 across 557 over strip 674 agl 429 V 23.2 vs 2.9
+ t 965 DOWNWIND along -624 across 557 over strip 678 agl 407 V 22.4 vs -2.7
+ t 970 DOWNWIND along -742 across 557 over strip 670 agl 331 V 24.0 vs 3.1
+ t 975 DOWNWIND along -857 across 557 over strip 679 agl 266 V 22.6 vs -1.4
+ t 980 DOWNWIND along -975 across 557 over strip 668 agl 175 V 24.6 vs 2.4
+ t 985 DOWNWIND along -1091 across 557 over strip 680 agl 97 V 22.9 vs 0.0
+ t 990 DOWNWIND along -1208 across 557 over strip 667 agl 30 V 24.9 vs 0.9
+ t 995 DOWNWIND along -1325 across 557 over strip 679 agl 40 V 23.0 vs 1.3
+ t 1000 DOWNWIND along -1440 across 557 over strip 666 agl 80 V 24.4 vs -4.2
+ t 1005 DOWNWIND along -1562 across 557 over strip 649 agl 123 V 24.7 vs -3.0
+ t 1010 DOWNWIND along -1684 across 557 over strip 634 agl 165 V 24.5 vs -2.9
+ t 1015 DOWNWIND along -1805 across 557 over strip 619 agl 198 V 24.2 vs -2.8
+ t 1020 DOWNWIND along -1925 across 557 over strip 605 agl 243 V 23.9 vs -2.9
+ t 1025 DOWNWIND along -2043 across 557 over strip 591 agl 303 V 23.7 vs -2.9
+ t 1030 DOWNWIND along -2160 across 557 over strip 577 agl 330 V 23.6 vs -2.9
+ t 1035 DOWNWIND along -2277 across 557 over strip 562 agl 353 V 23.5 vs -2.9
+ t 1040 DOWNWIND along -2394 across 557 over strip 548 agl 389 V 23.4 vs -2.9
+PHASE BASE t 1042 agl 397
+ t 1045 BASE along -2507 across 544 over strip 534 agl 418 V 22.7 vs -2.8
+ t 1050 BASE along -2577 across 462 over strip 519 agl 424 V 22.4 vs -3.0
+ t 1055 BASE along -2577 across 354 over strip 506 agl 417 V 21.6 vs -2.6
+ t 1060 BASE along -2573 across 247 over strip 493 agl 406 V 21.5 vs -2.8
+ t 1065 BASE along -2574 across 141 over strip 479 agl 391 V 21.4 vs -2.6
+PHASE FINAL t 1066 agl 386
+PLAN {"sAim":-497.188,"sFaf":-3084.806,"sIaf":-3084.806,"hC":787.199,"gs":0.105,"appr":{"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":14,"flap":0.7,"len":235.2,"surface":0,"runNeed":111,"gs":0.105,"reqGs":0.295,"gsWhy":"obstacle","obst":{"d":1200,"h":353.9}},"pat":{"L":570,"R":787,"strip":152,"hC":787}}
+SAID t 1066 {"t":1066,"code":"descent-hold","note":"210 m over the slope 2587 m from the aim - circling down to 267 m before the final"}
+ t 1070 FINAL along -2552 across 35 over strip 458 agl 360 V 24.3 vs -5.0
+ t 1075 FINAL along -2447 across -27 over strip 435 agl 342 V 26.6 vs -5.3
+ t 1080 FINAL along -2318 across 8 over strip 412 agl 309 V 28.6 vs -4.2
+ t 1085 FINAL along -2243 across 125 over strip 391 agl 311 V 29.1 vs -4.1
+ t 1090 FINAL along -2263 across 267 over strip 371 agl 278 V 29.5 vs -3.9
+ t 1095 FINAL along -2347 across 386 over strip 352 agl 224 V 29.5 vs -3.7
+ t 1100 FINAL along -2458 across 480 over strip 332 agl 227 V 29.7 vs -4.2
+ t 1105 FINAL along -2600 across 518 over strip 310 agl 205 V 30.4 vs -4.6
+ t 1110 FINAL along -2741 across 468 over strip 288 agl 204 V 30.6 vs -3.4
+ t 1115 FINAL along -2826 across 352 over strip 277 agl 165 V 27.7 vs -1.5
+ t 1120 FINAL along -2839 across 225 over strip 271 agl 132 V 24.0 vs -0.5
+ t 1125 FINAL along -2801 across 123 over strip 268 agl 139 V 20.7 vs -0.6
+ t 1130 FINAL along -2733 across 49 over strip 268 agl 144 V 20.0 vs 0.1
+ t 1135 FINAL along -2645 across 5 over strip 268 agl 158 V 19.2 vs -0.6
+ t 1140 FINAL along -2555 across -3 over strip 263 agl 165 V 17.1 vs -1.1
+ t 1145 FINAL along -2470 across 0 over strip 255 agl 160 V 17.3 vs -1.8
+ t 1150 FINAL along -2383 across 3 over strip 246 agl 148 V 17.4 vs -1.8
+ t 1155 FINAL along -2297 across 2 over strip 237 agl 132 V 17.4 vs -1.8
+ t 1160 FINAL along -2210 across 0 over strip 228 agl 121 V 17.4 vs -1.8
+ t 1165 FINAL along -2123 across -0 over strip 219 agl 118 V 17.4 vs -1.8
+ t 1170 FINAL along -2036 across 0 over strip 210 agl 114 V 17.5 vs -1.8
+ t 1175 FINAL along -1950 across 0 over strip 201 agl 104 V 17.5 vs -1.8
+ t 1180 FINAL along -1863 across 0 over strip 192 agl 76 V 17.5 vs -1.8
+ t 1185 FINAL along -1776 across 0 over strip 183 agl 26 V 17.5 vs -1.8
+SAID t 1187 {"t":1186.6,"code":"flare-guard","note":"not flaring 185 m over the aim of Cabin Lake Meadow (25 m at most) - the final flies on"}
+END cub HOME > w11 BROKEN t 1187 s, 1854 m from w11; outcome null landing null
