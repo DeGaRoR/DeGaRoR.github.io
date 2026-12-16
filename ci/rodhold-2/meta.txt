@@ -5,3 +5,7 @@ B_day.log: 638 s, ===== EXIT 0 2026-12-16T08:29:53Z
 A_day.log: 672 s, ===== EXIT 0 2026-12-16T08:30:27Z
 A_calm.log: 536 s, ===== EXIT 0 2026-12-16T08:39:23Z
 B_calm.log: 559 s, ===== EXIT 0 2026-12-16T08:39:46Z
+sheet_a.log: 7 s, ===== EXIT 0 2026-12-16T08:39:55Z
+sheet_b.log: 21 s, ===== EXIT 0 2026-12-16T08:40:16Z
+sheet_c.log: 18 s, ===== EXIT 0 2026-12-16T08:40:34Z
+sheet_d1.log: 17 s, ===== EXIT 0 2026-12-16T08:40:51Z

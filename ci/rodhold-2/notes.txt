@@ -1,0 +1,1 @@
+sheet (d): boomLen 3.82507 gives tailArm 6.499939325 after 1 step(s) (within 6.50 +-0.005)
