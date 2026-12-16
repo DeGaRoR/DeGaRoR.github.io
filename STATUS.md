@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:55:59Z)
+# WORKER-3 status (2026-12-16T09:59:14Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -857,9 +857,12 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:54Z] * A0 Integration: pilot-bowl-g1-w3 is ON HOLD (marked paused, not started, nothing pushed). When Pilot's new SHA arrives it runs first, right after the job that is running then. names-runways-2 stays next.
 [09:54Z] QUEUE PLACES (WORKER-3, 09:54Z): running reds-35-hw / 1 names-runways-2 / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last) / HELD pilot-bowl-g1-w3 (goes first when Pilot's SHA arrives)
 [09:55Z] * A0 REDS: reds-35-hw call 1 (6b1008783, no build): HOUSEWORKER PASS, 774 s, every row ok (local/cold/warm/partial: nothing threw, cold and warm 508/508 entries bit-identical; reds-32-hw had a call-stack crash, this run had none). Call 2, SHEDSHADOW, running now.
+[09:58Z] * A0 REDS: reds-35-hw DONE (6b1008783): HOUSEWORKER PASS (774 s), SHEDSHADOW PASS (165 s). Both green.
+[09:59Z] * Pilot: pilot-circ-old (2ef749497, built) is queued in arrival order, after planes-lim1a-rows and before floatkit-limits-1 (last). Only A0 Integration can move it up, and side-runs need A0 Integration's word too. It runs steps 1 and 2 from flyDiy/ with --max-old-space-size=4096, a push after each, to claude/ci-results-pilot-circ-old. If the first line the tool prints (node warnings left aside) is not 'CIRC ... STOPPED' or 'CIRC ... BROKEN', the runner pushes it at once and stops.
+[09:59Z] QUEUE PLACES (WORKER-3, 09:59Z): running names-runways-2 / 1 reds-derived187-3 / 2 planes-lim1a-rows / 3 pilot-circ-old / 4 floatkit-limits-1 (last) / HELD pilot-bowl-g1-w3 (goes first when Pilot's SHA arrives)
 
 ## Running now
-reds-35-hw
+names-runways-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -876,10 +879,10 @@ reds-35-hw
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. names-runways-2 - 814f41d8f94f022b194ddd42e8897f786faa48f2 (814f41d8f), build
-16. pilot-bowl-g1-w3 - a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), build  **PAUSED** (until its owner asks again)
-17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-18. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+15. pilot-bowl-g1-w3 - a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), build  **PAUSED** (until its owner asks again)
+16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+18. pilot-circ-old - 2ef7494979ddc1d59b27cad8387f6de0ba074872 (2ef749497), build
 19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
@@ -1081,6 +1084,7 @@ reds-35-hw
 | pilot-least-h2 | c727813c3 | claude/ci-results-pilot-least-h2 |
 | a0-190a | 34f466ffe | claude/ci-results-a0-190a |
 | reds-29c-taxiclear | b0ede3277 | claude/ci-results-reds-29c-taxiclear |
+| reds-35-hw | 6b1008783 | claude/ci-results-reds-35-hw |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
