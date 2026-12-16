@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-16T15:06:40Z
-RUNNING: deform-bfin-master since 08:52Z (cut shard, no timer: TAXICLEAR --shard=0/4 since 14:43Z)
+2026-12-16T15:13:37Z
+RUNNING: pl-fcbis-7 since 15:13Z (waiting for the running light step to end; light lane closed)
 QUEUE PLACES: 1 deform-bfin-master (call 7 of 7) / 2 pl-fcbis-7 (Perf Lead: FRAMECOST on 4 old refs, alone) / 3 rev40-m2 / 4 reds-derived187-4 (A0 REDS; before any reds-full) / 5 cars-shape-1 (World · map reds; step 4 only: steps 1-3 withdrawn, step 5 an empty log) / 6 planes-pilot-sheet-2 (* Planes; no hurry) / 7 pilot-drift1 (Pilot; 8 flights 4 at a time, so heavy and alone; last, as asked) / 8 pilot-drift2 (Pilot; its other side, built, straight after drift1)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1, edges-hand-3 (World · map reds ~11:45Z: runs on the box); a0-183c dropped before it started)
 LIGHT: RUNNING pilot-ft-new2: poses jodel w11 since 15:05Z | queue after it: pilot-ft-new2 rest / pilot-ft-old2 / poses c172 w11 x2 / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
@@ -59,4 +59,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilot-bvcut (light) done: _p_bv.sh exit 0, 5 flights landed on the strip, summary pushed -> claude/ci-results-pilot-bvcut
 - pilot-trunks2 (light) done: trunks2 exit 0 (ft flight paused 8 s for it), summary pushed -> claude/ci-results-pilot-trunks2
 - pilot-fill (light) done: fill exit 0 (ft flight paused 5.5 min for it), summary pushed -> claude/ci-results-pilot-fill
-- deform-bfin-master: runs done 14:42Z (summary being written) -> claude/ci-results-deform-bfin-master
+- deform-bfin-master: 13 FAIL, 55 PASS of 68 gates, no NO VERDICT (TAXICLEAR shard 0/4 rerun FAIL (2)); summary with the by-name compare to deform-bfin-card pushed -> claude/ci-results-deform-bfin-master
