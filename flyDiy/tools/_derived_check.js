@@ -6,8 +6,8 @@
 // claim is exactness: nothing built differs. PERF-LEAD's condition for it going ON by default: for every aeroplane of
 // the player's list, the same slider walk builds the SAME aeroplane with derived on and with it off - the scene's
 // fingerprint and the resolved spec equal, not "looks the same".
-// In the page in node (tools/_page_node.js), per aeroplane (the plane list's player classes; put on the stand through
-// the garage's own door), per row a derived read stands on (CAGE_CHAIN.derivedKeys(): the rows the functions read on
+// In the page in node (tools/_page_node.js), per aeroplane (the plane list's player classes; the page boots with its file
+// as the autosave), per row a derived read stands on (CAGE_CHAIN.derivedKeys(): the rows the functions read on
 // this aeroplane; --rows adds others) and per value (the row's low end - the gear station's crosses the selector's
 // threshold there -, its middle, four fifths of its range), three walks: derived ON, OFF, OFF again. One walk:
 //   every row put back as the aeroplane was loaded (a walk to a row's end can coerce other rows for good: the first
@@ -37,6 +37,14 @@
 // --mode afmemo is GATE AFMEMO (below, in the aeroplane's loop): CAGE_CHAIN.afMemo ON / OFF / OFF / ON on every aeroplane.
 // Usage: node --max-old-space-size=6144 tools/_derived_check.js [--planes list:12,list:41 | --all] [--rows k1,k2] [--mode afmemo]
 // GATES_CORE=1 (the runner's core tier): two aeroplanes (a retractable twin, a hull amphibian).
+// ONE PROCESS AN AEROPLANE (REDS, 16 Dec): the walk over the list was one process, and on a 16 GB machine it was killed by memory
+// at the eleventh aeroplane: no verdict at all. Now the gate starts itself once per aeroplane (--one), in the list's order, and the
+// whole game is loaded by one process at a time. Every row, comparison and tolerance is as before; since LOAD-WAIT (2 Dec) each
+// aeroplane had a fresh boot anyway. An aeroplane whose process ends without its own verdict is a FAIL that says so (the signal
+// or the exit code), never a pass. Sharded (tools/_shard.js, take() once per aeroplane): the list is ~3 h of work on a cloud
+// worker, over the runner's 1800 s; over 18 shards the longest is ~1430 s (the Super Petrel alone is 1319 s). Read the shards'
+// times before adding a heavy aeroplane. A shard with no aeroplane (the core tier's two) compares nothing and passes; shard 0
+// still fails an empty list.
 // Exit 1 on any difference. Ends with one line: GATE DERIVED: PASS|FAIL. No --help.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
@@ -54,9 +62,40 @@ const SETTLE = +opt('settle', 1500);
 const OVER_ROWS = ['wgSpan', 'stSpan', 's1X', 'seatH'];
 const MODE = opt('mode', 'derived');   // 'afmemo': the sheet's airframe built once, ON against OFF, every aeroplane (GATE AFMEMO, below)
 const log = s => console.log('  ' + s);
+const ONE = argv.includes('--one'), GATE = MODE === 'afmemo' ? 'AFMEMO' : 'DERIVED';
 const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), 'utf8').match(/const FP = `([\s\S]*?)`;\n/)[1];
 
-(async () => {
+// the list, an aeroplane a process (the header's ONE PROCESS AN AEROPLANE). The child writes to a file, not a pipe (run_gates.js
+// G577: a pipe loses what is queued at process.exit), and ends with its parent (the channel: the runner's cut kills the parent only)
+async function fanOut() {
+  const { spawn } = require('child_process'), os = require('os'), SH = require('./_shard.js');
+  const nodeArgs = process.execArgv.some(a => /max-old-space-size/.test(a)) ? process.execArgv : [...process.execArgv, '--max-old-space-size=6144'];
+  const pass = argv.filter((a, i) => !/^--(shard=|planes$|all$)/.test(a) && argv[i - 1] !== '--planes');
+  const fails = [], none = []; let mine = 0;
+  log('GATE ' + GATE + SH.tag + ': ' + PLANES.length + ' aeroplanes, a process each');
+  for (const p of PLANES) {
+    if (!SH.take()) continue;   // (sharded: this aeroplane is another shard's)
+    mine++;
+    const out = path.join(os.tmpdir(), 'derived_' + process.pid + '_' + p.n + '.out'), fd = fs.openSync(out, 'w');
+    const end = await new Promise(res => { const c = spawn(process.execPath, [...nodeArgs, __filename, '--planes', 'list:' + p.n, '--one', ...pass], { stdio: ['ignore', fd, 'inherit', 'ipc'] });
+      c.on('error', e => res({ code: null, signal: e.message })); c.on('exit', (code, signal) => res({ code, signal })); });
+    fs.closeSync(fd);
+    const txt = fs.readFileSync(out, 'utf8'); try { fs.unlinkSync(out); } catch (e) {}
+    const v = (txt.match(new RegExp('^GATE ' + GATE + ': (PASS|FAIL)$', 'm')) || [])[1];
+    console.log(txt.replace(/^GATE .*$/mg, '').trimEnd());   // (its verdict line is this process's to read, not the runner's)
+    if (v === 'PASS' && end.code === 0) log('list:' + p.n + ' ' + p.name + ': ok');
+    else if (v) { fails.push('list:' + p.n); log('FAIL list:' + p.n + ' ' + p.name); }
+    else { none.push('list:' + p.n); log('FAIL list:' + p.n + ' ' + p.name + ': NO VERDICT, its process ended first (' + (end.signal ? 'signal ' + end.signal : 'exit code ' + end.code) + ')'); }
+  }
+  if (!mine && SH.first) { none.push('the list'); log('FAIL nothing was compared'); }
+  log(mine + ' aeroplanes here: ' + (mine - fails.length - none.length) + ' the same in both modes, ' + fails.length + ' differ' + (fails.length ? ' (' + fails.join(' ') + ')' : '') + ', ' + none.length + ' without a verdict' + (none.length ? ' (' + none.join(' ') + ')' : ''));
+  console.log('GATE ' + GATE + ': ' + (fails.length || none.length ? 'FAIL' : 'PASS'));
+  process.exit(fails.length || none.length ? 1 : 0);
+}
+
+if (!ONE) fanOut().catch(e => { console.error('_derived_check: ' + (e && e.stack || e)); console.log('GATE ' + GATE + ': FAIL'); process.exit(1); });
+else (async () => {
+  process.on('disconnect', () => process.exit(3));
   const { openPage } = require('./_page_node.js');
   let bad = 0, walks = 0, saved = 0, withReads = 0, stands = 0, overs = 0, sameCode = 0, P = null, W = null, D = null, U = null, CH = null, run = null;
   const boot = async file => {
@@ -71,16 +110,6 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
     // THE CALLS, COUNTED (the gate's own wrap; the call sites read window.CAGE_CHAIN.over / .derived when they call):
     // an aeroplane on which neither is called builds by the same code in both modes - nothing to compare there
     run('(() => { const C = window.CAGE_CHAIN, N = window.__DCN = { over: 0, derived: 0 }; if (C && C.over && !C.over.__n) { const o0 = C.over, d0 = C.derived; C.over = function (P, o) { N.over++; return o0(P, o); }; C.over.__n = 1; C.derived = function (P, n, f) { N.derived++; return d0(P, n, f); }; } return 1; })()');
-  };
-  const load = async p => {
-    W.__DC = 'pending';
-    const s0 = run('JSON.stringify(GARAGE_SPEC.get())');
-    run('(() => { const p = ' + JSON.stringify({ file: p.file, n: p.n, name: p.name }) + '; try { Promise.resolve(GARAGE_SPEC.openListed(p)).then(() => { window.__DC = "ok"; }, e => { window.__DC = "err " + (e && e.message); }); } catch (e) { window.__DC = "threw " + e.message; } })()');
-    await P.until(() => W.__DC !== 'pending', 600000);
-    if (W.__DC !== 'ok') return W.__DC;
-    await P.until(() => false, 4000);
-    if (U.releaseFlush) U.releaseFlush();
-    return run('JSON.stringify(GARAGE_SPEC.get())') !== s0 ? 'ok' : 'the spec on the stand did not change';
   };
   const hash = () => { try { return crypto.createHash('sha1').update(JSON.stringify(W.CAGE_JOIN.export())).digest('hex').slice(0, 16); } catch (e) { return 'ERR ' + e.message; } };
   // the aeroplane as it was loaded: every row of P (in the page's own realm), put back before each walk
@@ -134,17 +163,14 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
   const show = (A, B, diffs) => { for (const i of diffs.slice(0, 3)) { const a = A.fp.out[i] || '(none)', b = B.fp.out[i] || '(none)'; let c = 0; while (c < a.length && a[c] === b[c]) c++;
     log('     @' + i + ' on:  ' + a.slice(0, 50) + ' ..@' + c + ': ' + a.slice(Math.max(0, c - 60), c + 120) + '\n       off: ' + b.slice(0, 50) + ' ..@' + c + ': ' + b.slice(Math.max(0, c - 60), c + 120)); } };
   log('GATE DERIVED: ' + PLANES.length + ' aeroplanes, the derived reads\' own rows' + (ROWS.length ? ' + ' + ROWS.join(' ') : ''));
-  let first = true;
   for (const p of PLANES) {
     const tP = Date.now();
     try {
-      let how = 'boot';
-      if (first) { await boot(p.file); first = false; }
-      else { how = await load(p); if (how !== 'ok') { log('list:' + p.n + ' not loaded in the page (' + how + '): a fresh boot'); await boot(p.file); how = 'boot'; } }
+      await boot(p.file);
       if (!CH || typeof CH.derived !== 'function' || typeof CH.derivedKeys !== 'function') { log('NO CAGE_CHAIN.derived / derivedKeys on this page'); bad++; break; }
       if (typeof CH.over !== 'function') { log('NO CAGE_CHAIN.over on this page'); bad++; break; }
       const dk = Array.from(CH.derivedKeys());
-      log('== list:' + p.n + ' ' + p.name + '  (' + how + ')  derived reads on: ' + (dk.join(' ') || 'none'));
+      log('== list:' + p.n + ' ' + p.name + '  derived reads on: ' + (dk.join(' ') || 'none'));
       snap();
       // --mode afmemo (GATE AFMEMO): THE SHEET'S AIRFRAME BUILT ONCE IS THE AIRFRAME BUILT EVERY TIME, ON EVERY AEROPLANE.
       // From a settled aeroplane four plain builds - the memo ON, OFF, OFF, ON - and an object (or the resolved spec) is
@@ -215,12 +241,12 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       }
       restore(); U.build(); await P.until(() => false, SETTLE);
       if (dk.length) { withReads++; if (dwalks && !moded) { bad++; log('   THE MODES DID NOT DIFFER on this aeroplane (OFF never ran the crew layer where ON did not): the gate did not test the read'); } }
-    } catch (e) { bad++; first = true; log('list:' + p.n + ' ' + p.name + ' THREW ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
-    log('   (' + Math.round((Date.now() - tP) / 1000) + ' s)');
+    } catch (e) { bad++; log('list:' + p.n + ' ' + p.name + ' THREW ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
+    log('   (' + Math.round((Date.now() - tP) / 1000) + ' s, peak memory ' + (process.resourceUsage().maxRSS / 1048576).toFixed(1) + ' GB)');
   }
   try { if (P) P.close(); } catch (e) {}
   log(stands + ' aeroplanes looked at: ' + sameCode + ' call neither (the same code in both modes), ' + (stands - sameCode) + ' compared on the stand (' + overs + ' where the every-row layers of the two modes differ), ' + walks + ' walks compared (' + withReads + ' aeroplanes with a derived read), ' + bad + ' failures; crew runs saved in the ticks: ' + saved);
   if (!stands) { bad++; log('nothing was compared'); }
-  console.log('GATE ' + (MODE === 'afmemo' ? 'AFMEMO' : 'DERIVED') + ': ' + (bad ? 'FAIL' : 'PASS'));
+  console.log('GATE ' + GATE + ': ' + (bad ? 'FAIL' : 'PASS'));
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.error('_derived_check: ' + (e && e.stack || e)); console.log('GATE DERIVED: FAIL'); process.exit(1); });

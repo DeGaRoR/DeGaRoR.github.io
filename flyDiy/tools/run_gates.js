@@ -229,6 +229,7 @@ const GATES = [
   // land strip x (spawn, stand, parking, line-up) x (cub, c172, ls4, etrainer), the amphibian on the water; else the flight
   // drops to the main thread (181 did, at every start at another strip). The page's, the link's and the host's own text
   { id: 'SIMWORKER-START', file: '_simworker_start_check.js', tier: 'core', wall: 45 },
+  { id: 'ONEWAYLAND', file: '_onewayland_check.js', tier: 'core', wall: 60 },
   // G3800 TAILWHEELS: the tail contact's four laws (the steerable Scott kind's pivot and re-lock, a brake-free 180 deg,
   // no breakout on the autopilot's runway; the lockable DC-3 locked straight and pivoting unlocked; the skid's stop; the
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'
@@ -266,6 +267,9 @@ const GATES = [
   // the enroute leg re-plans from here inside the turn law and arrives (Cub, metal Cessna); the base, the picker's
   // surface rule and the pref's migration (no flight). Seven real flights, dealt over three shards
   { id: 'DESTTO', file: '_destto_check.js', tier: 'core', shards: 3, wall: 1500 },
+  // APPROACH-LEAST: THE FINAL THE PILOT PLANS STANDS OVER THE GROUND, every land strip x eight cards x five winds x eight bearings
+  // (ap.finalFrom, no flight); never the way into the ground while the other is clear
+  { id: 'FINALCLEAR', file: '_finalclear_check.js', tier: 'core', wall: 900 },
   // G2120 ROUTE-DRAW: THE DRAWN ROUTE IS THE ONE FLOWN - the record and its profile (the hill red, the steep point
   // flagged, the climb-out no conflict; no flight), then the user's Cub, the Jodel and the metal Cessna lined up at
   // Jolene HOME fly one 5-point route with its altitude changes: every point inside its capture radius and +-15 m of
@@ -835,7 +839,7 @@ const GATES = [
   // "do the mains stand off the centreline", the crew layer no longer re-runs on every tick of the gear's station) - per
   // aeroplane and derived row, three walks from the same aeroplane (ON, OFF, OFF: the two OFF name the noise), the scene's
   // fingerprint and the resolved spec; core: the DC-3-alike and the Super Petrel, full: every aeroplane a player can open
-  { id: 'DERIVED', file: '_derived_check.js', tier: 'core', wall: 2400 },
+  { id: 'DERIVED', file: '_derived_check.js', tier: 'core', shards: 18, wall: 2400 },   // REDS 16 Dec: an aeroplane a process, 18 shards (the gate's header) - one process for the list was killed by memory on 16 GB and overran 1800 s
   // PERF-SLIDERS: the dash's gear selector placed by the cheap search (_panel_gen.js placeGear: the plate's outline asked
   // once a column) stands where the plain search put it - 2 000 random dashes, the old function kept in the check
   { id: 'PANELGEAR', file: '_panel_gear_check.js', tier: 'core', wall: 120 },
@@ -1233,6 +1237,7 @@ const GATES = [
   // generator's real hooks, the classify by hook identity, the merge (world, the sag baked, one slot a finish), the
   // host's wiring (~2 s)
   { id: 'TARR', file: '_tarr_check.js', tier: 'core' },
+  { id: 'BC7', file: '_bc7_check.js', tier: 'core' },   // HOUSE-BC7 (Perf Lead 16 Dec): the houses' colours compressed in the pack worker - the blocks read back by a reader of the gate's own, flat paints within a level, the normals untouched
   // THE TOWN KIT (G850, QUEUE-C C3a): the archetypes tools/town_kit.js clusters out of Jolene's sown zones - each
   // through GATE HOUSE's own battery, its roles and its stance stretch, the quantized pack round-tripping, and a
   // fitting archetype on every plot of Metlakatla and the village from the 32 B records alone (~25 s)
@@ -1346,6 +1351,7 @@ const GATES = [
   { id: 'ROCKMAP', file: '_rockmap_check.js', tier: 'core', weight: 4, wall: 1200 },   // WS-139: the far rock map awake, the ring's own rocks, its cost
   { id: 'IMPHOLD', file: '_imphold_check.js', tier: 'core', wall: 30 },   // WS-171: a forced EMPTY / BLACK impostor bake keeps its species' far cards hidden (never black), the retry scheduled
   { id: 'NOCONES', file: '_nocones_check.js', tier: 'core', wall: 1200 },   // WS-171 reopened (7 Dec): the game never draws the cone trees - the fill's settle hook always registered (before / inside / after the build's fill yield), a SwiftShader boot with the tree maps held: no cone drawn, the real trees take over
+  { id: 'IMPSHARE', file: '_impshare_check.js', tier: 'core', wall: 1200 },   // IMP-SHARE (Perf Lead 16 Dec, the 3 GB card): the dead trees' stand and snag draw the rungs' flat picture - each baked afresh equals it byte for byte - no empty layer held, every row its own cut and size
   // THE SCENERY'S LIFE (2026-09-23): the procedural kit, the placement laws on a synthetic premises, the draw's
   // distances, the hooks (~1 s)
   { id: 'LIFE', file: '_life_check.js', tier: 'core' },
