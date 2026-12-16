@@ -322656,3 +322656,14 @@ TREESHEETS: the rules in node, the page by name, the slider down and back.
 
 - builders-handbook-1 (d9249785f), its entry above; the user, 16 Dec: "check that out and integrate if possible". Its chapters 09-12 had no verdict from the user yet.
 - The row 'smoother timing' (gfx_settings.js evenwait: free, off by default; Display, under steady 20) drives FLYDIY_PACE.evenWait: the limiter's even wait without the flag (the user: "make it an option in the graphics"). ?evenwait=1 still works: an untouched 'off' never tells the clock. GATE EVENWAIT holds the row and its apply line; GATE GFX's table has it.
+
+## HOTFIX 200: JOLENE MAP REV 40, THE USER'S AFB (41) SAVE (16 Dec 2026, A0; WS-336)
+
+The user, 16 Dec: "I'd rather that you publish the changes, and we might have a few things to iron out later, but at least the latest version is in place. We'll also call it Dylan."
+
+- What it gives: the strip Deer's Bar (w24, 247.5 x 5 m, grass, unlit) with eight roads r63-r70 (29 km); Cabin Lake Meadow (w11) an altiport with its stand, hut, field shed, lookout cab and boats; the Cabin Lake sea lane about 500 m over; Hiking Strip (w8) 390 x 15 m; The Ridge (w12) a wider band.
+- How: World - map reds' claude/afb41-rev40-wip3 (51f457b37, on c1d0e0def) merged on 199 (sources clean, only the built files conflicted), the island cooked again on the joint tree. Merged item by item on rev 39: tools/fixtures/scenery_ship_afb41.json names every difference from the save (GATE SCENERYED 15). The user's calls (13-15 Dec): w11 stays 7 m wide, AFB (41)'s Cabin Lake Meadow set replaces rev 39's, w24's name, the field shed s82 stays.
+- 25_airfield.js fleetSpots: a parking spot's flatness is tested at every footprint's corners, as GATE TAXICLEAR 10 measures it (w11 10 -> 9 spots).
+- Gate pins that follow the user's content, by name: 33 runways (MAPBAKE, TAXICLEAR 10, CONTRACTS), spots (STORAGE), map sizes (MAPBAKE), RWYLIGHTS r67 / r64, RWYKIT w24 unlit, PAVEMENT 14 w11's own rutBand / bareSide, RWYTREES' areas.
+- KNOWN, SHIPPED BY NAME, NOT RE-PINNED: (1) TAXICLEAR 11a, the C172 at w11: the shed covers the strip's last 5.9 m and the pilot's turn-around does not yet stop before it (Pilot; the user: not a priority). (2) CONTACT road side: the ground over the new roads' faded border (13345 points, 424 with claude/road-side-wip, which lands on its own once its page wait is gone). (3) w24: the Cub flew the circuit in one wind; with wind (3, 1.4) it turned off and ended on its back. (4) PREMRASTER, PREMCOOK, SCENERYED 20b: the same rows as before rev 40.
+- NOT run on this tree: the full battery, TAXICLEAR / DESTTO / RWYTREES (30 min each), FRAMECOST, flights. After Sat 19 Dec: plans/WEEK-2026-12-19-PLAN.md section 3 in flydiy-notes.
