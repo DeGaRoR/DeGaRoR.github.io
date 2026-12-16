@@ -1,0 +1,9 @@
+job: pilot-alti4
+sha: af28e1e663d4c0fa69097deb66e12a6db482160d
+start: 2026-12-16T04:27:29Z
+end: 2026-12-16T04:28:32Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (repo root) node flyDiy/tools/build.js (not committed) ; node --max-old-space-size=4096 flyDiy/tools/_p_alti4.js flyDiy/tools D4 34 > run.log 2>&1

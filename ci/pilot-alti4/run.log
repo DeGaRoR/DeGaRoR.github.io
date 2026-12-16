@@ -1,0 +1,63 @@
+===== 2026-12-16T04:27:33Z (repo root) node --max-old-space-size=4096 flyDiy/tools/_p_alti4.js flyDiy/tools D4 34
+D4 | t 0.0 TAXI along 133.4 across 0.5 nose 359 V 0.01 thr 0.00 dr 0.00 de 0.02 brake 0.00 D 0.00
+D4 | t 1.0 TAXI along 133.9 across 0.5 nose 358 V 0.99 thr 0.67 dr -0.03 de 0.30 brake 0.00 D 0.00
+D4 | t 2.0 TAXI along 135.4 across 0.5 nose 359 V 1.64 thr 0.30 dr -0.07 de 0.30 brake 0.04 D 0.00
+D4 | t 3.0 TAXI along 137.0 across 0.5 nose 359 V 1.57 thr 0.22 dr -0.08 de 0.30 brake 0.02 D 0.00
+D4 | t 4.0 TAXI along 138.5 across 0.4 nose 360 V 1.54 thr 0.16 dr -0.08 de 0.30 brake 0.01 D 0.00
+D4 | t 5.0 TAXI along 139.9 across 0.4 nose 359 V 1.32 thr 0.13 dr 0.63 de 0.30 brake 0.00 D 0.00
+D4 | t 6.0 TAXI along 141.2 across 0.4 nose 353 V 1.21 thr 0.11 dr 0.84 de 0.30 brake 0.00 D 0.00
+D4 | t 7.0 TAXI along 142.3 across 0.2 nose 347 V 1.14 thr 0.11 dr 0.85 de 0.30 brake 0.00 D 0.00
+D4 | t 7.2 SAID pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+D4 | t 8.0 TAXI along 142.8 across 0.2 nose 332 V 0.15 thr 0.31 dr 1.00 de 0.00 brake 0.00 D 0.70
+D4 | t 9.0 TAXI along 143.0 across 0.3 nose 312 V 0.32 thr 0.26 dr 1.00 de 0.00 brake 0.00 D -0.29
+D4 | t 10.0 TAXI along 143.4 across 0.0 nose 291 V 0.41 thr 0.15 dr 1.00 de 0.00 brake 0.00 D -0.10
+D4 | t 11.0 TAXI along 143.6 across -0.3 nose 271 V 0.54 thr 0.19 dr 1.00 de 0.00 brake 0.00 D -0.21
+D4 | t 12.0 TAXI along 143.7 across -0.5 nose 251 V 0.48 thr 0.23 dr 1.00 de 0.00 brake 0.00 D 0.06
+D4 | t 13.0 TAXI along 143.7 across -1.0 nose 229 V 0.20 thr 0.15 dr 1.00 de 0.00 brake 0.00 D -0.34
+D4 |   >> WHAT HOLDS IT at t 13 cg 339.26 710.01 -7852.55 thrust {"thrust":169.03164352320246,"rpm":[1007.2407177927665],"tw":[1,0]}
+D4 |   ground along the nose, m from the CG: -8:-0.02 -6:-0.02 -4:0.00 -2:0.01 0:0.00 1:-0.01 2:-0.02 3:-0.04 4:-0.04 6:-0.03 8:-0.04 12:-0.07 16:-0.09
+D4 |   ... -1.2 m to the side: -2:-0.00 -1:0.01 -0.5:0.00 0:0.01 0.5:0.01 1:0.00 1.5:-0.01 2:-0.02 3:-0.03
+D4 |   ... 1.2 m to the side: -2:0.02 -1:0.01 -0.5:-0.01 0:-0.01 0.5:-0.01 1:-0.02 1.5:-0.03 2:-0.03 3:-0.03
+D4 |   nodes inside an obstacle: {"k":0,"what":null}
+D4 |   low nodes (height@ahead,side): 94:0.079@-4.7,-0.0
+D4 |   sim.out keys V alpha thrust wash alt vs thrustPer gndSampled gndSkipped hydro nz nzMax nzMin r beta pitch roll hdg rpm rpmEng propFx envW envN twState twAng twF twFmax starved energyFrac submerged twGrip rho sigma easK densityAlt oatC powerK thrustK aeroFy wingFy stabFy dbgAl dbgN planeFy Veas Vg windX windY windZ tailEps obst
+D4 | t 14.0 TAXI along 143.6 across -1.2 nose 209 V 0.28 thr 0.00 dr 0.87 de 0.00 brake 0.30 D 0.02
+D4 | t 15.0 TAXI along 143.5 across -1.3 nose 202 V 0.15 thr 0.22 dr 0.57 de 0.00 brake 0.00 D 0.33
+D4 | t 16.0 TAXI along 143.5 across -1.4 nose 195 V 0.17 thr 0.30 dr 0.50 de 0.17 brake 0.00 D 0.46
+D4 | t 17.0 TAXI along 143.2 across -1.6 nose 179 V 0.32 thr 0.31 dr 0.85 de 0.30 brake 0.00 D -0.29
+D4 | t 18.0 TAXI along 143.1 across -1.8 nose 156 V 0.20 thr 0.38 dr 0.78 de 0.30 brake 0.00 D -0.59
+D4 |   >> WHAT HOLDS IT at t 18 cg 338.30 710.01 -7852.44 thrust {"thrust":430.1126213731138,"rpm":[1395.3317496200516],"tw":[1,0]}
+D4 |   ground along the nose, m from the CG: -8:0.01 -6:-0.00 -4:-0.01 -2:-0.01 0:0.00 1:-0.00 2:0.01 3:0.02 4:0.01 6:0.04 8:-0.02 12:-0.06 16:-0.07
+D4 |   ... -1.2 m to the side: -2:0.00 -1:0.01 -0.5:-0.02 0:-0.04 0.5:0.03 1:0.02 1.5:0.02 2:0.02 3:0.03
+D4 |   ... 1.2 m to the side: -2:-0.02 -1:-0.02 -0.5:-0.02 0:-0.02 0.5:-0.02 1:-0.02 1.5:-0.01 2:-0.01 3:-0.01
+D4 |   nodes inside an obstacle: {"k":0,"what":null}
+D4 |   low nodes (height@ahead,side): 94:0.078@-4.7,-0.0
+D4 | t 19.0 TAXI along 142.9 across -1.8 nose 142 V 0.14 thr 0.44 dr -0.04 de 0.30 brake 0.00 D -0.57
+D4 | t 20.0 TAXI along 142.8 across -1.8 nose 140 V 0.11 thr 0.51 dr -0.30 de 0.30 brake 0.00 D 0.00
+D4 | t 21.0 TAXI along 142.6 across -1.6 nose 135 V 0.27 thr 0.50 dr -0.51 de 0.30 brake 0.00 D 0.00
+D4 |   >> WHAT HOLDS IT at t 21 cg 338.18 710.02 -7851.95 thrust {"thrust":563.4330262878327,"rpm":[1556.6509863089395],"tw":[1,0]}
+D4 |   ground along the nose, m from the CG: -8:0.00 -6:-0.00 -4:-0.01 -2:-0.02 0:0.00 1:0.00 2:0.02 3:0.02 4:-0.00 6:-0.03 8:-0.04 12:-0.09 16:-0.23
+D4 |   ... -1.2 m to the side: -2:-0.00 -1:-0.00 -0.5:0.01 0:-0.04 0.5:0.03 1:0.01 1.5:0.02 2:0.03 3:0.00
+D4 |   ... 1.2 m to the side: -2:-0.02 -1:-0.02 -0.5:-0.02 0:-0.02 0.5:-0.01 1:-0.01 1.5:-0.01 2:0.01 3:0.03
+D4 |   nodes inside an obstacle: {"k":0,"what":null}
+D4 |   low nodes (height@ahead,side): 94:0.079@-4.7,0.0
+D4 | t 22.0 TAXI along 142.5 across -1.6 nose 133 V 0.03 thr 0.50 dr -0.68 de 0.30 brake 0.00 D 0.00
+D4 | t 23.0 TAXI along 142.6 across -1.6 nose 134 V 0.00 thr 0.55 dr -0.67 de 0.30 brake 0.00 D 0.00
+D4 | t 24.0 TAXI along 142.6 across -1.6 nose 134 V 0.00 thr 0.80 dr -0.67 de 0.30 brake 0.00 D 0.00
+D4 | t 25.0 TAXI along 142.5 across -1.5 nose 134 V 0.01 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 | t 26.0 TAXI along 142.5 across -1.5 nose 134 V 0.00 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 | t 27.0 TAXI along 142.6 across -1.5 nose 134 V 0.00 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 | t 28.0 TAXI along 142.5 across -1.5 nose 134 V 0.00 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 | t 29.0 TAXI along 142.5 across -1.5 nose 134 V 0.00 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 | t 30.0 TAXI along 142.5 across -1.5 nose 134 V 0.00 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 |   >> WHAT HOLDS IT at t 30 cg 338.19 710.02 -7851.86 thrust {"thrust":1126.8844952095544,"rpm":[2106.0425561347306],"tw":[1,0]}
+D4 |   ground along the nose, m from the CG: -8:0.00 -6:-0.00 -4:-0.01 -2:-0.02 0:0.00 1:-0.02 2:0.02 3:0.02 4:0.00 6:-0.03 8:-0.04 12:-0.10 16:-0.26
+D4 |   ... -1.2 m to the side: -2:-0.00 -1:-0.00 -0.5:0.01 0:-0.04 0.5:0.03 1:0.01 1.5:0.02 2:0.02 3:0.00
+D4 |   ... 1.2 m to the side: -2:-0.02 -1:-0.02 -0.5:-0.02 0:-0.01 0.5:-0.01 1:-0.01 1.5:-0.01 2:0.01 3:0.02
+D4 |   nodes inside an obstacle: {"k":0,"what":null}
+D4 |   low nodes (height@ahead,side): 94:0.080@-4.7,0.0
+D4 | t 31.0 TAXI along 142.5 across -1.5 nose 134 V 0.00 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 | t 32.0 TAXI along 142.5 across -1.5 nose 134 V 0.00 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 | t 33.0 TAXI along 142.5 across -1.5 nose 134 V 0.00 thr 1.00 dr -0.66 de 0.30 brake 0.00 D 0.00
+D4 | END NOT airborne at 34 s
+===== 2026-12-16T04:28:32Z EXIT 0

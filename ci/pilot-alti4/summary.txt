@@ -1,0 +1,5 @@
+pilot-alti4 — WORKER-4 — DONE
+ref af28e1e663d4c0fa69097deb66e12a6db482160d, built here ( build exit 0, not committed)
+cmd (repo root): node --max-old-space-size=4096 flyDiy/tools/_p_alti4.js flyDiy/tools D4 34 > run.log 2>&1   -> exit 0
+no GATE line (a run, not a gate). Last output line, word for word:
+D4 | END NOT airborne at 34 s
