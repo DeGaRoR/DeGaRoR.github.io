@@ -603,7 +603,7 @@ async function census(build) {
   // frame by frame, for the frames a view's median is taken from (stderr 'ROWS <view> <json>')
   const GLW = process.env.FRAMECOST_ROWS ? { t: null, rows: [] } : null; let viewTagW = () => '';
   if (GLW) { const d0 = P.rec.draw; P.rec.draw = function (name, a) { if (GLW.t && P.rec.phase === 'main') { const o = C.cur, p = []; for (let n = o; n && p.length < 3; n = n.parent) if (n.name) p.unshift(n.name);
-      const m = o && [].concat(o.material)[0], k = (o ? (o.isInstancedMesh ? 'I:' : o.isBatchedMesh ? 'B:' : '') + (p.join('/') || o.type) + ' | ' + (m ? m.name || m.type : '-') : 'no object') + ' | ' + name; GLW.t[k] = (GLW.t[k] || 0) + 1; } return d0.apply(this, arguments); }; }
+      const m = o && [].concat(o.material)[0], k = (o ? (o.isInstancedMesh ? 'I:' : o.isBatchedMesh ? 'B:' : '') + (p.join('/') || o.type) + ' | ' + (m ? (m.name || m.type) + (o.isBatchedMesh ? ' [' + (m.map ? m.map.name || (m.map.image && String(m.map.image.src || '').split('/').pop().slice(0, 60)) || 'map' : 'no map') + (o.castShadow ? ', casts' : '') + ', shown ' + o.userData.nVis + ', drawn ' + o._multiDrawCount + ']' : '') : '-') : 'no object') + ' | ' + name; GLW.t[k] = (GLW.t[k] || 0) + 1; } return d0.apply(this, arguments); }; }
   P.onFrame((ph) => {
     if (ph === 'start') { landing(); if (C.injectFrame) C.injectFrame(P.frameNo); if (C.uni) { C.uni.on = !!rows; if (rows && !rows.length) { C.uni.t = {}; C.uni.n = 0; } if (rows) C.uni.n++; } wrapPremises(FP && FP.world(), C); P.rec.resetUsed(); C.drawn = rows ? [] : null; C.drawnShadow = rows ? [] : null; C.shadowPass = rows && SHADOW_PASSES ? [] : null; if (C.shadowPass && !rows.length) C.lastPasses = {}; cur = snap(); }
     if (GLW && ph === 'start' && rows) GLW.t = {};
@@ -1079,6 +1079,8 @@ function installThree(T, C) {
   };
   hook(O, 'onBeforeRender', 'obr', 'main'); hook(O, 'onAfterRender', 'oar'); hook(O, 'onBeforeShadow', 'obs', 'shadow'); hook(O, 'onAfterShadow', 'obs');
   hook(M, 'onBeforeRender', 'mobr');
+  // (ROWS aid) a BatchedMesh has its own onBeforeRender, which hides the hook above: its draw was named after the object drawn before it
+  if (T.BatchedMesh) { const B = T.BatchedMesh.prototype, b0 = B.onBeforeRender; B.onBeforeRender = function () { C.cur = this; return b0.apply(this, arguments); }; }
   const F = T.Frustum.prototype;
   for (const k of ['intersectsObject', 'intersectsSprite']) { const f = F[k]; F[k] = function (o) { C.frustum++; return f.call(this, o); }; }
 }
