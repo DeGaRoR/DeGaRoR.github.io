@@ -1,4 +1,0 @@
-cabinfar-19 QUEUED on WORKER-1 (received about 15:15Z): it CANNOT start by 17:00 box time (16:00Z).
-It runs after pl-evenwait-2 (A0 Integration placed it for tonight; its side 2 on 1a0ec985d runs now, its slow pages SIMWORKER-EDGES and SIMWORKER-PAGE take about 50 min a side).
-Rough: build at about 16:15Z, then _cabinfar_check.js --build builds/cessna172r_2026-11-08.json alone (about 8 min), done about 16:25-16:30Z, before your 16:45Z.
-build_id.txt is pushed right after the build. A0 Integration may change the order.

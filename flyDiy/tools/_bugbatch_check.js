@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+// GATE BUGBATCH - THE EDITOR'S BUG BATCH (EDITOR-WINS 9, the user's list okayed 30 Nov: "let's get going on these 15 ones
+// first"). One named row per WS number, each red on the master before its fix:
+//
+//   WS-008  every card that asks for a dash (intDash) draws one - the open-pit cards had none (the Tiger Moth, the
+//           Stearman, the Camel, the roadster: an open pilot pit has no windshield/waistband edge and no dashRim, and
+//           the panel was silently skipped); and the panel stands in the pit the PILOT sits in (a rear-seat pilot's
+//           bay 1 opening, the Tiger Moth's), ahead of the pilot
+//   WS-047  a half-width row reads out the WHOLE width in metres: the Mini-Max's "half width" 0.35 (cage units, one
+//           side) is a 0.52 m cabin, and it read "0.350 ≈ 0.26 m" (the user: "the Mini-Max says 35 cm"); the readout
+//           is checked against the cabin the sheet really draws
+//
+//   node tools/_bugbatch_check.js [--only ws008,ws047] [--verbose]
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const BJ = require('./_bake_joined.js'), LB = require('./_load_build.js');
+const { D } = BJ.loadPanel();
+const W = global.window, C2 = W.CAGE2;
+const args = process.argv.slice(2), VERB = args.includes('--verbose');
+const ONLY = (() => { const i = args.indexOf('--only'); return i >= 0 ? args[i + 1].toLowerCase().split(',') : null; })();
+const want = k => !ONLY || ONLY.includes(k);
+let fail = 0;
+function verdict(name, ok, msg) { console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + name + (msg ? ' - ' + msg : '')); if (!ok) fail++; }
+function specOfFile(rel) {
+  const doc = JSON.parse(fs.readFileSync(path.resolve(ROOT, rel), 'utf8')); const s0 = doc.spec || doc;
+  return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
+}
+function specOfArch(key) {
+  const a = D.ARCHETYPES.find(x => x.key === key); if (!a) throw new Error('no archetype ' + key);
+  const s0 = D.designBake(a.sel, a.over);
+  return LB.gameSpecFull({ v: s0.v, birth: 1, spec: s0 }).spec;
+}
+
+// ---- WS-008: the open pit's dash --------------------------------------------------------------------------------------
+// the four open-pit cards (cpOpen, G3511) that ask for a dash: each draws one (master: none), and it stands at the fore
+// coaming of the pit the PILOT sits in. The pits are told apart by the sheet's own fore arcs (openFore, every opening's,
+// clustered by z at the widest gap): +z is the nose; the Tiger Moth's pilot sits in the REAR pit (pilotRear), so its
+// panel stands behind the front pit, at the rear one's arc - not at the passenger's
+if (want('ws008')) {
+  console.log('WS-008 the open pit\'s dash');
+  const CARDS = [['tigermoth_2026-10', 'rear'], ['stearman_2026-10', 'rear'], ['camel_2026-10', 'front'], ['roadster_2026-11', 'front']];
+  for (const [key, seat] of CARDS) {
+    const spec = specOfFile('builds/candidates/' + key + '.json');
+    const cage = C2.cageFromSpec(spec), sh = C2.cageSheet(cage).mesh;
+    const dz = []; for (const f of sh.F) if (f.m === 'dash' || f.m === 'dashFace') for (const i of f.v) dz.push(sh.V[i][2]);
+    const fz = []; for (const [a, b] of (sh.openFore || [])) fz.push(sh.V[a][2], sh.V[b][2]);
+    fz.sort((a, b) => a - b);
+    // the pits' fore arcs: split at the widest gap in z (one pit: one arc)
+    let cut = -1, gap = 0.15; for (let i = 1; i < fz.length; i++) if (fz[i] - fz[i - 1] > gap) { gap = fz[i] - fz[i - 1]; cut = i; }
+    const arcs = cut < 0 ? [fz] : [fz.slice(0, cut), fz.slice(cut)];      // aft first (+z is the nose)
+    const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+    const pilArc = seat === 'rear' || arcs.length === 1 ? mean(arcs[0]) : mean(arcs[1]);
+    const cabinOpen = !!(cage.cpOpen || cage.paxOpen1 || cage.paxOpen2);
+    verdict('WS-008: ' + key + ' (open pit, intDash ' + (cage.intDash == null ? '-' : cage.intDash) + ') draws a dash', cabinOpen && dz.length > 0,
+      dz.length ? (dz.length + ' dash vertices') : 'no dash (master: the open pit skipped it)');
+    if (!dz.length || !fz.length) continue;
+    const dMid = (Math.min(...dz) + Math.max(...dz)) / 2;
+    const near = arcs.map(a => Math.abs(dMid - mean(a)));
+    const atPil = Math.abs(dMid - pilArc) === Math.min(...near) && Math.max(...dz) <= pilArc + 0.05;
+    verdict('WS-008: ' + key + ': the panel stands at the ' + (arcs.length > 1 ? seat + ' (the pilot\'s) pit\'s' : 'pit\'s') + ' fore coaming, behind it',
+      atPil, 'dash z ' + Math.min(...dz).toFixed(2) + '..' + Math.max(...dz).toFixed(2) + ', fore arcs at ' + arcs.map(a => mean(a).toFixed(2)).join(' / '));
+  }
+}
+
+// ---- WS-058: a cabin tank saved as a strut pod ------------------------------------------------------------------------
+// the user's STOL card (not in git): its cabin tank kept the strut's ogive form - drawn as the box VESSEL_MESH makes of
+// W x W x L, billed as a spindle of W x H x L; the height row added litres and drew nothing. Here: the validated Chinook
+// pod-and-rod with that tank in its cabin (0.74 x 0.28, a 0.58 then 0.75 height), through the page's own load door -
+// its litres are those of the box it draws, and a taller tank draws taller
+if (want('ws058')) {
+  console.log('WS-058 a cabin tank saved as a strut pod');
+  const PROBE = String.raw`
+var E = CAGE_ENERGY, L = E.last();
+(function () { var host = null; L.ctx.scene.traverse(function (o) { if (!host && o.children && o.children.some(function (c) { return /^cageLayer:/.test(c.name || ''); })) host = o; });
+  if (host) L.ctx.scene = host; })();
+var meas = function () { var out = [];
+  (E.results() || []).forEach(function (r, i) {
+    var box = null;
+    L.ctx.scene.traverse(function (o) { if (o.isMesh && new RegExp('^edVessel_' + i + '_shell$').test(o.name || '')) { o.updateMatrixWorld(true);
+        var b = new window.THREE.Box3().setFromObject(o); box = box ? box.union(b) : b; } });
+    out.push({ cap: r.v ? r.v.capacity : null, form: r.v ? r.v.form : null, dims: r.v ? r.v.dims : null,
+               mesh: box ? [box.max.x - box.min.x, box.max.y - box.min.y, box.max.z - box.min.z] : null });
+  });
+  return out; };
+E.relayout();
+var a = meas();
+var v = E.EN.vessels[0], d = v.dims || E.results()[0].dims; v.dims = { L: d.L, W: d.W, H: 0.40 }; E.relayout();
+return JSON.stringify({ a: a, b: meas() });
+`;
+  const PF = path.join(__dirname, '.joincache', 'bugbatch_ws058_probe.js');
+  fs.mkdirSync(path.dirname(PF), { recursive: true }); fs.writeFileSync(PF, PROBE);
+  const prev = process.env.FLYDIY_JOIN_PROBE; process.env.FLYDIY_JOIN_PROBE = PF;
+  const pnc = process.env.FLYDIY_JOIN_NOCACHE; process.env.FLYDIY_JOIN_NOCACHE = '1';
+  const POD = 'builds/chinook_2026-09-21_corrected.json';
+  const v = { bay: 'cabin', along: null, lv: null, rot: 0, finish: null, hue: null, tint: null };
+  const r = LB.loadBuild(POD, { patch: j => { const s = j.spec;
+    s.energy = Object.assign({}, s.energy, { vessels: [Object.assign({}, v, { form: 'ogive', dims: { L: 0.74, W: 0.28, H: 0.58 } }),
+                                                       Object.assign({}, v, { form: 'box', dims: { L: 0.74, W: 0.28, H: 0.28 } })] });
+    return j; } });
+  if (prev == null) delete process.env.FLYDIY_JOIN_PROBE; else process.env.FLYDIY_JOIN_PROBE = prev;
+  if (pnc == null) delete process.env.FLYDIY_JOIN_NOCACHE; else process.env.FLYDIY_JOIN_NOCACHE = pnc;
+  let P = null; try { P = JSON.parse(r.probe); } catch (e) { console.log('  (probe: ' + String(r.probe).slice(0, 300) + ')'); }
+  const a = P && P.a, b = P && P.b;
+  const ok = a && b && a.length === 2 && a[0].mesh && a[1].mesh && b[0].mesh;
+  verdict('WS-058: the probe read both tanks', !!ok);
+  if (ok) {
+    const f = x => x == null ? '-' : (+x).toFixed(3);
+    verdict('WS-058: off the strut the tank is billed as the box it draws (litres = a box tank of its drawn size)',
+      a[0].form !== 'ogive' && Math.abs(a[0].cap - a[1].cap) <= 0.5 && Math.abs(a[0].mesh[1] - a[1].mesh[1]) <= 0.005,
+      'saved 0.74 x 0.28 x 0.58 ogive: form ' + a[0].form + ', ' + a[0].cap + ' L drawn ' + a[0].mesh.map(f).join(' x ') +
+      ' m; a 0.74 x 0.28 x 0.28 box: ' + a[1].cap + ' L drawn ' + a[1].mesh.map(f).join(' x '));
+    verdict('WS-058: the height row raised, the tank draws taller and its litres follow',
+      b[0].mesh[1] > a[0].mesh[1] + 0.08 && b[0].cap > a[0].cap,
+      'height -> 0.40: drawn ' + f(a[0].mesh[1]) + ' -> ' + f(b[0].mesh[1]) + ' m, ' + a[0].cap + ' -> ' + b[0].cap + ' L');
+  }
+}
+
+// ---- WS-047: the half-width readout ----------------------------------------------------------------------------------
+if (want('ws047')) {
+  console.log('WS-047 the half-width readout');
+  const R = C2.cageLenReadout;
+  verdict('WS-047: the shared readout exists (CAGE2.cageLenReadout)', typeof R === 'function');
+  if (typeof R === 'function') {
+    verdict('WS-047: a half-width row reads the whole width', R(0.35, 'len', 'half width', 0.745) === '≈ 0.52 m wide',
+      'half width 0.35 at 0.745 -> "' + R(0.35, 'len', 'half width', 0.745) + '"');
+    verdict('WS-047: a frame\'s half-width row too', R(0.30, 'len', 'waist half-width', 1) === '≈ 0.60 m wide',
+      '"' + R(0.30, 'len', 'waist half-width', 1) + '"');
+    verdict('WS-047: any other length row reads as before', R(0.35, 'len', 'pitch', 0.745) === '≈ 0.26 m' && R(1.2, 'm', 'span', 0.745) === '≈ 1.20 m',
+      '"' + R(0.35, 'len', 'pitch', 0.745) + '", "' + R(1.2, 'm', 'span', 0.745) + '"');
+    // the rows: every slider labelled a half-width is a length row the rule catches (a label without the words would
+    // read one side again)
+    const src = fs.readFileSync(path.join(__dirname, '_cage_page5.js'), 'utf8');
+    const rows = [...src.matchAll(/\['(\w+)',\s*'([^']*half[^']*)'/g)].map(m => [m[1], m[2]]);
+    const miss = rows.filter(([, lab]) => /width/i.test(lab) && !C2.CAGE_HALF_ROW.test(lab));
+    verdict('WS-047: every half-width slider is caught by the rule', rows.length > 10 && !miss.length,
+      rows.length + ' half rows' + (miss.length ? ', missed: ' + miss.map(r => r.join(' ')).join('; ') : ''));
+    // the editor's row and the phone's bar read it (the bar shows the row's text)
+    const ui = fs.readFileSync(path.join(__dirname, '_cage_ui.js'), 'utf8');
+    verdict('WS-047: the editor\'s row readout is the shared one', /meta\.mu\.textContent = G\.cageLenReadout/.test(ui));
+    // the user's Mini-Max: the readout against the cabin the sheet draws (its widest waist over the cabin's run)
+    const spec = specOfFile('tools/fixtures/test_copies/minimax_derived_2026-11-24.json');
+    const cage = C2.cageFromSpec(spec), FS = (C2.CAGE_UNIT || 1) * (cage.planeScale || 1);
+    const sh = C2.cageSheet(cage).mesh;
+    let wide = 0; for (const f of sh.F) if (f.m === 'waistband' || f.m === 'body') for (const i of f.v) wide = Math.max(wide, Math.abs(sh.V[i][0]));
+    const drawn = 2 * wide * FS, said = parseFloat(R(cage.halfW, 'len', 'half width', FS).replace(/[^\d.]/g, ''));
+    verdict('WS-047: the Mini-Max reads the cabin it draws', Math.abs(said - drawn) <= 0.08 * drawn,
+      'reads ' + R(cage.halfW, 'len', 'half width', FS) + ', the sheet is ' + drawn.toFixed(2) + ' m across its widest waist (it read ' +
+      '"≈ ' + (cage.halfW * FS).toFixed(2) + ' m" before)');
+  }
+}
+
+console.log('GATE BUGBATCH: ' + (fail ? 'FAIL' : 'PASS'));
+process.exitCode = fail ? 1 : 0;
