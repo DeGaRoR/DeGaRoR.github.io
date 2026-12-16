@@ -322305,3 +322305,77 @@ USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultr
 - Red on both sides, the same rows: FRAMECOST 16 and JOINPARITY 4 against hotfix 187, ROUNDTRIP 7 against hotfix 185 (its new rows pass).
 - The stones on the card (RTX 3080, build 497b2478f8d9, no measuring code in the page): three browser sessions (one Gamer, garage, Gamer, F5, Gamer; two Gamer, live switch to Ultra, F5, Ultra), no hang, no errors. Longest freezes, all while loading: 2.4 s at Gamer, 2.8 s after F5, 2.7 and 4.0 s after F5 into Ultra. There is no run with the old stones to compare them with.
 - Not measured: frame time of any of the three; the gauge cull's picture pair at 2560x1440 is still to come.
+
+## POSE-HOLD (16 Dec 2026, * World · map reds): AFTER "SIM DIVERGED", FLY AGAIN GAVE A DEAD COCKPIT AND A BROKEN PILOT UNTIL A RELOAD
+
+- THE FAULT, live on hotfix 185: the physics breaks down (the SIM DIVERGED card), the page posed the aeroplane on positions that are not numbers, and everything eased from its last value kept the NaN for good (`R += (raw - R) * k`). After Fly, with no reload: airspeed, altitude and G dead in the cockpit, the pilot's arms and four moving groups gone, the wreck's geometry measured on NaN.
+- THE FIX, app.js poseSound(): a pose with any position or the CG speed not finite, or a position past 1e7 m, is not drawn; the last sound one stays on screen. The speed is read too because the worker's snapshot breaks in the velocities one frame before the positions. cockpit.js: a needle skips a reading that is not a number. The netto variometer the same.
+- NOT SILENT: the recorder's 'diverged' event has the aeroplane, the step, the last good time and speed, and the first broken quantity (node and axis), once.
+- GATE SIMDIVERGE reads the scene as the renderer does (the whole scene's matrices). New rows: DRAWN (no number in the scene that is not finite), HELD (the last sound pose, 0 mm), FRESH (from the first frame after Fly the aeroplane on the solver's place, every part and the pilot where a sound flight has them), INSTRUMENTS, RECORDED. On the fix: HELD 0 mm, FRESH within 3.8 mm, 21 instruments all numbers, the altimeter 0.037 -> 0.043 m. --selftest CAUGHT. The same gate FAILS on hotfix 185 (8 rows) and on the first version of this fix, which left the instruments dead (5 rows).
+- Cloud, WORKER-4, on 39d454efe (hotfix 185 + this): SIMWORKER-EDGES cub, RECDIVERGE, DMGWRECK, DMGSKIN, DMGHEAL, DMGGLASS, POSEHIDDEN, POSEBACK PASS.
+- KNOWN REDS, not this (neither gate loads app.js or cockpit.js): DMGSETTLE, 3 rows with the numbers of 10 Dec (cub trunk-2.5 cover -26.5 cm, metal trunk-0 cover -45.0 cm, metal trunk-2.5 0.080 m/s; * Deform); DMGLOOK, 2 time-limit rows (4.4 ms a plan, on the list of limits missed on the cloud machines).
+- KNOWN RED, not this: SIMWORKER-EDGES cessna, the flight ends before the edit (crashed). It is the script's own hand: 5 s with nothing held, 14 to 39 km/h, through the user's parked cars. Its fix is the next ready (EDGES-HAND).
+
+## ENGUNITS E0: THE ENGINES ARE A LIST IN THE GARAGE, AND NOTHING MOVED (* Livery, 15 Dec 2026)
+
+WHY: the user wants the engines to be "a properly managed dynamic number", each with its own mount, cowl, count and type, and "the cub, Jodel, Cessna, etc. and all the other official planes should keep working". E0 gives the editor that shape only; what is drawn and flown stays as it was. E1 (a cowl and a nacelle per engine), E1m (pylons) and E2 (Add engine) build on it. E2b (retractable pylon, ducted, tip propellers) and E4 (mixed engine types) are on hold by the user: no code.
+
+- The list is DERIVED: tools/_cage_parts.js engUnitsOf reads engMount and its rows and gives the units (mount, simple or mirror, pusher / puller / both, count). Nothing writes P.engUnits and no card's spec carries one.
+- The parts tree shows one part per unit, named by its place ("Engine 2 · back · pusher"), added after Engine 1's by refreshUnitParts. Selecting one shows its seven sections in the user's order: mounting point, simple or mirror, pusher / puller / both, what it wears, number, type, tuning. They are sections of the panel, not a sequence of steps. In E0 the panel only reads.
+- The panel follows the list (src/viewer/editor.js unitSync): another plane loaded, a tile or an undo redraws the selection, and a unit that went away hands it to Engine 1. It never redraws under a slider in hand.
+- The cowl layer's faces (engineFaces) and the engine layer's count go through the list. Two counts the old table had wrong are right now (the tandem is 2 engines, the fin 1), and the reason given for an engine that could not be drawn names its own mount.
+- FLYDIY_LAYER_OVERRIDE (tools/_scene_headless.js, _load_build.js): a test-only folder of other copies of some editor layers, for a gate's A/B. Unset, nothing changes.
+- New GATE ENGUNITS (tools/_engunits_check.js): the mapping, the count, the tree, the panel's redraw, never written, and every official plane plus 13 engine layouts through the game's load chain against master's layers (c1d0e0def): the spec the game flies is byte-identical.
+- GATES on 147190956 against master c1d0e0def (WORKER-5, claude/ci-results-engunits-e0-2): PARTS, FRAMES, JOINPARITY and ENGCONFIG are red on both sides with the same 24 rows, word for word.
+- After those gates ran, its pictures showed one more: a push-pull, then a trimotor loaded with Engine 2 selected, and the section kept the heading "Engine 2 · back · pusher". editor.js partsShown remembers what a selection shows; that memory now goes when the units' parts are spliced (CAGE_PARTS.rev). Two new rows in GATE ENGUNITS 3b.
+- GATES on 041137be5's sources, before that fix (WORKER-5, claude/ci-results-engunits-e0-3), against master a0c0713c1: GARAGEFIRST SKINMAT LIVERYREACH EDBUGS GARAGEBUGS HISTORY JOIN SAVE BENCH PASS; UISMOKE PHONETAP GARAGETAPS PARTS red on both sides, the same rows.
+- GATES on these sources, built (WORKER-5, claude/ci-results-engunits-e0-4), against master 9fe29d77f: ENGUNITS PASS (49 of 49 byte-identical), COWL ENGID ENGDRAWN DESIGN JOIN EDBUGS GARAGEBUGS HISTORY SAVE PASS; PARTS red on both sides, the same 2 rows. In the page (push-pull, then the trimotor with Engine 2 selected): title, section heading, text and the Powerplant's list are each plane's own.
+
+## MIR-OVER AND THE FOLDED SHADOW'S MATERIAL (16 Dec 2026, Perf Lead, claude/ready/mirover-1 a96a7ae8d and claude/ready/matsite-1 5be25d791)
+
+- perf-lead-mirover-1 a96a7ae8d (Perf Lead, MIR-OVER): the lake reflection is no longer drawn again for water the player can't really see while the aeroplane stands on dry land inside a lake's bounding rectangle. For the player: fewer long frames on the strips concerned (w13, w15, w22, parts of cb_sea and w17); where water is seen, the reflection looks the same. Why: the size test of WS-280 was skipped "over water", and over water was answered for the lake's box (at w15 a 4.8 x 3.2 km lake, 176 m below the strip). Now `WF.overWaterDraw(x, z)` asks for the lake itself plus 10 m of shore, for the eye and for the aeroplane; the sea as before. ON; ?mirover=0 or `WATER.mirror.overBox = true` (live) puts the old rule back. GATE MIRROWN section 8; it fails with the old rule. Cost before the fix, w15, parked, 3080, 5120 x 1440, Gamer, from the GPU timers of one flight log (f1194d316): 10.5 ms in each frame that drew the mirror, 18 % of the frames, about 1.9 ms a frame on average. 1920 x 1080, at a lake's bank from 20 m and 4 m: old and new pictures differ no more than two of the old rule; slow roll from 20 m inland to the water: no pop. NOT MEASURED YET: the gain at w15, a picture at a seaplane dock, other cards. Seen and not fixed: where two lakes' boxes overlap, the first box wins and the mirror plane can be the wrong lake's.
+- perf-lead-matsite-1 5be25d791: the plane's folded shadow material is made through MATLIB with the same settings (GATE ASSETS had been red since hotfix 175: 13 material sites in app.js, 12 allowed). Nothing to see.
+
+## HOTFIX 189 (16 Dec 2026, A0 · Assist): POSE-HOLD, THE ENGINE LIST, MIR-OVER, MATSITE (on hotfix 188; build 4cca67c6a843)
+
+- Holds mapreds-posehold-1 (938c27984), engunits-1 (2b389d1ae), mirover-1 (a96a7ae8d) and matsite-1 (5be25d791); their entries above.
+- Cloud, WORKER-5, on 259a9552f (without mirover and matsite): SIMDIVERGE, FLIGHTREC, EDBUGS, HISTORY, SAVE, JOIN, COWL, ENGID, ENGDRAWN, BOOT, GARAGEFIRST PASS; ENGUNITS whole PASS, 49 of 49 planes byte-identical. PARTS red with the same 2 rows as hotfix 187. FRAMECOST 16 rows. UISMOKE was red for the stand-in repaired in 188.
+- Cloud, WORKER-2, on 91a01202d (all four, the same game sources as this build): UISMOKE, BOOT, GFX, MIRROWN, WATER, REFLOCK, LAKEBED, ASSETS (red since 175, green again), PROGRAMS, MATLIB, WORLDRENDER, FLIGHTREC PASS. FRAMECOST red with the same 16 rows as hotfix 187.
+- Not measured: mirover's gain at w15, and its picture at a seaplane dock.
+
+## READY claude/ready/pilot-landing-way-1 (PILOT, 16 Dec 2026) - THE WAY IN THAT DOES NOT GO THROUGH THE HILL (fix 1 of 2)
+The fault (live, e723d4d08, flown in node from HOME in calm air): the autopilot's Cub flies its final into a hill at w4 Mountainside Strip (1.1 km short) and at
+mn_strip Copperhead Mine Street (1.85 km short). It also breaks at w11 Cabin Lake Meadow and w17 Barely A Strip: those two are bowls and are FIX 2.
+Why: siteScoreDirections (25_airfield.js) charged a flat 1000 for an approach steeper than the aeroplane flies AND 1000 for a go-around it cannot climb, and 500
+for landing against a one-way strip's named way. So
+- ONE-WAY-LAND: on a one-way strip with a steep way out the pilot landed from the CLOSED end (14 of 160 cases; the Cub at w4 down 21 %). Now the named way in
+  carries no go-around charge. Two-way strips keep theirs.
+  Its approach past the aeroplane's slope is said and not charged either (a first version charged it: the user's Cub, in from East Point, landed over Jolene
+  AFB w2's closed end and left without turning round; GATE TOUR caught it).
+- APPROACH-LEAST: anywhere else an approach past the aeroplane's slope now costs 2000 + 400 per limit's worth past it: never the way through the hill to save a go-around
+  (the Cessna and the Jodel at w8 in a wind), and of two such ways the one that asks least (the Cub at w17 took 30.8 deg over 12.5).
+- THE STORY's final (79_story.js storyFinalWay) is on a one-way strip's named way, as the pilot lands it.
+FLOWN with it (node, calm, from HOME, first approach): Cub > w4 lands, sink 0.93 m/s, 0.8 m off centre; Cub > mn_strip lands, sink 1.49, 0.2 m off centre, 121 m left.
+The Cessna > w8 in the 8 kt that blows down its clear way: LIVE takes the way through the hill and breaks on it, 1.25 km short, 10 g; with this it lands on the centre
+line with 147 m left, at 4.6 m/s, nothing bent. That sink is an older fault, not this one's: the same 4.6 in calm air (its short-field flare begins 9 m up and floats
+at 5; own fix, after fix 2). The user's Cub, East Point > w2 > HOME: in over the named end, round, out the named way, as live.
+KNOWN, NOT FIXED: at w4 the Cub stops on the 29 % slope 112 m short of the top (its nose swings in the uphill roll).
+GATES NEW:
+- ONEWAYLAND (tools/_onewayland_check.js): 5 cards x every one-way strip x 2 winds x an arrival from EVERY land field, the story's final, the way OUT
+  (the record's where it names one, whichever way the nose points; else the same answer either way, the strips listed), a calibration. PASS: 4000 of 4000 land the named way, 160 of 160 leave by
+  the named way out. Eight strips name no way out (xw_rough w3 mn_strip w12 w13 w14 w15 w23): the pilot chooses there, as on master, never by where the nose points
+- FINALCLEAR (tools/_finalclear_check.js): the final the pilot plans stands 2 m over the ground and the trees, every land strip x 8 cards x 5 winds x 8 bearings, no
+  flight. **RED BY DESIGN at w11 and w17 until fix 2 (claude/bowl-land), each row with its reason; a strip marked NEW is not expected.**
+  On these sources: FAIL 12 = w11 and w17 x 6 cards (the C172 and the DC-3 need more strip and are not asked), 6760 plans, 88 s; nothing NEW.
+REPLACES pilot-oneway-land-1 (never pushed). NOT INSIDE: the bowl landing, taxi4-2, the turn-around.
+SINCE WHEN: not a recent landing. Train L40T (1 Dec) on its own map plans the same four finals into the ground, to the metre (w11 -215, w17 -408, mn_strip -95, w4 -14).
+GATES (b = these sources on hotfix 188, the tree is on 189, which changes nothing in src/core; m = e0218fdc7, hotfix 188, or 008d91cf1, hotfix 186, where said; by check name):
+- TOUR b RED, 7 rows; m (186) the same 7, word for word. Among them the Cessna 172, w3 > tw_ski - ON LIVE TOO, both sides read:
+  b "stopped at its To with no fault (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)"
+  m "stopped at its To with no fault (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)"
+  and the user's Cub w2 > HOME "the roll began at the strip's hold or nearer the end (513.7 m (the hold 110 m in))", the same on both (it turns round where it stopped).
+- UNIFY b RED, 5 rows, all at tw_ski; m (186) the same 5, word for word. (186 to 188: 13 lines of 30_solver.js in src/core; 189: none.)
+- WS109 PASS. ONEWAYLAND PASS. FINALCLEAR RED by design (above).
+- DESTTO b RED on store:cub only; m (188) the same row. MISSIONFEAS b RED, 3d's 2 rows (taxis in, stops on the stand, 913.6 m); m (188) the same 2.
+- ALTIPORT b RED, 7 rows (2 the Cub's game day and the final's height at tw_ski, 1 the doctored arrival, 4 the metal Cessna); m (186) the same 7, word for word.
+- PILOT PASS. STORY PASS. BUILT + COMMITHYGIENE are run on the final SHA, the result in the message to Assist.

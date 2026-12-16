@@ -198,7 +198,10 @@ function makeContext(opts) {
   const loaded = [], errors = [];
   for (const f of MANIFEST.editor) {
     if (skip.has(f)) continue;
-    const code = fs.readFileSync(path.join(T, f), 'utf8');
+    // (FLYDIY_LAYER_OVERRIDE, a gate's A/B: a folder holding OTHER copies of some editor layers - a base commit's - read
+    // in their place; GATE ENGUNITS runs the official cards with its three files at master's. Unset = the tree's own)
+    const ov = process.env.FLYDIY_LAYER_OVERRIDE && path.join(process.env.FLYDIY_LAYER_OVERRIDE, f);
+    const code = fs.readFileSync(ov && fs.existsSync(ov) ? ov : path.join(T, f), 'utf8');
     try { vm.runInContext(code, ctx, { filename: f }); loaded.push(f); }
     catch (e) { errors.push(f + ': ' + (e && e.message)); }
   }
