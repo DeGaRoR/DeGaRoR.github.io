@@ -1,6 +1,6 @@
-2026-12-16T08:20:47Z
-RUNNING: cabinfar-9 (Jodel check only, acbfbfba6) since 08:20:2xZ
-QUEUE PLACES: 1 cabinfar-9 Jodel (running) / 2 cabinfar-11 (442f28fc5) / 3 tree-sheets-2 steps 2-4 (step 1 TREESHEETS PASS, pushed) / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 presetnote-1
+2026-12-16T08:26:27Z
+RUNNING: cabinfar-9 (Jodel check only, acbfbfba6) since 08:20:25Z
+QUEUE PLACES: 1 cabinfar-9 Jodel (running) / 2 cabinfar-11 (442f28fc5) / 3 tree-sheets-2 steps 2-5 (N fed1e4f75, M 4b0972afc) / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 engunits-ab-1 part 2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5 / 12 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -13,6 +13,7 @@ Finished jobs:
 - tree-sheets-2 (* World · piers ~06:15Z) REPLACES tree-sheets-1 steps 2-4, same place (after cabindraws-6). Its M FRAMECOST is not run: pl-base186-1 holds one for 008d91cf1 (--jobs=1).
 - presetnote-1 (* World ~07:20Z, 'after pavmem-2, not urgent'): pavmem-2 already done, so at the end of the queue in arrival order; A0 can move it.
 - A0 Integration ~07:50Z: cabinfar-9 first after the running job (tree-sheets-2 step 1, not stopped), then tree-sheets-2 steps 2-4. Fleet fixes: cabinfar-9 -> only its Jodel check (on acbfbfba6); cabinfar-10 held, then replaced by cabinfar-11 (~07:55Z) in the same place: after the Jodel check, before tree-sheets-2 steps 2-4. Step 2 one gate per call, each pushed as it ends.
+- tree-sheets-2 steps 2-4 moved to newer refs (* World · piers ~08:25Z): N fed1e4f75, M master 4b0972afc (hotfix 189); + step 5 (treesheets on N again). Same place: after cabinfar-11. They had not started.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
