@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 01:08Z
+# WORKER-2 status, 2026-12-16 01:29Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **planes-lim-1**, started 01:03Z
+- **planes-lim-1**, started 01:03Z: planes-lim-1: side a 9642fc0de, side m 25a898def. STATIC DONE; progress.txt:; moved.txt:
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -311,6 +311,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:02Z stones1 WITHDRAWN unrun by World · rocks & ground (branch moved onto hotfix 184b; stones2 on WORKER-1).
 - 01:04Z planes-lim-1 (Planes, urgent user decision; a 9642fc0de, m 25a898def) STARTED 01:03:51, ALONE. Planes asked for it beside planes-genfuel-a, pausing genfuel-a if short; A0 Integration's order is one lane only and Planes jobs never side by side, and a SIGSTOP pause would cut genfuel-a's gate timers. So genfuel-a was STOPPED (second attempt, 3/36 jobs, NO VERDICT, kept as cut2_run.log) and reruns right after planes-lim-1. lim-1 pushes at STATIC DONE, every 30 min, and at the end.
 - 01:08Z Queued planes-lim-2 (Planes; a ae76a9a8f, m a60abd2ae; static, 14 planes) right after planes-lim-1, before the planes-genfuel-a rerun. planes-lim-1 stays on its refs.
+- 01:29Z planes-lim-2 CHANGED before start (Planes' second text): side a 77c564ffe (m a60abd2ae unchanged), static on 24 planes, push, then 8 planes flown on side a, push. It stays right after planes-lim-1, not beside it: A0 Integration's order is one lane only, Planes jobs never side by side.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
