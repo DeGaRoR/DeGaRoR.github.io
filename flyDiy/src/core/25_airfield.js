@@ -534,7 +534,11 @@ function siteScoreDirections(model, wind, lim, pref, oneWay) {
     // as the take-off's way out is (PILOT-UNIFY, below): the final is flown every time, the go-around only sometimes. At the same flat -1000
     // the wind or a 1500-a-unit grade chose: at Hiking Strip (w8) the clear way was left for one 55 m under the ground, and at Barely A
     // Strip (w17) the Cub took the way that asks 30.8 deg over the one that asks 12.5. 400 more per limit's worth past the limit
-    if (land && reqGs > gsMax) { sc -= 2000 + 400 * Math.min(50, (reqGs - gsMax) / Math.max(1e-3, gsMax)); why.push('approach needs ' + (Math.atan(reqGs) * 57.3).toFixed(1) + ' deg'); }
+    // ...and, like its go-around (ONE-WAY-LAND, below), the steep approach of a one-way strip's named way is said and not charged: the 2000 sent
+    // the user's Cub, in from East Point, over Jolene AFB's closed end (GATE TOUR, w2: it left without turning round)
+    const inWay = land && oneWay && pref && D.u[0] * pref[0] + D.u[1] * pref[1] > 0;
+    if (inWay && reqGs > gsMax) why.push('the one way in, its approach needs ' + (Math.atan(reqGs) * 57.3).toFixed(1) + ' deg');
+    else if (land && reqGs > gsMax) { sc -= 2000 + 400 * Math.min(50, (reqGs - gsMax) / Math.max(1e-3, gsMax)); why.push('approach needs ' + (Math.atan(reqGs) * 57.3).toFixed(1) + ' deg'); }
     else if (land && reqGs > gsNom) { sc -= 100 * (reqGs - gsNom) / Math.max(1e-3, gsMax - gsNom); why.push('steeper approach ' + (Math.atan(reqGs) * 57.3).toFixed(1) + ' deg'); }
     // PILOT-UNIFY (the user, 13 Nov: the Jodel must take off from Jumbo Mine): A CLIMB-OUT PAST THE AEROPLANE'S IS GRADED. Both of
     // Jumbo Mine's ways out failed the Jodel's 8 % - the valley's by 9.3 %, the mountain's by 207 % - and at a flat -1000 each the
@@ -545,7 +549,6 @@ function siteScoreDirections(model, wind, lim, pref, oneWay) {
     // GO-AROUND. A one-way strip is one because a hill stands past it; the cone's -1000 there outweighed the one-way's -500 and the
     // aeroplane landed the closed way: the C172 and the Jodel at Jolene AFB, the Cub at w4 DOWN 21 %, four at Jumbo Mine (14 of 160
     // cases, GATE ONEWAYLAND). It lands the named way and says what the go-around lacks; a strip with two ways is scored as before
-    const inWay = land && oneWay && pref && D.u[0] * pref[0] + D.u[1] * pref[1] > 0;
     if (inWay) { if (D.reqClimb > climb) why.push('the one way in, its go-around needs ' + (D.reqClimb * 100).toFixed(1) + '% climb'); }
     // BOWL-LAND: where the approach itself is past the aeroplane's the final is the short one from inside the hills, committed: no go-around to weigh
     // (Rufus took w11's other way for its climb-out - the way where no circle fits)
