@@ -125,9 +125,9 @@
     // (~900 m) a blotch is a few pixels: 'lean far' draws one set there (8 ms of 44 at 300 m on the wide screen)
     { k: 'ground', label: 'ground blend', steps: [
         // (the user's ladder, A0 9 Dec: TERRAIN STEP 0 = plain, 1 = quick, 2 = quick+, 3 = today's look - full / lean far / lean by preset)
-        { v: 'full', label: 'full', why: 'TERRAIN STEP 3, today\'s look: every terrain type blends its 2-3 texture sets at every distance' },
-        { v: 'far1', label: 'lean far', why: 'TERRAIN STEP 3, today\'s look: one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
-        { v: 'lean', label: 'lean', why: 'TERRAIN STEP 3, today\'s look as "current" draws it: one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
+        { v: 'full', label: 'full', why: 'TERRAIN STEP 3: every terrain type blends its 2-3 texture sets at every distance' },
+        { v: 'far1', label: 'lean far', why: 'TERRAIN STEP 3: one set per terrain type past ~400 m, where a blotch is a few pixels; all of them near (~10 ms on a 5120 x 1440 screen at 300 m, 5 ms at 30 m)' },
+        { v: 'lean', label: 'lean', why: 'TERRAIN STEP 3: one set per terrain type everywhere - the material patchwork near the ground is gone, its colour stays' },
         // G1521 (POTATO-DEEP, the user on the GTX 660: "detailed ground textures were still present" - 'lean' is the same
         // splat program with one set a type: the 5 x 5 code vote, hex-tiled colour + normal fetches, the IBL'd roughness)
         // TERRAIN STEP 1 (the user 8 Dec, 20:35: S0.1 'ok for the performance and should be kept in the ladder'): the ground v2 program
@@ -138,10 +138,10 @@
         // TERRAIN STEP 2, textured (the user 9 Dec: "what's the best we can do with textures? ... we need to have a level doing that"):
         // v2 stage 2 (the strip 'v2s2') - quick+ with the dominant type's texture in its own colours near (the same 3 fetches at
         // the 256 px level, no normal map, no 5 x 5 vote, no second set's texture): the textures back at quick+'s cost
-        { v: 'v2c', label: 'textured', why: 'TERRAIN STEP 2, textured: quick+ with each terrain type\'s own texture in its colours near you (one texture, low resolution, no relief) - the look of lean at a fraction of its cost' },
-        { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece): each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean' },
-        { v: 'v2', label: 'quick', why: 'TERRAIN STEP 1: each terrain type its own colour near and far with a light grain - most of the detail gone, a fifth of the cost of lean' },
-        { v: 'plain', label: 'plain', why: 'TERRAIN STEP 0: no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile)' } ] },
+        { v: 'v2c', label: 'textured', why: 'TERRAIN STEP 2, textured: quick+ with each terrain type\'s own texture in its colours near you (one texture, low resolution, no relief) at a fraction of the cost of lean' },
+        { v: 'v2b', label: 'quick+', why: 'TERRAIN STEP 2 (its first piece): each terrain type its own colours in soft patches near and far with a light grain - the patchwork back at a fraction of the cost of lean, the bog\'s ponds are missing' },
+        { v: 'v2', label: 'quick', why: 'TERRAIN STEP 1: each terrain type its own colour near and far with a light grain - most of the detail and the bog\'s ponds gone, a fifth of the cost of lean' },
+        { v: 'plain', label: 'plain', why: 'TERRAIN STEP 0: no ground textures: the satellite colour with a fine grain - the cheapest ground (no texture sets fetched, a far shorter compile), the bog\'s ponds are missing' } ] },
     { k: 'terrain', label: 'terrain detail', steps: [
         { v: 1, label: 'exact', why: 'every ridge and bank to a pixel (the whole ring, the far terrain at 1 px)' },
         { v: 2, label: 'fine', why: 'the terrain within 2 px of its true shape - a far ridge may shift by a pixel as you fly' },
@@ -461,8 +461,13 @@
     potato:  Object.assign({ ground: 'plain', scale: 1, cover: 'off',  scenery: 'low',  drawDist: 'vis',  terrain: 6, aa: 'msaa4', density: 100, bands: 'near', shadows: 'off',   canopy: 'off', rails: 'off', poles: 'off', glare: 'off', sway: 'off', mist: 'on',    clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_BLOOM),
     // (retro's ground: quick+ - the user via A0, 16 Dec; plain since 4 Dec)
     retro:   Object.assign({ ground: 'v2b',   scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
-    current: Object.assign({ ground: 'lean',  scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
-    gamer:   Object.assign({ ground: 'far1',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    // (current's ground: textured with the ponds too, from lean - proposal E2, A0 16 Dec on Perf Lead's figures: lean here would look richer than gamer above
+    //  it. Standing at Plateau Wild Strip, 1440p 22.0 -> 19.6 ms a frame, 1080p 18.1 -> 16.6)
+    current: Object.assign({ ground: 'v2c',   scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    // (gamer's ground: textured, from lean far - DEFAULTS-2, proposal E, A0 16 Dec under the user's 'updated defaults for our preset configs': one texture a
+    //  terrain type near you, the bog's ponds drawn since WS-364, the full shadows kept; the ground's relief is not drawn. 3080, 5K, Plateau Wild Strip's
+    //  approach at 60 m: 25.2 ms a frame against lean's 31.1)
+    gamer:   Object.assign({ ground: 'v2c',   scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
@@ -527,20 +532,30 @@
   };
   const DEFAULT = 'gamer';
   const PRESET_LABEL = { laptop: '0 phone', potato: '1 laptop', retro: '2 retro', current: '3 current', gamer: '4 gamer', ultra: '5 ultra' };   // THE LADDER 0-5 (the user 9 Dec: "Phone is 0, Laptop is 1, Retro is 2, Current is 3, Gamer is 4, Ultra is 5"; the ids stay)
+  // DEFAULTS-2: WHAT GOES WITH THE GROUND besides its program - the far rocks' map (render_world) and how deep the mud is drawn (pavement
+  // mudTier) follow the ground row: 'plain', 'lean' or 'full'. Gamer and ultra keep full's on any ground but plain; on the
+  // other presets lean and the quick grounds (v2, v2b, v2c) take lean's: current and gamer as they were; retro lean's (A0, 16 Dec: plain had neither, and quick+ had brought full's unseen); a
+  // custom mix by the preset it was built on
+  const groundTier = () => S.ground === 'plain' ? 'plain' : S.build === 'gamer' || S.build === 'ultra' ? 'full' : S.ground === 'lean' || /^v2/.test(S.ground) ? 'lean' : 'full';
+  // the ground's and the shadows' words come from the preset's own rows, so a description can't say what the preset no longer does
+  const GROUND_WORDS = { plain: 'plain ground', v2: 'simple ground, one colour a terrain type', v2b: 'simple ground in soft patches of colour', v2c: 'one ground texture a terrain type near you',
+    lean: 'one ground texture a terrain type with its relief, near and far', far1: 'every ground texture near you, one a terrain type past 400 m', full: 'every ground texture at every distance' };
+  const SHADOW_WORDS = { off: 'no shadows', near: 'near shadows', full: 'full shadows', ultra: '4096 shadows' };
+  const gw = p => GROUND_WORDS[PRESETS[p].ground], sw = p => SHADOW_WORDS[PRESETS[p].shadows];
   const PRESET_WHY = {
     laptop:  '0 Phone - phones, Intel HD / UHD, AMD integrated: half resolution in flight, plain ground, no ground cover, sparse forest pictures, no shadows, no post effects',
     potato:  '1 Laptop - Iris Xe, GTX 600-900, GT / MX: plain ground, scattered clouds, soft AA and the bloom',
-    retro:   '2 Retro - GTX 1060 / RX 580 class: simple ground in soft patches of colour, near trees and near shadows, the mist on the land, bloom and sun rays',
-    current: '3 Current - RTX 3060 class: lean ground textures and ground cover, near shadows, smooth AA, water reflections',
-    gamer:   '4 Gamer - RTX 3080 class: detailed ground out to the visible distance, the full ground cover, a dense forest, full shadows, smooth AA',
-    ultra:   '5 Ultra - everything at its maximum: real trees, the densest forest, 4096 shadows, the mown lawn, full water, full draw distance, smoothest AA',
+    retro:   '2 Retro - GTX 1060 / RX 580 class: ' + gw('retro') + ', near trees, ' + sw('retro') + ', the mist on the land, bloom and sun rays',
+    current: '3 Current - RTX 3060 class: ' + gw('current') + ', a light ground cover, ' + sw('current') + ', smooth AA, water reflections',
+    gamer:   '4 Gamer - RTX 3080 class: ' + gw('gamer') + ', the full ground cover, a dense forest, ' + sw('gamer') + ', smooth AA',
+    ultra:   '5 Ultra - everything at its maximum: ' + gw('ultra') + ', real trees, the densest forest, ' + sw('ultra') + ', the mown lawn, full water, full draw distance, smoothest AA',
   };
 
   // ---- the state ----------------------------------------------------------
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 16, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 17, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (17: DEFAULTS-2, current's and gamer's textured ground; 16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -613,6 +628,13 @@
         if (Object.hasOwn(PRESETS, v.preset)) Object.assign(v, PRESETS[v.preset]);
         if (v.rockLook === 'classic') v.rockLook = 'new';
         v.pv = 16;
+      }
+      // pv 16 -> 17 (DEFAULTS-2, the user via A0, 16 Dec): current's and gamer's ground moved. A player ON either takes the new one once
+      // (picking another ground there had made the mix custom, so the saved one was the default; picking the same one by hand leaves no
+      // trace and moves too). A custom mix keeps its ground: whether it was picked or came with the preset cannot be told
+      if (v && !(v.pv >= 17)) {
+        if (v.preset === 'current' || v.preset === 'gamer') Object.assign(v, PRESETS[v.preset]);
+        v.pv = 17;
       }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
@@ -807,7 +829,7 @@
         // G1521: the plain ground re-keys the ground's programs (and fetches the sets the first time a step wants them) - live
         // both ways (G1531: leaving plain once drew no ground - three's cached program met a plain compile's uniforms; the
         // ground hook now hands every state the same uniforms, render_world; GATE SPLAT holds it)
-        const plain0 = !!(sp.plain && sp.plain());
+        const plain0 = !!(sp.plain && sp.plain()), pools0 = !sp.pools || sp.pools();
         if (sp.plain) sp.plain(S.ground === 'plain');
         // TERRAIN STEP 1: the v2 program is the splat's strip 'v2s0' - in on 'v2', out on every other step (the strips the rest set are kept)
         // (TERRAIN STEP 2: 'v2s1' on 'v2b', 'v2s2' on 'v2c' the same way - one v2 strip at most)
@@ -815,7 +837,8 @@
           const next = was.filter(x => !/^v2s\d+$/.test(x)).concat(want ? [want] : []);
           if (next.slice().sort().join() !== was.slice().sort().join()) sp.strip(next); }
         // PLAIN-TUFTS: the grass wears the ground as drawn (render_world groundMeanAt) - planted again when the plain ground comes or goes
-        if (sp.plain && !!sp.plain() !== plain0 && W.TREE_FILL) for (const k of ['grass', 'lawn']) { const r = W.TREE_FILL[k] && W.TREE_FILL[k](); if (r && r.replant) r.replant(); }
+        // (and when the quick grounds come or go: the bog's pools are drawn or not, render_world poolAt)
+        if ((sp.plain && !!sp.plain() !== plain0 || sp.pools && sp.pools() !== pools0) && W.TREE_FILL) for (const k of ['grass', 'lawn']) { const r = W.TREE_FILL[k] && W.TREE_FILL[k](); if (r && r.replant) r.replant(); }
         applied.ground = S.ground; } }
     if (W.WORLD && W.WORLD.ground && applied.terrain !== S.terrain) {
       const g = W.WORLD.ground, far = g.farLod && g.farLod(), ring = g.ringLod && g.ringLod();
@@ -1436,8 +1459,9 @@
   // this script, from the same stored key, so read the truth back
   if (W.THREE && W.THREE.ColorManagement) S.colour = W.THREE.ColorManagement.enabled ? 'managed' : 'linear';
   W.GFX = {
-    OPTIONS, PRESETS, PRESET_LABEL, DEFAULT, BANDS, SHADOWS, GROUPS,
+    OPTIONS, PRESETS, PRESET_LABEL, PRESET_WHY, DEFAULT, BANDS, SHADOWS, GROUPS,
     get: () => Object.assign({}, S),
+    groundTier: () => groundTier(),   // DEFAULTS-2: 'plain' | 'lean' | 'full', what the far rocks' map and the mud's depth follow
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
     pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),   // PAVE-MIN: this load's rung (pavement.js detail())
