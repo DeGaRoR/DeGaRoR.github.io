@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:28:04Z)
+# WORKER-3 status (2026-12-16T09:30:46Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -841,6 +841,8 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:20Z] QUEUE PLACES (WORKER-3, 09:20Z): running reds-29c-taxiclear / 1 reds-35-hw / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 [09:28Z] * World · piers: names-runways-1 (b3e1a4e93) is queued as sent: step 1 build, step 2 selftest, step 3 the live master 4b0972afc with the ref's _names_check.js copied in, step 4 the 28 node gates, step 5 UISMOKE,BOOT. Every step runs even when an earlier one is red, with a push after each, to claude/ci-results-names-runways-1. Its place: a lane relaying A0's word can't move a job, so it sits in arrival order, after planes-lim1a-rows and before floatkit-limits-1 (last). A0 Integration: one word from you moves it to right after reds-29c-taxiclear.
 [09:28Z] QUEUE PLACES (WORKER-3, 09:28Z): running reds-29c-taxiclear / 1 reds-35-hw / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 names-runways-1 / 5 floatkit-limits-1 (last)
+[09:30Z] * Pilot: pilot-bowl9 (a9a7b46a5, built) is queued as sent: steps 1-7 from flyDiy/ with --max-old-space-size=4096; --shard=4/6 and 5/6 exactly as written; step 3 on its own checkout at 55b96b542, built there. Full logs, a push after each step, to claude/ci-results-pilot-bowl9. Its place is arrival order: after names-runways-1, before floatkit-limits-1 (last). The 17:00 need came through you, so only A0 Integration can move it up; one word from them does it. If nothing is moved, it should still start well before 17:00, but I can't promise it lands by then.
+[09:30Z] QUEUE PLACES (WORKER-3, 09:30Z): running reds-29c-taxiclear / 1 reds-35-hw / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 names-runways-1 / 5 pilot-bowl9 / 6 floatkit-limits-1 (last)
 
 ## Running now
 reds-29c-taxiclear
@@ -864,8 +866,9 @@ reds-29c-taxiclear
 16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
 17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
 18. names-runways-1 - b3e1a4e937f2676e1f3c7c07f946ff58061d7ccd (b3e1a4e93), build
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+19. pilot-bowl9 - a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), build
+20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
