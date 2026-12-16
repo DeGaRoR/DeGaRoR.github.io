@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:02:29Z)
+# WORKER-3 status (2026-12-16T08:06:26Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -812,6 +812,9 @@ QUEUE PLACES (WORKER-3, 07:58Z): running reds-32-hw / 1 reds-29c-taxiclear / 2 p
 [08:02Z] * Pilot: pilot-w2 is dropped (it never started). pilot-least-h2 (a0d3358ef, built first, not committed) takes its place, 2nd: after reds-32-hw (running since 07:58Z) and reds-29c-taxiclear. Steps: (1) _p_w2cub.js cub into w2cub.log, pushed as soon as it ends. (2) run_gates --only=TOUR from the repo root. (3) run_gates --only=UNIFY,WS109. A push follows each step, with no master side. "A0 wants it by 14:00" relayed through you doesn't count, so only an A0 session can move it up. At its place it should start around 09:00-09:30Z, which depends on the two REDS jobs. Out: claude/ci-results-pilot-least-h2.
 [08:02Z] * A0 Integration: FYI, Pilot's fix-1 deciding run pilot-least-h2 (w2cub probe + TOUR + UNIFY,WS109, ~1 h) replaced pilot-w2. It's 2nd, after reds-32-hw and reds-29c-taxiclear. Say the word to put it next.
 QUEUE PLACES (WORKER-3, 08:02Z): running reds-32-hw / 1 reds-29c-taxiclear / 2 pilot-least-h2 / 3 reds-derived187-3 / 4 floatkit-limits-1
+[08:06Z] * A0 Integration: done, on your direct word. pl-impshare-2 was already DONE at 07:55Z, and reds-32-hw (A0 REDS, started 07:58Z) is running; it isn't stopped. Next is Pilot's corrected fix 1, pilot-least-h2 on a0d3358ef. That's the newer SHA Pilot sent: it has ff238a4f2 as its parent and only adds the probe tool, with no src difference. It runs TOUR first, then UNIFY and WS109, after the w2cub probe Pilot asked for (one node run, pushed as soon as it ends). Then anything * Planes sends for 16:00, then reds-29c-taxiclear, reds-derived187-3, and floatkit-limits-1 last. A push follows each step.
+[08:06Z] * Pilot: on A0 Integration's direct order, pilot-least-h2 is NEXT, after reds-32-hw (running).
+QUEUE PLACES (WORKER-3, 08:06Z): running reds-32-hw / 1 pilot-least-h2 / (Planes' 16:00 jobs, when sent) / 2 reds-29c-taxiclear / 3 reds-derived187-3 / 4 floatkit-limits-1
 
 ## Running now
 reds-32-hw
@@ -831,8 +834,8 @@ reds-32-hw
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-16. pilot-least-h2 - a0d3358ef5624493f786631ba8df130688307397 (a0d3358ef), build
+15. pilot-least-h2 - a0d3358ef5624493f786631ba8df130688307397 (a0d3358ef), build
+16. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
 18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
