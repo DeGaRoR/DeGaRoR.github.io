@@ -48,12 +48,12 @@ async function page(build, mode, out) {
   let log = null, cam = null; const camN = new Map();
   const orig = R.renderBufferDirect;
   R.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
-    if (log) { const sh = !!(material && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial)); if (sh) log.shadow++; else { log.main++; if (camera && camera.isPerspectiveCamera) camN.set(camera, (camN.get(camera) || 0) + 1);
+    if (log) { const sh = !!(material && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial)); if (sh) { log.shadow++; const g = geometry && geometry.attributes && geometry.attributes.position, k = (object.name || object.type) + '/' + (g ? g.count : 0); log.cast[k] = (log.cast[k] || 0) + 1; } else { log.main++; if (camera && camera.isPerspectiveCamera) camN.set(camera, (camN.get(camera) || 0) + 1);
       if (log.keys) { const own = W.PROGRAMS && W.PROGRAMS.ownersOf ? (W.PROGRAMS.ownersOf(material) || [])[0] : ''; const g = geometry || {}, a = g.attributes && g.attributes.position;
         log.keys.push([own || material.type, material.name || '', a ? a.count : 0, g.index ? g.index.count : 0, group ? group.start + ':' + group.count : '-'].join('|')); } } }
     return orig.apply(this, arguments);
   };
-  const count = async (n, keys) => { log = { main: 0, shadow: 0, keys: keys ? [] : null }; await P.frames(n); const L = log; log = null; return { main: L.main / n, shadow: L.shadow / n, keys: L.keys }; };
+  const count = async (n, keys) => { log = { main: 0, shadow: 0, cast: {}, keys: keys ? [] : null }; await P.frames(n); const L = log; log = null; return { main: L.main / n, shadow: L.shadow / n, cast: L.cast, keys: L.keys }; };
   const pose = () => m.gauges.map(g => { const o = g.obj; return [o.position.x, o.position.y, o.position.z, o.quaternion.x, o.quaternion.y, o.quaternion.z, o.quaternion.w].join(','); }).join(';');
   const farShown = () => { let n = 0; m.grp.traverse(o => { if (o.userData && o.userData.cabinFar && o.visible) n++; }); return n; };
   // the chase
@@ -77,7 +77,7 @@ async function page(build, mode, out) {
   // the same frames, so every figure has its own moment's twin
   const hold = async on => { if (!!W.FLYDIY_HELD !== on) W.document.getElementById('bPause').click(); await P.frames(6); return !!W.FLYDIY_HELD === on; };
   rec.heldOk = await hold(true); rec.held = [];
-  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const c = await count(48); rec.held.push({ f, main: c.main, shadow: c.shadow, far: farShown() }); }
+  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const c = await count(48); rec.held.push({ f, main: c.main, shadow: c.shadow, cast: c.cast, far: farShown() }); }
   if (W.CABIN_FAR) W.CABIN_FAR.S.mode = 'simple';
   rec.heldOk = (await hold(false)) && rec.heldOk;
   // the doors' handles this card has as controls (the Cessna's have none: its doors are not the player's)
@@ -144,6 +144,10 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     const a = JSON.parse(fs.readFileSync(A, 'utf8')), o = JSON.parse(fs.readFileSync(B, 'utf8'));
     const I = a.info || {};
     console.log('-- ' + tag + ': chase main ON ' + a.chase.main + ' / OFF ' + o.chase.main + ', shadow ' + a.chase.shadow + ' / ' + o.chase.shadow + '; ' + JSON.stringify(I));
+    // whose the shadow draws are that differ (printed only when the counts do)
+    const castDiff = (x, y) => [...new Set([...Object.keys(x.cast), ...Object.keys(y.cast)])].filter(k => (x.cast[k] || 0) !== (y.cast[k] || 0)).map(k => k + ' ' + (x.cast[k] || 0) + '/' + (y.cast[k] || 0)).slice(0, 12).join(', ');
+    if (a.chase.shadow !== o.chase.shadow) console.log('   chase casters ON/OFF: ' + castDiff(a.chase, o.chase));
+    (a.held || []).forEach((h, i) => { if (o.held && o.held[i] && h.shadow !== o.held[i].shadow) console.log('   held ' + i + ' ' + h.f + ' casters ON/OFF: ' + castDiff(h, o.held[i])); });
     check('C1 ' + tag, o.chase.main - a.chase.main >= 60 && a.farChase === 1 && o.farChase === 0 && a.chase.shadow === o.chase.shadow, 'the chase saves 60 draws or more, the simple cabin is one draw, the shadow pass unchanged', 'OFF - ON ' + (o.chase.main - a.chase.main) + ', simple cabin ' + a.farChase + ' draws, shadow ' + a.chase.shadow + ' / ' + o.chase.shadow);
     const offP = new Set(o.programs), extra = a.programs.filter(k => !offP.has(k));
     check('C2 ' + tag, a.programs.length > 0 && extra.length === 0, 'no program ON that OFF does not hold', a.programs.length + ' / ' + o.programs.length + (extra.length ? ', extra: ' + extra.map(k => k.slice(0, 90)).join(' || ') : ''));

@@ -285,7 +285,8 @@
       g.setIndex(new THREE.BufferAttribute(P3.length / 3 > 65535 ? new Uint32Array(IX) : new Uint16Array(IX), 1));
       poseCtl(g, moving); g.computeBoundingBox(); g.computeBoundingSphere(); g.boundingSphere.radius += 0.3;   // (the controls' travel)
       for (const k of ['position', 'normal']) g.attributes[k].clearUpdateRanges();   // (the first upload is whole)
-      const o = new THREE.Mesh(g, mat); o.castShadow = false; o.receiveShadow = true; o.visible = false; o.userData.cabinFar = 1; o.name = 'cabinFar'; { const r = live.find(x => x.material === faces) || faceMesh; if (r) { o.layers.mask = r.layers.mask; o.renderOrder = r.renderOrder; } } m.grp.add(o);   // (made after the craft was tagged: its layer and its place before the ground, as the faces have)
+      // (it casts in the place of the parts it stands for: hidden, they leave the aeroplane's shadow, app.js shadowFoldBuild)
+      const o = new THREE.Mesh(g, mat); o.castShadow = true; o.receiveShadow = true; o.visible = false; o.userData.cabinFar = 1; o.name = 'cabinFar'; { const r = live.find(x => x.material === faces) || faceMesh; if (r) { o.layers.mask = r.layers.mask; o.renderOrder = r.renderOrder; } } m.grp.add(o);   // (made after the craft was tagged: its layer and its place before the ground, as the faces have)
       far.push(o);
     }
     for (const g of m.gauges || []) for (const ch of g.obj.children) if (ch.isMesh && !(ch.userData && ch.userData.pickPad)) live.push(ch);
