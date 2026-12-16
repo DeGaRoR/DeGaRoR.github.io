@@ -3,6 +3,7 @@ pilot-least-h2 (* Pilot). c727813c3424f54ce4b9fddcb19b20e003317c57 (fix 1 on hot
 ##### 1 (c727813c3): cd flyDiy && node --max-old-space-size=4096 tools/_p_w2cub.js cub > w2cub.log (08:11:34)
 ##### 1 exit 0 (08:21:42)
 ##### 2 (c727813c3): node flyDiy/tools/run_gates.js --only=TOUR (08:11:34)
+##### 2 exit 1 (08:45:33)
 
 == 1 w2cub.log, last lines:
   |   ok   w2 > HOME              408 s | dep: turned 172.2 deg (U-turn), roll 514.3 m in, lift-off 96 m | final 848.8 m / 135.5 m, clear 52.2 m (forest) | td sink 1.09 m/s, 15.5 m/s, run 103 m, off 0 m | fuel 41.7 L
@@ -18,10 +19,24 @@ pilot-least-h2 (* Pilot). c727813c3424f54ce4b9fddcb19b20e003317c57 (fix 1 on hot
   |   warnings []
   | END done true
 
-TOUR     (running)
+TOUR     FAIL/NO VERDICT (shard 0/4 FAIL (2); shard 1/4 FAIL (4); shard 2/4 FAIL (1))
 UNIFY    (not run yet)
 WS109    (not run yet)
 
 == FAIL rows word for word (INFO 'would FAIL' rows left out; they are in the logs):
+--- TOUR
+    FAIL 5 the user's Cub: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+    FAIL 5 the user's Cub w2 > HOME: the roll began at the strip's hold or nearer the end  (513.7 m (the hold 110 m in))
+    FAIL 5 the Cessna 172 (F-HCSN): the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":{"x":-152.1,"z":617.6}})
+    FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)
+    FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
+    FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
+    FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
 
 == the runners' tables:
+──────── summary ────────
+TOUR      FAIL  2036.1 s  [4 shards]
+total           2036.1 s
+wall            2036.1 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
