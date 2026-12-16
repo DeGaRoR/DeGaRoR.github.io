@@ -1,0 +1,54 @@
+a0-185c: the red gates, b d59bd52bf vs m 5bd83b5d7, the FAIL rows matched with their numbers blanked (a row whose numbers sit in its name is still one row); each side's own text shown where they differ.
+
+-- CONTACT FAIL rows by name (numbers blanked to match; # = a number): b 6 rows, m 6 rows
+-- on BOTH (6 names)
+  Jolene strip:gravel past liftIn: the drawn surface within # mm of terrainH (p#..p#)   (the same text and numbers)
+  Jolene strip:grass past liftIn: the drawn surface within # mm of terrainH (p#..p#)   (the same text and numbers)
+  Jolene apron edge: pavement points within # mm of the ground no more than rev #'s # (+ slack)   (the same text and numbers)
+  Jolene apron side: pavement points within # mm of the ground no more than rev #'s # (+ slack)   (the same text and numbers)
+  Jolene grass edge: pavement points within # mm of the ground no more than rev #'s # (+ slack)   (the same text and numbers)
+  #/#'s band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few   (the same text and numbers)
+-- b ONLY (0 names)
+-- m ONLY (0 names)
+
+-- TERRAINMATCH FAIL rows by name (numbers blanked to match; # = a number): b 15 rows, m 17 rows
+-- on BOTH (11 names)
+  gamer w# strip: |drawn - terrainH| p# # mm (<= #), worst # (<= #) off # creased / stepped points
+      b: gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      b: gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      b: gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      m: gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      m: gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+      m: gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  gamer w# overrun start: |drawn - terrainH| p# # mm (<= #), worst # (<= #) off # creased / stepped points
+      b: gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      m: gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  gamer w# overrun start: none of its points over # mm by the construction's old faults   (the same text and numbers)
+  potato w# strip: |drawn - terrainH| p# # mm (<= #), worst # (<= #) off # creased / stepped points
+      b: potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      b: potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      b: potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      m: potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      m: potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+      m: potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  potato w# overrun start: |drawn - terrainH| p# # mm (<= #), worst # (<= #) off # creased / stepped points
+      b: potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      m: potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  potato w# overrun start: none of its points over # mm by the construction's old faults   (the same text and numbers)
+  every over-run (## m past each end, the strip's width) lies # m and more inside the patch (ring# + the tier's half-diagonal): no tuck, no far terrain, the tier stands there   (the same text and numbers)
+  potato (patchTolPx #) HOME stand: the patch + the pavement within # km + the tier no more than master's (d#a#b#)   (the same text and numbers)
+  potato (patchTolPx #) HOME taxi: the patch + the pavement within # km + the tier no more than master's (d#a#b#)   (the same text and numbers)
+  gamer (patchTolPx #) HOME stand: the patch + the pavement within # km + the tier no more than master's (d#a#b#)   (the same text and numbers)
+  gamer (patchTolPx #) HOME taxi: the patch + the pavement within # km + the tier no more than master's (d#a#b#)   (the same text and numbers)
+-- b ONLY (0 names)
+-- m ONLY (2 names)
+  gamer nv_strip overrun end: |drawn - terrainH| p# # mm (<= #), worst # (<= #) off # creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (x1)
+      m: gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+  potato nv_strip overrun end: |drawn - terrainH| p# # mm (<= #), worst # (<= #) off # creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (x1)
+      m: potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+
+-- TREEHIT FAIL rows by name (numbers blanked to match; # = a number): b 1 rows, m 1 rows
+-- on BOTH (1 names)
+  the page's own fill trunk: flown at it (# m AGL, # m/s): # beam contacts, # m/s lost passing it; with no trunk it flies on past at # m/s, nothing touched   (the same text and numbers)
+-- b ONLY (0 names)
+-- m ONLY (0 names)
