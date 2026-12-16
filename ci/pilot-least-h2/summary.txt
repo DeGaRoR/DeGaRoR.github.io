@@ -4,6 +4,8 @@ pilot-least-h2 (* Pilot). c727813c3424f54ce4b9fddcb19b20e003317c57 (fix 1 on hot
 ##### 1 exit 0 (08:21:42)
 ##### 2 (c727813c3): node flyDiy/tools/run_gates.js --only=TOUR (08:11:34)
 ##### 2 exit 1 (08:45:33)
+##### 3 (c727813c3): node flyDiy/tools/run_gates.js --only=UNIFY,WS109 (08:45:40)
+##### 3 exit 1 (09:07:00)
 
 == 1 w2cub.log, last lines:
   |   ok   w2 > HOME              408 s | dep: turned 172.2 deg (U-turn), roll 514.3 m in, lift-off 96 m | final 848.8 m / 135.5 m, clear 52.2 m (forest) | td sink 1.09 m/s, 15.5 m/s, run 103 m, off 0 m | fuel 41.7 L
@@ -20,8 +22,8 @@ pilot-least-h2 (* Pilot). c727813c3424f54ce4b9fddcb19b20e003317c57 (fix 1 on hot
   | END done true
 
 TOUR     FAIL/NO VERDICT (shard 0/4 FAIL (2); shard 1/4 FAIL (4); shard 2/4 FAIL (1))
-UNIFY    (not run yet)
-WS109    (not run yet)
+UNIFY    FAIL/NO VERDICT (shard 0/4 FAIL; shard 1/4 FAIL; shard 2/4 FAIL; shard 3/4 FAIL)
+WS109    PASS (4 shards)
 
 == FAIL rows word for word (INFO 'would FAIL' rows left out; they are in the logs):
 --- TOUR
@@ -32,11 +34,24 @@ WS109    (not run yet)
     FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: landed on its To (the landing judged on null)
     FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
     FAIL 5 the float Cessna: the game's flight - the game's day and the page's pilot  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"stand":null})
+--- UNIFY
+  FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+  FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+  FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+  FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+  FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
 
 == the runners' tables:
 ──────── summary ────────
 TOUR      FAIL  2036.1 s  [4 shards]
 total           2036.1 s
 wall            2036.1 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+──────── summary ────────
+UNIFY     FAIL   989.2 s  [4 shards]
+WS109     PASS  1003.5 s  [4 shards]
+total           1992.7 s
+wall            1276.1 s  (jobs 4)
 
 BATTERY: FAIL — never deliver red.

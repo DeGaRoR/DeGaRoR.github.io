@@ -1,0 +1,121 @@
+##### 3 (c727813c3): node flyDiy/tools/run_gates.js --only=UNIFY,WS109 (08:45:40)
+tools/flight_core.js (5200.7 KB), index.html (20941.5 KB), dev.html (151.2 KB), career_core.dfd16bb5.js (685.6 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d5db2a926369 (492 named inputs), 3543 ms
+[run_gates] 0/8 jobs done · running UNIFY/0 30 s, UNIFY/1 30 s, UNIFY/2 30 s, UNIFY/3 30 s
+[run_gates] 0/8 jobs done · running UNIFY/0 60 s, UNIFY/1 60 s, UNIFY/2 60 s, UNIFY/3 60 s
+[run_gates] 0/8 jobs done · running UNIFY/0 90 s, UNIFY/1 90 s, UNIFY/2 90 s, UNIFY/3 90 s
+[run_gates] 0/8 jobs done · running UNIFY/0 120 s, UNIFY/1 120 s, UNIFY/2 120 s, UNIFY/3 120 s
+[run_gates] 0/8 jobs done · running UNIFY/0 150 s, UNIFY/1 150 s, UNIFY/2 150 s, UNIFY/3 150 s
+[run_gates] 0/8 jobs done · running UNIFY/0 180 s, UNIFY/1 180 s, UNIFY/2 180 s, UNIFY/3 180 s
+[run_gates] 0/8 jobs done · running UNIFY/0 210 s, UNIFY/1 210 s, UNIFY/2 210 s, UNIFY/3 210 s
+[run_gates] 0/8 jobs done · running UNIFY/0 240 s, UNIFY/1 240 s, UNIFY/2 240 s, UNIFY/3 240 s
+[run_gates] 1/8 jobs done · running UNIFY/0 270 s, UNIFY/1 270 s, UNIFY/3 270 s, WS109/0 24 s
+[run_gates] 2/8 jobs done · running UNIFY/0 300 s, UNIFY/1 300 s, WS109/0 54 s, WS109/1 28 s
+[run_gates] 2/8 jobs done · running UNIFY/0 330 s, UNIFY/1 330 s, WS109/0 84 s, WS109/1 58 s
+[run_gates] 2/8 jobs done · running UNIFY/0 360 s, UNIFY/1 360 s, WS109/0 114 s, WS109/1 88 s
+[run_gates] 2/8 jobs done · running UNIFY/0 390 s, UNIFY/1 390 s, WS109/0 144 s, WS109/1 118 s
+[run_gates] 2/8 jobs done · running UNIFY/0 420 s, UNIFY/1 420 s, WS109/0 174 s, WS109/1 148 s
+[run_gates] 2/8 jobs done · running UNIFY/0 450 s, UNIFY/1 450 s, WS109/0 204 s, WS109/1 178 s
+[run_gates] 2/8 jobs done · running UNIFY/0 480 s, UNIFY/1 480 s, WS109/0 234 s, WS109/1 208 s
+[run_gates] 2/8 jobs done · running UNIFY/0 510 s, UNIFY/1 510 s, WS109/0 264 s, WS109/1 238 s
+[run_gates] 3/8 jobs done · running UNIFY/0 540 s, WS109/0 294 s, WS109/1 268 s, WS109/2 28 s
+[run_gates] 3/8 jobs done · running UNIFY/0 570 s, WS109/0 324 s, WS109/1 298 s, WS109/2 58 s
+[run_gates] 4/8 jobs done · running UNIFY/0 600 s, WS109/1 328 s, WS109/2 88 s, WS109/3 1 s
+[run_gates] 4/8 jobs done · running UNIFY/0 631 s, WS109/1 358 s, WS109/2 118 s, WS109/3 31 s
+[run_gates] 4/8 jobs done · running UNIFY/0 661 s, WS109/1 388 s, WS109/2 148 s, WS109/3 61 s
+[run_gates] 4/8 jobs done · running UNIFY/0 691 s, WS109/1 418 s, WS109/2 178 s, WS109/3 91 s
+[run_gates] 4/8 jobs done · running UNIFY/0 721 s, WS109/1 448 s, WS109/2 208 s, WS109/3 121 s
+[run_gates] 4/8 jobs done · running UNIFY/0 751 s, WS109/1 478 s, WS109/2 238 s, WS109/3 151 s
+[run_gates] 4/8 jobs done · running UNIFY/0 781 s, WS109/1 508 s, WS109/2 268 s, WS109/3 181 s
+[run_gates] 4/8 jobs done · running UNIFY/0 811 s, WS109/1 538 s, WS109/2 298 s, WS109/3 211 s
+[run_gates] 4/8 jobs done · running UNIFY/0 841 s, WS109/1 568 s, WS109/2 329 s, WS109/3 241 s
+[run_gates] 4/8 jobs done · running UNIFY/0 871 s, WS109/1 598 s, WS109/2 359 s, WS109/3 271 s
+[run_gates] 4/8 jobs done · running UNIFY/0 901 s, WS109/1 628 s, WS109/2 389 s, WS109/3 302 s
+[run_gates] 4/8 jobs done · running UNIFY/0 931 s, WS109/1 658 s, WS109/2 419 s, WS109/3 332 s
+[run_gates] 4/8 jobs done · running UNIFY/0 961 s, WS109/1 688 s, WS109/2 449 s, WS109/3 362 s
+=== UNIFY ===
+--- shard 0/4 (989.2 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.0 m off, sink 1.79, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (512.2 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.0 m off, sink 0.40, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.3 m off, sink 0.37, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (246.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.27, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (272.5 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 3.6 m off, sink 1.69, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+[run_gates] 5/8 jobs done · running WS109/1 718 s, WS109/2 479 s, WS109/3 392 s
+[run_gates] 5/8 jobs done · running WS109/1 748 s, WS109/2 509 s, WS109/3 422 s
+[run_gates] 5/8 jobs done · running WS109/1 778 s, WS109/2 539 s, WS109/3 452 s
+[run_gates] 6/8 jobs done · running WS109/1 808 s, WS109/2 569 s
+[run_gates] 6/8 jobs done · running WS109/1 838 s, WS109/2 599 s
+[run_gates] 6/8 jobs done · running WS109/1 868 s, WS109/2 629 s
+[run_gates] 6/8 jobs done · running WS109/1 898 s, WS109/2 659 s
+[run_gates] 6/8 jobs done · running WS109/1 928 s, WS109/2 689 s
+[run_gates] 6/8 jobs done · running WS109/1 958 s, WS109/2 719 s
+[run_gates] 7/8 jobs done · running WS109/1 989 s
+=== WS109 ===
+--- shard 0/4 (353.0 s) ---
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+--- shard 1/4 (1003.5 s) ---
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+--- shard 2/4 (723.0 s) ---
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+--- shard 3/4 (474.2 s) ---
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+
+──────── summary ────────
+UNIFY     FAIL   989.2 s  [4 shards]
+WS109     PASS  1003.5 s  [4 shards]
+total           1992.7 s
+wall            1276.1 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.
+##### 3 exit 1 (09:07:00)
