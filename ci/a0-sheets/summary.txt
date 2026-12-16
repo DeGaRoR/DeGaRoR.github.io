@@ -1,10 +1,14 @@
-job a0-sheets @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 5 batch(es) ended (auto-pushed as each ends)
+job a0-sheets @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 6 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-sheets PARTIAL (pushed after each step; DONE goes on this line at the end). From * A0 Assist, ~15:08Z 16 Dec, in the first place (it replaces the world-tree-sheets-1 14defd541 job, i.e. tree-sheets-4, which * World · piers withdrew). Ref claude/a0-cand-sheets = 450540ad22bd9d82ab652107869da952cfa908ca + node flyDiy/tools/build.js (NOT committed, never pushed; id below).
-From flyDiy/, one at a time, nothing beside it: 1. run_gates --no-build --jobs=1 --verbose --only=BOOT,UISMOKE,GFX,IMPSHARE  2. --only=FRAMECOST alone (its FAIL rows against ci/a0-189b/cmp_FRAMECOST.txt by name and number)  3. --only=WORLDRENDER alone  4. --only=TREESHEETS alone.
-Place: draw-who-1 was already running when it came (since 14:41:46Z, its own 45 min stop, no page beside it); it was left to end and a0-sheets starts the moment it ends. A step killed for memory is NO VERDICT.
+a0-sheets DONE. Ref claude/a0-cand-sheets = 450540ad22bd9d82ab652107869da952cfa908ca + node flyDiy/tools/build.js (build c5f3015efafa, NOT committed, never pushed). From * A0 Assist, ~15:08Z 16 Dec, in the first place (it replaced tree-sheets-4, withdrawn). Each step alone, nothing beside it, --jobs=1 as asked. No step was killed for memory (dmesg shows no new kill).
+VERDICTS, each from the gate's own line:
+1. (15:13:47Z-15:26:14Z) GATE UISMOKE: PASS / GATE BOOT: PASS / GATE GFX: PASS / GATE IMPSHARE: PASS. No FAIL row.
+2. (15:26:17Z-15:32:03Z) GATE FRAMECOST: FAIL (16). Against ci/a0-189b/cmp_FRAMECOST.txt (16 rows): 14 the same, name and number; the two landing gl.calls rows have the same names but other numbers: ONLY HERE "cub boot/garage:landing/gl.calls rose 61478 -> 65259" and "cessna boot/garage:landing/gl.calls rose 69641 -> 73965"; ONLY THERE "cub boot/garage:landing/gl.calls rose 61478 -> 65263" and "cessna boot/garage:landing/gl.calls rose 69641 -> 73969". No row name only on one side.
+3. (15:32:06Z-15:32:13Z) GATE WORLDRENDER: FAIL. Its one red line, word for word: "impostor instances 52565 != canopy instances 50315 — a tier is missing trees". (tree-sheets-3's WORLDRENDER on adc57d510 passed today, 14:41Z.)
+4. (15:32:16Z-16:02:16Z) TREESHEETS: NO VERDICT. run_gates cut it at 1800 s ("[spawn error] ETIMEDOUT after 1800000 ms", exit 130); there is no "GATE TREESHEETS: PASS/FAIL" line (run_gates' summary says FAIL 1800.0 s: that is the cut, not the gate). Every row it printed before the cut is ok: T1, T2, T3, T4, T6, T5, P1, P1b, P2, P3 (P3 at 1555 s); P3b and P4 never came.
+   Why: in this tree's run_gates.js the TREESHEETS row has wall 3600 but no timeout, and run_gates takes 1800 s when a row has none (job.gate.timeout || 1800_000); --jobs=2 would not change that. On this box the check takes about 38 min (tree-sheets-3's direct run: 13:02:41Z-13:40:58Z, PASS). A verdict needs the check run directly (cd flyDiy && node tools/_treesheets_check.js --cap 3600, ~40 min) or a timeout on that row. Not run again: not asked, and progsort-p1 had started.
 build: build c5f3015efafa (start 2026-12-16T15:06:56Z, end 2026-12-16T15:06:59Z rc=0); NOT committed, never pushed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
 
 == s0_build: node flyDiy/tools/build.js | start 2026-12-16T15:06:56Z | end 2026-12-16T15:06:59Z rc=0
