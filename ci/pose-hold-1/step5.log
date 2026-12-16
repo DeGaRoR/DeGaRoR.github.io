@@ -1,0 +1,12 @@
+===== 2026-12-16T03:12:16Z (flyDiy/) node tools/_simworker_edges_check.js --builds=cessna --only=pause,manual,manualOff,flyon,skip
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x) - only pause,manual,manualOff,flyon,skip
+  flights: inline 1688 steps; simw 1690
+    flight 0 (roll-out / worker init): 844 steps, 844 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI flyon@1650->DEPART
+  main-thread solver steps in the flights: inline 1688, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 1 flights asked (0 inline), legs 1, premises edits 0, world version sent 878 seen 878, wvBad 0, strays 0, the world made in the shed in 7910 ms
+  wall: inline 400 s, simw 370 s; rss 5355 / 6994 MB
+  FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}
+  FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}
+GATE SIMWORKER-EDGES: FAIL (2)
+===== 2026-12-16T03:25:06Z EXIT 1
