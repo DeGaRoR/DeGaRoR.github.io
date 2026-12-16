@@ -322342,3 +322342,40 @@ WHY: the user wants the engines to be "a properly managed dynamic number", each 
 - Cloud, WORKER-5, on 259a9552f (without mirover and matsite): SIMDIVERGE, FLIGHTREC, EDBUGS, HISTORY, SAVE, JOIN, COWL, ENGID, ENGDRAWN, BOOT, GARAGEFIRST PASS; ENGUNITS whole PASS, 49 of 49 planes byte-identical. PARTS red with the same 2 rows as hotfix 187. FRAMECOST 16 rows. UISMOKE was red for the stand-in repaired in 188.
 - Cloud, WORKER-2, on 91a01202d (all four, the same game sources as this build): UISMOKE, BOOT, GFX, MIRROWN, WATER, REFLOCK, LAKEBED, ASSETS (red since 175, green again), PROGRAMS, MATLIB, WORLDRENDER, FLIGHTREC PASS. FRAMECOST red with the same 16 rows as hotfix 187.
 - Not measured: mirover's gain at w15, and its picture at a seaplane dock.
+
+## READY claude/ready/pilot-landing-way-1 (PILOT, 16 Dec 2026) - THE WAY IN THAT DOES NOT GO THROUGH THE HILL (fix 1 of 2)
+The fault (live, e723d4d08, flown in node from HOME in calm air): the autopilot's Cub flies its final into a hill at w4 Mountainside Strip (1.1 km short) and at
+mn_strip Copperhead Mine Street (1.85 km short). It also breaks at w11 Cabin Lake Meadow and w17 Barely A Strip: those two are bowls and are FIX 2.
+Why: siteScoreDirections (25_airfield.js) charged a flat 1000 for an approach steeper than the aeroplane flies AND 1000 for a go-around it cannot climb, and 500
+for landing against a one-way strip's named way. So
+- ONE-WAY-LAND: on a one-way strip with a steep way out the pilot landed from the CLOSED end (14 of 160 cases; the Cub at w4 down 21 %). Now the named way in
+  carries no go-around charge. Two-way strips keep theirs.
+  Its approach past the aeroplane's slope is said and not charged either (a first version charged it: the user's Cub, in from East Point, landed over Jolene
+  AFB w2's closed end and left without turning round; GATE TOUR caught it).
+- APPROACH-LEAST: anywhere else an approach past the aeroplane's slope now costs 2000 + 400 per limit's worth past it: never the way through the hill to save a go-around
+  (the Cessna and the Jodel at w8 in a wind), and of two such ways the one that asks least (the Cub at w17 took 30.8 deg over 12.5).
+- THE STORY's final (79_story.js storyFinalWay) is on a one-way strip's named way, as the pilot lands it.
+FLOWN with it (node, calm, from HOME, first approach): Cub > w4 lands, sink 0.93 m/s, 0.8 m off centre; Cub > mn_strip lands, sink 1.49, 0.2 m off centre, 121 m left.
+The Cessna > w8 in the 8 kt that blows down its clear way: LIVE takes the way through the hill and breaks on it, 1.25 km short, 10 g; with this it lands on the centre
+line with 147 m left, at 4.6 m/s, nothing bent. That sink is an older fault, not this one's: the same 4.6 in calm air (its short-field flare begins 9 m up and floats
+at 5; own fix, after fix 2). The user's Cub, East Point > w2 > HOME: in over the named end, round, out the named way, as live.
+KNOWN, NOT FIXED: at w4 the Cub stops on the 29 % slope 112 m short of the top (its nose swings in the uphill roll).
+GATES NEW:
+- ONEWAYLAND (tools/_onewayland_check.js): 5 cards x every one-way strip x 2 winds x an arrival from EVERY land field, the story's final, the way OUT
+  (the record's where it names one, whichever way the nose points; else the same answer either way, the strips listed), a calibration. PASS: 4000 of 4000 land the named way, 160 of 160 leave by
+  the named way out. Eight strips name no way out (xw_rough w3 mn_strip w12 w13 w14 w15 w23): the pilot chooses there, as on master, never by where the nose points
+- FINALCLEAR (tools/_finalclear_check.js): the final the pilot plans stands 2 m over the ground and the trees, every land strip x 8 cards x 5 winds x 8 bearings, no
+  flight. **RED BY DESIGN at w11 and w17 until fix 2 (claude/bowl-land), each row with its reason; a strip marked NEW is not expected.**
+  On these sources: FAIL 12 = w11 and w17 x 6 cards (the C172 and the DC-3 need more strip and are not asked), 6760 plans, 88 s; nothing NEW.
+REPLACES pilot-oneway-land-1 (never pushed). NOT INSIDE: the bowl landing, taxi4-2, the turn-around.
+SINCE WHEN: not a recent landing. Train L40T (1 Dec) on its own map plans the same four finals into the ground, to the metre (w11 -215, w17 -408, mn_strip -95, w4 -14).
+GATES (b = these sources on hotfix 188, the tree is on 189, which changes nothing in src/core; m = e0218fdc7, hotfix 188, or 008d91cf1, hotfix 186, where said; by check name):
+- TOUR b RED, 7 rows; m (186) the same 7, word for word. Among them the Cessna 172, w3 > tw_ski - ON LIVE TOO, both sides read:
+  b "stopped at its To with no fault (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)"
+  m "stopped at its To with no fault (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)"
+  and the user's Cub w2 > HOME "the roll began at the strip's hold or nearer the end (513.7 m (the hold 110 m in))", the same on both (it turns round where it stopped).
+- UNIFY b RED, 5 rows, all at tw_ski; m (186) the same 5, word for word. (186 to 188: 13 lines of 30_solver.js in src/core; 189: none.)
+- WS109 PASS. ONEWAYLAND PASS. FINALCLEAR RED by design (above).
+- DESTTO b RED on store:cub only; m (188) the same row. MISSIONFEAS b RED, 3d's 2 rows (taxis in, stops on the stand, 913.6 m); m (188) the same 2.
+- ALTIPORT b RED, 7 rows (2 the Cub's game day and the final's height at tw_ski, 1 the doctored arrival, 4 the metal Cessna); m (186) the same 7, word for word.
+- PILOT PASS. STORY PASS. BUILT + COMMITHYGIENE are run on the final SHA, the result in the message to Assist.

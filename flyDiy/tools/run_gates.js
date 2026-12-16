@@ -229,6 +229,7 @@ const GATES = [
   // land strip x (spawn, stand, parking, line-up) x (cub, c172, ls4, etrainer), the amphibian on the water; else the flight
   // drops to the main thread (181 did, at every start at another strip). The page's, the link's and the host's own text
   { id: 'SIMWORKER-START', file: '_simworker_start_check.js', tier: 'core', wall: 45 },
+  { id: 'ONEWAYLAND', file: '_onewayland_check.js', tier: 'core', wall: 60 },
   // G3800 TAILWHEELS: the tail contact's four laws (the steerable Scott kind's pivot and re-lock, a brake-free 180 deg,
   // no breakout on the autopilot's runway; the lockable DC-3 locked straight and pivoting unlocked; the skid's stop; the
   // fixed wheel), a twin boom's wheel a boom, the inverted V on its tip wheels flying HOME's circuit, its controls'
@@ -266,6 +267,9 @@ const GATES = [
   // the enroute leg re-plans from here inside the turn law and arrives (Cub, metal Cessna); the base, the picker's
   // surface rule and the pref's migration (no flight). Seven real flights, dealt over three shards
   { id: 'DESTTO', file: '_destto_check.js', tier: 'core', shards: 3, wall: 1500 },
+  // APPROACH-LEAST: THE FINAL THE PILOT PLANS STANDS OVER THE GROUND, every land strip x eight cards x five winds x eight bearings
+  // (ap.finalFrom, no flight); never the way into the ground while the other is clear
+  { id: 'FINALCLEAR', file: '_finalclear_check.js', tier: 'core', wall: 900 },
   // G2120 ROUTE-DRAW: THE DRAWN ROUTE IS THE ONE FLOWN - the record and its profile (the hill red, the steep point
   // flagged, the climb-out no conflict; no flight), then the user's Cub, the Jodel and the metal Cessna lined up at
   // Jolene HOME fly one 5-point route with its altitude changes: every point inside its capture radius and +-15 m of
