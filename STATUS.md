@@ -1,6 +1,6 @@
-2026-12-16T03:37:55Z
+2026-12-16T03:38:49Z
 RUNNING: RUNNING: cabinfar-6 step 1 (_cabinfar_check on b 9567db6b8, alone) since 03:33Z
-QUEUE PLACES: QUEUE PLACES: 1 rockdraw-2 / 2 pavmem-1 / 3 cabinfar-6 steps 2-4 / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 p3 / 11 engunits-ab-1 p2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5
+QUEUE PLACES: QUEUE PLACES: 1 pl-impshare-fc2 / 2 rockdraw-2 / 3 pavmem-1 / 4 cabinfar-6 steps 2-4 / 5 tree-sheets-1 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 cabindraws-5 p3 / 12 engunits-ab-1 p2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
