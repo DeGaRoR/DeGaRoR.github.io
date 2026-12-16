@@ -322437,3 +322437,8 @@ src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on e
 - Holds foldwarm-2 (33649566d), its entry above; app.js only.
 - Cloud, WORKER-4 (a0-192a), on 4e2a8f711 (the same game sources as this build): UISMOKE, BOOT, ASSETS, PROGRAMS, MATLIB, SHADOWSKY, HWCOV, FLIGHTREC PASS. ROUNDTRIP trips:cub: the first 40 frames of the three flights link 0 / 0 / 0 programs; 2 known FAIL rows (roll-out 1 runs a restore step; roll-out 3 links 1). FRAMECOST the same 16 rows as hotfix 187, by name and number. SHEDSHADOW 2 known rows, both number 9, as on plain 186.
 - Not measured: the milliseconds it saves on a real PC; ROUNDTRIP was run on the Cub only.
+
+## HULL-OVER: THE AEROPLANE'S OWN REFLECTION ONLY WHERE WATER CAN SHOW IT (16 Dec 2026, Perf Lead, claude/ready/hullover-1)
+
+- perf-lead-hullover-1 (Perf Lead): the aeroplane's own reflection was drawn again every frame on dry land, when the land lies inside a lake's bounding box and the aeroplane is less than 200 m above the lake's level. At The Pass (177 m over a lake) that was 7.3 to 7.6 ms of the page in every frame from the pilot's seat (RTX 3080, Gamer, 5120x1440, 8 windows; 0.02 ms from outside there). Now the drawn water is asked along the line from the eye to the aeroplane, where its reflection has to lie; and an aeroplane whose mirror image is wholly behind the eye is skipped (it took the whole frame). Over water the picture is the same: the same camera, rectangle and weight. ?hullover=0 brings the old rule back. GATE HULLOVER (new).
+- On by default, like MIR-OVER (A0, 16 Dec), because no pixel changes. NOT MEASURED: the gain with this very build; the graphics card showed none when the reflection was switched off altogether.
