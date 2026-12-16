@@ -1,2 +1,2 @@
 build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy)
-PILOT|running|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=PILOT
+PILOT|0|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=PILOT
