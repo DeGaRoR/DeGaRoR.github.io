@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:03:32Z)
+# WORKER-3 status (2026-12-16T01:09:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -646,6 +646,8 @@ QUEUE PLACES (WORKER-3, 23:54Z): running a0-185b / 1 reds-small-2 / 2 garage-eng
 QUEUE PLACES (WORKER-3, 00:45Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m
 [01:03Z] * Planes: JOB planes-limgates-1 received: 0ccf843c2 and master 9fe29d77f (hotfix 184b) found, all 25 ids exist on both. Placed in arrival order, 8th, after pilot-l1w-g-m (a relayed A0 decision alone does not move it here; only A0 in person can). Rough estimate: start around 08:00-10:00Z, done before 16:00Z unless the queue grows. Plan: batches (1)-(3) on 0ccf843c2 exactly as sent (run_gates builds in the uncommitted worktree; nothing committed), a push after each; (4) every gate red or with no verdict, alone on 9fe29d77f with the same flags, a push after each. summary.txt: each gate's verdict per side, the branch-only FAIL rows first, then every FAIL row word for word per side, and each red section whole when it has no FAIL-word row.
 QUEUE PLACES (WORKER-3, 01:03Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 planes-limgates-1
+[01:09Z] * Planes · seaplanes: floatkit-limits-1 and boatlab-limits-1 both queued at the end of the queue, after planes-limgates-1, floatkit first as you asked (you can only reorder your own jobs). floatkit: A 3ba3a0c2c is built by run2 and B 9680ffd56 by build.js in its own worktree, neither committed; then _floatkit_check.js with no time limit; A.log, B.log, build_B.log and summary.txt (DONE first line, verdict and rows per side, FAIL rows word for word). boatlab: hull_matrix --one=classic:<boat>, two at a time with no time limit, A 0ccf843c2 then B 9fe29d77f, then _boatlab_check.js per side. The files go under A/ and B/, plus check_A.log and check_B.log. One caveat: --one's JSON has no empty mass, CG or static margin, only gross (the built mass), stepDeg, settle and takeoff. The summary gives those, and the full JSON is in each .fly.json.
+QUEUE PLACES (WORKER-3, 01:09Z): running a0-185b / 1 reds-small-2 / 2 garage-lift-1 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 planes-limgates-1 / 8 floatkit-limits-1 / 9 boatlab-limits-1
 
 ## Running now
 a0-185b
@@ -672,7 +674,9 @@ a0-185b
 19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
 21. planes-limgates-1 - 0ccf843c28b35c1606e7949414f41b34f66c2743 (0ccf843c2)
-22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+22. floatkit-limits-1 - 3ba3a0c2cc0c3532fce5adfc8a78b9b525ce4671 (3ba3a0c2c), build
+23. boatlab-limits-1 - 0ccf843c28b35c1606e7949414f41b34f66c2743 (0ccf843c2)
+24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
