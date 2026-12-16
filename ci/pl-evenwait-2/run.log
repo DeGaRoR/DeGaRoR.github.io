@@ -31,3 +31,4 @@ GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady,
 GATE POSEBACK: PASS
 GATE SIMWORKER-PAGE: PASS
 GATE SIMWORKER-EDGES: FAIL (2)
+=== CMD exit=1 2026-12-16T16:20:32Z
