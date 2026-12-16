@@ -1,0 +1,17 @@
+job: tree-sheets-1
+sha: c82decb93ed79e34a3123bc661e686e59477712b (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: step 1 NO VERDICT (the tool's own 40-min cap, no GATE line); steps 2-4 queued
+
+[s0_build]
+start 2026-12-16T05:29:24Z
+cmd: node flyDiy/tools/build.js
+end 2026-12-16T05:29:27Z rc=0
+
+[s1_treesheets]
+start 2026-12-16T05:29:28Z
+cmd: cd flyDiy && node tools/_treesheets_check.js > treesheets.log 2>&1; echo "treesheets exit $?"
+end 2026-12-16T06:09:28Z rc=0
+
+[build]
+N = c82decb93ed79e34a3123bc661e686e59477712b + node flyDiy/tools/build.js (05:29:24Z-05:29:27Z rc 0), NOT committed: build f7ae3fd91d8c (committed files were b609fa99a393; build changed dev.html, index.html, sw.js, version.json). M = master a0c0713c145a96dba8d7b9f65c4b1cbafa71d6ce, committed build b609fa99a393, no build, git status clean.

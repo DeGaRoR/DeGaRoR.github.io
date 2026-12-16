@@ -1,0 +1,14 @@
+################ s0_build ################
+start 2026-12-16T05:29:24Z
+cmd: node flyDiy/tools/build.js
+end 2026-12-16T05:29:27Z rc=0
+
+tools/flight_core.js (5196.2 KB), index.html (20872.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build f7ae3fd91d8c (491 named inputs), 3430 ms
+
+################ s1_treesheets ################
+start 2026-12-16T05:29:28Z
+cmd: cd flyDiy && node tools/_treesheets_check.js > treesheets.log 2>&1; echo "treesheets exit $?"
+end 2026-12-16T06:09:28Z rc=0
+
+treesheets exit 3
+
