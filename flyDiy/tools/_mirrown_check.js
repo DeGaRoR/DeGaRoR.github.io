@@ -16,6 +16,8 @@
 //   7. A FEW DOTS (?mirdots=1) - the water as a picture's pixels, asked through the module's own second draw at two canvas sizes: HOME's dots
 //      let the mirror go and never bring it back; a lake that comes into view, a long thin one too, has it whole in half a second; no
 //      flicker in between; over the water the switch does nothing; every change is a dissolve
+//   8. A LAKE'S BOX IS NOT THE LAKE (16 Dec; ?mirover=0 off) - The Pass's strip lies on dry land inside the box of a lake 175 m below: told so, a few
+//      dots let the mirror go there, over the lake itself nothing changes; and Jolene's own lakes say where that is
 //
 // node tools/_mirrown_check.js
 'use strict';
@@ -111,7 +113,7 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
     D.make(THREE); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 2, 1, 2, 3, 1]);
     const lakes = new THREE.Mesh(g, D.material()); D.watch(lakes, R, 'lakes'); D.setLakeMesh(lakes, [{ x0: 0, x1: 50, z0: 0, z1: 50, y: 28.65 }]);
     M.own = true; M.dots = opt.dots !== false; D.set({ mirror: 'live' }); D.mirrorOff(); const cam = new THREE.PerspectiveCamera(46, 16 / 9, 0.5, 60000), S = new THREE.Scene(), o = [];
-    for (let i = 0; i < opt.n; i++) { px = scene(i); clock += DT; cam.position.set(i, 60, 0); cam.updateMatrixWorld(true); const on = opt.over ? opt.over(i) : i < 1; M.waterD = 40; const c = clk, g0 = gl.grids || 0; D.mirrorRender(THREE, R, S, cam, on ? 28.65 : null, {});
+    for (let i = 0; i < opt.n; i++) { px = scene(i); clock += DT; cam.position.set(i, 60, 0); cam.updateMatrixWorld(true); const on = opt.over ? opt.over(i) : i < 1; M.waterD = 40; const c = clk, g0 = gl.grids || 0; D.mirrorRender(THREE, R, S, cam, on ? 28.65 : null, opt.real ? { over: opt.real(i) } : {});
       const mesh = lakes, gr = g.groups.length ? g.groups : [null]; for (const q of gr) { mesh.onBeforeRender(R, S, cam, g, D.material(), q); gl.q.r = px.length > 0; mesh.onAfterRender(R, S, cam, g, D.material(), q); gl.q = null; }
       o.push([clk > c ? 1 : 0, D.uniforms.uWMirror4.value.x / (M.w || 1), (gl.grids || 0) - g0]); }
     if (U4.z !== 0 || R.mask !== true) o.dirty = true; return o; };
@@ -135,8 +137,29 @@ verdict(b.caps < a.caps, `captures: ${a.caps} without the switch, ${b.caps} with
     const J = Math.max(jump(a), jump(l), jump(th)); verdict(J <= DT / 250 + 0.03, `${nm}: every change is a dissolve: the weight's largest step ${J.toFixed(3)} a frame`); }
   const few = dots([4160, 1271], 4e-5), o = run([4160, 1271], few, { n: 600, over: () => true }); verdict(caps(o, 40) === 560, `over the water the switch does nothing: ${caps(o, 40)} captures of 560 frames`);
   const sh = run([4160, 1271], few, { n: 900, over: i => i < 600 && i % 40 < 20 }); verdict(caps(sh, 40) >= 560 && flips(sh.slice(0, 660)) === 0 && flips(sh) === 1 && caps(sh, 720) === 0, `along a shore, over the water 20 frames of every 40 for 20 s: the mirror stays (${flips(sh.slice(0, 660))} changes), then goes once (captures from 4 s after the last crossing: ${caps(sh, 720)})`);
+  // 8: the box says water under the eye (the plane), the caller says it is dry land; then over the lake itself from frame 400 on
+  const bx = run([4160, 1271], few, { n: 600, over: () => true, real: i => i < 1 }), bo = run([4160, 1271], few, { n: 900, over: () => true, real: i => i >= 400 });
+  const nb = run([4160, 1271], few, { n: 600 }), same = bx.every((v, i) => v[0] === nb[i][0] && Math.abs(v[1] - nb[i][1]) < 1e-9);
+  verdict(same && caps(bx, 160) < 60, `in a lake's box but on dry land, a few dots in view: frame for frame as with no box at all (${caps(bx, 40)} captures of 560, ${caps(bx, 160)} past the first 5 s; ${caps(o, 40)} when the box counted as water)`);
+  verdict(caps(bo, 410) === 490 && bo.slice(420).every(v => v[1] >= 0.999), `from there over the lake itself: whole within 20 frames and captured every frame (${caps(bo, 410)} of 490)`);
+  const big = run([4160, 1271], i => [[300 + i, 500, 230, 230]], { n: 600, over: () => true, real: () => false }); verdict(caps(big, 40) === 560, `on the bank, 1 % of the picture water: the mirror stays (${caps(big, 40)} of 560)`);
   const no = run([4160, 1271], () => [], { n: 300 }), G = no.slice(40).reduce((a, v) => a + v[2], 0), G2 = o.slice(40).reduce((a, v) => a + v[2], 0); verdict(G === 0 && G2 > 0, `no water in view: the grid is drawn ${G} times in 260 frames (with a few dots in view ${G2} in 560)`);
 }
+{ // 8 on the game's island: render_world's own overWaterDraw over Jolene's lakes (their boxes, levels and field as drawn)
+  const T = __dirname, rw = fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'render_world.js'), 'utf8'), ap = fs.readFileSync(path.join(T, '..', 'src', 'viewer', 'app.js'), 'utf8');
+  const cut = n => { const a = rw.indexOf('  function ' + n + '('), b = rw.indexOf('\n  }\n', a); return a < 0 || b < 0 ? '' : rw.slice(a, b + 5); };
+  const IN = require(path.join(T, 'island_node.js')), lg = console.log; console.log = () => {}; let Wd = null; try { Wd = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') }); } finally { console.log = lg; }
+  if (!Wd || !Wd.island || !cut('overWaterDraw')) verdict(false, 'the island or overWaterDraw is missing');
+  else { const I = Wd.island, G = I.grid, L = I.lakes.filter(q => q.level > 0.2 && q.cells >= 3), lv = q => I.lakeBed && I.lakeBed.levelOf ? I.lakeBed.levelOf(q) : q.level;
+    const quads = L.map(q => ({ x0: q.x0 - 4, x1: q.x1 + 4, z0: q.z0 - 4, z1: q.z1 + 4, y: lv(q) }));
+    const sd = (x, z) => { const u = (x - G.x0) / G.cell - 0.5, v = (z - G.z0) / G.cell - 0.5, i = Math.max(0, Math.min(G.w - 2, Math.floor(u))), j = Math.max(0, Math.min(G.h - 2, Math.floor(v))), a = Math.max(0, Math.min(1, u - i)), b = Math.max(0, Math.min(1, v - j)), q = j * G.w + i, A = I.lake;
+      return (((A[q] * (1 - a) + A[q + 1] * a) * (1 - b) + (A[q + G.w] * (1 - a) + A[q + G.w + 1] * a) * b) - 128) * 4; };
+    const F = new Function('lakeQuads', 'world', 'drawnLakeSD', 'seaPlaneY', cut('waterDrawY') + cut('overWaterDraw') + 'return { waterDrawY, overWaterDraw };')(quads, Wd, sd, 0);
+    const p = [782, -9000], strip = [-300, -150, 0, 150, 300].map(t => [p[0] + Math.sin(-0.184) * t, p[1] + Math.cos(-0.184) * t]);
+    verdict(strip.filter(q => F.waterDrawY(...q) !== null).length >= 4 && strip.every(q => !F.overWaterDraw(...q)), `The Pass: ${strip.filter(q => F.waterDrawY(...q) !== null).length} of 5 spots along the strip in a lake's box (its water ${(Wd.terrainH(...p) - F.waterDrawY(...p)).toFixed(0)} m below), none over water`);
+    let lake = 0, kept = 0, dry = 0, boxes = 0; for (let j = 0; j < G.h; j += 3) for (let i = 0; i < G.w; i += 3) { const x = G.x0 + (i + 0.5) * G.cell, z = G.z0 + (j + 0.5) * G.cell; if (!quads.some(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1)) continue; boxes++; const o = F.overWaterDraw(x, z); if (sd(x, z) > 0) { lake++; if (o) kept++; } else if (!o) dry++; }
+    verdict(lake > 1000 && kept === lake && dry > 1000, `every spot over a lake still counts (${kept} of ${lake}); ${dry} of the boxes' ${boxes} spots are dry land and no longer do`); }
+  verdict(/over: wOver/.test(ap) && /mirover=0\(\?:&\|\$\)\/\.test\([^;]*WATER\.mirror\.overBox = true/.test(ap) && W.mirror.overBox === false, 'the page hands the answer over (?mirover=0: the box, as before)'); }
 performance.now = realNow;
 console.log('GATE MIRROWN: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
