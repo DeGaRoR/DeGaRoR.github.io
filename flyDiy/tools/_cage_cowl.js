@@ -583,7 +583,10 @@ function sparFittings(W, x, aft) {
   const sf = aft ? (pt && pt.sparRear != null ? pt.sparRear : 0.65) : (pt && pt.sparFront != null ? pt.sparFront : 0.15);
   // (the wing's own chord law, the flap and the aileron in it: teAt reads the fixed skin, which ends at their hinge line)
   const pl = pt && pt.planes && pt.planes[W.k || 0] || pt, ch = pl && pl.chordAt ? pl.chordAt(Math.abs(x)) : le.z - te.z;
-  const z = le.z - sf * ch + (aft ? -0.012 : 0.012), out = [];
+  // (leAt walks the wing in 48 steps, a hand's width each on a deep tip: the edge itself is between its hit and the step before)
+  let zLE = le.z, zOff = le.z + 0.08;
+  for (let k = 0; k < 7; k++) { const m = 0.5 * (zLE + zOff); if (W.overAt(x, m) && W.underAt(x, m)) zLE = m; else zOff = m; }
+  const z = zLE - sf * ch + (aft ? -0.012 : 0.012), out = [];
   for (const k of [0.62, -0.62]) for (const dx of [-0.11, 0.11]) {
     const o = W.overAt(x + dx, z), u = W.underAt(x + dx, z);
     if (!o || !u) return null;
