@@ -1,0 +1,8 @@
+job: pilot-taxi-fix-0 (* Pilot)
+ref: 6d02f0685d9596ac961ea8b292606ef77b8c1e05
+lane: /workspace/wtfix (side lane, beside planes-genfuel-land in the main lane)
+start: 2026-12-16T16:18:48Z
+node: v22.23.5
+build: node flyDiy/tools/build.js first (the fix ref carries its change in sources only; built output not committed)
+cmd (from the repo root, capped at 9000 s): node --max-old-space-size=3500 flyDiy/tools/_p_taxitable.js 0/4
+end: 2026-12-16T16:19:49Z

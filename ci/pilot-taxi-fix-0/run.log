@@ -1,0 +1,11 @@
+===== CMD 2026-12-16T16:18:50Z: node --max-old-space-size=3500 flyDiy/tools/_p_taxitable.js 0/4
+CARD 1 Piper Cub | builds/cub_2026-09-20_corrected.json | tailwheel
+CARD 2 Jodel D112 | builds/jodel_2026-09-20_corrected.json | tailwheel
+CARD 8 Chinook | builds/player/chinook_modified_2026-12-04.json | tailwheel
+CARD 9 Stearman-alike | builds/candidates/stearman_2026-10.json | tailwheel
+CARD 10 Tiger Moth-alike | builds/candidates/tigermoth_2026-10.json | tailwheel
+CARD 11 Camel-alike | builds/candidates/camel_2026-10.json | tailwheel
+Terminated
+CAP: the whole run stopped at 9000 s (2026-12-16T16:19:49Z)
+Terminated
+===== EXIT 143 2026-12-16T16:19:49Z
