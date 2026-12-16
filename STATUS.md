@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 06:10Z
+# WORKER-2 status, 2026-12-16 06:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-188b**, started 06:09Z: a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. m/UISMOKE running; build b|0|5de31b73c|node tools/build.js (in flyDiy); b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,U
+- **a0-188b**, started 06:09Z: a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. m/ROUNDTRIP running; build b|0|5de31b73c|node tools/build.js (in flyDiy); b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -357,6 +357,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - edges-hand-1: DROPPED, both steps, at its sender's word (WORKER-4 runs it). It had not started.
 - a0-188b: a fault in my job script, now fixed. Its summary loop overwrote the running step's log name, so ROUNDTRIP's output on b (step 3) was written into m_FRAMECOST.log. ROUNDTRIP then looked cut and was started directly. Both logs are restored from this branch's own pushes: b_step3.log from 555a1ad4e and m_FRAMECOST.log from 6fa900a56. ROUNDTRIP was NOT cut: GATE ROUNDTRIP: FAIL (7) on b. I stopped the false direct run. Step 4 continues from 06:09 in a fixed script: UISMOKE, JOINPARITY and ROUNDTRIP, each alone on m. pilot-least-g1's script had the same fault and is fixed before it starts.
 - a0-188b: JOINPARITY is red on b too (GATE JOINPARITY: 4 FAIL), but the red check missed it. It runs alone on m in a follow-up straight after, before pilot-least-g1.
+- a0-188b: UISMOKE fails on b with no FAIL row. It throws after 11.2 s at app.js:22197, with the caret under `new THREE.Sphere()` in `const gcV = new THREE.Vector3(), gcW = new THREE.Vector3(), gcB = new THREE.Vector2(), gcS = new THREE.Sphere();`. On m, UISMOKE PASSES.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
