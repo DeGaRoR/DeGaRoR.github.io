@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 09:43Z
+# WORKER-2 status, 2026-12-16 09:45Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -419,24 +419,26 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pilot-least-h1 DONE 09:27. On b and m alike, store:cub fails on the same row and MISSIONFEAS fails (2) with identical rows. Step 3 on b: DESTTO FAIL (only the store:cub row), ALTIPORT FAIL (the same 7 rows as g1), PILOT PASS, STORY PASS, ONEWAYLAND PASS. pl-fcbis-6 is next.
 - 09:40 QUEUED rodshake-1 (* Planes · seaplanes; replaces what was left of rodhold-2), inside onelimit-1 between its part A and part B, so still behind everything. The probe v3 from 8679c7716 passes node --check. Step 1 is the four --shake runs (Rod A and B, cess, cub), then a push; step 2 is the four full runs, then a push.
 - pilot-least-build DONE 09:43. The built commit b77882efe (only the built files, on ac659feff) is pushed to claude/pilot-least-built. BUILT PASS, COMMITHYGIENE PASS, ONEWAYLAND PASS, FINALCLEAR FAIL (12): w11 and w17 for each of the 6 planes, the red that was expected.
+- 09:52 QUEUED pilot-bowl-g1 (* Pilot, a9a7b46a5 built; to be read before 17:00) right after pl-fcbis-6 (about 10:10) and ahead of the Planes jobs, because of the deadline. Five steps, a push after each: 1 PILOT,STORY,ONEWAYLAND,FINALCLEAR; 2 TOUR; 3 DESTTO; 4 MISSIONFEAS; 5 UNIFY,WS109. Each FAIL row is marked NEW or GONE against the b side of pilot-least-h1, h2 and h3. It should end at about 12:00.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | pl-fcbis-6 |  |
-| 2 | planes-genfuel-a | e4c594cb2 |
-| 3 | planes-genfuel-m | 6d7c163e4 |
-| 4 | planes-skid-spec | 405838147 |
-| 5 | planes-sheets-1 |  |
-| 6 | deform-ws189-browser | a7d44154d |
+| 2 | pilot-bowl-g1 |  |
+| 3 | planes-genfuel-a | e4c594cb2 |
+| 4 | planes-genfuel-m | 6d7c163e4 |
+| 5 | planes-skid-spec | 405838147 |
+| 6 | planes-sheets-1 |  |
 | 7 | deform-ws189-browser | a7d44154d |
-| 8 | deform-ws189-browser-master | c1d0e0def |
+| 8 | deform-ws189-browser | a7d44154d |
 | 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | onelimit-1 |  |
-| 11 | cess-history-1 |  |
-| 12 | ground-refine-1 |  |
-| 13 | runout-1 |  |
-| 14 | reds-derived187-2 |  |
+| 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | onelimit-1 |  |
+| 12 | cess-history-1 |  |
+| 13 | ground-refine-1 |  |
+| 14 | runout-1 |  |
+| 15 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
