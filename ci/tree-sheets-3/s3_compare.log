@@ -1,0 +1,7 @@
+compare exit 0
+SHEETS 54 -> 36; of those kept, different: none
+TREES {"trees":52599,"h":"43f8fdca"} -> {"trees":52599,"h":"43f8fdca"} THE SAME
+VIEW hold A/B: 11.418 % of pixels differ, 0.032 % by more than 8, the most 113, mean 0.1387
+     hold A twice: 4.985 % of pixels differ, 0.004 % by more than 8, the most 13, mean 0.0610 | B twice: 4.255 % of pixels differ, 0.004 % by more than 8, the most 17, mean 0.0516
+VIEW over A/B: 6.008 % of pixels differ, 0.032 % by more than 8, the most 128, mean 0.0829
+     over A twice: 0.259 % of pixels differ, 0.000 % by more than 8, the most 4, mean 0.0027 | B twice: 0.261 % of pixels differ, 0.000 % by more than 8, the most 4, mean 0.0028
