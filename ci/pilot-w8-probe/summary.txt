@@ -1,0 +1,5 @@
+pilot-w8-probe — WORKER-4 — DONE
+ref 5623e1fee32f707a4f9458fc5b683376494f4fec, no build (built files committed)
+(flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js <args> > <log> 2>&1; no GATE lines (flights). Exit code and last line of each log, word for word:
+  fly_c172_w8: exit 0 | END c172 HOME > w8 STOPPED t 979 s, 5 m from w8; outcome "completed" landing {"run":115,"sink":4.61,"V":21.2,"offCentre":0.2,"pastAim":66,"k":1,"three":false,"onStrip":true,"tdIn":76,"stopLeft":200}
+  fly_c172_w8_away: exit 0 | END c172 HOME > w8 STOPPED t 889 s, 49 m from w8; outcome "completed" landing {"run":149,"sink":4.61,"V":21.5,"offCentre":-0.1,"pastAim":86,"k":1,"three":false,"onStrip":true,"tdIn":96,"stopLeft":147}
