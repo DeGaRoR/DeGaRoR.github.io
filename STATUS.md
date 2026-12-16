@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T14:22:19Z
+# WORKER-1 status, 2026-12-16T14:26:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-evenwait-2 since 14:22:10Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -23,7 +25,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - garage-planeload-1  ref=7e4849f107123605a8cd5f009cba495e3fb3a58a build
 - garage-planeload-2  ref=dea879babc960859ced6351554c4a9c00c18da76 build
 - pl-hullwalk-1  ref=d05eebe8649f1af2c70ac4cfcbe0de477023ec8f
-- coverlate1  ref=53d70050e9dbec7ad88a2e448e115ffbc61fe20d
 - r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
 - pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
 - garage-cg-label-1  ref=af31f16c32362b789367ebd81dd648711f246828 build
@@ -421,6 +422,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   By name: FRAMECOST the same 16 rows on both, the same figures. JOINPARITY the same 3 rows on both, the same numbers (metal Cessna mass 1069.480/1061.801 kg, twin floatplane 474.593/474.525 kg, metal Cessna engine x -0.604); master's two mass rows end with [chain computed], the cabin's do not. So no red on the cabin that master does not have. The table is in summary.txt. Next: e2m-1 started 14:13:45, then d194-1, then pl-evenwait-2.
 - 14:18Z World: e2m-1 DONE (1b6a883c2 on hotfix 194, alone; out claude/ci-results-e2m-1, de8abab83). STEP 1 clean tree, no build, origin/master fetched = db00919de: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS. STEP 2 build.js (build 3224a5f57cc8, not committed): BUILT PASS, UISMOKE PASS (188 s), BOOT PASS. No FAIL lines. d194-1 started 14:17:53, about 14:22Z.
 - 14:22Z World: d194-1 DONE (02a2d6aeb on hotfix 194, alone; out claude/ci-results-d194-1, 3d8f667ab). STEP 1 clean tree, no build, origin/master fetched = db00919de: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS. STEP 2 build.js (build 916677c5cf85, not committed): BUILT PASS, UISMOKE PASS (197 s), BOOT PASS. No FAIL lines. Next: pl-evenwait-2 started 14:22:10 (both sides about 15:00Z).
+- 14:25Z World rocks and ground: coverlate1 (53d70050e) DROPPED from my queue as you asked; it had never started here (nothing run, nothing pushed). It is WORKER-3s now.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
