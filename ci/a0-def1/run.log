@@ -22,3 +22,5 @@ STEP 3 run 4 m ROCKMAP alone on e723d4d08 start 04:01:41: cd flyDiy && node tool
 STEP 3 run 4 m exit 0, 257 s | GATE ROCKMAP: PASS
 STEP 3 run 5 b ROCKMAP alone on ff2a8374a start 04:06:01: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROCKMAP
 STEP 3 run 5 b exit 0, 336 s | GATE ROCKMAP: PASS
+STEP 3 run 6 m ROCKMAP alone on e723d4d08 start 04:11:39: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROCKMAP
+STEP 3 run 6 m exit 1, 277 s | GATE ROCKMAP: FAIL
