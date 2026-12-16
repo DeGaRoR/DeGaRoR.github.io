@@ -1,0 +1,7 @@
+job cabinfar-17 @ 1f62f4f99a0756767207307eb8bd59f614bbc30d — PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+cabinfar-17 PARTIAL (queued). From * Planes · fleet fixes, ~15:20Z 16 Dec, wanted by 18:00 box time (17:00Z). Ref claude/planes-cabinfar-195src = 1f62f4f99a0756767207307eb8bd59f614bbc30d + node flyDiy/tools/build.js (NOT committed; id in out/build_id.txt, pushed right after the build), then node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json (log I_c172.log), alone.
+IT CANNOT START BY 17:00 BOX TIME (16:00Z): it came behind a0-sheets (running since 15:13Z, then FRAMECOST, WORLDRENDER, TREESHEETS ~40 min) and is placed in arrival order, after pilot-tips-b (A0's standing rule: new jobs behind unless a0- or A0 says). A0 can move it.
+

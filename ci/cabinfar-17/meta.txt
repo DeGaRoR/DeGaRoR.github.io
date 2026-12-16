@@ -1,0 +1,5 @@
+job: cabinfar-17
+sha: 1f62f4f99a0756767207307eb8bd59f614bbc30d (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 0 batch(es) ended (auto-pushed as each ends)
+
