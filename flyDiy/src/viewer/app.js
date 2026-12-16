@@ -5354,7 +5354,9 @@
     const p = sim && sim.p;
     if (!p || window.FLYDIY_NANGUARD_OFF) return true;
     for (let i = 0; i < p.length; i++) { const x = p[i]; if (!(x > -POSE_MAX && x < POSE_MAX)) return false; }   // (a NaN fails both)
-    if (!inGarage && typeof sim.cgVel === 'function') { const c = sim.cgVel(); poseLast.t = sim.t; poseLast.v = Math.hypot(c[0], c[1], c[2]); }
+    // (...and the speed: a break shows there first, a frame before the positions - what is posed off it would keep the NaN,
+    // and the recorder's line would lose the last sound speed)
+    if (!inGarage && typeof sim.cgVel === 'function') { const c = sim.cgVel(), v = Math.hypot(c[0], c[1], c[2]); if (!Number.isFinite(v)) return false; poseLast.t = sim.t; poseLast.v = v; }
     return true;
   }
   function poseModel(catchUp) {
@@ -10920,6 +10922,7 @@
   // G179.2: the live model too, so a session can ask WHICH vertices follow
   // WHAT (rigs, parts, bindings) instead of reasoning about a screenshot
   window.FLIGHT_PROBE = { ap: () => ap, endFlight, model: () => model, sim: () => sim, def: () => def,
+                          readings: () => (CK ? CK.readings : null),            // POSE-HOLD: the cockpit's instruments, for GATE SIMDIVERGE
                           pickAt, camera,                                       // S1 (G451.1): the garage picker, for the headless rig
                           garage: () => ({ craft, room: hangar && hangar.group, scene: hangarScene, aa }),   // AB-SWEEP (14 Dec): the shed's parts, for ?absweep=garage (ab_sweep.js)
                           world: () => world,                                   // W2: the world that booted (an island, or the analytic one)
@@ -19692,7 +19695,8 @@
     if (instOn && instOn.netto) {
       const sk = apSheet();
       if (sk && sk.sinkAt) {
-        const raw = o.vs + sk.sinkAt(o.V || 0);
+        let raw = o.vs + sk.sinkAt(o.V || 0);
+        if (!Number.isFinite(raw)) raw = nettoF;      // POSE-HOLD: a broken solver's number never enters the filter (it kept it)
         nettoF += (raw - nettoF) * Math.min(1, (1 / 60) / 3 * 3);
         nettoRing[nettoI = (nettoI + 1) % nettoRing.length] = raw;
         let m = 0; for (const q of nettoRing) m += q;

@@ -112,6 +112,9 @@ async function child() {
   await frames(180);                                   // 3 s of the flight
   R.bad.before = scan();
   R.rows.before = read();
+  // THE COCKPIT'S INSTRUMENTS (16 Dec: each needle's lag kept one NaN for ever, so the next flight read no airspeed, no altitude)
+  const inst = () => { const q = FP.readings && FP.readings(); return q ? Object.keys(q).map(k => [k, q[k] == null ? null : Number.isFinite(q[k]) ? +(+q[k]).toFixed(3) : String(q[k])]) : null; };
+  R.inst = { before: inst() };
   if (phase === 'A') {
     // THE FORCED DIVERGENCE: the worker's own placement door, a non-finite velocity on every node
     const start = pose().at;                            // the stand, 3 s in
@@ -137,7 +140,7 @@ async function child() {
         F.shown = q.shown; }
       F.offMax = +(+F.offMax).toFixed(4); }
     await frames(240);
-    R.rows.again = read(); R.bad.again = scan();
+    R.rows.again = read(); R.bad.again = scan(); R.inst.again = inst();
     // the next load's storage, and what it holds
     const LS = W.localStorage, dump = {};
     for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if (/^flydiy\./.test(k)) dump[k] = LS.getItem(k); }
@@ -224,6 +227,9 @@ function main() {
     check(f.unsound === 0 && f.wreck === 0 && f.offMax <= 0.05, 'FRESH: from the first frame after Fly the drawn aeroplane is on the solver\'s place (5 cm), none at the wreck\'s', J(f));
     // (25 cm: a control, a wheel's travel, an arm on the stick move that much between a taxi and a stand)
     check(f.parts && f.parts.max <= 0.25 && !f.parts.lost && f.shown === q.shown, 'FRESH: every part, the pilot\'s arms with them, where a sound flight has it, as many meshes shown', J({ parts: f.parts, shown: [q.shown, f.shown] })); }
+  { const b = new Map((A.inst || {}).before || []), a = new Map((A.inst || {}).again || []), bad = [...a].filter(([k, v]) => typeof v === 'string' && !fin(v)).map(([k, v]) => k + ' ' + v);
+    check(a.size > 5 && a.has('ias') && a.has('alt') && a.has('nz') && !bad.length, 'INSTRUMENTS: after Fly every reading in the cockpit is a number', a.size + ' readings' + (bad.length ? ': ' + bad.join(', ') : ''));
+    check(Math.abs(a.get('alt') - b.get('alt')) < 2, 'INSTRUMENTS: ...and the altimeter reads the stand again (2 m)', b.get('alt') + ' -> ' + a.get('alt')); }
   // THE BREAKDOWN IS NOT SILENT (A0, 16 Dec): the held picture hides nothing from the log a player sends
   { const q = A.rec || {}, d = q.d || {};
     check(q.n === 1 && !!d.name && fin(d.step) && fin(d.lastV) && !!(d.firstNaN || d.fault), 'RECORDED: the flight log says which aeroplane, the step, the last speed and the first broken quantity, once', q.n + ' ' + JSON.stringify(d).slice(0, 400)); }
