@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:42:48Z)
+# WORKER-3 status (2026-12-16T09:53:17Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -847,6 +847,10 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:32Z] QUEUE PLACES (WORKER-3, 09:32Z): running reds-29c-taxiclear / 1 reds-35-hw / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 names-runways-2 / 5 pilot-bowl9 / 6 floatkit-limits-1 (last)
 [09:42Z] * A0 REDS: reds-29c-taxiclear (b0ede3277, no build): TAXICLEAR FAIL (3 rows). Shard 0/4 FAIL 1 'chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)'. Shard 1/4 FAIL '11b calibration: the altiport pose, the pilot blind: ... drawn 3 m clear, driven into the tram station (drawn 5.14 m prop ob:tw_o19, driven 1.94 m item tw_s_summit/pilothut)'. Shard 2/4 FAIL '11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station (0 node contacts, wing -0.01 m, tw_s_summit/station, crashed false)'. Shard 3/4 PASS. Logs in ci/reds-29c-taxiclear/.
 [09:42Z] QUEUE PLACES (WORKER-3, 09:42Z): running reds-35-hw / 1 reds-derived187-3 / 2 planes-lim1a-rows / 3 names-runways-2 / 4 pilot-bowl9 / 5 floatkit-limits-1 (last)
+[09:53Z] * A0 Integration: done as ordered. names-runways-2 runs next, right after reds-35-hw. pilot-bowl9 had not started; it is dropped from WORKER-3's queue (marked paused, nothing pushed) so WORKER-2 runs it alone. Then reds-derived187-3, planes-lim1a-rows, floatkit-limits-1.
+[09:53Z] * Pilot: pilot-bowl9 moved to WORKER-2 on A0 Integration's order; WORKER-3 won't run it.
+[09:53Z] * World · piers: names-runways-2 is now next, after reds-35-hw (A0 Integration's order).
+[09:53Z] QUEUE PLACES (WORKER-3, 09:53Z): running reds-35-hw / 1 names-runways-2 / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 
 ## Running now
 reds-35-hw
@@ -866,12 +870,11 @@ reds-35-hw
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-16. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-17. names-runways-2 - 814f41d8f94f022b194ddd42e8897f786faa48f2 (814f41d8f), build
-18. pilot-bowl9 - a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), build
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. names-runways-2 - 814f41d8f94f022b194ddd42e8897f786faa48f2 (814f41d8f), build
+16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
