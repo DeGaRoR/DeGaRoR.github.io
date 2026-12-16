@@ -1,6 +1,6 @@
-2026-12-16T05:10:16Z
-RUNNING: pl-base186-1 FRAMECOST (--jobs=1) since 05:09:40Z (first set 12/12 PASS, pushed)
-QUEUE PLACES: 1 pl-base186-1 (running) / 2 cabinfar-8 / 3 pavmem-2 (replaces pavmem-1 runs 2-3; ref not on origin yet) / 4 tree-sheets-1 / 5 draw-who-1 / 6 progsort-p1 / 7 deform-ws189-card / 8 deform-ws189-master / 9 floatkit-2 / 10 cabindraws-5 part 3 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5 / 14 cabinfar-7 steps 3-4
+2026-12-16T05:15:53Z
+RUNNING: cabinfar-8 (acbfbfba6, _cabinfar_check.js) since 05:15:18Z
+QUEUE PLACES: 1 cabinfar-8 (running) / 2 pavmem-2 (replaces pavmem-1 runs 2-3) / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 part 3 / 10 engunits-ab-1 part 2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5 / 13 cabinfar-7 steps 3-4
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -53,3 +53,4 @@ cabinfar-5 (5f8ed6f53, build 76bbde5254a7): CABINFAR FAIL (7), FRAMECOST FAIL (1
 - rockdraw-4 (a866be199) DONE 04:42Z: both counts exit 0, 4 files pushed; first look: main 1044/1045, only cover:rock 5->6 (brackets stripped)
 - cabinfar-7 step 2 (g 07128c0f7) 05:00Z, pushed: FRAMECOST FAIL (16), GAUGECULL PASS, JOINPARITY '4 FAIL' (row names _walkskip_check.js)
 - pavmem-1 (a079723a9) CLOSED 05:12Z: run 1 only (PAVMEM DONE meshes 44 errors 63); runs 2-3 dropped by the owner -> pavmem-2
+- pl-base186-1 (hotfix 186 008d91cf1) DONE 05:15Z: first set 12/12 PASS; FRAMECOST FAIL (16)
