@@ -1,0 +1,21 @@
+pilot-circ-new — WORKER-4 — DONE (Pilot). sha 61418630bb98a29288ddd11fe0f3dc404cc0791b; (flyDiy/) node tools/build.js: build exit 0 (not committed). Light lane, one node process at a time.
+Every step's first printed line was a 'CIRC ... STOPPED' line (the owner's stop rule was not triggered).
+
+circ_cub_w11_a: (flyDiy/) node --max-old-space-size=4096 tools/_p_circ.js cub w11 8/250,8/70  -> exit 0
+  CIRC cub > w11 wind 8/250: STOPPED t 376 | R 122 planned clear 43 m | NEAREST ground or tree 45 m (t 304, 24 m to the side, 38 m below, 0 turns left), half span 5.4 | least height 47 | fastest 27 m/s
+  CIRC cub > w11 wind 8/70: STOPPED t 430 | R 122 planned clear 43 m | NEAREST ground or tree 41 m (t 370, 18 m to the side, 37 m below, 0 turns left), half span 5.4 | least height 45 | fastest 27 m/s
+
+circ_cub_w11_b: (flyDiy/) node --max-old-space-size=4096 tools/_p_circ.js cub w11 0/0,8/160,8/340  -> exit 0
+  CIRC cub > w11 wind 0/0: STOPPED t 368 | R 120 planned clear 43 m | NEAREST ground or tree 43 m (t 305, 18 m to the side, 39 m below, 0 turns left), half span 5.4 | least height 46 | fastest 21 m/s
+  CIRC cub > w11 wind 8/160: STOPPED t 375 | R 122 planned clear 43 m | NEAREST ground or tree 43 m (t 292, 0 m to the side, 43 m below, 0 turns left), half span 5.4 | least height 43 | fastest 28 m/s
+  CIRC cub > w11 wind 8/340: STOPPED t 433 | R 122 planned clear 43 m | NEAREST ground or tree 40 m (t 379, 16 m to the side, 37 m below, 0 turns left), half span 5.4 | least height 47 | fastest 26 m/s
+
+circ_cub_w17: (flyDiy/) node --max-old-space-size=4096 tools/_p_circ.js cub w17 8/250,8/70,0/0  -> exit 0
+  CIRC cub > w17 wind 8/250: STOPPED t 429 | R 138 planned clear 45 m | NEAREST ground or tree 38 m (t 386, 33 m to the side, 18 m below, 0 turns left), half span 5.4 | least height 86 | fastest 29 m/s
+  CIRC cub > w17 wind 8/70: STOPPED t 494 | R 138 planned clear 45 m | NEAREST ground or tree 33 m (t 457, 25 m to the side, 21 m below, 0 turns left), half span 5.4 | least height 63 | fastest 28 m/s
+  CIRC cub > w17 wind 0/0: STOPPED t 430 | R 120 planned clear 63 m | NEAREST ground or tree 40 m (t 389, 33 m to the side, 22 m below, 0 turns left), half span 5.4 | least height 84 | fastest 22 m/s
+
+NOT RUN:
+  circ_stol_jodel_w11 (step 4): REPLACED by pilot-f2b (Pilot ~10:20Z), not run here
+
+Full logs (each with the turn and touch lines under every CIRC line): build.log, circ_cub_w11_a.log, circ_cub_w11_b.log, circ_cub_w17.log; DROPPED.txt; meta.txt; runs.txt.
