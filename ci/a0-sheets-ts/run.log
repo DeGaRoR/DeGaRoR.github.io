@@ -1,0 +1,7 @@
+################ s0_build ################
+start 2026-12-16T16:08:43Z
+cmd: node flyDiy/tools/build.js 2>&1 | tail -5
+end 2026-12-16T16:08:47Z rc=0
+
+tools/flight_core.js (5211.6 KB), index.html (20996.0 KB), dev.html (151.3 KB), career_core.e18724a8.js (685.9 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c5f3015efafa (493 named inputs), 3476 ms
+
