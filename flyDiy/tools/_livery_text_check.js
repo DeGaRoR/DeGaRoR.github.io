@@ -149,7 +149,7 @@ const lastFont = page => { for (let i = drawn.length - 1; i >= 0; i--) if (drawn
      'a full livery fits fifteen: six lines, both registrations, the strip and the master', pages.join(','));
   delete window.AERO_EXTRA_DECALS;
 
-  // 8. THE SHADER'S ONE SIDE: 1 the +x side (the stickers'), 2 the other; uDecE.z carries it
+  // 8. THE SHADER'S ONE SIDE: 1 the +x side (the stickers'), 2 the other; uDecC.w carries it (aeroDecPack)
   ok(/float aSg = \(aOne > 1\.5\) \? -1\.0 : 1\.0;/.test(SKIN) && /step\(-0\.02, aeroA\.x \* aSg\) \* step\(0\.0, vCraftNrm\.x \* aSg\)/.test(SKIN)
      && /mix\(1\.0, aSide, step\(0\.5, aOne\)\)/.test(SKIN), 'the shader puts a one-side marking on either side');
   ok(/d\.one === true \? 1 : Math\.max\(0, Math\.min\(2, Math\.round\(\+d\.one \|\| 0\)\)\)/.test(SKIN), 'the stickers\' true stays side 1; a piece\'s 2 reaches the shader');

@@ -216,7 +216,7 @@ function matFp(m) {
 function decFp(A) {
   const U = A.aeroSharedU(THREE);
   const n = U.uDecN.value, arr = k => U[k].value.slice(0, n).map(q => q.toArray().map(f4).join(',')).join(';');
-  return 'n' + n + ' ' + ['uDecA', 'uDecB', 'uDecC', 'uDecD', 'uDecE'].map(arr).join(' / ');
+  return 'n' + n + ' ' + ['uDecA', 'uDecB', 'uDecC'].map(arr).join(' / ');
 }
 // the aeroplane as the page holds it: every declared section's material, the
 // marking block (the editor's live state, through the flight side's own door),
