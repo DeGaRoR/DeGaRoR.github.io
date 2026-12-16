@@ -9,7 +9,8 @@ MISSIONFEAS|1|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=MISSIONF
 ONEWAYLAND|0|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=ONEWAYLAND
 m/ALTIPORT|1|008d91cf1|node flyDiy/tools/run_gates.js --verbose --only=ALTIPORT
 m/DESTTO|1|008d91cf1|node flyDiy/tools/run_gates.js --verbose --only=DESTTO
-m/MISSIONFEAS|running|008d91cf1|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
+m/MISSIONFEAS|STOPPED at * Pilot's word (new refs: master side now e0218fdc7, in pilot-least-h1)|008d91cf1|node flyDiy/tools/run_gates.js --verbose --only=MISSIONFEAS
+stopped|-|-|08:08:30: every run on 008d91cf1 / 37972fc95 / a0d3358ef stopped at * Pilot's word (new refs); m/DESTTO --only store:cub on 008d91cf1 stopped part-way (partial log kept as m/DESTTO_storecub_STOPPED_partial.log)
 
 == PILOT (b):
   GATE PILOT: PASS GATE PILOT: PASS GATE PILOT: PASS 
@@ -51,3 +52,6 @@ m/MISSIONFEAS|running|008d91cf1|node flyDiy/tools/run_gates.js --verbose --only=
   GATE ONEWAYLAND: PASS 
 
 
+
+
+pilot-least-g1 STOPPED (new refs: see claude/ci-results-pilot-least-h1)
