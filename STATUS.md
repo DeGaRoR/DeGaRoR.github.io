@@ -1,5 +1,5 @@
-2026-12-16T03:12:24Z
-RUNNING: RUNNING: gaugecull-m5 batch 1 (master c1d0e0def) since 02:57Z, then its DMGGLASS
+2026-12-16T03:15:13Z
+RUNNING: RUNNING: gaugecull-m5 batch 2 DMGGLASS (alone) since 03:14Z; batch 1 pushed
 QUEUE PLACES: QUEUE PLACES: 1 pl-impshare-fc / 2 pavmem-1 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
