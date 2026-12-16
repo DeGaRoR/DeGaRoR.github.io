@@ -1,4 +1,4 @@
-job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
+job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 11 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -58,6 +58,10 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== I_beaver: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/player/beaver_2026-12-04.json | start 2026-12-16T12:44:07Z | end 2026-12-16T12:53:05Z rc=0
+the gates' own lines:
+   GATE CABINFAR: PASS
+
 F's change (git diff in tree f14 after the sed; numstat: 2	2	flyDiy/src/viewer/cabin_far.js ):
 diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
 index 7f3c61f1b9..698db8763c 100644
@@ -110,6 +114,14 @@ ok   C12 jodel_2026-09-20_corrected a crash switches the cabin to full once; the
 ok   C18 jodel_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":5,"hurt":"member 279 broken","sS":"651:0","end":false,"secs":["bracing","wings"],"torn":0,"fuselageBroken":0}
 ok   C19 jodel_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":150,"changes":1,"start":true,"br":25,"hurt":"member 191 broken","sS":"4423:0","end":false,"secs":["gear","bracing"],"torn":0,"fuselageBroken":0}
 
+== I_beaver: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
+ok   C17 beaver_2026-12-04 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 16 of 16
+ok   C10 beaver_2026-12-04 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[-0.33,2.91],"fus":125,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["fuselage","engines","wings","bracing","vessel"],"held":[true,true,false,false],"found":true}
+ok   C11 beaver_2026-12-04 a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 beaver_2026-12-04 a crash switches the cabin to full once; the next flight is simple again | {"frames":300,"changes":1,"start":true,"br":193,"hurt":"member 140 broken","sS":"46136:11874","end":false,"secs":5,"culled":56}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 beaver_2026-12-04 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":1,"start":true,"br":8,"hurt":"member 189 broken","sS":"24817:10295","end":false,"secs":["wings","bracing"],"torn":152,"fuselageBroken":0}
+ok   C19 beaver_2026-12-04 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":151,"changes":1,"start":true,"br":12,"hurt":"301 triangles torn","sS":"11500:0","end":false,"secs":["gear","engines","tail"],"torn":375,"fuselageBroken":0,"v":7}, softer []
+
 == F_c172_morningrule_OOM1: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
    (none)
 
@@ -119,6 +131,16 @@ ok   C19 jodel_2026-09-20_corrected a drop hard enough to break the gear: the ca
 == H_hurt_cessna172r_2026-11-08_STOPPED: its last 4 lines (the whole log is H_hurt_cessna172r_2026-11-08_STOPPED.log):
    Terminated
    hurtprobe exit 143 (124 = a 40 min limit)
+
+From ~12:4xZ, in n14 only tools/_cabinfar_check.js from 7d3b6f16d7c72f2a142903bc1210f9fc8a2855bc (claude/planes-cabinfar-land; build f6011333c9a7 kept): used by I_jodel_b (if run), I_beaver, I_pc6_b. git diff HEAD --stat in n14 (built files aside):
+ flyDiy/dev.html                 |  13 +-
+ flyDiy/index.html               | 494 +++++++++++++++++++++++++++++++++++++++-
+ flyDiy/sw.js                    |   2 +-
+ flyDiy/tools/_cabinfar_check.js |  10 +-
+ flyDiy/version.json             |   2 +-
+ 5 files changed, 504 insertions(+), 17 deletions(-)
+12:44:07Z
+the Jodel's C19 is not red with "br":0: not run again
 
 ==== E_c172 ====
 (no gate sections: probe output, see the log)
@@ -133,6 +155,9 @@ ok   C19 jodel_2026-09-20_corrected a drop hard enough to break the gear: the ca
 (no gate sections: probe output, see the log)
 
 ==== H_hurt_cessna172r_2026-11-08_STOPPED ====
+(no gate sections: probe output, see the log)
+
+==== I_beaver ====
 (no gate sections: probe output, see the log)
 
 ==== I_jodel ====
