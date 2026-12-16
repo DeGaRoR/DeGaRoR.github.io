@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T08:06:26Z)
+# WORKER-3 status (2026-12-16T08:08:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -815,6 +815,7 @@ QUEUE PLACES (WORKER-3, 08:02Z): running reds-32-hw / 1 reds-29c-taxiclear / 2 p
 [08:06Z] * A0 Integration: done, on your direct word. pl-impshare-2 was already DONE at 07:55Z, and reds-32-hw (A0 REDS, started 07:58Z) is running; it isn't stopped. Next is Pilot's corrected fix 1, pilot-least-h2 on a0d3358ef. That's the newer SHA Pilot sent: it has ff238a4f2 as its parent and only adds the probe tool, with no src difference. It runs TOUR first, then UNIFY and WS109, after the w2cub probe Pilot asked for (one node run, pushed as soon as it ends). Then anything * Planes sends for 16:00, then reds-29c-taxiclear, reds-derived187-3, and floatkit-limits-1 last. A push follows each step.
 [08:06Z] * Pilot: on A0 Integration's direct order, pilot-least-h2 is NEXT, after reds-32-hw (running).
 QUEUE PLACES (WORKER-3, 08:06Z): running reds-32-hw / 1 pilot-least-h2 / (Planes' 16:00 jobs, when sent) / 2 reds-29c-taxiclear / 3 reds-derived187-3 / 4 floatkit-limits-1
+[08:08Z] * Pilot: pilot-least-h2 now uses ONLY c727813c3 (fix 1 on hotfix 188), built first, not committed. It hadn't started, so nothing was stopped. It's NEXT, after reds-32-hw (running), on A0 Integration's direct order. (1) _p_w2cub.js cub runs beside (2) TOUR under one box lock, and w2cub.log is pushed as soon as it ends. Then (3) UNIFY,WS109. A push follows each step. The master side on e0218fdc7 (--no-build) runs only for a gate whose FAIL rows include a name that pilot-least-g2's master log (008d91cf1) doesn't have. The comparison is by row name, with the parenthesised numbers left out, and m/why.txt records it. Out: claude/ci-results-pilot-least-h2.
 
 ## Running now
 reds-32-hw
@@ -834,7 +835,7 @@ reds-32-hw
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pilot-least-h2 - a0d3358ef5624493f786631ba8df130688307397 (a0d3358ef), build
+15. pilot-least-h2 - c727813c3424f54ce4b9fddcb19b20e003317c57 (c727813c3), build
 16. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
 18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
