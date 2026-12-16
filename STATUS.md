@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 15:19Z
+# WORKER-2 status, 2026-12-16 15:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -452,6 +452,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - pilot-bowl-final-alti2 DONE 14:06 (1075 s). ALTIPORT on 065eb4a71: shards FAIL (2), FAIL (1), FAIL (4) and PASS, 7 rows, the same 7 word for word as pilot-least-h1's b side. The rest of planes-genfuel-a (12 gates) follows.
 - planes-genfuel-a DONE 14:31, all 27 gates read together from the two runs (ALL27.txt, aa3963220). FAIL: UNIFY (all 4 shards), SLOPE (3), TOW (1 of 3 shards), DESIGNCHECK, JOINPARITY (3). The other 22 gates PASS. planes-genfuel-m STARTED 14:31.
 - 15:20 QUEUED cabinfar-18 (* Planes · fleet fixes; wanted by 17:00Z, asked to start by 16:00Z) right after planes-genfuel-m, ahead of skid-spec. It can NOT start by 16:00Z: genfuel-m was at 10 of 36 jobs at 15:18Z, so cabinfar-18 should start at about 16:30Z and end at about 16:55Z. Only stopping genfuel-m (A0's call) would free the lane sooner. A first push on its branch says so.
+- 15:21 cabinfar-18 is now on 37bd50b09 (the sender replaced 1f62f4f99). Nothing had run, so every gate runs on the new SHA. It is still right after genfuel-m: expected start about 16:10Z, end about 16:35Z, inside the new deadline of 16:45Z.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
