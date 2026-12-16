@@ -1,12 +1,21 @@
 job: gaugecull-b5
 sha: 77df172451c6712fe822089f133c1843a8156828 (checked with git rev-parse: 77df172451c6712fe822089f133c1843a8156828)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: batch 1 done (GAUGECULL FAIL); batch 2 queued behind a0-181v
+state: PARTIAL: batch 2 done (10 PASS, FRAMECOST FAIL 18); counts running
 
 [batch1]
 start 2026-12-15T15:18:20Z
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=GAUGECULL
 end 2026-12-15T15:31:38Z rc=1
+
+[batch2]
+start 2026-12-16T02:31:23Z
+cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,DMGINST,PLANELISTS,WEATHER,COOL,PARKED,POD,RPM,PANEL,DASH,GPSFACE
+end 2026-12-16T02:48:19Z rc=1
+
+[count_cub]
+start 2026-12-16T02:48:19Z
+cmd: cd flyDiy && node --max-old-space-size=6144 tools/cabin_draws.js --build builds/cub_2026-09-20_corrected.json --out cub_gauges2.json
 
 [build]
 2026-12-15T15:18Z (just before batch1) node flyDiy/tools/build.js -> build ff023873a02e, syntax OK (built files not committed)
