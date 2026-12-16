@@ -1,0 +1,28 @@
+fly cub HOME > mn_strip
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE INBOUND t 358 agl 186
+SAID t 847 {"t":846.9,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on INBOUND - climbing to 599 m (planned 598)"}
+SAID t 855 {"t":855.3,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on INBOUND - climbing to 574 m (planned 573)"}
+PHASE FINAL t 878 agl 327
+PLAN {"sAim":-500,"sFaf":-2711.678,"sIaf":-2711.678,"hC":427.271,"gs":0.105,"appr":{"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":15,"flap":0.7,"len":250,"surface":6,"runNeed":111,"gs":0.105,"reqGs":2.068,"gsWhy":"obstacle","obst":{"d":25,"h":51.7}},"pat":{"L":622,"R":577,"strip":347,"hC":427}}
+ t 880 FINAL along -2196 across -10 over strip 233 agl 316 V 20.6 vs 0.6
+SAID t 881 {"t":880.8,"code":"slip","note":"high on energy on the short final (+5.0 m at idle) — slipping it down"}
+ t 885 FINAL along -2106 across 0 over strip 226 agl 292 V 18.3 vs -3.4
+ t 890 FINAL along -2016 across -3 over strip 216 agl 252 V 17.6 vs -1.6
+ t 895 FINAL along -1927 across -5 over strip 206 agl 187 V 17.9 vs -1.9
+ t 900 FINAL along -1838 across -3 over strip 196 agl 108 V 17.9 vs -1.9
+ t 905 FINAL along -1749 across -1 over strip 187 agl 27 V 17.9 vs -1.9
+SAID t 906 {"t":906.2,"code":"flare-guard","note":"not flaring 183 m over the aim of Copperhead Mine Street (25 m at most) - the final flies on"}
+END cub HOME > mn_strip BROKEN t 907 s, 1847 m from mn_strip; outcome null landing null

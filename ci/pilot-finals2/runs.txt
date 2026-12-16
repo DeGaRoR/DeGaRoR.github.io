@@ -1,2 +1,3 @@
 fly_cub_w4|exit 0|2026-12-16T04:07:19Z|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w4
 fly_cub_w17|exit 0|2026-12-16T04:16:26Z|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17
+fly_cub_mn_strip|exit 0|2026-12-16T04:27:09Z|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME mn_strip
