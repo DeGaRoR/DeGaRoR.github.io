@@ -1,0 +1,62 @@
+===== 2026-12-16T08:13:53Z (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly c172 HOME w8 away
+WIND 8 kt / 0, along way 1: -4.3 m/s
+PICK way -1 | wind 4.3, approach needs 10.1 deg, climb-out 4.9%
+fly c172 HOME > w8
+PHASE TAXI t 0 agl 1
+PHASE STOP t 175 agl 1
+PHASE HOLD t 175 agl 1
+PHASE ROLL t 177 agl 1
+PHASE LIFTOFF t 194 agl 1
+PHASE CLIMB t 209 agl 24
+SAID t 209 {"t":208.6,"code":"vx-climb","note":"ground ahead above the aeroplane — climbing at Vx 34.5 m/s until clear"}
+PHASE ENROUTE t 288 agl 300
+PHASE DOWNWIND t 656 agl 331
+ t 660 DOWNWIND along -610 across -743 over strip 506 agl 454 V 47.7 vs -3.7
+SAID t 661 {"t":661.2,"code":"terrain-react","note":"the ground ahead stands within 46 m of the plan on DOWNWIND - climbing to 601 m"}
+ t 665 DOWNWIND along -693 across -961 over strip 489 agl 266 V 45.6 vs -3.3
+ t 670 DOWNWIND along -772 across -1169 over strip 472 agl 181 V 43.7 vs -2.8
+ t 675 DOWNWIND along -847 across -1367 over strip 463 agl 197 V 40.3 vs 1.1
+ t 680 DOWNWIND along -914 across -1543 over strip 459 agl 170 V 37.2 vs -4.4
+ t 685 DOWNWIND along -980 across -1717 over strip 440 agl 212 V 37.1 vs -3.4
+ t 690 DOWNWIND along -1044 across -1888 over strip 423 agl 274 V 36.5 vs -3.3
+ t 695 DOWNWIND along -1106 across -2057 over strip 408 agl 326 V 36.1 vs -2.6
+ t 700 DOWNWIND along -1101 across -2237 over strip 397 agl 368 V 37.5 vs -1.5
+ t 705 DOWNWIND along -984 across -2391 over strip 395 agl 396 V 40.9 vs 0.1
+ t 710 DOWNWIND along -789 across -2464 over strip 395 agl 412 V 43.5 vs -0.1
+ t 715 DOWNWIND along -573 across -2431 over strip 394 agl 432 V 44.5 vs -0.1
+ t 720 DOWNWIND along -397 across -2300 over strip 394 agl 479 V 43.8 vs -0.2
+ t 725 DOWNWIND along -300 across -2110 over strip 392 agl 435 V 42.1 vs 0.6
+ t 730 DOWNWIND along -210 across -1919 over strip 394 agl 363 V 43.5 vs -0.2
+ t 735 DOWNWIND along -33 across -1792 over strip 393 agl 447 V 44.3 vs -0.1
+ t 740 DOWNWIND along 182 across -1764 over strip 388 agl 496 V 43.2 vs -2.4
+ t 745 DOWNWIND along 394 across -1795 over strip 377 agl 456 V 42.9 vs -2.5
+ t 750 DOWNWIND along 606 across -1799 over strip 366 agl 384 V 42.5 vs -3.0
+ t 755 DOWNWIND along 819 across -1798 over strip 350 agl 392 V 42.9 vs -3.2
+ t 760 DOWNWIND along 1033 across -1798 over strip 334 agl 454 V 43.0 vs -3.1
+ t 765 DOWNWIND along 1248 across -1798 over strip 319 agl 448 V 43.1 vs -3.1
+ t 770 DOWNWIND along 1463 across -1798 over strip 304 agl 432 V 43.1 vs -3.0
+PHASE BASE t 770 agl 431
+SAID t 770 {"t":770.4,"code":"terrain-react","note":"the ground ahead stands within 46 m of the plan on BASE - climbing to 560 m"}
+ t 775 BASE along 1674 across -1790 over strip 319 agl 334 V 40.9 vs 4.6
+ t 780 BASE along 1858 across -1722 over strip 327 agl 267 V 38.7 vs -1.7
+ t 785 BASE along 1985 across -1583 over strip 305 agl 252 V 38.3 vs -5.6
+ t 790 BASE along 2021 across -1404 over strip 282 agl 264 V 35.5 vs -3.5
+ t 795 BASE along 1976 across -1243 over strip 265 agl 243 V 33.3 vs -1.0
+ t 800 BASE along 1959 across -1081 over strip 279 agl 219 V 31.7 vs -1.1
+ t 805 BASE along 1958 across -914 over strip 271 agl 118 V 34.1 vs 3.4
+ t 810 BASE along 1958 across -752 over strip 277 agl 40 V 33.0 vs -3.0
+ t 815 BASE along 1958 across -587 over strip 283 agl 74 V 31.7 vs -1.4
+ t 820 BASE along 1957 across -424 over strip 258 agl 176 V 34.5 vs -4.9
+PHASE FINAL t 823 agl 233
+PLAN {"sAim":-540.425,"sFaf":-2113.083,"sIaf":-2113.083,"hC":392.856,"gs":0.105,"appr":{"technique":"short","Vref":26.2,"Vbase":26.2,"gust":0,"aimIn":10,"flap":1,"len":391.7,"surface":20,"runNeed":242,"stol":{"strip":true},"gs":0.105,"reqGs":0.178,"gsWhy":"obstacle","obst":{"d":900,"h":160.3}},"pat":{"L":655,"R":448,"strip":207,"hC":393}}
+SAID t 823 {"t":823.2,"code":"slip","note":"high on energy on the short final (+95.1 m at idle) — slipping it down"}
+ t 825 FINAL along 1954 across -252 over strip 236 agl 263 V 34.7 vs -4.6
+ t 830 FINAL along 1905 across -111 over strip 232 agl 290 V 25.4 vs -1.6
+ t 835 FINAL along 1822 across -30 over strip 209 agl 276 V 23.7 vs -5.8
+ t 840 FINAL along 1712 across -2 over strip 184 agl 208 V 23.1 vs -4.6
+ t 845 FINAL along 1598 across -12 over strip 159 agl 122 V 23.5 vs -4.7
+ t 850 FINAL along 1482 across -24 over strip 135 agl 29 V 24.5 vs -5.3
+SAID t 851 {"t":851,"code":"flare-guard","note":"not flaring 129 m over the aim of Hiking Strip (25 m at most) - the final flies on"}
+DAMAGE {"yields":0,"breaks":0,"work":0,"broken":[],"firstBreak":null,"firstYield":null,"crashed":true,"reason":"an impact of 10 g","at":861.5999999267387,"dented":false,"propStrike":true,"rest":null,"restFrom":null,"fall":true,"sinking":false,"sunk":null,"wreckAt":null,"deep":null,"deepCg":null,"deepAt":null,"gPeak":10.302688637978639,"setMax":0,"orphans":[],"members":0,"dents":0,"primary":0,"firstPrimar
+END c172 HOME > w8 BROKEN t 852 s, 1248 m from w8; outcome null landing null
+===== 2026-12-16T08:29:39Z EXIT 0
