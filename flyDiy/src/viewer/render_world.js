@@ -2938,7 +2938,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       tier: () => groundTier,   // G2115: the contact tier (its dials S, mode, centre, stats) for the rigs and F8
       ringLod: () => ringLod,   // the inner ring's chunks: tolPx / minQuads / rimE dials, stats (PERF 2026-09-23)
       farLod: () => farLod,   // the far terrain's cut: tolPx / budget dials, stats (nodes, tris, rebuilds)
-      rockMap: () => (rockMap ? rockMap.api : null), rockMapWhy: () => rockMapWhy,
+      rockMap: () => (rockMap ? rockMap.api : null), rockMapWhy: () => rockMapWhy, rockRect: () => (groundU && groundU.uRockRect ? groundU.uRockRect.value : null),
       cliffs: () => (cliffs ? cliffs.api : null),
       on: () => GROUND.on,
       get: () => Object.assign({}, GROUND),

@@ -373,6 +373,11 @@ const ALLOW = [
   { key: 'stand/gl.bindVertexArray', build: 'cub', upTo: 1021, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +39 over \'minimum\' (census pair)', g: 'G1114.2' },
   { key: 'stand/gl.calls', build: 'cub', upTo: 8073, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +186.5 over \'minimum\' (census pair)', g: 'G1114.2' },
   { key: 'stand/draws.shadow', build: 'cub', upTo: 139, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +13 over \'minimum\' (census pair)', g: 'G1114.2' },
+  // DEFAULTS-1 (World, 16 Dec 2026; A0's ruling): the new rocks are every preset's style. The ground cover's stones draw as one batch per (rock kind,
+  // picture, casts a shadow or not), and a batch draws only while one of its stones is in view. The new style lays its stones elsewhere (clusters), so
+  // at the stand one more batch has a stone in view: 1044 -> 1045 in every frame of the median, on one tree, rock style classic against new - with
+  // 119 297 FEWER triangles (18 485 149 -> 18 365 852), so nothing is drawn twice. At the taxi the same law goes the other way: 1120 -> 1119
+  { key: 'stand/draws.main', build: 'cub', upTo: 1045, why: 'DEFAULTS-1: the new rock style lies in other places - one more batch of stones has a stone in view at the stand (119 297 fewer triangles; taxi one draw fewer)', g: 'DEFAULTS-1' },
   { key: 'stand/draws.main', build: 'cub', upTo: 934, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +26 over \'minimum\' (census pair)', g: 'G1114.2' },
   { key: 'stand/draws.total', build: 'cub', upTo: 1104, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +39 over \'minimum\' (census pair)', g: 'G1114.2' },
   { key: 'stand/tris.shadow', build: 'cub', upTo: 1761950, why: 'train 20: gamer draws \'mid\' trees (the user\'s choice, 2026-10-01) - +324652 over \'minimum\' (census pair)', g: 'G1114.2' },
