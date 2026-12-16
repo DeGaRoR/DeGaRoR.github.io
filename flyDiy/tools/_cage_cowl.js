@@ -580,15 +580,18 @@ const podPlate = (P, face) => {
 function sparFittings(W, x, aft) {
   const le = W.leAt && W.leAt(x), te = W.teAt && W.teAt(x), pt = W.def && W.def.parts;
   if (!le || !te || !W.overAt || !W.underAt) return null;
-  const sf = aft ? (pt && pt.sparRear != null ? pt.sparRear : 0.65) : (pt && pt.sparFront != null ? pt.sparFront : 0.15);
+  const sf = pt && pt.sparFront != null ? pt.sparFront : 0.15, sr = pt && pt.sparRear != null ? pt.sparRear : 0.65;
   // (the wing's own chord law, the flap and the aileron in it: teAt reads the fixed skin, which ends at their hinge line)
   const pl = pt && pt.planes && pt.planes[W.k || 0] || pt, ch = pl && pl.chordAt ? pl.chordAt(Math.abs(x)) : le.z - te.z;
   // (leAt walks the wing in 48 steps, a hand's width each on a deep tip: the edge itself is between its hit and the step before)
   let zLE = le.z, zOff = le.z + 0.08;
   for (let k = 0; k < 7; k++) { const m = 0.5 * (zLE + zOff); if (W.overAt(x, m) && W.underAt(x, m)) zLE = m; else zOff = m; }
-  const z = zLE - sf * ch + (aft ? -0.012 : 0.012), out = [];
+  // (the rear spar runs a fixed way behind the front one, 61_gen_frame sparSpacing - not at a share of a tapered wing's chord)
+  const z = zLE - sf * ch - (aft ? (pl && pl.sparSpacing > 0 ? pl.sparSpacing : (sr - sf) * ch) + 0.012 : -0.012), out = [];
+  // (a skin is sheets: a ray down the seam between two, the Lazair's nose sheet ends on its spar, meets neither)
+  const skin = (at, px) => { for (const d of [0, 0.003, -0.003, 0.008, -0.008]) { const h = at(px, z + d); if (h) return h; } return null; };
   for (const k of [0.62, -0.62]) for (const dx of [-0.11, 0.11]) {
-    const o = W.overAt(x + dx, z), u = W.underAt(x + dx, z);
+    const o = skin(W.overAt, x + dx), u = skin(W.underAt, x + dx);
     if (!o || !u) return null;
     out.push([x + dx, 0.5 * (o.y + u.y) + k * 0.5 * (o.y - u.y), z]);
   }
