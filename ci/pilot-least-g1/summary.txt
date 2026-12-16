@@ -1,10 +1,10 @@
-pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. STORY running
+pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. STORY
 
 build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy)
 PILOT|0|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=PILOT
 ALTIPORT|1|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=ALTIPORT
 DESTTO|1|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=DESTTO
-STORY|running|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=STORY
+STORY|0|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=STORY
 
 == PILOT (b):
   GATE PILOT: PASS GATE PILOT: PASS GATE PILOT: PASS 
@@ -22,5 +22,8 @@ STORY|running|37972fc95|node flyDiy/tools/run_gates.js --verbose --only=STORY
 == DESTTO (b):
   GATE DESTTO: PASS GATE DESTTO: FAIL GATE DESTTO: PASS 
     FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+
+== STORY (b):
+  GATE STORY: PASS 
 
 
