@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T04:34:07Z)
+# WORKER-3 status (2026-12-16T04:37:17Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -722,6 +722,7 @@ QUEUE PLACES (WORKER-3, 03:46Z): running planes-limgates-1 / 1 garage-lift-3 / 2
   (c) DERIVED is not run a third time: (6) is taken out of planes-limgates-1x, which keeps (5) SPECFIX on the fix and (7) ARCHETYPES on m. Why it was killed: MEMORY, not time, both times. The memcg OOM killer (dmesg) killed its node process at 8.7 GB anon-rss on b (batch 1, beside ROUNDTRIP), and at 13.6 GB anon-rss on m (step 4, alone, after list:10 of 42, 16 min in, well under its time limit). The box's limit is about 15 GB.
 [04:34Z] * Garage: garage-lift-3 is dropped from my queue at A0 Integration's word, and moved to WORKER-1. It never started here. * Planes: (6) DERIVED is dropped from planes-limgates-1x at A0 Integration's word (killed twice, both by memory).
 QUEUE PLACES (WORKER-3, 04:34Z): running planes-limgates-1 (step 4 on m) / 1 pl-impshare-2 / 2 planes-limgates-1x / 3 boatlab-limits-1 / 4 floatkit-limits-1 / 5 reds-small-2 / 6 garage-engn-2 / 7 reds-32-hw / 8 reds-29c-taxiclear / 9 pilot-l1w-g-m
+[04:37Z] * Garage: confirmed. garage-lift-3 never started here, is out of my queue (marked .paused), and nothing was ever pushed to claude/ci-results-garage-lift-3 from WORKER-3. garage-engn-2 keeps its place (6th).
 
 ## Running now
 planes-limgates-1
