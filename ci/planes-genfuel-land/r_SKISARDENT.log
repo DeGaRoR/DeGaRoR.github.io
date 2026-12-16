@@ -1,0 +1,36 @@
+===== 2026-12-16T16:18:25Z in /workspace/wt (f298d4465): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SKISARDENT
+[run_gates] 0/1 jobs done · running SKISARDENT 30 s
+[run_gates] 0/1 jobs done · running SKISARDENT 60 s
+[run_gates] 0/1 jobs done · running SKISARDENT 90 s
+[run_gates] 0/1 jobs done · running SKISARDENT 120 s
+[run_gates] 0/1 jobs done · running SKISARDENT 150 s
+[run_gates] 0/1 jobs done · running SKISARDENT 180 s
+[run_gates] 0/1 jobs done · running SKISARDENT 210 s
+[run_gates] 0/1 jobs done · running SKISARDENT 240 s
+[run_gates] 0/1 jobs done · running SKISARDENT 270 s
+[run_gates] 0/1 jobs done · running SKISARDENT 300 s
+[run_gates] 0/1 jobs done · running SKISARDENT 330 s
+[run_gates] 0/1 jobs done · running SKISARDENT 360 s
+=== SKISARDENT ===
+the stand faces the take-off within 0.0 deg: the take-offs FROM THE STAND (taxi, the turn onto the strip, the roll)
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  {"case":"skis_powder","leg":"land","build":"pc6_skis.json","surface":"powder","mass":2373,"fuelL":1000,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":3,"maxSkiSinkCm":0,"maxSoftZcm":0,"skiPos":[0],"landing":null,"stopLeft":-9364,"wallS":14}
+  {"case":"skis_powder","leg":"to","build":"pc6_skis.json","surface":"powder","mass":2373,"fuelL":1000,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":150,"maxSkiSinkCm":26,"maxSoftZcm":26,"skiPos":[0.98],"roll":19,"vLiftoff":9.1,"tRoll":20.9,"holdSlide":0.1,"to15m":null,"stripLeftAtLiftoff":161,"wallS":351}
+  {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":2373,"fuelL":1000,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":3,"maxSkiSinkCm":0,"maxSoftZcm":0,"skiPos":[0],"landing":null,"stopLeft":-9364,"wallS":14}
+  {"case":"skis_packed","leg":"to","build":"pc6_skis.json","surface":"packed","mass":2373,"fuelL":1000,"persona":"expert","firstYield":null,"damage":{"yields":0,"breaks":0,"over":false,"reason":null},"phase":"CLIMB","t":107.3,"maxSkiSinkCm":1.5,"maxSoftZcm":1.5,"skiPos":[0.98],"roll":159,"vLiftoff":34.5,"tRoll":73.5,"holdSlide":26,"to15m":403,"stripLeftAtLiftoff":18,"wallS":212}
+  FAIL POWDER, LANDING uphill: the skis down at the touchdown (0), undefined m in at undefined m/s, run undefined m, stopped with -9364 m left, no damage
+  FAIL ...the skis in powder: a 0 cm rut (the fresh top's decimetres, not the layer's bottom)
+  FAIL POWDER, TAKE-OFF downhill: off in 19 m (161 m of the strip left), 15 m over the lift-off point at null m, no damage
+  ok   PACKED, TAKE-OFF: off in 159 m (18 m left), no damage
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip - REPORTED: run null m, 9364 m PAST THE END (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+SKISARDENT FAIL   368.8 s
+total            368.8 s
+wall             368.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+Terminated
+===== EXIT 1 2026-12-16T16:24:34Z
