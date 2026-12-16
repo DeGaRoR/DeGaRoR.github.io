@@ -1,0 +1,12 @@
+job rockdraw-3 @ 99bf592984fd35b1c18db0198443607e7858a6c0 — STOPPED: replaced by rockdraw-4 during its first arm (NO VERDICT)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rockdraw-3 STOPPED (NO VERDICT): replaced by rockdraw-4 at * World's word ("if rockdraw-3 has not finished its first arm, stop it and run this one in its place").
+Ref 99bf592984fd35b1c18db0198443607e7858a6c0, no build. Command as sent, each arm under timeout 2400, from a script file (rockdraw3_cmd.sh).
+Started 04:25:16Z; stopped by this runner at 04:33:12Z (kill of its own processes; batch rc 137), 8 min into the first arm (classic, --warm 2400). The second arm (new) never started.
+classic.json was still empty (0 bytes). The partial classic.err (15691 bytes when stopped) is in out/ as classic_partial.err. No result is claimed from it.
+
+==== census ====
+(no gate sections: probe output, see the log)
+

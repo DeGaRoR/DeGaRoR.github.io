@@ -1,0 +1,10 @@
+job: rockdraw-3
+sha: 99bf592984fd35b1c18db0198443607e7858a6c0 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: STOPPED: replaced by rockdraw-4 during its first arm (NO VERDICT)
+
+[census]
+start 2026-12-16T04:25:16Z
+cmd: bash /tmp/claude-0/s/667929134728/scratchpad/bin/rockdraw3_cmd.sh
+end 2026-12-16T04:33:12Z rc=137
+
