@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T11:24:22Z
+# WORKER-1 status, 2026-12-16T11:25:30Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,10 +15,10 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - ponds-1  ref=f740f784b05c36c2fe83d65c6c5226dc2b124255 build
-- garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
+- boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
+- garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
@@ -380,6 +380,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:23Z World: ponds-1 STEP 1 DONE at once as a short lane (no build), claude/ci-results-ponds-1 3bae2de45, on 0f4fdfcd7: _gfx_check.js GATE GFX: PASS, 0 FAIL lines; _splat_check.js GATE SPLAT: FAIL, 2 lines: FAIL v2 stage 0: no pond drawn, and api.pools says so | FAIL v2 stage 1: no pond drawn, and api.pools says so.
   ponds-1 STEP 2 (built: WATER,PROGRAMS,WORLDRENDER,COVER,LAWN,GFXLOOK, push; then ROUNDTRIP alone, push) is QUEUED after boat121-1, not straight after defaults2-5: boat121-1 is next by A0 Integration's standing order and has been moved back all day; step 2 has no time given. A0 Integration can move it. Same out branch; step 1's files are kept.
 - 11:24Z World: ponds-1 STEP 1b AGAIN on f740f784b, a short lane, no build, claude/ci-results-ponds-1 761b66aa0 (step 1's files kept): GATE SPLAT: PASS, 0 FAIL lines. Pond lines: real muskeg on Jolene with the slope gate: 2.71 km2, 1.49 % water, 7 ponds/km2, median 336 m2, largest 12992 m2; PASS the pond block measures its own distance; PASS 7 ponds per km2 of muskeg (4-20); PASS the median pond is 336 m2 = 21 m across (>= 200 m2); PASS v2 stage 0 and stage 1: no pond drawn, and api.pools says so; PASS v2 stage 2: the bog's ponds by the splat's own law; PASS render_world: the ponds' gloss spliced ... (x3). Step 2 now on f740f784b, still queued after boat121-1 (see the line above).
+- 11:30Z A0 Integration: queue set as you ordered: defaults2-5 (running, step 2) / 1 ponds-1 step 2 on f740f784b (built: WATER,PROGRAMS,WORLDRENDER,COVER,LAWN,GFXLOOK, then ROUNDTRIP alone; a push as each GATE line is read; GATE GFX was step 1: PASS, pushed) / 2 garage-ls-lf-5 when it comes (front place until 14:45Z) / 3 garage-lightgate-1 / 4 boat121-1 / then the rest as it stood (garage-lightcount-3 behind).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
