@@ -1,4 +1,4 @@
-planes-band-1: b 726288ccb (claude/planes-limits-1a) / m 9fe29d77f (master); both built here. 1 b check
+planes-band-1: b 726288ccb (claude/planes-limits-1a) / m 9fe29d77f (master); both built here. 2 b write
 
 == b_check.txt (===== EXIT 1 2026-12-16T03:33:42Z):
   GATE REALBAND: FAIL
@@ -8,3 +8,8 @@ planes-band-1: b 726288ccb (claude/planes-limits-1a) / m 9fe29d77f (master); bot
     FAIL dc3r moved, the core changed (3fce445188586285 -> 0bca9472bddfc877): empty 7418.53 -> 7489.68; Sv 9.11519 -> 9.00269; height 5.47601 -> 5.63676; min mass 8048.33 -> 8119.48; min cgMAC 52.5202 -> 53.8849; min sm 15.0439 -> 13.8953; typ mass 8618.13 -> 8689.28; typ cgMAC 51.856 -> 53.1367; typ sm 14.7649 -> 13.7263; mtow cgMAC 51.519 -> 52.0218
     FAIL archaeo moved, its build file changed (64c69e16c -> 7164d86bb): height 3.70461 -> 3.61404; min LD 16.8372 -> 17.2815; min cgMAC 65.1824 -> 50.1642; min sm 6.97288 -> 19.9934; typ LD 16.8372 -> 17.2815; typ cgMAC 63.7711 -> 48.5807; typ sm 8.5762 -> 21.7682; mtow LD 16.8372 -> 17.2815; mtow cgMAC 65.5202 -> 49.7423; mtow sm 7.50564 -> 21.283
     FAIL c172v2 moved, its build file changed (26bc920ef -> 9d37d4caf): Sv 1.50762 -> 1.48698
+
+== b_write.txt (===== EXIT 0 2026-12-16T03:36:20Z):
+  every FAIL row, word for word:
+
+b_realband_baseline.json: copied from b's tools/realband_baseline.json after (2) (never committed)

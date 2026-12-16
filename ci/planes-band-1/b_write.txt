@@ -1,0 +1,3 @@
+===== 2026-12-16T03:33:45Z in /workspace/wt/flyDiy: node tools/_realband_check.js --jobs=2 --write --reason="LIMITS-UP 1a (16 Dec): the drawn tail arm, cabin height and body top line are flown (the user: the physics should follow)"
+wrote tools/realband_baseline.json: 18 planes
+===== EXIT 0 2026-12-16T03:36:20Z
