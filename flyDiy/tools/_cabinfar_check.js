@@ -76,8 +76,12 @@ async function page(build, mode, out) {
   // the option, on one HELD world: simple, full, simple, full, 48 frames each (the shadow maps are redrawn in turn); OFF counts
   // the same frames, so every figure has its own moment's twin
   const hold = async on => { if (!!W.FLYDIY_HELD !== on) W.document.getElementById('bPause').click(); await P.frames(6); return !!W.FLYDIY_HELD === on; };
+  // (the chase settled first: on the way back from the cockpit the full cabin's parts leave the picture one by one. And each
+  // window starts on a near-map redraw: a switch is one, rightly - a caster shown or hidden - and starts shadow_near's 2 s
+  // clock again on ON alone, so the windows caught different shares of it)
+  FP.camSettle(); await P.frames(60); const redraw = () => { if (W.SHADOW_NEAR && W.SHADOW_NEAR.CACHE) W.SHADOW_NEAR.CACHE.at = -1e9; };
   rec.heldOk = await hold(true); rec.held = [];
-  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); const c = await count(48); rec.held.push({ f, main: c.main, shadow: c.shadow, cast: c.cast, far: farShown() }); }
+  for (const f of ['simple', 'full', 'simple', 'full']) { if (W.CABIN_FAR) W.CABIN_FAR.S.mode = f; await P.frames(8); redraw(); const c = await count(48); rec.held.push({ f, main: c.main, shadow: c.shadow, cast: c.cast, far: farShown() }); }
   if (W.CABIN_FAR) W.CABIN_FAR.S.mode = 'simple';
   rec.heldOk = (await hold(false)) && rec.heldOk;
   // the doors' handles this card has as controls (the Cessna's have none: its doors are not the player's)
