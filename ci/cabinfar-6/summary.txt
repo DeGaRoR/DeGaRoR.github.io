@@ -1,0 +1,21 @@
+job cabinfar-6 @ 9567db6b8b6b1ff0b7cdf6dacb5820eb6126a55e — PARTIAL: step 1 CABINFAR FAIL (2), C8 x2; steps 2-4 queued
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+cabinfar-6 PARTIAL: step 1 done: GATE CABINFAR: FAIL (2) (C8 for cub and for cessna172r). Steps 2-4 queued (after pl-impshare-fc2, rockdraw-2, pavmem-1).
+b = 9567db6b8b6b1ff0b7cdf6dacb5820eb6126a55e + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id 1daf36caa737. g = 559adc81b (build ff023873a02e) and m = e723d4d08 hotfix 185 (build 2d234c7a2ed3): a build there reproduced their committed built files (git status clean). See build.txt.
+Step 1: cd flyDiy && node tools/_cabinfar_check.js on b, 03:33:49Z-03:45:27Z, exit 1, alone. Full log: s1_cabinfar.log (37 lines).
+Every FAIL row, word for word:
+FAIL C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, the shadow pass the same, over 48 frames each, twice | simple 1081.69 / 1185.65 shadow 85.50 / 85.50, full 1185.00 / 1185.00 shadow 88.56 / 91.63, simple 1081.00 / 1185.00 shadow 88.56 / 88.56, full 1185.00 / 1185.00 shadow 88.56 / 91.63
+FAIL C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, the shadow pass the same, over 48 frames each, twice | simple 1112.75 / 1234.73 shadow 88.17 / 88.17, full 1234.00 / 1234.00 shadow 88.17 / 88.17, simple 1112.00 / 1234.00 shadow 85.17 / 85.17, full 1234.00 / 1234.00 shadow 88.17 / 91.17
+GATE CABINFAR: FAIL (2)
+Lines starting 'held', word for word (no line in this log starts with 'chase casters'):
+   held 1 full casters ON/OFF: Mesh/4 875/878, Mesh/960 18/20, Mesh/864 18/20, Mesh/168 18/20, Mesh/171 18/20, Mesh/576 18/20, Mesh/72 20/24, Mesh/99 18/20, Mesh/1504 18/20, Mesh/24 69/74, Mesh/352 18/20, Mesh/216 18/20
+   held 3 full casters ON/OFF: Mesh/4 875/878, Mesh/960 18/20, Mesh/864 18/20, Mesh/168 18/20, Mesh/171 18/20, Mesh/576 18/20, Mesh/72 20/24, Mesh/99 18/20, Mesh/1504 18/20, Mesh/24 69/74, Mesh/352 18/20, Mesh/216 18/20
+   held 3 full casters ON/OFF: Mesh/4 875/878, Mesh/960 18/20, Mesh/864 18/20, Mesh/168 18/20, Mesh/171 18/20, Mesh/576 18/20, Mesh/72 20/24, Mesh/99 18/20, Mesh/1504 18/20, Mesh/24 69/74, Mesh/352 18/20, Mesh/216 18/20
+Also printed (not FAIL rows): the page errors lines (ON: "impostor bake: cone sheet EMPTY ...", as in cabinfar-5), see the log.
+Against cabinfar-5 (5f8ed6f53): there CABINFAR FAIL (7): C1, C2, C8 cub; C1, C2, C8, C15 cessna172r. Here only C8 on each.
+
+==== s1_cabinfar ====
+(no gate sections: probe output, see the log)
+
