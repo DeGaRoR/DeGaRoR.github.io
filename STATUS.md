@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-16T13:38:26Z
+# WORKER-1 status, 2026-12-16T13:53:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - cabinfar-15 since 13:38:20Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -13,9 +15,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pl-evenwait-2  ref=3188ad465757540fae9c7884e5a270a472966f74
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
-- pl-evenwait-2  ref=3188ad465757540fae9c7884e5a270a472966f74
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
@@ -410,6 +412,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   Against defaults2-5 alone (7): the two rows the first 40 frames of each flight link nothing are ok here (links 3/0/0 and 3/0/0, the craft compiled in its light); roll-out 3 links 1 here, 2 on D. Step 2d ROCKMAP again alone running now, about 13:40Z; then cabinfar-15.
 - 13:33Z CORRECTION to the line above: on defaults2-8 the two ok rows the first 40 frames of each flight link nothing read (links 0 / 0 / 0) both times, not 3/0/0 as I wrote (3/0/0 and 4/0/0 were defaults2-5 figures).
 - 13:39Z World: defaults2-8 STEP 2d ROCKMAP again ALONE (357 s): PASS. Its COST row: ok   5 THE COST round mt_strip (2 km): the mean plan of a live cell <= 1.5 ms and the map instances <= 80 000  [1614 live cells, mean 1.42 ms (max 6.3), total 2296 ms, instances 42349]. So the 2a FAIL (mean 2.04 ms) was my lane beside it; with it alone the gate passes. defaults2-8 in full: GFX, SPLAT, 13 gates PASS (ROCKMAP alone), FRAMECOST FAIL (16, same as D), ROUNDTRIP FAIL (5, D had 7). Next: cabinfar-15 run 1.
+- 13:45Z A0 Integration: done, pl-evenwait-2 now right after cabinfar-15 (run 1 running since 13:38Z), before garage-lightgate-1 and boat121-1; the others keep their old order. Rough: cabinfar-15 run 1 table about 14:15Z (run 2 on 1a0ec985d only if a gate is red), pl-evenwait-2 both sides about 14:20-15:00Z, before your 14:30Z and 16:00Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
