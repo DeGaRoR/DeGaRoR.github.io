@@ -1,8 +1,9 @@
-a0-189b: b 91a01202d (claude/a0-cand-189src2) built here, never committed; m fbe605812 committed built, not built. b step1
+a0-189b: b 91a01202d (claude/a0-cand-189src2) built here, never committed; m fbe605812 committed built, not built. b step2 running
 
 lane|-|-|side lane: /workspace/wtfix, beside pilot-least-g1 (main lane, /workspace/wt), at A0 Integration's word; started 07:53:41, free memory 12392 MB
 build b|0|91a01202d|node tools/build.js (in flyDiy)
 b step1|0|91a01202d|node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,GFX,MIRROWN,WATER,REFLOCK,LAKEBED,ASSETS,PROGRAMS,MATLIB,WORLDRENDER,FLIGHTREC
+b step2|running|91a01202d|node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
 
 == UISMOKE
   b (b_step1.log): GATE UISMOKE: PASS
