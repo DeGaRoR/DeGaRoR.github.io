@@ -1,0 +1,52 @@
+##### (3) live 4b0972afc + ref's _names_check.js (4b0972afc): node flyDiy/tools/_names_check.js (10:00:01)
+GATE NAMES - 19 real names held out of 301 files (the source, the record, the built page), 11 text tables + the cards + the map, 32 fields read off an old save, 32 runways named, 89 texts read for ids, 352 radio takes
+  HELD x2 "Tongass Marine Supply" (A0 / the user): a PAINTED sign (assets/billboards, the user's own picture; sign_tex.js is sign_prep.js's output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js
+  HELD x1 "After this rain, Tamgas Hill strip will be soft" (A0): a RECORDED voice line (wx.softStrip.1): the mp3 says the old name. Not on the air since 16 Dec (radio_talk.js HELD, row 8); to record again as "Fishing Village Strip" (tools/audio/voice_render.py, local)
+  FAIL 7 flightToRecord (a destination this world lacks) prints the id "w3": "no aerodrome w3 here"
+  FAIL 7 playerAcquire (no such plot) prints the id "w3": "nothing to hold at w3 / w3.9"
+  FAIL 7 playerAcquire (a shell the plot does not take) prints the id "w3": "a works does not stand on w3"
+  FAIL 7 playerRelease (not empty) prints the id "HOME.2": "HOME.2 is not empty: In2"
+  FAIL 7 playerUpgrade (a shell the plot does not take) prints the id "w3": "a works does not stand on w3"
+  FAIL 7 playerGoTo (locked) prints the id "HOME.2": "HOME.2 is not yours yet"
+  FAIL 7 playerOffers (no world): the names prints the id "w1": "w1 | HOME | HOME | w3 | tw_ski | mn_strip | SEA | mk_sea | cb_sea"
+  FAIL 7 storyGrantCabin (no plot there) prints the id "w2": "no shed to hold at w2 (BASE_OFFERS has no plot there)"
+  FAIL 7 contractVars (a field out of CONTRACT_FIELDS) prints the id "w3": "w3 to mn_strip"
+  FAIL 7 contractCritWords (a field out of CONTRACT_FIELDS) prints the id "w3": "lands at w3"
+  FAIL 7 CONTRACT_TEXT.ct.field.01.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "Show us the old field still flies: over to Ridgeback and back."
+  FAIL 7 CONTRACT_TEXT.ct.field.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "A crate of hand tools waits at Ridgeback. Bring it home."
+  FAIL 7 CONTRACT_TEXT.ct.field.05.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "The tower's new lamp is at Ridgeback, and it is heavy."
+  FAIL 7 CONTRACT_TEXT.ct.minedock.03.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "Take the pump up to the mine, then bring the first samples down to Ridgeback, for the boat."
+  FAIL 7 CONTRACT_TEXT.ct.resort.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "The kitchen's first order came in on the boat: from Ridgeback to the altiport."
+  FAIL 7 CONTRACT_TEXT.ct.survey.05.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "The mast's sections, from the field to Ridgeback, and the old instruments back to the office."
+  FAIL 7 CONTRACT_TEXT.ct.field.n1.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "The boat's mail sacks wait at Ridgeback. Into the field between midnight and one: the runway lights and the VASI are on."
+  FAIL 7 CONTRACT_TEXT.ct.clients.n2.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "This one cannot sit: a stretcher and the doctor, from Ridgeback to the ambulance at the field, before dawn."
+  FAIL 7 BASE_OFFERS.w3.words sends you to land at the hill, not its strip ("Fishing Village Strip"): "Ridgeback · a strip above the trees"
+  FAIL 7 src/core/43_pilot.js: the autopilot's circuit line prints the field id ("declared at w3")
+  FAIL 7 src/core/43_pilot.js: the autopilot's taxi-in line prints the plot id ("its own stand (HOME.2)")
+  FAIL 7 src/core/72_accept.js: the acceptance row prints ids ("a landing and stop at w3")
+  FAIL 7 src/core/76_pilots.js: the pilot's boat home refusal prints the id ("already at HOME")
+  FAIL 7 src/vehicle/vehicle_drive.js: the car's line prints the place id ("at HOME")
+  FAIL 7 src/viewer/drive_mode.js: the car's place falls back to the id
+  FAIL 7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11")
+  FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")
+  FAIL 7 src/core/79_story.js:470 writes the id "HOME" in its text: "No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the story starts at HOME."
+  FAIL 7 src/core/79_story.js:576 writes the id "HOME" in its text: "no hangar at HOME"
+  FAIL 7 src/core/79_story.js:596 writes the id "HOME" in its text: "The client’s Cub is parked outside the hangar at HOME."
+  FAIL 7 src/core/79_story.js:596 writes the id "HOME" in its text: "The client’s Cub is in the hangar at HOME."
+  FAIL 7 src/core/73_contracts.js:477: a field without a row is shown by its id (F[c.v].name : c.v)
+  FAIL 7 src/core/73_contracts.js:1091: a field without a row is shown by its id (F[id].name : id)
+  FAIL 7 src/core/73_contracts.js:1190: a field without a row is shown by its id (F[id].name : id)
+  FAIL 7 src/core/73c_mission_run.js:519: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id)
+  FAIL 7 src/core/75_career_wire.js:343: a field without a row is shown by its id (CONTRACT_FIELDS[W.aero].name : W.aero)
+  FAIL 7 src/core/75_career_wire.js:398: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id)
+  FAIL 7 src/core/76_procure.js:753: a field without a row is shown by its id (CONTRACT_FIELDS[L.aero].name : L.aero)
+  FAIL 7 src/core/78b_routes.js:232: a field without a row is shown by its id (.name) || id)
+  FAIL 7 src/core/79_story.js:496: a field without a row is shown by its id (.name) || id)
+  FAIL 7 src/viewer/app.js:11943: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id)
+  FAIL 7 src/viewer/app.js:13518: a field without a row is shown by its id (.name) || id)
+  FAIL 7 src/viewer/app.js:20218: a field without a row is shown by its id (CONTRACT_FIELDS[at].name : at)
+  FAIL 7 src/viewer/drive_mode.js:82: a field without a row is shown by its id (.name) || id)
+  FAIL 8 the radio speaks an old name (wx.softStrip.1: Tamgas): "After this rain, Tamgas Hill strip will be soft, so land uphill and take off downhill."
+(1.8 s)
+GATE NAMES: FAIL
+##### (3) live 4b0972afc + ref's _names_check.js exit 1 (10:00:03)
