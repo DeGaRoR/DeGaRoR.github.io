@@ -1,0 +1,9 @@
+pilot-bowl6 — WORKER-4 — DONE, closed early (Pilot). sha d9cc39f83495cefff4bb18d9e2ea141b04ea7e6f; (flyDiy/) node tools/build.js: build exit 0 (not committed). Light lane, one node process at a time.
+
+fly_cub_w11_day: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11 day  -> exit 0
+  last line: END cub HOME > w11 STOPPED t 1142 s, 60 m from w11; outcome "completed" landing {"run":40,"sink":1.25,"V":15.3,"offCentre":-2.8,"pastAim":4,"k":1,"three":false,"onStrip":false,"tdIn":18,"stopLeft":177}
+
+NOT RUN:
+  fly_beaver_w11, fly_cub_w17, fly_beaver_w11_day, finalclear: REPLACED by pilot-bowl7 (Pilot ~08:50Z), not run here
+
+Full logs: build.log, fly_cub_w11_day.log; DROPPED.txt; meta.txt; runs.txt.
