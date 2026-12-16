@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 07:58Z
+# WORKER-2 status, 2026-12-16 08:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -379,23 +379,29 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - ALTIPORT: the same 7 FAIL rows as b, word for word.
   - DESTTO: shards 0 and 2 PASS. Shard 1/3 was CUT by run_gates' 1800 s timer (ETIMEDOUT) before store:cub, the one row red on b: NO VERDICT (cut). That shard ran slower than on b (1635 s against 1351 s for its first two rows), probably because a0-189b was running beside it.
   - Shard 1/3 reruns directly, alone, with no timer, right after MISSIONFEAS. rodhold-1 waits for it.
+- pilot-least-h1 (* Pilot) is queued.
+  - What: a0d3358ef, built from sources, runs DESTTO, ALTIPORT, MISSIONFEAS, PILOT and STORY, one at a time, with no master side.
+  - When: right after pilot-least-g1's master side (MISSIONFEAS, then the DESTTO shard 1/3 rerun), before rodhold-1. pilot-least-g1's master side is not stopped.
+  - Not beside: the box has no spare cores. a0-189b runs in the side lane, and beside-running is what cut master's DESTTO shard.
+  - Estimates: h1 about 09:00 to 10:00, which is ready by 14:00. rodhold-1 about 10:00 to 11:30, done before 14:30.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | pilot-least-g1-pd |  |
-| 2 | rodhold-1 |  |
-| 3 | pl-fcbis-6 |  |
-| 4 | planes-genfuel-a | e4c594cb2 |
-| 5 | planes-genfuel-m | 6d7c163e4 |
-| 6 | planes-skid-spec | 405838147 |
-| 7 | planes-sheets-1 |  |
-| 8 | deform-ws189-browser | a7d44154d |
+| 2 | pilot-least-h1 |  |
+| 3 | rodhold-1 |  |
+| 4 | pl-fcbis-6 |  |
+| 5 | planes-genfuel-a | e4c594cb2 |
+| 6 | planes-genfuel-m | 6d7c163e4 |
+| 7 | planes-skid-spec | 405838147 |
+| 8 | planes-sheets-1 |  |
 | 9 | deform-ws189-browser | a7d44154d |
-| 10 | deform-ws189-browser-master | c1d0e0def |
+| 10 | deform-ws189-browser | a7d44154d |
 | 11 | deform-ws189-browser-master | c1d0e0def |
-| 12 | runout-1 |  |
-| 13 | reds-derived187-2 |  |
+| 12 | deform-ws189-browser-master | c1d0e0def |
+| 13 | runout-1 |  |
+| 14 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
