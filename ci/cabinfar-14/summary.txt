@@ -1,4 +1,4 @@
-job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 8 batch(es) ended (auto-pushed as each ends)
+job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -48,6 +48,11 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: PASS
 
+== I_pc6: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/candidates/pc6_drafting_2026-11-11.json | start 2026-12-16T12:25:55Z | end 2026-12-16T12:35:09Z rc=1
+the gates' own lines:
+   GATE CABINFAR: FAIL (1)
+   FAIL C19 pc6_drafting_2026-11-11 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":150,"changes":0,"start":true,"br":0,"hurt":null,"sS":"5752:0","end":true,"secs":[],"torn":0,"fuselageBroken":0}
+
 F's change (git diff in tree f14 after the sed; numstat: 2	2	flyDiy/src/viewer/cabin_far.js ):
 diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
 index 7f3c61f1b9..698db8763c 100644
@@ -84,6 +89,14 @@ ok   C12 cub_2026-09-20_corrected a crash switches the cabin to full once; the n
 ok   C18 cub_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":4,"hurt":"member 174 broken","sS":"9516:1479","end":false,"secs":["wings","bracing"],"torn":614,"fuselageBroken":0}
 ok   C19 cub_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":150,"changes":1,"start":true,"br":17,"hurt":"member 134 broken","sS":"1871:0","end":false,"secs":["gear","wings"],"torn":124,"fuselageBroken":0}
 
+== I_pc6: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
+ok   C17 pc6_drafting_2026-11-11 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 16 of 16
+ok   C10 pc6_drafting_2026-11-11 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":48,"x":[-0.47,3.11],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["fuselage","engines","wings","bracing"],"held":[true,true,false,false],"found":true}
+ok   C11 pc6_drafting_2026-11-11 a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"2688:0","end":true,"secs":3.02}
+ok   C12 pc6_drafting_2026-11-11 a crash switches the cabin to full once; the next flight is simple again | {"frames":300,"changes":1,"start":true,"br":174,"hurt":"member 125 broken","sS":"50224:12677","end":false,"secs":5,"culled":56}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 pc6_drafting_2026-11-11 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":23,"hurt":"member 207 broken","sS":"19500:9840","end":false,"secs":["wings","bracing","tail"],"torn":0,"fuselageBroken":0}
+FAIL C19 pc6_drafting_2026-11-11 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":150,"changes":0,"start":true,"br":0,"hurt":null,"sS":"5752:0","end":true,"secs":[],"torn":0,"fuselageBroken":0}
+
 == F_c172_morningrule_OOM1: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
    (none)
 
@@ -107,6 +120,9 @@ ok   C19 cub_2026-09-20_corrected a drop hard enough to break the gear: the cabi
 (no gate sections: probe output, see the log)
 
 ==== H_hurt_cessna172r_2026-11-08_STOPPED ====
+(no gate sections: probe output, see the log)
+
+==== I_pc6 ====
 (no gate sections: probe output, see the log)
 
 ==== s0_build_e14 ====
