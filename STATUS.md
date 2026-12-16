@@ -1,6 +1,6 @@
-2026-12-16T10:57:53Z
-RUNNING: pilot-bowl-g1-w5 (TOUR) since 10:25:46Z; beside it the LIGHT job cabinfar-12 since 10:34:53Z (run 1 pushed; run 2, then 4 probes, then run 3 on f94415171)
-QUEUE PLACES: 1 tree-sheets-2 (rest of steps 2-5) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1
+2026-12-16T11:17:55Z
+RUNNING: cabinfar-12 idle probe since 11:14:34Z (LIGHT; tree-sheets-2 waits for it)
+QUEUE PLACES: 1 tree-sheets-2 (rest of steps 2-5) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1 / HELD for a gap: cabinfar-12 crash probe + run 3
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -18,6 +18,7 @@ Finished jobs:
 - pilot-bowl-g1-w5 (TOUR): Pilot's new SHA 90e51f3b2 arrived ~10:10Z; runs next: after tree-sheets-2's running step (dump on M2), before its dump on N2. Needed by 15:00Z.
 - cabinfar-12 (fleet fixes ~10:30Z, by 12:00Z; + A0's PC-6 glass probes): LIGHT job beside TOUR (a node gate, opens no page), from 10:34Z. Probes start only while TOUR runs; tree-sheets-2 waits for the probe running when TOUR ends; probes left then are held.
 - mirfar-1 (* World): WITHDRAWN ~10:46Z before it started; taken out of the queue.
+- TOUR ended 11:16:55Z while the idle probe ran (from 11:14:34Z): tree-sheets-2 waits for it (<= 25 min). Then the crash probe and cabinfar-12 run 3 (f94415171) are HELD (page jobs; tree-sheets-2's page gates follow) until a gap.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
@@ -36,3 +37,4 @@ Finished jobs:
 - cabindraws-6 (acbfbfba6) DONE 07:40Z: five counts (cub, c172, jodel, pc6, beaver) all exit 0, none threw
 - cabinfar-9 (acbfbfba6, Jodel only) DONE 08:27Z: GATE CABINFAR: PASS
 - cabinfar-11 (442f28fc5, build c94b673d14c5) DONE 10:05Z: step 1 jodel/beaver PASS, C172 FAIL [C8], pc6 FAIL [C5]; step 2 10 PASS, FRAMECOST 16, JOINPARITY 4; C172 _b (15dcb180a check) PASS; 5 counts exit 0
+pilot-bowl-g1-w5 (90e51f3b2, build acedfc6abb97): TOUR FAIL(2)/FAIL(4)/FAIL(1)/PASS; the 7 FAIL rows identical to pilot-least-h2's; DONE 11:2xZ
