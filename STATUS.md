@@ -1,6 +1,6 @@
-2026-12-16T00:29:41Z
-RUNNING: a0-gr185 since 00:29Z (build uncommitted; step 1) + light: pilot-t42f-td shard 1 (from the start since 00:29Z)
-QUEUE PLACES: 1 a0-gr185 (running) / 2 cabinfar-5 (5f8ed6f53, build first) / 3 engunits-e0-3 (905b51a3d) / 4 engunits-ab-1 part 1 / 5 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 6 gaugecull-m5 (+ DMGGLASS) / 7 tree-sheets-1 / 8 draw-who-1 re-run / 9 progsort-p1 / 10 deform-ws189-card / 11 deform-ws189-master / 12 floatkit-2 / 13 cabindraws-5 part 3 / 14 engunits-ab-1 part 2 stills / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5 / 17 pilot-ls4-tow2 (only if nothing better)   LIGHT: pilot-t42f-td shard 1
+2026-12-16T00:43:53Z
+RUNNING: pilot-t42f-td shard 1 since 00:29Z (from the start after the restart; A0 23:55 put it ahead of cabinfar-5, so no page job beside it)
+QUEUE PLACES: 1 pilot-t42f-td shard 1 (running) / 2 cabinfar-5 (5f8ed6f53, built: 76bbde5254a7) / 3 engunits-e0-3 (905b51a3d) / 4 engunits-ab-1 part 1 / 5 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 6 gaugecull-m5 (+ DMGGLASS) / 7 tree-sheets-1 / 8 draw-who-1 re-run / 9 progsort-p1 / 10 deform-ws189-card / 11 deform-ws189-master / 12 floatkit-2 / 13 cabindraws-5 part 3 / 14 engunits-ab-1 part 2 stills / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5 / 17 pilot-ls4-tow2 (only if nothing better)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -67,3 +67,4 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - a0-184d (c1ef6f9ca vs 5714c1ee1): step 1 all 9 PASS; step 3 SIMWORKER-PAGE FAIL (4), rest PASS; step 4 master the same 4 rows. Pushed.
 - a0-184ls (fa421f465, build 36f9b368631a uncommitted): STOPPED at A0 Assist's word in step 1; FLIGHTREC, UISMOKE, BOOT, GFX, PROGRAMS PASS; rest NO VERDICT. Pushed.
 - a0-185a (6fc66c872, build 3848f42f57e7 uncommitted vs 5bd83b5d7): step 1 all 12 PASS; FRAMECOST 16 = 16 same; BETA b FAIL (pictures current), m FAIL (pictures current + WIP row; first m try cut by the restart). Pushed.
+- a0-gr185 (c73d9f07f, build 2d234c7a2ed3 uncommitted): step 1 all 12 PASS; FRAMECOST 16 = hotfix 184's 16, no number changed. Pushed.
