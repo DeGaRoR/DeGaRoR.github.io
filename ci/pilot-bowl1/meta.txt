@@ -1,0 +1,9 @@
+job: pilot-bowl1
+sha: 92c21101085f4c0bc7bde10ab53623b85cb571d7
+start: 2026-12-16T04:28:53Z
+end: 2026-12-16T04:45:14Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/) node tools/build.js (not committed) ; then, each > <log> 2>&1 (full output; a '=====' line with the time and command opens and closes each log): node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11; -- in the owner's light-lane order (Pilot ~04:00Z, ~04:23Z, ~04:30Z), each step run even when one is red; steps 2, 3, 4 (fly c172 HOME w11, fly cub HOME w17, finalclear) DROPPED by the owner ~04:30Z; one light process at a time
