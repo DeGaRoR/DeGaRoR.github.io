@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:59:14Z)
+# WORKER-3 status (2026-12-16T09:59:58Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -860,6 +860,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:58Z] * A0 REDS: reds-35-hw DONE (6b1008783): HOUSEWORKER PASS (774 s), SHEDSHADOW PASS (165 s). Both green.
 [09:59Z] * Pilot: pilot-circ-old (2ef749497, built) is queued in arrival order, after planes-lim1a-rows and before floatkit-limits-1 (last). Only A0 Integration can move it up, and side-runs need A0 Integration's word too. It runs steps 1 and 2 from flyDiy/ with --max-old-space-size=4096, a push after each, to claude/ci-results-pilot-circ-old. If the first line the tool prints (node warnings left aside) is not 'CIRC ... STOPPED' or 'CIRC ... BROKEN', the runner pushes it at once and stops.
 [09:59Z] QUEUE PLACES (WORKER-3, 09:59Z): running names-runways-2 / 1 reds-derived187-3 / 2 planes-lim1a-rows / 3 pilot-circ-old / 4 floatkit-limits-1 (last) / HELD pilot-bowl-g1-w3 (goes first when Pilot's SHA arrives)
+[09:59Z] * World · piers: names-runways-2 step 1 build exit 0 (build f402037325ff). Step 2 _names_check.js --selftest on 814f41d8f: NOT green, GATE NAMES: FAIL, exit 1. The tree itself has 1 FAIL row: 'FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")'. Because of it the kept case goes RED ('RED a real name in a COMMENT (never shown)' -> the same app.js row), so the selftest is 26 of 27; all the breaks were caught (7s and 8s). Step 3 (live) running now. s2_selftest.log pushed.
 
 ## Running now
 names-runways-2
