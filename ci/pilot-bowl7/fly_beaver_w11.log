@@ -1,0 +1,8 @@
+===== 2026-12-16T09:10:32Z (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly player/beaver_2026-12-04.json HOME w11
+PICK way 1 | wind 0.0, strip 235 m for a 212 m run, approach needs 16.4 deg, go-around needs 19.9% climb, not weighed
+fly player/beaver_2026-12-04.json HOME > w11
+PHASE TAXI t 0 agl 2
+SAID t 1 {"t":1.4,"code":"pivot","note":"a turn of 92 deg that the wheels (13.7 m) cannot steer on the route - turning on the spot"}
+DAMAGE {"yields":378,"breaks":16,"work":26.90015820308773,"broken":[370,357,358,359,360,361,362,363,364,365,366,367,368,369,371,372],"crashed":true,"reason":"a tail member broke","at":18.066666666731773,"dented":true,"propStrike":false,"propAt":null,"rest":null,"restFrom":null,"fall":false,"sinking":false,"sunk":null,"wreckAt":null,"deep":null,"deepCg":null,"deepAt":null,"gPeak":1.6564456113734551,"setMa
+END player/beaver_2026-12-04.json HOME > w11 BROKEN t 8 s, 16554 m from w11; outcome null landing null
+===== 2026-12-16T09:11:11Z EXIT 0
