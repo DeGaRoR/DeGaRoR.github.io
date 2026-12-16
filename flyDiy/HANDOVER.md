@@ -322427,3 +322427,13 @@ src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on e
 - Not measured: frame time of impshare and housebc; a real 3 GB card.
 - Hotfix 190 was pilot-landing-way-1 alone (b77882efe, build a1bbb76aafc8), landed at the SHA Pilot gated: A0 · Assist read the diff and ran BOOT, UISMOKE, SIMWORKER, SIMWORKER-START, BUILT, COMMITHYGIENE and ONEWAYLAND on it, all PASS (WORKER-4, a0-191p). FINALCLEAR is red by design at w11 and w17 until Pilot's fix 2.
 - This build on top of 190: BUILT, COMMITHYGIENE and ONEWAYLAND on the final tree; the viewer gates above were read without Pilot's change, which is in src/core only.
+
+## FOLDWARM: THE FOLDED SHADOW'S PROGRAMS BEFORE THE ROLL-OUT (16 Dec 2026, Perf Lead, claude/ready/foldwarm-2 33649566d)
+
+- perf-lead-foldwarm-2 33649566d (Perf Lead, FOLDWARM): the programs the aeroplane's folded shadow draws with are compiled with the aeroplane, before it goes out, instead of in the first frames of the flight and at the next visit's roll-out. The compile had never made any depth program for the aeroplane: it looked for a shadow-casting light among the parts it was given, and the sun isn't one of them; now it is told. For the player: no shader is built in the first 40 frames after the roll-out (3 before, on the Cub). The same draws per frame. No switch. NOT MEASURED: the milliseconds it saves on a real PC.
+
+## HOTFIX 192 (16 Dec 2026, A0 · Assist): FOLDWARM (on hotfix 191; build 14bdc0be0669)
+
+- Holds foldwarm-2 (33649566d), its entry above; app.js only.
+- Cloud, WORKER-4 (a0-192a), on 4e2a8f711 (the same game sources as this build): UISMOKE, BOOT, ASSETS, PROGRAMS, MATLIB, SHADOWSKY, HWCOV, FLIGHTREC PASS. ROUNDTRIP trips:cub: the first 40 frames of the three flights link 0 / 0 / 0 programs; 2 known FAIL rows (roll-out 1 runs a restore step; roll-out 3 links 1). FRAMECOST the same 16 rows as hotfix 187, by name and number. SHEDSHADOW 2 known rows, both number 9, as on plain 186.
+- Not measured: the milliseconds it saves on a real PC; ROUNDTRIP was run on the Cub only.
