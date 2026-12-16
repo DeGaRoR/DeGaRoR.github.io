@@ -1,0 +1,304 @@
+===== CMD 1/1 2026-12-15T23:58:08Z: cd flyDiy && node --max-old-space-size=4096 tools/_scratch_clamp_table.js --json=clamp_table.json
+== 102 Beaver: 7 cut
+   fuselage.tailArm                    7.226 -> 6.500  -10.1 %
+   cabin.h                             1.638 -> 1.450  -11.5 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.tailW                      0.048 -> 0.060  25.8 %
+   fuselage.profile[8].w               0.048 -> 0.050  4.8 %
+   cabin.noseGap                       1.125 -> 1.100  -2.2 %
+   fuselage.profile[0].yt              1.633 -> 1.600  -2 %
+== 1 Piper Cub: 3 cut
+   fuselage.postGap                    0.115 -> 0.350  203.4 %
+   fuselage.tailW                      0.037 -> 0.060  64.2 %
+   fuselage.profile[8].w               0.037 -> 0.050  36.8 %
+== 2 Jodel D112: 2 cut
+   cabin.len                           0.163 -> 0.600  269.1 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+== 8 Chinook: 3 cut
+   fuselage.cowlDeck                   0.349 -> 0.500  43.2 %
+   cabin.noseGap                       1.289 -> 1.100  -14.7 %
+   fuselage.tailW                      0.056 -> 0.060  7.2 %
+== 9 Stearman-alike: 4 cut
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.tailW                      0.031 -> 0.060  92.2 %
+   fuselage.profile[8].w               0.031 -> 0.050  60.1 %
+   cabin.noseGap                       1.766 -> 1.100  -37.7 %
+== 10 Tiger Moth-alike: 2 cut
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   cabin.noseGap                       1.214 -> 1.100  -9.4 %
+== 12 DC-3-alike: 11 cut
+   gear.twR                            0.385 -> 0.250  -35.1 %
+   fuselage.profile[0].yt              2.258 -> 1.600  -29.1 %
+   fuselage.profile[1].yt              2.165 -> 1.600  -26.1 %
+   fuselage.profile[2].yt              2.068 -> 1.600  -22.6 %
+   fuselage.tailTop                    1.490 -> 1.200  -19.4 %
+   fuselage.profile[3].yt              1.971 -> 1.600  -18.8 %
+   fuselage.profile[4].yt              1.874 -> 1.600  -14.6 %
+   fuselage.profile[0].w               1.005 -> 0.900  -10.5 %
+   fuselage.tailBot                    0.888 -> 0.800  -9.9 %
+   fuselage.profile[5].yt              1.777 -> 1.600  -9.9 %
+   fuselage.profile[6].yt              1.680 -> 1.600  -4.7 %
+== 25 PA-18 on floats: 4 cut
+   fuel.litres                         45.000 -> 136.000  202.2 %
+   fuselage.postGap                    0.115 -> 0.350  203.4 %
+   fuselage.tailW                      0.037 -> 0.060  64.2 %
+   fuselage.profile[8].w               0.037 -> 0.050  36.8 %
+== 41 Super Petrel LS: 5 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuselage.profile[8].w               0.029 -> 0.050  74.7 %
+   fuselage.tailW                      0.040 -> 0.060  50.1 %
+   cabin.noseGap                       1.179 -> 1.100  -6.7 %
+   fuselage.tailBot                    0.804 -> 0.800  -0.5 %
+== 47 Carbon Cub SS: 3 cut
+   fuselage.postGap                    0.115 -> 0.350  203.4 %
+   fuselage.tailW                      0.037 -> 0.060  64.2 %
+   fuselage.profile[8].w               0.037 -> 0.050  36.8 %
+== 50 Cessna 172: 2 cut
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   cabin.noseGap                       1.602 -> 1.100  -31.3 %
+== 53 Ruckus Solo 103: 3 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   cabin.halfW                         0.194 -> 0.280  44 %
+   fuselage.tailW                      0.057 -> 0.060  5.8 %
+== 54 Ruckus Back-Country: 3 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   cabin.halfW                         0.194 -> 0.280  44 %
+   fuselage.tailW                      0.057 -> 0.060  5.8 %
+== 61 Electric trainer: 4 cut
+   cabin.len                           0.089 -> 0.600  571.1 %
+   tail.hChord                         0.353 -> 0.400  13.3 %
+   fuselage.postGap                    0.160 -> 0.350  118.6 %
+   energy.kWh                          22.000 -> 21.400  -2.7 %
+== 85 Archaeopteryx-alike: 5 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuselage.cowlDeck                   0.320 -> 0.500  56.3 %
+   cabin.noseGap                       1.617 -> 1.100  -32 %
+   fuselage.tailBot                    0.936 -> 0.800  -14.5 %
+   energy.kWh                          0.000 -> 2.000  null %
+== 97 LS4-alike: 4 cut
+   tail.hChord                         0.355 -> 0.400  12.6 %
+   fuselage.tailW                      0.043 -> 0.060  38 %
+   fuselage.postGap                    0.300 -> 0.350  16.5 %
+   fuselage.profile[8].w               0.043 -> 0.050  15 %
+== 6 Twin busher floats 4b: 6 cut
+   fuselage.tailArm                    1.847 -> 2.000  8.3 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.profile[8].w               0.025 -> 0.050  101.1 %
+   fuselage.tailBot                    -0.000 -> 0.000  100 %
+   fuselage.tailW                      0.495 -> 0.450  -9.2 %
+   fuselage.tailTop                    1.295 -> 1.200  -7.3 %
+== 13 STOL Cub: 4 cut
+   fuselage.postGap                    0.115 -> 0.350  203.4 %
+   fuselage.tailW                      0.037 -> 0.060  64.2 %
+   fuselage.profile[8].w               0.037 -> 0.050  36.8 %
+   controls.elevator.chord             0.664 -> 0.650  -2.1 %
+== 17 ugly bi: 4 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuselage.postGap                    0.037 -> 0.350  842.1 %
+   fuselage.tailW                      0.041 -> 0.060  45.3 %
+   fuselage.profile[8].w               0.041 -> 0.050  21.1 %
+== 18 mosquito: 3 cut
+   fuselage.postGap                    0.192 -> 0.350  82.3 %
+   fuselage.tailW                      0.041 -> 0.060  45.3 %
+   fuselage.profile[8].w               0.041 -> 0.050  21.1 %
+== 21 pusherLight: 11 cut
+   cabin.len                           0.119 -> 0.600  403.4 %
+   fuselage.tailW                      0.045 -> 0.060  34 %
+   fuselage.profile[1].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[2].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[3].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[4].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[5].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[6].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[7].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[8].w               0.045 -> 0.050  11.6 %
+   cabin.noseGap                       1.125 -> 1.100  -2.2 %
+== 22 twinBoomFail: 5 cut
+   cabin.len                           0.130 -> 0.600  360.4 %
+   fuselage.tailW                      0.018 -> 0.060  233.8 %
+   fuselage.profile[8].w               0.018 -> 0.050  178.2 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.profile[8].yt              0.570 -> 0.572  0.4 %
+== 23 B-ITES: 5 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.tailW                      0.041 -> 0.060  48 %
+   fuselage.profile[8].w               0.041 -> 0.050  23.3 %
+   cabin.noseGap                       1.192 -> 1.100  -7.7 %
+== 27 Ultralight twin on floats: 3 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuel.litres                         19.000 -> 8.000  -57.9 %
+   fuselage.tailW                      0.057 -> 0.060  5.8 %
+== 26 Client Cub: 3 cut
+   fuselage.postGap                    0.115 -> 0.350  203.4 %
+   fuselage.tailW                      0.037 -> 0.060  64.2 %
+   fuselage.profile[8].w               0.037 -> 0.050  36.8 %
+== 57 PC-6 Turbo Porter: 3 cut
+   fuselage.tailArm                    7.107 -> 6.500  -8.5 %
+   cabin.h                             1.510 -> 1.450  -4 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+== 58 PC-6 on Wiplines: 3 cut
+   fuselage.tailArm                    7.107 -> 6.500  -8.5 %
+   cabin.h                             1.510 -> 1.450  -4 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+== 103 Christen Eagle: 5 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   wings[0].naca                       12.000 -> 212.000  1666.7 %
+   fuselage.postGap                    0.071 -> 0.350  395.2 %
+   fuselage.tailW                      0.055 -> 0.060  10 %
+   cabin.noseGap                       1.170 -> 1.100  -6 %
+== 104 Lazair: 13 cut
+   cabin.len                           0.190 -> 0.600  215.1 %
+   gear.track                          0.800 -> 0.900  12.5 %
+   fuselage.tailW                      0.038 -> 0.060  57.6 %
+   fuselage.profile[1].w               0.038 -> 0.050  31.3 %
+   fuselage.profile[2].w               0.038 -> 0.050  31.3 %
+   fuselage.profile[3].w               0.038 -> 0.050  31.3 %
+   fuselage.profile[4].w               0.038 -> 0.050  31.3 %
+   fuselage.profile[5].w               0.038 -> 0.050  31.3 %
+   fuselage.profile[6].w               0.038 -> 0.050  31.3 %
+   fuselage.profile[7].w               0.038 -> 0.050  31.3 %
+   fuselage.profile[8].w               0.038 -> 0.050  31.3 %
+   fuselage.cowlDeck                   0.396 -> 0.500  26.1 %
+   fuselage.tailBot                    1.016 -> 0.800  -21.2 %
+== 105 Mini-Max: 8 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   cabin.halfW                         0.261 -> 0.280  7.4 %
+   cabin.h                             0.718 -> 0.750  4.5 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.tailW                      0.041 -> 0.060  48.1 %
+   fuselage.profile[8].w               0.041 -> 0.050  23.4 %
+   controls.flap.span                  0.500 -> 0.410  -18 %
+   cabin.noseGap                       1.118 -> 1.100  -1.6 %
+== 106 Spitfire (WIP): 4 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   cabin.h                             1.548 -> 1.450  -6.3 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.tailTop                    1.254 -> 1.200  -4.3 %
+== 107 Chinook STOL: 3 cut
+   fuselage.cowlDeck                   0.332 -> 0.500  50.7 %
+   cabin.noseGap                       1.289 -> 1.100  -14.7 %
+   fuselage.tailW                      0.056 -> 0.060  7.2 %
+== 108 Garage Touring Prototype: 3 cut
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.tailW                      0.047 -> 0.060  27.1 %
+   fuselage.profile[8].w               0.047 -> 0.050  5.9 %
+== 109 PA-28 Cherokee: 2 cut
+   fuselage.postGap                    0.119 -> 0.350  193.9 %
+   fuselage.tailW                      0.054 -> 0.060  11.2 %
+== 110 Pipistrel Starter: 5 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuselage.postGap                    0.160 -> 0.350  118.6 %
+   fuselage.tailW                      0.050 -> 0.060  21 %
+   cabin.noseGap                       1.140 -> 1.100  -3.5 %
+   fuselage.profile[8].w               0.050 -> 0.050  0.9 %
+== 111 Risen: 5 cut
+   cabin.len                           0.231 -> 0.600  160.2 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.tailW                      0.030 -> 0.060  102 %
+   fuselage.profile[8].w               0.030 -> 0.050  68.3 %
+   cabin.noseGap                       1.818 -> 1.100  -39.5 %
+== generated 7919: 4 cut
+   fuselage.tailArm                    1.095 -> 2.000  82.6 %
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuselage.tailBot                    -0.000 -> 0.000  100 %
+   fuselage.tailTop                    1.308 -> 1.200  -8.3 %
+== generated 15838: 4 cut
+   wings[0].naca                       12.000 -> 212.000  1666.7 %
+   fuselage.tailW                      0.003 -> 0.060  1686.1 %
+   fuselage.tailBot                    0.894 -> 0.800  -10.6 %
+   controls.flap.span                  0.500 -> 0.460  -8 %
+== generated 23757: 3 cut
+   fuselage.tailArm                    1.847 -> 2.000  8.3 %
+   fuselage.tailBot                    -0.001 -> 0.000  100 %
+   fuselage.tailTop                    1.326 -> 1.200  -9.5 %
+== generated 31676: 9 cut
+   fuselage.tailW                      0.045 -> 0.060  34 %
+   fuselage.profile[1].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[2].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[3].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[4].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[5].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[6].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[7].w               0.045 -> 0.050  11.6 %
+   fuselage.profile[8].w               0.045 -> 0.050  11.6 %
+== generated 39595: 2 cut
+   fuselage.tailW                      0.003 -> 0.060  1686.1 %
+   fuselage.tailBot                    0.894 -> 0.800  -10.6 %
+== generated 47514: 6 cut
+   fuselage.tailArm                    1.095 -> 2.000  82.6 %
+   cabin.len                           0.149 -> 0.600  302.7 %
+   wings[0].naca                       12.000 -> 212.000  1666.7 %
+   fuselage.tailBot                    -0.000 -> 0.000  100 %
+   fuselage.tailTop                    1.307 -> 1.200  -8.2 %
+   controls.flap.span                  0.500 -> 0.460  -8 %
+== generated 55433: 4 cut
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuselage.postGap                    0.126 -> 0.350  176.9 %
+   fuselage.tailW                      0.042 -> 0.060  43.9 %
+   fuselage.profile[8].w               0.042 -> 0.050  19.9 %
+== generated 63352: 4 cut
+   fuselage.tailArm                    1.766 -> 2.000  13.3 %
+   cabin.len                           0.149 -> 0.600  302.7 %
+   fuselage.tailW                      0.018 -> 0.060  241.5 %
+   fuselage.profile[8].w               0.018 -> 0.050  184.6 %
+== generated 71271: 1 cut
+   fuselage.tailW                      0.029 -> 0.060  103.9 %
+== generated 79190: 4 cut
+   wings[0].naca                       12.000 -> 212.000  1666.7 %
+   fuselage.tailW                      0.026 -> 0.060  130.1 %
+   fuselage.profile[8].w               0.026 -> 0.050  91.8 %
+   controls.flap.span                  0.500 -> 0.460  -8 %
+== generated 87109: 2 cut
+   fuselage.tailW                      0.003 -> 0.060  1686.1 %
+   fuselage.tailBot                    0.894 -> 0.800  -10.6 %
+== generated 95028: 10 cut
+   fuselage.profile[2].w               0.014 -> 0.050  258.4 %
+   fuselage.profile[3].w               0.018 -> 0.050  180.3 %
+   fuselage.profile[4].w               0.022 -> 0.050  130.2 %
+   fuselage.profile[5].w               0.026 -> 0.050  95.4 %
+   fuselage.profile[6].w               0.029 -> 0.050  69.7 %
+   fuselage.tailW                      0.037 -> 0.060  61.2 %
+   fuselage.profile[7].w               0.033 -> 0.050  49.9 %
+   fuselage.postGap                    0.248 -> 0.350  41.4 %
+   fuselage.profile[8].w               0.037 -> 0.050  34.3 %
+   fuselage.profile[2].yt              0.659 -> 0.690  4.7 %
+
+BY FIELD (216 cuts, 48 of 48 aeroplanes):
+  fuselage.tailArm                    8: 102 Beaver 7.23>6.50; 6 Twin busher floats 4b 1.85>2.00; 57 PC-6 Turbo Porter 7.11>6.50; 58 PC-6 on Wiplines 7.11>6.50; generated 7919 1.10>2.00; generated 23757 1.85>2.00; generated 47514 1.10>2.00; generated 63352 1.77>2.00
+  cabin.len                           21: 2 Jodel D112 0.16>0.60; 41 Super Petrel LS 0.15>0.60; 53 Ruckus Solo 103 0.15>0.60; 54 Ruckus Back-Country 0.15>0.60; 61 Electric trainer 0.09>0.60; 85 Archaeopteryx-alike 0.15>0.60; 17 ugly bi 0.15>0.60; 21 pusherLight 0.12>0.60; 22 twinBoomFail 0.13>0.60; 23 B-ITES 0.15>0.60; 27 Ultralight twin on floats 0.15>0.60; 103 Christen Eagle 0.15>0.60; 104 Lazair 0.19>0.60; 105 Mini-Max 0.15>0.60; 106 Spitfire (WIP) 0.15>0.60; 110 Pipistrel Starter 0.15>0.60; 111 Risen 0.23>0.60; generated 7919 0.15>0.60; generated 47514 0.15>0.60; generated 55433 0.15>0.60; generated 63352 0.15>0.60
+  cabin.h                             5: 102 Beaver 1.64>1.45; 57 PC-6 Turbo Porter 1.51>1.45; 58 PC-6 on Wiplines 1.51>1.45; 105 Mini-Max 0.72>0.75; 106 Spitfire (WIP) 1.55>1.45
+  cabin.halfW                         3: 53 Ruckus Solo 103 0.19>0.28; 54 Ruckus Back-Country 0.19>0.28; 105 Mini-Max 0.26>0.28
+  fuel.litres                         2: 25 PA-18 on floats 45.00>136.00; 27 Ultralight twin on floats 19.00>8.00
+  wings[0].naca                       4: 103 Christen Eagle 12.00>212.00; generated 15838 12.00>212.00; generated 47514 12.00>212.00; generated 79190 12.00>212.00
+  tail.hChord                         2: 61 Electric trainer 0.35>0.40; 97 LS4-alike 0.36>0.40
+  gear.twR                            1: 12 DC-3-alike 0.39>0.25
+  gear.track                          1: 104 Lazair 0.80>0.90
+  fuselage.tailW                      36: 102 Beaver 0.05>0.06; 1 Piper Cub 0.04>0.06; 8 Chinook 0.06>0.06; 9 Stearman-alike 0.03>0.06; 25 PA-18 on floats 0.04>0.06; 41 Super Petrel LS 0.04>0.06; 47 Carbon Cub SS 0.04>0.06; 53 Ruckus Solo 103 0.06>0.06; 54 Ruckus Back-Country 0.06>0.06; 97 LS4-alike 0.04>0.06; 6 Twin busher floats 4b 0.50>0.45; 13 STOL Cub 0.04>0.06; 17 ugly bi 0.04>0.06; 18 mosquito 0.04>0.06; 21 pusherLight 0.04>0.06; 22 twinBoomFail 0.02>0.06; 23 B-ITES 0.04>0.06; 27 Ultralight twin on floats 0.06>0.06; 26 Client Cub 0.04>0.06; 103 Christen Eagle 0.05>0.06; 104 Lazair 0.04>0.06; 105 Mini-Max 0.04>0.06; 107 Chinook STOL 0.06>0.06; 108 Garage Touring Prototype 0.05>0.06; 109 PA-28 Cherokee 0.05>0.06; 110 Pipistrel Starter 0.05>0.06; 111 Risen 0.03>0.06; generated 15838 0.00>0.06; generated 31676 0.04>0.06; generated 39595 0.00>0.06; generated 55433 0.04>0.06; generated 63352 0.02>0.06; generated 71271 0.03>0.06; generated 79190 0.03>0.06; generated 87109 0.00>0.06; generated 95028 0.04>0.06
+  fuselage.postGap                    28: 102 Beaver 0.13>0.35; 1 Piper Cub 0.12>0.35; 2 Jodel D112 0.13>0.35; 9 Stearman-alike 0.13>0.35; 10 Tiger Moth-alike 0.13>0.35; 25 PA-18 on floats 0.12>0.35; 47 Carbon Cub SS 0.12>0.35; 50 Cessna 172 0.13>0.35; 61 Electric trainer 0.16>0.35; 97 LS4-alike 0.30>0.35; 6 Twin busher floats 4b 0.13>0.35; 13 STOL Cub 0.12>0.35; 17 ugly bi 0.04>0.35; 18 mosquito 0.19>0.35; 22 twinBoomFail 0.13>0.35; 23 B-ITES 0.13>0.35; 26 Client Cub 0.12>0.35; 57 PC-6 Turbo Porter 0.13>0.35; 58 PC-6 on Wiplines 0.13>0.35; 103 Christen Eagle 0.07>0.35; 105 Mini-Max 0.13>0.35; 106 Spitfire (WIP) 0.13>0.35; 108 Garage Touring Prototype 0.13>0.35; 109 PA-28 Cherokee 0.12>0.35; 110 Pipistrel Starter 0.16>0.35; 111 Risen 0.13>0.35; generated 55433 0.13>0.35; generated 95028 0.25>0.35
+  fuselage.profile[8].w               25: 102 Beaver 0.05>0.05; 1 Piper Cub 0.04>0.05; 9 Stearman-alike 0.03>0.05; 25 PA-18 on floats 0.04>0.05; 41 Super Petrel LS 0.03>0.05; 47 Carbon Cub SS 0.04>0.05; 97 LS4-alike 0.04>0.05; 6 Twin busher floats 4b 0.02>0.05; 13 STOL Cub 0.04>0.05; 17 ugly bi 0.04>0.05; 18 mosquito 0.04>0.05; 21 pusherLight 0.04>0.05; 22 twinBoomFail 0.02>0.05; 23 B-ITES 0.04>0.05; 26 Client Cub 0.04>0.05; 104 Lazair 0.04>0.05; 105 Mini-Max 0.04>0.05; 108 Garage Touring Prototype 0.05>0.05; 110 Pipistrel Starter 0.05>0.05; 111 Risen 0.03>0.05; generated 31676 0.04>0.05; generated 55433 0.04>0.05; generated 63352 0.02>0.05; generated 79190 0.03>0.05; generated 95028 0.04>0.05
+  cabin.noseGap                       14: 102 Beaver 1.12>1.10; 8 Chinook 1.29>1.10; 9 Stearman-alike 1.77>1.10; 10 Tiger Moth-alike 1.21>1.10; 41 Super Petrel LS 1.18>1.10; 50 Cessna 172 1.60>1.10; 85 Archaeopteryx-alike 1.62>1.10; 21 pusherLight 1.12>1.10; 23 B-ITES 1.19>1.10; 103 Christen Eagle 1.17>1.10; 105 Mini-Max 1.12>1.10; 107 Chinook STOL 1.29>1.10; 110 Pipistrel Starter 1.14>1.10; 111 Risen 1.82>1.10
+  fuselage.tailBot                    11: 12 DC-3-alike 0.89>0.80; 41 Super Petrel LS 0.80>0.80; 85 Archaeopteryx-alike 0.94>0.80; 6 Twin busher floats 4b -0.00>0.00; 104 Lazair 1.02>0.80; generated 7919 -0.00>0.00; generated 15838 0.89>0.80; generated 23757 -0.00>0.00; generated 39595 0.89>0.80; generated 47514 -0.00>0.00; generated 87109 0.89>0.80
+  fuselage.tailTop                    6: 12 DC-3-alike 1.49>1.20; 6 Twin busher floats 4b 1.29>1.20; 106 Spitfire (WIP) 1.25>1.20; generated 7919 1.31>1.20; generated 23757 1.33>1.20; generated 47514 1.31>1.20
+  fuselage.cowlDeck                   4: 8 Chinook 0.35>0.50; 85 Archaeopteryx-alike 0.32>0.50; 104 Lazair 0.40>0.50; 107 Chinook STOL 0.33>0.50
+  fuselage.profile[2].w               4: 21 pusherLight 0.04>0.05; 104 Lazair 0.04>0.05; generated 31676 0.04>0.05; generated 95028 0.01>0.05
+  fuselage.profile[3].w               4: 21 pusherLight 0.04>0.05; 104 Lazair 0.04>0.05; generated 31676 0.04>0.05; generated 95028 0.02>0.05
+  fuselage.profile[4].w               4: 21 pusherLight 0.04>0.05; 104 Lazair 0.04>0.05; generated 31676 0.04>0.05; generated 95028 0.02>0.05
+  fuselage.profile[5].w               4: 21 pusherLight 0.04>0.05; 104 Lazair 0.04>0.05; generated 31676 0.04>0.05; generated 95028 0.03>0.05
+  fuselage.profile[6].w               4: 21 pusherLight 0.04>0.05; 104 Lazair 0.04>0.05; generated 31676 0.04>0.05; generated 95028 0.03>0.05
+  fuselage.profile[7].w               4: 21 pusherLight 0.04>0.05; 104 Lazair 0.04>0.05; generated 31676 0.04>0.05; generated 95028 0.03>0.05
+  controls.flap.span                  4: 105 Mini-Max 0.50>0.41; generated 15838 0.50>0.46; generated 47514 0.50>0.46; generated 79190 0.50>0.46
+  fuselage.profile[1].w               3: 21 pusherLight 0.04>0.05; 104 Lazair 0.04>0.05; generated 31676 0.04>0.05
+  fuselage.profile[0].yt              2: 102 Beaver 1.63>1.60; 12 DC-3-alike 2.26>1.60
+  fuselage.profile[2].yt              2: 12 DC-3-alike 2.07>1.60; generated 95028 0.66>0.69
+  energy.kWh                          2: 61 Electric trainer 22.00>21.40; 85 Archaeopteryx-alike 0.00>2.00
+  fuselage.profile[1].yt              1: 12 DC-3-alike 2.16>1.60
+  fuselage.profile[3].yt              1: 12 DC-3-alike 1.97>1.60
+  fuselage.profile[4].yt              1: 12 DC-3-alike 1.87>1.60
+  fuselage.profile[0].w               1: 12 DC-3-alike 1.01>0.90
+  fuselage.profile[5].yt              1: 12 DC-3-alike 1.78>1.60
+  fuselage.profile[6].yt              1: 12 DC-3-alike 1.68>1.60
+  controls.elevator.chord             1: 13 STOL Cub 0.66>0.65
+  fuselage.profile[8].yt              1: 22 twinBoomFail 0.57>0.57
+TABLE DONE 48 of 48
+===== EXIT 0 2026-12-16T00:05:45Z

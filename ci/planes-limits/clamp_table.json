@@ -1,0 +1,1514 @@
+[
+ {
+  "plane": "102 Beaver",
+  "field": "fuselage.tailArm",
+  "drawn": 7.2265,
+  "flown": 6.5,
+  "by": -10.1
+ },
+ {
+  "plane": "102 Beaver",
+  "field": "cabin.h",
+  "drawn": 1.637881088428605,
+  "flown": 1.45,
+  "by": -11.5
+ },
+ {
+  "plane": "102 Beaver",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217499999957,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "102 Beaver",
+  "field": "fuselage.tailW",
+  "drawn": 0.047699311226304365,
+  "flown": 0.06,
+  "by": 25.8
+ },
+ {
+  "plane": "102 Beaver",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.047699311226304365,
+  "flown": 0.05,
+  "by": 4.8
+ },
+ {
+  "plane": "102 Beaver",
+  "field": "cabin.noseGap",
+  "drawn": 1.12495,
+  "flown": 1.1,
+  "by": -2.2
+ },
+ {
+  "plane": "102 Beaver",
+  "field": "fuselage.profile[0].yt",
+  "drawn": 1.632711954392867,
+  "flown": 1.6,
+  "by": -2
+ },
+ {
+  "plane": "1 Piper Cub",
+  "field": "fuselage.postGap",
+  "drawn": 0.11537419999999976,
+  "flown": 0.35,
+  "by": 203.4
+ },
+ {
+  "plane": "1 Piper Cub",
+  "field": "fuselage.tailW",
+  "drawn": 0.03653992300985376,
+  "flown": 0.06,
+  "by": 64.2
+ },
+ {
+  "plane": "1 Piper Cub",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.03653992300985376,
+  "flown": 0.05,
+  "by": 36.8
+ },
+ {
+  "plane": "2 Jodel D112",
+  "field": "cabin.len",
+  "drawn": 0.1625545524645866,
+  "flown": 0.6,
+  "by": 269.1
+ },
+ {
+  "plane": "2 Jodel D112",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000002,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "8 Chinook",
+  "field": "fuselage.cowlDeck",
+  "drawn": 0.3490682842683462,
+  "flown": 0.5,
+  "by": 43.2
+ },
+ {
+  "plane": "8 Chinook",
+  "field": "cabin.noseGap",
+  "drawn": 1.2888499999999998,
+  "flown": 1.1,
+  "by": -14.7
+ },
+ {
+  "plane": "8 Chinook",
+  "field": "fuselage.tailW",
+  "drawn": 0.055985019235900865,
+  "flown": 0.06,
+  "by": 7.2
+ },
+ {
+  "plane": "9 Stearman-alike",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217499999957,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "9 Stearman-alike",
+  "field": "fuselage.tailW",
+  "drawn": 0.031221134245610956,
+  "flown": 0.06,
+  "by": 92.2
+ },
+ {
+  "plane": "9 Stearman-alike",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.031221134245610956,
+  "flown": 0.05,
+  "by": 60.1
+ },
+ {
+  "plane": "9 Stearman-alike",
+  "field": "cabin.noseGap",
+  "drawn": 1.76565,
+  "flown": 1.1,
+  "by": -37.7
+ },
+ {
+  "plane": "10 Tiger Moth-alike",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000002,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "10 Tiger Moth-alike",
+  "field": "cabin.noseGap",
+  "drawn": 1.21435,
+  "flown": 1.1,
+  "by": -9.4
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "gear.twR",
+  "drawn": 0.385,
+  "flown": 0.25,
+  "by": -35.1
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.profile[0].yt",
+  "drawn": 2.2575982277025624,
+  "flown": 1.6,
+  "by": -29.1
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.profile[1].yt",
+  "drawn": 2.164514421923448,
+  "flown": 1.6,
+  "by": -26.1
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.profile[2].yt",
+  "drawn": 2.067934992799948,
+  "flown": 1.6,
+  "by": -22.6
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.tailTop",
+  "drawn": 1.4897318931107253,
+  "flown": 1.2,
+  "by": -19.4
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.profile[3].yt",
+  "drawn": 1.9710142701762199,
+  "flown": 1.6,
+  "by": -18.8
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.profile[4].yt",
+  "drawn": 1.8739286171064364,
+  "flown": 1.6,
+  "by": -14.6
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.profile[0].w",
+  "drawn": 1.0051274792726843,
+  "flown": 0.9,
+  "by": -10.5
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.tailBot",
+  "drawn": 0.8876154258476883,
+  "flown": 0.8,
+  "by": -9.9
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.profile[5].yt",
+  "drawn": 1.776749881450634,
+  "flown": 1.6,
+  "by": -9.9
+ },
+ {
+  "plane": "12 DC-3-alike",
+  "field": "fuselage.profile[6].yt",
+  "drawn": 1.6795676454541986,
+  "flown": 1.6,
+  "by": -4.7
+ },
+ {
+  "plane": "25 PA-18 on floats",
+  "field": "fuel.litres",
+  "drawn": 45,
+  "flown": 136,
+  "by": 202.2
+ },
+ {
+  "plane": "25 PA-18 on floats",
+  "field": "fuselage.postGap",
+  "drawn": 0.11537419999999976,
+  "flown": 0.35,
+  "by": 203.4
+ },
+ {
+  "plane": "25 PA-18 on floats",
+  "field": "fuselage.tailW",
+  "drawn": 0.03653992300985376,
+  "flown": 0.06,
+  "by": 64.2
+ },
+ {
+  "plane": "25 PA-18 on floats",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.03653992300985376,
+  "flown": 0.05,
+  "by": 36.8
+ },
+ {
+  "plane": "41 Super Petrel LS",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "41 Super Petrel LS",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.028618461924256558,
+  "flown": 0.05,
+  "by": 74.7
+ },
+ {
+  "plane": "41 Super Petrel LS",
+  "field": "fuselage.tailW",
+  "drawn": 0.03997605581349942,
+  "flown": 0.06,
+  "by": 50.1
+ },
+ {
+  "plane": "41 Super Petrel LS",
+  "field": "cabin.noseGap",
+  "drawn": 1.1785899999999998,
+  "flown": 1.1,
+  "by": -6.7
+ },
+ {
+  "plane": "41 Super Petrel LS",
+  "field": "fuselage.tailBot",
+  "drawn": 0.8041897266467172,
+  "flown": 0.8,
+  "by": -0.5
+ },
+ {
+  "plane": "47 Carbon Cub SS",
+  "field": "fuselage.postGap",
+  "drawn": 0.11537419999999976,
+  "flown": 0.35,
+  "by": 203.4
+ },
+ {
+  "plane": "47 Carbon Cub SS",
+  "field": "fuselage.tailW",
+  "drawn": 0.03653992300985376,
+  "flown": 0.06,
+  "by": 64.2
+ },
+ {
+  "plane": "47 Carbon Cub SS",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.03653992300985376,
+  "flown": 0.05,
+  "by": 36.8
+ },
+ {
+  "plane": "50 Cessna 172",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217499999957,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "50 Cessna 172",
+  "field": "cabin.noseGap",
+  "drawn": 1.60175,
+  "flown": 1.1,
+  "by": -31.3
+ },
+ {
+  "plane": "53 Ruckus Solo 103",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "53 Ruckus Solo 103",
+  "field": "cabin.halfW",
+  "drawn": 0.1944941020104683,
+  "flown": 0.28,
+  "by": 44
+ },
+ {
+  "plane": "53 Ruckus Solo 103",
+  "field": "fuselage.tailW",
+  "drawn": 0.05673148615904621,
+  "flown": 0.06,
+  "by": 5.8
+ },
+ {
+  "plane": "54 Ruckus Back-Country",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "54 Ruckus Back-Country",
+  "field": "cabin.halfW",
+  "drawn": 0.1944941020104683,
+  "flown": 0.28,
+  "by": 44
+ },
+ {
+  "plane": "54 Ruckus Back-Country",
+  "field": "fuselage.tailW",
+  "drawn": 0.05673148615904621,
+  "flown": 0.06,
+  "by": 5.8
+ },
+ {
+  "plane": "61 Electric trainer",
+  "field": "cabin.len",
+  "drawn": 0.08940000000000015,
+  "flown": 0.6,
+  "by": 571.1
+ },
+ {
+  "plane": "61 Electric trainer",
+  "field": "tail.hChord",
+  "drawn": 0.3530190578527495,
+  "flown": 0.4,
+  "by": 13.3
+ },
+ {
+  "plane": "61 Electric trainer",
+  "field": "fuselage.postGap",
+  "drawn": 0.16007499999999952,
+  "flown": 0.35,
+  "by": 118.6
+ },
+ {
+  "plane": "61 Electric trainer",
+  "field": "energy.kWh",
+  "drawn": 22,
+  "flown": 21.4,
+  "by": -2.7
+ },
+ {
+  "plane": "85 Archaeopteryx-alike",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "85 Archaeopteryx-alike",
+  "field": "fuselage.cowlDeck",
+  "drawn": 0.3198649291490495,
+  "flown": 0.5,
+  "by": 56.3
+ },
+ {
+  "plane": "85 Archaeopteryx-alike",
+  "field": "cabin.noseGap",
+  "drawn": 1.6166500000000001,
+  "flown": 1.1,
+  "by": -32
+ },
+ {
+  "plane": "85 Archaeopteryx-alike",
+  "field": "fuselage.tailBot",
+  "drawn": 0.936007814995078,
+  "flown": 0.8,
+  "by": -14.5
+ },
+ {
+  "plane": "85 Archaeopteryx-alike",
+  "field": "energy.kWh",
+  "drawn": 0,
+  "flown": 2,
+  "by": null
+ },
+ {
+  "plane": "97 LS4-alike",
+  "field": "tail.hChord",
+  "drawn": 0.3551169855261557,
+  "flown": 0.4,
+  "by": 12.6
+ },
+ {
+  "plane": "97 LS4-alike",
+  "field": "fuselage.tailW",
+  "drawn": 0.04347407874239541,
+  "flown": 0.06,
+  "by": 38
+ },
+ {
+  "plane": "97 LS4-alike",
+  "field": "fuselage.postGap",
+  "drawn": 0.300347194,
+  "flown": 0.35,
+  "by": 16.5
+ },
+ {
+  "plane": "97 LS4-alike",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.04347407874239541,
+  "flown": 0.05,
+  "by": 15
+ },
+ {
+  "plane": "6 Twin busher floats 4b",
+  "field": "fuselage.tailArm",
+  "drawn": 1.8475,
+  "flown": 2,
+  "by": 8.3
+ },
+ {
+  "plane": "6 Twin busher floats 4b",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000002,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "6 Twin busher floats 4b",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.024867879418022303,
+  "flown": 0.05,
+  "by": 101.1
+ },
+ {
+  "plane": "6 Twin busher floats 4b",
+  "field": "fuselage.tailBot",
+  "drawn": -0.00019476721610389713,
+  "flown": 0,
+  "by": 100
+ },
+ {
+  "plane": "6 Twin busher floats 4b",
+  "field": "fuselage.tailW",
+  "drawn": 0.4954248479288773,
+  "flown": 0.45,
+  "by": -9.2
+ },
+ {
+  "plane": "6 Twin busher floats 4b",
+  "field": "fuselage.tailTop",
+  "drawn": 1.2947109709799514,
+  "flown": 1.2,
+  "by": -7.3
+ },
+ {
+  "plane": "13 STOL Cub",
+  "field": "fuselage.postGap",
+  "drawn": 0.11537419999999976,
+  "flown": 0.35,
+  "by": 203.4
+ },
+ {
+  "plane": "13 STOL Cub",
+  "field": "fuselage.tailW",
+  "drawn": 0.03653992300985376,
+  "flown": 0.06,
+  "by": 64.2
+ },
+ {
+  "plane": "13 STOL Cub",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.03653992300985376,
+  "flown": 0.05,
+  "by": 36.8
+ },
+ {
+  "plane": "13 STOL Cub",
+  "field": "controls.elevator.chord",
+  "drawn": 0.664165552903704,
+  "flown": 0.65,
+  "by": -2.1
+ },
+ {
+  "plane": "17 ugly bi",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "17 ugly bi",
+  "field": "fuselage.postGap",
+  "drawn": 0.03715000000000024,
+  "flown": 0.35,
+  "by": 842.1
+ },
+ {
+  "plane": "17 ugly bi",
+  "field": "fuselage.tailW",
+  "drawn": 0.041305208884611436,
+  "flown": 0.06,
+  "by": 45.3
+ },
+ {
+  "plane": "17 ugly bi",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.041305208884611436,
+  "flown": 0.05,
+  "by": 21.1
+ },
+ {
+  "plane": "18 mosquito",
+  "field": "fuselage.postGap",
+  "drawn": 0.19202193599999973,
+  "flown": 0.35,
+  "by": 82.3
+ },
+ {
+  "plane": "18 mosquito",
+  "field": "fuselage.tailW",
+  "drawn": 0.041287146785128945,
+  "flown": 0.06,
+  "by": 45.3
+ },
+ {
+  "plane": "18 mosquito",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.041287146785128945,
+  "flown": 0.05,
+  "by": 21.1
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "cabin.len",
+  "drawn": 0.1192000000000002,
+  "flown": 0.6,
+  "by": 403.4
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.tailW",
+  "drawn": 0.044788015388720674,
+  "flown": 0.06,
+  "by": 34
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.profile[1].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.profile[2].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.profile[3].w",
+  "drawn": 0.04478801538872069,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.profile[4].w",
+  "drawn": 0.04478801538872069,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.profile[5].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.profile[6].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.profile[7].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.04478801538872067,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "21 pusherLight",
+  "field": "cabin.noseGap",
+  "drawn": 1.1249499999999997,
+  "flown": 1.1,
+  "by": -2.2
+ },
+ {
+  "plane": "22 twinBoomFail",
+  "field": "cabin.len",
+  "drawn": 0.13032832192733212,
+  "flown": 0.6,
+  "by": 360.4
+ },
+ {
+  "plane": "22 twinBoomFail",
+  "field": "fuselage.tailW",
+  "drawn": 0.01797397612579108,
+  "flown": 0.06,
+  "by": 233.8
+ },
+ {
+  "plane": "22 twinBoomFail",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.01797397612579108,
+  "flown": 0.05,
+  "by": 178.2
+ },
+ {
+  "plane": "22 twinBoomFail",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000002,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "22 twinBoomFail",
+  "field": "fuselage.profile[8].yt",
+  "drawn": 0.5697837246497062,
+  "flown": 0.5718271356789502,
+  "by": 0.4
+ },
+ {
+  "plane": "23 B-ITES",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000002,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "23 B-ITES",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000002,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "23 B-ITES",
+  "field": "fuselage.tailW",
+  "drawn": 0.04055186612004048,
+  "flown": 0.06,
+  "by": 48
+ },
+ {
+  "plane": "23 B-ITES",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.0405518661200405,
+  "flown": 0.05,
+  "by": 23.3
+ },
+ {
+  "plane": "23 B-ITES",
+  "field": "cabin.noseGap",
+  "drawn": 1.1919999999999997,
+  "flown": 1.1,
+  "by": -7.7
+ },
+ {
+  "plane": "27 Ultralight twin on floats",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "27 Ultralight twin on floats",
+  "field": "fuel.litres",
+  "drawn": 19,
+  "flown": 8,
+  "by": -57.9
+ },
+ {
+  "plane": "27 Ultralight twin on floats",
+  "field": "fuselage.tailW",
+  "drawn": 0.05673148615904622,
+  "flown": 0.06,
+  "by": 5.8
+ },
+ {
+  "plane": "26 Client Cub",
+  "field": "fuselage.postGap",
+  "drawn": 0.11537419999999976,
+  "flown": 0.35,
+  "by": 203.4
+ },
+ {
+  "plane": "26 Client Cub",
+  "field": "fuselage.tailW",
+  "drawn": 0.03653992300985376,
+  "flown": 0.06,
+  "by": 64.2
+ },
+ {
+  "plane": "26 Client Cub",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.03653992300985376,
+  "flown": 0.05,
+  "by": 36.8
+ },
+ {
+  "plane": "57 PC-6 Turbo Porter",
+  "field": "fuselage.tailArm",
+  "drawn": 7.1073,
+  "flown": 6.5,
+  "by": -8.5
+ },
+ {
+  "plane": "57 PC-6 Turbo Porter",
+  "field": "cabin.h",
+  "drawn": 1.5096630007822531,
+  "flown": 1.45,
+  "by": -4
+ },
+ {
+  "plane": "57 PC-6 Turbo Porter",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000046,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "58 PC-6 on Wiplines",
+  "field": "fuselage.tailArm",
+  "drawn": 7.1073,
+  "flown": 6.5,
+  "by": -8.5
+ },
+ {
+  "plane": "58 PC-6 on Wiplines",
+  "field": "cabin.h",
+  "drawn": 1.5096630007822531,
+  "flown": 1.45,
+  "by": -4
+ },
+ {
+  "plane": "58 PC-6 on Wiplines",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000046,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "103 Christen Eagle",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "103 Christen Eagle",
+  "field": "wings[0].naca",
+  "drawn": 12,
+  "flown": 212,
+  "by": 1666.7
+ },
+ {
+  "plane": "103 Christen Eagle",
+  "field": "fuselage.postGap",
+  "drawn": 0.070675,
+  "flown": 0.35,
+  "by": 395.2
+ },
+ {
+  "plane": "103 Christen Eagle",
+  "field": "fuselage.tailW",
+  "drawn": 0.05453337659105724,
+  "flown": 0.06,
+  "by": 10
+ },
+ {
+  "plane": "103 Christen Eagle",
+  "field": "cabin.noseGap",
+  "drawn": 1.1696499999999996,
+  "flown": 1.1,
+  "by": -6
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "cabin.len",
+  "drawn": 0.19038671052631573,
+  "flown": 0.6,
+  "by": 215.1
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "gear.track",
+  "drawn": 0.8,
+  "flown": 0.9,
+  "by": 12.5
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.tailW",
+  "drawn": 0.038069813080412594,
+  "flown": 0.06,
+  "by": 57.6
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.profile[1].w",
+  "drawn": 0.03806981308041259,
+  "flown": 0.05,
+  "by": 31.3
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.profile[2].w",
+  "drawn": 0.03806981308041259,
+  "flown": 0.05,
+  "by": 31.3
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.profile[3].w",
+  "drawn": 0.03806981308041259,
+  "flown": 0.05,
+  "by": 31.3
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.profile[4].w",
+  "drawn": 0.03806981308041259,
+  "flown": 0.05,
+  "by": 31.3
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.profile[5].w",
+  "drawn": 0.03806981308041259,
+  "flown": 0.05,
+  "by": 31.3
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.profile[6].w",
+  "drawn": 0.03806981308041258,
+  "flown": 0.05,
+  "by": 31.3
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.profile[7].w",
+  "drawn": 0.03806981308041259,
+  "flown": 0.05,
+  "by": 31.3
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.038069813080412594,
+  "flown": 0.05,
+  "by": 31.3
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.cowlDeck",
+  "drawn": 0.396374532828094,
+  "flown": 0.5,
+  "by": 26.1
+ },
+ {
+  "plane": "104 Lazair",
+  "field": "fuselage.tailBot",
+  "drawn": 1.0155511961792656,
+  "flown": 0.8,
+  "by": -21.2
+ },
+ {
+  "plane": "105 Mini-Max",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000013,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "105 Mini-Max",
+  "field": "cabin.halfW",
+  "drawn": 0.2608264206968056,
+  "flown": 0.28,
+  "by": 7.4
+ },
+ {
+  "plane": "105 Mini-Max",
+  "field": "cabin.h",
+  "drawn": 0.7179905934856468,
+  "flown": 0.75,
+  "by": 4.5
+ },
+ {
+  "plane": "105 Mini-Max",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000002,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "105 Mini-Max",
+  "field": "fuselage.tailW",
+  "drawn": 0.04052133949872212,
+  "flown": 0.06,
+  "by": 48.1
+ },
+ {
+  "plane": "105 Mini-Max",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.040521339498722136,
+  "flown": 0.05,
+  "by": 23.4
+ },
+ {
+  "plane": "105 Mini-Max",
+  "field": "controls.flap.span",
+  "drawn": 0.5,
+  "flown": 0.41,
+  "by": -18
+ },
+ {
+  "plane": "105 Mini-Max",
+  "field": "cabin.noseGap",
+  "drawn": 1.1175000000000002,
+  "flown": 1.1,
+  "by": -1.6
+ },
+ {
+  "plane": "106 Spitfire (WIP)",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000002,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "106 Spitfire (WIP)",
+  "field": "cabin.h",
+  "drawn": 1.5477271016458145,
+  "flown": 1.45,
+  "by": -6.3
+ },
+ {
+  "plane": "106 Spitfire (WIP)",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217499999957,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "106 Spitfire (WIP)",
+  "field": "fuselage.tailTop",
+  "drawn": 1.2537373684418813,
+  "flown": 1.2,
+  "by": -4.3
+ },
+ {
+  "plane": "107 Chinook STOL",
+  "field": "fuselage.cowlDeck",
+  "drawn": 0.3318382350356205,
+  "flown": 0.5,
+  "by": 50.7
+ },
+ {
+  "plane": "107 Chinook STOL",
+  "field": "cabin.noseGap",
+  "drawn": 1.2888499999999998,
+  "flown": 1.1,
+  "by": -14.7
+ },
+ {
+  "plane": "107 Chinook STOL",
+  "field": "fuselage.tailW",
+  "drawn": 0.055985019235900865,
+  "flown": 0.06,
+  "by": 7.2
+ },
+ {
+  "plane": "108 Garage Touring Prototype",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217499999957,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "108 Garage Touring Prototype",
+  "field": "fuselage.tailW",
+  "drawn": 0.04720634816978506,
+  "flown": 0.06,
+  "by": 27.1
+ },
+ {
+  "plane": "108 Garage Touring Prototype",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.04720634816978506,
+  "flown": 0.05,
+  "by": 5.9
+ },
+ {
+  "plane": "109 PA-28 Cherokee",
+  "field": "fuselage.postGap",
+  "drawn": 0.11909999999999954,
+  "flown": 0.35,
+  "by": 193.9
+ },
+ {
+  "plane": "109 PA-28 Cherokee",
+  "field": "fuselage.tailW",
+  "drawn": 0.05397187448550023,
+  "flown": 0.06,
+  "by": 11.2
+ },
+ {
+  "plane": "110 Pipistrel Starter",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "110 Pipistrel Starter",
+  "field": "fuselage.postGap",
+  "drawn": 0.16007499999999997,
+  "flown": 0.35,
+  "by": 118.6
+ },
+ {
+  "plane": "110 Pipistrel Starter",
+  "field": "fuselage.tailW",
+  "drawn": 0.049571804495326714,
+  "flown": 0.06,
+  "by": 21
+ },
+ {
+  "plane": "110 Pipistrel Starter",
+  "field": "cabin.noseGap",
+  "drawn": 1.1398499999999998,
+  "flown": 1.1,
+  "by": -3.5
+ },
+ {
+  "plane": "110 Pipistrel Starter",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.049571804495326714,
+  "flown": 0.05,
+  "by": 0.9
+ },
+ {
+  "plane": "111 Risen",
+  "field": "cabin.len",
+  "drawn": 0.2305775,
+  "flown": 0.6,
+  "by": 160.2
+ },
+ {
+  "plane": "111 Risen",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217499999957,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "111 Risen",
+  "field": "fuselage.tailW",
+  "drawn": 0.02970076418650054,
+  "flown": 0.06,
+  "by": 102
+ },
+ {
+  "plane": "111 Risen",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.02970076418650054,
+  "flown": 0.05,
+  "by": 68.3
+ },
+ {
+  "plane": "111 Risen",
+  "field": "cabin.noseGap",
+  "drawn": 1.8181724999999997,
+  "flown": 1.1,
+  "by": -39.5
+ },
+ {
+  "plane": "generated 7919",
+  "field": "fuselage.tailArm",
+  "drawn": 1.0950499999999999,
+  "flown": 2,
+  "by": 82.6
+ },
+ {
+  "plane": "generated 7919",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "generated 7919",
+  "field": "fuselage.tailBot",
+  "drawn": -0.00009853688338634647,
+  "flown": 0,
+  "by": 100
+ },
+ {
+  "plane": "generated 7919",
+  "field": "fuselage.tailTop",
+  "drawn": 1.3083937363955376,
+  "flown": 1.2,
+  "by": -8.3
+ },
+ {
+  "plane": "generated 15838",
+  "field": "wings[0].naca",
+  "drawn": 12,
+  "flown": 212,
+  "by": 1666.7
+ },
+ {
+  "plane": "generated 15838",
+  "field": "fuselage.tailW",
+  "drawn": 0.003359270898805384,
+  "flown": 0.06,
+  "by": 1686.1
+ },
+ {
+  "plane": "generated 15838",
+  "field": "fuselage.tailBot",
+  "drawn": 0.8944073287935254,
+  "flown": 0.8,
+  "by": -10.6
+ },
+ {
+  "plane": "generated 15838",
+  "field": "controls.flap.span",
+  "drawn": 0.5,
+  "flown": 0.46,
+  "by": -8
+ },
+ {
+  "plane": "generated 23757",
+  "field": "fuselage.tailArm",
+  "drawn": 1.8475,
+  "flown": 2,
+  "by": 8.3
+ },
+ {
+  "plane": "generated 23757",
+  "field": "fuselage.tailBot",
+  "drawn": -0.0006223138076463242,
+  "flown": 0,
+  "by": 100
+ },
+ {
+  "plane": "generated 23757",
+  "field": "fuselage.tailTop",
+  "drawn": 1.3264348443494356,
+  "flown": 1.2,
+  "by": -9.5
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.tailW",
+  "drawn": 0.044788015388720674,
+  "flown": 0.06,
+  "by": 34
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.profile[1].w",
+  "drawn": 0.04478801538872069,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.profile[2].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.profile[3].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.profile[4].w",
+  "drawn": 0.04478801538872069,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.profile[5].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.profile[6].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.profile[7].w",
+  "drawn": 0.04478801538872068,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "generated 31676",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.04478801538872067,
+  "flown": 0.05,
+  "by": 11.6
+ },
+ {
+  "plane": "generated 39595",
+  "field": "fuselage.tailW",
+  "drawn": 0.003359270898805384,
+  "flown": 0.06,
+  "by": 1686.1
+ },
+ {
+  "plane": "generated 39595",
+  "field": "fuselage.tailBot",
+  "drawn": 0.8944073287935254,
+  "flown": 0.8,
+  "by": -10.6
+ },
+ {
+  "plane": "generated 47514",
+  "field": "fuselage.tailArm",
+  "drawn": 1.0950499999999999,
+  "flown": 2,
+  "by": 82.6
+ },
+ {
+  "plane": "generated 47514",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "generated 47514",
+  "field": "wings[0].naca",
+  "drawn": 12,
+  "flown": 212,
+  "by": 1666.7
+ },
+ {
+  "plane": "generated 47514",
+  "field": "fuselage.tailBot",
+  "drawn": -0.0000985368833864575,
+  "flown": 0,
+  "by": 100
+ },
+ {
+  "plane": "generated 47514",
+  "field": "fuselage.tailTop",
+  "drawn": 1.306570782054981,
+  "flown": 1.2,
+  "by": -8.2
+ },
+ {
+  "plane": "generated 47514",
+  "field": "controls.flap.span",
+  "drawn": 0.5,
+  "flown": 0.46,
+  "by": -8
+ },
+ {
+  "plane": "generated 55433",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "generated 55433",
+  "field": "fuselage.postGap",
+  "drawn": 0.12641217500000002,
+  "flown": 0.35,
+  "by": 176.9
+ },
+ {
+  "plane": "generated 55433",
+  "field": "fuselage.tailW",
+  "drawn": 0.04170514553422157,
+  "flown": 0.06,
+  "by": 43.9
+ },
+ {
+  "plane": "generated 55433",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.04170514553422157,
+  "flown": 0.05,
+  "by": 19.9
+ },
+ {
+  "plane": "generated 63352",
+  "field": "fuselage.tailArm",
+  "drawn": 1.7655499999999997,
+  "flown": 2,
+  "by": 13.3
+ },
+ {
+  "plane": "generated 63352",
+  "field": "cabin.len",
+  "drawn": 0.14900000000000024,
+  "flown": 0.6,
+  "by": 302.7
+ },
+ {
+  "plane": "generated 63352",
+  "field": "fuselage.tailW",
+  "drawn": 0.017568325350976337,
+  "flown": 0.06,
+  "by": 241.5
+ },
+ {
+  "plane": "generated 63352",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.017568325350976337,
+  "flown": 0.05,
+  "by": 184.6
+ },
+ {
+  "plane": "generated 71271",
+  "field": "fuselage.tailW",
+  "drawn": 0.029424048318541784,
+  "flown": 0.06,
+  "by": 103.9
+ },
+ {
+  "plane": "generated 79190",
+  "field": "wings[0].naca",
+  "drawn": 12,
+  "flown": 212,
+  "by": 1666.7
+ },
+ {
+  "plane": "generated 79190",
+  "field": "fuselage.tailW",
+  "drawn": 0.02607361579472993,
+  "flown": 0.06,
+  "by": 130.1
+ },
+ {
+  "plane": "generated 79190",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.02607361579472998,
+  "flown": 0.05,
+  "by": 91.8
+ },
+ {
+  "plane": "generated 79190",
+  "field": "controls.flap.span",
+  "drawn": 0.5,
+  "flown": 0.46,
+  "by": -8
+ },
+ {
+  "plane": "generated 87109",
+  "field": "fuselage.tailW",
+  "drawn": 0.003359270898805384,
+  "flown": 0.06,
+  "by": 1686.1
+ },
+ {
+  "plane": "generated 87109",
+  "field": "fuselage.tailBot",
+  "drawn": 0.8944073287935254,
+  "flown": 0.8,
+  "by": -10.6
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.profile[2].w",
+  "drawn": 0.013949259462117058,
+  "flown": 0.05,
+  "by": 258.4
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.profile[3].w",
+  "drawn": 0.01783805270613989,
+  "flown": 0.05,
+  "by": 180.3
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.profile[4].w",
+  "drawn": 0.021716960719700827,
+  "flown": 0.05,
+  "by": 130.2
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.profile[5].w",
+  "drawn": 0.025594135669720235,
+  "flown": 0.05,
+  "by": 95.4
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.profile[6].w",
+  "drawn": 0.02947070253905075,
+  "flown": 0.05,
+  "by": 69.7
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.tailW",
+  "drawn": 0.037223104439665235,
+  "flown": 0.06,
+  "by": 61.2
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.profile[7].w",
+  "drawn": 0.03334698487495481,
+  "flown": 0.05,
+  "by": 49.9
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.postGap",
+  "drawn": 0.2475653475999997,
+  "flown": 0.35,
+  "by": 41.4
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.profile[8].w",
+  "drawn": 0.037223104439665235,
+  "flown": 0.05,
+  "by": 34.3
+ },
+ {
+  "plane": "generated 95028",
+  "field": "fuselage.profile[2].yt",
+  "drawn": 0.658704120228872,
+  "flown": 0.6895278631077646,
+  "by": 4.7
+ }
+]
