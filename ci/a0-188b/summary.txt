@@ -1,7 +1,8 @@
-a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. b step1
+a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. b step2 running
 
 build b|0|5de31b73c|node tools/build.js (in flyDiy)
 b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GFX,PROGRAMS,MATLIB,WORLDRENDER,LAWN,COVER,FADES,PAVEMENT,GAUGECULL,DMGINST,COOL,PANEL,JOINPARITY
+b step2|running|5de31b73c|node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
 
 == BOOT
 

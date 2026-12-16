@@ -1,2 +1,3 @@
 build b|0|5de31b73c|node tools/build.js (in flyDiy)
 b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GFX,PROGRAMS,MATLIB,WORLDRENDER,LAWN,COVER,FADES,PAVEMENT,GAUGECULL,DMGINST,COOL,PANEL,JOINPARITY
+b step2|running|5de31b73c|node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
