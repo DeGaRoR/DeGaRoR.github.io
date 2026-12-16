@@ -711,3 +711,20 @@ wall             173.0 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
 
+################ s2_PROGRAMS ################
+start 2026-12-16T09:23:07Z
+cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=PROGRAMS
+end 2026-12-16T09:23:12Z rc=0
+
+=== PROGRAMS ===
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+
+──────── summary ────────
+PROGRAMS  PASS     5.2 s
+total              5.2 s
+wall               5.2 s  (jobs 2)
+
+BATTERY: PASS
+
