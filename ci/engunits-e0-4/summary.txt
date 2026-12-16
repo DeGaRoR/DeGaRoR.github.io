@@ -1,0 +1,20 @@
+job engunits-e0-4 @ 75081a8a143fd2e6681093265d9276fb34d6b835 — PARTIAL: step 1 ENGUNITS PASS; step 2 running
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+engunits-e0-4 PARTIAL: step 1 done: GATE ENGUNITS: PASS; step 2 (run.sh, two planes on SwiftShader) running, then step 3 gates, then step 3's reds on master 9fe29d77f.
+Ref 75081a8a143fd2e6681093265d9276fb34d6b835 (claude/ci/engunits-e0-4) + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id 1c8ff35aa7c9. Master side 9fe29d77f (hotfix 184b) built the same way: build id d267b2482c6b (its committed built files; git status clean after the build). sha256s in build.txt.
+Commit c1d0e0def is in the clone (full history), for check 5's A/B.
+
+Step 1: cd flyDiy && node tools/_engunits_check.js --verbose, 02:17:10Z-02:25:23Z, exit 0, beside pilot-t42f-td shard 1 until 02:23:57Z (node only). Full log: s1_engunits.log.
+GATE ENGUNITS: PASS. Check 5 lines, word for word:
+PASS 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 49 of 49 (36 official planes + 13 engine layouts), 492 s
+PASS 5 the join's errors are the base's, but for the lost-engine reasons E0 fixed
+PASS 5 no card's spec carries a cage engUnits
+
+==== s1_engunits ====
+(no gate sections: probe output, see the log)
+
+==== s2_runsh ====
+(still running)
+
