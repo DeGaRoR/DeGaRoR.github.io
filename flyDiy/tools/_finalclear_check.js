@@ -18,7 +18,7 @@ const fs = require('fs'), path = require('path');
 const T = __dirname, r = f => require(path.join(T, f));
 const C = r('flight_core.js'), IN = r('island_node.js'), J = r('_load_build.js');
 const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean), SHOW = process.argv.includes('--show');
-const WHEELS = 2, CIRCLE = 5, OUT0 = 100, STEP = 25;
+const WHEELS = 2, CIRCLE = 30, OUT0 = 100, STEP = 25;
 const CARDS = { cub: 'cub_2026-09-20_corrected.json', c172: 'cessna172r_2026-11-08.json', jodel: 'jodel_2026-09-20_corrected.json', stol: 'cessna_stol_2026-12-07.json',
   chinook: 'chinook_2026-09-21_corrected.json', beaver: 'player/beaver_2026-12-04.json', rufus: 'rufus_2026-10-18_certified.json', dc3: 'candidates/dc3_2026-10.json' };
 let fails = 0;

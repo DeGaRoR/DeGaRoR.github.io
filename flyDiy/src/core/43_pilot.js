@@ -1855,7 +1855,7 @@ function makePilot(sim, def, world, opts) {
     }
     ap.plan = { F, sAim: ap.xAim, sFaf: ap.xAim - Dfaf, sIaf: ap.xAim - Diaf, W, hC, side, sideForced, join, protocol: PR };
     // BOWL-LAND: the final through the hill is not flown - a circle down inside the bowl onto the final that clears (bowlPlan, below)
-    const BW = P3_ && !sim.hydro && !(to.fly && to.fly.appr) && !ap.report.card ? bowlPlan(F, Diaf) : null;
+    const BW = P3_ && !sim.hydro && !(to.fly && to.fly.appr) && !ap.report.card ? bowlPlan(F, Diaf, to) : null;
     if (BW) {
       ap.plan.bowl = BW; ap.plan.sIaf = ap.plan.sFaf = ap.xAim - BW.d; ap.plan.hC = hC = Math.max(hC, BW.hTop - ap.altRef);
       if (ap.appr) ap.appr.bowl = { d: BW.d, R: Math.round(BW.R), clear: Math.round(BW.clear), top: Math.round(BW.hTop - ap.altRef) };
@@ -1872,7 +1872,11 @@ function makePilot(sim, def, world, opts) {
   // and the radius (from the one this aeroplane turns at its slow approach speed, 1.25 x) that clear by the most. It arrives over the rim, circles
   // down inside and rolls out on the short final (flyBowl, below). Null: the final is clear, or nothing fits (flown as before)
   const BOWL_G = 0.10, BOWL_G2 = 0.14;   // the last turn's slope; the turns' above it
-  const bowlPlan = (F, Diaf) => {
+  // ...SLOW AND BANKED (A0 16 Dec: 8 m over the ground at w11 on the Cessna's 250 m circle is none in wind): the circle is flown at the approach
+  // speed itself with the landing flap coming out, at 26 deg of bank (the stall 5 % up, the approach speed still 1.2 x it), on the radius that
+  // speed turns WITH THE DAY'S WIND behind it. BOWL_CL is the room asked of a circle: one with less is taken only when none has it
+  const BOWL_BANK = Math.max(bankLim, 0.45), BOWL_CL = 30;
+  const bowlPlan = (F, Diaf, to) => {
     if (!world || typeof world.terrainH !== 'function') return null;
     const gear = (gearH ?? restH0) || 0, hAim = aimAlt();
     const top = (x, z) => groundH(x, z) + (world.canopyH ? world.canopyH(x, z, 8) : 0);
@@ -1884,16 +1888,16 @@ function makePilot(sim, def, world, opts) {
       if (cl < 2) break;
       if (d + 20 > Diaf) return null;                            // the whole final is over the ground
     }
-    const vD = 1.1 * ap.VAppr * ST.VapprK, R0 = Math.max(120, 1.25 * vD * vD / (9.81 * Math.tan(bankLim)));
+    const wB = windAt(to, 100), vD = ap.VAppr * ST.VapprK + Math.hypot(wB[0], wB[1]), R0 = Math.max(120, 1.1 * vD * vD / (9.81 * Math.tan(BOWL_BANK)));
     let best = null;
-    for (let d = Math.max(200, 10 * ap.VAppr); d <= dMax; d += 50) for (let k = 0; k < 4; k++) for (const sg of [1, -1]) {
-      const R = R0 * (1 + 0.2 * k), P0 = wp(F, ap.xAim - d, 0), x0 = P0[0] - sg * R * F.uz, z0 = P0[1] + sg * R * F.ux, hJ = hAim + d * ap.gs;
+    for (let d = Math.max(200, 10 * ap.VAppr); d <= dMax; d += 25) for (let k = 0; k < 4; k++) for (const sg of [1, -1]) {
+      const R = R0 * (1 + 0.15 * k), P0 = wp(F, ap.xAim - d, 0), x0 = P0[0] - sg * R * F.uz, z0 = P0[1] + sg * R * F.ux, hJ = hAim + d * ap.gs;
       const a0 = Math.atan2(P0[1] - z0, P0[0] - x0);
       let cl = 1e9, rim = -1e9;
       for (let i = 0; i < 36; i++) { const a = a0 - sg * i * Math.PI / 18;   // i x 10 deg of turn still to fly
         for (const f of [0.85, 1, 1.15]) cl = Math.min(cl, hJ - gear + BOWL_G * R * i * Math.PI / 18 - top(x0 + R * f * CORE_MATH.cos(a), z0 + R * f * CORE_MATH.sin(a)));
         for (const f of [1.5, 2.2]) rim = Math.max(rim, top(x0 + R * f * CORE_MATH.cos(a), z0 + R * f * CORE_MATH.sin(a))); }
-      const v = Math.min(cl, 40) + 0.01 * d - 4 * k;              // over 40 m the longer final and the tighter (cheaper) circle
+      const v = Math.min(cl, BOWL_CL + 10) + 0.01 * d - 2 * k;     // over 40 m the longer final and the tighter (cheaper) circle
       if (!best || v > best.v) best = { v, d, R, sg, x: x0, z: z0, ix: P0[0], iz: P0[1], hJ, clear: cl, hTop: Math.max(rim + 60, hJ + BOWL_G * R * 2 * Math.PI) };
     }
     return best && best.clear > 5 ? best : null;
@@ -3879,7 +3883,7 @@ function makePilot(sim, def, world, opts) {
     // cleared; level until it is on the circle. At the tangent point on the line and the slope's height: the final, committed (a go-around
     // straight ahead is the hill). Not there: another turn
     const flyBowl = () => {
-      const B = ap.plan.bowl, vD = 1.1 * ap.VAppr * ST.VapprK, rx0 = cg[0] - B.x, rz0 = cg[2] - B.z, rr = Math.hypot(rx0, rz0) || 1e-9;
+      const B = ap.plan.bowl, vD = ap.VAppr * ST.VapprK * (B.n > 1 ? 1.1 : 1), rx0 = cg[0] - B.x, rz0 = cg[2] - B.z, rr = Math.hypot(rx0, rz0) || 1e-9;
       const a = Math.atan2(rz0, rx0), aT = Math.atan2(B.iz - B.z, B.ix - B.x), tau = 2 * Math.PI;
       const left = (((aT - a) * B.sg) % tau + tau) % tau;         // the turn left to the tangent point
       const hAt = (n, l) => B.hJ + BOWL_G * B.R * (n > 0 ? tau : l) + (n > 0 ? BOWL_G2 * B.R * ((n - 1) * tau + l) : 0);
@@ -3891,10 +3895,10 @@ function makePilot(sim, def, world, opts) {
       B.left = left;
       const lead = 4 * Math.max(Vg, 8) / B.R;
       const hT = B.n == null ? B.hold : left > lead ? hAt(B.n, left - lead) : B.n > 0 ? hAt(B.n - 1, left - lead + tau) : B.hJ;
-      engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -(A.descHoldVs ?? 6), ias: B.n == null ? VTurnLeg() : vD, bank: bankLim });
+      engage('HDG', 'TECS', 'TECS', { alt: hT, vs: null, gs: null, vsUp: 1.5, vsDn: -(A.descHoldVs ?? 6), ias: B.n == null ? VTurnLeg() : vD, bank: BOWL_BANK });
       const phA = a + B.sg * 2 * Math.max(Vg, 8) / B.R, ux = CORE_MATH.cos(phA), uz = CORE_MATH.sin(phA), kR = clamp(3 * (rr - B.R) / B.R, -1, 1);
       SEL.hdg = Math.atan2(ux * B.sg - kR * uz, -uz * B.sg - kR * ux);
-      flapTgt = B.n != null && FS && V < 1.3 * vD ? (FS.to ?? 0) : 0;
+      flapTgt = B.n != null && FS && V < 1.3 * vD ? (B.n > 1 ? (FS.to ?? 0) : Math.max(FS.to ?? 0, 0.6 * (FS.ldg ?? 1))) : 0;
       ap.budget = Math.max(ap.budget, ap.t + 300);
       pubH = hT; pubN = 'BOWL'; pubX = B.ix; pubZ = B.iz;
       setStatus('circling down inside the hills to the short final', [
