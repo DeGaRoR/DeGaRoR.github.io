@@ -1,0 +1,8 @@
+pilot-w8-live — WORKER-4 — DONE (Pilot). sha 21c079c62ee4345b45880e810ae5833d78327f82 (live hotfix 186), no build (as asked). Light lane, one node process at a time.
+
+fly_c172_w8_away: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly c172 HOME w8 away  -> exit 0
+  last line: END c172 HOME > w8 BROKEN t 852 s, 1248 m from w8; outcome null landing null
+  DAMAGE: crashed true, reason "an impact of 10 g", at 861.6 s, propStrike true, fall true (the DAMAGE line in the log, whole)
+  (BROKEN, as the owner expected)
+
+Full log: fly_c172_w8_away.log; meta.txt; runs.txt.
