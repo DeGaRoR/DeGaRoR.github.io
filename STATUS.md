@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T14:00:47Z)
+# WORKER-3 status (2026-12-16T14:04:35Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -890,6 +890,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [13:26Z] QUEUE PLACES (WORKER-3, 13:26Z): running pl-evenwait-1e / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 [14:00Z] * Perf Lead: pl-evenwait-1e DONE. Base 931c6fcf7 (master, hotfix 191, built, alone): SIMWORKER-EDGES FAIL (2). The 2 rows ('inline errors' / 'simw errors': event skip: the flight ended before it (crashed) at step 1688/1690, phase TAXI ... a tail member broke ... the edit moved af_car2) are IDENTICAL, word for word, to the candidate 3ecaed0b6's 2 rows, so this red is already on master. In ci/pl-evenwait-1e/ on claude/ci-results-pl-evenwait-1.
 [14:00Z] QUEUE PLACES (WORKER-3, 14:00Z): running reds-36-wr / 1 reds-derived187-3 / 2 planes-lim1a-rows / 3 floatkit-limits-1 (last)
+[14:04Z] * A0 REDS: reds-36-wr step 1, _wr_proof.sh (6686740f5; origin/master was 065eb4a71 when fetched), exit 0, PROOF DONE. old: 1 of 10 FAIL (old 1: 'impostor instances 45353 != canopy instances 45020 - a tier is missing trees'); 9 PASS. new: 8 of 8 PASS (174-198 frames, 58 fill chunks, 0 not whole, 9-11 s each). Both faults FAIL as wanted: 'a species without room' (58 of 58 not whole; 65924 != 85317) and 'one tree in 50 never written' (58 of 58 not whole). The whole output is in summary.txt. Steps 2 (bfb8b897c) and 3 (71167ea58) running.
 
 ## Running now
 reds-36-wr
