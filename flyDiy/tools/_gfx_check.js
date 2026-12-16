@@ -91,7 +91,8 @@ const TABLE = [
 ], TIERS = ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra'];
 // the rows no preset sets: one default for everyone
 const FREE = { fmist: 'on', rain: 'auto', lawn: 'auto', pavlod: 'auto', pavdetail: 'auto', bumps: 'auto', treecap: 'auto', fieldSparse: 0.1, fieldClumps: 3, fieldWide: 0.35,
-  rockLook: 'new', rockTex: 'cliff', planeMat: 'auto', farTrees: 'auto', debrisLook: 'classic', covReach: 1, town: 'all', ctlstrip: 'on' };
+  rockLook: 'new', rockTex: 'cliff', planeMat: 'auto', farTrees: 'auto', debrisLook: 'classic', covReach: 1, town: 'all', ctlstrip: 'on',
+  cabinOut: 'simple' };   // WS-299, the user 15 Dec: "it gets a graphics option"; simple is the default once they have said yes to the look (A0 asks them)
 const FROZEN = {}; TIERS.forEach((p, i) => { const r = FROZEN[p] = {}; for (const row of TABLE) if (row[0][0] !== '(') r[row[0]] = row[i + 1]; });
 
 console.log('GATE GFX');
