@@ -27,3 +27,4 @@ The check prints only FAIL rows, the GATE line and the SHARD line in these logs;
 ==== shard1_cut_by_restart2 ====
 (still running)
 
+pilot-t42f-td DONE
