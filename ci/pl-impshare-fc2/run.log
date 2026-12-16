@@ -453,6 +453,17 @@ BATTERY: FAIL — never deliver red.
 ################ impshare ################
 start 2026-12-16T03:50:59Z
 cmd: cd flyDiy && node tools/run_gates.js --jobs=1 --only=IMPSHARE
+end 2026-12-16T03:59:06Z rc=0
 
 tools/flight_core.js (5198.0 KB), index.html (20924.4 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 574758fed6b4 (492 named inputs), 2537 ms
+=== IMPSHARE ===
+  ok   9 no page exception (0)
+  .    485 s
+GATE IMPSHARE: PASS
+
+──────── summary ────────
+IMPSHARE  PASS   484.6 s
+total            484.6 s
+
+BATTERY: PASS
 

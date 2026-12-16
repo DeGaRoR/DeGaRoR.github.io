@@ -1,8 +1,8 @@
-job pl-impshare-fc2 @ 74d54b06755d19f628c096ab77fed6b03ef32d6c — PARTIAL: FRAMECOST FAIL (16) = hotfix 185's 16 rows; IMPSHARE running
+job pl-impshare-fc2 @ 74d54b06755d19f628c096ab77fed6b03ef32d6c — DONE: FRAMECOST FAIL (16) = hotfix 185; IMPSHARE PASS
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-pl-impshare-fc2 PARTIAL: FRAMECOST done: GATE FRAMECOST: FAIL (16), the same 16 rows with the same numbers as hotfix 185's log from pl-impshare-fc; nothing on one side only. IMPSHARE running.
+pl-impshare-fc2 DONE: GATE FRAMECOST: FAIL (16), the same 16 rows and numbers as hotfix 185 (nothing on one side only); GATE IMPSHARE: PASS.
 Ref 74d54b06755d19f628c096ab77fed6b03ef32d6c; built files not committed (build 574758fed6b4; run_gates.js rebuilt too, the same id).
 FRAMECOST: cd flyDiy && node tools/build.js && sleep 20 && node tools/run_gates.js --jobs=1 --only=FRAMECOST, 03:45:30Z-03:50:59Z, exit 1, alone. Full log: framecost.log.
 Both boots ok this time, word for word:
@@ -54,6 +54,8 @@ FRAMECOST FAIL rows by check name: same (both) 16, branch only 0, master only 0
 -- master only: check | branch | master
   none
 
+IMPSHARE: cd flyDiy && node tools/run_gates.js --jobs=1 --only=IMPSHARE (no --no-build: run_gates rebuilt, same tree), 03:50:59Z-03:59:06Z, exit 0, alone. GATE IMPSHARE: PASS (484.6 s). Full log: impshare.log.
+
 ==== framecost ====
 FRAMECOST      FAIL   ((exit code 1))
 
@@ -79,5 +81,7 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 GATE FRAMECOST: FAIL (16)
 
 ==== impshare ====
-(still running)
+IMPSHARE       PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
