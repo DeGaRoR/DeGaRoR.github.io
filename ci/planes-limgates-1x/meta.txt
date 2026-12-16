@@ -1,0 +1,12 @@
+job: planes-limgates-1x
+ref: d0c3b262462eea47db0dfc597d6766ffcf49ead2
+sha: d0c3b262462eea47db0dfc597d6766ffcf49ead2
+start: 2026-12-16T04:43:20Z
+nproc: 4
+node: v22.23.5
+cmd: node flyDiy/tools/build.js
+build exit: 0
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plimadd.sh
+exit: 0
+end: 2026-12-16T04:52:38Z
+out: claude/ci-results-planes-limgates-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
