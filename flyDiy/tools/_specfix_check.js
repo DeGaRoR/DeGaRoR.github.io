@@ -177,7 +177,7 @@ function checkSpec(label, s, opts) {
     ok(!d.length, `${label}: clampSpec is idempotent` + say(d));
   }
   // RESOLVE
-  const R1 = C.resolveSpec(cl(s)).spec;
+  const R1r = C.resolveSpec(cl(s)), R1 = R1r.spec;
   {
     const R2 = C.resolveSpec(R1).spec;
     const d = diff(R1, R2);
@@ -192,7 +192,7 @@ function checkSpec(label, s, opts) {
         if (v == null) continue;
         const hi = ENV_EXCEPT[p] ? ENV_EXCEPT[p](R1) : f.clamp[1];
         // (LIMITS-UP: a derived value is held to its own bound, `clampAuto`, where a stated one may reach further)
-        const inside = near(C.genFieldClamp(p, v, R1, !!(f.clampAuto && R1.auto && R1.auto[f.auto])), v) || (ENV_EXCEPT[p] && v <= hi + 1e-9 && v >= f.clamp[0]);
+        const inside = near(C.genFieldClamp(p, v, R1, !!(f.clampAuto && R1r.auto && f.auto in R1r.auto)), v) || (ENV_EXCEPT[p] && v <= hi + 1e-9 && v >= f.clamp[0]);
         if (!inside) bad.push(p + '=' + v);
       }
     }
@@ -270,7 +270,7 @@ console.log('-- B8 / B9 / B13 --');
      `B8: the derived tail stays in its envelope (hSpan ${R.tail.hSpan.toFixed(3)}, tailArm ${R.fuse.tailArm.toFixed(3)}, hX ${R.tail.hX.toFixed(3)}; was 4.66 / 8.99)`);
   // LIMITS-UP (the user, 16 Dec): what the drawing states is flown - the Beaver's arm and cabin, on a 14.6 m span
   { const s = D0(); s.wings[0].span = 14.6; Object.assign(s.fuselage, { tailArm: 7.2265 }); Object.assign(s.cabin, { h: 1.638 });
-    const K = C.resolveSpec(C.clampSpec(s)), K2 = C.resolveSpec(C.clampSpec(JSON.parse(JSON.stringify(K))));
+    const K = C.resolveSpec(C.clampSpec(s)).spec, K2 = C.resolveSpec(C.clampSpec(cl(K))).spec;
     ok(near(K.fuse.tailArm, 7.2265) && near(K.cab.h, 1.638) && near(K2.fuse.tailArm, 7.2265) && near(K2.cab.h, 1.638),
        `LIMITS-UP: a drawn tail arm 7.227 / cabin 1.638 high flies as drawn (${K.fuse.tailArm.toFixed(3)} / ${K.cab.h.toFixed(3)}), resolved twice the same`);
     const F = C.GEN_FIELDS; ok(['cabin.h', 'fuselage.tailArm', 'tail.hX', 'tail.vX'].every(p => F[p].clampAuto && F[p].clampAuto[1] < F[p].clamp[1] && F[p].clamp[1] === F[p].clampBig[1]), 'LIMITS-UP: a derived value keeps its own, nearer bound'); }
