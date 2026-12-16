@@ -1,0 +1,15 @@
+a0-185dm1 (A0 Assist): side m only, 5bd83b5d7 (master, hotfix 184, built; no build step), run as a lane beside garage-lightcount-2 (a count, no timing): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAKEOFF. Full log: gates.log. A cut gate or no GATE line = NO VERDICT.
+
+RUN m 5bd83b5d7: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAKEOFF
+RUN exit 1, 528 s
+
+-- TAKEOFF on m: gates.log
+GATE TAKEOFF: FAIL
+TAKEOFF   FAIL   527.9 s
+BATTERY: FAIL — never deliver red.
+   TAKEOFF:   FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+# every FAIL row, word for word
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+FINISHED
