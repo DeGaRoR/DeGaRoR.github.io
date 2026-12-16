@@ -1,0 +1,28 @@
+pilot-bowl-g1-w3 (* Pilot). ref = 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 (claude/pilot-probe-f2, fix 2 on hotfix 190), build.js first (uncommitted, never pushed); from the repo root: node flyDiy/tools/run_gates.js --no-build --verbose --only=UNIFY, then WS109, then ALTIPORT (the runner's own shards). Verdicts from GATE lines only (a sharded gate by all its shards); a cut, a kill or no GATE line is NO VERDICT. FAIL rows compared by name (text before '  (') with: UNIFY, WS109 = pilot-least-h2's b log (c727813c3, unify_ws109.log); ALTIPORT = pilot-least-h1's b ALTIPORT.log (claude/ci-results-pilot-least-h1). INFO rows left out.
+build: build exit: 0, build acedfc6abb97; sha256 flyDiy/tools/flight_core.js (built, uncommitted): dc6d8c4c13b4ac47a889e408a78c1511c045b85a2940759ce31e2a7e54df8eeb
+
+##### 1 UNIFY (90e51f3b2): node flyDiy/tools/run_gates.js --no-build --verbose --only=UNIFY (11:21:34)
+##### 1 UNIFY exit 1 (11:37:47)
+
+== UNIFY: FAIL/NO VERDICT (shard 0/4 FAIL; shard 1/4 FAIL; shard 2/4 FAIL; shard 3/4 FAIL)   (reference: FAIL/NO VERDICT (shard 0/4 FAIL; shard 1/4 FAIL; shard 2/4 FAIL; shard 3/4 FAIL))
+  --- shard 0/4 (973.0 s) ---
+  GATE UNIFY: FAIL
+  --- shard 1/4 (498.4 s) ---
+  GATE UNIFY: FAIL
+  --- shard 2/4 (265.3 s) ---
+  GATE UNIFY: FAIL
+  --- shard 3/4 (300.8 s) ---
+  GATE UNIFY: FAIL
+  all FAIL rows here:
+    FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] | judged NO
+    FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+    FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+  NEW (not in the reference), word for word:
+  GONE (in the reference, not here), word for word:
+
+OOM kills (dmesg, all tonight):
+  [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
+  [13825.042584] Memory cgroup out of memory: Killed process 16000 (node) total-vm:140306524kB, anon-rss:13646196kB, file-rss:33340kB, shmem-rss:0kB, UID:0 pgtables:107372kB oom_score_adj:0
+  [23204.532924] Memory cgroup out of memory: Killed process 16286 (chrome) total-vm:1536944088kB, anon-rss:5101456kB, file-rss:2132kB, shmem-rss:194432kB, UID:0 pgtables:27116kB oom_score_adj:300
