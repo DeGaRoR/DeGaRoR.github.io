@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T17:01:44Z
+# WORKER-1 status, 2026-12-16T17:14:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -438,6 +438,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   story (259 s): FAIL story: the opening film: it was not prepared or not played: this page proves nothing / FAIL 1 story: every light setup made is on the list (3 of 6); NOT ON THE LIST: shed 0.1.3.6.0.0.0.0.1.0.5.0.0, world 0.2.2.1.0.1.0.0.2.0.0.0.0, shed 0.1.1.5.0.0.0.0.1.0.5.0.0 (each first at the boot).
   potato (255 s): FAIL 1 potato: every light setup made is on the list (3 of 6); NOT ON THE LIST: shed 0.1.3.6.0.0.0.0.1.0.0.0.0, world 0.1.2.1.0.1.0.0.0.0.0.0.0, shed 0.1.1.5.0.0.0.0.1.0.0.0.0 (each first at the boot).
   session (1313 s): FAIL 1 session: every light setup made is on the list (12 of 14); NOT ON THE LIST: world 0.1.10.1.0.1.0.0.0.0.0.0.0 (first in flight, shadows off: the eight premises lamps standing) and shadow pass 0.1.10.1.0.1.0.0.0.0.0.0.0 (in flight, shadows on again). ok 3 the control (a stray light caught by name). The lights standing of each are in the logs word for word. Next: boat121-1 (resume) started 17:01:24.
+- 17:14Z boat121-1 RESUMED at 17:01:25 on 447a64625 (step 0 kept from yesterday; step 1.0 OPENORDER shard 0/4 had been preempted at 04:25Z and runs again now), then shards 1-3, rows, side A build and DERIVED, side B a0c0713c1. Several hours. Behind it the old queue in order; pilot-11c-live, pilot-11c-fix2 and ws365-1 at the end (the pilot jobs stop at 22:00Z as Pilot asked).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
