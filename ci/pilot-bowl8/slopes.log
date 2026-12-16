@@ -1,0 +1,9 @@
+===== 2026-12-16T09:38:19Z (flyDiy/) node --max-old-space-size=4096 tools/_p_slopes.js
+tw_ski Skyline Altiport len 334 altiport true landHdg -1.0312 mean 6.7% max 17% 0 3 6 7 8 8 9 10 13 16 19 21 22 22 22 22 22
+w4 Mountainside Strip len 216 altiport true landHdg 0.8520926535897932 mean -19.7% max 33% 0 -1 -3 -5 -9 -14 -21 -28 -34 -39 -43
+w1 Cabin Strip len 383 altiport false landHdg 1.1525 mean 4.0% max 12% 0 0 1 1 1 2 2 4 6 8 10 12 14 15 15 15 15 15 15 15
+mt_strip Ardent Altiport len 210 altiport true landHdg -3.1415853071795867 mean 9.0% max 16% 0 3 6 9 11 14 16 17 18 19 19
+w11 Cabin Lake Meadow len 235 altiport false landHdg null mean 4.8% max 9% 0 0 1 1 3 4 6 8 9 10 11 11
+w16 Top of the World Strip len 176 altiport true landHdg 1.1252 mean 6.3% max 21% 0 3 8 11 14 15 14 13 11
+w17 Barely A Strip len 217 altiport false landHdg null mean 16.1% max 36% 0 7 13 17 18 19 20 21 23 28 35
+===== 2026-12-16T09:38:27Z EXIT 0
