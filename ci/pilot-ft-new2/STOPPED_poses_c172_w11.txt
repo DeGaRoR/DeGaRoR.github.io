@@ -1,0 +1,1 @@
+poses c172 w11: STOPPED at 03:43Z by WORKER-4 on the owner's ask (Pilot ~03:42Z: start pilot-finals now); partial output in ft_poses_c172_w11_partial_stopped.log; this flight runs again at the very end of the Pilot's lane
