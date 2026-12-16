@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-16T16:38:12Z
-RUNNING: pl-fcbis-7 since 16:29Z (ref 2 of 4, 0aba98bf3, since 16:38Z, alone)
+2026-12-16T16:45:16Z
+RUNNING: pl-fcbis-7 since 16:29Z (ref 3 of 4, 83ecc3f57, since 16:45Z, alone)
 QUEUE PLACES: 1 pl-fcbis-7 (Perf Lead: FRAMECOST on 4 old refs, alone) / 2 rev40-m2 / 3 reds-derived187-4 (A0 REDS; before any reds-full) / 4 cars-shape-1 (World · map reds; step 4 only: steps 1-3 withdrawn, step 5 an empty log) / 5 planes-pilot-sheet-2 (* Planes; no hurry) / 6 pilot-drift1 (Pilot; 8 flights 4 at a time, so heavy and alone; after pilot-taxi-fix-3 and -live-3, as asked) / 7 pilot-drift2 (Pilot; its other side, built, straight after drift1) [all Pilot jobs stop at 22:00Z on the owner's ask, partials pushed]  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1, edges-hand-3 (World · map reds ~11:45Z: runs on the box); a0-183c dropped before it started)
 LIGHT: NONE RUNNING (light lane closed by pl-fcbis-7, rev40-m2, reds-derived187-4: alone) | queue after it: pilot-taxi-fix-3 / pilot-taxi-live-3 / pilot-ft-new2 rest / pilot-ft-old2 / poses c172 w11 x2 / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
