@@ -15,6 +15,11 @@
 //   7. plants that come late grow in, and a rebuild restarts no grow
 //   6. a scar and a shed's floor reach the blocks that still hold far cells
 //   8. a cell planted finer twice before its block is rebuilt: every plant drawn has its birth (rocks & ground's find, 10 Dec)
+//   9. COVER-STEADY (15 Dec, the user's slowest moving frames): a cell planted over many frames, and one made finer by adding only the tufts it
+//      lacks, is to the bit the cell planted at once from nothing - the field, and the bushes, flowers and rocks; a block paused is drawn as it was
+//   10. the frame's one limit (COVER_RING.ledger, shared with the tree fill): who has the frame, the other's quarter, what is left over, a claim
+//      that lapses; and in flight the rings' planting and rebuilds together keep to it, but for the one step a started job always takes.
+//      (on the gate's own page clock, CK.ledger: without one the ledger is open and a row on it would prove nothing - * World, 15 Dec)
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -31,11 +36,11 @@ const RING = argv.includes('--ring') ? argv[argv.indexOf('--ring') + 1] : null; 
 function stage(ringFile, game) {   // game: the game's own ground plants (trees_pack.js: every species, its densities and sizes, as boxes) and mixes - grassland, borders and forest by the strip
   const B = boot(), { THREE, ctx } = B, real = () => Number(process.hrtime.bigint()) / 1e6;
   // the clock: a frame's start plus the real time spent since (the budgets are real ms, the eye's speed is the gate's)
-  const CK = { base: 1000, at: real(), ledger: false, slow: 1 };   // (slow: a machine that many times slower, for the budgets)
+  const CK = { base: 1000, ft: 1000, at: real(), ledger: false, slow: 1 };   // (slow: a machine that many times slower, for the budgets)
     // (ledger: the rings share the frame's planting ms, as in the page; off, none)
   ctx.performance = { now: () => CK.tick ? (CK.base += CK.tick) : CK.base + (real() - CK.at) * CK.slow };   // (tick: every look at the clock is that many ms later, on any machine)
-  ctx.document = ctx.document || {}; ctx.document.timeline = { get currentTime() { return CK.ledger ? CK.base : null; } };
-  const frame = dt => { CK.base += dt || DT; CK.at = real(); };
+  ctx.document = ctx.document || {}; ctx.document.timeline = { get currentTime() { return CK.ledger ? CK.ft : null; } };
+  const frame = dt => { CK.base += dt || DT; CK.ft = CK.base; CK.at = real(); };   // (ft: the page's clock stands still within a frame, as the browser's)
   B.load(path.join('src', 'viewer', 'trees.js'));
   const t = new THREE.Texture(); t.image = { width: 4, height: 4 };
   const mat = () => new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.3, side: THREE.DoubleSide });
@@ -272,6 +277,43 @@ if (want('8')) {
   const src = path.join(__dirname, '..', 'src', 'viewer', 'cover_ring.js'), t = fs.readFileSync(src, 'utf8'), cut = t.replace('cell.added = added || !!was.added;', 'cell.added = added;'), f = path.join(require('os').tmpdir(), 'coverblocks_control_' + process.pid + '.js');
   const a = births(); ok(a.n > 100 && a.none === 0, '8 planted finer again and again before the rebuild: every plant drawn has its birth', a.n + ' drawn, ' + a.none + ' without, ' + a.swaps + ' cells planted meanwhile');
   fs.writeFileSync(f, cut); let b; try { b = births(f); } finally { fs.unlinkSync(f); } ok(cut !== t && b.none > 0, '8 the control: the first swap forgotten, and plants are drawn with no birth', b.none + ' of ' + b.n);
+}
+if (want('9')) {
+  // 9. the game's plants and budgets, the clock ticking 0.1 ms a look (so the pauses fall on any machine alike), down and up over the strip at 25 m/s; then every
+  // whole cell is held to the same cell of a second set of rings, planted at once from nothing at its tier
+  const T = stage(null, true), W = T.set(false, true), V = T.set(true, true), raw = a => a ? Buffer.from(a.buffer, a.byteOffset, a.byteLength) : Buffer.alloc(0);
+  for (const X of [W, V]) X.R.cover.set({ grow: 0 });   // (a batched plant in its first 0.8 s stands at a part of its size: the grow's, not the planting's)
+  W.eye(10, 2.5, 0); for (let i = 0; i < 200; i++) { T.frame(); W.update(); }
+  let paused = { cover: 0, grass: 0 }; const built0 = W.R.grass.stat().built; T.CK.tick = 0.1;
+  for (let f = 1; f <= 240; f++) { T.frame(); T.CK.ledger = true; W.eye(10 + 2 * Math.sin(f / 40), 2.5 + (f > 120 ? 240 - f : f) / 15, 25 * f / 30); for (const n of ['cover', 'grass']) { W.R[n].update(); if (W.R[n].stat().pending != null) paused[n]++; } T.CK.ledger = false; }
+  T.CK.tick = 0; const M = new T.THREE.Matrix4(), inst = c => { const o = []; for (let k = 0; k < c.inst.length; k += 2) { c.inst[k].getMatrixAt(c.inst[k + 1], M); o.push(...M.elements); } return o.join(); };
+  for (const n of ['cover', 'grass']) { let cells = 0, plants = 0, bad = 0, tiers = new Set();
+    for (const k of W.R[n].cellKeys()) { const cx = Math.floor(k / 65536) - 32768, cz = k % 65536 - 32768, a = W.R[n].cellAt(cx, cz); if (a.making) continue; const b = V.R[n].cellAt(cx, cz, a.dTier || 0), A = [...a.parts.values()], Q = [...b.parts.values()];
+      cells++; plants += a.n; tiers.add(a.dTier);
+      if (a.n !== b.n || A.length !== Q.length || inst(a) !== inst(b) || String(a.box) !== String(b.box) || A.some((d, i) => d.n !== Q[i].n || d.smax !== Q[i].smax || ['mats', 'col', 'rand'].some(q => Buffer.compare(raw(d[q]), raw(Q[i][q]))))) bad++; }
+    ok(cells > 50 && plants > 1000 && paused[n] > 20 && bad === 0, '9 ' + n + ': a cell planted over frames is the cell planted at once, to the bit', cells + ' cells, ' + plants + ' plants, ' + tiers.size + ' tiers, ' + paused[n] + ' frames mid-cell, ' + bad + ' different'); }
+  ok(W.R.grass.stat().built - built0 > 50, '9 ...and the field was planted and made finer on the way', (W.R.grass.stat().built - built0) + ' cells');
+}
+if (want('10')) {
+  const T = stage(null, true), L = T.K.ledger, at = (x, y) => Math.abs(x - y) < 1e-9; T.CK.tick = 0;
+  ok(L.left('trees') === Infinity && L.left('cover') === Infinity, '10 no page clock: the ledger is open');
+  T.CK.ledger = true; L.ms = 4; T.frame();
+  L.want('trees', 0); L.want('cover', 1); ok(at(L.left('cover'), 4), '10 the other side wants nothing: the whole frame', L.left('cover'));
+  L.want('trees', 2); ok(at(L.left('trees'), 3) && at(L.left('cover'), 1), '10 the higher want has the frame, the other its quarter', L.left('trees') + ' / ' + L.left('cover'));
+  L.add('trees', 1.5); ok(at(L.left('cover'), 2.5), '10 ...and what the first left, once it has had its turn', L.left('cover'));
+  T.frame(); ok(at(L.state().spent, 0), '10 a new frame starts from nothing');
+  const turns = []; for (let i = 0; i < 4; i++) { T.frame(); L.want('trees', 1); L.want('cover', 1); turns.push(L.left('trees') > L.left('cover') ? 't' : 'c'); } ok(/^(tctc|ctct)$/.test(turns.join('')), '10 equal wants take turns by frames', turns.join(''));
+  L.want('trees', 2); for (let i = 0; i < 40; i++) T.frame(); L.want('cover', 1); ok(at(L.left('cover'), 4), '10 a side silent for a second wants nothing', L.left('cover'));
+  // in flight, the clock ticking 0.05 ms a look whatever the machine: the most a frame spends at each limit
+  const fly = ms => { const T = stage(null, true), L = T.K.ledger, W = T.set(false, true); L.ms = ms; T.K.catchUp.cover = T.K.catchUp.grass = 0; W.eye(10, 2.5, 0); for (let i = 0; i < 200; i++) { T.frame(); W.update(); }
+    T.CK.tick = 0.05; let most = 0, sum = 0; for (let f = 1; f <= 240; f++) { T.frame(); T.CK.ledger = true; W.eye(10, 2.5, 25 * f / 30); W.update(); const s = L.state().spent; T.CK.ledger = false; if (s > most) most = s; sum += s; } return { most, sum }; };
+  const a = fly(1), b = fly(6); ok(a.sum > 20 && a.most <= 1 + 1, '10 25 m/s at a limit of 1 ms: no frame goes past it by more than its started steps', 'the most ' + a.most.toFixed(2) + ' ms'); ok(b.most > a.most, '10 ...and it is the limit that holds it', 'the most at 6 ms ' + b.most.toFixed(2));
+  // THE CATCH-UP (COVER-STEADY 2): a ring on time gets nothing past the limit; one that is late does, never more than its own share, and it ends on time again
+  const X = stage(null, true), Y = X.set(false, true), RS = ['cover', 'grass'], st = k => RS.map(n => Y.R[n].stat()[k]); X.K.ledger.ms = 1; Y.eye(10, 2.5, 0); for (let i = 0; i < 400; i++) { X.frame(); Y.update(); }
+  ok(st('extra').every(v => v === 0) && st('queued').every(v => v === 0), '10 standing, all planted: no ring plants past the limit', 'late ' + st('lag').join(' / '));
+  X.CK.tick = 0.05; X.CK.ledger = true; let top = [0, 0], over = 0; for (let f = 1; f <= 400; f++) { X.frame(); Y.eye(10, 2.5, 90); Y.update(); st('extra').forEach((v, i) => { if (v > top[i]) top[i] = v; }); if (X.K.ledger.state().spent > 2) over++; }
+  ok(top.every((v, i) => v > 0 && v <= X.K.catchUp[RS[i]]) && over > 0, '10 90 m further at once: both rings are late and plant past the limit, each within its share', 'the most ' + top.join(' / ') + ' ms, ' + over + ' frames');
+  ok(st('extra').every(v => v === 0), '10 ...and on time again they stop', 'late ' + st('lag').join(' / '));
 }
 if (ROWS) { console.log('rows ' + ROWS.join() + ' alone: ' + fails + ' failed'); process.exit(fails ? 1 : 0); }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
