@@ -1,4 +1,14 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T16:20:57Z: W=$PWD; O=$W/ci/cabinfar-19; mkdir -p $O; echo "build id: $(grep -oE 'build [0-9a-f]{12}' $O/run.log | tail -1) (node flyDiy/tools/build.js run by the job before step 1 on 37bd50b09, not committed)" > $O/build_id.txt; echo "STEP 1 $(cat $O/build_id.txt)"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh cabinfar-19 >/dev/null 2>&1; grep -qE 'build [0-9a-f]{12}' $O/build_id.txt
+DONE
+cabinfar-19 (Planes fleet fixes): 37bd50b09 (claude/planes-cabinfar-195src, sources only). 1 node flyDiy/tools/build.js (not committed), build id in build_id.txt. 2 alone (no page beside it): node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json (I_c172.log). No GATE line = NO VERDICT.
 
-# parsed table (ID STATUS | first failing line)
+build id: build df35b2168619 (node flyDiy/tools/build.js run by the job before step 1 on 37bd50b09, not committed)
+STEP 1 build id: build df35b2168619 (node flyDiy/tools/build.js run by the job before step 1 on 37bd50b09, not committed)
+STEP 2 365fe633c built, alone, start 16:21:20: node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json
+STEP 2 exit 0, 534 s | GATE CABINFAR: PASS
+
+======== I_c172.log: GATE CABINFAR: PASS
+# every FAIL line, word for word
+(none)
+
+# the -- lines (draw counts per build)
+-- cessna172r_2026-11-08: chase main ON 961 / OFF 1024, shadow 208.75 / 208.75; {"simple":true,"hurt":null,"poses":77,"draws":1,"tris":31462,"verts":18252,"controls":["yoke","pedalR","pedalL","yoke#2","pedalR#2","pedalL#2","throttle"],"fixed":["trim"],"ctlVerts":4098,"seatTris":4968,"backTris":4470,"live":123,"dash":true,"onDash":231,"furniture":34,"gone":227,"colours":14,"ms":0}
