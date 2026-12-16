@@ -98,8 +98,679 @@ end 2026-12-16T02:29:10Z rc=0
 ################ s3 ################
 start 2026-12-16T02:29:10Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=COWL,ENGID,ENGDRAWN,DESIGN,PARTS,JOIN,EDBUGS,GARAGEBUGS,HISTORY,SAVE
+end 2026-12-16T02:31:10Z rc=1
 
 === EDBUGS ===
 GATE EDBUGS: 40 rows, 0 red
 GATE EDBUGS: PASS
+=== GARAGEBUGS ===
+WS-148 the yoke's height, the stick's base
+  ok   WS-148: the Cessna's yoke found (its collar on the panel, its wheel)
+  ok   WS-148: yoke height +0.10 m moves the collar and the wheel up together  (collar 0.100 m, wheel 0.100 m (the master: the collar stayed, and no such row))
+  ok   WS-148: ...and nothing else: the same side, the wheel as far off the collar  (collar to wheel -0.198 -> -0.198 m)
+  ok   WS-148: the row unset (the saved card) is the row at 0 - the yoke where it always was
+  ok   WS-148 guard: the Cub's centre stick found
+  ok   WS-148 guard: a centre stick's `stick up` moves its floor fitting with the grip (the whole stick)  (pivot 0.050 m for 0.05)
+WS-129 the Mini-Max's struts to the wheels
+  ok   WS-129: the strut pillar's 'on the main gear' draws the Mini-Max's struts (2 a side) and the frame is braced by them  (4 drawn, frame strut, spec strutAxle true (the master: none drawn - the wing's preview frame never had the axle foot))
+  ok   WS-129: ...each foot on its side's drawn main axle (outboard of the wheel)  (the worst foot at 0.580 of a limit (out -0.000, up 0.055, fore -0.058 m), 2 axles drawn)
+  ok   WS-129: a build saved with the old 'strut foot' row draws the same  (4 drawn, the worst foot at 0.580 of a limit)
+  ok   WS-129: without the pick, nothing moves (a mid wing's fuselage struts stay under GEN_RULES.strutMinOffset - WS-128, parked)  (0 drawn, frame cantilever box)
+GATE GARAGEBUGS: PASS
+=== HISTORY ===
+ok   the core is published (window.EDIT_HISTORY_CORE.makeHistory)
+  ok   THE CAP: 60 edits keep 50 steps  (steps 50)
+  ok   THE CAP: undoing all 50 is the state after edit 10 (the oldest folded into the base)  ({"k0":1,"k9":10,"k10":0,"k59":0})
+  ok   THE CAP: one build per undo  (50 builds for 50 undos)
+  ok   A GROUP: five rows moved by one press are ONE step, named by the press  (1 steps, "Preset Cub (5 rows)")
+  ok   A GROUP: one undo puts all five back  ({"a":1,"b":2,"c":3,"d":4,"e":5,"f":6})
+  ok   A GROUP: ...in ONE build  (1 builds)
+  ok   THE MERGE: the same row three times inside MERGE_MS is one step (0 -> 3)  (1 steps, "row x 0 → 3")
+  ok   THE MERGE: ...and again later is a second step  (2 steps)
+  ok   THE MERGE: another row between them is never merged  (4 steps)
+  ok   REMOVE-MIDDLE: only its row goes back, the later step is kept  ({"k1":1,"k2":0,"k3":3}, 2 steps)
+  ok   REMOVE-MIDDLE: ONE build  (1 builds)
+  ok   REMOVE-MIDDLE: the later step still undoes  ({"k1":1,"k2":0,"k3":0})
+  ok   A CONFLICT: asked (naming the row), refused = nothing moves, no build  (asked "Remove \"row k 1 → 2\"? A later step changed row k again: that row keeps the later value, the rest go back to before this step.", P.k 3)
+  ok   A CONFLICT: accepted = the step goes, the row keeps the later value  (P.k 3, 1 steps)
+  ok   THE JUMP: to the loaded design from 3 steps in ONE build  ({"a":0,"b":0,"c":0}, 1 builds)
+  ok   REDO: forward one step, the rest still to redo  ({"a":1,"b":0,"c":0})
+  ok   A NEW EDIT drops the redo  (2 steps, redo false)
+  ok   VIEW KEYS: the explode is never a step  (0 steps)
+  ok   NO TIMER: the history arms nothing (no interval, no frame callback; one timeout per press only in the page)  (0 timers)
+  ok   THE WIRING: build.js loads edit_history.js right after editor.js
+  ok   THE WIRING: the top bar's undo / redo (QUICK), the long press on undo opens the sheet
+  ok   THE WIRING: the bar repaints when the steps change (EDITOR_QUICK_SYNC)
+  ok   THE WIRING: garage.js - a load starts a fresh history, its commit is the catch-all
+  ok   THE WIRING: Ctrl+Z is never taken from a text field
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+=== COWL ===
+ok   the original tool is available to compare against  /tmp/claude-0/s/667929134728/scratchpad/e04/flyDiy/tools/_cowl_orig.html
+  ok   no sample came back undefined on either side
+  ok   the ported surface is the original surface  504 points, max deviation 0.00e+0
+  ok   the preset table came across whole  11 presets
+  ok   every parameter of the original survived the port  104 original, 218 now
+  ok   the cowl has length  zEnd 0.490
+  ok   every sampled point is finite
+  ok   every section closes on itself  worst gap 2.88e-7
+  ok   the apertures resolve  3 apertures
+
+THE COWL, FITTED TO REAL ENGINES (metres)
+engine                 eng w   eng h  eng len   cowl w   cowl h  cowl len
+-------------------------------------------------------------------------
+Continental A-65       0.750   0.242    0.471    0.810    0.344     0.526
+  ok     Continental A-65: the engine fits INSIDE the drawn section  cowl 0.810 x 0.344 vs engine 0.750 x 0.242
+  ok     Continental A-65: and the cowl is not absurdly oversized  0.810 vs 0.750
+  ok     Continental A-65: the cowl clears the engine in length  0.526 >= 0.471
+  ok     Continental A-65: fitting twice changes nothing
+Lycoming IO-360        0.959   0.305    0.553    1.019    0.420     0.608
+  ok     Lycoming IO-360: the engine fits INSIDE the drawn section  cowl 1.019 x 0.420 vs engine 0.959 x 0.305
+  ok     Lycoming IO-360: and the cowl is not absurdly oversized  1.019 vs 0.959
+  ok     Lycoming IO-360: the cowl clears the engine in length  0.608 >= 0.553
+  ok     Lycoming IO-360: fitting twice changes nothing
+Inline six             0.195   0.534    0.995    0.255    0.880     1.050
+  ok     Inline six: the engine fits INSIDE the drawn section  cowl 0.255 x 0.880 vs engine 0.195 x 0.534
+  ok     Inline six: and the cowl is not absurdly oversized  0.255 vs 0.195
+  ok     Inline six: the cowl clears the engine in length  1.050 >= 0.995
+  ok     Inline six: fitting twice changes nothing
+Radial nine            1.111   1.094    0.397    1.171    1.201     0.452
+  ok     Radial nine: the engine fits INSIDE the drawn section  cowl 1.171 x 1.201 vs engine 1.111 x 1.094
+  ok     Radial nine: and the cowl is not absurdly oversized  1.171 vs 1.111
+  ok     Radial nine: the cowl clears the engine in length  0.452 >= 0.397
+  ok     Radial nine: fitting twice changes nothing
+V8 90 inverted         0.831   0.547    0.839    0.891    0.873     0.894
+  ok     V8 90 inverted: the engine fits INSIDE the drawn section  cowl 0.891 x 0.873 vs engine 0.831 x 0.547
+  ok     V8 90 inverted: and the cowl is not absurdly oversized  0.891 vs 0.831
+  ok     V8 90 inverted: the cowl clears the engine in length  0.894 >= 0.839
+  ok     V8 90 inverted: fitting twice changes nothing
+
+  ok   a flat four gives a WIDE shallow cowl  0.810 x 0.344
+  ok   an inline gives a NARROW deep cowl  0.255 x 0.880
+  ok   a radial gives a ROUND cowl  1.171 x 1.201
+  ok   a radial cowl is shorter than an inline six's  0.452 vs 1.050
+  ok   a loose cowl on a small engine is left alone
+  ok     ...and reports that it already fits
+  ok   the oil door is built at all  120 tris, 73 pts
+  ok   no zero-area face on the door  0 degenerate of 120
+  ok   the roundness row is not inert  box fill 0.944 > 0.868 > 0.656
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and every door is finite
+  ok     ...and none of them is degenerate
+  ok   outline at roundness 0 is a diamond  0.500 vs 0.500
+  ok   outline at roundness 0.5 is a true ellipse  0.785 vs 0.785
+  ok   outline at roundness 1 is a rectangle to within 2%  0.986 vs 1.000
+  ok   the firewall lip is built at all  1560 tris in 2 mesh(es)
+  ok   the band is painted skin and dark interior, not one material  skin + inner
+  ok   nothing is aft of the firewall plane  z min 0.00e+0
+  ok   ...and the fold reaches it exactly  z min 0.00e+0
+  ok   the lip spans the lap, the fold and the return  z max 0.0290 vs 0.0290
+  ok   ...and you can see a couple of centimetres in past the fold  29 mm
+  ok   the lip starts where the skin now stops  first ring at z 0.0130, offset 0.00000
+  ok   ...with no offset anywhere round it
+  ok   the return is a fold thickness inboard of the lap  0.0080 m of wall
+  ok   ...and it faces INBOARD (the DoubleSide trap)
+  ok   the lap faces OUTBOARD and forward
+  ok   every profile normal is a unit vector
+  ok   no triangle with area is wound against its own shading normals  0 of 1560
+  ok     ...and the slivers are a handful, not a pattern  0 of 1560
+  ok     ...fwLipR moves the lip
+  ok     ...fwLipRise moves the lip
+  ok     ...fwLipIn moves the lip
+  ok   with no lap nothing stands proud of the barrel  max offset 0.0e+0
+  ok   ...and the fold starts on the skin, one radius forward  4.0 mm of barrel given to the fold
+  ok   a lip too big for a short cowl is scaled, not clamped flat  fold 2.8 mm, lap 3.2 mm in 13 mm of barrel
+  ok     ...and it still reaches the firewall plane exactly
+  ok   off means no lip, and the skin starts at the firewall again
+  ok   every skin mesh of every preset is wound outward — the BackSide interior twin has no holes  57 skin meshes over 11 presets
+  ok   the cowl layer publishes its engine rule
+  ok   the cowl layer publishes the nose face
+  ok   a nose face is found on the fixture
+  ok     ...at the cap plane, not the dome  z 1.0000
+  ok     ...sized by the cap
+  ok   THE SEAT IS THE DOME, LESS THE TUCK  4.50 mm forward
+  ok     ...and it clears the fold it exists for  4.5 mm vs a 4.0 mm fold
+  ok   a flat nose gets no seat
+  ok   a boxer keeps the bench default (the user's own ruling, restated 2026-09-04)
+  ok   ...and so do inline and electric
+  ok   a radial gets a cowl
+  ok   it is SEALED, not fitted — a fitted cowl takes the fuselage section and would square the round cowl being asked for
+  ok   its section is round at both ends
+  ok   one annular inlet on the axis, not the boxer's pair
+  ok   a rolled lip, and no chin scoop
+  ok   it does not touch the firewall size — that is fitNose's
+  ok   it leaves the CUT-OUT alone: an engine implies a size, not a style
+  ok   THE BARREL CLEARS THE ENGINE  1.029 m across vs 1.017 needed
+  ok   ...with a real clearance over the heads, not a hug  0.509 vs 0.480
+  ok   no note when it fits
+  ok   a turboprop gets a cowl
+  ok   turboprop: sealed and round, like the radial
+  ok   turboprop: a CLOSED nose — one small annulus, well under a radial's ring  0.219 of the barrel vs the radial's 0.579
+  ok   turboprop: the chin scoop is ON and AT THE FIREWALL (a PT6 breathes at the back)
+  ok   turboprop: no lobes, and the cut-out left alone
+  ok   turboprop: THE BARREL CLEARS THE PLENUM AND THE GEARBOX  0.521 m across vs 0.509 needed
+  ok   turboprop: the nacelle runs the engine's own length  1.604 m for a 1.458 m engine
+  ok   turboprop: no note when it fits
+  ok   a bigger radial takes a wider barrel off the same firewall  taper 0.83 -> 1.15
+  ok   ...and a longer one  0.401 -> 0.522
+  ok   the approved radial preset is still in the table
+  ok   proportion holds: inlet / barrel  0.579 vs the preset's 0.577
+  ok   proportion holds: lid radius / barrel  0.229 vs the preset's 0.231
+  ok   proportion holds: lid length / cowl length  0.299 vs the preset's 0.306
+  ok   a firewall too small for the engine is REPORTED, not drawn silently  radial cowl: the firewall is too small — 0.64 m across where this engine needs 1.75 m
+  ok   ...and the taper still stops at the row's own limit  1.15
+GATE COWL: PASS
+=== JOIN ===
+ok     span passes verbatim
+  ok     chord tip -> taper
+  ok     camber 4 / thick 12 -> NACA 4412
+  ok     position + centre map by name
+  ok     tip maps by name
+  ok     tip seat passes; sweep never written (G140)
+  ok     crank fields null while the crank is off
+  ok     crank chord + seat pass when the crank is on
+  ok     bracing maps
+  ok     G185: the default cabane (N, stated) and a null cabane height off a high wing
+  ok     G185: parasol position + cabane height
+  ok     G185: cabane style rides with the parasol
+  ok     G185: ailerons off -> span 0
+  ok     G185: one plane and the truss rows at their defaults (stated) with w2On off
+  ok     G185: the second plane carries its own rows
+  ok     G185: the truss keys map (I strut at 0.55, flying wires only)
+  ok     fairing switch -> gear.fairing (G121.1)
+  ok     third-wheel switch -> gear.twFairing (G121.2)
+  ok     leg-fairing switches -> gear.legFair / twLegFair (G133)
+  ok     droplet sliders -> gear.fairTail / twFairTail (G133)
+  ok     fairing build row -> gear.fairMat (G133)
+  ok     drawn shock -> gear.suspension (G132)
+  ok     drawn blade -> prop D / blades / material (G132)
+  ok     pitch stays the design tile's alone — the join claims no twist
+  ok     prop material map total over the 8 finishes, every entry a real row
+  ok     every drawn shock kind is a real GEN_SUSPENSION row
+  ok     control surfaces pass
+  ok     preset -> registry key
+  ok     registry row exists
+  ok     registry row for "continental A-65"
+  ok     registry row for "continental O-200"
+  ok     registry row for "lycoming IO-360"
+  ok     registry row for "jabiru 2200"
+  ok     registry row for "VW 2180"
+  ok     registry row for "flat twin"
+  ok     registry row for "flat six"
+  ok     registry row for "rotax 912 (flat)"
+  ok     registry row for "rotax 277"
+  ok     registry row for "rotax 582"
+  ok     registry row for "rotax 185"
+  ok     registry row for "Pioneer chainsaw 5.5 hp"
+  ok     registry row for "Hirth F-33"
+  ok     registry row for "Polini Thor 202"
+  ok     registry row for "Polini Thor 250"
+  ok     registry row for "Polini Thor 303"
+  ok     registry row for "Simonini Mini 3"
+  ok     registry row for "Joby JM1"
+  ok     registry row for "Verner Scarlett 7U"
+  ok     registry row for "Rotec R3600"
+  ok     registry row for "Clerget 9B"
+  ok     registry row for "P&W R-985"
+  ok     registry row for "P&W R-1830"
+  ok     registry row for "Walter Mikron III"
+  ok     registry row for "DH Gipsy Major"
+  ok     registry row for "Hirth HM 508D"
+  ok     registry row for "Argus As 10C"
+  ok     registry row for "Rolls-Royce Merlin 66"
+  ok     registry row for "lycoming O-320"
+  ok     registry row for "lycoming O-540"
+  ok     registry row for "continental IO-550"
+  ok     registry row for "lycoming IO-720"
+  ok     registry row for "rotax 915 iS"
+  ok     registry row for "rotax 916 iS"
+  ok     registry row for "rotax 912 iS"
+  ok     registry row for "Ranger L-440"
+  ok     registry row for "Continental W-670"
+  ok     registry row for "Jacobs R-755"
+  ok     registry row for "Vedeneyev M-14P"
+  ok     registry row for "P&W R-1340"
+  ok     registry row for "rotax 503"
+  ok     registry row for "EMRAX 268"
+  ok     registry row for "P&W PT6A-42"
+  ok     registry row for "P&W PT6A-60A"
+  ok     registry row for "RC 2212 outrunner"
+  ok     registry row for "RC 6374 outrunner"
+  ok     registry row for "e-PPG 12 kW"
+  ok     registry row for "FES sustainer"
+  ok     registry row for "EMRAX 228"
+  ok     registry row for "pipistrel E-811"
+  ok     registry row for "SP260D-class"
+  ok     registry row for "P&W PT6A-114A"
+  ok     registry row for "P&W PT6A-34"
+  ok     registry row for "P&W PT6A-27"
+  ok     gear measurements pass (wheelR, not contactR)
+  ok     measured third wheel passes (G51)
+  ok     cabin envelope passes
+  ok     tail arm passes
+  ok     tail-end section passes (G49)
+  ok     cowl deck passes (G49)
+  ok     pillar proportions pass (G52)
+  ok     wing station passes (G52)
+  ok     mains station passes (G52)
+  ok     ride height passes (G53)
+  ok     shape family passes (G54)
+  ok     boom profile passes (G54.1)
+  ok     tail surfaces pass (G54.3)
+  ok     P1: the areas, the mean chords, the dorsal and the control chords pass
+  ok     P4: the measured tapers pass
+  ok     seating + pilots pass (sectioned)
+  ok     capacity + occupancy pass (G180: seats 4, occupied 1,1,0,0, pax 0)
+  ok     spec.cage rides along
+  ok     resolveSpec + genFrame -> finite CG, mass 564 kg
+  ok     engine survives normalisation
+  ok     RESOLVED cab halfW = measured 0.52, not auto
+  ok     RESOLVED cab h = measured 1.21, not auto
+  ok     RESOLVED tail arm = measured 5.1, not auto
+  ok     RESOLVED tail-end section = measured (tailY 0)
+  ok     RESOLVED cowl deck = measured 0.66, not auto
+  ok     RESOLVED pillar proportions = measured, len not auto
+  ok     RESOLVED fairing = spat, through the clamp
+  ok     RESOLVED third-wheel fairing = full, through the clamp
+  ok     RESOLVED fairing state 0 -> none
+  ok     RESOLVED fairing state 2 -> full
+  ok     RESOLVED fairing instruments = drawn, through the clamp
+  ok     RESOLVED out-of-range droplet clamps to 1.60, unknown layup -> glass
+  ok     RESOLVED suspension = drawn oleo, through the clamp
+  ok     RESOLVED suspension state 0 -> spring
+  ok     RESOLVED suspension state 1 -> bungee
+  ok     RESOLVED suspension from leg kind 0 -> spring
+  ok     RESOLVED suspension from leg kind 2 -> oleo
+  ok     RESOLVED prop = drawn 3-blade carbon 2.10 m
+  ok     RESOLVED prop name derived from the drawn blade: 3-blade carbon 2.10 m
+  ok     RESOLVED post gap = measured 0.42
+  ok     RESOLVED wing LE station = measured 0.55, not auto
+  ok     RESOLVED mains station = measured 0.82
+  ok     RESOLVED seating side2, crew 2
+  ok     RESOLVED capacity 4 off cabin.seats (not the table's 2), two aboard off the list (G180)
+  ok     RESOLVED gear track + wheelR = measured
+  ok     RESOLVED ride height = measured -0.31, not auto (G53)
+  ok     RESOLVED shape family = measured boom
+  ok     RESOLVED boom profile = measured rows, clamped envelope
+  ok     RESOLVED tail surfaces = measured, stations not auto
+  ok     P1 RESOLVED: Sh 2.1 / Sv 0.99 stand (not auto), mean chords, dorsal 0.12, control chords 0.38 / 0.31
+  ok     P1 FRAME: the stab strips sum to Sh 2.1 and the fin strip is Sv 0.99 (2.1000 / 0.9900)
+  ok     P1 FRAME: the measured (smaller) control chords reach the tau (0.489 < 0.500, 0.483 < 0.550)
+  ok     P4 FRAME: the tail has spar nodes (HF 6, HR 6, VF 3, VR 3) and one tip a side
+  ok     P4 FRAME: the tip nodes and the apex are made before their spars (the first-tagged rule)
+  ok     P4 FRAME: 156 tail-class members, none of the tail on the fuselage class
+  ok     P4 FRAME: every stab and fin strip names its four spar nodes
+  ok     P4 FRAME: the trusses stand on the measured tapers (0.6 / 0.7)
+  ok     P4 FRAME: the front spar carries through (HF0L–HF0R)
+  ok     P4: the strips keep their kind
+  ok     FRAME mid-boom floor follows the measured profile (0.280 vs 0.280)
+  ok     RESOLVED tailwheel station/height/radius = measured
+  ok     RESOLVED contactR derives from the measured wheelR
+  ok     measurement-less export still builds
+  ok     a P without skinOn writes no covering
+  ok     skinOn 1 -> fuselage.covering skin (stated)
+  ok     glazeOn 1 / 0 -> cabin.glazing glass / none (both stated)
+  ok     wgCons 0 / 1 -> wings[0].material null / carbon (both stated)
+  ok     finCons / stCons 0 -> the tail materials null (stated)
+  ok     skinOn 0 -> fuselage.covering open
+  ok     RESOLVED covering = open
+  ok     an open frame is lighter than the covered one (563.7 -> 550.8 kg)
+  ok     an open frame is draggier (fusCdA 0.510 -> 0.958 m2)
+  ok     a nonsense covering clamps to skin
+  ok     a P without the tile writes no material; with it, the tile's (undefined)
+  ok     intCons 0 -> fuselage.material carbon
+  ok     RESOLVED material = carbon
+  ok     intCons 1 -> fuselage.material tubeFabric
+  ok     RESOLVED material = tubeFabric
+  ok     intCons 2 -> fuselage.material wood
+  ok     RESOLVED material = wood
+  ok     intCons 3 -> fuselage.material alloy
+  ok     RESOLVED material = alloy
+  ok     intCons 4 -> fuselage.material aluTube
+  ok     RESOLVED material = aluTube
+  ok     intCons 5 -> fuselage.material glass
+  ok     RESOLVED material = glass
+  ok     intCons 6 -> fuselage.material softShell
+  ok     RESOLVED material = softShell
+  ok     an alloy fuselage is heavier than the tube one (45.7 -> 80.7 kg)
+  ok     an out-of-range tile clamps to the last row (aluTube since G466; glass since G2047; the soft shell since the weight study's L4)
+  ok     default mount: nose, no station written
+  ok     engMount 1 -> pusher at the drawn station
+  ok     RESOLVED engAt = the drawn pusher station
+  ok     pusher frame: two mount nodes at x 3.1 (13.0/13.0 kg of blades), the engine (65.5 kg) on its CG node 0.23 m ahead of the flange
+  ok     a pusher is one engine
+  ok     engMount 3 -> a wing pair, |z| 2.1
+  ok     wing pair: nEngines 2, mirrored nacelle nodes at |z| 2.1
+  ok     engRotate 1 -> port +1, starboard -1 (tops inward)
+  ok     RESOLVED: the pair keeps its hands and stays mirrored in everything else
+  ok     engAt carries side (-1 port, +1 starboard) and sense
+  ok     engRotate 2 -> tops outward
+  ok     refs.engineOf: node 0 (port, z < 0) is engine 0, node 1 is engine 1
+  ok     params.engines carries side and sense to the viewer
+  ok     levers null: two equal engines, thrust their sum (3132 N)
+  ok     starboard lever at 50 %: half the port thrust (1566 / 783 N)
+  ok     a cut engine makes no thrust (its idling propeller's drag, -3.1e-3 N), the other still does
+  ok     port thrust alone is a real yaw moment (3289 N m)
+  ok     the nose swings on one engine (51.3 deg in 3 s)
+  ok     levers null again: even again
+  ok     engMount 2 -> over the wing, pylon 0.4, station derived
+  ok     RESOLVED over-the-wing engine sits a pylon above the deck (1.71 m)
+  ok     over-the-wing frame: mount nodes above the cabin
+  ok     boomX -> tail.type twinBoom
+  ok     RESOLVED Sv = two measured fins (1.440)
+  ok     P1: a measured twin Sv (the join doubled the drawn fin) stands over the twin rule
+  ok     a twin-boom spec builds
+  ok     the frame has two booms: the stab nodes at ±boomX, a fin node a boom
+  ok     default glazing writes nothing
+  ok     glazeOn 0 -> cabin.glazing none
+  ok     an open cockpit is lighter (563.7 -> 557.1 kg)
+  ok     a nonsense glazing clamps to glass
+  ok     a flat stab writes no tail.type
+  ok     cant 35 -> tail.type v, vAngle 35
+  ok     RESOLVED type v, vG = 35 deg
+  ok     RESOLVED V-tail keeps the measured projection 2.4 (2.400)
+  ok     RESOLVED V panel area = (span / cos) x chord
+  ok     P1: a measured V Svt 2.2 stands and its mean chord is Svt over the uncanted span
+  ok     V-tail frame builds, and has no FIN node
+  ok     a 10 deg dihedral stab is not a V
+  ok     engineFacts land as engines[0].custom
+  ok     the preset key survives as the fallback row
+  ok     RESOLVED pplant flies the custom facts under the honest name
+  ok     an unpriced custom row takes the market curve
+  ok     a custom-engined spec builds to a finite CG
+  ok     no facts -> no custom row (the registry preset flies)
+  ok     G199.3: unmeasured post rows are not written (the save's own stand)
+  ok     G199.3: unmeasured tail surface rows are not written
+  ok     G199.5: the cage's boom construction reaches the spec (rod / loft / twin)
+  ok     G199.5: ...and survives resolveSpec
+  ok     G199.5: the rod boom builds the same lattice (nodes and members)
+  ok     G199.5: every boom member carries ONE rodBoomK (1.000, the rule says computed) on k and its root on c, nothing else moved (77 boom, 294 other)
+  ok     G199.5: the stiffening weighs nothing
+  ok     G199.5: a cage without a boomStyle row declares a loft
+  ok     G199.5: turned to 4, every boom member is 4x (the switch works)
+  ok     G209: the PORT aileron (the cage's "ailR", at +z) goes DOWN for da > 0 (roll right)
+  ok     G209: the starboard aileron goes UP for da > 0
+  ok     G209: both flaps go DOWN for flap > 0
+  ok     G209: the elevator goes UP for de > 0 (nose up), no second drive on a flat stab
+  ok     G209: the rudder swings to PORT (+z) for dr > 0 (nose left)
+  ok     G209: a raked post hinges along its rake; the twin-boom's second rudder reads as a rudder
+  ok     G209: a cranked panel's aileron hinges along its own root, within 1 deg, either side
+  ok     G209: ...and still antisymmetric: port down, starboard up for da > 0
+  ok     G209: past 20 deg of cant both panels answer the rudder too, hinged along the canted root
+  ok     G209: V-tail de > 0: both panels UP
+  ok     G209: V-tail dr > 0 (nose left): port panel DOWN, starboard UP, both trailing edges to port
+  ok     G209: 10 deg of stab dihedral is not a V-tail
+  ok     P1: the vertex heuristic puts a horn-balanced rudder's pivot in the HORN (x -0.125)
+  ok     P1: the declared plane puts it on the post (x 0.000), axis up the post, drive and sign unchanged
+  ok     P1: a declared plane that catches no vertex falls back to the heuristic, and says so
+  ok     P1: the real horn-cut rudder (448 verts) pivots ON the declared plane (0.0025 m off), axis along the pitched post
+  ok     P1: ...where the vertex heuristic had put it 0.321 m forward, in the horn
+  ok     G209: the measured cant makes the spec a V-tail
+  ok     G209: V-tail dr > 0 yaws nose LEFT (1483)
+  ok     G209: V-tail de > 0 pitches nose UP (2147)
+  ok     G300: a partOf tag names the part, whatever the mesh is called
+  ok     G300: ...and on a single boom it still names it (the join finds no such part and keeps it static)
+  ok     G300: a boom fitting names its boom
+  ok     G300: the tail light names the rudder
+  ok     G267.2: the fin skin is a part on twin booms only
+  ok     G300: the root fillet belongs to the fin on twin booms
+  ok     the surfaces, links and the castor match by name as before
+  ok     the wheels and the prop match by name as before
+  ok     the struts and the engine units carry their members
+  ok     an unknown name, an unnamed group and a stab skin on a single boom keep walking (static)
+  ok     G1283: the wing envelope has its one home (GEN_WING_ENVELOPE.xLE)
+  ok     G1283: the station-cut row speaks exactly where the resolver cuts xLE (15/15 probes)
+  ok     G1283: a wing drawn 2.65 m ahead of the firewall flies at the envelope's -2.5 m and says so
+  ok     G1283: a station inside the envelope flies as measured, in silence
+  ok     G1283: no core loaded, no claim
+  ok     TAIL-ENV: the join says a tail value is cut exactly where the resolver cuts it AND the built aeroplane uses it (272/272 probes, 8 keys)
+  ok     TAIL-MSG: on a conventional tail the stab chord changes nothing built, its span does (the control: the proof can see a change)
+  ok     TAIL-MSG: a V without its panel area flies its stored chord, and a cut one is still said
+  ok     TAIL-MSG: a V with its panel area does not use the stored chord, and nothing is said
+  ok     TAIL-MSG: twin booms stand the fin by its stored chord, and a cut one is still said
+  ok     TAIL-ENV: a 0.235 fin stated as drawn (the Super Petrel) is measured, no line
+  ok     TAIL-ENV: the same fin on a tail not stated as drawn is still refused
+  ok     TAIL-ENV: no core loaded, no claim
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+GATE JOIN: PASS
+=== ENGID ===
+ok     CAGE_ENG_FACTS exported
+  ok     the LATENT rows are in no default dict
+  ok     every panel row key has a default in engDefaults()
+  ok     a preset applied after a turbo preset carries no turbo (the audit leaves it alone)
+  ok     untouched 912 preset -> null (certified row flies)
+  ok     the custom engine keeps its saved slot (41): the catalogue before it, the presets added since after it
+  ok     the saved indices hold: 17 the O-320, 18 the O-540, 40 the PT6A-60A, 41 custom, 42 the Clerget, 43 the Merlin
+  ok     a bored-out dial under a CATALOGUE 912 does not fly: the row does
+  ok     the same dials under the custom engine ship facts
+  ok     and are named for what they are (custom Flat (boxer) 4-cyl 4952.6 L)
+  ok     912-derived family/cooling ride (four/liquid)
+  ok     a deviating catalogue build is flipped to the custom engine on load
+  ok     an untouched catalogue build is left alone
+  ok     a dress dial does not flip it
+  ok     more barrel fins is still a 912 -> null
+  ok     layout -> radial leads the list to the first radial (Verner Scarlett 7U)
+  ok     and that catalogue radial flies its own row
+  ok     layout -> V leads to the first V
+  ok     the custom engine follows no list
+  ok     and a custom radial is named for what it is (custom Radial 9-cyl 6.3 L)
+  ok     untouched flat twin -> its own facts (custom Flat (boxer) 2-cyl 1.4 L), not the A-65's
+  ok     untouched EMRAX -> null
+  ok     custom, rpm change -> custom Axial pancake electric 56 kW
+  ok     aspiration rides electric
+  ok     pack volts alone leaves the custom motor's power where it was
+  ok     engine layer off -> null
+  ok     the display order is a permutation of every option, the custom engine included
+  ok     the options read by non-decreasing power
+  ok     and the custom engine is the last option
+  ok     a Rotax 277 reads before a Twin Wasp
+  ok     every non-fantasy preset maps to a registry row
+  ok     CAGE_ENG_PRESET_LABELS exported
+  ok     rotax 582 option quotes its registry row: "rotax 582 · 43 kg · 48 kW"
+  ok     flat twin option quotes its own resolve, marked ≈: "flat twin · ≈41 kg · ≈26 kW"
+  ok     one label per option, the saved order, the custom engine at its slot
+  ok     untouched PT6A-34 -> null (certified row flies)
+  ok     the preset set the powertrain row to turbine
+  ok     custom, margin change -> custom PT6 reverse-flow turboprop 520 kW
+  ok     aspiration/family ride turbine, cooling air
+  ok     and the margin (1.43) and length (1.49 m) ride with it
+  ok     a fatter custom core makes more power (695 kW)
+  ok     powertrain flipped to piston leads the list to the first piston (continental A-65), a catalogue row
+  ok     the stacks are dress: a bare PT6A-114A is still a PT6A-114A -> null
+  ok     GEN_ENG_CG matches the bench for 52 rows
+  ok     a longer core moves the facts' CG aft (0.705 m behind the flange)
+  ok     the layer publishes its installation set and its panel items
+  ok     every installation key is a panel row
+  ok     a catalogue engine shows installation rows and nothing else
+  ok     a catalogue 912 keeps 'exStyle'
+  ok     a catalogue 912 keeps 'exDrop'
+  ok     a catalogue 912 keeps 'exOut'
+  ok     a catalogue 912 keeps 'exAim'
+  ok     a catalogue 912 keeps 'exOutX'
+  ok     a catalogue 912 keeps 'exOutY'
+  ok     a catalogue 912 keeps 'exOutZ'
+  ok     a catalogue 912 keeps 'radX'
+  ok     a catalogue 912 keeps 'radY'
+  ok     a catalogue 912 keeps 'radZ'
+  ok     a catalogue 912 keeps 'radW'
+  ok     a catalogue 912 keeps 'radH'
+  ok     a catalogue 912 keeps 'radD'
+  ok     a catalogue 912 keeps 'airbox'
+  ok     a catalogue 912 keeps 'airStyle'
+  ok     a catalogue 912 keeps 'genOn'
+  ok     a catalogue 912 keeps 'mags'
+  ok     a catalogue 912 keeps 'leads'
+  ok     a catalogue 912 keeps 'leadR'
+  ok     a catalogue 912 keeps 'starter'
+  ok     a catalogue 912 keeps 'oilFilter'
+  ok     a catalogue 912 keeps 'battOn'
+  ok     a catalogue 912 keeps 'ecuOn'
+  ok     a catalogue 912 keeps 'mount'
+  ok     a catalogue 912 keeps 'mountGap'
+  ok     a catalogue 912 keeps 'fuelX'
+  ok     a catalogue 912 keeps 'thrY'
+  ok     and hides 'bore' — that would be another engine
+  ok     and hides 'stroke' — that would be another engine
+  ok     and hides 'cyl' — that would be another engine
+  ok     and hides 'rpm' — that would be another engine
+  ok     and hides 'finN' — that would be another engine
+  ok     and hides 'finR' — that would be another engine
+  ok     and hides 'rodPos' — that would be another engine
+  ok     and hides 'twoStroke' — that would be another engine
+  ok     and hides 'liquid' — that would be another engine
+  ok     and hides 'geared' — that would be another engine
+  ok     and hides 'blower' — that would be another engine
+  ok     and hides 'boost' — that would be another engine
+  ok     and hides 'critAlt' — that would be another engine
+  ok     and hides 'injected' — that would be another engine
+  ok     and hides 'stagger' — that would be another engine
+  ok     and hides 'bmepK' — that would be another engine
+  ok     and hides 'massK' — that would be another engine
+  ok     the custom engine shows 'bore'
+  ok     the custom engine shows 'stroke'
+  ok     the custom engine shows 'cyl'
+  ok     the custom engine shows 'finN'
+  ok     the custom engine shows 'blower'
+  ok     the custom engine shows 'exStyle'
+  ok     the custom engine shows 'radY'
+  ok     a catalogue inline can be clocked (cylinders point)
+  ok     and so can a catalogue V
+  ok     a boxer cannot: the row is not offered
+  ok     nor a radial
+  ok     a turboprop keeps its stacks (the exhaust is the airframe's)
+  ok     an electric keeps its cables, not its can
+  ok     rotax 912 (flat): no installation row moves the facts or the name
+  ok     P&W R-985: no installation row moves the facts or the name
+  ok     DH Gipsy Major: no installation row moves the facts or the name
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== SAVE ===
+ok     every edited row really differs from the default aeroplane
+  ok     every edited row is a real parameter
+  ok     enough rows to be a real integrity test (20)
+  ok     the whole panel is under test (1179 rows of 1675)
+  ok     the save wrote a slot
+  ok     the SAVED FILE carries every edited row
+  ok     the WIP AUTOSAVE carries every edited row
+  ok     the EXPORTED FILE carries every edited row
+  ok     edit -> save -> load returns every edited row to the editor
+  ok     GARAGE_SPEC.json() reports the aeroplane on the stand, not the last one
+  ok     the SAVED FILE describes all 1179 moved rows
+  ok     save -> load returns all 1179 rows to the editor
+  ok     a row put BACK to its default is back in the SAVED FILE too
+  ok     save -> load of the aeroplane put home returns the DEFAULT for every row
+  ok     the file of an aeroplane put home IS the default aeroplane
+  ok     a side-by-side aeroplane with a central cowl opening saves as one (file says seatLayout 1, cw_apMode 1)
+  ok     the file describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the file just saved describes ONE aeroplane — its derived half agrees with its own cage
+  ok     the autosave describes ONE aeroplane — its derived half agrees with its own cage
+  ok     save -> load -> save is a FIXED POINT over the whole spec
+  ok     the PLAQUE survives the round trip
+  ok     the LOGBOOK survives the round trip
+  ok     the registration, role and class survive the round trip
+  ok     the PAINT survives the round trip
+  ok     the per-section FINISH survives the round trip
+  ok     the fuel, cargo and systems survive the round trip
+  ok     the VESSELS survive the round trip (bay, capacity, station)
+  ok     the vessel SHAPE and the tank’s finish, hue and tint survive it too
+  ok     it asks the editor before writing the build down: const saveAs = name =>
+  ok     it asks the editor before writing the build down: function exportFile()
+  ok     it asks the editor before writing the build down: json: ()
+  ok     PREM-S2: a save tells the fleet ledger the slots, the slot written, and no repaint (a new slot)
+  ok     PREM-S2: the build envelope carries nothing of the fleet ledger
+  ok     PREM-S2: saved again unchanged - no repaint
+  ok     PREM-S2: saved with a new finish - a repaint (the wear resets)
+  ok     PREM-S2: save as - both slots handed over
+  ok     REF: a build with no reference writes no `ref` key (today's bytes)
+  ok     REF: the shelf has a `ref` door
+  ok     REF: a reference written is in the working build at once
+  ok     REF: the saved slot carries the reference, value for value
+  ok     REF: the exported file carries it
+  ok     REF: loading a build without one clears it (never the previous plane's)
+  ok     REF: loading the build brings its reference back
+  ok     REF: a reload restores the working build's reference
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1179 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1695 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+(exit code 1)
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 291 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== ENGDRAWN ===
+wing centre solid (0): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS solid: the over-the-wing engine is drawn
+PASS solid: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre glass (2): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS glass: the over-the-wing engine is drawn
+PASS glass: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre cutout (3): engines 1, mount wingTop, x 1.747 y 2.519; engine errors: none
+PASS cutout: the over-the-wing engine is drawn
+PASS cutout: it flies where it is drawn (the join measured x 1.747, y 2.519)
+   wing centre removed (7): engines 1, mount wingTop, x 1.784 y 2.567; engine errors: none
+PASS removed: the over-the-wing engine is drawn
+PASS removed: it flies where it is drawn (the join measured x 1.784, y 2.567)
+
+GATE ENGDRAWN: PASS
+
+──────── summary ────────
+EDBUGS    PASS     2.1 s
+GARAGEBUGS PASS    52.1 s
+HISTORY   PASS     0.1 s
+COWL      PASS     0.3 s
+JOIN      PASS     9.3 s
+ENGID     PASS     0.1 s
+SAVE      PASS     1.0 s
+PARTS     FAIL     6.3 s
+DESIGN    PASS    11.9 s
+ENGDRAWN  PASS    36.3 s
+total            119.5 s
+
+BATTERY: FAIL — never deliver red.
+
+################ s4_master ################
+start 2026-12-16T02:31:10Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=PARTS
+end 2026-12-16T02:31:16Z rc=1
+
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 51 parts, 1695 rows, 87 sections over 17 shapes
+  body by zone: tail 704, boom 520, pax 456, cabin 784, nose 544, aftCabin 32, aftDeck 24
+  joint by zone: pax 28593, cabin 54811, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 224, boom 112, pax 160, cabin 272, nose 136, taper 8, aftCabin 16, aftDeck 8
+  ceilingLoop by zone: tail 224, boom 112, pax 16, taper 8
+  floorLoop by zone: tail 240, boom 136, pax 160, cabin 272, nose 272, taper 8, aftCabin 16, aftDeck 8
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+(exit code 1)
+
+──────── summary ────────
+PARTS     FAIL     6.1 s
+total              6.1 s
+
+BATTERY: FAIL — never deliver red.
 

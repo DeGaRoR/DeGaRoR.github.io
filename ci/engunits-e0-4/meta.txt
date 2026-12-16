@@ -1,7 +1,7 @@
 job: engunits-e0-4
 sha: 75081a8a143fd2e6681093265d9276fb34d6b835 (checked with git rev-parse: 75081a8a143fd2e6681093265d9276fb34d6b835)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: step 1 ENGUNITS PASS; step 2 done (out/ pushed); step 3 running
+state: DONE: ENGUNITS PASS; step 3 PARTS FAIL only, same 2 rows on master
 
 [s1_engunits]
 start 2026-12-16T02:17:10Z
@@ -16,6 +16,12 @@ end 2026-12-16T02:29:10Z rc=0
 [s3]
 start 2026-12-16T02:29:10Z
 cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=COWL,ENGID,ENGDRAWN,DESIGN,PARTS,JOIN,EDBUGS,GARAGEBUGS,HISTORY,SAVE
+end 2026-12-16T02:31:10Z rc=1
+
+[s4_master]
+start 2026-12-16T02:31:10Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=PARTS
+end 2026-12-16T02:31:16Z rc=1
 
 [build]
 build in e04: node flyDiy/tools/build.js at 2026-12-16T01:33:21Z on 75081a8a143fd2e6681093265d9276fb34d6b835, NOT committed

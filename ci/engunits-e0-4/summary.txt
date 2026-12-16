@@ -1,8 +1,8 @@
-job engunits-e0-4 @ 75081a8a143fd2e6681093265d9276fb34d6b835 — PARTIAL: step 1 ENGUNITS PASS; step 2 done (out/ pushed); step 3 running
+job engunits-e0-4 @ 75081a8a143fd2e6681093265d9276fb34d6b835 — DONE: ENGUNITS PASS; step 3 PARTS FAIL only, same 2 rows on master
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-engunits-e0-4 PARTIAL: step 1 GATE ENGUNITS: PASS; step 2 done (exit 0, two stills, out/ pushed); step 3 gates running, then its reds on master 9fe29d77f.
+engunits-e0-4 DONE: step 1 GATE ENGUNITS: PASS; step 2 exit 0 (two stills); step 3 9 PASS, 1 FAIL (PARTS); step 4 master 9fe29d77f: PARTS FAIL with the same 2 rows: nothing new on the branch.
 Ref 75081a8a143fd2e6681093265d9276fb34d6b835 (claude/ci/engunits-e0-4) + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id 1c8ff35aa7c9. Master side 9fe29d77f (hotfix 184b) built the same way: build id d267b2482c6b (its committed built files; git status clean after the build). sha256s in build.txt.
 Commit c1d0e0def is in the clone (full history), for check 5's A/B.
 
@@ -15,6 +15,17 @@ PASS 5 no card's spec carries a cage engUnits
 Step 2: bash ci/engunits-e0/run.sh <out>, 02:25:23Z-02:29:10Z, exit 0 (the batch wrapper's rc), on SwiftShader (no GPU here). Output in out/: e0_pushpull.json, e0_trimotor.json, ui.log, ui/e0_pushpull_s.png, ui/e0_trimotor_s.png.
 ui.log ends "ui exit 0"; PLANE_SHOT "ok":true, "errors":[],"fails":[]. From ui.log: e0_pushpull 984/985 cage rows equal; e0_trimotor 951/988 (the same counts as engunits-e0-3). The PROBE lines are in ui.log word for word; this runner judges nothing there. Step 2 has no GATE line: no PASS/FAIL is claimed for it.
 
+Step 3: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=COWL,ENGID,ENGDRAWN,DESIGN,PARTS,JOIN,EDBUGS,GARAGEBUGS,HISTORY,SAVE, 02:29:10Z-02:31:10Z, exit 1, beside pilot-bvlim (node only). Log: s3.log.
+Each gate's own line: GATE EDBUGS: PASS / GATE GARAGEBUGS: PASS / GATE HISTORY: PASS / GATE COWL: PASS / GATE JOIN: PASS / GATE ENGID: PASS / GATE SAVE: PASS / GATE PARTS: FAIL / GATE DESIGN: PASS / GATE ENGDRAWN: PASS
+Every FAIL row, word for word:
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+Step 4 (master): worktree 9fe29d77f (hotfix 184b, build d267b2482c6b), cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=PARTS, 02:31:10Z-02:31:16Z, exit 1. GATE PARTS: FAIL. Log: s4_master.log.
+By-name comparison of the FAIL rows (branch s3.log vs master s4_master.log):
+  on both sides: both PARTS rows (whole lines identical);
+  only on the branch: none
+  only on master: none
+
 ==== s1_engunits ====
 (no gate sections: probe output, see the log)
 
@@ -22,5 +33,31 @@ ui.log ends "ui exit 0"; PLANE_SHOT "ok":true, "errors":[],"fails":[]. From ui.l
 (no gate sections: probe output, see the log)
 
 ==== s3 ====
-(still running)
+EDBUGS         PASS
+GARAGEBUGS     PASS
+HISTORY        PASS
+COWL           PASS
+JOIN           PASS
+ENGID          PASS
+SAVE           PASS
+PARTS          FAIL   ((exit code 1))
+DESIGN         PASS
+ENGDRAWN       PASS
+
+counts: PASS 9, FAIL 1, NO VERDICT 0, SKIP 0, total 10
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
+
+==== s4_master ====
+PARTS          FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
 
