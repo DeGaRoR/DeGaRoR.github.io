@@ -1,0 +1,10 @@
+##### s1b_a_fig (473fde8af): cd flyDiy && node tools/_scratch_cardfig.js /workspace/wt-planes-lim1a-rows/flyDiy /workspace/wt-planes-lim1a-rows/ci/planes-lim1a-rows/fig_a.json (15:23:17)
+c172 {"mass":996.7,"gross":1156.7,"empty":null,"len":7.347,"hgt":2.34,"margin":19.32,"Vs":24.465,"VsFlap":20.785,"climb":4.005,"TORun":309,"LD":11.51,"tailArm":5.751,"cabH":1.51,"hX":5.444,"CdS":null}
+caravan {"mass":2074.5,"gross":2794.5,"empty":null,"len":10.845,"hgt":2.877,"margin":3.38,"Vs":30.067,"VsFlap":25.919,"climb":13.216,"TORun":174,"LD":12.59,"tailArm":7.699,"cabH":1.306,"hX":7.49,"CdS":null}
+spitfire {"mass":1878.7,"gross":1878.7,"empty":null,"len":9.149,"hgt":2.703,"margin":30.39,"Vs":29.646,"VsFlap":27.48,"climb":19.108,"TORun":132,"LD":11.43,"tailArm":5.714,"cabH":1.523,"hX":5.787,"CdS":null}
+vtail {"mass":872.6,"gross":1432.6,"empty":null,"len":8.252,"hgt":1.937,"margin":-6.65,"Vs":24.194,"VsFlap":22.15,"climb":5.708,"TORun":225,"LD":11.74,"tailArm":6.917,"cabH":1.3,"hX":6.667,"CdS":null}
+da62 {"mass":1190.7,"gross":1750.7,"empty":null,"len":8.519,"hgt":2.851,"margin":0.49,"Vs":25.794,"VsFlap":23.543,"climb":10.709,"TORun":156,"LD":13.48,"tailArm":6.917,"cabH":1.316,"hX":7.913,"CdS":null}
+twinBush {"mass":1474.8,"gross":2406.5,"empty":null,"len":8.428,"hgt":2.691,"margin":-12.92,"Vs":22.038,"VsFlap":18.936,"climb":6.835,"TORun":151,"LD":11.96,"tailArm":7.699,"cabH":1.293,"hX":7.792,"CdS":null}
+beaver {"mass":1499.2,"gross":2059.2,"empty":null,"len":8.179,"hgt":2.477,"margin":17.51,"Vs":25.727,"VsFlap":22.306,"climb":9.315,"TORun":200,"LD":12.16,"tailArm":6.917,"cabH":1.306,"hX":6.995,"CdS":null}
+FIG DONE
+##### s1b_a_fig exit 0 (15:25:01)
