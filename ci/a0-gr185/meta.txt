@@ -1,0 +1,23 @@
+job: a0-gr185
+sha: c73d9f07fbf070b59da1cf27e77d20529b722cfc (checked with git rev-parse: c73d9f07fbf070b59da1cf27e77d20529b722cfc)
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: step 1 all 12 PASS
+
+[s1]
+start 2026-12-16T00:29:04Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFX,UISMOKE,BOOT,COVER,COVERIDLE,COVERBLOCKS,LAWN,SWAY,TREES,FADES,WORLDRENDER,PROGRAMS
+end 2026-12-16T00:37:07Z rc=0
+
+[s2_framecost]
+start 2026-12-16T00:37:15Z
+cmd: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
+
+[build]
+tools/flight_core.js (5198.0 KB), index.html (20918.9 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 2d234c7a2ed3 (492 named inputs), 2645 ms
+rc=0
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+{"build":"2d234c7a2ed3","date":"2026-12-16T00:29:03.725Z"}

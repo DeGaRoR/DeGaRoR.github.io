@@ -1,0 +1,29 @@
+job a0-gr185 @ c73d9f07fbf070b59da1cf27e77d20529b722cfc — PARTIAL: step 1 all 12 PASS
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+a0-gr185 PARTIAL: step 1 done; step 2 FRAMECOST (alone) running.
+b = c73d9f07fbf070b59da1cf27e77d20529b722cfc (claude/a0-cand-grass185src) + node flyDiy/tools/build.js, UNCOMMITTED: build id 2d234c7a2ed3 (version.json {"build":"2d234c7a2ed3","date":"2026-12-16T00:29:03.725Z"}; changed: dev.html, index.html, sw.js, tools/flight_core.js, version.json).
+
+STEP 1: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFX,UISMOKE,BOOT,COVER,COVERIDLE,COVERBLOCKS,LAWN,SWAY,TREES,FADES,WORLDRENDER,PROGRAMS, 00:29:04Z-00:37:07Z, exit 0 (pilot-t42f-td shard 1, node only, beside it): all 12 PASS, BATTERY: PASS. No red, so step 3 has nothing to run.
+GATE lines: GATE COVERIDLE: PASS|GATE SWAY: PASS|GATE UISMOKE: PASS|GATE BOOT: PASS|GATE WORLDRENDER: PASS|GATE TREES: PASS|GATE GFX: PASS|GATE PROGRAMS: PASS|GATE COVER: PASS|GATE COVERBLOCKS: PASS|GATE LAWN: PASS|GATE FADES: PASS|
+
+==== s1 ====
+COVERIDLE      PASS
+SWAY           PASS
+UISMOKE        PASS
+BOOT           PASS
+WORLDRENDER    PASS
+TREES          PASS
+GFX            PASS
+PROGRAMS       PASS
+COVER          PASS
+COVERBLOCKS    PASS
+LAWN           PASS
+FADES          PASS
+
+counts: PASS 12, FAIL 0, NO VERDICT 0, SKIP 0, total 12
+
+==== s2_framecost ====
+(still running)
+
