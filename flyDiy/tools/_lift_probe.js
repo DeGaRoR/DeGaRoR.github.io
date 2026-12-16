@@ -34,7 +34,7 @@ async function lift(o) {
   const hooks = { afterScript(name, P) { if (P && P.clock) page = P; if (/gfx_settings\.js$/.test(name) && P.win.GFX) P.win.GFX.set('preset', o.preset); } };
   const P = await openPage({ quiet: true, storage, hooks, glWrap, query: 'gfx=' + o.preset + '&town=0&fleet=0' + (o.query ? '&' + o.query : '') }), W = P.win; page = P;
   // a row per drawn frame: the guard's held draws as its flush finds them
-  const rows = [], who = new Map(), baked = new Map(); let inFr = false;   // (inFr: between the app's begin() and its flush(), the frame on the screen) let tag = 'boot';
+  const rows = [], who = new Map(), baked = new Map(); let tag = 'boot', inFr = false;   // (inFr: between the app's begin() and its flush(), the frame on the screen)
   // a held draw by name: its owner, its object and where it hangs, its material, and the pass (no scene = the shadow pass; an override = a bake)
   const nameOf = e => { const up = []; for (let q = e.o; q && up.length < 5; q = q.parent) if (q.name) up.push(q.name); const u = e.m.userData && e.m.userData.progOwner; return (u ? [].concat(u)[0] + ' / ' : '') + (up.join(' < ') || e.o.type) + ' / ' + (e.m.name || e.m.type) + (e.scene ? '' : ' (its shadow)') + (e.o.castShadow ? ' casts' : ''); };
   const tap = (G, where) => { if (!G || G.__tap) return; G.__tap = true; const f = G.flush; G.flush = function () { rows.push({ where, tag, t: P.clock.t, held: G.heldNow, linking: [...G.pend.values()].filter(e => !e.done).length, up: W.BOOT.state !== 'gone' }); if (G.heldNow && W.BOOT.state === 'gone') for (const e of G.pend.values()) if (e.now) { const n = nameOf(e), k = tag + ' ' + where + ' | ' + n, q = who.get(k) || { frames: 0, t0: P.clock.t }; q.frames++; q.t1 = P.clock.t; who.set(k, q); }
