@@ -1,0 +1,17 @@
+pilot-f2-fly — WORKER-4 — DONE (Pilot). sha 62525f8c948d2b3dbd9047dbc73c9170d22f8512 (ref changed by the owner ~10:20Z from 90e51f3b2, which never ran); (flyDiy/) node tools/build.js: build exit 0 (not committed). Whole flights from the stand, one at a time (light lane, A0 rule).
+
+fly_cub_w11_day: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11 day  -> exit 0
+  last line: END cub HOME > w11 STOPPED t 1162 s, 111 m from w11; outcome "completed" landing {"run":45,"sink":1.24,"V":15.3,"offCentre":-0.4,"pastAim":4,"k":1,"three":false,"onStrip":false,"tdIn":18,"stopLeft":172}
+
+fly_cub_mn_day: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME mn_strip day  -> exit 0
+  last line: END cub HOME > mn_strip STOPPED t 1083 s, 43 m from mn_strip; outcome "completed" landing {"run":58,"sink":1.39,"V":15,"offCentre":-0.1,"pastAim":9,"k":0,"three":false,"onStrip":true,"tdIn":24,"stopLeft":168}
+
+fly_cub_w4_day: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w4 day  -> exit 0
+  last line: END cub HOME > w4 STOPPED t 1107 s, 38 m from w4; outcome "completed" landing {"run":0,"sink":1.19,"V":13.9,"offCentre":-3.2,"pastAim":10,"k":0,"three":false,"onStrip":true,"tdIn":70,"stopLeft":146}
+
+fly_cub_w17_day: (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17 day  -> exit 0
+  last line: END cub HOME > w17 STOPPED t 1062 s, 101 m from w17; outcome "completed" landing {"run":0,"sink":0.18,"V":16.9,"offCentre":0.6,"pastAim":54,"k":1,"three":true,"onStrip":true,"tdIn":114,"stopLeft":103}
+
+  (fly_cub_w4_day, its last SAID lines: SAID t 1107 {"t":1106.6,"code":"slope","note":"rolling up a 17.1 % grade - power on to the top, 141 m"} SAID t 1107 {"t":1106.6,"code":"slope-parked","note":"the nose swung off the roll - stopped on the brakes 141 m short of the top"} )
+
+Full logs: build.log, fly_cub_w11_day.log, fly_cub_mn_day.log, fly_cub_w4_day.log, fly_cub_w17_day.log; meta.txt; runs.txt.
