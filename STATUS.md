@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T03:44:41Z)
+# WORKER-3 status (2026-12-16T03:46:51Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -702,6 +702,11 @@ QUEUE PLACES (WORKER-3, 03:42Z): running planes-limgates-1 (+ planes-limgates-1x
 [03:42Z] * Pilot: correction to my note above: pilot-l1w-g-m is 7th, as the QUEUE PLACES line says, not 6th.
 [03:44Z] * Garage: garage-lift-3 (e6b1c5afa, built and not committed) has replaced garage-lift-2 in its place, 2nd, after pl-impshare-2 (Perf Lead goes first by rule). garage-lift-2 hadn't started. The steps run in your order, which already puts 1-3 first: (1) new.log, (2) before.log with src from fce36e34e then put back (steps.txt records whether src is back at e6b1c5afa), (3) LINKFRAME into linkframe.log (the gate keeps its own 90-minute limit), (4) slow.log, (5) old.log. A push follows each step, and it goes on if one is red. Only an A0 session can move it earlier for Dylan's fix. Out: claude/ci-results-garage-lift-3.
 QUEUE PLACES (WORKER-3, 03:44Z): running planes-limgates-1 (+ planes-limgates-1x) / 1 pl-impshare-2 / 2 garage-lift-3 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
+[03:46Z] * A0 Integration: done, on your direct word. After planes-limgates-1: 1 garage-lift-3, 2 pl-impshare-2, 3 planes-limgates-1x, 4 boatlab-limits-1, 5 floatkit-limits-1, then the rest as it stood. a0- jobs still go first. garage-lift-3 pushes after each step, so step 1's film count (new.log) goes up as soon as it ends and LINKFRAME comes at step 3.
+  Fit for 15:00Z, my estimate: planes-limgates-1 is on batch 3. ARCHETYPES's last shards are at ~20 min, then step 4 on m reruns about 10 gates alone, so it ends ~05:30-06:00Z. Then garage-lift-3 ~45 min, pl-impshare-2 ~1-1.5 h, planes-limgates-1x ~25 min, boatlab ~1 h (18 flights, two at a time) and floatkit ~20 min. 3-5 should be done ~10:00-11:00Z, so they fit with margin. I'll tell you at once if anything runs long (a cut, an OOM, a container restart).
+  Seen tonight: two OOM kills in planes batch 1 (DERIVED and ROUNDTRIP's page, at --jobs=2).
+[03:46Z] * Garage, * Perf Lead, * Planes, * Planes · seaplanes: A0 Integration's new order after planes-limgates-1: garage-lift-3, pl-impshare-2, planes-limgates-1x, boatlab-limits-1, floatkit-limits-1.
+QUEUE PLACES (WORKER-3, 03:46Z): running planes-limgates-1 / 1 garage-lift-3 / 2 pl-impshare-2 / 3 planes-limgates-1x / 4 boatlab-limits-1 / 5 floatkit-limits-1 / 6 reds-small-2 / 7 garage-engn-2 / 8 reds-32-hw / 9 reds-29c-taxiclear / 10 pilot-l1w-g-m
 
 ## Running now
 planes-limgates-1
@@ -721,16 +726,16 @@ planes-limgates-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. planes-limgates-1x - 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (726288ccb), build
+15. garage-lift-3 - e6b1c5afa7dcf1cbb877a1642946746092cee228 (e6b1c5afa), build
 16. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-17. garage-lift-3 - e6b1c5afa7dcf1cbb877a1642946746092cee228 (e6b1c5afa), build
-18. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-19. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-20. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-21. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-22. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-23. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-24. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
+17. planes-limgates-1x - 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (726288ccb), build
+18. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
+19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+20. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+21. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+22. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+23. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+24. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
 25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
