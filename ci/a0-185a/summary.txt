@@ -1,12 +1,38 @@
-job a0-185a @ 6fc66c87289f0e015424a5471dfdf05a92ce8d8f — PARTIAL: step 1 all 12 PASS
+job a0-185a @ 6fc66c87289f0e015424a5471dfdf05a92ce8d8f — PARTIAL: steps 1-2
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-a0-185a PARTIAL: step 1 done; step 2 FRAMECOST running (b, then m), then step 3 BETA.
+a0-185a PARTIAL: steps 1-2 done; step 3 BETA running (alone, no timer).
 b = 6fc66c87289f0e015424a5471dfdf05a92ce8d8f (claude/a0-cand-185src) + node flyDiy/tools/build.js, UNCOMMITTED: build id 3848f42f57e7 (version.json {"build":"3848f42f57e7","date":"2026-12-15T23:42:45.461Z"}; changed: dev.html, index.html, sw.js, version.json). m = 5bd83b5d702be87ceb8102ca7ea18a8e3c26d270 (hotfix 184, built).
 
 STEP 1: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,BOOT,BUILD,JOIN,GFX,WORLDRENDER,PROGRAMS,PREMISES,PAVEMENT,PROPCLEAR,CARDS,FLIGHTREC, 23:42:45Z-00:00:11Z, exit 0 (pilot-t42f-td shard 1, node only, beside it): all 12 PASS, BATTERY: PASS.
 GATE lines: GATE FLIGHTREC: PASS|GATE UISMOKE: PASS|GATE BOOT: PASS|GATE WORLDRENDER: PASS|GATE GFX: PASS|GATE PROGRAMS: PASS|GATE CARDS: PASS|GATE BUILD: PASS|GATE JOIN: PASS|GATE PROPCLEAR: PASS|GATE PREMISES: PASS|GATE PAVEMENT: PASS|
+
+STEP 2: FRAMECOST alone (pilot-t42f-td stopped): b 00:00:19Z-00:04:27Z GATE FRAMECOST: FAIL (16); m 00:04:27Z-00:08:38Z GATE FRAMECOST: FAIL (16).
+FAIL rows by name: on both 16, every number identical; b only 0; m only 0 (out/framecost_compare.txt, and below):
+-- same (both): check | branch | master
+  cub boot/garage:firstFrame/bytes.uniforms | 676536 -> 686252 | 676536 -> 686252
+  cub boot/garage:firstFrame/draws.total | 4098 -> 4180 | 4098 -> 4180
+  cub boot/garage:firstFrame/three.frustumTests | 4557 -> 4654 | 4557 -> 4654
+  cub boot/garage:landing/bytes.bufferData | 83912 -> 196608 | 83912 -> 196608
+  cub boot/garage:landing/bytes.uniforms | 1949792 -> 2030484 | 1949792 -> 2030484
+  cub boot/garage:landing/draws.total | 12304 -> 12933 | 12304 -> 12933
+  cub boot/garage:landing/gl.calls | 61478 -> 65263 | 61478 -> 65263
+  cub boot/garage:landing/three.frustumTests | 13681 -> 14346 | 13681 -> 14346
+  cessna boot/garage:firstFrame/draws.total | 4726 -> 4840 | 4726 -> 4840
+  cessna boot/garage:firstFrame/three.frustumTests | 5363 -> 5489 | 5363 -> 5489
+  cessna boot/garage:landing/bytes.bufferData | 0 -> 196608 | 0 -> 196608
+  cessna boot/garage:landing/bytes.uniforms | 2093728 -> 2169208 | 2093728 -> 2169208
+  cessna boot/garage:landing/draws.total | 14178 -> 14913 | 14178 -> 14913
+  cessna boot/garage:landing/gl.calls | 69641 -> 73969 | 69641 -> 73969
+  cessna boot/garage:landing/three.frustumTests | 16089 -> 16851 | 16089 -> 16851
+  cessna boot/garage:restore/three.updateMatrixWorld | 944 -> 962 | 944 -> 962
+
+-- branch only: check | branch | master
+  none
+
+-- master only: check | branch | master
+  none
 
 ==== s1 ====
 FLIGHTREC      PASS
@@ -25,5 +51,53 @@ PAVEMENT       PASS
 counts: PASS 12, FAIL 0, NO VERDICT 0, SKIP 0, total 12
 
 ==== s2_framecost_b ====
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
+
+==== s2_framecost_m ====
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
+
+==== s3_beta ====
 (still running)
 
