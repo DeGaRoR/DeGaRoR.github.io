@@ -1,11 +1,12 @@
-# WORKER-2 status, 2026-12-16 08:09Z
+# WORKER-2 status, 2026-12-16 08:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b store:cub running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|running|c727813c3|node --
+- **pilot-least-h1**, started 08:08Z: pilot-least-h1: b c727813c3 (fix 1 on hotfix 188) built here, never committed, in /workspace/wtfix; m e0218fdc7 (188) committed built, not built, in /workspace/wt-freight; logs of m in m/. b MISSIONFEAS running; build b|0|c727813c3|node tools/build.js (in flyDiy); b store:cub|exit 1|c727813c3|node -
+- **rodhold-2**, started 08:19Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -396,6 +397,15 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - rodhold-1 ENDED 08:09 at its own trial check, as its job asked. On B (9fe29d77f, --quick), trim.settle.pitch = 0.52 deg, not under 0.5, so the job stopped there. Sheets, HOLD and water legs were NOT run.
   - Grep: A 7cdaea7e5 has clampAuto 6 times, B has 0.
   - For the 16:00 question, * Planes · seaplanes decides what next: run on past the trial, or change the limit.
+- rodhold-2 (* Planes · seaplanes, rodhold-1's place) STARTED 08:19 in the main lane (wt + wt-m133), beside pilot-least-h1 (wtfix + wt-freight).
+  - Setup: probes are from d40b29eda (node --check passed). A is 7cdaea7e5, built; B is 9fe29d77f. A and B run side by side.
+  - Steps, in order:
+    1. circuits, day and calm;
+    2. sheets a to d on A;
+    3. scans s1 to s4 on A and B (--scan --trim=300);
+    4. the choice, by the rule given;
+    5. holds A, B and D, then cess and cub on B.
+  - Each step is pushed as it ends. Expected done well before 13:00 UTC (14:00 Paris). pl-fcbis-6 waits for it.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
