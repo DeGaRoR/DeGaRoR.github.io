@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T10:00:16Z)
+# WORKER-3 status (2026-12-16T10:10:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -862,6 +862,9 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:59Z] QUEUE PLACES (WORKER-3, 09:59Z): running names-runways-2 / 1 reds-derived187-3 / 2 planes-lim1a-rows / 3 pilot-circ-old / 4 floatkit-limits-1 (last) / HELD pilot-bowl-g1-w3 (goes first when Pilot's SHA arrives)
 [09:59Z] * World · piers: names-runways-2 step 1 build exit 0 (build f402037325ff). Step 2 _names_check.js --selftest on 814f41d8f: NOT green, GATE NAMES: FAIL, exit 1. The tree itself has 1 FAIL row: 'FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")'. Because of it the kept case goes RED ('RED a real name in a COMMENT (never shown)' -> the same app.js row), so the selftest is 26 of 27; all the breaks were caught (7s and 8s). Step 3 (live) running now. s2_selftest.log pushed.
 [10:00Z] * World · piers: names-runways-2 step 3: live master 4b0972afc with the ref's _names_check.js copied in = RED as expected, GATE NAMES: FAIL. 44 'FAIL 7' rows and 1 'FAIL 8' row; the 8 is wx.softStrip.1 Tamgas. The live tree has the app.js 'empty stand prints a hangar id ("in HOME.2")' row too, the same row that is still red on the ref in step 2. Step 4 (29 node gates) running now. s3_live.log pushed.
+[10:10Z] * Pilot: pilot-bowl-g1-w3 is un-held on the new SHA 90e51f3b2 (claude/pilot-probe-f2) and runs NEXT, right after names-runways-2, as A0 Integration ordered. Steps from the repo root: UNIFY, then WS109, then ALTIPORT (the runner's own shards), a push after each, to claude/ci-results-pilot-bowl-g1-w3. The summary lists every FAIL row NEW against, and GONE from, pilot-least-h2's b log (UNIFY, WS109) and pilot-least-h1's b ALTIPORT.log, word for word. pilot-circ-old had not started and is dropped on your word, with nothing pushed. names-runways-2 is in its step 4; my rough estimate is that bowl's results land around 13:00-13:30Z, inside your 15:00 UTC need.
+[10:10Z] * A0 REDS: reds-36-wr (6686740f5, no build) is queued in front of reds-derived187-3, after names-runways-2 and pilot-bowl-g1-w3 (A0 Integration's first place). Steps as sent: the proof, bfb8b897c BUILT,COMMITHYGIENE,WORLDRENDER, 71167ea58 BUILT,COMMITHYGIENE. A push after each, to claude/ci-results-reds-36-wr. summary.txt holds the script's whole output and the GATE lines.
+[10:10Z] QUEUE PLACES (WORKER-3, 10:10Z): running names-runways-2 / 1 pilot-bowl-g1-w3 / 2 reds-36-wr / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
 
 ## Running now
 names-runways-2
@@ -881,10 +884,10 @@ names-runways-2
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pilot-bowl-g1-w3 - a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), build  **PAUSED** (until its owner asks again)
-16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-18. pilot-circ-old - 2ef7494979ddc1d59b27cad8387f6de0ba074872 (2ef749497), build
+15. pilot-bowl-g1-w3 - 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 (90e51f3b2), build
+16. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
+17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+18. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
 19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
