@@ -5,3 +5,4 @@ node v22.23.5; nproc 4
 2b422062d in /workspace/wt-m5: hotfix 122-125, 128, 133, 134, 138, 139, 143 (built), start 2026-12-16T09:32:23Z
 c5dbb1c98 in /workspace/wt-gis: hotfix 131 + ladder-2 (built), start 2026-12-16T09:37:51Z
 58785f053 in /workspace/wt-b2: hotfix 86-91 (built), start 2026-12-16T09:43:36Z
+491c8afa1 in /workspace/wt-m5: hotfix 76 (built), start 2026-12-16T09:48:18Z
