@@ -23977,18 +23977,19 @@
       finally { startLoop(); }
     };
   }
-  let evenT = 0;   // EVEN-WAIT: the timer a refused refresh left (PACE.waitMs)
-  function loop(ts, timed) {
-    if (timed !== true) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending)
+  let evenT = 0, evenRun = false;   // EVEN-WAIT: the timer a refused refresh left (PACE.waitMs); this frame is the timer's
+  function loop(ts) {
+    const timed = evenRun; evenRun = false;
+    if (!timed) requestAnimationFrame(loop);   // (a timed frame: the refresh asked for at the refused one is still pending)
     POSE_LERP.back();                  // G1100: a frame that threw between the swap and its restore leaves nothing drawn behind
     const pc = PACE.frame(ts);
     if (!pc) {                         // the cap: this refresh is not ours
       const left = evenT ? -1 : PACE.waitMs(perfNow());
-      if (left >= 0) evenT = setTimeout(() => { evenT = 0; if (!document.hidden) loop(perfNow(), true); }, Math.max(0, left - 1));
+      if (left >= 0) evenT = setTimeout(() => { evenT = 0; if (!document.hidden) { evenRun = true; loop(perfNow()); } }, Math.max(0, left - 1));
       return;
     }
     if (evenT) { clearTimeout(evenT); evenT = 0; }   // (a refresh came in time after all)
-    if (timed === true) PACE.evened();
+    if (timed) PACE.evened();
     if (FR) FR.begin(ts, pc);          // G620: the flight recorder's row for this frame
     const fdt = pc.dt, tLoop0 = perfNow();
     let physMs = 0, simDt = 0, ran = 0;

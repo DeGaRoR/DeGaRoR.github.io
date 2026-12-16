@@ -12,7 +12,7 @@
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(process.env.PACE_SOURCE || path.join(__dirname, '..', 'src', 'viewer', 'app.js'), 'utf8');
 const END = '    W.FLYDIY_PACE = api;\n    return api;\n  })();', a = src.indexOf('  const PACE = (() => {'), b = src.indexOf(END, a);
-const h0 = src.indexOf('  let evenT = 0;'), h1 = src.indexOf('    if (FR) FR.begin(ts, pc);', h0);
+const h0 = src.indexOf('  let evenT = 0, evenRun = false;'), h1 = src.indexOf('    if (FR) FR.begin(ts, pc);', h0);
 let fails = 0; const verdict = (ok, l) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + l); };
 verdict(a > 0 && b > a && h0 > 0 && h1 > h0, 'the PACE block and the loop\'s head are in app.js');
 if (fails) { console.log('GATE EVENWAIT: FAIL'); process.exit(1); }
