@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 00:46Z
+# WORKER-2 status, 2026-12-16 01:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -308,6 +308,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23:48Z DROPPED at A0 REDS' word (A0 Integration's decision): reds-n182-6 BOOTLIFT, reds-n182-7 TUTORFLY, reds-n182-8 PILOTPAGE, reds-n182-9 SOFTGPU. None was running and none was done: all four were still waiting behind Planes' jobs. Nothing else in the queue changed.
 - 23:54Z Queued pl-linkearly-1 (Perf Lead, 426b283ba; master 5bd83b5d7 alone after 20 s quiet) after pl-fcbis-6 and before the deform pair: A0 Integration's order puts Planes' place first, then pl- jobs in the order received. If A0 Integration wants it ahead of Planes' remaining jobs, say so.
 - 00:46Z CONTAINER RESTART at about 00:40-00:44Z killed every process. planes-genfuel-a was at 10/36 jobs: that attempt is pushed as NO VERDICT (cut) (9844894a7) and the job reruns from the start, keeping cut_run.log. All waiting runners restarted in chain order; scratchpad, worktrees and done flags survived. The queue is unchanged: genfuel-a, genfuel-m, skid-spec, sheets-1, pl-fcbis-6, pl-linkearly-1, the deform pair, pilot-l1w-g-b, stones1.
+- 01:02Z stones1 WITHDRAWN unrun by World · rocks & ground (branch moved onto hotfix 184b; stones2 on WORKER-1).
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -323,12 +324,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | 9 | deform-ws189-browser-master | c1d0e0def |
 | 10 | pilot-l1w-g-b | 30025bb4c |
 | 11 | pilot-l1w-g-b | 30025bb4c |
-| 12 | stones1 |  |
-| 13 | stones1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| stones1 | 01:02 | dropped |  |
 | planes-limits | 00:05 | end |  |
 | a0-184d | 22:01 | dropped |  |
 | simw-drift-1 | 21:45 | dropped |  |
