@@ -1,0 +1,19 @@
+[run_gates] 0/1 jobs done · running DMGINST 30 s
+[run_gates] 0/1 jobs done · running DMGINST 60 s
+[run_gates] 0/1 jobs done · running DMGINST 90 s
+[run_gates] 0/1 jobs done · running DMGINST 120 s
+[run_gates] 0/1 jobs done · running DMGINST 150 s
+[run_gates] 0/1 jobs done · running DMGINST 180 s
+[run_gates] 0/1 jobs done · running DMGINST 210 s
+[run_gates] 0/1 jobs done · running DMGINST 240 s
+=== DMGINST ===
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  34/34 checks
+GATE DMGINST: PASS
+
+──────── summary ────────
+DMGINST   PASS   250.1 s
+total            250.1 s
+wall             250.1 s  (jobs 2)
+
+BATTERY: PASS
