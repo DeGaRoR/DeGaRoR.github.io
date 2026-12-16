@@ -136,3 +136,7 @@ PHASE HOLD t 276 along 158.2 across -1.5 speed 0.24 hdg-off -165 pitch 9.5 thr 0
 PHASE ROLL t 278 along 158.2 across -1.5 speed 0.00 hdg-off -165 pitch 9.6 thr 0.02 dr 0.00 br [0.5,null,null] de 0.30
 PHASE LIFTOFF t 287 along 206.3 across -1.3 speed 13.75 hdg-off 5 pitch 5.5 thr 1.00 dr -0.40 br [0,null,null] de 0.14
 RESULT ../builds/candidates/stol_cub_showcase.json HOME > w11 8/70: LIFTED OFF t 287 prop strike false lowest pitch 4.3 across -1.3 broken 0
+Terminated
+CAP: the whole run stopped at 9000 s (2026-12-16T17:39:52Z)
+Terminated
+===== STOPPED 2026-12-16T17:40:17Z: A0 Integration's word (the user wraps up the week); the rest dropped

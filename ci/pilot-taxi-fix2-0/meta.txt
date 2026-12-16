@@ -5,3 +5,4 @@ start: 2026-12-16T16:48:22Z
 node: v22.23.5
 build: node flyDiy/tools/build.js first (the fix ref carries its change in sources only; built output not committed)
 cmd (from the repo root, capped at 9000 s = 9000 s or 22:00Z, whichever first): node --max-old-space-size=3500 flyDiy/tools/_p_taxitable.js 0/4
+end: 2026-12-16T17:40:17Z (stopped)

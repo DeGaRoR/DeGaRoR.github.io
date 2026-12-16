@@ -1,4 +1,4 @@
-PARTIAL pilot-taxi-fix2-0 17:38:37
+PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started
 pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0
 
 === 1 Piper Cub 8/70
