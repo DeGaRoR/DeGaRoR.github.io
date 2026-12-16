@@ -179,8 +179,10 @@ console.log('GATE GFX');
   const w = boot(store);
   const G = w.GFX;
   G.onWorld();
-  ok(w.FLYDIY_AA.tier() === 'msaa' && w.rig.shadowMap === 2048 && w.rig.farShadow === true && w.rig.floor === 0.30,
-     'USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on');
+  // DEFAULTS-2: the far cascade and the world's own shadows by the one table's shadows row for gamer (full: both on, as it was; near: both off)
+  const farOn = { near: false, full: true }[FROZEN.gamer.shadows];
+  ok(w.FLYDIY_AA.tier() === 'msaa' && w.rig.shadowMap === 2048 && w.rig.farShadow === farOn && w.rig.worldShadow === farOn && w.rig.floor === 0.30,
+     'USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade and world shadows ' + (farOn ? 'on' : 'off') + ', floor on');
   const nBefore = w.log.filter(e => e[0] === 'fill').length;
   ok(nBefore === 0, 'the boot did not re-grid a fill already at gamer’s density (' + nBefore + ' re-grids)');
   G.set('preset', 'retro');
