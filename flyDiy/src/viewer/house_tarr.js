@@ -356,7 +356,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
     // order worth keeping: every slot is re-numbered by the rebake the ready signal asks for)
     function build() {
       if (typeof document === 'undefined') return;
-      building = true; stats.builds++;
+      building = true; stats.builds++; stats.bc7Want = !!(o.bc7 && o.bc7() && bc7Src());   // HOUSE-BC7: the colours compressed by the worker
       const imgsA = [...new Set([...ALB.keys(), ...wantA.keys()])];
       const pairs = new Map([...[...NR.keys()].map(k => [k, NRsrc.get(k)]), ...wantN.entries()]);
       const px = o.px, S = px * px * 4;
@@ -373,7 +373,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         okN.forEach(([k, [n, r]], i) => { mN.set(k, i); src.set(k, [n, r]); });
         // G845: the pass in a WORKER when the page can (OffscreenCanvas on ImageBitmaps: the same packStack, the same
         // texels, off the main thread); else - or on any failure - here, in a task of its own, as before
-        return packOff(px, okA, okN.map(([, p]) => p), !!(o.bc7 && o.bc7() && bc7Src())).then(D => finish(D, okA, okN, mA, mN, src));
+        return packOff(px, okA, okN.map(([, p]) => p)).then(D => finish(D, okA, okN, mA, mN, src));
       });
       const finish = ({ dA, dN }, okA, okN, mA, mN, src) => {
         const mk = (d, n) => { const z = d && d.mips, t = z ? new THREE.CompressedArrayTexture(z, px, px, Math.max(1, n), THREE.RGBA_BPTC_Format, THREE.UnsignedByteType) : new THREE.DataArrayTexture(d, px, px, Math.max(1, n));
@@ -397,7 +397,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
     // no task of 50 ms (the pass was one task of ~0.26 s). ?tarrw=0 (or no Worker / OffscreenCanvas /
     // createImageBitmap, or any failure): packStack on this thread, as before. ?tarrcheck=1: the worker's stacks are
     // compared with this thread's, byte for byte (stats.check, the differing layers listed).
-    function packOff(px, A, N, bc7) {   // bc7: the colour stack back as BC7 (HOUSE-BC7; the worker only)
+    function packOff(px, A, N) {
       const local = () => { const t = now(); const D = packStack(px, document, A, N); stats.where = 'page'; stats.packMs = Math.round(now() - t); return D; };
       const W = typeof window !== 'undefined' ? window : {};
       const off = /[?&]tarrw=0/.test((W.location && W.location.search) || '') || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined' ||
@@ -429,7 +429,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         w.onmessage = e => { mk.recv = Math.round(now() - t0); done(); if (e.data && e.data.bc7Ms != null) mk.bc7Ms = e.data.bc7Ms; if (e.data && e.data.dA) res(e.data); else rej(new Error(e.data && e.data.err || 'no stacks')); };
         w.onerror = e => { done(); rej(new Error(e && e.message || 'worker error')); };
         const tr = [...new Set([...BA, ...BN.flat()].filter(b => b && (typeof b.close === 'function' || ArrayBuffer.isView(b))).map(b => ArrayBuffer.isView(b) ? b.buffer : b))];
-        w.postMessage({ px, A: BA, N: BN, bc7: !!bc7 && !CHECK }, tr);   // ?tarrcheck=1 compares the raw stacks
+        w.postMessage({ px, A: BA, N: BN, bc7: !!stats.bc7Want && !CHECK }, tr);   // (build(): HOUSE-BC7) ?tarrcheck=1 compares the raw stacks
         mk.posted = Math.round(now() - t0);
       })).then(D => {
         stats.where = 'worker'; stats.packMs = Math.round(now() - t0);   // (the wall: the worker's draws, not the page's time)
