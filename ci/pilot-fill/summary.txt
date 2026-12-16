@@ -1,0 +1,43 @@
+pilot-fill — WORKER-4
+ref 38ba779cfb7c11ec1532bc4755d90f48e3da0a29 (checked with git rev-parse); no build, as the owner asked (the built commit plus probe tools)
+(flyDiy/) node --max-old-space-size=6000 tools/_p_fill.js w11,w17 > fill.log 2>&1 -> exit 0, 14:26:32Z to 14:31:59Z (5 min 27 s)
+Run at once: the running light flight (pilot-ft-new2 'poses cub w11', pid 22212; _p_flyturn.js reads no wall clock) was paused with SIGSTOP for the run and resumed with SIGCONT (paused.txt). Lowest available memory seen (15 s samples): 9243 MB.
+
+Copied from fill.log (the LIST lines are in the log, whole):
+   world jolene rule mapx density now 160 woodSolid false hit sets prem prem:poles fill:-1,0:0 fill:0,0:0 fill:-1,0:1 fill:0,0:1 fill:-1,1:0 fill:0,1:0 fill:-1,-1:0 fill:-1,1:1 fill:0,-1:0 fill:-2,0:0
+   NEAR w11 fill100 side -1: 12.9 m from the line, along 160.4 | 13.2 m from the line, along 174.3 | 13.5 m from the line, along 202.8 | 15.2 m from the line, along 180.3 | 15.7 m from the line, along 152.5 | 15.7 m from the line, along 143.2
+   NEAR w11 fill100 side 1: 13.6 m from the line, along 161.5 | 13.9 m from the line, along 173.6 | 15.2 m from the line, along 156.8 | 16.0 m from the line, along 158.8 | 16.6 m from the line, along 172.6 | 19.1 m from the line, along 89
+   NEAR w11 fill128 side -1: 11.9 m from the line, along 176.8 | 11.9 m from the line, along 147.8 | 12.4 m from the line, along 178.5 | 12.7 m from the line, along 159 | 13.9 m from the line, along 150.2 | 14.1 m from the line, along 183.9
+   NEAR w11 fill128 side 1: 13.5 m from the line, along 182.2 | 14.6 m from the line, along 148.5 | 16.2 m from the line, along 138.4 | 16.4 m from the line, along 152.4 | 17.4 m from the line, along 177.1 | 17.6 m from the line, along 200.7
+   NEAR w11 fill160 side -1: 11.8 m from the line, along 193.8 | 13.1 m from the line, along 146.4 | 13.4 m from the line, along 147.9 | 13.7 m from the line, along 175.6 | 13.8 m from the line, along 155.8 | 13.8 m from the line, along 173.6
+   NEAR w11 fill160 side 1: 11.7 m from the line, along 196.8 | 12.5 m from the line, along 148.7 | 13.5 m from the line, along 182.2 | 15.8 m from the line, along 170.2 | 16.1 m from the line, along 151.3 | 16.2 m from the line, along 163.6
+   NEAR w11 fill200 side -1: 11.8 m from the line, along 154 | 12.4 m from the line, along 194.8 | 12.4 m from the line, along 167 | 12.4 m from the line, along 160 | 12.6 m from the line, along 183.2 | 13.0 m from the line, along 162.6
+   NEAR w11 fill200 side 1: 11.5 m from the line, along 173.3 | 12.3 m from the line, along 141.4 | 12.4 m from the line, along 171.1 | 13.8 m from the line, along 163 | 14.6 m from the line, along 129.8 | 14.6 m from the line, along 217
+   NEAR w11 wood side -1: 34.0 m from the line, along 49.5
+   NEAR w11 wood side 1: none within 40 m
+   NEAR w11 premises side -1: none within 40 m
+   NEAR w11 premises side 1: none within 40 m
+   NEAR w11 set:prem side -1: none within 40 m
+   NEAR w11 set:prem side 1: none within 40 m
+   NEAR w11 set:prem:poles side -1: none within 40 m
+   NEAR w11 set:prem:poles side 1: none within 40 m
+   NEAR w17 fill100 side -1: 15.0 m from the line, along 6 | 19.3 m from the line, along 198.1 | 20.3 m from the line, along 188.1 | 20.8 m from the line, along 86.8 | 21.0 m from the line, along 78.6 | 21.5 m from the line, along 64.3
+   NEAR w17 fill100 side 1: 15.3 m from the line, along 61.4 | 16.4 m from the line, along 214.4 | 17.0 m from the line, along 64.5 | 18.3 m from the line, along 81.3 | 19.2 m from the line, along 25.6 | 19.8 m from the line, along 42.5
+   NEAR w17 fill128 side -1: 15.3 m from the line, along 9.8 | 16.7 m from the line, along 81.5 | 18.7 m from the line, along 31.5 | 19.7 m from the line, along 177.1 | 19.8 m from the line, along 14.3 | 19.9 m from the line, along 75.6
+   NEAR w17 fill128 side 1: 15.8 m from the line, along 31.6 | 16.9 m from the line, along 32 | 17.7 m from the line, along 103.5 | 17.7 m from the line, along 10.2 | 17.8 m from the line, along 22.6 | 18.3 m from the line, along 111.5
+   NEAR w17 fill160 side -1: 16.4 m from the line, along 193.4 | 16.6 m from the line, along 7.8 | 16.8 m from the line, along 210.2 | 16.9 m from the line, along 12.4 | 17.3 m from the line, along 177.1 | 17.4 m from the line, along 208.6
+   NEAR w17 fill160 side 1: 15.8 m from the line, along 213.8 | 16.0 m from the line, along 17.5 | 16.4 m from the line, along 57.1 | 16.4 m from the line, along 45.3 | 16.5 m from the line, along 43.2 | 17.1 m from the line, along 99.4
+   NEAR w17 fill200 side -1: 13.9 m from the line, along 1.7 | 15.4 m from the line, along 211.9 | 16.7 m from the line, along 182.7 | 17.4 m from the line, along 10.9 | 17.8 m from the line, along 92.4 | 18.0 m from the line, along 204.4
+   NEAR w17 fill200 side 1: 15.2 m from the line, along 27.9 | 15.5 m from the line, along 21.3 | 15.8 m from the line, along 16.9 | 15.9 m from the line, along 63.7 | 16.4 m from the line, along 54.5 | 16.7 m from the line, along 69.8
+   NEAR w17 wood side -1: 31.6 m from the line, along 116
+   NEAR w17 wood side 1: 19.7 m from the line, along 111
+   NEAR w17 premises side -1: none within 40 m
+   NEAR w17 premises side 1: none within 40 m
+   NEAR w17 set:prem side -1: none within 40 m
+   NEAR w17 set:prem side 1: none within 40 m
+   NEAR w17 set:prem:poles side -1: none within 40 m
+   NEAR w17 set:prem:poles side 1: none within 40 m
+   errors ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)"]
+
+Note: the last line before EXIT is the tool's own 'errors [...]' line, copied above word for word; the run still exited 0.
+No gate run in this job, so no GATE lines.
