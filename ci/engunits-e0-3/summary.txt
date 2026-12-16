@@ -1,8 +1,8 @@
-job engunits-e0-3 @ 905b51a3dd6d64961ed0b85e19eb268708f6ad67 — PARTIAL: step 1 done (exit 0), step 2 running
+job engunits-e0-3 @ 905b51a3dd6d64961ed0b85e19eb268708f6ad67 — PARTIAL: step 2 done, 9 PASS 4 FAIL; step 3 running
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-engunits-e0-3 PARTIAL: step 1 done (pushed before the gates, as asked); step 2 (13 gates) RUNNING, then step 3 (the reds on master a0c0713c1).
+engunits-e0-3 PARTIAL: step 1 done (exit 0); step 2 done: 9 PASS, 4 FAIL (UISMOKE, PHONETAP, GARAGETAPS, PARTS); step 3 (those 4 on master a0c0713c1) RUNNING.
 Ref 905b51a3dd6d64961ed0b85e19eb268708f6ad67 (claude/ci/engunits-e0-3), no build, sparse flyDiy + ci.
 
 Step 1: bash ci/engunits-e0/run.sh <out>, 01:01:47Z-01:06:08Z, exit 0 (the batch wrapper's rc). Output in out/: e0_pushpull.json, e0_trimotor.json, e0_four.json, ui.log, ui/e0_pushpull_s.png, ui/e0_trimotor_s.png, ui/e0_four_s.png.
@@ -10,14 +10,66 @@ ui.log ends "ui exit 0"; PLANE_SHOT "ok":true, "errors":[], "fails":[]; on Swift
 From ui.log: e0_pushpull 984/985 cage rows equal; e0_trimotor 951/988; e0_four 968/988 (17 of each file's cage rows are retired by this game, left out of the share). The PROBE lines (what the engine panel shows as loaded and after a click) are in ui.log word for word; this runner judges nothing there.
 Step 1 has no GATE line: no PASS/FAIL is claimed for it.
 
-Step 2 was first started at 01:06:08Z and cut about 30 s in by a container restart (no kill of mine): its stub log is s2_cut_by_restart.log. It was started again from the start at about 01:08Z; s2.log here is that run, still in progress when this was pushed.
+Step 2 was first started at 01:06:08Z and cut about 30 s in by a container restart (no kill of mine): its stub log is s2_cut_by_restart.log. It was started again from the start at about 01:08Z; s2.log here is that run (meta start 01:07:03Z).
+
+Step 2: cd flyDiy && node tools/run_gates.js --no-build --verbose --jobs=1 --only=UISMOKE,PHONETAP,GARAGETAPS,EDBUGS,GARAGEBUGS,GARAGEFIRST,HISTORY,SAVE,JOIN,BENCH,LIVERYREACH,SKINMAT,PARTS, 01:07:03Z-01:20:38Z, exit 1, beside pilot-t42f-td shard 1 (node only).
+Each gate's own line: GATE UISMOKE: FAIL / GATE PHONETAP: FAIL (2) / GATE GARAGEFIRST: PASS / GATE SKINMAT: PASS / GATE LIVERYREACH: PASS / GATE EDBUGS: PASS / GATE GARAGEBUGS: PASS / GATE HISTORY: PASS / GATE GARAGETAPS: FAIL / GATE JOIN: PASS / GATE SAVE: PASS / GATE BENCH: PASS / GATE PARTS: FAIL
+UISMOKE: no row of its output says FAIL; it ends "GATE UISMOKE: FAIL" then "(exit code 1)" after 5.2 s (see s2.log). engunits-e0-2 showed the same line on both branch and master.
+PHONETAP: both rows fail with "page_rig: not on a real GPU ... SwiftShader": this machine has no GPU, so read PHONETAP as not runnable here.
+Every FAIL row, word for word:
+[2.8s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[3.9s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  FAIL GARAGETAPS phone: rail graphics acts  (FAIL no flyout)
+  FAIL GARAGETAPS phone: no control failed  (["rail graphics: no flyout"])
+  FAIL GARAGETAPS desktop: rail graphics acts  (FAIL no flyout)
+  FAIL GARAGETAPS desktop: no control failed  (["rail graphics: no flyout"])
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+Step 3 runs these 4 on master a0c0713c1 for the comparison.
 
 ==== s1_runsh ====
 (no gate sections: probe output, see the log)
 
 ==== s2 ====
-(still running)
+UISMOKE        FAIL   ((exit code 1))
+PHONETAP       FAIL   ((exit code 1))
+GARAGEFIRST    PASS
+SKINMAT        PASS
+LIVERYREACH    PASS
+EDBUGS         PASS
+GARAGEBUGS     PASS
+HISTORY        PASS
+GARAGETAPS     FAIL   ((exit code 1))
+JOIN           PASS
+SAVE           PASS
+BENCH          PASS
+PARTS          FAIL   ((exit code 1))
+
+counts: PASS 9, FAIL 4, NO VERDICT 0, SKIP 0, total 13
+
+---- UISMOKE (FAIL): every line with FAIL, word for word ----
+GATE UISMOKE: FAIL
+
+---- PHONETAP (FAIL): every line with FAIL, word for word ----
+[2.8s] FAIL builds/cessna172r_2026-11-08.json: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[3.9s] FAIL default: the run threw: page_rig: not on a real GPU: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+GATE PHONETAP: FAIL (2)
+
+---- GARAGETAPS (FAIL): every line with FAIL, word for word ----
+  FAIL GARAGETAPS phone: rail graphics acts  (FAIL no flyout)
+  FAIL GARAGETAPS phone: no control failed  (["rail graphics: no flyout"])
+  FAIL GARAGETAPS desktop: rail graphics acts  (FAIL no flyout)
+  FAIL GARAGETAPS desktop: no control failed  (["rail graphics: no flyout"])
+GATE GARAGETAPS: FAIL
+
+---- PARTS (FAIL): every line with FAIL, word for word ----
+  FAIL rows the editor renders that no part claims (they would vanish from the part tree) — acc_fuelCap_x acc_fuelCapWing_x acc_fuelDrain_x acc_staticDrain_x acc_inspTail_x acc_inspBelly_x acc_inspAileron_x acc_baggageDoor_x acc_fuelCapWing2_x acc_inspAileron2_x acc_staticPort_x acc_venturi_x acc_oatProbe_x acc_commAerial_x acc_navAerial_x acc_xpdrAerial_x acc_gpsAerial_x acc_eltAerial_x acc_beacon_x acc_step_x acc_doorHandle_x acc_grabHandle_x acc_tieDownTail_x
+  FAIL selecting the root does not show every row the editor renders — 1672 vs 1695
+GATE PARTS: FAIL
 
 ==== s2_cut_by_restart ====
+(still running)
+
+==== s3_master ====
 (still running)
 
