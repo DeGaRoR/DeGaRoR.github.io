@@ -273,6 +273,10 @@
   // dots of water (water.js); ?mirdots=0 turns both off, ?mirown=0 own (and so dots). The node page keeps them off (its gates' numbers unchanged)
   if (REAL_PAGE && typeof window !== 'undefined' && window.WATER && window.WATER.mirror && !/[?&]mirdots=0(?:&|$)/.test(location.search || '')) {
     const own0 = /[?&]mirown=0(?:&|$)/.test(location.search || ''); window.WATER.mirror.own = !own0; window.WATER.mirror.dots = !own0; }
+  // HULL-OVER (16 Dec): the aeroplane's own reflection only where the drawn water can show it (water.js hullWet); ?hullover=0 as before
+  if (typeof window !== 'undefined' && window.WATER && window.WATER.hull && /[?&]hullover=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '')) window.WATER.hull.overBox = true;
+  // MIR-OVER (16 Dec): 'a few dots' asks whether the eye or the aeroplane is over the lake itself, not inside its bounding box; ?mirover=0 the box, as before
+  if (typeof window !== 'undefined' && window.WATER && window.WATER.mirror && /[?&]mirover=0(?:&|$)/.test((typeof location !== 'undefined' && location.search) || '')) window.WATER.mirror.overBox = true;
   const GF_DEFAULT = REAL_PAGE && !!renderer && typeof renderer.compileAsync === 'function' && !LABQ('boot=loadfirst');
   const LAB = { gf: LABQ('boot=garagefirst') || GF_DEFAULT, gfS: { armed: false, running: false, done: false, fast: false, joining: false, warm: !LABQ('gfwarm=0'), bufWarm: !LABQ('gfbuf=0'), cloudEarly: !LABQ('gfcloud=late'), step: null, log: [], passed: {}, waits: {}, t0: 0, ms: 0, revealAt: 0,
       inputAt: -1e9, deadline: 0, restMs: GFN('gfrest', 12), busyMs: GFN('gfbusy', 3), delayMs: GFN('gfdelay', 1500), worstSlice: 0, slices: 0, why: null, err: null },
@@ -1125,7 +1129,7 @@
           if (window.FLYDIY_WORLD_BUDGET && typeof renderer.initTexture === 'function') worldPreUpload(scene).then(fin, fin); else fin();
           return;
         }
-        BOOT.phase('world', 'laying out the world' + (lab ? ': ' + lab : ''), Math.min(0.95, n / WORLD_YIELDS));
+        BOOT.phase('world', 'laying out the world' + (lab ? ': ' + String(lab).replace(/^strip ([\w.]+)/, (m, id) => placeWord(id, world)) : ''), Math.min(0.95, n / WORLD_YIELDS));
         const wt = window.FLYDIY_WORLD_WAIT; window.FLYDIY_WORLD_WAIT = null;
         if (wt && typeof wt.then === 'function') Promise.race([wt, new Promise(r2 => setTimeout(r2, 250))]).then(() => setTimeout(tick, 0));
         else setTimeout(tick, 0);
@@ -3300,6 +3304,28 @@
                         pending: [], lastF: null, mats: new Map() };
   const shadowFoldOff = () => typeof window !== 'undefined' && (window.FLYDIY_PLANE_FOLD === 0 ||
     /[?&]planefold=0(?:&|$)/.test((window.location && window.location.search) || ''));
+  const shadowFoldMat = (side, shadowSide) => {
+    const mk = side + '|' + shadowSide; let mat = SHADOW_FOLD.mats.get(mk);
+    if (!mat) { mat = MATLIB.make(THREE, 'basic', { colorWrite: false, depthWrite: false, side }, 'aircraft / shadow fold / depth'); mat.shadowSide = shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
+    return mat;
+  };
+  // THE FOLD'S PROGRAMS, BEFORE THE FOLD (ROUNDTRIP, A0 REDS 15 Dec: "the first 40 frames link nothing", 3 links on the Cub, 4 on the
+  // Cessna, since PLANE-FOLD A): the fold is made as the aeroplane goes into the world, after the craft's compile - its skinned depth
+  // program and its picture one (the learning frame's) linked in the first frames of the flight. One small skinned caster a side the
+  // aeroplane casts with, on the fold's own material: compileCraftLinks compiles them with the craft. Never drawn
+  function shadowFoldProto(mdl) {
+    const G = new THREE.Group();
+    if (!mdl || !mdl.grp || mdl.fbBuilt || mdl.shadowFold || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton) return G;
+    const seen = new Set();
+    mdl.grp.traverse(o => { const mt = o.material; if (!o.isMesh || !o.castShadow || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || !mt || Array.isArray(mt)) return;
+      const k = mt.side + '|' + mt.shadowSide; if (seen.has(k)) return; seen.add(k);
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+      geo.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(12), 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array(12), 4, true));
+      geo.setIndex(new THREE.BufferAttribute(new Uint16Array([0, 1, 2]), 1));
+      const q = new THREE.SkinnedMesh(geo, shadowFoldMat(mt.side, mt.shadowSide)); q.bind(new THREE.Skeleton([new THREE.Bone()], [new THREE.Matrix4()]), new THREE.Matrix4());
+      q.castShadow = true; q.receiveShadow = false; G.add(q); });
+    return G;
+  }
   function shadowFoldBuild(mdl) {
     if (!mdl || !mdl.grp || shadowFoldOff() || !SHADOW_FOLD.sh || !THREE.SkinnedMesh || !THREE.Skeleton || !THREE.BufferGeometry || !THREE.Sphere) return null;
     if (mdl.shadowFold) return mdl.shadowFold;
@@ -3358,9 +3384,7 @@
       geo.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4, true));
       geo.setIndex(new THREE.BufferAttribute(IX, 1));
       geo.boundingSphere = all.clone();
-      const mk = G.side + '|' + G.shadowSide;
-      let mat = SHADOW_FOLD.mats.get(mk);
-      if (!mat) { mat = new THREE.MeshBasicMaterial({ userData: { progOwner: 'aircraft / shadow fold / depth' }, colorWrite: false, depthWrite: false, side: G.side }); mat.shadowSide = G.shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
+      const mat = shadowFoldMat(G.side, G.shadowSide);
       const fold = new THREE.SkinnedMesh(geo, mat);
       fold.name = 'craftShadowFold';
       fold.userData.shadowFoldMesh = true;
@@ -5342,10 +5366,28 @@
       DPROF.ring.push([+(sim ? sim.t : 0).toFixed(2), +c[0].toFixed(1), +c[1].toFixed(1), +c[2].toFixed(1), +c[3].toFixed(1), +c[4].toFixed(1), +c[5].toFixed(1), DPROF.wcur]);
       if (DPROF.ring.length > 900) DPROF.ring.shift(); }
     c.fill(0); DPROF.wcur = 0; }
+  // POSE-HOLD (16 Dec, map reds: GATE SIMWORKER-EDGES' "Computed radius is NaN"): THE DRAWN AEROPLANE KEEPS ITS LAST SOUND
+  // POSE. A solver that broke down leaves positions that are not numbers (or past any map: 1e7 m, which a float32 buffer
+  // squares to Infinity); posed, they went into the group's matrix, and the break's layers released wreck parts cut from
+  // them - and some kept them: after the card's Fly the pilot's arms and four rigs stayed lost (an eased state never leaves a
+  // NaN). The world and the eye already held (cgFinite, G2630). Nothing is hidden: the flight ends 'sim-diverged' and the
+  // recorder's 'diverged' event says what broke (endFlight). One pass over the nodes a frame; FLYDIY_NANGUARD_OFF: the old page
+  const POSE_MAX = 1e7;
+  const poseLast = { t: null, v: null };              // the last sound frame of the flight: its time, the CG's speed (the recorder's line)
+  function poseSound() {
+    const p = sim && sim.p;
+    if (!p || window.FLYDIY_NANGUARD_OFF) return true;
+    for (let i = 0; i < p.length; i++) { const x = p[i]; if (!(x > -POSE_MAX && x < POSE_MAX)) return false; }   // (a NaN fails both)
+    // (...and the speed: a break shows there first, a frame before the positions - what is posed off it would keep the NaN,
+    // and the recorder's line would lose the last sound speed)
+    if (!inGarage && typeof sim.cgVel === 'function') { const c = sim.cgVel(), v = Math.hypot(c[0], c[1], c[2]); if (!Number.isFinite(v)) return false; poseLast.t = sim.t; poseLast.v = v; }
+    return true;
+  }
   function poseModel(catchUp) {
     // a generated model keeps posing in Frame mode: mode 2 hides the covering
     // and shows the tube truss, which is still the same rigged mesh
     if (!model || (skinMode === 2 && !model.gen)) return;
+    if (!poseSound()) return;                           // POSE-HOLD
     if (!inGarage && !model.restBaked) restBake();      // G2750: the first flight frame, before its pose writes
     // G179: THE POSE IS PINNED TO THE STRUCTURE. `cg` here is sim.bodyOrigin()
     // — the firewall ring, the datum the axes are already taken from — not
@@ -10883,7 +10925,7 @@
           const ni = (i / 3) | 0, nd = def && def.nodes && def.nodes[ni]; return { field: name, i, node: ni, axis: i % 3, tag: nd ? nd.tag || null : null }; } return null; };
         let fault = null; try { fault = sim && typeof sim.fault === 'function' ? sim.fault() : null; } catch (e) {}
         const meta = (genSpec && genSpec.meta) || {};
-        FRc.event('diverged', null, { t: sim ? +sim.t : null, name: meta.name || (def && def.params && def.params.name) || null, reg: meta.reg || null, key: curKey || null,
+        FRc.event('diverged', null, { t: sim ? +sim.t : null, step: sim ? Math.round(sim.t * 60) : null, lastT: poseLast.t, lastV: poseLast.v == null ? null : +poseLast.v.toFixed(2), name: meta.name || (def && def.params && def.params.name) || null, reg: meta.reg || null, key: curKey || null,
           fault: fault ? Object.assign({}, fault, { tag: def && def.nodes && def.nodes[fault.node] ? def.nodes[fault.node].tag || null : null }) : null,
           firstNaN: (sim && (first(sim.p, 'p') || first(sim.v, 'v'))) || null, simw: !!(SIMW && SIMW.live && SIMW.live()),
           from: typeof fromId === 'string' ? fromId : null, spawn: typeof spawnId === 'string' ? spawnId : null });
@@ -10903,6 +10945,7 @@
   // G179.2: the live model too, so a session can ask WHICH vertices follow
   // WHAT (rigs, parts, bindings) instead of reasoning about a screenshot
   window.FLIGHT_PROBE = { ap: () => ap, endFlight, model: () => model, sim: () => sim, def: () => def,
+                          readings: () => (CK ? CK.readings : null),            // POSE-HOLD: the cockpit's instruments, for GATE SIMDIVERGE
                           pickAt, camera,                                       // S1 (G451.1): the garage picker, for the headless rig
                           garage: () => ({ craft, room: hangar && hangar.group, scene: hangarScene, aa }),   // AB-SWEEP (14 Dec): the shed's parts, for ?absweep=garage (ab_sweep.js)
                           world: () => world,                                   // W2: the world that booted (an island, or the analytic one)
@@ -11919,7 +11962,7 @@
     let t = 'nothing tracked: open the MAP';
     if (rec) {
       const L = C.live[C.tracked] || { stage: 0, subs: [] }, st = rec.stages[L.stage] || { subs: [] };
-      const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : id);
+      const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : placeWord(id, world));
       const next = st.subs.map((u, j) => L.subs[j] ? null : (u.do + (u.from ? ' ' + nm(u.from) + ' →' : '') + (u.to || u.at ? ' ' + nm(u.to || u.at) : ''))).filter(Boolean).join(' · ');
       t = '★ ' + contractText(rec.title, contractVars(rec)) + (rec.stages.length > 1 ? ' · stage ' + (L.stage + 1) + '/' + rec.stages.length : '') + (next ? ' · ' + next : '');
     }
@@ -13483,7 +13526,7 @@
     if (window.NEW_PLANE.isOpen()) return true;
     const d = playerLoad(), g = garagesList().find(x => x.id === d.here);
     return window.NEW_PLANE.open({ offer: {
-      title: 'The stand is empty - ' + (g ? g.name : String(d.here)),
+      title: 'The stand is empty - ' + (g ? g.name : playerHangarWord(d, d.here, world)),
       line: 'choose what stands here: one of yours, or a new one',
       rows: standEmptyRows(d), bring: standEmptyBring,
       buy: $('mapEntry') ? () => gmMap('market') : null,
@@ -13492,13 +13535,13 @@
   // your aeroplanes, where they stand in words (F6: no raw ids); the story's client's plane is offered - T2 works on it -
   // said as the client's, and last
   function standEmptyRows(d) {
-    const G = garagesList(), A = (world && world.aerodromes) || [], s = stLive();
+    const G = garagesList(), s = stLive();
     const client = s && s.planes && !s.planes.gift ? s.planes.client : null;
-    const aero = id => { const a = A.find(x => x.id === id); return (a && a.name) || id; };
+    const aero = id => placeWord(id, world);
     return Object.keys(d.fleet || {}).sort((a, b) => (a === client) - (b === client) || a.localeCompare(b)).map(name => {
       let P = null; try { P = playerPlace(d, name, world); } catch (e) { P = null; }
       const shed = P && G.find(x => x.id === P.hangar);
-      const w = !P ? '' : P.kind === 'in' ? 'in ' + (shed ? shed.name : P.hangar) : P.kind === 'out' ? 'out at ' + aero(P.aero) : P.kind === 'away' ? 'away at ' + aero(P.aero) : P.text || '';
+      const w = !P ? '' : P.kind === 'in' ? 'in ' + (shed ? shed.name : playerHangarWord(d, P.hangar, world)) : P.kind === 'out' ? 'out at ' + aero(P.aero) : P.kind === 'away' ? 'away at ' + aero(P.aero) : P.text || '';
       return { name, where: (name === client ? 'the client’s, ' : '') + w };
     });
   }
@@ -13527,7 +13570,7 @@
     const d = playerLoad(), g = garagesList().find(x => x.id === d.here);
     c.textContent = '';
     c.appendChild(mk('span', 'geTag', 'The stand is empty'));
-    c.appendChild(mk('b', 'geName', g ? g.name : String(d.here)));
+    c.appendChild(mk('b', 'geName', g ? g.name : playerHangarWord(d, d.here, world)));
     c.appendChild(mk('p', 'geLine', 'Nothing of yours stands in here yet. Fill the stand:'));
     const act = mk('div', 'geActs');
     const btn = (words, ge, title) => { const b = mk('button', ge === 'new' ? 'pri' : '', words); b.type = 'button'; b.dataset.ge = ge; if (title) b.title = title; return b; };
@@ -17464,12 +17507,22 @@
     if (!G.children.length) return null;
     return compileSliced(G, aa && aa.target ? aa.target() : null, scene, false, craftInWorldNow, 1);   // (a program a group: a new skin source is the long part of a task)
   }
+  // what the shadow passes of a scene draw with: point lights distance, the rest depth (shader_warm.js's own scan, for a group without its lights)
+  function shadowKinds(sc) {
+    const kinds = { depth: false, distance: false };
+    sc.traverse(o => { if (o.isLight && o.castShadow && o.shadow) { if (o.isPointLight) kinds.distance = true; else kinds.depth = true; } });
+    return kinds;
+  }
   function compileCraftLinks() {
     const inW = craftInWorldNow, KG =(window.FLOWN_BAKE && FLOWN_BAKE.FB.noKeptCompile) ? new THREE.Group() : keptGroup().KG;   // (?fbake=nokeptcompile)
     const jobs = [compileSliced(craft, aa && aa.target ? aa.target() : null, scene, false, inW)];
+    try { for (const q of shadowFoldProto(model).children.slice()) KG.add(q); } catch (e) { console.warn('craft compile: the shadow fold', e && e.message); }   // (the fold's own programs: shadowFoldProto)
     if (KG.children.length) jobs.push(compileSliced(KG, aa && aa.target ? aa.target() : null, scene, false, inW));
     if (typeof PROG_WARM !== 'undefined' && PROG_WARM.depthVariants) {
-      try { const { helper } = inW(() => PROG_WARM.depthVariants(THREE, renderer, KG.children.length ? [craft, KG] : [craft])); jobs.push(compileSliced(helper, PLAIN_RT(), scene, true, inW)); }
+      // (kinds: depthVariants looks for shadow-casting lights in the groups it is given, and the craft and the stand-ins hold none - the sun is the
+      // scene's - so without them this made NO depth program: the craft's came from the scene's own compile, the fold's from its first shadow)
+      const kinds = shadowKinds(scene);
+      try { const { helper } = inW(() => PROG_WARM.depthVariants(THREE, renderer, KG.children.length ? [craft, KG] : [craft], { kinds })); jobs.push(compileSliced(helper, PLAIN_RT(), scene, true, inW)); }
       catch (e) { console.warn('craft depth compile:', e && e.message); }
     }
     return shaderProgress(Promise.all(jobs).catch(e => console.warn('craft compile:', e && e.message)), 'world', 60000)
@@ -17518,6 +17571,9 @@
     return shaderProgress(envReady.then(() => compileSliced(gs, aa && aa.target ? aa.target() : null, null, false, inS))
       .then(() => cube ? compileSliced(gs, cube, null, false, f => inS(() => probeCompileDress(f))) : null)
       .then(() => compileDepthVariants(gs, true, inS))
+      // ...and the shadow fold's, which the world gives the aeroplane later and the next shot brings back here (ROUNDTRIP's roll-out 3, A0 REDS 15 Dec)
+      .then(() => { const P = typeof PROG_WARM !== 'undefined' ? shadowFoldProto(model) : null; if (!P || !P.children.length) return null;
+        const { helper } = PROG_WARM.depthVariants(THREE, renderer, [P], { kinds: shadowKinds(gs) }); return helper.children.length ? compileSliced(helper, PLAIN_RT(), gs, true, inS) : null; })
       .catch(e => console.warn('craft shed compile:', e && e.message)), 'garage', 60000);
   }
   // The village pool exists before its first update but can still be unarmed.
@@ -19697,7 +19753,8 @@
     if (instOn && instOn.netto) {
       const sk = apSheet();
       if (sk && sk.sinkAt) {
-        const raw = o.vs + sk.sinkAt(o.V || 0);
+        let raw = o.vs + sk.sinkAt(o.V || 0);
+        if (!Number.isFinite(raw)) raw = nettoF;      // POSE-HOLD: a broken solver's number never enters the filter (it kept it)
         nettoF += (raw - nettoF) * Math.min(1, (1 / 60) / 3 * 3);
         nettoRing[nettoI = (nettoI + 1) % nettoRing.length] = raw;
         let m = 0; for (const q of nettoRing) m += q;
@@ -20193,7 +20250,7 @@
       if (!rec) return null;
       const L = C.live[C.tracked] || { stage: 0, subs: [] }, st = rec.stages[L.stage] || { subs: [] };
       const u = st.subs.find((s, i) => !L.subs[i] && (s.to || s.at)), at = u && (u.to || u.at);
-      return at ? { title: contractText(rec.title, contractVars(rec)), to: at, name: CONTRACT_FIELDS[at] ? CONTRACT_FIELDS[at].name : at } : null;
+      return at ? { title: contractText(rec.title, contractVars(rec)), to: at, name: CONTRACT_FIELDS[at] ? CONTRACT_FIELDS[at].name : placeWord(at, world) } : null;
     },
     setTo: id => (window.FLYDIY_ROUTE ? window.FLYDIY_ROUTE.to(id) : null),
     // the drawing wants the map shown and large; closing it puts the map back as it was
@@ -24285,18 +24342,20 @@
       let wl = WF.waterDrawY ? WF.waterDrawY(camera.position.x, camera.position.z) : null;
       if (wl == null && WF.waterDrawY) wl = WF.waterDrawY(cgM[0], cgM[2]);
       if (wl == null && !WF.waterDrawY && world.waterH) { wl = world.waterH(camera.position.x, camera.position.z); if (!Number.isFinite(wl)) wl = world.waterH(cgM[0], cgM[2]); }
+      // MIR-OVER (PERF-LEAD 16 Dec): over the water means over the lake, not inside its bounding box (?mirover=0: the box, as before)
+      const wOver = Number.isFinite(wl) && WF.overWaterDraw ? WF.overWaterDraw(camera.position.x, camera.position.z) || WF.overWaterDraw(cgM[0], cgM[2]) : undefined;
       const wDrops = waterFx && waterFx.drops ? [waterFx.drops.spray && waterFx.drops.spray.material, waterFx.drops.sheets && waterFx.drops.sheets.material] : [];
       // (G2831-G2833 prototypes, ?wrefl=b|c|bc: the sea's planar mirror off - the redesign's open sea has none; lakes keep it.
       // A drawn level at the sea's own (0) is the sea or a lagoon at its level)
       if (WATER.proto && WATER.proto.seaOff && Number.isFinite(wl) && Math.abs(wl) < 0.05) wl = null;
       if (WATER.proto && WATER.proto.ring && !WATER.mirror.landAt && world.terrainH) WATER.mirror.landAt = (x, z) => { const wy = WF.waterDrawY ? WF.waterDrawY(x, z) : null; return world.terrainH(x, z) > (Number.isFinite(wy) ? wy : 0) + 0.5; };
       if (WATER.proto && WATER.proto.ring && !WATER.mirror.waterAt && WF.waterDrawY) WATER.mirror.waterAt = (x, z) => WF.waterDrawY(x, z);   // (G2839: the inland dissolve counts the water on the mirror's own plane)   // (G2836: the ring's land test - over the DRAWN water's level: a lake at 38 m is water, round 2)
-      WATER.mirrorRender(THREE, renderer, scene, camera, Number.isFinite(wl) ? wl : null, { dt: fdt, clouds: (typeof CLOUDS !== 'undefined' && CLOUDS.draw) ? CLOUDS.draw : null, sky: WF.skyDome, hide: [WF.skyDome], hideMaterials: wDrops });
+      WATER.mirrorRender(THREE, renderer, scene, camera, Number.isFinite(wl) ? wl : null, { dt: fdt, over: wOver, clouds: (typeof CLOUDS !== 'undefined' && CLOUDS.draw) ? CLOUDS.draw : null, sky: WF.skyDome, hide: [WF.skyDome], hideMaterials: wDrops });
       // (G2831 prototype b) the aircraft's own reflection: a hull-only capture at the water under it
       if (WATER.proto && WATER.proto.hull && WATER.hullRender) {
         let hy = WF.waterDrawY ? WF.waterDrawY(cgM[0], cgM[2]) : null;
         if (hy == null && WF.waterDrawY) hy = WF.waterDrawY(camera.position.x, camera.position.z);
-        WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { hideMaterials: wDrops, model: model && model.grp });
+        WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { overAt: WF.overWaterDraw || null, hideMaterials: wDrops, model: model && model.grp });
       }
     }
     if (FR) FR.lap(FR.S.mirror);

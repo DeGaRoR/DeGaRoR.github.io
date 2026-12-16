@@ -890,6 +890,7 @@
       if (!mat.userData.uLeaf) { hookLeaf(mat, !!cutout, T, cut, found.col.kind || 'tree'); mat.name = d.mat; }
       parts.push({ geo: g, mat: mat, cutout: !!cutout });
     }
+    if (isTree(found.col)) parts.rung = rung;   // IMP-SHARE: the record these parts were made from (a dead tree's stand and snag are its rungs)
     built = { parts: parts, bb: found.sub.bb, h: found.sub.h,
               tris: rung.tris, col: found.col, sub: found.sub, series: ser, lod: rung.lod,
               // the stand series is drawn STRETCHED - a dial, not geometry; see
