@@ -1,10 +1,260 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T02:14:03Z: W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 1 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js  > lc_new.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js  > lc_new.log 2>&1); e=$?; cp flyDiy/lc_new.log $O/; echo "RUN 1 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T02:34:13Z: W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 2 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js \"--query=linkguard=0&lightslots=0\" > lc_old.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js "--query=linkguard=0&lightslots=0" > lc_old.log 2>&1); e=$?; cp flyDiy/lc_old.log $O/; echo "RUN 2 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T02:53:57Z: W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 3 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --query=lampsfixed=1 > lc_lamps8.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --query=lampsfixed=1 > lc_lamps8.log 2>&1); e=$?; cp flyDiy/lc_lamps8.log $O/; echo "RUN 3 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T03:15:06Z: W=$PWD; O=$W/ci/garage-lightcount-2; mkdir -p $O; echo "RUN 4 $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --town > lc_town.log 2>&1"; st=$(date +%s); (cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --town > lc_town.log 2>&1); e=$?; cp flyDiy/lc_town.log $O/; echo "RUN 4 exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh garage-lightcount-2 >/dev/null 2>&1; exit $e
+garage-lightcount-2 (Garage; REPLACES garage-lightcount-1, dropped unrun): a1cb5c1ce (claude/wip/lightcount-probe-2, full SHA a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e), built first (node flyDiy/tools/build.js, nothing of it committed), then four runs one after the other, no time limit, each log pushed as it ended. A count, no timing. Logs: lc_new.log, lc_old.log, lc_lamps8.log, lc_town.log.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=0 2026-12-16T02:34:13Z
-=== CMD exit=0 2026-12-16T02:53:57Z
-=== CMD exit=0 2026-12-16T03:15:06Z
+RUN 1 a1cb5c1ce start 02:14:03: cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js  > lc_new.log 2>&1
+RUN 1 exit 0, 1207 s
+RUN 2 fa2322cc1 start 02:34:13: cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js "--query=linkguard=0&lightslots=0" > lc_old.log 2>&1
+RUN 2 exit 0, 1182 s
+RUN 3 6740cd595 start 02:53:57: cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --query=lampsfixed=1 > lc_lamps8.log 2>&1
+RUN 3 exit 0, 1267 s
+RUN 4 f471303f2 start 03:15:06: cd flyDiy && node --max-old-space-size=8192 tools/_lightcount_probe.js --town > lc_town.log 2>&1
+RUN 4 exit 0, 1331 s
+
+# lc_new.log, the last 60 lines
+   [room: HOME.2] NEW 0.1.0.11.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 5x Spot*:?, 6x Spot:?, 1x Directional*:?
+   [room: HOME.2] NEW 0.1.2.12.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Spot:cageLayer:light, 2x Point:cageLayer:light, 5x Spot*:?, 6x Spot:?, 1x Directional*:?
+   [room: XCABIN] NEW 0.1.1.6.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Spot:?, 1x Directional*:?
+   [room: XCABIN] NEW 0.1.3.7.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Spot:cageLayer:light, 2x Point:cageLayer:light, 1x Point:?, 5x Spot*:?, 1x Spot:?, 1x Directional*:?
+
+## let go and linked again under the SAME key
+   3 roll-out 1 | 
+   3 in flight: noon again | 
+   3 roll-out 3, after the preset change | 
+   2 the Cub opened | 
+   2 roll-out 2 | 
+   1 boot | 
+   1 back | 
+   1 the Cub opened again | 
+   1 back to the shed at night | 
+   1 room: w1 | 
+
+## by stage
+   boot: 449 programs, 41.33 M
+   the Cub opened: 2 programs, 0.06 M
+   roll-out 1: 20 programs, 1.08 M
+   back: 2 programs, 0.06 M
+   the Cub opened again: 1 programs, 0.03 M
+   roll-out 2: 5 programs, 0.42 M
+   in flight: dusk: 147 programs, 15.07 M
+   in flight: night: 1 programs, 0.12 M
+   in flight: noon again: 6 programs, 0.30 M
+   in flight: night again: 1 programs, 0.03 M
+   back to the shed at night: 2 programs, 0.12 M
+   editor: landing lamp lit: 4 programs, 0.14 M
+   room: HOME.2: 136 programs, 14.31 M
+   room: w1: 15 programs, 1.29 M
+   room: XCABIN: 152 programs, 15.31 M
+   preset laptop (1): 2 programs, 0.24 M
+   roll-out 3, after the preset change: 12 programs, 1.03 M
+
+## compiled and never drawn, by setup and stage
+   0.1.3.6.0.0.0.0.1.0.5.0.0 boot: 46 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.2.2.1.0.1.0.0.2.0.0.0.0 boot: 52 ?, animal:elk:Head
+   0.0.0.0.0.0.0.0.0.0.0.0.0 boot: 11 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 boot: 57 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 1: 4 ?, craftShadowFold
+   0.1.3.6.0.0.0.0.1.0.5.0.0 roll-out 1: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 1: 6 ?
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 2: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 2: 2 ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 in flight: dusk: 37 ?, parked:baked, stick_05, animal:elk:Head, craftShadowFold
+   0.2.2.1.0.1.0.0.2.0.0.0.0 in flight: noon again: 5 ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 in flight: night again: 1 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 back to the shed at night: 1 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 editor: landing lamp lit: 4 craftShadowFold, ?
+   0.1.0.11.0.0.0.0.1.0.5.0.0 room: HOME.2: 66 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.2.12.0.0.0.0.1.0.5.0.0 room: HOME.2: 63 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.1.1.5.0.0.0.0.1.0.5.0.0 room: w1: 10 ?, craftShadowFold
+   0.1.3.6.0.0.0.0.1.0.5.0.0 room: w1: 5 ?
+   0.1.1.6.0.0.0.0.1.0.5.0.0 room: XCABIN: 72 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.3.7.0.0.0.0.1.0.5.0.0 room: XCABIN: 75 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.2.10.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 4 ?
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 3 ?
+LIGHTCOUNT PROBE: done; page errors 0
+
+# lc_old.log, the last 60 lines
+   1 boot | 
+   1 back | 
+   1 the Cub opened again | 
+   1 back to the shed at night | 
+   1 editor: all unlit | 
+   1 room: w1 | 
+
+## by stage
+   boot: 584 programs, 54.56 M
+   the Cub opened: 6 programs, 0.20 M
+   the flood-lamp Cessna opened: 8 programs, 0.62 M
+   roll-out 1: 150 programs, 15.04 M
+   back: 3 programs, 0.09 M
+   the Cub opened again: 3 programs, 0.27 M
+   roll-out 2: 7 programs, 0.46 M
+   in flight: dusk: 147 programs, 15.07 M
+   in flight: night: 1 programs, 0.12 M
+   in flight: noon again: 8 programs, 0.38 M
+   in flight: night again: 1 programs, 0.03 M
+   back to the shed at night: 1 programs, 0.03 M
+   editor: landing lamp lit: 93 programs, 9.12 M
+   editor: landing and pedal lit: 93 programs, 9.16 M
+   editor: all unlit: 1 programs, 0.03 M
+   editor: all three lit: 93 programs, 9.20 M
+   room: HOME.2: 136 programs, 14.42 M
+   room: w1: 16 programs, 1.35 M
+   room: XCABIN: 152 programs, 15.45 M
+   preset laptop (1): 2 programs, 0.25 M
+   roll-out 3, after the preset change: 13 programs, 1.06 M
+
+## compiled and never drawn, by setup and stage
+   0.2.2.1.0.1.0.0.2.0.0.0.0 boot: 52 ?, animal:elk:Head
+   0.0.0.0.0.0.0.0.0.0.0.0.0 boot: 10 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 boot: 55 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.1.2.5.0.0.0.0.1.0.5.0.0 boot: 34 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair
+   0.1.4.6.0.0.0.0.1.0.5.0.0 boot: 39 ?, aeroskin:scuff
+   0.1.3.6.0.0.0.0.1.0.5.0.0 boot: 31 ?, char:ch22:Ch22_hair
+   0.2.1.0.0.1.0.0.2.0.0.0.0 roll-out 1: 11 ?, craftShadowFold
+   0.1.2.5.0.0.0.0.1.0.5.0.0 roll-out 1: 15 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 1: 6 ?
+   0.2.1.0.0.1.0.0.2.0.0.0.0 the Cub opened again: 2 ?
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 2: 1 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 roll-out 2: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 2: 2 ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 in flight: dusk: 37 ?, parked:baked, stick_05, animal:elk:Head, craftShadowFold
+   0.2.2.1.0.1.0.0.2.0.0.0.0 in flight: noon again: 7 craftShadowFold, ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 in flight: night again: 1 ?
+   0.1.3.7.0.0.0.0.1.0.5.0.0 editor: landing lamp lit: 41 ?, aeroskin:scuff, craftShadowFold
+   0.1.4.7.0.0.0.0.1.0.5.0.0 editor: landing and pedal lit: 41 ?, aeroskin:scuff, craftShadowFold
+   0.1.5.7.0.0.0.0.1.0.5.0.0 editor: all three lit: 41 ?, aeroskin:scuff, craftShadowFold
+   0.1.0.11.0.0.0.0.1.0.5.0.0 room: HOME.2: 66 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.4.13.0.0.0.0.1.0.5.0.0 room: HOME.2: 70 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.1.1.5.0.0.0.0.1.0.5.0.0 room: w1: 10 ?, craftShadowFold
+   0.1.5.7.0.0.0.0.1.0.5.0.0 room: w1: 6 ?
+   0.1.1.6.0.0.0.0.1.0.5.0.0 room: XCABIN: 72 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.5.8.0.0.0.0.1.0.5.0.0 room: XCABIN: 75 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.2.10.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 4 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 roll-out 3, after the preset change: 1 ?
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 3 ?
+LIGHTCOUNT PROBE: done; page errors 0
+
+# lc_lamps8.log, the last 60 lines
+   [boot] NEW 0.2.10.1.0.1.0.0.2.0.0.0.0 @ world by ?; lights: 1x Hemisphere:?, 1x Directional*:?, 1x Directional*:sunNear, 1x Point:premises:lamp0, 1x Point:premises:lamp1, 1x Point:premises:lamp2, 1x Point:premises:lamp3, 1x Point:premises:lamp4, 1x Point:premises:lamp5, 1x Point:premises:lamp6, 1x Point:premises:lamp7, 2x Point:craftLightStandIns, 1x Spot:craftLightStandIns
+   [boot] NEW 0.1.1.5.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Directional*:?
+   [boot] NEW 0.0.0.0.0.0.0.0.0.0.0.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Directional*:?, 1x Point:cageLayer:light, 1x Point:craftLightStandIns, 1x Spot:craftLightStandIns
+   [roll-out 1] NEW 0.2.1.0.0.1.0.0.2.0.0.0.0 @ world by aeroskin:scuff; lights: 1x Hemisphere:?, 1x Directional*:?, 1x Directional*:sunNear, 1x Point:craft
+   [roll-out 1] NEW 0.2.1.0.0.1.0.0.2.0.0.0.0 @ no scene by ?; lights: 
+   [roll-out 1] NEW 0.2.10.1.0.1.0.0.2.0.0.0.0 @ no scene by ?; lights: 
+   [roll-out 2] NEW 0.2.2.1.0.1.0.0.2.0.0.0.0 @ no scene by ?; lights: 
+   [room: HOME.2] NEW 0.1.0.11.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 5x Spot*:?, 6x Spot:?, 1x Directional*:?
+   [room: HOME.2] NEW 0.1.2.12.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Spot:cageLayer:light, 2x Point:cageLayer:light, 5x Spot*:?, 6x Spot:?, 1x Directional*:?
+   [room: XCABIN] NEW 0.1.1.6.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Spot:?, 1x Directional*:?
+   [room: XCABIN] NEW 0.1.3.7.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Spot:cageLayer:light, 2x Point:cageLayer:light, 1x Point:?, 5x Spot*:?, 1x Spot:?, 1x Directional*:?
+
+## let go and linked again under the SAME key
+   3 roll-out 1 | 
+   2 the Cub opened | 
+   2 roll-out 2 | 
+   1 boot | 
+   1 back | 
+   1 the Cub opened again | 
+   1 back to the shed at night | 
+   1 room: w1 | 
+   1 roll-out 3, after the preset change | 
+
+## by stage
+   boot: 541 programs, 51.89 M
+   the Cub opened: 2 programs, 0.06 M
+   roll-out 1: 57 programs, 4.43 M
+   back: 2 programs, 0.06 M
+   the Cub opened again: 1 programs, 0.03 M
+   roll-out 2: 16 programs, 0.82 M
+   in flight: night: 1 programs, 0.12 M
+   back to the shed at night: 2 programs, 0.12 M
+   editor: landing lamp lit: 4 programs, 0.14 M
+   room: HOME.2: 136 programs, 14.31 M
+   room: w1: 15 programs, 1.29 M
+   room: XCABIN: 152 programs, 15.31 M
+   preset laptop (1): 2 programs, 0.24 M
+   roll-out 3, after the preset change: 1 programs, 0.03 M
+
+## compiled and never drawn, by setup and stage
+   0.1.3.6.0.0.0.0.1.0.5.0.0 boot: 46 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.2.2.1.0.1.0.0.2.0.0.0.0 boot: 67 ?, pavement, water, stick_05, guardrail, matlib:arr, animal:elk:Chifre, animal:elk:Head, premises:carprint, rocks:ring
+   0.2.10.1.0.1.0.0.2.0.0.0.0 boot: 51 ?, animal:elk:Head
+   0.0.0.0.0.0.0.0.0.0.0.0.0 boot: 11 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 boot: 59 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.2.10.1.0.1.0.0.2.0.0.0.0 roll-out 1: 4 ?, craftShadowFold
+   0.1.3.6.0.0.0.0.1.0.5.0.0 roll-out 1: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 1: 6 ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 roll-out 2: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 2: 2 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 back to the shed at night: 1 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 editor: landing lamp lit: 4 craftShadowFold, ?
+   0.1.0.11.0.0.0.0.1.0.5.0.0 room: HOME.2: 66 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.2.12.0.0.0.0.1.0.5.0.0 room: HOME.2: 70 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.1.1.5.0.0.0.0.1.0.5.0.0 room: w1: 10 ?, craftShadowFold
+   0.1.3.6.0.0.0.0.1.0.5.0.0 room: w1: 5 ?
+   0.1.1.6.0.0.0.0.1.0.5.0.0 room: XCABIN: 72 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.3.7.0.0.0.0.1.0.5.0.0 room: XCABIN: 75 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.2.10.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 1 ?
+LIGHTCOUNT PROBE: done; page errors 0
+
+# lc_town.log, the last 60 lines
+   [room: HOME.2] NEW 0.1.0.11.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 5x Spot*:?, 6x Spot:?, 1x Directional*:?
+   [room: HOME.2] NEW 0.1.2.12.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Spot:cageLayer:light, 2x Point:cageLayer:light, 5x Spot*:?, 6x Spot:?, 1x Directional*:?
+   [room: XCABIN] NEW 0.1.1.6.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Point:?, 5x Spot*:?, 1x Spot:?, 1x Directional*:?
+   [room: XCABIN] NEW 0.1.3.7.0.0.0.0.1.0.5.0.0 @ shed by ?; lights: 1x Spot:cageLayer:light, 2x Point:cageLayer:light, 1x Point:?, 5x Spot*:?, 1x Spot:?, 1x Directional*:?
+
+## let go and linked again under the SAME key
+   3 roll-out 1 | 
+   3 in flight: noon again | 
+   3 roll-out 3, after the preset change | 
+   2 the Cub opened | 
+   2 roll-out 2 | 
+   1 boot | 
+   1 back | 
+   1 the Cub opened again | 
+   1 back to the shed at night | 
+   1 room: w1 | 
+
+## by stage
+   boot: 456 programs, 42.08 M
+   the Cub opened: 2 programs, 0.06 M
+   roll-out 1: 20 programs, 1.08 M
+   back: 2 programs, 0.06 M
+   the Cub opened again: 1 programs, 0.03 M
+   roll-out 2: 5 programs, 0.42 M
+   in flight: dusk: 154 programs, 15.86 M
+   in flight: night: 1 programs, 0.12 M
+   in flight: noon again: 6 programs, 0.30 M
+   in flight: night again: 1 programs, 0.03 M
+   back to the shed at night: 2 programs, 0.12 M
+   editor: landing lamp lit: 4 programs, 0.14 M
+   room: HOME.2: 136 programs, 14.31 M
+   room: w1: 15 programs, 1.29 M
+   room: XCABIN: 152 programs, 15.31 M
+   preset laptop (1): 2 programs, 0.24 M
+   roll-out 3, after the preset change: 12 programs, 1.03 M
+
+## compiled and never drawn, by setup and stage
+   0.1.3.6.0.0.0.0.1.0.5.0.0 boot: 46 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.2.2.1.0.1.0.0.2.0.0.0.0 boot: 56 ?, animal:elk:Head, city:lot:cracked
+   0.0.0.0.0.0.0.0.0.0.0.0.0 boot: 11 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 boot: 57 ?, char:ch20:Ch20_body, char:ch22:Ch22_hair, aeroskin:scuff
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 1: 4 ?, craftShadowFold
+   0.1.3.6.0.0.0.0.1.0.5.0.0 roll-out 1: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 1: 6 ?
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 2: 1 ?
+   0.1.1.5.0.0.0.0.1.0.5.0.0 roll-out 2: 2 ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 in flight: dusk: 43 ?, parked:baked, stick_05, animal:elk:Head, city:lot:cracked, craftShadowFold
+   0.2.2.1.0.1.0.0.2.0.0.0.0 in flight: noon again: 5 ?
+   0.2.10.1.0.1.0.0.2.0.0.0.0 in flight: night again: 1 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 back to the shed at night: 1 ?
+   0.1.3.6.0.0.0.0.1.0.5.0.0 editor: landing lamp lit: 4 craftShadowFold, ?
+   0.1.0.11.0.0.0.0.1.0.5.0.0 room: HOME.2: 66 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.2.12.0.0.0.0.1.0.5.0.0 room: HOME.2: 63 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.1.1.5.0.0.0.0.1.0.5.0.0 room: w1: 10 ?, craftShadowFold
+   0.1.3.6.0.0.0.0.1.0.5.0.0 room: w1: 5 ?
+   0.1.1.6.0.0.0.0.1.0.5.0.0 room: XCABIN: 72 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold
+   0.1.3.7.0.0.0.0.1.0.5.0.0 room: XCABIN: 75 ?, char:ch20:Ch20_body, aeroskin:scuff, craftShadowFold, matlib:arr
+   0.2.10.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 4 ?
+   0.2.2.1.0.1.0.0.2.0.0.0.0 roll-out 3, after the preset change: 3 ?
+LIGHTCOUNT PROBE: done; page errors 0
+
+FINISHED
