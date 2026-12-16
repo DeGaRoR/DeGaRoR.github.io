@@ -1,0 +1,26 @@
+##### (1) proof (6686740f5): cd flyDiy && bash tools/_wr_proof.sh (14:01:05)
+## old gate
+old 1: PROBE imp 45353 canopy 45020 busy true queued 70|impostor instances 45353 != canopy instances 45020 — a tier is missing trees|GATE WORLDRENDER: FAIL|
+old 2: PROBE imp 45020 canopy 45020 busy true queued 70|GATE WORLDRENDER: PASS|
+old 3: PROBE imp 42705 canopy 42705 busy true queued 72|GATE WORLDRENDER: PASS|
+old 4: PROBE imp 42705 canopy 42705 busy true queued 72|GATE WORLDRENDER: PASS|
+old 5: PROBE imp 45353 canopy 45353 busy true queued 69|GATE WORLDRENDER: PASS|
+old 6: PROBE imp 45353 canopy 45353 busy true queued 69|GATE WORLDRENDER: PASS|
+old 7: PROBE imp 44736 canopy 44736 busy true queued 71|GATE WORLDRENDER: PASS|
+old 8: PROBE imp 44736 canopy 44736 busy true queued 71|GATE WORLDRENDER: PASS|
+old 9: PROBE imp 46275 canopy 46275 busy true queued 68|GATE WORLDRENDER: PASS|
+old 10: PROBE imp 44736 canopy 44736 busy true queued 71|GATE WORLDRENDER: PASS|
+## new gate
+new 1: the ring planted: 195 frames, 58 fill chunks entered the scene, 0 of them not whole|GATE WORLDRENDER: PASS| 10 s
+new 2: the ring planted: 198 frames, 58 fill chunks entered the scene, 0 of them not whole|GATE WORLDRENDER: PASS| 10 s
+new 3: the ring planted: 196 frames, 58 fill chunks entered the scene, 0 of them not whole|GATE WORLDRENDER: PASS| 11 s
+new 4: the ring planted: 192 frames, 58 fill chunks entered the scene, 0 of them not whole|GATE WORLDRENDER: PASS| 11 s
+new 5: the ring planted: 174 frames, 58 fill chunks entered the scene, 0 of them not whole|GATE WORLDRENDER: PASS| 9 s
+new 6: the ring planted: 181 frames, 58 fill chunks entered the scene, 0 of them not whole|GATE WORLDRENDER: PASS| 11 s
+new 7: the ring planted: 187 frames, 58 fill chunks entered the scene, 0 of them not whole|GATE WORLDRENDER: PASS| 10 s
+new 8: the ring planted: 182 frames, 58 fill chunks entered the scene, 0 of them not whole|GATE WORLDRENDER: PASS| 10 s
+## planted faults, want FAIL
+fault, a species without room in the impostor mesh: the ring planted: 172 frames, 58 fill chunks entered the scene, 58 of them not whole|58 fill chunks entered the scene with trees missing from their impostor mesh|impostor instances 65924 != canopy instances 85317 — a tier is missing trees|GATE WORLDRENDER: FAIL|
+fault, one tree in 50 never written: the ring planted: 186 frames, 58 fill chunks entered the scene, 58 of them not whole|58 fill chunks entered the scene with trees missing from their impostor mesh|GATE WORLDRENDER: FAIL|
+PROOF DONE
+##### (1) proof exit 0 (14:04:24)

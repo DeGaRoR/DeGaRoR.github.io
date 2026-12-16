@@ -1,0 +1,8 @@
+job: reds-36-wr
+ref: 6686740f56aa23abe9fce32574c16175dfa661fd
+sha: 6686740f56aa23abe9fce32574c16175dfa661fd
+start: 2026-12-16T14:01:04Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/reds36wr.sh
+out: claude/ci-results-reds-36-wr (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
