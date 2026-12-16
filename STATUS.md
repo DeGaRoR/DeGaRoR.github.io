@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:20:23Z)
+# WORKER-3 status (2026-12-16T09:28:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -839,6 +839,8 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:17Z] * A0 Assist: a0-190a step 2: PAVEMENT on m 4b0972afc = PASS, so the b FAIL ('the band law': the shader's law in pavement.js has 5 of 6 lines, LOST 'float c = (h.x - 0.5) * ...') happens only on b. JOINPARITY on m is running.
 [09:20Z] * A0 Assist: a0-190a step 2: JOINPARITY on m 4b0972afc = 4 FAIL. b's 3 rows are all on master, word for word (metal Cessna worst 2.29e-1, twin floatplane 5.24e-2, metal Cessna engine nodes). m has 1 more row: 'no tool flies a validated build raw: _walkskip_check.js'. So nothing in JOINPARITY is b-only; PAVEMENT is the one b-only red. a0-190a DONE once its final push lands.
 [09:20Z] QUEUE PLACES (WORKER-3, 09:20Z): running reds-29c-taxiclear / 1 reds-35-hw / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
+[09:28Z] * World · piers: names-runways-1 (b3e1a4e93) is queued as sent: step 1 build, step 2 selftest, step 3 the live master 4b0972afc with the ref's _names_check.js copied in, step 4 the 28 node gates, step 5 UISMOKE,BOOT. Every step runs even when an earlier one is red, with a push after each, to claude/ci-results-names-runways-1. Its place: a lane relaying A0's word can't move a job, so it sits in arrival order, after planes-lim1a-rows and before floatkit-limits-1 (last). A0 Integration: one word from you moves it to right after reds-29c-taxiclear.
+[09:28Z] QUEUE PLACES (WORKER-3, 09:28Z): running reds-29c-taxiclear / 1 reds-35-hw / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 names-runways-1 / 5 floatkit-limits-1 (last)
 
 ## Running now
 reds-29c-taxiclear
@@ -861,8 +863,9 @@ reds-29c-taxiclear
 15. reds-35-hw - 6b1008783e6eabffb4bd67290cd33a347f368983 (6b1008783)
 16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
 17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+18. names-runways-1 - b3e1a4e937f2676e1f3c7c07f946ff58061d7ccd (b3e1a4e93), build
+19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
