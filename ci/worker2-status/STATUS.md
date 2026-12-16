@@ -1,9 +1,10 @@
-# WORKER-2 status, 2026-12-16 07:52Z
+# WORKER-2 status, 2026-12-16 07:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/DESTTO running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|37972fc95
+- **a0-189b**, started 07:53Z: a0-189b: b 91a01202d (claude/a0-cand-189src2) built here, never committed; m fbe605812 committed built, not built. b step1 running; lane|-|-|side lane: /workspace/wtfix, beside pilot-least-g1 (main lane, /workspace/wt), at A0 Integration's word; started 07:53:41, free memory 12392 MB; build b|0|91a0
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -373,23 +374,23 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - a0-188u DONE (07:27): UISMOKE PASS and GAUGECULL PASS on ba0691937, built here. It ran in the side lane.
 - reds-derived187-2 (* A0 REDS, 0ebda7e70, no build) is queued at the end, after runout-1. It runs _derived_check.js directly on 11 planes, alone, with no timer. A partial push goes out every 15 min.
 - planes-dc3-1 DONE (07:52, light lane). Both sides exit 0, and all 6 winds completed on both. Limit sink: a 2.869, m 2.864. Sink by wind 0 to 5: a 0.96/0.46/0.20/0.55/0.42/0.57, m 0.44/0.34/0.49/0.69/0.77/0.80. rodhold-1 runs after a0-189b.
+- a0-189b STARTED 07:53:41 in the side lane (wtfix, own lock), beside pilot-least-g1, which is rerunning DESTTO on m in the main lane. 12.4 GB was free. Each new GATE line is pushed as it lands. rodhold-1 and the rest wait for a0-189b.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | a0-189b |  |
-| 2 | rodhold-1 |  |
-| 3 | pl-fcbis-6 |  |
-| 4 | planes-genfuel-a | e4c594cb2 |
-| 5 | planes-genfuel-m | 6d7c163e4 |
-| 6 | planes-skid-spec | 405838147 |
-| 7 | planes-sheets-1 |  |
+| 1 | rodhold-1 |  |
+| 2 | pl-fcbis-6 |  |
+| 3 | planes-genfuel-a | e4c594cb2 |
+| 4 | planes-genfuel-m | 6d7c163e4 |
+| 5 | planes-skid-spec | 405838147 |
+| 6 | planes-sheets-1 |  |
+| 7 | deform-ws189-browser | a7d44154d |
 | 8 | deform-ws189-browser | a7d44154d |
-| 9 | deform-ws189-browser | a7d44154d |
+| 9 | deform-ws189-browser-master | c1d0e0def |
 | 10 | deform-ws189-browser-master | c1d0e0def |
-| 11 | deform-ws189-browser-master | c1d0e0def |
-| 12 | runout-1 |  |
-| 13 | reds-derived187-2 |  |
+| 11 | runout-1 |  |
+| 12 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
