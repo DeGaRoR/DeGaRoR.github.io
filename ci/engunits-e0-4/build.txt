@@ -1,0 +1,20 @@
+build in e04: node flyDiy/tools/build.js at 2026-12-16T01:33:21Z on 75081a8a143fd2e6681093265d9276fb34d6b835, NOT committed
+tools/flight_core.js (5197.1 KB), index.html (20915.0 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 1c8ff35aa7c9 (491 named inputs), 2351 ms
+rc=0
+{"build":"1c8ff35aa7c9","date":"2026-12-16T01:33:23.577Z"}
+
+96b80a9481e8c2dabd68b26dad29680424bceb18ee514bb29d8d2e95239f8126  flyDiy/index.html
+2fddc5545f1a53bd71c814dfc98006d0e2e1bf12956344a062b79c45957612cb  flyDiy/dev.html
+c2b1f8afb814f535c35798a297ca1a91d12e0c30171d28cd7cfd81832eb8b25b  flyDiy/sw.js
+0650f5e6bcee11e0ad8216c76a3465e41e29ecc0026c835fe42f94802e1fe438  flyDiy/version.json
+2f939b80c159f50f2763f5dba1e7559d082778c4dbb6feba00d69aebac42642b  flyDiy/tools/flight_core.js
+build in m184b: node flyDiy/tools/build.js at 2026-12-16T01:33:23Z on 9fe29d77f722665ce5fd046e2ed2193626b8a3dc, NOT committed
+tools/flight_core.js (5197.1 KB), index.html (20903.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d267b2482c6b (491 named inputs), 2617 ms
+rc=0
+{"build":"d267b2482c6b","date":"2026-12-16T00:38:20.829Z"}
+
+c5ffe87dc4738ee527f4210216044fc986c42658afb0509badb2aa426c1ee291  flyDiy/index.html
+c31d01b005debf7db22ca6e04ef372d592c69e2709541ec6c0830dcaf78bb3fd  flyDiy/dev.html
+6d346960842528a8a5ae95e3b84ce512d956a1d81bb95bfdb71ed71780c7d105  flyDiy/sw.js
+87ea9d4c57b002f2aaf2bc164de1d13dd8f7f647d4d3c83069c7a4601ba54a7a  flyDiy/version.json
+2f939b80c159f50f2763f5dba1e7559d082778c4dbb6feba00d69aebac42642b  flyDiy/tools/flight_core.js
