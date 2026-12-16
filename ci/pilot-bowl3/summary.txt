@@ -1,0 +1,5 @@
+pilot-bowl3 — WORKER-4 — DONE (step 1 only; steps 2-4 DROPPED by the owner ~05:12Z, replaced by pilot-bowl4)
+ref aeb1c2cfc00b08782878950718525d859f913896, built here ( build exit 0), not committed
+(flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11 > fly_cub_w11.log 2>&1 -> exit 0
+no GATE line (a flight). Last output line, word for word:
+END cub HOME > w11 STOPPED t 1130 s, 111 m from w11; outcome "completed" landing {"run":57,"sink":0.88,"V":15.3,"offCentre":-0.4,"pastAim":20,"k":1,"three":false,"onStrip":true,"tdIn":34,"stopLeft":145}
