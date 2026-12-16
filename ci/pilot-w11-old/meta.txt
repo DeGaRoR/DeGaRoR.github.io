@@ -1,0 +1,9 @@
+job: pilot-w11-old
+sha: 0b613cfaff34bc67284963e3c838b93d79974360
+start: 2026-12-16T12:21:15Z
+end: 2026-12-16T12:31:44Z
+node: v22.23.5
+cpus: 4
+mem: 15 GiB total, no swap
+runner: WORKER-4
+commands: (flyDiy/) node tools/build.js ; node --max-old-space-size=4096 tools/_p_w11.js tools cub w11 > cub.log 2>&1
