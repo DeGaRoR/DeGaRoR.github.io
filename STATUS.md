@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T02:00:20Z)
+# WORKER-3 status (2026-12-16T02:13:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -668,9 +668,12 @@ QUEUE PLACES (WORKER-3, 01:37Z): running a0-185b / 1 planes-limgates-1 / 2 garag
 [01:59Z] * Pilot: pilot-alti (0abc9920a) and pilot-flut (d6c7d60de) are queued in that order at the end of the queue, places 10 and 11. They can't run beside the current job: a side-run starts only on A0 Integration's word, and only an A0 session can move them up. Each builds first (uncommitted), then runs your _p_night.sh command as sent. Each new file is pushed as soon as it appears (the one before it is then complete), and everything is pushed at the end with run.out and a summary.txt listing the files and the script's exit. Out: claude/ci-results-pilot-alti and claude/ci-results-pilot-flut.
 QUEUE PLACES (WORKER-3, 01:59Z): running a0-185b (step 2) / 1 planes-limgates-1 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti / 11 pilot-flut
 [02:00Z] * A0 Assist: a0-185b step 2: WS087 PASS (alone on d59bd52bf). SKIP-AMPHIB is running alone now. Step 3 will rerun on m only the red gates of steps 1 and 2: so far that's none, because EDGES's 4 rows are at your bar.
+[02:13Z] * A0 Assist: a0-185b DONE and PUSHED (02:12:56Z) to claude/ci-results-a0-185b. On d59bd52bf (build 195af2ab8bf3, flight_core.js sha256 378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e) 14 of 15 PASS, WS087 and SKIP-AMPHIB included. The one red is SIMWORKER-EDGES FAIL (4): the Cub's NaN-bounding-sphere pair and taxi-crash event-skip pair, inline and simw. Step 3 ran nothing on m, since EDGES was at your ≤4 bar and there were no other reds.
+[02:13Z] * Planes: planes-limgates-1 STARTED at 02:12:58Z on 7cdaea7e5 (claude/planes-limits-1a), batch 1 of 3. A push follows each batch, then each red runs alone on 9fe29d77f.
+QUEUE PLACES (WORKER-3, 02:13Z): running planes-limgates-1 / 1 garage-lift-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 floatkit-limits-1 / 8 boatlab-limits-1 / 9 pilot-alti / 10 pilot-flut
 
 ## Running now
-a0-185b
+planes-limgates-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -687,18 +690,17 @@ a0-185b
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. planes-limgates-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5)
-16. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
-17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-22. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-23. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
-24. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
-25. pilot-flut - d6c7d60de38b41fa5cbe5dd9fbaf2d54eeb60fdb (d6c7d60de), build
-26. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. garage-lift-2 - fce36e34e124bcb51635d3030254e143b8b85128 (fce36e34e), build
+16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+20. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
+21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+22. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
+23. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
+24. pilot-flut - d6c7d60de38b41fa5cbe5dd9fbaf2d54eeb60fdb (d6c7d60de), build
+25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -885,6 +887,7 @@ a0-185b
 | a0-184r | 5f73bbe12 | claude/ci-results-a0-184r |
 | planes-matshare-3 | a8d6b5191 | claude/ci-results-planes-matshare-3 |
 | tcap4 | a6b2ae9f2 | claude/ci-results-tcap4 |
+| a0-185b | d59bd52bf | claude/ci-results-a0-185b |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
