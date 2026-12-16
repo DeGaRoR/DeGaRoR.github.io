@@ -1,7 +1,7 @@
 job: cabinfar-7
 sha: 6b7dcb18e6722e64e0dd73ab132775a34332bf82 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: steps 1-2 done; steps 3-4: 14 of 15 gates ended (auto-pushed as each ends)
+state: PARTIAL: steps 1-2 done; steps 3-4: 15 of 15 gates ended (auto-pushed as each ends)
 
 [s1_cabinfar]
 start 2026-12-16T04:12:16Z
@@ -82,6 +82,11 @@ end 2026-12-16T07:05:57Z rc=0
 start 2026-12-16T07:04:58Z
 cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=PROGRAMS
 end 2026-12-16T07:05:02Z rc=0
+
+[s4_m_UISMOKE]
+start 2026-12-16T07:06:03Z
+cmd: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=UISMOKE
+end 2026-12-16T07:09:07Z rc=0
 
 [build]
 build in cf7: node flyDiy/tools/build.js at 2026-12-16T03:55:38Z on 6b7dcb18e6722e64e0dd73ab132775a34332bf82, NOT committed
