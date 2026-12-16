@@ -1,8 +1,9 @@
-# WORKER-2 status, 2026-12-16 10:58Z
+# WORKER-2 status, 2026-12-16 11:04Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
+- **planes-genfuel-a**, started 11:03Z
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
 
@@ -435,24 +436,25 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - DESTTO FAIL: the same store:cub row, nothing new or gone.
   - MISSIONFEAS FAIL (2): the same 2 rows, nothing new or gone.
 - The queue resumes: pl-fcbis-6 (2 refs left), then planes-genfuel-a.
+- pl-fcbis-6 DONE: all seven refs are in (4a26ddf0c).
+- 11:08 QUEUED pl-hullover-1 (* Perf Lead) at the next job boundary, right after planes-genfuel-a (which started 11:03) and before genfuel-m. Candidate 4509bc48d first, then base 931c6fcf7, each alone after 20 s of quiet, with a push after side 1.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-fcbis-6 |  |
-| 2 | planes-genfuel-a | e4c594cb2 |
-| 3 | planes-genfuel-m | 6d7c163e4 |
-| 4 | planes-skid-spec | 405838147 |
-| 5 | planes-sheets-1 |  |
+| 1 | pl-hullover-1 |  |
+| 2 | planes-genfuel-m | 6d7c163e4 |
+| 3 | planes-skid-spec | 405838147 |
+| 4 | planes-sheets-1 |  |
+| 5 | deform-ws189-browser | a7d44154d |
 | 6 | deform-ws189-browser | a7d44154d |
-| 7 | deform-ws189-browser | a7d44154d |
+| 7 | deform-ws189-browser-master | c1d0e0def |
 | 8 | deform-ws189-browser-master | c1d0e0def |
-| 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | onelimit-1 |  |
-| 11 | cess-history-1 |  |
-| 12 | ground-refine-1 |  |
-| 13 | runout-1 |  |
-| 14 | reds-derived187-2 |  |
+| 9 | onelimit-1 |  |
+| 10 | cess-history-1 |  |
+| 11 | ground-refine-1 |  |
+| 12 | runout-1 |  |
+| 13 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
@@ -478,7 +480,6 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 | planes-lim-2 | 01:32 | dropped |  |
 | planes-lim-1 | 01:32 | end | planes-lim-1: side a 9642fc0de, side m 25a898def. done; progress.txt:; moved.txt: |
 | stones1 | 01:02 | dropped |  |
-| planes-genfuel-a | 03:46 | stopped |  |
 | planes-limits | 00:05 | end |  |
 | a0-184d | 22:01 | dropped |  |
 | simw-drift-1 | 21:45 | dropped |  |
