@@ -322644,3 +322644,4 @@ TREESHEETS: the rules in node, the page by name, the slider down and back.
 - Holds world-tree-sheets-1 (14defd541), its entry above. Its memory saving is calculated, not measured on a card.
 - On hotfix 195 (450540ad2): WORLDRENDER, the gate of reds-35-1, PASS 8 of 8 (box; the old gate was red once there, WORKER-5, the fault reds-35-1 describes); FRAMECOST the same 16 rows as on 194, none higher.
 - The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
+- GATE TREESHEETS takes about 38 minutes on a cloud worker and run_gates cuts it at 1800 s: in a battery it gives no verdict until it is split (the ritual: split, never a bigger timer; asked of World · piers). Run directly it does: node tools/_treesheets_check.js.
