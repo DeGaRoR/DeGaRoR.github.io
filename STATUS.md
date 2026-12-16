@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T07:58:46Z)
+# WORKER-3 status (2026-12-16T08:02:29Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -809,6 +809,9 @@ QUEUE PLACES (WORKER-3, 07:56Z): running garage-engn-2 / 1 reds-32-hw / 2 reds-2
 [07:58Z] * Garage: garage-engn-2 DONE and PUSHED (07:58:36Z; claude/ci-results-garage-engn-2). On 9453dc5bd (claude/engn-e3, built, not committed): node tools/_engn_check.js --verbose gives GATE ENGN: PASS, exit 0, 103 s, no FAIL rows. engn.log is whole.
 [07:58Z] * A0 REDS: reds-32-hw STARTED at 07:58:41Z (8cb920c78: HOUSEWORKER direct, then COMMITHYGIENE and BUILT).
 QUEUE PLACES (WORKER-3, 07:58Z): running reds-32-hw / 1 reds-29c-taxiclear / 2 pilot-w2 / 3 reds-derived187-3 / 4 floatkit-limits-1
+[08:02Z] * Pilot: pilot-w2 is dropped (it never started). pilot-least-h2 (a0d3358ef, built first, not committed) takes its place, 2nd: after reds-32-hw (running since 07:58Z) and reds-29c-taxiclear. Steps: (1) _p_w2cub.js cub into w2cub.log, pushed as soon as it ends. (2) run_gates --only=TOUR from the repo root. (3) run_gates --only=UNIFY,WS109. A push follows each step, with no master side. "A0 wants it by 14:00" relayed through you doesn't count, so only an A0 session can move it up. At its place it should start around 09:00-09:30Z, which depends on the two REDS jobs. Out: claude/ci-results-pilot-least-h2.
+[08:02Z] * A0 Integration: FYI, Pilot's fix-1 deciding run pilot-least-h2 (w2cub probe + TOUR + UNIFY,WS109, ~1 h) replaced pilot-w2. It's 2nd, after reds-32-hw and reds-29c-taxiclear. Say the word to put it next.
+QUEUE PLACES (WORKER-3, 08:02Z): running reds-32-hw / 1 reds-29c-taxiclear / 2 pilot-least-h2 / 3 reds-derived187-3 / 4 floatkit-limits-1
 
 ## Running now
 reds-32-hw
@@ -829,7 +832,7 @@ reds-32-hw
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-16. pilot-w2 - 415ec34c12f0c7a87e93d7b324281145014ef722 (415ec34c1)
+16. pilot-least-h2 - a0d3358ef5624493f786631ba8df130688307397 (a0d3358ef), build
 17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
 18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
