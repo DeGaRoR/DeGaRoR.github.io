@@ -1,6 +1,6 @@
-2026-12-16T15:14:37Z
-RUNNING: a0-sheets step 1 (BOOT,UISMOKE,GFX,IMPSHARE) since 15:13:4xZ
-QUEUE PLACES: 1 progsort-p1 (held until a0-sheets ends) / 2 deform-ws189-card / 3 deform-ws189-master / 4 floatkit-2 / 5 planes-ws332-r1-b5 / 6 planes-ws332-r1-m5 / 7 presetnote-1 / 8 engunits-ab-2 / 9 pilot-tips-b
+2026-12-16T15:19:00Z
+RUNNING: a0-sheets step 1 (BOOT,UISMOKE,GFX,IMPSHARE) since 15:13:47Z
+QUEUE PLACES: 1 progsort-p1 (held until a0-sheets ends) / 2 deform-ws189-card / 3 deform-ws189-master / 4 floatkit-2 / 5 planes-ws332-r1-b5 / 6 planes-ws332-r1-m5 / 7 presetnote-1 / 8 engunits-ab-2 / 9 pilot-tips-b / 10 cabinfar-17 (CANNOT start by 16:00Z; A0 can move it)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -23,6 +23,7 @@ Finished jobs:
 - tree-sheets-3 (* World · piers ~12:45Z) replaces tree-sheets-2's rest (dropped); after cabinfar-14, before draw-who-1.
 - pilot-tips-b (* Pilot ~14:25Z, 'tonight'): arrival order, last (after engunits-ab-2), alone; no a0-/pl-/perf- id or A0 order to move it. A0 can move it.
 - a0-sheets (A0 Assist ~15:08Z) replaces tree-sheets-4 (withdrawn by piers): right after draw-who-1 (running, left to end), then progsort-p1 (held).
+- cabinfar-17 (fleet fixes ~15:20Z, by 17:00Z): arrival order, last (after pilot-tips-b); cannot start by 16:00Z (said so). A0 can move it.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
