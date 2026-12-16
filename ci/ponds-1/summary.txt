@@ -1,0 +1,18 @@
+ponds-1 (World): 0f4fdfcd7 (claude/v2-ponds-w). STEP 1, no build, as a short lane beside defaults2-5: 1a cd flyDiy && node tools/_gfx_check.js (s1a_gfx.log); 1b node tools/_splat_check.js (s1b_splat.log). Step 2 (built: WATER,PROGRAMS,WORLDRENDER,COVER,LAWN,GFXLOOK, then ROUNDTRIP) comes later in the queue. No GATE line = NO VERDICT.
+
+STEP 1a 0f4fdfcd7 no build, start 11:22:02: cd flyDiy && node tools/_gfx_check.js
+STEP 1a exit 0, 1 s | GATE GFX: PASS | FAIL lines 0
+STEP 1b no build, start 11:22:03: cd flyDiy && node tools/_splat_check.js
+STEP 1b exit 1, 5 s | GATE SPLAT: FAIL | FAIL lines 2
+
+======== s1a_gfx.log
+GATE GFX: PASS
+# every FAIL line, word for word
+(none)
+
+======== s1b_splat.log
+GATE SPLAT: FAIL
+# every FAIL line, word for word
+FAIL v2 stage 0: no pond drawn, and api.pools says so
+FAIL v2 stage 1: no pond drawn, and api.pools says so
+
