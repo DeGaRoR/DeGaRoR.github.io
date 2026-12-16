@@ -1,4 +1,4 @@
-job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 9 batch(es) ended (auto-pushed as each ends)
+job cabinfar-14 @ 16a265a6863868ce7d7a3f51063399ff90f6ae77 — PARTIAL: 10 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -11,6 +11,7 @@ SHA by result: F_c172_morningrule = 895684b41 (f14). E_c172, G_cub, H_hurt_*, I_
 Lanes now: lane 1 = E, G, I pc6, I jodel (n14); lane 2 = F (f14, running), then H C172, H Cub, I beaver (n14).
 MEMORY (12:1xZ): this box's memory limit is 13.35 GiB (cgroup) and each page process takes 2.5-5.4 GB. dmesg: "Memory cgroup out of memory: Killed process 15558 (node) ... anon-rss:3512224kB" and "Killed process 15559 (node) ... anon-rss:3447708kB", both at 12:07:28Z, while E (895684b41) and F ran side by side (four pages). F's ON page was one of them: F_c172_morningrule_OOM1.log ends "FAIL RUN cessna172r_2026-11-08 the two pages ran | on exit null  | off exit 0" and "GATE CABINFAR: FAIL (1)": the gate's own line says FAIL, but its one red is the OOM kill, not the game. Read F as NO VERDICT on the game. The lanes were my call to run them side by side; they are gone.
 From ~12:12Z (the owner's order): one thing at a time on 16a265a68 (n14): E (running since 12:09:38Z; the C172 hurtprobe ran beside it 12:11:01Z-12:11:50Z and was stopped by me, its log kept as H_hurt_cessna172r_2026-11-08_STOPPED.log; E runs again alone if it ends with an 'exit null'), then G, I PC-6, I Jodel, I Beaver, then H C172, H Cub. F is left out (it moves to WORKER-2).
+From ~12:37Z (the owner): H left out. In n14 only tools/_cabinfar_check.js from 7d3b6f16d7c72f2a142903bc1210f9fc8a2855bc, put in after the Jodel ended (it was running with the old file). Then, one at a time: the Jodel again (I_jodel_b.log) only if its C19 is red with "br":0, the Beaver, the PC-6 again (I_pc6_b.log). SHA by result: E_c172, G_cub, I_pc6, I_jodel = 16a265a68 as is; I_jodel_b, I_beaver, I_pc6_b = 16a265a68 + that one file.
 tree e14 (895684b4106820a44327b4b21747babc76e64501): build 57ce5d0ac82d (start 2026-12-16T12:03:19Z, end 2026-12-16T12:03:23Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
 tree f14 (895684b4106820a44327b4b21747babc76e64501): build c880ffd50b9a (start 2026-12-16T12:03:23Z, end 2026-12-16T12:03:26Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/src/viewer/cabin_far.js  M flyDiy/sw.js  M flyDiy/version.json 
 tree n14 (16a265a6863868ce7d7a3f51063399ff90f6ae77): build f6011333c9a7 (start 2026-12-16T12:09:32Z, end 2026-12-16T12:09:36Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
@@ -52,6 +53,10 @@ the gates' own lines:
 the gates' own lines:
    GATE CABINFAR: FAIL (1)
    FAIL C19 pc6_drafting_2026-11-11 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":150,"changes":0,"start":true,"br":0,"hurt":null,"sS":"5752:0","end":true,"secs":[],"torn":0,"fuselageBroken":0}
+
+== I_jodel: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/jodel_2026-09-20_corrected.json | start 2026-12-16T12:35:11Z | end 2026-12-16T12:44:00Z rc=0
+the gates' own lines:
+   GATE CABINFAR: PASS
 
 F's change (git diff in tree f14 after the sed; numstat: 2	2	flyDiy/src/viewer/cabin_far.js ):
 diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
@@ -97,6 +102,14 @@ ok   C12 pc6_drafting_2026-11-11 a crash switches the cabin to full once; the ne
 ok   C18 pc6_drafting_2026-11-11 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":23,"hurt":"member 207 broken","sS":"19500:9840","end":false,"secs":["wings","bracing","tail"],"torn":0,"fuselageBroken":0}
 FAIL C19 pc6_drafting_2026-11-11 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":150,"changes":0,"start":true,"br":0,"hurt":null,"sS":"5752:0","end":true,"secs":[],"torn":0,"fuselageBroken":0}
 
+== I_jodel: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
+ok   C17 jodel_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C10 jodel_2026-09-20_corrected the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":32,"x":[-0.43,0.81],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["fuselage","engines","wings","bracing","vessel"],"held":[true,true,false,false],"found":true}
+ok   C11 jodel_2026-09-20_corrected a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 jodel_2026-09-20_corrected a crash switches the cabin to full once; the next flight is simple again | {"frames":300,"changes":1,"start":true,"br":134,"hurt":"member 131 broken","sS":"6828:3788","end":false,"secs":5,"culled":41}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 jodel_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":5,"hurt":"member 279 broken","sS":"651:0","end":false,"secs":["bracing","wings"],"torn":0,"fuselageBroken":0}
+ok   C19 jodel_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":150,"changes":1,"start":true,"br":25,"hurt":"member 191 broken","sS":"4423:0","end":false,"secs":["gear","bracing"],"torn":0,"fuselageBroken":0}
+
 == F_c172_morningrule_OOM1: the whole C10, C11, C12, C17, C18 and C19 rows, word for word:
    (none)
 
@@ -120,6 +133,9 @@ FAIL C19 pc6_drafting_2026-11-11 a drop hard enough to break the gear: the cabin
 (no gate sections: probe output, see the log)
 
 ==== H_hurt_cessna172r_2026-11-08_STOPPED ====
+(no gate sections: probe output, see the log)
+
+==== I_jodel ====
 (no gate sections: probe output, see the log)
 
 ==== I_pc6 ====
