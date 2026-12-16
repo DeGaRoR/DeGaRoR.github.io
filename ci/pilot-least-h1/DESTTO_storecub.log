@@ -1,0 +1,6 @@
+===== 2026-12-16T08:08:19Z in /workspace/wtfix: node --max-old-space-size=4096 flyDiy/tools/_destto_check.js --only store:cub
+  store:cub: 1 failed (162 s)
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 162 s
+GATE DESTTO: FAIL
+===== EXIT 1 2026-12-16T08:11:01Z
