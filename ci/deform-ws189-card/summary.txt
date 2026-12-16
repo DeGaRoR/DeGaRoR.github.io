@@ -12,3 +12,4 @@ the gates' own lines:
 ==== c1 ====
 (no gate sections: probe output, see the log)
 
+deform-ws189-card DONE (stopped, no verdict)
