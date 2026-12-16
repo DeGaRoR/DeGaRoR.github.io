@@ -33,7 +33,8 @@
 //   flyon     Fly on's chain (FLIGHT_PROBE.nextLeg = app.js nextLeg: a fresh pilot departing from here, NO reset);
 //   skip      #bSkip - the skip to line-up (placeLinedUp: two resets, the pose asked of a pilot on the stand, the
 //             engine running, the pilot handed the HOLD) - a new flight;
-//   manualAir the hand on and off again 300 steps later (the take-off's roll and climb: manualEnding's air state);
+//   manualAir the hand on and off again 300 steps later (manualEnding's air state): IN THE AIR, so later for an
+//             aeroplane with a longer roll (AIR_LATER) - let go in its roll, with nobody steering, it capsizes (16 Dec, the Cessna);
 //   scenery   SCENERY.enter() (the solver held, started = false), 30 frames, SCENERY.leave(), #bGo (the start);
 //   restart   #bReset (fullReset: a new flight on the stand, held) then #bGo;
 //   shed      #bHangar2 (the trip back: enterGarage, the reset), 60 frames of the shed - THE CONTROL SWEEP (sim.ctl's
@@ -76,11 +77,16 @@ const SCRIPT = [
   ['manualAir', 2800], ['manualAirOff', 3100], ['scenery', 3400], ['restart', 3700], ['shed', 4000], ['diverge', 4600], ['end', 4800],
 ];
 
+// the steps the events from manualAir on wait for a build that is still rolling at 2800 (its lift-off measured in step): the
+// same events in the same order, both runs at the same steps; the AIR row below says when a build needs one
+const AIR_LATER = { cessna: 0 /* TO MEASURE */ };
+const scriptOf = build => SCRIPT.map(([n, at]) => [n, at >= 2800 ? at + (AIR_LATER[build] || 0) : at]);
+
 // ============================================================ THE CHILD: one page, one mode
 async function child() {
   const mode = arg('child'), build = arg('build', 'cub'), out = arg('out');
   const only = arg('only', '') ? arg('only').split(',') : null;
-  const script = SCRIPT.filter(e => !only || only.includes(e[0]) || e[0] === 'end');
+  const script = scriptOf(build).filter(e => !only || only.includes(e[0]) || e[0] === 'end');
   const { openPage } = require('./_page_node.js');
   const SH = require(path.join(ROOT, 'src', 'viewer', 'sim_host.js'));
   const S = SH.SIM_SNAP;
@@ -232,7 +238,7 @@ async function child() {
       if (SW) { e.pauseSteps = [k0, SW.state().lastStep]; e.workerRunning = SW.state().view && SW.state().view.running; }
       $('bPause').click();
     } else if (name === 'manual' || name === 'manualAir') {
-      FP.setManual(true); const e = ev(name, { manual: FP.manual() }); if (name === 'manual') { e.st = state(); hand(true); }
+      FP.setManual(true); const e = ev(name, { manual: FP.manual() }); e.st = state(); if (name === 'manual') hand(true);
     } else if (name === 'manualOff' || name === 'manualAirOff') {
       const st = name === 'manualOff' ? state() : null; if (st) hand(false);
       FP.setManual(false); const e = ev(name, { manual: FP.manual(), phaseAfter: FP.ap().phase }); if (st) e.st = st;
