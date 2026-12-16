@@ -322359,3 +322359,7 @@ src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on e
 - Rigs: ?pavexit=0|1 and ?pavlean=0|1 for a load; ?pavcuts=live makes both a uniform (window.PAV_CUTS, PAVEMENT.cuts()), to flip them in flight.
 - GATE MICRO 9c: both on by default, each taken out alone with nothing else of the text moved, five program keys, no uniform but under ?pavcuts=live,
   the quad law, no texture read before the early leave.
+- GATE PAVEMENT 14 re-pinned: the old pass line's start point is now named cb (the early skip reads it before the wander); the gate holds it, the wander's
+  sum, its clamp and the turn added last.
+- Cloud, WORKER-1, on a89b2a59f (186 + this): STRIPSURF, UISMOKE, BOOT, WORLDRENDER, GFX, PROGRAMS, PAVEXACT, ROADLOD, PATCHWORKER, LOOKS, SPLAT,
+  MUDLADDER, MICRO PASS. FRAMECOST FAIL 16, the same 16 rows with the same figures as 186 alone. TERRAINMATCH FAIL, every row of it red on 185 too.
