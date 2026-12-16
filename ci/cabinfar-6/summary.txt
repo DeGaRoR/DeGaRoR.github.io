@@ -19,3 +19,4 @@ Against cabinfar-5 (5f8ed6f53): there CABINFAR FAIL (7): C1, C2, C8 cub; C1, C2,
 ==== s1_cabinfar ====
 (no gate sections: probe output, see the log)
 
+cabinfar-6 DONE
