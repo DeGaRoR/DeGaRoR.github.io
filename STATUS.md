@@ -1,10 +1,9 @@
-# WORKER-2 status, 2026-12-16 08:02Z
+# WORKER-2 status, 2026-12-16 08:04Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
-- **a0-189b**, started 07:53Z: a0-189b: b 91a01202d (claude/a0-cand-189src2) built here, never committed; m fbe605812 committed built, not built. b step2 running; lane|-|-|side lane: /workspace/wtfix, beside pilot-least-g1 (main lane, /workspace/wt), at A0 Integration's word; started 07:53:41, free memory 12392 MB; build b|0|91a0
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -384,6 +383,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - When: right after pilot-least-g1's master side (MISSIONFEAS, then the DESTTO shard 1/3 rerun), before rodhold-1. pilot-least-g1's master side is not stopped.
   - Not beside: the box has no spare cores. a0-189b runs in the side lane, and beside-running is what cut master's DESTTO shard.
   - Estimates: h1 about 09:00 to 10:00, which is ready by 14:00. rodhold-1 about 10:00 to 11:30, done before 14:30.
+- a0-189b DONE (08:03, side lane). Step 1: all 12 gates PASS on 91a01202d. FRAMECOST: FAIL (16), and the 16 rows are word for word the same as 187's (a0-188b's m_FRAMECOST.log), by name and number. Nothing else was red, so there was no m run.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -406,6 +406,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| a0-189b | 08:03 | end | a0-189b: b 91a01202d (claude/a0-cand-189src2) built here, never committed; m fbe605812 committed built, not built. done; lane/-/-/side lane: /workspace/wtfix, beside pilot-least-g1 (main lane, /workspace/wt), at A0 Integration's word; started 07:53:41, free memory 12392 MB; build b/0/91a01202d/node tools/build.js (in flyDiy); b step1/0/91a01202d/node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,GFX,MIRROWN,WATER,REFLOCK,LAKEBED,ASSETS,PROGRAMS,MATLIB,WORLDRENDER,FLIGHTREC; b step2/1/91a01202d/node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST; FRAMEC |
 | planes-dc3-1 | 07:52 | end | planes-dc3-1: side a 5c93fd87c (built here), side m fc58d4cca. done; DONE |
 | a0-188u | 07:27 | end | a0-188u: ba0691937 in /workspace/wtfix (a worktree of the full-history repo, not shallow: false), built here from sources, never committed; run beside the queue's job (A0 Assist: at once). done; build/0/ba0691937/node flyDiy/tools/build.js; run/0/ba0691937/cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE,GAUGECULL; a0-188u DONE |
 | a0-187bc | 07:09 | end | a0-187bc: d3951ddab in /workspace/wtfix (a worktree of the full-history repo, not shallow: false), built files committed, not built; run beside the queue's job (A0 Assist: at once). done; run/0/d3951ddab/cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE; a0-187bc DONE |
