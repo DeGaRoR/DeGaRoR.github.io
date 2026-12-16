@@ -1,0 +1,9 @@
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+PANEL     PASS     1.1 s
+total              1.1 s
+wall               1.1 s  (jobs 2)
+
+BATTERY: PASS
