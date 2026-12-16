@@ -1,8 +1,8 @@
-job pl-impshare-fc @ a88ee267d7dc741bb409ba333f7dd28058dfb278 — PARTIAL: branch FRAMECOST FAIL (41), cub did not boot; master run going
+job pl-impshare-fc @ a88ee267d7dc741bb409ba333f7dd28058dfb278 — DONE: branch FRAMECOST FAIL (41, cub did not boot); hotfix 185 FAIL (16)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-pl-impshare-fc PARTIAL: branch run done: GATE FRAMECOST: FAIL (41); the cub run did not boot (row below). Master (hotfix 185 e723d4d08) run going.
+pl-impshare-fc DONE: branch a88ee267d GATE FRAMECOST: FAIL (41) (its cub part did not boot); hotfix 185 e723d4d08 GATE FRAMECOST: FAIL (16). By row below.
 Branch a88ee267d7dc741bb409ba333f7dd28058dfb278, master side e723d4d08f6add68e4b7cdf29ae53dd3f74fea77 (hotfix 185). Run as two worktrees (one per SHA) instead of a git checkout -f in one tree; the commands in each are the job's own: cd flyDiy && node tools/build.js && sleep 20 && node tools/run_gates.js --jobs=1 --only=FRAMECOST. Built files not committed.
 Branch run: 03:16:17Z-03:18:50Z, exit 1, alone. build.js: build 38f4fbb0fda9 (run_gates.js rebuilt too, the same id). Full log: branch.log.
 The cub part failed to boot, word for word: "FAIL cub: the page booted, rolled out and rendered its views  (exit 1:   (framecost: 30 more warm frames for both cover rings to go idle)" (the next line is ")"). The cessna part booted: "ok   cessna: the page booted, rolled out and rendered its views  (garage 48.1 s, roll-out 74.0 s, total 126.1 s wall; 363 programs; page errors 14)".
@@ -48,6 +48,90 @@ GATE FRAMECOST: FAIL (41). Every FAIL row, word for word:
   FAIL cessna boot/rollout:world/three.updateMatrixWorld rose 0 -> 980
   FAIL cessna boot/rollout:world/world.grHeight rose 0 -> 2061434
   FAIL cessna boot/rollout:world/world.terrainH rose 0 -> 212681
+
+Master run (hotfix 185, e723d4d08, worktree of its own): 03:18:50Z-03:24:24Z, exit 1, alone. build.js: build 2d234c7a2ed3. GATE FRAMECOST: FAIL (16). Full log: master.log.
+  Its boot rows: "ok   cub: the page booted, rolled out and rendered its views  (garage 203.7 s, roll-out 39.4 s, total 303.4 s wall; 559 programs; page errors 290)" and "ok   cessna: the page booted, rolled out and rendered its views  (garage 221.7 s, roll-out 65.8 s, total 308.6 s wall; 569 programs; page errors 232)". (The branch's cessna: garage 48.1 s, 363 programs, page errors 14.)
+  Every FAIL row of master, word for word:
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+BY ROW (branch.log vs master.log):
+Read first: the branch's cub part did not boot, so the branch has NO cub numbers. The cub rows listed "master only" below are not "passing on the branch": they were not measured there.
+Non-number rows that FAIL on the branch only (ok on master):
+  FAIL cub: the page booted, rolled out and rendered its views  (exit 1: (framecost: 30 more warm frames for both cover rings to go idle)
+  FAIL cessna: the island textures keep no CPU copy after upload, the class weights are unbuilt, a lost context re-derives every one (G906)  (null)
+  FAIL SELF-TEST: the injections ran   (master: the four SELF-TEST injections a-d each "turns the gate red", ok)
+Number rows, by check name: same (both) 5, branch only 33, master only 11
+
+-- same (both): check | branch | master
+  cessna boot/garage:firstFrame/draws.total | 4726 -> 4830 | 4726 -> 4840   (numbers differ)
+  cessna boot/garage:firstFrame/three.frustumTests | 5363 -> 5489 | 5363 -> 5489
+  cessna boot/garage:landing/draws.total | 14178 -> 14490 | 14178 -> 14913   (numbers differ)
+  cessna boot/garage:landing/three.frustumTests | 16089 -> 16467 | 16089 -> 16851   (numbers differ)
+  cessna boot/garage:restore/three.updateMatrixWorld | 944 -> 962 | 944 -> 962
+
+-- branch only: check | branch | master
+  cessna stand/cb.onShadow | 0 -> 12 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna taxi/cb.onShadow | 0 -> 12 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna taxi/draws.shadow | 0 -> 180 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/draws | 90 -> 180 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/draws.fold | 6 -> 12 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/draws.own | 84 -> 168 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/owner.aircraft / skin / structure (alclad) + scuff | 16 -> 32 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/owner.aircraft / skin / surface (alclad) + scuff | 4 -> 8 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/owner.aircraft / skin / surface (bareAlu) + scuff | 14 -> 28 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/owner.aircraft / skin / surface (steelTube) + scuff | 36 -> 72 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/owner.aircraft / skin / surface (trim) + scuff | 6 -> 12 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/owner.shadow fold | 6 -> 12 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna craftsh/pass.? | 0 -> 180 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number) | (passes on master)
+  cessna boot/garage:compile/links | 92 -> 122 | (passes on master)
+  cessna boot/garage:landing/world.terrainH | 0 -> 3 | (passes on master)
+  cessna boot/rollout:frames/bytes.bufferData | 0 -> 95687880 | (passes on master)
+  cessna boot/rollout:frames/bytes.uniforms | 0 -> 759880 | (passes on master)
+  cessna boot/rollout:frames/draws.total | 0 -> 989 | (passes on master)
+  cessna boot/rollout:frames/links | 0 -> 33 | (passes on master)
+  cessna boot/rollout:frames/three.frustumTests | 0 -> 148 | (passes on master)
+  cessna boot/rollout:frames/three.updateMatrixWorld | 0 -> 3822 | (passes on master)
+  cessna boot/rollout:landing/bytes.bufferData | 0 -> 131072 | (passes on master)
+  cessna boot/rollout:landing/bytes.uniforms | 11104 -> 362852 | (passes on master)
+  cessna boot/rollout:landing/draws.total | 90 -> 493 | (passes on master)
+  cessna boot/rollout:landing/gl.calls | 1162 -> 5305 | (passes on master)
+  cessna boot/rollout:world/bytes.bufferData | 0 -> 32124108 | (passes on master)
+  cessna boot/rollout:world/bytes.uniforms | 0 -> 58860 | (passes on master)
+  cessna boot/rollout:world/draws.total | 0 -> 365 | (passes on master)
+  cessna boot/rollout:world/gl.calls | 0 -> 4660 | (passes on master)
+  cessna boot/rollout:world/three.frustumTests | 0 -> 336 | (passes on master)
+  cessna boot/rollout:world/three.updateMatrixWorld | 0 -> 980 | (passes on master)
+  cessna boot/rollout:world/world.grHeight | 0 -> 2061434 | (passes on master)
+  cessna boot/rollout:world/world.terrainH | 0 -> 212681 | (passes on master)
+
+-- master only: check | branch | master
+  cub boot/garage:firstFrame/bytes.uniforms | (no FAIL on the branch; cub: not measured there) | 676536 -> 686252
+  cub boot/garage:firstFrame/draws.total | (no FAIL on the branch; cub: not measured there) | 4098 -> 4180
+  cub boot/garage:firstFrame/three.frustumTests | (no FAIL on the branch; cub: not measured there) | 4557 -> 4654
+  cub boot/garage:landing/bytes.bufferData | (no FAIL on the branch; cub: not measured there) | 83912 -> 196608
+  cub boot/garage:landing/bytes.uniforms | (no FAIL on the branch; cub: not measured there) | 1949792 -> 2030484
+  cub boot/garage:landing/draws.total | (no FAIL on the branch; cub: not measured there) | 12304 -> 12933
+  cub boot/garage:landing/gl.calls | (no FAIL on the branch; cub: not measured there) | 61478 -> 65263
+  cub boot/garage:landing/three.frustumTests | (no FAIL on the branch; cub: not measured there) | 13681 -> 14346
+  cessna boot/garage:landing/bytes.bufferData | (no FAIL on the branch; cub: not measured there) | 0 -> 196608
+  cessna boot/garage:landing/bytes.uniforms | (no FAIL on the branch; cub: not measured there) | 2093728 -> 2169208
+  cessna boot/garage:landing/gl.calls | (no FAIL on the branch; cub: not measured there) | 69641 -> 73969
+Nothing re-pinned.
 
 ==== branch ====
 FRAMECOST      FAIL   ((exit code 1))
@@ -99,5 +183,26 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 GATE FRAMECOST: FAIL (41)
 
 ==== master ====
-(still running)
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
 

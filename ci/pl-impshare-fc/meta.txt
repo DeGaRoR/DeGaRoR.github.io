@@ -1,7 +1,7 @@
 job: pl-impshare-fc
 sha: a88ee267d7dc741bb409ba333f7dd28058dfb278 (checked with git rev-parse: )
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: branch FRAMECOST FAIL (41), cub did not boot; master run going
+state: DONE: branch FRAMECOST FAIL (41, cub did not boot); hotfix 185 FAIL (16)
 
 [branch]
 start 2026-12-16T03:16:17Z
@@ -11,4 +11,5 @@ end 2026-12-16T03:18:50Z rc=1
 [master]
 start 2026-12-16T03:18:50Z
 cmd: cd flyDiy && node tools/build.js && sleep 20 && node tools/run_gates.js --jobs=1 --only=FRAMECOST
+end 2026-12-16T03:24:24Z rc=1
 
