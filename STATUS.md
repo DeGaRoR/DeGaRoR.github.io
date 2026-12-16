@@ -1,6 +1,6 @@
-2026-12-16T16:47:12Z
+2026-12-16T16:48:34Z
 RUNNING: deform-ws189-card since 16:46:34Z
-QUEUE PLACES: 1 deform-ws189-master / 2 floatkit-2 / 3 planes-ws332-r1-b5 / 4 planes-ws332-r1-m5 / 5 presetnote-1 / 6 engunits-ab-2 / 7 pilot-taxi-fix-2 + pilot-taxi-live-2 (side by side) / 8 draw-out-1 / 9 progsort-pics-1 / 10 treesheets-shards-1
+QUEUE PLACES: 1 deform-ws189-master / 2 floatkit-2 / 3 planes-ws332-r1-b5 / 4 planes-ws332-r1-m5 / 5 presetnote-1 / 6 engunits-ab-2 / 7 pilot-taxi-fix2-2 + pilot-taxi-live-2 (side by side) / 8 draw-out-1 / 9 progsort-pics-1 / 10 treesheets-shards-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -31,3 +31,4 @@ a0-sheets (450540ad2 build c5f3015efafa): BOOT/UISMOKE/GFX/IMPSHARE PASS; FRAMEC
 progsort-p1 DONE 16:08Z: PROGSORT PASS, P1r/P2r ok (claude/ci-results-progsort-p1)
 pilot-tips-b DROPPED 16:16Z by * Pilot (replaced by pilot-taxi-fix-2/-live-2)
 a0-sheets-ts DONE 16:46Z: TREESHEETS PASS direct --cap 3600 (37.7 min)
+pilot-taxi-fix-2 DROPPED ~16:55Z by * Pilot (replaced by pilot-taxi-fix2-2)
