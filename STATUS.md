@@ -1,5 +1,5 @@
-2026-12-16T11:44:56Z
-RUNNING: cabinfar-12 crash probe + cabinfar-13 (two lanes side by side) since 11:44:3xZ
+2026-12-16T12:05:48Z
+RUNNING: cabinfar-14 (two lanes: E then G, I; F then H, I beaver) since 12:03:2xZ
 QUEUE PLACES: 1 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5; dumps M2 and N2 pushed) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 engunits-ab-1 part 2 / 8 planes-ws332-r1-b5 / 9 planes-ws332-r1-m5 / 10 presetnote-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
@@ -19,7 +19,7 @@ Finished jobs:
 - cabinfar-12 (fleet fixes ~10:30Z, by 12:00Z; + A0's PC-6 glass probes): LIGHT job beside TOUR (a node gate, opens no page), from 10:34Z. Probes start only while TOUR runs; tree-sheets-2 waits for the probe running when TOUR ends; probes left then are held.
 - mirfar-1 (* World): WITHDRAWN ~10:46Z before it started; taken out of the queue.
 - TOUR ended 11:16:55Z while the idle probe ran (from 11:14:34Z): tree-sheets-2 waits for it (<= 25 min). Then the crash probe and cabinfar-12 run 3 (f94415171) are HELD (page jobs; tree-sheets-2's page gates follow) until a gap.
-- A0 ~11:25Z: cabinfar-12 crash probe + run 3 at tree-sheets-2's next step boundary (after its dump on N2). ~11:30Z run 3 dropped, replaced by cabinfar-13 (fleet fixes, by 13:00Z): two lanes side by side there (crash, A, C | lookprobes, hurtprobes); tree-sheets-2 waits for both.
+- A0 ~11:25Z: the simple-cabin bench (cabinfar-12 crash probe, then cabinfar-13, now cabinfar-14 which replaces 13) at tree-sheets-2's step boundary after its dump on N2; tree-sheets-2's remaining steps wait for it. cabinfar-14 runs in two lanes.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
@@ -39,3 +39,5 @@ Finished jobs:
 - cabinfar-9 (acbfbfba6, Jodel only) DONE 08:27Z: GATE CABINFAR: PASS
 - cabinfar-11 (442f28fc5, build c94b673d14c5) DONE 10:05Z: step 1 jodel/beaver PASS, C172 FAIL [C8], pc6 FAIL [C5]; step 2 10 PASS, FRAMECOST 16, JOINPARITY 4; C172 _b (15dcb180a check) PASS; 5 counts exit 0
 pilot-bowl-g1-w5 (90e51f3b2, build acedfc6abb97): TOUR FAIL(2)/FAIL(4)/FAIL(1)/PASS; the 7 FAIL rows identical to pilot-least-h2's; DONE 11:2xZ
+cabinfar-12 (d713b5bb4 build c94b673d14c5; probes b6bb20f0c): CABINFAR PASS x2 (C5 ok on PC-6, Cub, C172); probes drop4/drop8 no crack, idle VANISHED 87, crash 4 cracks kept; run 3 dropped; DONE 11:5xZ
+cabinfar-13 (f6d43eee6): lookprobes x2 exit 0; A and Cub hurtprobe stopped (owner), C skipped; DONE 12:0xZ
