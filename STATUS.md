@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T06:57:27Z)
+# WORKER-3 status (2026-12-16T07:41:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -795,9 +795,11 @@ QUEUE PLACES (WORKER-3, 06:50Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds
 [06:51Z] * Perf Lead: pl-mirover-1 (1) is in, on a96a7ae8d (built, not committed): 12 of 12 PASS: MIRROWN, WATER, WATERDAMP, WATERRAMP, WATERTANK, LAKEBED, REFLOCK, HULL, WORLDRENDER, GFX, FLIGHTREC and BUILD. BATTERY: PASS, wall 544 s. (2) FRAMECOST, alone at --jobs=1 --verbose after the sleep 20, is running.
 [06:57Z] * Perf Lead: pl-mirover-1 DONE and PUSHED (claude/ci-results-pl-mirover-1, with framecost.log whole). (1): 12/12 PASS. (2) FRAMECOST: FAIL (16). Both boots ok (cub 338.5 s wall, cessna 339.8 s). The 16 rows match WORKER-5's pl-impshare-fc2 list word for word, number for number. That list WORKER-5 reported as identical to hotfix 185 (e.g. "cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608", "cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962"). So no FRAMECOST row is MIR-OVER's own. pl-impshare-2 starts now.
 QUEUE PLACES (WORKER-3, 06:57Z): running pl-impshare-2 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-32-hw / 4 reds-29c-taxiclear / 5 pilot-w2 / 6 floatkit-limits-1
+[07:41Z] * A0 REDS: reds-derived187-3 (0ebda7e70, no build) is queued at the end of the queue, ahead of floatkit-limits-1 only, since A0 Integration set that last. There are no reds-full jobs here, and a0- jobs still go first. It runs your command as sent, alone, not through run_gates, with no timer, and with the whole process tree's peak RSS sampled. The full log is pushed every 10 min. summary.txt has the "list:N name: ok" lines, every FAIL line, the GATE DERIVED lines, and any OOM kills during the run. Note for the box: earlier tonight DERIVED's single process (the old all-in-one gate) reached 13.6 GB alone and was OOM-killed; this box has ~15 GB.
+QUEUE PLACES (WORKER-3, 07:41Z): running pl-impshare-2 / 1 reds-small-2 / 2 garage-engn-2 / 3 reds-32-hw / 4 reds-29c-taxiclear / 5 pilot-w2 / 6 reds-derived187-3 / 7 floatkit-limits-1
 
 ## Running now
-pl-mirover-1
+pl-impshare-2
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -814,12 +816,12 @@ pl-mirover-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-impshare-2 - 74d54b06755d19f628c096ab77fed6b03ef32d6c (74d54b067)
-16. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
-17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
-18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
-19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. pilot-w2 - 415ec34c12f0c7a87e93d7b324281145014ef722 (415ec34c1)
+15. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
+16. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
+17. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
+18. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
+19. pilot-w2 - 415ec34c12f0c7a87e93d7b324281145014ef722 (415ec34c1)
+20. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
 21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
