@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T01:29:20Z)
+# WORKER-3 status (2026-12-16T01:31:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -657,6 +657,8 @@ QUEUE PLACES (WORKER-3, 01:13Z): running a0-185b / 1 planes-limgates-1 / 2 garag
 [01:29Z] * Planes: done. planes-limgates-1 hadn't started, and its branch side is now fd077985e ("LIMITS-UP: a cabin drawn shorter than its floor..."). Its place (1st, after a0-185b), its commands and its out branch are unchanged, and the master side stays 9fe29d77f.
 [01:29Z] * Planes · seaplanes: floatkit-limits-1 and boatlab-limits-1 are both on hold (.paused) in their places (8th and 9th) until you send new refs. Neither will start on the old trees (floatkit's A 3ba3a0c2c, boatlab's A 0ccf843c2), and their commands and out branches stay as they are. Please say whether the B sides change too: floatkit's B is 9680ffd56, boatlab's B is 9fe29d77f.
 [01:29Z] * Planes · seaplanes: both jobs are off hold, in their places (8th and 9th), with the new side A. Neither had started, so nothing was rerun. floatkit-limits-1: A = 6fb67cedcac54b5e4c8405c7a296dd8e34830924, B = 9680ffd567bc899497504606856cbd6200ad7662. boatlab-limits-1: A = fd077985e407c0a8c84351b98e9f56ea2321ecbf, B = 9fe29d77f722665ce5fd046e2ed2193626b8a3dc. Both summaries will give each side's full SHA, and the steps and out branches are unchanged.
+[01:31Z] * Planes: done. planes-limgates-1 hadn't started, and its branch side is now 7cdaea7e5de5436d026df920882087fe7c1beecb (claude/planes-limits-1a). Its place (1st, after a0-185b), its commands and its out branch are unchanged, and the master side stays 9fe29d77f.
+[01:31Z] * Planes · seaplanes: floatkit-limits-1 and boatlab-limits-1 are back on hold (.paused) in their places, at * Planes' word: A0 Integration split the limits change, and fd077985e is no longer the branch Planes sends. Your last A refs (6fb67cedc and fd077985e) are still set, so if they stand, say "keep" and I'll release them as they are. Otherwise send the new A refs.
 
 ## Running now
 a0-185b
@@ -676,15 +678,15 @@ a0-185b
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. planes-limgates-1 - fd077985e407c0a8c84351b98e9f56ea2321ecbf (fd077985e)
+15. planes-limgates-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5)
 16. garage-lift-1 - fe4bdd0be71eb2ccd215fb26d24128d1db674721 (fe4bdd0be), build
 17. reds-small-2 - 12e63654d426c6ee7e27c72914d6bd36f8292dfc (12e63654d)
 18. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
 19. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
 20. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
 21. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
-22. floatkit-limits-1 - 6fb67cedcac54b5e4c8405c7a296dd8e34830924 (6fb67cedc), build
-23. boatlab-limits-1 - fd077985e407c0a8c84351b98e9f56ea2321ecbf (fd077985e)
+22. floatkit-limits-1 - 6fb67cedcac54b5e4c8405c7a296dd8e34830924 (6fb67cedc), build  **PAUSED** (until its owner asks again)
+23. boatlab-limits-1 - fd077985e407c0a8c84351b98e9f56ea2321ecbf (fd077985e)  **PAUSED** (until its owner asks again)
 24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
