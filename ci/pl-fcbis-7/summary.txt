@@ -1,0 +1,89 @@
+pl-fcbis-7: per ref, the GATE line, then MEASURED (baseline) for cub and cessna, from each '<plane> · boot steps: counter, baseline, now' section. A missing row = NO SUCH ROW; a missing GATE line = NO VERDICT.
+Each ref alone (light lane closed), 20 s quiet, in its own worktree: (flyDiy/) node tools/build.js && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST > <sha9>.log; oldest first.
+
+50d13c493 (50d13c4939170c91ba75080dc205587c2c92d435): GATE FRAMECOST: FAIL (10)   [429 s (build included), EXIT 1, build 0, memory kills/cuts 0]
+  cub     boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cub     boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cub     boot/garage:firstFrame/links             NO SUCH ROW
+  cub     boot/garage:landing/draws.total          NO SUCH ROW
+  cub     boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cub     boot/garage:landing/links                1 (1)
+  cessna  boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cessna  boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cessna  boot/garage:firstFrame/links             NO SUCH ROW
+  cessna  boot/garage:landing/draws.total          NO SUCH ROW
+  cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cessna  boot/garage:landing/links                NO SUCH ROW
+
+0aba98bf3 (0aba98bf3a0cefd0e3d9da189e64b7aeefe344ed): GATE FRAMECOST: FAIL (11)   [376 s (build included), EXIT 1, build 0, memory kills/cuts 0]
+  cub     boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cub     boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cub     boot/garage:firstFrame/links             NO SUCH ROW
+  cub     boot/garage:landing/draws.total          NO SUCH ROW
+  cub     boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cub     boot/garage:landing/links                1 (1)
+  cessna  boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cessna  boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cessna  boot/garage:firstFrame/links             NO SUCH ROW
+  cessna  boot/garage:landing/draws.total          NO SUCH ROW
+  cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cessna  boot/garage:landing/links                NO SUCH ROW
+
+83ecc3f57 (83ecc3f577a59a6eb2d307c89a8b502bc92202f0): GATE FRAMECOST: FAIL (2)   [319 s (build included), EXIT 1, build 0, memory kills/cuts 0]
+  cub     boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cub     boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cub     boot/garage:firstFrame/links             NO SUCH ROW
+  cub     boot/garage:landing/draws.total          NO SUCH ROW
+  cub     boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cub     boot/garage:landing/links                1 (1)
+  cessna  boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cessna  boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cessna  boot/garage:firstFrame/links             NO SUCH ROW
+  cessna  boot/garage:landing/draws.total          NO SUCH ROW
+  cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cessna  boot/garage:landing/links                NO SUCH ROW
+
+e6f28a133 (e6f28a1338f102238deed6795d5eee4c478dc271): GATE FRAMECOST: FAIL (2)   [357 s (build included), EXIT 1, build 0, memory kills/cuts 0]
+  cub     boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cub     boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cub     boot/garage:firstFrame/links             NO SUCH ROW
+  cub     boot/garage:landing/draws.total          NO SUCH ROW
+  cub     boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cub     boot/garage:landing/links                1 (1)
+  cessna  boot/garage:firstFrame/draws.total       NO SUCH ROW
+  cessna  boot/garage:firstFrame/bytes.bufferData  NO SUCH ROW
+  cessna  boot/garage:firstFrame/links             NO SUCH ROW
+  cessna  boot/garage:landing/draws.total          NO SUCH ROW
+  cessna  boot/garage:landing/bytes.bufferData     NO SUCH ROW
+  cessna  boot/garage:landing/links                NO SUCH ROW
+
+FAIL rows, word for word, per ref:
+  50d13c493:
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub stand/three.updateMatrix rose 4538 -> 5114 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub stand/three.updateMatrixWorld rose 13795.5 -> 16538 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub taxi/three.updateMatrix rose 4552 -> 5131 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub taxi/three.updateMatrixWorld rose 13874 -> 16615.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna stand/three.updateMatrix rose 5915 -> 6491 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) (the cub's measured rise: the same world objects) - cessna stand/three.updateMatrixWorld rose 14377 -> 17119.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna taxi/three.updateMatrix rose 5928 -> 6507 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna taxi/three.updateMatrixWorld rose 14455 -> 17196.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  0aba98bf3:
+    FAIL cub stand/grow.texSubImage2D rose 104597104 -> 106820984 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub stand/three.updateMatrix rose 4538 -> 5114 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub stand/three.updateMatrixWorld rose 13795.5 -> 16537.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub taxi/three.updateMatrix rose 4552 -> 5130 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cub taxi/three.updateMatrixWorld rose 13874 -> 16615.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna stand/three.updateMatrix rose 5915 -> 6491 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) (the cub's measured rise: the same world objects) - cessna stand/three.updateMatrixWorld rose 14377 -> 17119.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna taxi/three.updateMatrix rose 5928 -> 6508 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL NAMED RED WS-154: the new sites' static objects not frozen (scenery-ship-24/30, L40T): +20 % matrix updates a frame - FIX: freeze them (render_premises freezeStatic) - cessna taxi/three.updateMatrixWorld rose 14455 -> 17196.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  83ecc3f57:
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  e6f28a133:
+    FAIL cub stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    FAIL cessna stand/world.terrainH rose 137.5 -> 140.5 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
