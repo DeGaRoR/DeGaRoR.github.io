@@ -1,1 +1,2 @@
 fly_cub_w4|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w4
+fly_cub_mn|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME mn_strip
