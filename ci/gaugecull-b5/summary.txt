@@ -87,3 +87,4 @@ GATE FRAMECOST: FAIL (18)
 ==== count_cub ====
 (no gate sections: probe output, see the log)
 
+gaugecull-b5 DONE
