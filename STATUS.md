@@ -1,6 +1,6 @@
-2026-12-16T02:57:45Z
-RUNNING: RUNNING: gaugecull-m5 batch 1 (master c1d0e0def) since 02:57Z; light lane free
-QUEUE PLACES: QUEUE PLACES: 1 gaugecull-m5 DMGGLASS / 2 tree-sheets-1 / 3 draw-who-1 / 4 progsort-p1 / 5 deform-ws189-card / 6 deform-ws189-master / 7 floatkit-2 / 8 cabindraws-5 p3 / 9 engunits-ab-1 p2 / 10 planes-ws332-r1-b5 / 11 planes-ws332-r1-m5
+2026-12-16T03:12:24Z
+RUNNING: RUNNING: gaugecull-m5 batch 1 (master c1d0e0def) since 02:57Z, then its DMGGLASS
+QUEUE PLACES: QUEUE PLACES: 1 pl-impshare-fc / 2 pavmem-1 / 3 tree-sheets-1 / 4 draw-who-1 / 5 progsort-p1 / 6 deform-ws189-card / 7 deform-ws189-master / 8 floatkit-2 / 9 cabindraws-5 p3 / 10 engunits-ab-1 p2 / 11 planes-ws332-r1-b5 / 12 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -16,23 +16,9 @@ Finished jobs:
 - ~01:06Z 16 Dec: SECOND CONTAINER RESTART; every process ended. Cut: engunits-e0-3 step 2 (30 s in; step 1 had ended rc 0 and is pushed) and pilot-t42f-td shard 1 (00:29-01:06Z). Both restarted at once from the start; cut logs kept as *_cut_by_restart*.
 - * Livery: engunits-e0-4 (75081a8a1, build 1c8ff35aa7c9; master 9fe29d77f build d267b2482c6b) ran after defaults-g1 and defaults-g2 (A0 orders came first).
 - * Pilot: pilot-ls4-tow2 WITHDRAWN (never started). pilot-bvlim (a3de79a66, build d1493ca7ad63) runs in the light lane at once.
+- pl-impshare-fc (* Perf Lead; pl- goes first): after gaugecull-m5, two worktrees (a88ee267d, then hotfix 185 e723d4d08) instead of a checkout -f in one tree. pavmem-1 (* World, A0's job; 8 GiB heap, a page process): alone right after it, before tree-sheets-1 (which wants nothing with a page beside).
 
 - (earlier finished jobs: see finished list in git history of this branch, and each claude/ci-results-<id> branch)
-- townppl1 batches 1-6: PASS except PREMRASTER, PREMCOOK, ASSETS, FRAMECOST (18 rows) FAIL; NOCONES NO VERDICT (killed), re-run 4b pending. Pushed.
-- fwide4: part1 9 PASS + COVERBLOCKS FAIL; FRAMECOST branch FAIL (16), master FAIL (18): 16 same, 2 master-only (taxi/tris.main cub+cessna). Pushed, fwide4 DONE.
-- progsort-u1: PROGSORT PASS, PROGSORT-SELFTEST PASS. Pushed.
-- pilot-l1w-b (fix): GATE ONEWAYLAND: FAIL (2) (w2 story final, 0 and 1 kt). Pushed.
-- pilot-l1w-x (mutant, expected red): GATE ONEWAYLAND: FAIL (28). Pushed.
-- draw-why-2: WITHDRAWN by its owner, dropped unrun.
-- townppl1 DONE: 17 PASS; FAIL PREMRASTER, PREMCOOK, ASSETS, NOCONES (re-run alone), FRAMECOST (18).
-- pilot-l1w-b2: GATE ONEWAYLAND: PASS. Pushed.
-- fwrow7 (M c1d0e0def x3, B 97480bbfe x3, alone): planting row M FAIL 3/3 (0 plants); B ok 2/3 (1348, 1369), FAIL 1/3 (run2, 0 plants). Pushed.
-- planes-arch2 (b297e60ed): archaeopteryx BAKE rejected-takeoff 27 s, JOINED completed; ls4 BAKE capsized, JOINED rejected-takeoff 8 s; motorglider both completed; caravan BAKE completed, JOINED rejected-takeoff 8 s. Pushed.
-- engunits-e0-2 (a8c603a27 vs master c1d0e0def, built): step 1 FRAMES/PARTS/ENGCONFIG FAIL, JOINPARITY '3 FAIL', identical both sides; step 2 ui exit 0; step 3 branch 16 PASS / 3 FAIL (UISMOKE, PHONETAP no GPU, GARAGETAPS), master 15/3 same rows; ENGUNITS PASS, check 5 761 s. Pushed.
-- a0-183p (a0c0713c1, alone): GATE BETA: FAIL, 1 row ('categorizes extra rows as WIP'); the beta boot all 11 ok; 'pictures are current' ok this time. Pushed.
-- gaugecull-b6 (9bbee7c80): GAUGECULL PASS (632 s), DMGGLASS PASS (154 s, browser part ran). Pushed.
-- a0-183r (288999f43, alone, direct): GATE RETRACT: PASS, 1359 s, 0 FAIL rows. Pushed.
-- a0-182cb (97f6c494c, build 4a49e3b577d8 UNCOMMITTED, no candidate branch - not allowed): BUILT, COMMITHYGIENE, BUILD, JOIN PASS; SPAWNSEAT and SIMWORKER-START print 'PASS - N checks' (runner table FAIL on format), rows all ok. Pushed.
 - a0-182d (9154e530f, build bd15775a85b9 UNCOMMITTED, no candidate branch - not allowed): STOPPED at A0 Assist's word after step 4 branch. Step 2: SIMWORKER-PAGE FAIL (4), SIMWORKER-PLACE FAIL (12), others PASS; UISMOKE PASS whole; FRAMECOST branch FAIL (16). Pushed.
 - beta-boatlab-1 (53a041fad, alone, full history): GATE BETA: FAIL, 1 row: 'pictures are current' (50, 106, 107, 111); WIP row ok. Pushed.
 - a0-185cam (e8a8f6f53, build 4804e22b7e87 uncommitted): GARAGEBUGS-PAGE PASS, GARAGEBUGS PASS. Pushed.
