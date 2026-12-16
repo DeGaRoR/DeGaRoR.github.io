@@ -1,6 +1,6 @@
-2026-12-16T12:43:09Z
-RUNNING: cabinfar-14 I Jodel since 12:35:11Z (then: Jodel again only if C19 red with br 0, Beaver, PC-6 again, with 7d3b6f16d's check file; H left out)
-QUEUE PLACES: 1 tree-sheets-2 (compare, NOCONES, gates N2 + FRAMECOST M2, step 5) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 planes-ws332-r1-b5 / 8 planes-ws332-r1-m5 / 9 presetnote-1 / 10 engunits-ab-2
+2026-12-16T12:54:02Z
+RUNNING: cabinfar-14 PC-6 again (I_pc6_b, new check file) since 12:53Z
+QUEUE PLACES: 1 tree-sheets-3 (replaces tree-sheets-2's rest) / 2 draw-who-1 / 3 progsort-p1 / 4 deform-ws189-card / 5 deform-ws189-master / 6 floatkit-2 / 7 planes-ws332-r1-b5 / 8 planes-ws332-r1-m5 / 9 presetnote-1 / 10 engunits-ab-2
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -13,15 +13,14 @@ Finished jobs:
 - tree-sheets-2 (* World · piers ~06:15Z) REPLACES tree-sheets-1 steps 2-4, same place (after cabindraws-6). Its M FRAMECOST is not run: pl-base186-1 holds one for 008d91cf1 (--jobs=1).
 - presetnote-1 (* World ~07:20Z, 'after pavmem-2, not urgent'): pavmem-2 already done, so at the end of the queue in arrival order; A0 can move it.
 - A0 Integration ~07:50Z: cabinfar-9 first after the running job (tree-sheets-2 step 1, not stopped), then tree-sheets-2 steps 2-4. Fleet fixes: cabinfar-9 -> only its Jodel check (on acbfbfba6); cabinfar-10 held, then replaced by cabinfar-11 (~07:55Z) in the same place: after the Jodel check, before tree-sheets-2 steps 2-4. Step 2 one gate per call, each pushed as it ends.
-- tree-sheets-2 steps 2-4 moved to newer refs (* World · piers ~08:25Z): N fed1e4f75, M master 4b0972afc (hotfix 189); + step 5 (treesheets on N again). Same place: after cabinfar-11. They had not started.
 - cabinfar-11: after step 2, the C172 run with 15dcb180a's check file (_b), and PC-6/Beaver again if their only red was C8 (fleet fixes ~08:40Z).
-- pilot-bowl-g1-w5 (TOUR): Pilot's new SHA 90e51f3b2 arrived ~10:10Z; runs next: after tree-sheets-2's running step (dump on M2), before its dump on N2. Needed by 15:00Z.
 - cabinfar-12 (fleet fixes ~10:30Z, by 12:00Z; + A0's PC-6 glass probes): LIGHT job beside TOUR (a node gate, opens no page), from 10:34Z. Probes start only while TOUR runs; tree-sheets-2 waits for the probe running when TOUR ends; probes left then are held.
 - mirfar-1 (* World): WITHDRAWN ~10:46Z before it started; taken out of the queue.
 - TOUR ended 11:16:55Z while the idle probe ran (from 11:14:34Z): tree-sheets-2 waits for it (<= 25 min). Then the crash probe and cabinfar-12 run 3 (f94415171) are HELD (page jobs; tree-sheets-2's page gates follow) until a gap.
 - A0 ~11:25Z: the simple-cabin bench (cabinfar-12 crash probe, then cabinfar-13, now cabinfar-14 which replaces 13) at tree-sheets-2's step boundary after its dump on N2; tree-sheets-2's remaining steps wait for it. cabinfar-14 runs in two lanes.
 - engunits-ab-2 (* Livery ~12:10Z): replaces engunits-ab-1 part 2 (dropped, never ran); normal order, after presetnote-1.
 - RULE (12:1xZ, after 3 OOM kills): memory limit 13.35 GiB (cgroup); a page process takes 2.5-5.4 GB; a CABINFAR run opens two. Nothing beside a CABINFAR run; page jobs one at a time.
+- tree-sheets-3 (* World · piers ~12:45Z) replaces tree-sheets-2's rest (dropped); after cabinfar-14, before draw-who-1.
 
 - rockdraw-2 (99bf59298): exit 0 x2; only I:coverRing | grass_wide3 differs (1 -> 2) in all 36 stand frame pairs
 - rockdraw-3 (99bf59298): STOPPED 8 min into its first arm, replaced by rockdraw-4 (NO VERDICT)
@@ -44,3 +43,4 @@ pilot-bowl-g1-w5 (90e51f3b2, build acedfc6abb97): TOUR FAIL(2)/FAIL(4)/FAIL(1)/P
 cabinfar-12 (d713b5bb4 build c94b673d14c5; probes b6bb20f0c): CABINFAR PASS x2 (C5 ok on PC-6, Cub, C172); probes drop4/drop8 no crack, idle VANISHED 87, crash 4 cracks kept; run 3 dropped; DONE 11:5xZ
 cabinfar-13 (f6d43eee6): lookprobes x2 exit 0; A and Cub hurtprobe stopped (owner), C skipped; DONE 12:0xZ
 engunits-ab-1 (f3c8796cc): part 1 SELF PASS, AB 49/49, COOL PASS x2, ENGUNITS PASS; part 2 dropped (engunits-ab-2 replaces it); DONE 12:1xZ
+tree-sheets-2 (7977e0699; fed1e4f75/4b0972afc): step 1 TREESHEETS PASS; dumps M2 54 sheets, N2 32 sheets (same trees 43f8fdca); rest dropped (tree-sheets-3); DONE 12:4xZ
