@@ -257,6 +257,11 @@ console.log('GATE GFX');
   // PAVE-MIN + DEFAULTS-1 (THE USER via A0, 16 Dec, after the full / min pictures: min on every preset but ultra, full on ultra, all three
   // stay in the menu): road and runway detail - a free reload row, 'auto' by the preset (a custom mix: its build preset's); a pick stays;
   // ?pavdetail= rigs over it; a change reloads the page only when the rung this load compiled differs
+  // PRESET-NOTE: ... and what 'auto' leaves for the next load after a preset's pick, the screen says
+  { const on = G.get().preset, say = (p, o) => G.nextLoad(Object.assign({ pavdetail: 'auto', bumps: 'auto' }, o), p);
+    ok(on === 'gamer' && say('gamer') === '' && /next time the page loads/.test(say('ultra')) && /next time the page loads/.test(say('retro')) &&
+       say('ultra', { pavdetail: 'min' }) === '' && say('custom') === '',
+       'picking a preset whose road detail or strip bumps wait for the next load says so (ultra, retro from gamer); silent when nothing waits, when the player pinned the row, and on a custom mix of this build'); }
   { const O = G.OPTIONS.find(o => o.k === 'pavdetail'), WANT = { laptop: 'min', potato: 'min', retro: 'min', current: 'min', gamer: 'min', ultra: 'full' };
     ok(O && O.free && O.reload && G.get().pavdetail === 'auto' && O.def === 'auto' && O.steps.map(x => x.v).join(',') === 'auto,full,low,min' && O.steps.filter(x => /^(low|min)$/.test(x.v)).every(x => /still feel/.test(x.why)) &&
        Object.keys(G.PRESETS).every(p => !('pavdetail' in G.PRESETS[p])) && G.GROUPS.find(g => g.k === 'terrain').rows.includes('pavdetail'),

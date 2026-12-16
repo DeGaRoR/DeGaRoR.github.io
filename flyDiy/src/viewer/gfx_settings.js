@@ -643,15 +643,19 @@
   // BUMP-DETAIL (WS-298): the rung by the preset (A0 14 Dec, the user's OK: today's on gamer and ultra, twice as wide on current, four times on
   // retro, laptop and the phone - potato); a custom mix takes its build's. BOOT_BUMPS: the rung this load's strips are built with
   const BUMPS_OF = { ultra: 'x1', gamer: 'x1', current: 'x2', retro: 'x4', potato: 'x4', laptop: 'x4' }, BUMPS_K = { x1: 1, x2: 2, x4: 4 };
-  const bumpsRung = () => { const q = /[?&]bumps=(x1|x2|x4)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
-    return S.bumps === 'auto' || !S.bumps ? (BUMPS_OF[S.preset] || BUMPS_OF[S.build] || 'x1') : S.bumps; };
+  const bumpsRung = (s = S) => { const q = /[?&]bumps=(x1|x2|x4)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
+    return s.bumps === 'auto' || !s.bumps ? (BUMPS_OF[s.preset] || BUMPS_OF[s.build] || 'x1') : s.bumps; };
   let BOOT_BUMPS = 'x1';   // set right after load() (the end of this file): read here, S would still be the default preset's
   // PAVE-MIN: the pavement program's rung, and the one this load compiles with (set after load(), like BOOT_BUMPS)
   // DEFAULTS-1 (the user via A0, 16 Dec): 'auto' is min on every preset but ultra; a custom mix takes its build's
   const PAVD_OF = { ultra: 'full', gamer: 'min', current: 'min', retro: 'min', potato: 'min', laptop: 'min' };
-  const pavRung = () => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
-    return S.pavdetail === 'auto' || !S.pavdetail ? (PAVD_OF[S.preset] || PAVD_OF[S.build] || 'min') : S.pavdetail; };
+  const pavRung = (s = S) => { const q = /[?&]pavdetail=(full|low|min)(?:&|$)/.exec((W.location && W.location.search) || ''); if (q) return q[1];
+    return s.pavdetail === 'auto' || !s.pavdetail ? (PAVD_OF[s.preset] || PAVD_OF[s.build] || 'min') : s.pavdetail; };
   let BOOT_PAVD = 'min';
+  // PRESET-NOTE: the road detail and the strip bumps on 'auto' follow a preset's change at the next load only (a reload would end a
+  // flight), and the screen says so: what the choice P, applied as preset p, leaves for that load ('' = nothing)
+  const nextLoad = (P, p) => { const s = { pavdetail: P.pavdetail, bumps: P.bumps, preset: p, build: S.build };
+    return pavRung(s) !== BOOT_PAVD || bumpsRung(s) !== BOOT_BUMPS ? 'Road and runway detail changes the next time the page loads.' : ''; };
   // VRAM-3 (Perf Lead 14 Dec, the user's GTX 1060 3GB log of 14 Dec): THE CARD'S OWN MEMORY caps the build levers whatever the
   // preset. Retro held 4.3 GB in the shed and 4.7 GB on the ground (the recorder's live count) on a 3 GB card - the driver paged
   // and the ground frames went to 77 ms of GPU and 70 ms of work. The two impostor arrays alone were 2 x 651 MB at a 1024 sheet.
@@ -1289,6 +1293,8 @@
 #gfxScreen .gsSeg button:hover{border-color:rgba(255,255,255,.34)}
 #gfxScreen .gsSeg button.on{background:var(--g-acc);color:var(--g-acc-ink);border-color:var(--g-acc);font-weight:600}
 #gfxScreen .gsSeg button[disabled]{opacity:.4;cursor:default}
+#gfxScreen .gsLater{padding:8px 22px;font-size:12.5px;line-height:1.35;border-top:1px solid var(--g-hair)}
+#gfxScreen .gsLater:empty{display:none}
 #gfxScreen .gsFoot{display:flex;align-items:center;gap:10px;padding:12px 22px;border-top:1px solid var(--g-hair);background:rgba(0,0,0,.12)}
 #gfxScreen .gsHelp{flex:1;font-size:12.5px;color:var(--g-dim);line-height:1.35;min-height:2.7em;display:flex;align-items:center}
 #gfxScreen .gsBtn{background:var(--ed-btn-bg,rgba(255,255,255,.06));border:1px solid var(--ed-btn-bd,rgba(255,255,255,.18));border-radius:6px;padding:9px 16px;font-size:14px}
@@ -1369,6 +1375,7 @@
       const restart = ch.some(k => needsRestart(k, P[k]));
       ap.disabled = !ch.length; rs.disabled = !ch.length;
       ap.textContent = !ch.length ? 'Apply' : restart ? 'Apply and restart' : 'Apply (' + ch.length + ')';
+      root.querySelector('.gsLater').textContent = restart ? '' : nextLoad(P, pp);   // (a restart brings it in by itself)
     };
     const applyNow = () => {
       const ch = changed(); if (!ch.length) return;
@@ -1400,6 +1407,7 @@
       const x = el('button', 'gsX', '×'); x.type = 'button'; x.title = 'close without applying (Esc)'; x.onclick = close; head.appendChild(x);
       pan.appendChild(head); pan.appendChild(el('div', 'gsRungs'));
       const body = el('div', 'gsBody'); body.appendChild(el('nav', 'gsNav')); body.appendChild(el('div', 'gsRows')); pan.appendChild(body);
+      pan.appendChild(el('div', 'gsLater'));
       const foot = el('div', 'gsFoot');
       const showReadout = el('div', 'gsHelp', frameText());
       foot.appendChild(showReadout);
@@ -1435,6 +1443,7 @@
     get: () => Object.assign({}, S),
     aaTier: () => aaTier(),   // AA-AUTO: the tier the aa row draws with ('auto' resolved by the screen)
     bumps: () => ({ rung: BOOT_BUMPS, k: BUMPS_K[BOOT_BUMPS] || 1, of: Object.assign({}, BUMPS_OF) }),   // BUMP-DETAIL: this load's rung (render_world stripSpec)
+    nextLoad,   // PRESET-NOTE: the screen's line on what a choice leaves for the next load (GATE GFX reads it)
     pavdetail: () => ({ rung: BOOT_PAVD, of: Object.assign({}, PAVD_OF) }),   // PAVE-MIN: this load's rung (pavement.js detail())
     BUDGETS, budget, townAll,   // G1230; G1526 townAll: Metlakatla built (the row under the budget's cap and the software rung): the build budget the world builds to (GFX.budget().mipSkip, .townBoot, ...)
     set, apply, mount, mountWorld, presetOf, frameText,
