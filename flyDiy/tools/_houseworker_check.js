@@ -38,6 +38,10 @@ const argv = process.argv.slice(2);
 const arg = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
 
 // the finish's uniform sets (the ones a build or a finish writes: premises_build.js uniGroups' top level)
+// (the gate's own tag on a finish's materials is a SYMBOL: the finish holds its materials, so under a plain key userData was a
+// circle, and the premises' tick, which signs each material by its userData's keys to merge the near town (render_premises
+// matSig), walked it for ever - REDS 16 Dec. Object.assign still copies it; Object.keys and JSON do not see it)
+const HWF = Symbol('houseworker finish');
 const finGroups = F => { const out = []; for (const k of ['SHADE_U', 'GLASS_U', 'SMOKE_U', 'GROUND_U']) { if (F[k]) out.push([k, F[k]]); if (F.HF && F.HF[k]) out.push(['HF.' + k, F.HF[k]]); } return out; };
 // ---- the digest of what an entry stands in the scene ----------------------------------------------------------------
 function digestEntry(W, h, detail) {
@@ -51,7 +55,7 @@ function digestEntry(W, h, detail) {
     H.update('m:' + m.type + '|' + (m.name || '') + '|' + [m.side, m.transparent, m.opacity, m.alphaTest, m.depthWrite, m.roughness, m.metalness, m.vertexColors, m.polygonOffset].map(num).join(','));
     if (m.color) H.update('c' + m.color.getHexString());
     for (const k of Object.keys(m.userData || {}).sort()) { const g = m.userData[k]; if (g && typeof g === 'object') for (const n of Object.keys(g).sort()) { const u = g[n]; if (u && typeof u === 'object' && 'value' in u) { const v = u.value; H.update(k + '.' + n + '=' + (typeof v === 'number' ? num(v) : v && v.toArray ? v.toArray().map(num).join(',') : typeof v)); } } }
-    const F = m.userData && m.userData.__hwF;
+    const F = m.userData && m.userData[HWF];
     if (F && !seenF.has(F)) { seenF.add(F); for (const [g, U] of finGroups(F)) for (const n of Object.keys(U).sort()) { const u = U[n]; if (u && typeof u === 'object' && 'value' in u) { const v = u.value; H.update('F' + g + '.' + n + '=' + (typeof v === 'number' || typeof v === 'boolean' ? num(v) : v && v.toArray ? v.toArray().map(num).join(',') : typeof v)); } } }
   };
   const obj = o => {
@@ -104,7 +108,7 @@ async function child(mode, idbDir, outFile) {
   // a call made while the page builds an entry itself (a HANGAR_GEN barrier, a miss: render_premises FLYDIY_HW_HERE) is kept apart
   const count = k => { if (WIN && WIN.FLYDIY_HW_HERE) k += '@here'; const s = calls[step] || (calls[step] = {}); s[k] = (s[k] || 0) + 1; };
   const wrap = (o, k, name) => { if (!o || typeof o[k] !== 'function' || o[k].__hw) return; const f = o[k]; o[k] = function () { count(name); return f.apply(this, arguments); }; o[k].__hw = true; };
-  const tagF = (G, W) => { if (!G || typeof G.makeFinish !== 'function' || G.makeFinish.__hwF) return; const mk = G.makeFinish; G.makeFinish = function () { const F = mk.apply(this, arguments); if (F && F.MAT) for (const k of Object.keys(F.MAT)) { const m = F.MAT[k]; if (m && m.userData) m.userData.__hwF = F; } return F; }; G.makeFinish.__hwF = true; };
+  const tagF = (G, W) => { if (!G || typeof G.makeFinish !== 'function' || G.makeFinish.__hwF) return; const mk = G.makeFinish; G.makeFinish = function () { const F = mk.apply(this, arguments); if (F && F.MAT) for (const k of Object.keys(F.MAT)) { const m = F.MAT[k]; if (m && m.userData) m.userData[HWF] = F; } return F; }; G.makeFinish.__hwF = true; };
   const t0 = Date.now();
   const hooks = {
     afterScript(name, P) {
