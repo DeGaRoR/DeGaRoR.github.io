@@ -599,9 +599,16 @@ async function census(build) {
   // the boot's LANDING (every step ran; the frames until the overlay lifts) is its own row, not the last step's
   let cur = null, rows = null;
   const landing = () => { const B = W.BOOT; if (bootMark.cur && B && B.state === 'landing' && !/:landing$/.test(bootMark.cur)) bootMark.open(bootMark.cur.split(':')[0] + ':landing'); };
+  // FRAMECOST_ROWS=1 (World, 16 Dec; a debugging aid, never the gate's): every GL draw of the main pass by the object three was drawing,
+  // frame by frame, for the frames a view's median is taken from (stderr 'ROWS <view> <json>')
+  const GLW = process.env.FRAMECOST_ROWS ? { t: null, rows: [] } : null; let viewTagW = () => '';
+  if (GLW) { const d0 = P.rec.draw; P.rec.draw = function (name, a) { if (GLW.t && P.rec.phase === 'main') { const o = C.cur, p = []; for (let n = o; n && p.length < 3; n = n.parent) if (n.name) p.unshift(n.name);
+      const m = o && [].concat(o.material)[0], k = (o ? (o.isInstancedMesh ? 'I:' : o.isBatchedMesh ? 'B:' : '') + (p.join('/') || o.type) + ' | ' + (m ? m.name || m.type : '-') : 'no object') + ' | ' + name; GLW.t[k] = (GLW.t[k] || 0) + 1; } return d0.apply(this, arguments); }; }
   P.onFrame((ph) => {
     if (ph === 'start') { landing(); if (C.injectFrame) C.injectFrame(P.frameNo); if (C.uni) { C.uni.on = !!rows; if (rows && !rows.length) { C.uni.t = {}; C.uni.n = 0; } if (rows) C.uni.n++; } wrapPremises(FP && FP.world(), C); P.rec.resetUsed(); C.drawn = rows ? [] : null; C.drawnShadow = rows ? [] : null; C.shadowPass = rows && SHADOW_PASSES ? [] : null; if (C.shadowPass && !rows.length) C.lastPasses = {}; cur = snap(); }
-    else if (ph === 'end' && rows && cur) { const r = diff(cur, snap()); r.programs = P.rec.progUsed.size; rows.push(r); if (C.drawn) { C.lastDrawn = C.drawn; C.lastShadow = C.drawnShadow; if (C.shadowPass) Object.assign(C.lastPasses, shadowPassList(C.drawnShadow, C.shadowPass)); } }
+    if (GLW && ph === 'start' && rows) GLW.t = {};
+    if (GLW && ph === 'end' && rows && cur && GLW.t) { const r = diff(cur, snap()); GLW.rows.push({ tag: viewTagW(), main: r['draws.main'], gh: r['world.grHeight'] || 0, t: GLW.t }); GLW.t = null; if (GLW.rows.length > 60) GLW.rows.shift(); }
+    if (ph === 'end' && rows && cur) { const r = diff(cur, snap()); r.programs = P.rec.progUsed.size; rows.push(r); if (C.drawn) { C.lastDrawn = C.drawn; C.lastShadow = C.drawnShadow; if (C.shadowPass) Object.assign(C.lastPasses, shadowPassList(C.drawnShadow, C.shadowPass)); } }
   });
   let FP = null;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
@@ -658,7 +665,7 @@ async function census(build) {
     const more = await settleUploads(n => P.frames(n), ringIdle, () => P.rec.bytes.bufferData || 0);
     if (more) console.error('  (framecost: ' + more + ' more warm frame' + (more > 1 ? 's' : '') + ' for both cover rings to go idle)');
     const grow = texUp() - tex0;
-    rows = []; await P.frames(frames || FRAMES); const r = median(rows); rows = null; for (const k of Object.keys(r)) if (/^house\.ms/.test(k)) delete r[k]; r['grow.texSubImage2D'] = grow; return r; };
+    if (GLW) GLW.rows = []; rows = []; await P.frames(frames || FRAMES); if (GLW && viewTag) process.stderr.write('ROWS ' + viewTag + ' ' + JSON.stringify(GLW.rows) + '\n'); const r = median(rows); rows = null; for (const k of Object.keys(r)) if (/^house\.ms/.test(k)) delete r[k]; r['grow.texSubImage2D'] = grow; return r; };
   const views = {};
   C.phase = () => P.rec.phase;
   if (SHADOW_PASSES) shadowPassHooks(W, C);
