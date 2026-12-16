@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T02:35:47Z)
+# WORKER-3 status (2026-12-16T02:39:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -675,6 +675,8 @@ QUEUE PLACES (WORKER-3, 02:13Z): running planes-limgates-1 / 1 garage-lift-2 / 2
 QUEUE PLACES (WORKER-3, 02:17Z): running planes-limgates-1 / 1 a0-185dm2 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti / 11 pilot-flut
 [02:35Z] * A0 Assist: a0-185dm2 is withdrawn and taken out of the queue. It hadn't started, so nothing ran.
 QUEUE PLACES (WORKER-3, 02:35Z): running planes-limgates-1 / 1 garage-lift-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 floatkit-limits-1 / 8 boatlab-limits-1 / 9 pilot-alti / 10 pilot-flut
+[02:39Z] * Pilot: pilot-flut is dropped and taken out of the queue. It hadn't started. pilot-alti (0abc9920a) stays queued, now 9th, behind planes-limgates-1 and the 8 jobs before it. Only an A0 session can move it up for taxi4-2.
+QUEUE PLACES (WORKER-3, 02:39Z): running planes-limgates-1 / 1 garage-lift-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-l1w-g-m / 7 floatkit-limits-1 / 8 boatlab-limits-1 / 9 pilot-alti
 
 ## Running now
 planes-limgates-1
@@ -703,8 +705,7 @@ planes-limgates-1
 21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 22. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
 23. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
-24. pilot-flut - d6c7d60de38b41fa5cbe5dd9fbaf2d54eeb60fdb (d6c7d60de), build
-25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+24. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
