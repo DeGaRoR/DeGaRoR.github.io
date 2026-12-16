@@ -1,6 +1,6 @@
-2026-12-16T17:40:40Z
-RUNNING: a0-198is since 17:40Z (IMPSHARE on 3000143ba, alone; the last job: A0 Integration wrapped up the week, everything else dropped)
-QUEUE PLACES: none (queue dropped at 17:39Z on A0 Integration's order; after a0-198is this runner stops until A0 writes next week)
+2026-12-16T17:49:21Z
+RUNNING: none. STOPPED 17:49Z on A0 Integration's order (week wrapped up); a0-198is DONE: IMPSHARE PASS. Waiting for A0 next week.
+QUEUE PLACES: none (queue dropped at 17:39Z on A0 Integration's order)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -34,3 +34,4 @@ a0-sheets-ts DONE 16:46Z: TREESHEETS PASS direct --cap 3600 (37.7 min)
 pilot-taxi-fix-2 DROPPED ~16:55Z by * Pilot (replaced by pilot-taxi-fix2-2)
 deform-ws189-card STOPPED 17:39Z on A0's order (c1 partial, NO VERDICT)
 DROPPED 17:39Z on A0 Integration's order (week wrap-up), never ran: deform-ws189-master, floatkit-2, planes-ws332-r1-b5, planes-ws332-r1-m5, presetnote-1, engunits-ab-2, pilot-taxi-fix2-2, pilot-taxi-live-2, draw-out-1, progsort-pics-1, treesheets-shards-1, pilot-taxi-far-fix, pilot-taxi-far-live
+a0-198is DONE 17:48Z: IMPSHARE PASS (527 s) on 3000143ba
