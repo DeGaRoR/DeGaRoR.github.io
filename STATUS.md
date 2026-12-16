@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T05:49:38Z
+2026-12-16T05:55:53Z
 RUNNING: pl-housebc-3 since 05:42Z (FRAMECOST alone since 05:49Z)
 QUEUE PLACES: 1 pl-housebc-3 (Perf Lead; gates --jobs=2, then FRAMECOST alone; replaces pl-housebc-2 and -1, dropped) / 2 pl-foldwarm-3 (A0 Integration ~05:25Z: housebc-3 first) / 3 planes-ws347-tow4 / 4 planes-pilot-sheet-1 / 5 deform-bfin-master / 6 edges-hand-2 (World · map reds: 3 steps on 79dcde033) / 7 rev40-m2 (end)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
-LIGHT: RUNNING pilot-w8-probe: fly_c172_w8 since 05:33Z | queue after it: pilot-w8-probe / pilot-since / pilot-bowl5 / least checks / least c172 w8, cub w17 / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+LIGHT: RUNNING pilot-w8-probe: fly_c172_w8_away since 05:55Z | queue after it: pilot-w8-probe / pilot-since / pilot-bowl5 / least checks / least c172 w8, cub w17 / pilot-w11-old / pilot-bvcut / pilot-ft-new2 (4 left) / pilot-ft-old2 (4) / poses c172 w11 on new2 and old2 (last) / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -27,3 +27,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilot-since: partial run (stopped, then dropped by the owner) -> claude/ci-results-pilot-since
 - pose-hold-1: runs done 05:42Z (summary being written) -> claude/ci-results-pose-hold-1
 - pose-hold-1 DONE 05:42Z: summary -> claude/ci-results-pose-hold-1 (step 10 all PASS; step 7 DMGSETTLE, DMGLOOK FAIL; step7_master stopped on A0's ask)
+- pl-housebc-3: runs done 05:55Z (summary being written) -> claude/ci-results-pl-housebc-3
