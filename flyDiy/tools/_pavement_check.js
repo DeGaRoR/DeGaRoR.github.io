@@ -120,6 +120,36 @@ const hAt = (x, z) => 20 + 3 * Math.sin(x / 90) + 2 * Math.cos(z / 70);
   verdict(idxBad === 0, `road: ${idx.count} indices, all in range`);
 }
 
+// 1b. A ROAD'S BORDER OVER THE DRAWN GROUND (WS-336): beside a bank, the premises' patch (flat triangles on its 2 m lattice)
+// spans the hollow corner and stood over the border, which followed the true ground - on Jolene's hill roads to 26 cm. A bent
+// road with a flat bed, a 1 m verge, then a bank at 45 deg above and a drop below; the border held over the lattice at a
+// 0.25 m grid, the road itself, its triangles and what lies over another pavement as they were; red with the rule off
+{
+  const road = PG.polyRoad([[-60.3, -41.7], [-10.1, -12.9], [31.7, 22.3], [64.9, 71.3]], 6);
+  const side = (x, z) => { let b = null; for (const q of near) { const d = Math.hypot(x - q.p[0], z - q.p[1]); if (!b || d < b.d) b = { d, v: (x - q.p[0]) * q.n[0] + (z - q.p[1]) * q.n[1] }; } return b.v; };
+  const near = []; for (let s = 0; s <= road.length; s += 0.5) near.push(road.at(s));
+  const ground = (x, z) => { const v = side(x, z), e = Math.abs(v) - 4; return 20 + (e > 0 ? Math.min(6, e) * (v > 0 ? 1 : -1) : 0); };
+  const R = 2, lat = (x, z) => { const i = Math.floor(x / R), j = Math.floor(z / R), u = x / R - i, w = z / R - j, h = (a, b) => ground(a * R, b * R);
+    return u + w <= 1 ? h(i, j) * (1 - u - w) + h(i + 1, j) * u + h(i, j + 1) * w : h(i + 1, j + 1) * (u + w - 1) + h(i + 1, j) * (1 - w) + h(i, j + 1) * (1 - u); };
+  const o = { road, w: 6, shoulderW: 3, cls: 'asphalt', heightAt: ground, lift: 0.07, step: 3, resV: 1, sinkD0: 1 };
+  const under = g => { const p = g.attributes.position.array, q = g.attributes.aPav.array, I = g.index.array; let n = 0, bad = 0, worst = 0;
+    for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t], I[t + 1], I[t + 2]];
+      for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8 - i; j++) { const W = [i / 8, j / 8, (8 - i - j) / 8], m = (A, s, k) => W[0] * A[a * s + k] + W[1] * A[b * s + k] + W[2] * A[c * s + k];
+        const dE = m(q, 4, 2); if (dE > -0.1 || dE < -1.2) continue; n++;
+        const d = m(p, 3, 1) - lat(m(p, 3, 0), m(p, 3, 2)); if (d < -0.005) { bad++; worst = Math.min(worst, d); } } }
+    return { n, bad, worst }; };
+  const on = P.roadGeometry(THREE, o), off = P.roadGeometry(THREE, Object.assign({}, o, { side: false })), U1 = under(on), U0 = under(off);
+  verdict(U0.bad > 0.1 * U0.n && U0.worst < -0.1, `road's border: without the rule the drawn ground stands over it, ${U0.bad} of ${U0.n} samples, to ${f(-U0.worst * 1000, 0)} mm (the planted fault)`);
+  verdict(U1.bad <= 0.005 * U1.n && U1.worst > -0.03, `road's border: over the drawn ground beside a bank (${U1.bad} of ${U1.n} samples under it, the worst ${f(-U1.worst * 1000, 0)} mm)`);
+  const p1 = on.attributes.position.array, p0 = off.attributes.position.array, q = on.attributes.aPav.array; let moved = 0, low = 0;
+  for (let k = 0; k < p1.length / 3; k++) { if (q[k * 4 + 2] >= -1e-6 && p1[k * 3 + 1] !== p0[k * 3 + 1]) moved++; if (p1[k * 3 + 1] < p0[k * 3 + 1] || p1[k * 3] !== p0[k * 3] || p1[k * 3 + 2] !== p0[k * 3 + 2]) low++; }
+  verdict(moved === 0 && low === 0 && on.index.count === off.index.count, `road's border: the road and its edge do not move (${moved} vertices), the border only rises (${low} otherwise), ${on.index.count / 3} triangles either way`);
+  const over = P.roadGeometry(THREE, Object.assign({}, o, { liftAt: () => 0 })), over0 = P.roadGeometry(THREE, Object.assign({}, o, { liftAt: () => 0, side: false }));
+  verdict(over.attributes.position.array.every((y, k) => y === over0.attributes.position.array[k]), "road's border: over another pavement it stays as it was");
+  const PRES = /const PL = \{ res: \[(\d+),/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'render_premises.js'), 'utf8'));
+  verdict(PRES && +PRES[1] === P.SIDE.grid, `road's border: its lattice is the patch's near level (${P.SIDE.grid} m; render_premises PL.res[0] ${PRES && PRES[1]})`);
+}
+
 { // a paved polygon (the port): an L-shaped apron, faces up, dEdge + inside / - out, the band beyond it
   const poly = [[-30, -20], [30, -20], [30, 10], [0, 10], [0, 30], [-30, 30]];
   const g = P.polyGeometry(THREE, { poly, cls: 'concrete', shoulderW: 5, heightAt: hAt, res: 2, yaw: 0.4 });
