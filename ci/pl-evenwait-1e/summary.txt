@@ -12,3 +12,7 @@ DONE pl-evenwait-1, base side cut short to SIMWORKER-EDGES (* Perf Lead). base =
 
 == the candidate's rows (3ecaed0b6, cand.log), for comparison:
   cand GATE SIMWORKER-EDGES: FAIL (2)
+
+== WORKER-3 (14:00Z): the candidate's 2 rows (from ci/pl-evenwait-1/cand.log) and base's 2 rows are IDENTICAL, word for word (diff empty):
+  cand FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16,"nzPeak":3.85740603274398}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
+  cand FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {"reason":"a tail member broke","at":21.08333333341463,"crashed":true,"propStrike":true,"breaks":16}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":6.744883436653396}
