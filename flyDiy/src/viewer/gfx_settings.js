@@ -458,9 +458,10 @@
     // (retro's ground: quick+ - the user via A0, 16 Dec; plain since 4 Dec)
     retro:   Object.assign({ ground: 'v2b',   scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'near',  canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
     current: Object.assign({ ground: 'lean',  scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
-    // (gamer's ground: lean, from lean far - DEFAULTS-2, A0 16 Dec under the user's 'updated defaults for our preset configs': one set a terrain type near you
-    //  too, the relief, the bog's ponds and the full shadows kept. Textured was the first proposal: it draws no ponds, whole ones gone by HOME - WS-364)
-    gamer:   Object.assign({ ground: 'lean',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
+    // (gamer's ground: textured, from lean far - DEFAULTS-2, proposal E, A0 16 Dec under the user's 'updated defaults for our preset configs': one texture a
+    //  terrain type near you, the bog's ponds drawn since WS-364, the full shadows kept; the ground's relief is not drawn. 3080, 5K, Plateau Wild Strip's
+    //  approach at 60 m: 25.2 ms a frame against lean's 31.1)
+    gamer:   Object.assign({ ground: 'v2c',   scale: 1, cover: 'full', scenery: 'full', drawDist: 'vis',  terrain: 1, aa: 'auto',  density: 160, bands: 'mid',  shadows: 'full',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
     ultra:   Object.assign({ ground: 'full',  scale: 1, cover: 'full', scenery: 'full', drawDist: 'full', terrain: 1, aa: 'full',  density: 200, bands: 'far',  shadows: 'ultra', canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'banks', clouds: 'full', water: 'full',   mirror: 'auto' }, COLOUR, POST_RAYS),
   };
   // G1113 (TREES-NEAR, 2026-09-30): gamer draws 'minimum' (the full tree to 30 m, its light rung to 60 m) - the step that held
