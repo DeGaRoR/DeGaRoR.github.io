@@ -1127,7 +1127,7 @@
           if (window.FLYDIY_WORLD_BUDGET && typeof renderer.initTexture === 'function') worldPreUpload(scene).then(fin, fin); else fin();
           return;
         }
-        BOOT.phase('world', 'laying out the world' + (lab ? ': ' + lab : ''), Math.min(0.95, n / WORLD_YIELDS));
+        BOOT.phase('world', 'laying out the world' + (lab ? ': ' + String(lab).replace(/^strip ([\w.]+)/, (m, id) => placeWord(id, world)) : ''), Math.min(0.95, n / WORLD_YIELDS));
         const wt = window.FLYDIY_WORLD_WAIT; window.FLYDIY_WORLD_WAIT = null;
         if (wt && typeof wt.then === 'function') Promise.race([wt, new Promise(r2 => setTimeout(r2, 250))]).then(() => setTimeout(tick, 0));
         else setTimeout(tick, 0);
@@ -11960,7 +11960,7 @@
     let t = 'nothing tracked: open the MAP';
     if (rec) {
       const L = C.live[C.tracked] || { stage: 0, subs: [] }, st = rec.stages[L.stage] || { subs: [] };
-      const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : id);
+      const nm = id => (CONTRACT_FIELDS[id] ? CONTRACT_FIELDS[id].name : placeWord(id, world));
       const next = st.subs.map((u, j) => L.subs[j] ? null : (u.do + (u.from ? ' ' + nm(u.from) + ' →' : '') + (u.to || u.at ? ' ' + nm(u.to || u.at) : ''))).filter(Boolean).join(' · ');
       t = '★ ' + contractText(rec.title, contractVars(rec)) + (rec.stages.length > 1 ? ' · stage ' + (L.stage + 1) + '/' + rec.stages.length : '') + (next ? ' · ' + next : '');
     }
@@ -13524,7 +13524,7 @@
     if (window.NEW_PLANE.isOpen()) return true;
     const d = playerLoad(), g = garagesList().find(x => x.id === d.here);
     return window.NEW_PLANE.open({ offer: {
-      title: 'The stand is empty - ' + (g ? g.name : String(d.here)),
+      title: 'The stand is empty - ' + (g ? g.name : playerHangarWord(d, d.here, world)),
       line: 'choose what stands here: one of yours, or a new one',
       rows: standEmptyRows(d), bring: standEmptyBring,
       buy: $('mapEntry') ? () => gmMap('market') : null,
@@ -13533,13 +13533,13 @@
   // your aeroplanes, where they stand in words (F6: no raw ids); the story's client's plane is offered - T2 works on it -
   // said as the client's, and last
   function standEmptyRows(d) {
-    const G = garagesList(), A = (world && world.aerodromes) || [], s = stLive();
+    const G = garagesList(), s = stLive();
     const client = s && s.planes && !s.planes.gift ? s.planes.client : null;
-    const aero = id => { const a = A.find(x => x.id === id); return (a && a.name) || id; };
+    const aero = id => placeWord(id, world);
     return Object.keys(d.fleet || {}).sort((a, b) => (a === client) - (b === client) || a.localeCompare(b)).map(name => {
       let P = null; try { P = playerPlace(d, name, world); } catch (e) { P = null; }
       const shed = P && G.find(x => x.id === P.hangar);
-      const w = !P ? '' : P.kind === 'in' ? 'in ' + (shed ? shed.name : P.hangar) : P.kind === 'out' ? 'out at ' + aero(P.aero) : P.kind === 'away' ? 'away at ' + aero(P.aero) : P.text || '';
+      const w = !P ? '' : P.kind === 'in' ? 'in ' + (shed ? shed.name : playerHangarWord(d, P.hangar, world)) : P.kind === 'out' ? 'out at ' + aero(P.aero) : P.kind === 'away' ? 'away at ' + aero(P.aero) : P.text || '';
       return { name, where: (name === client ? 'the client’s, ' : '') + w };
     });
   }
@@ -13568,7 +13568,7 @@
     const d = playerLoad(), g = garagesList().find(x => x.id === d.here);
     c.textContent = '';
     c.appendChild(mk('span', 'geTag', 'The stand is empty'));
-    c.appendChild(mk('b', 'geName', g ? g.name : String(d.here)));
+    c.appendChild(mk('b', 'geName', g ? g.name : playerHangarWord(d, d.here, world)));
     c.appendChild(mk('p', 'geLine', 'Nothing of yours stands in here yet. Fill the stand:'));
     const act = mk('div', 'geActs');
     const btn = (words, ge, title) => { const b = mk('button', ge === 'new' ? 'pri' : '', words); b.type = 'button'; b.dataset.ge = ge; if (title) b.title = title; return b; };
@@ -20248,7 +20248,7 @@
       if (!rec) return null;
       const L = C.live[C.tracked] || { stage: 0, subs: [] }, st = rec.stages[L.stage] || { subs: [] };
       const u = st.subs.find((s, i) => !L.subs[i] && (s.to || s.at)), at = u && (u.to || u.at);
-      return at ? { title: contractText(rec.title, contractVars(rec)), to: at, name: CONTRACT_FIELDS[at] ? CONTRACT_FIELDS[at].name : at } : null;
+      return at ? { title: contractText(rec.title, contractVars(rec)), to: at, name: CONTRACT_FIELDS[at] ? CONTRACT_FIELDS[at].name : placeWord(at, world) } : null;
     },
     setTo: id => (window.FLYDIY_ROUTE ? window.FLYDIY_ROUTE.to(id) : null),
     // the drawing wants the map shown and large; closing it puts the map back as it was
