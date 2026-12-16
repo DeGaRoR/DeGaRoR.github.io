@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T06:41:54Z)
+# WORKER-3 status (2026-12-16T06:50:52Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -789,6 +789,9 @@ QUEUE PLACES (WORKER-3, 05:24Z): running pilot-least-g2 / 1 pl-mirover-1 / 2 pl-
   - TOUR FAIL on both sides: m shards 0 FAIL (2), 1 FAIL (4), 2 FAIL (1), 3 PASS; b's shard 0 had FAIL (3). The one row ONLY on b is "the user's Cub w2 > HOME: turned round on the ground before the roll (a one-way strip) (0 deg)". The other rows are on both sides: the roll began at the hold or nearer the end (b 494.7 m, m 513.7 m; the hold 110 m in), the C172 w3 > tw_ski crash (a fus member broke; 2 of 4 legs), and the three "the game's flight" rows.
   - WS109 PASS on b, so no master run.
 QUEUE PLACES (WORKER-3, 06:41Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 floatkit-limits-1
+[06:50Z] * Pilot: pilot-w2 is queued, in arrival order, 6th: after pl-mirover-1 (running), pl-impshare-2, reds-small-2, garage-engn-2, reds-32-hw and reds-29c-taxiclear, and before floatkit-limits-1, which A0 set last. "A0 wants it by 14:00" relayed through you doesn't count, so only an A0 session can move it up. No build. The three node runs go side by side under one box lock, each log pushed as it ends, whatever the exit code. Out: claude/ci-results-pilot-w2.
+[06:50Z] * A0 Integration: Pilot's pilot-w2 (3 short node runs, side by side, about 10 min?) explains the new TOUR row for fix 1. Pilot says you want fix 1 by 14:00 box time. In arrival order it's 6th, and the jobs ahead may take 3 h or more: pl-impshare-2 ~1-1.5 h, plus 4 REDS/Garage jobs. Say the word and I'll put it right after pl-mirover-1, which is about 30 more minutes.
+QUEUE PLACES (WORKER-3, 06:50Z): running pl-mirover-1 / 1 pl-impshare-2 / 2 reds-small-2 / 3 garage-engn-2 / 4 reds-32-hw / 5 reds-29c-taxiclear / 6 pilot-w2 / 7 floatkit-limits-1
 
 ## Running now
 pl-mirover-1
@@ -813,8 +816,9 @@ pl-mirover-1
 17. garage-engn-2 - 9453dc5bd066f3777643262a2b5b907cbcac2de0 (9453dc5bd), build
 18. reds-32-hw - 8cb920c78b4c88ca76fe18a8e5af7754705107a5 (8cb920c78)
 19. reds-29c-taxiclear - b0ede3277530386a1cedf312131653c107c24416 (b0ede3277)
-20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+20. pilot-w2 - 415ec34c12f0c7a87e93d7b324281145014ef722 (415ec34c1)
+21. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+22. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
