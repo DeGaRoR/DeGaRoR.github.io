@@ -1,8 +1,8 @@
 # WORKER-4 status
-2026-12-16T17:39:44Z
-RUNNING: rev40-m2 since 16:58Z (batch a since 16:58Z)
-QUEUE PLACES: 1 rev40-m2 / 2 pl-fcbis-8 (Perf Lead: FRAMECOST on 4 older refs (+2 unless the search is over), alone) / 3 cars-shape-1 (World · map reds; step 4 only: steps 1-3 withdrawn, step 5 an empty log) / 4 planes-pilot-sheet-2 (* Planes; no hurry) / reds-full-4 (A0 REDS, ordered by A0 Integration: 123 gates on 3000143ba, about 10 h, alone, light lane closed): START 22:00Z, right after the heavy job running then, ahead of every other waiting job (only a0- first), earlier if the queue is empty; everything else waits until it is done [all Pilot jobs stop at 22:00Z on the owner's ask, partials pushed]  (WITHDRAWN, none started here: reds-derived187-4 (A0 REDS ~17:30Z: reds-full-4 replaces it), pilot-drift1, pilot-drift2 (Pilot ~16:55Z: the box flies them), pilot-taxi-fix-3 (Pilot ~16:55Z: replaced by pilot-taxi-fix2-3), pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1, edges-hand-3 (World · map reds ~11:45Z: runs on the box); a0-183c dropped before it started)
-LIGHT: NONE RUNNING (light lane closed by pl-fcbis-7, rev40-m2, reds-derived187-4: alone) | queue after it: pilot-taxi-fix2-3 / pilot-taxi-live-3 / pilot-ft-new2 rest / pilot-ft-old2 / poses c172 w11 x2 / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
+2026-12-16T17:40:27Z
+RUNNING: NONE: stopped at 17:40Z on A0 Integration's ask (the user is wrapping up the week). No job runs; nothing is queued; no timer is set.
+QUEUE PLACES: (empty) — DROPPED at 17:40Z on A0 Integration's ask, never started: pl-fcbis-8 (Perf Lead), cars-shape-1 step 4 (World · map reds), planes-pilot-sheet-2 (* Planes), reds-full-4 (A0 REDS full count), pilot-taxi-fix2-3 and pilot-taxi-live-3 (* Pilot), the rest of pilot-ft-new2 ('poses c172 w11') and pilot-ft-old2 (* Pilot), boatlab-pics-2. WITHDRAWN earlier: reds-derived187-4, pilot-drift1, pilot-drift2, pilot-taxi-fix-3. Waiting for A0 to write next week.
+LIGHT: NONE (light lane: nothing running, nothing queued) | then: boatlab-pics-2
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
@@ -49,3 +49,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - pilot-drift1, pilot-drift2 DROPPED ~16:55Z on the owner's ask (never started); pilot-taxi-fix-3 DROPPED (never started), replaced by pilot-taxi-fix2-3
 - pl-fcbis-7 done: FRAMECOST FAIL on all 4 refs (50d13c493 FAIL (10), 0aba98bf3 FAIL (11), 83ecc3f57 FAIL (2), e6f28a133 FAIL (2)); summary pushed -> claude/ci-results-pl-fcbis-7
 - reds-derived187-4 WITHDRAWN ~17:30Z by A0 REDS (never started): reds-full-4 replaces it
+- rev40-m2 STOPPED 17:40Z on A0 Integration's ask: batch a cut mid-run (TAKEOFF FAIL, LINEUP FAIL (6), 6 gates NO VERDICT); the rest dropped; PARTIAL pushed -> claude/ci-results-rev40-m2
