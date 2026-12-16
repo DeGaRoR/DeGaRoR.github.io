@@ -1,0 +1,103 @@
+################ s1_build ################
+start 2026-12-16T05:00:45Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T05:00:48Z rc=0
+
+tools/flight_core.js (5198.0 KB), index.html (20925.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7d0461798fce (492 named inputs), 3220 ms
+
+################ s2_gates ################
+start 2026-12-16T05:00:48Z
+cmd: cd flyDiy && node tools/run_gates.js --jobs=2 --only=MIRROWN,WATER,WATERDAMP,WATERRAMP,WATERTANK,LAKEBED,REFLOCK,HULL,WORLDRENDER,GFX,FLIGHTREC,BUILD
+end 2026-12-16T05:09:37Z rc=0
+
+tools/flight_core.js (5198.0 KB), index.html (20925.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7d0461798fce (492 named inputs), 3280 ms
+[run_gates] 0/12 jobs done · running WATERTANK 30 s, HULL 30 s
+[run_gates] 0/12 jobs done · running WATERTANK 60 s, HULL 60 s
+[run_gates] 1/12 jobs done · running WATERTANK 90 s, WATERRAMP 24 s
+[run_gates] 1/12 jobs done · running WATERTANK 120 s, WATERRAMP 54 s
+=== FLIGHTREC ===
+PASS SIMW-LOG: a flight the worker does not take writes one simw event with the reason, not one a frame ([["simw",{"flown":"page","reason":"not the garage aeroplane (jodel)","wasLive":false,"n":1}]])
+PASS SIMW-LOG: a dropped flight says whether it was live, and the worker taking one is written too
+GATE FLIGHTREC: PASS
+[run_gates] 5/12 jobs done · running WATERTANK 150 s, LAKEBED 7 s
+[run_gates] 10/12 jobs done · running WATERTANK 180 s
+[run_gates] 10/12 jobs done · running WATERTANK 210 s
+[run_gates] 10/12 jobs done · running WATERTANK 240 s
+[run_gates] 10/12 jobs done · running WATERTANK 270 s
+[run_gates] 10/12 jobs done · running WATERTANK 300 s
+[run_gates] 10/12 jobs done · running WATERTANK 330 s
+=== WATERTANK ===
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+=== WORLDRENDER ===
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== LAKEBED ===
+  ok   4 the ground is continuous over the bank reach (no jump over the raw DEM own + 0.5 m on a 0.25 m walk)  (0 steps; worst +0.30 m)
+  ok   4 the bank shelves into the water (2-4 m out, under a bank a metre and a half over the water: the ground within 1.5 m of it)  (1192 of 1192)
+GATE LAKEBED: PASS
+=== BUILD ===
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== REFLOCK ===
+  ok     3 mkRow gives every `link` row its linkEl (the rule's link key)
+  ok     3 the pages declare locked rows: 46 follow, 18 link - all drawn by mkRow, all locked by rowLock
+GATE REFLOCK: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.6 deg)
+GATE WATERRAMP: PASS
+=== WATER ===
+PASS the ring over a bay takes the lake's rule by the bay's weight - after the 'off' return (the reflections off still pay nothing)
+
+GATE WATER: PASS
+=== MIRROWN ===
+PASS along a shore, over the water 20 frames of every 40 for 20 s: the mirror stays (0 changes), then goes once (captures from 4 s after the last crossing: 0)
+PASS no water in view: the grid is drawn 0 times in 260 frames (with a few dots in view 560 in 560)
+GATE MIRROWN: PASS
+[run_gates] 11/12 jobs done · running WATERDAMP 6 s
+[run_gates] 11/12 jobs done · running WATERDAMP 36 s
+[run_gates] 11/12 jobs done · running WATERDAMP 66 s
+[run_gates] 11/12 jobs done · running WATERDAMP 96 s
+[run_gates] 11/12 jobs done · running WATERDAMP 126 s
+[run_gates] 11/12 jobs done · running WATERDAMP 156 s
+=== WATERDAMP ===
+(wall 171 s)
+
+GATE WATERDAMP: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.8 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+
+──────── summary ────────
+FLIGHTREC PASS     1.1 s
+WATERTANK PASS   354.5 s
+WORLDRENDER PASS     7.0 s
+GFX       PASS     0.6 s
+LAKEBED   PASS     7.2 s
+BUILD     PASS     1.5 s
+REFLOCK   PASS     0.0 s
+WATERRAMP PASS    68.1 s
+WATER     PASS     6.8 s
+MIRROWN   PASS     2.6 s
+WATERDAMP PASS   171.0 s
+HULL      PASS    66.1 s
+total            686.5 s
+wall             525.5 s  (jobs 2)
+
+BATTERY: PASS
+
+################ s3_framecost ################
+start 2026-12-16T05:09:37Z
+cmd: cd flyDiy && sleep 20 && node tools/run_gates.js --jobs=1 --only=FRAMECOST
+
+tools/flight_core.js (5198.0 KB), index.html (20925.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7d0461798fce (492 named inputs), 2888 ms
+

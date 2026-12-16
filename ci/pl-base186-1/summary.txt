@@ -1,0 +1,45 @@
+job pl-base186-1 @ 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 — PARTIAL: first set 12/12 PASS; FRAMECOST running
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+pl-base186-1 PARTIAL: first set done, all 12 PASS (each gate's own GATE line). FRAMECOST (--jobs=1) running since ~05:09:40Z.
+Ref 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 (hotfix 186). Step 0: cd flyDiy && node tools/build.js, 05:00:45Z-05:00:48Z rc 0: build 7d0461798fce = the committed built files (git status clean); nothing committed. run_gates without --no-build (as the job's command) rebuilt once more: build 7d0461798fce again (first line of s2_gates.log).
+The job's '&&' before 'sleep 20 && ... FRAMECOST' is run as ';' as the job asks (FRAMECOST runs even after a red); here the first set was green anyway.
+First set: cd flyDiy && node tools/run_gates.js --jobs=2 --only=MIRROWN,WATER,WATERDAMP,WATERRAMP,WATERTANK,LAKEBED,REFLOCK,HULL,WORLDRENDER,GFX,FLIGHTREC,BUILD, 05:00:48Z-05:09:37Z, rc 0, alone. Full log: s2_gates.log.
+The gates' own lines, word for word:
+GATE FLIGHTREC: PASS
+GATE WATERTANK: PASS
+GATE WORLDRENDER: PASS
+GATE GFX: PASS
+GATE LAKEBED: PASS
+GATE BUILD: PASS
+GATE REFLOCK: PASS
+GATE WATERRAMP: PASS
+GATE WATER: PASS
+GATE MIRROWN: PASS
+GATE WATERDAMP: PASS
+GATE HULL: PASS
+BATTERY line: BATTERY: PASS
+
+==== s1_build ====
+(no gate sections: probe output, see the log)
+
+==== s2_gates ====
+FLIGHTREC      PASS
+WATERTANK      PASS
+WORLDRENDER    PASS
+GFX            PASS
+LAKEBED        PASS
+BUILD          PASS
+REFLOCK        PASS
+WATERRAMP      PASS
+WATER          PASS
+MIRROWN        PASS
+WATERDAMP      PASS
+HULL           PASS
+
+counts: PASS 12, FAIL 0, NO VERDICT 0, SKIP 0, total 12
+
+==== s3_framecost ====
+(still running)
+

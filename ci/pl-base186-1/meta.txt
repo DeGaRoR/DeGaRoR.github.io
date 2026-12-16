@@ -1,0 +1,21 @@
+job: pl-base186-1
+sha: 008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: first set 12/12 PASS; FRAMECOST running
+
+[s1_build]
+start 2026-12-16T05:00:45Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T05:00:48Z rc=0
+
+[s2_gates]
+start 2026-12-16T05:00:48Z
+cmd: cd flyDiy && node tools/run_gates.js --jobs=2 --only=MIRROWN,WATER,WATERDAMP,WATERRAMP,WATERTANK,LAKEBED,REFLOCK,HULL,WORLDRENDER,GFX,FLIGHTREC,BUILD
+end 2026-12-16T05:09:37Z rc=0
+
+[s3_framecost]
+start 2026-12-16T05:09:37Z
+cmd: cd flyDiy && sleep 20 && node tools/run_gates.js --jobs=1 --only=FRAMECOST
+
+[build]
+008d91cf1b3d18602d7b2bcbd819c16c5a48aa93 + node tools/build.js (05:00:45Z-05:00:48Z, rc 0): build 7d0461798fce, the same as the committed built files (git status clean after it; nothing committed).
