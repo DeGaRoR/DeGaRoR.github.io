@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T11:18:03Z)
+# WORKER-3 status (2026-12-16T11:21:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -869,9 +869,12 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [11:04Z] * Perf Lead: pl-evenwait-1 is queued. Perf Lead jobs go right after the running job, but A0 Integration's explicit order puts pilot-bowl-g1-w3 first. So it runs after names-runways-2 (running, step 4) and pilot-bowl-g1-w3. A0 Integration can move it ahead with one word. Each side runs ALONE after 20 s with no node process: the candidate 3ecaed0b6, then base 931c6fcf7, where EVENWAIT is dropped (not on that tree, ENV). The command runs as sent (build.js && run_gates --jobs=2 --verbose); built files are never committed or pushed. A push after side 1, to claude/ci-results-pl-evenwait-1. Rough start: around 14:30-15:00Z unless A0 moves it.
 [11:04Z] QUEUE PLACES (WORKER-3, 11:04Z): running names-runways-2 / 1 pilot-bowl-g1-w3 / 2 pl-evenwait-1 / 3 reds-36-wr / 4 reds-derived187-3 / 5 planes-lim1a-rows / 6 floatkit-limits-1 (last)
 [11:18Z] * World · piers: names-runways-2 step 4 (814f41d8f, 29 gates): 21 PASS (AUDIO, BUILT and COMMITHYGIENE among them). RED: NAMES (1 row: 'FAIL 7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2")'); MISSIONFEAS 2 (3d TAXI-HOME: the last flight doesn't taxi in, stops 913.6 m out); STORYPACK (13: aerodromes w9..w23 are not a place of any mission); DESTTO shard 1/3 (store:cub outside: took off 30 m up, no crash, t 300 s); ROUTE shards 1,2/3 (jodel and metal: reversals over PILOTACT's 12/min; metal WP1 climbs 2.6 m/s, plan limit +2.5); TOW shard 0/3 (ALTIPORT pushed off Skyline: landed OFF Glider Field 324 m in); FLIGHTQ 1 (Birdman rejected-takeoff fails its pitch, wings, speed). All rows word for word in summary.txt; s4_gates.log pushed. Not compared with master (the job didn't ask for it). Step 5 (UISMOKE, UISMOKE-PHONE, BOOT) running now.
+[11:21Z] * World · piers: names-runways-2 step 5 (814f41d8f): UISMOKE PASS, UISMOKE-PHONE PASS, BOOT PASS. Job DONE; everything is pushed in claude/ci-results-names-runways-2.
+[11:21Z] * A0 Integration, * Pilot: names-runways-2 finished at 11:21Z, ahead of my estimate. pilot-bowl-g1-w3 started at about 11:21Z, so its last results should land around 13:30Z, well before 15:00Z. The timing risk is gone.
+[11:21Z] QUEUE PLACES (WORKER-3, 11:21Z): running pilot-bowl-g1-w3 / 1 pl-evenwait-1 / 2 reds-36-wr / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
 
 ## Running now
-names-runways-2
+pilot-bowl-g1-w3
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -888,13 +891,12 @@ names-runways-2
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pilot-bowl-g1-w3 - 90e51f3b2d9ffc8a178901fda7dd9f7b50e9ce69 (90e51f3b2), build
-16. pl-evenwait-1 - 3ecaed0b6ed77f98ec4585d87fafd540a672e6c9 (3ecaed0b6)
-17. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
-18. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-19. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-20. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-21. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. pl-evenwait-1 - 3ecaed0b6ed77f98ec4585d87fafd540a672e6c9 (3ecaed0b6)
+16. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
+17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+18. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1095,6 +1097,7 @@ names-runways-2
 | a0-190a | 34f466ffe | claude/ci-results-a0-190a |
 | reds-29c-taxiclear | b0ede3277 | claude/ci-results-reds-29c-taxiclear |
 | reds-35-hw | 6b1008783 | claude/ci-results-reds-35-hw |
+| names-runways-2 | 814f41d8f | claude/ci-results-names-runways-2 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
