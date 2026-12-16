@@ -1,0 +1,11 @@
+=== GFX ===
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+
+──────── summary ────────
+GFX       PASS     0.6 s
+total              0.6 s
+wall               0.6 s  (jobs 2)
+
+BATTERY: PASS

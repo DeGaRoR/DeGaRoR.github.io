@@ -1,4 +1,4 @@
-job cabinfar-7 @ 6b7dcb18e6722e64e0dd73ab132775a34332bf82 — PARTIAL: steps 1-2 done; steps 3-4: 6 of 15 gates ended (auto-pushed as each ends)
+job cabinfar-7 @ 6b7dcb18e6722e64e0dd73ab132775a34332bf82 — PARTIAL: steps 1-2 done; steps 3-4: 7 of 15 gates ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -95,6 +95,9 @@ the gate's own line: GATE DASH: PASS
 == s3_b_PANEL: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=PANEL | start 2026-12-16T06:54:19Z | end 2026-12-16T06:54:20Z rc=0
 the gate's own line: GATE PANEL: PASS
 
+== s3_b_GFX: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=GFX | start 2026-12-16T06:54:22Z | end 2026-12-16T06:54:23Z rc=0
+the gate's own line: GATE GFX: PASS
+
 ==== s1_cabinfar ====
 (no gate sections: probe output, see the log)
 
@@ -160,6 +163,11 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 GATE FRAMECOST: FAIL (16)
+
+==== s3_b_GFX ====
+GFX            PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s3_b_JOIN ====
 JOIN           PASS
