@@ -2013,7 +2013,9 @@ function engPlace(ctx, prev) {
     // tilt (ug.rotation), in the same frame - the aids draw the disc square to it
     let propAxis = null;
     if (pg) { const av = new THREE.Vector3(0, 0, 1).applyQuaternion(ug.quaternion); propAxis = [av.x, av.y, av.z]; }
-    unitOut.push({ kind: u.kind, aft: !!u.aft, list: u.unit || 0, exhaustAt, exhaustDir, faceZ: f.z, faceYc: f.yc, propAt, propAxis,
+    unitOut.push({ kind: u.kind, aft: !!u.aft, list: u.unit || 0,
+                   mountZ: f.aftRoof && f.foot ? 0.5 * (f.foot.zF + f.foot.zR) : f.side ? f.side.z : null,   // (E1m: where a pylon or a stub stands on the body)
+                   exhaustAt, exhaustDir, faceZ: f.z, faceYc: f.yc, propAt, propAxis,
                    at: [ug.position.x, ug.position.y, ug.position.z],
                    prop: pg ? { hub: propHub, R: 0.5 * Math.max(0.2, +CW.P.propD || 1.5), group: pg } : null,
                    propFit: null });
