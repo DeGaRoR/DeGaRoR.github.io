@@ -8145,7 +8145,7 @@
     if (SCARS.st === D && SCARS.vS === D.vS) return;
     SCARS.st = D; SCARS.vS = D.vS; SCARS.on = true;
     const t0 = performance.now(), st = GROUND_SCAR.build(THREE, scarMesh, D.scar, world);
-    const ring = window.TREE_FILL && TREE_FILL.cover ? TREE_FILL.cover() : null, cut = ring && ring.scar ? ring.scar(D.scar) : null;
+    const cut = window.TREE_FILL && TREE_FILL.scar ? TREE_FILL.scar(D.scar) : null;   // (CRASH-GRASS: every ring of plants, the near grass too)
     SCARS.last = { prims: D.scar.length, tris: st.tris, decalBytes: st.bytes, decalMs: +st.ms.toFixed(2), cut: cut ? cut.cut : null, cells: cut ? cut.cells : null,
                    cullMs: cut ? +cut.ms.toFixed(2) : null, ms: +(performance.now() - t0).toFixed(2) };
     window.FLYDIY_SCAR = SCARS.last;   // the coordinator's read (the box stills)
@@ -8267,8 +8267,7 @@
   function scarsClear() {
     GROUND_SCAR.clear(scarMesh);
     if (scarLiveMesh) GROUND_SCAR.liveClear(scarLiveMesh);   // SCAR-LIVE
-    const ring = window.TREE_FILL && TREE_FILL.cover ? TREE_FILL.cover() : null;
-    if (ring && ring.scar) ring.scar(null);
+    if (window.TREE_FILL && TREE_FILL.scar) TREE_FILL.scar(null);
     SCARS.st = null; SCARS.vS = -1; SCARS.on = false; window.FLYDIY_SCAR = null;
   }
   function applySkinVis() {

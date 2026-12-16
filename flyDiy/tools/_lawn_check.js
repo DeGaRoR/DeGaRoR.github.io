@@ -18,6 +18,8 @@
 //   0. the shipped default: on, D (10 cm, 300 / m2 to 20 m), the tall band 40 cm
 //   10. the ladder: the GRAPHICS row 'mown grass' (free, auto: D / B / phone by preset) and its rungs
 //   9. never in drawn water: a pond across the mown strip plants no card in it (A0 17 Nov, LOOKS 5)
+//  11. CRASH-GRASS: a crash's marks take the near grass and the lawn out of the torn ground and nowhere else, a cell planted later leaves
+//      it bare, a second event adds to it without replanting, and the reset gives back the same plants; the page cuts every ring
 //   node tools/_lawn_check.js   -> "GATE LAWN: PASS|FAIL"
 'use strict';
 const path = require('path');
@@ -158,6 +160,29 @@ if (A) {
   ok(L.D && L.D.dens === 300 && L.D.cutH === 0.10 && L.D.reach === 20 && L.B && L.B.dens === 150 && L.B.cutH === 0.08 && L.B.reach === 40 && L.phone && L.phone.reach < L.D.reach && L.off && L.off.off === true,
     '10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off', JSON.stringify({ D: L.D, B: L.B, phone: L.phone }));
   ok(/\{ k: 'lawn', label: 'mown grass', free: true, def: 'auto'/.test(src), "10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)"); }
+
+// 11 CRASH-GRASS (the user, 7 Oct: "at minimum remove the grass at impact"; 16 Dec: "a thick layer of green on top"): the marks cut only
+// the first ring's plants - the near grass and the lawn, rings of their own since 8 Oct, kept standing in the crater
+{ const G = run({});
+  if (G) {
+    const { field, lawn, CR, B } = G; B.load(path.join('src', 'core', '00_registry.js')); B.load(path.join('src', 'core', '34_scar.js'));
+    const c1 = [{ k: 'c', x: 12, z: 6, r: 2.5, d: 0.3, u: [1, 0], s: 0 }, { k: 'g', p: [26, 2, 34, 10], w: 1.6, d: 0.15, s: 0 }, { k: 's', p: [8, 0, 34, 12], ws: [9, 9], w: 9 }];
+    const c2 = c1.concat([{ k: 'c', x: 31, z: 0, r: 2, d: 0.3, u: [1, 0], s: 0 }]);
+    const inn = (P, p) => B.ctx.scarIn(P, p[0], p[1], false), pts = R => { const c = R.census(), a = []; for (let i = 0; i < c.length; i += 3) a.push([c[i + 1], c[i + 2]]); return a; };
+    const step = () => { for (let i = 0; i < 4; i++) { field.update(); lawn.update(); } }, key = a => a.map(p => p[0].toFixed(4) + ',' + p[1].toFixed(4)).sort().join('|');
+    const f0 = pts(field), l0 = pts(lawn), rest = (P, a) => key(a.filter(p => !inn(P, p))), nIn = (P, a) => a.filter(p => inn(P, p)).length;
+    const r1 = CR.scarAll([null, field, lawn], c1); step(); const f1 = pts(field), l1 = pts(lawn);
+    ok(nIn(c1, f0) > 20 && nIn(c1, l0) > 1000 && key(f1) === rest(c1, f0) && key(l1) === rest(c1, l0) && r1.cut === nIn(c1, f0) + nIn(c1, l0), '11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)',
+      nIn(c1, f0) + ' tufts and ' + nIn(c1, l0) + ' cards cut, ' + f1.length + ' and ' + l1.length + ' left, ' + r1.ms.toFixed(2) + ' ms (the near grass ' + field.stat().scarMs.toFixed(2) + ', the lawn ' + lawn.stat().scarMs.toFixed(2) + ')');
+    const r2 = CR.scarAll([field, lawn], c2); const f2 = pts(field), l2 = pts(lawn);   // (before any replanting)
+    ok(r2.dropped === 0 && nIn(c2, f0) > nIn(c1, f0) && key(f2) === rest(c2, f0) && key(l2) === rest(c2, l0), '11b a second event of the crash adds its marks; nothing already standing is planted again', (f1.length - f2.length) + ' more tufts cut');
+    field.replant(); lawn.replant(); step();
+    ok(key(pts(field)) === rest(c2, f0) && key(pts(lawn)) === rest(c2, l0), '11c grass planted after the crash leaves the torn ground bare');
+    CR.scarAll([field, lawn], null); step();
+    ok(key(pts(field)) === key(f0) && key(pts(lawn)) === key(l0), '11d the reset gives back the same grass', pts(field).length + ' and ' + pts(lawn).length);
+  }
+  const rd = f => require('fs').readFileSync(path.join(__dirname, '..', 'src', 'viewer', f), 'utf8'), A1 = rd('app.js'), W1 = rd('render_world.js');
+  ok(/COVER_RING\.scarAll\(\[coverRing, grassField, lawnField\], prims\)/.test(W1) && /TREE_FILL\.scar\(D\.scar\)/.test(A1) && /TREE_FILL\.scar\(null\)/.test(A1), '11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset'); }
 
 console.log('GATE LAWN: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
