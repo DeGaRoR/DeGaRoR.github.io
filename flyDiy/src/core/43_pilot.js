@@ -733,7 +733,7 @@ function makePilot(sim, def, world, opts) {
     // still in ROLLOUT at t=685 s' 210 m short of its stand - departFrom's route budget had been spent on the ground): the
     // take-off roll gives the route its whole budget again, from now
     if (ph === 'ROLL' && ap.phase !== 'ROLL' && ap.route && ap.budget) ap.budget = Math.max(ap.budget, ap.t + routeBudget(ap.route.from, ap.route.to));
-    ap.phase = ph; phaseT = 0; lineI = 0;
+    ap.phase = ph; phaseT = 0; lineI = 0; castT = 0; castRel = 0;
     if (wrHold) { sim.ctl.wr = null; wrHold = false; }
     if (ph === 'ROLLOUT') wrLanded = false;
     piv = null; bsT = 0; bsN = 0;                // G1938: a pivot belongs to the phase that began it (G3480: and its count)
@@ -1011,6 +1011,7 @@ function makePilot(sim, def, world, opts) {
     const zs = M.map(i => N[i].p[2]), tr = Math.max(...zs) - Math.min(...zs);
     return tr > 0.3 ? Math.max(1, (I / m / tr) / (A.yawRRef ?? 2.25)) : 1;
   } catch (e) { return 1; } })();
+  let castT = 0, castRel = 0;   // MOMENTUM after the pivot: the castoring taxi's standstill on its brake, its release (1 released, 2 rolling, partial)
   let lineI = 0;   // LINE-TRIM: a full swivel's standing toe brake in the line-up (below)
   let piv = null, pivSaid = false, pivN = 0;
   // G3480 (DC-3 TAXI): the time the wheels have not held the route's turn, the turns on the spot it took, said once
@@ -3114,9 +3115,20 @@ function makePilot(sim, def, world, opts) {
               // (WS-151: YAW_R above - THE TAXIWAY'S ONLY, 10 Dec: in the line-up's turn it halved the DC-3's inside brake and
               // damped the swing threefold, 22-27 m round against 9, and its merge timed out at 120 s)
               const yr = piv || ap.phase === 'LINEUP' ? 1 : YAW_R;
-              const bcM = piv && piv.bCap != null ? Math.min(SERVO_GAINS.brakeCastMax, piv.bCap) : SERVO_GAINS.brakeCastMax;   // (MOMENTUM: the pivot's cap)
-              c.brakeD = Math.max(-bcM, Math.min(bcM,
-                SERVO_GAINS.brakeCastK / yr * (SEL.dr - SERVO_GAINS.brakeCastD * yr ** 1.6 * SV.eR) / 0.85 - lineI));
+              // MOMENTUM, AFTER THE PIVOT TOO (the user's law of 14 Dec: never lock the inside wheel from a standstill; not moving in 1-2 s ->
+              // release it and add power; GATE TAXICLEAR 11c, 16 Dec): the pivot handed over 42 deg short and this law held 0.52 of inside
+              // brake against a throttle the break-away took to full - the user's Cub stood on the altiport's apron for 115 s. Asked to roll and
+              // standing 1 s on the brake: released, the power the governor's again, until it rolls 0.6 m/s; then 0.3 at most until 1.5
+              const bdW = SERVO_GAINS.brakeCastK / yr * (SEL.dr - SERVO_GAINS.brakeCastD * yr ** 1.6 * SV.eR) / 0.85 - lineI;
+              let castCap = SERVO_GAINS.brakeCastMax;
+              if (ap.phase === 'TAXI' && !piv && SEL.gsp > 0.5) {
+                if (Vg < 0.2 && Math.abs(bdW) > 0.05) castT += dt; else if (Vg > 0.2 && !castRel) castT = 0;
+                if (castT > 1 && !castRel) { castRel = 1; castT = 0; ap.breakAwayT = 0; ap.breakAwayThr = 0; ap.castRelN = (ap.castRelN || 0) + 1; }
+                if (castRel === 1 && Vg > 0.6) castRel = 2; else if (castRel === 2 && Vg < 0.2) castRel = 1; else if (castRel === 2 && Vg > 1.5) castRel = 0;
+                if (castRel) castCap = castRel === 1 ? 0 : 0.3;
+              } else { castT = 0; castRel = 0; }
+              const bcM = piv && piv.bCap != null ? Math.min(SERVO_GAINS.brakeCastMax, piv.bCap) : castCap;   // (MOMENTUM: the pivot's cap)
+              c.brakeD = Math.max(-bcM, Math.min(bcM, bdW));
               // LINE-TRIM (10 Dec, the DC-3 at HOME, 8 kt across): A FULL SWIVEL HOLDS ITS LINE AGAINST THE WIND ON A BRAKE THAT STAYS ON. It
               // weathercocks, its tail wheel holds nothing: 0.10-0.13 of toe brake just to run straight, which the proportional law
               // gives only for 5-8 deg of heading error - it ran parallel to the centreline 3-8 m off until the timeout. The
