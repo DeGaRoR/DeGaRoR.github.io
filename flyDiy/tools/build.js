@@ -399,6 +399,7 @@ const MANIFEST = {
     ['src/viewer', 'house_tarr.js'],
     // THE NEAR RING (G3416, CITY-B): the list the town's per-frame walks visit (render_premises, scenery_life, townkit.js)
     ['src/viewer', 'town_ring.js'],
+    ['src/viewer', 'walk_skip.js'],   // ?mwfix=1 (PERF-LEAD 15 Dec): the standing scenery out of three's matrix walk
     ['src/viewer', 'render_premises.js'],
   ].filter(([d, f]) => fs.existsSync(path.join(ROOT, d, f))),
   // LOADED ON DEMAND (AS1, G909): ~290 KB of the world pack that a flight on the default map never runs - the scenery
