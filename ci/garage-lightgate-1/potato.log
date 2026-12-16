@@ -1,0 +1,8 @@
+GATE LIGHTSETUPS
+   -- potato: 6 scene/setup pairs, 255 s
+  FAIL 1 potato: every light setup made is on the list (3 of 6)
+         NOT ON THE LIST: shed 0.1.3.6.0.0.0.0.1.0.0.0.0, first at "the boot", 128 programs; the lights standing: 1 x Point (no name), 5 x Spot (no name), 1 x Directional* (no name), 1 x Point cageLayer:light, 1 x Point craftLightStandIns, 1 x Spot craftLightStandIns
+         NOT ON THE LIST: world 0.1.2.1.0.1.0.0.0.0.0.0.0, first at "the boot", 146 programs; the lights standing: 1 x Hemisphere (no name), 1 x Directional (no name), 2 x Point craftLightStandIns, 1 x Spot craftLightStandIns
+         NOT ON THE LIST: shed 0.1.1.5.0.0.0.0.1.0.0.0.0, first at "the boot", 86 programs; the lights standing: 1 x Point (no name), 5 x Spot (no name), 1 x Directional* (no name)
+  ok   2 potato: every listed setup was made
+GATE LIGHTSETUPS: FAIL
