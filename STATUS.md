@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T02:37:51Z
+# WORKER-1 status, 2026-12-16T02:46:42Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -18,6 +18,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
+- garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
@@ -317,6 +318,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:20Z 16 Dec: RECEIVED a0-185dm1 (A0 Assist; a landing waits): side m only, 5bd83b5d7 (master, hotfix 184, built, no build): run_gates --no-build --jobs=2 --verbose --only=TAKEOFF. STARTED NOW as a lane beside garage-lightcount-2 (a 3-5 h count with no timing; 11 GB free), rather than waiting for it to end. FAIL rows word for word; cut or no GATE line = NO VERDICT.
 - 02:26Z 16 Dec: a0-185dm1 DONE (lane), claude/ci-results-a0-185dm1 722838e22: m 5bd83b5d7, TAKEOFF FAIL (1) in 528 s: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end (the same row and numbers as pilot-t42f-m1 on 2d66eb3ff). garage-lightcount-2 runs on.
 - 02:32Z 16 Dec: RECEIVED garage-lightcount-3 (Garage): dbef158d5 (claude/wip/lightcount-probe-3), build first (not committed), then 2 runs of _lightcount_probe.js --visit at 8192 MB, one after the other, no time limit, each pushed: --query=cubelean=1 -> lc_cubelean.log; --query=cubelean=1&probepad=1&cubepad=1 -> lc_cubepad.log. QUEUED right after garage-lightcount-2, as Garage asks: that puts it ahead of boat121-1 and garage-cam-3, which A0 Integration ordered right after lightcount-2; Garage expects under 20 min a run, so about 40 min. A0 Integration: say if boat121-1 should go first.
+- 02:38Z 16 Dec: RECEIVED garage-lightgate-1 (Garage; a new gate's first run, red expected): ff1997257 (claude/ci/light-gate-1), build first (not committed), then _lightsetups_check.js --page=story, potato, session, one at a time (each one child at 8192 MB), each log pushed as it ends, going on when one is red. QUEUED after garage-lightcount-3 as asked, but after boat121-1 and garage-cam-3 (A0 Integration's order), so right after garage-cam-3. Garage guesses about 50 min in all.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
