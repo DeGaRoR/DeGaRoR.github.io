@@ -322536,6 +322536,38 @@ any id written into a line, a landing at "Ridgeback"), row 8 (no take the radio 
 - On the joint build, box: NAMES, APHONEST, PILOT (the names on BOWL-LAND, before hullover); BOOT, UISMOKE, SIMWORKER, HULLOVER, WATER, MIRROWN on the whole of it: PASS; NAMES --selftest 27 of 27. The lane's own 25 of 25 on hotfix 192.
 - Looked at in the game (RTX 3080, a visible window): the loading screen said "laying out the world: Cove Land (coarse)" and seven more strips by name; the empty stand's panel and its card said "the medium hangar at Cabin Lake Meadow"; 95 loading lines, none with a raw id. Not looked at: the hangar refusals, the car's lines and the radio.
 
+## DEFAULTS-2 (World, 16 Dec 2026): THE PRESETS' GROUND, AND ONE TABLE THAT HOLDS EVERY DEFAULT (on hotfix 192)
+The user via A0: "Ensure that Dylan ships with updated defaults for our preset configs (current, gamer, etc.)". Proposal E2: gamer's ground goes from lean far (far1) and
+current's from lean to TEXTURED WITH THE BOG'S PONDS; their shadows stay (gamer full, current near); retro keeps quick+ and gets the smaller far-rock map and the simpler mud.
+- Why textured: 3080, 5120 x 1440, gamer, no limiter, Plateau Wild Strip's approach at 60 m, the card's median of 5 s a turn, lean and textured by turns: lean 31.4 ms (30.7-32.0),
+  textured 25.6 (five turns 25.5-25.7, the first 30.8), far1 36.3 and 37.6. The rule set before the run: 3 ms or more, 5 of 6 pairs. On a busy box textured was level with lean, and
+  its first turns after a change of ground were too: not explained. Current: Perf Lead's figures, 1440p 22.0 -> 19.6, 1080p 18.1 -> 16.6, standing at that strip.
+- What textured leaves out against lean: the relief and the gloss of the ground's textures, the second and third texture of a terrain type; far meadows are smoother, the bog greener,
+  a pond's shore is a smooth rim and its water shows no bed.
+- THE BOG'S PONDS ON TEXTURED (WS-364): ground_v2.js stage 2 draws them by the splat's own law (mask, edge, level place, margin, water, gloss and its dulling with distance; no texture
+  read); GATE SPLAT 3b holds the two texts together. The first version left the dulling out, and far ponds shone sky-blue: compared from the same eye at 265 m, 490 m and into a low sun.
+- The presets' descriptions are made of their own rows (GROUND_WORDS, SHADOW_WORDS), so they can't say what a preset no longer does.
+- pv 17: a player ON current or gamer takes that preset's rows as they are now, once. A custom mix keeps its own: whether its ground was picked or came with the preset
+  can't be told from what is saved. Somebody on the preset who clicked the same ground by hand moves too.
+- GFX.groundTier(): the far rocks' map (render_world) and how deep the mud is drawn (pavement mudTier) read the ground row as well, so a new ground on a preset moved them
+  unseen. GAMER AND ULTRA KEEP THE FULL ROCK MAP (2048) AND THE FULL MUD on any ground but plain; current keeps the smaller ones it had; retro takes current's (A0, 16 Dec):
+  quick+ (hotfix 186) had brought it the full ones without a decision. Three pairs of retro: 0.01 to 0.08 % of the pixels moved. The mud on a wet strip was not looked at.
+- QUICK, QUICK+ AND PLAIN DRAW NO BOG POND: whole ponds beside HOME are dry meadow there, on live as well; the menu's words say so now. The plants had
+  followed the ponds all the same: they ask the ground now (splat api.pools), and render_world poolAt answers 0 where it paints none, so no log floats on dry land and the grass covers the place; a live change of ground
+  plants the grass again (the trees, put down at the load, stay).
+- GATE GFX: ONE TABLE, six presets by 34 rows, plus the rows no preset sets, with who decided each; a default that moves without it fails by name. Its check of gamer's
+  shadows at boot follows the table and looks at the world's own shadows too: stricter than the hand-written value it replaces.
+- NOT IN THIS LANDING: proposal D (lean on both, claude/preset-defaults-d192-w), the ponds on quick+ and plain (WS-364), the 7 to 15 s
+  freeze when another ground is picked for the first time in a session (WS-365).
+- GATES (2fb2afb33, cloud): GFX SPLAT WATER GFXLOOK PROGRAMS WORLDRENDER LOOKS COVER LAWN MUDLADDER PAVEMENT HULLWARM BOOT UISMOKE PASS; ROCKMAP PASS alone (its cost row failed beside another
+  job). FRAMECOST FAIL (16), the rows of PAVE-EXIT's own run before 191, two of them 4 calls lower; ROUNDTRIP FAIL (5), all among the 7 rows on 188, the two link rows of the first 40 frames pass.
+
+## HOTFIX 195 (16 Dec 2026, A0 · Assist): THE PRESET DEFAULTS (on hotfix 194; build 3224a5f57cc8)
+
+- Holds DEFAULTS-2, its entry above: proposal E2 (1b6a883c2): gamer and current TEXTURED WITH THE BOG'S PONDS; retro keeps quick+ with the smaller far-rock map and the simpler mud. The choice: A0, 16 Dec 16:00, under the user's "updated defaults for our preset configs".
+- On hotfix 194, cloud (WORKER-1): GFX, SPLAT, UISMOKE, BOOT, COMMITHYGIENE, BUILT PASS (e2m-1).
+- over the bog near 13/31 (3080, World, 16 Dec 15:10+): lean 30.2 ms, textured with ponds 22.2.
+
 ## THREE GATES PUT RIGHT: SHEDSHADOW, HOUSEWORKER, WORLDRENDER (16 Dec 2026, REDS, claude/reds-35, gates only)
 - SHEDSHADOW, 2 rows red since SHED-GLASS (2ab16e5e8, the user 14 Dec: plain shed panes on retro and current). The gate runs on retro
   and looked for the transmission glass. Now a row holds retro's plain glass (nothing drawn into the transmission target), and the
