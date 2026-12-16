@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T03:12:39Z
+# WORKER-1 status, 2026-12-16T03:12:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -319,6 +319,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:26Z 16 Dec: a0-185dm1 DONE (lane), claude/ci-results-a0-185dm1 722838e22: m 5bd83b5d7, TAKEOFF FAIL (1) in 528 s: FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end (the same row and numbers as pilot-t42f-m1 on 2d66eb3ff). garage-lightcount-2 runs on.
 - 02:32Z 16 Dec: RECEIVED garage-lightcount-3 (Garage): dbef158d5 (claude/wip/lightcount-probe-3), build first (not committed), then 2 runs of _lightcount_probe.js --visit at 8192 MB, one after the other, no time limit, each pushed: --query=cubelean=1 -> lc_cubelean.log; --query=cubelean=1&probepad=1&cubepad=1 -> lc_cubepad.log. QUEUED right after garage-lightcount-2, as Garage asks: that puts it ahead of boat121-1 and garage-cam-3, which A0 Integration ordered right after lightcount-2; Garage expects under 20 min a run, so about 40 min. A0 Integration: say if boat121-1 should go first.
 - 02:38Z 16 Dec: RECEIVED garage-lightgate-1 (Garage; a new gate's first run, red expected): ff1997257 (claude/ci/light-gate-1), build first (not committed), then _lightsetups_check.js --page=story, potato, session, one at a time (each one child at 8192 MB), each log pushed as it ends, going on when one is red. QUEUED after garage-lightcount-3 as asked, but after boat121-1 and garage-cam-3 (A0 Integration's order), so right after garage-cam-3. Garage guesses about 50 min in all.
+- 03:14Z 16 Dec: RECEIVED a0-def1 (A0 Assist; a landing waits): b d9c692fc7 (claude/a0-cand-defaults1, built, no build), m e723d4d08 (master, hotfix 185, built). So as not to wait for garage-lightcount-2 (a count with no timing; runs 3 and 4 left), STEP 1 (b, 14 gates --jobs=1 --verbose) STARTED NOW as a lane (03:12:46), pushed when it ends. Steps 2 and 3 are the NEXT queue job, right after garage-lightcount-2 and ahead of garage-lightcount-3: FRAMECOST --jobs=1 alone on b, then alone on m; then each step-1 red alone on m; all compared by name (numbers blanked to match, each side's numbers shown). All 15 gate ids exist on both refs.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
