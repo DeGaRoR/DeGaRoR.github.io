@@ -1,0 +1,8 @@
+job: pl-evenwait-1
+ref: 3ecaed0b6ed77f98ec4585d87fafd540a672e6c9
+sha: 3ecaed0b6ed77f98ec4585d87fafd540a672e6c9
+start: 2026-12-16T12:07:33Z
+nproc: 4
+node: v22.23.5
+cmd: bash /tmp/claude-0/s/289104190658/scratchpad/plevenwait1.sh
+out: claude/ci-results-pl-evenwait-1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
