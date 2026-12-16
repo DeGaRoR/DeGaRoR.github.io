@@ -9,12 +9,12 @@ const fs = require('fs'), path = require('path'), os = require('os');
 const { openPage } = require('./_page_node.js');
 const PRESET = process.argv[2] || 'retro', MB = b => (b / 1e6).toFixed(2);
 (async () => {
-  let W = null; const P = await openPage({ quiet: true, workers: /house_worker\.js/, idb: fs.mkdtempSync(path.join(os.tmpdir(), 'pm-idb-')), workerWaitMs: 900000,
-    hooks: { afterScript(n, Q) { if (n === 'src/viewer/gfx_settings.js') { const G = Q.win.GFX; G.set('preset', PRESET); const o = JSON.parse(process.env.PAVMEM_GFX || '{}'); for (const k in o) G.set(k, o[k]); } } } });
+  let W = null; const P = await openPage({ quiet: true, query: 'gfx=' + PRESET, workers: /house_worker\.js/, idb: fs.mkdtempSync(path.join(os.tmpdir(), 'pm-idb-')), workerWaitMs: 900000,
+    hooks: { afterScript(n, Q) { if (n === 'src/viewer/gfx_settings.js') { const G = Q.win.GFX; const o = JSON.parse(process.env.PAVMEM_GFX || '{}'); for (const k in o) G.set(k, o[k]); } } } });
   W = P.win; await P.until(() => W.BOOT && W.BOOT.state === 'gone', 3600000);
   const scene = W.WORLD.scene, PAV = W.PAVEMENT, at = (W.FLYDIY_TOWN_AT && W.FLYDIY_TOWN_AT()) || [0, 0, 0];
   const cam = { x: at[0], y: at[1] || 0, z: at[2] };
-  const g0 = W.GFX.get(); console.log('build ' + W.FLYDIY_BUILD + ' preset ' + g0.preset + ' pavlod ' + g0.pavlod + ' stand ' + at.map(v => Math.round(v)).join(','));
+  const g0 = W.GFX.get(); console.log('build ' + W.FLYDIY_BUILD + ' preset ' + g0.preset + ' pavlod ' + g0.pavlod + ' bumps ' + JSON.stringify(W.GFX.bumps()) + ' stand ' + at.map(v => Math.round(v)).join(','));
   const geoBytes = g => { const n = g.attributes.position.count, a = {}; let all = 0; for (const k in g.attributes) { const A = g.attributes[k], b = n * A.itemSize * (A.array.BYTES_PER_ELEMENT || 4); a[k] = b; all += b; }
     const ix = g.index ? g.index.count * g.index.array.BYTES_PER_ELEMENT : 0; return { n, a, ix, ixType: g.index ? g.index.array.constructor.name : '-', tris: g.index ? g.index.count / 3 : n / 3, all: all + ix,
       page: Object.values(g.attributes).reduce((s, A) => s + (A.array.byteLength || 0), 0) + (g.index ? g.index.array.byteLength : 0) }; };
@@ -25,8 +25,8 @@ const PRESET = process.argv[2] || 'retro', MB = b => (b / 1e6).toFixed(2);
     const g = o.geometry; if (!(g.attributes.aPav && g.attributes.aPavT)) return;
     const u = g.userData.pav || {}, L = o.userData.stripLod, B = geoBytes(g); names = names || Object.keys(g.attributes);
     if (!g.boundingSphere) g.computeBoundingSphere(); const s = g.boundingSphere, d = Math.max(0, Math.hypot(s.center.x - cam.x, s.center.z - cam.z) - s.radius);
-    // how much of it lies past the paved edge (aPav.z > 0: the shoulder), and the spacing of a strip's stations
-    let past = 0; const pv = g.attributes.aPav.array; for (let i = 2; i < pv.length; i += 4) if (pv[i] > 0) past++;
+    // how much of it lies past the paved edge (aPav.z < 0: the shoulder), and the spacing of a strip's stations
+    let past = 0; const pv = g.attributes.aPav.array; for (let i = 2; i < pv.length; i += 4) if (pv[i] < 0) past++;
     let up = 0, Nn = g.attributes.normal && g.attributes.normal.array; 
     const r = { kind: u.kind, id: L && L.a ? L.a.id : (o.name || ''), cls: u.cls || '', d: Math.round(d), len: u.len, wid: u.wid, rows: u.rows, cols: u.cols, parts: u.parts || 1, vis: !!o.visible, n: B.n, tris: B.tris, bytes: B.all, a: B.a, ix: B.ix, ixType: B.ixType, page: B.page, past,
       form: L ? (g === L.far ? 'coarse' : 'refined') : '', konst: { shW: konst(g, 'aPav', 3), Tx: konst(g, 'aPavT', 0), Tz: konst(g, 'aPavT', 2), sh: konst(g, 'aPavT', 1) } };
