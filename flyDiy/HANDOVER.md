@@ -322603,3 +322603,11 @@ logs and gates key on, is the same. GATE NAMES row 7 runs the page's own rule on
 - The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
 - Cloud, evenwait on hotfix 192 with the same code (pl-evenwait-2): SIMWORKER-EDGES FAIL (2), the two rows Perf Lead read word for word on plain 191. TAXICLEAR stays red on three rows of master (1, 11b, 11c).
 - Not measured: what evenwait does in the running game.
+
+## A CARD THAT NAMES ITS LITRES AND NO TANK GETS ITS OWN TANK (16 Dec 2026, * Planes, claude/ready/planes-genfuel-1)
+
+- The fault: the load door (_cage_ui.js applySpec in the page, _load_build.js under node) gave the energy layer `spec.energy` alone. A file with `fuel.litres` and no vessel list then took the default nose tank, shaped to its bay, and the join wrote that into the aeroplane. Both doors now pass the whole spec, so G1109 lifts the litres into the aeroplane own tanks.
+- What moves on the plane list, read through the load door before and after: 95, the PC-6 on skis (a test copy), 144 L in the nose -> one wing-root tank of 1000 L (its file says 1257 L; one tank stops at 1000 and the flight reads the tanks); 38, the sail plane, 45 -> 50 L. 97, the LS4-alike, has no engine and keeps 0 L. Every other listed file names its tanks and is untouched, the Beaver among them.
+- Known from the first round: the motorglider of GATE TOW carries less fuel, so its altiport circuit moves by some metres; its row is red on both sides.
+- New: GATE GENFUEL (core, 2 shards). On master 182c it fails on seven generated designs; with the fix it passes.
+- The first round (27 gates, the fix e4c594cb2 against its own base 5714c1ee1): DESIGNCHECK, JOINPARITY, SLOPE, TOW and UNIFY fail on both sides, the same rows word for word but for the TOW figures above. The ski and snow gates on 95 and the gates on this build are in the ready note.
