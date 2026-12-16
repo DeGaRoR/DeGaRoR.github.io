@@ -20,7 +20,12 @@
 //             started by the roll-out's own callback;
 //   pause     #bPause (the worker's clock stops), 30 frames, #bPause again;
 //   manual    the hand on (FLIGHT_PROBE.setManual(true): INP.seed reads the levers the pilot left), 300 steps of the
-//             hand's neutral, the hand off (ap.reEngage with resyncPhase);
+//             hand, the hand off (ap.reEngage with resyncPhase). THE HAND STOPS THE AEROPLANE (16 Dec 2026): on the taxi it
+//             holds the brakes (KeyB) and shuts the throttle (End), the keys a player has. It held nothing before, and the
+//             Cessna ran on with the pilot's last throttle: 14 to 39 km/h in those 5 seconds, off the taxi route and through
+//             the user's parked cars (its left wheel through one, its tail broken on the next, 21.08 s): "the flight ended
+//             before it (crashed)". The crash was the script's: this gate is about who is flying and the two physics
+//             agreeing to the bit, never about crossing a car park. HAND (below) proves the hand and the hand-back;
 //   edit      THE WORLD EDITOR'S EDIT, as the editor makes it (the sim held, running = false): the premises record's
 //             first object moved 4 m, R.setRecord + R.rebuild(null) - the page world recomposed (world.premises.set),
 //             its houses and props re-registered (hitAdd / remove); simw: the worker's world probed against the page's
@@ -43,6 +48,8 @@
 //     INLINE's at that step of that flight;
 //   3 every event fired at the same session step in both runs, and did what it does in both (the skip took, Fly on made
 //     a new pilot, the phase after the hand, the ending's outcome);
+//     HAND: with the hand's brakes on and its throttle shut the aeroplane slowed (under a quarter of its speed); the pilot
+//     got it back and went on along its route (by the edit 5 s later: taxiing, 5 m further, within 3 m of it, no damage);
 //   4 the shed's control sweep: the levers the stand wrote, frame by frame, equal in both runs - and under simw no
 //     command posted in the shed (the page's own sim, not stepping) and FLYDIY_SIMW not live there;
 //   5 the page stepped NO solver during the simw flights (the flights' sims: makeSim's step wrapped), strays 0, every
@@ -186,6 +193,11 @@ async function child() {
   });
   const until = async (cond, maxFrames) => { for (let i = 0; i < maxFrames && !cond(); i++) await P.frames(1); return cond(); };
   const ev = (name, extra) => { const e = Object.assign({ name, at: sess(), flight: R.flights.length - 1, phase: FP.ap().phase, over: FP.over() }, extra || {}); R.events.push(e); return e; };
+  // THE HAND ON THE TAXI: the player's own keys (input.js: KeyB the brakes, End the throttle shut), and what the aeroplane does
+  const hand = on => { const I = FP.input(); I.press('End', on); I.press('KeyB', on); };
+  const state = () => { const s = FP.sim(), cg = s.cgPos(), D = FP.damage && FP.damage(), Q = FP.ap().path && FP.ap().path.pts; let off = null;   // (off: the CG off the drawn taxi route, m)
+    if (Q && Q.length > 1) { off = 1e9; const X = q => Array.isArray(q) ? q : [q.x, q.z]; for (let i = 1; i < Q.length; i++) { const a = X(Q[i - 1]), b = X(Q[i]), ux = b[0] - a[0], uz = b[1] - a[1], h = Math.max(0, Math.min(1, ((cg[0] - a[0]) * ux + (cg[2] - a[1]) * uz) / (ux * ux + uz * uz || 1))); off = Math.min(off, Math.hypot(a[0] + ux * h - cg[0], a[1] + uz * h - cg[2])); } off = +off.toFixed(2); }
+    return { off, v: +Math.hypot(...s.cgVel()).toFixed(3), x: +cg[0].toFixed(2), z: +cg[2].toFixed(2), thr: +(+s.ctl.thr).toFixed(3), brake: +(+s.ctl.brake).toFixed(3), phase: FP.ap().phase, broke: !!(D && (D.crashed || D.breaks)) }; };
   const cmdCount = () => { let n = 0; for (const w of P.workers()) n += w.posted || 0; return n; };
   // WHY A FLIGHT ENDED EARLY, in the row itself: the damage's own words, where and when, and what the last edit moved
   const why = () => { try { const D = FP.damage && FP.damage(), cg = FP.sim().cgPos(), E = R.events.filter(e => e.object).pop();
@@ -220,14 +232,15 @@ async function child() {
       if (SW) { e.pauseSteps = [k0, SW.state().lastStep]; e.workerRunning = SW.state().view && SW.state().view.running; }
       $('bPause').click();
     } else if (name === 'manual' || name === 'manualAir') {
-      FP.setManual(true); ev(name, { manual: FP.manual() });
+      FP.setManual(true); const e = ev(name, { manual: FP.manual() }); if (name === 'manual') { e.st = state(); hand(true); }
     } else if (name === 'manualOff' || name === 'manualAirOff') {
-      FP.setManual(false); ev(name, { manual: FP.manual(), phaseAfter: FP.ap().phase });
+      const st = name === 'manualOff' ? state() : null; if (st) hand(false);
+      FP.setManual(false); const e = ev(name, { manual: FP.manual(), phaseAfter: FP.ap().phase }); if (st) e.st = st;
     } else if (name === 'edit') {
       // as the editor does: the sim held (running = false) while the world recomposes, then the flight resumes
       $('bPause').click();
       const PR = W.WORLD && W.WORLD.premisesStart ? W.WORLD.premisesStart() : null;
-      const e = ev('edit');
+      const e = ev('edit'); e.st = state();
       if (!PR) { e.skipped = 'no premises renderer'; }
       else {
         const WP = FP.world().premises, F = WP.overlay && WP.overlay.frame;
@@ -385,6 +398,14 @@ function compare(A, B, say) {
   }
   const want = { flyon: e => e.newPilot === true, skip: e => e.disabled === false, diverged: e => e.outcome === 'sim-diverged' };
   for (const e of A.events) if (want[e.name] && !want[e.name](e)) bad('event ' + e.name + ' did not do its thing: ' + JSON.stringify(e));
+  // HAND: the hand acts, and the pilot has the aeroplane back (each run on its own)
+  for (const X of [A, B]) { const on = X.events.find(e => e.name === 'manual'), off = X.events.find(e => e.name === 'manualOff'), ed = X.events.find(e => e.name === 'edit');
+    if (!on || !off || !on.st || !off.st) continue;
+    say('  ' + X.mode + ' the hand: ' + on.st.v + ' -> ' + off.st.v + ' m/s, throttle ' + off.st.thr + ', brakes ' + off.st.brake + (ed && ed.st ? '; the pilot 5 s later: ' + ed.st.phase + ', ' + ed.st.v + ' m/s, ' + Math.hypot(ed.st.x - off.st.x, ed.st.z - off.st.z).toFixed(1) + ' m on, ' + ed.st.off + ' m off its route' : ''));
+    if (!(on.st.v > 1)) bad(X.mode + ' HAND: the aeroplane was not taxiing when the hand took it (' + on.st.v + ' m/s)');
+    if (!(off.st.thr === 0 && off.st.brake > 0.9)) bad(X.mode + ' HAND: the keys never reached the aeroplane (throttle ' + off.st.thr + ', brakes ' + off.st.brake + ')');
+    if (!(off.st.v < 0.25 * on.st.v)) bad(X.mode + ' HAND: the brakes did not slow it (' + on.st.v + ' -> ' + off.st.v + ' m/s)');
+    if (ed && ed.st && !(ed.st.phase === 'TAXI' && ed.st.v > 0.5 && !ed.st.broke && Math.hypot(ed.st.x - off.st.x, ed.st.z - off.st.z) > 5 && ed.st.off != null && ed.st.off < 3)) bad(X.mode + ' HAND: the pilot did not go on with its route: ' + JSON.stringify(ed.st)); }
   // 4 the shed's sweep
   if (A.sweep.length || B.sweep.length) {
     const same = A.sweep.length === B.sweep.length && A.sweep.every((x, i) => x === B.sweep[i]);
