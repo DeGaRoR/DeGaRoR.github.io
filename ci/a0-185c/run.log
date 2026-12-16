@@ -1,0 +1,6 @@
+=== node flyDiy/tools/build.js
+tools/flight_core.js (5198.0 KB), index.html (20908.7 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 195af2ab8bf3 (492 named inputs), 2683 ms
+=== build exit=0
+=== CMD 2026-12-16T00:14:17Z: W=$PWD; O=$W/ci/a0-185c; mkdir -p $O; echo "STEP 1 b $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT) > $O/b_gates.log 2>&1; e=$?; echo "STEP 1 b exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-185c >/dev/null 2>&1; exit $e
+STEP 1 b d59bd52bf start 00:14:17: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT
+STEP 1 b exit 1, 2264 s
