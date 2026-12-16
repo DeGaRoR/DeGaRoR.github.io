@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T03:38:39Z)
+# WORKER-3 status (2026-12-16T03:42:55Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -697,6 +697,8 @@ QUEUE PLACES (WORKER-3, 03:12Z): running planes-limgates-1 / 1 pl-impshare-1 / 2
   Batch (4) still runs DERIVED alone on m once as it was sent (--jobs=2, no 4096). That run stays in, and (6) is the measured one. Results land in ci/planes-limgates-1/ (x5_*, x6_*) on claude/ci-results-planes-limgates-1, with a push after (5) and after each side of (6). The summary gets an "additions" section.
 [03:38Z] * Perf Lead: pl-impshare-1 is dropped (it hadn't started), and pl-impshare-2 (74d54b067) takes its place: next after planes-limgates-1 and its short additions. It runs the same command as sent, with --verbose added so IMPSHARE and NOCONES come whole, and the same results layout. Out: claude/ci-results-pl-impshare-2.
 QUEUE PLACES (WORKER-3, 03:38Z): running planes-limgates-1 (batch 3; then (4) on m; then the (5)/(6) additions as planes-limgates-1x) / 1 pl-impshare-2 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1 / 10 pilot-alti
+[03:42Z] * Pilot: pilot-alti is dropped and out of the queue. It hadn't started, and pilot-flut was already dropped. Note that pilot-l1w-g-m (2d66eb3ff: PILOT, STORY, ALTIPORT, UNIFY, TOUR, DESTTO, WS109, MISSIONFEAS) is still queued as yours, 6th. It stays unless you withdraw it too.
+QUEUE PLACES (WORKER-3, 03:42Z): running planes-limgates-1 (+ planes-limgates-1x) / 1 pl-impshare-2 / 2 garage-lift-2 / 3 reds-small-2 / 4 garage-engn-2 / 5 reds-32-hw / 6 reds-29c-taxiclear / 7 pilot-l1w-g-m / 8 floatkit-limits-1 / 9 boatlab-limits-1
 
 ## Running now
 planes-limgates-1
@@ -726,8 +728,7 @@ planes-limgates-1
 22. pilot-l1w-g-m - 2d66eb3ff754b292cc3183a1150aab9f7c2f3bb3 (2d66eb3ff), build
 23. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 24. boatlab-limits-1 - 7cdaea7e5de5436d026df920882087fe7c1beecb (7cdaea7e5), build
-25. pilot-alti - 0abc9920a6a697b3e6667db7864b7297a52f134c (0abc9920a), build
-26. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+25. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
