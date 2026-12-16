@@ -1,7 +1,7 @@
 job: defaults-g1
 sha: 39af55462ef2de3c9b9548e92ff32d0518bf8126 (checked with git rev-parse: 39af55462ef2de3c9b9548e92ff32d0518bf8126)
 runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
-state: PARTIAL: 8 gates PASS; branch FRAMECOST FAIL (17); master FRAMECOST running
+state: DONE: 8 gates PASS; FRAMECOST b 17 / m 16; 1 row branch only (cub stand/draws.main 1045 vs 1044)
 
 [a_GFX]
 start 2026-12-16T01:46:41Z
@@ -21,6 +21,7 @@ end 2026-12-16T01:58:30Z rc=1
 [m_master]
 start 2026-12-16T01:58:30Z
 cmd: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=FRAMECOST
+end 2026-12-16T02:03:01Z rc=1
 
 [build]
 build: node flyDiy/tools/build.js at 2026-12-16T01:32:00Z on 39af55462ef2de3c9b9548e92ff32d0518bf8126, NOT committed

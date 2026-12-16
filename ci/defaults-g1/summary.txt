@@ -1,8 +1,8 @@
-job defaults-g1 @ 39af55462ef2de3c9b9548e92ff32d0518bf8126 — PARTIAL: 8 gates PASS; branch FRAMECOST FAIL (17); master FRAMECOST running
+job defaults-g1 @ 39af55462ef2de3c9b9548e92ff32d0518bf8126 — DONE: 8 gates PASS; FRAMECOST b 17 / m 16; 1 row branch only (cub stand/draws.main 1045 vs 1044)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-defaults-g1 PARTIAL: GFX and the other 7 gates PASS; branch FRAMECOST: GATE FRAMECOST: FAIL (17); FRAMECOST on master 9fe29d77f running.
+defaults-g1 DONE: GFX MICRO SPLAT COVER GREENGRASS ROCKS ROCKMAP UISMOKE all PASS; FRAMECOST branch FAIL (17), master 9fe29d77f FAIL (16): 16 rows fail on both with the same numbers, 1 row on the branch only (cub stand/draws.main 1034 -> 1045, master 1034 -> 1044 passes).
 Ref 39af55462ef2de3c9b9548e92ff32d0518bf8126 (claude/defaults-1) + node flyDiy/tools/build.js, UNCOMMITTED and not pushed: build id bd965d91d252 (sha256 of the built files in build.txt). The job's command has no --no-build, so run_gates.js rebuilt before each batch; its build line in a_GFX.log names the same id bd965d91d252.
 Run as three batches from flyDiy/ (every named gate runs): a GFX; b MICRO,SPLAT,COVER,GREENGRASS,ROCKS,ROCKMAP,UISMOKE; c FRAMECOST (pilot-t42f-td, node only, paused while FRAMECOST runs). Then FRAMECOST + any red on master 9fe29d77f (built files as committed; a build there reproduced them byte for byte, git status clean).
 Batch a: node tools/run_gates.js --jobs=2 --verbose --only=GFX, 01:46:41Z-01:46:43Z, exit 0. GATE GFX: PASS. Full log: a_GFX.log (227 lines).
@@ -26,6 +26,31 @@ Batch c: node tools/run_gates.js --jobs=2 --verbose --only=FRAMECOST, 01:54:02Z-
   FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+Master side: worktree 9fe29d77f (hotfix 184b, built files as committed), cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=FRAMECOST (no gate above was red, so FRAMECOST alone), 01:58:30Z-02:03:01Z, exit 1, alone (pilot-t42f-td still stopped). GATE FRAMECOST: FAIL (16). Log: m_master.log.
+FRAMECOST rows by check name (branch c_FRAMECOST.log vs master m_master.log):
+FAIL ON THE BRANCH ONLY (1):
+  cub stand/draws.main: branch 1034 -> 1045 RED ("FAIL cub stand/draws.main rose 1034 -> 1045 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)"); master 1034 -> 1044, passes (line "stand/draws.main  1034  1044", no RED).
+FAIL ON MASTER ONLY: none.
+FAIL ON BOTH (16), branch | master, the same numbers on each row:
+  cub boot/garage:firstFrame/bytes.uniforms | 676536 -> 686252 | 676536 -> 686252
+  cub boot/garage:firstFrame/draws.total | 4098 -> 4180 | 4098 -> 4180
+  cub boot/garage:firstFrame/three.frustumTests | 4557 -> 4654 | 4557 -> 4654
+  cub boot/garage:landing/bytes.bufferData | 83912 -> 196608 | 83912 -> 196608
+  cub boot/garage:landing/bytes.uniforms | 1949792 -> 2030484 | 1949792 -> 2030484
+  cub boot/garage:landing/draws.total | 12304 -> 12933 | 12304 -> 12933
+  cub boot/garage:landing/gl.calls | 61478 -> 65263 | 61478 -> 65263
+  cub boot/garage:landing/three.frustumTests | 13681 -> 14346 | 13681 -> 14346
+  cessna boot/garage:firstFrame/draws.total | 4726 -> 4840 | 4726 -> 4840
+  cessna boot/garage:firstFrame/three.frustumTests | 5363 -> 5489 | 5363 -> 5489
+  cessna boot/garage:landing/bytes.bufferData | 0 -> 196608 | 0 -> 196608
+  cessna boot/garage:landing/bytes.uniforms | 2093728 -> 2169208 | 2093728 -> 2169208
+  cessna boot/garage:landing/draws.total | 14178 -> 14913 | 14178 -> 14913
+  cessna boot/garage:landing/gl.calls | 69641 -> 73969 | 69641 -> 73969
+  cessna boot/garage:landing/three.frustumTests | 16089 -> 16851 | 16089 -> 16851
+  cessna boot/garage:restore/three.updateMatrixWorld | 944 -> 962 | 944 -> 962
+Also seen (not FAIL on either side): cessna stand/draws.main branch 1065 -> 1069, master 1065 -> 1068.
+Nothing re-pinned.
 
 ==== a_GFX ====
 GFX            PASS
@@ -69,5 +94,26 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
 GATE FRAMECOST: FAIL (17)
 
 ==== m_master ====
-(still running)
+FRAMECOST      FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- FRAMECOST (FAIL): every line with FAIL, word for word ----
+  FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+  FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+  FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+  FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+  FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+  FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+  FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+  FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+  FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+  FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+  FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+  FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+GATE FRAMECOST: FAIL (16)
 
