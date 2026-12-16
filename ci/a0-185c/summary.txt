@@ -1,9 +1,201 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T00:14:17Z: W=$PWD; O=$W/ci/a0-185c; mkdir -p $O; echo "STEP 1 b $(git rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT) > $O/b_gates.log 2>&1; e=$?; echo "STEP 1 b exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-185c >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T00:52:04Z: W=$PWD; O=$W/ci/a0-185c; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (WALKSKIP alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 2 b WALKSKIP alone start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WALKSKIP"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WALKSKIP) > $O/b_walkskip.log 2>&1; e=$?; echo "STEP 2 b exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-185c >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T00:56:30Z: W=$PWD; O=$W/ci/a0-185c; w=0; while pgrep -x node >/dev/null || pgrep -x 'chrome|chromium|chromium-browser|headless_shell' >/dev/null; do [ $w = 0 ] && echo "waiting for no node/chrome (WALKSKIP alone) $(date -u +%T)"; w=1; sleep 10; done; echo "STEP 2 b WALKSKIP alone start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WALKSKIP"; st=$(date +%s); (cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WALKSKIP) > $O/b_walkskip.log 2>&1; e=$?; echo "STEP 2 b exit $e, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-185c >/dev/null 2>&1; exit $e
-=== CMD 2026-12-16T01:01:52Z: W=$PWD; O=$W/ci/a0-185c; { cat $O/b_gates.log $O/b_walkskip.log | grep -E "^GATE [A-Z0-9_-]+: FAIL" | sed -E 's/^GATE ([A-Z0-9_-]+):.*/\1/'; cat $O/b_gates.log $O/b_walkskip.log | grep -E "^[A-Z0-9_-]+ +FAIL +[0-9.]+ s" | awk '{print $1}'; } | sort -u > $O/reds.txt; echo "STEP 3 reds on b: $(tr '\n' ' ' < $O/reds.txt)"; [ -s $O/reds.txt ] || exit 0; T=/workspace/wt-job-a0185c-m; git worktree remove --force $T 2>/dev/null; git worktree add -q --detach $T 5bd83b5d702be87ceb8102ca7ea18a8e3c26d270 || { echo "ENV: 5bd83b5d7 missing"; exit 2; }; for G in $(cat $O/reds.txt); do if ! grep -qE "id: *'$G'|'$G'[,:]|\"$G\"" $T/flyDiy/tools/run_gates.js; then echo "STEP 3 m $G: ENV, no gate $G on 5bd83b5d7 (not run)"; continue; fi; echo "STEP 3 m $G alone on $(git -C $T rev-parse --short=9 HEAD) start $(date -u +%T): cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=$G"; st=$(date +%s); (cd $T/flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=$G) > $O/m_$G.log 2>&1; echo "STEP 3 m $G exit $?, $(( $(date +%s) - st )) s"; bash /tmp/claude-0/s/347597138356/scratchpad/midpush_nohold.sh a0-185c >/dev/null 2>&1; done; git worktree remove --force $T; exit 0
+a0-185c (A0 Assist): b = d59bd52bf (claude/a0-cand-185src, source only; full SHA d59bd52bf9438a6be65e69f8af9195c0fe80e999, replacing 6fc66c872 before the job began: one core file more, 07_day.js), built first (node flyDiy/tools/build.js, nothing of it committed). Step 1 b: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT (b_gates.log). Step 2 b: WALKSKIP alone, after no other node or chrome ran (b_walkskip.log). Step 3: each red gate alone on m = 5bd83b5d7 (master, hotfix 184, built; --no-build) (m_<G>.log). No GATE line = NO VERDICT.
 
-# parsed table (ID STATUS | first failing line)
-=== CMD exit=1 2026-12-16T00:52:04Z
-=== CMD exit=0 2026-12-16T01:01:52Z
+STEP 1 b d59bd52bf start 00:14:17: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH,PAVEXACT,PATCHWORKER,STRIPSURF,TREES,TREEHIT,SWAY,TREE,FADES,CONTACT
+STEP 1 b exit 1, 2264 s
+STEP 2 b WALKSKIP alone start 00:52:04: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WALKSKIP
+STEP 2 b WALKSKIP alone start 00:56:30: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WALKSKIP
+STEP 2 b exit 0, 317 s
+STEP 3 reds on b: CONTACT TERRAINMATCH TREEHIT 
+STEP 3 m CONTACT alone on 5bd83b5d7 start 01:04:29: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=CONTACT
+STEP 3 m CONTACT exit 1, 289 s
+STEP 3 m TERRAINMATCH alone on 5bd83b5d7 start 01:09:21: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH
+STEP 3 m TERRAINMATCH exit 1, 412 s
+STEP 3 m TREEHIT alone on 5bd83b5d7 start 01:16:15: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TREEHIT
+STEP 3 m TREEHIT exit 1, 313 s
+
+-- step 1 b: b_gates.log
+GATE SWAY: PASS
+GATE STRIPSURF: PASS
+GATE TREE: PASS
+GATE TREES: PASS
+GATE TREEHIT: FAIL
+GATE PAVEXACT - build 195af2ab8bf3; old: polygon bound false, height reuse false | new: true, true
+GATE PAVEXACT: PASS
+GATE PATCHWORKER - build 195af2ab8bf3; the worker child: {"on":true,"seq":2,"asked":4000,"used":4000,"here":0,"batches":125,"workerMs":12796.583145999997,"waitMs":44.38999999995963,"why":"asked","matmap":"worker","matMs":1813} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+GATE FADES
+GATE FADES: PASS
+GATE CONTACT: FAIL
+GATE TERRAINMATCH: FAIL
+SWAY      PASS     0.2 s
+STRIPSURF PASS    29.4 s
+TREE      PASS     6.1 s
+TREES     PASS    11.5 s
+TREEHIT   FAIL   421.2 s
+PAVEXACT  PASS   491.3 s
+PATCHWORKER PASS   454.2 s
+FADES     PASS     0.6 s
+CONTACT   FAIL   354.5 s
+TERRAINMATCH FAIL   495.6 s
+BATTERY: FAIL — never deliver red.
+   TREEHIT:   FAIL the page's own fill trunk: flown at it (4 m AGL, 30 m/s): 481 beam contacts, 1.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+   CONTACT:   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+   CONTACT:   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43170, mean -0.3, p5 -10.1, p95 8 mm)
+   CONTACT:   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (867 of 234742 <= 749)
+   CONTACT:   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2196 of 162295 <= 1977)
+   CONTACT:   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 212923 <= 20)
+   CONTACT:   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+   TERRAINMATCH:   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+   TERRAINMATCH:   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+   TERRAINMATCH:   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+   TERRAINMATCH:   FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+   TERRAINMATCH:   FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+   TERRAINMATCH:   FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+   TERRAINMATCH:   FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+   TERRAINMATCH:   FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+   TERRAINMATCH:   FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+   TERRAINMATCH:   FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+   TERRAINMATCH:   FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
+   TERRAINMATCH:   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+   TERRAINMATCH:   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+   TERRAINMATCH:   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+   TERRAINMATCH:   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+
+-- step 2 b: b_walkskip.log
+GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)
+GATE WALKSKIP: PASS
+WALKSKIP  PASS   315.1 s
+BATTERY: PASS
+
+======== CONTACT: b d59bd52bf vs m 5bd83b5d7
+-- m 5bd83b5d7 CONTACT: m_CONTACT.log
+GATE CONTACT: FAIL
+CONTACT   FAIL   289.3 s
+BATTERY: FAIL — never deliver red.
+   CONTACT:   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+   CONTACT:   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43170, mean -0.3, p5 -10.1, p95 8 mm)
+   CONTACT:   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (867 of 234742 <= 749)
+   CONTACT:   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2196 of 162295 <= 1977)
+   CONTACT:   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 212923 <= 20)
+   CONTACT:   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (25749 of 38764)
+
+-- CONTACT FAIL rows by name: b 6 rows, m 6 rows
+-- on BOTH (6 names)
+  Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)
+      b: (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+      m: (n 73610, mean -0.5, p5 -10.2, p95 8.5 mm)
+  Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)
+      b: (n 43170, mean -0.3, p5 -10.1, p95 8 mm)
+      m: (n 43170, mean -0.3, p5 -10.1, p95 8 mm)
+  Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)
+      b: (867 of 234742 <= 749)
+      m: (867 of 234742 <= 749)
+  Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)
+      b: (2196 of 162295 <= 1977)
+      m: (2196 of 162295 <= 1977)
+  Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)
+      b: (100 of 212923 <= 20)
+      m: (100 of 212923 <= 20)
+  02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few
+      b: (25749 of 38764)
+      m: (25749 of 38764)
+-- b ONLY (0 names)
+-- m ONLY (0 names)
+
+======== TERRAINMATCH: b d59bd52bf vs m 5bd83b5d7
+-- m 5bd83b5d7 TERRAINMATCH: m_TERRAINMATCH.log
+GATE TERRAINMATCH: FAIL
+TERRAINMATCH FAIL   411.9 s
+BATTERY: FAIL — never deliver red.
+   TERRAINMATCH:   FAIL gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+   TERRAINMATCH:   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+   TERRAINMATCH:   FAIL gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+   TERRAINMATCH:   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+   TERRAINMATCH:   FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+   TERRAINMATCH:   FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+   TERRAINMATCH:   FAIL potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (worst at 9998.1,-11567.3 on apron:grass)
+   TERRAINMATCH:   FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+   TERRAINMATCH:   FAIL potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (worst at 10843.4,-5715.4 on apron:grass)
+   TERRAINMATCH:   FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+   TERRAINMATCH:   FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+   TERRAINMATCH:   FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+   TERRAINMATCH:   FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6500 points, the shallowest 0.3 m at w17 start +99 m)
+   TERRAINMATCH:   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+   TERRAINMATCH:   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+   TERRAINMATCH:   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+   TERRAINMATCH:   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+
+-- TERRAINMATCH FAIL rows by name: b 15 rows, m 17 rows
+-- on BOTH (11 names)
+  gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points
+      b: (worst at -607.5,-17215.7 on strip:grass)
+      m: (worst at -607.5,-17215.7 on strip:grass)
+  gamer w17 overrun start: none of its points over 10 mm by the construction's old faults
+      b: (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's b...
+      m: (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's b...
+  gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points
+      b: (worst at 8070.7,193.5 on apron:sand)
+      m: (worst at 8070.7,193.5 on apron:sand)
+  potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points
+      b: (worst at -607.5,-17215.7 on strip:grass)
+      m: (worst at -607.5,-17215.7 on strip:grass)
+  potato w17 overrun start: none of its points over 10 mm by the construction's old faults
+      b: (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's b...
+      m: (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's b...
+  potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points
+      b: (worst at 8070.7,193.5 on apron:sand)
+      m: (worst at 8070.7,193.5 on apron:sand)
+  every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there
+      b: (6500 points, the shallowest 0.3 m at w17 start +99 m)
+      m: (6500 points, the shallowest 0.3 m at w17 start +99 m)
+  potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+      b: (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+      m: (3563812 -> 3891664 (patch 449648, pavement 3433824, tier 8192))
+  potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+      b: (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+      m: (3792322 -> 4118172 (patch 431712, pavement 3678268, tier 8192))
+  gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+      b: (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+      m: (4313172 -> 4668704 (patch 1226688, pavement 3433824, tier 8192))
+  gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)
+      b: (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+      m: (4610754 -> 4950508 (patch 1264048, pavement 3678268, tier 8192))
+-- b ONLY (4 names)
+  gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (x1)
+      b: (worst at 10787.2,-5755.2 on apron:grass)
+  gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (x1)
+      b: (worst at 10996.3,-5611.9 on patch)
+  potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (x1)
+      b: (worst at 10787.2,-5755.2 on apron:grass)
+  potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (x1)
+      b: (worst at 10996.3,-5611.9 on patch)
+-- m ONLY (6 names)
+  gamer nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (x1)
+      m: (worst at 9998.1,-11567.3 on apron:grass)
+  gamer w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (x1)
+      m: (worst at 10843.4,-5715.4 on apron:grass)
+  gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (x1)
+      m: (worst at 10996.3,-5611.9 on patch)
+  potato nv_strip overrun end: |drawn - terrainH| p95 15.7 mm (<= 8), worst 51.3 (<= 40) off 39 creased / stepped points [ALLOW: nv_meadow (as nv_strip stand)]  (x1)
+      m: (worst at 9998.1,-11567.3 on apron:grass)
+  potato w17 strip: |drawn - terrainH| p95 9.8 mm (<= 5), worst 25.0 (<= 30) off 295 creased / stepped points  (x1)
+      m: (worst at 10843.4,-5715.4 on apron:grass)
+  potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 117 creased / stepped points  (x1)
+      m: (worst at 10996.3,-5611.9 on patch)
+
+======== TREEHIT: b d59bd52bf vs m 5bd83b5d7
+-- m 5bd83b5d7 TREEHIT: m_TREEHIT.log
+GATE TREEHIT: FAIL
+TREEHIT   FAIL   313.1 s
+BATTERY: FAIL — never deliver red.
+   TREEHIT:   FAIL the page's own fill trunk: flown at it (4 m AGL, 30 m/s): 481 beam contacts, 1.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+
+-- TREEHIT FAIL rows by name: b 1 rows, m 1 rows
+-- on BOTH (1 names)
+  the page's own fill trunk: flown at it (4 m AGL, 30 m/s): 481 beam contacts, 1.2 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+      b: 
+      m: 
+-- b ONLY (0 names)
+-- m ONLY (0 names)
+
+FINISHED
