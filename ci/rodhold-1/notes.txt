@@ -1,0 +1,2 @@
+trial: trim.settle.pitch = 0.52 deg
+trial: the trim does NOT settle (pitch 0.52 deg, not under 0.5): STOPPED there as asked; its pulses are not reported
