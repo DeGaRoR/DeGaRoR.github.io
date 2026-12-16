@@ -1,6 +1,6 @@
-2026-12-16T00:43:53Z
-RUNNING: pilot-t42f-td shard 1 since 00:29Z (from the start after the restart; A0 23:55 put it ahead of cabinfar-5, so no page job beside it)
-QUEUE PLACES: 1 pilot-t42f-td shard 1 (running) / 2 cabinfar-5 (5f8ed6f53, built: 76bbde5254a7) / 3 engunits-e0-3 (905b51a3d) / 4 engunits-ab-1 part 1 / 5 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 6 gaugecull-m5 (+ DMGGLASS) / 7 tree-sheets-1 / 8 draw-who-1 re-run / 9 progsort-p1 / 10 deform-ws189-card / 11 deform-ws189-master / 12 floatkit-2 / 13 cabindraws-5 part 3 / 14 engunits-ab-1 part 2 stills / 15 planes-ws332-r1-b5 / 16 planes-ws332-r1-m5 / 17 pilot-ls4-tow2 (only if nothing better)
+2026-12-16T00:45:01Z
+RUNNING: cabinfar-5 since 00:45Z (5f8ed6f53, build 76bbde5254a7) + light: pilot-t42f-td shard 1 beside it (since 00:29Z; memory guard; see notes)
+QUEUE PLACES: 1 cabinfar-5 (running; GATE CABINFAR pushed as soon as it ends) / 2 engunits-e0-3 (905b51a3d) / 3 engunits-ab-1 part 1 / 4 gaugecull-b5 batch 2 (+ 2 cabin_draws counts) / 5 gaugecull-m5 (+ DMGGLASS) / 6 tree-sheets-1 / 7 draw-who-1 re-run / 8 progsort-p1 / 9 deform-ws189-card / 10 deform-ws189-master / 11 floatkit-2 / 12 cabindraws-5 part 3 / 13 engunits-ab-1 part 2 stills / 14 planes-ws332-r1-b5 / 15 planes-ws332-r1-m5 / 16 pilot-ls4-tow2 (only if nothing better)   LIGHT: pilot-t42f-td shard 1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -22,6 +22,7 @@ Note 17:40Z: two memory-limit kills (NOCONES's Chrome at 17:27Z, draw-who-1 at 1
 - Pilot: pilot-ls4-a2 DROPPED (flown on the box; never started here). pilot-ls4-tow2: last, only if nothing better.
 - A0 23:55 (relayed by Pilot): pilot-t42f-td shard 1 resumes as soon as a0-184e ended, ahead of cabinfar-5. RESUMED (SIGCONT, same process) at 22:51:23Z, beside a0-184d step 3; memory guard pauses it below 3 GiB available.
 - ~00:20Z 16 Dec: THE CONTAINER RESTARTED; every running process ended (no kill of mine). Cut: a0-185a step 4 (BETA on m, 6 min in) and pilot-t42f-td shard 1 (it had run 22:51-00:00Z). Both run again from the start: a0-185a step 4 first (alone), then a0-gr185; t42f shard 1 restarts from the beginning in the light lane once BETA is done. The cut logs are kept as *_cut_by_restart.*.
+- 00:5xZ A0 (relayed by fleet fixes): cabinfar-5 right after a0-gr185, ahead of any new a0 job. That conflicts with A0 23:55 (relayed by Pilot: t42f shard 1 ahead of cabinfar-5). Both kept: cabinfar-5 started at once and pilot-t42f-td shard 1 KEEPS RUNNING beside it (not paused this time), with the memory guard (t42f stops below 3 GiB available). A0 can say which one should wait.
 
 - gaugecull-b5 batch 1 (GAUGECULL): FAIL (2), 798 s, pushed; batch 2 pending
 - a0-drive1: branch DRIVE-TRIP FAIL (TRIP row), VEHICLE PASS, CARS PASS; master all 3 PASS. Pushed.
