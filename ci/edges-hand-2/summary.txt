@@ -1,0 +1,15 @@
+edges-hand-2 — WORKER-4 — DONE (* World · map reds). sha 79dcde03374b9819429d55db0b0af8bbb8d175ff (ref B = A 4fb94fe2f + tools/_wip/cars_study.js); (flyDiy/) node tools/build.js: build exit 0 (not committed).
+
+step1: node tools/_simworker_edges_check.js --builds=cessna  -> exit 1
+  GATE SIMWORKER-EDGES: FAIL (2)
+  FAIL rows, word for word:
+    FAIL inline errors: event restart: the flight ended before it (capsized) at step 3688, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206,"nzPeak":7.67426242503499}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":33.88029148962813}
+    FAIL simw errors: event restart: the flight ended before it (capsized) at step 3689, phase STOPPED, CG 208.4,29.1,754.3, damage {"reason":"broke up: the fuselage parted (S0BR off the core)","at":22.133333333421508,"crashed":true,"propStrike":true,"breaks":206}, the edit moved {"id":"af_car2","kind":"prop","x0":-82.22,"z0":607.64,"dist":33.88029148962813}
+
+step2: node tools/_wip/cars_study.js . study.json  -> exit 0 (no GATE line; it is a study). study.json (61 KB) pushed beside step2.log.
+  The light lane (one node process, the Pilot's flights) ran beside it: pilot-w8-live's c172 flight, 08:13Z-08:29Z.
+
+step3: node tools/_simworker_edges_check.js --builds=cub  -> exit 0
+  GATE SIMWORKER-EDGES: PASS
+
+Full logs: build.log, step1.log, step2.log, step3.log; study.json; meta.txt; runs.txt.
