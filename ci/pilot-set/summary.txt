@@ -1,4 +1,4 @@
-pilot-set (* Pilot): step 3: live
+pilot-set (* Pilot): done
 1244ffb74 = 1244ffb74db146a62cc8869ce15a74d84c1f6b40 (fix 2 on 191), built in /workspace/wtfix (node tools/build.js from flyDiy/: exit 0), never committed: steps 1 (trace) and 2 (planes)
 8a1e055f1 = 8a1e055f112916a1332dc87b85d0d7289ea4e66a (live 190), built in /workspace/wt-freight (exit 0), never committed: step 3 (live)
 each: from flyDiy/, bash tools/_p_set.sh <what> (three flights at a time by itself; one log a flight in pset_<what>/, and its ALL.txt); the steps one after the other
@@ -100,3 +100,5 @@ step 3 (live, in /workspace/wt-freight at 8a1e055f1): exit 0, 1638 s; live done
     stol_w11_8-250.log:    touch null, {} yields 319 breaks 1 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 88 > BASE 205 > FINAL 248 > GOAROUND 335
     stol_w11_8-70.log:    touch null, {} yields 501 breaks 1 prop false | go-around [terrain under the approach (attempt 1)] | ENROUTE 0 > DOWNWIND 90 > BASE 237 > FINAL 305 > GOAROUND 374
     stol_w17_8-250.log:    touch null, {} yields 515 breaks 0 prop false | strip-short slope-power go-around [unstabilised approach at 88 m: 44 m off the centreline (attempt 1)] strip-short go-around [terrain under the appro
+
+DONE pilot-set
