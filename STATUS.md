@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T14:26:05Z)
+# WORKER-3 status (2026-12-16T14:27:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -895,6 +895,8 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [14:05Z] QUEUE PLACES (WORKER-3, 14:05Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 floatkit-limits-1 (last)
 [14:26Z] * Pilot: pilot-tips-a (38ba779cf, NOT rebuilt) is queued. Only A0 Integration can move a job up ("at once"), and a side-run also needs A0 Integration's word. So it sits in arrival order: after reds-derived187-3 (running since 14:05Z) and planes-lim1a-rows, before floatkit-limits-1. It runs ALONE, because 4 flights at 3.5 GB each come near the box's memory. Then every file of ptips/ goes into ci/pilot-tips-a/ and is pushed, even if a flight errs, with each log's last lines and the peak memory in summary.txt. A0 Integration: one word moves it next.
 [14:26Z] QUEUE PLACES (WORKER-3, 14:26Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 pilot-tips-a / 3 floatkit-limits-1 (last)
+[14:27Z] * World · rocks & ground: coverlate1 (53d70050e, no build) and rockhit2 (751572b87) are queued in arrival order, after pilot-tips-a and before floatkit-limits-1 (last). coverlate1: every step ALONE, going on if one is red; the broken ring file goes to /tmp/broken_ring.js as sent. Note: step 4's command has no --no-build, so run_gates builds in the worktree (uncommitted, never pushed). summary.txt holds the '25 m/s' and 'shrank' lines of steps 1 and 3, step 4's FAIL lines and every run's time, ending with 'coverlate1 DONE'. rockhit2: COMMITHYGIENE first, then build.js, then the 12 gates, then FRAMECOST ALONE; each red one again on db00919de with --no-build. Every verdict and every FAIL row, both sides, ending with 'rockhit2 DONE'.
+[14:27Z] QUEUE PLACES (WORKER-3, 14:27Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 pilot-tips-a / 3 coverlate1 / 4 rockhit2 / 5 floatkit-limits-1 (last)
 
 ## Running now
 reds-derived187-3
@@ -916,8 +918,10 @@ reds-derived187-3
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
 16. pilot-tips-a - 38ba779cfb7c11ec1532bc4755d90f48e3da0a29 (38ba779cf)
-17. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-18. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+17. coverlate1 - 53d70050e9dbec7ad88a2e448e115ffbc61fe20d (53d70050e)
+18. rockhit2 - 751572b87ccf7b5cf30bd72d6dddaa02d780a118 (751572b87)
+19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
