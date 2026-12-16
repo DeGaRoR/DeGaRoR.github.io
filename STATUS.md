@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T11:53:39Z)
+# WORKER-3 status (2026-12-16T12:07:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -874,9 +874,11 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [11:21Z] QUEUE PLACES (WORKER-3, 11:21Z): running pilot-bowl-g1-w3 / 1 pl-evenwait-1 / 2 reds-36-wr / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
 [11:37Z] * Pilot: pilot-bowl-g1-w3 step 1 UNIFY (90e51f3b2, build acedfc6abb97): FAIL on all 4 shards. The same 5 FAIL rows as pilot-least-h2's b log: no NEW row, no GONE row (STRIP: archetype cub expert, Megan, Brian, Stig HOME>tw_ski; TAIL: Cessna 172 list:50 judged NO). Step 2 WS109 running now. summary.txt + unify.log pushed.
 [11:53Z] * Pilot: pilot-bowl-g1-w3 step 2 WS109 (90e51f3b2): PASS on all 4 shards, no FAIL rows (the same as pilot-least-h2). Step 3 ALTIPORT running now.
+[12:07Z] * Pilot: pilot-bowl-g1-w3 DONE (90e51f3b2). Step 3 ALTIPORT: shard 0/4 FAIL (2), 1/4 FAIL (1), 2/4 FAIL (4), 3/4 PASS. The same 7 FAIL rows as pilot-least-h1's b ALTIPORT.log: no new row, no gone row. (summary.txt first showed one NEW/GONE pair; it is the same metal Cessna detail line, differing only in its trailing run time, 701 s vs 920 s. The correction is appended and re-pushed.) The two new jobs are ok: 'the user's Cub HOME > w17: ok' (td sink -1.16 m/s, 14.7 m/s, off -0.8 m) and 'HOME > w11: ok' (td sink 0.62 m/s, run 46 m, off -0.2 m). In all: UNIFY the same 5 rows as h2, WS109 PASS, ALTIPORT the same 7 rows as h1.
+[12:07Z] QUEUE PLACES (WORKER-3, 12:07Z): running pl-evenwait-1 / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 
 ## Running now
-pilot-bowl-g1-w3
+pl-evenwait-1
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -893,12 +895,11 @@ pilot-bowl-g1-w3
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. pl-evenwait-1 - 3ecaed0b6ed77f98ec4585d87fafd540a672e6c9 (3ecaed0b6)
-16. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
-17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-18. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
+16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1100,6 +1101,7 @@ pilot-bowl-g1-w3
 | reds-29c-taxiclear | b0ede3277 | claude/ci-results-reds-29c-taxiclear |
 | reds-35-hw | 6b1008783 | claude/ci-results-reds-35-hw |
 | names-runways-2 | 814f41d8f | claude/ci-results-names-runways-2 |
+| pilot-bowl-g1-w3 | 90e51f3b2 | claude/ci-results-pilot-bowl-g1-w3 |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
