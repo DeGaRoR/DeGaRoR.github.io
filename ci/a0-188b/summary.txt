@@ -1,4 +1,4 @@
-a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. b/ROUNDTRIP direct running (summary rebuilt by the side pusher: the file list fixed)
+a0-188b: b 5de31b73c (claude/a0-cand-188src) built here, never committed; m 3edb8d736 (claude/a0-cand-187) committed built files, not built. logs restored
 
 build b|0|5de31b73c|node tools/build.js (in flyDiy)
 b step1|1|5de31b73c|node tools/run_gates.js --no-build --jobs=2 --verbose --only=BOOT,UISMOKE,GFX,PROGRAMS,MATLIB,WORLDRENDER,LAWN,COVER,FADES,PAVEMENT,GAUGECULL,DMGINST,COOL,PANEL,JOINPARITY
@@ -6,8 +6,7 @@ b step2|1|5de31b73c|node tools/run_gates.js --no-build --jobs=1 --verbose --only
 m FRAMECOST|1|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST
 build b again (after m FRAMECOST)|0|5de31b73c|node tools/build.js (in flyDiy)
 b step3|1|5de31b73c|node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
-b/ROUNDTRIP|cut by run_gates (no GATE line): run directly, no timer|5de31b73c|
-b/ROUNDTRIP direct|running|5de31b73c|cd tools && node _roundtrip_check.js
+note|-|-|b step3's output was written into m_FRAMECOST.log by a fault in the job script (its summary loop overwrote the log name); restored: b_step3.log from push 555a1ad4e, m_FRAMECOST.log from push 6fa900a56; ROUNDTRIP was NOT cut (GATE ROUNDTRIP: FAIL (7)); the direct run started by the false cut was stopped
 
 == BOOT
   b (b_step1.log): GATE BOOT: PASS
@@ -76,7 +75,23 @@ b/ROUNDTRIP direct|running|5de31b73c|cd tools && node _roundtrip_check.js
       FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
       FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
       FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
-  m (m_FRAMECOST.log): NO VERDICT: no GATE line
+  m (m_FRAMECOST.log): GATE FRAMECOST: FAIL (16)
+      FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
+      FAIL cub boot/garage:firstFrame/draws.total rose 4098 -> 4180
+      FAIL cub boot/garage:firstFrame/three.frustumTests rose 4557 -> 4654
+      FAIL cub boot/garage:landing/bytes.bufferData rose 83912 -> 196608
+      FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2030484
+      FAIL cub boot/garage:landing/draws.total rose 12304 -> 12933
+      FAIL cub boot/garage:landing/gl.calls rose 61478 -> 65263
+      FAIL cub boot/garage:landing/three.frustumTests rose 13681 -> 14346
+      FAIL cessna boot/garage:firstFrame/draws.total rose 4726 -> 4840
+      FAIL cessna boot/garage:firstFrame/three.frustumTests rose 5363 -> 5489
+      FAIL cessna boot/garage:landing/bytes.bufferData rose 0 -> 196608
+      FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2169208
+      FAIL cessna boot/garage:landing/draws.total rose 14178 -> 14913
+      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73969
+      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
+      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
   b's FAIL rows against m, by check name:
   b FAIL cub boot/garage:firstFrame/bytes.uniforms rose 676536 -> 686252
       m: the same row, word for word
@@ -119,3 +134,11 @@ b/ROUNDTRIP direct|running|5de31b73c|cd tools && node _roundtrip_check.js
   rows both have: 8 by check name; FAIL on b: 16, FAIL on m: 16
 
 == ROUNDTRIP
+  b (b_step3.log): GATE ROUNDTRIP: FAIL (7)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+      FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 3 / 0 / 0)
+      FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+      FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 2)
+      FAIL the first 40 frames of each flight link nothing (the one loading drew the world once, the craft compiled in its light)  (links 4 / 0 / 0)
+      FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
