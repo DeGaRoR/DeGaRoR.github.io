@@ -1,0 +1,8 @@
+job: a0-185d
+b sha: d59bd52bf9438a6be65e69f8af9195c0fe80e999 (built here, uncommitted)
+side m: NOT RUN here - moved by A0 Assist to WORKER-1 (TAKEOFF) and WORKER-3 (PILOT)
+end: 2026-12-16T02:36:05Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+command side b: (flyDiy/) node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAKEOFF,PILOT,CLIMATE
+delay: side b started 00:47Z, not 23:55Z (its checkout failed on a full disk at WORKER-4)
