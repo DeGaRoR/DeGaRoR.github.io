@@ -1,2 +1,3 @@
 slopes|exit 0|node --max-old-space-size=4096 tools/_p_slopes.js
 fly_cub_w17_day|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17 day
+fly_cub_w17|STOPPED (owner ~10:00Z), no exit code|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17

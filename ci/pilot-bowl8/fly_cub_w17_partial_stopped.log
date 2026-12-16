@@ -1,0 +1,21 @@
+===== 2026-12-16T09:49:38Z (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17
+PICK way 1 | wind 0.0, approach needs 12.5 deg, go-around needs 60.5% climb, not weighed
+fly cub HOME > w17
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE ENROUTE t 396 agl 308
+SAID t 396 {"t":396,"code":"bowl","note":"hills stand across the final to Barely A Strip - crossing them at 260 m, circling down inside (120 m round) to a 450 m final"}
+SAID t 553 {"t":552.8,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 721 m (planned 720)"}
+SAID t 719 {"t":718.6,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 643 m (planned 642)"}
+===== 2026-12-16T09:59:04Z STOPPED by WORKER-4 on the owner's ask (Pilot ~10:00Z): no exit code
