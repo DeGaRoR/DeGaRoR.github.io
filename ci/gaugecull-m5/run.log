@@ -524,5 +524,16 @@ BATTERY: FAIL — never deliver red.
 ################ batch2_DMGGLASS ################
 start 2026-12-16T03:14:26Z
 cmd: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=DMGGLASS
+end 2026-12-16T03:16:13Z rc=0
 
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 12.4 s); drop6 0 (9 events, 9.0 s); stump 0 (24 events, 10.8 s)
+DMGGLASS wall: 107 s
+GATE DMGGLASS: PASS
+
+──────── summary ────────
+DMGGLASS  PASS   106.9 s
+total            106.9 s
+
+BATTERY: PASS
 

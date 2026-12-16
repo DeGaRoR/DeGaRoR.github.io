@@ -1,0 +1,10 @@
+=== DMGGLASS ===
+         reported: noseover 0 (1 events, 12.4 s); drop6 0 (9 events, 9.0 s); stump 0 (24 events, 10.8 s)
+DMGGLASS wall: 107 s
+GATE DMGGLASS: PASS
+
+──────── summary ────────
+DMGGLASS  PASS   106.9 s
+total            106.9 s
+
+BATTERY: PASS

@@ -1,8 +1,8 @@
-job gaugecull-m5 @ c1d0e0def9b15d6478be9ded99686492009dfd5b — PARTIAL: batch 1 10 PASS + FRAMECOST FAIL (18), same as b5; DMGGLASS running
+job gaugecull-m5 @ c1d0e0def9b15d6478be9ded99686492009dfd5b — DONE: 10 PASS + FRAMECOST FAIL (18), DMGGLASS PASS
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
-gaugecull-m5 PARTIAL: batch 1 done on master c1d0e0def: 10 PASS, GATE FRAMECOST: FAIL (18); batch 2 (DMGGLASS alone) running.
+gaugecull-m5 DONE (master c1d0e0def): batch 1 10 PASS + GATE FRAMECOST: FAIL (18) (the same 18 rows as gaugecull-b5); batch 2 GATE DMGGLASS: PASS.
 Ref c1d0e0def9b15d6478be9ded99686492009dfd5b, node flyDiy/tools/build.js run (not committed): build id 68c2aa9949dd, the same as the committed built files (git status clean).
 Batch 1: node flyDiy/tools/run_gates.js --no-build --jobs=2 --only=FRAMECOST,DMGINST,PLANELISTS,WEATHER,COOL,PARKED,POD,RPM,PANEL,DASH,GPSFACE, 02:57:06Z-03:14:26Z, exit 1, alone.
 Each gate's own line: GATE DMGINST: PASS / GATE FRAMECOST: FAIL (18) / GATE PLANELISTS: PASS / GATE WEATHER: PASS / GATE COOL: PASS / GATE PARKED: PASS / GATE POD: PASS / GATE RPM: PASS / GATE PANEL: PASS / GATE DASH: PASS / GATE GPSFACE: PASS
@@ -30,6 +30,10 @@ Comparison with gaugecull-b5 batch 2 (77df17245, the same 11 gates, same machine
   gates: the same verdict for all 11 on both sides (10 PASS, FRAMECOST FAIL (18)).
   FRAMECOST rows by check name: on both sides 18; only on b5 none; only on m5 none.
   Rows with different numbers (both sides FAIL): cub taxi/tris.main b5 21913010 -> 22224730, m5 21913010 -> 22234930; cessna taxi/tris.main b5 22040785 -> 22348158, m5 22040785 -> 22360094. The other 16 rows carry the same numbers.
+
+Batch 2: node --max-old-space-size=4096 flyDiy/tools/run_gates.js --no-build --jobs=1 --only=DMGGLASS, 03:14:26Z-03:16:13Z, exit 0, alone (no other browser job, light lane empty). GATE DMGGLASS: PASS, 106.9 s.
+The log (10 lines, no --verbose) has no "NOT RUN" line; its one result line, word for word: "reported: noseover 0 (1 events, 12.4 s); drop6 0 (9 events, 9.0 s); stump 0 (24 events, 10.8 s)".
+Against gaugecull-b6 (9bbee7c80): DMGGLASS PASS on both.
 
 ==== batch1 ====
 DMGINST        PASS
@@ -68,5 +72,7 @@ counts: PASS 10, FAIL 1, NO VERDICT 0, SKIP 0, total 11
 GATE FRAMECOST: FAIL (18)
 
 ==== batch2_DMGGLASS ====
-(still running)
+DMGGLASS       PASS
+
+counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
