@@ -1,0 +1,80 @@
+fly cub HOME > w4
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 237 {"t":236.6,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 301 agl 15
+PHASE INBOUND t 358 agl 186
+SAID t 897 {"t":896.7,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on INBOUND - climbing to 706 m (planned 705)"}
+PHASE FINAL t 939 agl 396
+PLAN {"sAim":-493.616,"sFaf":-1941.235,"sIaf":-1941.235,"hC":305,"gs":0.105,"appr":{"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":13,"flap":0.7,"len":216.4,"surface":6,"runNeed":111,"gs":0.105,"reqGs":0.183,"gsWhy":"obstacle","obst":{"d":125,"h":23}},"pat":{"L":593,"R":708,"strip":548,"hC":305}}
+ t 940 FINAL along -1447 across -18 over strip 233 agl 392 V 20.3 vs -1.4
+SAID t 942 {"t":942.5,"code":"slip","note":"high on energy on the short final (+53.6 m at idle) — slipping it down"}
+ t 945 FINAL along -1355 across 2 over strip 223 agl 342 V 18.1 vs -3.2
+SAID t 948 {"t":947.9,"code":"flap-limited","note":"the elevator cannot hold flap 0.70 — landing on 0.45"}
+SAID t 948 {"t":948.2,"code":"flap-limited","note":"the elevator cannot hold flap 0.66 — landing on 0.41"}
+SAID t 949 {"t":948.6,"code":"flap-limited","note":"the elevator cannot hold flap 0.61 — landing on 0.36"}
+SAID t 949 {"t":948.9,"code":"flap-limited","note":"the elevator cannot hold flap 0.57 — landing on 0.32"}
+SAID t 949 {"t":949.1,"code":"slope-power","note":"the elevator cannot hold the nose on the slope - power on to regain it"}
+SAID t 949 {"t":949.2,"code":"flap-limited","note":"the elevator cannot hold flap 0.52 — landing on 0.27"}
+SAID t 949 {"t":949.5,"code":"flap-limited","note":"the elevator cannot hold flap 0.48 — landing on 0.25"}
+ t 950 FINAL along -1260 across -5 over strip 199 agl 248 V 21.7 vs -3.7
+ t 955 FINAL along -1157 across -9 over strip 186 agl 164 V 20.8 vs -3.4
+ t 960 FINAL along -1055 across -3 over strip 173 agl 80 V 20.5 vs -3.0
+ t 965 FINAL along -954 across 1 over strip 159 agl 17 V 20.4 vs -2.8
+ t 970 FINAL along -857 across 4 over strip 149 agl 17 V 19.1 vs -2.9
+ t 975 FINAL along -764 across 3 over strip 138 agl 31 V 18.9 vs -2.5
+ t 980 FINAL along -670 across 0 over strip 126 agl 39 V 18.8 vs -2.4
+ t 985 FINAL along -574 across -2 over strip 109 agl 27 V 20.7 vs -4.0
+PHASE GOAROUND t 985 agl 26
+SAID t 985 {"t":985.2,"code":"go-around","note":"unstabilised approach at 81 m: high 19 m on the slope (attempt 1)"}
+ t 990 GOAROUND along -467 across -4 over strip 117 agl 37 V 20.2 vs 3.0
+ t 995 GOAROUND along -361 across 1 over strip 124 agl 64 V 22.4 vs 2.4
+ t 1000 GOAROUND along -251 across 4 over strip 135 agl 89 V 22.8 vs 1.5
+ t 1005 GOAROUND along -140 across 2 over strip 147 agl 109 V 22.4 vs 1.2
+ t 1010 GOAROUND along -27 across -0 over strip 159 agl 131 V 22.4 vs 2.6
+ t 1015 GOAROUND along 85 across -1 over strip 170 agl 152 V 22.5 vs 2.3
+ t 1020 GOAROUND along 197 across -0 over strip 182 agl 196 V 22.6 vs 2.3
+PHASE CROSSWIND t 1021 agl 201
+PHASE DOWNWIND t 1044 agl 614
+ t 1045 DOWNWIND along 363 across -455 over strip 240 agl 626 V 23.0 vs 2.7
+ t 1050 DOWNWIND along 305 across -551 over strip 252 agl 660 V 23.1 vs 2.5
+ t 1055 DOWNWIND along 198 across -586 over strip 266 agl 651 V 22.7 vs 2.7
+ t 1060 DOWNWIND along 86 across -586 over strip 279 agl 638 V 22.6 vs 2.6
+ t 1065 DOWNWIND along -27 across -585 over strip 292 agl 625 V 22.4 vs 2.4
+ t 1070 DOWNWIND along -139 across -585 over strip 294 agl 608 V 22.9 vs -1.0
+ t 1075 DOWNWIND along -254 across -585 over strip 287 agl 597 V 23.4 vs -1.6
+ t 1080 DOWNWIND along -371 across -585 over strip 279 agl 593 V 23.4 vs -1.6
+ t 1085 DOWNWIND along -488 across -585 over strip 272 agl 577 V 23.3 vs -1.6
+ t 1090 DOWNWIND along -604 across -585 over strip 264 agl 553 V 23.3 vs -1.6
+ t 1095 DOWNWIND along -720 across -585 over strip 256 agl 526 V 23.3 vs -1.6
+ t 1100 DOWNWIND along -836 across -585 over strip 248 agl 450 V 23.3 vs -1.6
+ t 1105 DOWNWIND along -953 across -585 over strip 240 agl 329 V 23.3 vs -1.6
+ t 1110 DOWNWIND along -1069 across -585 over strip 232 agl 248 V 23.3 vs -1.6
+ t 1115 DOWNWIND along -1185 across -585 over strip 224 agl 170 V 23.3 vs -1.6
+PHASE BASE t 1120 agl 172
+ t 1120 BASE along -1301 across -584 over strip 216 agl 176 V 23.1 vs -1.9
+ t 1125 BASE along -1406 across -545 over strip 202 agl 225 V 22.6 vs -2.1
+ t 1130 BASE along -1438 across -445 over strip 195 agl 263 V 21.1 vs -0.8
+ t 1135 BASE along -1435 across -341 over strip 189 agl 273 V 20.8 vs -1.4
+ t 1140 BASE along -1434 across -237 over strip 182 agl 284 V 20.8 vs -1.4
+ t 1145 BASE along -1434 across -134 over strip 175 agl 300 V 20.7 vs -1.4
+PHASE FINAL t 1146 agl 303
+PLAN {"sAim":-493.616,"sFaf":-1941.235,"sIaf":-1941.235,"hC":305,"gs":0.105,"appr":{"technique":"short","Vref":17.3,"Vbase":17.3,"gust":0,"aimIn":13,"flap":0.7,"len":216.4,"surface":6,"runNeed":111,"gs":0.105,"reqGs":0.183,"gsWhy":"obstacle","obst":{"d":125,"h":23}},"pat":{"L":591,"R":703,"strip":548,"hC":305}}
+ t 1150 FINAL along -1413 across -36 over strip 174 agl 315 V 19.0 vs -0.4
+ t 1155 FINAL along -1329 across 3 over strip 164 agl 262 V 19.4 vs -2.0
+ t 1160 FINAL along -1234 across 4 over strip 155 agl 187 V 19.0 vs -1.8
+ t 1165 FINAL along -1139 across -1 over strip 146 agl 110 V 18.9 vs -1.9
+ t 1170 FINAL along -1045 across -3 over strip 136 agl 36 V 18.9 vs -1.9
+SAID t 1172 {"t":1172.1,"code":"flare-guard","note":"not flaring 104 m over the aim of Mountainside Strip (25 m at most) - the final flies on"}
+PHASE GOAROUND t 1172 agl 6
+SAID t 1172 {"t":1172.2,"code":"go-around","note":"terrain under the approach (attempt 2)"}
+END cub HOME > w4 BROKEN t 1173 s, 1102 m from w4; outcome null landing null

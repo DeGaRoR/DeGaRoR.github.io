@@ -1,0 +1,1 @@
+fly_cub_w4|exit 0|2026-12-16T04:07:19Z|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w4
