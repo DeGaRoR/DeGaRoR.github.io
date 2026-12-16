@@ -1,11 +1,18 @@
-a0-187bc: d3951ddab in /workspace/wtfix (a worktree of the full-history repo, not shallow: false), built files committed, not built; run beside the queue's job (A0 Assist: at once). running
+a0-187bc: d3951ddab in /workspace/wtfix (a worktree of the full-history repo, not shallow: false), built files committed, not built; run beside the queue's job (A0 Assist: at once). done
 
-run|running|d3951ddab|cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE
+run|0|d3951ddab|cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE
 
 == BUILT
-  NO VERDICT: no GATE line
+  GATE BUILT: PASS 
 
 == COMMITHYGIENE
-  NO VERDICT: no GATE line
+  GATE COMMITHYGIENE: PASS 
 
 == run_gates' own table:
+  COMMITHYGIENE PASS     1.0 s
+  BUILT     PASS     9.8 s
+  total             10.8 s
+  
+  BATTERY: PASS
+
+a0-187bc DONE
