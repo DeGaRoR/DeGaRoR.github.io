@@ -1,4 +1,4 @@
-job a0-sheets @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job a0-sheets @ 450540ad22bd9d82ab652107869da952cfa908ca — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -37,6 +37,10 @@ the gates' own lines:
      FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 73965
      FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
      FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
+
+== s3_WORLDRENDER: cd flyDiy && node tools/run_gates.js --no-build --jobs=1 --verbose --only=WORLDRENDER | start 2026-12-16T15:32:06Z | end 2026-12-16T15:32:13Z rc=1
+the gates' own lines:
+   GATE WORLDRENDER: FAIL
 
 == FRAMECOST: its FAIL rows against ci/a0-189b/cmp_FRAMECOST.txt (claude/ci-results-a0-189b, head f14dcfe30; its 'b FAIL' rows: 16), by name and number, word for word:
    rows here: 16; the same row, name and number, in both: 14
@@ -82,4 +86,12 @@ counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
   FAIL cessna boot/garage:landing/three.frustumTests rose 16089 -> 16851
   FAIL cessna boot/garage:restore/three.updateMatrixWorld rose 944 -> 962
 GATE FRAMECOST: FAIL (16)
+
+==== s3_WORLDRENDER ====
+WORLDRENDER    FAIL   ((exit code 1))
+
+counts: PASS 0, FAIL 1, NO VERDICT 0, SKIP 0, total 1
+
+---- WORLDRENDER (FAIL): every line with FAIL, word for word ----
+GATE WORLDRENDER: FAIL
 
