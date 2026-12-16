@@ -25,9 +25,10 @@
 // only hidden, so the cockpit view is whole on its first frame. Full also: in the shed, for a model's first frames (its
 // buffers go up under the screen, not at the first look inside), when the option says so, and once the CABIN is hurt: a
 // rigid simple cabin never stands in a bent skin (the user: "not to break deformation with plane merging").
-// HURT (hurt()): a broken member of the fuselage's bays the cabin stands in, one of their nodes off the core piece, or a
-// LASTING bend there of BEND metres. Never the elastic flex (the state holds permanent sets only), never the gear, the
-// wings, the engine mount or the tail: an ordinary hard landing must not pop the cabin. It holds until the aeroplane is
+// HURT (hurt()): a broken member of the fuselage's bays the cabin stands in or of anything else, the gear apart, that the
+// cabin's parts are tied to (zoneOf: tied), one of those bays' nodes off the core piece, or a
+// LASTING bend there of BEND metres. Never the elastic flex (the state holds permanent sets only), never the gear, nor a
+// bend of the wings, the engine mount or the tail: an ordinary hard landing must not pop the cabin. It holds until the aeroplane is
 // repaired (the state clean again), so it cannot flicker at the threshold. The liner, the glass and the people are not touched.
 // Dials: ?cabinfar=0 | 1 over the graphics row; window.CABIN_FAR.S, .stats().
 (function () {
@@ -39,6 +40,7 @@
   const PLATE_R = 0.06;                // m: a dash object this large keeps its front faces as geometry
   const FRONT = 0.14, BACK = -0.12;    // m: the dash's slab, before and behind the dials' mean plane
   const BEND = 0.03;                   // m: a lasting bend at the cabin that shows from outside (a member's set over its length, or its kink)
+  const TIE_K = 6;                     // the nodes a point of the cabin is taken to follow after a break (the skin's own tie is 4: zoneOf)
   const STILL_M = 0.002;               // m: a control that moved less than this at its far end is not re-posed
   const WARM = 4;                      // frames a new model is drawn full first
   const q = /[?&]cabinfar=([01])/.exec((W.location && W.location.search) || '');
@@ -352,7 +354,19 @@
     const nodes = new Set(), ks = [...rings.keys()].sort((a, b) => a - b), xr = k => rings.get(k).map(i => N[i].p[0]);
     for (let j = 0; j + 1 < ks.length; j++) { const xs = xr(ks[j]).concat(xr(ks[j + 1])); if (Math.max(...xs) >= x0 && Math.min(...xs) <= x1) for (const i of rings.get(ks[j]).concat(rings.get(ks[j + 1]))) nodes.add(i); }
     const beams = new Set(); def.beams.forEach((b, bi) => { if (b.sec === 'fuselage' && (!nodes.size || nodes.has(b.a) || nodes.has(b.b))) beams.add(bi); });
-    return { nodes, beams, x0, x1 };
+    // TIED: the members that tear the cabin's parts when they break, whatever they belong to - skin_break.js ties each point to its 4
+    // nearest nodes (bindNearest) and a member broken at one of them takes it along. A tree 2.5 m off the C172's nose broke wing and
+    // bracing members alone: ~2000 triangles of the real cabin gone, its panel split, and the fuselage's own members whole (16 Dec).
+    // TIE_K nodes a point, more than the game's, so a doubt shows the full cabin. Never a gear member
+    const near = new Set(), seen = new Set(), bd = new Float64Array(TIE_K), bn = new Int32Array(TIE_K);
+    for (const o of F.far) { if (o.parent !== F.grp) continue; const p = o.geometry.attributes.position.array;
+      for (let v = 0; v < p.length; v += 3) { const c = Math.round(p[v] * 25) + ',' + Math.round(p[v + 1] * 25) + ',' + Math.round(p[v + 2] * 25); if (seen.has(c)) continue; seen.add(c);   // (a point every 4 cm)
+        const q = toDef([p[v], p[v + 1], p[v + 2]]); bd.fill(Infinity); bn.fill(-1);
+        for (let i = 0; i < N.length; i++) { const a = N[i].p, d = (a[0] - q[0]) ** 2 + (a[1] - q[1]) ** 2 + (a[2] - q[2]) ** 2; if (d >= bd[TIE_K - 1]) continue;
+          let j = TIE_K - 1; while (j > 0 && bd[j - 1] > d) { bd[j] = bd[j - 1]; bn[j] = bn[j - 1]; j--; } bd[j] = d; bn[j] = i; }
+        for (const i of bn) if (i >= 0) near.add(i); } }
+    const tied = new Set(); def.beams.forEach((b, bi) => { if (b.sec !== 'gear' && !beams.has(bi) && (near.has(b.a) || near.has(b.b))) tied.add(bi); });
+    return { nodes, beams, tied, x0, x1 };
   }
   // is the cabin hurt (the header)? D: app.js dmgNow's state. Looked at again only when the breaks or the sets moved
   function hurt(F, D, def, toDef) {
@@ -361,7 +375,7 @@
     const key = D.vB + '|' + (D.br ? D.br.length : 0) + '|' + D.nPc + '|' + D.sS + '|' + D.vD; if (key === F.hurtKey) return false;
     F.hurtKey = key;
     const Z = F.zone || (F.zone = zoneOf(F, def, toDef));
-    for (const bi of D.br || []) if (Z.beams.has(bi)) { F.hurt = 'member ' + bi + ' broken'; return true; }
+    for (const bi of D.br || []) if (Z.beams.has(bi) || Z.tied.has(bi)) { F.hurt = 'member ' + bi + ' broken'; return true; }
     if (D.pc && D.nPc > 1) for (const i of Z.nodes) if (D.pc[i] !== 0) { F.hurt = 'node ' + i + ' on a loose piece'; return true; }
     for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
       if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }

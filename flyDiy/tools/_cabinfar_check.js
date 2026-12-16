@@ -28,6 +28,9 @@
 //      piece bring the full one; it holds when the bend eases under the threshold, and lets go on a clean state only.
 //   C11 A FIRM LANDING (2.7 m/s onto the wheels, flown by the solver) breaks nothing and never switches the cabin.
 //   C12 A CRASH (a trunk at 30 m/s) hurts the cabin: simple to full ONCE, full to the end; the next flight is simple again.
+//   C18 A TREE OFF TO THE SIDE, flown by the solver: whenever it tears the real cabin's own triangles the cabin goes full, once,
+//      whichever members broke. On the C172 it must tear it (there the fuselage's own members stay whole: the rule that counted
+//      those alone left a whole panel in a torn cabin, seen in the stills of 16 Dec).
 //   C16 THE GAUGE CULL STAYS (app.js gaugeCull, live since hotfix 188): whenever the whole cabin is the one drawn outside - the
 //      option off, a hurt cabin - it hides the gauges it hid before; OFF (?cabinfar=0) is that game, so every saving here is
 //      measured against it, and the rows that compare draws add back the gauges OFF has culled.
@@ -130,13 +133,13 @@ async function damage(P, W, FP, m, rec, farShown, culled) {
   const def = args[5], toDef = args[6], nb = def.beams.length, nn = def.nodes.length;
   let k = 0; const st = o => Object.assign({ br: [], nPc: 1, pc: null, set: new Float32Array(nb), sS: '1:0', vB: ++k, vD: 0, bend: null }, o), F0 = () => ({ far: X.far, grp: X.grp, hurt: null, hurtKey: '', zone: null });
   const Z = (() => { const F = F0(); CF.hurt(F, st({}), def, toDef); return F.zone; })();
-  const of = sec => def.beams.findIndex((b, i) => b.sec === sec && !Z.beams.has(i)), zb = [...Z.beams].find(i => def.beams[i].L > 0.3), L = def.beams[zb].L, one = D => CF.hurt(F0(), D, def, toDef);
+  const of = sec => def.beams.findIndex((b, i) => b.sec === sec && !Z.beams.has(i) && !(Z.tied && Z.tied.has(i))), zb = [...Z.beams].find(i => def.beams[i].L > 0.3), L = def.beams[zb].L, one = D => CF.hurt(F0(), D, def, toDef);
   const bent = (bi, d) => { const D = st({}); D.set[bi] = d / def.beams[bi].L; return D; }, pc = i => { const a = new Int32Array(nn); a[i] = 1; return a; };
   const gear = of('gear'), wing = of('wings'), tail = of('tail'), far = def.nodes.findIndex((n, i) => !Z.nodes.has(i) && /^S0/.test(n.tag || '') === false && i !== 0);
   const F = F0(), held = [CF.hurt(F, bent(zb, CF.BEND * 1.2), def, toDef), CF.hurt(F, bent(zb, CF.BEND * 0.5), def, toDef), CF.hurt(F, st({ sS: '0:0' }), def, toDef), CF.hurt(F, bent(zb, CF.BEND * 0.5), def, toDef)];
   rec.rule = { zone: Z.beams.size, x: [+Z.x0.toFixed(2), +Z.x1.toFixed(2)], fus: def.beams.filter(b => b.sec === 'fuselage').length, secs: [...new Set([...Z.beams].map(i => def.beams[i].sec))],
     keep: { none: one(null), gear: one(st({ br: [gear] })), wing: one(st({ br: [wing] })), tail: one(st({ br: [tail] })), gearBent: one(bent(gear, 0.2)), small: one(bent(zb, CF.BEND * 0.8)), piece: one(st({ br: [tail], nPc: 2, pc: pc(far) })) },
-    full: { broken: one(st({ br: [zb] })), bent: one(bent(zb, -CF.BEND * 1.2)), kink: one(st({ bend: new Map([[zb, { dk: CF.BEND * 1.2 }]]) })), piece: one(st({ br: [tail], nPc: 2, pc: pc([...Z.nodes][0]) })) }, held, found: gear >= 0 && wing >= 0 && tail >= 0 };
+    full: { broken: one(st({ br: [zb] })), bent: one(bent(zb, -CF.BEND * 1.2)), kink: one(st({ bend: new Map([[zb, { dk: CF.BEND * 1.2 }]]) })), piece: one(st({ br: [tail], nPc: 2, pc: pc([...Z.nodes][0]) })), tied: !!Z.tied && Z.tied.size > 0 && [...Z.tied].every(i => one(st({ br: [i] }))) }, tiedSecs: [...new Set([...(Z.tied || [])].map(i => def.beams[i].sec))], held, found: gear >= 0 && wing >= 0 && tail >= 0 };
   // C13: turn each control's group, let the module pose it, read the mesh back
   { const g = X.far[0].geometry.attributes.position.array, bad = c => { const e = c.obj.matrix.elements; let w = 0; for (let i = 0, k = c.v0 * 3; i < c.p.length; i += 3, k += 3) { const [x, y, z] = [c.p[i], c.p[i + 1], c.p[i + 2]];
       w = Math.max(w, Math.hypot(g[k] - (e[0] * x + e[4] * y + e[8] * z + e[12]), g[k + 1] - (e[1] * x + e[5] * y + e[9] * z + e[13]), g[k + 2] - (e[2] * x + e[6] * y + e[10] * z + e[14]))); } return w; };
@@ -157,8 +160,17 @@ async function damage(P, W, FP, m, rec, farShown, culled) {
     rec.crash = await watch(5); rec.crash.culled = culled(); if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar'); }
   if (!FP.over()) FP.endFlight('crashed'); await P.frames(5);
   { const b = W.document.getElementById('bGo'); if (b) b.click(); let n = 0; for (; n < 600; n++) { await P.frames(1); const D = DS(); if (!FP.over() && !(D && D.br.length) && farShown() > 0) break; } const D = DS(); rec.again = { frames: n, over: FP.over(), br: D ? D.br.length : null, simple: farShown() > 0 }; }
+  // C18: a tree off to the side, where the fuselage's own members may all stay whole: if it tore the real cabin, the cabin is full.
+  // Torn: the triangles the skin's break took out of the cabin's own meshes (skin_break.js: three indices on one point)
+  { const m2 = FP.model(), F2 = m2.cabinFar, sim = FP.sim(), torn = () => { let n = 0; for (const o of F2.live) { const ix = o.geometry && o.geometry.index && o.geometry.index.array; if (ix) for (let i = 0; i + 2 < ix.length; i += 3) if (ix[i] === ix[i + 1] && ix[i + 1] === ix[i + 2]) n++; } return n; };
+    FP.setManual(true); sim.ctl.thr = 0; await P.frames(5); const t0 = torn(), [xA] = sim.axes(), hl = Math.hypot(xA[0], xA[2]), fx = -xA[0] / hl, fz = -xA[2] / hl, c = sim.cgPos(), g = world.terrainH(c[0], c[2]);
+    await place({ at: [c[0], g + 0.05 + c[1] - low(), c[2]], zeroV: true, dv: [SIDE.v * fx, 0, SIDE.v * fz] });
+    const a = sim.cgPos(), tx = a[0] + fx * 6 - fz * SIDE.off, tz = a[2] + fz * 6 + fx * SIDE.off, gt = world.terrainH(tx, tz); world.treeHits.set('fill:cabinfar2', [tx, tz, gt, 0.25, gt + 10]);
+    const w = await watch(4), D = DS(), Z2 = F2.zone; if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar2'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar2');
+    rec.side = Object.assign(w, { torn: torn() - t0, fuselageBroken: D.br.filter(i => Z2 && Z2.beams.has(i)).length, secs: [...new Set(D.br.map(i => def.beams[i].sec))] }); }
 }
 
+const SIDE = { v: 7, off: 2.5 };   // m/s, m: the C172's own fuselage members stay whole in it (measured 16 Dec: 5 wing and bracing members broken, 2068 triangles gone)
 const CHECKS = []; let FAIL = 0, doorCards = 0;
 const check = (id, ok, what, detail) => { CHECKS.push([id, ok]); if (!ok) FAIL++; console.log((ok ? 'ok   ' : 'FAIL ') + id + ' ' + what + (detail ? ' | ' + detail : '')); };
 const run = (build, mode, out) => new Promise(res => { const c = spawn(process.execPath, ['--max-old-space-size=6144', __filename, '--page', build, mode, out], { stdio: ['ignore', 'pipe', 'pipe'] }); let e = ''; c.stderr.on('data', d => e += d); c.stdout.on('data', d => e += d); c.on('exit', code => res({ code, e })); });
@@ -203,11 +215,12 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     doorCards += (a.doors || []).length ? 1 : 0;
     check('C15 ' + tag, Array.isArray(a.doors) && a.doors.every(d => (I.fixed || []).includes(d)) && I.backTris > 0, 'every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors\' gaps)', 'the card\'s: ' + ((a.doors || []).join(' ') || 'none') + '; at rest: ' + (I.fixed || []).join(' ') + ', back triangles ' + I.backTris);
     const Q = a.rule, all = (x, v) => !!x && Object.values(x).every(y => y === v);
-    check('C10 ' + tag, !!Q && Q.found && Q.zone > 0 && Q.zone < Q.fus && Q.secs.join() === 'fuselage' && all(Q.keep, false) && all(Q.full, true) && JSON.stringify(Q.held) === '[true,true,false,false]', 'the damage rule: only the fuselage round the cabin, broken or lastingly bent; held until the repair', a.dmgError || JSON.stringify(Q));
+    check('C10 ' + tag, !!Q && Q.found && Q.zone > 0 && Q.zone < Q.fus && Q.secs.join() === 'fuselage' && Q.tiedSecs.length > 0 && !Q.tiedSecs.includes('gear') && all(Q.keep, false) && all(Q.full, true) && JSON.stringify(Q.held) === '[true,true,false,false]', 'the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear\'s that the cabin\'s parts are tied to, broken; held until the repair', a.dmgError || JSON.stringify(Q));
     const V = a.pose;
     check('C13 ' + tag, !!V && V.n > 0 && V.before <= 0.0021 && V.moved > 0.01 && V.after < 1e-4 && V.wrote === V.n && V.again === 0, 'the controls move in the one mesh, and are written only when they moved', a.dmgError || JSON.stringify(V));
     check('C11 ' + tag, !!a.firm && a.firm.start && a.firm.br === 0 && a.firm.changes === 0 && a.firm.end, 'a firm landing breaks nothing and keeps the simple cabin on every frame', a.dmgError || JSON.stringify(a.firm));
     check('C12 ' + tag, !!a.crash && a.crash.start && !!a.crash.hurt && a.crash.changes === 1 && !a.crash.end && !!a.again && a.again.simple && a.again.br === 0, 'a crash switches the cabin to full once; the next flight is simple again', a.dmgError || JSON.stringify(a.crash) + ', next flight ' + JSON.stringify(a.again));
+    check('C18 ' + tag, !!a.side && a.side.start && (a.side.torn > 0 ? !!a.side.hurt && a.side.changes === 1 && !a.side.end : !/cessna172/.test(tag)), 'a tree off to the side that tears the real cabin switches it to full once, whichever members broke', a.dmgError || JSON.stringify(a.side));
     if (a.errors.length || o.errors.length) console.log('   page errors: ON ' + JSON.stringify(a.errors).slice(0, 300) + ' | OFF ' + JSON.stringify(o.errors).slice(0, 300));
   }
   if (!opt('build')) check('C15', doorCards > 0, 'one of the cards at least has door handles to find');
