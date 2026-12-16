@@ -14,3 +14,4 @@ the gates' own lines:
 ==== run ====
 (no gate sections: probe output, see the log)
 
+progsort-p1 DONE
