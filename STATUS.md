@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T17:37:48Z
+# WORKER-1 status, 2026-12-16T17:40:43Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -15,21 +15,21 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
-- pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
-- sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
-- mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
-- planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4
-- garage-planeload-1  ref=7e4849f107123605a8cd5f009cba495e3fb3a58a build
-- garage-planeload-2  ref=dea879babc960859ced6351554c4a9c00c18da76 build
-- pl-hullwalk-1  ref=d05eebe8649f1af2c70ac4cfcbe0de477023ec8f
-- r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build
-- pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf
-- garage-cg-label-1  ref=af31f16c32362b789367ebd81dd648711f246828 build
-- reds-derived187-1  ref=0ebda7e704aa12eb696d8418aa3c9b8bca8f5999
-- pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build
-- pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build
-- ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30
+- garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- planes-alt-tow-1  ref=dd1305dd783ab2fb62e0e8696ad1531e4621f4c4  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-planeload-1  ref=7e4849f107123605a8cd5f009cba495e3fb3a58a build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-planeload-2  ref=dea879babc960859ced6351554c4a9c00c18da76 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pl-hullwalk-1  ref=d05eebe8649f1af2c70ac4cfcbe0de477023ec8f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- r39fix-m  ref=35a52146dd4aae16ca43bee663dbec2a07fba2a9 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-needk-10c  ref=d2e553147d62a943e6ad5dff015d1560aca94edf  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-cg-label-1  ref=af31f16c32362b789367ebd81dd648711f246828 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-derived187-1  ref=0ebda7e704aa12eb696d8418aa3c9b8bca8f5999  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-11c-live  ref=b50a1c5f73ac15cb5cdfd4fb2a2e0ebe9c9bfd70 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- pilot-11c-fix2  ref=a175449bcf433f106366b51fda0805743dd534d7 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- ws365-1  ref=41c7c1f6dccd455db620f9ccbaf4091963786f30  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -439,6 +439,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
   potato (255 s): FAIL 1 potato: every light setup made is on the list (3 of 6); NOT ON THE LIST: shed 0.1.3.6.0.0.0.0.1.0.0.0.0, world 0.1.2.1.0.1.0.0.0.0.0.0.0, shed 0.1.1.5.0.0.0.0.1.0.0.0.0 (each first at the boot).
   session (1313 s): FAIL 1 session: every light setup made is on the list (12 of 14); NOT ON THE LIST: world 0.1.10.1.0.1.0.0.0.0.0.0.0 (first in flight, shadows off: the eight premises lamps standing) and shadow pass 0.1.10.1.0.1.0.0.0.0.0.0.0 (in flight, shadows on again). ok 3 the control (a stray light caught by name). The lights standing of each are in the logs word for word. Next: boat121-1 (resume) started 17:01:24.
 - 17:14Z boat121-1 RESUMED at 17:01:25 on 447a64625 (step 0 kept from yesterday; step 1.0 OPENORDER shard 0/4 had been preempted at 04:25Z and runs again now), then shards 1-3, rows, side A build and DERIVED, side B a0c0713c1. Several hours. Behind it the old queue in order; pilot-11c-live, pilot-11c-fix2 and ws365-1 at the end (the pilot jobs stop at 22:00Z as Pilot asked).
+- 17:42Z A0 Integration: STOPPED as you asked (the user ends the week). boat121-1 stopped at 17:40Z during step 1.2 (OPENORDER shard 2/4); pushed what it has (922c3e863): step 0 kept, 1.0 OPENORDER shard 0/4 PASS (1148 s), 1.1 shard 1/4 PASS (976 s); 1.2 cut, no verdict; the rest not run. (The STOPPED line in its run.log says shard 0/4 by my slip: it was 2/4.)
+  Everything queued DROPPED: the old queue (deform, lightcount-3, pl-m4-1, sea-sweep-1, mist4, tow, planeload, hullwalk, r39fix-m, pilot-needk-10c, cg-label, reds-derived187-1), pilot-11c-live, pilot-11c-fix2, ws365-1, and A0 REDS reds-full-1 (prepared, never started, nothing pushed for it). The queue runner is stopped, my 21:55Z wake-up deleted, no timers left. Nothing runs here until A0 writes next week.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
