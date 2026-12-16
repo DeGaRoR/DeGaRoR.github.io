@@ -12,3 +12,6 @@ GATE LINKFRAME
   ok   10a both flights flew, the first drew the world and its pavement, the second aeroplane has fewer lights than the share but not none (the row can see)  (525 and 509 materials, pavement 3, point,spot 2,1 then 1,0)
   ok   10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had  (again 0, pavement 0 new (3 drawn in the first), other variants 0; links 21 then 2 (0 in frames); the aeroplane has 2,1 then 1,0; world lights 2,1 then 2,1)
 PART main DONE 11 rows, 0 failed
+   night {"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"}
+  ok   8 the world at night: the lamp pool armed or not, the craft's share stays 2,1 and the counts are two-valued (day / day + the pool)  ({"pool":8,"fixed":false,"day":"2,1 share 2,1","night":"10,1 share 2,1"})
+PART night DONE 1 rows, 0 failed
