@@ -7,3 +7,4 @@ b step3|1|5de31b73c|node tools/run_gates.js --no-build --jobs=1 --verbose --only
 note|-|-|b step3's output was written into m_FRAMECOST.log by a fault in the job script (its summary loop overwrote the log name); restored: b_step3.log from push 555a1ad4e, m_FRAMECOST.log from push 6fa900a56; ROUNDTRIP was NOT cut (GATE ROUNDTRIP: FAIL (7)); the direct run started by the false cut was stopped
 red on b (FRAMECOST already run on m): UISMOKE ROUNDTRIP
 m/UISMOKE|0|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=UISMOKE
+m/ROUNDTRIP|running|3edb8d736|node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
