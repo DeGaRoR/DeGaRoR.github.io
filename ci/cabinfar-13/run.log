@@ -1,0 +1,21 @@
+################ s0_build_a13 ################
+start 2026-12-16T11:35:29Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T11:35:33Z rc=0
+
+tools/flight_core.js (5198.6 KB), index.html (20979.2 KB), dev.html (151.3 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c2aa4e290819 (493 named inputs), 3569 ms
+
+################ s0_build_c13 ################
+start 2026-12-16T11:35:33Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T11:35:37Z rc=0
+
+tools/flight_core.js (5198.6 KB), index.html (20979.2 KB), dev.html (151.3 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7e02d35a614d (493 named inputs), 3635 ms
+
+################ s0_build_d13 ################
+start 2026-12-16T11:35:37Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T11:35:41Z rc=0
+
+tools/flight_core.js (5198.6 KB), index.html (20979.2 KB), dev.html (151.3 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build c2aa4e290819 (493 named inputs), 3470 ms
+

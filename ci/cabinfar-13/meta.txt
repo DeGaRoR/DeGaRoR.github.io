@@ -1,0 +1,24 @@
+job: cabinfar-13
+sha: f6d43eee62d0b85c6a4f5910dc6d692d1681079f (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+
+[s0_build_a13]
+start 2026-12-16T11:35:29Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T11:35:33Z rc=0
+
+[s0_build_c13]
+start 2026-12-16T11:35:33Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T11:35:37Z rc=0
+
+[s0_build_d13]
+start 2026-12-16T11:35:37Z
+cmd: cd flyDiy && node tools/build.js
+end 2026-12-16T11:35:41Z rc=0
+
+[build]
+tree a13 (f6d43eee62d0b85c6a4f5910dc6d692d1681079f): build c2aa4e290819 (start 2026-12-16T11:35:29Z, end 2026-12-16T11:35:33Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
+tree c13 (f6d43eee62d0b85c6a4f5910dc6d692d1681079f): build 7e02d35a614d (start 2026-12-16T11:35:33Z, end 2026-12-16T11:35:37Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/src/viewer/cabin_far.js  M flyDiy/sw.js  M flyDiy/version.json 
+tree d13 (f6d43eee62d0b85c6a4f5910dc6d692d1681079f): build c2aa4e290819 (start 2026-12-16T11:35:37Z, end 2026-12-16T11:35:41Z rc=0); not committed. git status after it:  M flyDiy/dev.html  M flyDiy/index.html  M flyDiy/sw.js  M flyDiy/version.json 
