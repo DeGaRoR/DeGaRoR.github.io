@@ -1,0 +1,7 @@
+gaugecull-smoke-1 DONE (CANCELLED by its owner after it had run; pushed as is)
+exit 0
+The gate's own line, word for word: GATE UISMOKE: PASS
+Ref a8b24362dfe4b2b8e08ecac73e98631e694045db (claude/planes-gaugecull) + cd flyDiy && node tools/build.js (07:07:23Z-07:07:26Z rc 0), NOT committed: build b7d8a701441e (committed files were 2d234c7a2ed3).
+Run: cd flyDiy && node tools/test_ui_smoke.js, 07:07:26Z-07:10:30Z, beside cabinfar-7 step 4's last gate (UISMOKE on master, node only; no page either side), 10 GiB free. 4 CPUs, 15 GiB RAM.
+The cancel (* Planes · fleet fixes, ~07:10Z), word for word: "no longer needed, WORKER-2 runs UISMOKE on the joint tree for A0 Assist. If it has already run, leave the result where it is." It had already run.
+smoke.log = the test's whole output (stdout and stderr); build.log = the build's output.
