@@ -1,9 +1,9 @@
-# WORKER-2 status, 2026-12-16 04:27Z
+# WORKER-2 status, 2026-12-16 04:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
-- **a0-ls4**, started 03:45Z
+- **a0-ls4**, started 03:45Z: a0-ls4: b 046fd8a8b (claude/ready/planes-nostrike-1) / m e723d4d08 (master, hotfix 185)
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -320,6 +320,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:50Z Queued planes-dc3-1 (Planes, A0 Integration's question for the 16:00 landing; a 5c93fd87c built here, m fc58d4cca) after a0-ls4, before planes-genfuel-a. summary.txt holds both logs' lines and ends with DONE.
 - 03:53Z Queued rodhold-1 (Planes · seaplanes; probes from 583146292 run from the scratchpad; A 7cdaea7e5 built here, B 9fe29d77f) in Planes' place in the order received: after planes-genfuel-a/-m, planes-skid-spec and planes-sheets-1, before pl-fcbis-6. Trial on B gates it (SHEET + HOLD lines, trim.settle.pitch under 0.5 deg, else it stops there); (d) iterates boomLen by proportion to tailArm 6.50 +-0.005. One lane, so its runs go one at a time.
 - 04:27Z Queued edges-hand-1 (World · map reds, 1b1b678a7, built here) LAST, after pilot-l1w-g-b: A0 Integration's order puts World's jobs in "the rest", in the order received. runs.txt gets "step1|running" the moment it starts.
+- 04:33Z a0-ls4 step 1 (b 046fd8a8b): 8 PASS (SIMWORKER-START, ENGINELESS, SAILPLANE, WINCH, UISMOKE, BOOT, DMGDRIVE, SIMWORKER). DERIVED: NO VERDICT, killed by memory (OOM kill 04:14, "exit code null") at list:11 of 42 after 1690 s; lists 1, 2, 8, 9, 10 had no FAIL row. This is the SAME place DERIVED died on 15 Dec (a0-183d, also at list:11, also by memory, that time running alone), so a direct rerun would very likely die there again: NOT rerun unless A0 Assist asks (it is a memory kill, not a timer cut). Steps 2 (GLIDE, TOW) and 3 (PILOT) go on.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
