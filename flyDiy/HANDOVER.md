@@ -322231,3 +322231,12 @@ USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultr
 - Rock style: new for everyone. Fallen wood stays classic (no decision on record).
 - Saved settings, once (pv 16; 15 is AA-AUTO's, hotfix 185): a named preset takes its rows as they are now; a stored 'classic' rock style becomes new (every save wrote that row, it was not a pick). A custom mix keeps its ground. What is picked afterwards stays.
 - GATE GFX: the road row by preset, a custom mix, a pick, the ?pavdetail= rig; DEFAULTS-1 for a new player, every preset saved at pv 12, 14 and 15, a custom mix and later picks. Re-pinned with the user's decision as the reason: retro's ground row.
+
+## HOTFIX 186 (16 Dec 2026, A0 · Assist): DEFAULTS-1 ALONE (claude/ready/defaults-1-1 = acd3d20d4, on hotfix 185; build 7d0461798fce)
+
+- Holds World's DEFAULTS-1 (its entry above) and one FRAMECOST exception. Nothing else.
+- Cloud, WORKER-1, on d9c692fc7 (the same sources and built files): FLIGHTREC, UISMOKE, BOOT, WORLDRENDER, GFX, PROGRAMS, COVER, GREENGRASS, SPLAT, BUILD, JOIN, ROCKS, MICRO PASS.
+- FRAMECOST: 17 red rows against 16 on hotfix 185, the 16 the same by name. The 17th, cub stand/draws.main 1045 (185: 1044, the limit 1044), is admitted by the new exception, capped at 1045 (A0's go). FRAMECOST was not run again with the exception in: its rule was read against the logged numbers.
+- What the extra draw is: the trace (rockdraw-2) names it 'coverRing | grass_wide3', which is the PREVIOUS object's name: the call is a BatchedMesh's multi-draw, and cover_ring.js batches only rocks, debris and shrubs, never the grass tufts. Only the rock style differed between the two runs: one more batch of stones in view.
+- ROCKMAP's timing row 5 (mt_strip, limit 1.5 ms) failed once in the series at 1.59 ms. Alone, three runs a side on WORKER-1: 1.32 / 1.18 / 1.19 with the change, 1.16 / 1.47 / 1.60 on 185 (its last one red). It is that machine's clock.
+- Browser, RTX 3080 (World): 22 checks and two flights, no page errors. Not measured: Retro's quick+ ground on the GTX 1060.
