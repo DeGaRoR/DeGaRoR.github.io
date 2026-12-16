@@ -33,7 +33,8 @@
 //   C18 A TREE OFF TO THE SIDE, flown by the solver: whenever it tears the real cabin's own triangles the cabin goes full, once,
 //      whichever members broke. On the C172 it must tear it (there the fuselage's own members stay whole: the rule that counted
 //      those alone left a whole panel in a torn cabin, seen in the stills of 16 Dec).
-//   C19 A DROP AT 7 m/s breaks the C172's gear and nothing else, and 68 triangles of its cabin go with it: full, once, all the same.
+//   C19 A DROP, harder until something breaks (7, 10, 13 m/s). At 7 the C172 breaks its gear and nothing else, and 68 to 99 triangles
+//      of its cabin go with it: full, once, all the same. The PC-6 stands that one whole: the simple cabin stays.
 //   C16 THE GAUGE CULL STAYS (app.js gaugeCull, live since hotfix 188): whenever the whole cabin is the one drawn outside - the
 //      option off, a hurt cabin - it hides the gauges it hid before; OFF (?cabinfar=0) is that game, so every saving here is
 //      measured against it, and the rows that compare draws add back the gauges OFF has culled.
@@ -173,10 +174,11 @@ async function damage(P, W, FP, m, rec, farShown, culled) {
     if (tree) { const a = sim.cgPos(), tx = a[0] + fx * 6 - fz * SIDE.off, tz = a[2] + fz * 6 + fx * SIDE.off, gt = world.terrainH(tx, tz); world.treeHits.set('fill:cabinfar2', [tx, tz, gt, 0.25, gt + 10]); }
     const w = await watch(tree ? 4 : 2.5), D = DS(), Z2 = F2.zone; if (tree) { if (world.treeHits.drop) world.treeHits.drop('fill:cabinfar2'); else if (world.treeHits.delete) world.treeHits.delete('fill:cabinfar2'); }
     return Object.assign(w, { torn: torn() - t0, fuselageBroken: D.br.filter(i => Z2 && Z2.beams.has(i)).length, secs: [...new Set(D.br.map(i => def.beams[i].sec))] }); };
-  rec.side = await hit(true, SIDE.v); await fresh(); rec.drop = await hit(false, SIDE.drop);
+  rec.side = await hit(true, SIDE.v); await fresh();
+  rec.soft = []; for (const v of SIDE.drops) { const h = Object.assign(await hit(false, v), { v }); if (h.br > 0) { rec.drop = h; break; } rec.soft.push(h); await fresh(); }   // harder until something breaks
 }
 
-const SIDE = { v: 7, off: 2.5, drop: 7 };   // m/s, m: the C172's own fuselage members stay whole in it (measured 16 Dec: 5 wing and bracing members broken, 2068 triangles gone)
+const SIDE = { v: 7, off: 2.5, drops: [7, 10, 13] };   // m/s, m: the C172's own fuselage members stay whole in it (measured 16 Dec: 5 wing and bracing members broken, 2068 triangles gone)
 const CHECKS = []; let FAIL = 0, doorCards = 0;
 const check = (id, ok, what, detail) => { CHECKS.push([id, ok]); if (!ok) FAIL++; console.log((ok ? 'ok   ' : 'FAIL ') + id + ' ' + what + (detail ? ' | ' + detail : '')); };
 const run = (build, mode, out) => new Promise(res => { const c = spawn(process.execPath, ['--max-old-space-size=6144', __filename, '--page', build, mode, out], { stdio: ['ignore', 'pipe', 'pipe'] }); let e = ''; c.stderr.on('data', d => e += d); c.stdout.on('data', d => e += d); c.on('exit', code => res({ code, e })); });
@@ -227,7 +229,7 @@ const run = (build, mode, out) => new Promise(res => { const c = spawn(process.e
     check('C11 ' + tag, !!a.firm && a.firm.start && a.firm.br === 0 && a.firm.changes === 0 && a.firm.end, 'a firm landing breaks nothing and keeps the simple cabin on every frame', a.dmgError || JSON.stringify(a.firm));
     check('C12 ' + tag, !!a.crash && a.crash.start && !!a.crash.hurt && a.crash.changes === 1 && !a.crash.end && !!a.again && a.again.simple && a.again.br === 0, 'a crash switches the cabin to full once; the next flight is simple again', a.dmgError || JSON.stringify(a.crash) + ', next flight ' + JSON.stringify(a.again));
     check('C18 ' + tag, !!a.side && a.side.start && (a.side.torn > 0 ? !!a.side.hurt && a.side.changes === 1 && !a.side.end : !/cessna172/.test(tag)), 'a tree off to the side that tears the real cabin switches it to full once, whichever members broke', a.dmgError || JSON.stringify(a.side));
-    check('C19 ' + tag, !!a.drop && a.drop.start && a.drop.br > 0 && (a.drop.torn > 0 ? !!a.drop.hurt && a.drop.changes === 1 && !a.drop.end : !/cessna172/.test(tag)), 'a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too', a.dmgError || JSON.stringify(a.drop));
+    check('C19 ' + tag, !!a.drop && a.drop.start && a.drop.br > 0 && a.soft.every(h => h.start && h.torn === 0 && (h.hurt ? h.changes === 1 && !h.end : h.changes === 0 && h.end)) && (a.drop.torn > 0 ? !!a.drop.hurt && a.drop.changes === 1 && !a.drop.end : !/cessna172/.test(tag)), 'a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it', a.dmgError || JSON.stringify(a.drop) + ', softer ' + JSON.stringify(a.soft));
     if (a.errors.length || o.errors.length) console.log('   page errors: ON ' + JSON.stringify(a.errors).slice(0, 300) + ' | OFF ' + JSON.stringify(o.errors).slice(0, 300));
   }
   if (!opt('build')) check('C15', doorCards > 0, 'one of the cards at least has door handles to find');
