@@ -1,0 +1,24 @@
+pilot-plans (* Pilot)
+A = 448e3adaedcb73c2179a67a1907998f0c41142f9 (448e3adae, "every plan, 10 % only"), built in /workspace/wtfix (node tools/build.js from flyDiy/: exit 0), never committed
+B = 368dfc2d8a319e887ac1bf8e63387b94b8df8a58 (368dfc2d8, "every plan, 12 % where needed"), built in /workspace/wt-freight (exit 0), never committed
+each from flyDiy/: node --max-old-space-size=4096 tools/_p_plans.js > plans_X.log   (A: exit 1, 129 s; B: exit 1, 142 s; stderr in plans_X.err, 0 and 0 line(s))
+then: diff <(grep '^PLAN' plans_a.log) <(grep '^PLAN' plans_b.log) > plans.diff   (diff exit 0)
+
+PLAN lines: A 6760, B 6760
+different lines in the diff: 0 (0 on A's side '<', 0 on B's side '>')
+
+which strip + aeroplane (cut -d'|' -f1 of the diff lines, sort | uniq -c):
+
+the same, without the side marker (both sides together):
+
+the last lines of each log (not PLAN):
+  a:
+      FAIL D w11 stol: the circle down inside the hills clears them by 30 m  (lowest 29 m, 684 m of turn before the final; 192 m round onto a 581 m final)
+      finals into the ground: none | 6760 plans, 122 s
+    GATE FINALCLEAR: FAIL (1)
+  b:
+      FAIL D w11 stol: the circle down inside the hills clears them by 30 m  (lowest 29 m, 684 m of turn before the final; 192 m round onto a 581 m final)
+      finals into the ground: none | 6760 plans, 135 s
+    GATE FINALCLEAR: FAIL (1)
+
+DONE pilot-plans
