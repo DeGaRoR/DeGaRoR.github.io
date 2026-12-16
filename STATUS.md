@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-16T02:15:33Z
+# WORKER-1 status, 2026-12-16T02:16:59Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- garage-lightcount-2 since 02:13:47Z
-- last progress: 
-- gate lines so far: 0
+- a0-185dm1 since 02:16:51Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +13,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-lightcount-2  ref=a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
@@ -313,6 +312,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:30Z 16 Dec: NEW ORDER (A0 Integration, directly): after pilot-t42f-b2: stones2 (9d1297407), garage-lightcount-2, boat121-1, garage-cam-3, then the rest as it stands (pl-m4-1, sea-sweep-1, mist4, planes-alt-tow-1, garage-planeload-1, -2, pl-hullwalk-1, coverlate1, r39fix-m, pilot-needk-10c, garage-cg-label-1). pilot-t42f-b2 runs to its end: by the last runs of these shards (shard 0 about 1950 s, shard 2 about 700 s, shard 3 about 90 s) it ends about 01:55Z, under 45 minutes from now, so no shard is left out.
 - 01:45Z 16 Dec: pilot-t42f-b2 DONE, claude/ci-results-pilot-t42f-b2 8e3b4f137 (cf58b78d9, built; TAXICLEAR 4 shards direct, 8192 MB, no timer; every shard has a verdict, none cut). Shard 0 FAIL (2), 1311 s: 1 chinook footprint holds its nodes (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2); 11b calibration: the altiport pose, the pilot blind: drawn 5.14 m clear, driven 1.94 m into the tram station. Shard 1 FAIL (2), 190 s: 11c the Cub from the altiport apron after the slope roll-on: airborne (t 150 s); 11c calibration: into the tram station. Shard 2 PASS (456 s). Shard 3 PASS (59 s). The same rows as a0-183b's TAXICLEAR (shard 0: 1, 11b; shard 1: 11c). The NOT_STARTED note is gone from the branch. Next: stones2 started 01:44:01.
 - 02:16Z 16 Dec: stones2 DONE, claude/ci-results-stones2 c263dff8b (partial dd6078bd5). b 9d1297407 (built, 9 gates --jobs=1, 1426 s): PASS MATLIB, PROGRAMS, PAVEMENT, STRIPINC, STRIPWORKER, FADES, WORLDRENDER, COMMITHYGIENE; FAIL FRAMECOST (16). m 9fe29d77f (hotfix 184b): FRAMECOST FAIL (16). BY NAME: b ONLY none, m ONLY none: the same 16 rows with the same numbers (the garage boot counters, cub and cessna, as on gtrio4). MATLIB's 3 / SELF-TEST 3 lines all ok (strip stones: materials 19 -> 1, meshes 186 -> 17, draws 344 -> 26; 1820 stones batched; SELF-TEST 3 turns red). Next: garage-lightcount-2 started 02:13:47.
+- 02:20Z 16 Dec: RECEIVED a0-185dm1 (A0 Assist; a landing waits): side m only, 5bd83b5d7 (master, hotfix 184, built, no build): run_gates --no-build --jobs=2 --verbose --only=TAKEOFF. STARTED NOW as a lane beside garage-lightcount-2 (a 3-5 h count with no timing; 11 GB free), rather than waiting for it to end. FAIL rows word for word; cut or no GATE line = NO VERDICT.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
