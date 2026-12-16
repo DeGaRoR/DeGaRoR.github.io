@@ -11,6 +11,7 @@ verdict: (running)
     list:12 DC-3-alike: ok
     list:10 Tiger Moth-alike: ok
     list:9 Stearman-alike: ok
+    list:25 PA-18 on floats: ok
 
 == every FAIL line:
     FAIL list:106 Spitfire (WIP)
