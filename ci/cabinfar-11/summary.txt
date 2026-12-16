@@ -1,4 +1,4 @@
-job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 17 batch(es) ended (auto-pushed as each ends)
+job cabinfar-11 @ 442f28fc57e280fb3f31febda74e99023e1932b0 — PARTIAL: 18 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -97,6 +97,10 @@ the gates' own lines:
 the gates' own lines:
    GATE DMGINST: PASS
 
+== s2b_c172_b: cd flyDiy && node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json; echo "exit $?" | start 2026-12-16T09:33:12Z | end 2026-12-16T09:40:12Z rc=0
+the gates' own lines:
+   GATE CABINFAR: PASS
+
 == s1_jodel: the whole C8, C16 and C17 lines and every line with 'casters', word for word:
 ok   C17 jodel_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
 ok   C16 jodel_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 950.00 / 950.00; 41 / 41, draws 950.00 / 950.00; after the crash (member 0 broken) culled 41
@@ -119,6 +123,11 @@ ok   C8 pc6_drafting_2026-11-11 the option on a held world: full draws OFF's cou
 ok   C17 beaver_2026-12-04 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 16 of 16
 ok   C16 beaver_2026-12-04 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 56 / 56, draws 895.00 / 895.00; 56 / 56, draws 895.00 / 895.00; after the crash (member 53 broken) culled 56
 ok   C8 beaver_2026-12-04 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 826.67 / 894.67 shadow 421.00 / 421.00 redraws {"craft":2} / {"craft":2}, full 895.00 / 895.00 shadow 377.00 / 377.00 redraws {"craft":1} / {"craft":1}, simple 827.00 / 895.00 shadow 377.00 / 377.00 redraws {"craft":2} / {"craft":2}, full 895.00 / 895.00 shadow 377.00 / 377.00 redraws {} / {}
+
+== s2b_c172_b: the whole C8, C16 and C17 lines and every line with 'casters', word for word:
+ok   C17 cessna172r_2026-11-08 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 17 of 17
+ok   C16 cessna172r_2026-11-08 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 59 / 59, draws 1040.00 / 1040.00; 59 / 59, draws 1040.00 / 1040.00; after the crash (member 1 broken) culled 59
+ok   C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 976.92 / 1039.92 shadow 410.00 / 410.00 redraws {"craft":1} / {"craft":1}, full 1040.00 / 1040.00 shadow 364.00 / 364.00 redraws {} / {}, simple 977.00 / 1040.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}, full 1040.00 / 1040.00 shadow 364.00 / 364.00 redraws {"craft":1} / {"craft":1}
 
 The _b runs use tools/_cabinfar_check.js from 15dcb180a4271ba31dcc48867968357f54479f8a (the only file it changes from 442f28fc5; build c94b673d14c5 kept), put back to 442f28fc5's after them. The change, as git diff shows it in the worktree:
  flyDiy/dev.html                 |  13 +-
@@ -244,5 +253,5 @@ UISMOKE        PASS
 counts: PASS 1, FAIL 0, NO VERDICT 0, SKIP 0, total 1
 
 ==== s2b_c172_b ====
-(still running)
+(no gate sections: probe output, see the log)
 
