@@ -1,0 +1,42 @@
+planes-genfuel-a, all 27 gates (e4c594cb2), from two runs (the whole run was stopped twice by WORKER-2 for deadline jobs):
+- 15 gates from run_stopped_1322.log (the run stopped at 13:48Z, 30 of 36 jobs done; each of these had all its GATE lines):
+    GATE GLIDE: PASS
+    GATE GLIDE: PASS
+    GATE GLIDE: PASS
+    GATE GLIDE: PASS
+    GATE UNIFY: FAIL
+    GATE UNIFY: FAIL
+    GATE UNIFY: FAIL
+    GATE UNIFY: FAIL
+    GATE SLOPE: FAIL (3)
+    GATE MONOWHEEL: PASS
+    GATE LIGHTWING: PASS
+    GATE RODROW: PASS
+    GATE ULTRALIGHT: PASS
+    GATE ENGINELESS: PASS
+    GATE WATERTANK: PASS
+    GATE SAILPLANE: PASS
+    GATE TOW: FAIL
+    GATE TOW: PASS
+    GATE TOW: PASS
+    GATE TRAILER: PASS
+    GATE DEFAULT: PASS
+    GATE WEIGHT: PASS
+    GATE DRAG: PASS
+- 12 gates from run.log (the rerun of the rest, 14:06-14:31Z; summary.txt): 10 PASS, 2 FAIL:
+    GATE COMMITHYGIENE: PASS
+    GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+    GATE NACLAG: PASS
+    GATE DESIGNCHECK: FAIL
+    GATE SPECFIX: PASS
+    GATE JOINPARITY: 3 FAIL
+    GATE COOL: PASS
+    GATE RETRACT: PASS
+    GATE NEWPLANE: PASS
+    GATE NEWPLANE-BUILDS: PASS
+    GATE TANKMOUNT: PASS
+    GATE GENFUEL: PASS
+    GATE GENFUEL: PASS
+    GATE BUILT: PASS
+
+DONE planes-genfuel-a (both runs read together)
