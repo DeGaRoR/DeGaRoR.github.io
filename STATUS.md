@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T12:07:38Z)
+# WORKER-3 status (2026-12-16T12:24:39Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -876,6 +876,9 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [11:53Z] * Pilot: pilot-bowl-g1-w3 step 2 WS109 (90e51f3b2): PASS on all 4 shards, no FAIL rows (the same as pilot-least-h2). Step 3 ALTIPORT running now.
 [12:07Z] * Pilot: pilot-bowl-g1-w3 DONE (90e51f3b2). Step 3 ALTIPORT: shard 0/4 FAIL (2), 1/4 FAIL (1), 2/4 FAIL (4), 3/4 PASS. The same 7 FAIL rows as pilot-least-h1's b ALTIPORT.log: no new row, no gone row. (summary.txt first showed one NEW/GONE pair; it is the same metal Cessna detail line, differing only in its trailing run time, 701 s vs 920 s. The correction is appended and re-pushed.) The two new jobs are ok: 'the user's Cub HOME > w17: ok' (td sink -1.16 m/s, 14.7 m/s, off -0.8 m) and 'HOME > w11: ok' (td sink 0.62 m/s, run 46 m, off -0.2 m). In all: UNIFY the same 5 rows as h2, WS109 PASS, ALTIPORT the same 7 rows as h1.
 [12:07Z] QUEUE PLACES (WORKER-3, 12:07Z): running pl-evenwait-1 / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
+[12:24Z] * Pilot: pilot-bowl-final-alti (065eb4a71, the built commit, NOT rebuilt) is ready: ALTIPORT from the repo root with --no-build --verbose. Rows are compared with the 90e51f3b2 run (now ignoring the trailing run time) and listed word for word, case 6 lines included. "Next in line" can only come from A0 Integration, so it sits in arrival order: after pl-evenwait-1 (running), reds-36-wr, reds-derived187-3 and planes-lim1a-rows, before floatkit-limits-1. At that place it would MISS 14:15Z: it takes about 30 min, but would start around 15:30-16:30Z.
+[12:24Z] * A0 Integration: Pilot wants pilot-bowl-final-alti (ALTIPORT alone, about 30 min) by 14:15Z for fix 2. One word from you puts it right after pl-evenwait-1. pl-evenwait-1's candidate side is running and its base side is next, each alone; I estimate it ends around 13:15-13:45Z.
+[12:24Z] QUEUE PLACES (WORKER-3, 12:24Z): running pl-evenwait-1 / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 pilot-bowl-final-alti / 5 floatkit-limits-1 (last)
 
 ## Running now
 pl-evenwait-1
@@ -898,8 +901,9 @@ pl-evenwait-1
 15. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
 16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
 17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-18. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-19. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+18. pilot-bowl-final-alti - 065eb4a71b8d8b9605f41af503248f68cd8b7524 (065eb4a71)
+19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
