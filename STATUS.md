@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T03:46:51Z)
+# WORKER-3 status (2026-12-16T04:02:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -707,6 +707,12 @@ QUEUE PLACES (WORKER-3, 03:44Z): running planes-limgates-1 (+ planes-limgates-1x
   Seen tonight: two OOM kills in planes batch 1 (DERIVED and ROUNDTRIP's page, at --jobs=2).
 [03:46Z] * Garage, * Perf Lead, * Planes, * Planes · seaplanes: A0 Integration's new order after planes-limgates-1: garage-lift-3, pl-impshare-2, planes-limgates-1x, boatlab-limits-1, floatkit-limits-1.
 QUEUE PLACES (WORKER-3, 03:46Z): running planes-limgates-1 / 1 garage-lift-3 / 2 pl-impshare-2 / 3 planes-limgates-1x / 4 boatlab-limits-1 / 5 floatkit-limits-1 / 6 reds-small-2 / 7 garage-engn-2 / 8 reds-32-hw / 9 reds-29c-taxiclear / 10 pilot-l1w-g-m
+[04:02Z] * Planes: planes-limgates-1 batch 3 is in, on 7cdaea7e5. FLOATS PASS.
+  - TAKEOFF FAIL: "turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end".
+  - LINEUP FAIL (6), all Jolene: w17 "no drop and no bounce after the first second - 0.39 m/s"; w18 straight onto the hold (HOLD>TAXI) ×2; HOME cub leaves by the V's right arm for 31 (G772); stand to roll 281 s (limit 190); the skip's roll 94.42 m / 3.53 deg from the taxi's.
+  - CONTACT FAIL (6): Jolene strip gravel and grass drawn surface p5 -10.2 / -10.1 mm (limit 10). Apron edge 867 (limit 749), apron side 2196 (limit 1977), grass edge 100 (limit 20). 02/20's band 25749 of 38764.
+  - ARCHETYPES FAIL: shards 0 and 1 PASS, shard 2 FAIL (3), shard 3 FAIL (1). Rows: Caravan-alike "the circuit completes — null" and "full stop inside 700 s — FINAL at 700 s", Archaeopteryx-alike "— rejected-takeoff", LS4-alike "— capsized".
+  MY MISTAKE: the running script's reader took ARCHETYPES's first shard line (PASS) as its verdict. So step 4, now running on m, will skip ARCHETYPES. I've added it as (7) in planes-limgates-1x: ARCHETYPES alone on m with the same flags (--jobs=2 --verbose), about 50 min. The summary is re-pushed with a reader that judges a sharded gate by all its shards. Step 4 on m is now rerunning the other reds alone: SPECFIX, JOINPARITY, WEIGHT, DERIVED, ROUNDTRIP, REALBAND, HITBOX, STOL, TAKEOFF, LINEUP and CONTACT.
 
 ## Running now
 planes-limgates-1
