@@ -1,10 +1,10 @@
-# WORKER-2 status, 2026-12-16 17:39Z
+# WORKER-2 status, 2026-12-16 17:40Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-taxi-fix-0**, started 16:19Z: PARTIAL pilot-taxi-fix-0: STOPPED 16:48:18 at Pilot's word, replaced by pilot-taxi-fix2-0 (a175449bc); the rest dropped; pilot-taxi-fix-0: 4 taxis begun-and-logged, 4 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70:
-- **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0 17:38:37; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_2026-09-20_corrected.json HOME > w11 8/70: LIFTED OFF t 284 prop strike false lowest pitch 2.8 across -2.1 broken 0; RESULT ..
+- **pilot-taxi-fix2-0**, started 16:48Z: PARTIAL pilot-taxi-fix2-0: STOPPED 17:40:17 at A0 Integration's word (the user wraps up the week); the rest dropped; pilot-taxi-live-0 dropped, never started; pilot-taxi-fix2-0: 7 taxis begun-and-logged, 7 RESULT lines, 42 CARD lines, 0 EXIT lines; build: ===== BUILD EXIT 0; RESULT ../builds/cub_202
 - **deform-ws189-browser**, started 17:08Z
 - **planes-sheets-1**, started 17:34Z
 
@@ -468,15 +468,11 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - planes-pc6skis-492 DONE 17:34 (325d897f0): SKISARDENT FAIL(5) (one more than f298d4465: PACKED TAKE-OFF), SKIS PASS, SNOWFLY PASS. Per-gate commit labels all read (SNOWFLY) by a script slip; see note.txt there. planes-sheets-1 RESTARTED 17:34.
 - reds-derived187-2 WITHDRAWN 17:38 (A0 REDS: reds-full-2 replaces it; never started).
 - reds-full-2 (A0 REDS, the full count on 3000143ba, 25 lines: 122 gate runs by --only, plus DERIVED for 11 of its 42 aeroplanes) ARMED: STARTS 22:00Z right after the main lane's running job, alone (one lane), ahead of every other waiting job; everything else waits till it is done (about 10 h). Pilot's taxi jobs stop at 22:00Z by Pilot's word.
+- STOPPED ALL 17:40 at A0 Integration's word (the user wraps up the week to save credits): pilot-taxi-fix2-0 PARTIAL pushed (83b29573c, 7 RESULT lines), planes-sheets-1 PARTIAL pushed (5758802be, hinge_cub done, hinge_c172 cut). DROPPED, none started: pilot-taxi-live-0, deform-ws189-browser, deform-ws189-browser-master, runout-1, points36-1, onelimit-1 (+ rodshake-1), reds-full-2 (the 22:00Z full count). Queue empty, no timers; WORKER-2 idle until A0 writes next week.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | deform-ws189-browser-master | c1d0e0def |
-| 2 | deform-ws189-browser-master | c1d0e0def |
-| 3 | points36-1 |  |
-| 4 | onelimit-1 |  |
-| 5 | runout-1 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
