@@ -1063,6 +1063,9 @@ function cageJoinSpec(P, M, T) {
   if (M.systems !== undefined) spec.systems = M.systems;
   // WEIGHT STUDY: the instrument pod (the cage's instPod) - no dash, the dials on a pod (GEN_INSTR_POD)
   if (+P.instPod) spec.systems = Object.assign({}, spec.systems || {}, { mount: 'pod' });
+  // G2809: THE FURNISHING AS DRAWN (the Furnishing layer's answer: the seats' kind off the drawn seat, the drawn
+  // dash, trim and floor areas, the control stations) - it bills what the cabin shows
+  if (M.outfit !== undefined) spec.outfit = M.outfit;
   return spec;
 }
 
