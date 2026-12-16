@@ -1,0 +1,45 @@
+job: defaults-g2
+sha: bbe9818e35755aa7aa229df9be170dd05811d890 (checked with git rev-parse: )
+runner: WORKER-5 cloud, 4 CPUs, 15 GiB RAM, node v22.23.5
+state: PARTIAL: batch 1 PASS (5 gates); FRAMECOST running
+
+[b1_gates]
+start 2026-12-16T02:03:02Z
+cmd: cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=GFX,ROCKMAP,PROGRAMS,BOOT,WORLDRENDER
+end 2026-12-16T02:08:01Z rc=0
+
+[b2_FRAMECOST]
+start 2026-12-16T02:08:01Z
+cmd: cd flyDiy && node tools/run_gates.js --jobs=1 --verbose --only=FRAMECOST
+
+[build]
+build in dg2: node flyDiy/tools/build.js at 2026-12-16T01:56:03Z on bbe9818e35755aa7aa229df9be170dd05811d890, NOT committed
+tools/flight_core.js (5198.0 KB), index.html (20925.5 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 7d0461798fce (492 named inputs
+rc=0
+{"build":"7d0461798fce","date":"2026-12-16T01:56:05.667Z"}
+
+dfb9673f3b5dc9861dc0e723a6f6531d4e236dde3a87a17c523c4fa012814c6a  flyDiy/index.html
+16ef424444f3e430908e0c7bf140a136c8e43d93375643a69226b6994535e653  flyDiy/dev.html
+22e69b96f1b99d73759505d9aab07c5e6c46daaaa67ba5c98a334e7fd5794c83  flyDiy/sw.js
+671fba1dd5b1c1541d88ae5f1b2e5e20e53c0988c1473435a39e5b1ad03dd9f4  flyDiy/version.json
+378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e  flyDiy/tools/flight_core.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
+build in t185: node flyDiy/tools/build.js at 2026-12-16T01:56:06Z on 677718585efad49604e30ec8b8ee5d6f9a87adae, NOT committed
+tools/flight_core.js (5198.0 KB), index.html (20918.9 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build 2d234c7a2ed3 (492 named inputs
+rc=0
+{"build":"2d234c7a2ed3","date":"2026-12-16T01:56:08.460Z"}
+
+7376a4c52a374aa1d3425c85d0a0343493006be70fd0bd1c816aa924b6c2423f  flyDiy/index.html
+4e06256231201a891f8a81c4ce6fb777b0ccff1337f2941bc425b64a97e887d5  flyDiy/dev.html
+2bccf3c251ad70227ba720562883cb6c825684ee97b22608dbaac42abcbbc32a  flyDiy/sw.js
+dd9028fb57c6fe5de2eb95a359a22d6823c8759f29b0648b142954c50e0c8983  flyDiy/version.json
+378f55044ea367879cc3c4a592f0e42256fea71a069b3b59bf20870c38a3565e  flyDiy/tools/flight_core.js
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/sw.js
+ M flyDiy/tools/flight_core.js
+ M flyDiy/version.json
