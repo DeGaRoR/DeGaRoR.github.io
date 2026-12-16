@@ -1,0 +1,42 @@
+CARD 1 Piper Cub | builds/cub_2026-09-20_corrected.json | tailwheel
+CARD 2 Jodel D112 | builds/jodel_2026-09-20_corrected.json | tailwheel
+CARD 8 Chinook | builds/player/chinook_modified_2026-12-04.json | tailwheel
+CARD 9 Stearman-alike | builds/candidates/stearman_2026-10.json | tailwheel
+CARD 10 Tiger Moth-alike | builds/candidates/tigermoth_2026-10.json | tailwheel
+CARD 11 Camel-alike | builds/candidates/camel_2026-10.json | tailwheel
+CARD 12 DC-3-alike | builds/candidates/dc3_2026-10.json | tailwheel
+CARD 25 PA-18 on floats | builds/pa18_floats_2026-10-23.json | floats/hull
+CARD 41 Super Petrel LS | builds/candidates/superpetrel_V4_2.json | floats/hull
+CARD 53 Ruckus Solo 103 | builds/candidates/ruckus_std_2026-11-09.json | tailwheel
+CARD 54 Ruckus Back-Country | builds/candidates/ruckus_2026-11-09.json | tailwheel
+CARD 47 Carbon Cub SS | builds/candidates/carbon_cub_ss.json | tailwheel
+CARD 50 Cessna 172 | builds/cessna172r_2026-11-08.json | nosewheel
+CARD 61 Electric trainer | builds/candidates/electric_trainer.json | nosewheel
+CARD 4 Cessna 172 floats (career) | bugReports/cessnaFloatsWOrks.json | floats/hull
+CARD 7 Rufus | builds/rufus_2026-10-18_certified.json | tailwheel
+CARD 26 Client Cub | builds/cub_2026-09-20.json | tailwheel
+CARD 6 Twin busher floats 4b | builds/candidates/Twin_busher_floats_4b.json | floats/hull
+CARD 13 STOL Cub | builds/candidates/stol_cub_showcase.json | tailwheel
+CARD 17 ugly bi | builds/candidates/ugly_bi.json | tailwheel
+CARD 18 mosquito | builds/candidates/mosquito.json | tailwheel
+CARD 21 pusherLight | builds/candidates/build_v8_pusher_2026-09-11.json | nosewheel
+CARD 22 twinBoomFail | builds/candidates/flydiy-build (4).json | nosewheel
+CARD 23 B-ITES | builds/candidates/B-ITES.json | nosewheel
+CARD 27 Ultralight twin on floats | builds/candidates/build_v7_ultralight_2026-09-05_floats.json | floats/hull
+CARD 24 Pawnee | builds/candidates/pawnee (1).json | tailwheel
+CARD 38 sailPlane | builds/candidates/sailPlane.json | tailwheel
+CARD 85 Archaeopteryx-alike | builds/archaeopteryx_2026-11-10.json | nosewheel
+CARD 57 PC-6 Turbo Porter | builds/candidates/pc6_drafting_2026-11-11.json | tailwheel
+CARD 58 PC-6 on Wiplines | builds/candidates/pc6_floats_2026-11-13.json | floats/hull
+CARD 97 LS4-alike | builds/candidates/ls4_2026-11.json | tailwheel
+CARD 102 Beaver | builds/player/beaver_2026-12-04.json | tailwheel
+CARD 103 Christen Eagle | builds/player/christen_eagle_2026-12-04.json | tailwheel
+CARD 104 Lazair | builds/player/lazair_2026-12-04.json | nosewheel
+CARD 105 Mini-Max | builds/player/minimax_2026-12-04.json | tailwheel
+CARD 106 Spitfire (WIP) | builds/player/spitfire_wip_2026-12-04.json | tailwheel
+CARD 107 Chinook STOL | builds/player/chinook_stol_2026-12-04.json | tailwheel
+CARD 108 Garage Touring Prototype | builds/player/garage_touring_prototype_2026-12-04.json | nosewheel
+CARD 109 PA-28 Cherokee | builds/player/pa28_cherokee_2026-12-04.json | nosewheel
+CARD 110 Pipistrel Starter | builds/player/pipistrel_starter_2026-12-04.json | nosewheel
+CARD 111 Risen | builds/player/risen_2026-12-04.json | nosewheel
+CARD 113 Cessna STOL | builds/cessna_stol_2026-12-07.json | nosewheel
