@@ -1,0 +1,16 @@
+a0-185d — WORKER-4 — DONE (side b only; side m moved by A0 Assist to WORKER-1 (TAKEOFF) and WORKER-3 (PILOT), not run here)
+side b: d59bd52bf9438a6be65e69f8af9195c0fe80e999, built here (node flyDiy/tools/build.js, exit 0, uncommitted)
+cmd (flyDiy/): node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAKEOFF,PILOT,CLIMATE   -> b.log, exit 1
+
+Verdicts (from each gate's own GATE line in b.log):
+  CLIMATE  PASS   (31.5 s)
+  PILOT    PASS   (3 shards, each its own "GATE PILOT: PASS"; no shard cut, no ETIMEDOUT; 485.1 s)
+  TAKEOFF  FAIL   (521.8 s)
+
+FAIL rows, word for word:
+  TAKEOFF:
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+No NO VERDICT on side b. No comparison with side m (side m not run here).
+Note: a first run of side b began 00:47Z and was killed after ~60 s by a container restart (~00:49Z); its stub is
+b_interrupted_by_machine_restart.log. This b.log is the full re-run, 02:19Z-02:36Z.

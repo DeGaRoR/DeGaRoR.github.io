@@ -1,6 +1,7 @@
 job: a0-185d
 b sha: d59bd52bf9438a6be65e69f8af9195c0fe80e999 (built here, uncommitted)
 side m: NOT RUN here - moved by A0 Assist to WORKER-1 (TAKEOFF) and WORKER-3 (PILOT)
+start (re-run): 2026-12-16T02:19Z (first run 00:47Z killed by a container restart ~00:49Z)
 end: 2026-12-16T02:36:05Z
 node: v22.23.5
 cpus: 4, mem 15 GiB no swap
