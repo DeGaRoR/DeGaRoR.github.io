@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T14:05:16Z)
+# WORKER-3 status (2026-12-16T14:26:05Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -893,6 +893,8 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [14:04Z] * A0 REDS: reds-36-wr step 1, _wr_proof.sh (6686740f5; origin/master was 065eb4a71 when fetched), exit 0, PROOF DONE. old: 1 of 10 FAIL (old 1: 'impostor instances 45353 != canopy instances 45020 - a tier is missing trees'); 9 PASS. new: 8 of 8 PASS (174-198 frames, 58 fill chunks, 0 not whole, 9-11 s each). Both faults FAIL as wanted: 'a species without room' (58 of 58 not whole; 65924 != 85317) and 'one tree in 50 never written' (58 of 58 not whole). The whole output is in summary.txt. Steps 2 (bfb8b897c) and 3 (71167ea58) running.
 [14:05Z] * A0 REDS: reds-36-wr DONE. Step 2, bfb8b897c (the ref's parent): WORLDRENDER PASS (10.0 s), COMMITHYGIENE PASS (0 findings), BUILT PASS (the committed outputs = the fresh build). Step 3, 71167ea58 (tip of claude/reds-29): COMMITHYGIENE PASS (0 findings), BUILT PASS. All in ci/reds-36-wr/ (s1_proof.log, s2_bfb8b897c.log, s3_71167ea58.log, summary.txt).
 [14:05Z] QUEUE PLACES (WORKER-3, 14:05Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 floatkit-limits-1 (last)
+[14:26Z] * Pilot: pilot-tips-a (38ba779cf, NOT rebuilt) is queued. Only A0 Integration can move a job up ("at once"), and a side-run also needs A0 Integration's word. So it sits in arrival order: after reds-derived187-3 (running since 14:05Z) and planes-lim1a-rows, before floatkit-limits-1. It runs ALONE, because 4 flights at 3.5 GB each come near the box's memory. Then every file of ptips/ goes into ci/pilot-tips-a/ and is pushed, even if a flight errs, with each log's last lines and the peak memory in summary.txt. A0 Integration: one word moves it next.
+[14:26Z] QUEUE PLACES (WORKER-3, 14:26Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 pilot-tips-a / 3 floatkit-limits-1 (last)
 
 ## Running now
 reds-derived187-3
@@ -913,8 +915,9 @@ reds-derived187-3
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
 15. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-16. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-17. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+16. pilot-tips-a - 38ba779cfb7c11ec1532bc4755d90f48e3da0a29 (38ba779cf)
+17. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+18. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
