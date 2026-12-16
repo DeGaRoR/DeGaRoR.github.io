@@ -22,3 +22,11 @@
 [run_gates] 0/8 jobs done · running TOUR/0 631 s, TOUR/1 631 s, TOUR/2 631 s, TOUR/3 631 s
 [run_gates] 0/8 jobs done · running TOUR/0 661 s, TOUR/1 661 s, TOUR/2 661 s, TOUR/3 661 s
 [run_gates] 1/8 jobs done · running TOUR/0 691 s, TOUR/1 691 s, TOUR/2 691 s, UNIFY/0 18 s
+[run_gates] 1/8 jobs done · running TOUR/0 721 s, TOUR/1 721 s, TOUR/2 721 s, UNIFY/0 48 s
+[run_gates] 1/8 jobs done · running TOUR/0 751 s, TOUR/1 751 s, TOUR/2 751 s, UNIFY/0 78 s
+[run_gates] 1/8 jobs done · running TOUR/0 781 s, TOUR/1 781 s, TOUR/2 781 s, UNIFY/0 108 s
+[run_gates] 1/8 jobs done · running TOUR/0 811 s, TOUR/1 811 s, TOUR/2 811 s, UNIFY/0 138 s
+[run_gates] 1/8 jobs done · running TOUR/0 841 s, TOUR/1 841 s, TOUR/2 841 s, UNIFY/0 168 s
+[run_gates] 1/8 jobs done · running TOUR/0 871 s, TOUR/1 871 s, TOUR/2 871 s, UNIFY/0 198 s
+[run_gates] 1/8 jobs done · running TOUR/0 901 s, TOUR/1 901 s, TOUR/2 901 s, UNIFY/0 228 s
+[run_gates] 2/8 jobs done · running TOUR/0 931 s, TOUR/1 931 s, UNIFY/0 258 s, UNIFY/1 16 s
