@@ -1,6 +1,6 @@
-2026-12-16T05:59:26Z
-RUNNING: tree-sheets-1 step 1 (_treesheets_check.js on N c82decb93) since 05:29:27Z
-QUEUE PLACES: 1 tree-sheets-1 step 1 (running) / 2 a0-189a / 3 cabinfar-7 steps 3-4 / 4 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 5 cabindraws-6 / 6 tree-sheets-1 steps 2-4 / 7 draw-who-1 / 8 progsort-p1 / 9 deform-ws189-card / 10 deform-ws189-master / 11 floatkit-2 / 12 engunits-ab-1 part 2 / 13 planes-ws332-r1-b5 / 14 planes-ws332-r1-m5
+2026-12-16T06:10:14Z
+RUNNING: a0-189a step 1 (b 259a9552f, 13 gates) since 06:09:33Z
+QUEUE PLACES: 1 a0-189a (running) / 2 cabinfar-7 steps 3-4 / 3 pavmem-2 (if its ref 9926fb3b2 is on origin by then) / 4 cabindraws-6 / 5 tree-sheets-1 steps 2-4 / 6 draw-who-1 / 7 progsort-p1 / 8 deform-ws189-card / 9 deform-ws189-master / 10 floatkit-2 / 11 engunits-ab-1 part 2 / 12 planes-ws332-r1-b5 / 13 planes-ws332-r1-m5
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
@@ -48,3 +48,4 @@ Finished jobs:
 - pl-base186-1 (hotfix 186 008d91cf1) DONE 05:15Z: first set 12/12 PASS; FRAMECOST FAIL (16)
 - cabinfar-8 (acbfbfba6) DONE 05:28Z: GATE CABINFAR: PASS (29 ok), pushed whole
 - cabindraws-5 CLOSED 05:47Z: parts 1+2 pushed; part 3 dropped by fleet fixes -> cabindraws-6
+- tree-sheets-1 step 1 (N c82decb93) 06:09Z, pushed: NO VERDICT (the tool's own 2400 s cap, no GATE line); rows T1-T5 ok, P1 FAIL, P2-P3 ok
