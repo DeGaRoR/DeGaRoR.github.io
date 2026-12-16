@@ -11,8 +11,8 @@
 //     T2 the stand sheets are made when, and only when, the slider is below 1
 //     T3 the slider moved and not applied: no tree takes a stand sheet its list was not made with
 //     T4 the sheets the island's species need, counted: the living ones' two (full, dead) and the dead ones' ONE
-//     T5 wired: render_world.js deals and makes by these rules, counts before it reserves (one exact grow), a series without a
-//        set of its own takes the rungs' sheet and material, a tree without a sheet is counted and said
+//     T5 wired: render_world.js deals and makes by these rules, counts before it reserves (one exact grow; a dead tree's other
+//        series draw its rungs' sheet: GATE IMPSHARE), a tree without a sheet is counted and said
 //     T6 the species a mix names and this map plants none of, BY NAME with its reason (NOT_HERE): no planting of the record names it, and no
 //        mix but the one its reason gives - one planted somewhere is a fault, not a species to leave out
 //   THE PAGE (page_rig: the served index.html, flying; SKIP without Chrome)
@@ -73,9 +73,9 @@ function rules(H, I) {
 }
 function wired() {
   const has = [['the deal', /const seriesOf = \(r, dead, stand\) => IH\.deal\(r, dead, TREE_MIX\.furnished, stand\);/], ['both lists say whether they have stands', /stand: standsMade\(\),[\s\S]*stand: standsMade\(\),/],
-    ['every deal passes it', null], ['the counted reserve, exact', /if \(seen\.size\) IMPA\.grow\(want, true\);/], ['the woodland reserves first', /if \(PROTO\) reserveSheets\(PROTO\);[\s\S]{0,200}const GROUPS = PROTO/], ['the fill reserves first', /reserveSheets\(real\);\s*\n\s*for \(const H of real\)/],
-    ['exact means exact', /const cap = exact \? need : Math\.min\(IMPA_MAX/], ["the rungs' parts for a series without a set", /parts: own \? B0\.parts : treeBuild\(THREE, key, 0, 'rungs'\)\.parts/], ['the rungs\' material with them (woodland)', /if \(si && src === srcs\[0\]\) \{ out\.push\(out\[0\]\); return; \}/],
-    ['(fill)', /if \(si && S\.parts === H\.series\[0\]\.parts\) \{ S\.imp = H\.series\[0\]\.imp; S\.impFill = H\.series\[0\]\.impFill; return; \}/], ['a missing sheet counted (woodland)', /sheetNeed\(P\.key, si, c, layerOf\(impM\[si\]\)\)/], ['(fill)', /sheetNeed\(SH\.key, si, cnt\[si\], l\)/],
+    ['every deal passes it', null], ['the count leaves out what is never dealt', /for \(const S of H\.series\) \{ if \(S\.made === false\) continue;[\s\S]{0,400}IMPA\.grow\(want, true\);/], ['the woodland reserves first', /if \(PROTO\) IMPA\.room\(PROTO\);[\s\S]{0,200}const GROUPS = PROTO/], ['the fill reserves first', /IMPA\.room\(real\);\s*\n\s*for \(const H of real\)/],
+    ['exact means exact', /const cap = \(exact && IMP_SHARE\) \? need : Math\.min\(IMPA_MAX/], ['a list knows which sheets it has', /parts: B0\.parts, scaleY: B0\.scaleY \|\| 1, made: IH\.made\(ser, TREE_MIX\.furnished\) \}/], ['no sheet for a series never dealt (woodland)', /if \(P && !P\.series\[si\]\.made\) \{ out\.push\(null\); return; \}/],
+    ['(fill)', /if \(!S\.made\) return;[\s\S]{0,200}bakeImpostorAtlas\(S\.parts, \{ key: H\.key/], ['a missing sheet counted (woodland)', /sheetNeed\(P\.key, si, c, layerOf\(impM\[si\]\)\)/], ['(fill)', /sheetNeed\(SH\.key, si, cnt\[si\], l\)/],
     ['the slider makes the fill\'s shapes again', /SHAPE\.list\[0\]\.stand !== standsMade\(\)\) \{ if \(setShapes\(\)\) evictAll\(\); \}/]];
   const calls = [...RW.matchAll(/\bseriesOf\(([^\n;]*?)\)(?= : 0;|; cnt)/g)].map(m => m[1]), bad = has.filter(([n, re]) => re ? !re.test(RW) : !(calls.length === 3 && calls.every(c => /, (P|SH)\.stand$/.test(c)))).map(h => h[0]);
   row('T5', !bad.length, 'render_world.js: ' + (bad.length ? 'NOT ' + bad.join('; ') : 'made, dealt, reserved and counted by these rules (' + calls.length + ' deals)'));
@@ -86,10 +86,11 @@ const HASH = "const H32 = a => { let h = 2166136261 >>> 0; for (let i = 0; i < a
 const STAT = "(() => { const T = window.TREE_FILL; return T && T.sheetStat ? T.sheetStat() : null; })()";
 // the sheets this map's trees can ask for: every tree of the narrowed catalogue (trees.js treeList, GATE TREES' reach row), the pack's own series
 const WANTED = f => `(() => { const out = []; for (const e of treeList()) for (const q of ['rungs', 'stand', 'snag']) if (IMP_HOLD.made(q, ${f}) && (q === 'rungs' || (e.sub[q] && e.sub[q].length))) out.push(e.key + ' ' + q); return out.sort(); })()`;
-// every merged far-card mesh in the world's scene: its instances by layer, and the layers made
+// every merged far-card mesh in the world's scene: its instances by row, and the rows (IMP-SHARE: a dead tree's snag is a row on its rungs' sheet,
+// [3] true: no sheet of its own)
 const CARDS = `(() => { let top = FLIGHT_PROBE.craft(); while (top.parent) top = top.parent; const by = {}; let meshes = 0, trees = 0;
   top.traverse(o => { const A = o.isInstancedMesh && o.geometry && o.geometry.attributes.aLayer; if (!A) return; meshes++; for (let i = 0; i < o.count; i++) { const l = A.array[i]; by[l] = (by[l] || 0) + 1; trees++; } });
-  return { meshes, trees, by, made: TREE_FILL.sheets().map(s => [s.layer, s.key, s.series]) }; })()`;
+  return { meshes, trees, by, made: TREE_FILL.impShare().list.map(s => [s.row, s.key, s.series, s.shares !== null && s.shares !== undefined]) }; })()`;
 async function start(name, size) { const P = require('./page_rig.js');
   return P.start({ needGpu: false, soft: true, q: opt('q', 'gfx=potato'), cap: +opt('cap', 3500), boot: 900, size: opt('size', size || '960x540'), name, log: t => console.log('  .    ' + String(t).slice(0, 200)) }); }
 async function settle(rig) {   // the sheets judged, the near cells planted: the same count of trees five times running
@@ -99,7 +100,7 @@ async function page(most, I) {
   let rig; try { rig = await start('treesheets', '480x270'); } catch (e) { if (/no Chrome found/.test(String(e && e.message))) { console.log('  SKIP the page: ' + e.message); return; } row('P0', false, 'the boot: ' + String(e && e.message || e).slice(0, 300)); return; }
   try {
     await rig.fly(); await settle(rig);
-    const look = async f => { const s = await rig.J(STAT), c = await rig.J(CARDS), want = await rig.J(WANTED(f)), got = c.made.map(m => m[1] + ' ' + m[2]), lack = want.filter(k => !got.includes(k)), over = got.filter(k => !want.includes(k)), made = new Map(c.made.map(m => [String(m[0]), m])), off = Object.keys(c.by).filter(l => !made.has(l)), by = [0, 0, 0]; for (const l in c.by) if (made.has(l)) by[SER.indexOf(made.get(l)[2])] += c.by[l]; return { s, c, off, by, same: want.length > 0 && !lack.length && !over.length && got.length === want.length && s.used === want.length && s.held === want.length,
+    const look = async f => { const s = await rig.J(STAT), c = await rig.J(CARDS), want = await rig.J(WANTED(f)), got = c.made.filter(m => !m[3]).map(m => m[1] + ' ' + m[2]), lack = want.filter(k => !got.includes(k)), over = got.filter(k => !want.includes(k)), made = new Map(c.made.map(m => [String(m[0]), m])), off = Object.keys(c.by).filter(l => !made.has(l)), by = [0, 0, 0]; for (const l in c.by) if (made.has(l)) by[SER.indexOf(made.get(l)[2])] += c.by[l]; return { s, c, off, by, same: want.length > 0 && !lack.length && !over.length && got.length === want.length && s.used === want.length && s.held === want.length,
       said: s.used + ' sheets made of ' + s.held + ' held at ' + s.px + ' px, ' + want.length + ' wanted' + (lack.length ? '; NOT made: ' + lack.join(', ') : '') + (over.length ? '; made for nothing: ' + over.join(', ') : '') }; };
     const a = await look(1);
     row('P1', a.s && !a.s.missing.length && a.same && a.s.used <= most && !a.s.stand, 'flying: ' + a.said + '; planted trees without one: ' + (JSON.stringify(a.s.missing) || '?') + at());
