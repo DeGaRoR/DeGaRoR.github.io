@@ -1,0 +1,17 @@
+job rockdraw-2 @ 99bf592984fd35b1c18db0198443607e7858a6c0 — DONE: classic exit 0, new exit 0; ROWS stand differ in one name (I:coverRing | grass_wide3: 1 -> 2)
+Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
+
+######## NOTES (read first: they override a section below when a run was killed) ########
+rockdraw-2 DONE: both counts exit 0 ("classic exit 0", "new exit 0"). The four files are in out/, whole: classic.json, new.json, classic.err, new.err (the .err files are ~690 KB each).
+Ref 99bf592984fd35b1c18db0198443607e7858a6c0 (claude/rockdraw-w), no build: the committed built files (build 7d0461798fce), git status clean.
+Command, word for word, from a script file (rockdraw2_cmd.sh), from the worktree root:
+(cd flyDiy && for v in classic new; do FRAMECOST_ROWS=1 FRAMECOST_GFX="{\"rockLook\":\"$v\"}" node --max-old-space-size=6144 tools/_framecost_check.js --census cub > $v.json 2> $v.err; echo "$v exit $?"; done)
+03:59:11Z-04:08:44Z, alone.
+Each .err has 7 lines starting "ROWS stand" (each a list of frames with "main", "gh" and "t" = draw counts by name).
+Read by this runner (a plain diff of the "t" maps, frame by frame, the n-th line and frame of classic against the same of new; 36 frame pairs where both lines hold the frame): in every pair main is 1044 (classic) / 1045 (new), and exactly ONE draw name has a different count:
+   I:coverRing | grass_wide3 | multiDrawElementsWEBGL: 1 (classic) -> 2 (new)
+No other name differs in any compared pair. "gh" differs too (classic 2-4, new 0-1). The diff, frame by frame: rows_diff.txt. The answer is * World's to read from the .err files; this is only a first look.
+
+==== census ====
+(no gate sections: probe output, see the log)
+
