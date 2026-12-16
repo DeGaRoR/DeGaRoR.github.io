@@ -105,3 +105,12 @@ cuts and exits:
   |      neither a derived read nor an overlay is CALLED on this aeroplane (one plain build, counted): the two modes are the same code - nothing to compare  (219 s)
   |   list:2 not loaded in the page (the spec on the stand did not change): a fresh boot
   | (exit code null)
+
+== additions at the end of (4), at * Planes' word (files x5_*, x6_*):
+(5) SPECFIX alone on the fix 726288ccbf7e5b5f4bd5a8200343c0f12c546ba5 (built, not committed), run_gates --jobs=1 --verbose: (not run yet)
+(5) node tools/_specfix_check.js --selftest on the fix: (not run yet)
+(6) DERIVED alone, NODE_OPTIONS=--max-old-space-size=4096, --jobs=1 --verbose:
+    b 7cdaea7e5 (built here): (not run yet)
+      
+    m 9fe29d77f: (not run yet)
+      
