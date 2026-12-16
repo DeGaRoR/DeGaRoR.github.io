@@ -1,0 +1,49 @@
+a0-190a (* A0 Assist). b = 34f466ffe6f8eb3406cb5a4137e3ff4122e40767 (claude/a0-cand-190src; build.js first, uncommitted, never pushed): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<22 gates>. m = 4b0972afcdbc05887bcd76fa905bb1e9a0c620af (hotfix 189, master, as built): each red / no-verdict gate alone, same flags. Verdicts from GATE lines only (a sharded gate by all its shards); a cut, a kill or no GATE line is NO VERDICT.
+build: build bc0e99a7a2fe; sha256 flyDiy/tools/flight_core.js (built, uncommitted): e10be6be3cb9aeae81ede4e2e5e75963bf95a46e82e7a0d8179d8c90be744da4
+
+##### (1) b (34f466ffe): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,GFX,BC7,TARR,PACKINPUTS,KITHOST,CITYHOST,METKIT,FLIGHTREC,GLLOSS,WORLDRENDER,PAVEMENT,PAVEXACT,MICRO,PROGRAMS,MATLIB,ASSETS,COVER,IMPHOLD,TREES,JOINPARITY (09:07:26)
+##### (1) b exit 1 (09:16:44)
+
+GATE         | b 34f466ffe                              | m 4b0972afc (only b's reds)
+UISMOKE      | PASS                                     | -
+BOOT         | PASS                                     | -
+GFX          | PASS                                     | -
+BC7          | PASS                                     | -
+TARR         | PASS                                     | -
+PACKINPUTS   | PASS                                     | -
+KITHOST      | PASS                                     | -
+CITYHOST     | PASS                                     | -
+METKIT       | PASS                                     | -
+FLIGHTREC    | PASS                                     | -
+GLLOSS       | PASS                                     | -
+WORLDRENDER  | PASS                                     | -
+PAVEMENT     | FAIL                                     | -
+PAVEXACT     | PASS                                     | -
+MICRO        | PASS                                     | -
+PROGRAMS     | PASS                                     | -
+MATLIB       | PASS                                     | -
+ASSETS       | PASS                                     | -
+COVER        | PASS                                     | -
+IMPHOLD      | PASS                                     | -
+TREES        | PASS                                     | -
+JOINPARITY   | 3 FAIL                                   | -
+
+== FAIL rows by name: < b only / > m only (gates run on both):
+
+== FAIL rows word for word, b:
+--- PAVEMENT: FAIL
+  FAIL the band law: absent = today's (squeeze 1, dilation 0, half 1.948 m on a 20 m strip); the drawn rutLaw = the felt laneLaw over 6 cases; the shader's law in pavement.js (5 of 6 lines - LOST: float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)); both keys a strip's pav
+--- JOINPARITY: 3 FAIL
+       (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+
+== FAIL rows word for word, m:
+
+== each red section with no FAIL-word row, whole (b):
+
+OOM kills (dmesg, all tonight):
+  [ 6114.323355] Memory cgroup out of memory: Killed process 11227 (node) total-vm:93500292kB, anon-rss:8763204kB, file-rss:33368kB, shmem-rss:0kB, UID:0 pgtables:66032kB oom_score_adj:0
+  [13825.042584] Memory cgroup out of memory: Killed process 16000 (node) total-vm:140306524kB, anon-rss:13646196kB, file-rss:33340kB, shmem-rss:0kB, UID:0 pgtables:107372kB oom_score_adj:0
+  [23204.532924] Memory cgroup out of memory: Killed process 16286 (chrome) total-vm:1536944088kB, anon-rss:5101456kB, file-rss:2132kB, shmem-rss:194432kB, UID:0 pgtables:27116kB oom_score_adj:300
