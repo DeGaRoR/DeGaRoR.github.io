@@ -358,6 +358,14 @@ console.log('GATE GFX');
   ok(rigs.every(n => D(desk('NVIDIA GeForce RTX 3080'), {}, '', n).screen === 'none' && D(phone, {}, '', n).screen === 'none' && D(desk('', { webgl2: false }), {}, '', n).screen === 'none'),
      'the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included');
   ok(WL.isRig(rigs[0]) && WL.isRig(rigs[1]) && !WL.isRig({ userAgent: 'Mozilla/5.0 Chrome/140' }), "the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome");
+  // GRASS-TRIO (the user, 15 Dec: "3 clumps"): a save from before the rows takes the new grass, on a preset or a custom mix, its other rows
+  // kept; a player's own pick of either row stays, and neither makes the preset 'custom'
+  { const g = o => { const w = boot(o ? { 'flydiy.gfx': JSON.stringify(o) } : {}), G = w.GFX.get(); return [G.preset, G.fieldSparse, G.fieldClumps, G.covReach].join(' '); };
+    const r0 = boot({}).GFX, R = r0.OPTIONS.find(o => o.k === 'covReach').steps.map(q => q.v).find(v => v !== r0.get().covReach), old = p => Object.assign({ pv: 14, preset: p }, r0.PRESETS[p]);
+    const mix = Object.assign(old('gamer'), { preset: 'custom', scale: r0.OPTIONS.find(o => o.k === 'scale').steps.map(q => q.v).find(v => v !== r0.PRESETS.gamer.scale && v !== 'auto') }), d = r0.get().covReach;
+    const got = [g(null).split(' ').slice(1).join(' '), g(old('current')), g(Object.assign(old('gamer'), { covReach: R })), g(mix), g(Object.assign(old('gamer'), { fieldSparse: 1 })), g(Object.assign(old('ultra'), { fieldClumps: 7 }))];
+    ok(got.join('|') === ['0.1 3 ' + d, 'current 0.1 3 ' + d, 'gamer 0.1 3 ' + R, 'custom 0.1 3 ' + d, 'gamer 1 3 ' + d, 'ultra 0.1 7 ' + d].join('|'),
+      "GRASS-TRIO: a tenth of the tufts, three clumps a card for a new player and an old save (its other rows kept); a player's own full carpet or seven clumps stays", got.join(' | ')); }
   // the pick reaches the menu the way ?gfx= does, and ?gfx= wins over it
   const wp = makeWindow({}); wp.WELCOME = { pick: 'potato', RIG: false, recheck: () => Promise.resolve('retro') };
   const gsrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'gfx_settings.js'), 'utf8');
