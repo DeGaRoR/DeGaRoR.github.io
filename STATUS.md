@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-16T09:23:13Z
-RUNNING: pavexit-pavement-1 since 09:15Z (A0 Integration: PAVEMENT alone, light, beside deform-bfin-master and least-new's cub w17)
+2026-12-16T09:23:34Z
+RUNNING: deform-bfin-master since 08:52Z (call 1 of 7 since 08:52Z)
 QUEUE PLACES: 1 deform-bfin-master / 2 rev40-m2 / 3 reds-derived187-4 (A0 REDS; before any reds-full) / 4 cars-shape-1 (World · map reds; steps 1-4, step 5 skipped on the owner ask) / 5 edges-hand-3 (World · map reds; 3 edges checks on 6f355b2e1, no build) / 6 planes-pilot-sheet-2 (* Planes; no hurry)  (WITHDRAWN, none started here: pl-housebc-1, pl-housebc-2 (replaced by pl-housebc-3), planes-hide-a, planes-hide-m, reds-simw-1, pl-foldwarm-1 (replaced), planes-matshare-4 (to WORKER-3), reds-recount-180-1..7, reds-29c-taxiclear, reds-small-1; a0-183c dropped before it started)
 LIGHT: RUNNING pilot-least-new: fly_cub_w17 since 09:13Z | queue after it (Pilot ~09:20Z): pilot-bowl8 (232c93b40: build, slopes, cub w17 day, cub w17, cub mn_strip day, finalclear; one at a time) / least checks / pilot-w11-old / pilot-bvcut / ft-new2, ft-old2 / boatlab-pics-2 | done: pilot-w11-new, boatlab-pics-1; garage-engn NO VERDICT | STOPPED on the owner's ask 03:43Z: pilot-ft-new2 'poses c172 w11' (partial log pushed; runs again at the end) | WITHDRAWN/REPLACED: pilot-ft-new full re-run, pilot-ft-old (-> -new2/-old2), garage-linkprobe, reds-small-1 | then: boatlab-pics-2
 
