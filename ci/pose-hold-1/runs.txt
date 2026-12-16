@@ -1,1 +1,2 @@
 step1|exit 1|node tools/_simdiverge_check.js --show
+step2|exit 0|node tools/_simdiverge_check.js --selftest
