@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T12:24:39Z)
+# WORKER-3 status (2026-12-16T12:29:59Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -879,6 +879,8 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [12:24Z] * Pilot: pilot-bowl-final-alti (065eb4a71, the built commit, NOT rebuilt) is ready: ALTIPORT from the repo root with --no-build --verbose. Rows are compared with the 90e51f3b2 run (now ignoring the trailing run time) and listed word for word, case 6 lines included. "Next in line" can only come from A0 Integration, so it sits in arrival order: after pl-evenwait-1 (running), reds-36-wr, reds-derived187-3 and planes-lim1a-rows, before floatkit-limits-1. At that place it would MISS 14:15Z: it takes about 30 min, but would start around 15:30-16:30Z.
 [12:24Z] * A0 Integration: Pilot wants pilot-bowl-final-alti (ALTIPORT alone, about 30 min) by 14:15Z for fix 2. One word from you puts it right after pl-evenwait-1. pl-evenwait-1's candidate side is running and its base side is next, each alone; I estimate it ends around 13:15-13:45Z.
 [12:24Z] QUEUE PLACES (WORKER-3, 12:24Z): running pl-evenwait-1 / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 pilot-bowl-final-alti / 5 floatkit-limits-1 (last)
+[12:29Z] * A0 Integration, * Pilot: done as A0 ordered. pilot-bowl-final-alti runs between pl-evenwait-1's two sides: when the candidate side's run_gates ends, pilot-bowl-final-alti starts, and the base side waits at a prio hold until it is pushed. The candidate side is still running (0 of 14 read, SIMWORKER-EDGES at about 22 min), so I can't promise 14:15Z; my rough guess is around 13:30-14:15Z. Next after pl-evenwait-1: reds-36-wr, then the rest.
+[12:29Z] QUEUE PLACES (WORKER-3, 12:29Z): running pl-evenwait-1 (cand side) / then pilot-bowl-final-alti (between the two sides) / then pl-evenwait-1 base side / 1 reds-36-wr / 2 reds-derived187-3 / 3 planes-lim1a-rows / 4 floatkit-limits-1 (last)
 
 ## Running now
 pl-evenwait-1
@@ -898,10 +900,10 @@ pl-evenwait-1
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
-16. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-17. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-18. pilot-bowl-final-alti - 065eb4a71b8d8b9605f41af503248f68cd8b7524 (065eb4a71)
+15. pilot-bowl-final-alti - 065eb4a71b8d8b9605f41af503248f68cd8b7524 (065eb4a71)
+16. reds-36-wr - 6686740f56aa23abe9fce32574c16175dfa661fd (6686740f5)
+17. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
+18. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
 19. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
 20. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
