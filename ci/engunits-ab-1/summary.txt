@@ -1,4 +1,4 @@
-job engunits-ab-1 @ f3c8796cc90b9e33fb74bb1329d463da819deebf — PARTIAL: part 1 done: SELF PASS, AB 49/49 identical, COOL PASS x2, ENGUNITS PASS; part 2 queued
+job engunits-ab-1 @ f3c8796cc90b9e33fb74bb1329d463da819deebf — DONE: part 1 done: SELF PASS, AB 49/49 identical, COOL PASS x2, ENGUNITS PASS; part 2 (the stills) DROPPED before it ran, on * Livery's word (~12:10Z): engunits-ab-2 replaces it
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -13,3 +13,4 @@ parts.txt: self, ab, cool_head, cool_base, engunits all "exit 0". base_tree.txt:
 ==== part1 ====
 (no gate sections: probe output, see the log)
 
+engunits-ab-1 DONE (part 2 dropped, replaced by engunits-ab-2)
