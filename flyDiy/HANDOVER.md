@@ -322343,6 +322343,177 @@ WHY: the user wants the engines to be "a properly managed dynamic number", each 
 - Cloud, WORKER-2, on 91a01202d (all four, the same game sources as this build): UISMOKE, BOOT, GFX, MIRROWN, WATER, REFLOCK, LAKEBED, ASSETS (red since 175, green again), PROGRAMS, MATLIB, WORLDRENDER, FLIGHTREC PASS. FRAMECOST red with the same 16 rows as hotfix 187.
 - Not measured: mirover's gain at w15, and its picture at a seaplane dock.
 
+## READY claude/ready/pilot-landing-way-1 (PILOT, 16 Dec 2026) - THE WAY IN THAT DOES NOT GO THROUGH THE HILL (fix 1 of 2)
+The fault (live, e723d4d08, flown in node from HOME in calm air): the autopilot's Cub flies its final into a hill at w4 Mountainside Strip (1.1 km short) and at
+mn_strip Copperhead Mine Street (1.85 km short). It also breaks at w11 Cabin Lake Meadow and w17 Barely A Strip: those two are bowls and are FIX 2.
+Why: siteScoreDirections (25_airfield.js) charged a flat 1000 for an approach steeper than the aeroplane flies AND 1000 for a go-around it cannot climb, and 500
+for landing against a one-way strip's named way. So
+- ONE-WAY-LAND: on a one-way strip with a steep way out the pilot landed from the CLOSED end (14 of 160 cases; the Cub at w4 down 21 %). Now the named way in
+  carries no go-around charge. Two-way strips keep theirs.
+  Its approach past the aeroplane's slope is said and not charged either (a first version charged it: the user's Cub, in from East Point, landed over Jolene
+  AFB w2's closed end and left without turning round; GATE TOUR caught it).
+- APPROACH-LEAST: anywhere else an approach past the aeroplane's slope now costs 2000 + 400 per limit's worth past it: never the way through the hill to save a go-around
+  (the Cessna and the Jodel at w8 in a wind), and of two such ways the one that asks least (the Cub at w17 took 30.8 deg over 12.5).
+- THE STORY's final (79_story.js storyFinalWay) is on a one-way strip's named way, as the pilot lands it.
+FLOWN with it (node, calm, from HOME, first approach): Cub > w4 lands, sink 0.93 m/s, 0.8 m off centre; Cub > mn_strip lands, sink 1.49, 0.2 m off centre, 121 m left.
+The Cessna > w8 in the 8 kt that blows down its clear way: LIVE takes the way through the hill and breaks on it, 1.25 km short, 10 g; with this it lands on the centre
+line with 147 m left, at 4.6 m/s, nothing bent. That sink is an older fault, not this one's: the same 4.6 in calm air (its short-field flare begins 9 m up and floats
+at 5; own fix, after fix 2). The user's Cub, East Point > w2 > HOME: in over the named end, round, out the named way, as live.
+KNOWN, NOT FIXED: at w4 the Cub stops on the 29 % slope 112 m short of the top (its nose swings in the uphill roll).
+GATES NEW:
+- ONEWAYLAND (tools/_onewayland_check.js): 5 cards x every one-way strip x 2 winds x an arrival from EVERY land field, the story's final, the way OUT
+  (the record's where it names one, whichever way the nose points; else the same answer either way, the strips listed), a calibration. PASS: 4000 of 4000 land the named way, 160 of 160 leave by
+  the named way out. Eight strips name no way out (xw_rough w3 mn_strip w12 w13 w14 w15 w23): the pilot chooses there, as on master, never by where the nose points
+- FINALCLEAR (tools/_finalclear_check.js): the final the pilot plans stands 2 m over the ground and the trees, every land strip x 8 cards x 5 winds x 8 bearings, no
+  flight. **RED BY DESIGN at w11 and w17 until fix 2 (claude/bowl-land), each row with its reason; a strip marked NEW is not expected.**
+  On these sources: FAIL 12 = w11 and w17 x 6 cards (the C172 and the DC-3 need more strip and are not asked), 6760 plans, 88 s; nothing NEW.
+REPLACES pilot-oneway-land-1 (never pushed). NOT INSIDE: the bowl landing, taxi4-2, the turn-around.
+SINCE WHEN: not a recent landing. Train L40T (1 Dec) on its own map plans the same four finals into the ground, to the metre (w11 -215, w17 -408, mn_strip -95, w4 -14).
+GATES (b = these sources on hotfix 188, the tree is on 189, which changes nothing in src/core; m = e0218fdc7, hotfix 188, or 008d91cf1, hotfix 186, where said; by check name):
+- TOUR b RED, 7 rows; m (186) the same 7, word for word. Among them the Cessna 172, w3 > tw_ski - ON LIVE TOO, both sides read:
+  b "stopped at its To with no fault (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)"
+  m "stopped at its To with no fault (crash: the damage ended the flight: a fus member broke; yield: 169 member(s) yielded (first: {"beam":122,"cls":"fus","t":915.8198764625024}); break: 3 member(s) broke; prop-strike: the propeller struck (ground, t 915.8); dent: the airframe dented)"
+  and the user's Cub w2 > HOME "the roll began at the strip's hold or nearer the end (513.7 m (the hold 110 m in))", the same on both (it turns round where it stopped).
+- UNIFY b RED, 5 rows, all at tw_ski; m (186) the same 5, word for word. (186 to 188: 13 lines of 30_solver.js in src/core; 189: none.)
+- WS109 PASS. ONEWAYLAND PASS. FINALCLEAR RED by design (above).
+- DESTTO b RED on store:cub only; m (188) the same row. MISSIONFEAS b RED, 3d's 2 rows (taxis in, stops on the stand, 913.6 m); m (188) the same 2.
+- ALTIPORT b RED, 7 rows (2 the Cub's game day and the final's height at tw_ski, 1 the doctored arrival, 4 the metal Cessna); m (186) the same 7, word for word.
+- PILOT PASS. STORY PASS. BUILT + COMMITHYGIENE are run on the final SHA, the result in the message to Assist.
+
+## IMP-SHARE AND HOUSE-BC7: LESS GRAPHICS MEMORY (16 Dec 2026, Perf Lead, claude/ready/impshare-1 7ae89efa5 and claude/ready/housebc-1 23e508bdc)
+
+- perf-lead-impshare-1 7ae89efa5 (Perf Lead, IMP-SHARE): the far trees' flat pictures are stored once. The four dead species share one geometry for their rungs, stand and snag series and were baked three times over; a table row now points at the sheet already baked (row 2 .z), the arrays are sized once for the distinct sheets, and the cones' sheets are not baked where no cone is drawn. For the player: 179 MB less graphics memory on Retro, 1920 x 1080 (727 to 548 MB, 65 to 49 layers, measured on the 3080); about a quarter of that on a 3 GB card, whose sheets are 512 px (calculated). No difference seen in the before/after forest picture. ON; ?impshare=0 = as before. New GATE IMPSHARE bakes every shared series afresh and compares both maps byte for byte. NOT MEASURED: frame time, and a real 3 GB card.
+- perf-lead-housebc-1 23e508bdc (Perf Lead, HOUSE-BC7): the colours of the houses' shared wall and roof textures are kept compressed (BC7) on cards that read it (EXT_texture_compression_bptc). For the player: 44 MB less graphics memory (60 to 16 MB, Retro, 1920 x 1080); no visible difference in the before/after picture. The pack worker compresses each layer once and keeps it between the 4 or 5 packs of a load, dropped two minutes after the last. Bumps and roughness stay raw. ON; ?housebc=0 = as before. New GATE BC7. Load, 3080, Retro, one run on 186: the last pack ends 45 s before the world shows, as without it. NOT MEASURED: other cards, frame time, and the wait after Go alone on the box (one pair on 185: 114.9 s with it, 115.2 without).
+
+## PAVE-EXIT (World, 16 Dec 2026): THE PAVEMENT'S SHADER STOPS DOING WORK THAT SHOWS NOWHERE (on hotfix 189)
+Asked for by A0 and Perf Lead: at w15 (a 42 m grass strip) the pavement costs 10-11 ms of a Gamer frame for 7 % of the screen. Two cuts in
+src/viewer/pavement.js, constants of the program's text (CUTS_DEF), both ON on every preset; no menu row.
+- lean: work whose result is thrown away is not done (a soft strip's passes that cannot reach the pixel, the torn edge's noise where the surface is whole).
+- exit: a grass strip draws only its worn trail; a pixel whose alpha is known to be 0 leaves before the chain, the lighting and the blend. Whole 2 x 2
+  quads leave or none (the bound + 1.5 x its own fwidth): the first form let one pixel leave beside one that stayed, which then read a garbage
+  texture level - 6-7 pixels of 3.7 M at w15, off by up to 0.05.
+- Measured (Perf Lead, this exit, RTX 3080, 5120 x 1440, Retro, road detail min, parked, from behind, ?pavcuts=live, GPU ms, medians against the
+  bases beside them; 3 windows for exit, 2 for lean, 2 for both, so read the sizes as rough): w15 base 19.2-19.35: exit -1.5, lean -1.4, both -2.7 (14 %). w3 base 16.2-16.4: exit nothing (+0.02 to +0.12, the bases
+  moved by 0.25), lean -0.6, both -0.7. One view of two strips, one card; the live switch is a uniform, the landed form constants.
+- What shows, on min (the same frame drawn again, float pixels): 8 standing views of w15, w3, tw_ski and HOME, no pixel over 1/255. Rolling, 72
+  frames at w15 and w3: 13 odd pixels with both cuts, 10 when the same frame is drawn twice, the same largest difference. On full: the same at w15;
+  w3 from 30 m up not read there.
+- Rigs: ?pavexit=0|1 and ?pavlean=0|1 for a load; ?pavcuts=live makes both a uniform (window.PAV_CUTS, PAVEMENT.cuts()), to flip them in flight.
+- GATE MICRO 9c: both on by default, each taken out alone with nothing else of the text moved, five program keys, no uniform but under ?pavcuts=live,
+  the quad law, no texture read before the early leave.
+- GATE PAVEMENT 14 re-pinned: the old pass line's start point is now named cb (the early skip reads it before the wander); the gate holds it, the wander's
+  sum, its clamp and the turn added last.
+- Cloud, WORKER-1, on a89b2a59f (186 + this): STRIPSURF, UISMOKE, BOOT, WORLDRENDER, GFX, PROGRAMS, PAVEXACT, ROADLOD, PATCHWORKER, LOOKS, SPLAT,
+  MUDLADDER, MICRO PASS. FRAMECOST FAIL 16, the same 16 rows with the same figures as 186 alone. TERRAINMATCH FAIL, every row of it red on 185 too.
+
+## DERIVED GIVES A VERDICT AGAIN, AN AEROPLANE A PROCESS; WALKSKIP IS A LISTED DOOR (16 Dec 2026, REDS, claude/reds-34, gates only)
+- DERIVED walked the whole list in one process and was killed by memory at the eleventh aeroplane on a 16 GB worker: no verdict on
+  hotfixes 183 to 187 (found by A0 · Assist). It now starts itself once per aeroplane. One whose process ends without its own verdict is a
+  FAIL that names it. The rows, the comparisons and the tolerances are unchanged; each aeroplane already had a fresh boot since LOAD-WAIT.
+- 18 shards in run_gates (tools/_shard.js): the whole list is about 3 h on a cloud worker, the longest shard ~1430 s by the cloud times of
+  8 Dec, under the 1800 s cut. The Super Petrel alone is 1319 s. With --jobs=1 the runner does not shard: use --planes list:N then.
+- JOINPARITY: _walkskip_check.js is on the page-door list. It boots the page itself with the Cub's file as its autosave, so the aeroplane
+  comes in through the page's own load chain. The other three rows (the metal Cessna twice, the twin floatplane) stay red.
+- Box: DERIVED on list:7, 24 and 12 PASS (12: 902 s, peak 5.2 GB); a child starved of memory = FAIL, NO VERDICT; a shard with no aeroplane
+  passes. JOINPARITY FAIL 3 (was 4). The whole list on hotfix 187 (d3951ddab): jobs reds-derived187-1 to -4, results in lanes/REDS.md.
+
+## HOTFIX 191 (16 Dec 2026, A0 · Assist): LESS GRAPHICS MEMORY, PAVE-EXIT (on hotfix 190; build e5edaff76c18)
+
+- Holds impshare-1 (7ae89efa5), housebc-1 (23e508bdc), pave-exit-2 (bcb78291c) and reds-34-1 (a0876a4dc, gates only); their entries above.
+- Cloud, WORKER-3, on 34f466ffe (the same game sources as this build): UISMOKE, BOOT, GFX, BC7, TARR, PACKINPUTS, KITHOST, CITYHOST, METKIT, FLIGHTREC, GLLOSS, WORLDRENDER, PAVEXACT, MICRO, PROGRAMS, MATLIB, ASSETS, COVER, IMPHOLD, TREES PASS. JOINPARITY 3 known rows (4 before reds-34). PAVEMENT was red there on a text pin of a renamed line; corrected in 5c3501d37 (the same formula, three more steps held), it passes (WORKER-4, pavexit-pavement-1).
+- WORKER-1, each alone: IMPSHARE PASS; FRAMECOST red with the same 16 rows as hotfix 187, by name and number. RWYTREES: shards 1-3 PASS on impshare alone (74d54b067), shard 0 on the joint tree PASS (run directly, no timer).
+- World's own run of PAVE-EXIT (pavexit-1): TERRAINMATCH red, every row also red on master.
+- Correction to hotfix 189's entry, the measured gain of mirover-1 (Perf Lead): at w15, parked, RTX 3080, 5120 x 1440, Gamer, GPU ms, old rule against new in one page, two windows each against its neighbours: the old rule costs +5.1 and +5.5 ms at the median (37.3 against about 32) and about 10 ms at the p95 (48.4 against about 38). It replaces "about 1.9 ms a frame on average", an estimate from an older log. Base: hotfix 186 + mirover + World's exit and lean, build 4d958e83a1d8.
+- Not measured: frame time of impshare and housebc; a real 3 GB card.
+- Hotfix 190 was pilot-landing-way-1 alone (b77882efe, build a1bbb76aafc8), landed at the SHA Pilot gated: A0 · Assist read the diff and ran BOOT, UISMOKE, SIMWORKER, SIMWORKER-START, BUILT, COMMITHYGIENE and ONEWAYLAND on it, all PASS (WORKER-4, a0-191p). FINALCLEAR is red by design at w11 and w17 until Pilot's fix 2.
+- This build on top of 190: BUILT, COMMITHYGIENE and ONEWAYLAND on the final tree; the viewer gates above were read without Pilot's change, which is in src/core only.
+
+## FOLDWARM: THE FOLDED SHADOW'S PROGRAMS BEFORE THE ROLL-OUT (16 Dec 2026, Perf Lead, claude/ready/foldwarm-2 33649566d)
+
+- perf-lead-foldwarm-2 33649566d (Perf Lead, FOLDWARM): the programs the aeroplane's folded shadow draws with are compiled with the aeroplane, before it goes out, instead of in the first frames of the flight and at the next visit's roll-out. The compile had never made any depth program for the aeroplane: it looked for a shadow-casting light among the parts it was given, and the sun isn't one of them; now it is told. For the player: no shader is built in the first 40 frames after the roll-out (3 before, on the Cub). The same draws per frame. No switch. NOT MEASURED: the milliseconds it saves on a real PC.
+
+## HOTFIX 192 (16 Dec 2026, A0 · Assist): FOLDWARM (on hotfix 191; build 14bdc0be0669)
+
+- Holds foldwarm-2 (33649566d), its entry above; app.js only.
+- Cloud, WORKER-4 (a0-192a), on 4e2a8f711 (the same game sources as this build): UISMOKE, BOOT, ASSETS, PROGRAMS, MATLIB, SHADOWSKY, HWCOV, FLIGHTREC PASS. ROUNDTRIP trips:cub: the first 40 frames of the three flights link 0 / 0 / 0 programs; 2 known FAIL rows (roll-out 1 runs a restore step; roll-out 3 links 1). FRAMECOST the same 16 rows as hotfix 187, by name and number. SHEDSHADOW 2 known rows, both number 9, as on plain 186.
+- Not measured: the milliseconds it saves on a real PC; ROUNDTRIP was run on the Cub only.
+
+## READY claude/ready/pilot-bowl-land-1 (PILOT, 16 Dec 2026) - A STRIP IN A BOWL IS LANDED FROM INSIDE IT (fix 2 of 2)
+The fault (live up to hotfix 192): at w11 Cabin Lake Meadow (330-450 m of hill 1.2 km out at BOTH ends; the user's own strip) and w17 Barely A Strip the autopilot flew a straight
+final into the hill. No straight final at the aeroplane's slope clears them, either way.
+- BOWL-LAND (43_pilot.js bowlPlan + flyBowl): asked only when the planned final goes into the ground or the trees. The longest final that clears them, and beside it a circle
+  tangent to the line at its start, flown down as a spiral of 10 % whose last turn clears the ground and the trees all round, 15 % either side of it. Over the rim, down
+  inside, out on the short final, committed. The side, the length and the radius are the ones with the most room; a circle with 32 m of it is taken before any with less.
+  The circle is flown at the approach speed, at 26 deg of bank, on the radius that speed turns with the day's wind behind it.
+- THE CIRCLE IS THE TRACK'S: the nose leads into the wind by the drift it measures. Held by the nose alone the 8 kt carried the Cub 44 m wide where the plan had read 18 m.
+- THE OLD ROUTE ENDS WITH THE CIRCLE: the final lets go of the route only with the nose within 11 deg of the strip, and 8 kt across asks 14 of crab: the Cub banked back
+  after the old route, touched 3 m off the line and left the strip.
+- THE FLARE ONTO ANY SLOPE OF 10 % OR MORE AT THE AIM, marked an altiport or not (altiGrade). w17 climbs 16 % and is no altiport: the Cub flared for level ground, met the slope at
+  about 4.6 m/s across it and struck its propeller, while the report's own sink said 1.6. By the strips' profiles no other strip outside the altiports is touched by it.
+- 25_airfield.js: where the approach itself is past the aeroplane's slope the go-around is said "not weighed" (the final is the short one from inside the hills).
+FLOWN:
+- The Cub > w11 (the circle from 3 km out in the air; calm, 8 kt from 70, 160, 250, 340): lands in all five, nearest ground or tree 40-45 m in any direction, at most 0.4 m off the
+  line, 1.3-1.8 m/s across the slope, 117-177 m left, nothing bent.
+- The Cub > w17 (the same; calm, 8 kt from 70, 250): lands in all three, no propeller strike, 0.5-0.7 m/s across the slope, 67-99 m left, nothing bent. TWO WEAK POINTS: the hill BESIDE the
+  last turn is 33 m from the Cub's centre at its nearest (about 28 m from the wingtip; 63 m or more of height under it), and no gate measures the side yet; and from 70 deg it
+  touched 2.2 m off the line of a strip 5 m wide, one wheel at the edge.
+- The way in over the rim at w11: the Cub, flown from 3 km out in the air: nearest ground or tree 393 m (8 kt from 250) and 352 m (8 kt from 70) on the way to the first turn; then 45 m and 41 m on the last one.
+- The STOL Cessna > w11: **BY HAND TONIGHT.** It lands undamaged where live flies it into the hill, but outside what the gate lets the Cub do. From 250: nearest ground or tree 33 m on the circle,
+  357 m on the way in, 3.1 m/s across the slope, 1.4 m off the line, 121 m left. From 70: 37 m, 350 m, 1.6 m/s, 5.8 m OFF THE LINE of a strip 7 m wide (it came back within
+  5.5 m before it stopped), called unstable by the pilot and landed, 36 m left.
+- The Jodel > w11: **BY HAND TONIGHT.** Calm, 4 kt from 250 and 8 kt from 70: lands undamaged, at most 2.1 m off the line. 8 kt from 250: IT BREAKS. The circle is good (45 m from anything),
+  then the short final drifts off the line in the crosswind and never comes back: 43 m beside it and 37 m short of the strip at the touch, 7.4 m/s across a 31 % bank, the tail breaks.
+- PLANE BY PLANE AGAINST LIVE, from 3 km out in the air, 8 kt from 250: NO STEP BACK, for every aeroplane flown. LIVE LANDS NONE: of 14 flights 11 break the aeroplane
+  against the hills, and three at w17 had not landed after 20 minutes: the Cub and the Rufus with the propeller struck and down to 6 m/s or less, the Chinook with its frame bent.
+  With this one, w11: the Cub, the Chinook, the Rufus land undamaged at most 0.4 m off the line, the official Beaver 2.3 m off (78 m left; whether it accepts the trip on the stand is not checked),
+  the STOL Cessna as above, the Jodel breaks. w17: the Cub and the Chinook land undamaged 0.7 m off; the STOL Cessna on the line but 3.2 m/s across a 35 % slope, 30 m left; the C172 undamaged
+  5.2 m off, beside the strip, 3.9 m/s across 37 %; the Jodel undamaged 13.9 m off, beside the strip; the Rufus lands 2.2 m off and STRIKES ITS PROPELLER; the official Beaver BREAKS ITS TAIL 6 m off.
+  NOT FLOWN: other winds for the Chinook, the Rufus, the Beaver and the C172 (and at w17 for the Jodel and the STOL Cessna); any aeroplane not named here (the DC-3 among them).
+- FOR THE PLAYER TONIGHT: w11 on autopilot: Cub, Chinook, Rufus; by hand: Jodel, STOL Cessna. w17 on autopilot: Cub, Chinook; by hand: every other.
+- Whole flights of the Cub from HOME, 8 kt from 250, nothing bent in any: w11 0.4 m off the line, 172 m left (its roll: below); mn_strip 0.1 m off, 168 m left; w4 3.2 m off, on the strip, 146 m
+  left; w17 0.6 m off, on three points, no propeller strike, 103 m left.
+- THE CUB'S ROLL AT w11, measured on a second whole flight in the same wind: it leaves the 7 m strip 54 m in at about 8 m/s, its centre at most 2 m past the edge (5.5 m off the line, 63 m in, 5 m/s),
+  and is back on it 72 m in on power; it stops at the top 0.2 m off the line, nothing bent. On that side no house, fence or prop within 22 m of the edge and no forest within 40 m. The forest stands 11 m from
+  the OTHER edge, 46 m in, and its drawn trunks ARE SOLID in the game (TREE_HITS); these flights' world has the premises' trees but not that forest's trunks. The ground beside the strip is steep: 20-30 %
+  on the side it leaves, 30-60 % on the other. Live has no roll to compare: it never lands there.
+WHO GOES: each aeroplane's own refusal stands, said on the stand. The C172 declines w11 (242 m of landing run on 235 m of strip), the user's Beaver too (298 m).
+NOT INSIDE: the official Beaver card of 4 Dec (its tail can break in the turn on its own stand, an older fault; the user's own Beaver made that turn, flew HOME > w2 and landed undamaged, one flight), the Cessna's hard short landings and its crash at tw_ski, taxi4-2, the turn-around.
+GATES:
+- FINALCLEAR: fix 1's twelve rows (w11 and w17) are GONE, its WHY list is empty. It has a row D: the last turn of every circle planned clears the ground and the trees by 30 m.
+  **ONE ROW RED, NEW WITH THIS LANDING, PILOT'S, NOT LIVE'S:** "D w11 stol: the circle down inside the hills clears them by 30 m (lowest 29 m, 684 m of turn before the final; 192 m
+  round onto a 581 m final)". Live plans that aeroplane's straight final 216 m under the hill. WHY: the pilot reads its circle every 10 degrees (33 m apart on this one) and finds the 32 m
+  it wants, the gate reads every 2 m and finds 29 between two points. The bar stays at 30. NEXT (17 Dec): the pilot checks the circle it picks as finely, and the gate reads the side distance too;
+  the final in a crosswind holds the line (the Jodel, the STOL Cessna); and whether a go-around is possible on the bowl's short final, which is committed today.
+  The report's "on the strip" is judged where the aeroplane STOPS (half the width + 2 m), not where it touched.
+  The other eleven circles have 33 m or more by the gate's reading (the Cub: w11 35, w17 43).
+- ALTIPORT has a case 6: the Cub HOME > w17 and > w11 in the game's flight, damage on; a propeller strike is a fault, and the sink ACROSS THE SLOPE at the touch is at most 2.5 m/s.
+  CALIBRATION (the flare before this, the same row): w17 RED, propeller struck, 3.9 m/s across an 11 % slope; with this one PASS, 0.33 m/s across 9.6 %.
+- THE WIDE ONES, on 90e51f3b2 (these sources on hotfix 190; 191 and 192 touch no src/core): WS109, STORY PASS; TOUR 7 rows, UNIFY 5, ALTIPORT 7, DESTTO 1 (store:cub), MISSIONFEAS 2 (3d):
+  all live's, word for word. THE FINAL LIST on this very commit is in the ready's message. A 12 % turn tried for the STOL Cessna was never used: 6760 plans each side, 0 lines different; dropped.
+
+## READY claude/ready/names-runways-1 (World · piers, 16 Dec 2026): RUNWAY NAMES (the user, 16 Dec: "Ensure all runways have proper names."; World · piers). The 32 runways of the island each had a
+name already; what still printed ids were the texts round them. About 30 builders read through fieldName / placeWord /
+playerHangarWord now: the autopilot's circuit and taxi-in lines (43), the car's lines (vehicle_drive), the loading screen
+("laying out the world: Cabin Lake Meadow"; the yield's label stays 'strip w11', the logs and gates key on it), the hangar
+refusals (71), the acceptance rows (72_accept), the empty stand's panel and card, the story's "at HOME" (79), and every
+"CONTRACT_FIELDS' name, else the id". No id, save, log or route changes. Ridgeback is the hill, Fishing Village Strip its strip:
+eight briefs that land you there say the strip's name; the night medevac names both. Radio Jolene: wx.softStrip.1 says the old
+"Tamgas Hill strip", so radio_talk.js HELD keeps it off the air until it is recorded again (the new line: radio_bible.md);
+its two neighbours take turns. GATE NAMES: row 6 (every runway of the record is in the table, the contract fields and the
+map under one name; no id, "strip N" or duplicate: a strip new in a save goes red until it is named), row 7 (the texts above,
+any id written into a line, a landing at "Ridgeback"), row 8 (no take the radio can play carries an old name).
+
+## HULL-OVER: THE AEROPLANE'S OWN REFLECTION ONLY WHERE WATER CAN SHOW IT (16 Dec 2026, Perf Lead, claude/ready/hullover-1)
+
+- perf-lead-hullover-1 (Perf Lead): the aeroplane's own reflection was drawn again every frame on dry land, when the land lies inside a lake's bounding box and the aeroplane is less than 200 m above the lake's level. At The Pass (177 m over a lake) that was 7.3 to 7.6 ms of the page in every frame from the pilot's seat (RTX 3080, Gamer, 5120x1440, 8 windows; 0.02 ms from outside there). Now the drawn water is asked along the line from the eye to the aeroplane, where its reflection has to lie; and an aeroplane whose mirror image is wholly behind the eye is skipped (it took the whole frame). Over water the picture is the same: the same camera, rectangle and weight. ?hullover=0 brings the old rule back. GATE HULLOVER (new).
+- On by default, like MIR-OVER (A0, 16 Dec), because no pixel changes. NOT MEASURED: the gain with this very build; the graphics card showed none when the reflection was switched off altogether.
+
+## HOTFIX 194 (16 Dec 2026, A0 · Assist): THE RUNWAY NAMES + HULL-OVER (on hotfix 193, Pilot's BOWL-LAND; build 572bc173cfa8)
+
+- Holds names-runways-1 (6200f9a86), its entry above; merged on 065eb4a71 without a conflict (both touch 43_pilot.js, the names only its spoken lines), and hullover-1 (51cabb804), its entry above too.
+- On the joint build, box: NAMES, APHONEST, PILOT (the names on BOWL-LAND, before hullover); BOOT, UISMOKE, SIMWORKER, HULLOVER, WATER, MIRROWN on the whole of it: PASS; NAMES --selftest 27 of 27. The lane's own 25 of 25 on hotfix 192.
+- Looked at in the game (RTX 3080, a visible window): the loading screen said "laying out the world: Cove Land (coarse)" and seven more strips by name; the empty stand's panel and its card said "the medium hangar at Cabin Lake Meadow"; 95 loading lines, none with a raw id. Not looked at: the hangar refusals, the car's lines and the radio.
+
 ## THREE GATES PUT RIGHT: SHEDSHADOW, HOUSEWORKER, WORLDRENDER (16 Dec 2026, REDS, claude/reds-35, gates only)
 - SHEDSHADOW, 2 rows red since SHED-GLASS (2ab16e5e8, the user 14 Dec: plain shed panes on retro and current). The gate runs on retro
   and looked for the transmission glass. Now a row holds retro's plain glass (nothing drawn into the transmission target), and the

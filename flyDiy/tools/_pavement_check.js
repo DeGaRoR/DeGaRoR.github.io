@@ -930,7 +930,9 @@ console.log('14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip\'s two 
   const agree = cases.every(([h, b]) => { const A = P.rutLaw(h, b), B = SM.laneLaw(h, b); return Math.abs(A.k - B.k) < 1e-12 && Math.abs(A.a - B.a) < 1e-12 && Math.abs(A.half - B.half) < 1e-12; });
   const z = P.rutLaw(10, 0), zs = SM.laneLaw(10, undefined);
   const glsl = ['vec3 pvRutLaw(float halfW) {', 'return vec3(hb < base ? base / max(hb, 0.05) : 1.0, max(hb - base, 0.0), hb);',
-    'if (uTile2.w > 0.0) lim = min(lim, max(RL.z - ht - F.y, 0.0));', 'float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)',
+    'if (uTile2.w > 0.0) lim = min(lim, max(RL.z - ht - F.y, 0.0));', 'float cb = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y), turn = 0.0;',
+    // (RE-PINNED 16 Dec, PAVE-EXIT: the same line under the name cb - the early skip reads it before the wander - and the sum the old c was)
+    'float c = cb\n                  + 0.9 * (pvNoise(', 'c = clamp(c, -lim, lim);', 'c += turn;',
     'if (uTile2.w > 0.0) { float vk = vv * RL.x; l1 = max(abs(vk - mh) - RL.y, 0.0) / sig; l2 = max(abs(v) * RL.x - RL.y, 0.0) / (sig * 0.8); }',
     'if (uLayer2.w > 0.0 && !road && !paved) dEb = min(dE, pvRutLaw(halfW).z + uLayer2.w - 1.0 - abs(v));'];
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'pavement.js'), 'utf8');
