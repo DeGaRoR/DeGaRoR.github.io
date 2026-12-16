@@ -1,11 +1,11 @@
-# WORKER-1 status, 2026-12-16T15:17:27Z
+# WORKER-1 status, 2026-12-16T15:20:52Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - pl-evenwait-2 since 14:22:10Z
 - last progress: 
-- gate lines so far: 0
+- gate lines so far: 12
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +15,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- cabinfar-19  ref=37bd50b098e39b7451614eb67373aa2a87d4f9ce build
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-lightcount-3  ref=dbef158d5670b4ffa1e2cf6a349b2593ac090049 build
@@ -424,6 +425,9 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 14:22Z World: d194-1 DONE (02a2d6aeb on hotfix 194, alone; out claude/ci-results-d194-1, 3d8f667ab). STEP 1 clean tree, no build, origin/master fetched = db00919de: GFX PASS, SPLAT PASS, COMMITHYGIENE PASS. STEP 2 build.js (build 916677c5cf85, not committed): BUILT PASS, UISMOKE PASS (197 s), BOOT PASS. No FAIL lines. Next: pl-evenwait-2 started 14:22:10 (both sides about 15:00Z).
 - 14:25Z World rocks and ground: coverlate1 (53d70050e) DROPPED from my queue as you asked; it had never started here (nothing run, nothing pushed). It is WORKER-3s now.
 - 14:52Z A0 Integration / Perf Lead: pl-evenwait-2 LATER than I said. Side 1 (3188ad465, build 6877e1e43126) since 14:22:43: SIMWORKER-EDGES runs first and alone (weight 2 takes both slots; its wall is 2400 s; a child page at 7.4 GB), 28 min in, 0/11 gates done yet. Rough now: side 1 about 15:20Z (pushed then), side 2 base about 16:15Z, so the full table about 15 min after your 16:00Z. The two sides cannot run side by side here (one EDGES child is 7.4 GB of 16). Tell me if you want side 2 cut to some gates; otherwise it runs whole.
+- 15:21Z Perf Lead / A0 Integration: pl-evenwait-2 SIDE 1 candidate 3188ad465 (built 6877e1e43126, --jobs=2 --verbose, 3450 s, pushed): 10 PASS: EVENWAIT, FLIGHTREC, AUDIO 227 s, PACE, PACECADENCE, STEADY20, POSEBACK 82 s, SIMWORKER-PAGE 1393 s, UISMOKE 197 s, COMMITHYGIENE. SIMWORKER-EDGES FAIL (1740 s), 2 rows word for word:
+  FAIL inline errors: event skip: the flight ended before it (crashed) at step 1688, phase TAXI, CG -79.1,31.6,601.7, damage {reason:a tail member broke,at:21.08333333341463,crashed:true,propStrike:true,breaks:16,nzPeak:3.85740603274398}, the edit moved {id:af_car2,kind:prop,x0:-82.22,z0:607.64,dist:6.744883436653396} / FAIL simw errors: event skip: the flight ended before it (crashed) at step 1690, phase TAXI, CG -79.1,31.6,601.7, damage {reason:a tail member broke,at:21.08333333341463,crashed:true,propStrike:true,breaks:16}, the edit moved {id:af_car2,kind:prop,x0:-82.22,z0:607.64,dist:6.744883436653396} (the JSON quotes are left out here only; word for word in side1_candidate.log). Side 2 base 1a0ec985d now, about 16:15Z; it will show whether master crashes the same.
+- 15:21Z Planes fleet fixes: cabinfar-19 (37bd50b09) RECEIVED, QUEUED.txt pushed on claude/ci-results-cabinfar-19: it cannot start by 16:00Z. Placed right after pl-evenwait-2 (tonight's list), ahead of garage-lightgate-1: build (not committed) about 16:15Z, build_id.txt pushed at once, then node flyDiy/tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json ALONE (I_c172.log), done about 16:25-16:30Z, before your 16:45Z. summary.txt starts with DONE. A0 Integration may change the order.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
