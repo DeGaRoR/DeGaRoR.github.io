@@ -1,2 +1,1153 @@
 [run_gates] 0/15 jobs done · running GAUGECULL 30 s
 [run_gates] 0/15 jobs done · running GAUGECULL 60 s
+[run_gates] 0/15 jobs done · running GAUGECULL 90 s
+[run_gates] 0/15 jobs done · running GAUGECULL 120 s
+[run_gates] 0/15 jobs done · running GAUGECULL 150 s
+[run_gates] 0/15 jobs done · running GAUGECULL 180 s
+[run_gates] 0/15 jobs done · running GAUGECULL 210 s
+[run_gates] 0/15 jobs done · running GAUGECULL 240 s
+[run_gates] 0/15 jobs done · running GAUGECULL 270 s
+[run_gates] 0/15 jobs done · running GAUGECULL 300 s
+[run_gates] 0/15 jobs done · running GAUGECULL 330 s
+[run_gates] 0/15 jobs done · running GAUGECULL 360 s
+[run_gates] 0/15 jobs done · running GAUGECULL 390 s
+[run_gates] 0/15 jobs done · running GAUGECULL 420 s
+[run_gates] 0/15 jobs done · running GAUGECULL 450 s
+[run_gates] 0/15 jobs done · running GAUGECULL 480 s
+[run_gates] 0/15 jobs done · running GAUGECULL 510 s
+[run_gates] 0/15 jobs done · running GAUGECULL 541 s
+[run_gates] 1/15 jobs done · running COOL 10 s, DMGINST 10 s
+[run_gates] 1/15 jobs done · running COOL 40 s, DMGINST 40 s
+[run_gates] 1/15 jobs done · running COOL 70 s, DMGINST 70 s
+[run_gates] 1/15 jobs done · running COOL 100 s, DMGINST 100 s
+[run_gates] 1/15 jobs done · running COOL 130 s, DMGINST 130 s
+=== UISMOKE ===
+the welcome: a rig on localhost and ?mode=sandbox skip every screen, FLYDIY_MODE 'sandbox', nothing held
+the career flag: ?career=1 and ?mode=career -> FLYDIY_MODE 'career' (no screen); ?career=10 / ?career=0 -> the sandbox; the career READY (G2740); ?mode=career chooses a career (FLYDIY_CAREER_ID), ?career=1 none (G3360)
+the career flag in app.js: 36 calls into the career outside its page half, every one behind CAREER_DEV (?career=1 -> flydiy.career.dev; the welcome career -> flydiy.career.<FLYDIY_CAREER_ID>; the sandbox keeps flydiy.player)
+the wallet in app.js: 10 calls into the economy outside its page half, every one behind CAREER_DEV; the save asks first (the sandbox: never)
+the story in app.js: 15 calls into the story outside its page half, every one behind CAREER_DEV; the half behind STORY_PAGE (the player's career; ?career=1 keeps none)
+the loading view in app.js: behind ?career=1 / ?freight=1 (FREIGHT_PAGE), the door and the entry with it; the stop carries the accepted items; freight_load.js lazy
+the strapped load in app.js: behind ?career=1 / ?freight=1, aboard at the roll-out after the fingerprint, off in the shed, the stop's next stage; freight_strap.js lazy
+map: the map screen and its pack are lazy names only (no static tag, nothing inlined)
+map: the MAP entry: none in the sandbox (no flag, ?map=10, ?scenery=1); one with ?map=1 or in the career mode; nothing of the screen fetched before the press, then the pack and the screen
+map: the list is the whole interface (no right panel, no provider tabs; the switch Contracts · Fleet · Pilots · Market on top): 11 rows (type dot, title, pay, mark), the customers the contractor sections (2 + 3 + 2 + 2 + 2 = 11), coloured by type {"survey":2,"cargo":6,"pax":1,"build":2}
+map: every paragraph (11): who + what + the pay, the runways condensed ("Copperhead Mine Street 250 × 18 m gravel, 347 m up → Greywater Dock 1 500 m water lane · 14 km"), the ✗'s reason, ONE button (Track); no per-plane table
+map: ✓ / ✗ only on surface vs gear against the fleet: parts ✗ "No one plane of yours lands on both water and land (Copperhead Mine Street, Greywater Dock)."; payload / seats / runs never move a mark; an amphibian clears them; wheels-only ✗ water, floats-only ✗ land; builds unmarked
+map: the place filter: 30 places (Jolene AFB 8, Fishing Village Strip 2, Greywater Dock 2, Cedar Harbour Seaplane Base 2, Copperhead Mine Street 4, East Point Clearing 1, Skyline Altiport 3, Cannery Runway 0, Old Community Runway 0, New Community Runway 0, Mountainside Strip 0, Hiking Strip 0, Cabin Strip 0, Cabin Lake 0, Ardent Altiport 0, Cove Land 0, Cove Sea 0, Cabin Lake Meadow 0, The Ridge 0, Bear Hilltop 0, Forest Air Club 0, Plateau Wild Strip 0, Top of the World Strip 0, Barely A Strip 0, Sand Bar 0, High Lake 0, Pacific Airfield 0, Pacific Airfield Gravel 0, Long Lake 0, Glider Field 0), each listing exactly the contracts involving it, under "At <place> ✕"
+map: Track: one gesture accepts and tracks, a second tap untracks; the tracked row starred
+map: the map: a badge per place at the fit (19 px), names + 20 hotspots from the second step (24 px), rings + counts + places + runway facts closer (34 px), close up every runway at true scale (Jolene AFB 13/31 and 02/20 with their designators; the lane buoyed, the gravel edge-marked); the open contract ringed in its type colour
+map: the infrastructure: at the fit 16 settlements, 90 main roads, the tramway (2 stations); from 2x all 130 roads (1 tracks dashed); from 3x 427 houses + 194 site footprints; the bands 0 / 1 / 2 by zoom; the labels from the middle zoom clear of the badges (the town and the cannery named once); nothing of it a tap target, pointer-events none
+map: no auto-zoom: opening a row (any list), the switch, a marker or a place filter leaves the view as it was
+map: the gear rule equals 25_airfield.js stripAllows on the 8 strips x 4 gears
+map: ONE LOOK: the screen reads editor.css's 17 --ed-* tokens (16 used, none restated, no --mm-* left); IBM Plex Sans upright everywhere (33 font rules, no serif face / italic / IM Fell / Georgia); the verbs .verb.pri / .verb, the selects the rows', the switch the segmented control, the zoom and scale the plate; the labels by size and weight (town 700 16 px > village 14 > works 12.5)
+map: NOHOVER: no title= / hover in the map screen or its entry; R1: every target >= 48 px; R20: the map (none) and the list / sheet (pan-y) apart; no image drag or text selection; the picture is the user's AI map (media/map/jolene_art.1b6f317e.jpg)
+map: the real record (a new career, careerNew + careerMapRecord): 20 rows (4 + 4 + 4 + 4 + 4), every paragraph contractPay's pay, both ends, no unresolved key, ONE Track; the voucher's Cub (wheels) marks 3 water jobs ✗, the rest ✓
+map: the real fleet: the Cub judged by its certificate's gear, a kit not read yet left out; both drawn where they stand; the aerobatic box held out
+map: the night line (G2665): 6 night jobs on new careers' maps, each paragraph states its window, every runway lit / unlit and the moon ("arrive 00:00-01:00 · Old Community Runway lit · Copperhead Mine Street lit · crescent moon, down · night pay +15 %, moonless +20 %"); 1 unlit water jobs at night ✓ for a fleet on floats (never a ✗)
+map: MAP-GROUP (G2710): 7872 group x sort x filter views (each filter at each value, every pair, with and without the place filter; the fixture and the real record) deterministic and order-proof; the sections in the legend's / CONTRACT_PROVIDERS' order, shown + hidden = the unfiltered count, each filter's "n hidden" its own; the order monotone, ties by id; the tracked row first and never gone (5024 times outside the filters, marked); ✓ / ✗ unchanged; 4 night jobs tagged; the map's rings and badges follow the list (30 places dimmed by "water")
+map: MAP-EDGE (G2730): the painting's edge sampled as a ring (48 segments a side, the outer 0.3-1.5 %, the img's look saturate(1.08) contrast(1.02) applied; the band's mean exactly, 2.9 levels from the sea under the waves, the land unseen), ONE 374x457 canvas in the stage (the painting's transform; baked once per painting in a worker - the same functions, byte for byte - or after the img's decode, never in place()), faded over 397 px (14 %) with a 43 px rim over the painting; the outer colour = the page's #004279 exactly (max 0 over 5416 texels); the seam <= 1 levels, the fade's steps <= 2, the painting untouched inside the rim; no pointer
+map: the Fleet: 2 rows (✈, the name, the payload), the paragraph "Tied down at Jolene AFB 13/31. 2 seats · 90 kg payload · on wheels · 375 km range · 113 km/h Not certified: run the bench", no button; the place filter; a marker per aeroplane at its base, sized to the zoom (17 -> 31 px)
+map: the Pilots (real record): Brian (hired), Bryce (4000), Remy (1500), Megan (7000); a row each (initials, the name, flights / the fee), the paragraph (the line, flies like, the traits, the place), Hire or Flies next + Fire; kit a marker at HOME; the fixture: with the career
+map: the Market: 4 models of 4 makers (validated builds only; seats, payload, gear, range, the price, the gear chosen here, ONE Buy / Take free in the sandbox; the voucher pays a stock Scout), 4 used listings (where they stand, the facts, the price, Buy where it stands), each a marker at its aerodrome; the drawing board rows
+app.js:22197
+  const gcV = new THREE.Vector3(), gcW = new THREE.Vector3(), gcB = new THREE.Vector2(), gcS = new THREE.Sphere();
+                                                                                               ^
+
+GATE UISMOKE: FAIL
+(exit code 1)
+[run_gates] 3/15 jobs done · running DMGINST 160 s, MATLIB 16 s
+[run_gates] 4/15 jobs done · running DMGINST 190 s, JOINPARITY 7 s
+[run_gates] 4/15 jobs done · running DMGINST 220 s, JOINPARITY 37 s
+[run_gates] 4/15 jobs done · running DMGINST 250 s, JOINPARITY 67 s
+=== BOOT ===
+ok: BOOT defined, first picture on, a phase set: reading the scripts
+  ok: three steps in order, the throwing one logged and skipped, state landing
+  ok: required keys gate the lift, optional (trees) and never-expected (skin) do not; a failed landing balances; three quiet frames; the roll-out's first picture fetched at the lift
+  ok: second set shown and run; watchdogs armed (4 timers) without recursion (depth 4); fail() lists "the forest 1/3"
+  ok: img() dedupes a shared Image, a broken one lands as failed
+  ok: the shaders block: count and bar, warm/cold words, pending re-arms the watchdog, hidden on null and on hide
+  ok: 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+  ok: the loading tips are off by default: the card stays hidden while the deck turns (G3589)
+  ok: the deck: NOW card first, prev/next wrap, a picture item crossfades and fetches the next one, the place kept (55 items)
+  ok: the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+  ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
+  ok: a settings screen over the world wears the world's pictures and its own NOW card; the procedural world deals no island card
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+GATE BOOT: PASS
+[stderr]
+boot: test - never landed: the forest 1/3
+boot: hard timeout
+boot: hard timeout
+=== WORLDRENDER ===
+premises door: make > rebuild > drainNear > patchBounds (0, 0, 3000) | warnings 0
+minimap box: -12000,-12000 size 24000 | world bounds -12000,-12000 size 24000
+tree meshes: 171 chunks | trunks 1600 cones 8358 blobs 29250
+cull check: 76816 instances, worst offset 1433 m, sphere radius 1495 m, escaped 0
+env: pmrem x1 {"objs":2,"sigma":0.035,"near":1,"far":100} disposed=true | bake render() x512, viewports x512
+LOD @origin: 3D 8/114 chunks on (furthest 1448 m) | impostor 53/57 on (furthest 5971 m)
+settled: 58 fill impostor meshes, stand-ins 0, stale 0, rdy@home 1
+S1 the whole ring stale: fewest fill impostor meshes in a frame 58 (was 58), 225 frames to rebuild, swaps 104 of 104 parts
+S3 the eye 6 km from the aircraft: its cell ready after 14 frames
+S3 the aircraft's own cell with the eye 6 km away: 1
+S4 60 m/s for 4 km: nearest unready chunk 3341 m (dense band 2500 m), near parts' worst wait 16 frames / 98 ms, parts 60, urgent false
+S5 24 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 17 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+S5 13 fps, the step's allowance in ms (budget 4): standing 10-10, the camera orbiting 10-10, taxi 6 m/s 4-4, flight 27 m/s 4-4, the first 0.8 s stopped 4-4, after 1.4 s 10-10
+
+GATE WORLDRENDER: PASS
+=== DMGINST ===
+1. G1800: sim-diverged (the numbers) vs broke-up (the structure)
+  ok    the page's watchdog ends a NaN / guarded flight 'sim-diverged' (the message "SIM DIVERGED — RESET" stays); 'broke-up' only when the structure's refs part (DMG.brokeUp)
+  ok    the load test's NaN verdict is 'SIM DIVERGED' (65_gen_loadtest.js); 'BROKE UP' only on the damage layer's breaks (1)
+  ok    the crosswind probe's NaN ending is 'sim-diverged' (42_crosswind.js)
+  ok    no code writes 'broke-up' but the structure's ending (DMG.brokeUp): none of the 11 readers / writers
+  ok    the Cub's load test with a 1e300 kick in its ramp: 'SIM DIVERGED'
+  ok    the bench card: SIM DIVERGED - "the simulation diverged before the ultimate load (a numerical fault, not a member)"
+  ok    a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "a member let go before the ultimate load"
+2. G1801: the velocity guard (150 m/s off the CG)
+  ok    every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame 1, tripped at frame 1 (the same, within 3) as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.81 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.21 m/s off the CG
+  ok    the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame 1, within 3) on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 10.00 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.99 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.67 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.36 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 20.95 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.00 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.50 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.47 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.82 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 8.14 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.36 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.79 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 25.86 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 37.92 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 23.73 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 77.22 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 36.88 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 77.22 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (60520.489 J against 60520.489 J)
+  ok    95 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 29.0 kJ, wings 16.8 kJ, engines 8.0 kJ, gear 3.7 kJ, vessel 3.0 kJ
+  ok    the metal Cessna's: 71854.624 J against 71854.624 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":305,"stress":0,"set":19,"broken":80} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  34/34 checks
+GATE DMGINST: PASS
+=== GFX ===
+GATE GFX
+  ok   every preset resolves every option to a named step (6 presets, 28 options; the free ones apart)
+  ok   the frame rate: auto / 60 / 30 / uncapped, set by no preset
+  ok   the frame rate's default is 30 on gamer (30)
+  ok   picking a preset brings its frame rate: ultra auto, the others 30
+  ok   a 60 cap leaves the preset gamer (gamer) and is the player’s
+  ok   the player's frame rate survives a preset pick
+  ok   a stored frame rate that is not a step reads the preset’s (30 on gamer: 30)
+  ok   pv 6: gamer's stored 'auto' (the old default) becomes 30 (30)
+  ok   pv 6: ultra's stored 'auto' stays auto (auto)
+  ok   pv 6: a custom mix's 'auto' becomes 30 (the user's near-ultra) (30)
+  ok   pv 6: a stored 60 stays (the player’s) (60)
+  ok   pv 6: a stored uncapped stays (off)
+  ok   pv 7: a picked auto stays (auto)
+  ok   an old pref on ultra (no frame rate stored) reads auto (auto)
+  ok   six tiers, laptop .. ultra, gamer the default (laptop,potato,retro,current,gamer,ultra)
+  ok   USER 4 Dec + LADDER-1: gamer retains its full option pin; AA-AUTO (the user 15 Dec): its AA is auto (8x, 4x above 2560 x 1440)
+  ok   a choice saved as medium reads as gamer
+  ok   every tier has its label
+  ok   an old pref saved on medium reads as today's gamer (100 %, soft bloom)
+  ok   an old custom mix keeps its options
+  ok   a pref saved on G528's gamer (auto by default) reads as today's gamer at 100 %
+  ok   a current pref's auto is the player's choice and stays
+  ok   no tier turns the auto render scale on: it is the player's option (G551)
+  ok   the auto render scale is in the menu
+  ok   no first-launch tier probe (G551: start in standard, no wait)
+  ok   no pref boots on gamer (the default tier)
+  ok   a corrupt pref boots on gamer
+  ok   unknown steps in the pref fall back to gamer’s (THE LADDER 0-5, the user 9 Dec: dense forest; AA-AUTO, the user 15 Dec: gamer auto AA)
+  ok   USER 4 Dec + LADDER-1 (the user 9 Dec): gamer at boot: smooth (8x, no supersample), 2048 map, far cascade, floor on
+  ok   the boot did not re-grid a fill already at gamer’s density (0 re-grids)
+  ok   USER 4 Dec + THE LADDER 0-5: retro uses soft AA (4x), 100 fill, near trees, near shadows, no cascade and floor off; the sun still casts
+  ok   TREE-CAP (A0 15 Dec): the mid bands row gives its rung budgets 2 / 3 / 2 M (2000000/3000000/2000000)
+  ok   one option changed under a preset makes it custom
+  ok   shadows off: the sun stops casting and the cascade is off
+  ok   picking a preset again rewrites every option
+  ok   ultra: the sun casts again, 4096 map, 200, smoothest
+  ok   TREE-CAP (A0 15 Dec, the user's 5K log): the far row keeps its edges 60/270/270 and caps its rungs at 1 / 3 / 2 M triangles (1000000/3000000/2000000)
+  ok   TREE-CAP (A0 15 Dec): the tree budget row off draws the bands row as set (no budget), a free row: the preset stays ultra
+  ok   TREE-CAP: the tree budget row back on auto gives the far row its budget again
+  ok   a retired lighting value changes nothing: the rig stays sunset, the shadow choice stands
+  ok   the saved choice is the choice at the next boot ({"preset":"ultra","build":"ultra","pv":16,"fps":"auto","fpsOwn":false,"steady":"on","ground":"full","scale":1,"cover":"full","scenery":"full","drawDist":"full","terrain":1,"aa":"full","density":200,"bands":"far","shadows":"ultra","canopy":"on","rails":"on","poles":"on","glare":"on","sway":"on","mist":"banks","clouds":"full","water":"full","mirror":"auto","lighting":"alps","tone":"cineon","exposure":1,"colour":"managed","bloom":"soft","look":"off","lens":"off","rays":"on","eye":"off","compositing":"linear","own":false,"hw":null,"hwPending":null,"fmist":"on","rain":"auto","lawn":"auto","pavlod":"auto","pavdetail":"auto","bumps":"auto","treecap":"auto","covTufts":1,"covBushes":1,"covSticks":1,"covRocks":1,"covFlowers":1,"fieldSparse":0.1,"fieldClumps":3,"fieldWide":0.35,"rockLook":"new","rockTex":"cliff","planeMat":"auto","farTrees":"auto","debrisLook":"classic","covReach":1,"town":"all","ctlstrip":"on"})
+  ok   and it is applied to the handles at that boot
+  ok   every option states what changing it costs; nothing needs a restart
+  ok   WS-249: the ambient occlusion row is gone, and a saved ao: on is dropped on load (the user 7 Dec: it fails)
+  ok   every option of the menu as it was regrouped is still an option (30 of 53)
+  ok   every option in exactly one group
+  ok   the screen: every option on exactly one page
+  ok   the screen: one water row, simple / auto / full (a saved live mirror reads custom)
+  ok   the screen: towns and colour management badged restart, the forest mist restart to turn on
+  ok   the screen: Apply of a whole rung is that rung (ultra, its own frame rate auto), saved
+  ok   the seven groups of PLAYTEST-2026-09-26 §3, in its order, then interface (CONTROLS-STRIP): performance · light & shadows · terrain & vegetation · water · sky · post-fx · town · interface
+  ok   the controls strip: a free row, on by default, set by no preset (CONTROLS-STRIP)
+  ok   the far strips: a free row, auto by default, full and coarse still there, set by no preset (PAV-FAR-LOD, AFB39)
+  ok   ...a 'full' saved at pv 13 was the old default and takes auto (auto), a saved coarse stays (coarse), a 'full' picked from pv 14 on stays (full)
+  ok   the strip bump detail: a free reload row, auto by default, fine / medium / light all selectable, set by no preset, in the terrain fold (WS-298)
+  ok   auto picks the rung by the preset (gamer x1, ultra x1, current x2, retro x4, laptop x4, potato x4); a player's pick stays (gamer + light: x4); ?bumps= rigs over the row (x2)
+  ok   the road and runway detail: a free reload row, auto by default, full / low / min selectable, set by no preset, its text says the wheels still feel what is not drawn (PAVE-MIN)
+  ok   the road and runway detail by preset: min on every preset but ultra, full on ultra (the user, 16 Dec): {"laptop":"min","potato":"min","retro":"min","current":"min","gamer":"min","ultra":"full"}
+  ok   ...a custom mix takes its build preset's (full from ultra, min from gamer)
+  ok   ...a pick stays (full); ?pavdetail= rigs over it (low); a new rung reloads once (1), the same one never (0)
+  ok   performance carries the frame rate, the scale and the smoothing (the preset heads it)
+  ok   the editor and flight rails launch the full-size graphics panel without duplicating its settings
+  ok   welcome.js's preset order is the menu's (laptop,potato,retro,current,gamer,ultra)
+  ok   with no document it shows nothing and holds nothing
+  ok   the GPU table on 36 sample names: Intel HD/UHD, AMD integrated, Mali/Adreno laptop; Iris Xe, GTX 6xx-9xx potato; GTX 10xx, RX 4xx/5xx retro; RTX 20xx / below a 3070 current; 3070+ / RX 6800+ gamer; unknown current
+  ok   the memory class: a phone or 4 GB or less caps at potato; 8 GB, or nothing said, caps nothing
+  ok   the card's memory from its name: a 1060 3GB caps at retro, a 2 GB card at potato; no size in the name caps nothing
+  ok   a first visit on a 3080 with 8 GB: the welcome, gamer suggested
+  ok   the lower wins: a 3080 with 4 GB of memory is potato
+  ok   ...and a GTX 1060 with 8 GB is retro (the card the lower)
+  ok   ...and an Intel UHD with no memory said is laptop (G1524)
+  ok   ...the bench machines: a 4070 Laptop current, a 1060 3GB and an RX 580 retro, an HD 620 laptop
+  ok   remembered per card: the same card (its ANGLE name) is not asked again
+  ok   ...a new card is
+  ok   the player's choice wins: a preset already saved in the menu is kept, no welcome (the card adopted)
+  ok   ?gfx= skips it
+  ok   ?welcome=1 forces it
+  ok   localhost skips it (the rigs, a dev server)
+  ok   ...?welcome=1 still forces it there
+  ok   ...and Pages still shows it
+  ok   the phone / tablet test: userAgentData.mobile, an iPad (a coarse pointer on 820 px, no mouse), Firefox on Android by its UA - and not a touch laptop nor a desktop
+  ok   a phone and a tablet: the phone profile at once, no card (a phone or tablet (the browser says it is a phone or tablet): the phone garage)
+  ok   a browser without WebGL2 gets the device gate
+  ok   an older "try anyway" or "Build on this phone" on a phone: the phone profile too, no card
+  ok   a desktop never gets the phone profile (a phone record included); ?profile=desktop on a phone keeps the trunk, no card
+  ok   ?devgate=1 still shows the device card (for a rig that looks at it)
+  ok   the rigs (navigator.webdriver, HeadlessChrome) never see the welcome nor the gate - a phone or no WebGL2 included
+  ok   the rig test is gfx_settings.js's (G528): webdriver or HeadlessChrome
+  ok   GRASS-TRIO: a tenth of the tufts, three clumps a card for a new player and an old save (its other rows kept); a player's own full carpet or seven clumps stays
+  ok   the welcome's pick is the menu's preset, saved
+  ok   ?gfx= wins over a pick (retro)
+  ok   hardware detection and the full graphics panel share the welcome settings path
+  ok   index.html: welcome.js after boot.js and before the core; the island loader holds on FLYDIY_WELCOME before its first fetch
+  ok   isSoftware: the 5 software renderers yes, the 8 cards (an empty name included) no
+  ok   ...and gpuClass still classes them potato (G1210's table, through isSoftware)
+  ok   GFX.soft() is null on every card (8 names x 6 starts)
+  ok   on a card the resolved options, the saved choice and the presets table are those of a boot without the rung (48 boots compared)
+  ok   on SwiftShader with nothing chosen: the software rung, on potato's options (software, potato)
+  ok   ...and nothing saved for it (the rung is not a player's choice)
+  ok   a saved choice wins over the rung (gamer stays gamer)
+  ok   ?gfx= wins over the rung
+  ok   ?soft=0 turns the rung off (the default preset, as before G1460)
+  ok   ?soft=1 turns it on over a card (A0's A/B on the box)
+  ok   no welcome.js (a harness, an old page): no rung
+  ok   every rung site is a conditional on GFX.soft() (boot.js:453, render_world.js:1506, hangar.js:866, app.js:292, aa_resolve.js:419)
+  ok   retro, current, gamer, ultra: every row as train 31 shipped it (gamer and ultra: the auto mirror, G2830 - the user’s call)
+  ok   ...and their build budgets (none of the new levers; retro: G1529 no flown bake - the user’s laptop load)
+  ok   USER 4 Dec: laptop and potato draw plain ground; USER 16 Dec: retro draws quick+ (v2b)
+  ok   DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on laptop
+  ok   USER 4 Dec: migrate laptop while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on potato
+  ok   USER 4 Dec: migrate potato while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on retro
+  ok   USER 4 Dec: migrate retro while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on current
+  ok   USER 4 Dec: migrate current while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on gamer
+  ok   USER 4 Dec: migrate gamer while preserving free choices
+  ok   USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on ultra
+  ok   USER 4 Dec: migrate ultra while preserving free choices
+  ok   USER 14 Dec ("new hangar windows look ok"): retro and current build the plain shed glass (no transmission); gamer and ultra keep it
+  ok   potato builds: impostor tile 64, aero atlas 2048, no flown bake, no lamp maps, no shed glass, the tier's own MSAA
+  ok   USER 4 Dec + 10 Dec: laptop (0 Phone) flies at 50 % with the tier MSAA; smaller town and forest budgets, both on rough terrain
+  ok   a potato saved at pv 7 reads potato, the plain ground (pv 8)
+  ok   ...a gamer saved at pv 11 takes the ladder's gamer (gamer, density 160, aa auto); a custom mix keeps its density (128)
+  ok   pv 13: a dense lawn saved before is auto again - gamer none, ultra 300@20, a custom mix none
+  ok   ...and nothing else in the saved mix moves
+  ok   ...a custom mix built on ultra has no lawn (custom on ultra: none)
+  ok   pv 13: a player on 0 Phone at 100 % takes its 0.5 (laptop); a custom mix keeps 1; 1 to 5 stay at 1 1 1 1 1
+  ok   the phone profile flies at its preset's 0.5 (its own scale is null); a scale of the profile's own still wins (0.67)
+  ok   ...one picked from now on is the player's own and stays (300@20)
+  ok   ...a gamer saved at pv 7 reads gamer, every row the same
+  ok   ...a custom mix keeps its rows
+  ok   ...a gamer / ultra saved at pv 8 takes the auto mirror (gamer/auto, ultra/auto); a custom mix keeps its 'off' (off) and a saved ON stays on (live); retro stays off (off)
+  ok   the plain ground reaches the splat: potato and laptop plain, gamer not
+  ok   the shed's glass: no transmission on potato, gamer's as it was
+  ok   ...potato -> gamer: the textured ground and the glass back LIVE (no reload, G1531)
+  ok   ...textured -> plain -> textured, live both ways
+  ok   PLAIN-TUFTS: the grass and the lawn are planted again as the plain ground comes or goes, on no other ground step (plain, plain, lean, quick, full, plain: 1/1 1/1 2/2 2/2 2/2 3/3)
+  ok   USER 4 Dec: the budget does not cap laptop, potato or gamer MSAA
+  ok   USER 4 Dec + LADDER-1: laptop to gamer applies smooth AA (8x) without a sample cap
+  ok   PLANE-MAT + ROCK-CLIFF: aircraft detail (auto / full / balanced / simple) and rock texture (cliff / scans) rows, free, a change reloads (1,1), not under ?planemat= / ?rockcliff= (0), not for another row (0)
+  ok   potato's and laptop's budgets cap the town at 'nearby'
+  ok   G1528: potato's and laptop's premises patch at 6 px (the taxi's largest owner: 780 k -> 205 k triangles; the sink and the pavement tolerance in render_premises)
+  ok   ...the row at 'all' builds no Metlakatla on potato or laptop (saved or ?gfx=)
+  ok   ...gamer builds what its row says ('all' on, 'nearby' off)
+  ok   METLA-ON: a fresh player builds Metlakatla (all); a 'nearby' saved at pv 9 takes 'all' (all), one saved at pv 10 stays off (nearby); potato still none
+  ok   METLA-ON: the loader's raster variant reads a 'nearby' saved before pv 10 as the old default (town on)
+  ok   ...the software rung builds none either (a saved gamer + all on SwiftShader)
+  ok   the world's TOWN and the loader's raster variant both read the cap (world_boot.js GFX.townAll, build.js potato / laptop -> 'default')
+  ok   VRAM-3b: picking 'far trees' reloads when it differs from what the forest was built with (512: 1, 1024: 1), not the same (auto: 0)
+  ok   VRAM-3: welcome.js hands out vramGB (the GTX 1060 3GB reads 3)
+  ok   VRAM-3: on a 3 GB card every preset builds the 512 impostor sheet and the 2048 decal atlas (retro 64/2048, current 64/2048, gamer 64/2048, ultra 64/2048)
+  ok   VRAM-3: a card whose name says no memory, or 4 GB, keeps its preset's levers; ?vram=3 forces the small card (a test)
+  ok   VRAM-3: potato / laptop on a 3 GB card are unchanged (already the small levers)
+  ok   VRAM-3b: the 'far trees' row - 1024 picked on a 3 GB card builds the 1024 sheet (128), 512 picked on a 3080 the 512 (64), 1024 on potato the 1024
+  ok   VRAM-3b: the row is free, reloads (the sheets are sized when the forest is built) and the flight log's header says the cards' px, the row and the card's GB
+  ok   VRAM-3: the impostor arrays on a 3 GB card at 74 layers hold 197 MB (<= 200; were 1301 MB at 122 layers of a 1024 sheet)
+  ok   VRAM-3: the forest grows the impostor arrays once by its DISTINCT parts not baked yet (a series sharing the rungs' parts, or a subject listed twice, takes no layer)
+  ok   VRAM-3: the 'impostor atlas settled' event says the layers held next to the layers taken
+  ok   AA-AUTO: gamer at 5120 x 1440 (and 4K) draws 4x (msaa4, msaa4)
+  ok   AA-AUTO: gamer at 2560 x 1440 and 1920 x 1080 keeps 8x (msaa, msaa)
+  ok   AA-AUTO: 'smooth' picked at 5K is 8x, a custom mix, and kept at the next load (msaa, custom, reload msaa)
+  ok   AA-AUTO (pv 15): a gamer saved with gamer's old smooth takes auto (auto, 4x at 5K: msaa4); a custom mix's smooth stays 8x (msaa, msaa)
+  ok   AA-AUTO: the line is 2560 x 1440 drawing-buffer pixels (aa_resolve's canvasPx), the menu's help says it, and only gamer is auto
+  ok   three modes; the sandbox and the career ready (G2740 CAREER-ON), garage-only not yet (MOBILE-GARAGE M1)
+  ok   a real host: the menu at every load (?gfx= picks the preset, not the mode)
+  ok   ?mode=sandbox skips it
+  ok   ?mode=career skips the menu into the career (G2740)
+  ok   ?mode=garage, not built yet: the sandbox, the ask kept for the console
+  ok   an unknown ?mode= is no mode
+  ok   localhost skips it: implicitly the sandbox
+  ok   the rigs skip it anywhere: implicitly the sandbox
+  ok   ?welcome=1 / ?devgate=1 force the menu there; with ?mode=sandbox the mode wins
+  ok   localhost: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   127.0.0.1: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   a rig on Pages: no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   ?mode=sandbox on Pages (card seen): no screen, FLYDIY_WELCOME unset (the loader does not wait), FLYDIY_MODE sandbox
+  ok   Pages, a returning player: the menu first, the load held, the mode not chosen
+  ok   the rows: no Continue (no career saved), New career LIVE (G2740), Sandbox, Garage only disabled, Settings naming the preset
+  ok   no row says anything in title= (R17: nothing hover-only)
+  ok   Sandbox: the menu gone, FLYDIY_MODE sandbox, no preset forced (the saved one stands)
+  ok   no career saved: no Continue, no Careers... row
+  ok   New career (none saved): FLYDIY_MODE career, a new id cmxppbj9k named "your career", listed and the last; no fresh flag
+  ok   G2740's career migrated in place: the index's first entry 'main', its key and bytes kept; Continue names it with a line
+  ok   the fresh flag retired (cleared), no .prev backup made
+  ok   Continue: the career 'main', its document untouched
+  ok   New career says it starts beside the others (no backup, nothing replaced)
+  ok   New career over a saved one: a NEW id (cmxppbj9o), "your career 2", the old document byte for byte (app.js writes the new one)
+  ok   Continue = the last played (c1), its name and its story step (T2: 3 of 8)
+  ok   the index: 'dev' never listed, an id with no document (c9) gone, the broken c2 kept on its key
+  ok   Careers...: one row per career (main, c1, c3): the broken c2 skipped, never a crash; dev not shown
+  ok   each row: Continue, Rename and Delete written on it (nothing hover-only)
+  ok   Rename: an inline field holding the name
+  ok   an empty name is refused (the name kept)
+  ok   Escape leaves it as it was
+  ok   Enter keeps the name (the document's career.name, the rest untouched), the row says it
+  ok   Delete asks inside the row (no confirm()): nothing gone yet
+  ok   "Keep it": nothing deleted
+  ok   confirmed: the document and its index entry gone, the last moved to the newest left (c3); the others and the dev career untouched
+  ok   the list's Continue: that career, made the last played
+  ok   the list's back: the menu again, nothing chosen
+  ok   a broken career save: no Continue, the menu still opens, the document kept on its key
+  ok   ?mode=career: the last played career (c1), no menu
+  ok   ?mode=career with none saved: a new career
+  ok   ?career=1 (the dev career): nothing chosen here (app.js: flydiy.career.dev)
+  ok   two New careers at the same instant: two ids (crs, crt); dev and main.prev are no ids
+  ok   a first visit: the graphics card first ("Use <preset>": the menu follows)
+  ok   ...then the menu, the pick taken and remembered
+  ok   ...Sandbox: the pick reaches the graphics menu as on the first run today
+  ok   Settings: the card, opened on the saved preset
+  ok   ...back: the menu, nothing chosen (a custom mix in GRAPHICS is kept)
+  ok   ...a preset chosen there is the pick, the row says it
+  ok   ?welcome=1&mode=sandbox: the card as today ("Play on <preset>"), the mode known
+  ok   ...Play: no menu, FLYDIY_WELCOME resolves with the pick (today's boot path)
+  ok   ?welcome=1 alone on localhost: the card, then the menu (the forced screen, whole)
+  ok   ?mode=garage: the sandbox at once, said in the console
+  ok   a phone: no device card, no "try anyway" (screen: menu)
+  ok   the rows: min-height 56 px, 8 px apart (MOBILE-GARAGE R1/R3)
+  ok   the menu: the garage's --ed-* tokens (editor.css's token root names #welcome), IBM Plex Sans upright, no serif, no italics
+  ok   the menu and the careers list: rows min-height 56 px (56, 56)
+  ok   FLYDIY_MODE is written by welcome.js alone (src/viewer/welcome.js)
+  ok   G3360: FLYDIY_CAREER_ID / _NAME are written by welcome.js alone (src/viewer/welcome.js)
+  ok   no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS)
+GATE GFX: PASS
+=== PROGRAMS ===
+GATE PROGRAMS
+  ok   1 the first frame links nothing the compile step did not (22 programs warmed)
+  ok   1 CONTROL: the old warm-up (RGBA packing, per side, no lights) leaves the shadow pass its own programs to link  (8 depth programs on the first frame)
+  ok   1 a point light's shadow (distance programs) is warmed too
+  ok   1 a caster switched off by distance (userData.mayCast) has its depth program warmed: its shadow coming on links nothing (0; CONTROL without the flag: 1)
+  ok   1 the warm-up's stand-ins leave the casters where they are (11 stand-ins; none of the casters' listeners fired)
+  ok   2 two boots key the same programs  (22 programs)
+  ok   2 two boots link the same sources  (22 links)
+  ok   2 no program key or source carries a uuid
+  ok   2 no customProgramCacheKey in src/viewer reads a uuid, an id, a clock or a counter
+  ok   3 the rock map's sprite bake and map link each program once  (4 links, 4 distinct)
+  ok   3 a recentre of the rock map re-links nothing  (0 links)
+  ok   3 a kept PMREMGenerator bakes again on no link; a new one after a dispose links again (three's rule the kept one avoids)  (2 / 0 / 2 links)
+  ok   3 bakeHangarEnv keeps its generators (envGen), none made or disposed per bake
+  ok   4 aa_resolve, post_fx and clouds publish warmList()
+  ok   4 the roll-out's compile step warms the depth variants in the lit scene and every listed pass
+  ok   4 the shed's boot compile warms its depth variants and the passes (compileDepthVariants(hangarScene))
+  ok   4 PMREM warms before the placeholder draw; room and shadow programs warm before the cube bake
+  ok   4 probeLightPadding is found beside probeCompileDress (the dress calls it)
+  ok   4 probe compile uses cube visibility/layers and restores every field even on failure
+  ok   4 nothing else in src/viewer declares PROG_WARM
+  ok   4 shader_warm.js ships before app.js
+  ok   5 pattern overlay rebuilds retain their warmed programs  (3 / 3 / 3 / 3)
+  ok   5 control: releasing every pattern holder makes the same programs link again  (3)
+  ok   6a every gl.linkProgram has a row, numbered as the recorder numbers its link events  (11 rows, 11 links)
+  ok   6a every row is a three.js program (type, name, key) and every live three.js program has its row  (11 live programs)
+  ok   6a a row's fingerprint and sizes are those of the very source its link compiled
+  ok   6b the inline form (userData.progOwner in the constructor) and PROGRAMS.own() both name the material's programs
+  ok   6b a clone is its source's (Material.copy carries userData)
+  ok   6b a material with two owners gives its program both
+  ok   6b two materials on ONE program: both owners, and the census counts 2 holders under 2 names (three writes the first one's name into the source)  (crate / barrel)
+  ok   6b an undeclared material's programs are UNOWNED, and counted  (1 unowned: MeshPhongMaterial)
+  ok   6b the shadow pass's depth programs are owned by the casters they are warmed for  (4 depth programs: shadow pass / depth <- town / houses / walls)
+  ok   6a each row says how it was made (compile) and into which target
+  ok   6a the variant is readable: the #defines of three's prefix  (HAS_NORMAL SHADOWMAP_TYPE_PCF STANDARD USE_FOG USE_REVERSED_DEPTH_BUFFER USE_SHADOWMAP ... (11))
+  ok   6a the variant carries the body's axes too: light and shadow counts, tone mapping, output transfer, OPAQUE  (LIGHTS=1.0.0.1 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6a every lit program has its light counts; a depth program (drawn into a shadow map) has no tone mapping; every text was read when the table was asked  (11 texts read)
+  ok   6a the log has one prog event a program (owner, fingerprint, step) joined to its link event by number
+  ok   6f the first frame links nothing more; each program it draws with has its first draw logged, none before it was ready  (9 drawn of 11)
+  ok   6c declared or not: the same program keys and the same sources (the owner is in neither)  (11 programs)
+  ok   6c no owner string in any key or source
+  ok   6d a program first made by a frame is LATE: made in a render, owned, with the object that drew it  (render world/pier/lamp)
+  ok   6d a late program nobody declared is unowned, and the row still says which object drew it  (world/pier/stray)
+  ok   6d a depth program the warm-up missed is named as the shadow pass's (made in the shadow pass)  (0 late depth)
+  ok   6e a link the driver finishes after 3 polls: last seen pending and first seen ready are the times three asked  (1030 / 1040)
+  ok   6e with the registry the context is asked exactly what it is asked without it (no status poll, no getError added)  ({"linkProgram":7,"getProgramParameter":28,"poll":28})
+  ok   6e a progready event a program: ms since its link, the last pending time, how it was seen
+  ok   6e awaiting(t): the programs submitted and not yet seen ready at t
+  ok   6f a program a draw WAITED on is flagged with the ms, its readiness ended by that status query, and the recorder's linkwait event names it  (9 held draws, 40 ms each)
+  ok   6h a program's FIRST USE has its cost: from three's first status query of it to the switch (here the 40 ms its link held the draw)  (9 first uses, 40 ms)
+  ok   6h the frame's new GPU data is an event: the buffers created, their ms and KB (the calls themselves unchanged)  ({"at":"loop","tex":[2,0,0.5,0],"buf":[4,8,1],"sub":[0,0],"mip":[0,0],"geo":0,"texNew":0})
+  ok   6h the next frame, which makes nothing new, logs no program and no GPU-data event
+  ok   6i ?recup=1 wraps the three needsUpdate setters (BufferAttribute, InterleavedBuffer, Texture)  ([true,true,true])
+  ok   6i the scenes kept for the naming are the 64 drawn most RECENTLY (70 bakes kept alive, then two more: the last drawn first, the oldest bake dropped)  (64 kept)
+  ok   6i the wrapped setters still do three's own work (the versions move as before)  (96 / 96)
+  ok   6i an attribute rewritten every frame: its mesh, its material's owner, every frame, its bytes, its content CHANGED  ({"kind":"attr","what":"position","owner":"terrain / island ground / splat","at":"world/wing","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:277","dim":"24 x 3 Float32","marks":96,"frames":96,"per100":100,"KB":0,"MB":0,"sampled":2,"unchanged":0})
+  ok   6i a table texture marked every frame with the same bytes: named by the material that holds it, and flagged UNCHANGED  ({"kind":"tex","what":"userData table","owner":"town / houses / roofs","at":"world/town/roof","name":null,"site":"Object.run@_progid_check.js:234 < Object.<anonymous>@_program_check.js:277","dim":"64x64 data","marks":96,"frames":96,"per100":100,"KB":16,"MB":1.5,"sampled":2,"unchanged":2})
+  ok   6i an attribute marked once is counted once  (1)
+  ok   6i an object marked three times a frame is three marks and ONE upload a frame (its bytes once)  (288 marks, 96 frames, 1.5 MB)
+  ok   6i an object no scene holds still says who marked it (the caller of the setter, at its first mark) and what it is  (Object.run@_progid_check.js:235 < Object.<anonymous>@_program_check.js:277 | 64x64 data | 24 x 3 Float32)
+  ok   6i the GL's own count: the attribute three re-uploads every frame has its row by its ARRAY - made once then updated in place, every frame, its owner, and the game's function that asked for the render  ({"kind":"buf","call":"bufferData+bufferSubData","what":"position","owner":"terrain / island ground / splat","at":"world/wing","site":"Object.run@_progid_check.js:228 < Object.<anonymous>@_program_check.js:277","dim":"Float32Array 72","calls":97,"frames":96,"per100":100,"KB":0,"MB":0})
+  ok   6i a raw GL upload (no three object, no setter) has its row too: its calls, its bytes, and who called  ({"kind":"buf","call":"bufferSubData","what":null,"owner":null,"at":"not in a drawn scene","site":"Object.run@_progid_check.js:236 < Object.<anonymous>@_program_check.js:277","dim":"Float32Array 1000","calls":96,"frames":96,"per100":100,"KB":4,"MB":0.4})
+  ok   6i the GL table says how much of its bytes a drawn scene could name  (0 of 2.4 MB, 8 rows named)
+  ok   6i the table says how many frames it covers and how much of the bytes it could name  (96 frames, 1.5 of 5 MB)
+  ok   6i ?recup=1 never walks a scene during the frames
+  ok   6i ?recup=2: an object gone from the scene before the table is asked keeps the owner a walk gave it, in both tables  (terrain / island ground / splat @world/shortlived)
+  ok   6i ... and each walk is an event with its ms (the diagnostic's own spike, named as such by the ledger)  (2 walks)
+  ok   6i without the switch the setters are three's own and no table exists
+  ok   6i the saved log carries the table (null without the switch)
+  ok   6a three point lights that cast nothing read LIGHTS=1.3.0.0 / SHADOWS=1.0.0 (the text indexes pointLightShadows[ 2 ] in its unrolled loop: that is not a count)  (LIGHTS=1.3.0.0 SHADOWS=1.0.0 TONE=ACESFilmic OUT=sRGB OPAQUE)
+  ok   6j a frame whose work reached 50 ms logs its laps once (the frame's start, then each lap's slot in order); the shorter frames log none  (1 events, 4 laps)
+  ok   6j each lap carries the time it ended: the mirror's window is [start, +30], the render's the 31 ms after it  (30 / 31)
+  ok   6j ?reclaps=4: one short frame in four is kept for the steady census - the log's `laps` table, [work, then the laps] a row; no event, nothing allocated in the frame  (3 of 12 frames)
+  ok   6j by default the census keeps one frame in 256 (none of three)
+  ok   6g ?progid=0 leaves the page unhooked: the same links, keys and program switches on, off and lite  (11 links, 2000 switches)
+  ok   6g the registry's own cost: the hash of both sources a link, an owner look-up a compile that made programs  (0.071 ms a program (62 KB of GLSL, 1.1 ns a char); 2 owner look-ups; warm + 200 frames: on 62 ms, off 57 ms, lite 59 ms)
+  ok   6g ?progid=lite: no source hash, no defines; the sizes and the owners stay
+  ok   7 the scan finds the game's material sites (src/ and the shipped generators)  (384 sites in 91 files)
+  ok   7 every material site declares its owner (userData.progOwner, MATLIB's owner argument, or a declaration just after)  (375 declared, 9 tagged)
+  ok   7 every owner reads feature / system / variant, its feature one of the table's (24)
+  ok   7 the sites declared by a tag (a comment: the owner is set where the scanner cannot follow) stay few, and are listed  (viewer/flown_bake.js:851, viewer/flown_bake.js:852, viewer/hangar.js:1786, viewer/parked.js:1423, viewer/parked.js:1424, viewer/shader_warm.js:94, viewer/shader_warm.js:94, viewer/workshop.js:131, tools/_hangar_gen.js:305)
+  ok   7 no file puts progOwner into a cache key, a material name or a shader
+  ok   9a the scan finds the game's Worker sites (src/ and the shipped tools)  (11 sites in 10 files)
+  ok   9a every Worker is made with a name (new Worker(url, { name: 'feature / system / what' }))  (garage / bench / checks and the performance sheet | terrain / flown ground / bake | town / houses / texture array pack | town / houses / builder | ui / map / paper edge | fleet / parked aircraft / decimate | terrain / rock bias / island bake | terrain / rock ring / chunks | terrain / rock ring / map tiles  | aircraft / flight physics / sim host | garage / readouts / energy and balance)
+  ok   9a every worker's name begins with one of the table's features
+  ok   9b the page's Worker is wrapped, on the same prototype
+  ok   9b new Worker() gives the page's own worker object, made with the very arguments of the site (one argument stays one)
+  ok   9b a message is passed on untouched: the same object, the same transfer list, the same return
+  ok   9b the site's handler is still its own: read back as set, called once a reply with the worker as this, its return kept
+  ok   9b terminate() reaches the worker each time it is called
+  ok   9b the header lists the workers by name (a site without a name reads UNNAMED), without the buckets  (town / houses / builder | UNNAMED)
+  ok   9b a worker's row: made, first sent, last reply, ended; sent, received, the most requests out, the main thread's ms in its handler  ({"n":1,"name":"town / houses / builder","t":1000,"end":5100,"sent":2,"received":2,"handlerMs":20,"handlerMaxMs":20,"open":0,"maxOpen":2,"firstSent":1000,"lastReply":5000,"cut":false,"bucketMs":250})
+  ok   9b its traffic in 250 ms buckets: [bucket, sent, received, handler ms, still out]  ([4,2,0,0,2,6,0,1,20,1,20,0,1,0,0])
+  ok   9b a worker that never spoke has an empty row
+  ok   9b made and ended are events (ended once, however often terminate is called)
+  ok   9b a reply whose handler held the main thread 16 ms or more is an event, by the worker's name (the quick one is not)  ([[1600,"wkmsg",20,"town / houses / builder"]])
+  ok   9b a handler set to null is null on the worker
+  ok   9b ?recwk=0 leaves the page's Worker untouched, and the log says null
+  ok   9b ?rec=0 leaves the page's Worker untouched, and the log says null
+  ok   9c a step that ends with the reply of a worker it had a request out to: bound by that worker, by name  (it ended with a reply of town / houses / builder (a request out for 8 of its 8 s; replies are timed to 250 ms))
+  ok   9c a worker in constant traffic is at every step's end: it is listed, never named as the bound  (main thread busy 0 s of 4; no program awaited; network not recorded; workers: aircraft / flight physics / sim host (a request out 4 s, 16 replies, constant traffic))
+  ok   9c a step no worker was out for says so  (main thread busy 0 s of 3; no program awaited; network not recorded; no worker had a request out)
+  ok   9c the timeline has a lane a worker and the slow reply handler among the named tasks  (worker 01: town / houses / builder | worker 02: aircraft / flight physics / sim host)
+  ok   9c a log without the table still says "workers not recorded", and proves nothing
+  ok   10a without the switch: no table, no chain  (30 queries for 40 frames (the whole frame's, 3 frames in 4))
+  ok   10a without the switch a frame opens at most one query  (30)
+  ok   10b the chain never nests a query (each ends before the next begins)  (268 queries begun)
+  ok   10b one frame in 4 is timed pass by pass and its row is kept  (16 frames, labels: world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each pass gets the GPU time spent between its boundaries (the mirror 6, the clouds' march 2, the scene pass 14 with the shadow maps' 3 apart, overlay 1.5, resolve 4, post 0.5)  (world 0.4, scene 0, hud 0, mirror 6, render 0, shadow 3, other 0.35, clouds march 2, scene pass 14, clouds overlay 1.5, aa resolve 4, post 0.5)
+  ok   10b the laps without a mark are their slot's (world 0.4, other 0.1 + 0.25, scene and hud 0); a slot that never had a segment is not a column  (world | scene | hud | mirror | render | shadow | other | clouds march | scene pass | clouds overlay | aa resolve | post)
+  ok   10b each segment keeps the draw calls of the render that returned in it
+  ok   10b the passes sum to the frame (31.75)  (31.75)
+  ok   10b the header counts them, and the whole-frame coverage does not drop (a pass frame's gpu is its sum)  ({"every":4,"frames":16,"lost":0,"disjoint":0,"segMax":14,"lostBy":[0,0,0,0,0,0,0]} coverage 0.95)
+  ok   10d tools/gpu_passes.js: the passes by median, the largest first, their sum beside the whole frame's  (scene pass 14, mirror 6, aa resolve 4, shadow 3, clouds march 2, clouds overlay 1.5, post 0.5, world 0.4, other 0.35, scene 0, hud 0, render 0)
+  ok   10d its text names the passes
+  ok   10c another module's timer on a pass frame spoils that frame (counted: lost, rogue), the chain is closed first  (lost 1, rogue 1, nested 0)
+  ok   10c no row of a spoiled frame is kept
+  ok   10c the lost frame says why (lostBy.foreign)  ({"segments":0,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":1})
+  ok   10e seventy renders under the post mark lose no frame (the shadow map's wrapper splits a segment only inside the scene pass and the unmarked laps)  (lost 0, kept 9, the most segments in a frame 14 of 128)
+  ok   10e those renders add no segment, and the cap is far above a frame's count  (14 of 128)
+  ok   10e the shadow maps of the scene pass keep their own segment (3), the mirror its 6, the post mark its seventy draws  (shadow 3, scene pass 14, post draws 70)
+  ok   10e a frame over the cap is dropped whole and counted under lostBy.segments  ({"segments":3,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":0})
+  ok   10 the switch is ?recgpu=pass[:N] and the chain's state exists only under it
+  ok   10 aa_resolve.js marks its six passes
+  ok   8a POLL-GAP: a program first seen ready with no poll in the 2 s before is an upper bound (sure part 0 s, ranked by it), a polled one keeps its pending time  ({"b1":{"n":1,"who":"test / blind / never polled","submit":1,"pendingUntil":null,"ready":101,"via":"poll","pendingS":100,"bound":true,"surePendingS":0,"blindS":100,"shareS":0,"crowd":null,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null},"b2":{"n":2,"who":"test / seen / polled","submit":1,"pendingUntil":5.7,"ready":5.8,"via":"poll","pendingS":4.8,"bound":false,"surePendingS":4.8,"blindS":0.1,"shareS":4.8,"crowd":0,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null}})
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: PASS
+[run_gates] 9/15 jobs done · running JOINPARITY 97 s, COVER 2 s
+[run_gates] 10/15 jobs done · running COVER 32 s, LAWN 13 s
+=== COVER ===
+GATE COVER
+  ok   1 every rock, debris and shrub instance of the instanced path is in a batch, with its geometry, matrix, colour and threshold  (19776 instances; 19776 batched)
+  ok   1 the batches are the rocks, the debris and the shrubs; the tufts stay instanced by block
+  ok   2 the eye moves: the same instances kept, the same within reach (a block past the fade's reach draws nothing, batched or not)  (21527 of 21939)
+  ok   3 the batched kinds draw once per batch and pass at most  (rock 81 -> 5, debris 18 -> 2, shrub 66 -> 6 (main + shadow, 9 batches))
+  ok   3 the tufts draw as before  (cover 9)
+  ok   4 no rock or debris under castMinH (0.35 m: the user world look, 2026-10-03; 0.5 since G585) casts, in either path  (99 casters)
+  ok   4 no debris under castMinDebris (1.0 m, DEBRIS-SHADOW: the user's "no shadows on small ones") casts, in either path  (0 small debris casting)
+  ok   5 the eye leaves and comes back: the same instances, the same shown, no instance left over  (22248 / 20188 away / 19776 back, 19776 live)
+  ok   5 a batch is visible exactly when one of its instances is (and none after the dial goes back to per-block)  (9 batches)
+  ok   6 the batched fade takes its threshold from the colour's alpha, after the attribute it stands in for  (3 programs)
+  ok   6 the instanced fade programs still read aRand (the batch path is compiled out there)  (5 programs)
+  ok   6 a batched leaf and an instanced one sway by the one law, on the tree's foot in the world (its batch's / instance's matrix), never on a draw index  (2 + 2 programs)
+  ok   6s in a wind the rocks and the debris stand still and the shrubs and the tufts sway, instanced and batched  (instanced {"still":114,"sway":95,"badRigid":0,"badPlant":0,"none":0}, batched {"still":5,"sway":20,"badRigid":0,"badPlant":0,"none":0})
+  ok   6s' (the detector: a ring that does not say its rocks are rigid is caught)  (5 swaying rock / debris draws)
+  ok   7 the truncated blocks hold the same tufts as the untruncated (a permutation)  (7872 tufts)
+  ok   7 every tuft left out of a draw is one the fade collapses from this eye (the picture to the pixel)  (3468 left out of 16 meshes, 0 that would draw)
+  ok   8m MOWN-K: with no lawn, the default mownK 0.1 keeps ~a tenth of mownK 1's tufts on the mown ground, the wild ground the same; back to 0.1 the same planting  (default 0.1; mown 9935 (x1) -> 964 (default, x0.097) -> 964; wild 77617 -> 77617 -> 77617)
+  ok   8n FIELD-WIDE: the menu ships far grass at 0.35 on every rung with tufts, the distance and the density near the eye untouched  (menu default 0.35; reach full 90 lean 50; rungs changed otherwise: none)
+  ok   8n FIELD-WIDE: the tufts kept stand as tall as they would with none thinned (the shader's own fade line, shares 0.35 / 0.2 / 0.1)  (mean height against today 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; kept against the share 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00)
+  ok   8n FIELD-WIDE: the ring alone plants today's; at 0.35 the near ring is today's exactly, beyond 45 m about a third of the tufts show over the same ground, the far tiers plant fewer; back at 1 today exactly  (default 1 (uniform [20,45,1] -> [20,45,0.35]); near 5229 same true; beyond 45 m shown 9774 -> 3547 (x0.363), ground covered x1.037; planted beyond 45 m 104786 -> 68995 (the tier law 69654); back at 1 same true)
+  ok   8o GRASS-TRIO: a tenth of the tufts, each a wide one, as tall and not stretched, the same share from the eye to the far ground (no step)  (wild 163703 -> 16309, width x1.000, height x1.000; the share shown at 0-20 / 20-35 / 35-50 / 50-65 m 0.101 of 1405, 0.098 of 1335, 0.103 of 1039, 0.104 of 555)
+  ok   8o GRASS-TRIO: the mown ground keeps today's count of today's tufts, as tall (never a tenth of a tenth)  (mown 1020 -> 1024, width x1.000, height x1.001)
+  ok   8o GRASS-TRIO: back at 1, today's planting to the tuft  (168793 / 168793)
+  ok   8o GRASS-TRIO: the wide card shows its clumps at one scale across and up, the size of today's cards (0.17 .. 0.22 a pixel), in at most their 44 triangles  (across against up off by 0.0 %, 0.205 .. 0.205 a pixel, 36 triangles, 144 of 144 facing their normals)
+  ok   8o GRASS-TRIO: the wide picture is made for the wide tufts alone, kept while they are drawn, and let go with the grass off, the full carpet or the other strip  (fine 0/0, three 0/0, off 1/0, on 1/0, seven 2/0, fine 3/1 (let go: three / seven); made 3,7)
+  ok   GRASS-GAPS: none when the ring is whole, the cells not planted when the eye outruns it, planted but not drawn when their block waits, all of them after a jump  (44/0/0 at null, 44/8/0 at 49, 44/0/8 at 49, 44/0/0 at null, 44/44/0 at 8)
+  ok   GRASS-GAPS: the flight log's 'grass' event, at most one a second  (2 in 2.3 s, {"c":44,"m":44,"l":0,"d":8,"v":16.1,"h":2,"k":1,"w":1,"r":60})
+  ok   8o GRASS-TRIO: the menu ships it on every rung with tufts, three clumps a card (seven a pick), the distance untouched, the far row not on top of it; 'fine' is the carpet as before  (menu default 0.1, 3 clumps; rungs wrong: none)
+  ok   8a the reed is cut into 2 tufts of 3 of its own cards, each card unbent, the tuft moved whole to its foot  (2 of 2 tufts)
+  ok   8b cut where the premises say (0.3 m: cutH 0.08 floored at minH 0.3, uniform), the meadow about its 0.30 m  (964 cut, median 0.301; 945 wild, median 0.325)
+  ok   8c each tuft wears the ground's drawn colour (x match over the tinted texel)  (81599 tufts)
+  ok   8h the darkest tuft: a tuft coloured by dark ground is lifted toward the floor and never past it  (ground at most 0.0577 -> 0.0705..0.0720 (floor 0.1), 81599 tufts)
+  ok   8d tiered planting: the far eye holds a prefix of the stream, the near eye only adds to it  (4873 at 60 m -> 66884 at 2 m (planted fresh from 2 m: 81599))
+  ok   8d ...and what DRAWS is the same picture as a ring planted fresh from there  (19929 drawn both ways)
+  ok   8e the field's truncation leaves out only tufts its own fade (and size fade) collapses  (12136 left out, 0 that would draw)
+  ok   8f the root gradient: the reed reads the field's uRoot (0.6 -> 0.5 -> 0.6 live), every other faded material its own (rocks identity; the bushes MID since the 17 Nov review), the vertex law in the program with the field keyed by colour  (x 0.6 -> 0.5 -> 0.6, 9 of 9 others right, key weight 1.000)
+  ok   8g a lake-coded bank grows grass (the nearest land code), a sea-coded band none  (1298 tufts on the lake band, 0 on the sea band)
+  ok   9 FOREST-EDGE: past the outward trees (R 10 m) the bushes stand from 5 to 13 m out, the weeds from 13 to 16 m out, nothing with the band off, the cell's other species untouched  (805 bushes in x 47.0..55.0, 197 weeds in x 44.0..47.0; tufts 120344 / 120344 off)
+  ok   10a the biomes' knobs: the editor's over the shipped, back by null, the dials apart  (subH0 420 -> 300 -> 420, edgeMin 0.72)
+  ok   10b the split: the ground's live knobs reach the planters, the editor's own over them  (shipped 6, live split 12, editor 6)
+  ok   10c the edge field re-lays on a cell / tile / margin move, and only then  (cell 6: 2304 reads, d 10.00; another knob 0 reads; cell 2: 20736 reads, d 10.00)
+  ok   10d the cover ring's reshape: a shaped species' cards re-built from its row (cut, tilt), the same instances, every other species as it was  (196608 -> 196608 cards, cut 0.3 -> 0.12, top 0.820 -> 0.933, tufts 117888 / 117888, shapes [alp])
+  ok   11 THE ALPINE GROUND: a rock row's exposed keeps its rocks on the ridge and drops most on the flat; exposed 0 keeps both alike  (exposed 0: ridge 1827, flat 1845 | exposed 0.85: ridge 1113, flat 380)
+  ok   12 THE WATER PLANTS: the lily pads stand on the lake, 1-14 m out from the drawn line within their depth, at the water's level - none on the land  (3996 pads, x 61.0..74.0, y 0.000..0.000)
+  ok   12b THE WATER PLANTS ARE DRAWN: the pad's float quad is two triangles facing the sky, with its picture's uv  (tris 2, uv 4, up true, area 1.00 m2)
+  ok   13 THE ROCKS’ OWN RING: it plants the rocks at least rockSplit m tall (no debris), the cover ring the smaller ones - together exactly the cover ring’s rocks alone  (alone 2737 | small 1411 + big 1326, twice 0, lost 0, extra 0, debris 351 / 0)
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+alprocks: cells 0, instances 0, worst cell ms 0, obstacles 0 sets / 0 cylinders, worker ops 0
+  ok   14 THE ALPINE ROCKS: above the band the rocks multiply (and the flat keeps more), each landed cell’s big rocks are ONE hit set dropped with the cell; ?alprocks=0 neither  (rocks low 169 / high 2016 / high off 169; hit sets 76 (5134 cylinders), after replant 0, off 0)
+  ok   15a WS-117 A 'NO TREES' POLYGON keeps the bushes and the fern out (the edge band's and the rows'), the grass and the flowers stand where they stood, outside it nothing moves  (in it before {"grass_tuft":8733,"reed_marsh":3272,"raspberry":58,"flower_fireweed":4}, with it {"grass_tuft":8733,"flower_fireweed":4}; grass and flowers the same true, outside the same true)
+  ok   15b WS-117 THE GROUND MOVED (a terraform, 1.5 m up): the cells over it replant on it - every root within 5 cm of the new ground, the polygon still kept  (24 cells replanted, 6513 plants over the box, the worst root 0.000 m off)
+  ok   16a WS-118 every shaped card (carpet, cluster, crown) draws its WHOLE picture: u 0 or 1, v 0 to 1 on every card - no crop; its foot (the picture bottom, the root) at or under the ground  (48 shapes, 320 cards, 0 cropped, the highest foot 0.000 m)
+  ok   16b WS-118 every shaped species' picture keeps its top, left and right edge clear at its own cut - the whole plant on the card, no straight cut  (6 pictures (alp_greyred_round 512x458, alp_greyred_tall 492x512, alp_vaccinium 256x176, alp_elliottia_tall 243x258, alp_elliottia_low 266x158, alp_cassiope 256x127))
+  ok   16c the baked manifest the game reads (trees_pack.js) and the pack agree on the shaped pictures and their cuts  (4 species)
+  ok   16d WS-127 volume normals: vol 1 (THE DEFAULT, the user 1 Dec) leans every shaped bush's normals out of its dome (side with side), vol 0 is the card's own - and back to the default exactly  (default vol 1; vol 1: corr at least 0.96; vol 0: |corr| at most 0.35, up at least 0.71; back to 1 the same true)
+  ok   16e WS-127 the shaped cards light as the old bushes (the leaves' wrap and sun-through, the same TREE_LEAF dials) with NO specular, direct or the environment's (the user: "delete the specular")  (leaf terms in true, specular x uCardSpec true, look {"leaf":1,"spec":0})
+  ok   17 WS-064 THE ROOT'S FLOOR: the root darkens a tuft down to the floor (0.05 albedo) and never under; a tuft already under it (the dead grass) is not darkened; the rest untouched; floor 0 = before  (dead 0.03 at root 0.2 -> 0.0300 (floor 0: 0.0060), green 0.2 at 0.1 -> 0.0500, at 0.5 -> 0.1000, no root -> 0.2000)
+  ok   19 A CELL BUILT OVER FRAMES IS THE SAME CELL: on a 0.05 ms budget the cover plants the very instances of the whole build (instanced 19776/19776, batched 19776/19776)  (192 cells over 1125 updates)
+  ok   19b nothing is left in the making and the same cells live  (live 192 / 192)
+  ok   18 density-1: one table per cover rung (full / lean / off: the ring and the field), the cuts under 1 on both rungs, gfx_settings reads it through KINDS (no inline copy)  (cut {"debris":0.35,"grass":0.7,"flowers":0.5}, field tufts 49 / 29)
+  ok   18 density-1: the debris cut plants ~0.35 x the sticks (the rock stream's own count) and the same rocks  (sticks 11712 -> 4224 (x0.36), rocks 7872 -> 7872)
+  ok   18b sliders: KINDS at x1 is the rung's own table; each factor scales its own key (grass, sticks, flowers, tufts, reach); tufts x0 = no field; the off rung stays off
+  ok   18b sliders: rocks x0.5 plants ~half the rocks (and the rock map plans ~half), the same sticks and bushes  (rocks 7872 -> 3840, plan 1025 -> 500, sticks 4224 -> 4224, bushes 3840 -> 3840)
+  ok   18b sliders: bushes x0 plants no shrub, the same rocks and sticks  (bushes 3840 -> 0, rocks 7872 -> 7872)
+  ok   18c new rocks: in clusters ~0.4 of the classic count, the same sticks, the rock map's plan the same share, every rock half as bright  (rocks 7872 -> 2448 (x0.31), plan 1025 -> 331, sticks 4224 -> 4224, dark true)
+  ok   18b sliders: gfx_settings has a row per kind that plants (the grass = the field tufts, bushes, sticks, rocks, flowers; no dead row for the ring grass cards) and the distance; the rocks' ring and the rock map follow the rocks' row
+  ok   18d new fallen wood: every piece in the forest, ~0.1 of them (and smaller) 45 m out in the open, the classic back exactly  (forest 780 -> 780, open 530 -> 52 (x0.10), size 1.02 -> 0.62)
+  ok   18d new fallen wood is inert without the forest edge field (the same sticks)  (4224 / 4224)
+  ok   20 cover-black: the two rungs move a shadow limit, and each draws when the page begins on it  (19776 / 7828 instances, 12 / 12 batches; moved: castMinH, castMinShrub)
+  ok   20a cover lean -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> off -> full: the ring that began there, and it draws  (the same)
+  ok   20a cover full -> off -> lean: the ring that began there, and it draws  (the same)
+  ok   20a cover lean -> full -> lean -> off -> full -> lean -> full: the ring that began there, and it draws  (the same)
+  ok   20b cover lean -> full with a cell half planted  (cell 2147450879)
+  ok   20b cover full -> lean with a cell half planted  (cell 2147450879)
+  ok   20c a crash scar, then lean -> full -> lean -> full, then the scar taken back  (under the scar 29 fewer; cut {"cut":42,"cells":2,"dropped":0,"ms":1.164053000000422})
+  ok   20d ten changes leak nothing: the old batches freed, the memory of the second change  (132 made, 120 freed, 12 live; 16 geometries, 2 textures -> 16 geometries, 2 textures)
+  ok   20e every preset's cover is a rung held above  (laptop off, potato off, retro off, current lean, gamer full, ultra full; a limit moves at once: current -> gamer, current -> ultra, gamer -> current, ultra -> current)
+  ok   20f the dials castOf reads are the ones that remake the batches  (castMinDebris, castMinH, castMinShrub / castMinDebris, castMinH, castMinShrub)
+  ok   20g the fault put back, lean -> full: the guard keeps the picture, and this row sees it  (2897 left out; 2897 left out by the guard)
+  ok   20g the fault put back, full -> lean: the guard keeps the picture, and this row sees it  (1155 left out; 1155 left out by the guard)
+GATE COVER: PASS
+[stderr]
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+cover_ring: cover:rock was asked for a shape it does not hold - the plant is left out
+=== LAWN ===
+GATE LAWN
+  ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
+  ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
+  info the lawn's cells: 194 built, mean 1.8 ms, the slowest 10.4 ms (dens 300, cell 4 m, node)
+  ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
+  ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
+  ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+  ok   2b the band's soft edge is thinner (cut 0.25-0.75)  (146.4 / m2)
+  ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+  ok   4a with the lawn on, no reed tuft on the fully cut ground  (0)
+  ok   4b the wild meadow's tufts are the same point for point, lawn on or off  (78212 vs 78212)
+  ok   5 the lawn off: the cut ground keeps the field's tufts, the lawn plants none  (4101 tufts, 0 cards)
+  ok   7 lawnAt: dens on the mown strip, 0 on the wild and the kill  ({"mown":300,"wild":0,"kill":0})
+  ok   3b the tall band beside a soft strip stays the field's tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)  (0 cards in the band, 37342 tufts)
+  ok   3b2 tallCards 1: cards at tallH (0.4 m) and no tuft there  (0.418)
+  ok   3c a grass strip's surface stands at stripH (0.06 m) with stripDens 1  (0.061)
+  ok   3d WS-119 a grass strip's running surface grows nothing by default (stripDens 0, lawn and field; the lawn on or off) - with stripDens 1 its cards as before  (0 plants on the surface by default, 604801 cards with stripDens 1)
+  ok   6 the tiers nest: every card a far tier keeps, the whole stream keeps  (623011 of 747464)
+  ok   9 no card in drawn water across the mown strip (the dry metres either side keep theirs)  (wet 0, dry 54000)
+  ok   8 off (the GRAPHICS row): no card  (0)
+  ok   10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 5.20 ms (the near grass 1.48, the lawn 3.72))
+  ok   11b a second event of the crash adds its marks; nothing already standing is planted again  (160 more tufts cut)
+  ok   11c grass planted after the crash leaves the torn ground bare
+  ok   11d the reset gives back the same grass  (169538 and 747464)
+  ok   11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset
+GATE LAWN: PASS
+=== GAUGECULL ===
+ok   C7 gaugeCull after the eye is placed, before the render; it makes no material and no program
+-- cub_2026-09-20_corrected: 37 gauges; chase main ON 1019 / OFF 1060, shadow 212.75 / 212.75; hidden 30 groups (41 meshes); worst hidden 1.41 px on a 150-line buffer, fov 46
+ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 212.75 / 212.75
+ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 1156 / 1156 draws; hidden on it 0 (were 30); 5 frames main 1177.8 / 1177.8
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=1.6747268253774172e-18,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr | OFF point 2700 the same block
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 30 (were 30), main OFF - ON 41, meshes 41
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: 49 gauges; chase main ON 1024 / OFF 1083, shadow 208.75 / 208.75; hidden 42 groups (59 meshes); worst hidden 1.38 px on a 150-line buffer, fov 46
+ok   C1 cessna172r_2026-11-08 the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 59, hidden meshes 59, shadow 208.75 / 208.75
+ok   C2 cessna172r_2026-11-08 every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.379 px, lamps hidden 0
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 1212 / 1212 draws; hidden on it 0 (were 42); 5 frames main 1216.2 / 1216.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cessna172r_2026-11-08 the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.7918710359426987e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac | OFF point 2345 the same block
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+=== FADES ===
+GATE FADES
+  ok   1 2-blade: analysed
+  ok   1 2-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 2-blade: the blade count off the silhouette  (2)
+  ok   1 2-blade: the swept coverage at 30 % = N chord / circumference  (0.1367 vs 0.1338)
+  ok   1 2-blade: the swept coverage at 70 % = N chord / circumference  (0.0547 vs 0.0573)
+  ok   1 2-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 2-blade: the blade's colour inboard  (149,118,80)
+  ok   1 2-blade: the ghost varies round the circle at 30 %  (46..183)
+  ok   1 2-blade: the ghost varies round the circle at 50 %  (28..127)
+  ok   1 2-blade: the ghost varies round the circle at 70 %  (19..87)
+  ok   1 2-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.081)
+  ok   1 3-blade: analysed
+  ok   1 3-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 3-blade: the blade count off the silhouette  (3)
+  ok   1 3-blade: the swept coverage at 30 % = N chord / circumference  (0.2070 vs 0.2006)
+  ok   1 3-blade: the swept coverage at 70 % = N chord / circumference  (0.0840 vs 0.0860)
+  ok   1 3-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 3-blade: the blade's colour inboard  (149,118,80)
+  ok   1 3-blade: the ghost varies round the circle at 30 %  (69..208)
+  ok   1 3-blade: the ghost varies round the circle at 50 %  (43..144)
+  ok   1 3-blade: the ghost varies round the circle at 70 %  (29..99)
+  ok   1 3-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.083)
+  ok   2 the blades are the meshes that reach out; the spinner is not one  (2)
+  ok   2 the disc is a child of the spinning part (it rides its pose)
+  ok   2 stopped: no disc, the blades  (false 0 true true)
+  ok   2 under rpmLo (a slow windmill): the blades alone  (false 0 true true)
+  ok   2 half-way: the disc half-grown, the blades still drawn  (true 0.5 true true)
+  ok   2 at 2 400 rpm: the disc whole, the blades hidden, the spinner turning  (true 1 false true)
+  ok   2 the texture counter-turns the part's own angle (the ghosts do not strobe with it)  (0.250000)
+  ok   2 ...and drifts `drift` turns a second the engine's way  (0.1100)
+  ok   2 wound down: the blades come back  (false 0 true true)
+  ok   2 app.js makes a disc for every prop part (the cage build)  (303155 / 301763)
+  ok   2 ...and updates it in the spin loop at the shaft's rpm
+  ok   2 ...and links its program at the build, not on the first frame that shows it
+  ok   2 ...and sorts in the craft's see-through band (renderOrder AERO_CLEAR = 2e6), after every pavement (renderOrder <= 3)
+  ok   2 build.js ships prop_disc.js
+  ok   3 FADE_VS found in trees.js
+  ok   3 no instance switches on its threshold any more
+  ok   3 the band, then the birth, then the shrink of `transformed`  (1295 1424 1512)
+  ok   3 the shrink BEFORE <project_vertex>, the throw-away after it
+  ok   3 aBorn is declared for instanced programs only (a batch has none)
+  ok   3 the band: whole at _fk 1, gone at 0, monotone between
+  ok   4 planted in the open: every block instance carries aBorn = its birth  (16 meshes, 7872 instances)
+  ok   4 the batched rocks are the same instances with and without the grow  (7872 / 7872)
+  ok   4 a near cell's batched rocks start small (grown on the CPU)  (2460 of 7872)
+  ok   4 ...and end exactly where the ring with no grow puts them  (max |d| 0)
+  ok   4 between aglOff and aglPre the ring plants while hidden  (agl 205, live 192)
+  ok   4 ...born hidden: nothing grows when the fade lets it show  (16)
+  ok   4 over aglPre the ring is dropped, as before  (0)
+  ok   4 the lead: what the eye flies toward is planted first  (lead 132 m: mean dx 85 m (no lead 8 m))
+  ok   5 the RISE block found in render_premises.js (RISE .. STREAM)
+  ok   5 a streamed item is hooked, every mesh of it
+  ok   5 the draw is scaled in y about the foot, x and z untouched  (y 11.7344 k 0.5781)
+  ok   5 ...and the matrix is back, bit for bit, after the draw (nothing else sees the rise)
+  ok   5 the rise over: the hooks are gone
+  ok   5 the bench (o.game false) hooks nothing
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== MATLIB ===
+GATE MATLIB
+  ok   1 every prop / pier / totem / animal part drawn both ways  (1129 of 1129 parts, 455 props, 16 animal meshes)
+  ok   1 every part drawn with the same uniforms, textures and program key  (1129 parts, 42+ uniforms a draw)
+  ok   1 a merged geometry is its parts, vertex for vertex  (38 merged draws)
+  ok   1 fewer materials and draws  (materials 1127 -> 300, draws 1218 -> 1142; records asked 1127, made 301)
+  ok   SELF-TEST a record's colour nudged 1/256 turns check 1 red  (car_covered#0 - diffuse: 1,1,1 vs 1.00390625,1,1)
+  ok   2 every tree part (subject x series x rung) drawn both ways  (317 of 317)
+  ok   2 every tree part drawn with the same uniforms (tint, cutoff, leaf), map and program key  (317 parts)
+  ok   2 fewer tree materials  (317 -> 92)
+  ok   3 the strip stones lift out of render_world.js
+  ok   3 every stone of the instanced path is in a batch: its geometry, matrix, material values and caster flag  (1820 stones)
+  ok   3 the stones' draws hold the same uniforms (bar the batching's own)  (24 distinct states instanced, 24 batched)
+  ok   3 fewer materials, meshes and draws  (materials 19 -> 1, meshes 186 -> 17, draws 344 -> 26)
+  ok   3 the stones wear one material, a cell at most two batches (the casters apart)  (1 material(s), the most in a cell 2 (a batch a picture: 10))
+  ok   3 ?rockmaps=1 stands the same stones a batch a picture  (7 materials)
+  ok   3 ?rockmaps=4 stands them in two groups of pictures  (2 materials)
+  ok   SELF-TEST 3 one part pointed at its neighbour's picture turns the stones' check red
+  ok   3 the shader reads one picture behind a branch, its gradients taken before  (7 reads)
+  ok   3 the cliffs ask the stones' record (one material per map)
+  ok   4 two edge-faded patches of different softness: ONE program  (1 link(s))
+  ok   4 ...each drawn with its own uFadeK  (0.34 / 0.6)
+  ok   4 the garage's macro keys its injection, not its metres and amount  ('site-macro')
+  ok   5 the library: same
+  ok   5 the library: scoped
+  ok   5 the library: byValue
+  ok   5 the library: byTex
+  ok   5 the library: variant
+  ok   5 the library: release
+  ok   5 the library: row
+  ok   5 the library: table
+  ok   6 every part drawn with its record and with the array shapes  (1129 parts, 965 by an array shape)
+  ok   6 every part's draw reads the same matrices, lights and environment both ways  (1129 parts)
+  ok   6 an array draw's geometry is its parts, vertex for vertex, each vertex carrying its part's row  (965 parts)
+  ok   6 every row is its record: colour, roughness, metalness, normal scale, ao; each map a layer of the draw's own page holding the map's twin, or its constant  (965 rows checked (42 flat maps, 960 none))
+  ok   6 every page's every layer and level went to the GPU as its transcode, byte for byte  (24 pages, 474 layers)
+  ok   6 fewer draws and materials, no more programs  (draws 1142 -> 745, materials 300 -> 92, programs linked 35 -> 8; 237 rows, 32 shapes, 24 pages)
+  6 (info) the records with the one map set (?matarr=0 alone): draws 1142, materials 300, programs linked 6 (the array shapes: 745, 92, 8) - a lead: the array shapes do not take the one map set yet
+  ok   6 the shape's edit finds every chunk it replaces in r186's standard shaders  ()
+  ok   SELF-TEST a row's roughness nudged 1/256 turns check 6 red
+  ok   SELF-TEST a row's colour layer moved to its neighbour turns check 6 red
+  materials by uuid -> the families' records: props 1127 -> 300, trees 317 -> 92, strip stones 19 -> 1
+  wall 39.1 s
+GATE MATLIB: PASS
+=== JOINPARITY ===
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+PASS Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227
+PASS Cessna floats    the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720, y -1.09042 / page -1.09042 (within 5 mm)
+PASS Cessna floats    node = page: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 1.88e-16
+PASS twin floatplane  the float station (the page's CG handshake, declared): x 1.21968 / page 1.21939, y -0.45508 / page -0.45884 (within 5 mm)
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+PASS Super Petrel     node = page: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 9.16e-16
+== 2. the file as written is NOT the game's aeroplane (the pre-G1985 loaders) ==
+FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+PASS Cub: the nose tank's nodes as written 0.924 m over the firewall's foot, in the game 0.924; 476.14 kg as written (box), 477.30 in the game (deck, the tank 45 L)
+== 3. the chain is a pure function of its inputs ==
+PASS metal Cessna: two fresh computations and the cache agree to the byte
+PASS Cub: two fresh computations and the cache agree to the byte
+== 4. the game's spec saved and opened again (question 4) ==
+PASS Cub              save -> open: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 0.00e+0, engines[0].x -0.8920 carried
+PASS Jodel            save -> open: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 0.00e+0, engines[0].x -0.9855 carried
+PASS metal Cessna     save -> open: n 117/117 nb 495/495 mass 1069.480/1069.480 kg, worst 0.00e+0, engines[0].x -0.6035 carried
+PASS Cessna floats    save -> open: n 134/134 nb 543/543 mass 951.334/951.334 kg, worst 0.00e+0, engines[0].x -1.1619 carried
+PASS twin floatplane  save -> open: n 123/123 nb 500/500 mass 474.573/474.573 kg, worst 0.00e+0
+PASS Super Petrel     save -> open: n 184/184 nb 845/845 mass 584.143/584.143 kg, worst 0.00e+0
+== 5. every loader of a validated build goes through tools/_load_build.js ==
+PASS the legacy list only shrinks: 19 of at most 19, every one still raw (owner Deform)
+PASS the incoming list only shrinks: 5 of at most 5
+  OPEN pod_still.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN pod_trials.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_check.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _pod_fly.js reads a validated build raw [owner GAME, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+  OPEN _radialdiv_check.js reads a validated build raw [owner RADIAL-DIVERGE, opened 2026-10-11: through tools/_load_build.js, then strike it off]
+FAIL no tool flies a validated build raw: _walkskip_check.js
+PASS pilot_trace.js loads saved builds through tools/_load_build.js
+PASS _treecrash_lib.js loads saved builds through tools/_load_build.js
+PASS _tour_lib.js loads saved builds through tools/_load_build.js
+== 6. a battery placed by hand rides the load chain (WS-252) ==
+PASS Super Petrel, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: the rows ride node's load chain (carried {"st":0.45,"y":0.5,"x":0.4})
+PASS Super Petrel, battery placed by hand: billed on the same ring on both paths, node 3 (aft fuselage) / page 3 (aft fuselage), moved from the unplaced build
+PASS Super Petrel, battery placed by hand: node = page: n 184/184 nb 845/845 mass 581.573/581.573 kg, worst 9.16e-16
+     (REPORT, not judged - the unplaced build's own gap is check 1's) metal Cessna, battery placed by hand {"st":0.45,"y":0.5,"x":0.4}: node vs page n 117/117 nb 495/495 mass 1072.980/1065.303 kg, worst 2.08e-1 - FIRST: node 0 (S0BL).m 4.989240149608551 vs 4.981733003089209, carried {"st":0.45,"y":0.5,"x":0.4}, billed on ring 3 (aft fuselage) / page 3 (aft fuselage)
+GATE JOINPARITY: 4 FAIL
+(exit code 1)
+=== COOL ===
+FACING (genCoolOpen on a hand-made resolved spec)
+  ok     a tractor: the face and the scoop in (0.06), the cone, the exit and the gills out (0.06 / 0.054)
+  ok     a pusher (its cowl turned round): the cone, the lowered bottom and the gills face the flight, the face and the scoop are its way out (0.054 / 0.06)
+  ok     a pusher with its scoop turned round: the scoop faces the flight (0.064)
+  ok     a push-pull: the nose as a tractor (0.06), the rear engine through its own turned scoop and the turned shell, at its unit's size (0.033)
+  ok     a tractor with its scoop turned round: it faces aft (0.05)
+  ok     no cowl: bare
+  ok     no measurement: legacy
+  ok     no outlet drawn: the outlet is sized for you
+  ok     a tractor's gills alone: still sized for you (they add, 0.004 m2 out), they never become the only way out
+CALIBRATION (the reference-fitted cowls, the hot-day climb)
+  ok     list:1 Cub: 2.08 x the air at 38 C (band 1.5-3), in 0.063 m2 (needs 0.023, 0.027 to the pass line), the row pass
+  ok     list:50 V2-172: 1.99 x the air at 38 C (band 1.5-3), in 0.093 m2 (needs 0.037, 0.044 to the pass line), the row pass
+  ok     list:2 Jodel: 2.85 x the air at 38 C (band 1.5-3.2), in 0.18 m2 (needs 0.021, 0.024 to the pass line), the row pass
+  ok     list:41 Super Petrel: its nacelle inlet faces the air and is counted (0.038 m2, 1.48 x)
+  ok     list:41 Super Petrel as the user drew it (its inlet 0.42 of the nacelle): the hot climb passes (1.51)
+THE SERIES (the inlet, the engine's passages, the outlet)
+  ok     a tiny inlet runs at its best velocity ratio (0.8 of 0.8)
+  ok     a huge inlet stops at the engine's passages (3 x, limit engine)
+  ok     more inlet, more air, never less (0.7 < 1.3 < 2.08 < 2.66 < 2.9)
+THE HEADS (measured against the drawn cowl; a bare engine's figure)
+  ok     the old Client Cub (fixture cool_heads_out_cub): its heads poke through the drawn skin (0.046 m2), counted, the row passes (2.79)
+  ok     list:1 Cub: its cowl covers its heads (0 of 0.157 m2 out)
+  ok     list:7 Rufus (no cowl): its own figure, 2.36 x on 0.097 m2 of cylinders in the wind
+  ok     list:10 Tiger Moth-alike: its cylinders inside its drawn cowl (0 out; the generator's loft said 0.099) - 0.17 x
+THE SUCTION (a pusher's prop on its outlet, in flight)
+  ok     list:41 Super Petrel: the air through its nacelle at 1.19 x the climb speed
+  ok     suck 0: the flight speed exactly, and the ground's own inflow law either way
+  ok     a tractor: untouched
+THE PUSHER (list:6 Twin busher floats 4b, from its old drawing by the remedy's own steps)
+         the old drawing    0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.01) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the old drawing: the margin does not fall (0)
+         the scoop turned   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the scoop turned: the margin does not fall (0)
+         + sized (buried)   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + sized (buried): the margin does not fall (0)
+         + out of the skin  0.08 x  → the inlet is big enough but the air cannot leave: give it about 0.086 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + out of the skin: the margin does not fall (0.08)
+         + a way out (the face) 1.19 x  
+  ok     + a way out (the face): the margin does not fall (1.19)
+  ok     the old drawing: it fails, and says why and what to draw
+  ok     the remedy followed: the hot climb passes (1.19)
+THE BURIED SCOOP
+  ok     a turned, sized scoop drawn inside the deep cowl measures nothing open (0) and the row says why
+  ok     list:6 as saved now is the last step: it passes (1.19)
+DRAG (the momentum figure)
+  ok     Cub: 0.011 m2 by momentum against 0.009 per kW
+  ok     V2-172: 0.018 m2 by momentum against 0.021 per kW
+  ok     Jodel: 0.01 m2 by momentum against 0.009 per kW
+  ok     a starved engine pays the drag of the air it needs (0.017 m2), not none
+  ok     a Merlin-class engine: per kW 0.323 m2 against 0.047 by momentum (the law it replaces, x6.95)
+CERTIFICATE (the ruled rows, the proposed door, the fingerprint)
+  ok     a proposed fail: a warning on both certificates (warn / warn)
+  ok     a ruled commercial fail still fails the commercial one
+  ok     the measured block does not move the major fingerprint (R3)
+  ok     the bench's old f2 body leaves it out too
+  ok     the tiers: climb safe, ground commercial
+  ok     both rows are ruled (the user, 12 Nov): no longer proposed
+  ok     the Twin busher's old drawing: the hot climb now withholds the airworthiness certificate (fail)
+THE BIRTH (_cage_design designCoolBirth: an archetype born with the openings its engine needs)
+  ok     cub: its front already holds it - left as its card draws it (the rule never shrinks, never adds)
+  ok     floatplane (wing nacelles): a chin scoop into the air on each nacelle (0.182 x 0.148)
+  ok     an inlet, not a disc: 0.432 m long for 0.148 high, its section held over 0.33 of it
+  ok     tigermoth (a narrow inline): a proper front opening, a tall slot (0.121 x 0.266), no scoop added
+  ok     skymaster (push-pull): the nose's front opened, the rear engine's own scoop turned into the air
+  ok     spitfire (liquid, wing radiators): the radiators take the air (0.524 x 0.3)
+  ok     caravan (turbine): the oil cooler's scoop stands out of the skin
+THE PUSH-PULL (every engine on the body judged; the rear one through its own turned scoop)
+  ok     two engines judged, the rear one a pusher (3 / 2.72)
+  ok     the rear cowl is the nose cowl turned round, its scoop turned on its own
+  ok     the rear engine's scoop faces the flight (the cowl's front openings aft, the scoop fwd)
+  ok     the row: the worst engine passes (2.46)
+THE WING RADIATORS (ENGINE-COOLING 5: the user 3 Dec, the Spitfire - "huge already and still short")
+  ok     genRadMouth is the drawn mouth: 0.058 m2 against the mesh's 0.057 (radW 0.42 x radH 0.24 m)
+  ok     a pair, in the wing's metres - no planeScale (0.116 m2; the old law counted 0.09)
+  ok     a light aeroplane's Vy is its autopilot's climb (the Cub: 22.81 against 22.5 m/s)
+  ok     the Spitfire WIP climbs for its cooling at 59.83 m/s, not the autopilot's 37.4
+  ok     the Merlin cools at its climb rating (0.8 of take-off: 431 kW) to its coolant's 125 C (dT 47.85)
+  ok     the Spitfire WIP on its drawn 0.42 x 0.24 m radiators: the hot climb passes (1.28)
+  ok     shrunk to 0.2 x 0.12 m it fails, and the remedy names the radiators in their rows: grow the wing radiators: each main mouth about 0.049 m2 (now 0.015) - the duct about 0.38 m wide x 0.23 m deep (radW x radH, now 0.2 x 0.12); or open their exit flaps
+THE SCOOP (turned round)
+  ok     the mouth moves to the firewall end (0.715 → 0.449)
+  ok     the skin faces out both ways (1 / 0.98)
+  ok     absent = 0: the scoop as it always was, bit for bit
+  ok     on top: above the spine (0.459 against the chin's -0.243, spine 0.148)
+  ok     on top: the skin faces out (0.98)
+  ok     on top: its mouth is measured open (0.017 m2; the chin 0.017)
+  ok     scoopTop absent = 0: the chin scoop, bit for bit
+THE NEEDLE (the oil temperature now, display only)
+  ok     list:1 Cub: cruise 55 C, a 38 C climb 90 C, under the red line 118
+  ok     list:6 Twin busher's old drawing, a 38 C climb: 168 C, at or over the red line
+  ok     list:6 as saved now, the same climb: 102 C, under it
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+GATE COOL: PASS
+[run_gates] 14/15 jobs done · running PAVEMENT 11 s
+=== PAVEMENT ===
+1. THE BUILDERS - a strip and a road, draped
+PASS strip: 3950 vertices, 0 with a NaN
+PASS strip: every vertex inside the box + shoulder (0 out)
+PASS strip: dEdge = the box SDF at every vertex (0 off by > 1e-4)
+PASS strip: the pavement's edge is a vertex row (304 vertices at |v| = wid/2, 0 with dEdge != 0)
+PASS strip: y = heightAt + lift at every vertex (0 off)
+PASS strip: field.at agrees with the attributes at every vertex (0 off)
+PASS strip: the tangent is the heading, the shoulder keep 1, the class row right (0 off)
+PASS strip: u monotone along (158 columns x 25 rows, 0 steps back)
+PASS strip: 22608 indices, all in range
+PASS strip: every triangle faces up (0 wound down)
+PASS road: 3190 vertices (290 x 11), 0 with a NaN
+PASS road: dEdge = w/2 - |v| at every vertex (0 off)
+PASS road: u = the polyRoad's arclength, 0..837.5, monotone (0 out, 0 back)
+PASS road: field.at on the centre row returns the row's own (u, 0) (0 off)
+PASS road: the tangent never folds (0 turns of more than 90 deg)
+PASS road: the shoulder keep rides in aPavT.y (0 off)
+PASS road: the two outer rows differ in length on the curve (836.0 vs 839.0 m)
+PASS road: 17340 indices, all in range
+PASS polygon: every triangle faces up (0 wound down)
+PASS polygon: dEdge's sign is inPoly's at every vertex (0 off)
+PASS polygon: a ray down onto the L's inner corner hits it
+PASS a long polygon across the axes: no hole within its shoulder (0 of 2662 points)
+PASS ...and nothing built past it: 0 triangles out of reach, 35735 m2 drawn (its reach 39184; its box 219000), no vertex unused
+PASS a far strip: its coarse form out of the refined one (350776 -> 2664 triangles) is the builder's, byte for byte (every attribute), 0 ground reads
+PASS ...and a strip that does not hold its stations gives null (the caller builds it)
+3. THE RECORDER - sitePaintStrip on the analytic HOME
+PASS every opaque fill recorded: 73 of 73 (7 translucent mowing stripes skipped)
+PASS the chevrons: 4 segments from 2 strokes
+PASS every rect inside the strip's box (13 rects/rules from 73 fills)
+PASS the centre dashes are ONE rule: period 29 m, 11 m dashes, 0.6 m wide
+PASS the threshold bars: a v-rule of period 4 m at each end (2)
+PASS the hold-short lines are yellow (kind 1): 4 rects/rules
+PASS every kind is 0 (white), 1 (yellow) or 2 (mown)
+PASS road marks: asphalt 6 m = 2 edge lines + a centre rule (3), 4 m = edge lines only (2), gravel none (0)
+4. THE HOOK RULES - one program for every pavement
+PASS ATMO.inject is the hook's first statement
+PASS no textureGrad / textureLod on the arrays (fxc)
+PASS the hex fetches keep their corner across an edge: 0 of 167 straddling pairs change a weighted corner (master's order: 167 of 167)
+PASS every loop's bound is a uniform or a small constant without a texture read (19 loops)
+PASS 2 samplers declared (the budget is 8 beside three's own)
+PASS every anchor the hook replaces is in r186's standard shaders
+PASS every GLSL uniform is in the material's table (53)
+PASS the program key is the hook's, the same for a concrete strip and a gravel road
+PASS the per-material rows: the marks, the lanes (concrete), the ruts (gravel)
+PASS the material is transparent (the fade) and does not write depth
+5. THE RECIPE - the classes name baked sets
+PASS every class slot names a set the prep baked (8 classes x 7 slots)
+PASS every set has a size in metres and is CC0 (35 sets)
+PASS the library's 167 files for the pavement's 35 sets (4 maps + the cooked layers each; 8 flat maps are constants) are on disk
+PASS a paved class turns its hex tiles by 10 deg at most, a loose one freely
+PASS export -> set -> export is bit-identical
+PASS every knob's default is a finite number (141 knobs)
+6. COVERAT - what the cover ring may plant
+PASS PAVE_BAND (the core) equals CLASS_DEF.band (the viewer) for every class
+PASS PAVE_FADE 6 = the recipe's fadeW 6
+PASS PAVE_SIDE 1.8 = the recipe's drawn side: sideW 1.2 + edgeChip 0.6 (sideFade 1)
+PASS PAV_KEYS (the core's validator) = ENTRY_KNOBS + marks (the viewer's): bareSide crackK laneW marks mossK paintAge patchK rubberK rutBand wet
+PASS pav.marks may say auto | none | edges | centre
+PASS four stands paint eight rects (a lead-in line and a nose stop each): 8
+PASS every mark sits at a POSITIVE u about the polygon's centre (min 46.000) - polyGeometry writes aPav.x = u + halfW, so a mark written about zero lands off the mesh
+PASS the row is pitched 10 m and centred on the polygon: v -15 -5.0 5.00 15.000
+PASS a stand is painted YELLOW (kind 1)
+PASS STAND_KEYS (the core's validator) = the knobs standMarks reads (the viewer's): bar lead n pitch u0 vOff
+PASS 13/31's centre: kill 1 on concrete
+PASS the band (1 m inside its edge): kill 1
+PASS the fade (3 m past the band): kill 0.500, boost 0.247
+PASS 20 m past the band: nothing (null)
+PASS the far field answers null
+PASS a residential plot's middle (townLawn 1, the default): {"kill":0,"boost":0,"kind":"lawn","cls":null,"grass":{"kind":"lawn","h":0.12,"density":1}}
+PASS townLawn 0 (the cost measure): no lawn: {"kill":0,"boost":0,"kind":"none","cls":null,"grass":{"kind":"none","town":true}}
+PASS the zone rule: industrial none, an override wins
+PASS the analytic road: {"kill":1,"boost":0,"kind":null,"cls":"gravel","grass":null}
+PASS the analytic HOME (a grass strip thins, never bare): {"kill":0.6,"boost":0,"kind":null,"cls":"grass","grass":null}
+PASS 100 000 coverAt calls in 48 ms
+PASS coverAt(x, z, `pave`) gives the same kill and never a plot
+PASS and is no dearer a call (best of 5 interleaved: 30 ms against 33, within 10 %) - the tree fill runs it on every lattice point
+PASS the 'sides' law: 13/31's centre kill 1, the band (1 m inside its edge) kill 0 cut 1, its pave half kill 1
+PASS the forest fill / stand cards / colour bake keeps the pavement law (src/viewer/render_world.js)
+PASS the open-ground fill keeps the pavement law (src/viewer/render_world.js)
+PASS `paved` itself keeps the pavement law (src/viewer/render_world.js)
+PASS the rocks and the debris (and the far rock map through it) keeps the pavement law (src/viewer/cover_ring.js)
+PASS r_taxi_ne refuses a tree out to 20.0 m from its centreline (its edge is at 12.0)
+7. THE GUARDRAIL - the rule, the runs, the beam
+PASS a flat straight road rails nothing
+PASS the shelf bend: 1 run, side 1 (the outside)
+PASS a 6.3 m fall takes one beam (the second wants 8 m)
+PASS a 18.5 m cliff gets the picture's second beam
+PASS no NaN in the beam
+PASS every vertex outside the pavement (r 123.39..123.99; the road's edge is 123.0, the post line 123.55)
+PASS the beam between -0.25 and 0.76 m over the ground
+PASS 28.5 triangles a metre (the beam and a post every 4 m)
+PASS an 18 m rule drops a single 8 m dip
+PASS keep() false forbids every run (a plot, a junction)
+PASS a road under 3.2 m wide carries no rail (a track)
+PASS the bare bed reads a 40 m fall and takes two beams
+PASS filled, the same bank falls 6.00 m to the WATER and takes one
+PASS and on the same side either way
+PASS GRAPHICS > guardrails off hides every rail, and one built while off
+PASS and on shows them again
+PASS a road's `rail: 'off'` builds nothing
+PASS `rail: 'on'` rails both sides whole
+8. THE POWER LINE - the poles, the side, the cable
+PASS a road under 70 m carries no line
+PASS nor one under 3.2 m wide (a track)
+PASS 18 poles, every 30.1-37.4 m (34 +- 4)
+PASS all on ONE side, 3.05 m off the centreline (the edge plus 0.55)
+PASS a street lamp on every 2 (9 of 18)
+PASS a keep that refuses the inland verge moves the line to the other (side -1 -> 1, 18 poles)
+PASS keep() false leaves the road bare
+PASS 4 wires a pole (3 conductors and the service cable)
+PASS every hook over 6 m and under the pole's top (8.28 m)
+PASS the conductors spread 0.84 m across the crossarm
+PASS 18 poles, 17 spans
+PASS the cable in 2 meshes (a chunk every 10 spans, so the frustum can drop one)
+PASS no NaN in the cable
+PASS the cable between 15.36 and 17.76 m (the pole's top is 18.28)
+PASS a chunk's bounding sphere is 164 m (the road is 600)
+PASS a 34 m span is drawn to hang 0.62 m
+PASS a road's `poles: 'off'` builds nothing
+PASS GRAPHICS > power lines hides every line, and shows them again
+PASS a 25 km road: 737 poles, the last 18 m from its end (the budget 40 a km, no total)
+PASS its 369 lamps come in the cable's 74 chunks (at most 6 a chunk)
+PASS its cable: 736 spans in 74 chunks, 279 k triangles in all
+PASS the eye at its middle draws 8 of 74 chunks (those within 1200 m)
+PASS ...and of its lamps 40 in 8 meshes (the rest culled with their chunks; one merged mesh drew all 369)
+PASS the eye at its start: the first chunk drawn (cable and lamps), the last not
+PASS the game bags a line's lamps by its chunks, marks them for the cull, and a culled chunk's lamps lend no light
+PASS a reach past the road draws it all
+9. THE LANES - how many by width, and what is painted between them
+PASS under 5.2 m a road is ONE lane (a single shared track)
+PASS a 6-7.5 m road is two lanes
+PASS 11 m -> 3, 14 m -> 4, 30 m -> 6 (the cap)
+PASS a soft road has lanes but no paint
+PASS two solid white edge lines, 35 cm in from the pavement edge
+PASS a single-lane road carries its edges and no centre line
+PASS two lanes: one DASHED YELLOW down the middle, 3 m on and 9 m off
+PASS four lanes: a DOUBLE SOLID yellow between the directions
+PASS and a white dashed divider between the lanes going the same way
+PASS lanesOf is the one lane rule (roadMarks and the uniform both call it)
+PASS the paint wears where the traffic runs (the marks' keep takes the polish)
+PASS a 2.2 m track's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 0.77 m <= 0.77
+PASS a 6 m road's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 2.10 m <= 2.10
+PASS a 24 m taxiway's right-angle corner is rounded: 90 deg -> 7.5 deg over 15 points
+PASS   and it stays within a third of the width of the authored corner: 8.40 m <= 8.40
+PASS a straight road is left alone: 3 points, 100.0 m
+PASS the two ends are never moved
+PASS a corner between SHORT legs is still rounded and stays between them: 7.5 deg
+PASS a repeated point does not produce NaN
+PASS no road on the island doubles back on itself (130 roads, and every corner of them rounded)
+12. THE TABLE - one material, a row a part; THE MERGE - per cell, in draw order
+PASS the table shader is the shipped text with every replacement anchored (none lost)
+PASS no per-mesh uniform array and no aPavK / vPavK left in the table text
+PASS the row id is a FLAT varying on both sides, rounded (never an interpolated input, G1046)
+PASS the row is loaded at the top of the chain; cls/seed/halfW/halfL from it, the seed still snapped
+PASS the table text: no textureGrad / textureLod (fxc)
+PASS every table loop bounded by a row count or a small constant (19 loops)
+PASS PAVTEST t1's anchor is in the table text too ("// ---- 7 the markings")
+PASS PAVTEST t1's anchor is in the table text too ("// ---- 8 the rubber")
+PASS PAVTEST t2's anchor is in the table text too ("diffuseColor.rgb = col; diffuseColor.a =")
+PASS PAVTEST t5's anchor is in the table text too ("gPavN = normalize(T * nTn.x + Bv * nTn.y")
+PASS PAVTEST t8's anchor is in the table text too ("float u = vPav.x, v = vPav.y, dE = vPav.")
+PASS a concrete strip, marks + segs + two keep boxes: the row is the old material's uniforms, texel for texel (159 texels)
+PASS a concrete strip, marks + segs + two keep boxes: aPavId = row 0 on all 3950 vertices; aPavK and uv dropped (the old path keeps them)
+PASS a gravel road, faded ends: the row is the old material's uniforms, texel for texel (159 texels)
+PASS a gravel road, faded ends: aPavId = row 1 on all 2665 vertices; aPavK and uv dropped (the old path keeps them)
+PASS an apron with stands, its own recipe: the row is the old material's uniforms, texel for texel (159 texels)
+PASS an apron with stands, its own recipe: aPavId = row 2 on all 1504 vertices; aPavK and uv dropped (the old path keeps them)
+PASS ONE material for all three (transparent, no depth write), its program key the table hook's
+PASS the table text declares 6 uniforms, all on the one material (uPavA uPavN uPavOn uPavDbg uPavWet uPavT)
+PASS setKeep re-packs the row (1 keep box)
+PASS whole parts, grouped by reach: the merge keeps every triangle once, with its row: 15408 of 15408 in 2 meshes (0 twice, 0 strange)
+PASS whole parts, grouped by reach: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)
+PASS whole parts, grouped by reach: every pair of overlapping triangles of the two crossing strips is in ONE mesh (6836 pairs, 0 split)
+PASS whole parts, grouped by reach: culled on their own - 2 meshes, the far strip in none of the others', the largest sphere 465 m
+PASS whole parts, grouped by reach: each part's row is owned by exactly one merged geometry (the sources hold none)
+PASS whole parts, grouped by reach: disposing the merged geometries gives the three rows back
+PASS split per 256 m cell: the merge keeps every triangle once, with its row: 15408 of 15408 in 8 meshes (0 twice, 0 strange)
+PASS split per 256 m cell: inside every merged mesh the parts' triangles run in DRAW ORDER (the crossing strip first, then the longer)
+PASS split per 256 m cell: every pair of overlapping triangles of the two crossing strips is in ONE mesh (6836 pairs, 0 split)
+PASS split per 256 m cell: culled on their own - 8 meshes, the far strip in none of the others', the largest sphere 315 m
+PASS split per 256 m cell: each part's row is owned by exactly one merged geometry (the sources hold none)
+PASS split per 256 m cell: disposing the merged geometries gives the three rows back
+PASS every row and every own material given back (0 rows, 0 materials left)
+13. THE RUNWAY LOOK (G1390-G1394) - the declared width drawn whatever the surface; the look per surface type
+PASS every strip kind and road class draws its declared width: drawn - declared 0.02 .. 1.91 m over 16 kinds, the opaque core >= declared - 2 x opaqueDepth, the side within its reach (paved 1.8 m, soft / grass the old torn edge's 3.05 x its spread)
+PASS the grass strip draws what the dirt strip draws (19.91 vs 19.91 m of 18; its opaque core 17.00 m - it was 45 % over its whole width)
+PASS the CPU twin's laws are the shader's (5 of 5 lines found in GLSL.map)
+PASS the runway look: 59 knobs (pv, sf, gr, sn x 10), each a KNOBS row, its default in range
+PASS mud: a dirt strip's marks / relief / passes dry [12,3,0,0], a rung at mud 0 the same, at mud 1 [16,7,1,1], the rung off [12,3,0,0]; a fixed mud class's marks 1
+PASS the surface saturation: 1 by default for every type (1), 0 read (0)
+PASS the graded mean: x1 the same bits, x0 grey (0.3323 0.3323 0.3323)
+PASS the defaults: the multipliers 1, the paved side the edge zone's (1.2 m from 0.35), the soft and grass sides the old torn edge over edgeSoft 2.6 m (PAVE_SIDE_SOFT 7.9 = its reach, 3.05 x)
+PASS a tint keeps its mean (hue .33 x .5 -> 0.76, 1.50, 0.74, mean 1.000): brightness alone moves the light
+PASS a grass strip's part carries its look: surface x 1.461/1.648/0.791, side 3 m from 0.2, wear 0.5 on the wheel band and the ruts
+PASS the live overlay reaches a made part (surface r 1.461 -> 0.674), takes only look keys, and clearing it gives the premises' back
+PASS opaqueDepth: a soft edge and a grass strip's own lawn as deep as a paved chip (0.8 m), a grass road still never sunk
+PASS a grass strip is a trail through its own drawn tundra (grMatch 1): not sunk, its tufts the ground's colour, the tundra drawn round the worn lanes and faded into the ground over a ragged ~2 m, the tracks in it - two look keys, the law in GLSL.map
+PASS snow is its own surface type (sn): under the island's runway look (sfBright 0.76, sfTint 0.2) a snow strip's surface is snow's - linear 0.718 0.719 0.721 (luma 0.719 > 0.55, saturation 0.005 < 0.12), not the dirt look's olive
+PASS a snow strip reads the ground's snow: matched (snMatch 1), the ground under it not sunk (a strip, a platform), its row the wash 0.45 / edge 3.0 m / drifts 1.00 over 2.5 m, the cover off the world's snowline (in its row, re-applied when it moves); the law in GLSL.map
+PASS its edge blends: the wash at most 0.45 (<= snPackA 0.45 <= 0.6: the ground's snow shows through), at the declared edge 0.17 of it (no step), 10-90 % over 2.32 m (>= 1.5), its half line wandering 0.72 m along the strip (>= 0.4: no straight edge)
+PASS the soft classes' own lift: under the island's record (sfBright 0.76, sfGravelK 0.4474) gravel draws its old 0.34 look (0.349 0.394 0.277), dirt / sand / mud the 0.76 lift (dirt 0.779 0.881 0.620), grass its own (unmoved); without the factors (each 1) the soft type's brightness alone
+PASS no other surface changed: 21 class x kind rows equal to master's
+PASS the twin is the shader's: pvTile's lattice, weights, hash, turn and offset are in the GLSL as the twin reads them
+PASS the concrete's base is hex-tiled (hexOn 1, 2.0 cells a 2.00 m tile, turned up to 8.0 deg a cell)
+PASS the negative control: a plain tiling repeats at its tile (100.0 % of the samples the same 2.00 m on, 100.0 % at 6.00 m)
+PASS no repeat under 300 m: over 1200 lattice shifts (u, v, diagonal, every 1.00 m) at most 0.00 % of 600 samples land on the same fetches
+14. THE RUT BAND AND THE BARE SIDES (WS-113) - a soft strip's two rows; absent, every strip as it was
+PASS no shipped strip moves: no fixture carries rutBand / bareSide; all 32 Jolene runways (28 soft / grass) resolve to rutBand 0, bareSide -1 and draw with both row slots 0
+PASS the band law: absent = today's (squeeze 1, dilation 0, half 1.948 m on a 20 m strip); the drawn rutLaw = the felt laneLaw over 6 cases; the shader's law in pavement.js (6 of 6 lines); both keys a strip's pav
+PASS the rows: a gravel strip with rutBand 8, bareSide 1.5 carries 8 / 2.5 (uTile2.w / uLayer2.w, the bare side + 1); the same pav on concrete and on a gravel road: 0 / 0, 0 / 0
+PASS the bare sides draw: a 20 m gravel strip 21.83 m drawn as today (a rut band alone moves no edge: 21.83); band 8 + bare 1.5 each side: 12.91 m (11 + today's tear 1.83); bare 0 over today's band: 5.85 m
+PASS the felt ruts follow the band: a 20 m bumpy strip (rut 10 cm) with rutBand 10 sits 6.6 cm lower 3.2-3.8 m out (the lanes spread there), 0.00 um apart 9 m out; no rutBand: the same field to the bit
+PASS the runway panel carries the two rows ("ruts drawn over (m)", "bare sides (m)") on a soft / grass strip
+GATE PAVEMENT: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+UISMOKE   FAIL    11.2 s
+BOOT      PASS     0.0 s
+WORLDRENDER PASS    10.1 s
+DMGINST   PASS   262.2 s
+GFX       PASS     0.7 s
+PROGRAMS  PASS     4.5 s
+COVER     PASS    50.6 s
+LAWN      PASS    39.7 s
+GAUGECULL PASS   560.9 s
+FADES     PASS     0.5 s
+MATLIB    PASS    39.2 s
+JOINPARITY FAIL   114.6 s
+COOL      PASS   132.1 s
+PAVEMENT  PASS    17.4 s
+PANEL     PASS     0.9 s
+total           1244.6 s
+wall             906.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
