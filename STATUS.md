@@ -1,11 +1,9 @@
-# WORKER-1 status, 2026-12-16T12:57:06Z
+# WORKER-1 status, 2026-12-16T13:03:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- defaults2-8 since 12:51:41Z
-- last progress: 
-- gate lines so far: 0
+- d192-1 since 13:03:13Z
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -15,6 +13,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-caravan-before  ref=6d1588e1047c1581b12e877b356d1357e6fc7feb build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-8  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilot-needk-9  ref=60434378996366b1573a3774f7f9c8220f14b0e3 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- defaults2-8  ref=2fb2afb33a77dddb1461f783a96162498aaac8c3 build
 - cabinfar-15  ref=7d3b6f16d7c72f2a142903bc1210f9fc8a2855bc
 - garage-lightgate-1  ref=ff199725793649304fbbee5af396e7ed2250ef80 build
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
