@@ -1,4 +1,22 @@
-# verbatim: GATE lines and FAIL lines, in run order
-=== CMD 2026-12-16T01:22:00Z: W=$PWD; O=$W/ci/pilot-t42f-b2; mkdir -p $O; echo "TAXICLEAR direct $(git rev-parse --short=9 HEAD), built: lane A shard 0, lane B shards 1, 2, 3; 8192 MB; no timer; $(date -u +%T)"; /tmp/claude-0/s/347597138356/scratchpad/q/tc4_lane.sh pilot-t42f-b2 $W 0 > $O/lane_A.txt 2>&1 & A=$!; /tmp/claude-0/s/347597138356/scratchpad/q/tc4_lane.sh pilot-t42f-b2 $W 1 2 3 > $O/lane_B.txt 2>&1 & B=$!; wait $A; wait $B; cat $O/lane_A.txt $O/lane_B.txt; grep -qE 'exit [1-9]' $O/lane_A.txt $O/lane_B.txt && exit 1; exit 0
+pilot-t42f-b2 (Pilot; claude/taxi4-2c): cf58b78d9, built first (node flyDiy/tools/build.js; not committed); TAXICLEAR's 4 shards DIRECTLY: node --max-old-space-size=8192 flyDiy/tools/_taxiclear_check.js --shard=i/4, two at a time (lane A = shard 0, lane B = shards 1, 2, 3), no timer. A shard with no GATE line = NO VERDICT. Logs: tc_shard<i>.log.
 
-# parsed table (ID STATUS | first failing line)
+# build
+=== build exit=0
+
+# per shard
+SHARD 0/4: exit 1, 1311 s, mem 8192 | GATE TAXICLEAR: FAIL (2)
+SHARD 1/4: exit 1, 190 s, mem 8192 | GATE TAXICLEAR: FAIL (2)
+SHARD 2/4: exit 0, 456 s, mem 8192 | GATE TAXICLEAR: PASS
+SHARD 3/4: exit 0, 59 s, mem 8192 | GATE TAXICLEAR: PASS
+
+# every FAIL row, by shard
+## shard 0/4
+  FAIL 1 chinook footprint holds its nodes  (half 5.30/4.9, nose 0.30/0.4, tail 5.46/5.2)
+  FAIL 11b calibration: the altiport pose, the pilot blind: the route the game flew - drawn 3 m clear, driven into the tram station  (@>l1a>l1b>l1c>d1>hold1 | drawn 5.14 m (prop ob:tw_o19), driven 1.94 m (item tw_s_summit/pilothut))
+## shard 1/4
+  FAIL 11c the user's Cub from the altiport apron after the slope roll-on: airborne  (t 150 s, TAXI>STOP>HOLD>LINEUP)
+  FAIL 11c calibration: the Cub from the altiport apron, the pilot blind: into the tram station  (0 node contacts (null), the wing -0.01 m (item tw_s_summit/station at (334.7, -7868.6) in TAXI, t 5 s), crashed false)
+## shard 2/4
+## shard 3/4
+
+FINISHED
