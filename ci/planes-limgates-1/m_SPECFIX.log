@@ -1,0 +1,22 @@
+##### (4) m, SPECFIX alone (9fe29d77f): cd flyDiy && node tools/run_gates.js --jobs=2 --verbose --only=SPECFIX (04:01:57)
+tools/flight_core.js (5197.1 KB), index.html (20903.2 KB), dev.html (151.2 KB), career_core.5ff457aa.js (685.2 KB), route_draw.551be74d.js (32.4 KB) — syntax OK, build d267b2482c6b (491 named inputs), 3104 ms
+[run_gates] 0/1 jobs done · running SPECFIX 30 s
+[run_gates] 0/1 jobs done · running SPECFIX 60 s
+=== SPECFIX ===
+-- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+-- the five validated builds --
+-- the corpus (offsets, the envelope, the nulls) --
+-- every offset lands exactly once --
+-- B8 / B9 / B13 --
+-- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+  (joins: 69.8 s)
+
+GATE SPECFIX: PASS
+
+──────── summary ────────
+SPECFIX   PASS    80.7 s
+total             80.7 s
+wall              80.7 s  (jobs 2)
+
+BATTERY: PASS
+##### (4) m, SPECFIX alone exit 0 (04:03:21)
