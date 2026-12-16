@@ -1,11 +1,11 @@
-planes-genfuel-land: m SKIS in (1 PASS)
+planes-genfuel-land: m SNOWFLY in (1 PASS)
 planes-genfuel-land (* Planes): ref f298d4465ebf4cf1eda777f8f14f4c610c878e94 (claude/planes-genfuel-land, BUILT), master 61fe2c4d315781259adf6f724c1fc7f65725619c (hotfix 196, BUILT)
 each gate alone: cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=<GATE> (no rebuild: both refs carry their built files); one log per gate: <side>_<GATE>.log
 verdicts from GATE lines only (a sharded gate by all its shards); no GATE line = NO VERDICT
 
 gate          ref f298d4465                master 61fe2c4d3
 SKIS          1 PASS                       1 PASS
-SNOWFLY       1 PASS                       -
+SNOWFLY       1 PASS                       1 PASS
 SKISARDENT    1 FAIL (4)                   -
 GENFUEL       -                            (not asked)
 BUILT         -                            (not asked)
@@ -33,6 +33,10 @@ UISMOKE       -                            (not asked)
         ok   the PC-6: a wheel-ski as drawn, its tail ski through its wheel ({"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","ped":null,"prot":0.03,"drop":0.06,"time":15,"third":{"L":0.95,"W":0.28,"tip":0.043,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
 
 == r_SNOWFLY.log: ===== 2026-12-16T16:11:30Z in /workspace/wt (f298d4465): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SNOWFLY -> ===== EXIT 0 2026-12-16T16:18:22Z
+  FAIL rows, word for word:
+  ok rows naming the PC-6, word for word:
+
+== m_SNOWFLY.log: ===== 2026-12-16T16:27:46Z in /workspace/wt-m133 (61fe2c4d3): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=SNOWFLY -> ===== EXIT 0 2026-12-16T16:34:48Z
   FAIL rows, word for word:
   ok rows naming the PC-6, word for word:
 
