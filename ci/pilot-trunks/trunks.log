@@ -1,0 +1,15 @@
+===== 2026-12-16T14:00:02Z START (flyDiy/) node --max-old-space-size=4096 tools/_p_trunks.js
+world.trees 24695 record trees 3623
+TREES w11 world: 1 within 40 m of the line; nearest to the edge: 30.5 m (along 50, across -34.0)
+TREES w11 record: 0 within 40 m of the line; nearest to the edge: 
+MAY STAND w11 7 m wide: side -1: 0 m past the edge (along 0), side 1: 0 m past the edge (along 0)
+TREES w17 world: 2 within 40 m of the line; nearest to the edge: 17.2 m (along 111, across 19.7) | 29.1 m (along 116, across -31.6)
+TREES w17 record: 0 within 40 m of the line; nearest to the edge: 
+MAY STAND w17 5 m wide: side -1: 0 m past the edge (along 0), side 1: 0 m past the edge (along 0)
+TREES mn_strip world: 0 within 40 m of the line; nearest to the edge: 
+TREES mn_strip record: 0 within 40 m of the line; nearest to the edge: 
+MAY STAND mn_strip 18 m wide: side -1: 0 m past the edge (along 0), side 1: 0 m past the edge (along 0)
+TREES w4 world: 2 within 40 m of the line; nearest to the edge: 26.8 m (along 124, across 30.8) | 31.2 m (along 223, across -35.2)
+TREES w4 record: 0 within 40 m of the line; nearest to the edge: 
+MAY STAND w4 8 m wide: side -1: 0 m past the edge (along 0), side 1: 0 m past the edge (along 0)
+===== 2026-12-16T14:00:10Z EXIT 0
