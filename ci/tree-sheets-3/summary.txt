@@ -1,4 +1,4 @@
-job tree-sheets-3 @ adc57d510fff59be5843d8f987cc475cf125c1f1 — PARTIAL: 3 batch(es) ended (auto-pushed as each ends)
+job tree-sheets-3 @ adc57d510fff59be5843d8f987cc475cf125c1f1 — PARTIAL: 4 batch(es) ended (auto-pushed as each ends)
 Verdicts read only from each gate's own 'GATE <ID>: PASS/FAIL' line. A timeout, kill, crash or missing GATE line = NO VERDICT.
 
 ######## NOTES (read first: they override a section below when a run was killed) ########
@@ -18,6 +18,10 @@ the gates' own lines:
    GATE TREESHEETS: PASS
 
 == s2_dump_m: cd flyDiy && node tools/_treesheets_check.js --dump /tmp/claude-0/s/667929134728/scratchpad/ts4dump/ts_m --cap 3600 > dump_m.log 2>&1; echo "dump_m exit $?"; tail -3 dump_m.log | start 2026-12-16T13:41:00Z | end 2026-12-16T14:05:28Z rc=0
+the gates' own lines:
+      NONE
+
+== s2_dump_n: cd flyDiy && node tools/_treesheets_check.js --dump /tmp/claude-0/s/667929134728/scratchpad/ts4dump/ts_n --cap 3600 > dump_n.log 2>&1; echo "dump_n exit $?"; tail -3 dump_n.log | start 2026-12-16T14:05:31Z | end 2026-12-16T14:23:46Z rc=0
 the gates' own lines:
       NONE
 
@@ -43,6 +47,11 @@ the gates' own lines:
      .    flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
    DUMP /tmp/claude-0/s/667929134728/scratchpad/ts4dump/ts_m: 54 sheets, 52599 trees 43f8fdca, 2 views x 2
 
+== s2_dump_n: its last lines:
+     .    fly check after press 2: sim t 0.13333333333333316 -> 0.18333333333333598, body fl2 mode-fly
+     .    flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
+   DUMP /tmp/claude-0/s/667929134728/scratchpad/ts4dump/ts_n: 36 sheets, 52599 trees 43f8fdca, 2 views x 2
+
 ==== s0_build_n ====
 (no gate sections: probe output, see the log)
 
@@ -50,5 +59,8 @@ the gates' own lines:
 (no gate sections: probe output, see the log)
 
 ==== s2_dump_m ====
+(no gate sections: probe output, see the log)
+
+==== s2_dump_n ====
 (no gate sections: probe output, see the log)
 

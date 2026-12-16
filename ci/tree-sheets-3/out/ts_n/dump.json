@@ -1,0 +1,594 @@
+{
+ "q": "gfx=potato",
+ "stat": {
+  "used": 32,
+  "rows": 36,
+  "held": 32,
+  "px": 512,
+  "stand": false,
+  "missing": []
+ },
+ "sheets": {
+  "cedar_tree.glb|Cedar_LOD0 rungs": {
+   "h": [
+    "aaf3a745",
+    "df621017"
+   ],
+   "cy": 7.808373928070068,
+   "diam": 18.482237858074132,
+   "tint": {
+    "hue": 0.015,
+    "sat": 1.2,
+    "light": 0.16750439999999997,
+    "flat": null
+   }
+  },
+  "cedar_tree.glb|Cedar_LOD0 snag": {
+   "h": [
+    "e430eddd",
+    "51391fef"
+   ],
+   "cy": 7.808373928070068,
+   "diam": 18.482237858074132,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.16750439999999997,
+    "flat": null
+   }
+  },
+  "fir_tree_georgeous.glb|Fir01_LOD0 rungs": {
+   "h": [
+    "4390c1ac",
+    "75f38d24"
+   ],
+   "cy": 7.457903683185577,
+   "diam": 15.943216308939737,
+   "tint": {
+    "hue": -0.015,
+    "sat": 1.2,
+    "light": 0.20691719999999994,
+    "flat": null
+   }
+  },
+  "fir_tree_georgeous.glb|Fir01_LOD0 snag": {
+   "h": [
+    "bc5141ef",
+    "fa51a8b0"
+   ],
+   "cy": 6.209988594055176,
+   "diam": 15.297537207922131,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.20691719999999994,
+    "flat": null
+   }
+  },
+  "larch_tree.glb|Larch_LOD0 rungs": {
+   "h": [
+    "a6c7573a",
+    "16ec3274"
+   ],
+   "cy": 8.696622848510742,
+   "diam": 19.861426200760107,
+   "tint": {
+    "hue": 0.015,
+    "sat": 0.576,
+    "light": 0.4138343999999999,
+    "flat": null
+   }
+  },
+  "larch_tree.glb|Larch_LOD0 snag": {
+   "h": [
+    "812be9c6",
+    "92774351"
+   ],
+   "cy": 8.696622848510742,
+   "diam": 19.861426200760107,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4138343999999999,
+    "flat": null
+   }
+  },
+  "realistic_fir_trees_pack_lods_gameready.glb|Christmas tree rungs": {
+   "h": [
+    "5ed4a9e8",
+    "3e6f96c7"
+   ],
+   "cy": 4.6646507773548365,
+   "diam": 10.818578328527062,
+   "tint": {
+    "hue": -0.035,
+    "sat": 0.564,
+    "light": 0.3153023999999999,
+    "flat": null
+   }
+  },
+  "realistic_fir_trees_pack_lods_gameready.glb|Christmas tree snag": {
+   "h": [
+    "c5bcb6ab",
+    "7f3a89c7"
+   ],
+   "cy": 4.381542682647705,
+   "diam": 9.835119698892854,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.3153023999999999,
+    "flat": null
+   }
+  },
+  "realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 rungs": {
+   "h": [
+    "6b6268a8",
+    "23daa852"
+   ],
+   "cy": 2.0791499614715576,
+   "diam": 5.422245934821247,
+   "tint": {
+    "hue": -0.035,
+    "sat": 0.564,
+    "light": 0.3153023999999999,
+    "flat": null
+   }
+  },
+  "realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 snag": {
+   "h": [
+    "9192e70f",
+    "a8129307"
+   ],
+   "cy": 1.857418412109837,
+   "diam": 4.164402151251951,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.3153023999999999,
+    "flat": null
+   }
+  },
+  "spruce_tree.glb|Spruce_LOD0 rungs": {
+   "h": [
+    "6f790d1f",
+    "f6dd3fef"
+   ],
+   "cy": 7.75108528137207,
+   "diam": 17.45070018419666,
+   "tint": {
+    "hue": 0.055,
+    "sat": 1.32,
+    "light": 0.20691719999999994,
+    "flat": null
+   }
+  },
+  "spruce_tree.glb|Spruce_LOD0 snag": {
+   "h": [
+    "10f7e9fd",
+    "a1dc4573"
+   ],
+   "cy": 7.75108528137207,
+   "diam": 17.45070018419666,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.20691719999999994,
+    "flat": null
+   }
+  },
+  "pine_georgeous.glb|Pine01_LOD0 rungs": {
+   "h": [
+    "70a83b7a",
+    "ac7a0029"
+   ],
+   "cy": 7.003565311431885,
+   "diam": 15.967836441177946,
+   "tint": {
+    "hue": 0.0049999999999999975,
+    "sat": 1.2,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "pine_georgeous.glb|Pine01_LOD0 snag": {
+   "h": [
+    "70e215b2",
+    "19d372ec"
+   ],
+   "cy": 7.003565311431885,
+   "diam": 15.967836441177946,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "pine_evolveduk.glb|Tree_0 rungs": {
+   "h": [
+    "50956d6b",
+    "a2e2468b"
+   ],
+   "cy": 2.4059319496154785,
+   "diam": 5.401401363753264,
+   "tint": {
+    "hue": -0.015,
+    "sat": 1.14,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "pine_evolveduk.glb|Tree_0 snag": {
+   "h": [
+    "b359ada4",
+    "550bd193"
+   ],
+   "cy": 2.4059319496154785,
+   "diam": 5.401401363753264,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "birch|Birch1_20 rungs": {
+   "h": [
+    "da3ff8ee",
+    "b4679cc4"
+   ],
+   "cy": 10.095228910446167,
+   "diam": 17.051578910145416,
+   "tint": {
+    "hue": 0.045,
+    "sat": 0.78,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "birch|Birch1_20 snag": {
+   "h": [
+    "21aa09de",
+    "5216a9ee"
+   ],
+   "cy": 7.5161919593811035,
+   "diam": 16.863661685091444,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "birch|Birch2_21 rungs": {
+   "h": [
+    "f9ba580c",
+    "de13b368"
+   ],
+   "cy": 13.757105827331543,
+   "diam": 19.812353739870847,
+   "tint": {
+    "hue": 0.045,
+    "sat": 0.78,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "birch|Birch2_21 snag": {
+   "h": [
+    "436e0438",
+    "f205e784"
+   ],
+   "cy": 9.992246627807617,
+   "diam": 22.41703124895328,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "birch|Birch3_26 rungs": {
+   "h": [
+    "def41327",
+    "b301cc7c"
+   ],
+   "cy": 12.657153010368347,
+   "diam": 23.267497405497114,
+   "tint": {
+    "hue": 0.045,
+    "sat": 0.78,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "birch|Birch3_26 snag": {
+   "h": [
+    "aca837b4",
+    "931522b9"
+   ],
+   "cy": 9.07257080078125,
+   "diam": 20.35942214715524,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "oak|Oak_25 rungs": {
+   "h": [
+    "80845afa",
+    "d4c2bd5c"
+   ],
+   "cy": 10.736573934555054,
+   "diam": 26.199116229254294,
+   "tint": {
+    "hue": 0.045,
+    "sat": 1.2,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "oak|Oak_25 snag": {
+   "h": [
+    "ff885b0d",
+    "7f1ac4a6"
+   ],
+   "cy": 7.346517562866211,
+   "diam": 16.69385022142721,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "ash|AshTree_1 rungs": {
+   "h": [
+    "231cc913",
+    "234a5155"
+   ],
+   "cy": 9.053077459335327,
+   "diam": 13.97924392561589,
+   "tint": {
+    "hue": 0.075,
+    "sat": 0.81,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "ash|AshTree_1 snag": {
+   "h": [
+    "4cf86001",
+    "bcce627a"
+   ],
+   "cy": 5.769620895385742,
+   "diam": 12.964890252471895,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "dead_conifer|Coniferous Dead Tree_13 rungs": {
+   "h": [
+    "d0c519f1",
+    "b610a78d"
+   ],
+   "cy": 8.092300415039062,
+   "diam": 18.336293409213802,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.7882559999999998,
+    "flat": null
+   }
+  },
+  "dead_conifer|Coniferous Dead Tree_13 snag": {
+   "h": [
+    "d0c519f1",
+    "b610a78d"
+   ],
+   "cy": 8.092300415039062,
+   "diam": 18.336293409213802,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.7882559999999998,
+    "flat": null
+   }
+  },
+  "dead_conifer|Coniferous Dead Tree 2_14 rungs": {
+   "h": [
+    "d8fb715c",
+    "6da4583e"
+   ],
+   "cy": 4.88670015335083,
+   "diam": 11.117504944037234,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.7882559999999998,
+    "flat": null
+   }
+  },
+  "dead_conifer|Coniferous Dead Tree 2_14 snag": {
+   "h": [
+    "d8fb715c",
+    "6da4583e"
+   ],
+   "cy": 4.88670015335083,
+   "diam": 11.117504944037234,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.7882559999999998,
+    "flat": null
+   }
+  },
+  "dead_deciduous|DeciduousDead1_29 rungs": {
+   "h": [
+    "6c4e7c43",
+    "b6c8cc2c"
+   ],
+   "cy": 9.603715181350708,
+   "diam": 13.172945734267525,
+   "tint": {
+    "hue": 0.045,
+    "sat": 1.2,
+    "light": 0.7882559999999998,
+    "flat": null
+   }
+  },
+  "dead_deciduous|DeciduousDead1_29 snag": {
+   "h": [
+    "6c4e7c43",
+    "b6c8cc2c"
+   ],
+   "cy": 9.603715181350708,
+   "diam": 13.172945734267525,
+   "tint": {
+    "hue": 0.045,
+    "sat": 1.2,
+    "light": 0.7882559999999998,
+    "flat": null
+   }
+  },
+  "dead_deciduous|DeciduousDead2_28 rungs": {
+   "h": [
+    "f6cbf409",
+    "ee78c6aa"
+   ],
+   "cy": 6.753600120544434,
+   "diam": 15.173532533053777,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.7882559999999998,
+    "flat": null
+   }
+  },
+  "dead_deciduous|DeciduousDead2_28 snag": {
+   "h": [
+    "f6cbf409",
+    "ee78c6aa"
+   ],
+   "cy": 6.753600120544434,
+   "diam": 15.173532533053777,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.7882559999999998,
+    "flat": null
+   }
+  },
+  "pine_lampi.glb|bark04_0 rungs": {
+   "h": [
+    "bd407768",
+    "3d2d8355"
+   ],
+   "cy": 5.188225269317627,
+   "diam": 11.913841174143672,
+   "tint": {
+    "hue": 0.08499999999999999,
+    "sat": 0.738,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  },
+  "pine_lampi.glb|bark04_0 snag": {
+   "h": [
+    "f009ea23",
+    "a4ec8e76"
+   ],
+   "cy": 5.188225269317627,
+   "diam": 11.913841174143672,
+   "tint": {
+    "hue": 0,
+    "sat": 1,
+    "light": 0.4926599999999999,
+    "flat": null
+   }
+  }
+ },
+ "at": [
+  -152.13708809603074,
+  31.725494715390113,
+  618.1545217178829
+ ],
+ "census": {
+  "trees": 52599,
+  "h": "43f8fdca"
+ },
+ "hold_a": {
+  "w": 960,
+  "h": 540,
+  "frame": 27366,
+  "mean": 116.05,
+  "sd": 42.04,
+  "bgShare": 0,
+  "blank": false,
+  "topMean": 140.63,
+  "botMean": 82.66,
+  "eye": [
+   -152.14,
+   35.73,
+   618.15
+  ],
+  "fov": 46
+ },
+ "hold_b": {
+  "w": 960,
+  "h": 540,
+  "frame": 27942,
+  "mean": 116.05,
+  "sd": 42.04,
+  "bgShare": 0,
+  "blank": false,
+  "topMean": 140.64,
+  "botMean": 82.66,
+  "eye": [
+   -152.14,
+   35.73,
+   618.15
+  ],
+  "fov": 46
+ },
+ "over_a": {
+  "w": 960,
+  "h": 540,
+  "frame": 29112,
+  "mean": 101.67,
+  "sd": 34.61,
+  "bgShare": 0,
+  "blank": false,
+  "topMean": 138.84,
+  "botMean": 93.95,
+  "eye": [
+   -152.14,
+   151.73,
+   618.15
+  ],
+  "fov": 46
+ },
+ "over_b": {
+  "w": 960,
+  "h": 540,
+  "frame": 29670,
+  "mean": 101.67,
+  "sd": 34.61,
+  "bgShare": 0,
+  "blank": false,
+  "topMean": 138.84,
+  "botMean": 93.95,
+  "eye": [
+   -152.14,
+   151.73,
+   618.15
+  ],
+  "fov": 46
+ }
+}

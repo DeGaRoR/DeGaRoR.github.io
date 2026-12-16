@@ -51,3 +51,13 @@ dump_m exit 0
   .    flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
 DUMP /tmp/claude-0/s/667929134728/scratchpad/ts4dump/ts_m: 54 sheets, 52599 trees 43f8fdca, 2 views x 2
 
+################ s2_dump_n ################
+start 2026-12-16T14:05:31Z
+cmd: cd flyDiy && node tools/_treesheets_check.js --dump /tmp/claude-0/s/667929134728/scratchpad/ts4dump/ts_n --cap 3600 > dump_n.log 2>&1; echo "dump_n exit $?"; tail -3 dump_n.log
+end 2026-12-16T14:23:46Z rc=0
+
+dump_n exit 0
+  .    fly check after press 2: sim t 0.13333333333333316 -> 0.18333333333333598, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.73,618.18]; in the chase frame true {"x":0,"y":0,"z":0.0263,"front":true,"dist":19}
+DUMP /tmp/claude-0/s/667929134728/scratchpad/ts4dump/ts_n: 36 sheets, 52599 trees 43f8fdca, 2 views x 2
+
