@@ -1,0 +1,5 @@
+pilot-w11-new — WORKER-4 — DONE
+ref d3969e12360c5ddfee152462d96321430600e8c4, built here (build exit 0, uncommitted); jodel flight dropped by the Pilot 02:22Z
+cmd (flyDiy/): node --max-old-space-size=4096 tools/_p_w11.js tools cub w11 > cub.log 2>&1   -> exit 0 (02:31:40Z)
+no GATE line (a flight, not a gate). Last line of cub.log, word for word:
+END cub w11 BROKEN {"over":false,"crashed":true,"firstBreak":{"beam":42,"cls":"fus","t":1158.3762221617537,"seam":null,"grp":-1,"how":"kink"},"firstYield":{"beam":172,"cls":"wing","t":1158.2626666062138},"n":1,"hit":null} at 1148.4 s; outcome null landing null
