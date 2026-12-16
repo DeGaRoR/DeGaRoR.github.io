@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 05:10Z
+# WORKER-2 status, 2026-12-16 05:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -349,6 +349,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
   - Step 3 runs ROUNDTRIP alone.
   - Step 4 runs every other gate red on b alone on m, compared by check name. m has no GAUGECULL, so it is ENV there.
   - Order now: a0-ls4 (TOW on m, then DERIVED), a0-188b, pilot-least-g1, pl-fcbis-6, then the rest.
+- edges-hand-1: step 1 (cessna) is dropped at its sender's word, so only step 2 (the cub) runs, logged in step2.log. It stays in its usual place: the lane is single, and a0-ls4's TOW on m, then DERIVED, runs now. DERIVED alone uses about 13.85 GB.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
