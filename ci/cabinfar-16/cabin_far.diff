@@ -1,0 +1,18 @@
+diff --git a/flyDiy/src/viewer/cabin_far.js b/flyDiy/src/viewer/cabin_far.js
+index 7f3c61f1b..698db8763 100644
+--- a/flyDiy/src/viewer/cabin_far.js
++++ b/flyDiy/src/viewer/cabin_far.js
+@@ -381,11 +381,11 @@
+   function hurt(F, D, def, toDef) {
+     if (!D || (!(D.br && D.br.length) && !(D.nPc > 1) && D.sS === '0:0')) { F.hurt = null; F.hurtKey = ''; F.tornN = 0; return false; }   // whole, or repaired
+     if (F.hurt) return true;
+-    if (D.br && D.br.length && F.live) { const t = torn(F); if (t) { F.hurt = t + ' triangles torn'; return true; } }
++    if (false) { const t = torn(F); if (t) { F.hurt = t + ' triangles torn'; return true; } }
+     const key = D.vB + '|' + (D.br ? D.br.length : 0) + '|' + D.nPc + '|' + D.sS + '|' + D.vD; if (key === F.hurtKey) return false;
+     F.hurtKey = key;
+     const Z = F.zone || (F.zone = zoneOf(F, def, toDef));
+-    for (const bi of D.br || []) if (Z.beams.has(bi) || Z.tied.has(bi)) { F.hurt = 'member ' + bi + ' broken'; return true; }
++    for (const bi of D.br || []) if (Z.beams.has(bi)) { F.hurt = 'member ' + bi + ' broken'; return true; }
+     if (D.pc && D.nPc > 1) for (const i of Z.nodes) if (D.pc[i] !== 0) { F.hurt = 'node ' + i + ' on a loose piece'; return true; }
+     for (const bi of Z.beams) { const k = D.bend && D.bend.get(bi), d = Math.max(D.set ? Math.abs(D.set[bi]) * (def.beams[bi].L || 0) : 0, k ? Math.abs(k.dk) || 0 : 0);
+       if (d >= BEND) { F.hurt = 'member ' + bi + ' bent ' + (d * 100).toFixed(1) + ' cm'; return true; } }

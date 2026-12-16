@@ -1,1 +1,16 @@
-QUEUED cabinfar-16 at 12:12:18Z: WORKER-2 is running pilot-set (* Pilot), whose last step should end at about 12:15Z; cabinfar-16 runs ALONE right after it, ahead of the rest of the queue. Nothing run yet.
+DONE cabinfar-16: GATE CABINFAR: FAIL (3)   [461 s, ===== EXIT 1 2026-12-16T12:23:14Z, memory kills during the run: 0]
+ref 16a265a6863868ce7d7a3f51063399ff90f6ae77 (claude/planes-cabinfar-probe5), in /workspace/wt; the sed as sent on flyDiy/src/viewer/cabin_far.js (nothing committed): git diff --numstat = "2	2	flyDiy/src/viewer/cabin_far.js" (the diff is cabin_far.diff)
+node tools/build.js: exit 0, build fe1ad1bc4ca6
+the check: from flyDiy/, node --max-old-space-size=6144 tools/_cabinfar_check.js --build builds/cessna172r_2026-11-08.json, run alone (20 s with no node or chrome first), cap 3000 s
+
+the expected red, C10, C18, C19 (whole rows):
+  FAIL C10 cessna172r_2026-11-08 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[0,2.44],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":false},"tiedSecs":["engines","wings","bracing"],"held":[true,true,false,false],"found":true}
+  FAIL C18 cessna172r_2026-11-08 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":0,"start":true,"br":4,"hurt":null,"sS":"1861:11","end":true,"secs":["wings","bracing"],"torn":1831,"fuselageBroken":0}
+  FAIL C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":151,"changes":0,"start":true,"br":6,"hurt":null,"sS":"5264:0","end":true,"secs":["gear"],"torn":99,"fuselageBroken":0}
+
+every FAIL row, word for word:
+  FAIL C10 cessna172r_2026-11-08 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[0,2.44],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":false},"tiedSecs":["engines","wings","bracing"],"held":[true,true,false,false],"found":true}
+  FAIL C18 cessna172r_2026-11-08 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":0,"start":true,"br":4,"hurt":null,"sS":"1861:11","end":true,"secs":["wings","bracing"],"torn":1831,"fuselageBroken":0}
+  FAIL C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too | {"frames":151,"changes":0,"start":true,"br":6,"hurt":null,"sS":"5264:0","end":true,"secs":["gear"],"torn":99,"fuselageBroken":0}
+
+the whole log is cabinfar.log
