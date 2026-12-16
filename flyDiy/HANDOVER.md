@@ -322120,3 +322120,114 @@ THE USER, 15 Dec: "Basic testing in nodes will suffice, I'll test them, and they
   - On the same tree plus ws333-beaver-gear-1 (288999f43): UISMOKE whole (with REDS' pins, 68e5ab5c6, not in this hotfix), GARAGEFIRST, PREMISES, TRAILER PASS. FAIL with master's rows only, the same numbers: TOW 1 (ALTIPORT), TAXICLEAR 3 (1, 11b, 11c), LAZY 1 (the route drawing's first fetch).
   - OPENORDER FAIL 8 with master's eight rows and numbers (36 official planes, on 288999f43). That list never opens a boat, so the boats were also opened between official planes (--rows 12,114,41,118,23,121,1,119,2,117): the five official planes (12, 41, 23, 1, 2) and boats 114, 117, 118, 119 PASS; boat 121 (Four bare engines) FAIL 1: opened first it stands with its engines 7 cm lower and the note "prop: through the wing (1 of 288 points)", opened again they are right. A boat row only: it does not hold the landing.
   - DERIVED: NO VERDICT (cut on WORKER-2, as on older masters). Settled by identity instead (A0's call): its roster is the official planes only (PLAYER in _derived_check.js, no 'boatlab'), and between 2d66eb3ff and this tree flight_core.js is byte-identical, no src/core or tools/_cage_* file changed, no existing plane's file or list row changed. garage.js differs only in which classes the plane list shows.
+
+## HOTFIX 182c (15 Dec 2026): THE PAGE AND THE PHYSICS WORKER PLACE EVERY START THROUGH ONE FUNCTION
+- SPAWN-SEAT 182c, 97f6c494c (World, map reds), on hotfix 183. Since hotfix 181 a flight started at most strips ran its physics on the page's own thread (30-85 ms a frame on the user's GTX 1660): 181 seated the page's aeroplane on the slope with a roll, the worker kept its own copy of the placing lines without it, and the check between the two (sim_link placeCheck) refused the worker's flight. Both now call one function, core 39c_placement.js placeStart.
+- Two more starts that fell off the worker: a taxi start from a parking spot when the front stand is taken (the message names the spot, `at`), and an amphibian started on the water (the message names the page's lane, `water`).
+- GATE SIMWORKER-START (new): every land start of four aeroplanes and the amphibian's water starts, placed by the page's way and the worker's, to the bit. On the live a0c0713c1 it is red: 40-41 of 53 land starts differ, mostly by 2-10 cm, at w6 by 1.57 m (Cub) and 1.41 m (Electric trainer), 26 of 32 water starts.
+- To see it on a machine: start at w6; the flight log's columns wms, wdil and wran hold numbers while the worker flies and are empty when the physics runs on the page.
+- Gates on cloud workers (WORKER-2 on 7efab3fc8, the same code; WORKER-5 on 97f6c494c, the same build id 4a49e3b577d8):
+  - PASS: SIMWORKER-START (0 of 53 land starts, 0 of 32 water starts differ) SIMWORKER SIMWORKER-FLOAT SPAWNSEAT HONESTY POSEBACK BOOT FLIGHTREC PACE FLEET BUILD JOIN BUILT COMMITHYGIENE.
+  - FAIL with master's rows only, word for word: LINEUP 6 and LAZY 1 (on a0c0713c1 and 2d66eb3ff), SIMWORKER-EDGES 10 (on a0c0713c1; the same since 37dd63efe), SIMWORKER-PLACE 12 (on 9b0a1e2f1, 14 Dec). In EDGES and PLACE every flight stayed on the worker.
+  - UISMOKE stops at the stale map pin, as on master; it runs whole on the next hotfix's tree (182d), which holds this one and REDS' pins.
+- run_gates' table counts SIMWORKER-START and SPAWNSEAT as FAIL for the text after their "PASS"; 182d fixes the two lines.
+- After the gates only HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## LIVERY-STROKE: THE KIT'S "STROKE" PATTERN, AND THE CHEQUER TO 64 x 64 (* Livery, 15 Dec 2026)
+WHY: the user wanted lines that narrow, a line that turns along the fin, a line that swells until it swallows the cowl, and a width they can type as a formula; and finer chequers ("too few squares").
+WHAT (src/viewer/aeroskin.js, tools/_cage_ui.js): one new pattern, "stroke": 1 to n lines whose width goes from start to end, one corner (sharp outside, rounded inside, mirrorable to the rudder), an exponential engulf, and a typed width formula. The formula goes through a whitelisted parser (aeroFxParse), never eval or new Function. Chequer sliders 1..64 both ways, bands to 64, the layer to 12 m x 4 m. An old save holds no new key and draws the same.
+GATES: GATE LIVERYSTROKE (new, tools/_livery_stroke_check.js): 104 checks; every saved build's kit layers and 24 sampled layers of each older pattern draw byte-identical to master 06a71cedc. Cloud livery-stroke-2 (WORKER-3, 6e87c12ab vs c1d0e0def): the 19 livery and garage gates equal master by check name; the one red, BETA (stale pictures of rows 50, 106, 107, 111), is master's too.
+STILLS (cloud, SwiftShader, Cub and Cessna x lines / angle / engulf / formula + chequer): the side views are good; the three-quarter views are cut off at the frame edges (plane_shot's framing), so they prove nothing.
+
+## HOTFIX 184 (15 Dec 2026): THE FAR GRASS AT 35 %, THE STROKE LIVERY PATTERN, THE LOG SAYS WHO FLIES, GATE PINS
+
+- field-wide-1 97480bbfe (World, rocks & ground; the user's yes): the grass field keeps 35 % of its far tufts on Current, Gamer and Ultra, each at its full height. The share thins by a draw per tuft instead of shrinking it.
+- livery-stroke-2 1545a9371 (Livery): the "stroke" pattern and the chequer up to 64 squares. Its own entry is above. The user has seen side stills only, not the game.
+- simwlog-1 10a4c2a55 (Perf Lead): the flight log gets one `simw` event when the physics worker takes a flight and one when it does not or is dropped, with the reason. `?recgpu=pass` keeps 16 384 rows (was 4 096).
+- Gates only: reds-28 68e5ab5c6 and reds-30 7529a2d78 (REDS; UISMOKE's map pins and PATCHBOUNDS' pin follow the game), micro-afb39 89384ba2a (World; MICRO's bumpy strips follow the user's AFB 39 save), 35da3e589 (map reds; the verdict lines of SIMWORKER-START and SPAWNSEAT end at PASS, so run_gates counts them).
+- NOT in it: pave-min-1 (the `min` road and runway detail). THE USER, 15 Dec: not as the default until they have seen it in screenshots and agreed.
+- Three trees were gated: ee6411254 (also held ws333-beaver-gear-1, which lands later), 5f73bbe12 (on hotfix 183) and the landed tree's c1ef6f9ca (on hotfix 182c, build b4609cd7fb0c), which adds simwlog-1, micro-afb39 and the two verdict lines.
+- On 5f73bbe12 (WORKER-3, after 182b changed the planting step these time), all PASS: COVER COVERBLOCKS COVERGROW COVERIDLE LAWN STAND GREENGRASS GRASSSIDES FADES TREE TREES SWAY HWCOV UISMOKE CARDS LIVERYSET PARKED; on the box GFX SKINMAT LIVERYSTROKE BUILD JOIN WORLDRENDER PATCHBOUNDS.
+- On c1ef6f9ca: box BUILT COMMITHYGIENE GFX LIVERYSTROKE SKINMAT BUILD PATCHBOUNDS PASS; cloud (WORKER-5) UISMOKE BOOT FLIGHTREC JOIN WORLDRENDER MICRO PROGRAMS SIMWORKER-START SPAWNSEAT SIMWORKER SIMWORKER-FLOAT HONESTY PASS. FRAMECOST FAIL 16, the same rows and numbers as on 5714c1ee1. SIMWORKER-PAGE FAIL 4 (step 2: p, v, CG and the page's reads, twice), the rows of master 37dd63efe word for word; map reds' mapreds-dayair-1 (the page's and the worker's air differ by 2 parts in a million on a moving day) is the fix in test.
+- After the gates only HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+- Gates on cloud workers, side b ee6411254 (build 488e6fab8066), master side 2d66eb3ff (hotfix 182):
+  - PASS on b, 37 gates: COVER COVERBLOCKS COVERGROW COVERIDLE LAWN STAND GREENGRASS GRASSSIDES FADES TREE TREES WORLDRENDER HWCOV GFX PATCHBOUNDS, LIVERYSTROKE LIVERY LIVERYFRAME LIVERYREACH LIVERYSET LIVERYSTICKERS LIVERYTEXT SKIN SKINMAT TAILSKIN CARDS EDBUGS GARAGEBUGS HISTORY KITHOST PANEL PARKED SAVE BENCH BUILD JOIN, UISMOKE.
+  - FRAMECOST FAIL 16 on both sides, the same rows with the same numbers; nothing only on b.
+  - COVERBLOCKS: the cause of its one red (field-wide-1's own table, WORKER-5, row 7 "the field's planting does run late here") is the MACHINE. Six runs alternating, nothing beside them (claude/ci-results-fwrow7): c1d0e0def FAIL 3 of 3, 97480bbfe ok 2 of 3. The line is the row's precondition; where it holds, the checks after it pass. On this train's tree the suite passes whole. rocks & ground makes the row independent of the machine's speed, apart.
+- CORRECTION to hotfix 183's entry: GATE BETA was still running when 183 landed, and it has one red there that master did not have: "the full list ... categorizes extra rows as WIP" (the normal page: the nine boats are 'boatlab', not 'wip'). The gate will name the Boat lab section (seaplanes, apart). BOATLAB L2 shows no boat under ?beta=1. BETA alone on the live SHA a0c0713c1 (job a0-183p): every row of the beta boot PASSES, the plane list and the Fleet are exactly the 36 official planes; that one row is its only red.
+
+## HOTFIX 184b (16 Dec 2026): THE FIELD'S GRASS ON A TENTH OF THE TUFTS, THREE CLUMPS A CARD (World, rocks & ground, claude/grass-trio-2 2f04707f5)
+
+- USER 15 Dec: "1 tenth, 3.2x wider", then "not stretching the image, but having another clump duplicated next to the original one in a single image", then from the stills "3 clumps".
+- cover_ring.js: the field's grass stands on a tenth of the tufts, near and far alike, over the same ground to the same distance. Each card is three times as wide and wears three whole clumps side by side, as tall as before, none stretched. The default on Current, Gamer and Ultra. The mown ground keeps its tufts and width.
+- gfx_settings.js: two new rows. 'grass tufts': widest (a tenth, the default), wide (a quarter), fine (the full carpet as before). 'clumps per card': three (the default) or seven. A save from before the rows takes the new grass; a player's own pick stays. With wide tufts the 'far grass' row moves nothing.
+- The pictures media/tex/trees/grass_patches_grass1_wide3 / _wide7 are composed by tools/grass_wide.py. The wide picture leaves the graphics memory when no wide tuft is drawn.
+- The flight log's new 'grass' event, once a second: the cells within reach that are not planted or not drawn yet, with the settings in force.
+- On the real card (RTX 3080, Gamer, log rk/st.log): this very build, d267b2482c6b, loaded clean in a fresh browser and again in the same tab, 0 exceptions, 0 shader hangs. No time saving is claimed here.
+- Gates, cloud: WORKER-1 gtrio4 on 2f04707f5: COVER COVERIDLE COVERBLOCKS GREENGRASS LAWN SWAY STAND FADES MATLIB GFX COMMITHYGIENE PASS. FRAMECOST FAIL 16, the same rows and numbers as hotfix 184. COVERGROW FAIL 1 on both sides, the same precondition row ("the field's planting does run late here": 12 plants, 0 on 184): no verdict on that machine. WORKER-5 a0-gr185, the same grass on train 185's source (c73d9f07f): UISMOKE BOOT WORLDRENDER TREES PROGRAMS PASS, with GFX, COVER, COVERIDLE, COVERBLOCKS, LAWN, SWAY and FADES again.
+- The built files are the tested build's own, byte for byte: its tree has no other difference from 2f04707f5. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## AA-AUTO - GAMER 4X ABOVE 2560 X 1440 (G4181, 15 Dec 2026)
+- USER 15 Dec 11:50: 4x auto on gamer at 5K, keep 8x selectable.
+- gfx_settings.js: the aa row gains 'auto', gamer's default. It draws 8x up to 2560 x 1440 drawing-buffer pixels (AA_AUTO_PX; aa_resolve canvasPx) and 4x above (3440 x 1440, 4K, 5120 x 1440). It re-resolves on a resize.
+- 'smooth' picked stays 8x on any screen (the mix becomes custom). A custom mix's saved 8x is never touched. pv 15: a save ON gamer with gamer's old smooth takes auto once.
+- Measured (RTX 3080, 5120 x 1440, gamer, tw_ski posed, ABBA): 47.6 -> 43.7 ms GPU in flight (-3.9, all in the scene pass); the shed -0.1.
+- GATE GFX: five AA-AUTO rows. Re-pinned for this ruling (G4181): gamer's pin (OLD_MEDIUM), the unknown-step fallback, the frozen train-31 gamer row, the ladder's AA table and the pv 11 gamer row now read 'auto'.
+
+
+## ROUNDTRIP: NO FLIGHT IS ASKED OF THE PHYSICS WORKER WHILE THE AEROPLANE IS STILL IN THE SHED (15 Dec 2026, REDS, claude/reds-31)
+THE GAME (app.js, the loop's rollHold branch): `SIMW.warm()` now waits for `!inGarage`. After an edit, the roll-out shows its screen
+for the craft's steps while the aeroplane still stands in the shed. The loop asked the worker for a flight there; the page's sim stood
+in the room, the worker's on the stand 152 m away, so placeCheck refused it ("the worker placed another aeroplane: p[0] -151.74 vs
+0.096") and the reveal began a second one, which flew on the worker. The cost was a wasted init under the screen, never a flight on the
+page's thread. ROUNDTRIP's worker row had been red from it since at least 10 Dec (inline 1 of 4 flights); now 3 flights, inline 0.
+The row stays strict: only the glider tow may fly on the page, and ROUNDTRIP does not fly one.
+THE GATE (tools/_roundtrip_check.js):
+- the setup child follows WS-297's one graphics screen (c99a4d442, hotfix 165): 8 stale rows re-pinned, the option list read from the
+  screen's own pages. 'frame rate' (the live figure) and 'clouds' (the clock's heading) may stand on the panel: neither is a graphics option;
+- a flight the worker's answer refuses is named with its screen and its reason (it was cleared before the gate looked);
+- a program linked late is named by who asked for it, its key when it has no name, and the object being drawn (kind, named parent, the
+  material, the pass's material). Read only.
+Box, trips:cub and setup: setup PASS (it was 8 red); trips:cub FAIL 4 (it was 5), each also red on master: roll-out 1 runs `restore`
+(Garage has the fix); roll-out 3 links 2, the first 40 frames link 3, and 19 MB uploaded against 16 (Perf Lead: craftShadowFold).
+Gates on the built b38bb23d9 (box, --jobs=1): BUILT COMMITHYGIENE BOOT WS087 SIMWORKER-FLOAT SKIP-AMPHIB PASS. Not run: SIMWORKER-PLACE / -EDGES / -PAGE (red on
+master from the air's rounded key, World - map reds' claude/day-air-wip). After the gates only this file changed.
+
+## TREE-CAP (World, 15 Dec 2026): A BUDGET ON THE DETAILED TREES, FOR THE FAR FOREST ROW'S WORST PLACES
+
+Hotfix 185. The user via A0, 15 Dec: "Trust you on the tree look, roll it in".
+- What: before the trees are dealt to their rungs, the triangles round the eye are counted per rung, and a rung that would go past its budget has its edge pulled in (render_world.js TREE_CAP / capApply; budgets in gfx_settings.js CAPS). The row's edges stay the most a tree gets.
+- Who it touches: the 'far' forest row (the Ultra preset, or a custom set): 1 / 3 / 2 M triangles. The 'mid' row (Retro, Current, Gamer): 2 / 3 / 2 M, above the worst seen at HOME, so EXPECT NO GAIN in ordinary places. 'near' (Laptop, Potato) and 'minimum': none. It counts triangles, not pixels: the screen's size does not change it.
+- Measured on the 3080 at 5120x1440, far row, density 128, at ONE place, the user's worst forest edge (-1614, -7910), not HOME: 38.1 ms a frame with it, 42.0 without (median of 4 windows each, alternated; p95 49-52 against 59 ms). Other presets and 1080p are not measured.
+- The look: 8 pairs of stills there and at tw_ski, no difference seen in the trees (one tw_ski rock was still growing in after the jump).
+- Off: the graphics menu's 'tree budget' row, auto / off; off draws the old count. ?treecap=0 is the A/B.
+- GATE GFX holds the budgets per row and the off switch.
+
+## HOTFIX 185 (16 Dec 2026): THE BEAVER'S GEAR, AUTOMATIC AA, THE TREE CAP, EAST POINT'S GRASS, ONE AIR FOR PAGE AND WORKER
+
+- ws333-beaver-gear-1 8bc7457b2 (Deform): the joined Beaver's s1Drop 0.60. Its 2.59 m disc stood 11-15 cm in the ground three-point; a braked circle struck it, lost a blade and shook the engine mount off. Now 0.245 m clear, pitch 6.9 deg. New GATE PROPCLEAR (core): every card's disc at least 0.10 m over the ground braked at rest, the known-short cards pinned by name to WS-335.
+- aaauto-2 d8180dddb (Perf Lead), reds-31-1 931341405 (REDS), tree-cap a6b2ae9f2 (World): their own entries are above.
+- mwfix-1 e6ce439cb (Perf Lead): ?mwfix=1, OFF by default: standing scenery leaves three's matrix walk (walk_skip.js). New GATE WALKSKIP (full).
+- mapreds-eastpoint-1 0955e6121 (map reds): East Point (nv_strip): the drawn grass at both run-outs follows the ground within 15 mm (was 51); grass cells round a strip split where they stray over 10 mm (pavement.js localSplit). No still from the game was made.
+- mapreds-dayair-1 e9d5593c2 (map reds): a moving day's temperature, pressure and dew point step with the air's key (0.001 C, 0.1 Pa, 0.01 C), so the page and the physics worker fly the same air to the bit (07_day.js). It rebuilds flight_core.js. On WORKER-4: SIMWORKER-PLACE 12 red to PASS, SIMWORKER-PAGE 4 to PASS, SIMWORKER-EDGES 10 to 4 (2 a page error after a deliberately broken flight, 2 the Cessna crashing early in both modes; all four older); CLIMATE DAY ATMOS WEATHERPLAN DMGSKIN PASS.
+- Gates only: GATE BETA names the boat lab's nine rows as their own class (53a041fad, seaplanes): the red that hotfix 183 brought is gone.
+- On hotfix 184b (the clump grass): the sources are those of c73d9f07f, which WORKER-5 ran as a0-gr185: GFX UISMOKE BOOT COVER COVERIDLE COVERBLOCKS LAWN SWAY TREES FADES WORLDRENDER PROGRAMS PASS, FRAMECOST the same 16 rows as hotfix 184. (184b's grass, one detail more: a wild tuft is three cards, 36 triangles against 44.)
+- Gates on the joint tree before the grass, cloud workers; master side 5bd83b5d7 (hotfix 184):
+  - WORKER-5 on 6fc66c872 (all but dayair-1): UISMOKE BOOT BUILD JOIN GFX WORLDRENDER PROGRAMS PREMISES PAVEMENT PROPCLEAR CARDS FLIGHTREC PASS. FRAMECOST FAIL 16, the same rows and numbers as master. BETA FAIL 1, master's own: the pictures of rows 50, 106, 107 and 111 are older than their builds of 7 Dec (Planes re-bakes them).
+  - WORKER-3 on d59bd52bf: SIMWORKER SIMWORKER-PAGE SIMWORKER-PLACE SIMWORKER-START SIMWORKER-FLOAT SPAWNSEAT HONESTY ATMOS DAY CLIMATE BUILD JOIN WS087 SKIP-AMPHIB PASS. SIMWORKER-EDGES FAIL 4, the four rows left of master's 10 (see day-air above).
+  - WORKER-1 on d59bd52bf: SWAY STRIPSURF TREE TREES FADES PAVEXACT PATCHWORKER WALKSKIP PASS. CONTACT FAIL 6, the same rows and numbers as master. TERRAINMATCH FAIL 15 against master's 17: the two nv_strip over-run rows are gone, none is new. TREEHIT FAIL 1, an old red (the pass only clips a 3.7 m trunk; word for word on master c1d0e0def, World's to fix).
+  - WORKER-4 on d59bd52bf (day-air changes the air the physics flies in, so a whole circuit was asked): PILOT PASS, its three shards; CLIMATE PASS. TAKEOFF FAIL 1, 'turn-around (cub, East Point): never off the strip - 7.5 s, -5.7 m past an end', the same row and numbers on master (WORKER-1).
+- TAXICLEAR, ARCHETYPES, WINGFLEX, MISSIONFEAS, FRAMES and RETRACT were not run again on the joint tree: ws333 passed them on 288999f43 with master's rows only, and nothing else here touches gear, routes or the structure.
+- After the gates only the built files and HANDOVER.md changed. BUILT and COMMITHYGIENE run again on the landed SHA.
+
+## DEFAULTS-1 (World, 16 Dec 2026): THE PRESETS SELECT WHAT THE USER DECIDED (claude/defaults-1; holds PAVE-MIN, ecd702019)
+
+USER via A0, 16 Dec, after the full / min pictures: min on every preset but Ultra, full on Ultra, the option kept; Retro = quick+; the new rock style is the default.
+- gfx_settings.js, 'road and runway detail' (pavdetail, a new row, RELOADS the page): auto / full / low / min, auto the default. auto = min on Phone, Laptop, Retro, Current and Gamer, full on Ultra (PAVD_OF); a custom mix follows the preset it was made from; a preset's change takes it at the next load, like the bumps.
+- What min leaves out: five functions of the loose surfaces' drawn relief (the pressed tyre tread, the 1-8 m bumps' shading, the wide ruts, the holes, the cart and foot tracks). In the pictures dirt and gravel lose ruts, tyre prints and puddles; grass strips and HOME's paving are the same. VISUAL ONLY: the wheels feel the ground as before. full is the shader's text as it was, byte for byte (GATE MICRO). ?pavdetail=full|low|min is the A/B.
+- Measured, RTX 3080, 5120x1440, Gamer, new Chrome profiles, full / min / min / full: Fly pressed to flying 161 / 138 / 127 / 154 s; the pavement's program 87.6 / 38.9 / 33.6 / 78.3 s (other runs on the PC). In flight, GPU ms at w7 (dirt) 32.2 / 30.3 / 30.3 / 32.5. Other cards are not measured.
+- Retro's ground: plain -> quick+ ('v2b'). Phone and Laptop stay plain (USER 4 Dec). Retro now loads the ground's picture sets, which the plain ground never did. Frame time on the old cards: ONE reading on the GTX 1660 Ti (the user's log of 10-12 Dec, quick+ picked live in a Retro session loaded on plain, in the air): plain 33 ms, quick+ 32-37 ms - so up to ~4 ms WORSE, on the preset whose goal is 30 fps (33 ms). The GTX 1060, the ground on a strip, and a session LOADED on quick+ (its load time, its memory) are NOT measured. The sets are at most 14.7 MB on the card (22 sets, BC7, counted from the code).
+- No far-rocks map with the ground cover off (A0, 16 Dec): rock_map.js sleeps while the cover row is 'off' - nothing planned, baked, drawn or read, its two targets never on the card (about 31 MB at 2048). Without this, quick+ would have built it on Retro, where no rock stands near the eye; the plain ground never did. The cover row turned on in the menu wakes it live. GATE ROCKMAP 7a / 7b.
+- Rock style: new for everyone. Fallen wood stays classic (no decision on record).
+- Saved settings, once (pv 16; 15 is AA-AUTO's, hotfix 185): a named preset takes its rows as they are now; a stored 'classic' rock style becomes new (every save wrote that row, it was not a pick). A custom mix keeps its ground. What is picked afterwards stays.
+- GATE GFX: the road row by preset, a custom mix, a pick, the ?pavdetail= rig; DEFAULTS-1 for a new player, every preset saved at pv 12, 14 and 15, a custom mix and later picks. Re-pinned with the user's decision as the reason: retro's ground row.

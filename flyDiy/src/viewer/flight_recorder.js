@@ -756,7 +756,7 @@
     const PASS = PASS_EVERY ? { every: PASS_EVERY, labels: SLOTS.slice(), ids: new Map(), on: false, cur: null, over: -1, mark: -1, sceneId: -2, sp: new Uint8Array(9), why: -1, lostBy: [0, 0, 0, 0, 0, 0, 0], segMax: 0, spoiled: false, ending: false, k: 0,
       segQ: new Array(PSEG).fill(null), segL: new Int16Array(PSEG), segC: new Float64Array(PSEG), segT: new Float64Array(PSEG), v: new Float64Array(2),
       flQ: new Array(PFR * PSEG).fill(null), flL: new Int16Array(PFR * PSEG), flC: new Float64Array(PFR * PSEG), flT: new Float64Array(PFR * PSEG), flN: new Int16Array(PFR), flF: new Float64Array(PFR), flTs: new Float64Array(PFR), head: 0, tail: 0,
-      cap: opt.gpuPassRows || 4096, rows: null, n: 0, ok: 0, lost: 0, bad: 0 } : null;
+      cap: opt.gpuPassRows || 16384, rows: null, n: 0, ok: 0, lost: 0, bad: 0 } : null;
     if (PASS) PASS.rows = new Float64Array(PASS.cap * PW);
     function pId(name) { let i = PASS.ids.get(name); if (i === undefined) { if (PASS.labels.length >= PLAB) return S.other; i = PASS.labels.length; PASS.labels.push(String(name)); PASS.ids.set(name, i); if (name === 'scene pass') PASS.sceneId = i; } return i; }
     function pBeginSeg(over) {
