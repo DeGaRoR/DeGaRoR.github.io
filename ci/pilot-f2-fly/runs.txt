@@ -1,3 +1,4 @@
 fly_cub_w11_day|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w11 day
 fly_cub_mn_day|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME mn_strip day
 fly_cub_w4_day|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w4 day
+fly_cub_w17_day|exit 0|node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17 day

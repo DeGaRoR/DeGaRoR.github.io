@@ -1,0 +1,151 @@
+===== 2026-12-16T11:53:43Z (flyDiy/) node --max-old-space-size=4096 tools/_p_finals.js fly cub HOME w17 day
+WIND 8 kt / 250
+PICK way 1 | wind 1.3, approach needs 12.5 deg, go-around needs 60.5% climb, not weighed
+fly cub HOME > w17
+PHASE TAXI t 0 agl 1
+PHASE STOP t 224 agl 1
+PHASE HOLD t 225 agl 1
+PHASE LINEUP t 227 agl 1
+SAID t 236 {"t":236.5,"code":"pivot","note":"lined up the wrong way on a strip narrower than the turn — turning on the spot"}
+PHASE STOP t 276 agl 1
+PHASE HOLD t 277 agl 1
+PHASE LINEUP t 279 agl 1
+PHASE STOP t 279 agl 1
+PHASE HOLD t 279 agl 1
+PHASE ROLL t 281 agl 1
+PHASE LIFTOFF t 292 agl 1
+PHASE CLIMB t 302 agl 15
+PHASE ENROUTE t 403 agl 314
+SAID t 403 {"t":403.4,"code":"bowl","note":"hills stand across the final to Barely A Strip - crossing them at 271 m, circling down inside (138 m round) to a 450 m final"}
+SAID t 677 {"t":677.4,"code":"terrain-react","note":"the ground ahead stands within 40 m of the plan on ENROUTE - climbing to 670 m (planned 669)"}
+PHASE FINAL t 772 agl 404
+PLAN {"sAim":-446.65,"sFaf":-896.65,"sIaf":-896.65,"hC":270.994,"gs":0.105,"appr":{"technique":"normal","Vref":18.7,"Vbase":18.7,"gust":0,"aimIn":60,"flap":0.7,"len":216.6,"surface":21,"runNeed":111,"up":{"V0":18.7,"H":24,"L":155,"vT":8.9,"aim":-446.65,"gMax":0.397,"short":false},"gs":0.105,"reqGs":0.222,"gsWhy":"obstacle","obst":{"d":575,"h":127.5},"bowl":{"d":450,"R":138,"clear":45,"top":271}},"pat":{"L":608,"R":430,"strip":205,"hC":378}}
+ t 775 FINAL along -283 across -153 over strip 492 agl 487 V 29.5 vs 0.6
+ t 780 FINAL along -299 across -9 over strip 495 agl 525 V 29.0 vs 0.4
+ t 785 FINAL along -285 across 128 over strip 482 agl 512 V 27.5 vs -2.5
+ t 790 FINAL along -270 across 264 over strip 467 agl 497 V 28.9 vs -3.4
+ t 795 FINAL along -358 across 368 over strip 451 agl 481 V 26.4 vs -3.3
+ t 800 FINAL along -470 across 365 over strip 434 agl 464 V 20.0 vs -2.8
+ t 805 FINAL along -508 across 294 over strip 428 agl 458 V 14.7 vs -0.4
+ t 810 FINAL along -512 across 222 over strip 424 agl 454 V 14.4 vs -0.9
+ t 815 FINAL along -522 across 150 over strip 418 agl 448 V 14.8 vs -1.7
+ t 820 FINAL along -514 across 78 over strip 410 agl 439 V 14.7 vs -1.4
+ t 825 FINAL along -465 across 23 over strip 403 agl 433 V 15.6 vs -1.5
+ t 830 FINAL along -387 across -2 over strip 395 agl 425 V 18.0 vs -1.8
+ t 835 FINAL along -293 across 25 over strip 385 agl 415 V 22.3 vs -2.3
+ t 840 FINAL along -231 across 129 over strip 372 agl 402 V 27.3 vs -2.6
+ t 845 FINAL along -278 across 253 over strip 359 agl 389 V 26.8 vs -2.4
+ t 850 FINAL along -389 across 289 over strip 348 agl 378 V 21.3 vs -1.4
+ t 855 FINAL along -471 across 247 over strip 344 agl 373 V 17.3 vs -1.5
+ t 860 FINAL along -518 across 181 over strip 336 agl 365 V 15.5 vs -1.6
+ t 865 FINAL along -526 across 108 over strip 328 agl 358 V 14.5 vs -1.4
+ t 870 FINAL along -497 across 43 over strip 321 agl 350 V 14.8 vs -1.4
+ t 875 FINAL along -434 across 0 over strip 314 agl 344 V 16.5 vs -1.7
+ t 880 FINAL along -346 across -5 over strip 305 agl 335 V 19.6 vs -2.0
+ t 885 FINAL along -257 across 55 over strip 294 agl 324 V 24.8 vs -2.6
+ t 890 FINAL along -240 across 183 over strip 281 agl 310 V 27.9 vs -2.5
+ t 895 FINAL along -329 across 276 over strip 268 agl 298 V 24.7 vs -2.4
+ t 900 FINAL along -435 across 270 over strip 260 agl 290 V 19.2 vs -1.3
+ t 905 FINAL along -502 across 215 over strip 253 agl 283 V 16.2 vs -1.5
+ t 910 FINAL along -528 across 144 over strip 246 agl 276 V 14.8 vs -1.5
+ t 915 FINAL along -516 across 73 over strip 239 agl 263 V 14.5 vs -1.4
+ t 920 FINAL along -469 across 18 over strip 231 agl 258 V 15.5 vs -1.5
+ t 925 FINAL along -391 across -8 over strip 223 agl 253 V 17.8 vs -1.8
+ t 930 FINAL along -303 across 13 over strip 214 agl 244 V 20.1 vs -2.1
+ t 935 FINAL along -239 across 101 over strip 202 agl 232 V 24.8 vs -2.5
+ t 940 FINAL along -268 across 220 over strip 190 agl 220 V 25.1 vs -2.1
+ t 945 FINAL along -367 across 277 over strip 180 agl 210 V 21.4 vs -2.2
+ t 950 FINAL along -457 across 257 over strip 172 agl 201 V 16.5 vs -1.1
+ t 955 FINAL along -508 across 203 over strip 165 agl 195 V 14.2 vs -1.4
+ t 960 FINAL along -527 across 139 over strip 158 agl 188 V 13.1 vs -1.4
+ t 965 FINAL along -512 across 77 over strip 152 agl 182 V 12.9 vs -1.1
+ t 970 FINAL along -469 across 28 over strip 146 agl 176 V 13.7 vs -1.5
+ t 975 FINAL along -403 across 1 over strip 138 agl 168 V 15.6 vs -1.6
+ t 980 FINAL along -320 across 12 over strip 129 agl 159 V 19.1 vs -2.0
+ t 985 FINAL along -247 across 86 over strip 118 agl 148 V 23.5 vs -2.5
+ t 990 FINAL along -255 across 205 over strip 105 agl 135 V 25.2 vs -2.3
+ t 995 FINAL along -348 across 272 over strip 95 agl 125 V 21.8 vs -2.0
+ t 1000 FINAL along -444 across 265 over strip 86 agl 116 V 17.5 vs -1.3
+ t 1005 FINAL along -503 across 214 over strip 80 agl 110 V 14.8 vs -1.4
+ t 1010 FINAL along -527 across 149 over strip 73 agl 103 V 13.6 vs -1.4
+ t 1015 FINAL along -519 across 83 over strip 66 agl 94 V 13.3 vs -1.3
+ t 1020 FINAL along -479 across 30 over strip 60 agl 89 V 14.1 vs -1.4
+SAID t 1023 {"t":1023,"code":"bowl-final","note":"500 m out, 55 m over Barely A Strip - the short final, committed"}
+trim wound -
+END-CIRCLE R 138 lowest 85 m over the ground and the trees (t 1023, turns left 0), widest 107 m off the circle, fastest 28.9 m/s
+  roll-out +1 s bank 9 hdg-track vel -14.4,-5.1 da -0.03 wind 4.3,-3.5
+ t 1025 FINAL along -410 across 3 over strip 51 agl 81 V 16.2 vs -2.8
+  roll-out +2 s bank 7 hdg-track vel -14.6,-6.5 da -0.03 wind 4.3,-3.5
+  roll-out +3 s bank 6 hdg-track vel -14.7,-7.9 da -0.03 wind 4.3,-3.5
+  roll-out +4 s bank 5 hdg-track vel -14.5,-9.1 da -0.03 wind 4.3,-3.5
+  roll-out +5 s bank 4 hdg-track vel -14.3,-10.0 da -0.03 wind 4.2,-3.5
+  roll-out +6 s bank 3 hdg-track vel -14.0,-10.6 da -0.02 wind 4.2,-3.5
+ t 1030 FINAL along -325 across -0 over strip 40 agl 70 V 17.7 vs -1.9
+  roll-out +7 s bank 1 hdg-track vel -13.8,-11.0 da -0.02 wind 4.2,-3.4
+  roll-out +8 s bank 0 hdg-track vel -13.7,-11.2 da -0.02 wind 4.2,-3.4
+  roll-out +9 s bank -1 hdg-track vel -13.6,-11.2 da -0.01 wind 4.2,-3.4
+  roll-out +10 s bank -1 hdg-track vel -13.7,-11.1 da -0.01 wind 4.2,-3.4
+  roll-out +11 s bank -2 hdg-track vel -13.8,-10.9 da -0.00 wind 4.1,-3.4
+ t 1035 FINAL along -237 across 6 over strip 31 agl 61 V 17.6 vs -1.8
+  roll-out +12 s bank -2 hdg-track vel -13.9,-10.6 da -0.00 wind 4.1,-3.4
+  roll-out +13 s bank -2 hdg-track vel -14.0,-10.3 da 0.00 wind 4.1,-3.4
+  roll-out +14 s bank -2 hdg-track vel -14.1,-10.0 da 0.00 wind 4.1,-3.4
+  roll-out +15 s bank -2 hdg-track vel -14.2,-9.7 da 0.00 wind 4.1,-3.3
+  roll-out +16 s bank -2 hdg-track vel -14.3,-9.4 da 0.00 wind 4.1,-3.3
+ t 1040 FINAL along -151 across 7 over strip 22 agl 52 V 17.1 vs -1.7
+  roll-out +17 s bank -1 hdg-track vel -14.3,-9.2 da 0.00 wind 4.0,-3.3
+  roll-out +18 s bank -1 hdg-track vel -14.4,-9.0 da 0.00 wind 4.0,-3.3
+  roll-out +19 s bank -1 hdg-track vel -14.4,-8.9 da 0.00 wind 4.0,-3.3
+  roll-out +20 s bank -0 hdg-track vel -14.4,-8.9 da 0.00 wind 4.0,-3.3
+  roll-out +21 s bank 0 hdg-track vel -14.4,-8.9 da -0.00 wind 4.0,-3.3
+ t 1045 FINAL along -67 across 3 over strip 13 agl 43 V 17.0 vs -1.7
+  roll-out +22 s bank 0 hdg-track vel -14.4,-9.0 da -0.00 wind 4.0,-3.2
+  roll-out +23 s bank 0 hdg-track vel -14.3,-9.1 da -0.00 wind 3.9,-3.2
+  roll-out +24 s bank 0 hdg-track vel -14.3,-9.2 da -0.00 wind 3.8,-3.1
+  roll-out +25 s bank 1 hdg-track vel -14.3,-9.3 da -0.01 wind 3.6,-3.0
+PHASE FLARE t 1048 agl 24
+  flare t 1048.50 cg-agl 24.08 ias 19.2 vs -1.80 alpha 6.3 thr 0.32 de 0.12 flap 0.25
+  flare t 1048.75 cg-agl 23.64 ias 19.2 vs -1.76 alpha 6.1 thr 0.30 de 0.10 flap 0.25
+  flare t 1049.00 cg-agl 22.73 ias 19.3 vs -1.73 alpha 5.9 thr 0.29 de 0.10 flap 0.25
+  flare t 1049.25 cg-agl 20.87 ias 19.3 vs -1.75 alpha 5.8 thr 0.28 de 0.18 flap 0.25
+  flare t 1049.50 cg-agl 18.90 ias 19.4 vs -1.77 alpha 6.8 thr 0.28 de 0.35 flap 0.25
+  flare t 1049.75 cg-agl 16.93 ias 19.3 vs -1.54 alpha 8.9 thr 0.28 de 0.41 flap 0.25
+ t 1050 FLARE along 19 across 0 over strip 5 agl 15 V 17.4 vs -0.9
+  flare t 1050.00 cg-agl 15.03 ias 19.2 vs -0.92 alpha 10.9 thr 0.30 de 0.31 flap 0.25
+  flare t 1050.25 cg-agl 13.30 ias 18.9 vs -0.11 alpha 11.2 thr 0.34 de 0.29 flap 0.25
+  flare t 1050.50 cg-agl 11.94 ias 18.6 vs 0.59 alpha 10.7 thr 0.39 de 0.21 flap 0.25
+  flare t 1050.75 cg-agl 10.83 ias 18.3 vs 1.13 alpha 9.1 thr 0.43 de 0.04 flap 0.25
+  flare t 1051.00 cg-agl 9.86 ias 18.0 vs 1.30 alpha 6.7 thr 0.47 de -0.04 flap 0.25
+  flare t 1051.25 cg-agl 9.01 ias 17.8 vs 1.03 alpha 4.6 thr 0.49 de 0.04 flap 0.25
+  flare t 1051.50 cg-agl 8.23 ias 17.7 vs 0.52 alpha 4.3 thr 0.49 de 0.04 flap 0.25
+  flare t 1051.75 cg-agl 7.47 ias 17.7 vs 0.06 alpha 4.8 thr 0.48 de 0.01 flap 0.25
+  flare t 1052.00 cg-agl 6.82 ias 17.7 vs -0.34 alpha 5.2 thr 0.46 de 0.03 flap 0.25
+  flare t 1052.25 cg-agl 6.20 ias 17.7 vs -0.69 alpha 5.4 thr 0.44 de 0.05 flap 0.25
+  flare t 1052.50 cg-agl 5.56 ias 17.8 vs -1.04 alpha 6.1 thr 0.42 de 0.25 flap 0.25
+  flare t 1052.75 cg-agl 4.89 ias 17.9 vs -1.22 alpha 8.1 thr 0.41 de 0.37 flap 0.25
+  flare t 1053.00 cg-agl 4.27 ias 17.8 vs -1.07 alpha 10.5 thr 0.40 de 0.38 flap 0.25
+  flare t 1053.25 cg-agl 3.77 ias 17.7 vs -0.58 alpha 11.7 thr 0.41 de 0.28 flap 0.25
+  flare t 1053.50 cg-agl 3.37 ias 17.6 vs -0.02 alpha 11.1 thr 0.44 de 0.17 flap 0.25
+  flare t 1053.75 cg-agl 3.15 ias 17.4 vs 0.30 alpha 9.0 thr 0.46 de 0.11 flap 0.25
+  flare t 1054.00 cg-agl 2.97 ias 17.3 vs 0.26 alpha 7.1 thr 0.47 de 0.16 flap 0.25
+  flare t 1054.25 cg-agl 2.79 ias 17.3 vs -0.01 alpha 6.4 thr 0.47 de 0.19 flap 0.25
+  flare t 1054.50 cg-agl 2.59 ias 17.3 vs -0.33 alpha 6.8 thr 0.46 de 0.25 flap 0.25
+  flare t 1054.75 cg-agl 2.29 ias 17.3 vs -0.53 alpha 8.0 thr 0.45 de 0.30 flap 0.25
+ t 1055 FLARE along 100 across 1 over strip 4 agl 2 V 16.0 vs -0.5
+  flare t 1055.00 cg-agl 2.00 ias 17.3 vs -0.55 alpha 9.1 thr 0.45 de 0.30 flap 0.25
+  flare t 1055.25 cg-agl 1.75 ias 17.2 vs -0.45 alpha 9.6 thr 0.45 de 0.33 flap 0.25
+  flare t 1055.50 cg-agl 1.51 ias 17.2 vs -0.31 alpha 9.6 thr 0.46 de 0.35 flap 0.25
+  flare t 1055.75 cg-agl 1.34 ias 17.1 vs -0.20 alpha 9.4 thr 0.46 de 0.38 flap 0.25
+PHASE ROLLOUT t 1056 agl 1
+SAID t 1056 {"t":1055.9,"code":"slope","note":"rolling up a 5.6 % grade - power on to the top, 98 m"}
+  flare t 1056.00 cg-agl 1.20 ias 17.2 vs 0.70 alpha 7.0 thr 1.00 de 0.24 flap 0.23
+  flare t 1056.25 cg-agl 1.25 ias 17.3 vs 1.12 alpha 7.4 thr 1.00 de 0.16 flap 0.19
+  flare t 1056.50 cg-agl 1.40 ias 17.5 vs 1.22 alpha 7.5 thr 1.00 de 0.24 flap 0.16
+  flare t 1056.75 cg-agl 1.55 ias 17.6 vs 1.28 alpha 7.8 thr 1.00 de 0.24 flap 0.12
+  flare t 1057.00 cg-agl 1.72 ias 17.7 vs 1.36 alpha 8.0 thr 1.00 de 0.21 flap 0.09
+  flare t 1057.25 cg-agl 1.88 ias 17.8 vs 1.43 alpha 8.1 thr 1.00 de 0.21 flap 0.05
+PHASE STOPPED t 1062 agl 1
+SAID t 1062 {"t":1062.2,"code":"slope-top","note":"at the top of the strip"}
+DAMAGE {"yields":0,"breaks":0,"work":0,"broken":[],"firstBreak":null,"firstYield":null,"crashed":false,"reason":null,"at":null,"dented":false,"propStrike":false,"propAt":null,"rest":null,"restFrom":null,"fall":false,"sinking":false,"sunk":null,"wreckAt":null,"deep":null,"deepCg":null,"deepAt":null,"gPeak":1.4810108850706039,"setMax":0,"orphans":[],"members":0,"dents":0,"primary":0,"firstPrimary":null,"ho
+END cub HOME > w17 STOPPED t 1062 s, 101 m from w17; outcome "completed" landing {"run":0,"sink":0.18,"V":16.9,"offCentre":0.6,"pastAim":54,"k":1,"three":true,"onStrip":true,"tdIn":114,"stopLeft":103}
+===== 2026-12-16T12:04:23Z EXIT 0
