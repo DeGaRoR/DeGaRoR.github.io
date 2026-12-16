@@ -322603,3 +322603,28 @@ logs and gates key on, is the same. GATE NAMES row 7 runs the page's own rule on
 - The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
 - Cloud, evenwait on hotfix 192 with the same code (pl-evenwait-2): SIMWORKER-EDGES FAIL (2), the two rows Perf Lead read word for word on plain 191. TAXICLEAR stays red on three rows of master (1, 11b, 11c).
 - Not measured: what evenwait does in the running game.
+
+## GARAGE FLOOR (16 Dec 2026, Garage): THE FLOOR STAYS LIT, WITH ITS SHADOWS (the user: "the ground looks really dark here, more than on the 3080. Lights from the roof go on and off, it's odd")
+
+- Three faults on live, each hiding the next, so they land together:
+  1. THE HANGAR'S OUTDOOR SHADOW WAS DRAWN OVER THE FLOOR INDOORS. `gview:shadow` (garage_view.js, since the door view of 22 Nov) is one sheet that multiplies what lies under it by what is left of the light without the sun. It covered the hangar's footprint too, 4 mm under the floor, and trusted the floor to hide it; its polygonOffset (-3, needed over the apron) beats 4 mm at a floor's angle. Lamps, sun and reflection went dark together once the door's scene landed, then bluish with the world's colours, and came back when a cloud covered the sun. Now the room's floor (roomFloor, the side gallery included) is cut out of the sheet's shape (GARAGE_VIEW.shadowShape). No new program, nothing per frame: the shape is rebuilt when the sun has moved, as before.
+  2. THE ROOM LOST ITS SHADOWS once the world had loaded: the clouds through the door are marched first in the frame and used up the shadow store's one bake (shed_shadow.js), so every static depth was stored empty. Only the shed's own render takes the bake now.
+  3. THE APRON'S NEAR PICTURE WAS PAINTED OVER THE FLOOR INSIDE THE DOOR (its own commit, 459361c23): `gview:ground:near`, 1 cm under the floor, the same kind of polygonOffset (-2). A pale strip about 5 m deep, hidden under the dark sheet on live while the sun shines. Every decal of the scene is cut along the room's floor once, at the build (GARAGE_VIEW.cutFloor); nothing per frame. Over the floor before, now 0.000 m2: 180 m2 (main hangar), 292 (large), 108 (small).
+- Mean brightness of the floor on the card (RTX 3080, 1600 x 900, the C172R, afternoon; after opening / 25 s / 60 s / after a clock change):
+  - live 192, Gamer: 61 / 23 / 76 (bluish) / 81
+  - the sheet's cut alone, Gamer: 62 / 62 / 130 / 92 (no shadows left: the sun on the whole floor)
+  - both, Gamer: 62 / 62 / 73 / 65 (75 at 85 s)
+  - both, Retro: 62 / 62 / 73 / 65
+  - all three on hotfix 195, Gamer: 62 / 62 / 73 / 66; Retro: 62 / 62 / 75 / 66
+  A cloud passing over the sun moves these numbers by itself.
+- Also looked at: into the world and back (2, 14 and 40 s after the return, Gamer and Retro, with the first two fixes: lit, shadows there), and the view out of the door in full sun, Gamer and Retro, with all three: the hangar's shadow on the apron is as live's and runs up to the sill, and the strip is gone.
+- The large and the small hangar, Gamer, in the sun, 60 s after going in: both with the door in view, floor lit, shadows there, the shadow outside running up to the sill.
+- Not claimed: the user's 1660 was not tested.
+- GATE GARAGEVIEW 4d (the shape over the floor for 144 suns: 0.000 m2; its outdoor part unchanged; control: at least 396 m2 at the cabin strip and 750 m2 at home when uncut) and 5o; 4e (the decals: nothing over the floor, all of it kept outdoors, each new corner's attributes its triangle's own mix; control: at least 108 m2 uncut) and 5p. Red on live's page: live has no such shape, so 4d and 5o fail there for its absence (4e and 5p were not run on live's page). GATE SHEDSHADOW 10: another scene drawn first in the frame, the bake still holds the shed's casters; its two glass rows 9 follow REDS' e73005e9d.
+- FRAMECOST: red on the same 16 boot/garage rows as hotfix 194 itself (landing: Cub 12,933 and Cessna 14,913 draws, as on 194; GL calls 4 lower on both). No row is new and none is higher.
+- The floor lift (the x4 reflection tried the same day) is dropped: that darkness was faults 1 and 2.
+
+## HOTFIX 197 (16 Dec 2026, A0 · Assist): THE HANGAR FLOOR (on hotfix 196; build cf4c8ad97c1b)
+
+- Holds garage-floor-1 (0da4cf5d6), its entry above. Merged on 196 without a conflict; GATE SHEDSHADOW holds both the glass rows of reds-35-1 and the new row 10.
+- The joint gates on this build and their verdicts are in the landing report (lanes/A0-ASSIST.md, 16 Dec), run before the push.
