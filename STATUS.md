@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 11:33Z
+# WORKER-2 status, 2026-12-16 11:56Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -6,7 +6,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **planes-genfuel-a**, started 11:03Z
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **pilot-set**, started 11:26Z
+- **pilot-set**, started 11:26Z: pilot-set (* Pilot): step 2: planes; 1244ffb74 = 1244ffb74db146a62cc8869ce15a74d84c1f6b40 (fix 2 on 191), built in /workspace/wtfix (node tools/build.js from flyDiy/: exit 0), never committed: steps 1 (trace) and 2 (planes); 8a1e055f1 = 8a1e055f112916a1332dc87b85d0d7289ea4e66a (live 190), built in /
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -443,21 +443,21 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:26 STOPPED planes-genfuel-a after 23 min (4 of 36 gate jobs done; it was going slowly, about 2 to 3 h in all), so that pilot-set can meet 14:00Z. NO VERDICT (stopped); the partial log is pushed (15e1e5952). It reruns WHOLE after pl-hullover-1.
 - The queue now: pilot-set, then pl-hullover-1 (* Perf Lead, a landing today), then planes-genfuel-a, genfuel-m, skid-spec, sheets-1, the deform pair, runout-1, reds-derived187-2, ground-refine-1, cess-history-1, then onelimit-1 with rodshake-1 inside it (last).
 - DROPPED ground-refine-1 and cess-history-1: * World · map reds withdrew them (neither had started; they run on the box now).
+- DROPPED pl-hullover-1: * Perf Lead moved it to WORKER-1 (it had not started). After pilot-set comes the planes-genfuel-a rerun.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | pl-hullover-1 |  |
-| 2 | planes-genfuel-m | 6d7c163e4 |
-| 3 | planes-skid-spec | 405838147 |
-| 4 | planes-sheets-1 |  |
+| 1 | planes-genfuel-m | 6d7c163e4 |
+| 2 | planes-skid-spec | 405838147 |
+| 3 | planes-sheets-1 |  |
+| 4 | deform-ws189-browser | a7d44154d |
 | 5 | deform-ws189-browser | a7d44154d |
-| 6 | deform-ws189-browser | a7d44154d |
+| 6 | deform-ws189-browser-master | c1d0e0def |
 | 7 | deform-ws189-browser-master | c1d0e0def |
-| 8 | deform-ws189-browser-master | c1d0e0def |
-| 9 | onelimit-1 |  |
-| 10 | runout-1 |  |
-| 11 | reds-derived187-2 |  |
+| 8 | onelimit-1 |  |
+| 9 | runout-1 |  |
+| 10 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
