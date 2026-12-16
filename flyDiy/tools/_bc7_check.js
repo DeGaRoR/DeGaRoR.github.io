@@ -12,6 +12,7 @@
 //   5 every mip to 1 x 1, each the 2 x 2 average of the one above
 //   6 house_tarr.js's worker source, run as the worker runs it: the colours one buffer a mip, the layers in their order; the
 //     normals and roughness raw, untouched
+//   7 the stack packed again with new maps: only the new ones are compressed, and it is byte for byte the stack packed whole
 //
 //   node tools/_bc7_check.js
 // Verdict contract: one final `GATE BC7: PASS|FAIL`, exit code to match.
@@ -63,6 +64,12 @@ try {
     const sent = [], cv = class { getContext() { return { setTransform() {}, clearRect() {}, drawImage() {}, getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) }; } };
     const g = { onmessage: null }, W = T.PACK_WORKER_SRC ? T.PACK_WORKER_SRC() : '';
     new Function('self', 'OffscreenCanvas', 'createImageBitmap', 'postMessage', 'performance', 'var onmessage;\n' + W + '\nself.onmessage = onmessage;')(g, cv, () => null, (m, t) => sent.push([m, t]), performance);
+    { const P = 16, D = [[200, 100, 50], [10, 20, 30], [5, 5, 5], [90, 40, 250]].map(c => { const p = new Uint8Array(P * P * 4); for (let i = 0; i < p.length; i += 4) { p[i] = c[0] + (i % 7); p[i + 1] = c[1]; p[i + 2] = c[2]; p[i + 3] = 255; } return p; });
+      const im = D.map((d, i) => ({ i })), cat = I => { const o = new Uint8Array(P * P * 4 * Math.max(1, I.length)); I.forEach((x, k) => o.set(D[x.i], k * P * P * 4)); return o; };
+      let done = 0; const pk = I => { done += I.length; return T.packBc7(P, cat(I), Math.max(1, I.length), bc7Chain); }, keep = new Map(), step = A => { const fr = A.filter(x => !keep.has(x)); return T.joinBc7(A, keep, fr, pk(fr)); };
+      const A1 = [im[0], im[1]], A2 = [im[0], im[1], im[2], im[3]], A3 = [im[3], im[0], im[2]], same = (a, A) => { const b = T.packBc7(P, cat(A), A.length, bc7Chain); return a.length === b.length && a.every((l, k) => l.width === b[k].width && Buffer.compare(Buffer.from(l.data), Buffer.from(b[k].data)) === 0); };
+      const a1 = same(step(A1), A1), a2 = same(step(A2), A2), a3 = same(step(A3), A3);
+      ok(a1 && a2 && a3 && done === 4, '7 packed three times over (2, 4 and 3 maps in another order): the whole stack each time, ' + done + ' layers compressed for ' + im.length + ' maps'); }
     const run = g.onmessage({ data: { px: 16, bc7: true, A: [[200, 100, 50], [10, 20, 30], [5, 5, 5]], N: [[null, [90, 90, 90]]] } });
     run.then(() => { const m = sent[0] && sent[0][0] || {}, a = m.dA && m.dA.mips, n = m.dN;
       const L = a && read(a[0].data.subarray(256, 512), 16, 16, {}), R = n;

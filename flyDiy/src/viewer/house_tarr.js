@@ -202,6 +202,17 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
     return sh;
   }
 
+  // HOUSE-BC7, THE LAYERS ONCE: the stack is packed again whole each time a bake wishes for a map it lacks (4 or 5 times a loading), and
+  // compressing is 46-59 ms a layer: the last pack came 4 s after the world was shown (16 Dec, Retro, 1920 x 1080). So the compressed
+  // layers are kept by their image while the loading goes on, the worker gets the new ones alone, and the stack is put together here.
+  // joinBc7(A, keep, fresh, mips): mips = the fresh layers' [{ data, width, height }], a level an entry, the layers end to end
+  function joinBc7(A, keep, fresh, mips) {
+    const n = fresh.length;
+    fresh.forEach((x, j) => keep.set(x, mips.map(m => { const z = m.data.length / n; return { data: m.data.subarray(j * z, (j + 1) * z), width: m.width, height: m.height }; })));
+    if (n === A.length) return mips;   // (the first pack: as it came)
+    const L = keep.get(A[0]);
+    return L.map((l, k) => { const z = l.data.length, d = new Uint8Array(z * A.length); A.forEach((x, i) => d.set(keep.get(x)[k].data, i * z)); return { data: d, width: l.width, height: l.height }; });
+  }
   function make(THREE, opts) {
     const o = Object.assign({ px: 512, onReady: null, HG: null }, opts || {});
     const HG = () => o.HG || (typeof window !== 'undefined' && window.HOUSE_GEN) || null;
@@ -390,6 +401,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       };
     }
     let NRsrc = new Map();
+    const KEEP = new Map(); let keepT = 0;   // HOUSE-BC7 (joinBc7): let go two minutes after the last pack
     // ---- THE PASS, OFF THE MAIN THREAD (G845, C2c follow-up; G840's cooked layers were withdrawn for their bytes) ----
     // The maps go to a Blob worker whose source IS packDrawer + packStack - an OffscreenCanvas there, the same
     // willReadFrequently 2D canvas, the same draws - as their files (decoded there) or drawn here (the maps the layer
@@ -414,6 +426,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
       const file = x => typeof x.src === 'string' && x.src && x.naturalWidth > 0 && x.naturalWidth <= px && x.naturalHeight <= px && typeof fetch === 'function';
       // A normal/rough map may feed several layer pairs. Prepare each input once
       // per pack, preserving the page's exact resize bytes without retaining a cache.
+      const zip = !!stats.bc7Want && !CHECK, freshA = zip ? A.filter(x => !KEEP.has(x)) : A;   // HOUSE-BC7: the layers not compressed yet (all of them on the first pack)
       const prepared = new Map();
       const bm = x => {
         if (!x || Array.isArray(x)) return Promise.resolve(x || null);
@@ -421,7 +434,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         const job = file(x) ? fetch(x.src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch(() => here(x)) : here(x);
         prepared.set(x, job); return job;
       };
-      return Promise.all([Promise.all(A.map(bm)), Promise.all(N.map(p => Promise.all([bm(p[0]), bm(p[1])])))]).then(([BA, BN]) => new Promise((res, rej) => {
+      return Promise.all([Promise.all(freshA.map(bm)), Promise.all(N.map(p => Promise.all([bm(p[0]), bm(p[1])])))]).then(([BA, BN]) => new Promise((res, rej) => {
         mk.inputs = Math.round(now() - t0); if (mk.here) { mk.hereMs = Math.round(mk.hereMs); mk.hereMax = +mk.hereMax.toFixed(1); }
         const url = URL.createObjectURL(new Blob([PACK_WORKER_SRC()], { type: 'text/javascript' }));
         const w = new Worker(url, { name: 'town / houses / texture array pack' });
@@ -429,11 +442,12 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
         w.onmessage = e => { mk.recv = Math.round(now() - t0); done(); if (e.data && e.data.bc7Ms != null) mk.bc7Ms = e.data.bc7Ms; if (e.data && e.data.dA) res(e.data); else rej(new Error(e.data && e.data.err || 'no stacks')); };
         w.onerror = e => { done(); rej(new Error(e && e.message || 'worker error')); };
         const tr = [...new Set([...BA, ...BN.flat()].filter(b => b && (typeof b.close === 'function' || ArrayBuffer.isView(b))).map(b => ArrayBuffer.isView(b) ? b.buffer : b))];
-        w.postMessage({ px, A: BA, N: BN, bc7: !!stats.bc7Want && !CHECK }, tr);   // (build(): HOUSE-BC7) ?tarrcheck=1 compares the raw stacks
+        w.postMessage({ px, A: BA, N: BN, bc7: zip }, tr);   // (build(): HOUSE-BC7) ?tarrcheck=1 compares the raw stacks
         mk.posted = Math.round(now() - t0);
       })).then(D => {
         stats.where = 'worker'; stats.packMs = Math.round(now() - t0);   // (the wall: the worker's draws, not the page's time)
         mk.t0 = Math.round(t0);
+        if (zip && D.dA.mips) { mk.bc7New = freshA.length; mk.bc7Kept = A.length - freshA.length; D.dA.mips = joinBc7(A, KEEP, freshA, D.dA.mips); if (keepT) clearTimeout(keepT); keepT = setTimeout(() => { keepT = 0; KEEP.clear(); }, 120000); if (keepT && keepT.unref) keepT.unref(); }
         if (CHECK) {
           const L = local(), S = px * px * 4, wh = x => Array.isArray(x) ? 'flat' : x ? (x.naturalWidth || x.width) + ' ' + String(x.src || '').split('/').pop() : '-';
           const diff = (a, b, src) => { let n = 0; const lay = []; for (let o = 0; o < a.length; o += S) { let c = 0, mx = 0; for (let i = o; i < o + S; i++) { const v = Math.abs(a[i] - b[i]); if (v) { c++; if (v > mx) mx = v; } } n += c; if (c) lay.push([o / S, c, mx, src(o / S)]); } return { n, lay }; };
@@ -508,7 +522,7 @@ mat3 tFrame(vec3 eye_pos, vec3 surf_norm, vec2 uv) {
     return { classify, classifyMat, slot, hook, begin, merge, end, material, lit: U.tLit, U, stats, pack: (A, N) => packOff(o.px, A, N), get ready() { return !!U.tAlb.value && !building; } };
   }
 
-  const api = { make, editPlain, editGlass, rawHook, packDrawer, packStack, PACK_WORKER, PACK_WORKER_SRC, NS, TW };
+  const api = { make, editPlain, editGlass, rawHook, packDrawer, packStack, PACK_WORKER, PACK_WORKER_SRC, packBc7, joinBc7, NS, TW };
   if (typeof window !== 'undefined') window.HOUSE_TARR = api;
   return api;
 })();
