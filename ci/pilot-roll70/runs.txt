@@ -1,1 +1,2 @@
 roll_cub_w11_70|exit 0|WDIR=70 node --max-old-space-size=4096 tools/_p_roll.js fly cub HOME w11 day
+roll_cub_w17_70|exit 0|WDIR=70 node --max-old-space-size=4096 tools/_p_roll.js fly cub HOME w17 day
