@@ -1,0 +1,30 @@
+[run_gates] 0/1 jobs done · running GAUGECULL 30 s
+[run_gates] 0/1 jobs done · running GAUGECULL 60 s
+[run_gates] 0/1 jobs done · running GAUGECULL 90 s
+[run_gates] 0/1 jobs done · running GAUGECULL 120 s
+[run_gates] 0/1 jobs done · running GAUGECULL 150 s
+[run_gates] 0/1 jobs done · running GAUGECULL 180 s
+[run_gates] 0/1 jobs done · running GAUGECULL 210 s
+[run_gates] 0/1 jobs done · running GAUGECULL 240 s
+[run_gates] 0/1 jobs done · running GAUGECULL 270 s
+[run_gates] 0/1 jobs done · running GAUGECULL 300 s
+[run_gates] 0/1 jobs done · running GAUGECULL 330 s
+[run_gates] 0/1 jobs done · running GAUGECULL 360 s
+[run_gates] 0/1 jobs done · running GAUGECULL 390 s
+[run_gates] 0/1 jobs done · running GAUGECULL 420 s
+[run_gates] 0/1 jobs done · running GAUGECULL 450 s
+[run_gates] 0/1 jobs done · running GAUGECULL 480 s
+[run_gates] 0/1 jobs done · running GAUGECULL 510 s
+[run_gates] 0/1 jobs done · running GAUGECULL 541 s
+[run_gates] 0/1 jobs done · running GAUGECULL 571 s
+=== GAUGECULL ===
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+
+──────── summary ────────
+GAUGECULL PASS   596.1 s
+total            596.1 s
+wall             596.1 s  (jobs 2)
+
+BATTERY: PASS
