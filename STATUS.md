@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T14:04:35Z)
+# WORKER-3 status (2026-12-16T14:05:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -891,9 +891,11 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [14:00Z] * Perf Lead: pl-evenwait-1e DONE. Base 931c6fcf7 (master, hotfix 191, built, alone): SIMWORKER-EDGES FAIL (2). The 2 rows ('inline errors' / 'simw errors': event skip: the flight ended before it (crashed) at step 1688/1690, phase TAXI ... a tail member broke ... the edit moved af_car2) are IDENTICAL, word for word, to the candidate 3ecaed0b6's 2 rows, so this red is already on master. In ci/pl-evenwait-1e/ on claude/ci-results-pl-evenwait-1.
 [14:00Z] QUEUE PLACES (WORKER-3, 14:00Z): running reds-36-wr / 1 reds-derived187-3 / 2 planes-lim1a-rows / 3 floatkit-limits-1 (last)
 [14:04Z] * A0 REDS: reds-36-wr step 1, _wr_proof.sh (6686740f5; origin/master was 065eb4a71 when fetched), exit 0, PROOF DONE. old: 1 of 10 FAIL (old 1: 'impostor instances 45353 != canopy instances 45020 - a tier is missing trees'); 9 PASS. new: 8 of 8 PASS (174-198 frames, 58 fill chunks, 0 not whole, 9-11 s each). Both faults FAIL as wanted: 'a species without room' (58 of 58 not whole; 65924 != 85317) and 'one tree in 50 never written' (58 of 58 not whole). The whole output is in summary.txt. Steps 2 (bfb8b897c) and 3 (71167ea58) running.
+[14:05Z] * A0 REDS: reds-36-wr DONE. Step 2, bfb8b897c (the ref's parent): WORLDRENDER PASS (10.0 s), COMMITHYGIENE PASS (0 findings), BUILT PASS (the committed outputs = the fresh build). Step 3, 71167ea58 (tip of claude/reds-29): COMMITHYGIENE PASS (0 findings), BUILT PASS. All in ci/reds-36-wr/ (s1_proof.log, s2_bfb8b897c.log, s3_71167ea58.log, summary.txt).
+[14:05Z] QUEUE PLACES (WORKER-3, 14:05Z): running reds-derived187-3 / 1 planes-lim1a-rows / 2 floatkit-limits-1 (last)
 
 ## Running now
-reds-36-wr
+reds-derived187-3
 
 ## Queue, in run order
 1. planes-ws335-m - 542b256e43fab834f68e6e473b696d882c3a9549 (542b256e4)  **PAUSED** (until its owner asks again)
@@ -910,10 +912,9 @@ reds-36-wr
 12. reds-d56-3b - d56dcfafcf42e709241b632a65d136eeb8316d73 (d56dcfafc)  **PAUSED** (until its owner asks again)
 13. reds-caravan-after - 0af88dba0929a817857d404cfe86e3c2a6d44c49 (0af88dba0), build  **PAUSED** (until its owner asks again)
 14. a0-182a - 0ad8f007cfea25466d4f3e989e36db2f0467337c (0ad8f007c)  **PAUSED** (until its owner asks again)
-15. reds-derived187-3 - 0ebda7e704aa12eb696d8418aa3c9b8bca8f5999 (0ebda7e70)
-16. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
-17. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
-18. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
+15. planes-lim1a-rows - 473fde8af3d7aedd0243ac370e26a591b62b014a (473fde8af), build
+16. floatkit-limits-1 - 080847b44c45c4a739f6637cf0605cd671cee7e1 (080847b44), build
+17. **PAUSED** master-node-37dd-sk3of3 (A0 REDS: master 37dd63efe, third 3 of 3 = 151 gates, batches of 20)
 
 ## Done (pushed)
 | job | ref | branch |
@@ -1118,6 +1119,7 @@ reds-36-wr
 | pilot-bowl-g1-w3 | 90e51f3b2 | claude/ci-results-pilot-bowl-g1-w3 |
 | pl-evenwait-1 | 3ecaed0b6 | claude/ci-results-pl-evenwait-1 |
 | pl-evenwait-1e | 931c6fcf7 | claude/ci-results-pl-evenwait-1e |
+| reds-36-wr | 6686740f5 | claude/ci-results-reds-36-wr |
 
 ## Dropped (never run)
 - a0-167: CANCELLED 2026-12-12T18:13:58Z by A0 Assist (its tree had a branch that was not ready); replaced by a0-167b; nothing more pushed
