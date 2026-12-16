@@ -212,7 +212,8 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   // (AFB39, 10 Dec: the user's AFB (39) save is the first to SAY - lights off on 02/20, East Point, Plateau Wild Strip and Pacific's gravel,
   //  auto on the Glider Field's grass, which is unlit. Those five by name, and no other; GATE CONTRACTS holds that no night job goes there)
   const dark = land.filter(f => says(f) && !runwayKitOf(f).lights).map(f => f.id).sort().join(' ');
-  ok(dark === 'nv_strip w15 w2 w21 w23', 'CLASS the strips the user switched to unlit are unlit, those five alone', dark);
+  // (AFB41, map rev 40, 14 Dec: + w24 Deer's Bar - the user's AFB (41) save says 'auto' on its grass, which is unlit; CONTRACTS lists it lit: false)
+  ok(dark === 'nv_strip w15 w2 w21 w23 w24', 'CLASS the strips the user switched to unlit are unlit, those six alone', dark);
   const F = id => world.aerodromes.find(f => f.id === id);
   // (AFB39: w2 is read by its class, its kit set aside - the user's record switches its lights off; as it ships, the row after)
   const KH = runwayKitOf(F('HOME')), K2 = runwayKitOf(Object.assign({}, F('w2'), { kit: undefined })), K2s = runwayKitOf(F('w2')), K20 = runwayKitOf(F('w20')), K3 = runwayKitOf(F('w3'));
