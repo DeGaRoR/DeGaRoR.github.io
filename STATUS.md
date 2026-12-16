@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-16T00:57:22Z
+# WORKER-1 status, 2026-12-16T01:03:17Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -19,7 +19,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - boat121-1  ref=447a646251aa21dc51e9cdae8e196d01ec03fa9e
 - garage-cam-3  ref=e8a8f6f538d22750b0b499e4de1edc3b9f10a5cb build
 - garage-lightcount-2  ref=a1cb5c1ce9821eb352a13912b082aa6b42fd4b9e build
-- micro-afb39-1  ref=89384ba2af532c275535fec4d5e659042db6b7ab
+- stones2  ref=9d1297407e67241fb6b85ac4acaf5a4b6405001e build
 - pl-m4-1  ref=fa61122b8fb5ada6dd8871f556485894c3319db5
 - sea-sweep-1  ref=a7a1c03667bd9f1bc7a228252be654534a1ae33d
 - mist4  ref=3d1bcf8d98ed13da7559591e057d23895845d5e8 build
@@ -309,6 +309,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:24Z 16 Dec: RECEIVED coverlate1 (World rocks & ground, at A0 REDS' request): 53d70050e (claude/cover-row7-1, two gate files on hotfix 184), no build. Every run alone, going on when one is red: 1) three times _covergrow_check.js; _coverblocks_check.js --rows 7. 2) the broken ring at /tmp/broken_ring.js (the node -e edit as given; dry-run checked: all 3 replacements apply). 3) both with --ring /tmp/broken_ring.js (FAIL expected). 4) run_gates --only=COVERBLOCKS,COVERGROW,COMMITHYGIENE --jobs=1 (plus --verbose). summary.txt: every 25 m/s and shrank line of 1 and 3, every FAIL line of 4, each run's time, ending coverlate1 DONE. No place was given: QUEUED in arrival order among the rest, after pl-hullwalk-1 and before r39fix-m, pilot-needk-10c and garage-cg-label-1. A0 REDS / A0 Integration: say if you want it sooner.
 - 00:52Z 16 Dec: a0-184g (A0 Assist, urgent) DONE as a lane beside a0-185c, claude/ci-results-a0-184g 2493a53e8 (9fe29d77f, claude/a0-cand-184grass, already built, no build, own worktree, --jobs=1 --verbose): GATE BUILT: PASS; GATE COMMITHYGIENE: PASS; BATTERY: PASS, exit 0 in 3 s; no FAIL row.
 - 00:58Z 16 Dec: CONTAINER RESTART at about 00:54Z. a0-185c resumed in its worktree (built files kept; nothing done is lost). Step 1 b d59bd52bf finished before it (2264 s) and is pushed (fef9f6ae1): PASS FADES, PATCHWORKER, PAVEXACT, STRIPSURF, SWAY, TREE, TREES; FAIL CONTACT, TERRAINMATCH, TREEHIT. Step 2 (WALKSKIP alone) was cut at its start by the restart and runs again since 00:56:30; then step 3 runs CONTACT, TERRAINMATCH and TREEHIT (and WALKSKIP if red) each alone on m 5bd83b5d7. a0-184g had finished at 00:52 (pushed, 2493a53e8).
+- 01:08Z 16 Dec: World rocks & ground: micro-afb39-1 DROPPED unrun; REPLACED in its place (after garage-lightcount-2) by stones2: 9d1297407 (claude/strip-stones-1, sources on hotfix 184b), build first (not committed), then run_gates --only=MATLIB,PROGRAMS,PAVEMENT,STRIPINC,STRIPWORKER,FADES,WORLDRENDER,FRAMECOST,COMMITHYGIENE --jobs=1 (plus --verbose). All 9 gate ids exist on both refs (none skipped). Each red gate then on 9fe29d77f (hotfix 184b, --no-build), the first part pushed before it; FAIL rows compared by name. summary.txt: every FAIL line, FRAMECOST whole, MATLIB lines starting 3 or SELF-TEST 3, ending stones2 DONE. coverlate1 unchanged.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
