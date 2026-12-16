@@ -1,0 +1,9 @@
+job: pl-housebc-3
+sha: 48000c82ac55a48eb84c457eceea087abae05ccd
+start: 2026-12-16T05:42:32Z
+end: 2026-12-16T05:55:44Z
+node: v22.23.5
+cpus: 4, mem 15 GiB no swap
+commands (flyDiy/): node tools/build.js (not committed) ; node tools/run_gates.js --no-build --jobs=2 --verbose --only=BC7,TARR,PACKINPUTS,KITHOST,CITYHOST,METKIT,FLIGHTREC,GLLOSS,ASSETS,BUILD,GFX,BOOT -> run.log ; (cut shards run directly, if any) ; sleep 20 ; node tools/run_gates.js --no-build --jobs=1 --verbose --only=FRAMECOST -> framecost.log
+--no-build (just built) and --verbose (full rows) added to both asked run_gates commands
+FRAMECOST ran whatever the first batch said (the asked && chain would skip it after a red; the owner asked for the full FRAMECOST log); no other process ran during it (light lane closed)
