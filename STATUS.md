@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T09:16:55Z)
+# WORKER-3 status (2026-12-16T09:17:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -836,6 +836,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [09:07Z] * Pilot: pilot-least-h2 step 3 (c727813c3): UNIFY FAIL on all 4 shards; WS109 PASS on all 4 shards. UNIFY's 5 FAIL rows (STRIP archetype cub expert / Megan / Brian / Stig HOME>tw_ski on tw_ski [normal], and TAIL Cessna 172 list:50 HOME>tw_ski judged NO) are the same as in pilot-least-g2's master log. No gate showed a FAIL row that master lacks, so nothing ran on e0218fdc7. Job DONE; everything is pushed in ci/pilot-least-h2/.
 [09:07Z] QUEUE PLACES (WORKER-3, 09:07Z): running a0-190a / 1 reds-29c-taxiclear / 2 reds-35-hw / 3 reds-derived187-3 / 4 planes-lim1a-rows / 5 floatkit-limits-1 (last)
 [09:16Z] * A0 Assist: a0-190a step 1, b 34f466ffe (build bc0e99a7a2fe, flight_core sha256 e10be6be3cb9...): 20/22 PASS. PAVEMENT FAIL (1 row: 'the band law ...': in pavement.js the shader's law has 5 of 6 lines, LOST 'float c = (h.x - 0.5) * ...'). JOINPARITY 3 FAIL: metal Cessna worst 2.29e-1, mass 1069.480/1061.801 kg; twin floatplane worst 5.24e-2; metal Cessna engine nodes. Now running both alone on m 4b0972afc. b.log + summary pushed in ci/a0-190a/.
+[09:17Z] * A0 Assist: a0-190a step 2: PAVEMENT on m 4b0972afc = PASS, so the b FAIL ('the band law': the shader's law in pavement.js has 5 of 6 lines, LOST 'float c = (h.x - 0.5) * ...') happens only on b. JOINPARITY on m is running.
 
 ## Running now
 a0-190a
