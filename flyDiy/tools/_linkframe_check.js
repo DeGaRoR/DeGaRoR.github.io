@@ -190,10 +190,18 @@ async function nightRun() {
   const S2 = F.second || {}, brief = S => S.ok ? 'again ' + S.again + ', pavement ' + S.pav2 + ' new (' + S.pav1 + ' drawn in the first), other variants ' + S.other + '; links ' + S.links1 + ' then ' + S.links2 + ' (' + S.inF2 + ' in frames); the aeroplane has ' + S.own1 + ' then ' + S.own2 + '; world lights ' + S.world1 + ' then ' + S.world2 : 'no second flight: ' + (S.why || '');
   ok(S2.ok && S2.mats1 > 20 && S2.pav1 > 0 && S2.own2 !== '2,1' && S2.own2 !== '0,0', '10a both flights flew, the first drew the world and its pavement, the second aeroplane has fewer lights than the share but not none (the row can see)', S2.ok ? S2.mats1 + ' and ' + S2.mats2 + ' materials, pavement ' + S2.pav1 + ', point,spot ' + S2.own1 + ' then ' + S2.own2 : S2.why);
   ok(S2.ok && S2.again === 0 && S2.pav2 === 0, '10b the second roll-out, with an aeroplane of fewer lamps, links nothing of the world the first flight had', brief(S2) + (S2.again ? '; ' + S2.who.slice(0, 8).join('; ') : ''));
-  { const { lift } = require('./_lift_probe.js'), T = async q => { try { return await lift({ query: q, liftOnly: true }); } catch (e) { return { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; } };
+  { const { lift } = require('./_lift_probe.js'), T = async (q, only) => { try { return await lift({ query: q, liftOnly: !!only }); } catch (e) { return { boot: { ok: false, why: String(e && e.stack || e).slice(0, 400) } }; } };
     const A = await T(XQ), b = A.boot, sum = a => (a || []).reduce((x, y) => x + y, 0);
     ok(b.ok && b.last3.length === 3 && b.first30.length === 30 && sum(b.last3) + sum(b.first30) === 0 && !(A.lift && A.lift.over), '11 nothing is missing when the garage\'s screen lifts: no draw held in the 3 frames before it nor the 30 after, the limit not met', JSON.stringify(b) + ', the wait ' + JSON.stringify(A.lift));
-    if (!ONE) { const C = await T('liftwait=0'), c = C.boot; ok(c.ok && sum(c.last3) + sum(c.first30) > 0, '11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)', JSON.stringify(c)); } }
+    // 12: what may still appear late after a lift, by name and with its count of draws (A0, 16 Dec: the list is in the HANDOVER; anything
+    //     else fails). None is the aeroplane, the floor or the door. Counted 26, 3, 34 and 2 in the model (400 ms a link, 4 threads)
+    const KNOWN = [[/^boot shed \| garage \/ door view \/ shadow \//, 40], [/^open shed \| editor \/ design aids \/ indicator lines \//, 8], [/^open shed \| ui \/ garage labels \//, 50],
+      [/^rollout world \| aircraft \/ shadow fold \/ depth \/(?!.*its shadow)/, 4]];   // (the fold's one draw in the picture: it writes no colour and no depth; its shadow is never held)
+    const step = n => (A.steps || []).find(x => x.name === n) || {}, off = (A.left || []).filter(q => !KNOWN.some(([re, n]) => re.test(q.k) && q.draws <= n));
+    ok(step('another aeroplane opened').frames > 30 && step('the roll-out').ok && step('the way back').ok && A.left && !off.length, '12 after the lifts, another aeroplane opened, the roll-out and the way back, only the known parts come late', off.length ? off.map(q => q.k + ' x' + q.draws).join('; ') : (A.left || []).map(q => q.k + ' x' + q.draws).join('; ') || 'nothing late');
+    const fm = step('the roll-out').film || [], lost = fm.reduce((a, q) => a + q.held, 0);
+    ok(step('the roll-out').anim === 'played' && fm.length > 100 && lost === 0, '13 the roll-out\'s film leaves no draw out (the real card, 16 Dec: 1 590 and 666 in its first two frames)', step('the roll-out').anim + ', frames ' + fm.length + ', left out ' + lost);
+    if (!ONE) { const C = await T('liftwait=0', true), c = C.boot; ok(c.ok && sum(c.last3) + sum(c.first30) > 0, '11b CONTROL ?liftwait=0: draws are held at the lift (row 11 sees the fault)', JSON.stringify(c)); } }
   if (!ONE) {
     const C = await run('linkguard=0&lightslots=0');
     ok(C.A > 0, '9 CONTROL ?linkguard=0&lightslots=0: the old garage links inside frames (the gate sees the fault)', C.A + ' in frames; lights ' + C.lights);

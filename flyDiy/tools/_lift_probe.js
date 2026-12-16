@@ -53,6 +53,7 @@ async function lift(o) {
       await P.until(() => false, 20000); const r = read(name, t, tl, true); r.ok = ok; { const T = W.FLYDIY_TRIPS || [], x = T[T.length - 1] || {}; r.anim = x.anim; r.film = film.splice(0); console.log('   the film: ' + r.anim + ', frames ' + r.film.length + ', most draws left out of one ' + Math.max(0, ...r.film.map(q => q.held)) + ', the first ten ' + r.film.slice(0, 10).map(q => q.held + '/' + q.sh).join(' ')); } out.steps.push(r); };
     await trip('bGo', 'rollout', 'the roll-out'); await trip('bHangar2', 'rollin', 'the way back');
   }
+  out.left = [...who].map(([k, q]) => ({ k, draws: q.frames }));
   out.who = [...who].map(([k, q]) => k + ' | ' + q.frames + ' frames, ' + Math.round(q.t0 - tL) + ' to ' + Math.round(q.t1 - tL) + ' ms after the boot\'s lift'); for (const l of out.who.slice(0, 60)) console.log('   left out: ' + l);
   try { P.close && P.close(); } catch (e) {}
   return out;
