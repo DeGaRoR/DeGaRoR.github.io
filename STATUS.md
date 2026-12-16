@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-16 03:46Z
+# WORKER-2 status, 2026-12-16 03:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -317,21 +317,23 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 02:49Z pl-linkearly-1 WITHDRAWN unrun by Perf Lead (the switch won't become a ready). pl-fcbis-6 stays.
 - 03:23Z Queued planes-band-1 (Planes; b 726288ccb, m 9fe29d77f, both built here) after pc6-water-1, before planes-genfuel-a. The --write baseline stays in the worktree and is copied out as b_realband_baseline.json; nothing committed.
 - 03:46Z a0-ls4 (A0 Assist, a landing waits; b 046fd8a8b, m e723d4d08 hotfix 185) STARTED 03:45:44, alone. planes-genfuel-a's third attempt was only 5 min in, so it was STOPPED (NO VERDICT, cut3_run.log) and reruns right after a0-ls4, rather than make the landing wait about 2 h. Steps 1-3 on b, push after each; reds alone on m. A cut shard is rerun directly with no timer.
+- 03:50Z Queued planes-dc3-1 (Planes, A0 Integration's question for the 16:00 landing; a 5c93fd87c built here, m fc58d4cca) after a0-ls4, before planes-genfuel-a. summary.txt holds both logs' lines and ends with DONE.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
-| 1 | planes-genfuel-a | e4c594cb2 |
-| 2 | planes-genfuel-m | 6d7c163e4 |
-| 3 | planes-skid-spec | 405838147 |
-| 4 | planes-sheets-1 |  |
-| 5 | pl-fcbis-6 |  |
-| 6 | deform-ws189-browser | a7d44154d |
+| 1 | planes-dc3-1 |  |
+| 2 | planes-genfuel-a | e4c594cb2 |
+| 3 | planes-genfuel-m | 6d7c163e4 |
+| 4 | planes-skid-spec | 405838147 |
+| 5 | planes-sheets-1 |  |
+| 6 | pl-fcbis-6 |  |
 | 7 | deform-ws189-browser | a7d44154d |
-| 8 | deform-ws189-browser-master | c1d0e0def |
+| 8 | deform-ws189-browser | a7d44154d |
 | 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | pilot-l1w-g-b | 30025bb4c |
+| 10 | deform-ws189-browser-master | c1d0e0def |
 | 11 | pilot-l1w-g-b | 30025bb4c |
+| 12 | pilot-l1w-g-b | 30025bb4c |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
