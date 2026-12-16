@@ -1,11 +1,12 @@
-# WORKER-2 status, 2026-12-16 09:55Z
+# WORKER-2 status, 2026-12-16 10:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
 ## Running now
 - **pilot-least-g1**, started 06:16Z: pilot-least-g1: 37972fc95 (claude/approach-least merged on 186) built here from sources, never committed; red gates again on master 008d91cf1 (committed built files, no build) in m/. m/MISSIONFEAS running; build|0|37972fc95b41772f64416248bcedbd83b89070e5|node tools/build.js (in flyDiy); PILOT|0|3797
 - **storecub**, started 08:06Z
-- **pilot-bowl9**, started 09:55Z
+- **pilot-bowl9**, started 10:09Z: pilot-bowl9 (* Pilot): step 1; ref a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), built in /workspace/wt (node tools/build.js from flyDiy/: exit 0), never committed; step 3 only: 55b96b5420492c85bc7ec3d7b2daeaa0ae1387c7 (55b96b542, the old flare), its own checkout in /workspace/wtfix, built t
+- **pilot-bowl-g1**, started 10:09Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -424,24 +425,27 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:55 pilot-bowl9 STARTED (* Pilot; moved from WORKER-3 at A0's word). The job text is the one Pilot resent, with 9 steps. a9a7b46a5 is built in wt and the old flare 55b96b542 in wtfix. It runs ahead of everything; pl-fcbis-6 pauses between its refs and resumes after.
 - pilot-least-g1 and every storecub run had already ended (closed 370d1bc9f); nothing of them is still running.
 - pilot-bowl-g1 is HELD (A0: its ref a9a7b46a5 is being replaced). When Pilot's new SHA comes it goes first, with PILOT, STORY, ONEWAYLAND, FINALCLEAR, DESTTO and MISSIONFEAS only, the short ones first, each pushed as it ends; needed by 15:30Z. TOUR, UNIFY and WS109 have moved to WORKER-5 and WORKER-3.
+- 10:10 pilot-bowl9: step 1 pushed (ALTIPORT shard 4/6 PASS on a9a7b46a5). Step 2 STOPPED at * Pilot's word, NO VERDICT (stopped). Step 3 (the old flare 55b96b542, shard 4/6) runs now in wtfix, then the job ends; steps 4 to 9 are flown elsewhere.
+- 10:10 pilot-bowl-g1 STARTED on 90e51f3b2 (fix 2 on hotfix 190; needed by 15:00Z), first in the lane: 1 FINALCLEAR,ONEWAYLAND,PILOT,STORY; 2 DESTTO; 3 MISSIONFEAS. Each FAIL row is marked NEW or GONE against pilot-least-h1's b logs (FINALCLEAR against h3). pl-fcbis-6 pauses between its refs until both jobs are done.
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
 |---|---|---|
 | 1 | pl-fcbis-6 |  |
-| 2 | planes-genfuel-a | e4c594cb2 |
-| 3 | planes-genfuel-m | 6d7c163e4 |
-| 4 | planes-skid-spec | 405838147 |
-| 5 | planes-sheets-1 |  |
-| 6 | deform-ws189-browser | a7d44154d |
+| 2 | q_179_pl-fcbis-4.sh_a183.sh_b9.sh |  |
+| 3 | planes-genfuel-a | e4c594cb2 |
+| 4 | planes-genfuel-m | 6d7c163e4 |
+| 5 | planes-skid-spec | 405838147 |
+| 6 | planes-sheets-1 |  |
 | 7 | deform-ws189-browser | a7d44154d |
-| 8 | deform-ws189-browser-master | c1d0e0def |
+| 8 | deform-ws189-browser | a7d44154d |
 | 9 | deform-ws189-browser-master | c1d0e0def |
-| 10 | onelimit-1 |  |
-| 11 | cess-history-1 |  |
-| 12 | ground-refine-1 |  |
-| 13 | runout-1 |  |
-| 14 | reds-derived187-2 |  |
+| 10 | deform-ws189-browser-master | c1d0e0def |
+| 11 | onelimit-1 |  |
+| 12 | cess-history-1 |  |
+| 13 | ground-refine-1 |  |
+| 14 | runout-1 |  |
+| 15 | reds-derived187-2 |  |
 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
