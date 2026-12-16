@@ -3,6 +3,8 @@ build: build bc0e99a7a2fe; sha256 flyDiy/tools/flight_core.js (built, uncommitte
 
 ##### (1) b (34f466ffe): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=UISMOKE,BOOT,GFX,BC7,TARR,PACKINPUTS,KITHOST,CITYHOST,METKIT,FLIGHTREC,GLLOSS,WORLDRENDER,PAVEMENT,PAVEXACT,MICRO,PROGRAMS,MATLIB,ASSETS,COVER,IMPHOLD,TREES,JOINPARITY (09:07:26)
 ##### (1) b exit 1 (09:16:44)
+##### (2) m, JOINPARITY alone (4b0972afc): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=JOINPARITY (09:17:24)
+##### (2) m, JOINPARITY alone exit 1 (09:19:57)
 ##### (2) m, PAVEMENT alone (4b0972afc): cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=PAVEMENT (09:17:02)
 ##### (2) m, PAVEMENT alone exit 0 (09:17:21)
 
@@ -28,11 +30,13 @@ ASSETS       | PASS                                     | -
 COVER        | PASS                                     | -
 IMPHOLD      | PASS                                     | -
 TREES        | PASS                                     | -
-JOINPARITY   | 3 FAIL                                   | -
+JOINPARITY   | 3 FAIL                                   | 4 FAIL
 
 == FAIL rows by name: < b only / > m only (gates run on both):
 --- PAVEMENT
   < FAIL the band law: absent = today's (squeeze 1, dilation 0, half 1.948 m on a 20 m strip); the drawn rutLaw = the felt laneLaw over 6 cases; the shader's law in pavement.js (5 of 6 lines - LOST: float c = (h.x - 0.5) * (halfW * (h.y < 0.7 ? 0.35 : 0.8) / RL.x + 2.0 * RL.y)); both keys a strip's pav
+--- JOINPARITY
+  > FAIL no tool flies a validated build raw: _walkskip_check.js
 
 == FAIL rows word for word, b:
 --- PAVEMENT: FAIL
@@ -44,6 +48,12 @@ JOINPARITY   | 3 FAIL                                   | -
   FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
 
 == FAIL rows word for word, m:
+--- JOINPARITY: 4 FAIL
+       (the load chain's files changed since the capture of 2026-12-08T03:08:25.202Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+  FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1069.480/1061.801 kg, worst 2.29e-1 - FIRST: node 0 (S0BL).m 8.484753257533473 vs 8.477218907026227  [chain computed]
+  FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598  [chain computed]
+  FAIL metal Cessna: the engine nodes as written at x -0.604 m, in the game at -0.604 (the join's engines[0].x = -0.6035)
+  FAIL no tool flies a validated build raw: _walkskip_check.js
 
 == each red section with no FAIL-word row, whole (b):
 
