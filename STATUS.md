@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-16T16:01:40Z)
+# WORKER-3 status (2026-12-16T16:12:16Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -904,6 +904,7 @@ QUEUE PLACES (WORKER-3, 08:22Z): running pilot-least-h2 / 1 a0-190a / 2 planes-l
 [15:34Z] * Planes: planes-lim1a-rows. Step 1 rerun (absolute root), all 4 exit 0. dc3: 9 of 27 keys differ a vs m: mass 9928.9 vs 9856.3, cgX 4.858 vs 4.816, margin 0.146 vs 0.156; led.fuselage 1336.03 vs 1272.97, the biggest move. fig: 65 of 105 keys differ, e.g. caravan margin 3.38 vs 4.73, beaver tailArm 6.917 vs 6.5, c172 cabH 1.51 vs 1.45. The JSONs are in summary.txt. Step 2, m _stol_check.js: GATE STOL PASS, exit 0. Step 3 (arch --only=caravan) running.
 [15:47Z] * Planes: planes-lim1a-rows step 3, _arch_check.js --only=caravan: a = ARCHETYPES FAIL (2), m = FAIL (2), with the same 2 rows word for word on both sides: 'Caravan-alike: the circuit completes - null' and 'Caravan-alike: full stop inside 700 s - FINAL at 700 s'. Step 4 (hitbox, alone) running.
 [16:01Z] * Planes: planes-lim1a-rows step 4, _hitbox_check.js, each side alone: a = HITBOX PASS (exit 0), m = HITBOX PASS (exit 0). Step 5 (m takeoff) running.
+[16:12Z] * Planes: planes-lim1a-rows step 5, m _takeoff_check.js: GATE TAKEOFF: FAIL (exit 1), 1 row: 'turn-around (cub, East Point): never off the strip - 7.5 s, -5.7 m past an end'. Step 6 (a _stol_samebits.js --capture) running.
 
 ## Running now
 planes-lim1a-rows
