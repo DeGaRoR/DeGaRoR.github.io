@@ -1847,7 +1847,7 @@ function makePilot(sim, def, world, opts) {
     if (PR) {
       const handSide = PR.hand === 'right' ? -1 : PR.hand === 'left' ? 1 : 0;
       if (handSide) {
-        if (sideForced && side !== handSide) { if (!ap.protocolSaid) { ap.protocolSaid = true; say('protocol-overridden', 'the ' + PR.hand + '-hand circuit declared at ' + (to.id || 'the strip') + ' is flown ' + (side > 0 ? 'left' : 'right') + '-hand — the terrain on that side'); } }
+        if (sideForced && side !== handSide) { if (!ap.protocolSaid) { ap.protocolSaid = true; say('protocol-overridden', 'the ' + PR.hand + '-hand circuit declared at ' + (to.name || 'the strip') + ' is flown ' + (side > 0 ? 'left' : 'right') + '-hand — the terrain on that side'); } }
         else { side = handSide; sideForced = true; }
       }
       if (PR.height > 0 && PR.height > hC) { hC = PR.height; setFinal(); }
@@ -2151,7 +2151,7 @@ function makePilot(sim, def, world, opts) {
     ap.path.sStop = ap.path.len;
     ap.pathI = 0; ap.pivAt = null; ap.stopAfterLineup = false; ap.taxiIn = true;
     ap.budget = Math.max(ap.budget || 0, ap.t + 120 + 2 * ap.path.len / Math.max(1, A.taxiV ?? 5));
-    say('taxi-in', 'taxiing in to ' + (ap.arrive.plotId ? 'its own stand (' + ap.arrive.plotId + ')' : 'the stand') + ', ' + Math.round(ap.path.len) + ' m');
+    say('taxi-in', 'taxiing in to ' + (ap.arrive.plotId ? 'its own stand' : 'the stand') + ', ' + Math.round(ap.path.len) + ' m');
     return true;
   };
   const planDeparture = (cg, nose) => {

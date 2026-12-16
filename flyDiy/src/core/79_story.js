@@ -363,7 +363,7 @@ const storyOf = doc => (doc && doc.mode === 'career' && doc.career && doc.career
 // plot on offer -> refused with the reason (the start stays at HOME's garage and the page says why; never a guess).
 function storyGrantCabin(d, aero, plot) {
   const O = typeof BASE_OFFERS !== 'undefined' && BASE_OFFERS[aero], P = O && O.plots[plot || aero];
-  if (!P) return 'no shed to hold at ' + aero + ' (BASE_OFFERS has no plot there)';
+  if (!P) return 'no shed to hold at ' + placeWord(aero);
   const id = plot || aero, shell = P.shells[0];
   if (!d.sheds[id]) d.sheds[id] = { shell, kits: (P.kits || []).slice(), base: aero, tenure: 'own',
     dims: Object.assign({}, SHELLS[shell].dims, (P.dims && P.dims[shell]) || {}), price: 0, since: 0, story: true };
@@ -493,7 +493,7 @@ const stClone = o => JSON.parse(JSON.stringify(o));
 const stNo = (doc, why) => ({ ok: false, doc, why });
 // an aerodrome's name in words, its runway's numbers off ('Jolene AFB 13/31' -> 'Jolene AFB', as the map's cwBase)
 const storyAeroName = (id, aeros) => { const a = (aeros || []).find(x => x && x.id === id);
-  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || id;
+  const n = (a && a.name) || (typeof CONTRACT_FIELDS !== 'undefined' && CONTRACT_FIELDS[id] && CONTRACT_FIELDS[id].name) || fieldName(id);
   return String(n).replace(/\s+\d{2}[LRC]?\/\d{2}[LRC]?$/, ''); };
 
 // the cabin's shed: the plot its aerodrome offers a field shell on (its id, dims and kits), else the aerodrome's own id

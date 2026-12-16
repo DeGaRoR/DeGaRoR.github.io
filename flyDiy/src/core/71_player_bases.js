@@ -1171,7 +1171,7 @@ function playerOffers(doc, world) {
     for (const plot of Object.keys(O.plots)) {
       const P = O.plots[plot];
       const held = !!(doc && doc.sheds && doc.sheds[plot]);
-      out.push({ aero, plot, name: a ? (a.name || aero) : aero, words: O.words, held,
+      out.push({ aero, plot, name: placeWord(aero, world), words: O.words, held,
                  capped: !held && plot !== PREM_MAIN && capped,
                  shells: P.shells.map(s => ({ shell: s, price: plotPrice(aero, plot, s) })),
                  kits: P.kits ? P.kits.slice() : null, water: !!P.water, derelict: !!P.derelict,
@@ -1193,10 +1193,10 @@ function plotPlaced(aero, plot, L) {
 }
 function playerAcquire(doc, aero, plotId, shell, tenure) {
   const O = BASE_OFFERS[aero], P = O && O.plots[plotId];
-  if (!P) return pbNo(doc, 'nothing to hold at ' + aero + ' / ' + plotId);
+  if (!P) return pbNo(doc, 'no such hangar to hold at ' + placeWord(aero));
   if (doc.sheds[plotId]) return pbNo(doc, playerHangarWord(doc, plotId) + ' is already yours');
   if (!P.shells.includes(shell) || !SHELLS[shell] || SHELLS[shell].status !== 'live')
-    return pbNo(doc, 'a ' + shell + ' does not stand on ' + plotId);
+    return pbNo(doc, 'a ' + shell + ' does not stand on that plot at ' + placeWord(aero));
   // G-COST (G2230): no running costs - a hangar is bought, never rented
   if (tenure === 'rent') return pbNo(doc, 'hangars are bought, never rented: there are no running costs');
   // GQ4 (G2230): the main hangar and at most two side hangars
@@ -1263,7 +1263,7 @@ function playerRelease(doc, hangarId) {
   if (!shed) return pbNo(doc, 'no hangar ' + placeWord(hangarId));
   if (hangarId === PREM_MAIN) return pbNo(doc, 'the main hangar is the workshop: it cannot go');
   const inside = playerResidents(doc, hangarId);
-  if (inside.length) return pbNo(doc, hangarId + ' is not empty: ' + inside.join(', '));
+  if (inside.length) return pbNo(doc, playerHangarWord(doc, hangarId) + ' is not empty: ' + inside.join(', '));
   const ids = Object.keys(doc.sheds).filter(id => doc.sheds[id] && typeof doc.sheds[id] === 'object');
   if (ids.length <= 1) return pbNo(doc, 'the last hangar cannot go: a player always has a door to open');
   const d = pbClone(doc);
@@ -1314,7 +1314,7 @@ function playerUpgrade(doc, hangarId, change, opts) {
   change = change || {};
   if (change.shell && (!SHELLS[change.shell] || SHELLS[change.shell].status !== 'live')) return pbNo(doc, 'no shell ' + change.shell);
   const O = BASE_OFFERS[shed.base], P = O && O.plots[hangarId];
-  if (change.shell && P && !P.shells.includes(change.shell)) return pbNo(doc, 'a ' + change.shell + ' does not stand on ' + hangarId);
+  if (change.shell && P && !P.shells.includes(change.shell)) return pbNo(doc, 'a ' + change.shell + ' does not stand on that plot at ' + placeWord(shed.base));
   if (Array.isArray(change.kits) && change.kits.some(k => !HANGAR_KITS[k])) return pbNo(doc, 'no such kit');
   const next = pbNextShed(shed, change);
   const L = shellLims(next.shell), D = hangarDims(next);
@@ -1348,7 +1348,7 @@ function playerSendTo(doc, name, hangarId, opts) {
 }
 function playerGoTo(doc, hangarId) {
   if (!doc.sheds[hangarId]) return pbNo(doc, 'no hangar ' + placeWord(hangarId));
-  if (doc.sheds[hangarId].locked) return pbNo(doc, hangarId + ' is not yours yet');
+  if (doc.sheds[hangarId].locked) return pbNo(doc, playerHangarWord(doc, hangarId) + ' is not yours yet');
   const d = pbClone(doc);
   d.here = hangarId;
   return { ok: true, doc: d, why: '' };
