@@ -1,0 +1,14 @@
+pilot-bowl9 (* Pilot): step 1
+ref a9a7b46a5a6c4aff8417ae78817a2580896fb6c7 (a9a7b46a5), built in /workspace/wt (node tools/build.js from flyDiy/: exit 0), never committed
+step 3 only: 55b96b5420492c85bc7ec3d7b2daeaa0ae1387c7 (55b96b542, the old flare), its own checkout in /workspace/wtfix, built there (exit 0), never committed
+every step from flyDiy/ with node --max-old-space-size=4096, one at a time, cap 3600 s; --shard=4/6 and 5/6 as written; the full logs are stepN.log
+verdicts from GATE lines only; a missing GATE line on an _altiport_check step = NO VERDICT
+
+step 1 (tools/_altiport_check.js --show --shard=4/6): 448 s, ===== EXIT 0 2026-12-16T10:02:53Z
+
+== step 1: ===== 2026-12-16T09:55:25Z in /workspace/wt/flyDiy (a9a7b46a5): node --max-old-space-size=4096 tools/_altiport_check.js --show --shard=4/6 -> ===== EXIT 0 2026-12-16T10:02:53Z
+  GATE ALTIPORT: PASS
+  rows, word for word (red or not):
+      ok   6 the user's Cub HOME > w17a: landed and stopped on it  (on w17, FINAL>FLARE>ROLLOUT>STOPPED)
+      ok   6 the user's Cub HOME > w17a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (none)
+      ok   6 the user's Cub HOME > w17b: the sink across the slope at the touch at most 2.5 m/s  (0.33 m/s on 9.6 %)
